@@ -7671,6 +7671,9 @@
     <string name="shellReducedMotionMateText">es una sola imagen fija. No muestra cuándo escucha o trabaja, ni reacciona, parpadea o sigue tu puntero.</string>
     <string name="shellReducedMotionWaveformSubject">La onda de voz</string>
     <string name="shellReducedMotionWaveformText">se queda quieta mientras hablas.</string>
+    <string name="shellSearchEarlierCards">Tarjetas anteriores</string>
+    <string name="shellSearchKnowledge">Conocimiento</string>
+    <string name="shellSearchTasks">Tareas</string>
     <string name="shellTopBarBack">Atrás</string>
     <string name="shellTopBarCloseWindow">Cerrar la ventana</string>
     <string name="shellTopBarMaximize">Maximizar</string>

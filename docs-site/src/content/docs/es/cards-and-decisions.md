@@ -3,7 +3,7 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "1a036b62dcbc12ee"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
@@ -58,6 +58,7 @@ Entre las tarjetas del mismo tipo, las de tareas más urgentes van primero y lue
 Para encontrar una tarjeta directamente, abre la búsqueda de comandos con ⌘K (Ctrl+K en Linux y Windows) y escribe parte de su título, proyecto o clave de tarea.
 Selecciona la tarjeta en **Tarjetas** y pulsa Enter para traerla al frente, incluso si la apartaste o el enfoque del proyecto la oculta.
 Elige **Ir a una tarjeta** en la búsqueda de comandos para ver todas las tarjetas abiertas sin escribir un filtro.
+La búsqueda de comandos también lee dentro de las tarjetas, las tareas y tu conocimiento: las palabras del texto de una tarjeta encuentran las abiertas en **Tarjetas** y las terminadas en **Tarjetas anteriores**, y las tareas y entradas de conocimiento coincidentes aparecen en **Tareas** y **Conocimiento**. Deben aparecer todas las palabras que escribas.
 
 Una tarea con una tarjeta que te espera aparece en Esperándote, en Tareas.
 Las teclas de esta página son las estándar; [Teclado](/es/keyboard/) enumera cada tecla, para cada conjunto de teclas que puedes elegir.

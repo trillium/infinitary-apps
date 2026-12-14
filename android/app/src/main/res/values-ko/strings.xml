@@ -7215,6 +7215,9 @@
     <string name="shellReducedMotionMateText">정지된 그림 한 장이에요. 듣거나 일하는 중임을 보여 주지 않고, 반응하거나 깜빡이거나 포인터를 따라가지 않아요.</string>
     <string name="shellReducedMotionWaveformSubject">음성 파형은</string>
     <string name="shellReducedMotionWaveformText">말하는 동안 멈춰 있어요.</string>
+    <string name="shellSearchEarlierCards">이전 카드</string>
+    <string name="shellSearchKnowledge">지식</string>
+    <string name="shellSearchTasks">작업</string>
     <string name="shellTopBarBack">뒤로</string>
     <string name="shellTopBarCloseWindow">창 닫기</string>
     <string name="shellTopBarMaximize">최대화</string>

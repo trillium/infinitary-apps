@@ -1,4 +1,6 @@
 import { PlacedWorkScores } from "../routing/placedWork";
+import { RecordIndexer } from "../search/recordIndexer";
+import { SearchIndex } from "../search/searchIndex";
 import type { AppDatabase } from "../storage/db";
 import { WARM_TABLE_COLUMNS, type WarmableTable } from "../storage/queryIndexes";
 import { registerTaskSearch, selectClosedTasks, selectTasks } from "../storage/taskSelection";
@@ -13,7 +15,13 @@ export class RecordReadEngine {
   private readonly observations = new Map<string, string>();
   private readonly usage: UsageStore;
 
-  constructor(private readonly db: AppDatabase) {
+  private indexer: RecordIndexer | undefined;
+  private index: SearchIndex | undefined;
+
+  constructor(
+    private readonly db: AppDatabase,
+    private readonly searchPath?: string,
+  ) {
     registerTaskSearch(db);
     this.usage = new UsageStore(db, { folds: false });
     this.scores = new PlacedWorkScores(db, {
@@ -59,6 +67,14 @@ export class RecordReadEngine {
     }
   }
 
+  /** The search index and its indexer, opened on first use: a start that never searches never builds one. */
+  private search(): { index: SearchIndex; indexer: RecordIndexer } {
+    if (!this.searchPath) throw new Error("this build keeps no search index");
+    this.index ??= new SearchIndex(this.searchPath);
+    this.indexer ??= new RecordIndexer(this.db, this.index);
+    return { index: this.index, indexer: this.indexer };
+  }
+
   private answer(
     request: RecordRead,
     data: ReturnType<PlacedWorkScores["data"]> | undefined,
@@ -89,6 +105,15 @@ export class RecordReadEngine {
           now: request.input.now,
           names: RECORDED_USAGE_NAMES,
         });
+      case "searchStep":
+        return this.search().indexer.step(request.input.budgetMs);
+      case "search": {
+        const { index, indexer } = this.search();
+        return { ...index.search(request.input), building: indexer.building };
+      }
+      case "searchPurge":
+        this.search().indexer.purge();
+        return { more: true, building: true };
       case "warmTable":
         return warmTableChunk(
           this.db,

@@ -7215,6 +7215,9 @@
     <string name="shellReducedMotionMateText">是一張靜態圖片。它不會顯示正在聆聽或工作，也不會有反應、眨眼或跟著你的指標移動。</string>
     <string name="shellReducedMotionWaveformSubject">語音波形</string>
     <string name="shellReducedMotionWaveformText">在你說話時保持靜止。</string>
+    <string name="shellSearchEarlierCards">以前的卡片</string>
+    <string name="shellSearchKnowledge">知識</string>
+    <string name="shellSearchTasks">任務</string>
     <string name="shellTopBarBack">返回</string>
     <string name="shellTopBarCloseWindow">關閉視窗</string>
     <string name="shellTopBarMaximize">最大化</string>

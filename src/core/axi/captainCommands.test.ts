@@ -72,6 +72,8 @@ const pressedWith: unknown[][] = [];
  * a stand-in keeps the two apart.
  */
 let app: ChildProcessWithoutNullStreams;
+/** Words only the goal holds, for the one search's body match. */
+const SEARCH_GOAL = "Reconcile the quokka ledger before the audit";
 const stuck = [
   "axi-read",
   "axi-watch",
@@ -100,7 +102,13 @@ beforeAll(async () => {
   for (const id of stuck) {
     const worktreeDir = join(userDataDir, "worktrees", id);
     mkdirSync(worktreeDir, { recursive: true });
-    seedTask(tasks, { id, title: `Tidy ${id}`, status: "completed", worktreeDir });
+    seedTask(tasks, {
+      id,
+      title: `Tidy ${id}`,
+      status: "completed",
+      worktreeDir,
+      ...(id === "axi-read" ? { goal: SEARCH_GOAL } : {}),
+    });
     tasks.turns.recordRecovery(id, {
       rung: 2,
       count: 2,
@@ -356,6 +364,46 @@ describe("infinitary-axi", () => {
     };
     expect(listed.channels.length).toBeGreaterThan(0);
     expect(listed.channels.filter((row) => row.channel.includes("secret"))).toEqual([]);
+  });
+
+  it("searches the words inside a task's goal and a card's body, which their titles lack", async () => {
+    // Intent: FORK-450's one search, reached from the terminal: a title never names the words.
+    const key = core.services.tasks.get("axi-read")?.key;
+    if (!key) throw new Error("the stuck task has no key");
+    const search = async (...args: string[]) => {
+      const done = await run(["search", ...args, "--json"]);
+      expect(done.exitCode).toBe(0);
+      return JSON.parse(done.stdout) as { results: Record<string, string>[]; count: string };
+    };
+    // The index builds in the core's own process a few seconds after boot.
+    await vi.waitFor(async () => expect((await search("quokka ledger")).results).not.toEqual([]), {
+      timeout: 25_000,
+      interval: 500,
+    });
+    const goal = await search("quokka", "ledger", "--kind", "task");
+    expect(goal.results).toEqual([
+      expect.objectContaining({ kind: "task", id: key, where: "body", state: expect.any(String) }),
+    ]);
+    // Not every word is in the record, so nothing matches.
+    expect((await search("quokka", "zeppelin")).results).toEqual([]);
+
+    const shown = answer((await run(["card", "show", "card-stall-axi-read"])).stdout) as {
+      title: string;
+      body: string;
+    };
+    const word = [...new Set(shown.body.toLowerCase().match(/[a-z]{8,}/g) ?? [])].find(
+      (candidate) => !shown.title.toLowerCase().includes(candidate),
+    );
+    if (!word) throw new Error("the stall card's body has no word its title lacks");
+    const card = await search(word, "--kind", "card");
+    expect(card.results).toContainEqual(
+      expect.objectContaining({ kind: "card", id: key, state: "open" }),
+    );
+    // The kind filter is a filter: the goal's word finds no card.
+    expect((await search("quokka", "--kind", "card")).results).toEqual([]);
+    const refused = await run(["search", "quokka", "--state", "later"]);
+    expect(refused.exitCode).toBe(2);
+    expect(refused.stdout).toContain("--state takes open, closed or any");
   });
 
   it("changes as you, and records each change as yours from the command", async () => {

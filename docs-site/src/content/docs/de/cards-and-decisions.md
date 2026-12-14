@@ -3,7 +3,7 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "1a036b62dcbc12ee"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
@@ -58,6 +58,7 @@ Unter Karten derselben Art kommen die zu dringenderen Aufgaben zuerst, danach di
 Um eine Karte direkt zu finden, öffne die Befehlssuche mit ⌘K (Ctrl+K unter Linux und Windows) und tippe einen Teil ihres Titels, Projektnamens oder Aufgabenschlüssels ein.
 Wähle die Karte unter **Karten** aus und drücke Enter, um sie nach vorne zu holen, auch wenn du sie beiseitegelegt hast oder der Projektfokus sie zurückhält.
 Wähle in der Befehlssuche **Zu einer Karte wechseln**, um alle offenen Karten ohne Filter aufzulisten.
+Die Befehlssuche liest auch in Karten, Aufgaben und deinem Wissen: Wörter aus dem Text einer Karte finden offene Karten unter **Karten** und beendete unter **Frühere Karten**, passende Aufgaben und Wissenseinträge erscheinen unter **Aufgaben** und **Wissen**. Jedes eingetippte Wort muss vorkommen.
 
 Eine Aufgabe mit einer Karte, die auf dich wartet, steht in „Aufgaben“ unter „Wartet auf dich“.
 Die Tasten auf dieser Seite sind die Standardtasten; [Tastatur](/de/keyboard/) listet jede Taste auf, für jeden Tastensatz, den du wählen kannst.

@@ -6529,6 +6529,9 @@
 "shellReducedMotionMateText" = "— одно неподвижное изображение. Он не показывает, что слушает или работает, не реагирует, не моргает и не следит за указателем.";
 "shellReducedMotionWaveformSubject" = "Волна голоса";
 "shellReducedMotionWaveformText" = "остаётся неподвижной, пока вы говорите.";
+"shellSearchEarlierCards" = "Прежние карточки";
+"shellSearchKnowledge" = "Знания";
+"shellSearchTasks" = "Задачи";
 "shellTopBarBack" = "Назад";
 "shellTopBarCloseWindow" = "Закрыть окно";
 "shellTopBarMaximize" = "Развернуть";

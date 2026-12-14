@@ -8,6 +8,7 @@ import type {
 } from "@shared/usage";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
+import type { IndexHit, IndexQuery } from "../search/searchIndex";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type {
   ClosedTaskSearch,
@@ -34,7 +35,10 @@ export type RecordRead =
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }
   | { kind: "usageTaskCosts"; input: { query: UsageTaskCostsQuery; now: number } }
   | { kind: "usageWrapped"; input: { query: UsageWrappedQuery; now: number } }
-  | { kind: "warmTable"; input: WarmTableInput };
+  | { kind: "warmTable"; input: WarmTableInput }
+  | { kind: "searchStep"; input: { budgetMs: number } }
+  | { kind: "search"; input: IndexQuery }
+  | { kind: "searchPurge"; input: Record<string, never> };
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
@@ -43,9 +47,14 @@ export type RecordAnswer =
   | UsageTasks
   | UsageTaskCosts
   | UsageWrapped
-  | WarmTableAnswer;
+  | WarmTableAnswer
+  | SearchStepAnswer
+  | SearchReadAnswer;
+/** Whether the indexer has more waiting, and whether the index lacks a whole pass of the record. */
+export type SearchStepAnswer = { more: boolean; building: boolean };
+export type SearchReadAnswer = { hits: IndexHit[]; total: number; building: boolean };
 export type RecordParent =
-  | { type: "open"; path: string }
+  | { type: "open"; path: string; searchPath?: string }
   | { type: "batch"; reads: { id: number; request: RecordRead }[] };
 export type RecordChild =
   | { type: "ready" }

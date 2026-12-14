@@ -1,3 +1,6 @@
+import { CARD_FINGERPRINTS, TASK_FINGERPRINTS } from "@core/search/recordIndexer";
+import { statementKey } from "./statementPlans";
+
 /**
  * The walks ledger of the statement check (statementCheck.ts; docs/testing.md,
  * "The statement check"). It only shrinks: an entry leaves when its walk is
@@ -324,4 +327,18 @@ export const WALKS: Record<string, { walks: string[]; reason: string }> = {
       reason:
         "automatic tagging's next task (tagWork.ts): the scan reads only the partial index of the decision model's rows waiting to be asked again, which each answer empties, and the sorts order only the rows the two halves sought",
     },
+  [statementKey(CARD_FINGERPRINTS)]: {
+    walks: [
+      "SCAN card_messages USING COVERING INDEX idx_card_messages_card",
+      "SCAN card_revisions USING COVERING INDEX sqlite_autoindex_card_revisions_1",
+      "SCAN c",
+    ],
+    reason:
+      "the search indexer's pass over every card's lengths and counts, off the main thread, only when another connection changed the record (docs/search.md); it reads no body, so it costs the index of one pass, not the cards' text",
+  },
+  [statementKey(TASK_FINGERPRINTS)]: {
+    walks: ["SCAN task_events USING INDEX task_events_task", "SCAN t"],
+    reason:
+      "the search indexer's pass over every task's lengths and its reports' count, off the main thread, only when another connection changed the record (docs/search.md)",
+  },
 };

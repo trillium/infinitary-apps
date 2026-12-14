@@ -6762,6 +6762,9 @@ public enum PhoneMessages {
     public static func `shellReducedMotionMateText`() -> String { PhoneWords.format("shellReducedMotionMateText", []) }
     public static func `shellReducedMotionWaveformSubject`() -> String { PhoneWords.format("shellReducedMotionWaveformSubject", []) }
     public static func `shellReducedMotionWaveformText`() -> String { PhoneWords.format("shellReducedMotionWaveformText", []) }
+    public static func `shellSearchEarlierCards`() -> String { PhoneWords.format("shellSearchEarlierCards", []) }
+    public static func `shellSearchKnowledge`() -> String { PhoneWords.format("shellSearchKnowledge", []) }
+    public static func `shellSearchTasks`() -> String { PhoneWords.format("shellSearchTasks", []) }
     public static func `shellTopBarBack`() -> String { PhoneWords.format("shellTopBarBack", []) }
     public static func `shellTopBarCloseWindow`() -> String { PhoneWords.format("shellTopBarCloseWindow", []) }
     public static func `shellTopBarMaximize`() -> String { PhoneWords.format("shellTopBarMaximize", []) }
@@ -13994,6 +13997,9 @@ extension PhoneWords {
         "shellReducedMotionMateText": [],
         "shellReducedMotionWaveformSubject": [],
         "shellReducedMotionWaveformText": [],
+        "shellSearchEarlierCards": [],
+        "shellSearchKnowledge": [],
+        "shellSearchTasks": [],
         "shellTopBarBack": [],
         "shellTopBarCloseWindow": [],
         "shellTopBarMaximize": [],

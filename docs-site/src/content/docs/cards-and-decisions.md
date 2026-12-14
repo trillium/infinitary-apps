@@ -19,6 +19,7 @@ Among cards of the same kind, those about more urgent tasks come first, then the
 To find a card directly, open command search with ⌘K (Ctrl+K on Linux and Windows) and type part of its title, project or task key.
 Select the card under **Cards** and press Enter to bring it forward, even if you put it aside or your project focus holds it back.
 Choose **Go to a card** in command search to list all open cards without typing a filter.
+Command search also reads inside cards, tasks and your knowledge: words from a card's text find open cards under **Cards** and finished ones under **Earlier cards**, and matching tasks and knowledge entries appear under **Tasks** and **Knowledge**. Every word you type must appear.
 
 A task with a card waiting for you is listed under Waiting on you in Tasks.
 The keys on this page are the standard ones; [Keyboard](/keyboard/) lists every key, for each set of keys you can choose.

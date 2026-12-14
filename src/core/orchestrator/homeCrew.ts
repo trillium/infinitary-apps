@@ -44,6 +44,7 @@ import type { HomeRouting } from "../routing/homeRouting";
 import type { ModelSlots } from "../routing/modelSlots";
 import { quotaGateRefValid } from "../routing/quotaGate";
 import type { Runbooks } from "../runbooks/runbooks";
+import type { SearchService } from "../search/searchService";
 import type { SecretBrings } from "../secrets/bring";
 import type { SecretsSettings } from "../secrets/settings";
 import { readSelfSourceAsync } from "../selfSource/resolve";
@@ -115,6 +116,7 @@ export function startHomeCrew({
   auth,
   selectors,
   recordReader,
+  search,
   noteCutOff,
   costLimitStore,
   recordUsage,
@@ -190,6 +192,7 @@ export function startHomeCrew({
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
   recordReader: Pick<RecordReader, "tasks">;
+  search: Pick<SearchService, "read">;
   noteCutOff: HomeQuota["noteCutOff"];
   costLimitStore: CostLimitStore;
   recordUsage: HomeUsage["recordUsage"];
@@ -353,6 +356,15 @@ export function startHomeCrew({
         }),
     },
     taskSelection: host.recordProcess ? (input) => recordReader.tasks(input) : undefined,
+    taskSearch: async ({ words, projectId, limit }) => {
+      const { rows } = await search.read({
+        words,
+        kinds: ["task", "card"],
+        ...(projectId ? { project: projectId } : {}),
+        limit: Math.min(limit, 50),
+      });
+      return rows.flatMap((row) => (row.key ? [row.key] : []));
+    },
     // Whoever observes a typed cut-off records it on the account.
     noteCutOff,
     // Crew delivery reads that fact: a lane is held while a cut-off stands

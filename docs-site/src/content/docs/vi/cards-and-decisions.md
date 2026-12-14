@@ -3,7 +3,7 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "1a036b62dcbc12ee"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
@@ -58,6 +58,7 @@ Trong các thẻ cùng loại, thẻ về tác vụ khẩn cấp hơn đứng tr
 Để tìm thẳng một thẻ, hãy mở tìm kiếm lệnh bằng ⌘K (Ctrl+K trên Linux và Windows) và gõ một phần tiêu đề, dự án hoặc mã tác vụ của thẻ.
 Chọn thẻ dưới **Thẻ** và nhấn Enter để đưa nó lên trước, kể cả khi bạn đã đặt nó sang một bên hoặc chế độ tập trung vào dự án của bạn đang giữ nó lại.
 Chọn **Đi tới một thẻ** trong tìm kiếm lệnh để liệt kê mọi thẻ đang mở mà không cần gõ bộ lọc.
+Tìm kiếm lệnh cũng đọc bên trong thẻ, tác vụ và kiến thức của bạn: những từ trong nội dung thẻ tìm ra thẻ đang mở dưới **Thẻ** và thẻ đã xong dưới **Thẻ trước đó**, còn tác vụ và mục kiến thức khớp xuất hiện dưới **Tác vụ** và **Kiến thức**. Mọi từ bạn gõ đều phải xuất hiện.
 
 Tác vụ có thẻ đang chờ bạn được liệt kê dưới Đang chờ bạn trong Tác vụ.
 Các phím trên trang này là phím tiêu chuẩn; [Bàn phím](/vi/keyboard/) liệt kê mọi phím, cho từng bộ phím bạn có thể chọn.

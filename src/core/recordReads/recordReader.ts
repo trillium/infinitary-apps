@@ -1,3 +1,4 @@
+import { dirname, join } from "node:path";
 import type {
   UsageQuery,
   UsageSummary,
@@ -9,6 +10,7 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { HostChildProcess, HostChildSpawner } from "../host";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
+import type { IndexQuery } from "../search/searchIndex";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type {
   ClosedTaskSearch,
@@ -21,6 +23,8 @@ import type {
   RecordChild,
   RecordParent,
   RecordRead,
+  SearchReadAnswer,
+  SearchStepAnswer,
   WarmTableAnswer,
 } from "./protocol";
 
@@ -51,7 +55,28 @@ export class RecordReader {
     private readonly spawner: HostChildSpawner | undefined,
     private readonly path: string,
     private readonly timeouts = RECORD_READER_TIMEOUTS,
+    /** The search index's file, beside the record (docs/search.md). */
+    private readonly searchPath: string = join(dirname(path), "search", "record-search.db"),
   ) {}
+
+  /** One short slice of the indexer's work (docs/search.md). */
+  searchStep(budgetMs: number): Promise<SearchStepAnswer> {
+    return this.read({ kind: "searchStep", input: { budgetMs } }) as Promise<SearchStepAnswer>;
+  }
+
+  /** Cards and tasks the words match, off the main thread. */
+  search(input: IndexQuery): Promise<SearchReadAnswer> {
+    return this.read({ kind: "search", input }) as Promise<SearchReadAnswer>;
+  }
+
+  /** Deletes the index file; the indexer then rebuilds it from the record. */
+  searchPurge(): Promise<SearchStepAnswer> {
+    return this.read({ kind: "searchPurge", input: {} }) as Promise<SearchStepAnswer>;
+  }
+
+  get searchable(): boolean {
+    return this.available;
+  }
 
   placed(input: PlacedWorkRead): Promise<PlacedWorkAnswer> {
     return this.read({ kind: "placed", input }) as Promise<PlacedWorkAnswer>;
@@ -173,7 +198,11 @@ export class RecordReader {
             if (this.child === child && !this.ready)
               this.fail(new Error("the record reader did not open in time"));
           }, this.timeouts.openMs);
-          const open: RecordParent = { type: "open", path: this.path };
+          const open: RecordParent = {
+            type: "open",
+            path: this.path,
+            searchPath: this.searchPath,
+          };
           child.postMessage(open);
         }
         this.schedule();

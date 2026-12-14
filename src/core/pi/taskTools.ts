@@ -1318,6 +1318,12 @@ const TASKS_QUERY_PARAMETERS = {
     }),
   ),
   text: Type.Optional(Type.String({ description: "Substring over title and goal" })),
+  search: Type.Optional(
+    Type.String({
+      description:
+        "Words that all appear in a task's title, goal, captain's words, reports or outcome, or in its cards; best first. Combine with project and status.",
+    }),
+  ),
   tag: Type.Optional(
     Type.String({
       description:
@@ -1429,6 +1435,7 @@ function tasksQueryRun(
         ...(params.project ? { project: params.project } : {}),
         ...(params.status ? { status: params.status as TaskStatus | "live" | "closed" } : {}),
         ...(params.text ? { text: params.text } : {}),
+        ...(params.search ? { search: params.search } : {}),
         ...(params.parent ? { parent: params.parent } : {}),
         ...(params.side_effect !== undefined ? { side_effect: params.side_effect } : {}),
       };
@@ -1504,6 +1511,7 @@ function tasksQueryRun(
               ...(params.field ? { field: params.field } : {}),
               ...(params.tag !== undefined ? { tag: params.tag } : {}),
               ...(params.text ? { text: params.text } : {}),
+              ...(params.search ? { search: params.search } : {}),
               ...(params.parent ? { parent: params.parent } : {}),
               ...(params.side_effect !== undefined ? { side_effect: params.side_effect } : {}),
               ...(params.limit !== undefined ? { limit: params.limit } : {}),

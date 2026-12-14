@@ -1007,6 +1007,27 @@ export class ConnectorTools {
         },
       }),
       t({
+        name: "search",
+        ability: "read",
+        description:
+          "One search over every card (open and closed, from any author), every task in any state and the captain's saved knowledge, matching the words in a record's body as well as its title. Each row names its kind, id, key, title, state, project, when it last changed, where the words matched and a snippet; a title or key hit comes first, then newer. Words must all appear, so use a few distinctive ones. Narrow with kinds, state (open, closed or any), project, since and until (milliseconds since the epoch); pass a row page's next as cursor for more.",
+        input: z.strictObject({
+          words: text(200),
+          kinds: z
+            .array(z.enum(["card", "task", "knowledge"]))
+            .max(3)
+            .optional(),
+          state: z.enum(["open", "closed", "any"]).optional(),
+          project: text(120).optional(),
+          since: z.number().int().nonnegative().optional(),
+          until: z.number().int().nonnegative().optional(),
+          limit: z.number().int().min(1).max(50).optional(),
+          cursor: text(64).optional(),
+        }),
+        run: async (input: Record<string, unknown>) =>
+          this.host.dispatch("inf:search:everything", [input]),
+      }),
+      t({
         name: "task",
         ability: "read",
         description:

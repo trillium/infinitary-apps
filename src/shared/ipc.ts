@@ -10,6 +10,7 @@ import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
 import { ownWindowChannels, ownWindowPushes } from "./channels/ownWindow";
 import { panelChannels } from "./channels/panels";
+import { searchChannels } from "./channels/search";
 import { secretsChannels } from "./channels/secrets";
 import { settingsChannels } from "./channels/settings";
 import {
@@ -181,6 +182,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof modelChannels &
   typeof upkeepChannels &
   typeof knowledgeChannels &
+  typeof searchChannels &
   typeof taskChannels &
   typeof settingsChannels &
   typeof secretsChannels &
@@ -199,6 +201,7 @@ export const invokeContract: InvokeContract = {
   ...modelChannels,
   ...upkeepChannels,
   ...knowledgeChannels,
+  ...searchChannels,
   ...taskChannels,
   ...settingsChannels,
   ...secretsChannels,

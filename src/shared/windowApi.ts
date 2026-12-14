@@ -193,6 +193,7 @@ import type { RunbookFiles, RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
 import type { ScreenShow, ScreenShown } from "./screens";
+import type { SearchAnswer, SearchArgs } from "./search";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
 import type {
   SecretAction,
@@ -1275,6 +1276,10 @@ export type FirstmateApi = {
      * whether there is any to show (docs/knowledge.md, "The browser").
      */
     enabled: () => Promise<{ enabled: boolean; held: boolean }>;
+  };
+  search: {
+    /** The one search over cards, tasks and knowledge (docs/search.md). */
+    everything: (args: SearchArgs) => Promise<SearchAnswer>;
   };
   voice: {
     status: () => Promise<VoiceStatus>;

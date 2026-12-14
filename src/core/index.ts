@@ -231,6 +231,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   if (!paused) void services.supervisor.inPlaceWork.checkFoldersAtStart();
   // Build any new or changed optional query indexes after the core starts
   // running so first starts after updates never stall database open (INF-9443, INF-9464).
+  if (!paused) services.search.start();
   const cancelDeferredIndexes = paused
     ? () => {}
     : schedulePendingQueryIndexes({
@@ -280,6 +281,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.personal.dispose();
       // The query process holds a read snapshot while it runs: stop it.
       services.sql.dispose();
+      services.search.stop();
       const records = services.recordReader.dispose();
       stopSendingCustom();
       services.deviceSignIns.dispose();

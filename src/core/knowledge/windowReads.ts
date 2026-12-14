@@ -423,6 +423,38 @@ export class KnowledgeWindow {
     return scope;
   }
 
+  /**
+   * Entries the words find in what this window reads: a name hit before a
+   * text hit, each with its title, when it last changed and the words around
+   * the hit. One text word is enough here, as it is not for the crew's tool.
+   */
+  find(
+    query: string,
+    limit: number,
+  ): { id: string; title: string; at: number; named: boolean; snippet: string }[] {
+    const terms = searchTerms(query.slice(0, KNOWLEDGE_LIMITS.queryBytes));
+    if (terms.length === 0) return [];
+    const found = this.handle.browsing((store) => {
+      if (!store) return [];
+      const match = terms.map((term) => `"${term}"`).join(" AND ");
+      return store.find(scopesFor(WINDOW), match, limit).flatMap((hit) => {
+        const entry = store.entry(hit.id);
+        if (entry?.lifecycle !== "active") return [];
+        const shown = named(store, hit.id);
+        return [
+          {
+            id: hit.id,
+            title: shown?.title ?? hit.id,
+            at: entry.updatedAt,
+            named: hit.named,
+            snippet: hit.snippet,
+          },
+        ];
+      });
+    });
+    return Array.isArray(found) ? found : [];
+  }
+
   /** The ids typed words find in one collection, best first; undefined when they name nothing to search. */
   private ranked(
     store: KnowledgeStore,

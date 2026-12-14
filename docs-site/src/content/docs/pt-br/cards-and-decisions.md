@@ -3,7 +3,7 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "1a036b62dcbc12ee"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
@@ -58,6 +58,7 @@ Entre cartões do mesmo tipo, os de tarefas mais urgentes vêm primeiro, depois 
 Para encontrar um cartão diretamente, abra a busca de comandos com ⌘K (Ctrl+K no Linux e no Windows) e digite parte do título, do projeto ou da chave da tarefa.
 Selecione o cartão em **Cartões** e pressione Enter para trazê-lo à frente, mesmo se você o deixou de lado ou se o foco do projeto o mantém oculto.
 Escolha **Ir para um cartão** na busca de comandos para listar todos os cartões abertos sem digitar um filtro.
+A busca de comandos também lê dentro de cartões, tarefas e do seu conhecimento: palavras do texto de um cartão encontram os abertos em **Cartões** e os encerrados em **Cartões anteriores**, e as tarefas e entradas de conhecimento correspondentes aparecem em **Tarefas** e **Conhecimento**. Todas as palavras digitadas precisam aparecer.
 
 Uma tarefa com um cartão esperando por você aparece em Aguardando você, em Tarefas.
 As teclas desta página são as padrão; [Teclado](/pt-br/keyboard/) lista todas as teclas, para cada conjunto de teclas que você pode escolher.

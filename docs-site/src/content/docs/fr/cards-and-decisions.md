@@ -3,7 +3,7 @@ source:
   start:
     "9d7e569be61670c2"
   "#the-stack":
-    "825662c3f206eb1f"
+    "1a036b62dcbc12ee"
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
@@ -58,6 +58,7 @@ Parmi les cartes du même genre, celles des tâches plus urgentes passent en pre
 Pour trouver directement une carte, ouvrez la recherche de commandes avec ⌘K (Ctrl+K sous Linux et Windows) et saisissez une partie de son titre, de son projet ou de sa clé de tâche.
 Sélectionnez la carte sous **Cartes** et appuyez sur Entrée pour la ramener au premier plan, même si vous l’avez mise de côté ou si le projet sélectionné la masque.
 Choisissez **Aller à une carte** dans la recherche de commandes pour afficher toutes les cartes ouvertes sans saisir de filtre.
+La recherche de commandes lit aussi à l'intérieur des cartes, des tâches et de vos connaissances : les mots du texte d'une carte trouvent les cartes ouvertes sous **Cartes** et les terminées sous **Cartes précédentes**, et les tâches et entrées de connaissances correspondantes apparaissent sous **Tâches** et **Connaissances**. Chaque mot saisi doit figurer.
 
 Une tâche dont une carte vous attend est listée sous En attente de vous dans Tâches.
 Les touches de cette page sont les touches standard ; [Clavier](/fr/keyboard/) liste toutes les touches, pour chaque ensemble de touches que vous pouvez choisir.

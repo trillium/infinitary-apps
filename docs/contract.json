@@ -76414,6 +76414,185 @@
         ]
       }
     },
+    "inf:search:everything": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "words": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "kinds": {
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "card",
+                    "task",
+                    "knowledge"
+                  ]
+                }
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "open",
+                  "closed",
+                  "any"
+                ]
+              },
+              "project": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "since": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "until": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50
+              },
+              "cursor": {
+                "type": "string",
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "words"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "card",
+                    "task",
+                    "knowledge"
+                  ]
+                },
+                "id": {
+                  "type": "string"
+                },
+                "key": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "project": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "when": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "where": {
+                  "type": "string",
+                  "enum": [
+                    "title",
+                    "key",
+                    "body",
+                    "thread",
+                    "reports",
+                    "ending",
+                    "aliases"
+                  ]
+                },
+                "snippet": {
+                  "type": "string",
+                  "maxLength": 160
+                }
+              },
+              "required": [
+                "kind",
+                "id",
+                "key",
+                "title",
+                "state",
+                "project",
+                "when",
+                "where",
+                "snippet"
+              ]
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "building": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rows",
+          "total",
+          "next",
+          "building"
+        ]
+      }
+    },
     "inf:feed:recent": {
       "effect": "read",
       "reach": "views",
@@ -138461,6 +138640,9 @@
                     "type": "string"
                   },
                   "text": {
+                    "type": "string"
+                  },
+                  "search": {
                     "type": "string"
                   },
                   "parent": {

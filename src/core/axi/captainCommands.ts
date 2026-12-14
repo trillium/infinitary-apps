@@ -422,6 +422,121 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
   );
 }
 
+const SEARCH_USAGE =
+  "search <words> [--kind card|task|knowledge (repeat or comma-separate)] [--state open|closed|any] [--project <key>] [--since <date>] [--until <date>] [--limit <n>] [--cursor <cursor>] [--json]";
+
+/** A date flag as milliseconds: a whole number of them, or a date or time the clock reads. */
+function instantOf(flag: string, raw: string): number {
+  const at = /^\d{10,}$/.test(raw) ? Number(raw) : Date.parse(raw);
+  if (!Number.isFinite(at) || at < 0)
+    // i18n-exempt: a terminal command's help and refusals, never shown in the window
+    invalid(`${flag} takes a date such as 2026-12-01, not ${raw}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
+  return at;
+}
+
+/**
+ * The one search over cards (open and closed), tasks in every state and
+ * knowledge, matching a record's body as well as its title (docs/search.md).
+ */
+async function search(args: AxiArguments, connection: CaptainConnection): Promise<string> {
+  const words = args.positional.join(" ").trim();
+  // i18n-exempt: a terminal command's help and refusals, never shown in the window
+  if (!words) invalid("search takes words", [`Usage: ${C} ${SEARCH_USAGE}`]);
+  const flag = (name: string) => {
+    const value = args.flags[name];
+    return typeof value === "string" ? value : undefined;
+  };
+  const kinds = (args.flags["--kind"] === undefined ? [] : [args.flags["--kind"]].flat())
+    .flatMap((raw) => String(raw).split(","))
+    .map((raw) => raw.trim().toLowerCase())
+    .filter(Boolean);
+  for (const kind of kinds)
+    if (!["card", "task", "knowledge"].includes(kind))
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
+      invalid(`--kind takes card, task or knowledge, not ${kind}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
+  const state = flag("--state");
+  if (state !== undefined && !["open", "closed", "any"].includes(state))
+    // i18n-exempt: a terminal command's help and refusals, never shown in the window
+    invalid(`--state takes open, closed or any, not ${state}`, [`Usage: ${C} ${SEARCH_USAGE}`]);
+  const limitRaw = flag("--limit");
+  const limit = limitRaw === undefined ? undefined : Number(limitRaw);
+  if (limit !== undefined && (!Number.isInteger(limit) || limit < 1 || limit > 50))
+    // i18n-exempt: a terminal command's help and refusals, never shown in the window
+    invalid("--limit takes a whole number of rows from 1 to 50");
+  let project = flag("--project");
+  if (project) {
+    // A project key names its project; a name or an id passes as given.
+    const board = await boardOf(connection, "search");
+    const wanted = project.toLowerCase();
+    project = board.projects.find((one) => one.key.toLowerCase() === wanted)?.id ?? project;
+  }
+  const since = flag("--since");
+  const until = flag("--until");
+  const cursor = flag("--cursor");
+  const answer = await read<{
+    rows: {
+      kind: string;
+      id: string;
+      key: string | null;
+      title: string;
+      state: string;
+      project: string | null;
+      when: number | null;
+      where: string;
+      snippet: string;
+    }[];
+    total: number;
+    next: string | null;
+    building: boolean;
+  }>(connection, "search", "inf:search:everything", [
+    {
+      words,
+      ...(kinds.length > 0 ? { kinds } : {}),
+      ...(state ? { state } : {}),
+      ...(project ? { project } : {}),
+      ...(since ? { since: instantOf("--since", since) } : {}),
+      ...(until ? { until: instantOf("--until", until) } : {}),
+      ...(limit ? { limit } : {}),
+      ...(cursor ? { cursor } : {}),
+    },
+  ]);
+  const rows = answer.rows.map((row) => ({
+    kind: row.kind,
+    id: row.key ?? row.id,
+    title: row.title,
+    state: row.state,
+    project: row.project ?? "",
+    when: row.when === null ? "" : new Date(row.when).toISOString().slice(0, 10),
+    where: row.where,
+    snippet: row.snippet,
+  }));
+  const shown = listed(
+    "results",
+    rows,
+    ["kind", "id", "title", "state", "project", "when", "where", "snippet"],
+    { ...args, flags: { ...args.flags, "--limit": String(ROWS) } },
+    // i18n-exempt: a terminal command's help and refusals, never shown in the window
+    `0 results match ${words}`,
+  );
+  return printed(
+    args,
+    {
+      ...shown,
+      ...(rows.length > 0 ? { count: `${rows.length} of ${answer.total}` } : {}),
+      ...(answer.building
+        ? // i18n-exempt: a terminal command's help and refusals, never shown in the window
+          { note: "The search index is still being built; results may be missing." }
+        : {}),
+    },
+    [
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
+      ...(answer.next ? [`${C} search ${JSON.stringify(words)} --cursor ${answer.next}`] : []),
+      // i18n-exempt: a terminal command's help and refusals, never shown in the window
+      ...(rows.length > 0 ? [`${C} task show <key>`, `${C} knowledge show <id>`] : []),
+    ],
+  );
+}
+
 const TASK_USAGE =
   "task [list [--lane waiting|working|queued|backlog|done] [--project <key>] | show <key> | search <words> | crewmate <key> | steer <key> <words> | interrupt <key> | start|stop|continue|drop|queue|unqueue <key>] [--limit <n>] [--fields a,b] [--full] [--json]";
 
@@ -1414,6 +1529,22 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         "--until": "value",
       },
       run: card,
+    },
+    search: {
+      usage: SEARCH_USAGE,
+      description:
+        // i18n-exempt: a terminal command's help and refusals, never shown in the window
+        "One search over every card (open and closed), every task and your knowledge, matching the words in a record's body as well as its title: each row says its kind, id, state, project, date, where the words matched and a snippet. Title and key hits come first, then newer.",
+      flags: {
+        ...LIST_FLAGS,
+        "--kind": "values",
+        "--state": "value",
+        "--project": "value",
+        "--since": "value",
+        "--until": "value",
+        "--cursor": "value",
+      },
+      run: search,
     },
     task: {
       usage: TASK_USAGE,

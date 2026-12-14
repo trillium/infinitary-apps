@@ -19,7 +19,7 @@ function receive(message: RecordParent): void {
     try {
       const db = new Database(message.path, { readonly: true, fileMustExist: true });
       db.pragma("query_only = ON");
-      engine = new RecordReadEngine(db);
+      engine = new RecordReadEngine(db, message.searchPath);
       send({ type: "ready" });
     } catch (error) {
       send({ type: "failed", message: String(error) });

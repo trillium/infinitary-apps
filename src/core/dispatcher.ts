@@ -973,6 +973,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await services.firstmate.reset();
       services.activity.clear();
       services.knowledge?.purge();
+      await services.search.purge();
       await services.personal.purge();
       // The captain's purge answer on INF-8658: kept working files go with the tasks.
       await services.keptFiles.removeAll();
@@ -1048,6 +1049,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:tasks:crewmate:picture": (taskId, ref) =>
       services.taskProtocol.crewmatePicture(taskId, ref),
 
+    "inf:search:everything": (args) => services.search.read(args),
     "inf:tasks:search": (query) => services.taskProtocol.search(query),
     "inf:tasks:keys": (keys) => services.taskProtocol.byKeys(keys),
 

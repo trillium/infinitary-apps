@@ -7215,6 +7215,9 @@
     <string name="shellReducedMotionMateText">は1枚の静止画になります。聞いているときや作業中であることを示さず、反応したり、まばたきしたり、ポインタを追ったりしません。</string>
     <string name="shellReducedMotionWaveformSubject">音声の波形</string>
     <string name="shellReducedMotionWaveformText">は話している間も静止します。</string>
+    <string name="shellSearchEarlierCards">以前のカード</string>
+    <string name="shellSearchKnowledge">ナレッジ</string>
+    <string name="shellSearchTasks">タスク</string>
     <string name="shellTopBarBack">戻る</string>
     <string name="shellTopBarCloseWindow">ウインドウを閉じる</string>
     <string name="shellTopBarMaximize">最大化</string>

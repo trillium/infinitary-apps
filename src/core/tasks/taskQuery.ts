@@ -40,6 +40,8 @@ export type TaskQueryInput = {
   field?: string;
   /** Case-insensitive substring over title and goal. */
   text?: string;
+  /** Words the one search finds in a task or one of its cards, body included (docs/search.md). */
+  search?: string;
   /** Children of this task (key or id). */
   parent?: string;
   /**
@@ -103,6 +105,8 @@ export type TaskQueryReach = {
   sessionFolderOf?: (record: TaskRecord) => { dir: string; computer: string };
   /** The words of a task's newest card, served as its body is (`servedNewestWords`). */
   cardWords?: (taskId: string) => string | undefined;
+  /** The keys of the tasks whose own words or cards' words hold `words`, best first. */
+  search?: (input: { words: string; projectId?: string; limit: number }) => Promise<string[]>;
 };
 
 /** Closing metadata keeps distinct bodies; a body equal to the newest card is not repeated. */
@@ -366,11 +370,46 @@ export async function queryTasksAsync(
   ...args: Parameters<typeof queryTasks>
 ): Promise<ReturnType<typeof queryTasks>> {
   const [tasks, input, , , , reach] = args;
+  if (input.search !== undefined) return searchedTasks(args);
   const result = await selectAndQuery(...args);
   // Only a key read shows first_tag: a list row is compact, so a list's git reads would be thrown away.
   const row = input.key ? result.rows[0] : undefined;
   if (!row || !reach?.projectFolder) return result;
   return { ...result, rows: [await withFirstTag(tasks, row, reach.projectFolder, input.tag)] };
+}
+
+/** The tasks the one search finds, as rows in its order: a task's own words or one of its cards' words. */
+async function searchedTasks(
+  args: Parameters<typeof queryTasks>,
+): Promise<ReturnType<typeof queryTasks>> {
+  const [tasks, input, repoName, newestBody, resolution, reach] = args;
+  if (!reach?.search) return { rows: [], total: 0 };
+  const project = input.project?.trim()
+    ? (tasks.projects.byKeyOrName(input.project) ?? tasks.projects.get(input.project))
+    : undefined;
+  if (input.project?.trim() && !project) return { rows: [], total: 0 };
+  const wanted = (status: string) =>
+    input.status === undefined ||
+    status === input.status ||
+    (input.status === "live" && (status === "open" || status === "active")) ||
+    (input.status === "closed" && (status === "done" || status === "dropped"));
+  const keys = await reach.search({
+    words: input.search ?? "",
+    ...(project ? { projectId: project.id } : {}),
+    limit: TASK_QUERY_MAX_LIMIT,
+  });
+  const ids: string[] = [];
+  for (const key of keys) {
+    const record = tasks.resolve(key);
+    if (record && wanted(record.status) && !ids.includes(record.id)) ids.push(record.id);
+  }
+  const page = ids.slice(
+    0,
+    Math.max(1, Math.min(input.limit ?? TASK_QUERY_DEFAULT_LIMIT, TASK_QUERY_MAX_LIMIT)),
+  );
+  if (page.length === 0) return { rows: [], total: 0 };
+  const read = queryTasks(tasks, { ids: page }, repoName, newestBody, resolution, reach);
+  return { ...read, total: ids.length };
 }
 
 async function withFirstTag(

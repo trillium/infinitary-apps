@@ -87,6 +87,7 @@ const CREW_STOP = contractChange("crew-stop");
 const TASKS_TAG = contractChange("tasks-tag");
 /** A tasks query's `side_effect` filter reaches a home only once it reads it. */
 const TASKS_SIDE_EFFECT = contractChange("tasks-side-effect");
+const TASKS_SEARCH = contractChange("tasks-search");
 /** A reword of a waiting write (`github-write-replaces.md`). */
 const GITHUB_WRITE_REPLACES = contractChange("github-write-replaces");
 const PLACED_REPLACES_REFUSAL =
@@ -298,6 +299,10 @@ export function toolCallbacks(
         throw new Error(
           `${HOME.the} runs an older Infinitary that cannot filter first_tag by tag.`,
         );
+      // An older home drops the search field and would list every task.
+      if (input.search !== undefined && !listsChange(options.homeChanges?.() ?? null, TASKS_SEARCH))
+        // i18n-exempt: served to the crewmate as a tool error
+        throw new Error(`${HOME.the} runs an older Infinitary that cannot search tasks by words.`);
       // An older home drops the side_effect filter and would list every task.
       if (
         input.side_effect !== undefined &&

@@ -834,6 +834,36 @@ export class KnowledgeStore {
     return { hits: rows, total };
   }
 
+  /**
+   * Every entry whose title, aliases or text holds all of `match`'s words
+   * (one body word is enough, unlike `search`), a name hit before a body hit,
+   * with the words around the hit. `match` is built from plain words.
+   */
+  find(
+    scopes: readonly string[],
+    match: string,
+    limit: number,
+  ): { id: string; kind: KnowledgeKind; named: boolean; snippet: string }[] {
+    if (scopes.length === 0) return [];
+    const marks = scopes.map(() => "?").join(", ");
+    return (
+      this.db
+        .prepare(
+          // i18n-exempt: SQL, never shown to a person
+          `SELECT entry_id AS id, kind, snippet(search, 5, '', '', '...', 24) AS snippet,
+             entry_id IN (SELECT entry_id FROM search WHERE search MATCH ?) AS named
+           FROM search WHERE search MATCH ? AND scope IN (${marks})
+           ORDER BY named DESC, bm25(search, 0, 0, 0, 6.0, 4.0, 1.0), entry_id LIMIT ?`,
+        )
+        .all(`{title aliases} : (${match})`, match, ...scopes, limit) as {
+        id: string;
+        kind: KnowledgeKind;
+        named: number;
+        snippet: string;
+      }[]
+    ).map((row) => ({ ...row, named: row.named === 1 }));
+  }
+
   insertSource(row: SourceRow): void {
     this.db
       .prepare(

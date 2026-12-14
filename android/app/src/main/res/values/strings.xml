@@ -7443,6 +7443,9 @@
     <string name="shellReducedMotionMateText">is one still picture. It does not show when it is listening or working, react, blink or follow your pointer.</string>
     <string name="shellReducedMotionWaveformSubject">The voice waveform</string>
     <string name="shellReducedMotionWaveformText">holds still while you talk.</string>
+    <string name="shellSearchEarlierCards">Earlier cards</string>
+    <string name="shellSearchKnowledge">Knowledge</string>
+    <string name="shellSearchTasks">Tasks</string>
     <string name="shellTopBarBack">Back</string>
     <string name="shellTopBarCloseWindow">Close window</string>
     <string name="shellTopBarMaximize">Maximize</string>

@@ -1121,6 +1121,15 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     QUERY_MAX: physical("none yet: a longer Find is refused at the IPC check, unnamed"),
     KNOWLEDGE_REFS_MAX: physical("ids past 32 stay plain text, unlinked"),
   },
+  "src/shared/search.ts": {
+    SEARCH_WORDS_MAX: physical("a longer search is refused at the IPC check; use fewer, more distinctive words"),
+    SEARCH_LIMIT_DEFAULT: physical("a page of 20 rows; the answer's next cursor reads on"),
+    SEARCH_LIMIT_MAX: physical("a page of at most 50 rows; the answer's next cursor reads on"),
+    SEARCH_SNIPPET_MAX: physical("a longer snippet is cut at 160 characters; the record holds the whole text"),
+  },
+  "src/core/search/searchIndex.ts": {
+    COLUMN_LIMIT: physical("only the first 200,000 characters of one record's text are searchable; narrower words name the record, whose own read has the rest"),
+  },
   "src/shared/mergeReview.ts": {
     MERGE_REVIEW_CAP: physical("the oldest drops; a card naming it is refused; prepare it again"),
   },

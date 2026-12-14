@@ -8355,6 +8355,9 @@
     <string name="shellReducedMotionMateText">صورة ثابتة واحدة. لا يُظهر متى يستمع أو يعمل، ولا يتفاعل أو يرمش أو يتبع المؤشر.</string>
     <string name="shellReducedMotionWaveformSubject">موجة الصوت</string>
     <string name="shellReducedMotionWaveformText">تبقى ساكنة أثناء حديثك.</string>
+    <string name="shellSearchEarlierCards">بطاقات سابقة</string>
+    <string name="shellSearchKnowledge">المعرفة</string>
+    <string name="shellSearchTasks">المهام</string>
     <string name="shellTopBarBack">رجوع</string>
     <string name="shellTopBarCloseWindow">إغلاق النافذة</string>
     <string name="shellTopBarMaximize">تكبير</string>

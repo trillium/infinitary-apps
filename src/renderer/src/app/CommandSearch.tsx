@@ -16,6 +16,8 @@ import { Input, KeyCap } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { usePopoverPresence } from "../design/motion";
+import { openKnowledgeEntry } from "../plugins/point/openKnowledge";
+import { openTask, openTaskFromKey } from "../plugins/point/openTask";
 import {
   type CardSearchRow,
   cardSearchRefusal,
@@ -25,11 +27,18 @@ import {
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
+import { type EverythingSearchRow, everythingRows, groupHeading } from "./everythingSearchRows";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
 import { useProjectFocus } from "./projectFocus";
-import { closeCommandSearch, runWindowCommand, windowCommandRefusal } from "./shellCommands";
+import {
+  closeCommandSearch,
+  focusPanelCard,
+  runWindowCommand,
+  windowCommandRefusal,
+} from "./shellCommands";
 import { useShellStore } from "./store";
 import { useTaskKeyNames } from "./taskKeyNames";
+import { useEverythingSearch } from "./useEverythingSearch";
 
 export function CommandSearch() {
   const open = useShellStore((s) => s.commandSearchOpen);
@@ -62,9 +71,10 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow;
+type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow | EverythingSearchRow;
 
 function rowIdentity(row: SearchRow): string {
+  if ("everythingId" in row) return `everything:${row.everythingId}`;
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
   return `command:${row.id}`;
@@ -130,7 +140,22 @@ function SearchPanel({
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
   const firstMates = cardsOnly ? [] : firstMateSearchRows(shell.firstMates, query);
-  const rows: SearchRow[] = [...commands, ...firstMates, ...cards];
+  // Words in a card's body, a task or a knowledge entry that the titles above miss.
+  const found = useEverythingSearch(query, open && !cardsOnly);
+  const everything = everythingRows(
+    found,
+    new Set(cards.map((card) => card.cardId)),
+    (key) => displayTaskKey(key, labels),
+    (cardId) => {
+      const card = shell.cards.find((candidate) => candidate.id === cardId);
+      return (
+        card !== undefined &&
+        searchableCard(card) &&
+        cardSearchRefusal(card, shell.thisMac) === null
+      );
+    },
+  );
+  const rows: SearchRow[] = [...commands, ...firstMates, ...cards, ...everything];
   const label = cardsOnly ? m.shellCardSearchLabel() : m.shellCommandSearchLabel();
   const first = rows[0] ? rowIdentity(rows[0]) : null;
   const at = selectedSearchIndex(rows.map(rowIdentity), selected);
@@ -169,7 +194,10 @@ function SearchPanel({
   const choose = (index: number) => {
     const row = rows[index];
     if (!row) return;
-    if ("firstMateId" in row) {
+    if ("everythingId" in row) {
+      closeCommandSearch();
+      openEverythingRow(row);
+    } else if ("firstMateId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
       void window.infinitary.devices.showFirstMate(row.firstMateId).catch(() => undefined);
@@ -293,21 +321,28 @@ function SearchPanel({
       >
         {rows.map((row, index) => {
           const card = "cardId" in row ? row : undefined;
+          const everythingRow = "everythingId" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
           const command = "id" in row ? row : undefined;
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
-          const heading = card
-            ? index === commands.length + firstMates.length
-              ? m.shellCardSearchGroup()
+          const previousGroup = previous && "everythingId" in previous ? previous.group : undefined;
+          const heading = everythingRow
+            ? everythingRow.group !== previousGroup &&
+              !(everythingRow.group === "cards" && cards.length > 0)
+              ? groupHeading(everythingRow.group)
               : undefined
-            : firstMate
-              ? index === commands.length
-                ? m.commandFirstMatesGroup()
+            : card
+              ? index === commands.length + firstMates.length
+                ? m.shellCardSearchGroup()
                 : undefined
-              : command?.panel !== previousPanel
-                ? command?.panel
-                : undefined;
+              : firstMate
+                ? index === commands.length
+                  ? m.commandFirstMatesGroup()
+                  : undefined
+                : command?.panel !== previousPanel
+                  ? command?.panel
+                  : undefined;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -340,6 +375,7 @@ function SearchPanel({
                 }
                 data-command={command?.id}
                 data-command-card={card?.cardId}
+                data-command-found={everythingRow?.everythingId}
                 data-command-first-mate={firstMate?.firstMateId}
                 onPointerMove={() => {
                   if (index !== at) setSelected(rowIdentity(row));
@@ -373,7 +409,7 @@ function SearchPanel({
                   >
                     {row.label}
                   </span>
-                  {(card ?? firstMate) && (
+                  {(card ?? firstMate ?? everythingRow) && (
                     <span
                       style={{
                         fontSize: "var(--text-sm)",
@@ -381,7 +417,7 @@ function SearchPanel({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {(card ?? firstMate)?.context}
+                      {(card ?? firstMate ?? everythingRow)?.context}
                     </span>
                   )}
                   {row.refusal !== null && (
@@ -441,3 +477,27 @@ const VISUALLY_HIDDEN: React.CSSProperties = {
   clip: "rect(0 0 0 0)",
   whiteSpace: "nowrap",
 };
+
+/**
+ * Puts what the one search found in front of the captain: an open card comes
+ * forward, a task, an earlier card's task or a knowledge entry opens its record.
+ */
+function openEverythingRow(row: EverythingSearchRow): void {
+  const shell = useShellStore.getState();
+  if (row.group === "cards") {
+    if (shell.focusCard(row.recordId) && shell.view !== "home") shell.setView("home");
+  } else if (row.group === "tasks") {
+    void openTask({ taskId: row.recordId }).catch(() => undefined);
+  } else if (row.group === "knowledge") {
+    openKnowledgeEntry({ id: row.recordId, scope: "captain" }, focusPanelCard);
+  } else if (row.key) {
+    // A closed card has no place on the stage: its task's record holds what it said.
+    void window.infinitary.plugins
+      .read("tasks.keys", { keys: [row.key] })
+      .then((tasks) => {
+        const task = tasks.find((candidate) => candidate.key === row.key);
+        if (task) return openTaskFromKey(task);
+      })
+      .catch(() => undefined);
+  }
+}

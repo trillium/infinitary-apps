@@ -800,6 +800,9 @@ export function createApi(
     knowledge: {
       enabled: () => invoke("inf:knowledge:enabled"),
     },
+    search: {
+      everything: (args) => invoke("inf:search:everything", args),
+    },
     voice: {
       status: () => invoke("inf:voice:status"),
       ensureModel: () => invoke("inf:voice:ensure-model"),

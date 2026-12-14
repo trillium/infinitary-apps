@@ -220,6 +220,8 @@ export const WORK_TOOL_REQUESTS = {
         key: z.string().optional(),
         field: z.string().optional(),
         text: z.string().optional(),
+        // Words the one search finds in a task or its cards (`tasks-search.md`).
+        search: z.string().optional(),
         parent: z.string().optional(),
         limit: z.number().int().min(1).max(100).optional(),
         skip: z.number().int().nonnegative().optional(),

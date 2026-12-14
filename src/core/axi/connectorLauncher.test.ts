@@ -201,7 +201,7 @@ describe("infinitary-axi mcp --as <name>", () => {
 
       allowOnCard("scripted-chat", []);
       const listed = await mcp.call("tools/list");
-      expect(listed.result?.tools).toHaveLength(23);
+      expect(listed.result?.tools).toHaveLength(24);
     } finally {
       mcp.close();
     }
@@ -331,7 +331,7 @@ describe("infinitary-axi mcp --as <name>", () => {
         arguments: { words: "hello" },
       });
       const quick = await mcp.call("tools/list");
-      expect(quick.result?.tools).toHaveLength(23);
+      expect(quick.result?.tools).toHaveLength(24);
       await slow;
     } finally {
       mcp.close();
@@ -402,6 +402,22 @@ describe("a connected program's reach into closed and past work", () => {
       expect(byWords.map((one) => one.key)).toEqual(
         expect.arrayContaining([keyOf("reach-merged"), keyOf("reach-dropped")]),
       );
+
+      // The one search reads a task's goal, which its title lacks (docs/search.md).
+      await vi.waitFor(
+        async () =>
+          expect(
+            (
+              (await read("search", { words: `carry ${older.key}`, kinds: ["task"] }))
+                .rows as unknown[]
+            ).length,
+          ).toBeGreaterThan(0),
+        { timeout: 25_000, interval: 500 },
+      );
+      const goalHits = (await read("search", { words: `carry ${older.key}`, kinds: ["task"] }))
+        .rows as { kind: string; key: string; where: string }[];
+      expect(goalHits.length).toBeGreaterThan(0);
+      expect(goalHits.every((hit) => hit.kind === "task" && hit.where === "body")).toBe(true);
 
       expect(await read("task", { key: keyOf("reach-merged").toLowerCase() })).toMatchObject({
         key: keyOf("reach-merged"),

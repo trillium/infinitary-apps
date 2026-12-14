@@ -9,7 +9,7 @@ import { attachmentPath, keepImages } from "../attachments";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { seedTask } from "./seedTask";
-import { queryTasks, taskResolutionBody } from "./taskQuery";
+import { queryTasks, queryTasksAsync, taskResolutionBody } from "./taskQuery";
 import { TaskService } from "./taskService";
 
 /**
@@ -462,5 +462,65 @@ describe("a crew filing's wait in the tasks reader (#690)", () => {
     expect(waiting()).toBe("Your first mate has not looked at it yet");
     tasks.updateFields("filed", { verdict: "Leave planned: it waits for your call." }, "firstmate");
     expect(waiting()).toBe("Waits for your Start");
+  });
+});
+
+describe("the tasks query's search", () => {
+  // Intent: FORK-450's one search for agents: tasks found by the words of their record or cards, in the search's order.
+  function searched(keysFor: (words: string) => string[]) {
+    const { tasks } = setup();
+    for (const id of ["old", "live", "third"])
+      tasks.create({ id, title: `Task ${id}`, prompt: "p", repoId: null });
+    tasks.close("old", { status: "done", reason: "finished", actor: "host" });
+    tasks.close("third", { status: "dropped", reason: "cancelled", actor: "host" });
+    const keyOf = (id: string) => tasks.get(id)?.key ?? id;
+    const asked: string[] = [];
+    const run = (input: Parameters<typeof queryTasks>[1]) =>
+      queryTasksAsync(
+        tasks,
+        input,
+        () => undefined,
+        () => undefined,
+        () => undefined,
+        {
+          search: async ({ words }) => {
+            asked.push(words);
+            return keysFor(words).map((entry) =>
+              entry.startsWith("@") ? keyOf(entry.slice(1)) : entry,
+            );
+          },
+        },
+      );
+    return { run, asked };
+  }
+
+  it("lists the tasks the search names in its order, a card's task once, and none for an unknown key", async () => {
+    const { run, asked } = searched(() => ["@third", "@old", "@third", "NOPE-9", "@live"]);
+    const found = await run({ search: "quokka ledger" });
+    expect(found.rows.map((row) => row.task_id)).toEqual(["third", "old", "live"]);
+    expect(found.total).toBe(3);
+    expect(asked).toEqual(["quokka ledger"]);
+  });
+
+  it("keeps the status filter and finds nothing without a search to ask", async () => {
+    const { run } = searched(() => ["@third", "@old", "@live"]);
+    expect((await run({ search: "x", status: "closed" })).rows.map((row) => row.task_id)).toEqual([
+      "third",
+      "old",
+    ]);
+    expect((await run({ search: "x", status: "live" })).rows.map((row) => row.task_id)).toEqual([
+      "live",
+    ]);
+    const { tasks } = setup();
+    expect(
+      await queryTasksAsync(
+        tasks,
+        { search: "x" },
+        () => undefined,
+        () => undefined,
+        () => undefined,
+        {},
+      ),
+    ).toEqual({ rows: [], total: 0 });
   });
 });

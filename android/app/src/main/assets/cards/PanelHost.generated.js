@@ -190914,6 +190914,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `holds still while you talk.`;
   }
+  function shellSearchEarlierCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقات سابقة`;
+      case "de":
+        return `Frühere Karten`;
+      case "es":
+        return `Tarjetas anteriores`;
+      case "fr":
+        return `Cartes précédentes`;
+      case "ja":
+        return `以前のカード`;
+      case "ko":
+        return `이전 카드`;
+      case "pt-BR":
+        return `Cartões anteriores`;
+      case "ru":
+        return `Прежние карточки`;
+      case "vi":
+        return `Thẻ trước đó`;
+      case "zh-Hans":
+        return `以前的卡片`;
+      case "zh-Hant":
+        return `以前的卡片`;
+      case "en-XA":
+        return `[Éáŕļîéŕ çáŕðš ~~~~~]`;
+      case "ar-XB":
+        return `‮Earlier cards‬`;
+    }
+    return `Earlier cards`;
+  }
+  function shellSearchKnowledge() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المعرفة`;
+      case "de":
+        return `Wissen`;
+      case "es":
+        return `Conocimiento`;
+      case "fr":
+        return `Connaissances`;
+      case "ja":
+        return `ナレッジ`;
+      case "ko":
+        return `지식`;
+      case "pt-BR":
+        return `Conhecimento`;
+      case "ru":
+        return `Знания`;
+      case "vi":
+        return `Kiến thức`;
+      case "zh-Hans":
+        return `知识`;
+      case "zh-Hant":
+        return `知識`;
+      case "en-XA":
+        return `[Ķñöŵļéðĝé ~~~]`;
+      case "ar-XB":
+        return `‮Knowledge‬`;
+    }
+    return `Knowledge`;
+  }
+  function shellSearchTasks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام`;
+      case "de":
+        return `Aufgaben`;
+      case "es":
+        return `Tareas`;
+      case "fr":
+        return `Tâches`;
+      case "ja":
+        return `タスク`;
+      case "ko":
+        return `작업`;
+      case "pt-BR":
+        return `Tarefas`;
+      case "ru":
+        return `Задачи`;
+      case "vi":
+        return `Tác vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Ţášķš ~~]`;
+      case "ar-XB":
+        return `‮Tasks‬`;
+    }
+    return `Tasks`;
+  }
   function shellTopBarBack() {
     switch (currentLanguage()) {
       case "ar":
@@ -212166,6 +212259,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellReducedMotionMateText,
     shellReducedMotionWaveformSubject,
     shellReducedMotionWaveformText,
+    shellSearchEarlierCards,
+    shellSearchKnowledge,
+    shellSearchTasks,
     shellTopBarBack,
     shellTopBarCloseWindow,
     shellTopBarMaximize,
@@ -218108,6 +218204,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellReducedMotionMateText": [],
     "shellReducedMotionWaveformSubject": [],
     "shellReducedMotionWaveformText": [],
+    "shellSearchEarlierCards": [],
+    "shellSearchKnowledge": [],
+    "shellSearchTasks": [],
     "shellTopBarBack": [],
     "shellTopBarCloseWindow": [],
     "shellTopBarMaximize": [],

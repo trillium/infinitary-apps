@@ -7899,6 +7899,9 @@
     <string name="shellReducedMotionMateText">— одно неподвижное изображение. Он не показывает, что слушает или работает, не реагирует, не моргает и не следит за указателем.</string>
     <string name="shellReducedMotionWaveformSubject">Волна голоса</string>
     <string name="shellReducedMotionWaveformText">остаётся неподвижной, пока вы говорите.</string>
+    <string name="shellSearchEarlierCards">Прежние карточки</string>
+    <string name="shellSearchKnowledge">Знания</string>
+    <string name="shellSearchTasks">Задачи</string>
     <string name="shellTopBarBack">Назад</string>
     <string name="shellTopBarCloseWindow">Закрыть окно</string>
     <string name="shellTopBarMaximize">Развернуть</string>

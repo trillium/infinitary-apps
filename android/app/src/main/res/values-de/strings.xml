@@ -7443,6 +7443,9 @@
     <string name="shellReducedMotionMateText">ist ein einzelnes Standbild. Er zeigt nicht, wann er zuhört oder arbeitet, reagiert nicht, blinzelt nicht und folgt nicht deinem Zeiger.</string>
     <string name="shellReducedMotionWaveformSubject">Die Sprachwelle</string>
     <string name="shellReducedMotionWaveformText">hält still, während du sprichst.</string>
+    <string name="shellSearchEarlierCards">Frühere Karten</string>
+    <string name="shellSearchKnowledge">Wissen</string>
+    <string name="shellSearchTasks">Aufgaben</string>
     <string name="shellTopBarBack">Zurück</string>
     <string name="shellTopBarCloseWindow">Fenster schließen</string>
     <string name="shellTopBarMaximize">Maximieren</string>

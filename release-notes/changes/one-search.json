@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "one-search",
+      "kind": "feature",
+      "title": "Search finds words inside cards, tasks and your knowledge",
+      "body": "Command search now reads more than titles. Type a few words and, after the commands, it lists open cards that mention them, Earlier cards that are finished, Tasks and Knowledge, each with the words around the match. Every word you type must appear, so a word a card never uses finds nothing. The terminal command infinitary-axi search, a connected program's search tool and the first mate's task search read the same index.",
+      "area": "cards",
+      "noPicture": "The new rows appear only while typing words that match a record; pictures of them are on the change's story.",
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

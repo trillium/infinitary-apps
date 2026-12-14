@@ -111,6 +111,7 @@ import { exaFreeUrl } from "./search/exaSearch";
 import { homeWebSearch } from "./search/homeWebSearch";
 import { keyedServiceUrl } from "./search/keyedSearch";
 import { searchKeys } from "./search/searchKeys";
+import { homeSearch } from "./search/searchService";
 import type { SecretBroker } from "./secrets/brokers";
 import { startHomeSecrets } from "./secrets/homeSecrets";
 import type { SecretsSettings } from "./secrets/settings";
@@ -283,9 +284,7 @@ export async function createServices(
   // The one decision ledger (P6): routing, account and whose-turn sort rows,
   // one writer.
   const ledger = new DecisionStore(db);
-  // The `sql` read (plugin data surface, Phase B): a process of its own with
-  // its own read-only connection, started on the first query. The database
-  // path goes to it and to no plugin.
+  // The `sql` read: its own process and read-only connection; the database path goes to it, no plugin.
   const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "firstmate.db"));
   const sql = new SqlService({
     spawner: host.sqlProcess,
@@ -424,6 +423,7 @@ export async function createServices(
     broadcastEvent: (event) => broadcastEvent(event),
     now: ticker.now,
   });
+  const search = homeSearch(recordReader, repos, knowledge);
   // The durable inbox (design A): rows a dead process left in-flight go
   // back to pending before anything can drain - the boot half of
   // ack-after-handling (at-least-once; a rare duplicate over a silent loss).
@@ -999,6 +999,7 @@ export async function createServices(
     auth,
     selectors: homeRouting.selectors,
     recordReader,
+    search,
     noteCutOff,
     costLimitStore,
     recordUsage,
@@ -1719,6 +1720,7 @@ export async function createServices(
     pluginFetch: createMediatedFetch(),
     sql,
     recordReader,
+    search,
     personal,
     removePanel,
     panelMounts,

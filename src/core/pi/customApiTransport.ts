@@ -81,11 +81,6 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 };
 
 /**
- * `model/info` is LiteLLM's model info, read only for the sizes its model list
- * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
- * `props` is llama.cpp's server properties, which sit beside
- * `/v1` rather than under it; it is read the same way, for the window it serves.
- */
 /**
  * The `ollama/*` operations are Ollama's native API, `{base without /v1}/api/*`.
  * They reach only the connection's own approved destination: the caller names
@@ -101,6 +96,12 @@ export type OllamaOperation =
   | "ollama/delete"
   | "ollama/load"
   | "ollama/chat";
+/**
+ * `model/info` is LiteLLM's model info, read only for the sizes its model list
+ * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
+ * `props` is llama.cpp's server properties, which sit beside
+ * `/v1` rather than under it; it is read the same way, for the window it serves.
+ */
 export type Operation =
   | "models"
   | "model/info"

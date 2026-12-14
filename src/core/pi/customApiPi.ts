@@ -20,7 +20,7 @@ import { CustomApiError } from "./customApiPolicy";
 import {
   type CustomGeneration,
   customCallId,
-  customPictures,
+  customPictureBytes,
   customToolName,
 } from "./customApiProtocol";
 import type { CustomApiTransport } from "./customApiTransport";
@@ -34,7 +34,7 @@ import {
 
 const AVAILABILITY_KEY = "firstmate-custom-availability-only";
 const FRAME_ALLOWANCE = 16_384;
-const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
+export const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
 
 type CustomOperation = "chat/completions" | "responses" | "messages";
 function customOperation(protocol: CustomGeneration["protocol"]): CustomOperation {
@@ -104,10 +104,7 @@ export async function readCustomApiWithPi(
           await pinnedBody(request, init, operation, remember),
           combinedSignal(signal, init?.signal, request),
           input.limits.context,
-          customPictures(input).reduce(
-            (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
-            0,
-          ),
+          customPictureBytes(input),
           input.sessionId,
         );
         return guardFrames(response, FRAME_ALLOWANCE + 4 * output, remember, operation);

@@ -4,9 +4,9 @@ import {
   isContextOverflow,
 } from "@earendil-works/pi-ai";
 import { customPiModel } from "./customApiModels";
-import { restoreUnknownUsage, validateReply } from "./customApiPi";
+import { PI_TIMEOUT_MS, restoreUnknownUsage, validateReply } from "./customApiPi";
 import { CustomApiError } from "./customApiPolicy";
-import { type CustomGeneration, customPictures } from "./customApiProtocol";
+import { type CustomGeneration, customPictureBytes } from "./customApiProtocol";
 import type { CustomApiTransport, OllamaOperation } from "./customApiTransport";
 import {
   type OllamaProfile,
@@ -28,7 +28,6 @@ import { reportedCounts, reportedCountsOf } from "./usagePresence";
 
 /** The output a native line may ask for, as the first mate's seat caps it. */
 export const CUSTOM_OLLAMA_OUTPUT = LOCAL_OUTPUT_TOKENS;
-const PI_TIMEOUT_MS = 60 * 60_000 + 5_000;
 /** `prepareOllama` and `ollamaStream` build URLs from this; the adapter reads only the operation off their path. */
 const PLACEHOLDER = { baseUrl: "http://ollama.invalid/v1", apiKey: "" };
 
@@ -121,23 +120,10 @@ export async function detectOllama(
 function refusal(error: unknown): CustomApiError {
   if (error instanceof CustomApiError) return error;
   if (!(error instanceof OllamaSetupError)) return new CustomApiError("server");
+  if (error.issue === "tools") return new CustomApiError("incompatible");
+  if (error.issue === "prepare") return new CustomApiError("server");
   const none = [undefined, undefined, undefined, undefined, undefined, undefined] as const;
-  switch (error.issue) {
-    case "old":
-      return new CustomApiError("incompatible", undefined, ...none, "old");
-    case "info":
-      return new CustomApiError("incompatible", undefined, ...none, "info");
-    case "window":
-      return new CustomApiError("incompatible", undefined, ...none, "window");
-    case "memory":
-      return new CustomApiError("incompatible", undefined, ...none, "memory");
-    case "conflict":
-      return new CustomApiError("incompatible", undefined, ...none, "conflict");
-    case "tools":
-      return new CustomApiError("incompatible");
-    case "prepare":
-      return new CustomApiError("server");
-  }
+  return new CustomApiError("incompatible", undefined, ...none, error.issue);
 }
 
 /**
@@ -196,10 +182,7 @@ export async function readCustomApiWithOllama(
   const output = Math.min(input.maxOutput ?? input.limits.output, input.limits.output);
   let refused: CustomApiError | undefined;
   const model = customPiModel(input);
-  const pictureBytes = customPictures(input).reduce(
-    (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
-    0,
-  );
+  const pictureBytes = customPictureBytes(input);
   // Native chat keeps the model's own thinking default and takes no level.
   onSent?.({ reasoning: false });
   const stream = ollamaStream(

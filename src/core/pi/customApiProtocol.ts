@@ -153,6 +153,16 @@ function assertPairedHistory(messages: readonly Message[]): void {
   if (pending.size > 0) throw new CustomApiError("incompatible");
 }
 
+/** The encoded size of the pictures a generation sends, which the request's size cap adds to its own. */
+export function customPictureBytes(
+  input: Pick<CustomGeneration, "context" | "readsPictures">,
+): number {
+  return customPictures(input).reduce(
+    (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
+    0,
+  );
+}
+
 export function customPictures(
   input: Pick<CustomGeneration, "context" | "readsPictures">,
 ): ImageContent[] {

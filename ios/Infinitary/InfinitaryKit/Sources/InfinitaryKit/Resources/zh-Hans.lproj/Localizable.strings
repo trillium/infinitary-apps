@@ -2974,6 +2974,7 @@
 "phoneModelReadSavedRetry" = "无法读取这台手机保存的电脑。请再试一次。";
 "phoneModelReadSavedUnlock" = "无法读取这台手机保存的电脑。请解锁手机后再试一次。";
 "phoneModelRemovedShowingNext" = "%1$@ 移除了这台设备。正在显示你的下一台电脑。";
+"phoneModelSharedListHeld" = "此版本无法更改共享的电脑列表。请更新此版本后重试。";
 "phoneModelShowFailed" = "无法切换到那台电脑。请重试。";
 "phoneNoticeDismiss" = "关闭";
 "phoneNoticeDismissHint" = "关闭这条通知";

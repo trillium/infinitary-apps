@@ -3309,6 +3309,7 @@
     <string name="phoneModelReadSavedRetry">无法读取这台手机保存的电脑。请再试一次。</string>
     <string name="phoneModelReadSavedUnlock">无法读取这台手机保存的电脑。请解锁手机后再试一次。</string>
     <string name="phoneModelRemovedShowingNext">%1$s 移除了这台设备。正在显示你的下一台电脑。</string>
+    <string name="phoneModelSharedListHeld">此版本无法更改共享的电脑列表。请更新此版本后重试。</string>
     <string name="phoneModelShowFailed">无法切换到那台电脑。请重试。</string>
     <string name="phoneNoticeDismiss">关闭</string>
     <string name="phoneNoticeDismissHint">关闭这条通知</string>

@@ -278,6 +278,7 @@
   "phoneModelReadSavedRetry": "Não foi possível ler o computador salvo neste celular. Tente de novo.",
   "phoneModelReadSavedUnlock": "Não foi possível ler o computador salvo neste celular. Desbloqueie o celular e tente de novo.",
   "phoneModelRemovedShowingNext": "{computer} removeu este dispositivo. Mostrando seu próximo computador.",
+  "phoneModelSharedListHeld": "Esta versão não pode alterar a lista compartilhada de computadores. Atualize esta versão e tente de novo.",
   "phoneModelShowFailed": "Não foi possível mudar para esse computador. Tente de novo.",
   "phoneNoticeDismiss": "Dispensar",
   "phoneNoticeDismissHint": "Dispensa este aviso",

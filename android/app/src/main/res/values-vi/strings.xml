@@ -3309,6 +3309,7 @@
     <string name="phoneModelReadSavedRetry">Không thể đọc máy tính đã lưu trên điện thoại này. Hãy thử lại.</string>
     <string name="phoneModelReadSavedUnlock">Không thể đọc máy tính đã lưu trên điện thoại này. Hãy mở khóa điện thoại và thử lại.</string>
     <string name="phoneModelRemovedShowingNext">%1$s đã gỡ thiết bị này. Đang hiển thị máy tính tiếp theo của bạn.</string>
+    <string name="phoneModelSharedListHeld">Bản dựng này không thể thay đổi danh sách máy tính dùng chung. Hãy cập nhật bản dựng này rồi thử lại.</string>
     <string name="phoneModelShowFailed">Không thể chuyển sang máy tính đó. Hãy thử lại.</string>
     <string name="phoneNoticeDismiss">Bỏ qua</string>
     <string name="phoneNoticeDismissHint">Đóng thông báo này</string>

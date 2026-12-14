@@ -9,3 +9,8 @@ INF_ICON = AppIcon-Alpha
 INF_LINK_SCHEME = infinitary-alpha
 // The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
 INF_PUSHES = NO
+// The phone key and the kept computers live in one place both fork variants share (docs/ios.md, "One shared place for the stable and the alpha").
+INF_SHARED_GROUP = com.trillium.infinitary.shared
+INF_ENTITLEMENTS = InfinitaryShared.entitlements
+// Ends this build's own Tailscale device name, so the two builds on one phone are two devices.
+INF_DEVICE_SUFFIX = alpha

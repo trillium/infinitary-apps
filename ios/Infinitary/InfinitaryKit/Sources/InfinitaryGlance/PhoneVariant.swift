@@ -10,6 +10,12 @@ public struct PhoneVariant: Equatable, Sendable {
     public var linkScheme: String
     /// False in a variant that never asks for card pushes or calls the push relay.
     public var pushes: Bool
+    /// The id the fork's stable and alpha builds share, such as "com.trillium.infinitary.shared", or nil in a build that
+    /// shares nothing, such as the App Store app (docs/ios.md, "One shared place for the stable and the alpha").
+    public var sharedGroup: String?
+    /// The word that ends this build's own Tailscale device name, such as "stable", or nil where the build keeps the name
+    /// it always had (docs/ios.md, "One shared place for the stable and the alpha").
+    public var deviceSuffix: String?
 
     /// Upstream's own values, which a build with no overlay writes into Info.plist and which stand in where no Info.plist
     /// carries the keys: the package's tests on the Mac, and an unsigned simulator build, whose `$(AppIdentifierPrefix)`
@@ -19,8 +25,9 @@ public struct PhoneVariant: Equatable, Sendable {
 
     public static let current = PhoneVariant(info: Bundle.main.infoDictionary ?? [:])
 
-    public init(keychainPrefix: String, baseID: String, linkScheme: String, pushes: Bool) {
+    public init(keychainPrefix: String, baseID: String, linkScheme: String, pushes: Bool, sharedGroup: String? = nil, deviceSuffix: String? = nil) {
         self.keychainPrefix = keychainPrefix; self.baseID = baseID; self.linkScheme = linkScheme; self.pushes = pushes
+        self.sharedGroup = sharedGroup; self.deviceSuffix = deviceSuffix
     }
 
     // i18n-exempt: Info.plist key names, never shown
@@ -34,8 +41,17 @@ public struct PhoneVariant: Equatable, Sendable {
         baseID = text("InfinitaryBaseID") ?? base.baseID
         linkScheme = text("InfinitaryLinkScheme") ?? base.linkScheme
         pushes = text("InfinitaryPushes").map { $0.uppercased() != "NO" } ?? base.pushes
+        sharedGroup = text("InfinitarySharedGroup")
+        deviceSuffix = text("InfinitaryDeviceSuffix")
     }
 
     /// The Keychain group named by a suffix of the base id, such as "glance" for the glance group.
     public func group(_ suffix: String) -> String { keychainPrefix + baseID + "." + suffix }
+
+    /// The build's own Keychain group, where it kept its keys before it shared any.
+    public var ownKeychainGroup: String { keychainPrefix + baseID }
+    /// The Keychain group the stable and the alpha share, nil where nothing is shared.
+    public var sharedKeychainGroup: String? { sharedGroup.map { keychainPrefix + $0 } }
+    /// The app group whose folder holds the shared kept computers and trusted homes, nil where nothing is shared.
+    public var sharedAppGroup: String? { sharedGroup.map { "group." + $0 } }
 }

@@ -3864,6 +3864,7 @@
     <string name="phoneModelReadSavedRetry">تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. حاول مجددًا.</string>
     <string name="phoneModelReadSavedUnlock">تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. افتح قفل هاتفك وحاول مجددًا.</string>
     <string name="phoneModelRemovedShowingNext">أزال %1$s هذا الجهاز. يُعرض الآن حاسوبك التالي.</string>
+    <string name="phoneModelSharedListHeld">لا يستطيع هذا الإصدار تغيير قائمة الحواسيب المشتركة. حدّث هذا الإصدار ثم حاول مرة أخرى.</string>
     <string name="phoneModelShowFailed">تعذّر الانتقال إلى ذلك الحاسوب. حاول مجددًا.</string>
     <string name="phoneNoticeDismiss">تجاهل</string>
     <string name="phoneNoticeDismissHint">يُخفي هذا الإشعار</string>

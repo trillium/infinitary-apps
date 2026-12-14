@@ -2974,6 +2974,7 @@
 "phoneModelReadSavedRetry" = "Could not read this phone’s saved computer. Try again.";
 "phoneModelReadSavedUnlock" = "Could not read this phone’s saved computer. Unlock your phone and try again.";
 "phoneModelRemovedShowingNext" = "%1$@ removed this device. Showing your next computer.";
+"phoneModelSharedListHeld" = "This build cannot change the shared list of computers. Update this build, then try again.";
 "phoneModelShowFailed" = "Could not switch to that computer. Try again.";
 "phoneNoticeDismiss" = "Dismiss";
 "phoneNoticeDismissHint" = "Dismisses this notice";

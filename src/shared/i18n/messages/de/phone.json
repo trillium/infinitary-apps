@@ -272,6 +272,7 @@
   "phoneModelReadSavedRetry": "Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Versuch es erneut.",
   "phoneModelReadSavedUnlock": "Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Entsperre dein Telefon und versuch es erneut.",
   "phoneModelRemovedShowingNext": "{computer} hat dieses Gerät entfernt. Dein nächster Computer wird angezeigt.",
+  "phoneModelSharedListHeld": "Dieser Build kann die gemeinsame Liste der Computer nicht ändern. Aktualisiere diesen Build und versuche es dann erneut.",
   "phoneModelShowFailed": "Konnte nicht zu diesem Computer wechseln. Versuche es erneut.",
   "phoneNoticeDismiss": "Ausblenden",
   "phoneNoticeDismissHint": "Blendet diesen Hinweis aus",

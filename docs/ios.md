@@ -1206,7 +1206,50 @@ Its Devices page shows Notifications with a line saying they come through the Ap
 The phone checks keep using `SimulatorTests.xcconfig` and the upstream ids.
 
 The alpha shares none of the App Store app's connection details: its phone key, kept computers and secrets are locked to the other team's Keychain, so it joins a computer with its own scan.
+It shares them with the fork's stable variant instead ("One shared place for the stable and the alpha").
 `INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
+
+## The fork's stable variant
+
+`Stable.xcconfig` builds a second personal build, "Infinitary S", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
+Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+
+## One shared place for the stable and the alpha
+
+Both overlays set `INF_SHARED_GROUP = com.trillium.infinitary.shared` and `INF_ENTITLEMENTS = InfinitaryShared.entitlements`, which adds the Keychain group `$(AppIdentifierPrefix)com.trillium.infinitary.shared` after the build's own groups and the app group `group.com.trillium.infinitary.shared`.
+The build writes the group into Info.plist (`InfinitarySharedGroup`), and `PhoneVariant.sharedGroup` reads it; a build with no value, such as the App Store app, shares nothing and behaves as before.
+
+| What | Where it lives when shared |
+| --- | --- |
+| The phone key (`PhoneIdentity`), the key for joining by address (`PhoneSSHKey`) and the Secrets approval key (`ApprovalKey`) | The shared Keychain group |
+| `KeptMacs.json`, `KeptMacsStaging` and `TrustedHomes.json` | The shared app group's folder |
+| The Home Screen widget, the glance group and the Tailscale sign-in | Each build's own |
+
+Cards, tasks and Activity are never kept on the phone: each build reads them live from the home, which knows the phone by its key and keeps a connection per app version, so the stable and the alpha are one entry on its Devices list.
+One scan in either build joins both.
+
+**First open.**
+`PhoneSharedPlaces.copyOwnIntoEmptyPlaces` and `SharedPasswordKeychain` run when a build that shares opens.
+Where a shared place is empty and the build has its own key or computers, they are copied there and the build's own copy stays; where the shared place is filled, it is used as it is and never merged.
+A copy never replaces a record the other build wrote first (`save(onlyIfAbsent:)`, a Keychain add that fails on a duplicate).
+A build whose own key was made before the group existed therefore keeps its pairing.
+
+**The format number.**
+The shared `KeptMacs.json` carries `format`, 1 now and absent in a record written before it.
+A build never discards, empties or rewrites a shared record it cannot decode or one of a newer format: it connects to what it can read, and refuses to join, forget or switch computers with a line to update this build (`phoneModelSharedListHeld`, in every catalog language), leaving the file.
+A new field in the record raises the number, because an older build's rewrite drops fields it does not know.
+A build that shares nothing still treats a record it cannot decode as damaged, as before.
+
+**Each return to the front.**
+The model re-reads the shared record when the app becomes active (`rereadSharedList`), and every change starts from a fresh read of it (`editable`), so a computer joined, forgotten or switched in the other build shows here.
+
+**Tailscale.**
+The phone's Tailscale device is each build's own, named `infinitary-<phone name>` ending `-alpha` or `-stable` (`INF_DEVICE_SUFFIX`, `PhoneVariant.deviceSuffix`), so the two builds are two devices on one phone; each signs in once.
+
+Deleting one build leaves the shared items to the other.
+A development signature lasts a year; after that a build stops opening until it is rebuilt, and its data stays.
+`PhoneSharedPlacesTests` and `PhoneTailscaleTests` check the format, the copy rules and the device names.
 
 ## TestFlight releases
 

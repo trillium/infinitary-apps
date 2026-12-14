@@ -1,0 +1,8 @@
+// The stable variant as an unsigned simulator build, for the phone checks (docs/ios.md, "The fork's stable variant"): the
+// simulator's embedded entitlements name the fork team, the stable's own ids and the group it shares with the alpha.
+#include "SimulatorTests.xcconfig"
+#include "Stable.xcconfig"
+INF_KEYCHAIN_PREFIX = 85PWBA3B59.
+PHONE_TEST_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorStable.entitlements"
+PHONE_TEST_NOTIFICATIONS_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorStableNotifications.entitlements"
+PHONE_TEST_WIDGET_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorStableWidget.entitlements"

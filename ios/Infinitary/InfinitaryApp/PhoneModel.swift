@@ -98,8 +98,15 @@ struct AddressJoin: Equatable {
     }
     private let files: PhoneKeptMacsFiles
     private let trustedURL: URL
+    /// FORK-479: where the first open copies this build's own kept computers and trusted homes from, when the build shares
+    /// them; nil in a build that shares nothing.
+    @ObservationIgnored private let sharedPlaces: PhoneSharedPlaces?
+    @ObservationIgnored private var copiedIntoShared = false
+    /// Why this build leaves the shared record of kept computers alone, or nil while it may change it. A build that sees a
+    /// record of a newer format keeps connecting where it can and refuses to join, forget or switch computers.
+    private(set) var keptHold: PhoneKeptMacsHold?
     private let loadIdentity: () throws -> PhoneIdentity
-    private let readKept: () throws -> PhoneKeptMacs
+    private let readKept: () throws -> PhoneKeptMacsRead
     private let protectedDataAvailable: @MainActor () -> Bool
     /// Signs in to a typed address and asks its home for a link (`SSHJoin.link`); a test stands in for the home.
     private let askLink: @MainActor (SSHAddress, SSHHostKey?, PhoneSSHKey) async throws -> JoinLink
@@ -110,15 +117,20 @@ struct AddressJoin: Equatable {
          askLink: @escaping @MainActor (SSHAddress, SSHHostKey?, PhoneSSHKey) async throws -> JoinLink = {
              try await SSHJoin.link($0, trusted: $1, key: $2)
          }) {
-        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let files = PhoneKeptMacsFiles(folder: folder)
+        let own = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        // A build that shares keeps the kept computers and trusted homes in the shared app group's folder. Without the group
+        // (a build signed without it) it keeps its own places, as before.
+        let shared = PhoneSharedPlaces.sharedFolder(for: .current)
+        let folder = shared ?? own
+        let files = PhoneKeptMacsFiles(folder: folder, protectsRecord: shared != nil)
         self.files = files
-        trustedURL = folder.appendingPathComponent("TrustedHomes.json")
+        sharedPlaces = shared.map { PhoneSharedPlaces(shared: $0, own: own) }
+        trustedURL = folder.appendingPathComponent(PhoneSharedPlaces.trustedHomesName)
         self.loadIdentity = loadIdentity
         self.protectedDataAvailable = protectedDataAvailable
         self.askLink = askLink
         // A test names the one record it stands in for, shown, as a build before saved it.
-        self.readKept = readMac.map { read in { PhoneKeptMacs(shown: try read()) } } ?? files.read
+        self.readKept = readMac.map { read in { .usable(PhoneKeptMacs(shown: try read())) } } ?? files.load
         // Prewarm can construct the model before first unlock. Read protected data on activation.
         nearby.changed = { [weak self] addresses in self?.connection?.found(addresses: addresses) }
         network.pathUpdateHandler = { [weak self] path in
@@ -180,7 +192,18 @@ struct AddressJoin: Equatable {
         guard connection == nil, !busy else { return true }
         do {
             identity = try identity ?? loadIdentity()
-            let read = try readKept()
+            copyIntoSharedPlaces()
+            let read: PhoneKeptMacs
+            switch try readKept() {
+            case .usable(let list): read = list; keptHold = nil
+            case .held(let hold, let readable):
+                // A record this build must leave: a newer format keeps connecting where it can. A record it cannot decode
+                // in a build that shares it is left too, where an unshared one is still forgotten as damaged.
+                keptHold = hold
+                if let readable { read = readable }
+                else if files.protectsRecord { problem = PhoneMessages.phoneModelSharedListHeld(); return false }
+                else { throw CocoaError(.fileReadCorruptFile) }
+            }
             kept = PhoneKeptMacs(shown: read.shown, others: read.others.filter(Self.usable))
             // A list saved with none shown shows the one shown most recently.
             if kept.shown == nil, !kept.others.isEmpty { kept.forgetShown(); try? files.save(kept) }
@@ -238,10 +261,32 @@ struct AddressJoin: Equatable {
             openTapped()
             return true
         } catch {
-            problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock()
-                : PhoneMessages.phoneModelForgetRetry()
+            problem = saveProblem(error)
             return false
         }
+    }
+
+    /// What a refused save says: the shared record is one this build leaves, or the usual unlock and retry lines.
+    private func saveProblem(_ error: Error, fallback: String? = nil) -> String {
+        if error is PhoneKeptMacsHeld { return PhoneMessages.phoneModelSharedListHeld() }
+        return needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : (fallback ?? PhoneMessages.phoneModelForgetRetry())
+    }
+
+    /// The list a change starts from. A build that shares re-reads the shared record first, since the other build may have
+    /// changed it since this one read it, and a record this build must leave stops the change.
+    private func editable() throws -> PhoneKeptMacs {
+        guard files.protectsRecord else { return kept }
+        switch try files.load() {
+        case .usable(let list): keptHold = nil; return PhoneKeptMacs(shown: list.shown, others: list.others.filter(Self.usable))
+        case .held(let hold, _): keptHold = hold; throw PhoneKeptMacsHeld(hold: hold)
+        }
+    }
+
+    /// The first open of a build that shares: the build's own kept computers and trusted homes go into the shared places
+    /// where those are empty (`PhoneSharedPlaces`). It waits for the first unlock, since both are protected files.
+    private func copyIntoSharedPlaces() {
+        guard let sharedPlaces, !copiedIntoShared, protectedDataAvailable() else { return }
+        do { try sharedPlaces.copyOwnIntoEmptyPlaces(); copiedIntoShared = true } catch { /* tried again at the next open */ }
     }
 
     /// INF-5265: a link proposes another computer while one is shown too; joining it keeps the one shown.
@@ -259,6 +304,8 @@ struct AddressJoin: Equatable {
     private func join(_ link: JoinLink) {
         guard !busy else { return }
         guard restore(), let identity else { proposal = nil; return }
+        // A shared record this build must leave stops the join before the computer is paired with a key it could not keep.
+        do { _ = try editable() } catch { problem = saveProblem(error); proposal = nil; return }
         busy = true; proposal = nil; problem = nil; failedTailscaleJoinLink = nil
         joining = Task {
             defer { busy = false; joining = nil; openTapped() }
@@ -288,13 +335,13 @@ struct AddressJoin: Equatable {
                     failedTailscaleJoinLink = link
                     throw PhoneError.unavailable
                 }
-                var next = kept; next.joined(mac)
+                var next = try editable(); next.joined(mac)
                 try files.save(next)
                 kept = next
                 keptPushes()
                 proposal = nil; removed = false; failedTailscaleJoinLink = nil; CharacterCues.greetOnNextSight(); showKept()
                 connection?.noteUsage(.ftueJoined)
-            } catch { problem = error.localizedDescription }
+            } catch { problem = error is PhoneKeptMacsHeld ? PhoneMessages.phoneModelSharedListHeld() : error.localizedDescription }
         }
     }
 
@@ -468,9 +515,9 @@ struct AddressJoin: Equatable {
     func forgetMac(_ pin: String? = nil) {
         if let pin, pin != kept.shown?.pin {
             guard kept.others.contains(where: { $0.pin == pin }) else { return }
-            var next = kept; next.forget(other: pin)
-            do { try files.save(next) } catch {
-                problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock() : PhoneMessages.phoneModelForgetRetry()
+            var next: PhoneKeptMacs
+            do { next = try editable(); next.forget(other: pin); try files.save(next) } catch {
+                problem = saveProblem(error)
                 return
             }
             kept = next
@@ -488,8 +535,7 @@ struct AddressJoin: Equatable {
             removed = false; proposal = nil; problem = nil
             showKept()
         } catch {
-            problem = needsUnlock(error) ? PhoneMessages.phoneModelForgetUnlock()
-                : PhoneMessages.phoneModelForgetRetry()
+            problem = saveProblem(error)
         }
     }
 
@@ -498,9 +544,10 @@ struct AddressJoin: Equatable {
     @discardableResult func show(_ pin: String) -> Bool {
         if kept.shown?.pin == pin { return true }
         guard !busy else { return false }
-        var next = kept
+        var next: PhoneKeptMacs
+        do { next = try editable() } catch { problem = saveProblem(error, fallback: PhoneMessages.phoneModelShowFailed()); return false }
         guard next.show(pin) else { return false }
-        do { try files.save(next) } catch { problem = PhoneMessages.phoneModelShowFailed(); return false }
+        do { try files.save(next) } catch { problem = saveProblem(error, fallback: PhoneMessages.phoneModelShowFailed()); return false }
         kept = next; removed = false; problem = nil
         showKept()
         return true
@@ -566,13 +613,34 @@ struct AddressJoin: Equatable {
         foreground = active
         if active {
             // The list is handed to the push record on each open, connected or not, so a refused write is tried again.
-            endBackgroundTime(); _ = restore(); keptPushes(); tailscale.activate(); nearby.start(); connection?.start(); lookAtOthers()
+            endBackgroundTime(); _ = restore(); rereadSharedList(); keptPushes(); tailscale.activate(); nearby.start(); connection?.start(); lookAtOthers()
             // INF-2631: the app's start and each time it comes to the front, handed to the computer.
             if !launched { launched = true; connection?.noteUsage(.launch) }
             connection?.noteUsage(.opened)
             if let pushes { Task { await pushes.opened() } }
         }
         else { nearby.stop(); keepThroughBackgroundTime() }
+    }
+
+    /// FORK-479: the other build that shares the list may have joined, forgotten or switched computers while this one was
+    /// away, so each time the app comes to the front it reads the shared record again and follows it: the computer shown
+    /// there shows here too. A record this build must leave is noted, and what can be read of it still shows.
+    private func rereadSharedList() {
+        guard files.protectsRecord, restored, !busy, protectedDataAvailable(), let read = try? readKept() else { return }
+        let list: PhoneKeptMacs
+        switch read {
+        case .usable(let found): list = found; keptHold = nil
+        case .held(let hold, let readable): keptHold = hold; guard let readable else { return }; list = readable
+        }
+        let next = PhoneKeptMacs(shown: list.shown, others: list.others.filter(Self.usable))
+        guard next != kept else { return }
+        let shownBefore = kept.shown
+        kept = next
+        keptPushes()
+        guard next.shown != shownBefore else { lookAtOthers(); return }
+        removed = false; proposal = nil
+        if next.shown == nil { glance.none() }
+        showKept()
     }
 
     /// INF-1528: a short trip away keeps the connection, so the app comes back in reach. It stays open for the
@@ -772,7 +840,7 @@ struct AddressJoin: Equatable {
 
     /// Forgets the shown computer's record; the kept computer shown most recently becomes the shown one.
     private func forget() throws {
-        var next = kept; next.forgetShown()
+        var next = try editable(); next.forgetShown()
         try files.save(next)
         kept = next
     }

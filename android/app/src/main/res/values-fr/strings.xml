@@ -3531,6 +3531,7 @@
     <string name="phoneModelReadSavedRetry">Impossible de lire l’ordinateur enregistré sur ce téléphone. Réessayez.</string>
     <string name="phoneModelReadSavedUnlock">Impossible de lire l’ordinateur enregistré sur ce téléphone. Déverrouillez votre téléphone et réessayez.</string>
     <string name="phoneModelRemovedShowingNext">%1$s a retiré cet appareil. Votre ordinateur suivant s’affiche.</string>
+    <string name="phoneModelSharedListHeld">Cette version ne peut pas modifier la liste partagée des ordinateurs. Mettez à jour cette version, puis réessayez.</string>
     <string name="phoneModelShowFailed">Impossible de passer à cet ordinateur. Réessayez.</string>
     <string name="phoneNoticeDismiss">Ignorer</string>
     <string name="phoneNoticeDismissHint">Ignore cet avis</string>

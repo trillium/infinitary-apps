@@ -3420,6 +3420,7 @@
     <string name="phoneModelReadSavedRetry">Could not read this phone’s saved computer. Try again.</string>
     <string name="phoneModelReadSavedUnlock">Could not read this phone’s saved computer. Unlock your phone and try again.</string>
     <string name="phoneModelRemovedShowingNext">%1$s removed this device. Showing your next computer.</string>
+    <string name="phoneModelSharedListHeld">This build cannot change the shared list of computers. Update this build, then try again.</string>
     <string name="phoneModelShowFailed">Could not switch to that computer. Try again.</string>
     <string name="phoneNoticeDismiss">Dismiss</string>
     <string name="phoneNoticeDismissHint">Dismisses this notice</string>

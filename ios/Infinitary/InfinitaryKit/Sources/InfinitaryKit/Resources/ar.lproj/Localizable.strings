@@ -2974,6 +2974,7 @@
 "phoneModelReadSavedRetry" = "تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. حاول مجددًا.";
 "phoneModelReadSavedUnlock" = "تعذّرت قراءة الحاسوب المحفوظ على هذا الهاتف. افتح قفل هاتفك وحاول مجددًا.";
 "phoneModelRemovedShowingNext" = "أزال %1$@ هذا الجهاز. يُعرض الآن حاسوبك التالي.";
+"phoneModelSharedListHeld" = "لا يستطيع هذا الإصدار تغيير قائمة الحواسيب المشتركة. حدّث هذا الإصدار ثم حاول مرة أخرى.";
 "phoneModelShowFailed" = "تعذّر الانتقال إلى ذلك الحاسوب. حاول مجددًا.";
 "phoneNoticeDismiss" = "تجاهل";
 "phoneNoticeDismissHint" = "يُخفي هذا الإشعار";

@@ -3420,6 +3420,7 @@
     <string name="phoneModelReadSavedRetry">Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Versuch es erneut.</string>
     <string name="phoneModelReadSavedUnlock">Der gespeicherte Computer dieses Telefons konnte nicht gelesen werden. Entsperre dein Telefon und versuch es erneut.</string>
     <string name="phoneModelRemovedShowingNext">%1$s hat dieses Gerät entfernt. Dein nächster Computer wird angezeigt.</string>
+    <string name="phoneModelSharedListHeld">Dieser Build kann die gemeinsame Liste der Computer nicht ändern. Aktualisiere diesen Build und versuche es dann erneut.</string>
     <string name="phoneModelShowFailed">Konnte nicht zu diesem Computer wechseln. Versuche es erneut.</string>
     <string name="phoneNoticeDismiss">Ausblenden</string>
     <string name="phoneNoticeDismissHint">Blendet diesen Hinweis aus</string>

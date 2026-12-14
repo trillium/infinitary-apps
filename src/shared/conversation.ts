@@ -64,6 +64,14 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
     you: z.string(),
     /** The first mate's reply, as the strip keeps it; null while none was given. */
     reply: lastTurnReplySchema.nullable(),
+    /**
+     * The cards the first mate showed, revised, closed or answered while it
+     * answered this message, in the order it acted on them: the tiles under
+     * its reply, each opening its card. They come from the message's saved
+     * delivery facts, so a reply that only names a card in words has none,
+     * and a home from before this field sends none.
+     */
+    cards: z.array(conversationCardSchema).optional(),
     through: throughSchema.optional(),
     /** The captain took the message back (docs/task-capture.md, "Taking back a message"). */
     takenBack: z.literal(true).optional(),
@@ -97,6 +105,12 @@ export const conversationRoundSchema = z.discriminatedUnion("kind", [
      * is also a message (null while none was given); absent on any other line.
      */
     reply: lastTurnReplySchema.nullable().optional(),
+    /**
+     * For a line typed under the first mate's own card: the other cards it
+     * showed, revised, closed or answered while it answered, as a message
+     * round's `cards` are; the round's own card is its tile above and is left out.
+     */
+    cards: z.array(conversationCardSchema).optional(),
     /** The pictures the line sent. */
     sent: sentPicturesSchema.optional(),
     ...sentFilesFields,

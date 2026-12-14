@@ -12,7 +12,7 @@ import {
 } from "@shared/conversation";
 import { throughOf } from "@shared/through";
 import { z } from "zod";
-import { parseDeliveryFacts } from "../orchestrator/answerDelivery";
+import { type DeliveryEntry, parseDeliveryFacts } from "../orchestrator/answerDelivery";
 import { askReceipt, replyOf } from "./askStore";
 import { attachmentsOf } from "./cardThreadRows";
 import type { AppDatabase } from "./db";
@@ -219,9 +219,10 @@ function roundOf(
   const { key: id, at } = item.row;
   if (item.source === "ask") {
     const row = item.row;
+    const facts = parseDeliveryFacts(row.delivery_facts);
     const you = askReceipt({
       text: row.text,
-      deliveryFacts: parseDeliveryFacts(row.delivery_facts),
+      deliveryFacts: facts,
       messageFiles: askFiles(row.images_json),
     });
     const reply = replyOf(row.reply);
@@ -233,7 +234,9 @@ function roundOf(
         )
       : {};
     const card = row.typed_card_id ? cardOf(row.typed_card_id) : null;
+    const actedOn = replyCards(facts.entries, cardOf);
     if (card && row.typed_card_id && row.typed_line !== null) {
+      const others = actedOn.filter((acted) => acted.id !== card.id);
       return {
         id,
         at,
@@ -242,6 +245,7 @@ function roundOf(
         you,
         answer: answerOf(db, row.typed_card_id, row.typed_line),
         reply,
+        ...(others.length ? { cards: others } : {}),
         ...(sent ? { sent } : {}),
         ...files,
       };
@@ -252,6 +256,7 @@ function roundOf(
       kind: "message",
       you,
       reply,
+      ...(actedOn.length ? { cards: actedOn } : {}),
       ...(throughOf(row.through) ? { through: throughOf(row.through) } : {}),
       ...(row.taken_back_at !== null ? { takenBack: true as const } : {}),
       ...(row.replaced !== null
@@ -320,6 +325,30 @@ function withFiles(
 /** A message's own words: the receipt a card reply kept, or what they typed in the message box. */
 function askReceiptWords(row: AskRow): string | undefined {
   return parseDeliveryFacts(row.delivery_facts).receipt ?? row.captain_text ?? undefined;
+}
+
+/**
+ * The cards a reply acted on, each once, in the order the first mate acted on
+ * them: a card shown, revised or closed, or a card's thread answered. A
+ * refusal changed nothing, and an entry about work, a record or a reaction
+ * names no card.
+ */
+function replyCards(
+  entries: readonly DeliveryEntry[],
+  cardOf: (id: string) => ConversationCard | null,
+): ConversationCard[] {
+  const seen = new Set<string>();
+  const cards: ConversationCard[] = [];
+  for (const entry of entries) {
+    if (entry.outcome !== "action" || !entry.ref) continue;
+    if (entry.kind !== "card" && entry.kind !== "reply" && entry.kind !== "close") continue;
+    if (seen.has(entry.ref)) continue;
+    const card = cardOf(entry.ref);
+    if (!card) continue;
+    seen.add(entry.ref);
+    cards.push(card);
+  }
+  return cards;
 }
 
 /** What the captain typed on the card line a message names. */

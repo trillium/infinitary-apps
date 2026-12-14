@@ -45704,33 +45704,127 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandProjectFocusClearWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تصفية, تركيز, مشروع, مسح`;
+        return `تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح`;
       case "de":
-        return `Filter, Fokus, Projekt, zurücksetzen, aufheben`;
+        return `nach Projekt filtern, Filter, Fokus, Projekt, zurücksetzen, aufheben`;
       case "es":
-        return `filtrar, enfocar, proyecto, borrar`;
+        return `filtrar por proyecto, filtrar, enfocar, proyecto, borrar`;
       case "fr":
-        return `filtre, concentrer, projet, effacer`;
+        return `filtrer par projet, filtre, concentrer, projet, effacer`;
       case "ja":
-        return `フィルター, 絞り込み, プロジェクト, 解除`;
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除`;
       case "ko":
-        return `필터, 집중, 프로젝트, 지우기`;
+        return `프로젝트별 필터, 필터, 집중, 프로젝트, 지우기`;
       case "pt-BR":
-        return `filtro, foco, projeto, limpar`;
+        return `filtrar por projeto, filtro, foco, projeto, limpar`;
       case "ru":
-        return `фильтр, фокус, проект, сбросить`;
+        return `фильтр по проекту, фильтр, фокус, проект, сбросить`;
       case "vi":
-        return `lọc, tập trung, dự án, xóa lọc`;
+        return `lọc theo dự án, lọc, tập trung, dự án, xóa lọc`;
       case "zh-Hans":
-        return `筛选, 聚焦, 项目, 清除`;
+        return `按项目筛选, 筛选, 聚焦, 项目, 清除`;
       case "zh-Hant":
-        return `篩選, 聚焦, 專案, 清除`;
+        return `依專案篩選, 篩選, 聚焦, 專案, 清除`;
       case "en-XA":
-        return `[ƒîļţéŕ, ƒöçûš, þŕöĵéçţ, çļéáŕ ~~~~~~~~~~]`;
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, ƒöçûš, çļéáŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮filter, focus, project, clear‬`;
+        return `‮filter by project, focus, clear‬`;
     }
-    return `filter, focus, project, clear`;
+    return `filter by project, focus, clear`;
+  }
+  function commandProjectFocusGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاريع`;
+      case "de":
+        return `Projekte`;
+      case "es":
+        return `Proyectos`;
+      case "fr":
+        return `Projets`;
+      case "ja":
+        return `プロジェクト`;
+      case "ko":
+        return `프로젝트`;
+      case "pt-BR":
+        return `Projetos`;
+      case "ru":
+        return `Проекты`;
+      case "vi":
+        return `Dự án`;
+      case "zh-Hans":
+        return `项目`;
+      case "zh-Hant":
+        return `專案`;
+      case "en-XA":
+        return `[Þŕöĵéçţš ~~~]`;
+      case "ar-XB":
+        return `‮Projects‬`;
+    }
+    return `Projects`;
+  }
+  function commandProjectFocusOn(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التركيز على ${name}`;
+      case "de":
+        return `Auf ${name} konzentrieren`;
+      case "es":
+        return `Centrarse en ${name}`;
+      case "fr":
+        return `Se concentrer sur ${name}`;
+      case "ja":
+        return `${name} に絞り込む`;
+      case "ko":
+        return `${name}에 집중`;
+      case "pt-BR":
+        return `Focar em ${name}`;
+      case "ru":
+        return `Показать только проект ${name}`;
+      case "vi":
+        return `Tập trung vào ${name}`;
+      case "zh-Hans":
+        return `聚焦于 ${name}`;
+      case "zh-Hant":
+        return `聚焦在 ${name}`;
+      case "en-XA":
+        return `[Ƒöçûš öñ ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Focus on ‬${name}`;
+    }
+    return `Focus on ${name}`;
+  }
+  function commandProjectFocusOnWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية حسب المشروع, تصفية, تركيز, مشروع`;
+      case "de":
+        return `nach Projekt filtern, Filter, filtern, Fokus, Projekt`;
+      case "es":
+        return `filtrar por proyecto, filtrar, enfocar, proyecto`;
+      case "fr":
+        return `filtrer par projet, filtre, concentrer, projet`;
+      case "ja":
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト`;
+      case "ko":
+        return `프로젝트별 필터, 필터, 집중, 프로젝트`;
+      case "pt-BR":
+        return `filtrar por projeto, filtrar, filtro, foco, projeto`;
+      case "ru":
+        return `фильтр по проекту, фильтр, фокус, проект`;
+      case "vi":
+        return `lọc theo dự án, lọc, tập trung, dự án`;
+      case "zh-Hans":
+        return `按项目筛选, 筛选, 聚焦, 项目`;
+      case "zh-Hant":
+        return `依專案篩選, 篩選, 聚焦, 專案`;
+      case "en-XA":
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, ƒöçûš, šĥöŵ öñļý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮filter by project, focus, show only‬`;
+    }
+    return `filter by project, focus, show only`;
   }
   function commandProjectFocusOpen() {
     switch (currentLanguage()) {
@@ -45766,33 +45860,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandProjectFocusOpenWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تصفية, مشروع, شارة`;
+        return `تصفية حسب المشروع, تصفية, مشروع, شارة`;
       case "de":
-        return `Filter, filtern, Projekt`;
+        return `nach Projekt filtern, Filter, filtern, Projekt`;
       case "es":
-        return `filtrar, proyecto, etiqueta`;
+        return `filtrar por proyecto, filtrar, proyecto, etiqueta`;
       case "fr":
-        return `filtre, projet, pastille`;
+        return `filtrer par projet, filtre, projet, pastille`;
       case "ja":
-        return `フィルター, 絞り込み, プロジェクト`;
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト`;
       case "ko":
-        return `필터, 프로젝트, 알약`;
+        return `프로젝트별 필터, 필터, 프로젝트, 알약`;
       case "pt-BR":
-        return `filtrar, filtro, projeto, etiqueta`;
+        return `filtrar por projeto, filtrar, filtro, projeto, etiqueta`;
       case "ru":
-        return `фильтр, проект, плашка`;
+        return `фильтр по проекту, фильтр, проект, плашка`;
       case "vi":
-        return `lọc, dự án, thẻ lọc`;
+        return `lọc theo dự án, lọc, dự án, thẻ lọc`;
       case "zh-Hans":
-        return `筛选, 项目, 标签`;
+        return `按项目筛选, 筛选, 项目, 标签`;
       case "zh-Hant":
-        return `篩選, 專案, 標籤`;
+        return `依專案篩選, 篩選, 專案, 標籤`;
       case "en-XA":
-        return `[ƒîļţéŕ, þŕöĵéçţ, þîļļ ~~~~~~~]`;
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, þîļļ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮filter, project, pill‬`;
+        return `‮filter by project, pill‬`;
     }
-    return `filter, project, pill`;
+    return `filter by project, pill`;
   }
   function commandProjectsMoveFromFirstmate() {
     switch (currentLanguage()) {
@@ -96874,6 +96968,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only one first mate is kept here‬`;
     }
     return `Only one first mate is kept here`;
+  }
+  function refuseProjectFocusedNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنه في التركيز الآن`;
+      case "de":
+        return `Darauf liegt gerade der Fokus`;
+      case "es":
+        return `Ya está enfocado`;
+      case "fr":
+        return `Il est déjà au centre`;
+      case "ja":
+        return `すでに絞り込み中です`;
+      case "ko":
+        return `지금 집중 중이에요`;
+      case "pt-BR":
+        return `Ele já está em foco`;
+      case "ru":
+        return `Он уже показан один`;
+      case "vi":
+        return `Dự án này đang được tập trung`;
+      case "zh-Hans":
+        return `已在聚焦`;
+      case "zh-Hant":
+        return `已在聚焦`;
+      case "en-XA":
+        return `[Îţ îš ƒöçûšéð ñöŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮It is focused now‬`;
+    }
+    return `It is focused now`;
   }
   function refuseRunbooksFolderOn(input2) {
     const computer = input2.computer;
@@ -207988,6 +208113,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowTagFilterWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
+    commandProjectFocusGroup,
+    commandProjectFocusOn,
+    commandProjectFocusOnWords,
     commandProjectFocusOpen,
     commandProjectFocusOpenWords,
     commandProjectsMoveFromFirstmate,
@@ -209481,6 +209609,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNothingIsBeingFound,
     refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
+    refuseProjectFocusedNow,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
@@ -213935,6 +214064,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowTagFilterWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
+    "commandProjectFocusGroup": [],
+    "commandProjectFocusOn": ["name"],
+    "commandProjectFocusOnWords": [],
     "commandProjectFocusOpen": [],
     "commandProjectFocusOpenWords": [],
     "commandProjectsMoveFromFirstmate": [],
@@ -215428,6 +215560,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNothingIsBeingFound": [],
     "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
+    "refuseProjectFocusedNow": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],

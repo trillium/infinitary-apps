@@ -43,8 +43,8 @@ describe("command search's projects", () => {
       projectSearchRows(allProjects, "filter by project qlab").map((row) => row.projectId),
     ).toEqual(["p-lab"]);
     // "inf" is a piece of infinitary, but only letters in order in iris-notes-finder.
-    expect(projectSearchRows(allProjects, "filter by project inf").map((row) => row.projectId)).toEqual(
-      ["p-inf", "p-iris"],
-    );
+    expect(
+      projectSearchRows(allProjects, "filter by project inf").map((row) => row.projectId),
+    ).toEqual(["p-inf", "p-iris"]);
   });
 });

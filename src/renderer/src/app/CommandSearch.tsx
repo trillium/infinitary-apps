@@ -316,12 +316,12 @@ function SearchPanel({
                 ? m.commandProjectFocusGroup()
                 : undefined
               : firstMate
-              ? index === commands.length
-                ? m.commandFirstMatesGroup()
-                : undefined
-              : command?.panel !== previousPanel
-                ? command?.panel
-                : undefined;
+                ? index === commands.length
+                  ? m.commandFirstMatesGroup()
+                  : undefined
+                : command?.panel !== previousPanel
+                  ? command?.panel
+                  : undefined;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (

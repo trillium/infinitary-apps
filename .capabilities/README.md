@@ -58,6 +58,9 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
+| [Keep a model to Simple work only](simple-work-only-models.md) | kept | none |
+| [A Mac's download is counted with the Mac's own stat](mac-download-own-stat.md) | kept | none |
+| [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-out-of-reach.md) | kept | none |
 
 ## How it was checked
 

@@ -12,6 +12,7 @@ import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchSignedInClaude } from "./claudeAccount";
 import { launchClaudeCrew } from "./claudeCrew";
 import type { LaunchedApp } from "./launch";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { expandDock, nowRow, openGroup, recordCard, taskFact } from "./rails";
 import { starterFor } from "./starters";
@@ -184,6 +185,59 @@ test("a task's Why this model lists the model a rule passed over, and a named ta
       await launched.page.keyboard.press("Escape");
       await expect(recordCard(launched.page)).toBeHidden();
     }
+  } finally {
+    await launched.close();
+  }
+});
+
+test("a task the app starts waits while every slotted model's rule holds it, and starts by itself once one allows it", async () => {
+  test.setTimeout(4 * 60_000);
+  const launched = await launchClaudeCrew();
+  try {
+    const { page } = launched;
+    const slotted = (await page.evaluate(() => window.infinitary.models.slots())).models
+      .filter((entry) => entry.slots.length > 0)
+      .map((entry) => `${entry.provider}/${entry.id}`);
+    expect(slotted.length).toBeGreaterThan(1);
+    // Hours that open in two hours hold a model now, whatever the clock reads.
+    const from = (new Date().getHours() + 2) % 24;
+    for (const key of slotted)
+      await page.evaluate(
+        ({ k, a, b }) =>
+          window.infinitary.models.setUseWhen(k, {
+            when: [{ k: "hours", from: a, to: b, days: "every" }],
+          }),
+        { k: key, a: from, b: (from + 1) % 24 },
+      );
+    const title = "count the rivets";
+    const input = page.getByRole("textbox", { name: "Task prompt" });
+    await expect(input).toBeEnabled({ timeout: 30_000 });
+    await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
+    await input.press("Enter");
+    const wait = page.getByText(
+      /Waiting: no model it could use is allowed to run this by its Use when rules until .*It starts by itself then/,
+    );
+    await expect(wait).toBeVisible({ timeout: 30_000 });
+
+    const allowed = `${CLAUDE.provider}/${CLAUDE.id}`;
+    const runsOn = () =>
+      page.evaluate(async (needle) => {
+        const found: string[] = [];
+        const walk = (node: unknown): void => {
+          if (!node || typeof node !== "object") return;
+          const entry = node as { title?: unknown; model?: unknown };
+          if (typeof entry.title === "string" && entry.title.includes(needle))
+            found.push(String(entry.model));
+          for (const value of Object.values(node)) walk(value);
+        };
+        walk(await window.infinitary.tasks.board());
+        return found;
+      }, title);
+    expect(await runsOn()).not.toContain(allowed);
+    await page.evaluate((key) => window.infinitary.models.setUseWhen(key, null), allowed);
+    // No first mate turn is sent: the waiting task starts on the model whose rule opened.
+    await expect(wait).toBeHidden({ timeout: 60_000 });
+    await expect.poll(runsOn, { timeout: 60_000 }).toContain(allowed);
   } finally {
     await launched.close();
   }

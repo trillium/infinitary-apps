@@ -877,14 +877,7 @@ export class KnowledgeStore {
              AND e.updated_at >= ? AND e.updated_at < ?
            ORDER BY named DESC, e.updated_at DESC, search.entry_id LIMIT ?`,
         )
-        .all(
-          `{title aliases} : (${match})`,
-          match,
-          ...scopes,
-          since,
-          until,
-          limit,
-        ) as {
+        .all(`{title aliases} : (${match})`, match, ...scopes, since, until, limit) as {
         id: string;
         kind: KnowledgeKind;
         at: number;

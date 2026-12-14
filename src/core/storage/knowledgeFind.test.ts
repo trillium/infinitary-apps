@@ -42,13 +42,12 @@ describe("the knowledge rows of the one search", () => {
 
   it("applies since and until before the window, so a recent entry outside the best matches is found", () => {
     const knowledge = store();
-    expect(knowledge.find(["captain"], '"ledger"', 1, { since: 2_500 }).hits.map((h) => h.id)).toEqual([
-      "c-new",
-    ]);
-    expect(knowledge.find(["captain"], '"ledger"', 5, { until: 2_500 }).hits.map((h) => h.id)).toEqual([
-      "c-old",
-      "c-mid",
-    ]);
+    expect(
+      knowledge.find(["captain"], '"ledger"', 1, { since: 2_500 }).hits.map((h) => h.id),
+    ).toEqual(["c-new"]);
+    expect(
+      knowledge.find(["captain"], '"ledger"', 5, { until: 2_500 }).hits.map((h) => h.id),
+    ).toEqual(["c-old", "c-mid"]);
   });
 
   it("counts every match beyond the window", () => {

@@ -47,4 +47,20 @@ describe("command search's projects", () => {
       projectSearchRows(allProjects, "filter by project inf").map((row) => row.projectId),
     ).toEqual(["p-inf", "p-iris"]);
   });
+
+  // The window's own focus stays listed but runs nothing, as a first mate shown now does in the same search.
+  it("refuses the focused project's row and keeps the others choosable", () => {
+    const websiteFocused = { pills, shown: true, focus: "p-web" };
+    expect(
+      projectSearchRows(websiteFocused, "filter by project").map((row) => [
+        row.projectId,
+        row.refusal,
+      ]),
+    ).toEqual([
+      ["p-iris", null],
+      ["p-inf", null],
+      ["p-web", m.refuseProjectFocusedNow()],
+      ["p-lab", null],
+    ]);
+  });
 });

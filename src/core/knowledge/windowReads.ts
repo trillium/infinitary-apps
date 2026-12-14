@@ -432,21 +432,29 @@ export class KnowledgeWindow {
     query: string,
     limit: number,
     range: { since?: number; until?: number } = {},
-  ): { id: string; title: string; at: number; named: boolean; snippet: string }[] {
+  ): {
+    hits: { id: string; title: string; at: number; named: boolean; snippet: string }[];
+    total: number;
+  } {
+    const none = { hits: [], total: 0 };
     const terms = searchTerms(query.slice(0, KNOWLEDGE_LIMITS.queryBytes));
-    if (terms.length === 0) return [];
+    if (terms.length === 0) return none;
     const found = this.handle.browsing((store) => {
-      if (!store) return [];
+      if (!store) return none;
       const match = terms.map((term) => `"${term}"`).join(" AND ");
-      return store.find(scopesFor(WINDOW), match, limit, range).map((hit) => ({
-        id: hit.id,
-        title: named(store, hit.id)?.title ?? hit.id,
-        at: hit.at,
-        named: hit.named,
-        snippet: hit.snippet,
-      }));
+      const { hits, total } = store.find(scopesFor(WINDOW), match, limit, range);
+      return {
+        hits: hits.map((hit) => ({
+          id: hit.id,
+          title: named(store, hit.id)?.title ?? hit.id,
+          at: hit.at,
+          named: hit.named,
+          snippet: hit.snippet,
+        })),
+        total,
+      };
     });
-    return Array.isArray(found) ? found : [];
+    return found && !Array.isArray(found) && "hits" in found ? found : none;
   }
 
   /** The ids typed words find in one collection, best first; undefined when they name nothing to search. */

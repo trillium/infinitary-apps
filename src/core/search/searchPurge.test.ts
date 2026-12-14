@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { linkSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -79,7 +79,10 @@ describe("the Settings purge", () => {
     const path = indexFile(dir);
     expect(path).toBeDefined();
     expect(holdsWord(path as string)).toBe(true);
-    const before = existsSync(path as string) ? statSync(path as string).ino : 0;
+    // A hard link keeps the old inode number taken, which a filesystem may otherwise hand to the file the purge creates next.
+    const keep = `${path as string}.keep`;
+    linkSync(path as string, keep);
+    const before = statSync(keep).ino;
 
     await core.dispatch("inf:retention:purge", []);
 
@@ -87,5 +90,6 @@ describe("the Settings purge", () => {
     expect(holdsWord(path as string)).toBe(false);
     // A new file, not the old one emptied: its inode changed.
     expect(statSync(path as string).ino).not.toBe(before);
+    rmSync(keep, { force: true });
   }, 120_000);
 });

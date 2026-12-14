@@ -294,7 +294,7 @@ describe("the search service's project filter", () => {
       service: new SearchService({
         reader: reader as never,
         projects: () => tasks.projects.list(),
-        knowledge: () => ({ find: (_words, limit) => knowledge.slice(0, limit) }),
+        knowledge: () => ({ find: (_words, limit) => ({ hits: knowledge.slice(0, limit), total: knowledge.length }) }),
       }),
     };
   }

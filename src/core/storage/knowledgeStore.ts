@@ -839,7 +839,7 @@ export class KnowledgeStore {
    * words (one body word is enough, unlike `search`), a name hit before a body
    * hit and then the newer, with the words around the hit. The order is the
    * one search's own, so a larger window only extends a smaller one, and
-   * `since` and `until` cut the entries before the window does. `match` is
+   * `since` and `until` cut the entries before the window does; `total` counts every match. `match` is
    * built from plain words.
    */
   find(
@@ -847,10 +847,25 @@ export class KnowledgeStore {
     match: string,
     limit: number,
     range: { since?: number; until?: number } = {},
-  ): { id: string; kind: KnowledgeKind; at: number; named: boolean; snippet: string }[] {
-    if (scopes.length === 0) return [];
+  ): {
+    hits: { id: string; kind: KnowledgeKind; at: number; named: boolean; snippet: string }[];
+    total: number;
+  } {
+    if (scopes.length === 0) return { hits: [], total: 0 };
     const marks = scopes.map(() => "?").join(", ");
-    return (
+    const since = range.since ?? 0;
+    const until = range.until ?? Number.MAX_SAFE_INTEGER;
+    const total = (
+      this.db
+        .prepare(
+          // i18n-exempt: SQL, never shown to a person
+          `SELECT COUNT(*) AS n FROM search JOIN entries e ON e.id = search.entry_id
+           WHERE search MATCH ? AND search.scope IN (${marks}) AND e.lifecycle = 'active'
+             AND e.updated_at >= ? AND e.updated_at < ?`,
+        )
+        .get(match, ...scopes, since, until) as { n: number }
+    ).n;
+    const hits = (
       this.db
         .prepare(
           // i18n-exempt: SQL, never shown to a person
@@ -866,8 +881,8 @@ export class KnowledgeStore {
           `{title aliases} : (${match})`,
           match,
           ...scopes,
-          range.since ?? 0,
-          range.until ?? Number.MAX_SAFE_INTEGER,
+          since,
+          until,
           limit,
         ) as {
         id: string;
@@ -877,6 +892,7 @@ export class KnowledgeStore {
         snippet: string;
       }[]
     ).map((row) => ({ ...row, named: row.named === 1 }));
+    return { hits, total };
   }
 
   insertSource(row: SourceRow): void {

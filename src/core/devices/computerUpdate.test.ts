@@ -905,8 +905,8 @@ describe.runIf(process.platform === "darwin")(
       expect(leftovers(at.dataDir)).toEqual([]);
     });
 
-    // The bug this guards: a Mac whose search path found GNU coreutils' stat before
-    // its own failed every download's count, so each update fell back to this Mac's copy.
+    // On a Mac whose own stat comes first, as a CI Mac's does, every other download case
+    // runs with /usr/bin/stat, so only this case catches a bare stat in the instructions.
     it("downloads and counts its version itself when its search path finds GNU coreutils' stat first", async () => {
       const release = await published();
       const gnu = scratchDir("infinitary-gnu-stat-");

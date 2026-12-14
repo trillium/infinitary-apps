@@ -1,4 +1,5 @@
 import Foundation
+import InfinitaryGlance
 import InfinitaryKit
 import UIKit
 
@@ -106,7 +107,7 @@ private actor UnavailableTailscaleBackend: PhoneTailscaleBackend {
 
 enum PhoneTailscaleRuntime {
     @MainActor static func makeController() -> PhoneTailscaleController {
-        let hostname = PhoneTailscaleStore.deviceHostname(from: UIDevice.current.name)
+        let hostname = PhoneTailscaleStore.deviceHostname(from: UIDevice.current.name, suffix: PhoneVariant.current.deviceSuffix)
         return PhoneTailscaleController(backend: makeBackend(hostname: hostname), hostname: hostname)
     }
 

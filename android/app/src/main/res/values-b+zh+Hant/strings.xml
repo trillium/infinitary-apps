@@ -3318,6 +3318,7 @@
     <string name="phoneModelReadSavedRetry">無法讀取這支手機儲存的電腦。請再試一次。</string>
     <string name="phoneModelReadSavedUnlock">無法讀取這支手機儲存的電腦。請解鎖手機後再試一次。</string>
     <string name="phoneModelRemovedShowingNext">%1$s 已移除這台裝置。正在顯示你的下一台電腦。</string>
+    <string name="phoneModelSharedListHeld">此版本無法變更共用的電腦清單。請更新此版本後再試一次。</string>
     <string name="phoneModelShowFailed">無法切換到那台電腦。請再試一次。</string>
     <string name="phoneNoticeDismiss">關閉</string>
     <string name="phoneNoticeDismissHint">關閉這則通知</string>

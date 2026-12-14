@@ -2983,6 +2983,7 @@
 "phoneModelReadSavedRetry" = "Impossible de lire l’ordinateur enregistré sur ce téléphone. Réessayez.";
 "phoneModelReadSavedUnlock" = "Impossible de lire l’ordinateur enregistré sur ce téléphone. Déverrouillez votre téléphone et réessayez.";
 "phoneModelRemovedShowingNext" = "%1$@ a retiré cet appareil. Votre ordinateur suivant s’affiche.";
+"phoneModelSharedListHeld" = "Cette version ne peut pas modifier la liste partagée des ordinateurs. Mettez à jour cette version, puis réessayez.";
 "phoneModelShowFailed" = "Impossible de passer à cet ordinateur. Réessayez.";
 "phoneNoticeDismiss" = "Ignorer";
 "phoneNoticeDismissHint" = "Ignore cet avis";

@@ -1,0 +1,13 @@
+// The fork's stable variant, chosen at build time with `-xcconfig ios/Infinitary/Stable.xcconfig` (docs/ios.md, "The fork's stable variant").
+// It installs beside the alpha and the App Store app, under the same team as the alpha, and shares the alpha's phone key and kept computers.
+INF_BASE_ID = com.trillium.infinitary.stable
+INF_TEAM = 85PWBA3B59
+INF_DISPLAY_NAME = Infinitary S
+INF_ICON = AppIcon-Stable
+INF_LINK_SCHEME = infinitary-stable
+// The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
+INF_PUSHES = NO
+INF_SHARED_GROUP = com.trillium.infinitary.shared
+INF_ENTITLEMENTS = InfinitaryShared.entitlements
+// Ends this build's own Tailscale device name, so the two builds on one phone are two devices.
+INF_DEVICE_SUFFIX = stable

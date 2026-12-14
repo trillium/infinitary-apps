@@ -266,6 +266,7 @@
   "phoneModelReadSavedRetry": "Không thể đọc máy tính đã lưu trên điện thoại này. Hãy thử lại.",
   "phoneModelReadSavedUnlock": "Không thể đọc máy tính đã lưu trên điện thoại này. Hãy mở khóa điện thoại và thử lại.",
   "phoneModelRemovedShowingNext": "{computer} đã gỡ thiết bị này. Đang hiển thị máy tính tiếp theo của bạn.",
+  "phoneModelSharedListHeld": "Bản dựng này không thể thay đổi danh sách máy tính dùng chung. Hãy cập nhật bản dựng này rồi thử lại.",
   "phoneModelShowFailed": "Không thể chuyển sang máy tính đó. Hãy thử lại.",
   "phoneNoticeDismiss": "Bỏ qua",
   "phoneNoticeDismissHint": "Đóng thông báo này",

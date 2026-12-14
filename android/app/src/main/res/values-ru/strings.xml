@@ -3651,6 +3651,7 @@
     <string name="phoneModelReadSavedRetry">Не удалось прочитать компьютер, сохранённый на этом телефоне. Повторите попытку.</string>
     <string name="phoneModelReadSavedUnlock">Не удалось прочитать компьютер, сохранённый на этом телефоне. Разблокируйте телефон и повторите попытку.</string>
     <string name="phoneModelRemovedShowingNext">Компьютер %1$s удалил это устройство. Показан ваш следующий компьютер.</string>
+    <string name="phoneModelSharedListHeld">Эта сборка не может изменить общий список компьютеров. Обновите эту сборку и повторите попытку.</string>
     <string name="phoneModelShowFailed">Не удалось переключиться на этот компьютер. Повторите попытку.</string>
     <string name="phoneNoticeDismiss">Закрыть</string>
     <string name="phoneNoticeDismissHint">Закрывает это уведомление</string>

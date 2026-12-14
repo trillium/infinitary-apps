@@ -3540,6 +3540,7 @@
     <string name="phoneModelReadSavedRetry">Não foi possível ler o computador salvo neste celular. Tente de novo.</string>
     <string name="phoneModelReadSavedUnlock">Não foi possível ler o computador salvo neste celular. Desbloqueie o celular e tente de novo.</string>
     <string name="phoneModelRemovedShowingNext">%1$s removeu este dispositivo. Mostrando seu próximo computador.</string>
+    <string name="phoneModelSharedListHeld">Esta versão não pode alterar a lista compartilhada de computadores. Atualize esta versão e tente de novo.</string>
     <string name="phoneModelShowFailed">Não foi possível mudar para esse computador. Tente de novo.</string>
     <string name="phoneNoticeDismiss">Dispensar</string>
     <string name="phoneNoticeDismissHint">Dispensa este aviso</string>

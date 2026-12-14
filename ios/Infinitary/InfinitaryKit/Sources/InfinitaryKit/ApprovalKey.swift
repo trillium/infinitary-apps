@@ -129,7 +129,7 @@ public struct ApprovalKey: Sendable, Equatable {
 
     public static func load() throws -> ApprovalKey? {
         #if os(iOS)
-        try load(on: .current, from: DeviceKeychain())
+        try load(on: .current, from: SharedPasswordKeychain.approval())
         #else
         nil
         #endif
@@ -144,7 +144,7 @@ public struct ApprovalKey: Sendable, Equatable {
     /// A new key, replacing any key this phone kept, under the same device name.
     public static func create() throws -> ApprovalKey {
         #if os(iOS)
-        try create(on: .current, in: DeviceKeychain())
+        try create(on: .current, in: SharedPasswordKeychain.approval())
         #else
         throw PhoneError.refused(unsupported)
         #endif
@@ -163,7 +163,7 @@ public struct ApprovalKey: Sendable, Equatable {
     /// Set up approvals again, the person's choice for a damaged record: a new key in place of that record.
     public static func replace(_ damage: Damage) throws -> ApprovalKey {
         #if os(iOS)
-        try replace(damage, on: .current, in: DeviceKeychain())
+        try replace(damage, on: .current, in: SharedPasswordKeychain.approval())
         #else
         throw PhoneError.refused(unsupported)
         #endif
@@ -265,11 +265,20 @@ protocol ApprovalKeychain {
 }
 
 #if os(iOS)
-/// This phone's own Keychain. A Mac keeps no approval key and never reaches its Keychain.
+/// This phone's own Keychain. A Mac keeps no approval key and never reaches its Keychain. `group` names the one
+/// Keychain access group the record is in (FORK-479, docs/ios.md, "One shared place for the stable and the alpha"); nil
+/// leaves the group to the build's first, as every build before the shared group did.
 struct DeviceKeychain: ApprovalKeychain {
+    var service = ApprovalKey.service
+    var account: String? = ApprovalKey.account
+    var group: String?
+
     private var query: [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: ApprovalKey.service,
-         kSecAttrAccount as String: ApprovalKey.account, kSecAttrSynchronizable as String: false]
+        var found: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                                    kSecAttrSynchronizable as String: false]
+        if let account { found[kSecAttrAccount as String] = account }
+        if let group { found[kSecAttrAccessGroup as String] = group }
+        return found
     }
 
     func copy() -> (OSStatus, Data?) {

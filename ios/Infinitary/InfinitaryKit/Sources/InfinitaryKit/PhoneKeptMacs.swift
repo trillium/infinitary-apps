@@ -42,6 +42,14 @@ public struct PhoneKeptMacs: Equatable, Sendable {
         shown = mac
     }
 
+    /// The list with the shown computer's new details, or nil when they match what is kept: a welcome that changes
+    /// nothing must not write the shared record, which a build that holds it cannot.
+    public func updated(with mac: JoinedMac) -> PhoneKeptMacs? {
+        guard shown?.pin == mac.pin, shown != mac else { return nil }
+        var next = self; next.update(mac)
+        return next
+    }
+
     /// Forgets the shown computer: the kept computer shown most recently shows next, or none is left.
     public mutating func forgetShown() {
         shown = others.isEmpty ? nil : others.removeFirst()

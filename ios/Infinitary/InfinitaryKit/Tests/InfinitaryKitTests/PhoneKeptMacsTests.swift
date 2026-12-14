@@ -25,6 +25,17 @@ struct PhoneKeptMacsTests {
         #expect(kept.shown == renamed && kept.others == [studio, lab])
     }
 
+    /// FORK-561: every Live open sends the welcome's details; with the shared record held, a save of unchanged details
+    /// showed "could not keep the new address" instead of the update line, so an unchanged welcome writes nothing.
+    @Test func aWelcomeThatChangesNothingIsNotSaved() {
+        let kept = PhoneKeptMacs(shown: studio, others: [office])
+        #expect(kept.updated(with: studio) == nil)
+        #expect(kept.updated(with: lab) == nil)
+        var moved = studio; moved.addresses = ["100.82.4.99:47120"]
+        let next = kept.updated(with: moved)
+        #expect(next?.shown == moved && next?.others == [office])
+    }
+
     @Test func forgettingTheShownShowsTheOneShownMostRecently() {
         var kept = PhoneKeptMacs(shown: lab, others: [office, studio])
         kept.forgetShown()

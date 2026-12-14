@@ -694,9 +694,8 @@ struct AddressJoin: Equatable {
         }
         session.usage = Self.usage
         session.onMacChanged = { [weak self] mac in
-            guard let self, kept.shown?.pin == mac.pin else { return }
-            var next = kept; next.update(mac)
-            do { try files.save(next); kept = next } catch { problem = PhoneMessages.phoneModelKeepAddressFailed() }
+            guard let self, let next = kept.updated(with: mac) else { return }
+            do { try files.save(next); kept = next } catch { problem = saveProblem(error, fallback: PhoneMessages.phoneModelKeepAddressFailed()) }
             keptPushes()
         }
         session.onRemoved = { [weak self, weak session] in

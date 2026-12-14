@@ -179,11 +179,25 @@ export function questionReadings(body: string): QuestionReading[] {
   const document = parseDocument(body, { decodeEntities: true });
   const labelFor = new Map<string, string>();
   const words = (node: DomNode) => textOf(node).replace(/\s+/g, " ").trim();
+  // A label that wraps a select or textarea would otherwise carry every option or the prefilled text.
+  const labelWords = (node: DomNode): string => {
+    const own = (inner: DomNode): string => {
+      if (
+        ELEMENT_TYPES.has(inner.type) &&
+        ["select", "textarea"].includes(inner.name?.toLowerCase() ?? "")
+      )
+        return "";
+      if (inner.type !== "text" && ELEMENT_TYPES.has(inner.type))
+        return (inner.children ?? []).map(own).join(" ");
+      return textOf(inner);
+    };
+    return own(node).replace(/\s+/g, " ").trim();
+  };
   const collectLabels = (nodes: DomNode[]): void => {
     for (const node of nodes as ControlNode[]) {
       if (!ELEMENT_TYPES.has(node.type)) continue;
       if (node.name?.toLowerCase() === "label" && node.attribs?.for)
-        labelFor.set(node.attribs.for, words(node));
+        labelFor.set(node.attribs.for, labelWords(node));
       collectLabels(node.children ?? []);
     }
   };
@@ -193,7 +207,7 @@ export function questionReadings(body: string): QuestionReading[] {
     const bound = id ? labelFor.get(id) : undefined;
     if (bound) return bound;
     for (let up = control.parent; up; up = up.parent)
-      if (up.name?.toLowerCase() === "label") return words(up);
+      if (up.name?.toLowerCase() === "label") return labelWords(up);
     return "";
   };
   const legendOf = (control: ControlNode): string => {
@@ -214,7 +228,7 @@ export function questionReadings(body: string): QuestionReading[] {
     const grouped = kind === "radio" || kind === "checkbox";
     const fresh: QuestionReading = {
       name,
-      prompt: legendOf(control) || (grouped ? "" : labelOf(control)),
+      prompt: grouped ? legendOf(control) : labelOf(control) || legendOf(control),
       kind,
       required: false,
       writeIn: false,

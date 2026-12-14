@@ -68,7 +68,7 @@ export const ANSWER_PAGE_CSP =
 const BODY_CSP = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'";
 // i18n-exempt: a stylesheet, not words
 const BODY_STYLE = `
-:is(input, select, textarea, button, [role="button"]), label:has(input, select, textarea) { display: none !important; }
+:is(input, select, textarea, button, [role="button"]), label:is(:has(input, select, textarea), [for]) { display: none !important; }
 fieldset:has(input, select, textarea) { border: 0 !important; padding: 0 !important; margin: 0 !important; }
 fieldset:has(input, select, textarea) > legend { display: none !important; }
 img { max-height: none; }

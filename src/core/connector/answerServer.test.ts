@@ -190,18 +190,29 @@ describe("what the page shows", () => {
 
   it("titles each form question with the card's own words, not its control name", async () => {
     // FORK-474, PERS-25's live check: a help-wanted card showed "lead" and "note".
+    // A lone field's own label wins over its fieldset's legend, and a label wrapping a
+    // select or textarea gives its words without the options or prefilled text.
     open[0] = card(
       "card-in",
       "t-in",
-      '<fieldset><legend>Lead request</legend><label><input type="radio" name="lead" value="yes"> Yes</label></fieldset><label for="note">Anything to change on the poster?</label><textarea id="note" name="note"></textarea>',
+      '<fieldset><legend>Lead request</legend><label><input type="radio" name="lead" value="yes"> Yes</label></fieldset><label for="note">Anything to change on the poster?</label><textarea id="note" name="note"></textarea>' +
+        '<fieldset><legend>Your details</legend><label>Full name <input name="who"></label><label>Which size? <select name="size"><option value="">Choose</option><option>Small</option><option>Large</option></select></label></fieldset>',
     );
     const html = await (await fetch(`${await link()}c/card-in`)).text();
-    expect(html).toContain("<legend>Lead request</legend>");
-    expect(html).toContain("<legend>Anything to change on the poster?</legend>");
-    expect(html).not.toContain("<legend>lead</legend>");
-    expect(html).not.toContain("<legend>note</legend>");
-    // The frame hides the card's own legend so only the page's copy beside the field shows.
-    expect(html).toContain("&gt; legend { display: none !important; }");
+    const form = html.slice(html.indexOf("<form"));
+    for (const title of [
+      "Lead request",
+      "Anything to change on the poster?",
+      "Full name",
+      "Which size?",
+    ])
+      expect(form).toContain(`<legend>${title}</legend>`);
+    for (const wrong of ["lead", "note", "Your details", "Which size? Choose Small Large"])
+      expect(form).not.toContain(`<legend>${wrong}</legend>`);
+    // The frame hides the card's own legend and for-bound labels so each title shows once.
+    const frame = /<iframe[^>]*>/.exec(html)?.[0] ?? "";
+    expect(frame).toContain("&gt; legend { display: none !important; }");
+    expect(frame).toContain("[for]");
   });
 
   it("draws the body in a frame that runs nothing, with the card's typed question and buttons beside it", async () => {

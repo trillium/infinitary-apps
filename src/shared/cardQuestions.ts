@@ -164,7 +164,7 @@ export type QuestionOption = {
  */
 export type QuestionReading = {
   name: string;
-  /** The card's own words for it: its fieldset's legend, else a lone field's label, else empty. */
+  /** The card's own words for it: a radio or checkbox group's fieldset legend; a lone field's own label, else its fieldset's legend; else empty. */
   prompt: string;
   kind: string;
   required: boolean;

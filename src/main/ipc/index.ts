@@ -84,6 +84,7 @@ function logHost(url: unknown): string {
   try {
     return new URL(String(url)).host;
   } catch {
+    // i18n-exempt: a log line
     return "(not an address)";
   }
 }

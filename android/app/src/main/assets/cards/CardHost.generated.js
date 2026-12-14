@@ -32607,6 +32607,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the page`;
   }
+  function cardPageOpenRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع هذا الجهاز فتح عنوان الصفحة.`;
+      case "de":
+        return `Dieses Gerät kann die Adresse der Seite nicht öffnen.`;
+      case "es":
+        return `Este dispositivo no puede abrir la dirección de la página.`;
+      case "fr":
+        return `Cet appareil ne peut pas ouvrir l’adresse de la page.`;
+      case "ja":
+        return `このデバイスではページのアドレスを開けません。`;
+      case "ko":
+        return `이 기기에서는 페이지 주소를 열 수 없습니다.`;
+      case "pt-BR":
+        return `Este dispositivo não consegue abrir o endereço da página.`;
+      case "ru":
+        return `Это устройство не может открыть адрес страницы.`;
+      case "vi":
+        return `Thiết bị này không mở được địa chỉ của trang.`;
+      case "zh-Hans":
+        return `此设备无法打开该页面的地址。`;
+      case "zh-Hant":
+        return `此裝置無法開啟該頁面的位址。`;
+      case "en-XA":
+        return `[Ţĥîš ðéṽîçé çáññöţ öþéñ ţĥé þáĝé’š áððŕéšš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This device cannot open the page’s address.‬`;
+    }
+    return `This device cannot open the page’s address.`;
+  }
   function cardPastMark() {
     switch (currentLanguage()) {
       case "ar":
@@ -207712,6 +207743,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPageNoteMeta,
     cardPageNoteTitle,
     cardPageOpen,
+    cardPageOpenRefused,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -213670,6 +213702,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPageNoteMeta": [],
     "cardPageNoteTitle": ["title"],
     "cardPageOpen": [],
+    "cardPageOpenRefused": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],

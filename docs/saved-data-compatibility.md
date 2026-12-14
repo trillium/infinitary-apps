@@ -21,6 +21,7 @@ The migration history guard refuses a build that predates the new column before 
 
 `cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.
 `CardStore` is its one writer, and no published view reads it.
+A snoozed card's return writes an availability observation with cause `snoozed`, a value only a build with Snooze writes or reads.
 A build from before the column refuses the data folder once a build with Snooze has run on it (the migration history guard below), and rolling back means switching to the older build before that run or restoring the copy kept before it.
 
 ## Before services start

@@ -1215,7 +1215,7 @@ export class CardService {
       this.saveCard(back);
       // A fresh availability makes the returned version an update the captain has not seen,
       // so the stack marks it new and a phone push for it is not withdrawn as already read.
-      this.evidence.noteStage({ head: back, shown: back }, "restore", {
+      this.evidence.noteStage({ head: back, shown: back }, "snoozed", {
         source: "host",
         answer: true,
       });

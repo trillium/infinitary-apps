@@ -2,13 +2,15 @@ import { type AskedVersion, asksTheSame } from "@shared/quietRevision";
 import type { AppDatabase } from "./db";
 import { prepared } from "./statements";
 
-type Released = { id: string; seq: number; offer_id: string | null };
+type Released = { id: string; seq: number; offer_id: string | null; cause: string | null };
 
 /**
  * Which released updates of a card are quiet (INF-11335, docs/card-threads.md
  * "A quiet revision"): an update whose decision asks what the update released
  * just before it on its lifecycle asked (`asksTheSame`), with nothing but the
- * app's own lines written in the thread between them. It only reads
+ * app's own lines written in the thread between them. A snoozed card coming
+ * back at its time starts a new run, because Snooze brings it back as one the
+ * captain has not seen (docs/card-threads.md, "Snooze"). It only reads
  * `card_observations`, whose one writer is `CardStore`.
  */
 export class QuietUpdates {
@@ -82,7 +84,7 @@ export class QuietUpdates {
   }
 
   private quietPair(cardId: string, before: Released, after: Released): boolean {
-    if (!before.offer_id || !after.offer_id) return false;
+    if (!before.offer_id || !after.offer_id || after.cause === "snoozed") return false;
     if (this.linesBetween(cardId, before.seq, after.seq)) return false;
     const was = this.offerOf(cardId, before.offer_id);
     const now = this.offerOf(cardId, after.offer_id);
@@ -93,7 +95,8 @@ export class QuietUpdates {
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown
-      `SELECT id, seq, offer_id FROM card_observations
+      `SELECT id, seq, offer_id, json_extract(payload_json, '$.cause') AS cause
+        FROM card_observations
         WHERE id = ? AND card_id = ? AND lifecycle_id = ? AND kind = 'availability'`,
     ).get(updateId, cardId, lifecycleId) as Released | undefined;
   }
@@ -103,7 +106,8 @@ export class QuietUpdates {
     return prepared(
       this.db,
       // i18n-exempt: SQL, never shown
-      `SELECT id, seq, offer_id FROM card_observations
+      `SELECT id, seq, offer_id, json_extract(payload_json, '$.cause') AS cause
+        FROM card_observations
         WHERE card_id = ? AND lifecycle_id = ? AND kind = 'availability'
           AND json_extract(payload_json, '$.state') = 'available' AND seq < ?
         ORDER BY seq DESC LIMIT 1`,

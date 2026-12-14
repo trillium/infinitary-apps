@@ -234118,7 +234118,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   strictObject({
     state: _enum(["available", "waiting"]),
     waitingOn: cardAwaitingSchema.optional(),
-    cause: _enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore"]),
+    cause: _enum(["emit", "revise", "put", "close-out", "reply", "answered", "restore", "snoozed"]),
     closeOut: _enum(["report", "idle", "turn-end", "restart"]).optional(),
     replaces: string().optional(),
     lifecycle: _enum(["started", "reopened", "legacy-initial-snapshot"]).optional(),

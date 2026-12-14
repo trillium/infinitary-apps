@@ -325,6 +325,7 @@ What a decision asks is its title, the fields its body asks in (`cardFormKey` in
 A plan card's Critique button and Critique line are the app's own, redrawn as a critique starts, runs and ends, so neither is part of what the plan asks (`docs/delivery-rigor.md`, "Critiquing a plan").
 A note asks nothing, and a card whose button merges or discards work acts on the version it shows, so neither has a quiet revision.
 An update released on the stage is quiet when what it asks is what the update released before it on the lifecycle asked, and nobody but the app wrote in the thread between the two (`QuietUpdates` in `src/core/storage/quietUpdates.ts`, a reader of the observations `CardStore` writes).
+A snoozed card coming back at its time is never quiet (availability cause `snoozed`, "Snooze"), so it starts a new run.
 The captain read a quiet update when they read any update of the quiet run it ends, back to the last update that was not quiet (`QuietUpdates.read`), so `currentUpdateSeen` holds for it on every view, the phone's push included (`docs/card-evidence.md`, "What the captain saw"), and a sighting of an earlier update in that run still counts as seeing the card when a message's work ends (`seenCards`).
 A card the captain put aside stays aside through a revision that would be quiet against the update the stage last released, with no answer, whoever wrote it (`QuietUpdates.next`, read by the revision's `aside` and by the close-out's release).
 A write that changes nothing on the card is no revision but its author showing the card again, so it brings the card back as a revision that is not quiet does.
@@ -806,7 +807,7 @@ The day turns at 4:00 AM, so Tomorrow at 1:00 AM is that same morning, and every
 The request is the channel `inf:cards:snooze` (`[cardId, { choice, zone } | { at }]`, reach views); the home reads its own clock, so a view's clock decides nothing, and a web page that only watches refuses it as it refuses Put aside.
 `CardService.snooze` sets `minimized` and `snoozedUntil`; an ended card, a record and a window panel take none, and snoozing a card again replaces its time.
 Any return clears both: `CardService.setMinimized(false)`, Show card and a press on its row end the snooze early, and `releaseSnoozed` ends it at its time.
-`releaseSnoozed` runs on the shared tick beside `recheckHeld` and at boot, and puts each due card on top (`topPriority`) as one the captain has not seen, so a card due while the app was closed is back on the first start after.
+`releaseSnoozed` runs on the shared tick beside `recheckHeld` and at boot, and puts each due card on top (`topPriority`) as one the captain has not seen (an availability with cause `snoozed`, which is never quiet), so a card due while the app was closed is back on the first start after.
 `CardNotifier` tells a card that returns as a new card, a Mac notification and a phone push where those are on.
 An author's revision, answer or close-out never brings a snoozed card back: it stays aside until its time.
 A card's `stackHold` is `aside` with `until`, and `stackHoldWords` tells the first mate and crew it is snoozed until then, to be brought back early only when the captain asks.

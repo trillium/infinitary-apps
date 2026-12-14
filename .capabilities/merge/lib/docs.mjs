@@ -38,6 +38,12 @@ export function lineHunks(a, b) {
   }
 }
 
+function countSeq(haystack, needle) {
+  let n = 0;
+  for (let at = indexOfSeq(haystack, needle, 0); at >= 0; at = indexOfSeq(haystack, needle, at + 1)) n++;
+  return n;
+}
+
 function indexOfSeq(haystack, needle, from) {
   if (needle.length === 0) return -1;
   outer: for (let i = from; i + needle.length <= haystack.length; i++) {
@@ -66,8 +72,11 @@ export function spliceDoc(baseText, oursText, theirsText) {
   let cursor = 0;
   for (const hunk of lineHunks(base.body, ours.body)) {
     if (hunk.removed.length > 0) {
-      const at = indexOfSeq(result, hunk.removed, 0);
-      if (at >= 0) {
+      const at = indexOfSeq(result, hunk.removed, cursor);
+      const places = countSeq(result, hunk.removed);
+      if (places > 1 || hunk.removed.every((l) => l.trim() === "")) {
+        notes.push({ kind: "fork-edit-ambiguous", removed: hunk.removed, added: hunk.added });
+      } else if (at >= 0) {
         result.splice(at, hunk.removed.length, ...hunk.added);
         cursor = at + hunk.added.length;
       } else {
@@ -79,9 +88,14 @@ export function spliceDoc(baseText, oursText, theirsText) {
     for (let k = Math.min(3, hunk.newStart); k >= 1 && !placed; k--) {
       const window = oursLines.slice(hunk.newStart - k, hunk.newStart);
       if (window.every((l) => l.trim() === "")) continue;
-      let at = indexOfSeq(result, window, cursor);
-      if (at < 0) at = indexOfSeq(result, window, 0);
-      if (at < 0) continue;
+      const places = countSeq(result, window);
+      if (places === 0) continue;
+      if (places > 1) {
+        notes.push({ kind: "fork-insertion-ambiguous", anchor: window, added: hunk.added });
+        placed = true;
+        break;
+      }
+      const at = indexOfSeq(result, window, 0);
       result.splice(at + k, 0, ...hunk.added);
       cursor = at + k + hunk.added.length;
       placed = true;

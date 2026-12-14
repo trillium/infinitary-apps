@@ -56,3 +56,13 @@ test("a key the fork deleted goes unless upstream changed it", () => {
   const merged = JSON.parse(mergeCatalog(base, json(forkDeleted), theirs).text);
   assert.deepEqual(merged, { accountsAntigravityBusy: "Busy.", accountsAntigravityInstallLink: "Install Antigravity CLI" });
 });
+
+test("a plural message only the fork changed keeps the fork's value, and one the fork deleted stays deleted", () => {
+  const plural = (one, other) => ({ plural: "count", one, other });
+  const pbase = json({ crewCount: plural("{count} crewmate", "{count} crewmates"), gone: plural("a", "b") });
+  const ours = JSON.parse(pbase);
+  ours.crewCount = plural("{count} agent", "{count} agents");
+  delete ours.gone;
+  const merged = JSON.parse(mergeCatalog(pbase, json(ours), pbase).text);
+  assert.deepEqual(merged, { crewCount: plural("{count} agent", "{count} agents") });
+});

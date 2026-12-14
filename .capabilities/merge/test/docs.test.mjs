@@ -47,3 +47,13 @@ test("a fork insertion whose anchor upstream removed is reported, not guessed", 
   assert.equal(notes.length, 1);
   assert.equal(notes[0].kind, "fork-insertion-not-found");
 });
+
+test("a fork edit whose removed lines repeat on upstream's page is reported, not placed by guess", () => {
+  const step = ["Wähle **Speichern**.", "Danach schließt sich das Fenster."];
+  const base = `${front("a")}${[...step, "", "Weiter.", "", ...step, ""].join("\n")}`;
+  const ours = base.replace("Danach schließt sich das Fenster.", "Danach schließt sich das Fenster **sofort**.");
+  const { notes, text } = spliceDoc(base, ours, front("b") + base.slice(front("a").length));
+  assert.equal(notes.length, 1);
+  assert.equal(notes[0].kind, "fork-edit-ambiguous");
+  assert.equal(text.includes("**sofort**"), false);
+});

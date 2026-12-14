@@ -9,11 +9,14 @@ import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const dir = mkdtempSync(join(tmpdir(), "merge-helper-e2e-"));
+const repo = mkdtempSync(join(tmpdir(), "merge-helper-e2e-"));
+// The nightly merge runs in a linked worktree, so every run here does too.
+const dir = `${repo}-linked`;
 const sh = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8", env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } }).trim();
+const inRepo = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env: { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" } }).trim();
 const put = (path, text) => {
-  mkdirSync(dirname(join(dir, path)), { recursive: true });
-  writeFileSync(join(dir, path), text);
+  mkdirSync(dirname(join(repo, path)), { recursive: true });
+  writeFileSync(join(repo, path), text);
 };
 const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 
@@ -23,6 +26,7 @@ writeFileSync("out/words.txt", Object.keys(c).sort().join("\\n") + "\\n");
 `;
 
 before(() => {
+  const sh = inRepo;
   sh("init", "-q", "-b", "upstream");
   put("README.md", "root\n");
   sh("add", "-A");
@@ -57,9 +61,15 @@ before(() => {
   put("src/app.ts", "export const mode = 'fork';\nexport const x = 1;\nexport const forkLine = 2;\n");
   sh("add", "-A");
   sh("commit", "-qm", "fork work");
-  cpSync(join(HERE, ".."), join(dir, ".capabilities/merge"), { recursive: true, filter: (p) => p !== HERE });
+  cpSync(join(HERE, ".."), join(repo, ".capabilities/merge"), { recursive: true, filter: (p) => p !== HERE });
+  sh("add", "-A");
+  sh("commit", "-qm", "add the helper");
+  sh("worktree", "add", "-q", "--detach", dir, "fork");
 });
-after(() => rmSync(dir, { recursive: true, force: true }));
+after(() => {
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(repo, { recursive: true, force: true });
+});
 
 test("run records the carried commit, merges the catalog by key, regenerates, and lists the hand conflict", () => {
   const r = spawnSync("node", [".capabilities/merge/merge-helper.mjs", "run", "--upstream", "upstream", "--no-train"], { cwd: dir, encoding: "utf8" });
@@ -100,5 +110,30 @@ test("finish names a fork line the resolution dropped and an anchor that is gone
     { file: "src/fork-only.ts", kind: "file-lost", lines: [] },
   ]);
   assert.deepEqual(out.summary.lostAnchors, [{ entry: "forklet.md", path: "src/fork-only.ts" }]);
+  assert.equal(r.status, 1);
+});
+
+test("a merge learned by rerere is resolved on the next run and listed, not left as a conflict", () => {
+  writeFileSync(join(dir, "src/app.ts"), "export const mode = 'upstream';\nexport const x = 1;\nexport const forkLine = 2;\n");
+  sh("add", "src/app.ts");
+  sh("commit", "-qm", "the merge, resolved by hand");
+  const learned = sh("rev-parse", "HEAD");
+  sh("reset", "-q", "--hard", "HEAD^1");
+  // An empty cache in this fixture, trained from the linked worktree; the cache lives in the shared git folder.
+  const r = spawnSync("node", [".capabilities/merge/merge-helper.mjs", "run", "--upstream", "upstream", "--train", learned, "--train-limit", "0"], { cwd: dir, encoding: "utf8" });
+  assert.notEqual(r.stdout, "", r.stderr);
+  const out = JSON.parse(r.stdout);
+  assert.deepEqual(out.conflicts, []);
+  assert.deepEqual(out.summary.handFilesRerereResolved.map((f) => f.file), ["src/app.ts"]);
+  assert.equal(readFileSync(join(dir, "src/app.ts"), "utf8").includes("<<<<<<<"), false);
+});
+
+test("check on a merge commit that is checked out compares it with its own two parents", () => {
+  writeFileSync(join(dir, "src/app.ts"), "export const mode = 'upstream';\nexport const x = 1;\n");
+  sh("add", "-A");
+  sh("commit", "-qm", "merge that dropped the fork's lines");
+  const r = spawnSync("node", [".capabilities/merge/merge-helper.mjs", "check", "--result", "HEAD"], { cwd: dir, encoding: "utf8" });
+  const lost = JSON.parse(r.stdout).summary.lostForkLines.find((f) => f.file === "src/app.ts");
+  assert.deepEqual(lost?.lines, ["export const mode = 'fork';", "export const forkLine = 2;"]);
   assert.equal(r.status, 1);
 });

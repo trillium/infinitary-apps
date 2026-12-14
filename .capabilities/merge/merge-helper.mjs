@@ -20,6 +20,10 @@ const GENERATORS = [
   ["script", "generate:contract"],
   ["command", "node scripts/generate-phone-cards.ts"],
   ["command", "node scripts/generate-phone-settings.ts"],
+  ["command", "node scripts/generate-phone-theme.ts"],
+  ["command", "node scripts/generate-phone-scene.ts"],
+  ["command", "node scripts/generate-phone-conversation.ts"],
+  ["command", "node scripts/generate-runbook-parts.ts"],
 ];
 
 function parseArgs(argv) {
@@ -238,28 +242,46 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing 
   const catalogs = mergeCatalogs(git, root, ofKind("catalog"));
   steps.catalogs = catalogs.done;
   const kept = new Set(catalogs.keptDeleted);
-  steps.catalogsKeptDeleted = resultRev ? [] : keepDeletedInCleanCatalogs(git, root, { base, ours, theirs: upstream }, new Set(left), kept);
+  steps.catalogsKeptDeleted = resultRev || finishing ? [] : keepDeletedInCleanCatalogs(git, root, { base, ours, theirs: upstream }, new Set(left), kept);
   steps.keptDeleted = [...kept].sort();
   const docs = spliceDocs(git, root, ofKind("translated-doc"));
   steps.docs = docs.done;
   steps.docNotes = docs.notes;
 
+  const index = entryPaths(readEntries(root));
+  const conflicts = [];
+  const rerereResolved = [];
+  for (const file of resultRev ? [] : unmerged(git)) {
+    const full = join(root, file);
+    const text = existsSync(full) ? readFileSync(full, "utf8") : "";
+    if (existsSync(full) && !hasConflictMarkers(text)) {
+      // rerere wrote a recorded resolution; it is staged here, after the rules above had their turn, and listed for the reviewer.
+      git.out(["add", "--", file]);
+      rerereResolved.push({ file, capabilities: entriesTouching(file, index) });
+      continue;
+    }
+    const hunks = parseConflicts(text);
+    conflicts.push({
+      file,
+      capabilities: entriesTouching(file, index),
+      hunks: hunks.length > 0 ? hunks : [{ index: 0, note: "no text hunks: a file added, deleted or renamed on one side" }],
+    });
+  }
+  steps.rerereResolved = rerereResolved;
+
   if (!resultRev) {
     // Generators always run: a generated file git merged cleanly can still be stale against the merged sources.
-    const regenerate = true;
-    const stillHand = unmerged(git).some((p) => p.startsWith("src/shared/"));
-    if (regenerate) {
-      const failures = runGenerators(root);
-      if (stillHand && failures.length > 0) {
-        steps.generatorsPending = failures;
-        log("src/shared has conflicts left, so a generator could not run: run `finish` once they are resolved");
-      } else steps.generatorFailures = failures;
-      const changed = git.lines(["diff", "--name-only"]);
-      const marked = generatedSet(git, changed);
-      for (const p of changed) if (marked.has(p) && !hasConflictMarkers(readFileSync(join(root, p), "utf8"))) git.out(["add", "--", p]);
-    }
+    // A generator reads source files a hand conflict may still hold, so with any left its failure waits for `finish`.
+    const failures = runGenerators(root);
+    if (conflicts.length > 0 && failures.length > 0) {
+      steps.generatorsPending = failures;
+      log("hand conflicts are left, so a generator could not run: run `finish` once they are resolved");
+    } else steps.generatorFailures = failures;
+    const changed = git.lines(["diff", "--name-only"]);
+    const marked = generatedSet(git, changed);
+    for (const p of changed) if (marked.has(p) && !hasConflictMarkers(readFileSync(join(root, p), "utf8"))) git.out(["add", "--", p]);
     // Stamping says a translator re-read the page, so only the pages `run` spliced get it, never every page the merge brought in.
-    const statePath = join(root, git.out(["rev-parse", "--git-path", "merge-helper-state.json"]).trim());
+    const statePath = git.out(["rev-parse", "--path-format=absolute", "--git-path", "merge-helper-state.json"]).trim();
     if (!finishing) writeFileSync(statePath, JSON.stringify({ spliced: steps.docs }));
     const toStamp = finishing && existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")).spliced : steps.docs;
     steps.stamp = stampDocs(git, root, toStamp);
@@ -272,18 +294,6 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing 
   const refs = { base, ours, theirs: upstream };
   const survived = survivalCheck(git, root, refs, resultRev, skip);
 
-  const index = entryPaths(readEntries(root));
-  const conflicts = [];
-  for (const file of resultRev ? [] : unmerged(git)) {
-    const full = join(root, file);
-    const text = existsSync(full) ? readFileSync(full, "utf8") : "";
-    const hunks = parseConflicts(text);
-    conflicts.push({
-      file,
-      capabilities: entriesTouching(file, index),
-      hunks: hunks.length > 0 ? hunks : [{ index: 0, note: "no text hunks: a file added, deleted or renamed on one side" }],
-    });
-  }
   return { steps, survived, conflicts, kinds };
 }
 
@@ -307,9 +317,12 @@ function main() {
   const upstream = opts.upstream ?? "upstream/main";
 
   if (opts.command === "check") {
-    // A result already committed: compare it with the fork and upstream, no worktree changes.
-    const base = git.out(["merge-base", opts.ours ?? "HEAD", upstream]).trim();
-    const r = finishPipeline({ git, root, upstream, resultRev: opts.result, ours: opts.ours ?? "HEAD", base });
+    // A result already committed: its first parent is the fork side and its second parent upstream's, unless named.
+    if (!opts.result) throw new Error("check needs --result <commit>");
+    const ours = opts.ours ?? `${opts.result}^1`;
+    const theirs = opts.upstream ?? `${opts.result}^2`;
+    const base = git.out(["merge-base", ours, theirs]).trim();
+    const r = finishPipeline({ git, root, upstream: theirs, resultRev: opts.result, ours, base });
     return report(opts, r, 0);
   }
 
@@ -321,7 +334,7 @@ function main() {
 
   if (opts.command !== "run") throw new Error("usage: merge-helper.mjs run|finish|check [options] (see README.md)");
 
-  if (existsSync(join(git.out(["rev-parse", "--git-dir"]).trim(), "MERGE_HEAD")) && git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status === 0) {
+  if (git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status === 0) {
     throw new Error("a merge is already in progress; use `finish`, or git merge --abort first");
   }
   if (git.out(["status", "--porcelain", "--untracked-files=no"]).trim() !== "") throw new Error("the working tree has uncommitted changes");
@@ -335,11 +348,10 @@ function main() {
   const flags = ["-c", "merge.conflictStyle=diff3"];
   if (!opts.noRerere) {
     git.out(["config", "rerere.enabled", "true"]);
-    flags.push("-c", "rerere.autoUpdate=true");
     if (!opts.noTrain) {
       const listed = [...readFileSync(join(HERE, "train-commits.txt"), "utf8").split("\n").filter(Boolean), ...opts.train];
       const t = train({ git, commits: trainingCommits({ git, listed, upstream, limit: opts.trainLimit ?? 10 }), log });
-      log(`rerere: learned ${t.learned} merge(s) into ${git.out(["rev-parse", "--git-path", "rr-cache"]).trim()}`);
+      log(`rerere: learned ${t.learned} merge(s) into ${git.out(["rev-parse", "--path-format=absolute", "--git-path", "rr-cache"]).trim()}`);
     }
   } else flags.push("-c", "rerere.enabled=false");
 
@@ -365,6 +377,7 @@ function report(opts, r, code) {
       docsStamped: r.steps.stamp?.stamped ?? 0,
       docsWaitingOnEnglish: r.steps.stamp?.waiting ?? [],
       handFiles: r.conflicts.length,
+      handFilesRerereResolved: r.steps.rerereResolved ?? [],
       generatorFailures: r.steps.generatorFailures,
       generatorsPendingOnHandFiles: (r.steps.generatorsPending ?? []).map((f) => f.generator),
       docSpliceNotes: r.steps.docNotes,

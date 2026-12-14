@@ -60,7 +60,7 @@ export function train({ git, commits, log }) {
 
 /**
  * The merges to learn from: the ones named in train-commits.txt, then merge commits whose second
- * parent is upstream history (an upstream merge), newest first, up to `limit`.
+ * parent is upstream history and first parent is not (an upstream merge into the fork), skipping record merges that change no file, newest first, up to `limit`.
  */
 export function trainingCommits({ git, listed, upstream, limit = 25 }) {
   const found = git(["rev-list", "--merges", "--parents", "HEAD"]).stdout.split("\n").filter(Boolean);
@@ -68,7 +68,11 @@ export function trainingCommits({ git, listed, upstream, limit = 25 }) {
   for (const row of found) {
     const [sha, p1, p2, ...rest] = row.split(" ");
     if (!p2 || rest.length > 0) continue;
-    if (git(["merge-base", "--is-ancestor", p2, upstream]).status === 0 && p1 !== p2) auto.push(sha);
+    const upstreamHistory = (c) => git(["merge-base", "--is-ancestor", c, upstream]).status === 0;
+    if (!upstreamHistory(p2) || upstreamHistory(p1)) continue;
+    // The `merge -s ours` record commit the helper makes each night keeps its first parent's tree; replaying it teaches rerere to take the fork's side everywhere.
+    if (git.out(["rev-parse", `${sha}^{tree}`]).trim() === git.out(["rev-parse", `${p1}^{tree}`]).trim()) continue;
+    auto.push(sha);
     if (auto.length >= limit) break;
   }
   return [...new Set([...listed, ...auto])];

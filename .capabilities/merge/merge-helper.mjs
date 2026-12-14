@@ -78,6 +78,16 @@ function unmerged(git) {
   return git.lines(["diff", "--name-only", "--diff-filter=U"]);
 }
 
+// Index stages per unmerged path: 1 base, 2 fork, 3 upstream. A path missing stage 2 or 3 is a delete conflict.
+function unmergedStages(git) {
+  const stages = new Map();
+  for (const line of git.lines(["ls-files", "-u"])) {
+    const m = /^\d+ \w+ (\d)\t(.*)$/.exec(line);
+    if (m) stages.set(m[2], (stages.get(m[2]) ?? new Set()).add(Number(m[1])));
+  }
+  return stages;
+}
+
 function generatedSet(git, paths) {
   if (paths.length === 0) return new Set();
   const r = git(["check-attr", "linguist-generated", "--stdin", "-z"], { input: `${paths.join("\0")}\0` });
@@ -227,7 +237,7 @@ function survivalCheck(git, root, refs, resultRev, skip) {
   return { findings, lostAnchors };
 }
 
-function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing }) {
+function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing, rerere }) {
   const languages = languageFolders(root);
   const left = resultRev ? [] : unmerged(git);
   const generated = generatedSet(git, left);
@@ -251,14 +261,25 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing 
   const index = entryPaths(readEntries(root));
   const conflicts = [];
   const rerereResolved = [];
-  for (const file of resultRev ? [] : unmerged(git)) {
+  const stages = resultRev ? new Map() : unmergedStages(git);
+  // Without markers git also leaves delete conflicts and binary files in the tree, so a missing marker alone settles nothing.
+  const rerereLeft = rerere && stages.size > 0 ? new Set(git.lines(["rerere", "remaining"])) : new Set();
+  for (const [file, has] of stages) {
     const full = join(root, file);
     const text = existsSync(full) ? readFileSync(full, "utf8") : "";
-    if (existsSync(full) && !hasConflictMarkers(text)) {
-      // rerere wrote a recorded resolution; it is staged here, after the rules above had their turn, and listed for the reviewer.
-      git.out(["add", "--", file]);
-      rerereResolved.push({ file, capabilities: entriesTouching(file, index) });
-      continue;
+    const bothSides = has.has(2) && has.has(3);
+    if (existsSync(full) && bothSides && !hasConflictMarkers(text)) {
+      if (rerere && !rerereLeft.has(file)) {
+        // rerere wrote a recorded resolution; it is staged here, after the rules above had their turn, and listed for the reviewer.
+        git.out(["add", "--", file]);
+        rerereResolved.push({ file, capabilities: entriesTouching(file, index) });
+        continue;
+      }
+      if (finishing) {
+        // A hand resolution not yet staged; it is the reviewer's own and needs no label.
+        git.out(["add", "--", file]);
+        continue;
+      }
     }
     const hunks = parseConflicts(text);
     conflicts.push({
@@ -360,7 +381,7 @@ function main() {
   if (merged.status !== 0 && git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status !== 0) {
     throw new Error(`merge failed without conflicts: ${merged.stderr.trim()}`);
   }
-  const r = finishPipeline({ git, root, upstream, resultRev: null, ours, base });
+  const r = finishPipeline({ git, root, upstream, resultRev: null, ours, base, rerere: !opts.noRerere });
   r.rerere = !opts.noRerere;
   if (opts.compare) r.compare = compareTo(git, root, opts.compare, languageFolders(root));
   return report(opts, r, 0);

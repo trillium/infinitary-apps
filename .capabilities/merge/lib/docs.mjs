@@ -60,7 +60,7 @@ function indexOfSeq(haystack, needle, from) {
  * where upstream still has the replaced lines. The frontmatter is upstream's, because the
  * `source` fingerprints are rewritten by --stamp afterwards.
  *
- * Returns the text and the fork changes that found no place, which the caller reports.
+ * Returns the text and the notes for fork changes that found no place or more than one, which the caller reports.
  */
 export function spliceDoc(baseText, oursText, theirsText) {
   const base = splitFrontmatter(baseText ?? "");

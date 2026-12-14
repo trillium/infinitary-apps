@@ -41,6 +41,7 @@ before(() => {
   put("src/shared/i18n/messages/en/b.json", json({ stillRead: "The fork's code reads this.", other: "o" }));
   put("out/words.txt", "keepBoth\nonlyBase\n");
   put("src/app.ts", "export const mode = 'base';\nexport const x = 1;\n");
+  put("src/gone.ts", "export const gone = 1;\n");
   sh("add", "-A");
   sh("commit", "-qm", "u0");
   const u0 = sh("rev-parse", "HEAD");
@@ -48,6 +49,7 @@ before(() => {
   put("src/shared/i18n/messages/en/b.json", json({ other: "o" }));
   put("out/words.txt", "STALE UPSTREAM COPY\n");
   put("src/app.ts", "export const mode = 'upstream';\nexport const x = 1;\n");
+  sh("rm", "-q", "src/gone.ts");
   sh("commit", "-qam", "u1");
   // The fork lands upstream's state as one squash, so git has no record of u0 in the fork's history.
   sh("checkout", "-q", "-b", "fork", root);
@@ -59,6 +61,7 @@ before(() => {
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "fork wording", onlyBase: "base", fromFork: "f" }));
   put("out/words.txt", "STALE FORK COPY\n");
   put("src/app.ts", "export const mode = 'fork';\nexport const x = 1;\nexport const forkLine = 2;\n");
+  put("src/gone.ts", "export const gone = 1;\nexport const forkGone = 2;\n");
   sh("add", "-A");
   sh("commit", "-qm", "fork work");
   cpSync(join(HERE, ".."), join(repo, ".capabilities/merge"), { recursive: true, filter: (p) => p !== HERE });
@@ -91,7 +94,10 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
   });
   assert.deepEqual(out.summary.catalogKeysUpstreamDeletedAndKept, ["stillRead"]);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
-  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts"]);
+  // A file upstream deleted and the fork changed has no markers; it stays a conflict, never settled toward either side.
+  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts"]);
+  assert.deepEqual(out.summary.handFilesRerereResolved, []);
+  assert.match(out.conflicts[1].hunks[0].note, /no text hunks/);
   assert.deepEqual(out.conflicts[0].hunks, [
     { index: 0, startLine: 1, base: "export const mode = 'base';", fork: "export const mode = 'fork';", upstream: "export const mode = 'upstream';" },
   ]);
@@ -115,7 +121,7 @@ test("finish names a fork line the resolution dropped and an anchor that is gone
 
 test("a merge learned by rerere is resolved on the next run and listed, not left as a conflict", () => {
   writeFileSync(join(dir, "src/app.ts"), "export const mode = 'upstream';\nexport const x = 1;\nexport const forkLine = 2;\n");
-  sh("add", "src/app.ts");
+  sh("add", "src/app.ts", "src/gone.ts");
   sh("commit", "-qm", "the merge, resolved by hand");
   const learned = sh("rev-parse", "HEAD");
   sh("reset", "-q", "--hard", "HEAD^1");
@@ -123,7 +129,7 @@ test("a merge learned by rerere is resolved on the next run and listed, not left
   const r = spawnSync("node", [".capabilities/merge/merge-helper.mjs", "run", "--upstream", "upstream", "--train", learned, "--train-limit", "0"], { cwd: dir, encoding: "utf8" });
   assert.notEqual(r.stdout, "", r.stderr);
   const out = JSON.parse(r.stdout);
-  assert.deepEqual(out.conflicts, []);
+  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/gone.ts"]);
   assert.deepEqual(out.summary.handFilesRerereResolved.map((f) => f.file), ["src/app.ts"]);
   assert.equal(readFileSync(join(dir, "src/app.ts"), "utf8").includes("<<<<<<<"), false);
 });

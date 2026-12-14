@@ -12,14 +12,14 @@ const base = json({
 });
 
 test("keys either side added stay, in sorted order", () => {
-  const ours = json({ ...JSON.parse(base), accountsUseWhenAdd: "Add a condition" });
+  const ours = json({ ...JSON.parse(base), accountsAardvarkAdd: "Add a condition" });
   const theirs = json({ ...JSON.parse(base), accountsAntigravityLinkFaq: "Google's FAQ" });
   assert.deepEqual(Object.keys(JSON.parse(mergeCatalog(base, ours, theirs).text)), [
+    "accountsAardvarkAdd",
     "accountsAntigravityBusy",
     "accountsAntigravityEnded",
     "accountsAntigravityInstallLink",
     "accountsAntigravityLinkFaq",
-    "accountsUseWhenAdd",
   ]);
 });
 

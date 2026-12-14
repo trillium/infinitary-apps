@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "08804b49cf2193fd"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -119,6 +119,9 @@ Linux と Windows では、キーは右 Ctrl です。
 会話を開いている間に送ったメッセージは会話に加わり、返事が続きます。
 Escape で会話が閉じ、カードがまた表示されます。
 会話を開いて読んでも、一等航海士には何も伝わりません。
+
+一等航海士の返信では、`card-fm-165-fe1b84` のようなカードID、ウェブアドレス、タスクのキーもリンクになります。クリックするか Enter を押すと開きます。
+コンピュータが保持していないIDは、ふつうの文字のままです。
 
 ## モデルを選ぶ {#choosing-its-model}
 

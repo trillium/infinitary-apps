@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "08804b49cf2193fd"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -118,6 +118,9 @@ description: 你的大副是誰、會做什麼和不做什麼、怎麼跟它說�
 對話開著時你送出的訊息會加進去，回覆隨後出現。
 按 Escape 會關閉對話，並重新顯示你的卡片。
 打開和閱讀對話，不會讓大副知道任何事。
+
+在大副的回覆裡，像 `card-fm-165-fe1b84` 這樣的卡片 ID、網址和任務鍵同樣是連結：點擊或按 Enter 即可打開。
+你的電腦沒有保存的 ID 仍是一般文字。
 
 ## 選擇它的模型 {#choosing-its-model}
 

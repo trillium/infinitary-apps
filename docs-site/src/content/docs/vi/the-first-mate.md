@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "08804b49cf2193fd"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -118,6 +118,9 @@ Khi bạn trả lời, để thẻ sang một bên hoặc nhấn Esc, cuộc tr�
 Tin nhắn bạn gửi trong khi cuộc trò chuyện đang mở sẽ được thêm vào đó, và câu trả lời theo sau.
 Escape đóng cuộc trò chuyện và hiện lại các thẻ của bạn.
 Việc mở và đọc cuộc trò chuyện không báo gì cho thuyền phó của bạn.
+
+Trong các câu trả lời của thuyền phó, mã thẻ như `card-fm-165-fe1b84`, địa chỉ web và khóa của một tác vụ cũng là liên kết: bấm vào hoặc nhấn Enter để mở.
+Mã mà máy tính của bạn không giữ vẫn là chữ thường.
 
 ## Chọn mô hình cho thuyền phó {#choosing-its-model}
 

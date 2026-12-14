@@ -975,6 +975,7 @@
     <string name="cardLeaveHide">Hide</string>
     <string name="cardLeaveHidePanelRest">Hide · the view stays available</string>
     <string name="cardLeaveHideRest">Hide · the task goes on</string>
+    <string name="cardLinkGone">That card is no longer here.</string>
     <string name="cardLinkRefused">Infinitary did not open this address</string>
     <string name="cardLinkRefusedDismiss">Dismiss</string>
     <string name="cardModelCreditsMove">Move your first mate to %1$s until then?</string>

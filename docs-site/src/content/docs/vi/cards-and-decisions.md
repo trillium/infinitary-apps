@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -249,6 +249,8 @@ Một địa chỉ web trong thẻ sẽ mở trong trình duyệt mặc định 
 Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ http:// trên chính máy tính của bạn.
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.
 Một địa chỉ trong chuỗi trao đổi của thẻ, trong câu trả lời của bạn và của thủy thủ đoàn, cũng mở theo cách đó.
+
+Mã của một thẻ trong chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, cũng là liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy: bấm vào hoặc nhấn Enter để mở thẻ.
 
 ## Thẻ gộp {#merge-cards}
 

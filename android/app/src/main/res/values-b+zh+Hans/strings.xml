@@ -930,6 +930,7 @@
     <string name="cardLeaveHide">隐藏</string>
     <string name="cardLeaveHidePanelRest">隐藏 · 视图仍可使用</string>
     <string name="cardLeaveHideRest">隐藏 · 任务继续进行</string>
+    <string name="cardLinkGone">该卡片已不存在。</string>
     <string name="cardLinkRefused">Infinitary 没有打开此地址</string>
     <string name="cardLinkRefusedDismiss">关闭</string>
     <string name="cardModelCreditsMove">在那之前把你的大副改用 %1$s 吗？</string>

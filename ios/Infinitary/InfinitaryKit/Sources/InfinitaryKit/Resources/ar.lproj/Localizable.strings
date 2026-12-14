@@ -793,6 +793,7 @@
 "cardLeaveHide" = "إخفاء";
 "cardLeaveHidePanelRest" = "إخفاء · يبقى العرض متاحًا";
 "cardLeaveHideRest" = "إخفاء · تستمر المهمة";
+"cardLinkGone" = "لم تعد هذه البطاقة موجودة.";
 "cardLinkRefused" = "لم يفتح Infinitary هذا العنوان";
 "cardLinkRefusedDismiss" = "تجاهل";
 "cardModelCreditsMove" = "هل تنقل نائب القبطان إلى %1$@ حتى ذلك الحين؟";

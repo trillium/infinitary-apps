@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -250,6 +250,8 @@ Esc 会回到你来自的那一列；只有两列时，在对话中按 Esc 会�
 这适用于以 https:// 开头的网址，以及指向你自己电脑的 http:// 网址。
 较长的网址会在卡片内换行。
 卡片讨论中的网址，无论在你的回复里还是船员的回复里，也以同样的方式打开。
+
+卡片讨论串里的卡片 ID，例如 `card-fm-165-fe1b84`，只要你的电脑仍保存着那张卡片，也是链接：点击它或按 Enter 即可打开该卡片。
 
 ## 合并卡片 {#merge-cards}
 

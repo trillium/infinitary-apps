@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "08804b49cf2193fd"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -118,6 +118,9 @@ Linux와 Windows에서는 오른쪽 Ctrl 키예요.
 대화가 열려 있는 동안 보낸 메시지는 대화에 더해지고, 답장이 이어져요.
 Escape는 대화를 닫고 카드를 다시 보여 줘요.
 대화를 열고 읽어도 일등항해사에게는 아무것도 전해지지 않아요.
+
+일등항해사의 답장에서는 `card-fm-165-fe1b84` 같은 카드 ID, 웹 주소, 작업 키도 링크입니다. 클릭하거나 Enter를 누르면 열립니다.
+컴퓨터가 보관하지 않는 ID는 그대로 일반 글자로 남습니다.
 
 ## 모델 고르기 {#choosing-its-model}
 

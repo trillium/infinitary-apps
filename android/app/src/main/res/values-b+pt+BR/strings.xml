@@ -1020,6 +1020,7 @@
     <string name="cardLeaveHide">Ocultar</string>
     <string name="cardLeaveHidePanelRest">Ocultar · a visualização continua disponível</string>
     <string name="cardLeaveHideRest">Ocultar · a tarefa continua</string>
+    <string name="cardLinkGone">Esse cartão não existe mais.</string>
     <string name="cardLinkRefused">O Infinitary não abriu este endereço</string>
     <string name="cardLinkRefusedDismiss">Dispensar</string>
     <string name="cardModelCreditsMove">Mudar seu imediato para %1$s até lá?</string>

@@ -31,7 +31,7 @@ source:
   "#finding-words-in-a-card":
     "b8d71a7e044ef381"
   "#links-in-a-card":
-    "258c94a7e72b5fe8"
+    "3ff3453fefed0a7c"
   "#merge-cards":
     "2d88f0eeb6edcf79"
   "#things-only-you-can-do":
@@ -251,6 +251,8 @@ Vim 또는 Tmux 키에서는 /로 화면의 카드에서 찾기를 열고, Enter
 https://로 시작하는 주소와, 선장님 컴퓨터를 가리키는 http:// 주소가 해당됩니다.
 긴 주소는 카드 안에서 줄바꿈됩니다.
 카드 스레드에 있는 주소도 선장님의 답장이든 크루의 답장이든 같은 방식으로 열립니다.
+
+카드 스레드 안의 카드 ID(예: `card-fm-165-fe1b84`)도 컴퓨터가 그 카드를 보관하고 있는 동안 링크입니다. 클릭하거나 Enter를 누르면 그 카드가 열립니다.
 
 ## 병합 카드 {#merge-cards}
 

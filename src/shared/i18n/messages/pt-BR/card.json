@@ -330,6 +330,7 @@
   "cardLeaveHide": "Ocultar",
   "cardLeaveHidePanelRest": "Ocultar · a visualização continua disponível",
   "cardLeaveHideRest": "Ocultar · a tarefa continua",
+  "cardLinkGone": "Esse cartão não existe mais.",
   "cardLinkRefused": "O Infinitary não abriu este endereço",
   "cardLinkRefusedDismiss": "Dispensar",
   "cardModelCreditsMove": "Mudar seu imediato para {model} até lá?",

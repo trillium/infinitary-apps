@@ -1155,6 +1155,7 @@
     <string name="cardLeaveHide">إخفاء</string>
     <string name="cardLeaveHidePanelRest">إخفاء · يبقى العرض متاحًا</string>
     <string name="cardLeaveHideRest">إخفاء · تستمر المهمة</string>
+    <string name="cardLinkGone">لم تعد هذه البطاقة موجودة.</string>
     <string name="cardLinkRefused">لم يفتح Infinitary هذا العنوان</string>
     <string name="cardLinkRefusedDismiss">تجاهل</string>
     <string name="cardModelCreditsMove">هل تنقل نائب القبطان إلى %1$s حتى ذلك الحين؟</string>

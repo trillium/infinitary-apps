@@ -508,14 +508,27 @@ export class Router {
       ? kept(options.pool.ruledOut ?? [])
       : leftOut.filter((model) => useOnAllows?.(model) !== false);
     const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
+    // An unnamed task takes only a pinned model or one the levels place
+    // (`route`). This Mac's levels are read with the models a limit keeps out
+    // still in them, so a model served on no level is never one left to the
+    // task, and one a limit keeps out on no level never holds it. A
+    // computer's pool already leaves those models out of its levels, so
+    // there every model counts.
+    const pickable = (model: { provider: string; id: string }) =>
+      options.pool !== undefined ||
+      !levels ||
+      levels.models.length === 0 ||
+      levels.models.some((level) => servedModelKey(level) === servedModelKey(model)) ||
+      pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
+    const noneLeft = !available.some(pickable);
     const useOnOnly = modelId
       ? !askPin && findNamedOffering(modelId, useOnLeft) !== undefined
-      : available.length === 0 && useOnLeft.length > 0;
+      : noneLeft && useOnLeft.some(pickable);
     const useWhenOnly =
       !useOnOnly &&
       (modelId
         ? !askPin && findNamedOffering(modelId, ruledOut) !== undefined
-        : available.length === 0 && ruledOut.length > 0);
+        : noneLeft && ruledOut.some(pickable));
     const useWhenUntil = useWhenOnly
       ? options.pool
         ? options.pool.ruleUntil

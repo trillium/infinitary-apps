@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "use-when-wait-beside-unplaced-models",
+      "kind": "fix",
+      "title": "A task waits for Use when instead of failing to start",
+      "body": "When an account's Use when rule held every model on your levels while another account, such as an OpenRouter key, served only models on no level, a new task failed to start with No signed-in model can take this task now. It now waits, says until when, and starts by itself once the rule allows it. A Use on limit in the same situation says its own wait too.",
+      "area": "tasks",
+      "picture": {
+        "dark": "use-when-wait-beside-unplaced-models-dark.webp",
+        "light": "use-when-wait-beside-unplaced-models-light.webp",
+        "alt": "The Tasks board shows a new task queued, waiting because no account it could use is allowed by its Use when rules until 8:00 PM, and saying it starts by itself then"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

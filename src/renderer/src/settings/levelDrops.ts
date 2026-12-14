@@ -36,12 +36,15 @@ export function levelList(slots: readonly Slot[]): string {
  * model is used at both levels. Returns null over the place it came from.
  */
 export function dropPlan(
-  model: Pick<SlotModelView, "slots">,
+  model: Pick<SlotModelView, "slots"> & Partial<Pick<SlotModelView, "simpleOnly" | "label">>,
   from: LevelTarget,
   to: LevelTarget,
   keepBoth: boolean,
 ): DropPlan | null {
   if (to === from) return null;
+  // The host refuses these too, but only a press's reason would reach the foot of Settings.
+  if (model.simpleOnly && to !== "off" && to !== "low")
+    return { kind: "none", label: m.settingsLevelsSimpleOnlyRefusal({ model: model.label ?? "" }) };
   if (to === "off") {
     return {
       kind: "remove-all",

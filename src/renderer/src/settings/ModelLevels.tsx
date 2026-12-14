@@ -201,6 +201,8 @@ export function ModelLevels({
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  // The panel level a person pressed on a model kept to Simple, refused here with its reason.
+  const [refusedLevel, setRefusedLevel] = useState<Slot | null>(null);
   const [addingTo, setAddingTo] = useState<Slot | null>(null);
   /** What the open picker's search holds; cleared whenever a picker opens or closes. */
   const [pickerQuery, setPickerQuery] = useState("");
@@ -611,6 +613,7 @@ export function ModelLevels({
           <span className="fm-models-label">{m.settingsLevelsPanelLevels()}</span>
           {SLOTS.map((slot) => {
             const used = model.slots.includes(slot);
+            const refused = model.simpleOnly === true && slot !== "low";
             return (
               // biome-ignore lint/a11y/useSemanticElements: a native checkbox cannot hold the level badge it is drawn with
               <button
@@ -618,13 +621,21 @@ export function ModelLevels({
                 type="button"
                 role="checkbox"
                 aria-checked={used}
+                aria-disabled={refused || undefined}
                 aria-label={m.settingsLevelsPanelUseAt({
                   model: model.label,
                   level: levelList([slot]),
                 })}
                 className="fm-models-check"
                 style={{ "--level": SLOT_COLOR[slot] } as React.CSSProperties}
-                onClick={() => void onSetSlotMembership(key, slot, !used)}
+                onClick={() => {
+                  if (refused) {
+                    setRefusedLevel(slot);
+                    return;
+                  }
+                  setRefusedLevel(null);
+                  void onSetSlotMembership(key, slot, !used);
+                }}
               >
                 <span className="fm-models-box" />
                 <SlotBadge slot={slot} />
@@ -632,6 +643,11 @@ export function ModelLevels({
             );
           })}
         </fieldset>
+        {model.simpleOnly === true && refusedLevel && (
+          <p role="status" className="fm-models-hint">
+            {m.settingsLevelsSimpleOnlyRefusal({ model: model.label })}
+          </p>
+        )}
         <SpeedControl model={model} onSave={onSetSpeed} />
         {onSetSimpleOnly && (
           <div className="fm-models-panel-row">
@@ -642,7 +658,10 @@ export function ModelLevels({
             <Switch
               checked={model.simpleOnly === true}
               aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.label })}
-              onChange={() => void onSetSimpleOnly(key, model.simpleOnly !== true)}
+              onChange={() => {
+                setRefusedLevel(null);
+                void onSetSimpleOnly(key, model.simpleOnly !== true);
+              }}
             />
           </div>
         )}

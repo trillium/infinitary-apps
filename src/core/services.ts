@@ -56,8 +56,7 @@ import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { CATALOG_REFRESH_EVERY_MS, SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
-import { isObserveEnabled } from "./observe/gate";
-import { ObserveService } from "./observe/observeService";
+import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
@@ -1610,25 +1609,17 @@ export async function createServices(
       return refreshed;
     });
   }, CATALOG_REFRESH_EVERY_MS);
-  const observe = new ObserveService({
-    enabled: isObserveEnabled({
-      packaged: host.app.packaged,
-      version: host.app.version,
-      env: process.env,
-    }),
+  const observe = startHomeObserve({
+    host,
     db,
     tasks,
     settings,
     repos,
-    liveStatus: () => ({
-      firstmateBusy: firstmate.isBusy(),
-      firstmateModel: firstmate.modelRef(),
-      firstmateSessionFile: firstmate.sessionFile(),
-    }),
     crewmateTranscript,
-    cardThreads: (sessionId) => supervisor.cards.observeThreads(sessionId),
+    firstmate,
+    supervisor,
+    eventSeam,
   });
-  eventSeam.attachObserve((event) => observe.onEvent(event));
   if (!options.paused) {
     quota.start();
     // The daily read of each phone's box of letters (docs/phone-push.md, "Letters").

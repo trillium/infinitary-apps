@@ -121,6 +121,18 @@ test("⇧⌘S snoozes the shown card for an hour, and it returns on top once its
       expect(now["launch-choice"]).toMatchObject({ minimized: true });
       expect(now["launch-choice"]?.snoozedUntil).not.toBeNull();
     });
+
+    await test.step("a time picked from the menu a right-click opened snoozes that card", async () => {
+      await showCard(page, NOTE);
+      await page.locator(`${SHOWN_ENTRY} [data-card-leave]`).first().click({ button: "right" });
+      const menu = page.getByRole("menu", { name: "Snooze card until" });
+      await expect(menu).toBeVisible();
+      await menu.getByRole("menuitem").first().click();
+      await expect(shownCard(page, NOTE)).toBeHidden();
+      await expect
+        .poll(async () => (await saved(page))["launch-note"]?.snoozedUntil)
+        .not.toBeNull();
+    });
   } finally {
     await first.close();
   }

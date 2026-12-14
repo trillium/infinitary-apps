@@ -1132,7 +1132,12 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
 
       asked.length = 0;
-      for (const id of ["cards.choice-1", "updates.now", "automation.pause-all", "message.take-back"])
+      for (const id of [
+        "cards.choice-1",
+        "updates.now",
+        "automation.pause-all",
+        "message.take-back",
+      ])
         expect(await core.dispatch("inf:window:run", [id, true])).toEqual({
           ran: true,
           message: "ran",
@@ -1148,7 +1153,8 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(await core.dispatch("inf:window:run", ["cards.fly", true])).toEqual({
         ran: false,
         why: "unknown",
-        message: "cards.fly is not a window command. window commands lists the ones window run takes.",
+        message:
+          "cards.fly is not a window command. window commands lists the ones window run takes.",
       });
       expect(asked).toEqual([]);
 

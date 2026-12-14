@@ -840,6 +840,12 @@
 "cardOverlayHide" = "카드 숨기기";
 "cardOverlayNothing" = "기다리는 카드가 없어요";
 "cardOverlayOpensWindow" = "이 선택은 Infinitary 창을 여니 거기서 골라 주세요.";
+"cardPageEnd" = "페이지 끝내기";
+"cardPageNoteClosedMark" = "닫힘";
+"cardPageNoteLead" = "이 카드들은 비공개 페이지 한 곳에 있으며, 각각을 거기서 결정할 수 있습니다.";
+"cardPageNoteMeta" = "카드 페이지";
+"cardPageNoteTitle" = "결정할 카드: %1$@";
+"cardPageOpen" = "페이지 열기";
 "cardPastMark" = "지난 카드";
 "cardPastMeta" = "지난 카드";
 "cardPastSentLead" = "선택과 함께 보냄:";

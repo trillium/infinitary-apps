@@ -1030,6 +1030,12 @@
     <string name="cardOverlayHide">Hide the cards</string>
     <string name="cardOverlayNothing">No cards waiting</string>
     <string name="cardOverlayOpensWindow">This choice opens Infinitary’s window, so make it there.</string>
+    <string name="cardPageEnd">End the page</string>
+    <string name="cardPageNoteClosedMark">closed</string>
+    <string name="cardPageNoteLead">These cards are on one private page, where you can decide each one.</string>
+    <string name="cardPageNoteMeta">Card page</string>
+    <string name="cardPageNoteTitle">Cards to decide: %1$s</string>
+    <string name="cardPageOpen">Open the page</string>
     <string name="cardPastMark">Past</string>
     <string name="cardPastMeta">past card</string>
     <plurals name="cardPastPictures">

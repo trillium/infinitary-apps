@@ -1,3 +1,4 @@
+import type { GatherCardsInput } from "@shared/cardPages";
 import type {
   CardAnswer,
   DropTaskReview,
@@ -48,6 +49,7 @@ import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
 import type { InterruptSource } from "./crewRuntime";
 import type {
+  CardPageHandler,
   ConnectorConsentHandler,
   PluginConsentHandler,
   ProjectSetupHandler,
@@ -240,6 +242,7 @@ export class HostOps {
 
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
+  private cardPages: CardPageHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -251,6 +254,17 @@ export class HostOps {
   /** The connector's store answers the connect card's host ops (docs/connector.md). */
   setConnectorConsent(handler: ConnectorConsentHandler): void {
     this.connectorConsent = handler;
+  }
+
+  /** The curated pages answer their note's two host ops (docs/card-pages.md). */
+  setCardPages(handler: CardPageHandler): void {
+    this.cardPages = handler;
+  }
+
+  /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */
+  gatherCards(asker: string | undefined, input: GatherCardsInput): string {
+    // i18n-exempt: served to the model, never shown to a person
+    return this.cardPages?.gather(asker, input) ?? "Card pages are not available here.";
   }
 
   setProjectChange(handler: NonNullable<HostOps["projectChange"]>): void {
@@ -374,6 +388,16 @@ export class HostOps {
         return {};
       case "connector-decline":
         if (effect.arg) this.connectorConsent?.decline(effect.arg);
+        return {};
+      case "open-card-page": {
+        // The address goes to the pressing view alone, in this answer.
+        const address = effect.arg ? this.cardPages?.open(effect.arg) : undefined;
+        return address
+          ? { effect: { kind: "open", target: "card-page", cardPage: { address } } }
+          : {};
+      }
+      case "end-card-page":
+        if (effect.arg) this.cardPages?.end(effect.arg);
         return {};
       case "decline-plugin":
         if (effect.arg) this.pluginConsent?.decline(effect.arg);

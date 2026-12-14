@@ -1030,6 +1030,12 @@
     <string name="cardOverlayHide">Karten ausblenden</string>
     <string name="cardOverlayNothing">Keine Karten warten</string>
     <string name="cardOverlayOpensWindow">Diese Auswahl öffnet das Fenster von Infinitary, triff sie also dort.</string>
+    <string name="cardPageEnd">Seite beenden</string>
+    <string name="cardPageNoteClosedMark">geschlossen</string>
+    <string name="cardPageNoteLead">Diese Karten stehen auf einer privaten Seite, auf der du jede entscheiden kannst.</string>
+    <string name="cardPageNoteMeta">Kartenseite</string>
+    <string name="cardPageNoteTitle">Karten zum Entscheiden: %1$s</string>
+    <string name="cardPageOpen">Seite öffnen</string>
     <string name="cardPastMark">Früher</string>
     <string name="cardPastMeta">frühere Karte</string>
     <plurals name="cardPastPictures">

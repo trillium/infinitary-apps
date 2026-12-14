@@ -983,6 +983,12 @@
     <string name="cardOverlayHide">カードを隠す</string>
     <string name="cardOverlayNothing">待っているカードはありません</string>
     <string name="cardOverlayOpensWindow">この選択は Infinitary のウインドウを開くので、そちらで選んでください。</string>
+    <string name="cardPageEnd">ページを終了</string>
+    <string name="cardPageNoteClosedMark">閉じました</string>
+    <string name="cardPageNoteLead">これらのカードは1つの非公開ページにあり、それぞれをそこで決められます。</string>
+    <string name="cardPageNoteMeta">カードページ</string>
+    <string name="cardPageNoteTitle">決めるカード: %1$s</string>
+    <string name="cardPageOpen">ページを開く</string>
     <string name="cardPastMark">過去</string>
     <string name="cardPastMeta">過去のカード</string>
     <plurals name="cardPastPictures">

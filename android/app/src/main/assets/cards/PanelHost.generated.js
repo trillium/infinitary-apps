@@ -32656,6 +32656,193 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This choice opens Infinitary’s window, so make it there.`;
   }
+  function cardPageEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهِ الصفحة`;
+      case "de":
+        return `Seite beenden`;
+      case "es":
+        return `Terminar la página`;
+      case "fr":
+        return `Terminer la page`;
+      case "ja":
+        return `ページを終了`;
+      case "ko":
+        return `페이지 끝내기`;
+      case "pt-BR":
+        return `Encerrar a página`;
+      case "ru":
+        return `Завершить страницу`;
+      case "vi":
+        return `Kết thúc trang`;
+      case "zh-Hans":
+        return `结束页面`;
+      case "zh-Hant":
+        return `結束頁面`;
+      case "en-XA":
+        return `[Éñð ţĥé þáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮End the page‬`;
+    }
+    return `End the page`;
+  }
+  function cardPageNoteClosedMark() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مغلقة`;
+      case "de":
+        return `geschlossen`;
+      case "es":
+        return `cerrada`;
+      case "fr":
+        return `fermée`;
+      case "ja":
+        return `閉じました`;
+      case "ko":
+        return `닫힘`;
+      case "pt-BR":
+        return `fechado`;
+      case "ru":
+        return `закрыта`;
+      case "vi":
+        return `đã đóng`;
+      case "zh-Hans":
+        return `已关闭`;
+      case "zh-Hant":
+        return `已關閉`;
+      case "en-XA":
+        return `[çļöšéð ~~]`;
+      case "ar-XB":
+        return `‮closed‬`;
+    }
+    return `closed`;
+  }
+  function cardPageNoteLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه البطاقات على صفحة خاصة واحدة، حيث يمكنك البتّ في كل منها.`;
+      case "de":
+        return `Diese Karten stehen auf einer privaten Seite, auf der du jede entscheiden kannst.`;
+      case "es":
+        return `Estas tarjetas están en una página privada, donde puedes decidir cada una.`;
+      case "fr":
+        return `Ces cartes sont sur une page privée, où vous pouvez trancher chacune.`;
+      case "ja":
+        return `これらのカードは1つの非公開ページにあり、それぞれをそこで決められます。`;
+      case "ko":
+        return `이 카드들은 비공개 페이지 한 곳에 있으며, 각각을 거기서 결정할 수 있습니다.`;
+      case "pt-BR":
+        return `Estes cartões estão em uma página privada, onde você pode decidir cada um.`;
+      case "ru":
+        return `Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.`;
+      case "vi":
+        return `Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.`;
+      case "zh-Hans":
+        return `这些卡片在同一个私密页面上，你可以在那里逐张决定。`;
+      case "zh-Hant":
+        return `這些卡片在同一個私密頁面上，你可以在那裡逐張決定。`;
+      case "en-XA":
+        return `[Ţĥéšé çáŕðš áŕé öñ öñé þŕîṽáţé þáĝé, ŵĥéŕé ýöû çáñ ðéçîðé éáçĥ öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These cards are on one private page, where you can decide each one.‬`;
+    }
+    return `These cards are on one private page, where you can decide each one.`;
+  }
+  function cardPageNoteMeta() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة البطاقات`;
+      case "de":
+        return `Kartenseite`;
+      case "es":
+        return `Página de tarjetas`;
+      case "fr":
+        return `Page de cartes`;
+      case "ja":
+        return `カードページ`;
+      case "ko":
+        return `카드 페이지`;
+      case "pt-BR":
+        return `Página de cartões`;
+      case "ru":
+        return `Страница карточек`;
+      case "vi":
+        return `Trang thẻ`;
+      case "zh-Hans":
+        return `卡片页面`;
+      case "zh-Hant":
+        return `卡片頁面`;
+      case "en-XA":
+        return `[Çáŕð þáĝé ~~~]`;
+      case "ar-XB":
+        return `‮Card page‬`;
+    }
+    return `Card page`;
+  }
+  function cardPageNoteTitle(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقات للبتّ فيها: ${title}`;
+      case "de":
+        return `Karten zum Entscheiden: ${title}`;
+      case "es":
+        return `Tarjetas por decidir: ${title}`;
+      case "fr":
+        return `Cartes à trancher : ${title}`;
+      case "ja":
+        return `決めるカード: ${title}`;
+      case "ko":
+        return `결정할 카드: ${title}`;
+      case "pt-BR":
+        return `Cartões para decidir: ${title}`;
+      case "ru":
+        return `Карточки для решения: ${title}`;
+      case "vi":
+        return `Thẻ cần quyết định: ${title}`;
+      case "zh-Hans":
+        return `待决定的卡片：${title}`;
+      case "zh-Hant":
+        return `待決定的卡片：${title}`;
+      case "en-XA":
+        return `[Çáŕðš ţö ðéçîðé: ${title} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards to decide: ‬${title}`;
+    }
+    return `Cards to decide: ${title}`;
+  }
+  function cardPageOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الصفحة`;
+      case "de":
+        return `Seite öffnen`;
+      case "es":
+        return `Abrir la página`;
+      case "fr":
+        return `Ouvrir la page`;
+      case "ja":
+        return `ページを開く`;
+      case "ko":
+        return `페이지 열기`;
+      case "pt-BR":
+        return `Abrir a página`;
+      case "ru":
+        return `Открыть страницу`;
+      case "vi":
+        return `Mở trang`;
+      case "zh-Hans":
+        return `打开页面`;
+      case "zh-Hant":
+        return `開啟頁面`;
+      case "en-XA":
+        return `[Öþéñ ţĥé þáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Open the page‬`;
+    }
+    return `Open the page`;
+  }
   function cardPastMark() {
     switch (currentLanguage()) {
       case "ar":
@@ -207755,6 +207942,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardOverlayHide,
     cardOverlayNothing,
     cardOverlayOpensWindow,
+    cardPageEnd,
+    cardPageNoteClosedMark,
+    cardPageNoteLead,
+    cardPageNoteMeta,
+    cardPageNoteTitle,
+    cardPageOpen,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -213707,6 +213900,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardOverlayHide": [],
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
+    "cardPageEnd": [],
+    "cardPageNoteClosedMark": [],
+    "cardPageNoteLead": [],
+    "cardPageNoteMeta": [],
+    "cardPageNoteTitle": ["title"],
+    "cardPageOpen": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],
@@ -221555,7 +221754,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "answer-run-card",
     "connector-allow",
     "connector-decline",
-    "update-computer"
+    "update-computer",
+    "open-card-page",
+    "end-card-page"
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),
@@ -222503,7 +222704,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   object({
     kind: literal("open"),
-    target: _enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),
+    target: _enum([
+      "settings",
+      "subscriptions",
+      "projects",
+      "devices",
+      "browser",
+      "wrapped",
+      "card-page"
+    ]),
+    /**
+     * `card-page`: the address of a curated card page, for this device's browser
+     * to open (docs/card-pages.md; the contract change `card-pages`). It carries
+     * the page's key, so only the press of Open the page is ever answered with it.
+     */
+    cardPage: object({ address: string().min(1).max(2048) }).optional(),
     /**
      * `browser`: the task's browser view to open, as the card's attachment
      * named it, with the card it came from (docs/task-browser.md, "Asking

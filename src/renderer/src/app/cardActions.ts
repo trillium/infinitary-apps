@@ -597,6 +597,10 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
                 },
               });
           }
+        } else if (effect?.kind === "open" && effect.target === "card-page") {
+          // Open the page: this device's browser takes the address the home answered the press with
+          // (docs/card-pages.md). It rides no state, and the address is never kept or logged here.
+          if (effect.cardPage) void window.infinitary.app.openExternal(effect.cardPage.address);
         } else if (effect?.kind === "open" && effect.target === "wrapped") {
           // Open Wrapped: Usage's Wrapped view in this window (docs/usage.md, "The December door").
           askWrapped();

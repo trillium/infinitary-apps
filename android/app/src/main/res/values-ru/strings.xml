@@ -1124,6 +1124,12 @@
     <string name="cardOverlayHide">Скрыть карточки</string>
     <string name="cardOverlayNothing">Нет ожидающих карточек</string>
     <string name="cardOverlayOpensWindow">Этот выбор открывает окно Infinitary, поэтому сделайте его там.</string>
+    <string name="cardPageEnd">Завершить страницу</string>
+    <string name="cardPageNoteClosedMark">закрыта</string>
+    <string name="cardPageNoteLead">Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.</string>
+    <string name="cardPageNoteMeta">Страница карточек</string>
+    <string name="cardPageNoteTitle">Карточки для решения: %1$s</string>
+    <string name="cardPageOpen">Открыть страницу</string>
     <string name="cardPastMark">Прошлая</string>
     <string name="cardPastMeta">прошлая карточка</string>
     <plurals name="cardPastPictures">

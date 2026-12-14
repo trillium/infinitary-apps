@@ -983,6 +983,12 @@
     <string name="cardOverlayHide">隐藏卡片</string>
     <string name="cardOverlayNothing">没有等待中的卡片</string>
     <string name="cardOverlayOpensWindow">这个选项会打开 Infinitary 的窗口，请在那里选择。</string>
+    <string name="cardPageEnd">结束页面</string>
+    <string name="cardPageNoteClosedMark">已关闭</string>
+    <string name="cardPageNoteLead">这些卡片在同一个私密页面上，你可以在那里逐张决定。</string>
+    <string name="cardPageNoteMeta">卡片页面</string>
+    <string name="cardPageNoteTitle">待决定的卡片：%1$s</string>
+    <string name="cardPageOpen">打开页面</string>
     <string name="cardPastMark">过往</string>
     <string name="cardPastMeta">过往卡片</string>
     <plurals name="cardPastPictures">

@@ -1508,9 +1508,18 @@ export class CardService {
     return this.runs.showing(cardId) ?? cardId;
   }
 
+  private readonly changeListeners = new Set<() => void>();
+
+  /** Called after each push of the stack to the views, once the change is in the record. */
+  onChange(listener: () => void): () => void {
+    this.changeListeners.add(listener);
+    return () => this.changeListeners.delete(listener);
+  }
+
   private broadcastSnapshot(): void {
     const snapshot = this.ended.stack();
     this.host.broadcastCards(snapshot);
+    for (const listener of this.changeListeners) listener();
     this.order.pushedNow();
     for (const card of snapshot) {
       if (this.threadOffers.get(card.id) === card.offerId) continue;

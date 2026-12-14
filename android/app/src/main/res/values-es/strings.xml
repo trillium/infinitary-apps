@@ -1077,6 +1077,12 @@
     <string name="cardOverlayHide">Ocultar las tarjetas</string>
     <string name="cardOverlayNothing">No hay tarjetas esperando</string>
     <string name="cardOverlayOpensWindow">Esta opción abre la ventana de Infinitary, así que elígela allí.</string>
+    <string name="cardPageEnd">Terminar la página</string>
+    <string name="cardPageNoteClosedMark">cerrada</string>
+    <string name="cardPageNoteLead">Estas tarjetas están en una página privada, donde puedes decidir cada una.</string>
+    <string name="cardPageNoteMeta">Página de tarjetas</string>
+    <string name="cardPageNoteTitle">Tarjetas por decidir: %1$s</string>
+    <string name="cardPageOpen">Abrir la página</string>
     <string name="cardPastMark">Anterior</string>
     <string name="cardPastMeta">tarjeta anterior</string>
     <plurals name="cardPastPictures">

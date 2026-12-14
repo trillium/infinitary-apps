@@ -840,6 +840,12 @@
 "cardOverlayHide" = "Ocultar las tarjetas";
 "cardOverlayNothing" = "No hay tarjetas esperando";
 "cardOverlayOpensWindow" = "Esta opción abre la ventana de Infinitary, así que elígela allí.";
+"cardPageEnd" = "Terminar la página";
+"cardPageNoteClosedMark" = "cerrada";
+"cardPageNoteLead" = "Estas tarjetas están en una página privada, donde puedes decidir cada una.";
+"cardPageNoteMeta" = "Página de tarjetas";
+"cardPageNoteTitle" = "Tarjetas por decidir: %1$@";
+"cardPageOpen" = "Abrir la página";
 "cardPastMark" = "Anterior";
 "cardPastMeta" = "tarjeta anterior";
 "cardPastSentLead" = "Enviado con tu elección:";

@@ -50,6 +50,7 @@ export function crewmateToolDelegate(): Required<
       calls.push({ callback: "onCardRefused", input: refusal });
     },
     onCloseCard: answer("onCloseCard", "closed"),
+    onGatherCards: answer("onGatherCards", "gathered"),
     onFollowup: answer("onFollowup", "filed"),
     onStartProgram: answer("onStartProgram", "started"),
     onProgress: answer("onProgress", "noted"),

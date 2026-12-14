@@ -367,6 +367,12 @@
   "cardOverlayHide": "Karten ausblenden",
   "cardOverlayNothing": "Keine Karten warten",
   "cardOverlayOpensWindow": "Diese Auswahl öffnet das Fenster von Infinitary, triff sie also dort.",
+  "cardPageEnd": "Seite beenden",
+  "cardPageNoteClosedMark": "geschlossen",
+  "cardPageNoteLead": "Diese Karten stehen auf einer privaten Seite, auf der du jede entscheiden kannst.",
+  "cardPageNoteMeta": "Kartenseite",
+  "cardPageNoteTitle": "Karten zum Entscheiden: {title}",
+  "cardPageOpen": "Seite öffnen",
   "cardPastMark": "Früher",
   "cardPastMeta": "frühere Karte",
   "cardPastPictures": {

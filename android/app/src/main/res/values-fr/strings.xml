@@ -1077,6 +1077,12 @@
     <string name="cardOverlayHide">Masquer les cartes</string>
     <string name="cardOverlayNothing">Aucune carte en attente</string>
     <string name="cardOverlayOpensWindow">Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.</string>
+    <string name="cardPageEnd">Terminer la page</string>
+    <string name="cardPageNoteClosedMark">fermée</string>
+    <string name="cardPageNoteLead">Ces cartes sont sur une page privée, où vous pouvez trancher chacune.</string>
+    <string name="cardPageNoteMeta">Page de cartes</string>
+    <string name="cardPageNoteTitle">Cartes à trancher : %1$s</string>
+    <string name="cardPageOpen">Ouvrir la page</string>
     <string name="cardPastMark">Passée</string>
     <string name="cardPastMeta">carte passée</string>
     <plurals name="cardPastPictures">

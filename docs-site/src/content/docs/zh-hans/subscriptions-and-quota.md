@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -296,7 +298,7 @@ Infinitary 也可以不等你点击就使用它们。
 **保存** 会在你的船员们可以使用之前检查每个模型。
 之后你在 **模型** 看板上选择你的船员们是否使用这些模型。
 
-### 将模型限定为简单工作
+### 将模型限定为简单工作 {#keeping-a-model-to-simple-work}
 
 在模型所属连接中该模型的行里，或在**模型**看板的该模型面板中，打开**仅限简单工作**，即可只把它用于最简单的任务，例如你自己电脑上的免费模型。
 看板随后只把该模型放在**简单**，并拒绝将它放在**普通**、**困难**和**顶级**，同时说明在哪里关闭。

@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -296,7 +298,7 @@ ChatGPT 可以給 Codex 帳號一些已儲存的重設。
 **儲存** 會在船員能使用之前檢查每個模型。
 接著你可以在 **模型** 看板上，選擇船員是否使用這些模型。
 
-### 將模型限定為簡單工作
+### 將模型限定為簡單工作 {#keeping-a-model-to-simple-work}
 
 在模型所屬連線中該模型的列裡，或在**模型**看板的該模型面板中，開啟**僅限簡單工作**，即可只把它用於最簡單的任務，例如你自己電腦上的免費模型。
 看板隨後只把該模型放在**簡單**，並拒絕將它放在**普通**、**困難**和**頂級**，同時說明在哪裡關閉。

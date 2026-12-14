@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -296,7 +298,7 @@ Nennt der Server gar keine Größen, bietet ein Modell, dessen Denkaufwand-Profi
 **Speichern** prüft jedes Modell, bevor deine Crew es nutzen kann.
 Danach wählst du auf der **Modelltafel**, ob deine Crew diese Modelle nutzt.
 
-### Ein Modell auf einfache Arbeit beschränken
+### Ein Modell auf einfache Arbeit beschränken {#keeping-a-model-to-simple-work}
 
 Schalte **Nur einfache Arbeit** in der Zeile eines Modells in seiner Verbindung oder in seinem Bereich auf der **Modelltafel** ein, um es auf deine einfachsten Aufgaben zu beschränken, etwa ein kostenloses Modell auf deinem eigenen Computer.
 Die Tafel setzt dieses Modell dann nur auf **Einfach** und lehnt **Normal**, **Schwer** und **Premium** dafür ab; dabei steht, wo du den Schalter ausschaltest.

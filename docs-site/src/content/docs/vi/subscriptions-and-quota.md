@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -296,7 +298,7 @@ Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy lu
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
 
-### Giới hạn một mô hình ở việc đơn giản
+### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
 
 Bật **Chỉ việc đơn giản** ở dòng của mô hình trong kết nối của nó, hoặc trong bảng của mô hình trên bảng **Mô hình**, để chỉ dùng nó cho các việc đơn giản nhất, chẳng hạn mô hình miễn phí trên máy của bạn.
 Bảng khi đó chỉ đặt mô hình này ở **Đơn giản** và từ chối **Thường**, **Khó** và **Cao cấp** cho nó, đồng thời nói nơi tắt công tắc.

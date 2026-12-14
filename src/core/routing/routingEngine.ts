@@ -511,9 +511,11 @@ export function route(input: RoutingInput): RoutingDecision {
       }
       if (!memberSlots.includes(candidateSlot)) return [];
       if (fellToSimple && simpleOnly.has(`${ref.provider}/${ref.id}`)) {
+        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
         skipped.push(
           `skipped ${ref.provider}/${ref.id}: kept to simple work, and this ${bucket} request fell to simple`,
         );
+        // i18n-exempt: a routing record's candidate status, read by the first mate's model, never shown as is.
         mark(ref, "skipped: kept to simple work");
         return [];
       }
@@ -550,6 +552,7 @@ export function route(input: RoutingInput): RoutingDecision {
       if (!slots?.get(key)?.includes(candidateSlot)) continue;
       if (fellToSimple && simpleOnly.has(key)) {
         seenExtra.add(key);
+        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
         skipped.push(
           `skipped ${key}: kept to simple work, and this ${bucket} request fell to simple`,
         );

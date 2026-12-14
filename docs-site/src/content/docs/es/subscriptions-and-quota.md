@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -296,7 +298,7 @@ Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamie
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.
 Luego eliges en el tablero **Modelos** si tu tripulación usa estos modelos.
 
-### Limitar un modelo al trabajo simple
+### Limitar un modelo al trabajo simple {#keeping-a-model-to-simple-work}
 
 Activa **Solo trabajo simple** en la línea de un modelo dentro de su conexión, o en su panel del tablero **Modelos**, para limitarlo a tus tareas más sencillas, como un modelo gratuito en tu propio ordenador.
 El tablero lo coloca entonces solo en **Simple** y lo rechaza en **Normal**, **Difícil** y **Premium**, indicando dónde desactivarlo.

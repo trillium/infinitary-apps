@@ -3,6 +3,7 @@ import { type FSWatcher, watch } from "node:fs";
 import { chmod, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { hostEnv } from "../hostEnv";
+import { hostPlatform } from "../platform";
 import { partialName } from "./dropRead";
 
 /**
@@ -92,7 +93,7 @@ export class SecretDrops {
     await writeFile(join(this.root, ".metadata_never_index"), "", { mode: 0o600 }).catch(
       () => undefined,
     );
-    if (process.platform !== "darwin") return;
+    if (hostPlatform() !== "darwin") return;
     // A sticky exclusion needs no administrator and can take ten seconds on a
     // busy Mac, so it is never awaited: the card must not wait for it. A file
     // sits in the folder for well under a second, and a failure only leaves

@@ -224,6 +224,7 @@ function DropStrip({
     cursor: disabled ? "default" : "pointer",
   };
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: a file dropped here is a pointer's way; Choose file beside it is the keyboard's.
     <div
       data-secret-ask-drop={cardId}
       onDragOver={(event) => {

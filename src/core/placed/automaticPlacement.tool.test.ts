@@ -25,8 +25,8 @@ import type { WorkDevices } from "./workDevices";
 beforeEach(() => requestDeadlinesOnLoadClock(unitLoadClock()));
 
 /**
- * FORK-246: Automatic placement reads a computer's pool in its facts read,
- * which no pick has asked the person's Recommendation tool before, so the
+ * FORK-246: Automatic placement builds a computer's pool after its facts
+ * read, which no pick has asked the person's Recommendation tool before, so the
  * pool offers the model only while the tool names a conditioned account
  * there, and the start never opens with no account bound.
  */

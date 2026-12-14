@@ -134,6 +134,7 @@ The same holds when a computer refuses the turn because its own account's Use on
 The Use on wait is said once whether routing or a computer's refusal finds it first, until the task opens a conversation or moves (`ModelReroutes.firstUseOnWait`).
 That record is kept in memory, so after the app restarts, a wait still in effect is said once more.
 A start's wait is read from routing itself, so it is said only when Use on alone leaves the task no model, judged by the accounts that serve each model rather than by provider (`RouteResult.useOnOnly`, `AccountSelector.servesProject`); a model that is not pinned, and sits on no level the task's level falls back to, counts neither as one left nor as one kept out, since routing never takes it for a task that names no model.
+An Automatic start reads each computer's Use on for the task it compares, so an account there on Selected projects can take a project it lists, and a task Use on alone keeps from every computer that could otherwise take it says this wait (`limitHold`; `docs/helper.md`, "Automatic starts").
 A review routes as a task of its builder's project before its own row is filed (`expectTaskProject`).
 A computer's own account is saved from home only once that computer's rows read the new Use on back (`DeviceSignIns.setUseOn`).
 The first mate's own account stays the captain's pick, whatever its Use on; its seat never moves by itself onto an account on Selected projects (`Flagship.sibling`).

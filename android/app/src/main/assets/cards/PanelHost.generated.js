@@ -222257,6 +222257,27 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       index: number().int().nonnegative(),
       state: string().refine((text) => new TextEncoder().encode(text).length <= FRAME_EXPAND_STATE_MAX)
     }),
+    /**
+     * A canvas copy of the body (`FRAME_CANVAS_SCRIPT`) came to rest on a block:
+     * its place among the body's blocks, which the card scrolls to when the
+     * canvas closes. The host keeps the last.
+     */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-view"),
+      document: string(),
+      block: number().int().nonnegative().max(1e6),
+      blocks: number().int().nonnegative().max(1e6)
+    }),
+    /** Where a block is in the document, answering the host's `canvas-block` of that number; no place when the body has no such block. */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-block-at"),
+      document: string(),
+      seq: correlationId,
+      top: number().finite().nonnegative().max(1e6).optional(),
+      height: number().finite().nonnegative().max(1e6).optional()
+    }),
     object({
       fm: fmMarker,
       type: literal("demo"),
@@ -222484,6 +222505,250 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var annotationStyle = document.createElement('style');
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]{position:relative}[data-inf-point-queued]::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:-4px 0 0 -2px var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:4px 0 0 -2px var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
+`;
+  const CANVAS_WIDTH_MIN = 320;
+  const CANVAS_WIDTH_MAX = 1040;
+  const CANVAS_ZOOM_MIN = 0.1;
+  const CANVAS_ZOOM_MAX = 4;
+  strictObject({
+    /** The card's Mac width, from `CARD_SIZES`: the canvas keeps the Mac's layout at it. */
+    width: number().int().min(CANVAS_WIDTH_MIN).max(CANVAS_WIDTH_MAX),
+    /** `phone` wraps words at `CANVAS_PHONE_TEXT_WIDTH`; `mac` keeps the Mac's measure. */
+    text: _enum(["phone", "mac"]),
+    /** `own` draws a picture one pixel to one point; `mac` keeps the Mac's layout of it. */
+    pictures: _enum(["own", "mac"]),
+    /** Whether the overview map shows in the corner. */
+    map: boolean(),
+    /** `reading` opens at reading size at `at`; `fit` opens at the whole width. */
+    start: _enum(["reading", "fit"]),
+    /** Where it opens: the nth picture the body's pictures list holds, or the nth block. */
+    at: union([
+      strictObject({ picture: number().int().nonnegative() }),
+      strictObject({ block: number().int().nonnegative() })
+    ]).optional()
+  });
+  const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless the host stamped one.
+  var canvasOn = false;
+  var CANVAS_BLOCKS = "h1,h2,h3,h4,h5,h6,p,ul,ol,dl,table,pre,blockquote,details,figure,img,svg";
+  var canvasBlocks = function () {
+    return Array.prototype.filter.call(document.body.querySelectorAll(CANVAS_BLOCKS), function (block) {
+      return !block.closest("[data-inf-canvas-map]");
+    });
+  };
+  // The block the view rests on: the one whose top is nearest a third of the way down the view.
+  var canvasNearest = function () {
+    var blocks = canvasBlocks();
+    var target = window.innerHeight * 0.3;
+    var best = -1;
+    var gap = Infinity;
+    for (var i = 0; i < blocks.length; i++) {
+      var box = blocks[i].getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      var away = Math.abs(box.top - target);
+      if (away < gap) { gap = away; best = i; }
+    }
+    return { block: best, blocks: blocks.length };
+  };
+  var canvasPlace = function (index) {
+    var blocks = canvasBlocks();
+    var block = blocks[index];
+    if (!block) return null;
+    var box = block.getBoundingClientRect();
+    return { top: box.top + window.scrollY, height: box.height };
+  };
+  var canvasSetup = function () {
+    var stamp = document.querySelector("[data-inf-canvas-stamp]");
+    if (!stamp || canvasOn) return;
+    var settings;
+    try { settings = JSON.parse(stamp.getAttribute("data-inf-canvas-stamp")); } catch (e) { return; }
+    if (!settings || typeof settings.width !== "number" || settings.width < 1) return;
+    canvasOn = true;
+    var root = document.documentElement;
+    root.setAttribute("data-inf-canvas", settings.text === "mac" ? "mac" : "phone");
+    root.setAttribute("data-inf-canvas-pictures", settings.pictures === "mac" ? "mac" : "own");
+    root.style.setProperty("--inf-canvas-width", settings.width + "px");
+    var zoom = 1;
+    var vv = function () {
+      return window.visualViewport || { offsetLeft: 0, offsetTop: 0, width: window.innerWidth, height: window.innerHeight, scale: 1 };
+    };
+    var contentWidth = function () { return Math.max(settings.width, document.body.scrollWidth); };
+    // The page is the body at its zoom: its own box says how far it scrolls.
+    var sizePage = function () {
+      root.style.setProperty("--inf-canvas-zoom", String(zoom));
+      root.style.width = Math.ceil(contentWidth() * zoom) + "px";
+      root.style.height = Math.ceil(document.body.scrollHeight * zoom) + "px";
+    };
+    var clampZoom = function (value) { return Math.min(${CANVAS_ZOOM_MAX}, Math.max(${CANVAS_ZOOM_MIN}, value)); };
+    // Zooms about the middle of what the person sees, so the same words stay in view.
+    var zoomTo = function (next) {
+      next = clampZoom(next);
+      var view = vv();
+      var cx = (window.scrollX + view.offsetLeft + view.width / 2) / zoom;
+      var cy = (window.scrollY + view.offsetTop + view.height / 2) / zoom;
+      zoom = next;
+      sizePage();
+      window.scrollTo(cx * zoom - view.offsetLeft - view.width / 2, cy * zoom - view.offsetTop - view.height / 2);
+      settled();
+    };
+    var fitZoom = function () { return clampZoom(window.innerWidth / contentWidth()); };
+    var panBy = function (dx, dy) {
+      var scale = vv().scale || 1;
+      window.scrollBy(dx / scale, dy / scale);
+    };
+
+    // The overview map: a block per picture and line of words, and a box for the view.
+    var NS = "http://www.w3.org/2000/svg";
+    var map = null;
+    var box = null;
+    var ratio = 1;
+    var shape = function (name, attrs) {
+      var node = document.createElementNS(NS, name);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      return node;
+    };
+    var drawBox = function () {
+      if (!map || !box) return;
+      var view = vv();
+      box.setAttribute("x", window.scrollX + view.offsetLeft);
+      box.setAttribute("y", window.scrollY + view.offsetTop);
+      box.setAttribute("width", view.width);
+      box.setAttribute("height", view.height);
+      // Fixed to the layout viewport, so a pinch would carry it off: it follows the visual one at its own size.
+      var scale = view.scale || 1;
+      var width = parseFloat(map.style.width) || 0;
+      var height = parseFloat(map.style.height) || 0;
+      map.style.transform = "translate(" + (view.offsetLeft + view.width - (width + 8) / scale) + "px," + (view.offsetTop + view.height - (height + 8) / scale) + "px) scale(" + 1 / scale + ")";
+    };
+    var drawMap = function () {
+      if (!settings.map) return;
+      var pageWidth = Math.ceil(contentWidth() * zoom);
+      var pageHeight = Math.ceil(document.body.scrollHeight * zoom);
+      if (!pageWidth || !pageHeight) return;
+      if (!map) {
+        map = shape("svg", { "data-inf-canvas-map": "", "aria-hidden": "true" });
+        root.appendChild(map);
+        var jump = function (event) {
+          var at = map.getBoundingClientRect();
+          var view = vv();
+          var x = (event.clientX - at.left) / ratio;
+          var y = (event.clientY - at.top) / ratio;
+          window.scrollTo(x - view.width / 2 - view.offsetLeft, y - view.height / 2 - view.offsetTop);
+        };
+        var dragging = false;
+        map.addEventListener("pointerdown", function (event) {
+          event.stopPropagation();
+          event.preventDefault();
+          dragging = true;
+          try { map.setPointerCapture(event.pointerId); } catch (e) {}
+          jump(event);
+        });
+        map.addEventListener("pointermove", function (event) { if (dragging) jump(event); });
+        var release = function () { dragging = false; settled(); };
+        map.addEventListener("pointerup", release);
+        map.addEventListener("pointercancel", release);
+      }
+      while (map.firstChild) map.removeChild(map.firstChild);
+      ratio = Math.min(56 / pageWidth, 96 / pageHeight);
+      map.setAttribute("viewBox", "0 0 " + pageWidth + " " + pageHeight);
+      map.style.width = Math.round(pageWidth * ratio) + "px";
+      map.style.height = Math.round(pageHeight * ratio) + "px";
+      var drawn = document.body.querySelectorAll("img,h1,h2,h3,h4,h5,h6,p,li,pre,table,summary");
+      for (var i = 0; i < drawn.length; i++) {
+        var at = drawn[i].getBoundingClientRect();
+        if (at.width < 1 || at.height < 1) continue;
+        map.appendChild(shape("rect", {
+          x: at.left + window.scrollX,
+          y: at.top + window.scrollY,
+          width: at.width,
+          height: Math.max(at.height, 6 / ratio),
+          "class": drawn[i].localName === "img" ? "p" : "b"
+        }));
+      }
+      box = shape("rect", { "class": "v", "vector-effect": "non-scaling-stroke" });
+      map.appendChild(box);
+      drawBox();
+    };
+
+    // Where the view rests, told to the host once it stops moving.
+    var told = -2;
+    var settleTimer = 0;
+    var settled = function () {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        var rest = canvasNearest();
+        if (rest.block === told) return;
+        told = rest.block;
+        post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks });
+      }, 250);
+    };
+    var onMove = function () { drawBox(); settled(); };
+    window.addEventListener("scroll", onMove, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("scroll", onMove);
+      window.visualViewport.addEventListener("resize", onMove);
+    }
+    var redrawTimer = 0;
+    var relayout = function () {
+      clearTimeout(redrawTimer);
+      redrawTimer = setTimeout(function () { sizePage(); drawMap(); }, 60);
+    };
+    window.addEventListener("resize", relayout);
+    if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
+
+    // The start: reading size at the tapped place, or the whole width.
+    var start = function () {
+      var at = settings.at;
+      var target = null;
+      if (at && typeof at.picture === "number") target = bodyPictures()[at.picture] || null;
+      else if (at && typeof at.block === "number") target = canvasBlocks()[at.block] || null;
+      zoom = settings.start === "fit" ? fitZoom() : 1;
+      sizePage();
+      var found = target ? target.getBoundingClientRect() : null;
+      var lead = settings.start === "fit" ? 40 : 56;
+      window.scrollTo(found && settings.start !== "fit" ? Math.max(0, found.left + window.scrollX - 16) : 0, found ? Math.max(0, found.top + window.scrollY - lead) : 0);
+      drawMap();
+      settled();
+    };
+    var begun = false;
+    var begin = function () {
+      if (begun) return;
+      begun = true;
+      // Words and pictures that still load move what the view is placed against.
+      var loading = [];
+      if (document.fonts && document.fonts.ready) loading.push(document.fonts.ready);
+      Array.prototype.forEach.call(document.images, function (image) {
+        if (image.complete) return;
+        loading.push(new Promise(function (resolve) {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }));
+      });
+      var go = function () { requestAnimationFrame(start); };
+      Promise.race([Promise.all(loading), new Promise(function (resolve) { setTimeout(resolve, 3000); })]).then(go, go);
+    };
+    begin();
+
+    // Keys that pan and zoom; a key typed into a field, or with a command key held, is not ours.
+    document.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+      var target = event.target;
+      if (target && target.nodeType === 1 && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      var step = event.shiftKey ? 240 : 48;
+      var key = event.key;
+      if (key === "ArrowLeft") panBy(-step, 0);
+      else if (key === "ArrowRight") panBy(step, 0);
+      else if (key === "ArrowUp") panBy(0, -step);
+      else if (key === "ArrowDown") panBy(0, step);
+      else if (key === "+" || key === "=") zoomTo(zoom * 1.25);
+      else if (key === "-" || key === "_") zoomTo(zoom * 0.8);
+      else if (key === "0") zoomTo(1);
+      else if (key === "f" || key === "F") zoomTo(fitZoom());
+      else return;
+      event.preventDefault();
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", canvasSetup, { once: true });
+  else canvasSetup();
 `;
   const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-inf-expand]")); };
   // inf.expand: false when the host opens none or the state is too large.
@@ -224470,7 +224735,7 @@ ${FRAME_TAG_SCRIPT}
   }
   function tagPictures() {
     decorateSounds();
-    if (!caps.pictures || !document.body) return;
+    if (!caps.pictures || canvasOn || !document.body) return;
     var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {
@@ -225582,8 +225847,10 @@ ${FRAME_HOLD_SCRIPT}
     var next = document.createElement("template");
     next.innerHTML = html;
     morphChildren(document.body, next.content);
+    // A canvas copy's stamp arrives with the body's markup, after the document is parsed.
+    canvasSetup();
   }
-${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
+${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
   document.addEventListener("DOMContentLoaded", function () {
     if (pendingMarkup === undefined) return;
     var html = pendingMarkup;
@@ -225792,6 +226059,10 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
       if (back) back.dispatchEvent(new CustomEvent("inf-expanded", { detail: detail }));
+    } else if (data.type === "canvas-block") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.block)) return;
+      var place = canvasPlace(data.block);
+      post({ type: "canvas-block-at", seq: data.seq, top: place ? place.top : undefined, height: place ? place.height : undefined });
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -226095,6 +226366,8 @@ ${FRAME_PRESS_SCRIPT}
       if (playing) showDemo(playing, true);
       return;
     }
+    // A canvas is panned and pinched, never read a picture at a time: its pictures open nothing.
+    if (canvasOn) return;
     var picture = target.closest("img");
     if (picture) {
       if (picture.closest("button, summary, label")) return;
@@ -226229,7 +226502,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-R9+T/O6hD75MXSLWDob95R6K0++aXfifS74hDU0NLOQ=";
+  const FRAME_BRIDGE_SHA256 = "sha256-aWGdqChD1o23TTxVJ/XMPY9OHxI+bRmLKK8x84JbliU=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",
@@ -237119,6 +237392,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     activated = false;
     revealSeq = 0;
     revealing;
+    placeSeq = 0;
+    placing;
     findSeq = 0;
     findMarks = 0;
     finding;
@@ -237413,6 +237688,18 @@ ${FRAME_KEYBOARD_SCRIPT}
         case "expand":
           this.spec.onExpand?.(message.index, message.state);
           return;
+        case "canvas-view":
+          if (message.document === this.documentId)
+            this.spec.onCanvasView?.(message.block, message.blocks);
+          return;
+        case "canvas-block-at": {
+          const pending = this.placing;
+          if (!pending || message.document !== this.documentId || message.seq !== pending.seq) return;
+          pending.resolve(
+            message.top !== void 0 && message.height !== void 0 ? { top: message.top, height: message.height } : void 0
+          );
+          return;
+        }
         case "escape":
           if (message.document === this.documentId) this.spec.onEscape?.();
           return;
@@ -237520,6 +237807,26 @@ ${FRAME_KEYBOARD_SCRIPT}
     revealAnnotation(target, picture) {
       const offer = this.spec.revision?.offerId;
       return offer ? this.reveal(offer, target.start, false, target.span, picture) : Promise.resolve(void 0);
+    }
+    /**
+     * Where the body's nth block is, for a card to scroll to where its canvas
+     * copy rested; undefined when the document is not born, has no such block
+     * or does not answer.
+     */
+    canvasBlockPlace(block) {
+      if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(void 0);
+      this.placing?.resolve(void 0);
+      const seq = ++this.placeSeq;
+      return new Promise((resolve) => {
+        const finish = (place) => {
+          globalThis.clearTimeout(timer);
+          if (this.placing?.seq === seq) this.placing = void 0;
+          resolve(place);
+        };
+        const timer = globalThis.setTimeout(() => finish(void 0), FRAME_COLLECT_TIMEOUT_MS);
+        this.placing = { seq, resolve: finish };
+        this.port.post({ fm: V, type: "canvas-block", document: this.documentId, seq, block });
+      });
     }
     /** Reveal a known target on this exact offer; a retired or silent document answers nothing. */
     reveal(offerId, start, keyboard, span, picture) {
@@ -237745,6 +238052,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         this.spec.onAsking?.(void 0);
       }
       this.revealing?.resolve(void 0);
+      this.placing?.resolve(void 0);
       this.questioning?.resolve(void 0);
       for (const resolve of this.collecting.values()) resolve(void 0);
       this.collecting.clear();
@@ -237828,6 +238136,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     retireDocument() {
       this.revealing?.resolve(void 0);
+      this.placing?.resolve(void 0);
       if (!this.documentId) return;
       this.spec.onTyping?.(void 0);
       this.spec.onAsking?.(void 0);

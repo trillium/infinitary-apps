@@ -8,6 +8,8 @@ import { mergeCatalog } from "./lib/catalogs.mjs";
 import { entriesTouching, entryPaths, hasConflictMarkers, parseConflicts } from "./lib/conflicts.mjs";
 import { spliceDoc } from "./lib/docs.mjs";
 import { makeGit, run } from "./lib/git.mjs";
+import { DEFAULT_HOST, DEFAULT_MODEL, localModel } from "./lib/local.mjs";
+import { routeFiles } from "./lib/route.mjs";
 import { presentAnchors, survivalAll } from "./lib/survival.mjs";
 import { train, trainingCommits } from "./lib/train.mjs";
 
@@ -40,6 +42,11 @@ function parseArgs(argv) {
     else if (a === "--result") opts.result = argv[++i];
     else if (a === "--ours") opts.ours = argv[++i];
     else if (a === "--compare") opts.compare = argv[++i];
+    else if (a === "--model") opts.model = argv[++i];
+    else if (a === "--ollama") opts.ollama = argv[++i];
+    else if (a === "--no-model") opts.noModel = true;
+    else if (a === "--no-propose") opts.noPropose = true;
+    else if (a === "--dry-run") opts.dryRun = true;
     else throw new Error(`unknown argument ${a}`);
   }
   return opts;
@@ -333,7 +340,7 @@ function compareTo(git, root, commit, languages) {
   return differing;
 }
 
-function main() {
+async function main() {
   requireNode();
   const opts = parseArgs(process.argv.slice(2));
   const root = run("git", ["rev-parse", "--show-toplevel"]).stdout.trim();
@@ -350,13 +357,15 @@ function main() {
     return report(opts, r, 0);
   }
 
+  if (opts.command === "route") return routeCommand(opts, git, root);
+
   if (opts.command === "finish") {
     const base = git.out(["merge-base", "HEAD", "MERGE_HEAD"]).trim();
     const r = finishPipeline({ git, root, upstream: "MERGE_HEAD", resultRev: null, ours: "HEAD", base, finishing: true });
     return report(opts, r, 0);
   }
 
-  if (opts.command !== "run") throw new Error("usage: merge-helper.mjs run|finish|check [options] (see README.md)");
+  if (opts.command !== "run") throw new Error("usage: merge-helper.mjs run|route|finish|check [options] (see README.md)");
 
   if (git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status === 0) {
     throw new Error("a merge is already in progress; use `finish`, or git merge --abort first");
@@ -390,6 +399,29 @@ function main() {
   return report(opts, r, 0);
 }
 
+/** The hunk router, after `run`: it writes the hunks the rules and the local model both call safe and lists the rest. */
+async function routeCommand(opts, git, root) {
+  if (git(["rev-parse", "-q", "--verify", "MERGE_HEAD"]).status !== 0) throw new Error("route needs a merge in progress; run `run` first");
+  const languages = languageFolders(root);
+  const candidates = unmerged(git).filter((p) => classify(p, generatedSet(git, [p]), languages) === "hand" && !p.startsWith(".capabilities/"));
+  const files = candidates.filter((p) => existsSync(join(root, p)) && hasConflictMarkers(readFileSync(join(root, p), "utf8")));
+  let model = null;
+  let modelNote = null;
+  if (opts.noModel) modelNote = "--no-model: no hunk can be called safe, so none is written";
+  else {
+    const client = localModel({ host: opts.ollama ?? DEFAULT_HOST, model: opts.model ?? DEFAULT_MODEL });
+    modelNote = await client.available();
+    if (modelNote === null) model = client;
+    else log(`route: ${modelNote}; every hunk goes to the work list`);
+  }
+  const r = await routeFiles({ root, files, model, modelNote, propose: !opts.noPropose, dryRun: opts.dryRun });
+  r.dryRun = Boolean(opts.dryRun);
+  const text = `${JSON.stringify(r, null, 2)}\n`;
+  if (opts.out) writeFileSync(opts.out, text);
+  process.stdout.write(text);
+  log(`route: ${r.summary.written} written, ${r.summary.workList} left, ${r.summary.proposals} proposed`);
+}
+
 function report(opts, r, code) {
   const out = {
     summary: {
@@ -421,7 +453,7 @@ function report(opts, r, code) {
 }
 
 try {
-  main();
+  await main();
 } catch (e) {
   log(`merge-helper: ${e.message}`);
   process.exitCode = 2;

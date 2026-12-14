@@ -1,6 +1,7 @@
 import type { InvokeResponse } from "@shared/ipc";
+import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack } from "./stack";
@@ -10,6 +11,9 @@ import { openSize, openWindow } from "./window";
 // web view": the card list draws a heading per project over its rows while
 // they are about two projects or more, lined up with the rows, and its keys
 // step through the rows in the order they are drawn.
+// Source too: the defect that stepping onto a group's first row, in a list
+// long enough to scroll, left its heading cut off above it. The goal is the
+// heading in sight with its row.
 
 const PROJECTS = [
   { repoId: "repo-inf", name: "infinitary", key: "INF" },
@@ -107,6 +111,25 @@ test("the card list groups its rows by project, and its keys step through them a
     await userEvent.keyboard(key);
     await expect.poll(litRow, { message: `${key} lights ${lit}` }).toBe(lit);
   }
+
+  // Section: in the smallest window the rows scroll; going round from the
+  // last row onto the first shows the first group's heading whole above it.
+  await page.viewport(SMALLEST_WINDOW.width, SMALLEST_WINDOW.height);
+  const scroller = document.querySelector<HTMLElement>(
+    "[data-card-list-resting] [data-card-list-rows]",
+  );
+  if (!scroller) throw new Error("The list drew no rows to scroll");
+  await expect.poll(() => scroller.scrollHeight > scroller.clientHeight).toBe(true);
+  await userEvent.keyboard("{End}");
+  await expect.poll(litRow).toBe("card-lab-1");
+  await expect.poll(() => scroller.scrollTop).toBeGreaterThan(0);
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.poll(litRow).toBe("card-web-1");
+  const firstHead = scroller.querySelector<HTMLElement>("[data-card-list-group-head]");
+  if (!firstHead) throw new Error("The first group drew no heading");
+  await expect
+    .poll(() => firstHead.getBoundingClientRect().top - scroller.getBoundingClientRect().top)
+    .toBeGreaterThanOrEqual(0);
 
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

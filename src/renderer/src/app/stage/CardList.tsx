@@ -204,6 +204,10 @@ export function CardList({
 
   useLayoutEffect(() => {
     const row = listRef.current?.querySelector<HTMLElement>(`[data-list-index="${litIndex}"]`);
+    // A group's first row brings its heading into sight first, so a row
+    // stepped onto never shows without the project it sits under.
+    const head = row?.previousElementSibling;
+    if (head?.hasAttribute("data-card-list-group-head")) head.scrollIntoView({ block: "nearest" });
     row?.scrollIntoView({ block: "nearest" });
   }, [litIndex]);
 

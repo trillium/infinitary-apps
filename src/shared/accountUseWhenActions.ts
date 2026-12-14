@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { accountUseWhenSchema } from "./accountUseWhen";
+import { accountUseWhenSchema, preferForSchema } from "./accountUseWhen";
 import type { ActionLine } from "./actions";
 import { withOptional } from "./withOptional";
 
@@ -31,6 +31,8 @@ export const accountUseWhenLines = {
       `account ${v.accountId} used ${v.rule === null ? "by the rules, always" : "by its rule"}`,
   },
 } satisfies Record<string, ActionLine>;
+
+export const preferEndSchema = preferForSchema.optional();
 
 /**
  * account-prefer's request to `inf:accounts:pin`, whose handler reads its

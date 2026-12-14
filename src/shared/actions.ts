@@ -2,8 +2,7 @@ import { cutText } from "@shared/textCut";
 import { z } from "zod";
 import type { AccountView } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
-import { preferForSchema } from "./accountUseWhen";
-import { accountUseWhenLines, preferRequest } from "./accountUseWhenActions";
+import { accountUseWhenLines, preferEndSchema, preferRequest } from "./accountUseWhenActions";
 import { allowanceReaderOfferLines } from "./allowanceReaderOfferActions";
 import { ambientLines } from "./ambientActions";
 import { appearanceLines } from "./appearanceActions";
@@ -1474,7 +1473,7 @@ const actionLines = {
       provider: z.string().min(1),
       accountId: z.string().min(1).nullable(),
       deviceId: z.string().min(1).max(64).optional(),
-      end: preferForSchema.optional(),
+      end: preferEndSchema,
     }),
     line: "Prefer an account of a provider for crew work; null clears the preference. end is hour or switched (until switched back, the default). While it holds, the account serves crew work outside its own Use when rules, never past pause, spent, withheld, Use on or its agent cap. The first mate's own account is firstmate-account. For a computer that runs work, also pass its deviceId: its preference covers only crew work there, from device-sign-in's state.",
     toRequest: preferRequest,

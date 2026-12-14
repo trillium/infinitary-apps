@@ -3924,10 +3924,13 @@
 "secretsAskStillNoKeyringHow" = "Vuelve a pulsar Configurar llavero y elige una contraseña en el aviso del ordenador Linux.";
 "secretsAskStillNoKeyringTitle" = "Tu almacén de secretos sigue sin llavero";
 "secretsAskStillNoStoreTitle" = "Sigue sin haber almacén de secretos";
+"secretsAskStillUnreadableTitle" = "Secretos sigue sin poder leer su clave";
 "secretsAskTitleOne" = "¿Añadir %1$@ a Secretos?";
 "secretsAskTitleTwo" = "¿Añadir %1$@ y %2$@ a Secretos?";
 "secretsAskUnavailable" = "Secretos no pudo guardar esto ahora. No se guardó nada; vuelve a intentar Guardar.";
 "secretsAskUnlock" = "Desbloquear";
+"secretsAskUnreadableHow" = "Secretos no pudo leer la clave que guarda en el almacén de secretos de tu sistema, así que aún no puede guardar nada. Desbloquea o repara el almacén de secretos y pulsa Comprobar de nuevo. Si la clave se perdió, abre Ajustes → Secretos para recuperarla.";
+"secretsAskUnreadableTitle" = "Secretos no puede leer su clave";
 "secretsBringApproveHere" = "Esta importación da una clave guardada a su programa, así que necesita tu aprobación desde un teléfono, Mac o PC con Windows configurado para aprobar usos de secretos, o desde la computadora del primer oficial. No se ejecutó nada.";
 "secretsBringCannotEmpty" = "Está vacío en el origen, así que no se puede guardar.";
 "secretsBringCannotNotText" = "No es texto, así que no se puede guardar.";

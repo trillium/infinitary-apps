@@ -21,6 +21,8 @@ export const placedSecretsSchema = z.object({
       environment: z.string().optional(),
     }),
   ),
+  /** Where storage stands on the home, beside the list; absent from a home built before it (`secrets-storage-state`). */
+  storage: z.enum(["open", "locked", "key-unreadable", "opening"]).optional(),
 });
 
 /** A file a recipient there binds, by its real path and the digest of what runs. */

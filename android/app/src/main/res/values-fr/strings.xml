@@ -4776,6 +4776,7 @@
     <string name="secretsAskStillNoKeyringHow">Appuyez de nouveau sur Configurer le trousseau et choisissez un mot de passe dans l\'invite de l\'ordinateur Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">Votre stockage des secrets n\'a toujours pas de trousseau</string>
     <string name="secretsAskStillNoStoreTitle">Toujours aucun stockage des secrets</string>
+    <string name="secretsAskStillUnreadableTitle">Secrets ne peut toujours pas lire sa clé</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Ajouter %1$s secret ?</item>
         <item quantity="many">Ajouter %1$s secrets ?</item>
@@ -4785,6 +4786,8 @@
     <string name="secretsAskTitleTwo">Ajouter %1$s et %2$s à Secrets ?</string>
     <string name="secretsAskUnavailable">Secrets n’a pas pu enregistrer cela pour l’instant. Rien n’a été enregistré ; réessayez Enregistrer.</string>
     <string name="secretsAskUnlock">Déverrouiller</string>
+    <string name="secretsAskUnreadableHow">Secrets n\'a pas pu lire la clé qu\'il garde dans le stockage des secrets de votre système, donc il ne peut encore rien enregistrer. Déverrouillez ou réparez le stockage des secrets, puis appuyez sur Vérifier à nouveau. Si la clé est perdue, ouvrez Réglages → Secrets pour la récupérer.</string>
+    <string name="secretsAskUnreadableTitle">Secrets ne peut pas lire sa clé</string>
     <string name="secretsBringApproveHere">Cette importation donne une clé conservée à son programme : elle demande donc votre approbation depuis un téléphone, un Mac ou un PC Windows configuré pour approuver l’utilisation des secrets, ou depuis l’ordinateur du second. Rien n’a été lancé.</string>
     <string name="secretsBringCannotEmpty">Vide dans la source, il ne peut donc pas être gardé.</string>
     <string name="secretsBringCannotNotText">Ce n’est pas du texte, il ne peut donc pas être gardé.</string>

@@ -357,7 +357,12 @@ export class CrewToolHooks {
         ...(clientCopy && machines?.takesClientCopy?.(machine)
           ? { clientCopyPage: clientCopy }
           : {}),
-        ...(command ? { secretsCatalog: { list: () => command.list() } } : {}),
+        ...(command ? {
+              secretsCatalog: {
+                list: () => command.list(),
+                ...(command.storage ? { storage: command.storage } : {}),
+              },
+            } : {}),
         // Its uses are decided here and run there (docs/secrets.md, "On a computer that runs work").
         ...(command && secrets?.elsewhere && machines?.takesSecretUses?.(machine)
           ? { secretUses: this.secretUsesThere(secrets.elsewhere(task.id), machine) }

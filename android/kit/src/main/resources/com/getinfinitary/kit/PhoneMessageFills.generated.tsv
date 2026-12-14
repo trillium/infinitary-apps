@@ -4093,11 +4093,14 @@ secretsAskStillLockedTitle
 secretsAskStillNoKeyringHow		
 secretsAskStillNoKeyringTitle		
 secretsAskStillNoStoreTitle		
+secretsAskStillUnreadableTitle		
 secretsAskTitleMany	count	count
 secretsAskTitleOne	name	
 secretsAskTitleTwo	first,second	
 secretsAskUnavailable		
 secretsAskUnlock		
+secretsAskUnreadableHow		
+secretsAskUnreadableTitle		
 secretsBringApproveHere		
 secretsBringCannotEmpty		
 secretsBringCannotNotText		

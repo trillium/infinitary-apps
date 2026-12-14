@@ -5286,6 +5286,7 @@
     <string name="secretsAskStillNoKeyringHow">اضغط «إعداد سلسلة المفاتيح» مرة أخرى واختر كلمة مرور في نافذة حاسوب Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">لا يزال مخزن الأسرار بلا سلسلة مفاتيح</string>
     <string name="secretsAskStillNoStoreTitle">لا يوجد مخزن للأسرار بعد</string>
+    <string name="secretsAskStillUnreadableTitle">لا يزال «الأسرار» غير قادر على قراءة مفتاحه</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="zero">هل تضيف %1$s سر؟</item>
         <item quantity="one">هل تضيف سرًا واحدًا؟</item>
@@ -5298,6 +5299,8 @@
     <string name="secretsAskTitleTwo">هل تضيف %1$s و%2$s إلى الأسرار؟</string>
     <string name="secretsAskUnavailable">تعذّر على الأسرار حفظ هذا الآن. لم يُحفظ شيء؛ جرّب «حفظ» مرة أخرى.</string>
     <string name="secretsAskUnlock">فتح القفل</string>
+    <string name="secretsAskUnreadableHow">لم يستطع «الأسرار» قراءة المفتاح الذي يحتفظ به في مخزن الأسرار بنظامك، لذا لا يمكنه حفظ أي شيء بعد. افتح قفل مخزن الأسرار أو أصلحه ثم اضغط «التحقق مرة أخرى». إذا فُقد المفتاح، فافتح الإعدادات ← الأسرار للاسترداد.</string>
+    <string name="secretsAskUnreadableTitle">لا يستطيع «الأسرار» قراءة مفتاحه</string>
     <string name="secretsBringApproveHere">هذا الجلب يعطي برنامجه مفتاحًا محفوظًا، لذا يحتاج إلى موافقتك من هاتف أو جهاز Mac أو حاسوب Windows مُعَدّ للموافقة على استخدام الأسرار، أو من حاسوب نائب القبطان. لم يُشغَّل شيء.</string>
     <string name="secretsBringCannotEmpty">فارغ في المصدر، لذا لا يمكن الاحتفاظ به.</string>
     <string name="secretsBringCannotNotText">ليس نصًا، لذا لا يمكن الاحتفاظ به.</string>

@@ -4099,11 +4099,14 @@ public enum PhoneMessages {
     public static func `secretsAskStillNoKeyringHow`() -> String { PhoneWords.format("secretsAskStillNoKeyringHow", []) }
     public static func `secretsAskStillNoKeyringTitle`() -> String { PhoneWords.format("secretsAskStillNoKeyringTitle", []) }
     public static func `secretsAskStillNoStoreTitle`() -> String { PhoneWords.format("secretsAskStillNoStoreTitle", []) }
+    public static func `secretsAskStillUnreadableTitle`() -> String { PhoneWords.format("secretsAskStillUnreadableTitle", []) }
     public static func `secretsAskTitleMany`(`count`: Int) -> String { PhoneWords.format("secretsAskTitleMany", [`count`]) }
     public static func `secretsAskTitleOne`(`name`: String) -> String { PhoneWords.format("secretsAskTitleOne", [`name`]) }
     public static func `secretsAskTitleTwo`(`first`: String, `second`: String) -> String { PhoneWords.format("secretsAskTitleTwo", [`first`, `second`]) }
     public static func `secretsAskUnavailable`() -> String { PhoneWords.format("secretsAskUnavailable", []) }
     public static func `secretsAskUnlock`() -> String { PhoneWords.format("secretsAskUnlock", []) }
+    public static func `secretsAskUnreadableHow`() -> String { PhoneWords.format("secretsAskUnreadableHow", []) }
+    public static func `secretsAskUnreadableTitle`() -> String { PhoneWords.format("secretsAskUnreadableTitle", []) }
     public static func `secretsBringApproveHere`() -> String { PhoneWords.format("secretsBringApproveHere", []) }
     public static func `secretsBringCannotEmpty`() -> String { PhoneWords.format("secretsBringCannotEmpty", []) }
     public static func `secretsBringCannotNotText`() -> String { PhoneWords.format("secretsBringCannotNotText", []) }
@@ -11304,11 +11307,14 @@ extension PhoneWords {
         "secretsAskStillNoKeyringHow": [],
         "secretsAskStillNoKeyringTitle": [],
         "secretsAskStillNoStoreTitle": [],
+        "secretsAskStillUnreadableTitle": [],
         "secretsAskTitleMany": ["count"],
         "secretsAskTitleOne": ["name"],
         "secretsAskTitleTwo": ["first", "second"],
         "secretsAskUnavailable": [],
         "secretsAskUnlock": [],
+        "secretsAskUnreadableHow": [],
+        "secretsAskUnreadableTitle": [],
         "secretsBringApproveHere": [],
         "secretsBringCannotEmpty": [],
         "secretsBringCannotNotText": [],

@@ -4436,6 +4436,7 @@
     <string name="secretsAskStillNoKeyringHow">請再次按「設定金鑰圈」，並在這台 Linux 電腦的提示中選擇一個密碼。</string>
     <string name="secretsAskStillNoKeyringTitle">你的機密儲存區仍然沒有金鑰圈</string>
     <string name="secretsAskStillNoStoreTitle">仍然沒有機密儲存區</string>
+    <string name="secretsAskStillUnreadableTitle">機密仍無法讀取它的金鑰</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">新增 %1$s 個機密？</item>
     </plurals>
@@ -4443,6 +4444,8 @@
     <string name="secretsAskTitleTwo">將 %1$s 和 %2$s 新增到機密？</string>
     <string name="secretsAskUnavailable">機密暫時無法儲存它。沒有儲存任何內容；請再試一次儲存。</string>
     <string name="secretsAskUnlock">解鎖</string>
+    <string name="secretsAskUnreadableHow">機密無法讀取存放在系統機密儲存區中的金鑰，所以暫時無法儲存任何內容。請解鎖或修復機密儲存區，然後按「再次檢查」。如果金鑰已遺失，請打開設定 → 機密進行復原。</string>
+    <string name="secretsAskUnreadableTitle">機密無法讀取它的金鑰</string>
     <string name="secretsBringApproveHere">這次帶入會把保存的金鑰交給它的程式，所以需要你在已設定為核准使用機密的手機、Mac 或 Windows 電腦 上核准，或在大副所在的電腦上核准。沒有執行任何內容。</string>
     <string name="secretsBringCannotEmpty">在來源中為空，因此無法保存。</string>
     <string name="secretsBringCannotNotText">不是文字，因此無法保存。</string>

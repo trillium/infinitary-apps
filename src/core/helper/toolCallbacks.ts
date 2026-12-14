@@ -28,6 +28,7 @@ import { PLACED_RELEASE_FILE_REFUSAL } from "../forge";
 import type { TaskIntegrations } from "../integrations";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { verifyKeptValidationEvidenceSync } from "../pi/validationEvidence";
+import { storageWords } from "../secrets/commandWords";
 import type { SecretsCatalog } from "../secrets/requests";
 import { answersInWords, fieldsOf, forwardedCallbacks } from "../session/toolCrossing";
 import { CardRefusedError, type CrewmateToolDelegate } from "../session/tools";
@@ -554,13 +555,28 @@ const INTEGRATIONS_ASK_AHEAD = contractChange("integrations-ask-ahead");
  * receipt or approval here, so no value or custody reaches this computer.
  */
 export function secretsCommand(asks: TaskAsks): SecretsCatalog {
+  const read = async () =>
+    placedSecretsSchema.parse(
+      await asks.withDeadline("inf:work:secrets", (deadline) =>
+        asks.call("inf:work:secrets", { callId: randomUUID(), input: {} }, deadline),
+      ),
+    );
+  // A command reads the state and then the list: one answer from the home serves both.
+  let fresh: Awaited<ReturnType<typeof read>> | undefined;
   return {
-    list: async () =>
-      placedSecretsSchema.parse(
-        await asks.withDeadline("inf:work:secrets", (deadline) =>
-          asks.call("inf:work:secrets", { callId: randomUUID(), input: {} }, deadline),
-        ),
-      ).secrets,
+    list: async () => {
+      const answer = fresh ?? (await read());
+      fresh = undefined;
+      return answer.secrets;
+    },
+    // The home's own state and the words for it, so an empty list there is not read as nothing kept.
+    storage: async () => {
+      fresh = await read();
+      const { storage } = fresh;
+      return storage === undefined || storage === "open"
+        ? { state: "open" as const }
+        : { state: storage, help: storageWords(storage) };
+    },
   };
 }
 

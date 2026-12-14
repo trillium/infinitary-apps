@@ -22,6 +22,7 @@ import {
   type WaitingSecretAsk,
 } from "./asks";
 import { SECRET_ASK_WORDS } from "./commandWords";
+import { OPENING_STORAGE, storageOf } from "./storageState";
 import type { CustodySetup } from "./custody";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
@@ -34,8 +35,17 @@ type AskOwner = { protected: ProtectedSecrets };
  * first key needs (`CustodySetup`); a `still-` reading follows a press that
  * left it so. Each of these holds its step in Save's place.
  */
-type Standing = "locked" | "stillLocked" | CustodySetup | `still-${CustodySetup}`;
-type Trouble = Standing | "recovery" | "unavailable" | "stale";
+type Standing =
+  | "locked"
+  | "stillLocked"
+  | CustodySetup
+  | `still-${CustodySetup}`
+  /** The key was lost or replaced: only Settings' recovery repairs it, so the card offers no Save. */
+  | "recovery"
+  /** The store cannot read its key: Check again reads it once more, and no Save is offered until it can. */
+  | "unreadable"
+  | "stillUnreadable";
+type Trouble = Standing | "unavailable" | "stale";
 
 /** The store's own reading of what it lacks, from the card's step. */
 function setupOf(trouble: Trouble | undefined): CustodySetup | undefined {
@@ -49,7 +59,10 @@ async function standing(owner: AskOwner | undefined): Promise<Standing | undefin
   if (!owner) return undefined;
   const state = await owner.protected.status().catch(() => "unavailable" as const);
   if (state === "locked") return "locked";
-  return owner.protected.setup(state).catch(() => undefined);
+  const setup = await owner.protected.setup(state).catch(() => undefined);
+  if (setup) return setup;
+  if (state === "lost" || state === "tampered") return "recovery";
+  return state === "unavailable" ? "unreadable" : undefined;
 }
 
 /**
@@ -84,6 +97,8 @@ export type AskHost = {
   offers: Map<string, Pass>;
   /** The protected owner, opened (and set up, with `initialize`) when it is not open yet. */
   ready: (initialize?: boolean) => Promise<AskOwner | undefined>;
+  /** As `ready`, or `opening` once the store has taken too long to open for a command to wait on it. */
+  readyWithin: (initialize?: boolean) => Promise<AskOwner | undefined | "opening">;
   now: () => number;
   /** The owner open now, without opening one. */
   owner: () => AskOwner | undefined;
@@ -126,7 +141,15 @@ export class SecretAsks {
     if (!validSecretAsk(copied)) throw new Error("Invalid ask.");
     if (!this.host.options.open)
       return { ask: copied.id, state: "unavailable", help: SECRET_ASK_WORDS.notOffered };
-    const owner = await this.host.ready().catch(() => undefined);
+    const within = await this.host.readyWithin().catch(() => undefined);
+    if (within === "opening")
+      return {
+        ask: copied.id,
+        state: "unavailable",
+        help: OPENING_STORAGE.help ?? "",
+        storage: "opening",
+      };
+    const owner = within;
     const key = SecretAskBook.key(task, copied.id);
     const waiting = this.asks.get(key);
     if (waiting) {
@@ -153,8 +176,16 @@ export class SecretAsks {
       const place = secret.place?.trim() ?? "";
       if (secret.replace !== undefined) {
         // The card names the kept secret and its version, so it must be read now.
-        if (!entries)
-          return { ask: copied.id, state: "unavailable", help: SECRET_ASK_WORDS.cannotRead };
+        if (!entries) {
+          // The store's own state and repair, as a list and a bring name them.
+          const stood = storageOf(state ?? "unavailable");
+          return {
+            ask: copied.id,
+            state: "unavailable",
+            help: stood.help ?? SECRET_ASK_WORDS.cannotRead,
+            storage: stood.state,
+          };
+        }
         const entry = entries.find((one) => one.ref === secret.replace);
         if (!entry)
           return { ask: copied.id, state: "unavailable", help: SECRET_ASK_WORDS.noSuchSecret };
@@ -266,6 +297,9 @@ export class SecretAsks {
     this.raises.set(ask.key, raise);
     const setup = setupOf(trouble);
     const locked = trouble === "locked" || trouble === "stillLocked";
+    const unreadable = trouble === "unreadable" || trouble === "stillUnreadable";
+    // Neither can keep a value now, so the card offers no Save until the repair.
+    const cannotKeep = unreadable || trouble === "recovery";
     // Where the store's prompt has no screen, the card opens none: it says so instead.
     // The reading waits on systemctl, so it comes before the passes change, and
     // a raise that a newer one overtook meanwhile, or an ask that ended, raises nothing.
@@ -284,15 +318,19 @@ export class SecretAsks {
       place: "card",
       run: async () => this.endAsk(ask.key, { ask: ask.id, state: "not-kept" }),
     });
-    const unlock =
-      (locked || setup) && this.host.options.unlock && !noScreen ? randomUUID() : undefined;
+    const unlock = unreadable
+      ? randomUUID()
+      : (locked || setup) && this.host.options.unlock && !noScreen
+        ? randomUUID()
+        : undefined;
     if (unlock)
       this.host.offers.set(unlock, {
         group,
         place: "card",
         run: async () => {
           // With no store, Check again only reads it again: no prompt can help.
-          const unlocked = setup === "no-store" ? false : await this.host.options.unlock?.();
+          const unlocked =
+            setup === "no-store" || unreadable ? false : await this.host.options.unlock?.();
           const owner = this.host.owner();
           if (owner && owner.protected.availability !== "available") this.host.letGo();
           const now = unlocked
@@ -304,13 +342,15 @@ export class SecretAsks {
           const still =
             now === "locked" && locked
               ? "stillLocked"
-              : now && now === setup
+              : now === "unreadable" && unreadable
+                ? "stillUnreadable"
+                : now && now === setup
                 ? (`still-${now}` as const)
                 : now;
           await this.raiseAsk(current, still);
         },
       });
-    const keep = unlock ? undefined : randomUUID();
+    const keep = unlock || cannotKeep ? undefined : randomUUID();
     if (keep)
       this.host.offers.set(keep, { group, run: async () => {}, place: "keep", ask: ask.key });
     const offer: SecretKeepOffer = {
@@ -332,6 +372,9 @@ export class SecretAsks {
       lock = words.lock(trouble === "stillLocked", mac);
       // Where nothing can unlock it, the card says so and keeps Save, as before.
       if (!unlock && !answered) notice = lock.title;
+    } else if (unreadable) {
+      lock = words.unreadable(trouble === "stillUnreadable");
+      if (!answered) notice = lock.title;
     } else if (trouble && !answered)
       notice = words[trouble as "recovery" | "unavailable" | "stale"];
     if (noScreen) notice = words.noScreen(this.host.options.homeName?.() ?? HOME.The);
@@ -357,7 +400,11 @@ export class SecretAsks {
           ? [
               {
                 id: unlock,
-                label: setup ? words.setup(setup, false).button : words.unlock,
+                label: unreadable
+                  ? words.unreadable(false).button
+                  : setup
+                    ? words.setup(setup, false).button
+                    : words.unlock,
                 default: true,
                 variant: "primary" as const,
                 effect: { kind: "host" as const, op: "secrets-decision" as const, arg: unlock },
@@ -458,7 +505,14 @@ export class SecretAsks {
     values.clear();
     const kept: KeptSecret[] = [];
     const left: WaitingSecretAsk["fields"] = [];
-    let trouble: "locked" | CustodySetup | "recovery" | "unavailable" | "stale" | undefined;
+    let trouble:
+      | "locked"
+      | CustodySetup
+      | "recovery"
+      | "unreadable"
+      | "unavailable"
+      | "stale"
+      | undefined;
     try {
       const owner = await this.host.ready(true).catch(() => undefined);
       const state = owner
@@ -477,7 +531,7 @@ export class SecretAsks {
               ? setup
               : state === "lost" || state === "tampered"
                 ? "recovery"
-                : "unavailable";
+                : "unreadable";
         // As Unlock does: only an owner that is itself no longer open is let go,
         // never one whose custody locked while its uses still wait or run.
         if (owner && owner.protected.availability !== "available") this.host.letGo();
@@ -563,7 +617,7 @@ export class SecretAsks {
     return {
       kept: false,
       words:
-        trouble === "locked" || setupOf(trouble)
+        trouble === "locked" || trouble === "unreadable" || setupOf(trouble)
           ? SECRET_ASK_CARD_WORDS.notSaved
           : SECRET_ASK_CARD_WORDS[trouble as "recovery" | "unavailable" | "stale"],
     };

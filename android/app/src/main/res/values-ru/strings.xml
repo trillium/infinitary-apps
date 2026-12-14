@@ -4946,6 +4946,7 @@
     <string name="secretsAskStillNoKeyringHow">Снова нажмите «Настроить связку ключей» и задайте пароль в запросе на компьютере с Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">В вашем хранилище секретов всё ещё нет связки ключей</string>
     <string name="secretsAskStillNoStoreTitle">Хранилища секретов всё ещё нет</string>
+    <string name="secretsAskStillUnreadableTitle">Секреты всё ещё не могут прочитать свой ключ</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Добавить %1$s секрет?</item>
         <item quantity="few">Добавить %1$s секрета?</item>
@@ -4956,6 +4957,8 @@
     <string name="secretsAskTitleTwo">Добавить %1$s и %2$s в Секреты?</string>
     <string name="secretsAskUnavailable">Сейчас не удалось сохранить это в Секреты. Ничего не сохранено; нажмите «Сохранить» ещё раз.</string>
     <string name="secretsAskUnlock">Разблокировать</string>
+    <string name="secretsAskUnreadableHow">Секреты не смогли прочитать ключ из системного хранилища секретов, поэтому пока ничего сохранить нельзя. Разблокируйте или почините хранилище секретов, затем нажмите «Проверить снова». Если ключ утерян, откройте Настройки → Секреты, чтобы восстановить.</string>
+    <string name="secretsAskUnreadableTitle">Секреты не могут прочитать свой ключ</string>
     <string name="secretsBringApproveHere">Этот перенос передаёт сохранённый ключ своей программе, поэтому нужно ваше одобрение с телефона, Mac или ПК с Windows, настроенного на одобрение использования секретов, или с компьютера старпома. Ничего не запущено.</string>
     <string name="secretsBringCannotEmpty">В источнике пусто, поэтому сохранить нельзя.</string>
     <string name="secretsBringCannotNotText">Это не текст, поэтому сохранить нельзя.</string>

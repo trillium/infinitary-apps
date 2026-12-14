@@ -331,7 +331,7 @@ describe("infinitary-axi mcp --as <name>", () => {
         arguments: { words: "hello" },
       });
       const quick = await mcp.call("tools/list");
-      expect(quick.result?.tools).toHaveLength(23);
+      expect(quick.result?.tools).toHaveLength(25);
       await slow;
     } finally {
       mcp.close();

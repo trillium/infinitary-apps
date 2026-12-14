@@ -22,10 +22,10 @@ import {
   type WaitingSecretAsk,
 } from "./asks";
 import { SECRET_ASK_WORDS } from "./commandWords";
-import { OPENING_STORAGE, storageOf } from "./storageState";
 import type { CustodySetup } from "./custody";
 import type { ProtectedSecrets } from "./protected";
 import { newReference } from "./references";
+import { OPENING_STORAGE, storageOf } from "./storageState";
 
 /** What an ask reads of Secrets' protected owner (`SecretsSettings`' own). */
 type AskOwner = { protected: ProtectedSecrets };
@@ -345,8 +345,8 @@ export class SecretAsks {
               : now === "unreadable" && unreadable
                 ? "stillUnreadable"
                 : now && now === setup
-                ? (`still-${now}` as const)
-                : now;
+                  ? (`still-${now}` as const)
+                  : now;
           await this.raiseAsk(current, still);
         },
       });

@@ -78,12 +78,6 @@ import {
   unlockWithoutPrompt,
 } from "./keyringFromAWindow";
 import type { ProtectedSecrets, ProtectedSecretsOptions, RecoveryRestore } from "./protected";
-import {
-  OPENING_STORAGE,
-  STORAGE_OPENING_MS,
-  type SecretsStorage,
-  storageOf,
-} from "./storageState";
 import { receiptView } from "./receiptView";
 import type { RecoveryFiles } from "./recoveryArchive";
 import { newReference } from "./references";
@@ -104,6 +98,12 @@ import {
 } from "./requests";
 import { SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities, withUse } from "./settingsUseView";
+import {
+  OPENING_STORAGE,
+  type SecretsStorage,
+  STORAGE_OPENING_MS,
+  storageOf,
+} from "./storageState";
 import { cardGroupOf, UseCards } from "./useCards";
 
 /** Why a use card leaves when its last row stopped waiting, as a window reads it. */
@@ -1557,7 +1557,8 @@ export class SecretsSettings {
         const copied = structuredClone(input);
         if (!validInjection(copied)) throw new Error("Invalid injection request.");
         const owner = await this.readyWithin();
-        if (!owner || owner === "opening") return { request: copied.id, state: "unavailable" as const };
+        if (!owner || owner === "opening")
+          return { request: copied.id, state: "unavailable" as const };
         const receipt = await owner.requests.inject(
           { ...copied, id: taskIntent(context.task, copied.id) },
           { task: context.task },

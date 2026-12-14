@@ -102678,6 +102678,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Still no secret store`;
   }
+  function secretsAskStillUnreadableTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يزال «الأسرار» غير قادر على قراءة مفتاحه`;
+      case "de":
+        return `Geheimnisse kann seinen Schlüssel immer noch nicht lesen`;
+      case "es":
+        return `Secretos sigue sin poder leer su clave`;
+      case "fr":
+        return `Secrets ne peut toujours pas lire sa clé`;
+      case "ja":
+        return `シークレットはまだ鍵を読み取れません`;
+      case "ko":
+        return `비밀 정보가 아직 키를 읽을 수 없어요`;
+      case "pt-BR":
+        return `Segredos ainda não consegue ler a chave`;
+      case "ru":
+        return `Секреты всё ещё не могут прочитать свой ключ`;
+      case "vi":
+        return `Bí mật vẫn chưa đọc được khóa của nó`;
+      case "zh-Hans":
+        return `机密仍无法读取它的密钥`;
+      case "zh-Hant":
+        return `機密仍無法讀取它的金鑰`;
+      case "en-XA":
+        return `[Šéçŕéţš šţîļļ çáññöţ ŕéáð îţš ķéý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets still cannot read its key‬`;
+    }
+    return `Secrets still cannot read its key`;
+  }
   function secretsAskTitleMany(input2) {
     const count = formatNumber(input2.count);
     switch (currentLanguage()) {
@@ -102914,6 +102945,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Unlock‬`;
     }
     return `Unlock`;
+  }
+  function secretsAskUnreadableHow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يستطع «الأسرار» قراءة المفتاح الذي يحتفظ به في مخزن الأسرار بنظامك، لذا لا يمكنه حفظ أي شيء بعد. افتح قفل مخزن الأسرار أو أصلحه ثم اضغط «التحقق مرة أخرى». إذا فُقد المفتاح، فافتح الإعدادات ← الأسرار للاسترداد.`;
+      case "de":
+        return `Geheimnisse konnte den Schlüssel im Geheimnisspeicher deines Systems nicht lesen und kann daher noch nichts speichern. Entsperre oder repariere den Geheimnisspeicher und drücke dann Erneut prüfen. Ist der Schlüssel verloren, öffne Einstellungen → Geheimnisse zur Wiederherstellung.`;
+      case "es":
+        return `Secretos no pudo leer la clave que guarda en el almacén de secretos de tu sistema, así que aún no puede guardar nada. Desbloquea o repara el almacén de secretos y pulsa Comprobar de nuevo. Si la clave se perdió, abre Ajustes → Secretos para recuperarla.`;
+      case "fr":
+        return `Secrets n'a pas pu lire la clé qu'il garde dans le stockage des secrets de votre système, donc il ne peut encore rien enregistrer. Déverrouillez ou réparez le stockage des secrets, puis appuyez sur Vérifier à nouveau. Si la clé est perdue, ouvrez Réglages → Secrets pour la récupérer.`;
+      case "ja":
+        return `シークレットは、システムのシークレット保管場所に置いた鍵を読み取れなかったため、まだ何も保存できません。保管場所のロックを解除するか修復してから、「もう一度確認」を押してください。鍵が失われた場合は、設定 → シークレットを開いて復旧してください。`;
+      case "ko":
+        return `비밀 정보가 시스템 비밀 저장소에 둔 키를 읽지 못해서 아직 아무것도 저장할 수 없어요. 비밀 저장소를 잠금 해제하거나 고친 다음 다시 확인을 누르세요. 키를 잃어버렸다면 설정 → 비밀 정보를 열어 복구하세요.`;
+      case "pt-BR":
+        return `Segredos não conseguiu ler a chave que guarda no armazenamento de segredos do seu sistema, então ainda não pode salvar nada. Desbloqueie ou conserte o armazenamento de segredos e toque em Verificar de novo. Se a chave foi perdida, abra Ajustes → Segredos para recuperar.`;
+      case "ru":
+        return `Секреты не смогли прочитать ключ из системного хранилища секретов, поэтому пока ничего сохранить нельзя. Разблокируйте или почините хранилище секретов, затем нажмите «Проверить снова». Если ключ утерян, откройте Настройки → Секреты, чтобы восстановить.`;
+      case "vi":
+        return `Bí mật không đọc được khóa nó giữ trong kho bí mật của hệ thống, nên chưa thể lưu gì. Hãy mở khóa hoặc sửa kho bí mật rồi nhấn Kiểm tra lại. Nếu khóa đã mất, mở Cài đặt → Bí mật để khôi phục.`;
+      case "zh-Hans":
+        return `机密无法读取存放在系统机密存储中的密钥，所以暂时无法保存任何内容。请解锁或修复机密存储，然后按“再次检查”。如果密钥已丢失，请打开设置 → 机密进行恢复。`;
+      case "zh-Hant":
+        return `機密無法讀取存放在系統機密儲存區中的金鑰，所以暫時無法儲存任何內容。請解鎖或修復機密儲存區，然後按「再次檢查」。如果金鑰已遺失，請打開設定 → 機密進行復原。`;
+      case "en-XA":
+        return `[Šéçŕéţš çöûļð ñöţ ŕéáð ţĥé ķéý îţ ķééþš îñ ýöûŕ šýšţéɱ'š šéçŕéţ šţöŕé, šö îţ çáññöţ šáṽé áñýţĥîñĝ ýéţ. Ûñļöçķ öŕ ŕéþáîŕ ţĥé šéçŕéţ šţöŕé, ţĥéñ þŕéšš Çĥéçķ áĝáîñ. Îƒ ţĥé ķéý ŵáš ļöšţ, öþéñ Šéţţîñĝš → Šéçŕéţš ţö ŕéçöṽéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets could not read the key it keeps in your system's secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.‬`;
+    }
+    return `Secrets could not read the key it keeps in your system's secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.`;
+  }
+  function secretsAskUnreadableTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع «الأسرار» قراءة مفتاحه`;
+      case "de":
+        return `Geheimnisse kann seinen Schlüssel nicht lesen`;
+      case "es":
+        return `Secretos no puede leer su clave`;
+      case "fr":
+        return `Secrets ne peut pas lire sa clé`;
+      case "ja":
+        return `シークレットは鍵を読み取れません`;
+      case "ko":
+        return `비밀 정보가 키를 읽을 수 없어요`;
+      case "pt-BR":
+        return `Segredos não consegue ler a chave`;
+      case "ru":
+        return `Секреты не могут прочитать свой ключ`;
+      case "vi":
+        return `Bí mật không đọc được khóa của nó`;
+      case "zh-Hans":
+        return `机密无法读取它的密钥`;
+      case "zh-Hant":
+        return `機密無法讀取它的金鑰`;
+      case "en-XA":
+        return `[Šéçŕéţš çáññöţ ŕéáð îţš ķéý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets cannot read its key‬`;
+    }
+    return `Secrets cannot read its key`;
   }
   function secretsBringApproveHere() {
     switch (currentLanguage()) {
@@ -208457,11 +208550,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     secretsAskStillNoKeyringHow,
     secretsAskStillNoKeyringTitle,
     secretsAskStillNoStoreTitle,
+    secretsAskStillUnreadableTitle,
     secretsAskTitleMany,
     secretsAskTitleOne,
     secretsAskTitleTwo,
     secretsAskUnavailable,
     secretsAskUnlock,
+    secretsAskUnreadableHow,
+    secretsAskUnreadableTitle,
     secretsBringApproveHere,
     secretsBringCannotEmpty,
     secretsBringCannotNotText,
@@ -214373,11 +214469,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secretsAskStillNoKeyringHow": [],
     "secretsAskStillNoKeyringTitle": [],
     "secretsAskStillNoStoreTitle": [],
+    "secretsAskStillUnreadableTitle": [],
     "secretsAskTitleMany": ["count"],
     "secretsAskTitleOne": ["name"],
     "secretsAskTitleTwo": ["first", "second"],
     "secretsAskUnavailable": [],
     "secretsAskUnlock": [],
+    "secretsAskUnreadableHow": [],
+    "secretsAskUnreadableTitle": [],
     "secretsBringApproveHere": [],
     "secretsBringCannotEmpty": [],
     "secretsBringCannotNotText": [],

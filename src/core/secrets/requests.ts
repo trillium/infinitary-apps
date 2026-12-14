@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
-import type { SecretsStorage } from "./storageState";
 import { keepsHostVariable, type LaunchResult, type RecipientFacts } from "./recipient";
+import type { SecretsStorage } from "./storageState";
 
 /** Metadata only. Values never cross this contract. Task labels are not authority (INF-1093). */
 /** One listed secret: metadata only, with the captain's environment label when it has one. */

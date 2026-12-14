@@ -1,5 +1,5 @@
-import type { SecretsStorageState } from "./storageState";
 import type { UseCheck, UseCheckProblem } from "./requests";
+import type { SecretsStorageState } from "./storageState";
 
 /** The one command name, shared by its launcher, help and a granted task's instructions. */
 export const SECRETS_COMMAND = "infinitary-secrets-axi";
@@ -186,6 +186,7 @@ export const SECRET_BRING_WORDS = {
  * an empty list is never read as nothing kept.
  */
 export const SECRETS_STORAGE_WORDS = {
+  // i18n-exempt: served to the asking agent, which reads English
   locked:
     "Secrets storage is locked on the computer that keeps it, so what is kept cannot be listed or used, and an empty list does not mean nothing is kept. The captain unlocks it with Unlock on a Secrets card or in Settings → Secrets. Say so in your report, or ask again later.",
   /** The store cannot read its key: the system secret store failed or is not set up. Check again reads it once more. */
@@ -196,6 +197,7 @@ export const SECRETS_STORAGE_WORDS = {
   // i18n-exempt: served to the asking agent, which reads English
   keyLost:
     "Secrets can no longer read its key on the computer that keeps it (it was lost or replaced), so what is kept cannot be listed or used, and an empty list does not mean nothing is kept. The captain restores a backup or starts over in Settings → Secrets, under Secrets recovery. Say so in your report.",
+  // i18n-exempt: served to the asking agent, which reads English
   opening:
     "Secrets storage is still opening on the computer that keeps it, so the list is not known yet. Ask again in a minute.",
 } as const;

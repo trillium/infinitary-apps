@@ -1,6 +1,5 @@
 import { AxiError } from "axi-sdk-js";
 import type { SecretAskAnswer, SecretAskStatus } from "../secrets/asks";
-import type { SecretsStorageState } from "../secrets/storageState";
 import { type SecretAskInput, secretAskHowProblem, validSecretAsk } from "../secrets/asks";
 import {
   type SecretBringRequest,
@@ -15,6 +14,7 @@ import {
   type UseReceipt,
   validInjection,
 } from "../secrets/requests";
+import type { SecretsStorageState } from "../secrets/storageState";
 import type { AxiCommand, TaskAxiCli } from "./cli";
 import type { ChannelReply } from "./protocol";
 

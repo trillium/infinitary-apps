@@ -269,9 +269,9 @@ describe("an ask on storage that cannot keep it now", () => {
       pass: "",
     };
     f.custody.state = "unavailable";
-    expect(await f.settings.keep({ pass, values: [{ field: "s1", value: "sk_invented" }] })).toEqual(
-      { kept: false, words: SECRET_ASK_CARD_WORDS.notSaved },
-    );
+    expect(
+      await f.settings.keep({ pass, values: [{ field: "s1", value: "sk_invented" }] }),
+    ).toEqual({ kept: false, words: SECRET_ASK_CARD_WORDS.notSaved });
     expect(f.labels()).toEqual([
       SECRET_ASK_CARD_WORDS.dontSave,
       SECRET_ASK_CARD_WORDS.unreadable(false).button,

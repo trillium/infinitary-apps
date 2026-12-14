@@ -213,12 +213,14 @@ async function answerInWords(
       const storage = await catalog.storage?.();
       return {
         ...(storage ? { storage: storage.state } : {}),
-        secrets: (storage?.state === "opening" ? [] : await catalog.list()).map(({ ref, label, version, environment }) => ({
-          ref,
-          label,
-          version,
-          ...(environment !== undefined ? { environment } : {}),
-        })),
+        secrets: (storage?.state === "opening" ? [] : await catalog.list()).map(
+          ({ ref, label, version, environment }) => ({
+            ref,
+            label,
+            version,
+            ...(environment !== undefined ? { environment } : {}),
+          }),
+        ),
       };
     }
     // The files command there, answered by this Mac as for a crewmate of its own (docs/files.md).

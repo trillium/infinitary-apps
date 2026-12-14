@@ -45,7 +45,6 @@ import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
 import { hostPlatform } from "../platform";
 import type { SecretAskInput } from "../secrets/asks";
 import type { SecretBringRequest } from "../secrets/bring";
-import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import {
   checkWords,
   SECRET_ASK_WORDS,
@@ -61,6 +60,7 @@ import {
   type SecretsCommand,
   type UseCheckInput,
 } from "../secrets/requests";
+import type { SecretsStorage, SecretsStorageState } from "../secrets/storageState";
 import type { BoundTool } from "../session/tools";
 import type { TaskStopsAnswer, TaskStopsCommand } from "../tasks/taskStops";
 import { answerAppToolOp } from "./appToolCalls";
@@ -1340,7 +1340,8 @@ export class AxiChannel {
         case "secrets.show": {
           const ref = (message.input as { ref: string }).ref;
           const storage = await catalog.storage?.();
-          if (storage && storage.state !== "open") return { unavailable: true, ...storedAnswer(storage) };
+          if (storage && storage.state !== "open")
+            return { unavailable: true, ...storedAnswer(storage) };
           const secret = (await catalog.list()).find((secret) => secret.ref === ref);
           return secret ? { secret } : { unavailable: true };
         }

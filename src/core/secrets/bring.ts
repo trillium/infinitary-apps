@@ -2,17 +2,17 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
-import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
-import { hostPlatform } from "../platform";
 import {
   SECRET_BRING_CARD_WORDS,
   type SecretBringAnswer,
   type SecretBringInput,
   type SecretBringOffer,
 } from "@shared/secretBring";
+import { SECRET_ASK_CARD_WORDS } from "@shared/secrets";
 import type { PlacedSecretBringAnswer, PlacedSecretBringInput } from "@shared/workSecrets";
 import { z } from "zod";
 import { askedFromAView } from "../askedFromAView";
+import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
 import type { ChallengeNonce, RemoteDecision } from "./approvals";
 import { bringCardBody, bringCardId, bringCardTitle } from "./bringCard";
@@ -775,7 +775,8 @@ export class SecretBrings {
   private async lockedStanding(still: boolean): Promise<{ notice: string; unlockable: boolean }> {
     const lock = SECRET_ASK_CARD_WORDS.lock(still, hostPlatform() === "darwin");
     const unlockable =
-      this.options.unlock !== undefined && (await this.options.screen?.().catch(() => true)) !== false;
+      this.options.unlock !== undefined &&
+      (await this.options.screen?.().catch(() => true)) !== false;
     return { notice: `${lock.title}. ${lock.how}`, unlockable };
   }
 
@@ -865,30 +866,30 @@ export class SecretBrings {
               ]
             : []
           : reading
-          ? [
-              {
-                id: go,
-                label: words.read,
-                default: true,
-                variant: "primary" as const,
-                effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
-              },
-            ]
-          : pickable
             ? [
                 {
                   id: go,
-                  label: words.bring,
+                  label: words.read,
                   default: true,
                   variant: "primary" as const,
-                  effect: {
-                    kind: "host" as const,
-                    op: "secrets-bring" as const,
-                    arg: JSON.stringify(offer),
-                  },
+                  effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
                 },
               ]
-            : []),
+            : pickable
+              ? [
+                  {
+                    id: go,
+                    label: words.bring,
+                    default: true,
+                    variant: "primary" as const,
+                    effect: {
+                      kind: "host" as const,
+                      op: "secrets-bring" as const,
+                      arg: JSON.stringify(offer),
+                    },
+                  },
+                ]
+              : []),
       ],
     });
   }

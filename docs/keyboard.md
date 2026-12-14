@@ -827,8 +827,8 @@ A main-process command chosen there (a size step) is asked of the main process b
   A command that closes a card, edits, or changes saved or running state runs too, as its key would, and a screen that cannot run one now says why in its own words: a dialog open, command search open, no card shown.
   A command whose scope is a message field (`message.*`) runs only while a message field has the caret, by pressing its own key there (`messageCommandRefusal`, `src/renderer/src/app/shellCommands.ts`), and refuses otherwise.
 - **Where.**
-  `--on <screen>` names it: `here` (the default, the computer where the first mate lives), a computer's name, `iphone` (the one iPhone or iPad) or `phone:<name>`, or `browser`.
-  The core sends a run to a computer's window as a window ask (`docs/view.md`, "What the first mate asks of a window") through `ViewWindows`, as `window run` always did; to a phone over its connection; and to the web view's page last used, through the window on the computer serving it (`WindowRuns`'s `browser`, `src/main/windowRuns.ts`; `docs/web-view.md`, "Commands").
+  `--on <screen>` names it: `here` (the default, the computer where the first mate lives), a computer's name, shown or its own, which two of them must not share, `iphone` (the one iPhone or iPad) or `phone:<name>`, or `browser`.
+  The core sends a run to a computer's window as a window ask (`docs/view.md`, "What the first mate asks of a window") through `ViewWindows`; to a phone over its connection; and to the web view's page last used, through the window on the computer serving it (`WindowRuns`'s `browser`, `src/main/windowRuns.ts`; `docs/web-view.md`, "Commands").
   A screen with no live connection is answered at once, never after a wait: `Infinitary is not open on <screen>.` for a browser or phone not connected, and for a paired computer or phone whose window is absent or from before it could be asked this, that it is not open or its window is from before it.
   A page that only watches takes the commands that navigate or view and the panels', since those move the page it already shows; a press follows the page's reach.
 - **To a place.**
@@ -838,7 +838,7 @@ A main-process command chosen there (a size step) is asked of the main process b
 - **Answers.**
   `ran` and exit 0; the screen's words and exit 1; the words above for a screen not open and exit 1; an id, target or screen that is nothing exits 2 (`why: "unknown"` of the result).
 - **In front.**
-  `window run <id> --front` asks the window on this computer to come to the front before the command runs (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the catalog's refusal comes first, so an unknown name never fronts the window, and a window kept hidden stays hidden.
+  `window run <id> --front` asks the window of the computer the command runs on to come to the front before it runs, the window serving the page for `browser` (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the catalog's refusal comes first, so an unknown name never fronts the window, and a window kept hidden stays hidden.
 - **Pressing a card's button.**
   A connected program that runs `cards.done`, `cards.decline` or `cards.choice-N` (`WINDOW_PRESS_COMMANDS`) needs the `answer` ability beside `commands`, and is refused in `choose`'s words before any screen is asked without it.
   With it, the program first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").

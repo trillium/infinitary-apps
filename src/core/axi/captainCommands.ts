@@ -1476,7 +1476,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       usage: WINDOW_USAGE,
       // i18n-exempt: a terminal command's help, never shown in the window
       description:
-        "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front brings this computer's window to the front first). --on names the screen: here (the default), a computer's name, iphone, phone:<name> or browser. --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
+        "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front first brings to the front the window of the computer it runs on, or for browser the window serving the page). --on names the screen: here (the default), a computer's name, iphone, phone:<name> or browser. --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
       flags: { ...LIST_FLAGS, "--front": "switch", "--on": "value", "--target": "value" },
       run: windowRun,
     },

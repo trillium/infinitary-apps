@@ -81,10 +81,6 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 };
 
 /**
- * `model/info` is LiteLLM's model info, read only for the sizes its model list
- * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
- */
-/**
  * The `ollama/*` operations are Ollama's native API, `{base without /v1}/api/*`.
  * They reach only the connection's own approved destination: the caller names
  * an operation, never a URL, and each goes through the same checked DNS answers,
@@ -99,6 +95,10 @@ export type OllamaOperation =
   | "ollama/delete"
   | "ollama/load"
   | "ollama/chat";
+/**
+ * `model/info` is LiteLLM's model info, read only for the sizes its model list
+ * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
+ */
 export type Operation =
   | "models"
   | "model/info"

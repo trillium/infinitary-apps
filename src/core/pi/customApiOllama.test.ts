@@ -30,6 +30,8 @@ type Options = {
   conflict?: boolean;
   /** Ollama reports no trained window for the model. */
   bare?: boolean;
+  /** Native chat ends its answers on the length limit. */
+  length?: boolean;
   /** Native chat answers 400 with this error to a conversation. */
   chatError?: string;
   /** The server is not Ollama: the native version route is missing. */
@@ -130,7 +132,12 @@ async function ollama(options: Options = {}) {
           done: false,
         });
       }
-      line({ done: true, done_reason: "stop", prompt_eval_count: 40, eval_count: 6 });
+      line({
+        done: true,
+        done_reason: options.length ? "length" : "stop",
+        prompt_eval_count: 40,
+        eval_count: 6,
+      });
       return res.end();
     }
     return json({ error: "unexpected" }, 500);
@@ -224,6 +231,21 @@ it("fails a prompt the server will not hold, visibly, instead of cutting it", as
   });
   expect(reply.stopReason).toBe("error");
   expect(reply.errorMessage).toBe(new CustomApiError("context-limit").message);
+});
+
+it("reports a native reply that ends on its length limit as a length stop, not a failure", async () => {
+  const api = await ollama({ length: true });
+  const world = vault();
+  const connected = await world.vault.customConnect(connect(api.baseUrl));
+  await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  const account = await world.vault.customSave(connected.view?.draftId ?? "", false);
+  const runtime = await world.vault.runtimeFor(account.id);
+  const model = runtime.getModel(account.providerId, MODEL);
+  if (!model) throw new Error("Checked model is missing");
+  const reply = await runtime.completeSimple(model, {
+    messages: [{ role: "user", content: "Write a very long essay.", timestamp: Date.now() }],
+  });
+  expect(reply.stopReason).toBe("length");
 });
 
 it("refuses an Ollama older than 0.34.2 on Save, before it prepares anything", async () => {

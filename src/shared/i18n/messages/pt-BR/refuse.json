@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "Nada está sendo buscado neste cartão",
   "refuseOnlyAnOpenCardCanBeSnoozed": "Só um cartão aberto pode ser adiado",
   "refuseOnlyOneFirstMate": "Só há um imediato aqui",
+  "refuseProjectFocusedNow": "Ele já está em foco",
   "refuseRunbooksFolderOn": "Sua pasta de manuais está em {computer}",
   "refuseSecretsIsNotInThisBuild": "Segredos não está nesta versão",
   "refuseSecretsTab": "Segredos",

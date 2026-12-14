@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "تصفية المهام حسب الوسم";
 "commandPanelNowTagFilterWords" = "وسوم, وسم, تصنيف";
 "commandProjectFocusClear" = "عرض كل المشاريع";
-"commandProjectFocusClearWords" = "تصفية, تركيز, مشروع, مسح";
+"commandProjectFocusClearWords" = "تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح";
+"commandProjectFocusGroup" = "المشاريع";
+"commandProjectFocusOn" = "التركيز على %1$@";
+"commandProjectFocusOnWords" = "تصفية حسب المشروع, تصفية, تركيز, مشروع";
 "commandProjectFocusOpen" = "التركيز على مشروع";
-"commandProjectFocusOpenWords" = "تصفية, مشروع, شارة";
+"commandProjectFocusOpenWords" = "تصفية حسب المشروع, تصفية, مشروع, شارة";
 "commandProjectsMoveFromFirstmate" = "ترحيل إعداد kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "نقل, ترحيل, استيراد, مشاريع, firstmate, kunchenguid";
 "commandRegionsDown" = "الانتقال إلى الجزء السفلي من النافذة";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "لا يجري البحث عن شيء في هذه البطاقة";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "لا يمكن تأجيل إلا بطاقة مفتوحة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
+"refuseProjectFocusedNow" = "إنه في التركيز الآن";
 "refuseRunbooksFolderOn" = "مجلد أدلة التشغيل على %1$@";
 "refuseSecretsIsNotInThisBuild" = "الأسرار غير موجودة في هذا الإصدار";
 "refuseSecretsTab" = "الأسرار";

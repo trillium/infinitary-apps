@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "태그로 작업 필터링";
 "commandPanelNowTagFilterWords" = "태그, 라벨";
 "commandProjectFocusClear" = "모든 프로젝트 보기";
-"commandProjectFocusClearWords" = "필터, 집중, 프로젝트, 지우기";
+"commandProjectFocusClearWords" = "프로젝트별 필터, 필터, 집중, 프로젝트, 지우기";
+"commandProjectFocusGroup" = "프로젝트";
+"commandProjectFocusOn" = "%1$@에 집중";
+"commandProjectFocusOnWords" = "프로젝트별 필터, 필터, 집중, 프로젝트";
 "commandProjectFocusOpen" = "프로젝트에 집중";
-"commandProjectFocusOpenWords" = "필터, 프로젝트, 알약";
+"commandProjectFocusOpenWords" = "프로젝트별 필터, 필터, 프로젝트, 알약";
 "commandProjectsMoveFromFirstmate" = "kunchenguid/firstmate 설정 옮겨 오기";
 "commandProjectsMoveFromFirstmateWords" = "이전, 옮기기, 가져오기, 프로젝트, firstmate, kunchenguid";
 "commandRegionsDown" = "창의 아래 부분으로 이동";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "이 카드에서 찾고 있는 것이 없어요";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "열려 있는 카드만 다시 알림을 설정할 수 있어요";
 "refuseOnlyOneFirstMate" = "여기에는 일등항해사가 한 명뿐이에요";
+"refuseProjectFocusedNow" = "지금 집중 중이에요";
 "refuseRunbooksFolderOn" = "런북 폴더는 %1$@에 있어요";
 "refuseSecretsIsNotInThisBuild" = "이 빌드에는 비밀 정보가 없어요";
 "refuseSecretsTab" = "비밀 정보";

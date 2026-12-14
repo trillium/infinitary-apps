@@ -1511,9 +1511,12 @@
     <string name="commandPanelNowTagFilter">Filtrer les tâches par étiquette</string>
     <string name="commandPanelNowTagFilterWords">étiquettes, tags</string>
     <string name="commandProjectFocusClear">Afficher tous les projets</string>
-    <string name="commandProjectFocusClearWords">filtre, concentrer, projet, effacer</string>
+    <string name="commandProjectFocusClearWords">filtrer par projet, filtre, concentrer, projet, effacer</string>
+    <string name="commandProjectFocusGroup">Projets</string>
+    <string name="commandProjectFocusOn">Se concentrer sur %1$s</string>
+    <string name="commandProjectFocusOnWords">filtrer par projet, filtre, concentrer, projet</string>
     <string name="commandProjectFocusOpen">Se concentrer sur un projet</string>
-    <string name="commandProjectFocusOpenWords">filtre, projet, pastille</string>
+    <string name="commandProjectFocusOpenWords">filtrer par projet, filtre, projet, pastille</string>
     <string name="commandProjectsMoveFromFirstmate">Migrer une configuration kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">migrer, déplacer, importer, projets, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Aller à la partie de la fenêtre en dessous</string>
@@ -4576,6 +4579,7 @@
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
+    <string name="refuseProjectFocusedNow">Il est déjà au centre</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
     <string name="refuseSecretsTab">Secrets</string>

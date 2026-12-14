@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "このカードでは何も検索していません",
   "refuseOnlyAnOpenCardCanBeSnoozed": "スヌーズできるのは開いているカードだけです",
   "refuseOnlyOneFirstMate": "ここにある一等航海士は1人だけです",
+  "refuseProjectFocusedNow": "すでに絞り込み中です",
   "refuseRunbooksFolderOn": "ランブックのフォルダは {computer} にあります",
   "refuseSecretsIsNotInThisBuild": "このビルドにはシークレットがありません",
   "refuseSecretsTab": "シークレット",

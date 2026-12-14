@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "Filtrar tarefas por etiqueta";
 "commandPanelNowTagFilterWords" = "etiquetas, tags";
 "commandProjectFocusClear" = "Mostrar todos os projetos";
-"commandProjectFocusClearWords" = "filtro, foco, projeto, limpar";
+"commandProjectFocusClearWords" = "filtrar por projeto, filtro, foco, projeto, limpar";
+"commandProjectFocusGroup" = "Projetos";
+"commandProjectFocusOn" = "Focar em %1$@";
+"commandProjectFocusOnWords" = "filtrar por projeto, filtrar, filtro, foco, projeto";
 "commandProjectFocusOpen" = "Focar em um projeto";
-"commandProjectFocusOpenWords" = "filtrar, filtro, projeto, etiqueta";
+"commandProjectFocusOpenWords" = "filtrar por projeto, filtrar, filtro, projeto, etiqueta";
 "commandProjectsMoveFromFirstmate" = "Migrar uma configuração do kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "migrar, mover, importar, projetos, firstmate, kunchenguid";
 "commandRegionsDown" = "Ir para a parte da janela abaixo";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "Nada está sendo buscado neste cartão";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Só um cartão aberto pode ser adiado";
 "refuseOnlyOneFirstMate" = "Só há um imediato aqui";
+"refuseProjectFocusedNow" = "Ele já está em foco";
 "refuseRunbooksFolderOn" = "Sua pasta de manuais está em %1$@";
 "refuseSecretsIsNotInThisBuild" = "Segredos não está nesta versão";
 "refuseSecretsTab" = "Segredos";

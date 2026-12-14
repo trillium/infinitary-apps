@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "Filtrer les tâches par étiquette";
 "commandPanelNowTagFilterWords" = "étiquettes, tags";
 "commandProjectFocusClear" = "Afficher tous les projets";
-"commandProjectFocusClearWords" = "filtre, concentrer, projet, effacer";
+"commandProjectFocusClearWords" = "filtrer par projet, filtre, concentrer, projet, effacer";
+"commandProjectFocusGroup" = "Projets";
+"commandProjectFocusOn" = "Se concentrer sur %1$@";
+"commandProjectFocusOnWords" = "filtrer par projet, filtre, concentrer, projet";
 "commandProjectFocusOpen" = "Se concentrer sur un projet";
-"commandProjectFocusOpenWords" = "filtre, projet, pastille";
+"commandProjectFocusOpenWords" = "filtrer par projet, filtre, projet, pastille";
 "commandProjectsMoveFromFirstmate" = "Migrer une configuration kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "migrer, déplacer, importer, projets, firstmate, kunchenguid";
 "commandRegionsDown" = "Aller à la partie de la fenêtre en dessous";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "Aucune recherche n’est en cours dans cette carte";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Seule une carte ouverte peut être reportée";
 "refuseOnlyOneFirstMate" = "Un seul second est gardé ici";
+"refuseProjectFocusedNow" = "Il est déjà au centre";
 "refuseRunbooksFolderOn" = "Votre dossier de procédures est sur %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets n’est pas inclus dans cette version";
 "refuseSecretsTab" = "Secrets";

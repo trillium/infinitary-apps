@@ -1569,9 +1569,12 @@
     <string name="commandPanelNowTagFilter">Отфильтровать задачи по метке</string>
     <string name="commandPanelNowTagFilterWords">метки, ярлык</string>
     <string name="commandProjectFocusClear">Показать все проекты</string>
-    <string name="commandProjectFocusClearWords">фильтр, фокус, проект, сбросить</string>
+    <string name="commandProjectFocusClearWords">фильтр по проекту, фильтр, фокус, проект, сбросить</string>
+    <string name="commandProjectFocusGroup">Проекты</string>
+    <string name="commandProjectFocusOn">Показать только проект %1$s</string>
+    <string name="commandProjectFocusOnWords">фильтр по проекту, фильтр, фокус, проект</string>
     <string name="commandProjectFocusOpen">Показать только один проект</string>
-    <string name="commandProjectFocusOpenWords">фильтр, проект, плашка</string>
+    <string name="commandProjectFocusOpenWords">фильтр по проекту, фильтр, проект, плашка</string>
     <string name="commandProjectsMoveFromFirstmate">Перенести настройку kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">перенести, миграция, импорт, проекты, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Перейти к части окна ниже</string>
@@ -4741,6 +4744,7 @@
     <string name="refuseNothingIsBeingFound">Поиск в этой карточке не идёт</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Отложить можно только открытую карточку</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
+    <string name="refuseProjectFocusedNow">Он уже показан один</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
     <string name="refuseSecretsTab">Секреты</string>

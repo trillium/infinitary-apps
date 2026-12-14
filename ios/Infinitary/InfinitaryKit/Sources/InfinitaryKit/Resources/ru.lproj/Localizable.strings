@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "Отфильтровать задачи по метке";
 "commandPanelNowTagFilterWords" = "метки, ярлык";
 "commandProjectFocusClear" = "Показать все проекты";
-"commandProjectFocusClearWords" = "фильтр, фокус, проект, сбросить";
+"commandProjectFocusClearWords" = "фильтр по проекту, фильтр, фокус, проект, сбросить";
+"commandProjectFocusGroup" = "Проекты";
+"commandProjectFocusOn" = "Показать только проект %1$@";
+"commandProjectFocusOnWords" = "фильтр по проекту, фильтр, фокус, проект";
 "commandProjectFocusOpen" = "Показать только один проект";
-"commandProjectFocusOpenWords" = "фильтр, проект, плашка";
+"commandProjectFocusOpenWords" = "фильтр по проекту, фильтр, проект, плашка";
 "commandProjectsMoveFromFirstmate" = "Перенести настройку kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "перенести, миграция, импорт, проекты, firstmate, kunchenguid";
 "commandRegionsDown" = "Перейти к части окна ниже";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "Поиск в этой карточке не идёт";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
+"refuseProjectFocusedNow" = "Он уже показан один";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
 "refuseSecretsTab" = "Секреты";

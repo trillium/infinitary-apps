@@ -1685,9 +1685,12 @@
     <string name="commandPanelNowTagFilter">تصفية المهام حسب الوسم</string>
     <string name="commandPanelNowTagFilterWords">وسوم, وسم, تصنيف</string>
     <string name="commandProjectFocusClear">عرض كل المشاريع</string>
-    <string name="commandProjectFocusClearWords">تصفية, تركيز, مشروع, مسح</string>
+    <string name="commandProjectFocusClearWords">تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح</string>
+    <string name="commandProjectFocusGroup">المشاريع</string>
+    <string name="commandProjectFocusOn">التركيز على %1$s</string>
+    <string name="commandProjectFocusOnWords">تصفية حسب المشروع, تصفية, تركيز, مشروع</string>
     <string name="commandProjectFocusOpen">التركيز على مشروع</string>
-    <string name="commandProjectFocusOpenWords">تصفية, مشروع, شارة</string>
+    <string name="commandProjectFocusOpenWords">تصفية حسب المشروع, تصفية, مشروع, شارة</string>
     <string name="commandProjectsMoveFromFirstmate">ترحيل إعداد kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">نقل, ترحيل, استيراد, مشاريع, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">الانتقال إلى الجزء السفلي من النافذة</string>
@@ -5071,6 +5074,7 @@
     <string name="refuseNothingIsBeingFound">لا يجري البحث عن شيء في هذه البطاقة</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">لا يمكن تأجيل إلا بطاقة مفتوحة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
+    <string name="refuseProjectFocusedNow">إنه في التركيز الآن</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>

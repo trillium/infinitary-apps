@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "依標籤篩選任務";
 "commandPanelNowTagFilterWords" = "標籤, 分類";
 "commandProjectFocusClear" = "顯示所有專案";
-"commandProjectFocusClearWords" = "篩選, 聚焦, 專案, 清除";
+"commandProjectFocusClearWords" = "依專案篩選, 篩選, 聚焦, 專案, 清除";
+"commandProjectFocusGroup" = "專案";
+"commandProjectFocusOn" = "聚焦在 %1$@";
+"commandProjectFocusOnWords" = "依專案篩選, 篩選, 聚焦, 專案";
 "commandProjectFocusOpen" = "聚焦在一個專案";
-"commandProjectFocusOpenWords" = "篩選, 專案, 標籤";
+"commandProjectFocusOpenWords" = "依專案篩選, 篩選, 專案, 標籤";
 "commandProjectsMoveFromFirstmate" = "移轉 kunchenguid/firstmate 設定";
 "commandProjectsMoveFromFirstmateWords" = "移轉, 遷移, 匯入, 專案, firstmate, kunchenguid";
 "commandRegionsDown" = "前往視窗下方的部分";
@@ -3749,6 +3752,7 @@
 "refuseNothingIsBeingFound" = "這張卡片中沒有正在尋找的內容";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能延後未結束的卡片";
 "refuseOnlyOneFirstMate" = "這裡只有一位大副";
+"refuseProjectFocusedNow" = "已在聚焦";
 "refuseRunbooksFolderOn" = "你的作業手冊資料夾在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "這個版本沒有機密功能";
 "refuseSecretsTab" = "機密";

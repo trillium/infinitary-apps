@@ -399,7 +399,7 @@ describe("an ask on storage that cannot keep it now", () => {
     ]);
     const card = f.cards.at(-1) as Raised;
     expect(secretKeepFields({ ...card, author: "host" })).toBeUndefined();
-    expect(card.body).toContain(SECRET_ASK_CARD_WORDS.unreadable(false).title);
+    expect(card.body.split(SECRET_ASK_CARD_WORDS.unreadable(false).title)).toHaveLength(2);
     expect(await f.settings.askToKeep("task-a", keep("r", "stripe"))).toEqual({
       ask: "r",
       state: "unavailable",

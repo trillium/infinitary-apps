@@ -395,7 +395,7 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   const page = await inFrame(() => document.documentElement.getBoundingClientRect().height, null);
   // The phone's web view pinched to twice the size and rests two thirds down the page.
   const top = Math.round(page * 0.66);
-  host.show({ left: 100, top, width: 170, height: 300, scale: 2 });
+  host.show({ left: 100, top, width: 340, height: 300, scale: 2 });
   await expect
     .poll(() =>
       inFrame(() => {
@@ -403,12 +403,21 @@ test("a hosted canvas follows what its host says is in view and asks the host to
         return [box.getAttribute("x"), box.getAttribute("y"), box.getAttribute("width")].join(",");
       }, null),
     )
-    .toBe(`100,${top},170`);
+    .toBe(`100,${top},340`);
 
   // The start asks the host to place the view first; the tap's ask is the one after it.
   const scrolls = () => heard.filter((message) => message.type === "canvas-scroll");
   await expect.poll(() => scrolls().length).toBeGreaterThan(0);
   const before = scrolls().length;
+  // The page's size reaches the host before the first ask to move, so the host has a page to scroll.
+  const order = heard.map((message) => message.type);
+  const sized = heard.find(
+    (message) => message.type === "canvas-view" && typeof message.height === "number",
+  ) as Heard;
+  expect(order.indexOf("canvas-view")).toBeLessThan(order.indexOf("canvas-scroll"));
+  expect(sized.height).toBe(Math.ceil(page));
+  expect(sized.width as number).toBeGreaterThan(0);
+
   // A tap at the foot of the map asks the host for the foot of the page, centred on the tap.
   await inFrame(() => {
     const map = document.querySelector("[data-inf-canvas-map]") as SVGSVGElement;
@@ -427,10 +436,10 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   expect(asked.top as number).toBeGreaterThan(page - 300);
   expect(asked.top as number).toBeLessThanOrEqual(page);
 
-  // Fitting the width reads the window's width in points: 170 frame points seen at twice the size.
+  // Fitting the width fits what is in view: 340 frame points, which the web view then magnifies.
   await press("f");
   const wide = await inFrame(() => Math.max(750, document.body.scrollWidth), null);
-  expect(await zoom()).toBeCloseTo((170 * 2) / wide, 2);
+  expect(await zoom()).toBeCloseTo(340 / wide, 2);
 
   // The place the view rests on is read against what the host says is in view.
   host.show({
@@ -442,7 +451,7 @@ test("a hosted canvas follows what its host says is in view and asks the host to
         40,
       null,
     ),
-    width: 170,
+    width: 340,
     height: 300,
     scale: 2,
   });

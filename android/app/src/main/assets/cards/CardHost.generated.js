@@ -220264,6 +220264,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       root.style.setProperty("--inf-canvas-zoom", String(zoom));
       root.style.width = Math.ceil(contentWidth() * zoom) + "px";
       root.style.height = Math.ceil(document.body.scrollHeight * zoom) + "px";
+      // A host that grows the frame needs the new size before the move that follows this one.
+      tell();
     };
     var clampZoom = function (value) { return Math.min(${CANVAS_ZOOM_MAX}, Math.max(${CANVAS_ZOOM_MIN}, value)); };
     // Zooms about the middle of what the person sees, so the same words stay in view.
@@ -220279,8 +220281,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       drawMap();
       settled();
     };
-    // The window's width in points is the view's width in the frame's points times the web view's magnification.
-    var fitZoom = function () { var view = canvasView(); return clampZoom(view.width * view.scale / contentWidth()); };
+    // The width in view, in the frame's points: the web view's own magnification then scales the fitted page to the screen.
+    var fitZoom = function () { return clampZoom(canvasView().width / contentWidth()); };
     var panBy = function (dx, dy) {
       var view = canvasView();
       scrollView(view.left + dx / view.scale, view.top + dy / view.scale);
@@ -220363,16 +220365,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     // Where the view rests, told to the host once it stops moving.
     var told = -2;
     var toldSize = "";
+    var tell = function () {
+      var rest = canvasNearest();
+      var size = Math.ceil(contentWidth() * zoom) + "x" + Math.ceil(document.body.scrollHeight * zoom);
+      if (rest.block === told && size === toldSize) return;
+      told = rest.block;
+      toldSize = size;
+      post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks, width: Math.ceil(contentWidth() * zoom), height: Math.ceil(document.body.scrollHeight * zoom) });
+    };
     var settleTimer = 0;
     var settled = function () {
       clearTimeout(settleTimer);
       settleTimer = setTimeout(function () {
-        var rest = canvasNearest();
-        var size = Math.ceil(contentWidth() * zoom) + "x" + Math.ceil(document.body.scrollHeight * zoom);
-        if (rest.block === told && size === toldSize) return;
-        told = rest.block;
-        toldSize = size;
-        post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks, width: Math.ceil(contentWidth() * zoom), height: Math.ceil(document.body.scrollHeight * zoom) });
+        tell();
       }, 250);
     };
     var onMove = function () { drawBox(); settled(); };
@@ -224205,7 +224210,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-vqYLuNbXRSegzadmKfZUetsPygrkC1or6v7NKHO1tGA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-UoZAzxcMUy/lHkmV4axaBoMpR8CvtCTDXWBoE3RTXnM=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

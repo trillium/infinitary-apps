@@ -518,6 +518,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   The bridge marks the root and the card stylesheet (`CARD_CANVAS_STYLE`) lays the body out at that width, whatever the window's: `text` `phone` wraps words at 340 points, `mac` keeps the Mac's 66-character measure; `pictures` `own` draws each picture one pixel to one point and lifts the frame's 360-point cap, with a table or a group of pictures as wide as its pictures, `mac` keeps the Mac's layout.
   The body is the page and the phone's own web view pans and pinches it, so the bridge adds no camera of its own.
   A frame is a child of that web view and cannot see its pinch, so a host stamps `hosted`: it grows the frame to the whole page (the `width` and `height` of `canvas-view`), pans and pinches it with the web view's scroll view from the whole width to four times, and tells the frame what is in view (`canvas-visible`: `left`, `top`, `width`, `height` in the frame's points and the web view's `scale`).
+  The frame posts the page's size in `canvas-view` as soon as it changes, always before the `canvas-scroll` that follows, so the host has a page to scroll.
   The frame then moves nothing itself: the map's box, the nearest block, the start and the keys read that rectangle, and a jump, a start, a pan or a zoom asks the host to move the view (`canvas-scroll`).
   Unhosted, the frame scrolls itself and reads its own scroll and visual viewport.
   A body with no stamp is laid out as it always was.

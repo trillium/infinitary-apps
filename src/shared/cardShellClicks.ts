@@ -26,3 +26,27 @@ export function takesTaskBrowser(action: Pick<CardAction, "effect">): boolean {
   const effect = action.effect;
   return effect?.kind === "open" && effect.target === "browser" && !effect.savedSignIn;
 }
+
+/**
+ * The host's own ops whose answer opens Subscriptions in the window that sent
+ * the click (`runHostOp` in `src/core/orchestrator/hostOps.ts`).
+ */
+const OPENS_SUBSCRIPTIONS_OPS: ReadonlySet<string> = new Set([
+  "restore-account",
+  "use-saved-reset",
+  "use-saved-resets",
+  "mint-setup-token",
+]);
+
+/**
+ * Whether the window waits for this footer click's answer before its card
+ * leaves (docs/card-threads.md, "A choice leaves at once"): a click that opens
+ * Settings, Subscriptions, a task's browser or a folder picker in this window
+ * waits, so the card and what it opens change together. Every other choice
+ * leaves at once and its answer comes back while the next card is up.
+ */
+export function waitsForAnswer(action: Pick<CardAction, "effect">): boolean {
+  const effect = action.effect;
+  if (effect?.kind === "open") return true;
+  return effect?.kind === "host" && OPENS_SUBSCRIPTIONS_OPS.has(effect.op);
+}

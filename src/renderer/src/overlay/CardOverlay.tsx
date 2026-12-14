@@ -8,7 +8,7 @@ import { guardHeldPresses } from "../app/heldKeys";
 import { mainDraftOf } from "../app/lendDraft";
 import { followNotTypingKeys } from "../app/notTypingKeys";
 import { followShellCommands } from "../app/shellCommands";
-import { shownEntry, stackOf } from "../app/stack";
+import { shownEntry, stackEmptied, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
 import { useShellStore } from "../app/store";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
@@ -165,13 +165,13 @@ export function CardOverlay() {
   // here brings up the next by the stack's own rule (the captain, INF-7222).
   // The last card closing leaves only while the box holds nothing unsent, so
   // the overlay never goes while words wait; it then stays as the box alone,
-  // as when the key opened it with no card.
+  // as when the key opened it with no card. A last choice still on its way
+  // keeps it until its answer (`stackEmptied`).
   useEffect(
     () =>
       useShellStore.subscribe((state, before) => {
         if (phase !== "cards" || !state.cardsSnapshotLoaded) return;
-        const emptied = stackOf(state).length === 0 && stackOf(before).length > 0;
-        if (emptied && !holdsWords(mainDraftOf(state))) leave();
+        if (stackEmptied(state, before) && !holdsWords(mainDraftOf(state))) leave();
       }),
     [phase, leave],
   );

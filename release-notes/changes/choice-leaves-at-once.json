@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "choice-leaves-at-once",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "A choice moves you to the next card at once",
+      "body": "When you press a choice on a card, the next card comes up straight away while your choice is sent. If the choice cannot be taken, its card comes back to the front with the reason, keeping your answers and anything you typed. A choice that opens Settings or Subscriptions still waits on its card.",
+      "noPicture": "This changes when a card leaves and when it comes back, not how any view looks; a still picture cannot show the timing.",
+      "noDocsSite": "Cards and decisions says to press a button to choose and never described the card waiting for its answer, so it stays true.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

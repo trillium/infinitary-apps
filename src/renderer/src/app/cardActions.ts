@@ -2,6 +2,7 @@ import { readerSheetAccount } from "@shared/allowanceReader";
 import type { AttachedFile } from "@shared/attachments";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import type { CardNote } from "@shared/cardNotes";
+import { waitsForAnswer } from "@shared/cardShellClicks";
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import type {
   Card,
@@ -64,9 +65,11 @@ import { pressesSoFar } from "./presses";
 import { messageProjectFilter } from "./projectFocus";
 import { pickProjectFolder } from "./projectFolder";
 import { savedCardAnswers } from "./savedCardAnswers";
-import { withoutKey } from "./stack";
+import { conversationShown, withoutKey } from "./stack";
+import type { ChoiceIntent } from "./stackActions";
 import { noteCardPress } from "./stageCleared";
 import type { ShellGet, ShellSet } from "./store";
+import { typingInShownCard } from "./typingInCard";
 
 /** What the captain does on a card: its actions, its answers, its close, and its thread with the replies under it. */
 export type CardSlice = {
@@ -305,6 +308,18 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       replyImages: { ...s.replyImages, [cardId]: held.images },
     }));
   /**
+   * A press whose card left at once was refused (docs/card-threads.md, "A
+   * choice leaves at once"): the owner's list draws the card again and it
+   * comes to the front with the refusal, taking the keys only if nothing was
+   * pressed since. Someone typing in the card shown now, or reading the
+   * conversation, keeps their place: the card waits behind as new.
+   */
+  const kickBack = (intent: ChoiceIntent, pressedAt: number) => {
+    get().settleChoice(intent, false);
+    if (typingInShownCard() || conversationShown(get())) return;
+    get().focusCard(intent.card, pressedAt);
+  };
+  /**
    * A marked picture weighs what it is drawn to, known only once drawn, and the home may have
    * changed while it drew: the send is checked again by the rule the home takes now, refused
    * in the shared words past it, and the field gets everything back as on any refusal.
@@ -466,6 +481,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // back below; one whose browser is gone answers the card, and it goes with that answer.
       let held = source === "chrome" && collect ? heldIn(cardId) : undefined;
       if (held && !heldCanGo(cardId, held)) return;
+      // A footer choice that opens nothing here leaves as it is sent, its
+      // answer coming while the next card is up. A body's own button waits:
+      // its script reads the answer (docs/card-threads.md, "A choice leaves
+      // at once").
+      const leavesAtOnce = source === "chrome" && chosen !== undefined && !waitsForAnswer(chosen);
+      let leaving: ChoiceIntent | undefined;
       const request = { actionId };
       const submission = submissionFor(mounted, input);
       set((s) => ({
@@ -534,6 +555,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           }
           if (pick.kind === "refused") throw new Error(pick.text);
         }
+        // Every check of the press passed while the card was up; only the answer is left.
+        if (leavesAtOnce) leaving = get().leaveForChoice(cardId, "choose");
         const { effect, refusal } = await window.infinitary.cards.act(
           cardId,
           actionId,
@@ -542,6 +565,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           submission,
         );
         if (refusal) throw new Error(refusal);
+        if (leaving) get().settleChoice(leaving, true);
         if (held) {
           sentHeld = true;
           // A docked request answered nothing: the field keeps what it held for Return
@@ -597,6 +621,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           const message = caught instanceof Error ? caught.message : String(caught);
           set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: message } }));
         }
+        if (leaving) kickBack(leaving, pressedAt);
       } finally {
         // A removal/reopen of the same id may have started a new request.
         if (get().pendingCardActions[cardId] === request) {
@@ -718,6 +743,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       if (held && !homeCarries()) held = undefined;
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
+      const pressedAt = pressesSoFar();
+      let leaving: ChoiceIntent | undefined;
       try {
         // The words in the card's one field ride the note's own button as they
         // ride any choice (INF-924), and leave the field once the press went.
@@ -727,13 +754,17 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         }
         const carried = held && marked ? await carriedOf(marked, held) : undefined;
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
+        // The note leaves as its press goes, as a choice does.
+        leaving = get().leaveForChoice(cardId, "close");
         await window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words);
+        if (leaving) get().settleChoice(leaving, true);
         if (held) forgetMarked(cardId, []);
         if (answers.length > 0) set((s) => ({ replyDrafts: withoutKey(s.replyDrafts, cardId) }));
       } catch (caught) {
         if (held) restoreHeld(cardId, held);
         const message = caught instanceof Error ? caught.message : String(caught);
         set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: message } }));
+        if (leaving) kickBack(leaving, pressedAt);
       } finally {
         if (get().pendingCardActions[cardId] === request)
           set((s) => ({ pendingCardActions: withoutKey(s.pendingCardActions, cardId) }));

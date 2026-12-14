@@ -307,6 +307,21 @@ export function stackOf(
   return visibleStack(s.cards, s.heldBackCardIds, s.records);
 }
 
+type StackLeft = Pick<StackState, "cards" | "heldBackCardIds" | "records"> & {
+  choiceIntents: readonly unknown[];
+};
+
+/**
+ * Whether the stack has just emptied with no choice still on its way, which
+ * sends the card overlay away (docs/card-overlay.md, "Going back"). A last
+ * card chosen in the background keeps the panel up until its answer, so a
+ * refusal brings the card back where it was chosen.
+ */
+export function stackEmptied(state: StackLeft, before: StackLeft): boolean {
+  const empty = (s: StackLeft) => stackOf(s).length === 0 && s.choiceIntents.length === 0;
+  return empty(state) && !empty(before);
+}
+
 /**
  * The entry the stage shows: the conversation while it is the shown view,
  * else the stack's own (`stackEntry`).

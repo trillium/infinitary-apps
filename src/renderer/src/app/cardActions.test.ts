@@ -3,6 +3,7 @@ import {
   ANYTHING_ELSE_ANSWER,
   CARD_ANSWER_TEXT_MAX,
   CARD_ANSWERS_TOO_LONG,
+  type Card,
   type ShellEffect,
   type TurnImage,
 } from "@shared/cards";
@@ -13,6 +14,7 @@ import type { ImageAttachment } from "../design";
 import { railStore } from "../plugins/railStore";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
+import { shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, gesture, resetShell, viewOfOlderHome } from "./storeTestKit";
 
@@ -1005,6 +1007,122 @@ describe("card action receipts", () => {
     await first;
     expect(useShellStore.getState().view).toBe("settings");
   });
+
+  // FORK-593, the captain: "when I choose soemthing , I would like it to move me to the next
+  // card and handle the stuf fin the background, and if the thing somehow fails then we kick
+  // i tback".
+  describe("a choice leaves at once and comes back when it is not taken", () => {
+    const next = card({ id: "next", status: "ready", actions: DECIDE, body: "Then this." });
+    const words = "Ship it before the weekend.";
+    const shownId = () => shownEntry(useShellStore.getState())?.id;
+    const drawnIds = () => useShellStore.getState().cards.map((entry) => entry.id);
+    function twoCards(first: Card = ready) {
+      const ipc = request();
+      useShellStore.getState().applyCards([first, next]);
+      return ipc;
+    }
+
+    it("shows the next card while the choice is sent, and keeps the chosen card gone", async () => {
+      const ipc = twoCards();
+      const sent = useShellStore
+        .getState()
+        .actOnCard("choice", "go", "chrome", undefined, async () => undefined);
+      await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+      expect(shownId()).toBe("next");
+      expect(drawnIds()).toEqual(["next"]);
+      // The owner lists the card until it closes it; the window keeps it gone meanwhile.
+      useShellStore.getState().applyCards([ready, next]);
+      expect(drawnIds()).toEqual(["next"]);
+      ipc.resolve();
+      await sent;
+      expect(drawnIds()).toEqual(["next"]);
+      expect(useShellStore.getState().pendingCardActions).toEqual({});
+    });
+
+    it.each([
+      [
+        "refused",
+        (ipc: ReturnType<typeof request>) =>
+          ipc.resolve({ refusal: "This choice is not available. Its task is no longer open." }),
+        "This choice is not available. Its task is no longer open.",
+      ],
+      [
+        "failed",
+        (ipc: ReturnType<typeof request>) =>
+          ipc.reject(new Error("The first mate's computer is out of reach.")),
+        "The first mate's computer is out of reach.",
+      ],
+    ])(
+      "brings a %s choice's card back to the front with the reason, its picks and its words",
+      async (_how, answer, reason) => {
+        const ipc = twoCards();
+        const day = { name: "day", values: ["friday"], labels: ["Friday"], changed: true };
+        const picks = { answered: 1, of: 1, changed: 1, picked: 1, answers: [day] };
+        useShellStore.getState().setCardAnswers("choice", picks);
+        useShellStore.getState().setReplyDraft("choice", words);
+        const sent = useShellStore
+          .getState()
+          .actOnCard("choice", "go", "chrome", undefined, async () => undefined);
+        await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+        expect(shownId()).toBe("next");
+        answer(ipc);
+        await sent;
+        expect(shownId()).toBe("choice");
+        expect(drawnIds()).toEqual(["choice", "next"]);
+        expect(useShellStore.getState()).toMatchObject({
+          cardActionErrors: { choice: reason },
+          pendingCardActions: {},
+          cardAnswers: { choice: picks },
+          replyDrafts: { choice: words },
+        });
+      },
+    );
+
+    it("keeps a choice that opens Settings here on its card until the answer", async () => {
+      const settings = {
+        ...ready,
+        actions: [
+          {
+            id: "open",
+            label: "Open settings",
+            default: true,
+            effect: { kind: "open", target: "settings" },
+          },
+        ],
+      } satisfies Card;
+      const ipc = twoCards(settings);
+      const sent = useShellStore.getState().actOnCard("choice", "open");
+      await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+      expect(shownId()).toBe("choice");
+      expect(useShellStore.getState().pendingCardActions.choice).toEqual({ actionId: "open" });
+      ipc.resolve({ effect: { kind: "open", target: "settings" } });
+      await sent;
+      expect(drawnIds()).toEqual(["next"]);
+      expect(useShellStore.getState().view).toBe("settings");
+    });
+
+    it("takes a note off the stack as its press goes, and brings it back when the press fails", async () => {
+      const note = card({ id: "note", status: "ready", body: "The release went out." });
+      let fail: (error: Error) => void = () => {};
+      const noteDone = vi.fn(
+        () =>
+          new Promise<void>((_resolve, reject) => {
+            fail = reject;
+          }),
+      );
+      vi.stubGlobal("window", { infinitary: { cards: { noteDone } } });
+      useShellStore.getState().applyCards([note, next]);
+      const pressed = useShellStore.getState().pressNote("note");
+      await vi.waitFor(() => expect(noteDone).toHaveBeenCalledTimes(1));
+      expect(shownId()).toBe("next");
+      fail(new Error("The first mate's computer is out of reach."));
+      await pressed;
+      expect(shownId()).toBe("note");
+      expect(useShellStore.getState().cardActionErrors).toEqual({
+        note: "The first mate's computer is out of reach.",
+      });
+    });
+  });
 });
 
 // INF-4439's review, from the captain's report that typed words must go
@@ -1046,6 +1164,8 @@ describe("an ended card's corner", () => {
     expect(close).not.toHaveBeenCalled();
     await vi.waitFor(() => expect(useShellStore.getState().replyDrafts.ended).toBeUndefined());
 
+    // The press took the card off the stack as it went; the same card again, its field empty.
+    useShellStore.getState().applyCards([ended]);
     useShellStore.getState().closeCard("ended");
     await vi.waitFor(() => expect(close).toHaveBeenCalledTimes(1));
     expect(noteDone).toHaveBeenCalledTimes(1);

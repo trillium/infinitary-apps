@@ -292,6 +292,7 @@
   "accountsCustomApiNothingAnswered": "{where}/{operation} から応答がありませんでした。",
   "accountsCustomApiNothingAnsweredV1": "{where}/{operation} から応答がありませんでした。多くのサーバーのアドレスは /v1 で終わります。",
   "accountsCustomApiOllamaConflict": "Ollama には、Infinitary が {model} 用に用意するモデルがすでにありますが、設定が異なります。Infinitary は変更しませんでした。Ollama で削除するか、別のモデルを選んでください。",
+  "accountsCustomApiOllamaInfo": "Ollama が {model} について、Infinitary が設定するのに十分な情報を返していません。モデルをもう一度取得するか、別のモデルを選んでください。",
   "accountsCustomApiOllamaMemory": "{model} は 65,536 トークンのウィンドウでは Ollama のグラフィックスメモリに収まりません。ほかのモデルを閉じるか、より小さいモデルを選んでから、もう一度保存してください。",
   "accountsCustomApiOllamaOld": "この Ollama は 0.34.2 より古いバージョンです。長すぎるプロンプトを切り詰めずにエラーにするため、Infinitary は 0.34.2 以降を必要とします。Ollama を更新してから、もう一度保存してください。",
   "accountsCustomApiOllamaWindow": "{model} は、Infinitary が Ollama で必要とする 65,536 トークンのウィンドウに対応していません。コンテキストウィンドウがより大きいモデルを選んでください。",

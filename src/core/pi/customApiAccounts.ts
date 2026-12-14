@@ -68,7 +68,7 @@ import {
 import { setCustomCacheRetention, setCustomCompaction } from "./customCompaction";
 import { createModelRuntime } from "./modelRuntime";
 import { OPENAI_API_URL, type OpenAiVoice, openOpenAiVoiceSocket } from "./openAiVoiceSocket";
-import type { OllamaProfile } from "./ollamaProfile";
+import { OLLAMA_TARGET_CONTEXT, type OllamaProfile } from "./ollamaProfile";
 
 // This owner alone may read/write a custom key or secret header. Pi receives only an in-memory
 // availability marker; the literal credential never goes through its config
@@ -93,6 +93,8 @@ type Draft = Stored & {
    * prepared alias.
    */
   ollama?: boolean;
+  /** The server answered as an Ollama older than the first that keeps a prompt whole. */
+  ollamaOld?: boolean;
   /** Preparations run one at a time: each is admitted against the server's memory as the only load. */
   preparing?: Promise<unknown>;
   /**
@@ -255,8 +257,7 @@ export class CustomApiAccountOwner {
         ),
       );
       if (draft.home) draft.home.listed = new Set(listed.map((entry) => entry.id));
-      const ollama = await this.detectNative(draft);
-      if (ollama === "old")
+      if (draft.ollamaOld)
         return {
           view: this.viewStored(draft, false, undefined, draft),
           listed,
@@ -598,30 +599,27 @@ export class CustomApiAccountOwner {
 
   /**
    * Whether the server answers as Ollama, and if so whether its version keeps a
-   * prompt whole. Only Chat Completions is asked; a server that does not answer
-   * as Ollama stays on the existing path.
+   * prompt whole. It asks on the listing's own transport after the list, so it
+   * adds no token command run and no more than a listing's bound; a server that
+   * does not answer as Ollama stays on the existing path.
    */
-  private async detectNative(draft: Draft): Promise<"old" | undefined> {
+  private async detectNative(draft: Draft, transport: CustomApiTransport): Promise<void> {
     draft.ollama = false;
-    if (draft.input.protocol !== "openai-completions") return undefined;
-    const transport = createCustomApiTransport(this.destination(draft), this.resolve);
-    try {
-      const found = await detectOllama(transport, draft.abort.signal);
-      if (this.drafts.get(draft.id) !== draft) throw new CustomApiError("cancelled");
-      if (!found) return undefined;
-      if (!found.native) return "old";
-      draft.ollama = true;
-      return undefined;
-    } finally {
-      transport.close();
-    }
+    draft.ollamaOld = false;
+    const found = await detectOllama(transport, draft.abort.signal);
+    if (this.drafts.get(draft.id) !== draft) throw new CustomApiError("cancelled");
+    if (!found) return;
+    if (found.native) draft.ollama = true;
+    else draft.ollamaOld = true;
   }
 
   async discover(draftId: string): Promise<CustomListedModel[]> {
     const draft = this.requireDraft(draftId);
     const transport = createCustomApiTransport(this.destination(draft), this.resolve);
     try {
-      return await listCustomApiModels(transport, draft.abort.signal);
+      const listed = await listCustomApiModels(transport, draft.abort.signal);
+      await this.detectNative(draft, transport);
+      return listed;
     } finally {
       transport.close();
     }
@@ -1130,7 +1128,7 @@ export class CustomApiAccountOwner {
             provider: live.ref.providerId,
             model: model.id,
             name: model.name ?? known?.name,
-            limits: { context: model.context, output: model.output },
+            limits: limitsOf(nativeOllama(live.stored), model),
             readsPictures: live.stored.proofs[model.id]?.readsPictures,
             capabilities: nativeOllama(live.stored)
               ? undefined
@@ -1219,7 +1217,7 @@ export class CustomApiAccountOwner {
       protocol: input.protocol,
       credentialRevision: stored.credentialRevision,
       model: modelId,
-      limits: { context: model.context, output: model.output },
+      limits: limitsOf(native, model),
       // Native chat keeps the model's own reasoning, so no catalog profile's levels apply.
       capabilities: native ? undefined : stored.capabilities?.[modelId],
       ...(native ? { ollama: true as const } : {}),
@@ -1293,6 +1291,7 @@ export class CustomApiAccountOwner {
         const failure = failures?.get(model.id);
         return {
           ...model,
+          ...(checked && nativeOllama(stored) ? limitsOf(true, model) : {}),
           checked,
           readsPictures: checked && stored.proofs[model.id]?.readsPictures === true,
           reasonsOnItsOwn: checked && stored.proofs[model.id]?.reasonsOnItsOwn === true,
@@ -1484,6 +1483,21 @@ function deniedAnswers(
   };
 }
 /** A draft follows what its server answered; a saved connection, what its checks were made on. */
+/**
+ * A native line's sizes are its prepared alias's, which Ollama admits only at
+ * this window: a size typed, listed or read from a file never replaces them.
+ */
+function limitsOf(
+  native: boolean,
+  model: { context: number; output: number },
+): { context: number; output: number } {
+  if (!native) return { context: model.context, output: model.output };
+  return {
+    context: OLLAMA_TARGET_CONTEXT,
+    output: Math.min(model.output || CUSTOM_OLLAMA_OUTPUT, CUSTOM_OLLAMA_OUTPUT),
+  };
+}
+
 function nativeOllama(stored: Stored): boolean {
   return "abort" in stored
     ? (stored as Draft).ollama === true

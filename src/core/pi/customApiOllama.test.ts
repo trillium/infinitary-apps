@@ -26,8 +26,10 @@ type Options = {
   trained?: number;
   /** The largest window Ollama keeps wholly in graphics memory. */
   fits?: number;
-  /** An alias of the same name already exists with another window. */
+  /** The app's alias already exists in Ollama with another window. */
   conflict?: boolean;
+  /** Ollama reports no trained window for the model. */
+  bare?: boolean;
   /** Native chat answers 400 with this error to a conversation. */
   chatError?: string;
   /** The server is not Ollama: the native version route is missing. */
@@ -42,10 +44,12 @@ async function ollama(options: Options = {}) {
   const base = {
     modelfile: "FROM /models/sha256-original\nPARAMETER temperature 0.7",
     parameters: "temperature 0.7\nnum_ctx 4096",
-    model_info: {
-      "general.architecture": "qwen3",
-      "qwen3.context_length": options.trained ?? 40960 * 4,
-    },
+    model_info: options.bare
+      ? {}
+      : {
+          "general.architecture": "qwen3",
+          "qwen3.context_length": options.trained ?? 40960 * 4,
+        },
     capabilities: ["tools", "thinking"],
   };
   const listener = createServer(async (req, res) => {
@@ -72,12 +76,14 @@ async function ollama(options: Options = {}) {
       });
     if (path === "/api/show") {
       if (body.model === MODEL) return json(base);
+      // The alias is already there, set up with another window by someone else.
+      if (options.conflict) return json({ ...base, parameters: "num_ctx 4096\ntemperature 0.7" });
       const window = aliases.get(String(body.model));
       return window === undefined
         ? json({ error: "model not found" }, 404)
         : json({
             ...base,
-            parameters: `num_ctx ${options.conflict ? 4096 : window}\ntemperature 0.7`,
+            parameters: `num_ctx ${window}\ntemperature 0.7`,
           });
     }
     if (path === "/api/create") {
@@ -184,6 +190,9 @@ it("prepares the 64K alias on Save, takes the line's sizes from it, and sends ev
     messages: [{ role: "user", content: "Say hello.", timestamp: Date.now() }],
   });
   expect(reply.stopReason).toBe("stop");
+  // Native chat reports no cache counter: it is unknown, and a reply is never priced as free.
+  expect(reply.usage.input).toBe(40);
+  expect(Number.isNaN(reply.usage.cacheRead)).toBe(true);
 
   const chats = api.at("/api/chat").filter((request) => (request.body.messages as []).length > 0);
   expect(chats.length).toBeGreaterThanOrEqual(3);
@@ -236,9 +245,29 @@ it("refuses a conflicting alias and leaves it as it was", async () => {
     state: "incompatible",
     ollama: "conflict",
   });
-  // Ollama had no alias yet, so the app created one and found it set up differently; it never deletes it.
+  // The existing alias is neither overwritten nor deleted.
+  expect(api.at("/api/create")).toHaveLength(0);
   expect(api.at("/api/delete")).toHaveLength(0);
-  expect(api.at("/api/create")).toHaveLength(1);
+  expect(api.at("/api/chat")).toHaveLength(0);
+});
+
+it("words a model Ollama reports too little about as the model's, not as an old Ollama", async () => {
+  const api = await ollama({ bare: true });
+  const world = vault();
+  const connected = await world.vault.customConnect(connect(api.baseUrl));
+  expect(connected.failure).toBeUndefined();
+  const checked = await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  expect(checked.models[0]).toMatchObject({ checked: false, ollama: "info" });
+});
+
+it("takes a connection saved as Messages onto the native path too", async () => {
+  const api = await ollama();
+  const world = vault();
+  const connected = await world.vault.customConnect({
+    ...connect(api.baseUrl),
+    protocol: "anthropic-messages",
+  });
+  expect(connected.view?.ollama).toBe(true);
 });
 
 it("refuses a model that does not fit in graphics memory at 65,536 tokens", async () => {

@@ -260,6 +260,14 @@ The format revision stays at 1.
 A custom connection's model may carry an optional `requestFields` object (`maxTokensField`, `samplingParams`, `samplingParamsByThinkingLevel`) in `custom-auth.json` and in a connection file's definition.
 A model saved before has none, reads as having none and keeps its proofs: the check fingerprint adds the field only when it is present.
 An older app drops the object when it reads the file, so the model's fingerprint no longer matches and it sends nothing until the person checks it again.
+
+## Custom connections to Ollama
+
+A model proof in `custom-auth.json` gains the optional `ollama: true` when the model was checked on Ollama's native path (`docs/custom-api.md`, "Ollama's native path"), and its fingerprint binds it.
+A connection checked before this field keeps its proofs and runs on Ollama's `/v1` route, which can cut a long prompt, until it is edited and saved again; a connection saved paused before any check never goes native.
+An older app drops the field, reads the proof as unmatched and checks the line again on `/v1`.
+If it does, the connection holds `/v1` again and this build, reading no `ollama` proof, runs `/v1` with the 65,536-token size the native Save stored, which `/v1` does not honor, until the person saves it again.
+Save creates one model of its own in the person's Ollama for each model, with a name that starts `fm3000-context-`, and never changes or deletes one it did not create.
 The format revision stays at 1.
 
 ## Integration name repairs

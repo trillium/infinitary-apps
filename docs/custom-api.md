@@ -615,17 +615,20 @@ Ollama's `/v1` route ignores the window and truncation controls, and Ollama's de
 A connection whose server answers as Ollama therefore runs on Ollama's native API, through the same guarded transport and approved destination, with the modules the developer-only local first mate uses (`ollamaProfile.ts`, `ollamaStream.ts`, `docs/local-orchestrator.md`, "Ollama context and failure safety").
 `customApiOllama.ts` owns the join.
 
-- **Detection** is `GET {base without /v1}/api/version` on a Chat Completions connection, sent when Save reads the address (`connect`).
-  Only a JSON answer with a version marks the draft (`ollama` on the view); a missing route or any other reply leaves the connection on its Chat Completions path, and Responses and Messages connections are never asked.
+- **Detection** is `GET {base without /v1}/api/version` on a connection of any protocol, sent on the model list's own transport right after the list (`discover`), bounded as a listing and never renewing a token.
+  Only a JSON answer with a version marks the draft (`ollama` on the view); a missing route or any other reply leaves the connection on its Chat Completions, Responses or Messages path.
   A version older than 0.34.2 stops Save with its words, "Update Ollama", placed at the address (`ollama: "old"`, `failure.ollama`); nothing is prepared.
 - **The transport's own operations** carry every native call.
   `ollamaFetch` is a `fetch` over `transport.request`: the URL the two modules build only names the operation, the host in it is never read, and an operation outside the set above is refused before anything is sent, so no address but the approved one is reached.
   Setup calls (`version`, `tags`, `ps`, `show`, `create`, `delete`, `load`) answer a status the setup reads, within 120 seconds and 1 MiB each; `chat` keeps the check's or the turn's generation bounds.
 - **The alias** is `prepareOllama`'s: the smaller of 65,536 and the model's trained window, which is 65,536 whenever the model is admitted, created from the base tag with `parameters.num_ctx`, and kept only when `/api/ps` shows the window and at least 95% of the model in graphics memory.
-  A model trained for less than 65,536 tokens (`ollama: "window"`), one that does not fit (`"memory"`) and an existing alias set up differently (`"conflict"`, never overwritten or deleted) fail that model's line, with words in the catalog; a model without tools fails as any model that makes no tool call.
+  A model trained for less than 65,536 tokens (`ollama: "window"`), one that does not fit (`"memory"`) and an existing alias set up differently (`"conflict"`, never overwritten or deleted) fail that model's line, as does a model Ollama reports too little about to set up (`"info"`, worded on the row, not as an old Ollama), with words in the catalog; a model without tools fails as any model that makes no tool call.
   Each model of a draft prepares one at a time, so the server admits each as the only load.
 - **Save's check runs on this path.**
   `check` prepares the alias, then sets the line's sizes from it: context 65,536 and output the typed or listed output cut to 8,192 (`CUSTOM_OLLAMA_OUTPUT`, the first mate's seat's output cap), so Save asks for no typed size and the form takes the sizes back onto the row.
+  Wherever a native line is read, checked or run (`limitsOf`), those are its sizes: a size typed, listed or stated by a connection file never replaces them.
+  A preparation stops with the caller's cancel and with the check's four-minute bound.
+  A native reply's usage goes through the same step as on the other protocols, so a count Ollama leaves out stays unknown and the line's price applies; a line that reads no pictures sends the same placeholder words Chat Completions writes for them.
   The proof carries `ollama: true` and its fingerprint binds it, so a line checked on `/v1` before this change is checked again, and a saved connection's turns go native only when its proofs say so.
   A catalog profile's reasoning levels do not apply: native chat keeps the model's own thinking default, and Find when checking is not run.
   A background `recheck` of a saved Ollama connection prepares the alias again before it checks.

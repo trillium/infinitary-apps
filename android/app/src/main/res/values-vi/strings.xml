@@ -293,6 +293,7 @@
     <string name="accountsCustomApiNothingAnswered">Không có phản hồi tại %2$s/%1$s.</string>
     <string name="accountsCustomApiNothingAnsweredV1">Không có phản hồi tại %2$s/%1$s. Nhiều máy chủ kết thúc bằng /v1.</string>
     <string name="accountsCustomApiOllamaConflict">Ollama đã có một mô hình mà Infinitary sẽ thiết lập cho %1$s, nhưng được cấu hình khác. Infinitary đã để nguyên; hãy xóa nó trong Ollama hoặc chọn mô hình khác.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama không báo đủ thông tin về %1$s để Infinitary thiết lập. Hãy tải lại mô hình hoặc chọn mô hình khác.</string>
     <string name="accountsCustomApiOllamaMemory">%1$s không vừa bộ nhớ đồ họa của Ollama với cửa sổ 65.536 token. Hãy đóng các mô hình khác hoặc chọn mô hình nhỏ hơn rồi lưu lại.</string>
     <string name="accountsCustomApiOllamaOld">Phiên bản Ollama này cũ hơn 0.34.2. Infinitary cần bản 0.34.2 trở lên để lời nhắc quá dài báo lỗi thay vì bị cắt. Hãy cập nhật Ollama rồi lưu lại.</string>
     <string name="accountsCustomApiOllamaWindow">%1$s không chứa được cửa sổ 65.536 token mà Infinitary cần trên Ollama. Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn.</string>

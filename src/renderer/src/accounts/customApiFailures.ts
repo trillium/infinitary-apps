@@ -161,6 +161,8 @@ export function placeCustomApiFailure(
   const operation = context.stage === "list" ? "models" : "chat/completions";
   // An old Ollama is the server's, so it stops the Save; the rest are the model's.
   if (context.ollama === "old") return { at: "address", text: m.accountsCustomApiOllamaOld() };
+  if (context.ollama === "info")
+    return { at: "row", text: m.accountsCustomApiOllamaInfo({ model }) };
   if (context.ollama === "window")
     return { at: "row", text: m.accountsCustomApiOllamaWindow({ model }) };
   if (context.ollama === "memory")

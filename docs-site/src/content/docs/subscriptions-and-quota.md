@@ -287,6 +287,10 @@ If your organization runs its own AI server, choose **Custom API** under **Add a
 Give it a name, the server's address, a key if it needs one, and the models to use.
 **Fetch from server** lists the server's models: type in **Filter models** to narrow the list, press a model to add it or press it again to take it away, or press **Add N shown** to add every chat model the list shows.
 Each model added from the list takes the context and output sizes the server states. When its model list states none, as a LiteLLM server's does, Infinitary also reads LiteLLM's model info once for the sizes; a size you type always stands.
+On an Ollama server, Save sets the sizes itself: it prepares a 65,536-token window for each model, and a size you type does not replace it.
+Save checks the model on Ollama's own interface, which keeps a long prompt whole instead of cutting it.
+It creates a model of its own in your Ollama for each one, named from `fm3000-context-`, and checks that it fits in your graphics memory; it never changes or removes a model you made.
+A model trained for less than 65,536 tokens is refused, and so is an Ollama older than 0.34.2 until you update it.
 When the server states no sizes at all, a model whose reasoning profile lists them in the catalog offers **Use these sizes**, which fills in both for you to change; your server's own limits may be lower than the catalog's.
 **Save** checks each model before your crew can use it.
 You then choose on the **Models** board whether your crew uses these models.

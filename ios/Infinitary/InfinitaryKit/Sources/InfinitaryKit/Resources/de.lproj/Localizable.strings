@@ -281,6 +281,7 @@
 "accountsCustomApiNothingAnswered" = "Unter %2$@/%1$@ hat nichts geantwortet.";
 "accountsCustomApiNothingAnsweredV1" = "Unter %2$@/%1$@ hat nichts geantwortet. Viele Server enden auf /v1.";
 "accountsCustomApiOllamaConflict" = "Ollama hat bereits ein Modell, das Infinitary für %1$@ einrichten würde, aber anders konfiguriert. Infinitary hat es unverändert gelassen; entferne es in Ollama oder wähle ein anderes Modell.";
+"accountsCustomApiOllamaInfo" = "Ollama meldet nicht genug über %1$@, damit Infinitary es einrichten kann. Lade das Modell erneut oder wähle ein anderes.";
 "accountsCustomApiOllamaMemory" = "%1$@ passt mit einem Fenster von 65.536 Tokens nicht in den Grafikspeicher von Ollama. Schließe andere Modelle oder wähle ein kleineres, dann speichere erneut.";
 "accountsCustomApiOllamaOld" = "Dieses Ollama ist älter als 0.34.2. Infinitary braucht diese Version, damit ein zu langer Prompt scheitert, statt gekürzt zu werden. Aktualisiere Ollama und speichere dann erneut.";
 "accountsCustomApiOllamaWindow" = "%1$@ fasst kein Fenster von 65.536 Tokens, das Infinitary mit Ollama braucht. Wähle ein Modell mit größerem Kontextfenster.";

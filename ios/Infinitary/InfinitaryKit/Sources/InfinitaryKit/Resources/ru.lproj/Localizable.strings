@@ -281,6 +281,7 @@
 "accountsCustomApiNothingAnswered" = "По адресу %2$@/%1$@ никто не ответил.";
 "accountsCustomApiNothingAnsweredV1" = "По адресу %2$@/%1$@ никто не ответил. Адреса многих серверов заканчиваются на /v1.";
 "accountsCustomApiOllamaConflict" = "В Ollama уже есть модель, которую Infinitary подготовил бы для %1$@, но с другой настройкой. Infinitary оставил её без изменений; удалите её в Ollama или выберите другую модель.";
+"accountsCustomApiOllamaInfo" = "Ollama сообщает о модели %1$@ недостаточно сведений, чтобы Infinitary мог её настроить. Загрузите модель заново или выберите другую.";
 "accountsCustomApiOllamaMemory" = "Модель %1$@ не помещается в видеопамять Ollama с окном в 65 536 токенов. Закройте другие модели или выберите поменьше и сохраните снова.";
 "accountsCustomApiOllamaOld" = "Эта версия Ollama старше 0.34.2, а Infinitary нужна именно она, чтобы слишком длинный запрос завершался ошибкой, а не обрезался. Обновите Ollama и сохраните снова.";
 "accountsCustomApiOllamaWindow" = "Модель %1$@ не вмещает окно в 65 536 токенов, которое нужно Infinitary с Ollama. Выберите модель с большим контекстным окном.";

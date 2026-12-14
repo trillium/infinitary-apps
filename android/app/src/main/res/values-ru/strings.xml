@@ -302,6 +302,7 @@
     <string name="accountsCustomApiNothingAnswered">По адресу %2$s/%1$s никто не ответил.</string>
     <string name="accountsCustomApiNothingAnsweredV1">По адресу %2$s/%1$s никто не ответил. Адреса многих серверов заканчиваются на /v1.</string>
     <string name="accountsCustomApiOllamaConflict">В Ollama уже есть модель, которую Infinitary подготовил бы для %1$s, но с другой настройкой. Infinitary оставил её без изменений; удалите её в Ollama или выберите другую модель.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama сообщает о модели %1$s недостаточно сведений, чтобы Infinitary мог её настроить. Загрузите модель заново или выберите другую.</string>
     <string name="accountsCustomApiOllamaMemory">Модель %1$s не помещается в видеопамять Ollama с окном в 65 536 токенов. Закройте другие модели или выберите поменьше и сохраните снова.</string>
     <string name="accountsCustomApiOllamaOld">Эта версия Ollama старше 0.34.2, а Infinitary нужна именно она, чтобы слишком длинный запрос завершался ошибкой, а не обрезался. Обновите Ollama и сохраните снова.</string>
     <string name="accountsCustomApiOllamaWindow">Модель %1$s не вмещает окно в 65 536 токенов, которое нужно Infinitary с Ollama. Выберите модель с большим контекстным окном.</string>

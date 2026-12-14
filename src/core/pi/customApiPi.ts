@@ -297,7 +297,7 @@ function observeUsagePresence(event: unknown, present: Set<UsageCount>): void {
     if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0)
       present.add(key as UsageCount);
 }
-function restoreUnknownUsage(
+export function restoreUnknownUsage(
   usage: Usage,
   model: Model<CustomGeneration["protocol"]>,
   present: Set<UsageCount>,

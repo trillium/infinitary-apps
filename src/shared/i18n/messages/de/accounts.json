@@ -295,6 +295,7 @@
   "accountsCustomApiNothingAnswered": "Unter {where}/{operation} hat nichts geantwortet.",
   "accountsCustomApiNothingAnsweredV1": "Unter {where}/{operation} hat nichts geantwortet. Viele Server enden auf /v1.",
   "accountsCustomApiOllamaConflict": "Ollama hat bereits ein Modell, das Infinitary für {model} einrichten würde, aber anders konfiguriert. Infinitary hat es unverändert gelassen; entferne es in Ollama oder wähle ein anderes Modell.",
+  "accountsCustomApiOllamaInfo": "Ollama meldet nicht genug über {model}, damit Infinitary es einrichten kann. Lade das Modell erneut oder wähle ein anderes.",
   "accountsCustomApiOllamaMemory": "{model} passt mit einem Fenster von 65.536 Tokens nicht in den Grafikspeicher von Ollama. Schließe andere Modelle oder wähle ein kleineres, dann speichere erneut.",
   "accountsCustomApiOllamaOld": "Dieses Ollama ist älter als 0.34.2. Infinitary braucht diese Version, damit ein zu langer Prompt scheitert, statt gekürzt zu werden. Aktualisiere Ollama und speichere dann erneut.",
   "accountsCustomApiOllamaWindow": "{model} fasst kein Fenster von 65.536 Tokens, das Infinitary mit Ollama braucht. Wähle ein Modell mit größerem Kontextfenster.",

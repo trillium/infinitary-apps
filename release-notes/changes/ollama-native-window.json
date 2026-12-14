@@ -5,8 +5,8 @@
       "kind": "improvement",
       "area": "subscriptions",
       "title": "A custom connection to Ollama keeps a 64K window and never cuts a long prompt",
-      "body": "When a custom connection's server is Ollama, Save now sets up a 65,536-token window for each model, fills in the model's sizes for you, and checks that it fits in your graphics memory. A crewmate's prompt that is too long fails with a clear message instead of losing its instructions. An Ollama older than 0.34.2 asks you to update it.",
-      "noDocsSite": "No docs site page covers custom connections to Ollama or their model sizes.",
+      "body": "When a custom connection's server is Ollama, Save now sets up a 65,536-token window for each model, fills in the model's sizes for you, and checks that it fits in your graphics memory. A crewmate's prompt that is too long fails with a clear message instead of losing its instructions. An Ollama older than 0.34.2 asks you to update it. Save creates one model of its own in your Ollama for each model, with a name that starts with fm3000-context-, and never changes one you made.",
+      "docsSite": ["subscriptions-and-quota"],
       "noPicture": "The change is in how Save checks and runs an Ollama model; the form itself looks as it did.",
       "provenance": {
         "origin": "change"

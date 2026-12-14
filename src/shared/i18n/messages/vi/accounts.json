@@ -292,6 +292,7 @@
   "accountsCustomApiNothingAnswered": "Không có phản hồi tại {where}/{operation}.",
   "accountsCustomApiNothingAnsweredV1": "Không có phản hồi tại {where}/{operation}. Nhiều máy chủ kết thúc bằng /v1.",
   "accountsCustomApiOllamaConflict": "Ollama đã có một mô hình mà Infinitary sẽ thiết lập cho {model}, nhưng được cấu hình khác. Infinitary đã để nguyên; hãy xóa nó trong Ollama hoặc chọn mô hình khác.",
+  "accountsCustomApiOllamaInfo": "Ollama không báo đủ thông tin về {model} để Infinitary thiết lập. Hãy tải lại mô hình hoặc chọn mô hình khác.",
   "accountsCustomApiOllamaMemory": "{model} không vừa bộ nhớ đồ họa của Ollama với cửa sổ 65.536 token. Hãy đóng các mô hình khác hoặc chọn mô hình nhỏ hơn rồi lưu lại.",
   "accountsCustomApiOllamaOld": "Phiên bản Ollama này cũ hơn 0.34.2. Infinitary cần bản 0.34.2 trở lên để lời nhắc quá dài báo lỗi thay vì bị cắt. Hãy cập nhật Ollama rồi lưu lại.",
   "accountsCustomApiOllamaWindow": "{model} không chứa được cửa sổ 65.536 token mà Infinitary cần trên Ollama. Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn.",

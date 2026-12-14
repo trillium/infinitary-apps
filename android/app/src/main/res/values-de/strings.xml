@@ -296,6 +296,7 @@
     <string name="accountsCustomApiNothingAnswered">Unter %2$s/%1$s hat nichts geantwortet.</string>
     <string name="accountsCustomApiNothingAnsweredV1">Unter %2$s/%1$s hat nichts geantwortet. Viele Server enden auf /v1.</string>
     <string name="accountsCustomApiOllamaConflict">Ollama hat bereits ein Modell, das Infinitary für %1$s einrichten würde, aber anders konfiguriert. Infinitary hat es unverändert gelassen; entferne es in Ollama oder wähle ein anderes Modell.</string>
+    <string name="accountsCustomApiOllamaInfo">Ollama meldet nicht genug über %1$s, damit Infinitary es einrichten kann. Lade das Modell erneut oder wähle ein anderes.</string>
     <string name="accountsCustomApiOllamaMemory">%1$s passt mit einem Fenster von 65.536 Tokens nicht in den Grafikspeicher von Ollama. Schließe andere Modelle oder wähle ein kleineres, dann speichere erneut.</string>
     <string name="accountsCustomApiOllamaOld">Dieses Ollama ist älter als 0.34.2. Infinitary braucht diese Version, damit ein zu langer Prompt scheitert, statt gekürzt zu werden. Aktualisiere Ollama und speichere dann erneut.</string>
     <string name="accountsCustomApiOllamaWindow">%1$s fasst kein Fenster von 65.536 Tokens, das Infinitary mit Ollama braucht. Wähle ein Modell mit größerem Kontextfenster.</string>

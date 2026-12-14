@@ -289,6 +289,7 @@ object PhoneMessages {
     fun `accountsCustomApiNothingAnswered`(`operation`: String, `where`: String): String = PhoneWords.format("accountsCustomApiNothingAnswered", listOf(`operation`, `where`))
     fun `accountsCustomApiNothingAnsweredV1`(`operation`: String, `where`: String): String = PhoneWords.format("accountsCustomApiNothingAnsweredV1", listOf(`operation`, `where`))
     fun `accountsCustomApiOllamaConflict`(`model`: String): String = PhoneWords.format("accountsCustomApiOllamaConflict", listOf(`model`))
+    fun `accountsCustomApiOllamaInfo`(`model`: String): String = PhoneWords.format("accountsCustomApiOllamaInfo", listOf(`model`))
     fun `accountsCustomApiOllamaMemory`(`model`: String): String = PhoneWords.format("accountsCustomApiOllamaMemory", listOf(`model`))
     fun `accountsCustomApiOllamaOld`(): String = PhoneWords.format("accountsCustomApiOllamaOld", listOf())
     fun `accountsCustomApiOllamaWindow`(`model`: String): String = PhoneWords.format("accountsCustomApiOllamaWindow", listOf(`model`))

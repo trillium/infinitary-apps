@@ -42,7 +42,7 @@ export function dropPlan(
   keepBoth: boolean,
 ): DropPlan | null {
   if (to === from) return null;
-  // The host refuses these too, but only a press's reason would reach the foot of Settings.
+  // The host refuses these too, but its reason would show only at the foot of Settings, away from the drop.
   if (model.simpleOnly && to !== "off" && to !== "low")
     return { kind: "none", label: m.settingsLevelsSimpleOnlyRefusal({ model: model.label ?? "" }) };
   if (to === "off") {

@@ -201,8 +201,8 @@ export function ModelLevels({
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  // The panel level a person pressed on a model kept to Simple, refused here with its reason.
-  const [refusedLevel, setRefusedLevel] = useState<Slot | null>(null);
+  // The model whose refused level a person pressed, shown its reason beside the checks.
+  const [refusedKey, setRefusedKey] = useState<string | null>(null);
   const [addingTo, setAddingTo] = useState<Slot | null>(null);
   /** What the open picker's search holds; cleared whenever a picker opens or closes. */
   const [pickerQuery, setPickerQuery] = useState("");
@@ -426,7 +426,9 @@ export function ModelLevels({
     // Everything not already HERE - a model already in another level may
     // still be added to this one, so the picker excludes only membership
     // in `slot` itself, not membership elsewhere.
-    const addableModels = models.filter((model) => !model.slots.includes(slot));
+    // A model kept to Simple work is left out above Simple, where the host would refuse it.
+    const keptAway = (model: SlotModelView) => model.simpleOnly === true && slot !== "low";
+    const addableModels = models.filter((model) => !model.slots.includes(slot) && !keptAway(model));
     const query = pickerOpen ? pickerQuery.trim() : "";
     const listedMatches = query
       ? addableModels.filter((model) => matchesQuery(model, query))
@@ -434,7 +436,9 @@ export function ModelLevels({
     // The rest of what the subscriptions serve is reachable by name only:
     // it shows only for a query, and choosing one keeps it listed.
     const moreMatches = query
-      ? byName.filter((model) => matchesQuery(model, query)).slice(0, BY_NAME_LIMIT)
+      ? byName
+          .filter((model) => !keptAway(model) && matchesQuery(model, query))
+          .slice(0, BY_NAME_LIMIT)
       : [];
     const pickerRow = (model: SlotModelView) => (
       <button
@@ -630,10 +634,10 @@ export function ModelLevels({
                 style={{ "--level": SLOT_COLOR[slot] } as React.CSSProperties}
                 onClick={() => {
                   if (refused) {
-                    setRefusedLevel(slot);
+                    setRefusedKey(key);
                     return;
                   }
-                  setRefusedLevel(null);
+                  setRefusedKey(null);
                   void onSetSlotMembership(key, slot, !used);
                 }}
               >
@@ -643,7 +647,7 @@ export function ModelLevels({
             );
           })}
         </fieldset>
-        {model.simpleOnly === true && refusedLevel && (
+        {model.simpleOnly === true && refusedKey === key && (
           <p role="status" className="fm-models-hint">
             {m.settingsLevelsSimpleOnlyRefusal({ model: model.label })}
           </p>
@@ -659,7 +663,7 @@ export function ModelLevels({
               checked={model.simpleOnly === true}
               aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.label })}
               onChange={() => {
-                setRefusedLevel(null);
+                setRefusedKey(null);
                 void onSetSimpleOnly(key, model.simpleOnly !== true);
               }}
             />

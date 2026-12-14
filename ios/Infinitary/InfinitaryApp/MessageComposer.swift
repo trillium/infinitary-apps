@@ -19,7 +19,7 @@ struct MessageComposer: View {
     /// The card mark on a card round: 14 points at the default text size, growing with the strip's words.
     @ScaledMetric(relativeTo: .subheadline) private var cardMarkSize: CGFloat = 14
     /// INF-6366: the Conversation, open at the strip round pressed, and what it read, kept only while a card a tile
-    /// opened is in front.
+    /// opened is in front. The model is never replaced: a press starts it afresh (`PhoneConversationModel.startAfresh`).
     @State private var conversationOpen: ConversationOpening?
     @State private var conversation = PhoneConversationModel()
     /// The reading clock (docs/composer.md "The last turn"): the reply it counts, the time left, and whether it faded.
@@ -237,7 +237,7 @@ struct MessageComposer: View {
         // A press opens the Conversation afresh (docs/composer.md, "The conversation"): only the return after a tile's
         // card keeps the reading. A round the phone made itself is on no page, so the Conversation lands on the newest.
         let open = {
-            conversation = PhoneConversationModel()
+            conversation.startAfresh()
             conversationOpen = ConversationOpening(landing: PhoneConversation.heldOnPhone(round) ? nil : round.id)
         }
         return VStack(alignment: .leading, spacing: 4) {

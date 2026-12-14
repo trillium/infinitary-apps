@@ -52,6 +52,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
+| [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
+| [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
+| [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
+| [Snooze a card until a time](card-snooze.md) | kept | none |
+| [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
+| [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
 
 ## How it was checked
 

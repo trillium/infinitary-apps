@@ -95,12 +95,14 @@ export function ollamaFetch(
 /**
  * Whether the server answers as Ollama, and whether its version keeps a prompt
  * whole. Nothing but a native version answer says so; any other reply, or none,
- * leaves the connection on its Chat Completions path.
+ * leaves the connection on its Chat Completions path. "other" is a definite
+ * answer that this is not Ollama; undefined is no answer (not running, asleep,
+ * a 5xx, a refused token), which settles nothing.
  */
 export async function detectOllama(
   transport: CustomApiTransport,
   signal?: AbortSignal,
-): Promise<{ version: string; native: boolean } | undefined> {
+): Promise<{ version: string; native: boolean } | "other" | undefined> {
   let response: Response;
   try {
     response = await ollamaFetch(transport)(`${PLACEHOLDER.baseUrl}/api/version`, { signal });
@@ -109,10 +111,12 @@ export async function detectOllama(
     if (error instanceof CustomApiError && error.category === "closed") throw error;
     return undefined;
   }
+  // Only a definite non-Ollama reply is "other"; any other failure is no answer.
+  if (response.status === 404) return "other";
   if (!response.ok) return undefined;
   const identity = (await response.json().catch(() => ({}))) as { version?: unknown };
   if (typeof identity.version !== "string" || !/^\d+\.\d+\.\d+/.test(identity.version))
-    return undefined;
+    return "other";
   return { version: identity.version, native: ollamaVersionKeepsPrompt(identity.version) };
 }
 

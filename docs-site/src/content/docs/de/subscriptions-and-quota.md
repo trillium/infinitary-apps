@@ -349,6 +349,7 @@ Jedes Modell, das du aus der Liste hinzufügst, übernimmt die Kontext- und Ausg
 Bei einem Ollama-Server legt „Speichern“ die Größen selbst fest: Es richtet für jedes Modell ein Fenster von 65.536 Tokens ein, und eine eingetippte Größe ersetzt es nicht.
 „Speichern“ prüft das Modell über Ollamas eigene Schnittstelle, die einen langen Prompt vollständig lässt, statt ihn abzuschneiden.
 Dafür legt es in deinem Ollama für jedes Modell ein eigenes Modell an, dessen Name mit `fm3000-context-` beginnt, und prüft, ob es in deinen Grafikspeicher passt; ein Modell, das du angelegt hast, ändert oder entfernt es nie.
+Eine Verbindung, die du früher gespeichert hast, legt sie bei der ersten Nutzung ohne Speichern an, und dieser erste Zug wartet auf die Prüfung.
 Ein Modell, das für weniger als 65.536 Tokens trainiert wurde, wird abgelehnt, ebenso ein Ollama vor 0.34.2, bis du es aktualisierst.
 Nennt der Server gar keine Größen, bietet ein Modell, dessen Denkaufwand-Profil im Katalog Größen nennt, **Diese Größen verwenden** an: Das füllt beide Felder aus, und du kannst sie ändern; die eigenen Grenzen deines Servers können niedriger sein als die des Katalogs.
 **Speichern** prüft jedes Modell, bevor deine Crew es nutzen kann.

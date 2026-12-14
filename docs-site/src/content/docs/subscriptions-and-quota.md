@@ -290,6 +290,7 @@ Each model added from the list takes the context and output sizes the server sta
 On an Ollama server, Save sets the sizes itself: it prepares a 65,536-token window for each model, and a size you type does not replace it.
 Save checks the model on Ollama's own interface, which keeps a long prompt whole instead of cutting it.
 It creates a model of its own in your Ollama for each one, named from `fm3000-context-`, and checks that it fits in your graphics memory; it never changes or removes a model you made.
+A connection you saved earlier creates them on its first use without Save, and that first turn waits for the check.
 A model trained for less than 65,536 tokens is refused, and so is an Ollama older than 0.34.2 until you update it.
 When the server states no sizes at all, a model whose reasoning profile lists them in the catalog offers **Use these sizes**, which fills in both for you to change; your server's own limits may be lower than the catalog's.
 **Save** checks each model before your crew can use it.

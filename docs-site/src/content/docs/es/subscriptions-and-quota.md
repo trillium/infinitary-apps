@@ -349,6 +349,7 @@ Cada modelo que agregas desde la lista toma los tamaños de contexto y de salida
 En un servidor Ollama, Guardar fija los tamaños por sí mismo: prepara una ventana de 65 536 tokens para cada modelo, y un tamaño que escribas no la sustituye.
 Guardar comprueba el modelo en la interfaz propia de Ollama, que conserva entero un prompt largo en lugar de cortarlo.
 Para ello crea en tu Ollama un modelo propio por cada uno, con un nombre que empieza por `fm3000-context-`, y comprueba que cabe en tu memoria gráfica; nunca cambia ni elimina un modelo que hayas creado.
+Una conexión que guardaste antes los crea en su primer uso sin guardar de nuevo, y ese primer turno espera a la comprobación.
 Se rechaza un modelo entrenado para menos de 65 536 tokens, y también un Ollama anterior a 0.34.2 hasta que lo actualices.
 Cuando el servidor no indica ningún tamaño, un modelo cuyo perfil de razonamiento los indica en el catálogo ofrece **Usar estos tamaños**, que rellena ambos para que los cambies; los límites de tu servidor pueden ser menores que los del catálogo.
 **Guardar** comprueba cada modelo antes de que tu tripulación pueda usarlo.

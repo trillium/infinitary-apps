@@ -349,6 +349,7 @@ Cada modelo adicionado da lista recebe os tamanhos de contexto e de saída que o
 Em um servidor Ollama, Salvar define os tamanhos por conta própria: prepara uma janela de 65.536 tokens para cada modelo, e um tamanho que você digitar não a substitui.
 Salvar verifica o modelo na interface própria do Ollama, que mantém um prompt longo inteiro em vez de cortá-lo.
 Para isso, cria no seu Ollama um modelo próprio para cada um, com nome que começa por `fm3000-context-`, e verifica se ele cabe na sua memória gráfica; nunca altera nem remove um modelo que você criou.
+Uma conexão que você salvou antes cria esses modelos no primeiro uso, sem salvar de novo, e esse primeiro turno espera pela verificação.
 Um modelo treinado para menos de 65.536 tokens é recusado, assim como um Ollama anterior à 0.34.2 até você atualizá-lo.
 Quando o servidor não informa nenhum tamanho, um modelo cujo perfil de raciocínio os informa no catálogo oferece **Usar estes tamanhos**, que preenche os dois para você mudar; os limites do seu servidor podem ser menores que os do catálogo.
 **Salvar** verifica cada modelo antes que sua tripulação possa usá-lo.

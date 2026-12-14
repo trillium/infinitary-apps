@@ -264,11 +264,10 @@ An older app drops the object when it reads the file, so the model's fingerprint
 ## Custom connections to Ollama
 
 `custom-auth.json` gains the optional `ollama` (true when the server answered as a current Ollama, false when it did not), and a model proof gains `ollama: true` when the model was checked on Ollama's native path (`docs/custom-api.md`, "Ollama's native path"); its fingerprint binds the proof.
-A connection saved before `ollama` existed reads it as unset: its first turn asks the server once, writes the answer, and a current Ollama is checked again natively, so it moves without being saved again.
-A server that does not answer, or an Ollama older than 0.34.2, stays unset and is asked again the next time the connection opens.
-An older app drops the field, reads the proof as unmatched and checks the line again on `/v1`.
-If it does, the connection holds `/v1` again and this build, reading no `ollama` proof, runs `/v1` with the 65,536-token size the native Save stored, which `/v1` does not honor, until the person saves it again.
-Save creates one model of its own in the person's Ollama for each model, with a name that starts `fm3000-context-`, and never changes or deletes one it did not create.
+A connection saved before `ollama` existed reads it as unset: its first turn asks the server once each time the connection opens, and a current Ollama is checked again natively, so it moves without being saved again.
+Only a server that answered the version route as something other than Ollama is saved as `false`; a server that does not answer, or an Ollama older than 0.34.2, leaves it unset and is asked again the next time the connection opens.
+An older app that only rechecks the line writes the file back with `ollama: true` kept, so this build still reads the line as native and holds its `/v1` proofs as unchecked until a native check; only an older app's Save drops the fact, and this build then asks again on the first turn.
+Save, or a saved connection's first turn, creates one model of its own in the person's Ollama for each model, with a name that starts `fm3000-context-`, and never changes or deletes one it did not create.
 The format revision stays at 1.
 
 ## Integration name repairs

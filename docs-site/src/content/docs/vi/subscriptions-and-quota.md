@@ -349,6 +349,7 @@ Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ c�
 Trên máy chủ Ollama, Lưu tự đặt kích thước: nó chuẩn bị cửa sổ 65.536 token cho mỗi mô hình, và kích thước bạn gõ không thay thế được nó.
 Lưu kiểm tra mô hình trên giao diện riêng của Ollama, giao diện này giữ nguyên một prompt dài thay vì cắt bớt.
 Để làm vậy, nó tạo trong Ollama của bạn một mô hình riêng cho từng mô hình, tên bắt đầu bằng `fm3000-context-`, và kiểm tra xem nó có vừa bộ nhớ đồ họa của bạn không; nó không bao giờ đổi hay xóa mô hình do bạn tạo.
+Kết nối bạn đã lưu trước đó sẽ tạo chúng ở lần dùng đầu tiên mà không cần lưu lại, và lượt đầu tiên đó chờ việc kiểm tra.
 Mô hình được huấn luyện cho dưới 65.536 token bị từ chối, Ollama cũ hơn 0.34.2 cũng vậy cho đến khi bạn cập nhật.
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.

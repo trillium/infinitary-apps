@@ -2,6 +2,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { join } from "node:path";
 import { afterEach, expect, it } from "vitest";
+import {
+  customChatCall,
+  customChatText,
+  sendCustomStream,
+} from "../../../tests/helpers/customApiDialect";
 import { AccountVault } from "./accountVault";
 import { input, vault, vaults } from "./customApiAccountsFixture";
 import { ollamaFetch } from "./customApiOllama";
@@ -46,6 +51,7 @@ async function ollama(options: Options = {}) {
   const aliases = new Map<string, number>();
   let loaded: { name: string; context_length: number; size: number; size_vram: number } | undefined;
   let chatError = options.chatError;
+  let answersAs: "ollama" | "plain" | "down" = options.plain ? "plain" : "ollama";
   const base = {
     modelfile: "FROM /models/sha256-original\nPARAMETER temperature 0.7",
     parameters: "temperature 0.7\nnum_ctx 4096",
@@ -68,10 +74,26 @@ async function ollama(options: Options = {}) {
       res.end(JSON.stringify(value));
     };
     if (path === "/v1/models") return json({ data: [{ id: MODEL }] });
-    if (path === "/api/version")
-      return options.plain
+    if (path === "/api/version") {
+      if (answersAs === "down") return json({ error: "unavailable" }, 503);
+      return answersAs === "plain"
         ? json({ error: "not found" }, 404)
         : json({ version: options.version ?? "0.34.2" });
+    }
+    // The Chat Completions route a connection saved before native chat ran on.
+    if (path === "/v1/chat/completions") {
+      const transcript = JSON.stringify(body);
+      if (!transcript.includes("synthetic API connection check"))
+        return sendCustomStream(res, customChatText("Hello."));
+      if (transcript.includes("data:image/png;base64,"))
+        return sendCustomStream(res, customChatText("47"));
+      return sendCustomStream(
+        res,
+        transcript.includes('"role":"tool"')
+          ? customChatText(CHECK)
+          : customChatCall("firstmate_echo", JSON.stringify({ text: CHECK })),
+      );
+    }
     if (path === "/api/tags")
       return json({
         models: [
@@ -154,6 +176,9 @@ async function ollama(options: Options = {}) {
     port: address.port,
     requests,
     aliases,
+    answerAs: (next: "ollama" | "plain" | "down") => {
+      answersAs = next;
+    },
     failChats: (error: string) => {
       chatError = error;
     },
@@ -341,36 +366,95 @@ it("reaches only the connection's own server, whatever address the native module
   transport.close();
 });
 
-it("moves a connection saved before Ollama was remembered onto the native path on its first turn, asking the server once", async () => {
-  const api = await ollama();
+// FORK-516's "move" answer: a connection saved on /v1 by an earlier build moves
+// onto native chat on its first turn, and a server that does not answer then
+// leaves the question open for the next opening.
+async function savedOnChatCompletions(api: Awaited<ReturnType<typeof ollama>>) {
+  api.answerAs("plain");
   const world = vault();
-  const connected = await world.vault.customConnect(connect(api.baseUrl));
-  await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  const connected = await world.vault.customConnect({
+    ...connect(api.baseUrl),
+    models: [{ id: MODEL, context: 65_536, output: 1024 }],
+  });
+  const checked = await world.vault.customCheck(connected.view?.draftId ?? "", MODEL);
+  expect(checked.models[0]).toMatchObject({ checked: true });
   const account = await world.vault.customSave(connected.view?.draftId ?? "", false);
-  // The file as an earlier build wrote it: no Ollama fact kept on the connection.
   const target = join(world.paths.accountsDir, account.providerId, account.id, "custom-auth.json");
   const saved = JSON.parse(readFileSync(target, "utf8"));
+  // An earlier build kept no Ollama fact on the connection.
   delete saved.ollama;
   writeFileSync(target, JSON.stringify(saved));
-
-  const restarted = AccountVault.create(world.paths);
-  vaults.push(restarted);
-  await restarted.warm();
-  const runtime = await restarted.runtimeFor(account.id);
-  const model = runtime.getModel(account.providerId, MODEL);
-  if (!model) throw new Error("Saved model is missing");
-  const turn = async (word: string) => {
-    const reply = await runtime.completeSimple(model, {
-      messages: [{ role: "user", content: word, timestamp: Date.now() }],
-    });
-    expect(reply.stopReason).toBe("stop");
+  expect(Object.values(saved.proofs).some((proof) => (proof as { ollama?: true }).ollama)).toBe(
+    false,
+  );
+  const open = async () => {
+    const restarted = AccountVault.create(world.paths);
+    vaults.push(restarted);
+    await restarted.warm();
+    const runtime = await restarted.runtimeFor(account.id);
+    const model = runtime.getModel(account.providerId, MODEL);
+    if (!model) throw new Error("Saved model is missing");
+    return async (word: string) => {
+      const reply = await runtime.completeSimple(model, {
+        messages: [{ role: "user", content: word, timestamp: Date.now() }],
+      });
+      expect(reply.stopReason).toBe("stop");
+    };
   };
+  return { target, open };
+}
+
+it("moves a connection saved on Chat Completions onto the native path on its first turn, asking the server once", async () => {
+  const api = await ollama();
+  const { target, open } = await savedOnChatCompletions(api);
+  const before = api.at("/v1/chat/completions").length;
+  expect(before).toBeGreaterThan(0);
+  api.answerAs("ollama");
+  const turn = await open();
   await turn("first");
   const asked = api.at("/api/version").length;
-  expect(asked).toBeGreaterThan(0);
   await turn("second");
   expect(api.at("/api/version")).toHaveLength(asked);
+  const saved = JSON.parse(readFileSync(target, "utf8"));
+  expect(saved.ollama).toBe(true);
+  expect(Object.values(saved.proofs).every((proof) => (proof as { ollama?: true }).ollama)).toBe(
+    true,
+  );
+  expect(api.at("/api/create")[0]?.body).toMatchObject({ parameters: { num_ctx: 65_536 } });
+  expect(api.at("/v1/chat/completions")).toHaveLength(before);
+  const chats = api.at("/api/chat").filter((chat) => (chat.body.messages as []).length > 0);
+  expect(chats.length).toBeGreaterThan(0);
+  expect(chats.every((chat) => chat.body.truncate === false && chat.body.shift === false)).toBe(
+    true,
+  );
+});
+
+it("leaves the fact unset when the server does not answer at the first turn, asking once per opening", async () => {
+  const api = await ollama();
+  const { target, open } = await savedOnChatCompletions(api);
+  api.answerAs("down");
+  const turn = await open();
+  await turn("first");
+  const asked = api.at("/api/version").length;
+  await turn("second");
+  expect(api.at("/api/version")).toHaveLength(asked);
+  expect("ollama" in JSON.parse(readFileSync(target, "utf8"))).toBe(false);
+  expect(api.at("/api/create")).toHaveLength(0);
+  // The next opening asks again, now answered, and moves.
+  api.answerAs("ollama");
+  await (await open())("third");
   expect(JSON.parse(readFileSync(target, "utf8")).ollama).toBe(true);
-  expect(api.requests.some((request) => request.path === "/v1/chat/completions")).toBe(false);
-  expect(api.at("/api/chat").every((chat) => chat.body.truncate === false)).toBe(true);
+});
+
+it("saves that a server answering as something else is not Ollama, and never asks again", async () => {
+  const api = await ollama();
+  const { target, open } = await savedOnChatCompletions(api);
+  api.answerAs("plain");
+  const turn = await open();
+  await turn("first");
+  expect(JSON.parse(readFileSync(target, "utf8")).ollama).toBe(false);
+  const asked = api.at("/api/version").length;
+  api.answerAs("ollama");
+  await (await open())("second");
+  expect(api.at("/api/version")).toHaveLength(asked);
 });

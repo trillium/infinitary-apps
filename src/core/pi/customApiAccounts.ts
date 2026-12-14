@@ -101,6 +101,8 @@ type Draft = Stored & {
   ollama?: boolean;
   /** The server answered as an Ollama older than the first that keeps a prompt whole. */
   ollamaOld?: boolean;
+  /** The server answered the version route as something other than Ollama. */
+  notOllama?: boolean;
   /** Preparations run one at a time: each is admitted against the server's memory as the only load. */
   preparing?: Promise<unknown>;
   /**
@@ -150,6 +152,8 @@ type Live = {
   rechecking?: AbortController;
   /** The one question of whether this saved connection is a current Ollama, shared by turns that wait on it. */
   moving?: Promise<void>;
+  /** The probe was made since this connection opened, so it is not asked again until then. */
+  asked?: boolean;
   /**
    * Whether what it follows - the connection file's newest reading, or what
    * the first mate's computer last sent - still says what was approved here.
@@ -613,9 +617,11 @@ export class CustomApiAccountOwner {
   private async detectNative(draft: Draft, transport: CustomApiTransport): Promise<void> {
     draft.ollama = false;
     draft.ollamaOld = false;
+    draft.notOllama = false;
     const found = await detectOllama(transport, draft.abort.signal);
     if (this.drafts.get(draft.id) !== draft) throw new CustomApiError("cancelled");
-    if (!found) return;
+    if (found === "other") draft.notOllama = true;
+    if (!found || found === "other") return;
     if (found.native) draft.ollama = true;
     else draft.ollamaOld = true;
   }
@@ -669,7 +675,7 @@ export class CustomApiAccountOwner {
       proofs: { ...draft.proofs },
       capabilities: draft.capabilities,
       reviewedCertificates: draft.reviewedCertificates,
-      ollama: draft.ollama === true,
+      ...(draft.ollama ? { ollama: true } : draft.notOllama ? { ollama: false } : {}),
     };
     this.write(ref, stored);
     // Before the account is listed, so its models are first served already kept to Simple.
@@ -684,6 +690,7 @@ export class CustomApiAccountOwner {
       old.transport?.close();
       old.transport = undefined;
       old.ollama = undefined;
+      old.asked = undefined;
       old.tokenCommandFailed = undefined;
       old.stored.input.key = "";
       old.stored.input.headers = [];
@@ -803,7 +810,9 @@ export class CustomApiAccountOwner {
         (typeof unchecked)[number],
         { proof?: CustomModelProof; failure?: CustomApiError }
       >(unchecked, {
-        atOnce: customChecksAtOnce(stored.input.mode),
+        // Native models prepare one at a time, as a draft's do: the server
+        // admits each as the only load, which the residency check relies on.
+        atOnce: nativeOllama(stored) ? 1 : customChecksAtOnce(stored.input.mode),
         signal: abort.signal,
         check: async (model) => {
           try {
@@ -1150,20 +1159,16 @@ export class CustomApiAccountOwner {
   }
 
   /**
-   * The model's prepared alias for a turn, made once for as long as the
-   * transport lives and one model at a time. Preparing again reuses the alias
-   * the Save check made; a model changed on the server prepares a new one.
-   */
-  /**
-   * A connection saved before the fact was kept asks its server once, on its
-   * first turn: a current Ollama is checked again on its native path (which
-   * prepares the 64K alias) and runs there from then on; any other answer is
-   * saved so it is never asked again. A server that does not answer, or an
-   * Ollama too old to keep a prompt whole, stays unasked-for and is asked
-   * again the next time the connection opens.
+   * A connection saved before the fact was kept asks its server once each
+   * time it opens, on its first turn: a current Ollama is checked again on its
+   * native path (which prepares the 64K alias) and runs there from then on; a
+   * server that answered as something else is saved so it is never asked
+   * again. A server that does not answer, or an Ollama too old to keep a
+   * prompt whole, stays unset and is asked again the next time the connection
+   * opens. The turn's own signal ends only its wait, never the shared move.
    */
   private moveToNative(live: Live, modelId: string, signal?: AbortSignal): Promise<void> {
-    if (live.stored.ollama !== undefined || "abort" in live.stored) return Promise.resolve();
+    if (live.stored.ollama !== undefined || live.asked) return Promise.resolve();
     live.moving ??= (async () => {
       const stored = live.stored;
       const transport = createCustomApiTransport({
@@ -1172,22 +1177,22 @@ export class CustomApiAccountOwner {
       });
       let found: Awaited<ReturnType<typeof detectOllama>>;
       try {
-        found = await detectOllama(
-          transport,
-          signal
-            ? AbortSignal.any([signal, AbortSignal.timeout(15_000)])
-            : AbortSignal.timeout(15_000),
-        );
+        found = await detectOllama(transport, AbortSignal.timeout(15_000));
       } catch {
-        return;
+        found = undefined;
       } finally {
         transport.close();
       }
       if (live.stored !== stored || live.closed) return;
-      if (found && !found.native) return;
-      stored.ollama = found?.native === true;
+      live.asked = true;
+      if (found === "other") {
+        stored.ollama = false;
+        this.write(live.ref, stored);
+        return;
+      }
+      if (!found?.native) return;
+      stored.ollama = true;
       this.write(live.ref, stored);
-      if (!stored.ollama) return;
       live.transport?.close();
       live.transport = undefined;
       live.ollama = undefined;
@@ -1195,9 +1200,14 @@ export class CustomApiAccountOwner {
     })().finally(() => {
       live.moving = undefined;
     });
-    return live.moving;
+    return waitFor(live.moving, signal);
   }
 
+  /**
+   * The model's prepared alias for a turn, made once for as long as the
+   * transport lives and one model at a time. Preparing again reuses the alias
+   * the Save check made; a model changed on the server prepares a new one.
+   */
   private async liveProfile(
     live: Live,
     transport: CustomApiTransport,
@@ -1216,14 +1226,7 @@ export class CustomApiAccountOwner {
       // A failed preparation is asked again by the next turn.
       profile.catch(() => cache.profiles.delete(modelId));
     }
-    const shared = profile;
-    if (!signal) return shared;
-    if (signal.aborted) throw new CustomApiError("cancelled");
-    return new Promise<OllamaProfile>((resolve, reject) => {
-      const stop = () => reject(new CustomApiError("cancelled"));
-      signal.addEventListener("abort", stop, { once: true });
-      shared.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
-    });
+    return waitFor(profile, signal);
   }
 
   private async admit(live: Live, signal?: AbortSignal): Promise<void> {
@@ -1555,6 +1558,17 @@ function nativeOllama(stored: Stored): boolean {
   return "abort" in stored
     ? (stored as Draft).ollama === true
     : stored.ollama === true || Object.values(stored.proofs).some((proof) => proof.ollama === true);
+}
+
+/** A turn's wait on a shared promise ends with its own signal; the promise goes on for others. */
+function waitFor<T>(shared: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return shared;
+  if (signal.aborted) return Promise.reject(new CustomApiError("cancelled"));
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(new CustomApiError("cancelled"));
+    signal.addEventListener("abort", stop, { once: true });
+    shared.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
+  });
 }
 
 function failureOf(error: unknown, stage: CustomApiFailure["stage"]): CustomApiFailure {

@@ -71,8 +71,8 @@ Each pick records which rule skipped each account: a `skipped <label>: its Use w
 
 With no allowed account a provider offers no model, as with Use on (`offers`, `servesRules`).
 Routing says why separately: `RouteResult.useWhenOnly`, with `useWhenUntil` when a clock alone decides it (an hours, nobody-here, stretch or share-left condition whose window's reset is read, `ruleWaitUntil`).
-Only a model routing could take counts: one the levels place, or one pinned in Settings.
-So a rule that holds every placed model makes the task wait even while a key serves models on no level, and a held model on no level never does.
+Only a model routing could take counts: one pinned in Settings, or one placed at the task's level or a level it falls back to (`fallbackRank`).
+So a rule that holds every such model makes the task wait even while a key serves models on no level, or only on a level the task never falls back to, and a held model on no such level never does.
 A computer that runs work already leaves held models out of its pool's levels, so every model there counts.
 The task waits and says until when (`placementUseWhenWait`: a time of day today, a time of day and a day count up to a week away, else "a later day"); a condition no clock decides, such as a full agent cap, says it starts once an account is allowed.
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.

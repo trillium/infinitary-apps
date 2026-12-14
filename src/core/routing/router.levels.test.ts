@@ -1,5 +1,6 @@
 import type { AccountUseWhen } from "@shared/accountUseWhen";
 import type { ApprovalMode } from "@shared/approvalMode";
+import type { Slot } from "@shared/modelSlots";
 import type { WorkShape } from "@shared/routingPolicy";
 import { describe, expect, it } from "vitest";
 import type { QuotaService } from "../quota/quotaService";
@@ -33,7 +34,11 @@ describe("A start's limit wait with only models on no level left", () => {
   function routerOver(
     seats: Seat[],
     models: { provider: string; id: string }[],
-    own: { pins?: { provider: string; id: string }[]; placed?: string[]; mode?: ApprovalMode } = {},
+    own: {
+      pins?: { provider: string; id: string }[];
+      placed?: [{ provider: string; id: string }, Slot][];
+      mode?: ApprovalMode;
+    } = {},
   ) {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
@@ -49,7 +54,8 @@ describe("A start's limit wait with only models on no level left", () => {
         })),
       quotaModels: () => undefined,
     });
-    for (const key of own.placed ?? []) slots.setSlotMembership(key, "medium", true);
+    for (const [model, slot] of own.placed ?? [])
+      slots.setSlotMembership(`${model.provider}/${model.id}`, slot, true);
     for (const seat of seats) if (seat.rule) settings.setAccountUseWhen(seat.id, seat.rule);
     const accounts = new AccountSelector({
       pool: {
@@ -127,6 +133,29 @@ describe("A start's limit wait with only models on no level left", () => {
     expect(result?.useWhenUntil).toBe(at(23));
   });
 
+  // An unclear task asks for high, whose ladder falls back only to medium,
+  // so the key's model placed at low never takes it.
+  it("waits on Use when while the only free placed model sits off the task's ladder", () => {
+    const router = routerOver(
+      [
+        { id: "claude", providerId: "anthropic-claude", rule: nights },
+        { id: "key", providerId: "openrouter" },
+      ],
+      [OPUS, SONNET, KIMI],
+      {
+        placed: [
+          [OPUS, "high"],
+          [SONNET, "medium"],
+          [KIMI, "low"],
+        ],
+      },
+    );
+    const result = decide(router, UNCLEAR);
+    expect(result?.choice).toBeUndefined();
+    expect(result?.useWhenOnly).toBe(true);
+    expect(result?.useWhenUntil).toBe(at(23));
+  });
+
   // A pin is taken wherever it sits, so the pinned Claude model the rule
   // holds is what the task waits for, not the Codex level the mode keeps out.
   it("waits on Use when for a pinned model on no level that its rule holds", () => {
@@ -136,7 +165,7 @@ describe("A start's limit wait with only models on no level left", () => {
         { id: "codex", providerId: "openai-codex" },
       ],
       [OPUS, TERRA],
-      { pins: [OPUS], placed: [`${TERRA.provider}/${TERRA.id}`], mode: "auto" },
+      { pins: [OPUS], placed: [[TERRA, "medium"]], mode: "auto" },
     );
     const result = decide(router, UNCLEAR);
     expect(result?.choice).toBeUndefined();

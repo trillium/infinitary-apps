@@ -42,6 +42,27 @@ enum PhoneCardLinkWords {
     }
 }
 
+/// A line's place among the Conversation sheet's linked lines: the sheet's focus, this line's id and how the arrows move it.
+struct PhoneLineRing {
+    let focus: FocusState<String?>.Binding
+    let id: String
+    let step: (Int) -> Void
+}
+
+private struct RingedLine: ViewModifier {
+    let ring: PhoneLineRing?
+
+    func body(content: Content) -> some View {
+        if let ring {
+            content.focused(ring.focus, equals: ring.id)
+                .onPlainKey(.downArrow) { ring.step(1) }
+                .onPlainKey(.upArrow) { ring.step(-1) }
+        } else {
+            content
+        }
+    }
+}
+
 /// Words with their addresses, the card ids the computer keeps a card for and the keys of the tasks the board lists as
 /// links. It asks the computer which ids it keeps whenever the words or its cards change, so an id with no card, such as
 /// card-in-front, stays plain; a key the board does not list stays plain too, as in a card's body.
@@ -54,9 +75,9 @@ struct PhoneLinkedLine: View {
     var openTask: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var choosing = false
-    /// Bound like every other focusable row on the phone (`PhoneComputerPage`'s): without a focus binding the line took no
-    /// Tab on an iPad in the Conversation sheet.
-    @FocusState private var ringed: Bool
+    /// The Conversation sheet's keyboard focus, when the line is one of its stops. Nothing in the sheet takes a Tab from
+    /// a keyboard of itself, so the sheet holds the focus and the arrows move it, as `PhoneComputerPage`'s rows do.
+    var ring: PhoneLineRing?
     @Environment(\.openURL) private var openURL
 
     private func openCard(_ id: String) {
@@ -83,6 +104,12 @@ struct PhoneLinkedLine: View {
         }
     }
 
+    /// The links a line holds once the computer has named its cards and the board lists its keys; a line with none is no stop.
+    static func items(_ text: String, session: ReadOnlySession?) -> [PhoneLinkedWords.Part] {
+        let named = Set(PhoneLinkedWords.cardIds(in: text).filter { session?.namedCards[$0] != nil })
+        return PhoneLinkedWords.targets(text, cards: named, keys: Set((session?.board?.tasks ?? []).map(\.key)))
+    }
+
     private struct Asking: Equatable { let ids: [String]; let stack: [String] }
 
     var body: some View {
@@ -106,11 +133,10 @@ struct PhoneLinkedLine: View {
             // An iPad keyboard cannot reach a link inside text, so a line that holds a link is itself one Tab stop:
             // Return opens it, or asks which when the line holds several (docs/keyboard.md, "A new feature").
             .focusable(!items.isEmpty)
-            .focused($ringed)
-            .onKeyPress(keys: [.return], phases: .down) { press in
-                guard !items.isEmpty, press.modifiers.isDisjoint(with: [.command, .option, .control]) else { return .ignored }
+            .modifier(RingedLine(ring: ring))
+            .onPlainKey(.return) {
+                guard !items.isEmpty else { return }
                 if items.count == 1 { follow(items[0]) } else { choosing = true }
-                return .handled
             }
             .confirmationDialog(PhoneMessages.cardLinkChoose(), isPresented: $choosing, titleVisibility: .visible) {
                 ForEach(items, id: \.self) { item in

@@ -275,7 +275,7 @@ extension PhoneJourney {
     /// The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": the first mate's
     /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
     /// link; a tap on it closes the sheet and brings the card forward; and a card put aside comes back by the same tap. Data: this part's test home, one first mate card
-    /// and saved replies naming it, one alone and one beside a web address, and an earlier reply (reading-names-key) with a board task's key. Resources: this part's own simulator.
+    /// and a saved reply naming it and card-in-front, and an earlier reply (reading-names-key) with a board task's key. Resources: this part's own simulator.
     private func verifyConversationCardLink() async throws {
         _ = try await home("empty-cards")
         let named = try await home("conversation-names-card")
@@ -286,7 +286,7 @@ extension PhoneJourney {
         let close = app.buttons["close-conversation"]
         // Round 0 meets the card on the stage, round 1 the card put aside by round 0.
         let rounds = 2
-        // The card is named in two replies and the id in each would match, so each link is read inside the reply that holds it.
+        // Each link is read inside the reply that holds it.
         func line(_ words: String) -> XCUIElement {
             app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
         }

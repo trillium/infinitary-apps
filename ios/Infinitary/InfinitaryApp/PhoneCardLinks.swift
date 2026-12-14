@@ -53,7 +53,6 @@ struct PhoneLinkedLine: View {
     /// How a task's record opens; by default through the message context, for Tasks to open.
     var openTask: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
-    @Environment(\.openURL) private var openURL
 
     private func openCard(_ id: String) {
         if let open { open(id) } else if let session { messageContext?.openCard(id, in: session) }

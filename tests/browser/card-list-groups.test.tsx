@@ -108,7 +108,7 @@ test("the card list groups its rows by project, and its keys step through them a
   ];
   for (const [key, lit] of steps) {
     await userEvent.keyboard(key);
-    await expect.poll(litRow, `${key} lights ${lit}`).toBe(lit);
+    await expect.poll(litRow, { message: `${key} lights ${lit}` }).toBe(lit);
   }
 
   expect([...new Set(bridge.unanswered)]).toEqual([]);

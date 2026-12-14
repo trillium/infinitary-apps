@@ -69,12 +69,9 @@ test("the card list groups its rows by project, and its keys step through them a
   await openWindow(bridge);
 
   // Section: the website's rows, then infinitary's, the first mate's and quota-lab's.
-  await expect.poll(() => groups().map((group) => group.name)).toEqual([
-    "website",
-    "infinitary",
-    "No project",
-    "quota-lab",
-  ]);
+  await expect
+    .poll(() => groups().map((group) => group.name))
+    .toEqual(["website", "infinitary", "No project", "quota-lab"]);
   expect(groups()).toEqual([
     { name: "website", head: "WEBSITE\n2", rows: ["card-web-1", "card-web-2"] },
     { name: "infinitary", head: "INFINITARY\n2", rows: ["card-inf-1", "card-inf-2"] },

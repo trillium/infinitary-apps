@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { FIRSTMATE_CARD_META } from "../../../src/shared/cards";
 import { CardStore } from "../../../src/core/storage/cardStore";
 import { openDatabase } from "../../../src/core/storage/db";
 import { seedTask } from "../../../src/core/tasks/seedTask";
 import { TaskService } from "../../../src/core/tasks/taskService";
+import { FIRSTMATE_CARD_META } from "../../../src/shared/cards";
 import { seedHostedOrigins, seedProject } from "../../e2e/projectSeed";
 import type { HomeRead } from "../browserFreshHome";
 

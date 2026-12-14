@@ -642,6 +642,7 @@ function ListGroupRows({
   children: React.ReactNode;
 }) {
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a listbox's group of options, not a form's
     <div role="group" aria-label={name} data-card-list-group={group.projectId ?? ""}>
       <div
         aria-hidden="true"

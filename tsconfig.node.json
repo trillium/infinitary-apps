@@ -31,7 +31,12 @@
     "src/main/**/*.ts",
     "src/preload/**/*.ts",
     "src/shared/**/*.ts",
+    // Infinitary Listen's main process, preload and shared readers (docs/listen.md).
+    "src/listen/main/**/*.ts",
+    "src/listen/preload/**/*.ts",
+    "src/listen/shared/**/*.ts",
     "electron.vite.config.ts",
+    "electron.vite.listen.config.ts",
     "vitest.config.ts",
     "scripts/**/*.ts",
     // The docs site's languages; its scripts and checks read them here (docs/docs-site.md, "Languages").

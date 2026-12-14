@@ -90,7 +90,7 @@ test("Simple work only keeps a model at Simple and says where to turn it off", a
     for (const level of ["medium", "high", "premium"] as const) {
       await setLevelInPanel(panel, LABEL, level, true);
       await expect(
-        models.getByText(m.settingsLevelsSimpleOnlyRefusal({ model: LABEL })),
+        app.page.getByText(m.settingsLevelsSimpleOnlyRefusal({ model: LABEL })),
       ).toBeVisible();
       await expect(modelPill(models, level, HAIKU)).toHaveCount(0);
     }

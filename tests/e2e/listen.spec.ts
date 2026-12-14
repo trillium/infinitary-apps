@@ -50,6 +50,9 @@ const PLAN_ID = "card-listen-plan";
 const NOTE_ID = "card-listen-note";
 /** A heading of the plan card only the condensing client sees. */
 const PLAN_HEADING = "Six pieces, and what each one needs first";
+/** The words that open the paragraph under that heading: prose only the main window draws. */
+const PLAN_PROSE =
+  PLAN.body.split(`<h3>${PLAN_HEADING}</h3>`)[1]?.match(/^\s*<p>([^,<]+)/)?.[1] ?? "";
 /** What the stand-in client answers for the plan card, as Claude Code's JSON result carries it. */
 const POINTS = [
   "The phone work splits into six pieces, because it reaches you through three separate gates.",
@@ -271,6 +274,7 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
   client = writeClient(clientDir);
   try {
     await test.step("the plan card's figures show alone and its condensed points are spoken", async () => {
+      expect(PLAN_PROSE).not.toBe("");
       const first = await openListen(userDataDir);
       try {
         const { page } = first;
@@ -282,7 +286,7 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
         const frame = bodyIn(page.locator("[data-listen-figures]"));
         await expect(frame.locator("figure")).toHaveCount(3);
         await expect(frame.locator("figure svg")).toHaveCount(3);
-        await expect(frame.locator("body")).not.toContainText("It cannot be one change");
+        await expect(frame.locator("body")).not.toContainText(PLAN_PROSE);
         await expect(frame.locator("input, button, fieldset, details, p, ol")).toHaveCount(0);
 
         // Spoken: the card, the client's points, then its question with each option.
@@ -389,7 +393,7 @@ test("a card's figures show alone, its condensed points and choices are spoken, 
 
       await test.step("the main window still shows the whole card, its words included", async () => {
         const body = cardBody(firstMate.page, PLAN.title);
-        await expect(body.getByText("It cannot be one change", { exact: false })).toBeVisible();
+        await expect(body.getByText(PLAN_PROSE, { exact: false })).toBeVisible();
         await expect(body.locator("figure svg")).toHaveCount(3);
       });
 

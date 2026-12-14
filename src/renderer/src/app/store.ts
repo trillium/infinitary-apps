@@ -2,7 +2,7 @@ import type { StripPage } from "@shared/conversation";
 import type { DeviceArrival } from "@shared/deviceArrival";
 import type { ThisMac } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
-import type { FirstMatesView } from "@shared/firstMates";
+import type { FirstMatesView, ShowFirstMateRefusal } from "@shared/firstMates";
 import type { CrewWord, FirstRunView } from "@shared/firstRun";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -54,6 +54,9 @@ import { type VoiceSlice, voiceSlice } from "./voice";
  * working crewmate heats only its own glyph in the orbit).
  */
 export type ShellView = "home" | "settings";
+
+/** What command search lists alone: open cards (Go to a card) or Settings' rows (Find a setting). */
+export type CommandSearchOnly = "cards" | "settings" | null;
 
 /** The window's own state: where it is, what it read from the core, and its boot. */
 type ShellCore = {
@@ -139,6 +142,12 @@ type ShellCore = {
    */
   settingsItem: { section: string; item: string } | null;
   /**
+   * The row Settings lands on (`src/shared/settingsPlaces.ts`): scrolled into
+   * view, its control ringed and the row marked. Set beside `settingsItem`, so
+   * a section that reads its own item keeps it; consumed once by the screen.
+   */
+  settingsLanding: { section: string; item: string } | null;
+  /**
    * A card asking for a model account's sign-in: Settings -> Intelligence
    * lands on that account's row, or its provider's Add account chip, in the
    * group of the computer it names, and starts the sign-in there
@@ -222,6 +231,12 @@ type ShellCore = {
    */
   firstMateTakeOver: string | null;
   /**
+   * The first mate a switch to it was just refused for, with why, which its
+   * item in the switcher and its row in Settings -> Devices say until the
+   * next switch or the menu closes (`showFirstMate`).
+   */
+  firstMateRefused: { id: string; refused: ShowFirstMateRefusal } | null;
+  /**
    * Whether Settings -> Secrets is offered here (`inf:secrets:shown`,
    * docs/secrets.md): a build without protected storage has no tab and its
    * command is not listed. False until read, and on a Mac that controls another.
@@ -253,10 +268,14 @@ type ShellCore = {
   setView: (view: ShellView) => void;
   /** Command search is open over the window (docs/keyboard.md). */
   commandSearchOpen: boolean;
-  commandSearchCardsOnly: boolean;
-  setCommandSearchOpen: (open: boolean, cardsOnly?: boolean) => void;
+  /** Open on open cards or Settings' rows alone, or on every row (null). */
+  commandSearchOnly: CommandSearchOnly;
+  /** The words its field starts with when it opens. */
+  commandSearchWords: string;
+  setCommandSearchOpen: (open: boolean, only?: CommandSearchOnly, words?: string) => void;
   clearSettingsSection: () => void;
   clearSettingsItem: () => void;
+  clearSettingsLanding: () => void;
   clearAccountArrival: () => void;
   clearPendingUseSavedReset: () => void;
   clearPendingMintToken: () => void;
@@ -388,6 +407,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   settingsSection: null,
   settingsPage: false,
   settingsItem: null,
+  settingsLanding: null,
   accountArrival: null,
   pendingUseSavedReset: null,
   pendingMintToken: null,
@@ -404,6 +424,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   firstMates: null,
   firstMatesOpen: false,
   firstMateTakeOver: null,
+  firstMateRefused: null,
   secretsShown: false,
   secretsCrewOff: false,
   applyThisMac: (thisMac) => {
@@ -663,14 +684,17 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   setView: (view) => set({ view, settingsPage: false }),
   setSettingsPage: (settingsPage) => set({ settingsPage }),
   commandSearchOpen: false,
-  commandSearchCardsOnly: false,
-  setCommandSearchOpen: (commandSearchOpen, cardsOnly) =>
+  commandSearchOnly: null,
+  commandSearchWords: "",
+  setCommandSearchOpen: (commandSearchOpen, only, words) =>
     set({
       commandSearchOpen,
-      ...(cardsOnly === undefined ? {} : { commandSearchCardsOnly: cardsOnly }),
+      ...(only === undefined ? {} : { commandSearchOnly: only }),
+      ...(words === undefined ? {} : { commandSearchWords: words }),
     }),
   clearSettingsSection: () => set({ settingsSection: null }),
   clearSettingsItem: () => set({ settingsItem: null }),
+  clearSettingsLanding: () => set({ settingsLanding: null }),
   clearAccountArrival: () => set({ accountArrival: null }),
   clearPendingUseSavedReset: () => set({ pendingUseSavedReset: null }),
   clearPendingMintToken: () => set({ pendingMintToken: null }),

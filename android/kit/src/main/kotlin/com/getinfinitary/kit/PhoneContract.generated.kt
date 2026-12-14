@@ -31,6 +31,7 @@ object PhoneContract {
     const val pressShownMs = 700
     const val phonePush = "phone-push"
     const val phonePushWithdraw = "phone-push-withdraw"
+    const val phonePushFcm = "phone-push-fcm"
     const val pushRelay = "https://push.getinfinitary.com/v1/push"
     const val privacyPolicyPage = "https://getinfinitary.com/privacy/"
     const val downloadsPage = "https://getinfinitary.com/downloads/"
@@ -186,11 +187,13 @@ enum class PhoneRequest(val raw: String) {
     `ownThemes`("inf:settings:own-themes:get"),
     `sentPicture`("inf:pictures:sent"),
     `firstRun`("inf:app:first-run"),
+    `viewAnswer`("inf:view:answer"),
+    `devicesAddedAddressAdd`("inf:devices:added-address:add"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `crewGroupingSet` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `homeUpdateInstall`, `homeUpdateLater`, `devicesPush`, `takeBack`, `crewGroupingSet`, `viewAnswer`, `devicesAddedAddressAdd` -> true
             else -> false
         }
 
@@ -538,6 +541,7 @@ object PhoneAddressRule {
     val closers: Map<Char, Char> = mapOf(')' to '(', ']' to '[', '}' to '{')
     val loopbackHosts = listOf("localhost", "127.0.0.1", "::1", "[::1]")
     const val localhostSuffix = ".localhost"
+    const val openMax = 4096
 }
 
 enum class PhoneDiagnosticEvent(val raw: String) {
@@ -654,6 +658,7 @@ enum class PhonePanelRequest(val raw: String) {
     `pluginsLibrary`("inf:plugins:library"),
     `pluginsPersonalList`("inf:plugins:personal:list"),
     `pluginsRetry`("inf:plugins:retry"),
+    `pluginsSettingsChange`("inf:plugins:settings:change"),
     `pluginsUpdate`("inf:plugins:update"),
     `projectsList`("inf:projects:list"),
     `quotaSnapshot`("inf:quota:snapshot"),
@@ -661,6 +666,8 @@ enum class PhonePanelRequest(val raw: String) {
     `settingsCurrent`("inf:settings:current"),
     `shellPreferences`("inf:shell:preferences"),
     `sqlQuery`("inf:sql:query"),
+    `taskPin`("inf:task:pin"),
+    `taskRun`("inf:task:run"),
     `tasksBoard`("inf:tasks:board"),
     `tasksCrewmate`("inf:tasks:crewmate"),
     `tasksCrewmateLive`("inf:tasks:crewmate:live"),
@@ -676,7 +683,7 @@ enum class PhonePanelRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsUpdate` -> true
+            `pluginsAskAgain`, `pluginsAskFirstmate`, `pluginsDb`, `pluginsFetch`, `pluginsIntegrations`, `pluginsInvoke`, `pluginsRetry`, `pluginsSettingsChange`, `pluginsUpdate`, `taskPin`, `taskRun` -> true
             else -> false
         }
 
@@ -689,6 +696,10 @@ enum class PhonePanelRequest(val raw: String) {
 
         const val change = "panels-on-the-phone"
         const val appPanelsChange = "app-panels-on-the-phone"
+        const val settingsChange = "panel-settings-from-a-view"
+        /** The settings a panel may be granted that a phone may change: those that live with the first mate. */
+        val sharedChanges: Set<String> = setOf("account-pause", "account-prefer", "account-rename", "account-use-on", "account-use-when", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point")
+
         fun of(raw: String): PhonePanelRequest? = entries.firstOrNull { it.raw == raw }
     }
 }

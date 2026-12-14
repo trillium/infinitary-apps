@@ -1,25 +1,25 @@
-# A custom API check accepts a reply that repeats its one call
+# A local model that repeats the check's tool call passes the connection check
 
-- Status: kept (compared with upstream main ca8c765a7c)
+- Status: kept (compared with upstream release v0.8.18 3941e74d6 and upstream main ca8c765a7)
 - Commits: `55dd2208a`
 - Upstream change: none
 
 ## What
 
-The connection check for a custom API model passes when the model's reply repeats the check's one `firstmate_echo` call with the check text. The follow-up request and the picture replay keep only the first call, since a server refuses a tool call that has no result.
+A custom connection's check accepts a reply whose tool calls are all the check's `firstmate_echo` call with the check text. The follow-up request and the picture replay keep only the first call, so the single tool result answers it. A reply with any other call or different text still fails.
 
 ## Why
 
-Some models (qwen3-coder:30b on Ollama) repeat the one call although told to call it once. Upstream's check failed them as incompatible. A reply with any other call or different text still fails.
+Some local models, such as qwen3-coder on Ollama, answer the check with the same tool call twice, and the check called them incompatible.
 
 ## Where it lives
 
-src/core/pi/customApiCheck.ts, docs/custom-api.md
+src/core/pi/customApiCheck.ts, src/core/pi/customApiProtocol.test.ts, docs/custom-api.md
 
 ## Checked against upstream
 
-Upstream main ca8c765a7c still has the single-call test (`calls.length !== 1`) in src/core/pi/customApiCheck.ts, so the fork carries this fix. Upstream has changed that file in later commits since the recorded sync point.
+Upstream's only change to customApiCheck.ts after v0.8.18, 1a0db1672, keeps a connection file's request fields; it does not touch how the check reads its tool calls.
 
 ## For the merge
 
-Keep the `calls.every` check on the firstmate_echo name, argument count and text, and the `kept` reply that the follow-up and the replay send. If upstream's side of customApiCheck.ts is taken, re-apply both; the fix is not in any upstream commit.
+Keep. Upstream's request-fields change edits other lines of customApiCheck.ts.

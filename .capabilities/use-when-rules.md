@@ -1,7 +1,7 @@
 # Use when rules in the one account pick
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0b50cddef` `42e5102b0` `7af3f0527`
+- Commits: `0b50cddef` `42e5102b0` `7af3f0527` `33ee72aa2` `263613ee9`
 - Upstream change: none
 
 ## What
@@ -23,4 +23,5 @@ Upstream main e1938093d has no Recommendation tool either: none of its files (sr
 
 ## For the merge
 
-Keep.
+Keep. v0.8.18 builds the home's account selector inside `AccountSelectors` from `ownAccountFacts`, so the merge passes the Use when source to `AccountSelectors`, which hands it to every computer's selector, the home's included, and keeps `servesRules` and `ruleWaitUntil` on the router. It also took crew approval out of routing, so `approvalOnly` is gone beside the fork's `useWhenOnly`. The Prefer for an hour menu item stays hidden where upstream hides Prefer for a provider with one account.
+The Recommendation tool's Save, disabled while nothing changed, sits on the same Intelligence tab as a new account's name editor, so upstream's claude-access journey looks for the new account's Save inside its account row (`33ee72aa2`).

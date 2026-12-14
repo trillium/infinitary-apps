@@ -1136,17 +1136,17 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(asked).toEqual([]);
       // The six state-changing navigate commands are refused here too, before any front.
       for (const id of [
-        "updates.now",
         "updates.later",
         "automation.pause-all",
         "browser.control",
         "viewer.save-picture",
         "message.take-back",
+        "trail.export",
       ])
         expect((await core.dispatch("inf:window:run", [id, true])).ran).toBe(false);
       expect(asked).toEqual([]);
 
-      for (const id of ["updates.now", "automation.pause-all"]) {
+      for (const id of ["updates.later", "automation.pause-all"]) {
         const stopped = await core.dispatch("inf:window:run", [id]);
         expect(stopped.ran, id).toBe(false);
         expect(stopped.message, id).toContain("never does");

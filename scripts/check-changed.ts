@@ -9,8 +9,10 @@ import {
   checkChangedLanes,
   checkChangedNeeds,
   HEAVY_RUN_NEEDS,
+  ownHoldPayload,
   passHold,
   takeHeavyRunPlace,
+  thisRun,
 } from "./heavy-run-place.ts";
 import { jobCores, jobMemory } from "./job-cores.ts";
 import { type NotesRecheck, rebaseRecheck, recordProof, workingTree } from "./rebase-recheck.ts";
@@ -271,13 +273,15 @@ const NOTES_RECHECK: Record<NotesRecheck, string> = {
 };
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Its own hold's payload is this script started again, after these lines were already said.
+  const say = ownHoldPayload() ? () => {} : (line: string) => console.log(line);
   const { base, batch, unread } = changeBase();
   if (unread)
-    console.log(
+    say(
       `check:changed: could not list origin's batch and practice versions (${unread}), so only the batch branches this copy holds can move the base`,
     );
   if (batch)
-    console.log(
+    say(
       `check:changed: this branch is built on the batch or practice version ${batch.slice(0, 10)}, so every step measures from it, as the branch check does`,
     );
   const tree = workingTree();
@@ -295,23 +299,23 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const files = recheck.kind === "rebase" ? recheck.changed : all;
   const renderer = files.filter((file) => /^src\/renderer\/.*\.tsx?$/.test(file));
   const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
-  console.log(`check:changed: ${all.length} changed file(s)`);
-  if (recheck.kind === "full") console.log(`check:changed: full check, because ${recheck.reason}`);
+  say(`check:changed: ${all.length} changed file(s)`);
+  if (recheck.kind === "full") say(`check:changed: full check, because ${recheck.reason}`);
   else {
     const pass = `the pass at ${recheck.proof.slice(0, 10)}`;
     const rebased = `check:changed: since ${pass} a rebase brought in only others' changes`;
     if (scope === "full")
-      console.log(
+      say(
         `${rebased}; it changed ${files.length} of this branch's file(s), so the full check runs, linting only those: ${files.join(", ")}`,
       );
     else if (scope === "typecheck")
-      console.log(
+      say(
         notes
           ? `${rebased}; it changed none of this branch's files, so the typecheck runs, and the release-notes check because ${NOTES_RECHECK[notes]}`
           : `${rebased}; it changed none of this branch's files, so only the typecheck runs`,
       );
     else
-      console.log(
+      say(
         notes
           ? `check:changed: the working copy is as ${pass} checked it, but ${NOTES_RECHECK[notes]}, so only the release-notes check runs`
           : `check:changed: nothing changed since ${pass}, so that pass stands`,
@@ -319,7 +323,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
   const biomeIncludes = JSON.parse(readFileSync("biome.json", "utf8")).files.includes as string[];
   const needs = checkChangedNeeds(scope, lintedFiles(files, biomeIncludes).length);
-  const place = needs ? await takeHeavyRunPlace("check-changed", { needs }) : { close() {} };
+  const place = needs ? await takeHeavyRunPlace("check-changed", { needs, rerun: thisRun() }) : { close() {} };
   try {
     if (scope !== "none") writeCompiledMessages();
     const steps: Step[] = [];

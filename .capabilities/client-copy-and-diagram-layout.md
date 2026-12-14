@@ -14,7 +14,7 @@ The captain shows a client a read-only page of a project's decisions, and wants 
 
 ## Where it lives
 
-src/core/clientCopy, src/shared/clientCopy.ts, src/shared/glimmervoidLayout, src/shared/cardDiagram.ts, src/shared/hostStyle.ts, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
+src/core/clientCopy, src/shared/clientCopy.ts, src/shared/workClientCopyRequests.ts, src/shared/glimmervoidLayout, src/shared/cardDiagram.ts, src/shared/hostStyle.ts, resources/axi-bin/infinitary-client-copy-axi, docs/client-copy.md
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ git grep for clientCopy, client copy and glimmervoid over upstream main finds no
 
 ## For the merge
 
-Keep. src/core/prompts/cardContract.ts conflicts with upstream's move of figure-drawing rules into the first mate's figures guide: keep the diagram sentence as its own part read by the crewmate and the figures guide, served only where the drawing computer has diagrams. src/core/orchestrator/taskPlacement.ts carries a `diagrams` flag that scripts/second-copies-ledger.ts counts (17 uses). The top-to-bottom drawing adds a `webkit` input to .github/actions/browser-chromium/action.yml and sets `webkit: "true"` on the browser-chromium step of each job that runs integration files (four jobs in ci.yml, linux-tests in verify.yml): through upstream's regrouping of those jobs, carry it onto every job that runs integration files, or tests/tall-diagram-frames.test.ts fails in CI for want of WebKit. Keep its biome.json unit-cohort exclusion for that test and its `DIAGRAM_TALL_MAX_WIDTH` and `TALL_MIN_SIDE_BY_SIDE_WIDTH` entries in scripts/limits.ts.
+Keep. src/core/prompts/cardContract.ts conflicts with upstream's move of figure-drawing rules into the first mate's figures guide: keep the diagram sentence as its own part read by the crewmate and the figures guide, served only where the drawing computer has diagrams. src/core/orchestrator/taskPlacement.ts carries a `diagrams` flag that scripts/second-copies-ledger.ts counts (17 uses). The top-to-bottom drawing adds a `webkit` input to .github/actions/browser-chromium/action.yml and sets `webkit: "true"` on the browser-chromium step of each job that runs integration files (four jobs in ci.yml, linux-tests in verify.yml): through upstream's regrouping of those jobs, carry it onto every job that runs integration files, or tests/tall-diagram-frames.test.ts fails in CI for want of WebKit. Keep its biome.json unit-cohort exclusion for that test and its `DIAGRAM_TALL_MAX_WIDTH` and `TALL_MIN_SIDE_BY_SIDE_WIDTH` entries in scripts/limits.ts. The client copy work request and its page limit live in src/shared/workClientCopyRequests.ts, spread into `workRequests`, and the placed spec's `clientCopy` field is one line, so src/shared/work.ts stays under the 1,800-line warning line beside upstream's growth.

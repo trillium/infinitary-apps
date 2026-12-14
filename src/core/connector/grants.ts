@@ -6,6 +6,7 @@ import {
   FSEVENTSD_RESTART_OP,
   type HOST_OPS,
 } from "@shared/hostOps";
+import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 
 /**
  * Which consent a card's button asks for (docs/connector.md, "Consents"):
@@ -92,6 +93,8 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   "answer-run-card": "window",
   "connector-allow": "window",
   "connector-decline": "window",
+  // A step's Run in Terminal runs its command on one of the captain's computers.
+  [TERMINAL_STEP_OP]: "window",
 };
 
 /**

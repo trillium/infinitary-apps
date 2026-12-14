@@ -41,8 +41,14 @@ test("Claude connects from the gateway in the person's Claude settings, with no 
       await page.getByRole("button", { name: "Settings", exact: true }).click();
       await page.getByRole("tab", { name: "Intelligence" }).click();
       await page.getByRole("button", { name: "Connect Claude" }).first().click();
-      // Nothing asks for a code: the new account only asks for its name.
-      await page.getByRole("button", { name: "Save", exact: true }).click({ timeout: 20_000 });
+      // Nothing asks for a code: the new account only asks for its name. Its
+      // Save is found in the account's row, since the Intelligence tab holds
+      // other Save buttons, such as the Recommendation tool's, which stays
+      // disabled while nothing changed there.
+      await page
+        .locator("[data-account-row]")
+        .getByRole("button", { name: "Save", exact: true })
+        .click({ timeout: 20_000 });
       // The client's browser sign-in never ran: it would have left its login
       // marker in the Claude folder (`writeMockClaudeClient`).
       expect(existsSync(join(app.homeDir, ".claude", "stub-credential"))).toBe(false);

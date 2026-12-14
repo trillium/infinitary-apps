@@ -66,12 +66,11 @@ import Observation
     /// False once this connection's computer refused the read: an older one, which answers it at no later ask.
     @ObservationIgnored private var conversationReadable = true
     /// INF-2553: the home's own snapshots, never edited; the shown values above are these with `intents` folded over.
-    @ObservationIgnored private var syncedCards: [PhoneCard] = [] {
+    @ObservationIgnored private(set) var syncedCards: [PhoneCard] = [] {
         // INF-5445 piece 2: a card or opening the phone did not hold before may have a draft it never read.
         didSet {
             if cardDrafts.cards(syncedCards) { readDrafts() }
-            screens.cards(Set(syncedCards.map(\.id)))
-            if let id = frontWaiting { bringToFront(id) }
+            screenCards(syncedCards)
         }
     }
     @ObservationIgnored private var syncedThreads: [String: PhoneJSON] = [:]
@@ -147,12 +146,11 @@ import Observation
     /// (docs/ios.md, "Unsent picks on the phone"); a computer without it leaves them on this phone, in memory, as before.
     @ObservationIgnored public private(set) var cardDrafts: PhoneCardDrafts!
     @ObservationIgnored private var homeKeepsDrafts = false
-    /// What Home shows in front, said to a computer whose welcome lists `screens`, and what a program it allowed asks of
-    /// this screen: a card brought to the front, a press drawn before the card leaves (docs/screens.md).
+    /// What Home shows in front and what a program asks of this screen (`ReadOnlySession+Screens.swift`).
     @ObservationIgnored public private(set) var screens: PhoneScreens!
-    @ObservationIgnored private var homeKeepsScreens = false
+    @ObservationIgnored private(set) var homeKeepsScreens = false
     /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
-    @ObservationIgnored private var frontWaiting: String?
+    @ObservationIgnored var frontWaiting: String?
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
@@ -283,12 +281,16 @@ import Observation
     /// The computer takes this phone's own Tailscale (`phone-tailscale`), said in its welcome (docs/ios.md, "Tailscale
     /// in this app").
     public private(set) var homeTakesPhoneTailscale = false
+    /// The computer keeps an address a device reached it at with its key (`home-added-addresses`), said in its welcome.
+    @ObservationIgnored private var homeKeepsGivenAddresses = false
+    /// The address Try it kept, given to the computer once a connection there is in reach (`giveAddress`).
+    @ObservationIgnored private var giving: String?
     /// Each time a connection's welcome turns In reach, where the phone hands its computer what it holds.
     @ObservationIgnored public var onReached: (() -> Void)?
     /// A card a notification's tap opened before this connection read the computer's cards, shown once it is in reach.
     @ObservationIgnored private var openOnReach: String?
     /// Counts the cards a notification's tap or a program opened, so the workspace turns to Home for each.
-    public private(set) var pushOpens = 0
+    public internal(set) var pushOpens = 0
     /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
     /// INF-3830 piece 2: the computer serves its panels to a phone (`panels-on-the-phone`), said in its welcome or folded
@@ -297,6 +299,12 @@ import Observation
     /// INF-6295 piece A: the computer also serves the app's own panels it shows (`app-panels-on-the-phone`); an older one
     /// answers only the captain's.
     public private(set) var servesAppPanels = false
+    /// A panel's page is handed its granted settings: the computer takes a panel's change from a view
+    /// (`panel-settings-from-a-view`) and its welcome gave this phone changes. Set at each welcome only, so a drop
+    /// keeps the grant, as a Mac window keeps it, and a press meanwhile fails as any change does out of reach.
+    public private(set) var panelChangesOn = false
+    /// Hears `panelChangesOn` change, so each panel's page is mounted again with its grant or without it.
+    @ObservationIgnored public var onPanelGrant: (() -> Void)?
     /// The pushes a panel's page hears (`PhonePanelRequest.pushes`), in order: each live one alone, and a welcome's
     /// replayed ones together once the replay is read (INF-6817 piece 2), and each welcome that reloads what the phone
     /// held, after which every panel read runs again.
@@ -562,14 +570,6 @@ import Observation
         case .stack: pushOpens += 1; showCardID = id
         case .past: pushOpens += 1; Task { try? await self.readPast(id); self.showCardID = id }
         }
-    }
-
-    /// A program brings an open card to Home's front, as a push's tap does; one the phone has not read yet waits for the
-    /// cards that hold it, and one that closed meanwhile is never shown as a past card.
-    private func bringToFront(_ id: String) {
-        guard syncedCards.contains(where: { $0.id == id }) else { frontWaiting = id; return }
-        frontWaiting = nil
-        pushOpens += 1; showCardID = id
     }
 
     /// Where a card push's tap finds its card: after In reach, since the cards are not read before; on the stack;
@@ -962,13 +962,7 @@ import Observation
                 return try await self.ask(.draft, [.string(cardID), change])
             },
             canSend: { [weak self] in self?.homeKeepsDrafts == true && self?.canChange == true })
-        screens = PhoneScreens(
-            screen: sampleHome == nil ? PhoneScreens.savedScreen() : "phone-sample",
-            send: { [weak self] shown in
-                guard let self else { throw PhoneError.unavailable }
-                _ = try await self.ask(.screenShown, [shown])
-            },
-            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true })
+        screens = makeScreens(sample: sampleHome != nil)
         // An initializer's own writes run no observers, so the saved focus holds from the start (`PhoneProjectFocus.held`).
         settleHome()
     }
@@ -1188,6 +1182,30 @@ import Observation
         return answer
     }
 
+    /// Reach it at another address, while the computer is out of reach: the typed address is dialed once, pinned to
+    /// the kept key, and only an address that answered with it is kept, first in the paired record's addresses; the
+    /// phone then dials again at once. The address joins the record as it is after the dial, which a welcome or a
+    /// move may have changed meanwhile, and only while it still keeps the key the dial was pinned to.
+    public func reachAt(_ text: String) async -> PhoneMoveReach.Outcome {
+        let pinned = mac.pin
+        let (outcome, next) = await PhoneMoveReach.tryAddress(text, mac: mac, dial: moveReachDial)
+        guard next != nil, case .reached(let at) = outcome, !removed, mac.pin == pinned else { return outcome }
+        mac = PhoneMoveReach.kept(mac, at: at); onMacChanged?(mac)
+        giving = at
+        start()
+        return outcome
+    }
+
+    /// Gives the computer the address Try it kept, once, as a computer's window does: only when the connection now in
+    /// reach was dialed there, which the dial pinned to the computer's key, and only to a computer that keeps one.
+    /// A lost answer is not sent again.
+    private func giveAddress() {
+        guard let at = giving else { return }
+        giving = nil
+        guard reachedAddress == at, homeKeepsGivenAddresses, access == "full" else { return }
+        Task { _ = try? await request(.devicesAddedAddressAdd, args: [at], as: PhoneJSON.self) }
+    }
+
     public func found(addresses: [String]) {
         discoveries = Array(Set(addresses)).sorted()
     }
@@ -1283,7 +1301,8 @@ import Observation
                         PhoneContract.removalNotice,
                         PhoneContract.crewGrouping, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
                         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
-                        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails, PhoneContract.screens]]
+                        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
+                        PhoneContract.homeMoveReachPhone, PhoneContract.screens]]
         if let epoch { hello["cursor"] = ["epoch": epoch, "seq": sequence] }
         // Its own version, as Settings shows it, which the computer's Devices lists.
         if let version = PhoneAppVersion.forHello(Bundle.main.infoDictionary) { hello["appVersion"] = version }
@@ -1448,8 +1467,11 @@ import Observation
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesWithdrawals = homeChanges.contains(PhoneContract.phonePushWithdraw)
             homeTakesPhoneTailscale = homeChanges.contains(PhoneContract.phoneTailscale)
+            homeKeepsGivenAddresses = homeChanges.contains(PhoneContract.homeAddedAddresses)
             servesPanels = folded || homeChanges.contains(PhonePanelRequest.change)
             servesAppPanels = servesPanels && homeChanges.contains(PhonePanelRequest.appPanelsChange)
+            let grants = servesPanels && homeChanges.contains(PhonePanelRequest.settingsChange) && access == "full"
+            if grants != panelChangesOn { panelChangesOn = grants; onPanelGrant?() }
             if catchUp == "reload" { resyncOnReach = true }
             homeUpdates = PhoneHomeUpdate.supported(homeVersion: frame["protocolVersion"] as? String,
                                                     changes: homeChanges)
@@ -1646,16 +1668,17 @@ import Observation
                let value = try? PhoneJSON.read(payload), let draft = PhoneCardDraft(value) {
                 cardDrafts.heard(draft)
             }
-            // A program the captain allowed brings a card to this screen's front or presses one of its buttons.
-            if frame["channel"] as? String == "inf:screens:show", homeKeepsScreens, let payload = frame["payload"],
-               let value = try? PhoneJSON.read(payload), let front = screens.heard(value) {
-                bringToFront(front)
-            }
+            if frame["channel"] as? String == "inf:screens:show" { heardScreens(frame["payload"]) }
             // The first mate moved: keep where the new home answers, then end this connection and dial there.
             if frame["channel"] as? String == PhoneHomeMove.movedChannel,
                let followed = PhoneHomeMove.followed(mac, payload: frame["payload"]) {
                 mac = followed; onMacChanged?(mac)
                 throw PhoneError.unavailable
+            }
+            // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
+            if frame["channel"] as? String == PhoneMoveReach.askChannel,
+               let ask = PhoneMoveReach.ask(frame["payload"], deviceID: mac.deviceID) {
+                answerReach(ask)
             }
             // INF-4207 piece 9: the computers that keep a copy, and the routes, as the home now lists them.
             if frame["channel"] as? String == PhoneStandbyContract.routes,
@@ -1687,7 +1710,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); onReached?(); readDrafts(); readCrewGrouping(); screens.welcome()
+        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); screens.welcome()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }

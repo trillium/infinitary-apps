@@ -20,11 +20,13 @@ import {
   DEVICE_SAVED_NAMES,
   FORGE_COMMIT_IDENTITY,
   HOME_ADDED_ADDRESSES,
+  HOME_MOVE_WORK,
   MCP_COMMAND_EDIT,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
   PHONE_TAILSCALE,
+  REMOTE_ALLOW_LIST,
   SCREENS_ABILITY_UNREAD,
   SCREENS_CHANGE,
   SETTINGS_CURRENT,
@@ -140,6 +142,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, COMPUTER_UPDATING) ? [] : ["updating"]),
     // A device's restart, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, COMPUTER_RESTARTING) ? [] : ["restarting"]),
+    ...(listsChange(hello.changes, HOME_MOVE_WORK) ? [] : ["homeWork"]),
     // A device's own name under the one the person chose, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, DEVICE_SAVED_NAMES) ? [] : ["ownName"]),
     ...(listsChange(hello.changes, COMPUTER_TAILNET) ? [] : ["tailscaleCaller"]),
@@ -163,5 +166,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
+    // A switch's policy reason, which an older view's strict device list cannot read.
+    ...(listsChange(hello.changes, REMOTE_ALLOW_LIST) ? [] : ["abilityFixedPolicy"]),
   ];
 }

@@ -278,6 +278,7 @@ export function AccountRow({
   place,
   seat,
   onArmSwitch,
+  oneAccount = false,
 }: {
   account: AccountView;
   providerName: string;
@@ -306,6 +307,11 @@ export function AccountRow({
    * account"); absent where the row offers none.
    */
   onSignInAnother?: () => void;
+  /**
+   * Its provider keeps one account on its program's own sign-in
+   * (`ProviderView.oneAccount`): the row offers no Make active.
+   */
+  oneAccount?: boolean;
   /**
    * Reads this account's allowance again, asking macOS when it must. Absent
    * for an account on a computer that runs work, which never asks there:
@@ -427,8 +433,12 @@ export function AccountRow({
   );
   const items: RowMenuItem[] = accountMenu(
     [
-      own.prefer,
-      ...(useWhen && onPrefer && !account.pinned && !isOneActiveProvider(account.providerId)
+      oneAccount ? null : own.prefer,
+      ...(useWhen &&
+      onPrefer &&
+      !oneAccount &&
+      !account.pinned &&
+      !isOneActiveProvider(account.providerId)
         ? [
             {
               id: "prefer-hour",

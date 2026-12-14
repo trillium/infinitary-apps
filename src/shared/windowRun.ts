@@ -81,14 +81,13 @@ export const WINDOW_RUN_WORDS = {
 
 /**
  * Commands that change saved or running state, or write a file, as soon as
- * they run, with no confirm after them: six the catalog marks navigate, and
+ * they run, with no confirm after them: five the catalog marks navigate, and
  * `message.take-back`, which it marks close though no card closes. A command
  * from outside the window moves what the person sees, and never does these.
  * Only a card's own buttons get the words that point to `card act`.
  */
 // i18n-exempt: answers of `infinitary-axi window`, read in a terminal or by a script, never in the window
 const STATE_CHANGES: Readonly<Record<string, string>> = {
-  "updates.now": "installs the update and restarts the app with no wait for running work",
   "updates.later": "saves that the update waits",
   "automation.pause-all": "pauses and saves every automation",
   "browser.control": "takes or hands back the control of the task's browser",

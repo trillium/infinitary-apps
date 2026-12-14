@@ -31,3 +31,14 @@ export const accountUseWhenLines = {
       `account ${v.accountId} used ${v.rule === null ? "by the rules, always" : "by its rule"}`,
   },
 } satisfies Record<string, ActionLine>;
+
+/**
+ * account-prefer's request to `inf:accounts:pin`, whose handler reads its
+ * arguments by place: an end goes fourth, after the device or a null in its
+ * place.
+ */
+export function preferRequest(v: Record<string, unknown>): unknown[] {
+  return v.end === undefined
+    ? withOptional([v.provider, v.accountId], v.deviceId)
+    : [v.provider, v.accountId, v.deviceId ?? null, v.end];
+}

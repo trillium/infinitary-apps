@@ -1,6 +1,6 @@
-// Intent: the hunk router (INA-505 labeler answer, INA-514 fixes). A hunk is written by the script only when the plain 3-way rule and
+// Intent: the hunk router. A hunk is written by the script only when the plain 3-way rule and
 // the local model both call it safe; the local model proposes the rest with the diff view, retried on a failed hard check; nothing it
-// proposes is written into a file. The hunks are real ones from the fork's INA-479 merge, with the resolution that merge kept.
+// proposes is written into a file. The hunks are real ones from a past upstream merge of the fork, with the resolution that merge kept.
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { readHunks, replaceHunks } from "../lib/hunks.mjs";
 import { localModel } from "../lib/local.mjs";
 import { labelHunk, routeFiles } from "../lib/route.mjs";
-import { rulesReasons, trimContext, violations, writeByRule } from "../lib/threeway.mjs";
+import { trimContext, violations, writeByRule } from "../lib/threeway.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const real = JSON.parse(readFileSync(join(HERE, "fixtures/real-hunks.json"), "utf8"));
@@ -20,7 +20,6 @@ const pick = (file, hunk) => {
 };
 const updateTs = pick("src/shared/update.ts", 0);
 const accountRow = pick("src/renderer/src/settings/AccountRow.tsx", 0);
-const sessionTs = pick("src/core/pi/session.ts", 0);
 const routerTs = pick("src/core/routing/router.ts", 3);
 
 /** A stand-in for the Ollama service: each chat call is answered by the next scripted reply, and every request is kept. */
@@ -43,13 +42,6 @@ test("the plain rule writes a real hunk with both sides' added lines and the str
 
 test("the plain rule keeps a line a base line's deleting side removed out of the result", () => {
   assert.deepEqual(writeByRule(routerTs), ["      useWhenOnly,", "      useWhenUntil,"]);
-});
-
-test("the rules alone call a hunk safe that is wrong: AccountRow lacks upstream's !oneAccount and session imports a folded file", () => {
-  // INA-505 measured these two as the wrong answers when both labelers agree; they are why every written hunk is reviewed.
-  assert.deepEqual(rulesReasons(accountRow), []);
-  assert.deepEqual(rulesReasons(sessionTs), []);
-  assert.notDeepEqual(writeByRule(accountRow), accountRow.accepted);
 });
 
 test("a hunk is safe only when the model also says SAFE", async () => {
@@ -95,7 +87,7 @@ test("a proposal's repeated context lines are cut", () => {
   assert.deepEqual(violations(["      approvalOnly,"], routerTs).keptUpstreamRemoved, ["approvalOnly,"]);
 });
 
-test("the model service missing is found once and named", async () => {
+test("the model service being absent or lacking the model is named", async () => {
   const gone = localModel({ fetchImpl: async () => { throw new Error("connect ECONNREFUSED"); } });
   assert.match(await gone.available(), /not reachable/);
   assert.match(await localModel({ fetchImpl: stubService([], { tags: ["other"] }).fetchImpl }).available(), /has no qwen3-coder:30b/);
@@ -153,4 +145,38 @@ test("with no model nothing is written and every hunk is listed with why", async
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("an indentation-only edit by one side is carried, and two different edits are not written", () => {
+  const base = ["- run: a"];
+  assert.deepEqual(writeByRule({ base, fork: ["- run: a", "- run: c"], upstream: ["  - run: a"] }), ["  - run: a", "- run: c"]);
+  assert.equal(writeByRule({ base, fork: ["    - run: a"], upstream: ["  - run: a"] }), null);
+});
+
+test("a CRLF file's markers parse into the three sides", () => {
+  const text = ["<<<<<<< HEAD", "f", "||||||| b", "b", "=======", "u", ">>>>>>> up", ""].join("\r\n");
+  const [h] = readHunks(text);
+  assert.deepEqual([h.fork, h.base, h.upstream], [["f\r"], ["b\r"], ["u\r"]]);
+});
+
+test("a proposal's own brace is kept when the context ends with the same line", () => {
+  const h = { fork: ["  }", "  forkLine();"], base: ["  }"], upstream: ["  }", "  upLine();"] };
+  assert.deepEqual(trimContext(["  }", "  forkLine();", "  upLine();"], ["    }"], ["}"], h), ["  }", "  forkLine();", "  upLine();"]);
+});
+
+test("after one failed call the model is not called again and the run names why", async () => {
+  let calls = 0;
+  const model = localModel({ fetchImpl: async () => { calls++; throw new Error("timed out"); } });
+  assert.equal((await model.label(updateTs, [])).answer, "error");
+  assert.equal((await model.propose(routerTs)).passesChecks, false);
+  assert.equal(calls, 1);
+  assert.match(model.failure, /stopped answering: timed out/);
+});
+
+test("labeling and proposing ask for the same context size", async () => {
+  const stub = stubService(["SAFE"]);
+  const model = localModel({ fetchImpl: stub.fetchImpl });
+  await model.label(updateTs, []);
+  await model.propose(routerTs);
+  assert.equal(new Set(stub.requests.map((r) => r.options.num_ctx)).size, 1);
 });

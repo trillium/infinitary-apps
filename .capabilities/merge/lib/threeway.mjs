@@ -1,5 +1,5 @@
 // The plain 3-way line rule for one conflict hunk: keep every line either side added and drop every line either side deleted.
-// Lines are compared trimmed and blank lines are never compared, because a hunk's indentation and blank separators say nothing about what changed.
+// Lines are compared trimmed and blank lines are never compared, so a blank separator says nothing about what changed; an indentation-only edit to a kept line is carried by writeByRule.
 
 export const trimmed = (lines) => (lines ?? []).map((l) => l.trim()).filter((l) => l !== "");
 
@@ -8,7 +8,7 @@ const MAX_CELLS = 4_000_000;
 
 /**
  * Aligns one side to the base by longest common subsequence of trimmed lines. keep[i] says base line i survives on the side;
- * ins[p] holds the side's lines that sit before base line p (p equal to base.length means after the last one).
+ * at[i] is the side's own text of a kept line, ins[p] holds the side's lines that sit before base line p (p equal to base.length means after the last one).
  */
 export function align(base, side) {
   const a = base.map((l) => l.trim());
@@ -22,18 +22,20 @@ export function align(base, side) {
     }
   }
   const keep = new Array(a.length).fill(false);
+  const at = new Array(a.length).fill(null);
   const ins = Array.from({ length: a.length + 1 }, () => []);
   let i = 0;
   let j = 0;
   while (j < b.length) {
     if (i < a.length && a[i] === b[j]) {
       keep[i] = true;
+      at[i] = side[j];
       i++;
       j++;
     } else if (i < a.length && dp[(i + 1) * w + j] >= dp[i * w + j + 1]) i++;
     else ins[i].push(side[j++]);
   }
-  return { keep, ins };
+  return { keep, at, ins };
 }
 
 /** What the plain rule keeps, as trimmed lines. */
@@ -74,7 +76,13 @@ export function writeByRule({ fork, base, upstream }) {
   const out = [];
   for (let p = 0; p <= base.length; p++) {
     out.push(...mergeRuns(f.ins[p], u.ins[p]));
-    if (p < base.length && f.keep[p] && u.keep[p]) out.push(base[p]);
+    if (p < base.length && f.keep[p] && u.keep[p]) {
+      // A kept line may differ from the base only in its indentation; the side that changed it wins, and two different edits are not this rule's to settle.
+      const fl = f.at[p];
+      const ul = u.at[p];
+      if (fl !== base[p] && ul !== base[p] && fl !== ul) return null;
+      out.push(fl !== base[p] ? fl : ul);
+    }
   }
   const want = expectedLines(fork, base, upstream);
   const got = counts(out);
@@ -126,17 +134,20 @@ export function sideDiff(base, side) {
 }
 
 /**
- * Drops lines the answer repeats from the context around the hunk, which the hunk's replacement must not carry.
+ * Drops lines the answer repeats from the context around the hunk, which the hunk's replacement must not carry. A line either side
+ * carries is the hunk's own even when the context holds the same text, so only runs of lines neither side has are cut.
  */
-export function trimContext(answer, before, after) {
+export function trimContext(answer, before, after, { fork = [], upstream = [] } = {}) {
   let M = [...answer];
   const bn = trimmed(before);
   const an = trimmed(after);
+  const own = new Set([...trimmed(fork), ...trimmed(upstream)]);
+  const cuttable = (run) => run.length > 0 && run.every((l) => !own.has(l));
   for (let again = true; again && M.length; ) {
     again = false;
     for (let k = Math.min(M.length, bn.length); k > 0; k--) {
       const head = trimmed(M.slice(0, k));
-      if (head.length === k && head.every((l, i) => l === bn[bn.length - k + i])) {
+      if (head.length === k && head.every((l, i) => l === bn[bn.length - k + i]) && cuttable(head)) {
         M = M.slice(k);
         again = true;
         break;
@@ -147,7 +158,7 @@ export function trimContext(answer, before, after) {
     again = false;
     for (let k = Math.min(M.length, an.length); k > 0; k--) {
       const tail = trimmed(M.slice(-k));
-      if (tail.length === k && tail.every((l, i) => l === an[i])) {
+      if (tail.length === k && tail.every((l, i) => l === an[i]) && cuttable(tail)) {
         M = M.slice(0, -k);
         again = true;
         break;

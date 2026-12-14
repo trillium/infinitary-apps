@@ -9,7 +9,9 @@ export function readHunks(text) {
   const hunks = [];
   let cur = null;
   let state = null;
-  lines.forEach((line, i) => {
+  lines.forEach((raw, i) => {
+    // A CRLF file carries the carriage return on its marker lines too; the lines inside a hunk keep theirs.
+    const line = raw.endsWith("\r") ? raw.slice(0, -1) : raw;
     if (line.startsWith("<<<<<<< ")) {
       cur = { index: hunks.length, start: i, end: -1, fork: [], base: null, upstream: [] };
       state = "fork";
@@ -22,7 +24,7 @@ export function readHunks(text) {
       hunks.push(cur);
       cur = null;
       state = null;
-    } else if (state) cur[state].push(line);
+    } else if (state) cur[state].push(raw);
   });
   hunks.forEach((h, k) => {
     const from = Math.max(k > 0 ? hunks[k - 1].end + 1 : 0, h.start - CONTEXT);

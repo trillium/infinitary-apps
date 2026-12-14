@@ -46,7 +46,7 @@ export async function routeFiles({ root, files, model, modelNote = null, propose
         continue;
       }
       const item = { ...shown, reasons: labeled.reasons };
-      if (propose && model && h.base !== null) {
+      if (propose && model && !model.failure && h.base !== null) {
         const p = await model.propose(h);
         item.proposal = p;
         // A proposal is shown to the reviewer next to the hunk; the markers stay in the file.
@@ -62,7 +62,7 @@ export async function routeFiles({ root, files, model, modelNote = null, propose
   }
   return {
     model: model ? model.model : null,
-    modelNote,
+    modelNote: model?.failure ?? modelNote,
     summary: { hunks: written.length + workList.length, written: written.length, workList: workList.length, proposals: reviewList.filter((r) => r.by === "local model").length, resolvedFiles: resolvedFiles.length },
     written,
     resolvedFiles,

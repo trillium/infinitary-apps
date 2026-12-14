@@ -1,4 +1,6 @@
 import type { Card } from "@shared/cards";
+import { HOME } from "@shared/deviceNames";
+import { secretBringRows } from "@shared/secretBring";
 import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
 import { placedSecretBringAnswerSchema } from "@shared/workSecrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -71,6 +73,12 @@ function fixture(
   });
   const command = settings.commandFor({ task: "task-a" });
   const labels = () => cards.at(-1)?.actions.map((action) => action.label);
+  const offerOf = () => {
+    const card = cards.at(-1);
+    const found = card && secretBringRows({ ...card, author: "host" });
+    if (!found) throw new Error("The card offers no rows.");
+    return found;
+  };
   const press = async (label: string) => {
     const effect = cards.at(-1)?.actions.find((action) => action.label === label)?.effect;
     if (effect?.kind !== "host" || effect.op !== "secrets-decision" || !effect.arg)
@@ -78,7 +86,18 @@ function fixture(
     if (brings.owns(effect.arg)) await brings.decide(effect.arg);
     else await settings.decide(effect.arg);
   };
-  return { custody, settings, brings, command, cards, labels, press, unlocks: () => unlocks };
+  return {
+    custody,
+    dir,
+    settings,
+    brings,
+    command,
+    cards,
+    labels,
+    offerOf,
+    press,
+    unlocks: () => unlocks,
+  };
 }
 
 const keep = (id: string, replace?: string) => ({
@@ -237,17 +256,49 @@ describe("a bring on storage that cannot keep it now", () => {
     });
   });
 
-  it("where nothing can unlock a locked store the card keeps Bring and says so, and brings once it is unlocked elsewhere", async () => {
+  it("where nothing can unlock a locked store the card keeps Bring and says so, and a press after an unlock elsewhere shows a kept name as a replacement before it brings", async () => {
     const f = fixture(undefined, { unlockable: false });
+    // A secret already kept under the name and place the bring will offer.
+    await f.settings.put({
+      ref: "kept-token",
+      label: "TOKEN",
+      value: "stand-in-old",
+      expectedVersion: 0,
+      expectedRevision: null,
+      environment: "Staging",
+    });
     f.custody.state = "locked";
-    await f.brings.commandFor("task-a").bring(bring("b"));
+    const request: SecretBringRequest = {
+      id: "b",
+      reason: "Move the staging keys",
+      from: {
+        tool: "Automic Vault",
+        source: { run: ["/usr/bin/printf", "TOKEN=stand-in-new\\0"] },
+        reads: "env0",
+        secrets: [{ name: "TOKEN", place: "Staging" }],
+      },
+    };
+    await f.brings.commandFor("task-a").bring(request);
     expect(f.labels()).toEqual(["Don't bring", "Bring into Secrets"]);
-    expect(f.cards.at(-1)?.body).toContain(SECRET_ASK_CARD_WORDS.lock(false, false).title);
-    // Unlocked from Settings: the next press reads the store fresh, so it no longer reads locked.
+    expect(f.cards.at(-1)?.body).toContain(SECRET_ASK_CARD_WORDS.noScreen(HOME.The));
+    const first = f.offerOf();
+    expect(first.rows.map((row) => [row.name, row.ticked, row.replaces])).toEqual([
+      ["TOKEN", true, undefined],
+    ]);
+    // Unlocked from Settings; the first press reads the kept names and raises the card again.
     f.custody.state = "open";
-    const owner = await f.settings.readyFresh();
-    expect(owner).not.toBe("opening");
-    expect(owner === "opening" ? "" : await owner?.protected.status()).toBe("uninitialized");
+    expect(await f.brings.bringInto({ pass: first.pass, picked: ["s1"] })).toMatchObject({
+      brought: false,
+    });
+    const second = f.offerOf();
+    expect(second.rows.map((row) => [row.name, row.ticked, row.replaces?.ref])).toEqual([
+      ["TOKEN", false, "kept-token"],
+    ]);
+    expect(await f.brings.bringInto({ pass: second.pass, picked: ["s1"] })).toEqual({
+      brought: true,
+    });
+    const kept = (await f.command.list()).filter((one) => one.label === "TOKEN");
+    expect(kept.map((one) => [one.ref, one.version])).toEqual([["kept-token", "2"]]);
   });
 
   it("an Unlock that meets a store still opening keeps the card and says so, never key-unreadable", async () => {

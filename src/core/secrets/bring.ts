@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { HOME } from "@shared/deviceNames";
 import {
   SECRET_BRING_CARD_WORDS,
   type SecretBringAnswer,
@@ -297,6 +298,8 @@ export type SecretBringsOptions = {
   unlock?: () => Promise<boolean>;
   /** Whether the system's prompt has a screen to open on; absent reads as yes. */
   screen?: () => Promise<boolean>;
+  /** What the card calls the computer that keeps the store, where it has no screen. */
+  homeName?: () => string | undefined;
   /** Whether Secrets is offered here at all. */
   offered: boolean;
   /** The base environment a source starts from; only the recipient's base variables are kept. */
@@ -776,14 +779,18 @@ export class SecretBrings {
 
   /**
    * What a card says while storage is locked, and whether it can offer
-   * Unlock: where nothing can unlock it, the card says so and keeps no button.
+   * Unlock: where nothing can unlock it, the card says so (as an ask's does)
+   * and keeps Bring, which reads the store fresh.
    */
   private async lockedStanding(still: boolean): Promise<{ notice: string; unlockable: boolean }> {
     const lock = SECRET_ASK_CARD_WORDS.lock(still, hostPlatform() === "darwin");
     const unlockable =
       this.options.unlock !== undefined &&
       (await this.options.screen?.().catch(() => true)) !== false;
-    return { notice: `${lock.title}. ${lock.how}`, unlockable };
+    const notice = unlockable
+      ? `${lock.title}. ${lock.how}`
+      : SECRET_ASK_CARD_WORDS.noScreen(this.options.homeName?.() ?? HOME.The);
+    return { notice, unlockable };
   }
 
   /** A row for one name, unticked when Secrets already keeps that name and place. */
@@ -1093,6 +1100,26 @@ export class SecretBrings {
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : null;
     if (!owner || state !== "available")
       return { brought: false, words: state === "locked" ? words.locked : words.unavailable };
+    // A card raised while locked read its rows with no kept names: read them now that the
+    // store is open and raise the card again, so a name already kept shows as a replacement.
+    if (this.locked.has(bring.key)) {
+      this.locked.delete(bring.key);
+      const entries =
+        state === "available"
+          ? (await owner.metadata().catch(() => [])).filter((one) => one.discoverable)
+          : [];
+      const current = this.book.get(bring.key);
+      if (!current) return { brought: false, words: words.gone };
+      const next = {
+        ...current,
+        rows: current.rows
+          ? current.rows.map((row) => this.row(row.id, row.source, row.name, row.place, entries))
+          : null,
+      };
+      this.book.put(next);
+      this.raise(next);
+      return { brought: false, words: words.gone };
+    }
     // Recheck after the awaits: another press, withdrawal or expiry may have won.
     if (
       this.running.has(bring.key) ||

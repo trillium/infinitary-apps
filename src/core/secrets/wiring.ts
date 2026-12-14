@@ -188,6 +188,7 @@ export function startSecrets(options: {
     },
     ...(host?.unlock ? { unlock: () => secrets.unlockStorage() } : {}),
     ...(host?.screen ? { screen: host.screen } : {}),
+    ...(options.homeName ? { homeName: options.homeName } : {}),
     offered: !!host,
     environment: hostEnv,
     raise: (card) => hostCards.raiseHostCard(card),

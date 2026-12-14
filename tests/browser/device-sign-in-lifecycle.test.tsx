@@ -254,7 +254,7 @@ test("an older home keeps accounts, allowance, custom connections and forge mana
   ];
   const bridge = fakeBridge({
     // The custom model line reads the Simple work only fact from the slot view.
-    "inf:models:slots": { models: [], byName: [] },
+    "inf:models:slots": { models: [], byName: [], usingDefaults: true },
     "inf:devices:shown": { shown: true },
     // Each account row's Use on checklist lists the projects (docs/subscriptions-tab.md, "Use on").
     "inf:projects:list": [],

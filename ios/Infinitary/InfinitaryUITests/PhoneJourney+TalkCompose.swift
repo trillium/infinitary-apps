@@ -274,8 +274,7 @@ extension PhoneJourney {
 
     /// The captain's ask, "when you reference a card in the chat, I want that card to turn into a link": the first mate's
     /// saved reply names a card the computer keeps and one it does not. In the Conversation sheet only the kept id is a
-    /// link; a tap on it closes the sheet and brings the card forward; a card put aside comes back by the same tap; and
-    /// on an iPad a keyboard reaches the line and Return opens the card. Data: this part's test home, one first mate card
+    /// link; a tap on it closes the sheet and brings the card forward; and a card put aside comes back by the same tap. Data: this part's test home, one first mate card
     /// and saved replies naming it, one alone and one beside a web address, and an earlier reply (reading-names-key) with a board task's key. Resources: this part's own simulator.
     private func verifyConversationCardLink() async throws {
         _ = try await home("empty-cards")
@@ -285,9 +284,8 @@ extension PhoneJourney {
         XCTAssertTrue(heading.waitForPresence(timeout: 10), app.debugDescription)
         let reply = app.buttons["last-turn-reply"]
         let close = app.buttons["close-conversation"]
-        // Round 0 meets the card on the stage, round 1 the card put aside by round 0, and on an iPad round 2 opens it
-        // from the keyboard.
-        let rounds = UIDevice.current.userInterfaceIdiom == .pad ? 3 : 2
+        // Round 0 meets the card on the stage, round 1 the card put aside by round 0.
+        let rounds = 2
         // The card is named in two replies and the id in each would match, so each link is read inside the reply that holds it.
         func line(_ words: String) -> XCUIElement {
             app.staticTexts.matching(identifier: "conversation-words").matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
@@ -298,29 +296,7 @@ extension PhoneJourney {
             XCTAssertTrue(link.waitForPresence(timeout: 10), "A kept card's id is a link in the Conversation: \(app.debugDescription)")
             XCTAssertFalse(app.links["card-in-front"].exists, "An id no card has stays words")
             if round == 0 { picture("conversation-card-link") }
-            if round == 2 {
-                // As PhoneKeys owns, each unmodified key is one actual input with a visible result as its proof, and the ring is
-                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it), so the keys' count from the top
-                // is not known: a Tab and enough Downs go past every line, and one Up then comes back to the line before the
-                // last one with a link, which holds the card and a web address. Return's choice is the proof that the ring
-                // stood on it; a picture after each key shows where it stood.
-                app.typeKey("\t", modifierFlags: [])
-                picture("conversation-line-after-tab")
-                for step in 1...8 {
-                    app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
-                    picture("conversation-line-after-down-\(step)")
-                }
-                app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
-                picture("conversation-line-after-up")
-                // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
-                // LF is the physical Return key; the typist sends no HID event for CR (pressPhoneKey's note).
-                app.typeKey("\n", modifierFlags: [])
-                let choice = app.buttons[try XCTUnwrap(named["title"] as? String)]
-                XCTAssertTrue(choice.waitForPresence(timeout: 10), "Return on a line with two links asks which: \(app.debugDescription)")
-                tapOnPhone(choice)
-            } else {
-                tapOnPhone(link)
-            }
+            tapOnPhone(link)
             XCTAssertTrue(close.waitForAbsence(timeout: 10), "Opening the card closes the Conversation: \(app.debugDescription)")
             XCTAssertTrue(heading.waitForPresence(timeout: 10), "The card comes forward: \(app.debugDescription)")
             // The card put aside, the Conversation it was opened from comes back, as it does for a tile.

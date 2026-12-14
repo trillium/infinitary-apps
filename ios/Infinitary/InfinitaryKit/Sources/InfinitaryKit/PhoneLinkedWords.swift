@@ -34,18 +34,6 @@ public enum PhoneLinkedWords {
         return ids
     }
 
-    /// What a line links, each once, in the order the line writes them: every kept card's id, every listed task's key
-    /// and every address. Return on an iPad keyboard offers exactly these.
-    public static func targets(_ text: String, cards: Set<String>, keys: Set<String> = []) -> [Part] {
-        var seen = Set<String>()
-        return parts(text, cards: cards, keys: keys).filter { part in
-            switch part {
-            case .card(let value), .address(let value), .key(let value): seen.insert(value).inserted
-            case .text: false
-            }
-        }
-    }
-
     /// The reply's words in order, each address the opener takes a part of its own, and in the words between, each card
     /// id in `cards` a part of its own, as the computer splits them (`cardIdParts`); an id not in `cards` stays words.
     /// Positions are counted in UTF-16, as the pattern's matches and the computer's are.

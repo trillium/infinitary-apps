@@ -53,10 +53,6 @@ struct PhoneLinkedLine: View {
     /// How a task's record opens; by default through the message context, for Tasks to open.
     var openTask: ((String) -> Void)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
-    @State private var choosing = false
-    /// Bound like every other focusable row on the phone (`PhoneComputerPage`'s): without a focus binding the line took no
-    /// Tab on an iPad in the Conversation sheet.
-    @FocusState private var ringed: Bool
     @Environment(\.openURL) private var openURL
 
     private func openCard(_ id: String) {
@@ -67,29 +63,12 @@ struct PhoneLinkedLine: View {
         if let openTask { openTask(key) } else { messageContext?.openTask = key }
     }
 
-    private func follow(_ part: PhoneLinkedWords.Part) {
-        switch part {
-        case .card(let id): openCard(id)
-        case .key(let key): showTask(key)
-        case .address(let address): if let url = URL(string: address) { openURL(url) }
-        case .text: break
-        }
-    }
-
-    private func label(_ part: PhoneLinkedWords.Part) -> String {
-        switch part {
-        case .card(let id): session?.namedCards[id]?.title ?? id
-        case .key(let value), .address(let value), .text(let value): value
-        }
-    }
-
     private struct Asking: Equatable { let ids: [String]; let stack: [String] }
 
     var body: some View {
         let ids = PhoneLinkedWords.cardIds(in: text)
         let named = Set(ids.filter { session?.namedCards[$0] != nil })
         let keys = Set((session?.board?.tasks ?? []).map(\.key))
-        let items = PhoneLinkedWords.targets(text, cards: named, keys: keys)
         Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys))
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
@@ -103,20 +82,6 @@ struct PhoneLinkedLine: View {
                 }
                 return .handled
             })
-            // An iPad keyboard cannot reach a link inside text, so a line that holds a link is itself one Tab stop:
-            // Return opens it, or asks which when the line holds several (docs/keyboard.md, "A new feature").
-            .focusable(!items.isEmpty)
-            .focused($ringed)
-            .onKeyPress(keys: [.return], phases: .down) { press in
-                guard !items.isEmpty, press.modifiers.isDisjoint(with: [.command, .option, .control]) else { return .ignored }
-                if items.count == 1 { follow(items[0]) } else { choosing = true }
-                return .handled
-            }
-            .confirmationDialog(PhoneMessages.cardLinkChoose(), isPresented: $choosing, titleVisibility: .visible) {
-                ForEach(items, id: \.self) { item in
-                    Button(label(item)) { follow(item) }
-                }
-            }
             .task(id: Asking(ids: ids, stack: (session?.cards ?? []).map { "\($0.id):\($0.minimized):\($0.awaiting == nil || $0.sentBackAt != nil)" })) {
                 guard !ids.isEmpty else { return }
                 await session?.nameCards(ids)

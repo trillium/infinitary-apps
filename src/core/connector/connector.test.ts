@@ -108,6 +108,11 @@ function open(): Connector {
         return {};
       case "inf:tasks:board":
         return { tasks: board };
+      // The record's key index, which here holds the board's tasks.
+      case "inf:tasks:keys": {
+        const keys = (args[0] as string[]).map((one) => one.toUpperCase());
+        return board.filter((one) => keys.includes(one.key.toUpperCase()));
+      }
       case "inf:tasks:search":
         return [];
       case "inf:tasks:detail":

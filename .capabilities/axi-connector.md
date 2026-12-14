@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers and the window-only refusal reasons with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2`
+- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers and the window-only refusal reasons with upstream main e217a3e23 and release v0.8.18 3941e74d6; the resources, asked grants, past list, media content and picks with upstream main a7151cc9a)
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2`, and the commit titled feat(connector): resources, asked grants, past cards, media content and picks on cards
 - Upstream change: none
 
 ## What
@@ -18,6 +18,10 @@ A button only the window presses is refused with the reason for its kind (`windo
 
 A program finds any task by its key, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the newest matches of its words, the board's and then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reads a past card of its project at any age, and is refused another project's task in the same words as an unknown key.
 
+A program allowed to read reads four MCP resources, `infinitary://cards`, `infinitary://conversation`, `infinitary://card/{id}` and `infinitary://task/{key}`, each the JSON its tool answers, and subscribes to them: `ResourceWatch` tells each subscribed session once when one changes, through the launcher's listen. A paused program, one without read and a client of one project hear nothing, and a client is served no resources. `cards` with `past` lists the cards closed most recently, newest first, with how each ended; a client's list keeps only the cards `pastOf` keeps. `card_media` answers as MCP content: a picture as an image, a whole sound clip as audio, anything else as an embedded resource.
+
+A program asks for abilities and consents with `--abilities` and `--grants` on `infinitary-axi mcp`, which come ticked on its connect card. A press refused for a consent the program does not hold shows on the card in the window: the footer and the button name the program and the button, and only the captain's click presses it.
+
 ## Why
 
 Other agent tools on the computer can use the crew's commands through MCP.
@@ -25,6 +29,8 @@ Other agent tools on the computer can use the crew's commands through MCP.
 Before the ticks, Pause and Remove were a connected service's only changes, so allowing an ability missed on the connect card meant removing the program and connecting it again.
 
 Before the card answers, `choose` sent the answers as the program gave them rather than as the window's footer would, answered without the card as it stood after the press, and every reply under a card that carried answers was refused. Before the refusal reasons, every window-only button gave the setting reason, which is true only of the connect card's buttons and the app's own spending, installing, reaching and secret choices.
+
+Before the resources, a program learned of a change to a card or the conversation only by reading again; before the asked grants, every connect card ticked the same abilities whatever the program needed; `cards` with `past` answered only a note; `card_media` answered JSON text a client could not show; and a refused press showed only as words in Settings and the refusal, not on the card.
 
 Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
 
@@ -35,6 +41,8 @@ src/core/connector, src/shared/connector.ts, src/renderer/src/settings/Connector
 The ticks add `ConnectorStore.tick` and `connectorTickSchema`, src/renderer/src/settings/integrations.css, src/shared/contract-changes/connector-allowed.md, tests/e2e/connector-ticks.spec.ts, the docs site's Integrations page in every language, and the `inf:connector:allowed` channel (`setConnectorAllowed` in the window's API) beside the fork's pause and remove lines in upstream's src/shared/channels/signIns.ts, src/shared/windowApi.ts, src/preload/api.ts, src/shared/actionCoverage.ts and src/core/dispatcher.ts.
 
 The card answers add src/core/connector/windowAnswers.ts and change src/core/connector/connectorTools.ts and connector.ts; they move `recommendedAnswers`' reading of a card's questions into `questionReadings` in upstream's src/shared/cardQuestions.ts, which src/core/pi/cardLint.ts imports, and add to the docs site's Integrations page in every language. The refusal reasons change src/core/connector/grants.ts and cardGate.ts. Their tests are in src/core/connector/connector.test.ts and src/core/orchestrator/cardActions.connector.test.ts.
+
+The resources, asked grants, past list, media content and picks add src/core/connector/resourceWatch.ts and src/renderer/src/app/stage/connectorPicks.ts, and change src/core/connector/connector.ts, connectorTools.ts, store.ts and homeConnector.ts, src/core/axi/captainCommands.ts, commandDoor.ts and protocol.ts, the infinitary-axi launcher and its copies in resources/axi-bin, src/core/storage/cardStore.ts (the cards closed most recently), src/core/services.ts and upstream's src/renderer/src/app/stage/StackedCard.tsx (the pick line). Their words are in every catalog language, and their tests are in src/core/connector/connector.test.ts, connectorClient.test.ts, resourceWatch.test.ts, src/core/axi/connectorLauncher.test.ts and tests/browser/card-connector-pick.test.tsx.
 
 The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
 
@@ -47,6 +55,8 @@ Upstream main e217a3e23 and v0.8.18 still have no src/core/connector, no `inf:co
 The card answers and the refusal reasons were compared with the same two: neither has src/core/connector or `questionReadings`. Upstream's own way to answer a card from outside the window is `infinitary-axi card act` (docs/axi-commands.md), run from the person's own shell with the window's authority; it has no grants, no held-back choices and no window-only refusals, which belong to the fork's connector. Upstream's `recommendedAnswers` in cardLint.ts still reads the questions itself; v0.8.18's one change to cardLint.ts leaves a ready plan's Critique button out of a decision's button count.
 
 The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
+
+Upstream main a7151cc9a has no src/core/connector and serves no MCP resources; its StackedCard.tsx draws no line about a connected program.
 
 ## For the merge
 

@@ -62,7 +62,7 @@ A `mac` may hold one of each at once; a `view` device is only ever a view, and a
 
 ## The local door
 
-The door's `/command` path also serves `captain.connector`, one MCP request line from a service the captain allowed (`docs/connector.md`).
+The door's `/command` path also serves `captain.connector`, one MCP request line from a service the captain allowed, and `captain.connector-listen`, which holds a request up to 45 seconds for an update to a resource the service's client session subscribed to (`docs/connector.md`).
 
 How a client on the home itself, as the same account, reaches the connection with no pairing: the window there, and any second local client, such as a command (`src/core/connection/localDoor.ts`).
 It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by its address").

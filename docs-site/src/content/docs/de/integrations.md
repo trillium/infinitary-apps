@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "f82e0f2d43326ec4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,6 +360,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 ### Ein Programm als Dienst verbinden {#connect-a-program-as-a-service}
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
+Mit `--abilities` und `--grants` kann es angeben, was es braucht, etwa `--abilities read,answer --grants merge`; ohne sie fragt es nach allem, was es darf, und nach keiner Zustimmung.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
 Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen und sehen, welche Karte jeder Bildschirm zeigt, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
@@ -368,10 +369,12 @@ Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** häl
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
 Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
 Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die nur dein Fenster drückt.
+Ein Programm, das lesen darf, kann auch deine offenen Karten, eine frühere Karte, das Gespräch und eine Aufgabe lesen und erfahren, wenn sich eines davon ändert.
 Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
+Drückt es eine Schaltfläche, deren Zustimmung du nicht angehakt hast, nennt die Karte dieses Programm und die Schaltfläche, und nur dein Klick drückt sie.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.

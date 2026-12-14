@@ -1,7 +1,9 @@
 import type { ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
+import type { CardService } from "../orchestrator/cardService";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
+import type { CardStore } from "../storage/cardStore";
 import { Connector, type ConnectorOptions } from "./connector";
 
 /**
@@ -13,8 +15,8 @@ import { Connector, type ConnectorOptions } from "./connector";
 export function startHomeConnector(options: {
   dataDir: string;
   note: ConnectorOptions["host"]["note"];
-  raiseCard: ConnectorOptions["raiseCard"];
-  withdrawCard: ConnectorOptions["withdrawCard"];
+  cards: Pick<CardService, "past" | "hostCards">;
+  cardStore: Pick<CardStore, "closedIds">;
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
   emit: CoreEventSink;
@@ -26,9 +28,15 @@ export function startHomeConnector(options: {
   });
   const connector = new Connector({
     dataDir: options.dataDir,
-    host: { note: options.note, screens },
-    raiseCard: options.raiseCard,
-    withdrawCard: options.withdrawCard,
+    host: {
+      note: options.note,
+      closedCards: (limit) =>
+        options.cardStore.closedIds(limit).flatMap((id) => options.cards.past(id) ?? []),
+      screens,
+    },
+    raiseCard: (card) => options.cards.hostCards.raiseHostCard(card),
+    // i18n-exempt: the reason is kept on the record for the crew, in English
+    withdrawCard: (id) => options.cards.hostCards.withdrawHostCard(id, "service removed"),
   });
   options.integrations.connectorsThrough(() => connector.store.views());
   connector.store.onChange(() => options.integrations.changed());

@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "f82e0f2d43326ec4"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -360,6 +360,7 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 ### Conectar un programa como servicio {#connect-a-program-as-a-service}
 
 Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
+Puede pedir lo que necesita con `--abilities` y `--grants`, por ejemplo `--abilities read,answer --grants merge`; sin ellos, pide todo lo que puede hacer y ningún consentimiento.
 Su primera llamada muestra una tarjeta que pregunta si lo permites.
 La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas y ver qué tarjeta muestra cada pantalla, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
 Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
@@ -368,10 +369,12 @@ Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene re
 Una vez permitido, lo que cambia aparece marcado con **De** y su nombre, en la ventana y ante tu primer oficial.
 Un programa al que permites responder tarjetas pulsa los botones de una tarjeta y responde sus preguntas como lo haría tu clic en la ventana: el botón predeterminado espera cada respuesta obligatoria, y una tarjeta que cambió desde que el programa la leyó se rechaza, y el rechazo trae la tarjeta tal como está ahora.
 A un programa se le dice qué elecciones no puede hacer y por qué: una tarjeta que no puede responder, un consentimiento que no marcaste o un botón que solo pulsa tu ventana.
+Un programa que puede leer también puede leer tus tarjetas abiertas, una tarjeta anterior, la conversación y una tarea, y enterarse cuando alguna cambia.
 En **Servicios conectados**, en el mismo cuadro, cada programa muestra sus capacidades y consentimientos como casillas y cuándo preguntó por última vez, con **Pausar** y **Quitar**.
 Marcas o desmarcas cualquiera de ellas ahí en cualquier momento, sin quitar el programa.
 Desmarcar una se aplica en la siguiente llamada del programa, y las herramientas de una capacidad recién marcada aparecen cuando el programa vuelve a listar sus herramientas, por ejemplo al reiniciarse.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic, y las aprobaciones de Secrets siguen en la ventana marques lo que marques.
+Si pulsa un botón cuyo consentimiento no marcaste, la tarjeta nombra ese programa y el botón, y solo tu clic lo pulsa.
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.

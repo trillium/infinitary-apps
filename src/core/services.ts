@@ -1119,9 +1119,8 @@ export async function createServices(
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
-    raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
-    // i18n-exempt: the reason is kept on the record for the crew, in English
-    withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
+    cards: supervisor.cards,
+    cardStore,
     integrations,
     consent: supervisor.hostOps,
     emit,

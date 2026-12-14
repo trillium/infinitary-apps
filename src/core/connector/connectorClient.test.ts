@@ -13,9 +13,10 @@ import { ConnectorOutOfScope } from "./grants";
  * docs/connector.md, "A client of one project": a service the captain limited
  * to one project sees and presses that project's open cards and nothing else,
  * with no consent. The real store and tools run; the contract's own requests
- * are stood in by one table of cards, one board of the recorded tasks, one
- * past card of each project, a past first mate card about the project's task
- * and that task's record of the cards it showed.
+ * are stood in by one table of cards, one board of the recorded tasks, a key
+ * index that also holds a task closed before the board's week, one past card
+ * of each project and one of that older task, a past first mate card about the
+ * project's task and that task's record of the cards it showed.
  */
 
 const PICTURE = "shot-0123456789abcdef0123456789abcdef.png";
@@ -34,6 +35,8 @@ const card = (id: string, taskId: string | undefined, extra: Record<string, unkn
   ],
   ...extra,
 });
+
+const SESSION = "0123456789abcdef0123456789abcdef";
 
 let dir: string;
 let pressed: { card: string; action: string; through: string | undefined }[];
@@ -56,10 +59,26 @@ const past = {
   messages: [{ who: "crewmate", text: "internal", contributor: { taskId: "t-in" } }],
   risk: { blast: "low" },
   body: `<p>Old one <img src="${PICTURE}"></p>`,
-  ending: { how: "chosen", label: "Go" },
+  ending: { how: "chose", at: Date.parse("2026-12-13T21:00:00.000Z"), label: "Go" },
   answers: [],
 };
 const pastOut = { ...past, id: "card-old-out", taskId: "t-out", taskKey: "OTHER-1" };
+// ACME-0 closed before the board's week, so only the key index still holds it.
+const closedLongAgo = {
+  id: "t-in-old",
+  key: "ACME-0",
+  projectId: "p-acme",
+  title: "Older",
+  status: "done",
+};
+const pastOfOldTask = {
+  ...past,
+  id: "card-older-in",
+  taskId: "t-in-old",
+  taskKey: "ACME-0",
+  title: "Older",
+  ending: { how: "chose", at: Date.parse("2026-12-13T20:00:00.000Z"), label: "Go" },
+};
 // The first mate's card about ACME-1, filed under no task.
 const pastHost = {
   id: "card-old-host",
@@ -89,7 +108,11 @@ const shownByAcme = [
 function start(): Connector {
   const connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}) },
+    // The cards closed most recently, newest first, as the core's past list reads them.
+    host: {
+      note: () => ({}),
+      closedCards: (limit) => [past, pastOut, pastOfOldTask].slice(0, limit) as never,
+    },
     raiseCard: () => {},
     withdrawCard: () => {},
   });
@@ -99,10 +122,10 @@ function start(): Connector {
         return open;
       case "inf:tasks:board":
         return board;
-      // The record's key index, which here holds the board's two tasks.
+      // The record's key index: the board's two tasks and one closed before the board's week.
       case "inf:tasks:keys": {
         const keys = (args[0] as string[]).map((one) => one.toUpperCase());
-        return board.tasks.filter((one) => keys.includes(one.key));
+        return [...board.tasks, closedLongAgo].filter((one) => keys.includes(one.key));
       }
       case "inf:cards:act":
         pressed.push({
@@ -132,6 +155,9 @@ function start(): Connector {
 
 const rpc = (id: number, method: string, params: unknown = {}) =>
   JSON.stringify({ jsonrpc: "2.0", id, method, params });
+
+const ask = async (connector: Connector, method: string, params: unknown = {}) =>
+  JSON.parse(await connector.handle("acme-client", rpc(9, method, params), { session: SESSION }));
 
 async function call(connector: Connector, name: string, args: unknown) {
   const out = JSON.parse(
@@ -303,7 +329,7 @@ describe("what a client reads", () => {
     expect(mine.card).not.toHaveProperty("author");
     for (const leaked of ["model", "meta", "messages", "risk", "taskKey"])
       expect(mine.card).not.toHaveProperty(leaked);
-    expect(mine.card).toMatchObject({ id: "card-old-in", title: "Old", ending: { how: "chosen" } });
+    expect(mine.card).toMatchObject({ id: "card-old-in", title: "Old", ending: { how: "chose" } });
     const theirs = await call(connector, "card", { card: "card-old-out" });
     expect(theirs.isError).toBe(true);
   });
@@ -315,6 +341,29 @@ describe("what a client reads", () => {
     const connector = await client();
     const listed = body(await call(connector, "cards", { task: "ACME-1" }));
     expect(listed.cards.map((one: { id: string }) => one.id)).toEqual(["card-in", "card-old-in"]);
+  });
+
+  // Intent (docs/connector.md, "A client of one project"): the past list
+  // keeps a client's project's cards whatever their task's age, as card does.
+  it("lists only its project's cards among those closed most recently, whatever their task's age, with no task or author", async () => {
+    const connector = await client();
+    const listed = body(await call(connector, "cards", { past: true }));
+    expect(listed.past).toEqual([
+      {
+        id: "card-old-in",
+        title: "Old",
+        ended: "chose",
+        chose: "Go",
+        at: "2026-12-13T21:00:00.000Z",
+      },
+      {
+        id: "card-older-in",
+        title: "Older",
+        ended: "chose",
+        chose: "Go",
+        at: "2026-12-13T20:00:00.000Z",
+      },
+    ]);
   });
 
   it("reads a picture only under a card of its project that lists it", async () => {
@@ -400,5 +449,45 @@ describe("the card gate for a client", () => {
 
   it("leaves a service with no project as it was", () => {
     expect(() => press(undefined, record("p-other"))).not.toThrow();
+  });
+});
+
+// A client reads cards only through its five tools, so no resource, and no
+// update about another project's card, reaches it.
+describe("resources for a client", () => {
+  it("serves it no resources and tells it no update, then tells what it missed once the limit is lifted", async () => {
+    const connector = start();
+    await connector.handle("acme-client", rpc(1, "tools/list"), { session: SESSION });
+    connector.allow("acme-client", [
+      { name: "abilities", values: ["read"], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    expect(
+      (await ask(connector, "resources/subscribe", { uri: "infinitary://cards" })).result,
+    ).toEqual({});
+    connector.tick("acme-client", { project: "p-acme" });
+
+    for (const method of ["resources/list", "resources/templates/list"]) {
+      const refused = await ask(connector, method);
+      expect(refused.error.message).toBe(
+        `acme-client is limited to one project, so it reads cards with ${CLIENT_TOOLS.join(", ")} and is served no resources`,
+      );
+    }
+    const read = await ask(connector, "resources/read", { uri: "infinitary://cards" });
+    expect(read.error.message).toContain("is served no resources");
+
+    open = open.map((one) => (one.id === "card-out" ? { ...one, title: "Renamed" } : one));
+    connector.pushed("inf:cards");
+    const listen = (waitMs: number) =>
+      connector.listen("acme-client", { session: SESSION, waitMs });
+    expect((await listen(1000)).lines).toEqual([]);
+
+    const waiting = listen(3000);
+    const lifted = Date.now();
+    connector.tick("acme-client", { project: null });
+    expect((await waiting).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+    ]);
+    expect(Date.now() - lifted).toBeLessThan(1000);
   });
 });

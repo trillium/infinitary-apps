@@ -6641,6 +6641,7 @@ shellAmbientPlay
 shellAmbientQuiet		
 shellAmbientStop		
 shellAmbientStyleNamed	name	
+shellCardConnectorPick	label,service	
 shellCardFoldPanels		
 shellCardMateAnswering		
 shellCardNotesFirst		

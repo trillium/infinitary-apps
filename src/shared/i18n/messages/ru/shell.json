@@ -3,6 +3,7 @@
   "shellAmbientQuiet": "Тише, пока вы говорите",
   "shellAmbientStop": "Выключить фоновую музыку",
   "shellAmbientStyleNamed": "Стиль: {name}",
+  "shellCardConnectorPick": "Программа {service} хотела нажать «{label}»: нажать эту кнопку можете только вы",
   "shellCardFoldPanels": "Свернуть панели",
   "shellCardMateAnswering": "Ваш старпом отвечает на этой карточке",
   "shellCardNotesFirst": "Сначала отправьте пометки ответом",

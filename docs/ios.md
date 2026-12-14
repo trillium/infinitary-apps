@@ -800,6 +800,7 @@ Its Cards view lists the cards waiting on the captain, newest first and those pu
 A snoozed card is a card put aside on every surface: the phone draws it with the cards put aside and leaves it off Home, its counts and the widget until its time, and a tap that brings it back ends the snooze; the phone's own menu of times waits on its own change.
 A tile opens its card on Home: one on the stage comes forward, one put aside comes back first, and an ended one opens as a past card; once Home showed the card and it left, the Conversation comes back on the view and place it was left at.
 Reading the Conversation sends nothing; with a computer that refuses the read it shows the last turn's two messages and says only those could be read.
+The message box keeps one reading for its whole life and a tap on the strip starts it afresh in place (`PhoneConversationModel.startAfresh`), since the sheet reads it through closures built before the tap; out of reach the sheet keeps the rounds it read and reads again once the computer is back.
 Its component owns messages and photos; the shared shell places it at the foot of Home, or at the top while Apple Pencil is in use on an iPad (the Pencil paragraph under "Native shell").
 A send carries the visible entry’s `visibleCardId`, `pastCardId` or `taskId` through the published conversation request as a hint, never as the message’s topic.
 The native multiline field uses the keyboard’s own dictation; Infinitary adds no speech model or microphone permission.

@@ -300,13 +300,19 @@ extension PhoneJourney {
             if round == 0 { picture("conversation-card-link") }
             if round == 2 {
                 // As PhoneKeys owns, each unmodified key is one actual input with a visible result as its proof, and the ring is
-                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it). The Conversation holds three lines
-                // with links: the task's key, the card beside a web address, then the card alone. Tab rings the first and Down
-                // moves to the second, so Return's choice is the proof that the ring stood on it.
+                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it). The sheet has stops of its own
+                // before the lines (Done, the Everything and Cards control), so the count of keys from the top is not the
+                // line's. Down keeps the ring at the last stop, so a Tab and enough Downs stand it on the last line with a
+                // link, the card alone, and one Up moves it to the line before, which holds the card and a web address:
+                // Return's choice is the proof that the ring stood on it. A picture after each key shows where it stood.
                 app.typeKey("\t", modifierFlags: [])
                 picture("conversation-line-after-tab")
-                app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
-                picture("conversation-line-after-down")
+                for step in 1...8 {
+                    app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+                    picture("conversation-line-after-down-\(step)")
+                }
+                app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
+                picture("conversation-line-after-up")
                 // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.
                 // LF is the physical Return key; the typist sends no HID event for CR (pressPhoneKey's note).
                 app.typeKey("\n", modifierFlags: [])

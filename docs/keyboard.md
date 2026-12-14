@@ -45,7 +45,7 @@ The captain chose complete keyboard access with conventional controls and custom
 
 Every feature works from the keyboard.
 The short rule is in `AGENTS.md`; the record is `docs/principles.md` ("Standing product principle (captain, 2026-10-04)").
-A card id the Conversation shows is a link: on the Mac each is a Tab stop and Enter opens it, and on an iPad with a keyboard a line that holds a link, a kept card's id, a listed task's key or a web address, is one stop, which the Conversation sheet rings on opening (Up and Down move between such lines) and whose Return opens it, or asks which when the line holds several (`PhoneLinkedLine`; `.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
+A card id the Conversation shows is a link: on the Mac each is a Tab stop and Enter opens it, and on an iPad with a keyboard a line that holds a link, a kept card's id, a listed task's key or a web address, is one Tab stop whose Return opens it, or asks which when the line holds several (`PhoneLinkedLine`; `.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
 A new control is reached with Tab, or the arrows inside a list, and draws the focus ring.
 A list is one Tab stop and the arrows move through it ("Lists and Settings"); a control that is not in a list is its own Tab stop.
 A focus a key moves goes through `focusWithRing` (`src/renderer/src/design/focus.ts`), which asks for the ring, and the window and every frame draw that ring on whatever the keyboard reaches.

@@ -300,9 +300,16 @@ extension PhoneJourney {
             if round == 0 { picture("conversation-card-link") }
             if round == 2 {
                 // As PhoneKeys owns, each unmodified key is one actual input with a visible result as its proof, and the ring is
-                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it). The sheet rings its newest
-                // reply with a link, the card alone, when it opens, and Up moves the ring to the reply before it, which holds
-                // the card and a web address: Return's choice is the proof that the ring stood on it.
+                // drawn, not an element XCTest reads (hasKeyboardFocus is never true for it), so the keys' count from the top
+                // is not known: a Tab and enough Downs go past every line, and one Up then comes back to the line before the
+                // last one with a link, which holds the card and a web address. Return's choice is the proof that the ring
+                // stood on it; a picture after each key shows where it stood.
+                app.typeKey("\t", modifierFlags: [])
+                picture("conversation-line-after-tab")
+                for step in 1...8 {
+                    app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+                    picture("conversation-line-after-down-\(step)")
+                }
                 app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
                 picture("conversation-line-after-up")
                 // The line holds the card's id and a web address, so Return asks which to open; the card is picked by title.

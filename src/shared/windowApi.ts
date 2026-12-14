@@ -204,7 +204,7 @@ import type {
   SecretsView,
 } from "./secrets";
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
-import type { DeviceSignInEvent, DeviceSignIns } from "./signIns";
+import type { DeviceSignInEvent, DeviceSignIns, SetupTokenMint } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
 import type { TagCheckChange, TagCheckRead, TagCheckView } from "./tagCheck";
@@ -1327,12 +1327,12 @@ export type FirstmateApi = {
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options: { enterpriseHost?: string; deviceId: string },
+        options: { enterpriseHost?: string; deviceId: string; setupToken?: SetupTokenMint },
       ): Promise<{ signInId: string }>;
       (
         providerId: string,
         type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
+        options?: { enterpriseHost?: string; deviceId?: string; setupToken?: SetupTokenMint },
       ): Promise<AccountView | { signInId: string }>;
     };
     /**

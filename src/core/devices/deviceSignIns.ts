@@ -16,7 +16,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
-import { catalogEntry } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, catalogEntry } from "@shared/providers";
 import type { SavedResetResult } from "@shared/savedResets";
 import {
   type ComputerSignIns,
@@ -24,6 +24,7 @@ import {
   type DeviceSignInEvent,
   type DeviceSignInFlow,
   type DeviceSignIns as DeviceSignInsView,
+  type SetupTokenMint,
   type SignInOrderChannel,
   type SignInOrderResponse,
   type SignInStep,
@@ -92,6 +93,9 @@ const SIGN_IN_ENTERPRISE_HOST = contractChange("computer-sign-in-enterprise-host
 /** A computer that signs an account in with another of its provider's on `inf:sign-ins:start` (`computer-sign-in-another.md`). */
 const SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 
+/** A computer that makes a setup token from a pasted code (`setup-token-mint-on-work.md`). */
+const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
+
 type Running = DeviceSignInFlow & {
   /** The person's word for a project host ("GitHub"). */
   readonly name?: string;
@@ -120,6 +124,16 @@ export type DeviceSignInsOptions = {
    * the report before it still names the account as it was.
    */
   accountSignInEnded?: (deviceId: string, accountId: string) => void;
+  /**
+   * A setup token's mint on a computer ended, with the name it was made for:
+   * one that kept no token leaves the account's card to ask again
+   * (`ClaudeAccountCards.tokenPathEnded`).
+   */
+  tokenMintEnded?: (
+    deviceId: string,
+    name: string,
+    outcome: Extract<SignInStep, { kind: "ended" }>["outcome"],
+  ) => void;
   /**
    * The ids of one provider a computer's account list may never be trusted
    * to take away: the rail this Mac narrows its own accounts behind, read
@@ -175,6 +189,8 @@ export class DeviceSignIns {
   /** Each computer's accounts signed in there whose ends wait for its next report. */
   private readonly endedBeforeReport = new Map<string, Set<string>>();
   private readonly askUseOn = new Set<string>();
+  /** Each running setup-token mint's name, by its flow's id. */
+  private readonly tokenNames = new Map<string, string>();
   private readonly reading = new Map<string, Promise<boolean>>();
   /** What this computer's own custom connections say now (`followCustomDefinitions`). */
   private customDefinitions: (() => CustomHomeDefinition[]) | undefined;
@@ -212,6 +228,7 @@ export class DeviceSignIns {
         ...(this.takesNewProjectChoices(device.id) ? { allowNewProject: true } : {}),
         ...(this.takesSavedReset(device.id) ? { savedReset: true } : {}),
         ...(this.takesAutoSavedResets(device.id) ? { autoSavedResets: true } : {}),
+        ...(this.canMintToken(device.id) ? { setupTokenMint: true } : {}),
         accountSettings: this.takesAccountSettings(device.id),
         signIns: this.withUseWhen(device.id, this.narrowed(said?.signIns ?? null)),
         flows: [...this.running.values()]
@@ -328,6 +345,63 @@ export class DeviceSignIns {
           ...(accountId ? { accountId } : {}),
           ...(enterpriseHost ? { enterpriseHost } : {}),
           ...(another ? { another } : {}),
+        },
+      ]);
+    } catch (error) {
+      this.end(signInId, {
+        kind: "ended",
+        outcome: "failed",
+        error: reachable(error, words.who).message,
+      });
+      throw reachable(error, words.who);
+    }
+    return { signInId };
+  }
+
+  /** Whether that computer lists the change and said it reads a folder of setup tokens. */
+  canMintToken(deviceId: string): boolean {
+    return (
+      listsChange(this.options.work.version(deviceId)?.changes, SETUP_TOKEN_MINT) &&
+      this.said.get(deviceId)?.signIns?.canAddToken === true
+    );
+  }
+
+  /**
+   * Makes a Claude setup token on that computer (`setup-token-mint-on-work`):
+   * its link and paste-back step arrive as sign-in steps, the code goes back
+   * once through `answer`, and the token never leaves that computer.
+   */
+  async startSetupToken(
+    deviceId: string | undefined,
+    token: SetupTokenMint,
+  ): Promise<{ signInId: string }> {
+    if (!deviceId) throw new Error("A setup token is made on a computer that runs work.");
+    const device = this.computer(deviceId);
+    const words = signInPlace({ ...device, onThisMac: device.onThisMac === true });
+    const signInId = randomBytes(16).toString("base64url");
+    this.begin({
+      signInId,
+      deviceId,
+      providerId: CLAUDE_PROVIDER_ID,
+      target: "account",
+      phase: "running",
+      setupToken: token,
+    });
+    this.tokenNames.set(signInId, token.name);
+    try {
+      if (!this.options.work.inReach(deviceId))
+        throw new Error(`${words.who} is out of reach, so no sign-in started.`);
+      // An older computer would sign an account in and drop the field, so it is never asked.
+      if (!listsChange(this.options.work.version(deviceId)?.changes, SETUP_TOKEN_MINT))
+        throw new Error(m.settingsDevicesTokenUpdate({ who: words.who }));
+      if (!this.canMintToken(deviceId))
+        throw new Error(m.settingsDevicesTokenUnavailable({ who: words.who }));
+      await this.options.work.ask(deviceId, "inf:sign-ins:start", [
+        {
+          signInId,
+          providerId: CLAUDE_PROVIDER_ID,
+          type: "oauth",
+          setupToken: token,
         },
       ]);
     } catch (error) {
@@ -1337,6 +1411,10 @@ export class DeviceSignIns {
     if (step.outcome === "signed-in" || step.outcome === "cancelled") this.running.delete(signInId);
     else this.running.set(signInId, { ...identity, phase: "ended", ended: step });
     this.tell(signInId, running, step, this.askUseOn.delete(signInId));
+    const tokenName = this.tokenNames.get(signInId);
+    this.tokenNames.delete(signInId);
+    if (tokenName !== undefined)
+      this.options.tokenMintEnded?.(running.deviceId, tokenName, step.outcome);
     const use = this.uses.get(signInId);
     const turned = this.switching.get(signInId);
     this.uses.delete(signInId);

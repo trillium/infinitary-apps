@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "Sign in to %1$@ once more";
 "cardClaudeOwnFolderTitleThere" = "Sign in to %1$@ %2$@ once more";
 "cardClaudeOwnFolderUseToken" = "Use a setup token";
+"cardClaudeOwnFolderUseTokenFrom" = "Use the setup token from %1$@";
 "cardClaudeOwnFolderWho" = "Sign in as %1$@ in %2$@, so the account keeps the same login.";
 "cardClaudeSwitchBody" = "%1$@ ran out of allowance. This work runs on it.";
 "cardClaudeSwitchKeepWaiting" = "Keep waiting";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "Takes work only";
 "settingsDevicesThisComputerAlone" = "This computer";
 "settingsDevicesThisComputerAloneDetail" = "Your other devices show once %1$@ answers.";
+"settingsDevicesTokenGo" = "Start";
+"settingsDevicesTokenLink" = "Open the link, sign in to Claude and copy the code its page shows.";
+"settingsDevicesTokenNameLabel" = "The Claude account's email, which names the token file";
+"settingsDevicesTokenNoFolder" = "This computer keeps no folder of setup tokens, so it cannot add one.";
+"settingsDevicesTokenPaste" = "Paste the code Claude's page shows.";
+"settingsDevicesTokenProvider" = "Setup token";
+"settingsDevicesTokenTitle" = "Make a setup token %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ keeps no folder of setup tokens, so no token can be added there.";
+"settingsDevicesTokenUpdate" = "Update Infinitary on %1$@ to add a token there.";
 "settingsDevicesTryAgain" = "Try again";
 "settingsDevicesTryAgainFailed" = "Could not try again.";
 "settingsDevicesTryAgainNamed" = "Try again to reach %1$@";

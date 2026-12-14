@@ -271,7 +271,9 @@ export function AccountGroup({
     <SignInStep
       key={flow.key}
       flow={flow}
-      providerName={providerName(flow.providerId)}
+      providerName={
+        flow.setupToken ? m.settingsDevicesTokenProvider() : providerName(flow.providerId)
+      }
       {...(place ? { place } : {})}
       onAnswer={(value) => {
         if (value !== null) actions.answer(flow, value);

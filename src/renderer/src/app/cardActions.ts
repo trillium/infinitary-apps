@@ -601,6 +601,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
             ...(effect.target !== "settings" ? { settingsSection: openedSection(effect) } : {}),
             ...(arrivalOf(effect) ? { accountArrival: arrivalOf(effect) } : {}),
             ...(effect.useSavedReset ? { pendingUseSavedReset: effect.useSavedReset } : {}),
+            ...(effect.mintToken ? { pendingMintToken: effect.mintToken } : {}),
             ...(effect.useSavedResets ? { pendingUseSavedResets: effect.useSavedResets } : {}),
             ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
             ...(effect.target === "devices" ? deviceArrival(effect) : {}),

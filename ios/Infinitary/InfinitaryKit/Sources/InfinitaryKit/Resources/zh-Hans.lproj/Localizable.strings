@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "再登录一次 %1$@";
 "cardClaudeOwnFolderTitleThere" = "再次登录%2$@的 %1$@";
 "cardClaudeOwnFolderUseToken" = "使用设置令牌";
+"cardClaudeOwnFolderUseTokenFrom" = "使用 %1$@ 上的设置令牌";
 "cardClaudeOwnFolderWho" = "请以 %2$@ 中的 %1$@ 登录，让该账户保持同一登录。";
 "cardClaudeSwitchBody" = "%1$@ 的额度已用完。这些工作在它上面运行。";
 "cardClaudeSwitchKeepWaiting" = "继续等待";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "只接工作";
 "settingsDevicesThisComputerAlone" = "这台电脑";
 "settingsDevicesThisComputerAloneDetail" = "%1$@ 响应后，你的其他设备就会显示。";
+"settingsDevicesTokenGo" = "开始";
+"settingsDevicesTokenLink" = "打开链接，登录 Claude，然后复制页面显示的代码。";
+"settingsDevicesTokenNameLabel" = "Claude 账户的邮箱，用作令牌文件的名称";
+"settingsDevicesTokenNoFolder" = "这台电脑没有设置令牌文件夹，所以无法添加。";
+"settingsDevicesTokenPaste" = "粘贴 Claude 页面显示的代码。";
+"settingsDevicesTokenProvider" = "设置令牌";
+"settingsDevicesTokenTitle" = "创建设置令牌 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ 没有设置令牌文件夹，所以无法在那里添加令牌。";
+"settingsDevicesTokenUpdate" = "请更新 %1$@ 上的 Infinitary，才能在那里添加令牌。";
 "settingsDevicesTryAgain" = "重试";
 "settingsDevicesTryAgainFailed" = "无法重试。";
 "settingsDevicesTryAgainNamed" = "再次尝试连接 %1$@";

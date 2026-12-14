@@ -735,6 +735,7 @@ cardClaudeOwnFolderSignIn
 cardClaudeOwnFolderTitle	account	
 cardClaudeOwnFolderTitleThere	account,where	
 cardClaudeOwnFolderUseToken		
+cardClaudeOwnFolderUseTokenFrom	who	
 cardClaudeOwnFolderWho	account,organization	
 cardClaudeSwitchBody	from	
 cardClaudeSwitchIdle	count	count
@@ -4976,6 +4977,15 @@ settingsDevicesTasks	count	count
 settingsDevicesTasksWait	count	count
 settingsDevicesThisComputerAlone		
 settingsDevicesThisComputerAloneDetail	name	
+settingsDevicesTokenGo		
+settingsDevicesTokenLink		
+settingsDevicesTokenNameLabel		
+settingsDevicesTokenNoFolder		
+settingsDevicesTokenPaste		
+settingsDevicesTokenProvider		
+settingsDevicesTokenTitle	where	
+settingsDevicesTokenUnavailable	who	
+settingsDevicesTokenUpdate	who	
 settingsDevicesTryAgain		
 settingsDevicesTryAgainFailed		
 settingsDevicesTryAgainNamed	device	

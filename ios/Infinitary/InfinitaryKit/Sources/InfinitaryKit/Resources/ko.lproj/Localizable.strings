@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "%1$@에 한 번 더 로그인하세요";
 "cardClaudeOwnFolderTitleThere" = "%2$@ %1$@에 한 번 더 로그인하세요";
 "cardClaudeOwnFolderUseToken" = "설정 토큰 사용";
+"cardClaudeOwnFolderUseTokenFrom" = "%1$@의 설정 토큰 사용";
 "cardClaudeOwnFolderWho" = "계정이 같은 로그인을 유지하도록 %2$@의 %1$@(으)로 로그인하세요.";
 "cardClaudeSwitchBody" = "%1$@의 사용 한도를 다 썼어요. 이 작업은 그 계정에서 실행돼요.";
 "cardClaudeSwitchKeepWaiting" = "계속 기다리기";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "작업만 맡음";
 "settingsDevicesThisComputerAlone" = "이 컴퓨터";
 "settingsDevicesThisComputerAloneDetail" = "%1$@이(가) 응답하면 다른 기기가 표시돼요.";
+"settingsDevicesTokenGo" = "시작";
+"settingsDevicesTokenLink" = "링크를 열고 Claude에 로그인한 다음 페이지에 나온 코드를 복사하세요.";
+"settingsDevicesTokenNameLabel" = "Claude 계정의 이메일, 토큰 파일 이름이 돼요";
+"settingsDevicesTokenNoFolder" = "이 컴퓨터에는 설정 토큰 폴더가 없어서 추가할 수 없어요.";
+"settingsDevicesTokenPaste" = "Claude 페이지에 나온 코드를 붙여 넣으세요.";
+"settingsDevicesTokenProvider" = "설정 토큰";
+"settingsDevicesTokenTitle" = "설정 토큰 만들기 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@에는 설정 토큰 폴더가 없어서 토큰을 추가할 수 없어요.";
+"settingsDevicesTokenUpdate" = "%1$@에서 토큰을 추가하려면 그곳의 Infinitary를 업데이트하세요.";
 "settingsDevicesTryAgain" = "다시 시도";
 "settingsDevicesTryAgainFailed" = "다시 시도할 수 없어요.";
 "settingsDevicesTryAgainNamed" = "%1$@에 다시 연락하기";

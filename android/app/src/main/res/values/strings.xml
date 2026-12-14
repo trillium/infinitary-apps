@@ -837,6 +837,7 @@
     <string name="cardClaudeOwnFolderTitle">Sign in to %1$s once more</string>
     <string name="cardClaudeOwnFolderTitleThere">Sign in to %1$s %2$s once more</string>
     <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Use the setup token from %1$s</string>
     <string name="cardClaudeOwnFolderWho">Sign in as %1$s in %2$s, so the account keeps the same login.</string>
     <string name="cardClaudeSwitchBody">%1$s ran out of allowance. This work runs on it.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5549,6 +5550,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">This computer</string>
     <string name="settingsDevicesThisComputerAloneDetail">Your other devices show once %1$s answers.</string>
+    <string name="settingsDevicesTokenGo">Start</string>
+    <string name="settingsDevicesTokenLink">Open the link, sign in to Claude and copy the code its page shows.</string>
+    <string name="settingsDevicesTokenNameLabel">The Claude account\'s email, which names the token file</string>
+    <string name="settingsDevicesTokenNoFolder">This computer keeps no folder of setup tokens, so it cannot add one.</string>
+    <string name="settingsDevicesTokenPaste">Paste the code Claude\'s page shows.</string>
+    <string name="settingsDevicesTokenProvider">Setup token</string>
+    <string name="settingsDevicesTokenTitle">Make a setup token %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s keeps no folder of setup tokens, so no token can be added there.</string>
+    <string name="settingsDevicesTokenUpdate">Update Infinitary on %1$s to add a token there.</string>
     <string name="settingsDevicesTryAgain">Try again</string>
     <string name="settingsDevicesTryAgainFailed">Could not try again.</string>
     <string name="settingsDevicesTryAgainNamed">Try again to reach %1$s</string>

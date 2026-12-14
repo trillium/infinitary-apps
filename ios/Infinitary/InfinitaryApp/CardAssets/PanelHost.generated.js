@@ -26806,6 +26806,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use a setup token`;
   }
+  function cardClaudeOwnFolderUseTokenFrom(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استخدام رمز الإعداد من ${who}`;
+      case "de":
+        return `Setup-Token von ${who} verwenden`;
+      case "es":
+        return `Usar el token de configuración de ${who}`;
+      case "fr":
+        return `Utiliser le jeton de configuration de ${who}`;
+      case "ja":
+        return `${who} のセットアップトークンを使う`;
+      case "ko":
+        return `${who}의 설정 토큰 사용`;
+      case "pt-BR":
+        return `Usar o token de configuração de ${who}`;
+      case "ru":
+        return `Использовать токен настройки с ${who}`;
+      case "vi":
+        return `Dùng mã thiết lập từ ${who}`;
+      case "zh-Hans":
+        return `使用 ${who} 上的设置令牌`;
+      case "zh-Hant":
+        return `使用 ${who} 上的設定權杖`;
+      case "en-XA":
+        return `[Ûšé ţĥé šéţûþ ţöķéñ ƒŕöɱ ${who} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Use the setup token from ‬${who}`;
+    }
+    return `Use the setup token from ${who}`;
+  }
   function cardClaudeOwnFolderWho(input2) {
     const account = input2.account;
     const organization = input2.organization;
@@ -132217,6 +132249,288 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your other devices show once ${name} answers.`;
   }
+  function settingsDevicesTokenGo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ابدأ`;
+      case "de":
+        return `Starten`;
+      case "es":
+        return `Empezar`;
+      case "fr":
+        return `Commencer`;
+      case "ja":
+        return `開始`;
+      case "ko":
+        return `시작`;
+      case "pt-BR":
+        return `Começar`;
+      case "ru":
+        return `Начать`;
+      case "vi":
+        return `Bắt đầu`;
+      case "zh-Hans":
+        return `开始`;
+      case "zh-Hant":
+        return `開始`;
+      case "en-XA":
+        return `[Šţáŕţ ~~]`;
+      case "ar-XB":
+        return `‮Start‬`;
+    }
+    return `Start`;
+  }
+  function settingsDevicesTokenLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الرابط وسجّل الدخول إلى Claude وانسخ الرمز الذي تعرضه صفحته.`;
+      case "de":
+        return `Öffne den Link, melde dich bei Claude an und kopiere den Code, den die Seite anzeigt.`;
+      case "es":
+        return `Abre el enlace, inicia sesión en Claude y copia el código que muestra su página.`;
+      case "fr":
+        return `Ouvrez le lien, connectez-vous à Claude et copiez le code affiché sur sa page.`;
+      case "ja":
+        return `リンクを開いて Claude にサインインし、ページに表示されたコードをコピーしてください。`;
+      case "ko":
+        return `링크를 열고 Claude에 로그인한 다음 페이지에 나온 코드를 복사하세요.`;
+      case "pt-BR":
+        return `Abra o link, faça login no Claude e copie o código que a página mostra.`;
+      case "ru":
+        return `Откройте ссылку, войдите в Claude и скопируйте код, который покажет страница.`;
+      case "vi":
+        return `Mở liên kết, đăng nhập Claude và sao chép mã hiện ra trên trang.`;
+      case "zh-Hans":
+        return `打开链接，登录 Claude，然后复制页面显示的代码。`;
+      case "zh-Hant":
+        return `開啟連結，登入 Claude，然後複製頁面顯示的代碼。`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ļîñķ, šîĝñ îñ ţö Çļáûðé áñð çöþý ţĥé çöðé îţš þáĝé šĥöŵš. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the link, sign in to Claude and copy the code its page shows.‬`;
+    }
+    return `Open the link, sign in to Claude and copy the code its page shows.`;
+  }
+  function settingsDevicesTokenNameLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البريد الإلكتروني لحساب Claude الذي يسمّي ملف الرمز`;
+      case "de":
+        return `Die E-Mail-Adresse des Claude-Kontos, nach der die Token-Datei benannt wird`;
+      case "es":
+        return `El correo de la cuenta de Claude, que da nombre al archivo del token`;
+      case "fr":
+        return `L'e-mail du compte Claude, qui nomme le fichier du jeton`;
+      case "ja":
+        return `Claude アカウントのメールアドレス（トークンファイルの名前になります）`;
+      case "ko":
+        return `Claude 계정의 이메일, 토큰 파일 이름이 돼요`;
+      case "pt-BR":
+        return `O e-mail da conta do Claude, que dá nome ao arquivo do token`;
+      case "ru":
+        return `Email аккаунта Claude, по которому называется файл токена`;
+      case "vi":
+        return `Email của tài khoản Claude, dùng làm tên tệp mã`;
+      case "zh-Hans":
+        return `Claude 账户的邮箱，用作令牌文件的名称`;
+      case "zh-Hant":
+        return `Claude 帳號的電子郵件，作為權杖檔案的名稱`;
+      case "en-XA":
+        return `[Ţĥé Çļáûðé áççöûñţ'š éɱáîļ, ŵĥîçĥ ñáɱéš ţĥé ţöķéñ ƒîļé ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Claude account's email, which names the token file‬`;
+    }
+    return `The Claude account's email, which names the token file`;
+  }
+  function settingsDevicesTokenNoFolder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ هذا الحاسوب بمجلد لرموز الإعداد، لذلك لا يمكنه إضافة رمز.`;
+      case "de":
+        return `Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.`;
+      case "es":
+        return `Este ordenador no tiene una carpeta de tokens de configuración, así que no puede añadir uno.`;
+      case "fr":
+        return `Cet ordinateur n'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.`;
+      case "ja":
+        return `このコンピュータにはセットアップトークンのフォルダがないため、追加できません。`;
+      case "ko":
+        return `이 컴퓨터에는 설정 토큰 폴더가 없어서 추가할 수 없어요.`;
+      case "pt-BR":
+        return `Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.`;
+      case "ru":
+        return `На этом компьютере нет папки токенов настройки, поэтому добавить токен нельзя.`;
+      case "vi":
+        return `Máy này không có thư mục mã thiết lập nên không thể thêm mã.`;
+      case "zh-Hans":
+        return `这台电脑没有设置令牌文件夹，所以无法添加。`;
+      case "zh-Hant":
+        return `這台電腦沒有設定權杖資料夾，所以無法新增。`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ķééþš ñö ƒöļðéŕ öƒ šéţûþ ţöķéñš, šö îţ çáññöţ áðð öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This computer keeps no folder of setup tokens, so it cannot add one.‬`;
+    }
+    return `This computer keeps no folder of setup tokens, so it cannot add one.`;
+  }
+  function settingsDevicesTokenPaste() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الصق الرمز الذي تعرضه صفحة Claude.`;
+      case "de":
+        return `Füg den Code ein, den die Claude-Seite anzeigt.`;
+      case "es":
+        return `Pega el código que muestra la página de Claude.`;
+      case "fr":
+        return `Collez le code affiché par la page de Claude.`;
+      case "ja":
+        return `Claude のページに表示されたコードを貼り付けてください。`;
+      case "ko":
+        return `Claude 페이지에 나온 코드를 붙여 넣으세요.`;
+      case "pt-BR":
+        return `Cole o código que a página do Claude mostra.`;
+      case "ru":
+        return `Вставьте код, который покажет страница Claude.`;
+      case "vi":
+        return `Dán mã hiện ra trên trang của Claude.`;
+      case "zh-Hans":
+        return `粘贴 Claude 页面显示的代码。`;
+      case "zh-Hant":
+        return `貼上 Claude 頁面顯示的代碼。`;
+      case "en-XA":
+        return `[Þášţé ţĥé çöðé Çļáûðé'š þáĝé šĥöŵš. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paste the code Claude's page shows.‬`;
+    }
+    return `Paste the code Claude's page shows.`;
+  }
+  function settingsDevicesTokenProvider() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
+  }
+  function settingsDevicesTokenTitle(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء رمز إعداد ${where}`;
+      case "de":
+        return `Einrichtungstoken erstellen ${where}`;
+      case "es":
+        return `Crear un token de configuración ${where}`;
+      case "fr":
+        return `Créer un jeton de configuration ${where}`;
+      case "ja":
+        return `セットアップトークンを作成 ${where}`;
+      case "ko":
+        return `설정 토큰 만들기 ${where}`;
+      case "pt-BR":
+        return `Criar um token de configuração ${where}`;
+      case "ru":
+        return `Создание токена настройки ${where}`;
+      case "vi":
+        return `Tạo mã thông báo thiết lập ${where}`;
+      case "zh-Hans":
+        return `创建设置令牌 ${where}`;
+      case "zh-Hant":
+        return `建立設定權杖 ${where}`;
+      case "en-XA":
+        return `[Ṁáķé á šéţûþ ţöķéñ ${where} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Make a setup token ‬${where}`;
+    }
+    return `Make a setup token ${where}`;
+  }
+  function settingsDevicesTokenUnavailable(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يحتفظ ${who} بمجلد لرموز الإعداد، لذلك لا يمكن إضافة رمز هناك.`;
+      case "de":
+        return `${who} hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.`;
+      case "es":
+        return `${who} no tiene una carpeta de tokens de configuración, así que no se puede añadir un token allí.`;
+      case "fr":
+        return `${who} n'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.`;
+      case "ja":
+        return `${who} にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。`;
+      case "ko":
+        return `${who}에는 설정 토큰 폴더가 없어서 토큰을 추가할 수 없어요.`;
+      case "pt-BR":
+        return `${who} não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.`;
+      case "ru":
+        return `На ${who} нет папки токенов настройки, поэтому добавить там токен нельзя.`;
+      case "vi":
+        return `${who} không có thư mục mã thiết lập nên không thể thêm mã ở đó.`;
+      case "zh-Hans":
+        return `${who} 没有设置令牌文件夹，所以无法在那里添加令牌。`;
+      case "zh-Hant":
+        return `${who} 沒有設定權杖資料夾，所以無法在那裡新增權杖。`;
+      case "en-XA":
+        return `[${who} ķééþš ñö ƒöļðéŕ öƒ šéţûþ ţöķéñš, šö ñö ţöķéñ çáñ ƀé áððéð ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${who}‮ keeps no folder of setup tokens, so no token can be added there.‬`;
+    }
+    return `${who} keeps no folder of setup tokens, so no token can be added there.`;
+  }
+  function settingsDevicesTokenUpdate(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${who} لإضافة رمز هناك.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${who}, um dort ein Token hinzuzufügen.`;
+      case "es":
+        return `Actualiza Infinitary en ${who} para añadir un token allí.`;
+      case "fr":
+        return `Mettez à jour Infinitary sur ${who} pour y ajouter un jeton.`;
+      case "ja":
+        return `${who} の Infinitary を更新すると、そこにトークンを追加できます。`;
+      case "ko":
+        return `${who}에서 토큰을 추가하려면 그곳의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${who} para adicionar um token lá.`;
+      case "ru":
+        return `Обновите Infinitary на ${who}, чтобы добавить там токен.`;
+      case "vi":
+        return `Hãy cập nhật Infinitary trên ${who} để thêm mã ở đó.`;
+      case "zh-Hans":
+        return `请更新 ${who} 上的 Infinitary，才能在那里添加令牌。`;
+      case "zh-Hant":
+        return `請更新 ${who} 上的 Infinitary，才能在那裡新增權杖。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${who} ţö áðð á ţöķéñ ţĥéŕé. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${who}‮ to add a token there.‬`;
+    }
+    return `Update Infinitary on ${who} to add a token there.`;
+  }
   function settingsDevicesTryAgain() {
     switch (currentLanguage()) {
       case "ar":
@@ -206476,6 +206790,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardClaudeOwnFolderTitle,
     cardClaudeOwnFolderTitleThere,
     cardClaudeOwnFolderUseToken,
+    cardClaudeOwnFolderUseTokenFrom,
     cardClaudeOwnFolderWho,
     cardClaudeSwitchBody,
     cardClaudeSwitchIdle,
@@ -209575,6 +209890,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesTasksWait,
     settingsDevicesThisComputerAlone,
     settingsDevicesThisComputerAloneDetail,
+    settingsDevicesTokenGo,
+    settingsDevicesTokenLink,
+    settingsDevicesTokenNameLabel,
+    settingsDevicesTokenNoFolder,
+    settingsDevicesTokenPaste,
+    settingsDevicesTokenProvider,
+    settingsDevicesTokenTitle,
+    settingsDevicesTokenUnavailable,
+    settingsDevicesTokenUpdate,
     settingsDevicesTryAgain,
     settingsDevicesTryAgainFailed,
     settingsDevicesTryAgainNamed,
@@ -212392,6 +212716,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardClaudeOwnFolderTitle": ["account"],
     "cardClaudeOwnFolderTitleThere": ["account", "where"],
     "cardClaudeOwnFolderUseToken": [],
+    "cardClaudeOwnFolderUseTokenFrom": ["who"],
     "cardClaudeOwnFolderWho": ["account", "organization"],
     "cardClaudeSwitchBody": ["from"],
     "cardClaudeSwitchIdle": ["count"],
@@ -215491,6 +215816,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesTasksWait": ["count"],
     "settingsDevicesThisComputerAlone": [],
     "settingsDevicesThisComputerAloneDetail": ["name"],
+    "settingsDevicesTokenGo": [],
+    "settingsDevicesTokenLink": [],
+    "settingsDevicesTokenNameLabel": [],
+    "settingsDevicesTokenNoFolder": [],
+    "settingsDevicesTokenPaste": [],
+    "settingsDevicesTokenProvider": [],
+    "settingsDevicesTokenTitle": ["where"],
+    "settingsDevicesTokenUnavailable": ["who"],
+    "settingsDevicesTokenUpdate": ["who"],
     "settingsDevicesTryAgain": [],
     "settingsDevicesTryAgainFailed": [],
     "settingsDevicesTryAgainNamed": ["device"],
@@ -220271,6 +220605,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     FSEVENTSD_AUTO_OFF_OP,
     "restore-account",
     "use-setup-token",
+    "mint-setup-token",
     "move-flagship",
     "decline-move-back",
     "decline-offer",
@@ -221266,6 +221601,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       docked: literal(true).optional()
     }).optional(),
     restoreAccountId: string().optional(),
+    /** Opens Add a token with the mint started (`setup-token-mint-on-work`); `computer` is absent for this Mac's own. */
+    mintToken: object({ name: string().min(1).max(200), computer: string().optional() }).optional(),
     /**
      * Settings -> Intelligence uses one saved Codex reset of this account on
      * arrival, by its key (`accountKey`), with Codex signing in on its row
@@ -230506,7 +230843,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * from this list. Absent from a computer older
      * than `CUSTOM_API_SIGN_INS_SINCE`.
      */
-    served: array(computerServedAccountSchema).max(64).optional()
+    served: array(computerServedAccountSchema).max(64).optional(),
+    /**
+     * It can make a setup token here: the contract change
+     * `setup-token-mint-on-work`, and a token folder this computer adopts from.
+     * Absent from a computer older than that change.
+     */
+    canAddToken: boolean().optional()
   });
   const signInStepSchema = discriminatedUnion("kind", [
     /** It waits for the captain: a choice, a code to paste back, or a key. */
@@ -230535,6 +230878,9 @@ ${FRAME_KEYBOARD_SCRIPT}
       error: string().optional()
     })
   ]);
+  const setupTokenMintSchema = object({
+    name: string().min(1).max(200)
+  });
   ({
     "inf:sign-ins:list": {
       request: tuple([])
@@ -230553,7 +230899,16 @@ ${FRAME_KEYBOARD_SCRIPT}
           type: _enum(["oauth", "api_key"]),
           accountId: string().min(1).max(256).optional(),
           enterpriseHost: string().min(1).max(253).optional(),
-          another: literal(true).optional()
+          another: literal(true).optional(),
+          /**
+           * Makes a Claude setup token there instead of signing in
+           * (`setup-token-mint-on-work`): the guided mint of
+           * `src/core/claude/claudeTokenMint.ts`, run on that computer. Its link
+           * and paste-back step come as `inf:work:sign-in` steps and the code
+           * goes back in `inf:sign-ins:answer`; the token goes from the client to
+           * `<name>.token` in that computer's token folder and nowhere else.
+           */
+          setupToken: setupTokenMintSchema.optional()
         })
       ])
     },
@@ -230809,6 +231164,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     providerId: string(),
     accountId: string().optional(),
     target: _enum(["account", "forge"]),
+    /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
+    setupToken: setupTokenMintSchema.optional(),
     notice: authNoticeSchema.optional(),
     link: string().optional()
   }).and(
@@ -230891,6 +231248,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      */
     useOn: boolean().optional(),
     allowNewProject: boolean().optional(),
+    /**
+     * It makes a setup token for its own token folder from a code pasted back
+     * (the contract change `setup-token-mint-on-work`, and it said it can).
+     * Absent means it does not, so Add a token is not offered there.
+     */
+    setupTokenMint: boolean().optional(),
     /** Active sign-ins and failures awaiting Done; absent on an older home. */
     flows: array(deviceSignInFlowSchema).optional()
   });

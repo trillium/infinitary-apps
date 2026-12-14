@@ -27371,6 +27371,9 @@
                           "models"
                         ]
                       }
+                    },
+                    "canAddToken": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -27417,6 +27420,9 @@
             "allowNewProject": {
               "type": "boolean"
             },
+            "setupTokenMint": {
+              "type": "boolean"
+            },
             "flows": {
               "type": "array",
               "items": {
@@ -27442,6 +27448,19 @@
                         "enum": [
                           "account",
                           "forge"
+                        ]
+                      },
+                      "setupToken": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "name"
                         ]
                       },
                       "notice": {
@@ -27586,6 +27605,19 @@
                         "enum": [
                           "account",
                           "forge"
+                        ]
+                      },
+                      "setupToken": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "name"
                         ]
                       },
                       "notice": {
@@ -32076,6 +32108,7 @@
                               "turn-off-fseventsd-automatic",
                               "restore-account",
                               "use-setup-token",
+                              "mint-setup-token",
                               "move-flagship",
                               "decline-move-back",
                               "decline-offer",
@@ -32966,6 +32999,22 @@
               "restoreAccountId": {
                 "type": "string"
               },
+              "mintToken": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "computer": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
               "useSavedReset": {
                 "type": "string"
               },
@@ -33767,6 +33816,7 @@
                                 "turn-off-fseventsd-automatic",
                                 "restore-account",
                                 "use-setup-token",
+                                "mint-setup-token",
                                 "move-flagship",
                                 "decline-move-back",
                                 "decline-offer",
@@ -48289,6 +48339,19 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64
+              },
+              "setupToken": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "name"
+                ]
               }
             },
             "additionalProperties": false
@@ -135584,6 +135647,7 @@
                                     "turn-off-fseventsd-automatic",
                                     "restore-account",
                                     "use-setup-token",
+                                    "mint-setup-token",
                                     "move-flagship",
                                     "decline-move-back",
                                     "decline-offer",
@@ -152429,6 +152493,9 @@
                     "models"
                   ]
                 }
+              },
+              "canAddToken": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -156232,6 +156299,7 @@
                               "turn-off-fseventsd-automatic",
                               "restore-account",
                               "use-setup-token",
+                              "mint-setup-token",
                               "move-flagship",
                               "decline-move-back",
                               "decline-offer",
@@ -171934,6 +172002,9 @@
                           "models"
                         ]
                       }
+                    },
+                    "canAddToken": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -171980,6 +172051,9 @@
             "allowNewProject": {
               "type": "boolean"
             },
+            "setupTokenMint": {
+              "type": "boolean"
+            },
             "flows": {
               "type": "array",
               "items": {
@@ -172005,6 +172079,19 @@
                         "enum": [
                           "account",
                           "forge"
+                        ]
+                      },
+                      "setupToken": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "name"
                         ]
                       },
                       "notice": {
@@ -172149,6 +172236,19 @@
                         "enum": [
                           "account",
                           "forge"
+                        ]
+                      },
+                      "setupToken": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "name"
                         ]
                       },
                       "notice": {
@@ -174314,6 +174414,9 @@
                           "models"
                         ]
                       }
+                    },
+                    "canAddToken": {
+                      "type": "boolean"
                     }
                   },
                   "required": [
@@ -179576,6 +179679,9 @@
                   "models"
                 ]
               }
+            },
+            "canAddToken": {
+              "type": "boolean"
             }
           },
           "required": [
@@ -179622,6 +179728,19 @@
                 "another": {
                   "type": "boolean",
                   "const": true
+                },
+                "setupToken": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
                 }
               },
               "required": [

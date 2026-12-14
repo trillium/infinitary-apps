@@ -804,6 +804,7 @@
     <string name="cardClaudeOwnFolderTitle">再登录一次 %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">再次登录%2$s的 %1$s</string>
     <string name="cardClaudeOwnFolderUseToken">使用设置令牌</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">使用 %1$s 上的设置令牌</string>
     <string name="cardClaudeOwnFolderWho">请以 %2$s 中的 %1$s 登录，让该账户保持同一登录。</string>
     <string name="cardClaudeSwitchBody">%1$s 的额度已用完。这些工作在它上面运行。</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5359,6 +5360,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">这台电脑</string>
     <string name="settingsDevicesThisComputerAloneDetail">%1$s 响应后，你的其他设备就会显示。</string>
+    <string name="settingsDevicesTokenGo">开始</string>
+    <string name="settingsDevicesTokenLink">打开链接，登录 Claude，然后复制页面显示的代码。</string>
+    <string name="settingsDevicesTokenNameLabel">Claude 账户的邮箱，用作令牌文件的名称</string>
+    <string name="settingsDevicesTokenNoFolder">这台电脑没有设置令牌文件夹，所以无法添加。</string>
+    <string name="settingsDevicesTokenPaste">粘贴 Claude 页面显示的代码。</string>
+    <string name="settingsDevicesTokenProvider">设置令牌</string>
+    <string name="settingsDevicesTokenTitle">创建设置令牌 %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s 没有设置令牌文件夹，所以无法在那里添加令牌。</string>
+    <string name="settingsDevicesTokenUpdate">请更新 %1$s 上的 Infinitary，才能在那里添加令牌。</string>
     <string name="settingsDevicesTryAgain">重试</string>
     <string name="settingsDevicesTryAgainFailed">无法重试。</string>
     <string name="settingsDevicesTryAgainNamed">再次尝试连接 %1$s</string>

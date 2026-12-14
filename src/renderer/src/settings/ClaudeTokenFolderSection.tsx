@@ -5,7 +5,9 @@ import type {
   TokenPassReason,
 } from "@shared/claudeTokenFolder";
 import * as m from "@shared/i18n/messages.generated";
+import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Badge, Button, Input } from "../design";
 import { focusWithRing } from "../design/focus";
 import { SettingRow } from "./settingRows";
@@ -28,19 +30,7 @@ export const PASS_WORDS: Record<TokenPassReason, (name: string) => string> = {
   "bad-name": (name) => m.settingsClaudeTokensPassedBadName({ name }),
 };
 
-export const MINT_PROBLEM_WORDS: Record<MintProblem, () => string> = {
-  name: m.settingsClaudeTokensProblemName,
-  exists: m.settingsClaudeTokensProblemExists,
-  busy: m.settingsClaudeTokensProblemBusy,
-  "no-client": m.settingsClaudeTokensProblemNoClient,
-  unsupported: m.settingsClaudeTokensProblemUnsupported,
-  timeout: m.settingsClaudeTokensProblemTimeout,
-  client: m.settingsClaudeTokensProblemClient,
-  ended: m.settingsClaudeTokensProblemEnded,
-  write: m.settingsClaudeTokensProblemWrite,
-  cancelled: m.settingsClaudeTokensProblemCancelled,
-  other: m.settingsClaudeTokensProblemOther,
-};
+export { MINT_PROBLEM_WORDS };
 
 /** The words for what a run's settings put ahead of these accounts, and a terminal token the app ignores. */
 export function routeWarnings(view: ClaudeTokenFolderView): string[] {
@@ -110,6 +100,24 @@ export function ClaudeTokenFolderSection() {
     [],
   );
 
+  // A sign-in card's Use a setup token lands here with this Mac's account name, and starts the add.
+  const pendingMint = useShellStore((s) => s.pendingMintToken);
+  const [autoStart, setAutoStart] = useState<string | null>(null);
+  const startRef = useRef<((over: boolean) => void) | undefined>(undefined);
+  useEffect(() => {
+    if (!pendingMint || pendingMint.computer !== undefined || view === undefined) return;
+    useShellStore.getState().clearPendingMintToken();
+    setAdding(true);
+    setAccount(pendingMint.name);
+    setAutoStart(pendingMint.name);
+    document.querySelector(SECTION)?.scrollIntoView?.({ block: "center" });
+  }, [pendingMint, view]);
+  useEffect(() => {
+    if (autoStart === null || account !== autoStart) return;
+    setAutoStart(null);
+    startRef.current?.(false);
+  }, [autoStart, account]);
+
   if (view === undefined) return null;
 
   const change = (request: Parameters<typeof window.infinitary.settings.changeClaudeTokens>[0]) =>
@@ -129,6 +137,8 @@ export function ClaudeTokenFolderSection() {
         else if (answer.mint.problem === "exists") setReplace(true);
       });
   };
+
+  startRef.current = start;
 
   const close = () => {
     setAdding(false);

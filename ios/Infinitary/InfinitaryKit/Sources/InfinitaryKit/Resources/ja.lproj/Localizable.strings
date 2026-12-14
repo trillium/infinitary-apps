@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "%1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderTitleThere" = "%2$@ の %1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderUseToken" = "セットアップトークンを使う";
+"cardClaudeOwnFolderUseTokenFrom" = "%1$@ のセットアップトークンを使う";
 "cardClaudeOwnFolderWho" = "同じログインのままにするため、%2$@ の %1$@ としてサインインしてください。";
 "cardClaudeSwitchBody" = "%1$@ の利用枠を使い切りました。この作業はそこで動いています。";
 "cardClaudeSwitchKeepWaiting" = "このまま待つ";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "作業の引き受けのみ";
 "settingsDevicesThisComputerAlone" = "このコンピューター";
 "settingsDevicesThisComputerAloneDetail" = "%1$@が応答すると、ほかのデバイスが表示されます。";
+"settingsDevicesTokenGo" = "開始";
+"settingsDevicesTokenLink" = "リンクを開いて Claude にサインインし、ページに表示されたコードをコピーしてください。";
+"settingsDevicesTokenNameLabel" = "Claude アカウントのメールアドレス（トークンファイルの名前になります）";
+"settingsDevicesTokenNoFolder" = "このコンピュータにはセットアップトークンのフォルダがないため、追加できません。";
+"settingsDevicesTokenPaste" = "Claude のページに表示されたコードを貼り付けてください。";
+"settingsDevicesTokenProvider" = "セットアップトークン";
+"settingsDevicesTokenTitle" = "セットアップトークンを作成 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ にはセットアップトークンのフォルダがないため、そこにトークンを追加できません。";
+"settingsDevicesTokenUpdate" = "%1$@ の Infinitary を更新すると、そこにトークンを追加できます。";
 "settingsDevicesTryAgain" = "再試行";
 "settingsDevicesTryAgainFailed" = "再試行できませんでした。";
 "settingsDevicesTryAgainNamed" = "%1$@ への接続を再試行";

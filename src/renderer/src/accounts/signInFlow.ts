@@ -1,7 +1,7 @@
 import type { AccountView } from "@shared/accounts";
 import type { ForgesView } from "@shared/forges";
 import type { AuthNotice, AuthPromptView } from "@shared/providers";
-import type { DeviceSignInFlow } from "@shared/signIns";
+import type { DeviceSignInFlow, SetupTokenMint } from "@shared/signIns";
 
 /**
  * One sign-in as Settings draws it, wherever it runs (INF-8661's plan, part
@@ -17,6 +17,8 @@ export type SignInView = {
   providerId: string;
   /** The account signing in again; absent for a new one. */
   accountId?: string;
+  /** It makes a setup token with this name rather than signing an account in. */
+  setupToken?: SetupTokenMint;
   notice?: AuthNotice;
   prompt?: AuthPromptView;
   /** The address the sign-in opens, where the browser part runs. */
@@ -50,6 +52,7 @@ export function computerFlow(flow: DeviceSignInFlow, now: number): SignInView | 
     key: `${flow.signInId}:${flow.prompt?.promptId ?? ""}`,
     providerId: flow.providerId,
     ...(flow.accountId ? { accountId: flow.accountId } : {}),
+    ...(flow.setupToken ? { setupToken: flow.setupToken } : {}),
     ...(flow.notice ? { notice: flow.notice } : {}),
     ...(flow.link ? { link: flow.link } : {}),
   };

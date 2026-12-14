@@ -215,6 +215,12 @@ export const computerSignInsSchema = z.object({
    * than `CUSTOM_API_SIGN_INS_SINCE`.
    */
   served: z.array(computerServedAccountSchema).max(64).optional(),
+  /**
+   * It can make a setup token here: the contract change
+   * `setup-token-mint-on-work`, and a token folder this computer adopts from.
+   * Absent from a computer older than that change.
+   */
+  canAddToken: z.boolean().optional(),
 });
 export type ComputerSignIns = z.infer<typeof computerSignInsSchema>;
 
@@ -247,6 +253,12 @@ export const signInStepSchema = z.discriminatedUnion("kind", [
 ]);
 export type SignInStep = z.infer<typeof signInStepSchema>;
 
+/** Which token to make: the name before `.token`; a file of that name is never replaced. */
+export const setupTokenMintSchema = z.object({
+  name: z.string().min(1).max(200),
+});
+export type SetupTokenMint = z.infer<typeof setupTokenMintSchema>;
+
 /** The orders a home asks a computer that runs work about its sign-ins. */
 export const signInOrders = {
   "inf:sign-ins:list": {
@@ -270,6 +282,15 @@ export const signInOrders = {
         accountId: z.string().min(1).max(256).optional(),
         enterpriseHost: z.string().min(1).max(253).optional(),
         another: z.literal(true).optional(),
+        /**
+         * Makes a Claude setup token there instead of signing in
+         * (`setup-token-mint-on-work`): the guided mint of
+         * `src/core/claude/claudeTokenMint.ts`, run on that computer. Its link
+         * and paste-back step come as `inf:work:sign-in` steps and the code
+         * goes back in `inf:sign-ins:answer`; the token goes from the client to
+         * `<name>.token` in that computer's token folder and nowhere else.
+         */
+        setupToken: setupTokenMintSchema.optional(),
       }),
     ]),
     response: okSchema,
@@ -620,6 +641,8 @@ export const deviceSignInFlowSchema = z
     providerId: z.string(),
     accountId: z.string().optional(),
     target: z.enum(["account", "forge"]),
+    /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
+    setupToken: setupTokenMintSchema.optional(),
     notice: authNoticeSchema.optional(),
     link: z.string().optional(),
   })
@@ -706,6 +729,12 @@ export const deviceSignInsSchema = z.object({
    */
   useOn: z.boolean().optional(),
   allowNewProject: z.boolean().optional(),
+  /**
+   * It makes a setup token for its own token folder from a code pasted back
+   * (the contract change `setup-token-mint-on-work`, and it said it can).
+   * Absent means it does not, so Add a token is not offered there.
+   */
+  setupTokenMint: z.boolean().optional(),
   /** Active sign-ins and failures awaiting Done; absent on an older home. */
   flows: z.array(deviceSignInFlowSchema).optional(),
 });

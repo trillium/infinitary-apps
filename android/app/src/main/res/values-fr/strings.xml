@@ -870,6 +870,7 @@
     <string name="cardClaudeOwnFolderTitle">Connectez-vous encore une fois à %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">Reconnectez-vous une fois à %1$s %2$s</string>
     <string name="cardClaudeOwnFolderUseToken">Utiliser un jeton de configuration</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Utiliser le jeton de configuration de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Connectez-vous en tant que %1$s dans %2$s, pour que le compte garde la même connexion.</string>
     <string name="cardClaudeSwitchBody">%1$s a épuisé son allocation. Ce travail tourne dessus.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5739,6 +5740,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Cet ordinateur</string>
     <string name="settingsDevicesThisComputerAloneDetail">Vos autres appareils s’affichent dès que %1$s répond.</string>
+    <string name="settingsDevicesTokenGo">Commencer</string>
+    <string name="settingsDevicesTokenLink">Ouvrez le lien, connectez-vous à Claude et copiez le code affiché sur sa page.</string>
+    <string name="settingsDevicesTokenNameLabel">L\'e-mail du compte Claude, qui nomme le fichier du jeton</string>
+    <string name="settingsDevicesTokenNoFolder">Cet ordinateur n\'a pas de dossier de jetons de configuration, il ne peut donc pas en ajouter.</string>
+    <string name="settingsDevicesTokenPaste">Collez le code affiché par la page de Claude.</string>
+    <string name="settingsDevicesTokenProvider">Jeton de configuration</string>
+    <string name="settingsDevicesTokenTitle">Créer un jeton de configuration %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s n\'a pas de dossier de jetons de configuration, on ne peut donc pas y ajouter de jeton.</string>
+    <string name="settingsDevicesTokenUpdate">Mettez à jour Infinitary sur %1$s pour y ajouter un jeton.</string>
     <string name="settingsDevicesTryAgain">Réessayer</string>
     <string name="settingsDevicesTryAgainFailed">Impossible de réessayer.</string>
     <string name="settingsDevicesTryAgainNamed">Réessayer de joindre %1$s</string>

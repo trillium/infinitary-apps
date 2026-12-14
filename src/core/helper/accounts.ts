@@ -107,6 +107,14 @@ export type ComputerAccounts = {
    * account (`signInsReport`).
    */
   accountList?: (accountId: string) => readonly string[] | undefined;
+  /**
+   * The folder of setup-token files this computer adopts accounts from, or
+   * undefined where it adopts none (only an installed Mac app does): a token
+   * is made here only when this is set.
+   */
+  tokenDir?: string | undefined;
+  /** Adopts the token folder now, so a token just made is an account without waiting for the minute's tick. */
+  adoptTokens?: () => Promise<void>;
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
   /**
@@ -448,6 +456,8 @@ export async function startComputerAccounts(
     allowance: stamped,
     readAllowance: readAntigravity,
     recordTokenReading,
+    tokenDir,
+    adoptTokens: () => adoptTokenFiles(true),
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

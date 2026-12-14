@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "Entre em %1$@ mais uma vez";
 "cardClaudeOwnFolderTitleThere" = "Entre em %1$@ %2$@ mais uma vez";
 "cardClaudeOwnFolderUseToken" = "Usar um token de configuração";
+"cardClaudeOwnFolderUseTokenFrom" = "Usar o token de configuração de %1$@";
 "cardClaudeOwnFolderWho" = "Entre como %1$@ em %2$@, para que a conta mantenha o mesmo login.";
 "cardClaudeSwitchBody" = "%1$@ esgotou a franquia. Este trabalho roda nela.";
 "cardClaudeSwitchKeepWaiting" = "Continuar esperando";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "Só aceita trabalho";
 "settingsDevicesThisComputerAlone" = "Este computador";
 "settingsDevicesThisComputerAloneDetail" = "Seus outros dispositivos aparecem quando %1$@ responder.";
+"settingsDevicesTokenGo" = "Começar";
+"settingsDevicesTokenLink" = "Abra o link, faça login no Claude e copie o código que a página mostra.";
+"settingsDevicesTokenNameLabel" = "O e-mail da conta do Claude, que dá nome ao arquivo do token";
+"settingsDevicesTokenNoFolder" = "Este computador não tem uma pasta de tokens de configuração, então não pode adicionar um.";
+"settingsDevicesTokenPaste" = "Cole o código que a página do Claude mostra.";
+"settingsDevicesTokenProvider" = "Token de configuração";
+"settingsDevicesTokenTitle" = "Criar um token de configuração %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ não tem uma pasta de tokens de configuração, então não é possível adicionar um token lá.";
+"settingsDevicesTokenUpdate" = "Atualize o Infinitary em %1$@ para adicionar um token lá.";
 "settingsDevicesTryAgain" = "Tentar de novo";
 "settingsDevicesTryAgainFailed" = "Não foi possível tentar de novo.";
 "settingsDevicesTryAgainNamed" = "Tentar alcançar %1$@ de novo";

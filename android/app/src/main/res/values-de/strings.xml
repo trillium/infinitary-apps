@@ -837,6 +837,7 @@
     <string name="cardClaudeOwnFolderTitle">Melde dich noch einmal bei %1$s an</string>
     <string name="cardClaudeOwnFolderTitleThere">Melde dich %2$s noch einmal bei %1$s an</string>
     <string name="cardClaudeOwnFolderUseToken">Setup-Token verwenden</string>
+    <string name="cardClaudeOwnFolderUseTokenFrom">Setup-Token von %1$s verwenden</string>
     <string name="cardClaudeOwnFolderWho">Melde dich als %1$s in %2$s an, damit das Konto dieselbe Anmeldung behält.</string>
     <string name="cardClaudeSwitchBody">Das Kontingent von %1$s ist aufgebraucht. Diese Arbeit läuft darauf.</string>
     <plurals name="cardClaudeSwitchIdle">
@@ -5549,6 +5550,15 @@
     </plurals>
     <string name="settingsDevicesThisComputerAlone">Dieser Computer</string>
     <string name="settingsDevicesThisComputerAloneDetail">Deine anderen Geräte erscheinen, sobald %1$s antwortet.</string>
+    <string name="settingsDevicesTokenGo">Starten</string>
+    <string name="settingsDevicesTokenLink">Öffne den Link, melde dich bei Claude an und kopiere den Code, den die Seite anzeigt.</string>
+    <string name="settingsDevicesTokenNameLabel">Die E-Mail-Adresse des Claude-Kontos, nach der die Token-Datei benannt wird</string>
+    <string name="settingsDevicesTokenNoFolder">Dieser Computer hat keinen Ordner für Setup-Token und kann daher keines hinzufügen.</string>
+    <string name="settingsDevicesTokenPaste">Füg den Code ein, den die Claude-Seite anzeigt.</string>
+    <string name="settingsDevicesTokenProvider">Setup-Token</string>
+    <string name="settingsDevicesTokenTitle">Einrichtungstoken erstellen %1$s</string>
+    <string name="settingsDevicesTokenUnavailable">%1$s hat keinen Ordner für Setup-Token, daher lässt sich dort kein Token hinzufügen.</string>
+    <string name="settingsDevicesTokenUpdate">Aktualisiere Infinitary auf %1$s, um dort ein Token hinzuzufügen.</string>
     <string name="settingsDevicesTryAgain">Erneut versuchen</string>
     <string name="settingsDevicesTryAgainFailed">Erneuter Versuch nicht möglich.</string>
     <string name="settingsDevicesTryAgainNamed">Erneut versuchen, %1$s zu erreichen</string>

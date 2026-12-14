@@ -43,6 +43,8 @@ export type MintDeps = {
   source?: (options: { claude: string; input: MintInput; signal: AbortSignal }) => TokenSource;
   /** Said when a token is kept, so the folder is read again. */
   onKept?: () => void;
+  /** Said when a mint ends with no token, with the account it was for. */
+  onFailed?: (account: string) => void;
   now?: () => number;
 };
 
@@ -50,6 +52,8 @@ type Job = {
   state: ClaudeTokenMint;
   abort: AbortController;
   listeners: Set<(text: Buffer | string) => void>;
+  /** Told each time the job's state changes (`watch`). */
+  watchers: Set<(state: ClaudeTokenMint) => void>;
   finishedAt?: number;
 };
 
@@ -93,6 +97,7 @@ export class TokenMints {
       state: { id: randomUUID(), account, state: "starting" },
       abort: new AbortController(),
       listeners: new Set(),
+      watchers: new Set(),
     };
     this.jobs.set(job.state.id, job);
     const input: MintInput = {
@@ -112,20 +117,21 @@ export class TokenMints {
       mint: (handlers) =>
         real.mint({
           onUrl: (url) => {
-            job.state = { ...job.state, state: "waiting", url };
+            this.settle(job, { ...job.state, state: "waiting", url });
             handlers.onUrl(url);
           },
         }),
     };
     void mintAccount({ account, poolDir: folder, source, log: () => undefined }).then(
       (made) => {
-        job.state = { ...job.state, state: "done", digest: made.digest };
         job.finishedAt = (this.deps.now ?? Date.now)();
+        this.settle(job, { ...job.state, state: "done", digest: made.digest });
         this.deps.onKept?.();
       },
       (error: unknown) => {
         const cancelled = job.abort.signal.aborted;
-        job.state = {
+        job.finishedAt = (this.deps.now ?? Date.now)();
+        this.settle(job, {
           id: job.state.id,
           account,
           state: "failed",
@@ -134,11 +140,29 @@ export class TokenMints {
             : error instanceof MintError
               ? PROBLEMS[error.kind]
               : "other",
-        };
-        job.finishedAt = (this.deps.now ?? Date.now)();
+        });
+        this.deps.onFailed?.(account);
       },
     );
     return job.state;
+  }
+
+  /**
+   * Tells `listener` each state the job reaches from now on, and the state it
+   * is in now once. A computer that runs work drives a mint this way: its
+   * steps go to the home as they happen, with no polling.
+   */
+  watch(id: string, listener: (state: ClaudeTokenMint) => void): () => void {
+    const job = this.jobs.get(id);
+    if (!job) return () => undefined;
+    job.watchers.add(listener);
+    listener(job.state);
+    return () => job.watchers.delete(listener);
+  }
+
+  private settle(job: Job, state: ClaudeTokenMint): void {
+    job.state = state;
+    for (const watcher of job.watchers) watcher(state);
   }
 
   poll(id: string): ClaudeTokenMint | undefined {

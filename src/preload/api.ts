@@ -18,6 +18,7 @@ import {
   type ReadResult,
   readCatalog,
 } from "@shared/reads";
+import type { SetupTokenMint } from "@shared/signIns";
 import type { FirstmateApi } from "@shared/windowApi";
 import type { z } from "zod";
 import { createPushHub } from "./pushHub";
@@ -884,7 +885,7 @@ export function createApi(
       add: ((
         providerId: string,
         type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
+        options?: { enterpriseHost?: string; deviceId?: string; setupToken?: SetupTokenMint },
       ) =>
         readableRequest("inf:accounts:add", () =>
           options

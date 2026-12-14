@@ -741,6 +741,7 @@ public enum PhoneMessages {
     public static func `cardClaudeOwnFolderTitle`(`account`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitle", [`account`]) }
     public static func `cardClaudeOwnFolderTitleThere`(`account`: String, `where`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitleThere", [`account`, `where`]) }
     public static func `cardClaudeOwnFolderUseToken`() -> String { PhoneWords.format("cardClaudeOwnFolderUseToken", []) }
+    public static func `cardClaudeOwnFolderUseTokenFrom`(`who`: String) -> String { PhoneWords.format("cardClaudeOwnFolderUseTokenFrom", [`who`]) }
     public static func `cardClaudeOwnFolderWho`(`account`: String, `organization`: String) -> String { PhoneWords.format("cardClaudeOwnFolderWho", [`account`, `organization`]) }
     public static func `cardClaudeSwitchBody`(`from`: String) -> String { PhoneWords.format("cardClaudeSwitchBody", [`from`]) }
     public static func `cardClaudeSwitchIdle`(`count`: Int) -> String { PhoneWords.format("cardClaudeSwitchIdle", [`count`]) }
@@ -4982,6 +4983,15 @@ public enum PhoneMessages {
     public static func `settingsDevicesTasksWait`(`count`: Int) -> String { PhoneWords.format("settingsDevicesTasksWait", [`count`]) }
     public static func `settingsDevicesThisComputerAlone`() -> String { PhoneWords.format("settingsDevicesThisComputerAlone", []) }
     public static func `settingsDevicesThisComputerAloneDetail`(`name`: String) -> String { PhoneWords.format("settingsDevicesThisComputerAloneDetail", [`name`]) }
+    public static func `settingsDevicesTokenGo`() -> String { PhoneWords.format("settingsDevicesTokenGo", []) }
+    public static func `settingsDevicesTokenLink`() -> String { PhoneWords.format("settingsDevicesTokenLink", []) }
+    public static func `settingsDevicesTokenNameLabel`() -> String { PhoneWords.format("settingsDevicesTokenNameLabel", []) }
+    public static func `settingsDevicesTokenNoFolder`() -> String { PhoneWords.format("settingsDevicesTokenNoFolder", []) }
+    public static func `settingsDevicesTokenPaste`() -> String { PhoneWords.format("settingsDevicesTokenPaste", []) }
+    public static func `settingsDevicesTokenProvider`() -> String { PhoneWords.format("settingsDevicesTokenProvider", []) }
+    public static func `settingsDevicesTokenTitle`(`where`: String) -> String { PhoneWords.format("settingsDevicesTokenTitle", [`where`]) }
+    public static func `settingsDevicesTokenUnavailable`(`who`: String) -> String { PhoneWords.format("settingsDevicesTokenUnavailable", [`who`]) }
+    public static func `settingsDevicesTokenUpdate`(`who`: String) -> String { PhoneWords.format("settingsDevicesTokenUpdate", [`who`]) }
     public static func `settingsDevicesTryAgain`() -> String { PhoneWords.format("settingsDevicesTryAgain", []) }
     public static func `settingsDevicesTryAgainFailed`() -> String { PhoneWords.format("settingsDevicesTryAgainFailed", []) }
     public static func `settingsDevicesTryAgainNamed`(`device`: String) -> String { PhoneWords.format("settingsDevicesTryAgainNamed", [`device`]) }
@@ -7946,6 +7956,7 @@ extension PhoneWords {
         "cardClaudeOwnFolderTitle": ["account"],
         "cardClaudeOwnFolderTitleThere": ["account", "where"],
         "cardClaudeOwnFolderUseToken": [],
+        "cardClaudeOwnFolderUseTokenFrom": ["who"],
         "cardClaudeOwnFolderWho": ["account", "organization"],
         "cardClaudeSwitchBody": ["from"],
         "cardClaudeSwitchIdle": ["count"],
@@ -12187,6 +12198,15 @@ extension PhoneWords {
         "settingsDevicesTasksWait": ["count"],
         "settingsDevicesThisComputerAlone": [],
         "settingsDevicesThisComputerAloneDetail": ["name"],
+        "settingsDevicesTokenGo": [],
+        "settingsDevicesTokenLink": [],
+        "settingsDevicesTokenNameLabel": [],
+        "settingsDevicesTokenNoFolder": [],
+        "settingsDevicesTokenPaste": [],
+        "settingsDevicesTokenProvider": [],
+        "settingsDevicesTokenTitle": ["where"],
+        "settingsDevicesTokenUnavailable": ["who"],
+        "settingsDevicesTokenUpdate": ["who"],
         "settingsDevicesTryAgain": [],
         "settingsDevicesTryAgainFailed": [],
         "settingsDevicesTryAgainNamed": ["device"],

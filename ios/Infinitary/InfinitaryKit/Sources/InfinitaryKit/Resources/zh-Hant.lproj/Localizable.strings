@@ -703,6 +703,7 @@
 "cardClaudeOwnFolderTitle" = "再登入一次 %1$@";
 "cardClaudeOwnFolderTitleThere" = "再次登入%2$@的 %1$@";
 "cardClaudeOwnFolderUseToken" = "使用設定權杖";
+"cardClaudeOwnFolderUseTokenFrom" = "使用 %1$@ 上的設定權杖";
 "cardClaudeOwnFolderWho" = "請以 %2$@ 中的 %1$@ 登入，讓該帳號保持同一登入。";
 "cardClaudeSwitchBody" = "%1$@ 的額度已用完。這些工作在它上面執行。";
 "cardClaudeSwitchKeepWaiting" = "繼續等待";
@@ -4787,6 +4788,15 @@
 "settingsDevicesTakesWorkOnly" = "只接工作";
 "settingsDevicesThisComputerAlone" = "這台電腦";
 "settingsDevicesThisComputerAloneDetail" = "%1$@ 回應後，你的其他裝置就會顯示。";
+"settingsDevicesTokenGo" = "開始";
+"settingsDevicesTokenLink" = "開啟連結，登入 Claude，然後複製頁面顯示的代碼。";
+"settingsDevicesTokenNameLabel" = "Claude 帳號的電子郵件，作為權杖檔案的名稱";
+"settingsDevicesTokenNoFolder" = "這台電腦沒有設定權杖資料夾，所以無法新增。";
+"settingsDevicesTokenPaste" = "貼上 Claude 頁面顯示的代碼。";
+"settingsDevicesTokenProvider" = "設定權杖";
+"settingsDevicesTokenTitle" = "建立設定權杖 %1$@";
+"settingsDevicesTokenUnavailable" = "%1$@ 沒有設定權杖資料夾，所以無法在那裡新增權杖。";
+"settingsDevicesTokenUpdate" = "請更新 %1$@ 上的 Infinitary，才能在那裡新增權杖。";
 "settingsDevicesTryAgain" = "再試一次";
 "settingsDevicesTryAgainFailed" = "無法再試一次。";
 "settingsDevicesTryAgainNamed" = "再次嘗試連絡 %1$@";

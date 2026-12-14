@@ -75,6 +75,8 @@ export const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless t
       zoom = next;
       sizePage();
       window.scrollTo(cx * zoom - view.offsetLeft - view.width / 2, cy * zoom - view.offsetTop - view.height / 2);
+      // The map is drawn in the page's own size, which the zoom just changed.
+      drawMap();
       settled();
     };
     var fitZoom = function () { return clampZoom(window.innerWidth / contentWidth()); };

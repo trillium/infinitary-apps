@@ -300,7 +300,14 @@ export const CARD_CANVAS_STYLE = `
   html[data-inf-canvas-pictures="own"] img {
     max-width: none; max-height: none; width: auto; height: auto; object-fit: fill;
   }
-  html[data-inf-canvas-pictures="own"] .inf-pictures { flex-wrap: nowrap; width: max-content; }
+  /* A row of pictures with the caption under it: the frame's full-width line break and caption basis
+     would each resolve to the whole row, so the group is a grid of its own. */
+  html[data-inf-canvas-pictures="own"] .inf-pictures {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
+    column-gap: var(--space-2); align-items: start;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
   html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
     position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);
     width: auto; height: auto; counter-increment: none;

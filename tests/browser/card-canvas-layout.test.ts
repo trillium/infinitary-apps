@@ -42,6 +42,11 @@ const BODY = `
       <td><img id="after" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="After" src="${shot("After")}"></td>
     </tr>
   </table>
+  <figure class="inf-pictures" id="group">
+    <img id="g1" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="First" src="${shot("First")}">
+    <img id="g2" width="${SHOT_WIDTH}" height="${SHOT_HEIGHT}" alt="Second" src="${shot("Second")}">
+    <figcaption id="gcap">${WORDS}</figcaption>
+  </figure>
   <h3 id="checked">Checked</h3>
   <p id="tail">${WORDS}</p>
   <ul id="list"><li>${WORDS}</li><li>${WORDS}</li></ul>
@@ -257,7 +262,7 @@ test("the map draws a block per picture and line and a box for the view; a tap o
       hidden: map.getAttribute("aria-hidden"),
     };
   }, null);
-  expect(drawn.pictures).toBe(2);
+  expect(drawn.pictures).toBe(4);
   expect(drawn.blocks).toBeGreaterThan(5);
   expect(drawn).toMatchObject({ views: 1, hidden: "true" });
 
@@ -285,6 +290,56 @@ test("the map draws a block per picture and line and a box for the view; a tap o
   expect(end.y).toBeGreaterThan(end.max * 0.8);
 });
 
+test("a group of pictures at their own size is a row with its caption under it", async () => {
+  await mounted(STAMP);
+  const first = await rect("g1");
+  const second = await rect("g2");
+  const caption = await rect("gcap");
+  expect(first.width).toBe(SHOT_WIDTH);
+  // Side by side with a small gap, not after a blank stretch as wide as the group.
+  expect(second.left - (first.left + first.width)).toBeLessThan(24);
+  expect(second.top).toBe(first.top);
+  expect(caption.top).toBeGreaterThanOrEqual(first.top + SHOT_HEIGHT);
+  expect(caption.left).toBe(first.left);
+});
+
+test("after a zoom key the map is redrawn for the new page, so its box and jumps stay true", async () => {
+  await mounted(STAMP);
+  await press("-");
+  const fitted = await inFrame(() => {
+    const map = document.querySelector("[data-inf-canvas-map]") as SVGSVGElement;
+    const view = map.querySelector("rect.v") as SVGRectElement;
+    const [, , width, height] = (map.getAttribute("viewBox") as string).split(" ").map(Number);
+    const at = map.getBoundingClientRect();
+    map.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        clientX: at.left + at.width / 2,
+        clientY: at.bottom - 1,
+        pointerId: 1,
+      }),
+    );
+    return new Promise<Record<string, number>>((done) =>
+      requestAnimationFrame(() =>
+        done({
+          pageWidth: Number.parseFloat(document.documentElement.style.width),
+          pageHeight: Number.parseFloat(document.documentElement.style.height),
+          mapWidth: width as number,
+          mapHeight: height as number,
+          boxWidth: Number(view.getAttribute("width")),
+          y: window.scrollY,
+          max: document.documentElement.scrollHeight - window.innerHeight,
+        }),
+      ),
+    );
+  }, null);
+  // The map covers the page as it is now, and its box is the view.
+  expect(fitted.mapWidth).toBe(fitted.pageWidth);
+  expect(fitted.mapHeight).toBe(fitted.pageHeight);
+  expect(fitted.boxWidth).toBe(PHONE_WIDTH);
+  expect(fitted.y).toBeGreaterThan((fitted.max as number) * 0.8);
+});
+
 test("map off draws no map", async () => {
   await mounted({ ...STAMP, map: false });
   expect(await inFrame(() => document.querySelector("[data-inf-canvas-map]"), null)).toBeNull();
@@ -295,28 +350,22 @@ test("the frame tells the host which block the view rests on, and where a block 
   await expect.poll(() => settledViews(heard).length).toBeGreaterThan(0);
   const first = settledViews(heard).at(-1) as Heard;
   expect(first.blocks).toBeGreaterThan(8);
-  // Panned to the end, the nearest block is a later one.
+  // Panned so the last heading is a third of the way down the view, it is the nearest block.
   await inFrame(() => {
-    window.scrollTo(0, document.documentElement.scrollHeight);
+    const end = document.getElementById("end") as Element;
+    window.scrollTo(0, end.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3);
     return new Promise((done) => requestAnimationFrame(done));
   }, null);
   await expect.poll(() => (settledViews(heard).at(-1) as Heard).block).not.toBe(first.block);
-  const last = settledViews(heard).at(-1) as Heard;
-  expect(last.block as number).toBeGreaterThan(first.block as number);
-  // The host asks where that block is and hears its place on the page.
-  host.ask(last.block as number);
+  const rest = settledViews(heard).at(-1) as Heard;
+  // The host asks where that block is and hears the place of the heading, measured by its id.
+  host.ask(rest.block as number);
   await expect.poll(() => heard.find((message) => message.type === "canvas-block-at")).toBeTruthy();
   const place = heard.find((message) => message.type === "canvas-block-at") as Heard;
-  const expected = await inFrame((block: number) => {
-    const blocks = [
-      ...document.body.querySelectorAll(
-        "h1,h2,h3,h4,h5,h6,p,ul,ol,dl,table,pre,blockquote,details,figure,img,svg",
-      ),
-    ].filter((one) => !one.closest("[data-inf-canvas-map]"));
-    return blocks[block]?.getBoundingClientRect().top === undefined
-      ? -1
-      : (blocks[block] as Element).getBoundingClientRect().top + window.scrollY;
-  }, last.block as number);
-  expect(place.top).toBe(expected);
+  const heading = await inFrame(
+    () => (document.getElementById("end") as Element).getBoundingClientRect().top + window.scrollY,
+    null,
+  );
+  expect(place.top).toBe(heading);
   expect(place.seq).toBe(1);
 });

@@ -222588,6 +222588,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       zoom = next;
       sizePage();
       window.scrollTo(cx * zoom - view.offsetLeft - view.width / 2, cy * zoom - view.offsetTop - view.height / 2);
+      // The map is drawn in the page's own size, which the zoom just changed.
+      drawMap();
       settled();
     };
     var fitZoom = function () { return clampZoom(window.innerWidth / contentWidth()); };
@@ -226502,7 +226504,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-aWGdqChD1o23TTxVJ/XMPY9OHxI+bRmLKK8x84JbliU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-ECRFRv/4m3PTjQ26kIXsxiYC++SRYeGrKRgonzHoRcg=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",
@@ -237392,8 +237394,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     activated = false;
     revealSeq = 0;
     revealing;
-    placeSeq = 0;
-    placing;
     findSeq = 0;
     findMarks = 0;
     finding;
@@ -237688,18 +237688,6 @@ ${FRAME_KEYBOARD_SCRIPT}
         case "expand":
           this.spec.onExpand?.(message.index, message.state);
           return;
-        case "canvas-view":
-          if (message.document === this.documentId)
-            this.spec.onCanvasView?.(message.block, message.blocks);
-          return;
-        case "canvas-block-at": {
-          const pending = this.placing;
-          if (!pending || message.document !== this.documentId || message.seq !== pending.seq) return;
-          pending.resolve(
-            message.top !== void 0 && message.height !== void 0 ? { top: message.top, height: message.height } : void 0
-          );
-          return;
-        }
         case "escape":
           if (message.document === this.documentId) this.spec.onEscape?.();
           return;
@@ -237807,26 +237795,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     revealAnnotation(target, picture) {
       const offer = this.spec.revision?.offerId;
       return offer ? this.reveal(offer, target.start, false, target.span, picture) : Promise.resolve(void 0);
-    }
-    /**
-     * Where the body's nth block is, for a card to scroll to where its canvas
-     * copy rested; undefined when the document is not born, has no such block
-     * or does not answer.
-     */
-    canvasBlockPlace(block) {
-      if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(void 0);
-      this.placing?.resolve(void 0);
-      const seq = ++this.placeSeq;
-      return new Promise((resolve) => {
-        const finish = (place) => {
-          globalThis.clearTimeout(timer);
-          if (this.placing?.seq === seq) this.placing = void 0;
-          resolve(place);
-        };
-        const timer = globalThis.setTimeout(() => finish(void 0), FRAME_COLLECT_TIMEOUT_MS);
-        this.placing = { seq, resolve: finish };
-        this.port.post({ fm: V, type: "canvas-block", document: this.documentId, seq, block });
-      });
     }
     /** Reveal a known target on this exact offer; a retired or silent document answers nothing. */
     reveal(offerId, start, keyboard, span, picture) {
@@ -238052,7 +238020,6 @@ ${FRAME_KEYBOARD_SCRIPT}
         this.spec.onAsking?.(void 0);
       }
       this.revealing?.resolve(void 0);
-      this.placing?.resolve(void 0);
       this.questioning?.resolve(void 0);
       for (const resolve of this.collecting.values()) resolve(void 0);
       this.collecting.clear();
@@ -238136,7 +238103,6 @@ ${FRAME_KEYBOARD_SCRIPT}
     }
     retireDocument() {
       this.revealing?.resolve(void 0);
-      this.placing?.resolve(void 0);
       if (!this.documentId) return;
       this.spec.onTyping?.(void 0);
       this.spec.onAsking?.(void 0);

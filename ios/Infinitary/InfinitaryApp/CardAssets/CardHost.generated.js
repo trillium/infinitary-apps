@@ -220229,6 +220229,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       zoom = next;
       sizePage();
       window.scrollTo(cx * zoom - view.offsetLeft - view.width / 2, cy * zoom - view.offsetTop - view.height / 2);
+      // The map is drawn in the page's own size, which the zoom just changed.
+      drawMap();
       settled();
     };
     var fitZoom = function () { return clampZoom(window.innerWidth / contentWidth()); };
@@ -224143,7 +224145,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-aWGdqChD1o23TTxVJ/XMPY9OHxI+bRmLKK8x84JbliU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-ECRFRv/4m3PTjQ26kIXsxiYC++SRYeGrKRgonzHoRcg=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
@@ -230901,7 +230903,14 @@ ${CARD_CANVAS_STYLE}`;
   html[data-inf-canvas-pictures="own"] img {
     max-width: none; max-height: none; width: auto; height: auto; object-fit: fill;
   }
-  html[data-inf-canvas-pictures="own"] .inf-pictures { flex-wrap: nowrap; width: max-content; }
+  /* A row of pictures with the caption under it: the frame's full-width line break and caption basis
+     would each resolve to the whole row, so the group is a grid of its own. */
+  html[data-inf-canvas-pictures="own"] .inf-pictures {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
+    column-gap: var(--space-2); align-items: start;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
   html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
     position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);
     width: auto; height: auto; counter-increment: none;

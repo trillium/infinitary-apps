@@ -227,8 +227,6 @@ export type FrameMountSpec = {
    * and its state as JSON. Only a mount that offers it tells the frame so.
    */
   onExpand?: (index: number, state: string) => void;
-  /** A canvas copy of the body came to rest on its nth block of `blocks` (`FRAME_CANVAS_SCRIPT`). */
-  onCanvasView?: (block: number, blocks: number) => void;
   /** An unused key offered by the document; the mount checks focus before forwarding it. */
   onKey?: (press: import("@shared/keyboard").KeyPress) => void;
   /** Display only; undefined forgets the document's last report. */
@@ -510,11 +508,6 @@ export class FrameController {
     seq: number;
     offerId: string;
     resolve: (box: FrameRevealed | undefined) => void;
-  };
-  private placeSeq = 0;
-  private placing?: {
-    seq: number;
-    resolve: (place: { top: number; height: number } | undefined) => void;
   };
   private findSeq = 0;
   private findMarks = 0;
@@ -907,20 +900,6 @@ export class FrameController {
       case "expand":
         this.spec.onExpand?.(message.index, message.state);
         return;
-      case "canvas-view":
-        if (message.document === this.documentId)
-          this.spec.onCanvasView?.(message.block, message.blocks);
-        return;
-      case "canvas-block-at": {
-        const pending = this.placing;
-        if (!pending || message.document !== this.documentId || message.seq !== pending.seq) return;
-        pending.resolve(
-          message.top !== undefined && message.height !== undefined
-            ? { top: message.top, height: message.height }
-            : undefined,
-        );
-        return;
-      }
       case "escape":
         if (message.document === this.documentId) this.spec.onEscape?.();
         return;
@@ -1043,27 +1022,6 @@ export class FrameController {
     return offer
       ? this.reveal(offer, target.start, false, target.span, picture)
       : Promise.resolve(undefined);
-  }
-
-  /**
-   * Where the body's nth block is, for a card to scroll to where its canvas
-   * copy rested; undefined when the document is not born, has no such block
-   * or does not answer.
-   */
-  canvasBlockPlace(block: number): Promise<{ top: number; height: number } | undefined> {
-    if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
-    this.placing?.resolve(undefined);
-    const seq = ++this.placeSeq;
-    return new Promise((resolve) => {
-      const finish = (place: { top: number; height: number } | undefined) => {
-        globalThis.clearTimeout(timer);
-        if (this.placing?.seq === seq) this.placing = undefined;
-        resolve(place);
-      };
-      const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
-      this.placing = { seq, resolve: finish };
-      this.port.post({ fm: V, type: "canvas-block", document: this.documentId!, seq, block });
-    });
   }
 
   /** Reveal a known target on this exact offer; a retired or silent document answers nothing. */
@@ -1340,7 +1298,6 @@ export class FrameController {
       this.spec.onAsking?.(undefined);
     }
     this.revealing?.resolve(undefined);
-    this.placing?.resolve(undefined);
     this.questioning?.resolve(undefined);
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
@@ -1431,7 +1388,6 @@ export class FrameController {
 
   private retireDocument(): void {
     this.revealing?.resolve(undefined);
-    this.placing?.resolve(undefined);
     if (!this.documentId) return;
     this.spec.onTyping?.(undefined);
     this.spec.onAsking?.(undefined);

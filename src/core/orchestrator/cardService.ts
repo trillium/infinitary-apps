@@ -7,7 +7,6 @@ import {
   NOTE_GOT_IT_LABEL,
   noteDoneOf,
 } from "@shared/cardLeave";
-import type { NamedCard } from "@shared/cardRefs";
 import { type SnoozeRequest, snoozeTime } from "@shared/cardSnooze";
 import type { CardRevisionLinks } from "@shared/cards";
 import {

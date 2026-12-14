@@ -660,8 +660,8 @@ export class SecretAsks {
       return { taken: false };
     }
     if (input.template) return { taken: false, template: askTemplate(ask) };
-    const owner = this.host.owner();
-    if (!owner || (await owner.protected.status().catch(() => "unavailable")) !== "available")
+    const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
+    if (!owner || !(await this.takesDrops(owner)))
       return { taken: false, words: words.dropWaits };
     const folder = await this.drops.open(ask.key).catch(() => undefined);
     if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
@@ -678,12 +678,21 @@ export class SecretAsks {
     }
   }
 
+  /**
+   * Whether a file may be read now. A store that is open, or one never set up
+   * (the card's Save sets it up), can keep what the file holds; a locked or
+   * unreadable one shows no field, so a file waits in its folder instead.
+   */
+  private async takesDrops(owner: { protected: ProtectedSecrets }): Promise<boolean> {
+    const state = await owner.protected.status().catch(() => "unavailable" as const);
+    return state === "available" || state === "uninitialized";
+  }
+
   /** A file landed in an ask's folder: take it when storage is open, else leave it for the next scan. */
   private async ingest(key: string, path: string): Promise<void> {
     if (!this.asks.get(key)) return;
     const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
-    const state = owner ? await owner.protected.status().catch(() => "unavailable" as const) : null;
-    if (state !== "available") return;
+    if (!owner || !(await this.takesDrops(owner))) return;
     const why = await this.take(key, path);
     if (why) await this.said(key, why);
   }

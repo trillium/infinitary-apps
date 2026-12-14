@@ -93,9 +93,10 @@ export class SecretDrops {
       () => undefined,
     );
     if (process.platform !== "darwin") return;
-    // A sticky exclusion needs no administrator; a failure only leaves it in the backup.
-    await new Promise<void>((done) =>
-      execFile("tmutil", ["addexclusion", this.root], { env: hostEnv() }, () => done()),
-    );
+    // A sticky exclusion needs no administrator and can take ten seconds on a
+    // busy Mac, so it is never awaited: the card must not wait for it. A file
+    // sits in the folder for well under a second, and a failure only leaves
+    // the folder in a backup.
+    execFile("tmutil", ["addexclusion", this.root], { env: hostEnv() }, () => undefined);
   }
 }

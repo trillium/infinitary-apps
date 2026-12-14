@@ -405,6 +405,22 @@ Another Mac's window and the phone answer the same card: each lists the contract
 A view that does not list it gets the card without Keep in Secrets (`frameWithoutUnreadActions`, `taskAllow.ts`) and shows the card's line saying where to answer it, which a view that draws the fields hides (`data-inf-secret-elsewhere`); its Don't save still works.
 The card lint refuses an agent's own card that holds a password field and points the agent to the ask (`PASSWORD_FIELD_REFUSAL`, `cardLint.ts`).
 
+### Answering with a file
+
+The captain can answer an ask with a credentials file instead of typing each value (FORK-441's plan, piece 2), and no agent reads it.
+The asker may give each secret a `scope`, one line saying what the key must be allowed to do, and a `file` mark, `true` or a name pattern such as `AuthKey_*.p8`, for one that arrives as a whole file; both ride the ask and are kept in `secret-asks.json`, and a book written before them still reads (`secrets-ask-file`).
+A home that does not list that contract change gets the ask without them (`offerAsks`, `secretUses.ts`).
+The card then draws a drop strip under its fields, as host chrome outside the card's body (`SecretAskFields.tsx`): a drag target, Choose file, Show drop folder on the first mate's own computer, and Save template when the ask has several secrets or a scope or file mark.
+Save template is written by the host from the ask's names, places, scopes and file marks (`askTemplate.ts`) and never holds a value; it is saved where the captain chooses, never into the watched folder.
+`SecretDrops` (`secretDrops.ts`, owned by `SecretsSettings`) makes `<userData>/secrets-drop/<ask>/` at 0700 while an ask waits, keeps the root out of Time Machine and Spotlight, scans it once when it opens, watches it only while the ask waits, and removes the folder when the ask ends.
+A file is taken by `readDropFile` (`dropRead.ts`) only when storage is open: it skips dot files and partial downloads, waits 300 ms for size and time to hold, opens with no follow, and refuses a link, a folder, another user's file, more than 8 MiB, or anything that is not text; a value is at most 1 MiB.
+A file that names a waiting secret in `NAME=value` lines gives each named one, and anything else is the whole value of the one waiting file secret (by its mark) or the one waiting secret; a file that names a secret the card does not ask for is not taken and stays, and a partial file gives what it holds.
+Choose file and the drag target send the same file to `inf:secrets:keep-file` with the card's Save pass, by path on the first mate's own computer and as bytes from another window or the phone; the home reads it the same way.
+The file is removed as soon as the home holds its values, and the card shows each secret as filled from that file's name; the captain's Save then keeps them through the one loop typed values use (`keepFields`, `askKeepLoop.ts`) and zero-fills the buffers.
+The held values live only in memory, so a restart or the ask's end drops them, and nothing writes them anywhere.
+The journal marks the use `dropped` with the file's base name, Use history says "Kept from a dropped file", and `secrets-ask-ended` carries `from: "file"`, never the value, its length or a digest.
+The crew is told to give a scope, mark a file and never read the drop folder (`ask_secret`, `ask --secrets`).
+
 ### Bringing secrets from another tool
 
 A captain who keeps secrets in another tool, such as Automic Vault, a `.env` file or the macOS Keychain, brings them into Secrets without any agent holding a value (INF-4718's plan): the reverse of `inject`.

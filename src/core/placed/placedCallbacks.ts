@@ -212,7 +212,9 @@ async function answerInWords(
       const catalog = callbacks?.secretsCatalog ?? missing();
       const storage = await catalog.storage?.();
       return {
-        ...(storage ? { storage: storage.state } : {}),
+        ...(storage
+          ? { storage: storage.state, ...(storage.help ? { storageHelp: storage.help } : {}) }
+          : {}),
         secrets: (storage?.state === "opening" ? [] : await catalog.list()).map(
           ({ ref, label, version, environment }) => ({
             ref,

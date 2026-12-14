@@ -1,5 +1,6 @@
 import type { Card } from "@shared/cards";
 import { SECRET_ASK_CARD_WORDS, secretKeepFields } from "@shared/secrets";
+import { placedSecretBringAnswerSchema } from "@shared/workSecrets";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -20,7 +21,10 @@ import { STORAGE_OPENING_MS } from "./storageState";
 const STRIPE = { name: "Stripe test key", place: "Test" };
 type Raised = Omit<Card, "author" | "priority" | "status" | "createdAt">;
 
-function fixture(opens: () => Promise<ProtectedSecrets> | undefined = () => undefined) {
+function fixture(
+  opens: () => Promise<ProtectedSecrets> | undefined = () => undefined,
+  options: { unlockable?: boolean } = {},
+) {
   const custody = disposableCustody();
   const dir = scratchDir("secret-storage-state-");
   const cards: Raised[] = [];
@@ -50,10 +54,10 @@ function fixture(opens: () => Promise<ProtectedSecrets> | undefined = () => unde
   });
   const brings = new SecretBrings({
     owner: async (initialize) => {
-      const owner = await settings.readyWithin(initialize);
+      const owner = await settings.readyFresh(initialize);
       return owner === "opening" ? owner : owner?.protected;
     },
-    unlock: () => settings.unlockStorage(),
+    ...(options.unlockable === false ? {} : { unlock: () => settings.unlockStorage() }),
     offered: true,
     environment: () => hostEnv({}),
     raise: (card) => {
@@ -207,6 +211,62 @@ describe("a bring on storage that cannot keep it now", () => {
       storage: "key-unreadable",
     });
     expect(f.cards).toEqual([]);
+  });
+
+  it("from a computer that runs work, an unreadable store answers the words in a shape that computer parses", async () => {
+    const f = fixture();
+    f.custody.state = "unavailable";
+    const answer = await f.brings.elsewhere(
+      "task-a",
+      { id: "work-mac", label: "Build Mac" },
+      {
+        op: "bring",
+        id: "b",
+        reason: "Move the keys",
+        from: { tool: "Automic Vault", reads: "env0", secrets: [{ name: "TOKEN" }] },
+        source: {
+          kind: "run",
+          program: { path: "/usr/bin/env", sha256: "0".repeat(64) },
+          argv: ["env", "-0"],
+          folder: "/",
+        },
+      },
+    );
+    expect(placedSecretBringAnswerSchema.parse(answer)).toEqual({
+      bring: { bring: "b", state: "unavailable", help: SECRETS_STORAGE_WORDS.keyUnreadable },
+    });
+  });
+
+  it("where nothing can unlock a locked store the card keeps Bring and says so, and brings once it is unlocked elsewhere", async () => {
+    const f = fixture(undefined, { unlockable: false });
+    f.custody.state = "locked";
+    await f.brings.commandFor("task-a").bring(bring("b"));
+    expect(f.labels()).toEqual(["Don't bring", "Bring into Secrets"]);
+    expect(f.cards.at(-1)?.body).toContain(SECRET_ASK_CARD_WORDS.lock(false, false).title);
+    // Unlocked from Settings: the next press reads the store fresh, so it no longer reads locked.
+    f.custody.state = "open";
+    const owner = await f.settings.readyFresh();
+    expect(owner).not.toBe("opening");
+    expect(owner === "opening" ? "" : await owner?.protected.status()).toBe("uninitialized");
+  });
+
+  it("an Unlock that meets a store still opening keeps the card and says so, never key-unreadable", async () => {
+    vi.useFakeTimers();
+    let hang = false;
+    const f = fixture(() => (hang ? new Promise<ProtectedSecrets>(() => {}) : undefined));
+    f.custody.state = "locked";
+    await f.brings.commandFor("task-a").bring(bring("b"));
+    // The unlock prompt lets go of the owner, and the next open never answers.
+    hang = true;
+    const pressed = f.press(SECRET_ASK_CARD_WORDS.unlock);
+    await vi.advanceTimersByTimeAsync(STORAGE_OPENING_MS);
+    await pressed;
+    expect(f.labels()).toEqual(["Don't bring", SECRET_ASK_CARD_WORDS.unlock]);
+    expect(f.cards.at(-1)?.body).toContain(SECRETS_STORAGE_WORDS.opening);
+    expect(f.brings.commandFor("task-a").bringStatus?.("b")).toEqual({
+      bring: "b",
+      state: "waiting",
+    });
   });
 
   it("a bring waiting on a store that never opened answers opening", async () => {

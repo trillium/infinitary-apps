@@ -23,6 +23,8 @@ export const placedSecretsSchema = z.object({
   ),
   /** Where storage stands on the home, beside the list; absent from a home built before it (`secrets-storage-state`). */
   storage: z.enum(["open", "locked", "key-unreadable", "opening"]).optional(),
+  /** The home's own words naming the repair when `storage` is not open, since a lost key and an unreadable one differ. */
+  storageHelp: z.string().optional(),
 });
 
 /** A file a recipient there binds, by its real path and the digest of what runs. */

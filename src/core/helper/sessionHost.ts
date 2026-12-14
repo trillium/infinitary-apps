@@ -1382,6 +1382,7 @@ export class SessionHost {
         environment: () => hostEnv(),
         home: {
           list: () => catalog.list(),
+          storage: async () => catalog.storage?.(),
           use: async (input) =>
             placedSecretUseAnswerSchema.parse(
               await this.call(held, "inf:work:secret-use", { callId: randomUUID(), input }),

@@ -183,7 +183,7 @@ export function startSecrets(options: {
   });
   const secretBrings = new SecretBrings({
     owner: async (initialize) => {
-      const owner = await secrets.readyWithin(initialize);
+      const owner = await secrets.readyFresh(initialize);
       return owner === "opening" ? owner : owner?.protected;
     },
     ...(host?.unlock ? { unlock: () => secrets.unlockStorage() } : {}),

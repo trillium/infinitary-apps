@@ -561,21 +561,25 @@ export function secretsCommand(asks: TaskAsks): SecretsCatalog {
         asks.call("inf:work:secrets", { callId: randomUUID(), input: {} }, deadline),
       ),
     );
-  // A command reads the state and then the list: one answer from the home serves both.
-  let fresh: Awaited<ReturnType<typeof read>> | undefined;
+  // A command reads the state and then the list at once: one answer from the home serves both,
+  // and a later list reads again.
+  let fresh: { at: number; answer: Awaited<ReturnType<typeof read>> } | undefined;
   return {
     list: async () => {
-      const answer = fresh ?? (await read());
+      const kept = fresh && Date.now() - fresh.at < 1000 ? fresh.answer : undefined;
       fresh = undefined;
-      return answer.secrets;
+      return (kept ?? (await read())).secrets;
     },
-    // The home's own state and the words for it, so an empty list there is not read as nothing kept.
+    // The home's own state and words, so an empty list there is not read as nothing kept; a home
+    // built before the state sends none, and its list is then not known to be complete.
     storage: async () => {
-      fresh = await read();
-      const { storage } = fresh;
-      return storage === undefined || storage === "open"
+      const answer = await read();
+      fresh = { at: Date.now(), answer };
+      const { storage, storageHelp } = answer;
+      if (storage === undefined) return undefined;
+      return storage === "open"
         ? { state: "open" as const }
-        : { state: storage, help: storageWords(storage) };
+        : { state: storage, help: storageHelp ?? storageWords(storage) };
     },
   };
 }

@@ -458,6 +458,16 @@ export class SecretsSettings {
   }
 
   /**
+   * As `readyWithin`, after letting go of an owner that opened without its
+   * key, so a store unlocked since reads as open: a bring's press and start
+   * use it.
+   */
+  readyFresh(initialize = false): Promise<Owner | undefined | "opening"> {
+    if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
+    return this.readyWithin(initialize);
+  }
+
+  /**
    * Unlock through the system's own prompt, as Settings' Unlock does, and let
    * go of an owner that opened without its key so the next read opens it
    * again; whether it unlocked. A bring's card presses it.

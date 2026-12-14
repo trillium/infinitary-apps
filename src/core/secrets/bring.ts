@@ -449,7 +449,13 @@ export class SecretBrings {
             : { file: source.file.path },
       },
     };
-    return { bring: await this.start(task, request, undefined, { computer, source }) };
+    const started = await this.start(task, request, undefined, { computer, source });
+    // That computer's strict answer shape takes the words only, never the typed state.
+    if (started.state === "unavailable") {
+      const { storage: _storage, ...words } = started;
+      return { bring: words };
+    }
+    return { bring: started };
   }
 
   /**
@@ -820,7 +826,12 @@ export class SecretBrings {
     this.offers.set(dont, { key: bring.key, kind: "dont" });
     const reading = bring.rows === null;
     const lock = this.locked.get(bring.key);
-    this.offers.set(go, { key: bring.key, kind: lock ? "unlock" : reading ? "read" : "bring" });
+    // Where nothing can unlock it, the card says so and keeps Bring, as an ask keeps Save.
+    const unlocking = lock?.unlockable === true;
+    this.offers.set(go, {
+      key: bring.key,
+      kind: unlocking ? "unlock" : reading ? "read" : "bring",
+    });
     notice ??= lock?.notice;
     const rows = bring.rows ?? [];
     const offer: SecretBringOffer = {
@@ -853,18 +864,16 @@ export class SecretBrings {
           declines: true,
           effect: { kind: "host" as const, op: "secrets-decision" as const, arg: dont },
         },
-        ...(lock
-          ? lock.unlockable
-            ? [
-                {
-                  id: go,
-                  label: words.unlock,
-                  default: true,
-                  variant: "primary" as const,
-                  effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
-                },
-              ]
-            : []
+        ...(unlocking
+          ? [
+              {
+                id: go,
+                label: words.unlock,
+                default: true,
+                variant: "primary" as const,
+                effect: { kind: "host" as const, op: "secrets-decision" as const, arg: go },
+              },
+            ]
           : reading
             ? [
                 {
@@ -969,6 +978,12 @@ export class SecretBrings {
     const state = owner ? await owner.status().catch(() => "unavailable" as const) : "unavailable";
     const current = this.book.get(bring.key);
     if (!current) return;
+    // Still opening is not unreadable: the card stays, says so, and Unlock can be pressed again.
+    if (within === "opening") {
+      this.locked.set(bring.key, { notice: OPENING_STORAGE.help ?? "", unlockable: true });
+      this.raise(current);
+      return;
+    }
     if (state === "locked") {
       this.locked.set(bring.key, await this.lockedStanding(true));
       this.raise(current);

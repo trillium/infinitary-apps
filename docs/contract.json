@@ -143116,6 +143116,9 @@
               "key-unreadable",
               "opening"
             ]
+          },
+          "storageHelp": {
+            "type": "string"
           }
         },
         "required": [

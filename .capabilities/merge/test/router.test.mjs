@@ -178,5 +178,7 @@ test("labeling and proposing ask for the same context size", async () => {
   const model = localModel({ fetchImpl: stub.fetchImpl });
   await model.label(updateTs, []);
   await model.propose(routerTs);
-  assert.equal(new Set(stub.requests.map((r) => r.options.num_ctx)).size, 1);
+  const sizes = new Set(stub.requests.map((r) => r.options.num_ctx));
+  assert.equal(sizes.size, 1);
+  assert.equal(typeof [...sizes][0], "number");
 });

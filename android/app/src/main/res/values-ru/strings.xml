@@ -309,7 +309,7 @@
     <string name="accountsCustomApiPause">Приостановить</string>
     <string name="accountsCustomApiPausedHint">На паузе. Возобновите, чтобы использовать эти модели.</string>
     <string name="accountsCustomApiPrepareFailed">Ваш старпом не смог подготовить это подключение. Попробуйте снова.</string>
-    <string name="accountsCustomApiPresetLines">Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Измените любое на строке.</string>
+    <string name="accountsCustomApiPresetLines">Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Цены — в разделе «Название и цена», а «Только простая работа» — на строке сохранённой модели.</string>
     <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
     <string name="accountsCustomApiPresetLlamaCppPort">Сервер llama.cpp по умолчанию слушает порт 9931. Старые сборки и примеры Docker используют порт 8080: измените адрес, если у вас так.</string>
     <string name="accountsCustomApiPresetMlx">MLX server</string>

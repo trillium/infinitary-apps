@@ -596,3 +596,7 @@
   flex-wrap: wrap;
   gap: var(--space-2);
 }
+
+.fm-custom-presets > legend {
+  padding: 0;
+}

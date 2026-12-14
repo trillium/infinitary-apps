@@ -66,6 +66,7 @@ import { addressKey, aroundPart, hostOf, PART_MARK, withExactProfile } from "./c
 import { checkForSave } from "./customSaveChecks";
 import { asPrepared, RemoveFailing, useSavePlan } from "./customSavePlan";
 import { FormInput } from "./FormInput";
+import { useHomeSimpleOnly } from "./useHomeSimpleOnly";
 
 export type { FormModel } from "./CustomApiFormModels";
 
@@ -241,6 +242,7 @@ export function CustomApiForm({
       ) ??
       [],
   );
+  useHomeSimpleOnly(fromHome?.name, setModels);
   // Profiles arrive after the form opens: lines typed meanwhile take their match then.
   useEffect(() => {
     setModels((rows) => {
@@ -1002,6 +1004,7 @@ export function CustomApiForm({
               setBase(event.target.value);
             }}
           />
+          {preset?.addressNote && <p className="fm-custom-hint">{preset.addressNote()}</p>}
           {errors.address
             ? fieldError(
                 "address",

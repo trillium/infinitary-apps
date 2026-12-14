@@ -153,6 +153,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/reviews.ts": [stands("owns", FILES_THERE, 2)],
     "src/core/orchestrator/reworkHold.ts": [stands("link", OUT_OF_REACH, 1)],
     "src/core/orchestrator/settleCardFacts.ts": [stands("one record", BRANCH_HOME, 1)],
+    "src/core/dispatcher/signInActions.ts": [stands("one record", "Routing and the Models board read the home's one slot record, so a line a form kept to Simple work on a computer waits at the home until that computer's saved connection is listed there", 2)],
     "src/core/dispatcher/accountHandlers.ts": [stands("one record", "a rule for an account of a computer is saved at the home by that computer's account key, and an account this Mac or that computer does not list is refused", 1)],
     "src/core/orchestrator/settleService.ts": [stands("one record", BRANCH_HOME, 1)],
     "src/core/orchestrator/standingWork.ts": [stands("link", OUT_OF_REACH, 1)],

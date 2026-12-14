@@ -32,7 +32,6 @@ export function CustomPresets({
       </fieldset>
       {chosen && (
         <div data-custom-preset-notes>
-          {chosen.addressNote && <p className="fm-custom-hint">{chosen.addressNote()}</p>}
           {chosen.sizesNote && <p className="fm-custom-hint">{chosen.sizesNote()}</p>}
           <p className="fm-custom-hint">{m.accountsCustomApiPresetLines()}</p>
         </div>

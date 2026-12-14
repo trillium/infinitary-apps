@@ -142,13 +142,13 @@ export class CustomApiAccountOwner {
   private readonly live = new Map<string, Live>();
   private readonly limitListeners = new Set<(accountId: string) => void>();
 
+  /** Set by the host that holds the slot record: a Save names the lines the form keeps to Simple work only. */
+  keep?: (providerId: string, modelIds: readonly string[]) => void;
+
   /**
    * `resolve` stands in for DNS in tests, for the address and the model list; policy still classifies every answer.
    * `catalogSource` supplies profiles, names and prices; absent, the bundled catalog alone, fetching nothing.
    */
-  /** Set by the host that holds the slot record: a Save names the lines the form keeps to Simple work only. */
-  keep?: (providerId: string, modelIds: readonly string[]) => void;
-
   constructor(
     private readonly resolve?: CustomApiResolver,
     private readonly catalogSource: CustomApiCatalogSource = {

@@ -314,7 +314,7 @@
   "accountsCustomApiPause": "إيقاف مؤقت",
   "accountsCustomApiPausedHint": "متوقف مؤقتًا. استأنف لاستخدام هذه النماذج.",
   "accountsCustomApiPrepareFailed": "تعذّر على نائب القبطان تجهيز هذا الاتصال. حاول مرة أخرى.",
-  "accountsCustomApiPresetLines": "تبدأ النماذج التي تضيفها من هذا الخادم مجانية وللعمل البسيط فقط. يمكنك تغيير أي منهما في السطر.",
+  "accountsCustomApiPresetLines": "تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.",
   "accountsCustomApiPresetLlamaCpp": "llama.cpp server",
   "accountsCustomApiPresetLlamaCppPort": "يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.",
   "accountsCustomApiPresetMlx": "MLX server",

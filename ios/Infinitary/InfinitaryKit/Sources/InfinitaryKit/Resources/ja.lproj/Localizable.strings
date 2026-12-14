@@ -288,7 +288,7 @@
 "accountsCustomApiPause" = "一時停止";
 "accountsCustomApiPausedHint" = "一時停止中です。これらのモデルを使うには再開してください。";
 "accountsCustomApiPrepareFailed" = "一等航海士がこの接続を準備できませんでした。もう一度お試しください。";
-"accountsCustomApiPresetLines" = "このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。どちらも行ごとに変更できます。";
+"accountsCustomApiPresetLines" = "このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。";
 "accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
 "accountsCustomApiPresetLlamaCppPort" = "llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。";
 "accountsCustomApiPresetMlx" = "MLX server";

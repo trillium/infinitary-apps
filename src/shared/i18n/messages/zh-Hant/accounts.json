@@ -299,7 +299,7 @@
   "accountsCustomApiPause": "暫停",
   "accountsCustomApiPausedHint": "已暫停。繼續後即可使用這些模型。",
   "accountsCustomApiPrepareFailed": "你的大副無法準備這個連線。請再試一次。",
-  "accountsCustomApiPresetLines": "從此伺服器新增的模型預設為免費且僅限簡單工作。可在該行修改。",
+  "accountsCustomApiPresetLines": "從此伺服器新增的模型預設為免費且僅限簡單工作。價格在「名稱和價格」中；「僅限簡單工作」在已儲存模型的那一行。",
   "accountsCustomApiPresetLlamaCpp": "llama.cpp server",
   "accountsCustomApiPresetLlamaCppPort": "llama.cpp 伺服器預設監聽 9931 連接埠。舊版本和 Docker 範例使用 8080 連接埠，若你的是這樣，請修改位址。",
   "accountsCustomApiPresetMlx": "MLX server",

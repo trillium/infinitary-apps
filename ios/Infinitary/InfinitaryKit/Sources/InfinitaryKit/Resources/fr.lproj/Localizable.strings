@@ -288,7 +288,7 @@
 "accountsCustomApiPause" = "Mettre en pause";
 "accountsCustomApiPausedHint" = "En pause. Reprenez pour utiliser ces modèles.";
 "accountsCustomApiPrepareFailed" = "Votre second n’a pas pu préparer cette connexion. Réessayez.";
-"accountsCustomApiPresetLines" = "Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Modifiez l’un ou l’autre sur la ligne.";
+"accountsCustomApiPresetLines" = "Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Les prix se trouvent sous Nom et prix ; Travail simple uniquement se règle sur la ligne du modèle enregistré.";
 "accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
 "accountsCustomApiPresetLlamaCppPort" = "Le serveur llama.cpp écoute par défaut sur le port 9931. Les anciennes versions et les exemples Docker utilisent le port 8080 : modifiez l’adresse si c’est le vôtre.";
 "accountsCustomApiPresetMlx" = "MLX server";

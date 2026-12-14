@@ -306,7 +306,7 @@
     <string name="accountsCustomApiPause">Mettre en pause</string>
     <string name="accountsCustomApiPausedHint">En pause. Reprenez pour utiliser ces modèles.</string>
     <string name="accountsCustomApiPrepareFailed">Votre second n’a pas pu préparer cette connexion. Réessayez.</string>
-    <string name="accountsCustomApiPresetLines">Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Modifiez l’un ou l’autre sur la ligne.</string>
+    <string name="accountsCustomApiPresetLines">Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Les prix se trouvent sous Nom et prix ; Travail simple uniquement se règle sur la ligne du modèle enregistré.</string>
     <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
     <string name="accountsCustomApiPresetLlamaCppPort">Le serveur llama.cpp écoute par défaut sur le port 9931. Les anciennes versions et les exemples Docker utilisent le port 8080 : modifiez l’adresse si c’est le vôtre.</string>
     <string name="accountsCustomApiPresetMlx">MLX server</string>

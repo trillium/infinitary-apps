@@ -83,7 +83,7 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
 /**
  * `model/info` is LiteLLM's model info, read only for the sizes its model list
  * leaves out (`listCustomApiModels`); like the list, it is a bounded GET.
- * `props` is llama.cpp's server properties, which sit at the server's root, beside
+ * `props` is llama.cpp's server properties, which sit beside
  * `/v1` rather than under it; it is read the same way, for the window it serves.
  */
 type Operation = "models" | "model/info" | "props" | "chat/completions" | "responses" | "messages";
@@ -295,7 +295,7 @@ export function createCustomApiTransport(
         if (!address) throw new CustomApiError("destination");
         const url =
           operation === "props"
-            ? new URL("/props", destination.baseUrl)
+            ? new URL(`${destination.baseUrl.replace(/\/v1$/, "")}/props`)
             : new URL(`${destination.baseUrl}/${operation}`);
         const send = url.protocol === "https:" ? httpsRequest : httpRequest;
         req = send(

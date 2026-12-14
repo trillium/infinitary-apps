@@ -288,7 +288,7 @@
 "accountsCustomApiPause" = "Tạm dừng";
 "accountsCustomApiPausedHint" = "Đang tạm dừng. Chọn Tiếp tục để dùng các mô hình này.";
 "accountsCustomApiPrepareFailed" = "Thuyền phó của bạn không thể chuẩn bị kết nối này. Hãy thử lại.";
-"accountsCustomApiPresetLines" = "Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Có thể đổi từng mục trên dòng.";
+"accountsCustomApiPresetLines" = "Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Giá nằm ở Tên và giá; Chỉ việc đơn giản nằm trên dòng của mô hình đã lưu.";
 "accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
 "accountsCustomApiPresetLlamaCppPort" = "Máy chủ llama.cpp mặc định lắng nghe cổng 9931. Các bản dựng cũ và ví dụ Docker dùng cổng 8080: hãy đổi địa chỉ nếu máy bạn dùng cổng đó.";
 "accountsCustomApiPresetMlx" = "MLX server";

@@ -64,6 +64,27 @@ describe("the window a llama.cpp server states in /props", () => {
     expect(paths).toContain("/props");
   });
 
+  it("reads /props beside /v1 under the base path a reverse proxy adds", async () => {
+    const paths: (string | undefined)[] = [];
+    const base = await fixture((req, res) => {
+      paths.push(req.url);
+      res.writeHead(200, { "Content-Type": "application/json" });
+      if (req.url === "/prefix/props") {
+        return void res.end(JSON.stringify({ default_generation_settings: { n_ctx: 8192 } }));
+      }
+      res.end(JSON.stringify(LIST("qwen3-4b")));
+    });
+    const transport = createCustomApiTransport({
+      baseUrl: base.replace(/\/v1$/, "/prefix/v1"),
+      mode: "local",
+      credential: { kind: "local-no-key" },
+      headers: [],
+    });
+    transports.push(transport);
+    expect(await listCustomApiModels(transport)).toEqual([{ id: "qwen3-4b", context: 8192 }]);
+    expect(paths).toContain("/prefix/props");
+  });
+
   it("leaves the window unstated when /props is refused or states none", async () => {
     for (const props of [
       (res: ServerResponse) => void res.writeHead(404).end(),

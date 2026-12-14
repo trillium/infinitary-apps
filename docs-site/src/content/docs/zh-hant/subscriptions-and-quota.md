@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "2e1518e1d11daa32"
   "#start-from-a-local-server":
-    "22c8beab40224b58"
+    "8122edc24152a554"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -356,7 +356,7 @@ ChatGPT 可以給 Codex 帳號一些已儲存的重設。
 按鈕會填入名稱、伺服器常用的位址、Chat Completions 格式和無金鑰，然後像 **從伺服器取得** 一樣列出伺服器的模型。
 Ollama 使用 `http://localhost:11434/v1`，llama.cpp 使用 `http://localhost:9931/v1`，MLX 使用 `http://localhost:8080/v1`；舊版 llama.cpp 和 Docker 範例改用 8080 連接埠，如果你的是這樣，請修改位址。
 未加密的 HTTP 在傳送任何內容之前仍需要你的批准。
-之後新增的每個模型都以 **免費** 和 **僅限簡單工作** 開始，你可以在它所在的行修改其中任何一項。
+之後新增的每個模型都以 **免費** 和 **僅限簡單工作** 開始：價格在 **名稱和價格** 中修改，**僅限簡單工作** 在已儲存模型的那一行修改。**儲存** 會把這些模型放在 **模型** 看板的 **簡單**。
 llama.cpp 會說明其上下文視窗，從而填入模型的大小；Ollama 和 MLX 不說明，所以請輸入大小，或使用 **儲存** 提供的大小。
 
 ### 將模型限定為簡單工作 {#keeping-a-model-to-simple-work}

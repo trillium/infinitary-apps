@@ -37,9 +37,13 @@ test("the llama.cpp preset fills the form, and the line it adds is sent Free and
     expect(name?.value).toBe("llama.cpp server");
     expect(address?.value).toBe("http://localhost:9931/v1");
     // The port's other value is said beside the address.
-    expect(mount.querySelector("[data-custom-preset-notes]")?.textContent).toContain("8080");
+    expect(
+      [...mount.querySelectorAll("p.fm-custom-hint")].some((note) =>
+        note.textContent?.includes("8080"),
+      ),
+    ).toBe(true);
     // Plain HTTP still needs its own approval, so nothing was sent yet.
-    await expect.poll(() => mount.querySelector("[data-custom-preset-notes]")).not.toBeNull();
+    await expect.poll(() => mount.textContent).toContain("Approve unencrypted HTTP first");
     expect(bridge.requests("inf:accounts:custom:connect")).toEqual([]);
 
     const approval = [...mount.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')].find(

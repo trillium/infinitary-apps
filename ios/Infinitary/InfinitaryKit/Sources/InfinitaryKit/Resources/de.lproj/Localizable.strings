@@ -288,12 +288,12 @@
 "accountsCustomApiPause" = "Pausieren";
 "accountsCustomApiPausedHint" = "Pausiert. Setz fort, um diese Modelle zu verwenden.";
 "accountsCustomApiPrepareFailed" = "Dein erster Offizier konnte diese Verbindung nicht vorbereiten. Versuch es noch einmal.";
-"accountsCustomApiPresetLines" = "Modelle, die Sie von diesem Server hinzufügen, starten als Kostenlos und nur für einfache Arbeit. Ändern Sie beides in der Zeile.";
+"accountsCustomApiPresetLines" = "Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.";
 "accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
-"accountsCustomApiPresetLlamaCppPort" = "Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändern Sie die Adresse, falls Ihrer das tut.";
+"accountsCustomApiPresetLlamaCppPort" = "Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.";
 "accountsCustomApiPresetMlx" = "MLX server";
 "accountsCustomApiPresetOllama" = "Ollama";
-"accountsCustomApiPresetSizes" = "Dieser Server nennt keine Fenstergröße. Geben Sie die Größen je Zeile ein oder nutzen Sie die Größen, die Speichern anbietet.";
+"accountsCustomApiPresetSizes" = "Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.";
 "accountsCustomApiPresetsLabel" = "Mit einem lokalen Server beginnen";
 "accountsCustomApiPriceCacheRead" = "Cache-Lesen";
 "accountsCustomApiPriceCacheWrite" = "Cache-Schreiben";

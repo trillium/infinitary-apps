@@ -35,7 +35,7 @@ source:
   "#custom-api":
     "2e1518e1d11daa32"
   "#start-from-a-local-server":
-    "22c8beab40224b58"
+    "8122edc24152a554"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -356,7 +356,7 @@ Infinitary 也可以不等你点击就使用它们。
 按钮会填入名称、服务器常用的地址、Chat Completions 格式和无密钥，然后像 **从服务器获取** 一样列出服务器的模型。
 Ollama 使用 `http://localhost:11434/v1`，llama.cpp 使用 `http://localhost:9931/v1`，MLX 使用 `http://localhost:8080/v1`；旧版 llama.cpp 和 Docker 示例改用 8080 端口，如果你的是这样，请修改地址。
 未加密的 HTTP 在发送任何内容之前仍需要你的批准。
-之后添加的每个模型都以 **免费** 和 **仅限简单工作** 开始，你可以在它所在的行修改其中任何一项。
+之后添加的每个模型都以 **免费** 和 **仅限简单工作** 开始：价格在 **名称和价格** 中修改，**仅限简单工作** 在已保存模型的那一行修改。**保存** 会把这些模型放在 **模型** 看板的 **简单**。
 llama.cpp 会说明其上下文窗口，从而填入模型的大小；Ollama 和 MLX 不说明，所以请输入大小，或使用 **保存** 提供的大小。
 
 ### 将模型限定为简单工作 {#keeping-a-model-to-simple-work}

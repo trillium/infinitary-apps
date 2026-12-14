@@ -303,7 +303,7 @@
     <string name="accountsCustomApiPause">Pause</string>
     <string name="accountsCustomApiPausedHint">Paused. Resume to use these models.</string>
     <string name="accountsCustomApiPrepareFailed">Your first mate could not prepare this connection. Try again.</string>
-    <string name="accountsCustomApiPresetLines">Models you add from this server start Free and Simple work only. Change either on the line.</string>
+    <string name="accountsCustomApiPresetLines">Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.</string>
     <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
     <string name="accountsCustomApiPresetLlamaCppPort">llama.cpp server listens on port 9931 by default. Older builds and Docker examples use port 8080: change the address if yours does.</string>
     <string name="accountsCustomApiPresetMlx">MLX server</string>

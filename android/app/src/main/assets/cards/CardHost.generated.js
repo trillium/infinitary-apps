@@ -16462,33 +16462,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function accountsCustomApiPresetLines() {
     switch (currentLanguage()) {
       case "ar":
-        return `تبدأ النماذج التي تضيفها من هذا الخادم مجانية وللعمل البسيط فقط. يمكنك تغيير أي منهما في السطر.`;
+        return `تبدأ النماذج التي تضيفها من هذا الخادم مجانية وعلى «أعمال بسيطة فقط». الأسعار تحت الاسم والسعر؛ و«أعمال بسيطة فقط» في سطر النموذج المحفوظ.`;
       case "de":
-        return `Modelle, die Sie von diesem Server hinzufügen, starten als Kostenlos und nur für einfache Arbeit. Ändern Sie beides in der Zeile.`;
+        return `Modelle, die du von diesem Server hinzufügst, starten als Kostenlos und nur für einfache Arbeit. Die Preise findest du unter Name und Preis; Nur einfache Arbeit steht in der Zeile des gespeicherten Modells.`;
       case "es":
-        return `Los modelos que añada desde este servidor empiezan como Gratis y Solo trabajo simple. Cambie cualquiera en la línea.`;
+        return `Los modelos que añadas desde este servidor empiezan como Gratis y Solo trabajo simple. Los precios están en Nombre y precio; Solo trabajo simple está en la línea del modelo guardado.`;
       case "fr":
-        return `Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Modifiez l’un ou l’autre sur la ligne.`;
+        return `Les modèles ajoutés depuis ce serveur démarrent en Gratuit et Travail simple uniquement. Les prix se trouvent sous Nom et prix ; Travail simple uniquement se règle sur la ligne du modèle enregistré.`;
       case "ja":
-        return `このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。どちらも行ごとに変更できます。`;
+        return `このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。`;
       case "ko":
-        return `이 서버에서 추가한 모델은 무료와 간단한 작업 전용으로 시작합니다. 줄에서 둘 다 바꿀 수 있습니다.`;
+        return `이 서버에서 추가한 모델은 무료와 간단한 작업만으로 시작합니다. 가격은 이름과 가격에서, 간단한 작업만은 저장된 모델의 줄에서 바꿀 수 있습니다.`;
       case "pt-BR":
-        return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Mude qualquer um na linha.`;
+        return `Os modelos que você adiciona deste servidor começam como Grátis e Somente trabalho simples. Os preços ficam em Nome e preço; Somente trabalho simples fica na linha do modelo salvo.`;
       case "ru":
-        return `Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Измените любое на строке.`;
+        return `Модели, добавленные с этого сервера, начинаются как «Бесплатно» и «Только простая работа». Цены — в разделе «Название и цена», а «Только простая работа» — на строке сохранённой модели.`;
       case "vi":
-        return `Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Có thể đổi từng mục trên dòng.`;
+        return `Các mô hình bạn thêm từ máy chủ này bắt đầu ở trạng thái Miễn phí và Chỉ việc đơn giản. Giá nằm ở Tên và giá; Chỉ việc đơn giản nằm trên dòng của mô hình đã lưu.`;
       case "zh-Hans":
-        return `从此服务器添加的模型默认为免费且仅限简单工作。可在该行修改。`;
+        return `从此服务器添加的模型默认为免费且仅限简单工作。价格在“名称和价格”中；“仅限简单工作”在已保存模型的那一行。`;
       case "zh-Hant":
-        return `從此伺服器新增的模型預設為免費且僅限簡單工作。可在該行修改。`;
+        return `從此伺服器新增的模型預設為免費且僅限簡單工作。價格在「名稱和價格」中；「僅限簡單工作」在已儲存模型的那一行。`;
       case "en-XA":
-        return `[Ṁöðéļš ýöû áðð ƒŕöɱ ţĥîš šéŕṽéŕ šţáŕţ Ƒŕéé áñð Šîɱþļé ŵöŕķ öñļý. Çĥáñĝé éîţĥéŕ öñ ţĥé ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ṁöðéļš ýöû áðð ƒŕöɱ ţĥîš šéŕṽéŕ šţáŕţ Ƒŕéé áñð Šîɱþļé ŵöŕķ öñļý. Þŕîçéš áŕé ûñðéŕ Ñáɱé áñð þŕîçé; Šîɱþļé ŵöŕķ öñļý îš öñ ţĥé šáṽéð ɱöðéļ’š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Models you add from this server start Free and Simple work only. Change either on the line.‬`;
+        return `‮Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.‬`;
     }
-    return `Models you add from this server start Free and Simple work only. Change either on the line.`;
+    return `Models you add from this server start Free and Simple work only. Prices are under Name and price; Simple work only is on the saved model’s line.`;
   }
   function accountsCustomApiPresetLlamaCpp() {
     switch (currentLanguage()) {
@@ -16526,9 +16526,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `يستمع خادم llama.cpp إلى المنفذ 9931 افتراضيًا. تستخدم الإصدارات الأقدم وأمثلة Docker المنفذ 8080: غيّر العنوان إن كان هذا حالك.`;
       case "de":
-        return `Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändern Sie die Adresse, falls Ihrer das tut.`;
+        return `Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändere die Adresse, falls deiner das tut.`;
       case "es":
-        return `El servidor de llama.cpp escucha por defecto en el puerto 9931. Las compilaciones antiguas y los ejemplos de Docker usan el puerto 8080: cambie la dirección si es su caso.`;
+        return `El servidor de llama.cpp escucha por defecto en el puerto 9931. Las compilaciones antiguas y los ejemplos de Docker usan el puerto 8080: cambia la dirección si es tu caso.`;
       case "fr":
         return `Le serveur llama.cpp écoute par défaut sur le port 9931. Les anciennes versions et les exemples Docker utilisent le port 8080 : modifiez l’adresse si c’est le vôtre.`;
       case "ja":
@@ -16619,9 +16619,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `لا يذكر هذا الخادم حجم النافذة. اكتب الأحجام لكل سطر، أو استخدم الأحجام التي يقترحها الحفظ.`;
       case "de":
-        return `Dieser Server nennt keine Fenstergröße. Geben Sie die Größen je Zeile ein oder nutzen Sie die Größen, die Speichern anbietet.`;
+        return `Dieser Server nennt keine Fenstergröße. Gib die Größen je Zeile ein oder nutze die Größen, die Speichern anbietet.`;
       case "es":
-        return `Este servidor no indica el tamaño de ventana. Escriba los tamaños de cada línea o use los que ofrece Guardar.`;
+        return `Este servidor no indica el tamaño de ventana. Escribe los tamaños de cada línea o usa los que ofrece Guardar.`;
       case "fr":
         return `Ce serveur n’indique pas de taille de fenêtre. Saisissez les tailles de chaque ligne ou utilisez celles que propose Enregistrer.`;
       case "ja":

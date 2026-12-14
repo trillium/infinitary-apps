@@ -300,7 +300,7 @@
     <string name="accountsCustomApiPause">一時停止</string>
     <string name="accountsCustomApiPausedHint">一時停止中です。これらのモデルを使うには再開してください。</string>
     <string name="accountsCustomApiPrepareFailed">一等航海士がこの接続を準備できませんでした。もう一度お試しください。</string>
-    <string name="accountsCustomApiPresetLines">このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。どちらも行ごとに変更できます。</string>
+    <string name="accountsCustomApiPresetLines">このサーバーから追加したモデルは、無料かつ「簡単な作業のみ」で始まります。価格は「名前と価格」で、「簡単な作業のみ」は保存したモデルの行で変更できます。</string>
     <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
     <string name="accountsCustomApiPresetLlamaCppPort">llama.cpp サーバーの既定ポートは 9931 です。古いビルドや Docker の例では 8080 を使います。該当する場合はアドレスを変更してください。</string>
     <string name="accountsCustomApiPresetMlx">MLX server</string>

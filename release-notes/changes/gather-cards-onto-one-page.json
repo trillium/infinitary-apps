@@ -1,15 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "gather-cards-onto-one-page",
-      "kind": "feature",
-      "title": "Your first mate and crew can gather chosen cards onto one page",
-      "body": "When several cards wait for your review, an agent can now gather up to 12 of them under one title. You get a single note listing the cards' titles, with End the page; a page ends by itself when every card on it is closed or after 7 days. Gathering decides nothing: every choice stays yours.",
-      "area": "cards",
-      "noPicture": "The note is an ordinary card note; a picture waits for the page it opens.",
-      "noDocsSite": "The Cards and decisions page describes how a card reads; the page the note opens, and its docs site words, arrive with the change that serves that page.",
-      "provenance": { "origin": "change" }
+      "reason": "Held: agents get a tool that gathers chosen cards onto one page, but it refuses every call until the page that opens them is served, so no note reaches a person yet; the change that serves the page carries the note people read."
     }
-  ],
-  "exclusions": []
+  ]
 }

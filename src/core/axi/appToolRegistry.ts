@@ -1,7 +1,7 @@
 import { ownTaskCommand } from "./names";
 
 /**
- * The six task commands that bridge 22 crewmate app tools onto the task
+ * The six task commands that bridge 23 crewmate app tools onto the task
  * channel (INF-9584 part 1, `command-bridge`). The three unsafe-data-reader
  * tools (`web_read`, `integrations`, `use_integration`) are never bridged
  * because a reader has no shell.

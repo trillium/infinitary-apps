@@ -10,6 +10,7 @@ import {
 import {
   bindingProblem,
   bindingWarning,
+  clashesWith,
   DEFAULT_SAVED_KEYMAP,
   keymapRefusal,
   readSavedKeymap,
@@ -87,12 +88,12 @@ describe("keys used when not typing", () => {
   it("loads earlier function-key answers and still saves an unrelated command", () => {
     const closeCommands = COMMAND_IDS.filter((id) => KEYBOARD_COMMANDS[id].risk === "close");
     const functionKey = { key: "F13" };
-    // No default command may hold this key, so the only refusal the save can meet
-    // is one the earlier function-key answer causes.
+    // No default command may clash with this key, so the only refusal the save can
+    // meet is one the earlier function-key answer causes.
     const freeKey = { key: "k", meta: true, shift: true };
-    expect(
-      commandFor({ ...press, ...freeKey, code: "KeyK" }, {}, resolveBindings(DEFAULT_SAVED_KEYMAP)),
-    ).toBeUndefined();
+    expect(clashesWith(resolveBindings(DEFAULT_SAVED_KEYMAP), "settings.open", freeKey)).toEqual(
+      [],
+    );
     for (const id of closeCommands) {
       const legacy = { version: 1 as const, keys: { [id]: [functionKey] } };
       const read = readSavedKeymap(legacy);

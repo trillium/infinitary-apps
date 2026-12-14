@@ -175,7 +175,10 @@ extension PhoneCardPane {
             let answered = try await session.change(kind, channel, args, restore: restore)
             // Open the page: the home answers the press with the page's address, for this device's browser alone.
             let effect = answered["effect"]
-            if effect["target"].text == "card-page", let address = effect["cardPage"]["address"].text, let url = URL(string: address) { openURL(url) }
+            if effect["target"].text == "card-page", let address = effect["cardPage"]["address"].text {
+                // The address carries the page's key, so one the phone cannot read is refused in the catalog's words, never with the address.
+                if let url = URL(string: address) { openURL(url) } else { problem = PhoneMessages.cardPageOpenRefused() }
+            }
             return true
         } catch { return false }
     }

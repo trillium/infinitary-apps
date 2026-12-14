@@ -28,7 +28,8 @@ A card closing redraws the note once, from the card stack's change hook, so the 
 A restart keeps each live note, which the stack restores with its other cards, and sweeps the pages once.
 
 Open the page asks the home for the address at the press.
-`inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window hands it to this device's browser.
+`inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window or phone hands it to that device's browser.
+Both phone apps list the change in their hello and press both buttons as any card button; one that cannot hand the address on says so in the catalog's words, never with the address.
 Both operations are the window's alone for a connected program (`src/core/connector/grants.ts`).
 Until the page's own listener is serving (`CardPages.serveWith`), `gather_cards` is refused with a plain answer, so no note promises a page that cannot open; `serveWith` redraws every live note.
 A view that does not list the `card-pages` contract change gets the note with no buttons (`src/shared/contract-changes/card-pages.md`).
@@ -45,5 +46,5 @@ The note's buttons are card buttons, so they take Tab and the card's keys like a
 ## What the key never touches
 
 No tool answer, card body, log, task record or agent context holds the key.
-`src/core/cardPages/cardPages.test.ts` reads a gathered page's tool answer and its note for the key.
+`src/core/cardPages/cardPages.test.ts` reads a gathered page's tool answer and its note for the key, and `src/core/cardPages/homeCardPages.test.ts` reads the stack's broadcasts after a press.
 The window opens the address with this device's browser through the app's open-external handler, which logs a refused or failed open without the address and tells the person in words when the address is not one it opens.

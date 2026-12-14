@@ -950,13 +950,10 @@ export class CardStore {
 
   /** The ids of the cards closed most recently, newest first; pure read. */
   closedIds(limit: number): string[] {
-    const rows = this.db
-      .prepare(
-        // i18n-exempt: SQL, never shown
-        "SELECT id FROM cards WHERE resolved_at IS NOT NULL ORDER BY resolved_at DESC, rowid DESC LIMIT ?",
-      )
-      .all(limit) as { id: string }[];
-    return rows.map((row) => row.id);
+    // i18n-exempt: SQL, never shown
+    const sql =
+      "SELECT id FROM cards WHERE resolved_at IS NOT NULL ORDER BY resolved_at DESC, rowid DESC LIMIT ?";
+    return (this.db.prepare(sql).all(limit) as { id: string }[]).map((row) => row.id);
   }
 
   /**

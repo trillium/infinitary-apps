@@ -106,6 +106,35 @@ export class SearchService {
     const ranked: Ranked[] = [];
     let total = 0;
     let building = false;
+    // An entry belongs to no project and keeps no open or closed state, so a filter on either leaves it out.
+    const knowledge = this.deps.knowledge();
+    let knowledgeHits = 0;
+    if (
+      kinds.includes("knowledge") &&
+      knowledge &&
+      !project &&
+      !args.state?.match(/^(open|closed)$/)
+    ) {
+      // One more than the window, so a further page shows in the total and the cursor.
+      for (const hit of knowledge.find(args.words, window + 1)) {
+        if (args.since !== undefined && hit.at < args.since) continue;
+        if (args.until !== undefined && hit.at >= args.until) continue;
+        total += 1;
+        knowledgeHits += 1;
+        ranked.push({
+          kind: "knowledge",
+          id: hit.id,
+          key: null,
+          title: hit.title,
+          state: "active",
+          project: null,
+          when: hit.at,
+          where: hit.named ? "title" : "body",
+          snippet: hit.snippet.slice(0, SEARCH_SNIPPET_MAX),
+          named: hit.named,
+        });
+      }
+    }
     if (kinds.some((kind) => kind !== "knowledge") && this.deps.reader.searchable) {
       const found = await this.deps.reader.search({
         words: args.words,
@@ -115,6 +144,8 @@ export class SearchService {
         ...(args.since !== undefined ? { since: args.since } : {}),
         ...(args.until !== undefined ? { until: args.until } : {}),
         window,
+        // A knowledge row ahead of an index row moves it one place later, so text starts that much earlier than the page.
+        textFrom: Math.max(0, offset - knowledgeHits),
       });
       building = found.building;
       total += found.total;
@@ -131,32 +162,6 @@ export class SearchService {
           snippet: hit.snippet,
           named: hit.titleHit,
         });
-    }
-    // An entry belongs to no project and keeps no open or closed state, so a filter on either leaves it out.
-    const knowledge = this.deps.knowledge();
-    if (
-      kinds.includes("knowledge") &&
-      knowledge &&
-      !project &&
-      !args.state?.match(/^(open|closed)$/)
-    ) {
-      for (const hit of knowledge.find(args.words, window)) {
-        if (args.since !== undefined && hit.at < args.since) continue;
-        if (args.until !== undefined && hit.at >= args.until) continue;
-        total += 1;
-        ranked.push({
-          kind: "knowledge",
-          id: hit.id,
-          key: null,
-          title: hit.title,
-          state: "active",
-          project: null,
-          when: hit.at,
-          where: hit.named ? "title" : "body",
-          snippet: hit.snippet.slice(0, SEARCH_SNIPPET_MAX),
-          named: hit.named,
-        });
-      }
     }
     ranked.sort((a, b) => Number(b.named) - Number(a.named) || (b.when ?? 0) - (a.when ?? 0));
     const page = ranked.slice(offset, offset + limit).map(({ named: _named, ...row }) => row);

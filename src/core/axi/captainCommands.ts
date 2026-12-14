@@ -541,8 +541,21 @@ async function search(args: AxiArguments, connection: CaptainConnection): Promis
     },
     [
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
-      ...(answer.next ? [`${C} search ${JSON.stringify(words)} --cursor ${answer.next}`] : []),
-      // i18n-exempt: a terminal command's help and refusals, never shown in the window
+      // The cursor holds only an offset, so the next page repeats every filter the first one had.
+      ...(answer.next
+        ? [
+            [
+              `${C} search ${JSON.stringify(words)}`,
+              ...(kinds.length > 0 ? [`--kind ${kinds.join(",")}`] : []),
+              ...(state ? [`--state ${state}`] : []),
+              ...(flag("--project") ? [`--project ${flag("--project")}`] : []),
+              ...(since ? [`--since ${since}`] : []),
+              ...(until ? [`--until ${until}`] : []),
+              ...(limit ? [`--limit ${limit}`] : []),
+              `--cursor ${answer.next}`,
+            ].join(" "),
+          ]
+        : []),
       // i18n-exempt: a terminal command's help and refusals, never shown in the window
       ...(rows.some((row) => row.kind === "card") ? [`${C} card show <id>`] : []),
       // i18n-exempt: a terminal command's help and refusals, never shown in the window

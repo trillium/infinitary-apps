@@ -480,7 +480,7 @@ const VISUALLY_HIDDEN: React.CSSProperties = {
 
 /**
  * Puts what the one search found in front of the captain: an open card comes
- * forward, a task, an earlier card shows as a past card, a task or a knowledge entry opens its record.
+ * forward, an earlier card shows as a past card, and a task or a knowledge entry opens its record.
  */
 function openEverythingRow(row: EverythingSearchRow): void {
   const shell = useShellStore.getState();

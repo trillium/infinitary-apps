@@ -414,6 +414,12 @@ describe("infinitary-axi", () => {
     expect((await search("quokka", "ledger", "--since", "0h")).results).toEqual([]);
     // The kind filter is a filter: the goal's word finds no card.
     expect((await search("quokka", "--kind", "card")).results).toEqual([]);
+    // A next page repeats the filters the first page had, since its cursor holds only an offset.
+    const paged = await run(["search", word, "--kind", "card", "--state", "open", "--limit", "1"]);
+    // The help line is TOON-quoted; the cursor is the next offset, 1.
+    expect(paged.stdout).toContain(
+      `search \\"${word}\\" --kind card --state open --limit 1 --cursor bzE`,
+    );
     const refused = await run(["search", "quokka", "--state", "later"]);
     expect(refused.exitCode).toBe(2);
     expect(refused.stdout).toContain("--state takes open, closed or any");

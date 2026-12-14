@@ -53,6 +53,12 @@ export type IndexQuery = {
   until?: number;
   /** How many best rows to read: the offset plus the page. */
   window: number;
+  /**
+   * The row position from which a row's matching place and snippet are worked
+   * out (each costs several queries); earlier rows keep an empty snippet. A
+   * caller that shows only a later page, or no snippet, names where it starts.
+   */
+  textFrom?: number;
 };
 
 const COLUMNS = ["title", "key", "body", "thread", "reports", "ending"] as const;
@@ -285,10 +291,12 @@ export class SearchIndex {
     })[];
     return {
       total,
-      hits: rows.map(({ rowid, titleHit, ...row }) => ({
+      hits: rows.map(({ rowid, titleHit, ...row }, position) => ({
         ...row,
         titleHit: titleHit === 1,
-        ...this.placeOf(rowid, match),
+        ...(position >= (query.textFrom ?? 0)
+          ? this.placeOf(rowid, match)
+          : { where: "body" as const, snippet: "" }),
       })),
     };
   }

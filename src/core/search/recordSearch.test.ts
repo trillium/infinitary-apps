@@ -245,20 +245,37 @@ describe("the index file", () => {
     const index = new SearchIndex(join(dir, "search", "record-search.db"));
     const indexer = new RecordIndexer(db, index);
     const prepared = vi.spyOn(db, "prepare");
+    const plans = () => prepared.mock.calls.filter(([sql]) => sql.includes("AS fp")).length;
+    // A zero budget indexes nothing, so the queue the first plan made is still waiting.
     expect(indexer.step(0).more).toBe(true);
+    const first = plans();
+    expect(first).toBeGreaterThan(0);
+    // invalidate stands for another connection's write, which moves PRAGMA data_version.
     cards.upsert({ ...(cards.get("card-open") as Card), body: "<p>Violet only.</p>" });
-    const during = prepared.mock.calls.filter(([sql]) => sql.includes("AS fp")).length;
+    indexer.invalidate();
+    indexer.step(0);
+    expect(plans()).toBe(first);
     while (indexer.step(1_000).more);
-    // The write made mid-build is not replanned until the queue empties, and then it is.
-    expect(prepared.mock.calls.filter(([sql]) => sql.includes("AS fp")).length).toBe(during);
+    expect(plans()).toBe(first);
+    indexer.invalidate();
     indexer.step(1_000);
+    expect(plans()).toBeGreaterThan(first);
     expect(index.search({ words: "violet", window: 20 }).total).toBe(1);
+  });
+
+  it("works out a place and snippet only from the row it is asked to", () => {
+    const { db } = fixture();
+    const { index } = indexOf(db);
+    const rows = index.search({ words: "struggle", window: 20, textFrom: 2 }).hits;
+    expect(rows.map((row) => row.snippet !== "")).toEqual([false, false, true]);
   });
 });
 
 describe("the search service's project filter", () => {
   // A project filter names a project by its key, name or id; every card and task carries the id (proj-<repo id> or scratch).
-  function service() {
+  function service(
+    knowledge: { id: string; title: string; at: number; named: boolean; snippet: string }[] = [],
+  ) {
     const { db, tasks } = fixture();
     const { index, indexer } = indexOf(db);
     const reader = {
@@ -278,7 +295,7 @@ describe("the search service's project filter", () => {
       service: new SearchService({
         reader: reader as never,
         projects: () => tasks.projects.list(),
-        knowledge: () => undefined,
+        knowledge: () => ({ find: (_words, limit) => knowledge.slice(0, limit) }),
       }),
     };
   }
@@ -294,6 +311,29 @@ describe("the search service's project filter", () => {
       expect(answer.rows.every((row) => row.project === project.name)).toBe(true);
     }
     expect((await search.read({ words: "struggle", project: "NOSUCH" })).rows).toEqual([]);
+  });
+
+  it("counts and pages knowledge-only entries beyond one page", async () => {
+    const entries = ["a", "b", "c"].map((id, at) => ({
+      id: `c-${id}`,
+      title: `Entry ${id}`,
+      at: NOW - at,
+      named: false,
+      snippet: "words",
+    }));
+    const { service: search } = service(entries);
+    const first = await search.read({ words: "words", kinds: ["knowledge"], limit: 2 });
+    expect(first.rows.map((row) => row.id)).toEqual(["c-a", "c-b"]);
+    expect(first.total).toBe(3);
+    expect(first.next).not.toBeNull();
+    const second = await search.read({
+      words: "words",
+      kinds: ["knowledge"],
+      limit: 2,
+      cursor: first.next as string,
+    });
+    expect(second.rows.map((row) => row.id)).toEqual(["c-c"]);
+    expect(second.next).toBeNull();
   });
 
   it("pages with the cursor it returns", async () => {

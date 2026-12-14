@@ -33,14 +33,13 @@ export function startHomeAccountCards({
   broadcastEvent,
   offerAnswers,
   adoptsSetupTokens,
-  mintsSetupTokens,
   homeWho,
   vault,
   homeQuota,
   firstmate,
   scheduleWorkPresentation,
 }: {
-  deviceSignIns: Pick<HomeDevices["signIns"], "view">;
+  deviceSignIns: Pick<HomeDevices["signIns"], "view" | "canMintToken">;
   computerPort: ReturnType<typeof computerPortOf>;
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
@@ -51,7 +50,6 @@ export function startHomeAccountCards({
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers: OfferAnswers;
   adoptsSetupTokens?: (computer: string | null) => boolean;
-  mintsSetupTokens?: (computer: string | null) => boolean;
   homeWho?: () => string | undefined;
   vault: Pick<
     AccountVault,
@@ -81,8 +79,11 @@ export function startHomeAccountCards({
     ticker,
     broadcastEvent,
     offerAnswers,
+    // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
-    ...(mintsSetupTokens ? { mintsSetupTokens } : {}),
+    // The home mints where it adopts files; a computer, once it says it can (`setup-token-mint-on-work`).
+    mintsSetupTokens: (computer: string | null) =>
+      computer === null ? adoptsSetupTokens?.(null) === true : deviceSignIns.canMintToken(computer),
     ...(homeWho ? { homeWho } : {}),
   });
   const syncClaudeCards = claudeCards.sync;

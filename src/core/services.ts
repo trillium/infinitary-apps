@@ -1440,11 +1440,7 @@ export async function createServices(
     router,
     broadcastEvent,
     offerAnswers,
-    // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
     homeWho: homeName,
-    // The home makes one where it adopts files; a computer, once it says it can (`setup-token-mint-on-work`).
-    mintsSetupTokens: (computer) =>
-      computer === null ? tokenDir !== undefined : deviceSignIns.canMintToken(computer),
     adoptsSetupTokens: (computer) =>
       computer === null
         ? tokenDir !== undefined
@@ -1493,10 +1489,7 @@ export async function createServices(
       syncSignInAgain();
     },
     (deviceId, accountId) => claudeCards.signInEnded(accountKey(deviceId, accountId)),
-    // A mint that ended with no token leaves the card's account on the Terminal's login: the card asks again.
-    (deviceId, name, outcome) => {
-      if (outcome === "failed" || outcome === "cancelled") claudeCards.mintEnded(deviceId, name);
-    },
+    (deviceId, name, outcome) => claudeCards.mintEnded(deviceId, name, outcome),
   );
   firstmate.startDeliveryAtBoot();
   // Models a read brought in or took away, seeded and said once each (modelNews.ts).
@@ -1713,7 +1706,6 @@ export async function createServices(
     // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
     claudeTokens: claudeTokenFoldersFor({
       onAccounts: adoptTokenAccounts,
-      // A guided add that ends with no token leaves its account on the Terminal's login: its card asks again.
       mint: { onFailed: (account) => claudeCards.mintEnded(null, account) },
       rowOf: (file) => vault.setupTokens.fileFacts(file),
     }),

@@ -134,7 +134,7 @@ export function startClaudeAccountCards(deps: {
   sync: () => void;
   signInEnded: (accountKey: string) => void;
   mintFor: (accountKey: string) => { name: string; computer?: string } | undefined;
-  mintEnded: (computer: string | null, name: string) => void;
+  mintEnded: (computer: string | null, name: string, outcome?: string) => void;
   /** Use a setup token was chosen on the account's card, by the account's key. */
   tokenChosen: (accountKey: string) => void;
   tasksChanged: () => void;
@@ -363,7 +363,8 @@ export function startClaudeAccountCards(deps: {
      * A setup-token mint for `name` on a computer ended with no token kept:
      * the account it was for, still on the Terminal's login, is asked again.
      */
-    mintEnded: (computer: string | null, name: string) => {
+    mintEnded: (computer: string | null, name: string, outcome = "failed") => {
+      if (outcome !== "failed" && outcome !== "cancelled") return;
       const wanted = name.trim().toLowerCase();
       const row = cardAccountsAt(computers(), computer)?.find(
         (entry) =>

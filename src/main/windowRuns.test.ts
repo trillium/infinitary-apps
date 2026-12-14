@@ -1,4 +1,6 @@
-import { WINDOW_RUN_WORDS, type WindowRunAsked } from "@shared/windowRun";
+import type { ViewWindows } from "@core/viewWindows";
+import { windowRunChannels } from "@core/windowRunChannels";
+import { WINDOW_RUN_WORDS, type WindowRunAsk, type WindowRunAsked } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { type RunPage, WindowRuns } from "./windowRuns";
 
@@ -103,11 +105,33 @@ describe("window commands asked of a browser page", () => {
     expect(browser.sent).toHaveLength(1);
   });
 
-  it("says Infinitary is not open on a browser when no page is connected", async () => {
+  // The review of the commands work: the window's refusal for a browser with no page must be one
+  // the core reads as a closed screen, so `window run --on browser` answers why instead of failing.
+  it("says Infinitary is not open on a browser when no page is connected, through the core", async () => {
     const { own } = page();
     const runs = new WindowRuns({ page: () => own, browser: () => undefined });
-    await expect(runs.ask({ kind: "list", screen: "browser" })).rejects.toThrow(
-      WINDOW_RUN_WORDS.notOpen("a browser"),
+    // As ViewWindows does, the window's refusal reaches the core as an error with its words.
+    const windows = {
+      ask: async (_window: unknown, channel: string, args: unknown[]) => {
+        const ask: WindowRunAsk =
+          channel === "inf:window:run"
+            ? { kind: "run", command: String(args[0]), screen: "browser" }
+            : { kind: "list", screen: "browser" };
+        try {
+          return { result: await runs.ask(ask) };
+        } catch (error) {
+          throw new Error((error as Error).message);
+        }
+      },
+    } as unknown as ViewWindows;
+    const core = windowRunChannels(windows, { devices: () => [], ownName: () => "Studio" });
+    expect(await core["inf:window:run"]("cards.next", false, "browser")).toEqual({
+      ran: false,
+      why: "closed",
+      message: "Infinitary is not open on a browser.",
+    });
+    await expect(core["inf:window:commands"]("browser")).rejects.toThrow(
+      "Infinitary is not open on a browser.",
     );
   });
 });

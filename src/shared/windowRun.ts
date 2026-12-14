@@ -141,6 +141,8 @@ export const WINDOW_RUN_WORDS = {
     `Infinitary is not open on ${screen}, or the window there is from before it could be asked this.`,
   severalPhones: (screen: string) =>
     `More than one phone is connected, so ${screen} is not one: use phone:<name>.`,
+  severalNamed: (screen: string) =>
+    `More than one computer or phone is named ${screen}, so it is not one screen. Give one another name in Settings, Devices.`,
   noScreen: (screen: string) =>
     `${screen} is not a screen: use here, a computer's name, iphone, phone:<name> or browser.`,
   watchOnly: (id: string) =>
@@ -149,6 +151,7 @@ export const WINDOW_RUN_WORDS = {
     `${id} presses no card button, so a dry run says nothing and runs nothing.`,
   wouldPress: "would press",
   noPage: "Infinitary's window has no page to run it in now. Open the window, then try again.",
+  noBrowser: "No browser page is connected to Infinitary's web view now.",
   noAnswer: "Infinitary's window did not answer in time, so the command may or may not have run.",
   notRun: (id: string) => `${id} could not run just now, so nothing was done. Try again.`,
   ran: "ran",

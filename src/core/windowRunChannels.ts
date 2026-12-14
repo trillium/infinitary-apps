@@ -1,4 +1,5 @@
 import { isPhoneSystem } from "@shared/deviceNames";
+import { deviceNamed } from "@shared/devices";
 import {
   BROWSER_SCREEN,
   HERE_SCREEN,
@@ -20,7 +21,7 @@ import { NoWindow, type ViewWindows } from "./viewWindows";
 export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 
 /** A computer or phone the first mate is connected to, as a screen names one. */
-export type ScreenDevice = { id: string; name: string; system?: string };
+export type ScreenDevice = { id: string; name: string; ownName?: string; system?: string };
 
 /** Where one run or list goes: a window's device, and what it is called in words. */
 export type Screen = {
@@ -66,24 +67,31 @@ export function resolveScreen(
     return { device: { deviceId: "", name: IPHONE_SCREEN }, label: IPHONE_SCREEN };
   }
   if (lower.startsWith(PHONE_SCREEN_PREFIX)) {
-    const name = lower.slice(PHONE_SCREEN_PREFIX.length);
-    const named = phones.find((device) => device.name.toLowerCase() === name);
-    if (!named) throw new UnknownScreen(WINDOW_RUN_WORDS.noScreen(word));
+    const named = onlyNamed(phones, word.slice(PHONE_SCREEN_PREFIX.length), word);
     return { device: { deviceId: named.id, name: named.name }, label: word };
   }
   if (lower === ownName.toLowerCase()) return { device: THIS_WINDOW, label: word };
-  const computer = devices.find(
-    (device) => !isPhoneSystem(device.system) && device.name.toLowerCase() === lower,
-  );
-  if (!computer) throw new UnknownScreen(WINDOW_RUN_WORDS.noScreen(word));
+  const computers = devices.filter((device) => !isPhoneSystem(device.system));
+  const computer = onlyNamed(computers, word, word);
   return { device: { deviceId: computer.id, name: computer.name }, label: word };
+}
+
+/** The one device a name selects, by the name it shows or its own (`deviceNamed`). */
+function onlyNamed(devices: readonly ScreenDevice[], name: string, word: string): ScreenDevice {
+  const named = devices.filter((device) => deviceNamed(device, name));
+  const [only] = named;
+  if (named.length > 1) throw new UnknownScreen(WINDOW_RUN_WORDS.severalNamed(word));
+  if (!only) throw new UnknownScreen(WINDOW_RUN_WORDS.noScreen(word));
+  return only;
 }
 
 /** Why a screen was not reached, in words, or null when the error is another's. */
 function notReached(error: unknown, screen: Screen): string | null {
-  if (screen.device.deviceId === "") return WINDOW_RUN_WORDS.notOpen(screen.label);
   if (error instanceof NoWindow) return WINDOW_RUN_WORDS.notReached(screen.label);
-  if (error instanceof Error && error.message === WINDOW_RUN_WORDS.noPage)
+  if (
+    error instanceof Error &&
+    (error.message === WINDOW_RUN_WORDS.noPage || error.message === WINDOW_RUN_WORDS.noBrowser)
+  )
     return WINDOW_RUN_WORDS.notOpen(screen.label);
   return null;
 }

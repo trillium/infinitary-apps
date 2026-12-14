@@ -77,9 +77,9 @@ export class WindowRuns {
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
     const browser = ask.screen === "browser" ? this.options.browser?.() : undefined;
+    // The core reads these words as a closed screen and answers in its own (`notReached`).
     if (ask.screen === "browser" && !browser)
-      // i18n-exempt: names a screen in an answer a terminal command prints
-      return Promise.reject(new Error(WINDOW_RUN_WORDS.notOpen("a browser")));
+      return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));
     // A page that only watches takes what moves or shows; a press follows its reach.
     if (browser?.reach === "watch" && ask.kind === "run" && !watchersMayRun(ask.command))
       return Promise.resolve({ ran: false, message: WINDOW_RUN_WORDS.watchOnly(ask.command) });

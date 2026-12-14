@@ -55,6 +55,25 @@ describe("which screen a run is for", () => {
     });
   });
 
+  // The review of the commands work: a computer or phone answers to its own name as well as the
+  // one it shows, as every other place that names a device does (deviceNamed).
+  it("names a computer or a phone by its own name too, and refuses a name two of them share", () => {
+    const named = [
+      { id: "mini", name: "Build box", ownName: "Mini", system: "darwin" },
+      { id: "slate", name: "Tablet", ownName: "Slate", system: "android" },
+    ];
+    expect(resolveScreen("mini", named, "Studio").device.deviceId).toBe("mini");
+    expect(resolveScreen("build box", named, "Studio").device.deviceId).toBe("mini");
+    expect(resolveScreen("phone:slate", named, "Studio").device.deviceId).toBe("slate");
+    const twins = [
+      { id: "mini-1", name: "Mini", system: "darwin" },
+      { id: "mini-2", name: "Spare", ownName: "Mini", system: "darwin" },
+    ];
+    expect(() => resolveScreen("mini", twins, "Studio")).toThrow(
+      "More than one computer or phone is named mini, so it is not one screen. Give one another name in Settings, Devices.",
+    );
+  });
+
   it("refuses a word that names no connected screen", () => {
     expect(() => resolveScreen("toaster", devices, "Studio")).toThrow(/not a screen/);
     expect(() => resolveScreen("phone:nobody", devices, "Studio")).toThrow(/not a screen/);
@@ -102,11 +121,13 @@ describe("running a command on a screen", () => {
     });
   });
 
-  it("says Infinitary is not open at once for the browser when no page is connected, and for a phone that is not connected", async () => {
+  it("says Infinitary is not open at once for the browser or a window with no page, and for a phone that is not connected", async () => {
     const noPage = windowRunChannels(
       {
-        ask: async () => {
-          throw new Error(WINDOW_RUN_WORDS.noPage);
+        ask: async (_window: unknown, _channel: string, args: unknown[]) => {
+          throw new Error(
+            args.includes("browser") ? WINDOW_RUN_WORDS.noBrowser : WINDOW_RUN_WORDS.noPage,
+          );
         },
       } as unknown as ViewWindows,
       { devices: () => devices, ownName: () => "Studio" },
@@ -114,7 +135,12 @@ describe("running a command on a screen", () => {
     expect(await noPage["inf:window:run"]("cards.next", false, "browser")).toEqual({
       ran: false,
       why: "closed",
-      message: WINDOW_RUN_WORDS.notOpen("a browser"),
+      message: "Infinitary is not open on a browser.",
+    });
+    expect(await noPage["inf:window:run"]("cards.next")).toEqual({
+      ran: false,
+      why: "closed",
+      message: "Infinitary is not open on this computer.",
     });
     const none = windowRunChannels(
       { ask: async () => ({ result: {} }) } as unknown as ViewWindows,

@@ -182,14 +182,10 @@ export function questionReadings(body: string): QuestionReading[] {
   // A label that wraps a select or textarea would otherwise carry every option or the prefilled text.
   const labelWords = (node: DomNode): string => {
     const own = (inner: DomNode): string => {
-      if (
-        ELEMENT_TYPES.has(inner.type) &&
-        ["select", "textarea"].includes(inner.name?.toLowerCase() ?? "")
-      )
-        return "";
-      if (inner.type !== "text" && ELEMENT_TYPES.has(inner.type))
-        return (inner.children ?? []).map(own).join(" ");
-      return textOf(inner);
+      if (!ELEMENT_TYPES.has(inner.type)) return textOf(inner);
+      const tag = inner.name?.toLowerCase() ?? "";
+      if (NON_COPY.has(tag) || tag === "select" || tag === "textarea") return "";
+      return (inner.children ?? []).map(own).join(" ");
     };
     return own(node).replace(/\s+/g, " ").trim();
   };

@@ -7,7 +7,6 @@ import {
   type CustomListedModel,
   type CustomNetworkMode,
   customDefaultCacheRetention,
-  customExactProfile,
   customNetworkLabel,
 } from "@shared/customApi";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -47,6 +46,7 @@ import {
   noCertificates,
 } from "./CustomCertificatesField";
 import { priceText, typedCost } from "./CustomModelPrice";
+import { CustomPresets } from "./CustomPresets";
 import {
   CustomReaderApproval,
   CustomReaderField,
@@ -54,6 +54,7 @@ import {
 } from "./CustomReaderField";
 import { canFindCustomReasoning } from "./CustomReasoningStatus";
 import { type CustomApiClient, hereClient } from "./customApiClient";
+import { type CustomApiPreset, FREE_PRICES } from "./customApiPresets";
 import {
   checkedFromSource,
   fileModelFacts,
@@ -61,23 +62,13 @@ import {
   homeCheckedFirst,
   homeChecks,
 } from "./customDefinedLines";
+import { addressKey, aroundPart, hostOf, PART_MARK, withExactProfile } from "./customFormHelpers";
 import { checkForSave } from "./customSaveChecks";
 import { asPrepared, RemoveFailing, useSavePlan } from "./customSavePlan";
 import { FormInput } from "./FormInput";
 
 export type { FormModel } from "./CustomApiFormModels";
 
-/** A line nobody chose a profile for takes its exact catalog match, or none. */
-function withExactProfile(
-  row: FormModel,
-  protocol: CustomApiView["protocol"],
-  profiles: readonly CustomCapabilityProfile[],
-): FormModel {
-  if (row.profileChosen) return row;
-  const pick = customExactProfile(profiles, protocol, row.id);
-  if (pick === row.reasoningProfile) return row;
-  return { ...row, reasoningProfile: pick, cacheRetention: customDefaultCacheRetention(protocol) };
-}
 type Field =
   | "name"
   | "address"
@@ -94,23 +85,6 @@ type Errors = Partial<Record<Field, string>>;
 type Approvals = { http?: string; storage?: string; certificates?: string; exception?: string };
 
 const sizesUnknown = () => placeCustomApiFailure("limits", { address: "", stage: "check" }).text;
-/** The address as typed, the key an approval is remembered under. */
-const addressKey = (value: string) => value.trim().replace(/\/+$/, "");
-/** The host an address names, as the exception's words call it. */
-const hostOf = (value: string) => {
-  try {
-    return new URL(value).host;
-  } catch {
-    return value;
-  }
-};
-/** Marks where a part drawn in its own type sits in a sentence, so the sentence stays one message. */
-const PART_MARK = "\u0000";
-const aroundPart = (text: string): [string, string] => {
-  const [before = "", after = ""] = text.split(PART_MARK);
-  return [before, after];
-};
-
 /**
  * Add and Edit, in one dialog at every entry point. Save reads the address's
  * network, reaches the server, fills blank sizes from its model list, tests
@@ -286,6 +260,9 @@ export function CustomApiForm({
       (row >= 0 ? document.getElementById(`${id}-model-${row}`) : null) ?? addByHand.current;
     if (target) focusWithRing(target);
   }, [models.length, id]);
+  // The preset the form started from, and a count that asks for its models once the preset's fields are in place.
+  const [preset, setPreset] = useState<CustomApiPreset>();
+  const [presetFetch, setPresetFetch] = useState(0);
   const [listed, setListed] = useState<CustomListedModel[]>();
   const [noList, setNoList] = useState(false);
   const addedIds = new Set(models.map((model) => model.id.trim()));
@@ -451,6 +428,7 @@ export function CustomApiForm({
             id: entry.id,
             context: entry.context ?? 0,
             output: entry.output ?? 0,
+            ...(preset ? { prices: { ...FREE_PRICES }, simpleOnly: true as const } : {}),
           },
           protocol,
           profiles,
@@ -474,9 +452,26 @@ export function CustomApiForm({
     onClose();
   };
 
+  const choosePreset = (next: CustomApiPreset) => {
+    edited();
+    setPreset(next);
+    setLabel(next.name());
+    setBase(next.address);
+    setProtocol(next.protocol);
+    setAuth("key");
+    setKey("");
+    setListed(undefined);
+    setFix(undefined);
+    setPresetFetch((count) => count + 1);
+  };
+
   const connectInput = (rows: FormModel[], destination: string): CustomApiConnectInput => {
     const certificatesKept = certs.keep && sameAddress;
+    const simpleOnlyModels = rows.filter((row) => row.simpleOnly && row.id.trim());
     return {
+      ...(simpleOnlyModels.length
+        ? { simpleOnlyModels: simpleOnlyModels.map((row) => row.id.trim()) }
+        : {}),
       // The connection's name when none was typed, kept in the language it was saved in.
       label: label.trim() || m.accountsConnectCustomApi(),
       baseUrl: baseUrl.trim(),
@@ -670,6 +665,12 @@ export function CustomApiForm({
         setBusy("");
       }
     })();
+
+  // A preset's button fills the form, then lists its models once those fields are in place.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the count alone is the cue to fetch.
+  useEffect(() => {
+    if (presetFetch) fetchModels();
+  }, [presetFetch]);
 
   const finish = (view: CustomApiView) => {
     draftId.current = undefined;
@@ -966,6 +967,9 @@ export function CustomApiForm({
       )}
       {/* Held still while Save runs, so what is checked is what is saved. */}
       <fieldset className="fm-custom-body" disabled={busy === "save"}>
+        {!locked && !original && (
+          <CustomPresets chosen={preset} disabled={busy !== ""} onChoose={choosePreset} />
+        )}
         <div className="fm-custom-field">
           <label htmlFor={`${id}-label`}>{m.accountsCustomApiNameLabel()}</label>
           <FormInput

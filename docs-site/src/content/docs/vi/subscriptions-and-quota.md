@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "22c8beab40224b58"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -347,6 +349,15 @@ Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ c�
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
+
+### Bắt đầu từ máy chủ cục bộ {#start-from-a-local-server}
+
+Nếu máy chủ chạy trên chính máy tính của bạn, hãy nhấn **Ollama**, **llama.cpp server** hoặc **MLX server** phía trên địa chỉ thay vì gõ địa chỉ.
+Nút này điền tên, địa chỉ thường dùng của máy chủ, định dạng Chat Completions và không có khóa, rồi liệt kê các mô hình của máy chủ như **Lấy từ máy chủ** làm.
+Ollama dùng `http://localhost:11434/v1`, llama.cpp dùng `http://localhost:9931/v1` và MLX dùng `http://localhost:8080/v1`; các bản dựng llama.cpp cũ và ví dụ Docker dùng cổng 8080, nên hãy đổi địa chỉ nếu máy bạn dùng cổng đó.
+HTTP không mã hóa vẫn cần bạn chấp thuận trước khi gửi bất cứ thứ gì.
+Mỗi mô hình bạn thêm sau đó bắt đầu ở trạng thái **Miễn phí** và **Chỉ việc đơn giản**, và bạn có thể đổi từng mục trên dòng của nó.
+llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; Ollama và MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất.
 
 ### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
 

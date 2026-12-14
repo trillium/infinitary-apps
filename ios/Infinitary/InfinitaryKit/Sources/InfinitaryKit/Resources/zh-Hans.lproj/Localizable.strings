@@ -288,6 +288,13 @@
 "accountsCustomApiPause" = "暂停";
 "accountsCustomApiPausedHint" = "已暂停。恢复后即可使用这些模型。";
 "accountsCustomApiPrepareFailed" = "你的大副无法准备此连接。请重试。";
+"accountsCustomApiPresetLines" = "从此服务器添加的模型默认为免费且仅限简单工作。可在该行修改。";
+"accountsCustomApiPresetLlamaCpp" = "llama.cpp server";
+"accountsCustomApiPresetLlamaCppPort" = "llama.cpp 服务器默认监听 9931 端口。旧版本和 Docker 示例使用 8080 端口，如果你的是这样，请修改地址。";
+"accountsCustomApiPresetMlx" = "MLX server";
+"accountsCustomApiPresetOllama" = "Ollama";
+"accountsCustomApiPresetSizes" = "此服务器不提供窗口大小。请为每行输入大小，或使用“保存”提供的大小。";
+"accountsCustomApiPresetsLabel" = "从本地服务器开始";
 "accountsCustomApiPriceCacheRead" = "缓存读取";
 "accountsCustomApiPriceCacheWrite" = "缓存写入";
 "accountsCustomApiPriceFree" = "免费";

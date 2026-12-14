@@ -381,6 +381,11 @@ export type CustomApiInput = z.infer<typeof customApiInputSchema>;
  */
 export const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
   /**
+   * The ids of lines kept to Simple work only (`docs/routing.md`, "Simple work only"),
+   * set on the saved connection's slot record at Save, never kept in the connection.
+   */
+  simpleOnlyModels: z.array(z.string().min(1).max(256)).max(100).optional(),
+  /**
    * On a computer that runs work, Use or Approve again from one of the first
    * mate's computer's connections: each model line whose check counts there,
    * as that computer holds it, with what its check found. Never a key, a

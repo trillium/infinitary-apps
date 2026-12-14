@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "22c8beab40224b58"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -347,6 +349,15 @@ Infinitary 也可以不等你点击就使用它们。
 当服务器完全没有给出大小时，若模型的推理配置在目录中列出了大小，就会显示 **使用这些大小**，按下即可填入两项，之后仍可修改；你的服务器自身的上限可能低于目录中的数值。
 **保存** 会在你的船员们可以使用之前检查每个模型。
 之后你在 **模型** 看板上选择你的船员们是否使用这些模型。
+
+### 从本地服务器开始 {#start-from-a-local-server}
+
+如果服务器运行在你自己的电脑上，请按地址上方的 **Ollama**、**llama.cpp server** 或 **MLX server**，不必自己输入地址。
+按钮会填入名称、服务器常用的地址、Chat Completions 格式和无密钥，然后像 **从服务器获取** 一样列出服务器的模型。
+Ollama 使用 `http://localhost:11434/v1`，llama.cpp 使用 `http://localhost:9931/v1`，MLX 使用 `http://localhost:8080/v1`；旧版 llama.cpp 和 Docker 示例改用 8080 端口，如果你的是这样，请修改地址。
+未加密的 HTTP 在发送任何内容之前仍需要你的批准。
+之后添加的每个模型都以 **免费** 和 **仅限简单工作** 开始，你可以在它所在的行修改其中任何一项。
+llama.cpp 会说明其上下文窗口，从而填入模型的大小；Ollama 和 MLX 不说明，所以请输入大小，或使用 **保存** 提供的大小。
 
 ### 将模型限定为简单工作 {#keeping-a-model-to-simple-work}
 

@@ -303,6 +303,13 @@
     <string name="accountsCustomApiPause">Pausieren</string>
     <string name="accountsCustomApiPausedHint">Pausiert. Setz fort, um diese Modelle zu verwenden.</string>
     <string name="accountsCustomApiPrepareFailed">Dein erster Offizier konnte diese Verbindung nicht vorbereiten. Versuch es noch einmal.</string>
+    <string name="accountsCustomApiPresetLines">Modelle, die Sie von diesem Server hinzufügen, starten als Kostenlos und nur für einfache Arbeit. Ändern Sie beides in der Zeile.</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">Der llama.cpp-Server lauscht standardmäßig auf Port 9931. Ältere Builds und Docker-Beispiele nutzen Port 8080: Ändern Sie die Adresse, falls Ihrer das tut.</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">Dieser Server nennt keine Fenstergröße. Geben Sie die Größen je Zeile ein oder nutzen Sie die Größen, die Speichern anbietet.</string>
+    <string name="accountsCustomApiPresetsLabel">Mit einem lokalen Server beginnen</string>
     <string name="accountsCustomApiPriceCacheRead">Cache-Lesen</string>
     <string name="accountsCustomApiPriceCacheWrite">Cache-Schreiben</string>
     <string name="accountsCustomApiPriceFree">Kostenlos</string>

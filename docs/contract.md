@@ -247,6 +247,7 @@ The retired teaching kind is no longer published; ongoing work and requested int
 Crew speed has a per-model write (`inf:models:speed:set`), the placed speed read (`inf:work:speed`), and optional speed fields on model rows (`speed`, `speeds`, and `servedSpeed`, the speed a reply last served for a provider whose replies name it), work computers' sign-in model rows (`speeds`, `speedsUntil`, `servedSpeed`, `servedSpeedAt`), task shapes (`override_speed`) and the placed spec (`speed`).
 Speed capability stays on the executing computer; only the requested setting is read from the home.
 Keeping a model to simple work has a per-model write (`inf:models:simple-only:set`) and an optional `simpleOnly` field on model rows (`simple-work-only.md`); a side without the change draws no such field and reads the row at the levels it lists.
+The custom connection request (`inf:accounts:custom:connect`) takes an optional `simpleOnlyModels` list of model ids, the lines the form keeps to simple work, which the Save that follows sets by provider and id (`custom-api-presets.md`); a side without the change drops it.
 
 A project's setup (`inf:repos:setup`) takes an optional `key`, the task key its tasks are numbered with, which the home refuses in words when another project has it (`docs/fleet.md`, "Choosing a task key").
 Only the home's own window asks it.

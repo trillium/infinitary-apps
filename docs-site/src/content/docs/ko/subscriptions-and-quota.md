@@ -34,6 +34,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#start-from-a-local-server":
+    "22c8beab40224b58"
   "#keeping-a-model-to-simple-work":
     "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
@@ -348,6 +350,15 @@ ChatGPT는 Codex 계정에 저장된 재설정을 줄 수 있어요.
 서버가 크기를 전혀 알려 주지 않으면, 추론 프로필의 카탈로그에 크기가 있는 모델에 **이 크기 사용**이 나타나요. 누르면 두 값이 모두 채워지고 바꿀 수 있어요. 서버 자체의 한도는 카탈로그보다 낮을 수 있어요.
 **저장**은 선원들이 쓰기 전에 모델마다 확인해요.
 그다음 **모델** 보드에서 선원들이 이 모델들을 쓸지 고르세요.
+
+### 로컬 서버로 시작하기 {#start-from-a-local-server}
+
+서버가 내 컴퓨터에서 실행 중이면 주소를 직접 입력하는 대신 주소 위의 **Ollama**, **llama.cpp server**, **MLX server** 중 하나를 누르세요.
+버튼은 이름, 서버의 일반적인 주소, Chat Completions 형식, 키 없음을 채운 다음 **서버에서 가져오기**처럼 서버의 모델을 나열해요.
+Ollama는 `http://localhost:11434/v1`, llama.cpp는 `http://localhost:9931/v1`, MLX는 `http://localhost:8080/v1`을 써요. 예전 llama.cpp 빌드와 Docker 예제는 대신 8080 포트를 쓰니, 해당하면 주소를 바꾸세요.
+암호화되지 않은 HTTP는 무언가를 보내기 전에 여전히 승인이 필요해요.
+그 뒤에 추가한 모델은 각각 **무료**와 **간단한 작업 전용**으로 시작하고, 둘 다 그 줄에서 바꿀 수 있어요.
+llama.cpp는 컨텍스트 창을 알려 주어 모델 크기가 채워져요. Ollama와 MLX는 알려 주지 않으니, 크기를 입력하거나 **저장**이 제안하는 크기를 쓰세요.
 
 ### 모델을 간단한 작업으로 제한하기 {#keeping-a-model-to-simple-work}
 

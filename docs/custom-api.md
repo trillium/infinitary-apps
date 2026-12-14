@@ -151,6 +151,8 @@ This is a transport lifetime, not the account Pause policy.
    Each `data[]` entry whose `model_name` is a listed ID gives that model the sizes its `model_info` object states, read by the same fields and rules as a list entry's own; the first entry of a name that states a size wins.
    Only those sizes are read: `litellm_params` and every other field stay unread, and a name the list does not hold adds nothing.
    A missing, refused or unreadable answer leaves the list as it was and never fails Fetch or Save; it neither renews a token command's token nor marks it failing.
+   A list of exactly one model whose entry names `llamacpp` as its `owned_by`, and that still states no context, makes the owner ask once for `GET /props` at the address's origin (the server's root, beside `/v1`), with the same bounds, key and headers and the same optional treatment: `default_generation_settings.n_ctx`, a positive whole number, is that model's context.
+   No other server is asked for `/props`, and llama.cpp states no output limit, so that field stays the person's to type.
    A model typed without limits takes the listed ones; a typed number always stands.
    When a line has neither size, the server was asked (the draft read its list on Fetch from server or Save, or Save marked the line's sizes unknown) and stated none for it (the list, with its model info, holds no size for the line's ID), and its picked profile's catalog entry states a context window and an output limit, with the output below the context, the line offers that profile's sizes, naming the profile and both numbers (`CustomProfileSizes`).
    That holds on every form, the connection file's Approve and the first mate's computer's Use included, since a size the file states is never blank.
@@ -214,6 +216,20 @@ When input and output are reported without a total, Pi's context-token calculati
 Reported reasoning tokens remain an optional subset of output in the event and saved usage record, never another token or cost category.
 An unmatched id with no stated price, missing counts or missing rates leaves the estimate unavailable; nothing reprices older records.
 Allowance remains unknown unless the connection has an allowance reader ("An allowance reader" below).
+
+## Presets
+
+Above **Name**, a new connection's form (never Edit, a connection file's approval or Use) offers one button per local server, from `CUSTOM_API_PRESETS` in `customApiPresets.ts`, the one typed table: Ollama (`http://localhost:11434/v1`), llama.cpp server (`http://localhost:9931/v1`, the server's current default) and MLX server (`http://localhost:8080/v1`, `mlx_lm.server`).
+The buttons are ordinary buttons in the tab order, and the chosen one is `aria-pressed`.
+A press sets the name, the address, Chat Completions and **Connect with → Key** with no key, then asks for the server's models exactly as **Fetch from server** does, so plain HTTP still needs its checkbox first (the press shows the same refusal until it is ticked), and Save's checks and Save as the approval to send are unchanged.
+Beside the buttons the form says that older llama.cpp builds and Docker examples use port 8080, that Ollama's and MLX's servers state no window (so the person types sizes or takes **Use these sizes**), and that lines start Free and Simple work only.
+Every line added from the list while a preset stands starts with four zero prices (**Free**) and `simpleOnly`, which changes both on the line as for any model.
+Ollama's window sizes come from the Ollama window part of the plan, not from this form.
+There is no OpenCode Zen preset: OpenCode refuses its free models to every program but its own.
+
+The fact is not part of the connection.
+The form sends the line ids in `simpleOnlyModels` on the connect request (`inf:accounts:custom:connect`, change `custom-api-presets`), the draft keeps those that are still lines, and `AccountVault.customSave` hands them to `keepSimpleOnly` (`ModelSlots.setSimpleOnly`, by provider and id) once the save stored the connection and before its account is listed, so the models are first served already kept to Simple (`docs/routing.md`, "Simple work only").
+Setting it on the other computer's own slot record is that computer's vault's job when the form runs there.
 
 ## Checking several models at once
 

@@ -300,6 +300,13 @@
     <string name="accountsCustomApiPause">暫停</string>
     <string name="accountsCustomApiPausedHint">已暫停。繼續後即可使用這些模型。</string>
     <string name="accountsCustomApiPrepareFailed">你的大副無法準備這個連線。請再試一次。</string>
+    <string name="accountsCustomApiPresetLines">從此伺服器新增的模型預設為免費且僅限簡單工作。可在該行修改。</string>
+    <string name="accountsCustomApiPresetLlamaCpp">llama.cpp server</string>
+    <string name="accountsCustomApiPresetLlamaCppPort">llama.cpp 伺服器預設監聽 9931 連接埠。舊版本和 Docker 範例使用 8080 連接埠，若你的是這樣，請修改位址。</string>
+    <string name="accountsCustomApiPresetMlx">MLX server</string>
+    <string name="accountsCustomApiPresetOllama">Ollama</string>
+    <string name="accountsCustomApiPresetSizes">此伺服器不提供視窗大小。請為每行輸入大小，或使用「儲存」提供的大小。</string>
+    <string name="accountsCustomApiPresetsLabel">從本機伺服器開始</string>
     <string name="accountsCustomApiPriceCacheRead">快取讀取</string>
     <string name="accountsCustomApiPriceCacheWrite">快取寫入</string>
     <string name="accountsCustomApiPriceFree">免費</string>

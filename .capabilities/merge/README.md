@@ -4,6 +4,7 @@ Fork-only tooling for the nightly upstream merge. It never goes upstream. It run
 
 ```
 node .capabilities/merge/merge-helper.mjs run [--fetch] [--upstream <ref>] [--out <file>] [--compare <commit>]
+node .capabilities/merge/merge-helper.mjs route [--out <file>] [--model <name>] [--ollama <url>] [--no-model] [--no-propose] [--dry-run]
 node .capabilities/merge/merge-helper.mjs finish [--out <file>]
 node .capabilities/merge/merge-helper.mjs check --result <commit> [--ours <commit>] --upstream <ref>
 ```
@@ -21,6 +22,18 @@ It needs Node 24 or newer and a clean working tree. `--upstream` defaults to `up
 7. Prints the conflicts left as JSON on stdout: per file, each hunk's base, fork and upstream text, and the `.capabilities` entries naming the file or its folder. A file counts as rerere-resolved only when rerere ran, git left it with both sides and no markers, and `git rerere remaining` does not list it; a delete conflict or binary file stays a conflict. Hand files rerere resolved are staged and listed separately (`handFilesRerereResolved`), after the helper's own rules ran on generated, catalog and translated paths, because rerere would otherwise skip them.
 
 Exit status: 0 when nothing needs attention; 1 when a fork line or anchor was lost, a generator failed with no hand conflict to explain it, a docs change found no unambiguous place (`docSpliceNotes`) or a stamp failed; 2 when the helper itself stopped (no upstream ref, dirty tree, merge failed). Conflicts left are not an error. A generator that cannot run while hand conflicts remain is listed as pending and waits for `finish`.
+
+## What `route` does
+
+`route` runs after `run`, on the hand files that still hold diff3 conflict markers. It labels every hunk, writes only the safe ones, and prints a work list and a review list as JSON. It needs a merge in progress and Node 24.
+
+1. Rules label a hunk. The script reads the hunk's base, fork and upstream text as trimmed lines and gives a reason a hunk needs judgment: both sides edited the same base lines, a side's added lines use a name the other side removed, one side deleted lines the other built on, and the like. The script also writes the hunk by the plain 3-way rule: keep every line either side added, drop every line either side deleted, the fork's lines first at one place. A run both sides wrote identically is written once. A hunk the script cannot write exactly this way is judgment.
+2. The local model (qwen3-coder:30b through Ollama at `127.0.0.1:11434`, temperature 0, one try) is shown the hunk with the script's draft and answers SAFE or JUDGMENT. Only a plain SAFE counts as a yes.
+3. A hunk is safe only when both labelers say so. The script writes it in place of its markers. Every other hunk keeps its markers and goes on the work list with its reasons. Measured on the 92 hunks of INA-479's merge, the two together wrote 24 right and 2 wrong; the rules alone wrote 39 right and 6 wrong, and the model alone 31 right and 7 wrong. The wrong ones are what review is for.
+4. For each work-list hunk the model proposes a merge. It is shown each side's change to the base as a diff, told that a line either side removed stays removed, and asked for only the lines that replace the base. Its answer is checked for a kept deleted line, a repeated context line and a dropped added line; a failed check is sent back with the line named, up to two times; repeated context lines are then cut. INA-514 measured this at 65 of 92 hunks right against 39 for the first prompt, on one merge, with prompts written after seeing its failures. A proposal is never written into a file: it is a hint with its checks.
+5. The review list holds every hunk the script wrote and every proposal, with the base, fork and upstream text, for a stronger model to read. A hunk the script wrote can still be wrong (INA-505's two: a missing condition and an import of a file upstream folded away), and 10 of INA-514's proposals passed every check and were still wrong, so nothing on it is accepted unread. The work list is the hunks that model writes or settles.
+
+A file whose every hunk the script wrote has no markers left and is listed in `resolvedFiles`; `finish` stages it. With the model service unreachable or without the model, `route` writes nothing and lists every hunk. `--no-model` does the same on purpose, `--no-propose` skips step 4, `--dry-run` writes no file, `--model` and `--ollama` name another model or service.
 
 `finish` is for after the hand files are resolved: it does not touch catalogs again, so an edit made after `run` stays; it regenerates, stamps the translated pages `run` spliced (and only those, since a stamp says a translator re-read the page), and repeats steps 6 and 7. `check --result <commit>` runs the survival check on a result that is already a commit, against its two parents unless `--ours` and `--upstream` name others.
 

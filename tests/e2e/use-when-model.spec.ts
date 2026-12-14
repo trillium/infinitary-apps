@@ -14,7 +14,16 @@ import { launchClaudeCrew } from "./claudeCrew";
 import type { LaunchedApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { expandDock, nowRow, openGroup, recordCard, reportLine, taskFact, taskKey } from "./rails";
+import {
+  expandDock,
+  nowRow,
+  openGroup,
+  recordCard,
+  startedLine,
+  taskFact,
+  taskKey,
+  taskLine,
+} from "./rails";
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
@@ -215,7 +224,7 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await input.press("Enter");
     const key = await taskKey(page, title);
-    const wait = reportLine(page, key).filter({
+    const wait = taskLine(page, key, "progress", "status", "note", "report").filter({
       hasText:
         /Waiting: no model it could use is allowed to run this by its Use when rules until .*It starts by itself then/,
     });
@@ -238,7 +247,7 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     expect(await runsOn()).not.toContain(allowed);
     await page.evaluate((key) => window.infinitary.models.setUseWhen(key, null), allowed);
     // No first mate turn is sent: the waiting task starts on the model whose rule opened.
-    await expect(wait).toBeHidden({ timeout: 60_000 });
+    await expect(startedLine(page, key)).toBeVisible({ timeout: 60_000 });
     await expect.poll(runsOn, { timeout: 60_000 }).toContain(allowed);
   } finally {
     await launched.close();

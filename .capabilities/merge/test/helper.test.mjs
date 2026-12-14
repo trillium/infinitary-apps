@@ -42,6 +42,7 @@ before(() => {
   put("out/words.txt", "keepBoth\nonlyBase\n");
   put("src/app.ts", "export const mode = 'base';\nexport const x = 1;\n");
   put("src/gone.ts", "export const gone = 1;\n");
+  put("src/icon.bin", "base\0icon");
   sh("add", "-A");
   sh("commit", "-qm", "u0");
   const u0 = sh("rev-parse", "HEAD");
@@ -50,6 +51,7 @@ before(() => {
   put("out/words.txt", "STALE UPSTREAM COPY\n");
   put("src/app.ts", "export const mode = 'upstream';\nexport const x = 1;\n");
   sh("rm", "-q", "src/gone.ts");
+  put("src/icon.bin", "upstream\0icon");
   sh("commit", "-qam", "u1");
   // The fork lands upstream's state as one squash, so git has no record of u0 in the fork's history.
   sh("checkout", "-q", "-b", "fork", root);
@@ -62,6 +64,7 @@ before(() => {
   put("out/words.txt", "STALE FORK COPY\n");
   put("src/app.ts", "export const mode = 'fork';\nexport const x = 1;\nexport const forkLine = 2;\n");
   put("src/gone.ts", "export const gone = 1;\nexport const forkGone = 2;\n");
+  put("src/icon.bin", "fork\0icon");
   sh("add", "-A");
   sh("commit", "-qm", "fork work");
   cpSync(join(HERE, ".."), join(repo, ".capabilities/merge"), { recursive: true, filter: (p) => p !== HERE });
@@ -95,7 +98,7 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
   assert.deepEqual(out.summary.catalogKeysUpstreamDeletedAndKept, ["stillRead"]);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
   // A file upstream deleted and the fork changed has no markers; it stays a conflict, never settled toward either side.
-  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts"]);
+  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts", "src/icon.bin"]);
   assert.deepEqual(out.summary.handFilesRerereResolved, []);
   assert.match(out.conflicts[1].hunks[0].note, /no text hunks/);
   assert.deepEqual(out.conflicts[0].hunks, [
@@ -116,12 +119,14 @@ test("finish names a fork line the resolution dropped and an anchor that is gone
     { file: "src/fork-only.ts", kind: "file-lost", lines: [] },
   ]);
   assert.deepEqual(out.summary.lostAnchors, [{ entry: "forklet.md", path: "src/fork-only.ts" }]);
+  // `finish` never stages a binary conflict nobody resolved.
+  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/gone.ts", "src/icon.bin"]);
   assert.equal(r.status, 1);
 });
 
 test("a merge learned by rerere is resolved on the next run and listed, not left as a conflict", () => {
   writeFileSync(join(dir, "src/app.ts"), "export const mode = 'upstream';\nexport const x = 1;\nexport const forkLine = 2;\n");
-  sh("add", "src/app.ts", "src/gone.ts");
+  sh("add", "src/app.ts", "src/gone.ts", "src/icon.bin");
   sh("commit", "-qm", "the merge, resolved by hand");
   const learned = sh("rev-parse", "HEAD");
   sh("reset", "-q", "--hard", "HEAD^1");
@@ -129,7 +134,8 @@ test("a merge learned by rerere is resolved on the next run and listed, not left
   const r = spawnSync("node", [".capabilities/merge/merge-helper.mjs", "run", "--upstream", "upstream", "--train", learned, "--train-limit", "0"], { cwd: dir, encoding: "utf8" });
   assert.notEqual(r.stdout, "", r.stderr);
   const out = JSON.parse(r.stdout);
-  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/gone.ts"]);
+  // A binary conflict has no markers and rerere never lists it, so it is not a replayed resolution either.
+  assert.deepEqual(out.conflicts.map((c) => c.file), ["src/gone.ts", "src/icon.bin"]);
   assert.deepEqual(out.summary.handFilesRerereResolved.map((f) => f.file), ["src/app.ts"]);
   assert.equal(readFileSync(join(dir, "src/app.ts"), "utf8").includes("<<<<<<<"), false);
 });

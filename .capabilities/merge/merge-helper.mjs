@@ -262,13 +262,16 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing,
   const conflicts = [];
   const rerereResolved = [];
   const stages = resultRev ? new Map() : unmergedStages(git);
-  // Without markers git also leaves delete conflicts and binary files in the tree, so a missing marker alone settles nothing.
+  // Without markers git also leaves delete conflicts and binary files in the tree, so a missing marker alone settles nothing: a delete conflict lacks a side's stage, a binary file is found by its bytes.
   const rerereLeft = rerere && stages.size > 0 ? new Set(git.lines(["rerere", "remaining"])) : new Set();
   for (const [file, has] of stages) {
     const full = join(root, file);
-    const text = existsSync(full) ? readFileSync(full, "utf8") : "";
+    const bytes = existsSync(full) ? readFileSync(full) : null;
+    const text = bytes ? bytes.toString("utf8") : "";
     const bothSides = has.has(2) && has.has(3);
-    if (existsSync(full) && bothSides && !hasConflictMarkers(text)) {
+    // git's own binary test: a NUL in the first 8000 bytes. It leaves the fork's bytes in the tree with no markers, and rerere never lists it.
+    const binary = bytes !== null && bytes.subarray(0, 8000).includes(0);
+    if (bytes && bothSides && !binary && !hasConflictMarkers(text)) {
       if (rerere && !rerereLeft.has(file)) {
         // rerere wrote a recorded resolution; it is staged here, after the rules above had their turn, and listed for the reviewer.
         git.out(["add", "--", file]);

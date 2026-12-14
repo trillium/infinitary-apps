@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Card } from "@shared/cards";
 import { HOME } from "@shared/deviceNames";
 import { secretBringRows } from "@shared/secretBring";
@@ -88,7 +90,6 @@ function fixture(
   };
   return {
     custody,
-    dir,
     settings,
     brings,
     command,
@@ -319,6 +320,26 @@ describe("a bring on storage that cannot keep it now", () => {
     const { pass } = f.offerOf();
     expect(await f.brings.bringInto({ pass, picked: ["s1"] })).toEqual({ brought: true });
     expect((await f.command.list()).map((one) => one.label)).toEqual(["TOKEN"]);
+  });
+
+  it("where nothing can unlock a locked store, Read it after an unlock elsewhere keeps a value that cannot be kept unticked, and one press brings the rest", async () => {
+    const f = fixture(undefined, { unlockable: false });
+    const env = join(scratchDir("secret-storage-state-env-"), ".env");
+    writeFileSync(env, "EMPTY=\nTOKEN=stand-in-new\n");
+    f.custody.state = "locked";
+    await f.brings.commandFor("task-a").bring({
+      id: "b",
+      reason: "Move the staging keys",
+      from: { tool: ".env file", source: { file: env }, reads: "lines" },
+    });
+    f.custody.state = "open";
+    await f.press("Read it");
+    const { pass, rows } = f.offerOf();
+    expect(rows.map((row) => [row.name, row.ticked, row.cannot !== undefined])).toEqual([
+      ["EMPTY", false, true],
+      ["TOKEN", true, false],
+    ]);
+    expect(await f.brings.bringInto({ pass, picked: ["s2"] })).toEqual({ brought: true });
   });
 
   it("an Unlock that meets a store still opening keeps the card and says so, never key-unreadable", async () => {

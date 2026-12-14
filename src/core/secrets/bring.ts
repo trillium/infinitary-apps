@@ -960,6 +960,8 @@ export class SecretBrings {
         this.end(bring.key, { bring: bring.id, state: "kept", secrets: [] });
         return;
       }
+      // These rows stand against the open store, so a card raised while locked needs no re-read.
+      this.locked.delete(bring.key);
       this.held.set(bring.key, read.values);
       const next = { ...bring, rows };
       this.book.put(next);

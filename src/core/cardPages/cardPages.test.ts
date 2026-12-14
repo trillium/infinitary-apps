@@ -79,6 +79,15 @@ describe("gather", () => {
     expect(raised).toEqual([]);
   });
 
+  it("makes no page when every card named is closed", () => {
+    const { pages, store } = make();
+    const answer = pages.gather("task-1", { cardIds: ["card-done"], title: "Review" });
+    expect(answer).toMatchObject({ ok: false });
+    expect(answer.ok ? "" : answer.text).toContain("already closed");
+    expect(store.list()).toEqual([]);
+    expect(raised).toEqual([]);
+  });
+
   it("keeps a closed card on the page, marked closed", () => {
     const { pages } = make();
     pages.gather("task-1", { cardIds: ["card-a", "card-done"], title: "Review" });
@@ -131,6 +140,15 @@ describe("the tool's input", () => {
     expect(
       gatherCardsInputSchema.safeParse({ cardIds: ids(1), title: "x".repeat(65) }).success,
     ).toBe(false);
+  });
+
+  it("refuses an empty id or an empty title", () => {
+    expect(gatherCardsInputSchema.safeParse({ cardIds: ["card-a", ""], title: "x" }).success).toBe(
+      false,
+    );
+    expect(gatherCardsInputSchema.safeParse({ cardIds: ["card-a"], title: "" }).success).toBe(
+      false,
+    );
   });
 });
 

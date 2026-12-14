@@ -4615,6 +4615,7 @@
     <string name="secretsAskStillNoKeyringHow">Drücke erneut Schlüsselbund einrichten und wähle in der Abfrage auf dem Linux-Computer ein Passwort.</string>
     <string name="secretsAskStillNoKeyringTitle">Dein Geheimnisspeicher hat immer noch keinen Schlüsselbund</string>
     <string name="secretsAskStillNoStoreTitle">Immer noch kein Geheimnisspeicher</string>
+    <string name="secretsAskStillUnreadableTitle">Geheimnisse kann seinen Schlüssel immer noch nicht lesen</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">%1$s Geheimnis hinzufügen?</item>
         <item quantity="other">%1$s Geheimnisse hinzufügen?</item>
@@ -4623,6 +4624,8 @@
     <string name="secretsAskTitleTwo">%1$s und %2$s zu Geheimnisse hinzufügen?</string>
     <string name="secretsAskUnavailable">Geheimnisse konnte das gerade nicht speichern. Nichts wurde gespeichert; versuche es mit Speichern erneut.</string>
     <string name="secretsAskUnlock">Entsperren</string>
+    <string name="secretsAskUnreadableHow">Geheimnisse konnte den Schlüssel im Geheimnisspeicher deines Systems nicht lesen und kann daher noch nichts speichern. Entsperre oder repariere den Geheimnisspeicher und drücke dann Erneut prüfen. Ist der Schlüssel verloren, öffne Einstellungen → Geheimnisse zur Wiederherstellung.</string>
+    <string name="secretsAskUnreadableTitle">Geheimnisse kann seinen Schlüssel nicht lesen</string>
     <string name="secretsBringApproveHere">Diese Übernahme gibt ihrem Programm einen aufbewahrten Schlüssel, deshalb braucht sie deine Freigabe von einem Telefon, Mac oder Windows-PC, das Geheimnisse freigeben darf, oder vom Computer deines ersten Offiziers. Nichts wurde ausgeführt.</string>
     <string name="secretsBringCannotEmpty">In der Quelle leer, daher kann es nicht behalten werden.</string>
     <string name="secretsBringCannotNotText">Kein Text, daher kann es nicht behalten werden.</string>

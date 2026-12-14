@@ -4445,6 +4445,7 @@
     <string name="secretsAskStillNoKeyringHow">もう一度「キーリングを設定」を押し、Linux コンピュータの確認画面でパスワードを選んでください。</string>
     <string name="secretsAskStillNoKeyringTitle">シークレットの保管場所にまだキーリングがありません</string>
     <string name="secretsAskStillNoStoreTitle">まだシークレットの保管場所がありません</string>
+    <string name="secretsAskStillUnreadableTitle">シークレットはまだ鍵を読み取れません</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">%1$s 件のシークレットを追加しますか？</item>
     </plurals>
@@ -4452,6 +4453,8 @@
     <string name="secretsAskTitleTwo">%1$s と %2$s をシークレットに追加しますか？</string>
     <string name="secretsAskUnavailable">シークレットは今これを保存できませんでした。何も保存されていません。もう一度「保存」を押してください。</string>
     <string name="secretsAskUnlock">ロック解除</string>
+    <string name="secretsAskUnreadableHow">シークレットは、システムのシークレット保管場所に置いた鍵を読み取れなかったため、まだ何も保存できません。保管場所のロックを解除するか修復してから、「もう一度確認」を押してください。鍵が失われた場合は、設定 → シークレットを開いて復旧してください。</string>
+    <string name="secretsAskUnreadableTitle">シークレットは鍵を読み取れません</string>
     <string name="secretsBringApproveHere">この取り込みは保管中のキーをプログラムに渡すため、シークレットの使用を承認するよう設定した電話、Mac、Windows PC、または一等航海士のコンピューターでの承認が必要です。何も実行されていません。</string>
     <string name="secretsBringCannotEmpty">元の場所で空のため、保管できません。</string>
     <string name="secretsBringCannotNotText">テキストではないため、保管できません。</string>

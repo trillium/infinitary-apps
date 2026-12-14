@@ -4445,6 +4445,7 @@
     <string name="secretsAskStillNoKeyringHow">Nhấn Thiết lập chuỗi khóa lần nữa và chọn mật khẩu trong hộp thoại trên máy tính Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">Kho bí mật của bạn vẫn chưa có chuỗi khóa</string>
     <string name="secretsAskStillNoStoreTitle">Vẫn chưa có kho bí mật</string>
+    <string name="secretsAskStillUnreadableTitle">Bí mật vẫn chưa đọc được khóa của nó</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="other">Thêm %1$s bí mật?</item>
     </plurals>
@@ -4452,6 +4453,8 @@
     <string name="secretsAskTitleTwo">Thêm %1$s và %2$s vào Bí mật?</string>
     <string name="secretsAskUnavailable">Bí mật hiện không thể lưu mục này. Chưa có gì được lưu; hãy thử Lưu lại.</string>
     <string name="secretsAskUnlock">Mở khóa</string>
+    <string name="secretsAskUnreadableHow">Bí mật không đọc được khóa nó giữ trong kho bí mật của hệ thống, nên chưa thể lưu gì. Hãy mở khóa hoặc sửa kho bí mật rồi nhấn Kiểm tra lại. Nếu khóa đã mất, mở Cài đặt → Bí mật để khôi phục.</string>
+    <string name="secretsAskUnreadableTitle">Bí mật không đọc được khóa của nó</string>
     <string name="secretsBringApproveHere">Thao tác lấy này cấp một khóa đã lưu cho chương trình của nó, nên cần bạn duyệt từ một điện thoại, máy Mac hay máy tính Windows có bật duyệt việc dùng bí mật, hoặc từ máy tính của thuyền phó. Không có gì đã chạy.</string>
     <string name="secretsBringCannotEmpty">Trống ở nguồn, nên không thể lưu giữ.</string>
     <string name="secretsBringCannotNotText">Không phải văn bản, nên không thể lưu giữ.</string>

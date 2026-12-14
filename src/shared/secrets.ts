@@ -1620,6 +1620,17 @@ export const SECRET_ASK_CARD_WORDS = {
           button: m.secretsAskCheckAgain(),
         },
   /**
+   * The warning and button while the store cannot read its key (the system
+   * secret store failed, or no keyring answers): the card offers no Save,
+   * and Check again reads it once more after the repair. `still` after a
+   * press that left it unreadable.
+   */
+  unreadable: (still: boolean) => ({
+    title: still ? m.secretsAskStillUnreadableTitle() : m.secretsAskUnreadableTitle(),
+    how: m.secretsAskUnreadableHow(),
+    button: m.secretsAskCheckAgain(),
+  }),
+  /**
    * The card's notice in place of Unlock or Set up keyring where the first
    * mate's computer has no screen for the store's prompt.
    */

@@ -4615,6 +4615,7 @@
     <string name="secretsAskStillNoKeyringHow">Press Set up keyring again and choose a password in the prompt on the Linux computer.</string>
     <string name="secretsAskStillNoKeyringTitle">Your secret store still has no keyring</string>
     <string name="secretsAskStillNoStoreTitle">Still no secret store</string>
+    <string name="secretsAskStillUnreadableTitle">Secrets still cannot read its key</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Add %1$s secret?</item>
         <item quantity="other">Add %1$s secrets?</item>
@@ -4623,6 +4624,8 @@
     <string name="secretsAskTitleTwo">Add %1$s and %2$s to Secrets?</string>
     <string name="secretsAskUnavailable">Secrets could not save this now. Nothing was saved; try Save again.</string>
     <string name="secretsAskUnlock">Unlock</string>
+    <string name="secretsAskUnreadableHow">Secrets could not read the key it keeps in your system\'s secret store, so it cannot save anything yet. Unlock or repair the secret store, then press Check again. If the key was lost, open Settings → Secrets to recover.</string>
+    <string name="secretsAskUnreadableTitle">Secrets cannot read its key</string>
     <string name="secretsBringApproveHere">This bring gives a kept key to its program, so it needs your approval from a phone, Mac or Windows PC set up to approve secret uses, or from the first mate\'s computer. Nothing ran.</string>
     <string name="secretsBringCannotEmpty">Empty in the source, so it cannot be kept.</string>
     <string name="secretsBringCannotNotText">Not text, so it cannot be kept.</string>

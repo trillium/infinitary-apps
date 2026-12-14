@@ -210,13 +210,19 @@ async function answerInWords(
     // The Secrets command there lists this Mac's catalog: each field picked, so only metadata leaves.
     case "inf:work:secrets": {
       const catalog = callbacks?.secretsCatalog ?? missing();
+      const storage = await catalog.storage?.();
       return {
-        secrets: (await catalog.list()).map(({ ref, label, version, environment }) => ({
-          ref,
-          label,
-          version,
-          ...(environment !== undefined ? { environment } : {}),
-        })),
+        ...(storage
+          ? { storage: storage.state, ...(storage.help ? { storageHelp: storage.help } : {}) }
+          : {}),
+        secrets: (storage?.state === "opening" ? [] : await catalog.list()).map(
+          ({ ref, label, version, environment }) => ({
+            ref,
+            label,
+            version,
+            ...(environment !== undefined ? { environment } : {}),
+          }),
+        ),
       };
     }
     // The files command there, answered by this Mac as for a crewmate of its own (docs/files.md).

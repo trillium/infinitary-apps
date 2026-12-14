@@ -3933,10 +3933,13 @@
 "secretsAskStillNoKeyringHow" = "请再次按“设置密钥环”，并在这台 Linux 电脑的提示中选择一个密码。";
 "secretsAskStillNoKeyringTitle" = "你的机密存储仍然没有密钥环";
 "secretsAskStillNoStoreTitle" = "仍然没有机密存储";
+"secretsAskStillUnreadableTitle" = "机密仍无法读取它的密钥";
 "secretsAskTitleOne" = "将 %1$@ 添加到机密？";
 "secretsAskTitleTwo" = "将 %1$@ 和 %2$@ 添加到机密？";
 "secretsAskUnavailable" = "机密暂时无法保存它。没有保存任何内容；请再试一次保存。";
 "secretsAskUnlock" = "解锁";
+"secretsAskUnreadableHow" = "机密无法读取存放在系统机密存储中的密钥，所以暂时无法保存任何内容。请解锁或修复机密存储，然后按“再次检查”。如果密钥已丢失，请打开设置 → 机密进行恢复。";
+"secretsAskUnreadableTitle" = "机密无法读取它的密钥";
 "secretsBringApproveHere" = "这次导入会把保存的密钥交给它的程序，所以需要你在已设置为批准机密使用的手机、Mac 或 Windows 电脑 上批准，或在大副所在的电脑上批准。没有运行任何内容。";
 "secretsBringCannotEmpty" = "在来源中为空，因此无法保存。";
 "secretsBringCannotNotText" = "不是文本，因此无法保存。";

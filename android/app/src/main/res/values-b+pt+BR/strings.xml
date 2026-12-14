@@ -4785,6 +4785,7 @@
     <string name="secretsAskStillNoKeyringHow">Pressione Configurar chaveiro de novo e escolha uma senha no aviso do computador Linux.</string>
     <string name="secretsAskStillNoKeyringTitle">Seu armazenamento de segredos continua sem chaveiro</string>
     <string name="secretsAskStillNoStoreTitle">Ainda sem armazenamento de segredos</string>
+    <string name="secretsAskStillUnreadableTitle">Segredos ainda não consegue ler a chave</string>
     <plurals name="secretsAskTitleMany">
         <item quantity="one">Adicionar %1$s segredo?</item>
         <item quantity="many">Adicionar %1$s segredos?</item>
@@ -4794,6 +4795,8 @@
     <string name="secretsAskTitleTwo">Adicionar %1$s e %2$s a Segredos?</string>
     <string name="secretsAskUnavailable">Segredos não conseguiu salvar isso agora. Nada foi salvo; tente Salvar de novo.</string>
     <string name="secretsAskUnlock">Desbloquear</string>
+    <string name="secretsAskUnreadableHow">Segredos não conseguiu ler a chave que guarda no armazenamento de segredos do seu sistema, então ainda não pode salvar nada. Desbloqueie ou conserte o armazenamento de segredos e toque em Verificar de novo. Se a chave foi perdida, abra Ajustes → Segredos para recuperar.</string>
+    <string name="secretsAskUnreadableTitle">Segredos não consegue ler a chave</string>
     <string name="secretsBringApproveHere">Esta importação entrega uma chave guardada ao programa, então precisa da sua aprovação em um celular, Mac ou PC com Windows configurado para aprovar usos de segredos, ou no computador do imediato. Nada foi executado.</string>
     <string name="secretsBringCannotEmpty">Está vazio na origem, então não pode ser guardado.</string>
     <string name="secretsBringCannotNotText">Não é texto, então não pode ser guardado.</string>

@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { claudeModelName } from "../../src/core/claude/claudeModels";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { STARTER_SLOTS } from "../../src/shared/modelSlots";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -30,7 +31,7 @@ const [HAIKU_ID] = Object.entries(STARTER_SLOTS["anthropic-claude"] ?? {}).find(
   slots.includes("low"),
 ) ?? [""];
 const HAIKU = `anthropic-claude/${HAIKU_ID}`;
-const LABEL = "Claude Haiku 5.5";
+const LABEL = claudeModelName(HAIKU_ID) ?? HAIKU_ID;
 
 test("Simple work only keeps a model at Simple and says where to turn it off", async () => {
   test.setTimeout(3 * 60_000);

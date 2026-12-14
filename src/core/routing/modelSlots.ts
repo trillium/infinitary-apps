@@ -433,8 +433,9 @@ export class ModelSlots {
    * "Simple work only"). Turning it on leaves a placed model at Simple alone;
    * a model in no level stays out, and one not yet served is placed at
    * Simple when it first is. The key need not be served yet, so a
-   * connection that is still being checked can carry the fact ahead of its
-   * first checked Save.
+   * model added to a saved connection can carry the fact ahead of its first
+   * checked Save; a new connection's provider id exists only inside its
+   * save, so a preset sets the fact there.
    */
   setSimpleOnly(key: string, on: boolean): void {
     const { provider, id } = parseOfferingKey(key);

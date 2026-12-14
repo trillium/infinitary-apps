@@ -2810,6 +2810,7 @@
 "panelChangeCrewGrouping" = "Grouper l’animation de l’équipage par projet";
 "panelChangeCrewModelNames" = "Afficher les noms de modèle de l’équipage";
 "panelChangeCrewReasoning" = "La réflexion de l’équipage";
+"panelChangeCrewSimpleOnly" = "Le réglage « Travail simple uniquement » d'un modèle";
 "panelChangeCrewSlots" = "Les modèles de l’équipage";
 "panelChangeCrewSlotsReset" = "Réinitialiser les modèles de l’équipage";
 "panelChangeCrewSpeed" = "La vitesse de l’équipage";
@@ -5483,6 +5484,10 @@
 "settingsLevelsRemoveAllLine" = "Il cesse immédiatement de prendre en charge %1$@.";
 "settingsLevelsRemoveAllNone" = "Il n’est dans aucun niveau.";
 "settingsLevelsRemoveFromLevelOnly" = "Retirer seulement de %1$@";
+"settingsLevelsSimpleOnly" = "Travail simple uniquement";
+"settingsLevelsSimpleOnlyLabel" = "Limiter %1$@ au travail simple";
+"settingsLevelsSimpleOnlyNote" = "Place ce modèle uniquement en Simple. Normale, Difficile et Premium le refusent, et une demande qui retombe en Simple l’ignore. Un modèle épinglé ou que vous nommez l’atteint toujours.";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ est réglé sur Travail simple uniquement ; il ne peut donc se trouver qu’en Simple. Désactivez Travail simple uniquement dans son panneau du tableau des modèles pour le placer en Normale, Difficile ou Premium.";
 "settingsLevelsTurnOff" = "Désépingler";
 "settingsLevelsTurnOffLabel" = "Désépingler %1$@";
 "settingsLevelsUsedAt" = "Prend en charge %1$@.";

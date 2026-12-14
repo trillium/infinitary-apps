@@ -2928,6 +2928,7 @@ public enum PhoneMessages {
     public static func `panelChangeCrewGrouping`() -> String { PhoneWords.format("panelChangeCrewGrouping", []) }
     public static func `panelChangeCrewModelNames`() -> String { PhoneWords.format("panelChangeCrewModelNames", []) }
     public static func `panelChangeCrewReasoning`() -> String { PhoneWords.format("panelChangeCrewReasoning", []) }
+    public static func `panelChangeCrewSimpleOnly`() -> String { PhoneWords.format("panelChangeCrewSimpleOnly", []) }
     public static func `panelChangeCrewSlots`() -> String { PhoneWords.format("panelChangeCrewSlots", []) }
     public static func `panelChangeCrewSlotsReset`() -> String { PhoneWords.format("panelChangeCrewSlotsReset", []) }
     public static func `panelChangeCrewSpeed`() -> String { PhoneWords.format("panelChangeCrewSpeed", []) }
@@ -5695,6 +5696,10 @@ public enum PhoneMessages {
     public static func `settingsLevelsRemoveAllLine`(`levels`: String) -> String { PhoneWords.format("settingsLevelsRemoveAllLine", [`levels`]) }
     public static func `settingsLevelsRemoveAllNone`() -> String { PhoneWords.format("settingsLevelsRemoveAllNone", []) }
     public static func `settingsLevelsRemoveFromLevelOnly`(`level`: String) -> String { PhoneWords.format("settingsLevelsRemoveFromLevelOnly", [`level`]) }
+    public static func `settingsLevelsSimpleOnly`() -> String { PhoneWords.format("settingsLevelsSimpleOnly", []) }
+    public static func `settingsLevelsSimpleOnlyLabel`(`model`: String) -> String { PhoneWords.format("settingsLevelsSimpleOnlyLabel", [`model`]) }
+    public static func `settingsLevelsSimpleOnlyNote`() -> String { PhoneWords.format("settingsLevelsSimpleOnlyNote", []) }
+    public static func `settingsLevelsSimpleOnlyRefusal`(`model`: String) -> String { PhoneWords.format("settingsLevelsSimpleOnlyRefusal", [`model`]) }
     public static func `settingsLevelsTurnOff`() -> String { PhoneWords.format("settingsLevelsTurnOff", []) }
     public static func `settingsLevelsTurnOffLabel`(`model`: String) -> String { PhoneWords.format("settingsLevelsTurnOffLabel", [`model`]) }
     public static func `settingsLevelsUsedAt`(`levels`: String) -> String { PhoneWords.format("settingsLevelsUsedAt", [`levels`]) }
@@ -10592,6 +10597,7 @@ extension PhoneWords {
         "panelChangeCrewGrouping": [],
         "panelChangeCrewModelNames": [],
         "panelChangeCrewReasoning": [],
+        "panelChangeCrewSimpleOnly": [],
         "panelChangeCrewSlots": [],
         "panelChangeCrewSlotsReset": [],
         "panelChangeCrewSpeed": [],
@@ -13359,6 +13365,10 @@ extension PhoneWords {
         "settingsLevelsRemoveAllLine": ["levels"],
         "settingsLevelsRemoveAllNone": [],
         "settingsLevelsRemoveFromLevelOnly": ["level"],
+        "settingsLevelsSimpleOnly": [],
+        "settingsLevelsSimpleOnlyLabel": ["model"],
+        "settingsLevelsSimpleOnlyNote": [],
+        "settingsLevelsSimpleOnlyRefusal": ["model"],
         "settingsLevelsTurnOff": [],
         "settingsLevelsTurnOffLabel": ["model"],
         "settingsLevelsUsedAt": ["levels"],

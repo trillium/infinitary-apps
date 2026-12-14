@@ -1132,3 +1132,11 @@ The limit's first build, which reads `project` but keeps a client's abilities in
 This build reads a file that build wrote, with no `clientAbilities`, as a client with the abilities it kept.
 Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
 The format revision therefore stays at 1.
+
+## Simple work only
+
+A model kept to simple work (`docs/routing.md`, "Slots") is saved in an optional `simpleOnly` list of provider/id keys beside `assignments` in the `model-slots` settings row, which every earlier build reads with a schema that drops fields it does not know.
+The same write also narrows what an earlier build reads: a placed model's `assignments` entry is `["low"]`, so a build from before the fact reads the model at Simple only, the narrower way to read it, and routes it as any Simple model.
+Once an earlier build next writes the record, `simpleOnly` is gone and the model stays at Simple until the person places it elsewhere.
+This build reads a record with no `simpleOnly` as no model kept to simple work, and one an earlier build wrote as models at the levels they hold.
+The format revision stays at 1 and no database migration runs, so the build that was running before this one still opens the data after this one has run.

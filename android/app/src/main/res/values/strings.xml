@@ -3264,6 +3264,7 @@
     <string name="panelChangeCrewGrouping">Group the crew animation by project</string>
     <string name="panelChangeCrewModelNames">Show the crew\'s model names</string>
     <string name="panelChangeCrewReasoning">How hard the crew thinks</string>
+    <string name="panelChangeCrewSimpleOnly">A model\'s Simple work only setting</string>
     <string name="panelChangeCrewSlots">The crew\'s models</string>
     <string name="panelChangeCrewSlotsReset">Reset the crew\'s models</string>
     <string name="panelChangeCrewSpeed">The crew\'s speed</string>
@@ -6313,6 +6314,10 @@
     <string name="settingsLevelsRemoveAllLine">It stops taking %1$s at once.</string>
     <string name="settingsLevelsRemoveAllNone">It is not in any level.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Remove from %1$s only</string>
+    <string name="settingsLevelsSimpleOnly">Simple work only</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Keep %1$s to simple work</string>
+    <string name="settingsLevelsSimpleOnlyNote">Places this model at Simple only. Normal, Hard and Premium refuse it, and a request that falls back to Simple skips it. A pin or a model you name still reaches it.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s is set to Simple work only, so it can only sit at Simple. Turn off Simple work only in its panel on the Models board to place it at Normal, Hard or Premium.</string>
     <string name="settingsLevelsTurnOff">Unpin</string>
     <string name="settingsLevelsTurnOffLabel">Unpin %1$s</string>
     <string name="settingsLevelsUsedAt">Takes %1$s.</string>

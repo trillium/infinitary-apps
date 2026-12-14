@@ -2922,6 +2922,7 @@ panelChangeCostLimit
 panelChangeCrewGrouping		
 panelChangeCrewModelNames		
 panelChangeCrewReasoning		
+panelChangeCrewSimpleOnly		
 panelChangeCrewSlots		
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
@@ -5689,6 +5690,10 @@ settingsLevelsRemoveAllLabel	model
 settingsLevelsRemoveAllLine	levels	
 settingsLevelsRemoveAllNone		
 settingsLevelsRemoveFromLevelOnly	level	
+settingsLevelsSimpleOnly		
+settingsLevelsSimpleOnlyLabel	model	
+settingsLevelsSimpleOnlyNote		
+settingsLevelsSimpleOnlyRefusal	model	
 settingsLevelsTurnOff		
 settingsLevelsTurnOffLabel	model	
 settingsLevelsUsedAt	levels	

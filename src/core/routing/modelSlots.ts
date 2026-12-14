@@ -1,6 +1,7 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CrewSpeed } from "@shared/crewSpeed";
 import { isCustomApiProvider } from "@shared/customApi";
+import * as m from "@shared/i18n/messages.generated";
 import { modelDisplayName } from "@shared/modelDisplayName";
 import { isTrackedProvider, listedIds } from "@shared/modelListing";
 import {
@@ -11,6 +12,7 @@ import {
   parseOfferingKey,
   type ReasoningCapabilities,
   type ReasoningChoice,
+  SIMPLE_ONLY_SLOT,
   SLOTS,
   type Slot,
   type SlotModelView,
@@ -159,6 +161,7 @@ export class ModelSlots {
     const now = this.now();
     const seen = new Set(state.seen);
     const notices: NewModelNotice[] = [];
+    const simpleOnlyKeys = new Set(state.simpleOnly ?? []);
     let changed = this.dropOldMarks(state, now);
     // History, and the news, belong to the model's own provider: every Pi
     // runtime also serves the person's models.json providers, which are not
@@ -174,7 +177,11 @@ export class ModelSlots {
         seen.add(key);
         state.seen.push(key);
         changed = true;
-        const seed = starterSlots(model.provider, model.id);
+        // A model that carries the fact before it is first served (a custom
+        // model's first checked Save) is placed at Simple, never anywhere else.
+        const seed = simpleOnlyKeys.has(key)
+          ? [SIMPLE_ONLY_SLOT]
+          : starterSlots(model.provider, model.id);
         if (seed.length > 0) state.assignments[key] = [...seed];
         if (hadHistory.has(model.provider) && listed.has(key)) {
           notices.push({
@@ -216,6 +223,7 @@ export class ModelSlots {
     /** What routing stands on: the person's placed models, or the fallback rung when none is available. */
     rung: RoutingRung;
   } {
+    const kept = new Set(this.read().simpleOnly ?? []);
     const assigned = this.slottedOf(available);
     if (assigned.length > 0) {
       return {
@@ -235,7 +243,7 @@ export class ModelSlots {
       const state = this.read();
       const hadAssignments = Object.keys(state.assignments).length > 0;
       return {
-        models: defaults,
+        models: narrowSimpleOnly(defaults, kept),
         rung: "starter",
         note: hadAssignments
           ? `no slotted model is available; using the starter map (${defaults.length})`
@@ -246,13 +254,19 @@ export class ModelSlots {
     const listed = this.listedOf(fallback);
     if (listed.length > 0) {
       return {
-        models: listed.map((model) => ({ ...model, slot: "medium" as const })),
+        models: narrowSimpleOnly(
+          listed.map((model) => ({ ...model, slot: "medium" as const })),
+          kept,
+        ),
         rung: "listed",
         note: "no slotted or starter-map model is available; using every listed model",
       };
     }
     return {
-      models: fallback.map((model) => ({ ...model, slot: "medium" as const })),
+      models: narrowSimpleOnly(
+        fallback.map((model) => ({ ...model, slot: "medium" as const })),
+        kept,
+      ),
       rung: "signed-in",
       note: "no slotted, starter-map or listed model is available; using every signed-in model",
     };
@@ -343,7 +357,7 @@ export class ModelSlots {
 
   /** The slots one offering sits in, empty when it is off. */
   slotsOf(ref: PiModelRef): Slot[] {
-    return this.read().assignments[offeringKey(ref)] ?? [];
+    return narrowedSlots(this.read(), offeringKey(ref));
   }
 
   /**
@@ -362,9 +376,9 @@ export class ModelSlots {
 
   /** Every slot the captain placed a named model at (`namedOfferings`); an Off offering adds none. */
   namedSlots(model: string): Slot[] {
-    const { assignments } = this.read();
+    const state = this.read();
     const slots = this.namedOfferings(model).flatMap((key) =>
-      Object.hasOwn(assignments, key) ? (assignments[key] ?? []) : [],
+      Object.hasOwn(state.assignments, key) ? narrowedSlots(state, key) : [],
     );
     return [...new Set(slots)];
   }
@@ -411,8 +425,12 @@ export class ModelSlots {
     const offered = this.offeredKeys();
     if (!offered.has(key)) return;
     const state = this.read();
+    if (on && slot !== SIMPLE_ONLY_SLOT && state.simpleOnly?.includes(key))
+      throw new Error(
+        m.settingsLevelsSimpleOnlyRefusal({ model: this.nameOf(parseOfferingKey(key)) }),
+      );
     if (!state.seen.includes(key)) state.seen.push(key);
-    const current = state.assignments[key] ?? [];
+    const current = narrowedSlots(state, key);
     const next = on
       ? current.includes(slot)
         ? current
@@ -422,6 +440,30 @@ export class ModelSlots {
     else delete state.assignments[key];
     // The person has placed it themselves: it is no longer news.
     dropMark(state, key);
+    this.write(state);
+  }
+
+  /**
+   * Keeps one offering to simple work, or lets it go (docs/routing.md,
+   * "Simple work only"). Turning it on leaves a placed model at Simple alone;
+   * a model in no level stays out, and one not yet served is placed at
+   * Simple when it first is. The key need not be served yet, so a
+   * model added to a saved connection can carry the fact ahead of its first
+   * checked Save.
+   */
+  setSimpleOnly(key: string, on: boolean): void {
+    const { provider, id } = parseOfferingKey(key);
+    if (!provider || !id) throw new Error("Name the model as provider/id.");
+    const state = this.read();
+    const kept = new Set(state.simpleOnly ?? []);
+    if (on) {
+      kept.add(key);
+      if ((state.assignments[key] ?? []).length > 0) state.assignments[key] = [SIMPLE_ONLY_SLOT];
+    } else {
+      kept.delete(key);
+    }
+    if (kept.size > 0) state.simpleOnly = [...kept].sort();
+    else delete state.simpleOnly;
     this.write(state);
   }
 
@@ -479,6 +521,10 @@ export class ModelSlots {
       if (key.startsWith(prefix)) dropMark(state, key);
     for (const key of Object.keys(state.reasoning ?? {}))
       if (key.startsWith(prefix)) delete state.reasoning?.[key];
+    if (state.simpleOnly) {
+      state.simpleOnly = state.simpleOnly.filter((key) => !key.startsWith(prefix));
+      if (state.simpleOnly.length === 0) delete state.simpleOnly;
+    }
     this.write(state);
   }
 
@@ -491,7 +537,9 @@ export class ModelSlots {
     for (const key of this.offeredKeys()) {
       const { provider, id } = parseOfferingKey(key);
       if (providerId && provider !== providerId) continue;
-      const seed = starterSlots(provider, id);
+      const seed = starterSlots(provider, id).filter(
+        (slot) => !state.simpleOnly?.includes(key) || slot === SIMPLE_ONLY_SLOT,
+      );
       if (seed.length > 0) state.assignments[key] = [...seed];
       else delete state.assignments[key];
     }
@@ -556,7 +604,8 @@ export class ModelSlots {
             : (catalogEntry(model.provider)?.name ?? model.provider),
           id: model.id,
           label: rowLabel(model, row?.label),
-          slots: state.assignments[key] ?? [],
+          slots: narrowedSlots(state, key),
+          ...(state.simpleOnly?.includes(key) ? { simpleOnly: true as const } : {}),
           ...(model.provider === "openai-codex"
             ? {
                 speed: state.speed?.[key] ?? "standard",
@@ -630,10 +679,12 @@ export class ModelSlots {
   /** One row per membership - an offering in two slots returns two rows. */
   private slottedOf(available: PiModelRef[]): SlottedRef[] {
     const state = this.read();
-    return available.flatMap((model) => {
-      const slots = state.assignments[offeringKey(model)] ?? [];
-      return slots.map((slot) => ({ ...model, slot }));
-    });
+    return narrowSimpleOnly(
+      available.flatMap((model) =>
+        narrowedSlots(state, offeringKey(model)).map((slot) => ({ ...model, slot })),
+      ),
+      new Set(state.simpleOnly ?? []),
+    );
   }
 
   private assignedInPool(): Set<string> {
@@ -686,6 +737,27 @@ export class ModelSlots {
   private write(state: ModelSlotsState): void {
     this.options.settings.setModelSlots(state);
   }
+}
+
+/**
+ * An offering's slots as the board and routing read them: a model kept to
+ * simple work sits at Simple only, whatever an older build or a hand-edited
+ * record left beside it.
+ */
+function narrowedSlots(state: ModelSlotsState, key: string): Slot[] {
+  const slots = state.assignments[key] ?? [];
+  return state.simpleOnly?.includes(key)
+    ? slots.filter((slot) => slot === SIMPLE_ONLY_SLOT)
+    : slots;
+}
+
+/** Tags each row of a model kept to simple work, which the ladder then keeps out of a fall to Simple. */
+function narrowSimpleOnly(rows: SlottedRef[], kept: ReadonlySet<string>): SlottedRef[] {
+  if (kept.size === 0) return rows;
+  return rows.flatMap((row) => {
+    if (!kept.has(offeringKey(row))) return [row];
+    return row.slot === SIMPLE_ONLY_SLOT ? [{ ...row, simpleOnly: true as const }] : [];
+  });
 }
 
 /** Whether an offering still carries the board's "new" mark at `now`. */

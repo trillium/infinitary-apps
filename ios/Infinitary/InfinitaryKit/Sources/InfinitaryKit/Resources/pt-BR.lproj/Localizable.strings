@@ -2810,6 +2810,7 @@
 "panelChangeCrewGrouping" = "Agrupar a animação da tripulação por projeto";
 "panelChangeCrewModelNames" = "Mostrar os nomes de modelo da tripulação";
 "panelChangeCrewReasoning" = "Quanto a tripulação pensa";
+"panelChangeCrewSimpleOnly" = "A configuração «Somente trabalho simples» de um modelo";
 "panelChangeCrewSlots" = "Os modelos da tripulação";
 "panelChangeCrewSlotsReset" = "Redefinir os modelos da tripulação";
 "panelChangeCrewSpeed" = "A velocidade da tripulação";
@@ -5483,6 +5484,10 @@
 "settingsLevelsRemoveAllLine" = "Ele deixa de executar %1$@ imediatamente.";
 "settingsLevelsRemoveAllNone" = "Ele não está em nenhum nível.";
 "settingsLevelsRemoveFromLevelOnly" = "Remover só de %1$@";
+"settingsLevelsSimpleOnly" = "Somente trabalho simples";
+"settingsLevelsSimpleOnlyLabel" = "Limitar %1$@ a trabalho simples";
+"settingsLevelsSimpleOnlyNote" = "Coloca este modelo somente em Simples. Normal, Difícil e Premium o recusam, e um pedido que cai para Simples o ignora. Um modelo fixado ou que você nomeie ainda o alcança.";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ está em Somente trabalho simples, então só pode ficar em Simples. Desative Somente trabalho simples no painel dele no quadro de modelos para colocá-lo em Normal, Difícil ou Premium.";
 "settingsLevelsTurnOff" = "Desafixar";
 "settingsLevelsTurnOffLabel" = "Desafixar %1$@";
 "settingsLevelsUsedAt" = "Executa %1$@.";

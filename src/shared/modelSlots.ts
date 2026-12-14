@@ -15,6 +15,9 @@ export const slotSchema = z.enum(["premium", "high", "medium", "low"]);
 export type Slot = z.infer<typeof slotSchema>;
 export const SLOTS: ReadonlyArray<Slot> = ["premium", "high", "medium", "low"];
 
+/** The one level a model kept to simple work may sit at (shown as Simple). */
+export const SIMPLE_ONLY_SLOT: Slot = "low";
+
 /** The slot automatic crewmate routing may never reach for. */
 export const PREMIUM_SLOT = "premium" as const;
 
@@ -103,6 +106,14 @@ export const modelSlotsStateSchema = z.object({
    * until the person changes the model's levels or it has had a week.
    */
   arrived: z.record(z.string(), z.number()).optional(),
+  /**
+   * Offerings kept to simple work (docs/routing.md, "Simple work only"),
+   * keyed provider/id like every other field, so any provider's model may
+   * carry it. An offering here sits only at `SIMPLE_ONLY_SLOT`. A build from
+   * before the fact drops it when it next writes the record, and still reads
+   * the offering at that one level, which is the narrower way to read it.
+   */
+  simpleOnly: z.array(z.string()).optional(),
 });
 export type ModelSlotsState = z.infer<typeof modelSlotsStateSchema>;
 
@@ -416,6 +427,8 @@ export const slotModelViewSchema = z.object({
   label: z.string(),
   /** empty = off (in no slot); may carry more than one. */
   slots: z.array(slotSchema),
+  /** Kept to simple work: the board places it only at Simple and routing never falls to it from another level. */
+  simpleOnly: z.boolean().optional(),
   reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
   speed: crewSpeedSchema.optional(),
   /** Union of fresh account capabilities, not a promise about a routed account. */

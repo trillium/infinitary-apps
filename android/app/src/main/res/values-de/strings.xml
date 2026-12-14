@@ -3264,6 +3264,7 @@
     <string name="panelChangeCrewGrouping">Crew-Animation nach Projekt gruppieren</string>
     <string name="panelChangeCrewModelNames">Modellnamen der Crew anzeigen</string>
     <string name="panelChangeCrewReasoning">Wie gründlich die Crew nachdenkt</string>
+    <string name="panelChangeCrewSimpleOnly">Die Einstellung „Nur einfache Arbeit“ eines Modells</string>
     <string name="panelChangeCrewSlots">Modelle der Crew</string>
     <string name="panelChangeCrewSlotsReset">Modelle der Crew zurücksetzen</string>
     <string name="panelChangeCrewSpeed">Tempo der Crew</string>
@@ -6313,6 +6314,10 @@
     <string name="settingsLevelsRemoveAllLine">Es übernimmt sofort keine %1$s mehr.</string>
     <string name="settingsLevelsRemoveAllNone">Es ist in keiner Stufe.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Nur aus %1$s entfernen</string>
+    <string name="settingsLevelsSimpleOnly">Nur einfache Arbeit</string>
+    <string name="settingsLevelsSimpleOnlyLabel">%1$s auf einfache Arbeit beschränken</string>
+    <string name="settingsLevelsSimpleOnlyNote">Setzt dieses Modell nur auf Einfach. Normal, Schwer und Premium lehnen es ab, und eine Anfrage, die auf Einfach zurückfällt, überspringt es. Ein Anheften oder ein von Ihnen genanntes Modell erreicht es weiterhin.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s ist auf „Nur einfache Arbeit“ gesetzt und kann daher nur auf Einfach stehen. Schalten Sie „Nur einfache Arbeit“ im Bereich des Modells auf der Modelltafel aus, um es auf Normal, Schwer oder Premium zu setzen.</string>
     <string name="settingsLevelsTurnOff">Nicht mehr anheften</string>
     <string name="settingsLevelsTurnOffLabel">%1$s nicht mehr anheften</string>
     <string name="settingsLevelsUsedAt">Übernimmt %1$s.</string>

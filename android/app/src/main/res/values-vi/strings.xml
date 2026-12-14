@@ -3151,6 +3151,7 @@
     <string name="panelChangeCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn theo dự án</string>
     <string name="panelChangeCrewModelNames">Hiện tên mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewReasoning">Mức suy luận của thủy thủ đoàn</string>
+    <string name="panelChangeCrewSimpleOnly">Cài đặt «Chỉ việc đơn giản» của một mô hình</string>
     <string name="panelChangeCrewSlots">Các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSpeed">Tốc độ của thủy thủ đoàn</string>
@@ -6106,6 +6107,10 @@
     <string name="settingsLevelsRemoveAllLine">Mô hình sẽ ngừng nhận %1$s ngay lập tức.</string>
     <string name="settingsLevelsRemoveAllNone">Mô hình này chưa thuộc mức nào.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Chỉ gỡ khỏi mức %1$s</string>
+    <string name="settingsLevelsSimpleOnly">Chỉ việc đơn giản</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Giới hạn %1$s ở việc đơn giản</string>
+    <string name="settingsLevelsSimpleOnlyNote">Chỉ đặt mô hình này ở mức Đơn giản. Các mức Thường, Khó và Cao cấp từ chối nó, và yêu cầu rơi xuống Đơn giản sẽ bỏ qua nó. Mô hình đã ghim hoặc do bạn nêu tên vẫn dùng được.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s đang để Chỉ việc đơn giản nên chỉ có thể ở mức Đơn giản. Hãy tắt Chỉ việc đơn giản trong bảng của mô hình trên bảng Mô hình để đặt nó ở Thường, Khó hoặc Cao cấp.</string>
     <string name="settingsLevelsTurnOff">Bỏ ghim</string>
     <string name="settingsLevelsTurnOffLabel">Bỏ ghim %1$s</string>
     <string name="settingsLevelsUsedAt">Đang dùng cho %1$s.</string>

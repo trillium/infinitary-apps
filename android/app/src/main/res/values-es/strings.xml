@@ -3377,6 +3377,7 @@
     <string name="panelChangeCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>
     <string name="panelChangeCrewModelNames">Mostrar los nombres de modelo de la tripulación</string>
     <string name="panelChangeCrewReasoning">Cuánto piensa la tripulación</string>
+    <string name="panelChangeCrewSimpleOnly">El ajuste «Solo trabajo simple» de un modelo</string>
     <string name="panelChangeCrewSlots">Los modelos de la tripulación</string>
     <string name="panelChangeCrewSlotsReset">Restablecer los modelos de la tripulación</string>
     <string name="panelChangeCrewSpeed">La velocidad de la tripulación</string>
@@ -6520,6 +6521,10 @@
     <string name="settingsLevelsRemoveAllLine">Deja de realizar %1$s de inmediato.</string>
     <string name="settingsLevelsRemoveAllNone">No está en ningún nivel.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">Quitar solo de %1$s</string>
+    <string name="settingsLevelsSimpleOnly">Solo trabajo simple</string>
+    <string name="settingsLevelsSimpleOnlyLabel">Limitar %1$s al trabajo simple</string>
+    <string name="settingsLevelsSimpleOnlyNote">Coloca este modelo solo en Simple. Normal, Difícil y Premium lo rechazan, y una solicitud que cae a Simple lo omite. Un modelo fijado o que usted nombre sigue llegando a él.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s está en Solo trabajo simple, así que solo puede estar en Simple. Desactive Solo trabajo simple en su panel del tablero de modelos para colocarlo en Normal, Difícil o Premium.</string>
     <string name="settingsLevelsTurnOff">Desfijar</string>
     <string name="settingsLevelsTurnOffLabel">Desfijar %1$s</string>
     <string name="settingsLevelsUsedAt">Realiza %1$s.</string>

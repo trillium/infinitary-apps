@@ -243,6 +243,13 @@ When the server states no sizes at all, a model whose reasoning profile lists th
 **Save** checks each model before your crew can use it.
 You then choose on the **Models** board whether your crew uses these models.
 
+### Keeping a model to simple work
+
+Switch on **Simple work only** on a model's line in its connection, or in its panel on the **Models** board, to keep it to your simplest tasks, such as a free model on your own computer.
+The board then places that model only at **Simple** and refuses **Normal**, **Hard** and **Premium** for it, saying where to switch it off.
+When a **Normal** or **Premium** task falls back to **Simple**, your crew skips that model; a model you pin or name still reaches it.
+Switch it off in either place to place the model anywhere again.
+
 ### Your organization's certificates
 
 If your organization's server uses a certificate from its own certificate authority, **Save** says the server's certificate could not be verified and shows **Organization certificates**.

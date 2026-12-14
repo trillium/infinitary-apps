@@ -21,6 +21,7 @@
   "panelChangeCrewGrouping": "Crew-Animation nach Projekt gruppieren",
   "panelChangeCrewModelNames": "Modellnamen der Crew anzeigen",
   "panelChangeCrewReasoning": "Wie gründlich die Crew nachdenkt",
+  "panelChangeCrewSimpleOnly": "Die Einstellung „Nur einfache Arbeit“ eines Modells",
   "panelChangeCrewSlots": "Modelle der Crew",
   "panelChangeCrewSlotsReset": "Modelle der Crew zurücksetzen",
   "panelChangeCrewSpeed": "Tempo der Crew",

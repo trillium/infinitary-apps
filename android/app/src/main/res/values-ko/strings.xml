@@ -3151,6 +3151,7 @@
     <string name="panelChangeCrewGrouping">크루 애니메이션을 프로젝트별로 묶기</string>
     <string name="panelChangeCrewModelNames">크루의 모델 이름 표시</string>
     <string name="panelChangeCrewReasoning">크루의 사고 수준</string>
+    <string name="panelChangeCrewSimpleOnly">모델의 \'간단한 작업만\' 설정</string>
     <string name="panelChangeCrewSlots">크루의 모델</string>
     <string name="panelChangeCrewSlotsReset">크루 모델 초기화</string>
     <string name="panelChangeCrewSpeed">크루의 속도</string>
@@ -6106,6 +6107,10 @@
     <string name="settingsLevelsRemoveAllLine">즉시 %1$s 담당을 중지합니다.</string>
     <string name="settingsLevelsRemoveAllNone">어느 수준에도 없어요.</string>
     <string name="settingsLevelsRemoveFromLevelOnly">%1$s에서만 빼기</string>
+    <string name="settingsLevelsSimpleOnly">간단한 작업만</string>
+    <string name="settingsLevelsSimpleOnlyLabel">%1$s을(를) 간단한 작업으로 제한</string>
+    <string name="settingsLevelsSimpleOnlyNote">이 모델을 간단에만 배치합니다. 보통, 어려움, 프리미엄은 이 모델을 거부하고, 간단으로 내려온 요청도 건너뜁니다. 고정했거나 직접 이름을 지정한 모델은 계속 사용할 수 있습니다.</string>
+    <string name="settingsLevelsSimpleOnlyRefusal">%1$s은(는) 간단한 작업만으로 설정되어 있어 간단에만 둘 수 있습니다. 보통, 어려움, 프리미엄에 두려면 모델 보드의 해당 패널에서 간단한 작업만을 끄세요.</string>
     <string name="settingsLevelsTurnOff">고정 해제</string>
     <string name="settingsLevelsTurnOffLabel">%1$s 고정 해제</string>
     <string name="settingsLevelsUsedAt">%1$s을 담당합니다.</string>

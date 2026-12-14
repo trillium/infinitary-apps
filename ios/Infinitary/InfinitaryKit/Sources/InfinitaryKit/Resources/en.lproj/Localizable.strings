@@ -2810,6 +2810,7 @@
 "panelChangeCrewGrouping" = "Group the crew animation by project";
 "panelChangeCrewModelNames" = "Show the crew's model names";
 "panelChangeCrewReasoning" = "How hard the crew thinks";
+"panelChangeCrewSimpleOnly" = "A model's Simple work only setting";
 "panelChangeCrewSlots" = "The crew's models";
 "panelChangeCrewSlotsReset" = "Reset the crew's models";
 "panelChangeCrewSpeed" = "The crew's speed";
@@ -5483,6 +5484,10 @@
 "settingsLevelsRemoveAllLine" = "It stops taking %1$@ at once.";
 "settingsLevelsRemoveAllNone" = "It is not in any level.";
 "settingsLevelsRemoveFromLevelOnly" = "Remove from %1$@ only";
+"settingsLevelsSimpleOnly" = "Simple work only";
+"settingsLevelsSimpleOnlyLabel" = "Keep %1$@ to simple work";
+"settingsLevelsSimpleOnlyNote" = "Places this model at Simple only. Normal, Hard and Premium refuse it, and a request that falls back to Simple skips it. A pin or a model you name still reaches it.";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ is set to Simple work only, so it can only sit at Simple. Turn off Simple work only in its panel on the Models board to place it at Normal, Hard or Premium.";
 "settingsLevelsTurnOff" = "Unpin";
 "settingsLevelsTurnOffLabel" = "Unpin %1$@";
 "settingsLevelsUsedAt" = "Takes %1$@.";

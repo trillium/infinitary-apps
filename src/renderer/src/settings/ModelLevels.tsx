@@ -177,6 +177,7 @@ export function ModelLevels({
   isPinned,
   onTogglePin,
   onSetSlotMembership,
+  onSetSimpleOnly,
   onSetReasoning,
   onSetSpeed,
 }: {
@@ -189,9 +190,13 @@ export function ModelLevels({
   /** Resolves false when the write was refused, so a move stops after its first half. */
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
+  /** Keeps one model to simple work, or lets it go (docs/routing.md, "Simple work only"). */
+  onSetSimpleOnly?: (key: string, on: boolean) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  // The model whose refused level a person pressed, shown its reason beside the checks.
+  const [refusedKey, setRefusedKey] = useState<string | null>(null);
   const [addingTo, setAddingTo] = useState<Slot | null>(null);
   /** What the open picker's search holds; cleared whenever a picker opens or closes. */
   const [pickerQuery, setPickerQuery] = useState("");
@@ -412,7 +417,9 @@ export function ModelLevels({
     // Everything not already HERE - a model already in another level may
     // still be added to this one, so the picker excludes only membership
     // in `slot` itself, not membership elsewhere.
-    const addableModels = models.filter((model) => !model.slots.includes(slot));
+    // A model kept to Simple work is left out above Simple, where the host would refuse it.
+    const keptAway = (model: SlotModelView) => model.simpleOnly === true && slot !== "low";
+    const addableModels = models.filter((model) => !model.slots.includes(slot) && !keptAway(model));
     const query = pickerOpen ? pickerQuery.trim() : "";
     const listedMatches = query
       ? addableModels.filter((model) => matchesQuery(model, query))
@@ -420,7 +427,9 @@ export function ModelLevels({
     // The rest of what the subscriptions serve is reachable by name only:
     // it shows only for a query, and choosing one keeps it listed.
     const moreMatches = query
-      ? byName.filter((model) => matchesQuery(model, query)).slice(0, BY_NAME_LIMIT)
+      ? byName
+          .filter((model) => !keptAway(model) && matchesQuery(model, query))
+          .slice(0, BY_NAME_LIMIT)
       : [];
     const pickerRow = (model: SlotModelView) => (
       <button
@@ -599,6 +608,7 @@ export function ModelLevels({
           <span className="fm-models-label">{m.settingsLevelsPanelLevels()}</span>
           {SLOTS.map((slot) => {
             const used = model.slots.includes(slot);
+            const refused = model.simpleOnly === true && slot !== "low";
             return (
               // biome-ignore lint/a11y/useSemanticElements: a native checkbox cannot hold the level badge it is drawn with
               <button
@@ -606,13 +616,21 @@ export function ModelLevels({
                 type="button"
                 role="checkbox"
                 aria-checked={used}
+                aria-disabled={refused || undefined}
                 aria-label={m.settingsLevelsPanelUseAt({
                   model: model.label,
                   level: levelList([slot]),
                 })}
                 className="fm-models-check"
                 style={{ "--level": SLOT_COLOR[slot] } as React.CSSProperties}
-                onClick={() => void onSetSlotMembership(key, slot, !used)}
+                onClick={() => {
+                  if (refused) {
+                    setRefusedKey(key);
+                    return;
+                  }
+                  setRefusedKey(null);
+                  void onSetSlotMembership(key, slot, !used);
+                }}
               >
                 <span className="fm-models-box" />
                 <SlotBadge slot={slot} />
@@ -620,7 +638,28 @@ export function ModelLevels({
             );
           })}
         </fieldset>
+        {model.simpleOnly === true && refusedKey === key && (
+          <p role="status" className="fm-models-hint">
+            {m.settingsLevelsSimpleOnlyRefusal({ model: model.label })}
+          </p>
+        )}
         <SpeedControl model={model} onSave={onSetSpeed} />
+        {onSetSimpleOnly && (
+          <div className="fm-models-panel-row">
+            <div>
+              <span>{m.settingsLevelsSimpleOnly()}</span>
+              <span>{m.settingsLevelsSimpleOnlyNote()}</span>
+            </div>
+            <Switch
+              checked={model.simpleOnly === true}
+              aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.label })}
+              onChange={() => {
+                setRefusedKey(null);
+                void onSetSimpleOnly(key, model.simpleOnly !== true);
+              }}
+            />
+          </div>
+        )}
         <div className="fm-models-panel-row">
           <div>
             <span>

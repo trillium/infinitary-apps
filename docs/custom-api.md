@@ -184,7 +184,8 @@ This is a transport lifetime, not the account Pause policy.
    Cancellation aborts and prevents late proof/activation.
 6. Checked save is **unselected**.
    The Settings list shows one block per connection: name, address, an **Unencrypted** tag for HTTP, a **Token command** tag when selected, status and any token-renewal failure instructions, then Edit, Pause and Disconnect, and one line per model with its status, a **Reads pictures** tag when proved, a **Reasons on its own** tag when its check saw it reason with nothing sent, and a first mate choice; a locked control says why.
-   Crew use is set only on the Models board, which shows whenever any model can be placed, a custom API's alone included.
+   Crew use is set on the Models board, which shows whenever any model can be placed, a custom API's alone included; the one other control is a checked model's **Simple work only** switch on its line, which keeps the model to Simple and is the same fact the board's model panel switches (`docs/routing.md`, "Slots").
+   The fact is saved by provider and model id in the slot record, not in the connection, so editing or re-checking the model never changes it, and Disconnect forgets it with the connection's other slot metadata (`ModelSlots.forgetProvider`).
    Paused/unchecked/unplaced custom models never enter fallback/background pools.
    Crew-only placement does not open first setup.
    The existing first mate selector/readiness refresh through the typed `inf:models:changed` push (protocol 1.41), which also refreshes the custom list.

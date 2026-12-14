@@ -2810,6 +2810,7 @@
 "panelChangeCrewGrouping" = "クルーのアニメーションをプロジェクトごとにまとめる";
 "panelChangeCrewModelNames" = "クルーのモデル名を表示";
 "panelChangeCrewReasoning" = "クルーの思考の深さ";
+"panelChangeCrewSimpleOnly" = "モデルの「簡単な作業のみ」設定";
 "panelChangeCrewSlots" = "クルーのモデル";
 "panelChangeCrewSlotsReset" = "クルーのモデルをリセット";
 "panelChangeCrewSpeed" = "クルーの速度";
@@ -5483,6 +5484,10 @@
 "settingsLevelsRemoveAllLine" = "すぐに%1$@の担当をやめます。";
 "settingsLevelsRemoveAllNone" = "どのレベルにも入っていません。";
 "settingsLevelsRemoveFromLevelOnly" = "%1$@ からのみ外す";
+"settingsLevelsSimpleOnly" = "簡単な作業のみ";
+"settingsLevelsSimpleOnlyLabel" = "%1$@を簡単な作業に限定する";
+"settingsLevelsSimpleOnlyNote" = "このモデルを「簡単」にのみ置きます。「普通」「難しい」「プレミアム」では受け付けず、「簡単」に下がった依頼でも対象外になります。固定したモデルや名前を指定したモデルには引き続き届きます。";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@は「簡単な作業のみ」に設定されているため、「簡単」にしか置けません。「普通」「難しい」「プレミアム」に置くには、モデルボードのパネルで「簡単な作業のみ」をオフにしてください。";
 "settingsLevelsTurnOff" = "固定を解除";
 "settingsLevelsTurnOffLabel" = "%1$@ の固定を解除";
 "settingsLevelsUsedAt" = "%1$@を担当します。";

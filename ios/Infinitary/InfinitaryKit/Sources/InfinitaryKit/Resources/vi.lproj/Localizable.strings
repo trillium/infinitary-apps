@@ -2810,6 +2810,7 @@
 "panelChangeCrewGrouping" = "Nhóm hoạt ảnh thủy thủ đoàn theo dự án";
 "panelChangeCrewModelNames" = "Hiện tên mô hình của thủy thủ đoàn";
 "panelChangeCrewReasoning" = "Mức suy luận của thủy thủ đoàn";
+"panelChangeCrewSimpleOnly" = "Cài đặt «Chỉ việc đơn giản» của một mô hình";
 "panelChangeCrewSlots" = "Các mô hình của thủy thủ đoàn";
 "panelChangeCrewSlotsReset" = "Đặt lại các mô hình của thủy thủ đoàn";
 "panelChangeCrewSpeed" = "Tốc độ của thủy thủ đoàn";
@@ -5483,6 +5484,10 @@
 "settingsLevelsRemoveAllLine" = "Mô hình sẽ ngừng nhận %1$@ ngay lập tức.";
 "settingsLevelsRemoveAllNone" = "Mô hình này chưa thuộc mức nào.";
 "settingsLevelsRemoveFromLevelOnly" = "Chỉ gỡ khỏi mức %1$@";
+"settingsLevelsSimpleOnly" = "Chỉ việc đơn giản";
+"settingsLevelsSimpleOnlyLabel" = "Giới hạn %1$@ ở việc đơn giản";
+"settingsLevelsSimpleOnlyNote" = "Chỉ đặt mô hình này ở mức Đơn giản. Các mức Thường, Khó và Cao cấp từ chối nó, và yêu cầu rơi xuống Đơn giản sẽ bỏ qua nó. Mô hình đã ghim hoặc do bạn nêu tên vẫn dùng được.";
+"settingsLevelsSimpleOnlyRefusal" = "%1$@ đang để Chỉ việc đơn giản nên chỉ có thể ở mức Đơn giản. Hãy tắt Chỉ việc đơn giản trong bảng của mô hình trên bảng Mô hình để đặt nó ở Thường, Khó hoặc Cao cấp.";
 "settingsLevelsTurnOff" = "Bỏ ghim";
 "settingsLevelsTurnOffLabel" = "Bỏ ghim %1$@";
 "settingsLevelsUsedAt" = "Đang dùng cho %1$@.";

@@ -1188,6 +1188,7 @@ export type PanelChangeSetting =
   | "crew-grouping"
   | "crew-model-names"
   | "crew-reasoning"
+  | "crew-simple-only"
   | "crew-slots"
   | "crew-slots-reset"
   | "crew-speed"

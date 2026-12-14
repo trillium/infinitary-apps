@@ -72,7 +72,11 @@ import { capabilityMiss, type ModelCapabilityLookup, type TurnNeeds } from "./ca
 export type PiModelRef = { provider: string; id: string };
 
 /** A routable model carrying the slot the user (or the starter map) placed it in. */
-export type SlottedRef = PiModelRef & { slot: Slot };
+export type SlottedRef = PiModelRef & {
+  slot: Slot;
+  /** Kept to simple work: the ladder skips it on a fall to Simple from another level. */
+  simpleOnly?: true;
+};
 
 export type RoutingInput = {
   /**
@@ -420,6 +424,11 @@ export function route(input: RoutingInput): RoutingDecision {
     provider: servedProviderOf(model.provider),
     id: model.id,
   });
+  const simpleOnly = new Set(
+    (input.slotted ?? [])
+      .filter((model) => model.simpleOnly)
+      .map((model) => `${model.provider}/${model.id}`),
+  );
   const slotsOf = (ref: PiModelRef): Slot[] | undefined => {
     if (!slots) return ["medium"];
     return slots.get(`${ref.provider}/${ref.id}`);
@@ -554,6 +563,9 @@ export function route(input: RoutingInput): RoutingDecision {
       : { emptyBucket: true as const };
 
   for (const candidateSlot of BUCKET_FALLBACK[bucket]) {
+    // A model kept to simple work serves a Simple request, never a Normal or
+    // Premium one that fell to Simple; a pin or a named model skips the ladder.
+    const fellToSimple = candidateSlot === "low" && bucket !== "low";
     const inSlot: {
       model: { provider: string; id: string } & BandRank;
       ref: PiModelRef;
@@ -570,6 +582,15 @@ export function route(input: RoutingInput): RoutingDecision {
         return [];
       }
       if (!memberSlots.includes(candidateSlot)) return [];
+      if (fellToSimple && simpleOnly.has(`${ref.provider}/${ref.id}`)) {
+        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        skipped.push(
+          `skipped ${ref.provider}/${ref.id}: kept to simple work, and this ${bucket} request fell to simple`,
+        );
+        // i18n-exempt: a routing record's candidate status, read by the first mate's model, never shown as is.
+        mark(ref, "skipped: kept to simple work");
+        return [];
+      }
       // A spent allowance stays out unless its account keeps going on
       // credits: then it routes in the last band (INF-4104 piece 2).
       if (allowanceSpent(model)) {
@@ -601,6 +622,14 @@ export function route(input: RoutingInput): RoutingDecision {
       // A model the catalog describes was weighed above, with its reading.
       if (seenExtra.has(key) || catalogKeys.has(key)) continue;
       if (!slots?.get(key)?.includes(candidateSlot)) continue;
+      if (fellToSimple && simpleOnly.has(key)) {
+        seenExtra.add(key);
+        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        skipped.push(
+          `skipped ${key}: kept to simple work, and this ${bucket} request fell to simple`,
+        );
+        continue;
+      }
       seenExtra.add(key);
       const miss = capabilityMiss({
         ref,

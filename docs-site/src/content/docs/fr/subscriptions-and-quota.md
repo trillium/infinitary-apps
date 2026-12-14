@@ -28,6 +28,8 @@ source:
     "8db1c0aa66b73938"
   "#custom-api":
     "2e1518e1d11daa32"
+  "#keeping-a-model-to-simple-work":
+    "bb07c7e1c0b2fab3"
   "#your-organizations-certificates":
     "59b035e615342af2"
   "#reasoning-on-your-own-server":
@@ -291,6 +293,13 @@ Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sor
 Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonnement en indique dans le catalogue propose **Utiliser ces tailles**, qui remplit les deux pour que vous les modifiiez ; les limites de votre serveur peuvent être plus basses que celles du catalogue.
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.
+
+### Limiter un modèle au travail simple {#keeping-a-model-to-simple-work}
+
+Activez **Travail simple uniquement** sur la ligne d’un modèle dans sa connexion, ou dans son panneau du tableau **Modèles**, pour le réserver à vos tâches les plus simples, comme un modèle gratuit sur votre propre ordinateur.
+Le tableau ne le place alors qu’en **Simple** et le refuse en **Normale**, **Difficile** et **Premium**, en indiquant où le désactiver.
+Lorsqu’une tâche **Normale** ou **Premium** retombe en **Simple**, votre équipage ignore ce modèle ; un modèle que vous épinglez ou nommez l’atteint toujours.
+Désactivez-le à l’un des deux endroits pour pouvoir de nouveau le placer n’importe où.
 
 ### Les certificats de votre organisation {#your-organizations-certificates}
 

@@ -1279,6 +1279,11 @@
     <string name="commandCardsShowFilesWords">tác vụ, hồ sơ, tab, tệp, ảnh, bản ghi, tải xuống</string>
     <string name="commandCardsShowInfo">Hiện Thông tin</string>
     <string name="commandCardsShowInfoWords">tác vụ, hồ sơ, tab, thẻ mục, mở</string>
+    <string name="commandCardsSnooze">Hoãn thẻ</string>
+    <string name="commandCardsSnoozeHour">Hoãn thẻ 1 giờ</string>
+    <string name="commandCardsSnoozeTomorrow">Hoãn thẻ đến ngày mai</string>
+    <string name="commandCardsSnoozeTonight">Hoãn thẻ đến tối nay</string>
+    <string name="commandCardsSnoozeWords">sau, nhắc, hoãn, trì hoãn, ẩn</string>
     <string name="commandCardsSound">Phát hoặc tạm dừng âm thanh của thẻ</string>
     <string name="commandCardsSoundWords">thẻ, âm thanh, nghe, phát, tạm dừng, thuyết minh</string>
     <string name="commandCardsThread">Hiện hoặc ẩn chuỗi trao đổi của thẻ</string>
@@ -2861,6 +2866,7 @@
     <string name="nowPanelRowNoNewWork">không nhận việc mới</string>
     <string name="nowPanelRowPutOff">đã hoãn</string>
     <string name="nowPanelRowRestarting">đang khởi chạy lại</string>
+    <string name="nowPanelRowSnoozedUntil">Hoãn đến %1$s</string>
     <string name="nowPanelRowStart">Bắt đầu</string>
     <string name="nowPanelRowStarting">đang khởi chạy</string>
     <string name="nowPanelRowTryAgain">Thử lại</string>
@@ -4237,6 +4243,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">Hiện không có bản cập nhật nào đang lưu công việc</string>
     <string name="refuseNoUpdateWasLetGo">Không có bản cập nhật nào bị bỏ qua</string>
     <string name="refuseNothingIsBeingFound">Không có nội dung nào đang được tìm trong thẻ này</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Chỉ có thể hoãn thẻ đang mở</string>
     <string name="refuseOnlyOneFirstMate">Ở đây chỉ giữ một thuyền phó</string>
     <string name="refuseRunbooksFolderOn">Thư mục quy trình của bạn nằm trên %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Bí mật không có trong bản dựng này</string>
@@ -4275,6 +4282,7 @@
     <string name="refuseThisCardIsWorking">Thẻ này đang xử lý</string>
     <string name="refuseThisCardTakesNoReply">Thẻ này không nhận phản hồi</string>
     <string name="refuseThisIsTheOnlyCard">Đây là thẻ duy nhất</string>
+    <string name="refuseTonightIsOfferedUntil8">Lựa chọn tối nay có từ 4:00 đến 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">Cập nhật đã tắt trong bản dựng này</string>
     <string name="resetCommandDone">Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.</string>
     <string name="resetCommandHelp">Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.</string>
@@ -7397,6 +7405,7 @@
     <string name="uiCardPutEveryCardAside">Gác tất cả thẻ sang một bên</string>
     <string name="uiCardPutEveryCardAsideRest">Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi</string>
     <string name="uiCardRestore">Khôi phục kích thước thẻ</string>
+    <string name="uiCardSnoozedUntil">Hoãn đến %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="other">%1$s mới</item>
     </plurals>
@@ -7461,6 +7470,10 @@
     <string name="uiSlotLow">Đơn giản</string>
     <string name="uiSlotMedium">Thường</string>
     <string name="uiSlotPremium">Cao cấp</string>
+    <string name="uiSnoozeHour">1 giờ</string>
+    <string name="uiSnoozeMenuLabel">Hoãn thẻ đến</string>
+    <string name="uiSnoozeTomorrow">Ngày mai</string>
+    <string name="uiSnoozeTonight">Tối nay</string>
     <string name="uiSubscriptionPinModel">Ghim mô hình</string>
     <string name="uiSubscriptionUnpinModel">Bỏ ghim mô hình</string>
     <string name="uiTaskFactsAllDone">Đã xong hết</string>

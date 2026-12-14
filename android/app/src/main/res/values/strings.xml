@@ -1337,6 +1337,11 @@
     <string name="commandCardsShowFilesWords">task, record, tab, files, pictures, recordings, downloads</string>
     <string name="commandCardsShowInfo">Show Info</string>
     <string name="commandCardsShowInfoWords">task, record, tab, open</string>
+    <string name="commandCardsSnooze">Snooze card</string>
+    <string name="commandCardsSnoozeHour">Snooze card for 1 hour</string>
+    <string name="commandCardsSnoozeTomorrow">Snooze card until tomorrow</string>
+    <string name="commandCardsSnoozeTonight">Snooze card until tonight</string>
+    <string name="commandCardsSnoozeWords">later, remind, defer, postpone, put off, hide, sleep</string>
     <string name="commandCardsSound">Play or pause the card\'s sound</string>
     <string name="commandCardsSoundWords">card, sound, audio, listen, play, pause, narration</string>
     <string name="commandCardsThread">Show or hide the card\'s thread</string>
@@ -2960,6 +2965,7 @@
     <string name="nowPanelRowNoNewWork">takes no new work</string>
     <string name="nowPanelRowPutOff">put off</string>
     <string name="nowPanelRowRestarting">restarting</string>
+    <string name="nowPanelRowSnoozedUntil">Snoozed until %1$s</string>
     <string name="nowPanelRowStart">Start</string>
     <string name="nowPanelRowStarting">starting</string>
     <string name="nowPanelRowTryAgain">Try again</string>
@@ -4402,6 +4408,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>
     <string name="refuseNoUpdateWasLetGo">No update was let go</string>
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
     <string name="refuseRunbooksFolderOn">Your runbooks folder is on %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets is not in this build</string>
@@ -4440,6 +4447,7 @@
     <string name="refuseThisCardIsWorking">This card is working</string>
     <string name="refuseThisCardTakesNoReply">This card takes no reply</string>
     <string name="refuseThisIsTheOnlyCard">This is the only card</string>
+    <string name="refuseTonightIsOfferedUntil8">Tonight is offered from 4:00 AM until 8:00 PM</string>
     <string name="refuseUpdatesAreOffInThisBuild">Updates are off in this build</string>
     <string name="resetCommandDone">Infinitary is reset. It opens on the welcome screen next time.</string>
     <string name="resetCommandHelp">Deletes everything Infinitary keeps here, once you confirm it is you.</string>
@@ -7629,6 +7637,7 @@
     <string name="uiCardPutEveryCardAside">Put every card aside</string>
     <string name="uiCardPutEveryCardAsideRest">Put every card aside · each waits in Tasks, back when it changes</string>
     <string name="uiCardRestore">Restore card</string>
+    <string name="uiCardSnoozedUntil">Snoozed until %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s new</item>
         <item quantity="other">%1$s new</item>
@@ -7694,6 +7703,10 @@
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normal</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 hour</string>
+    <string name="uiSnoozeMenuLabel">Snooze card until</string>
+    <string name="uiSnoozeTomorrow">Tomorrow</string>
+    <string name="uiSnoozeTonight">Tonight</string>
     <string name="uiSubscriptionPinModel">Pin model</string>
     <string name="uiSubscriptionUnpinModel">Unpin model</string>
     <string name="uiTaskFactsAllDone">All done</string>

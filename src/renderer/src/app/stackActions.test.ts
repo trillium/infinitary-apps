@@ -1116,6 +1116,20 @@ describe("put every card aside or bring them back (INF-4002)", () => {
     ]);
   });
 
+  // Snooze: the empty stack's way back brings put-aside cards, never a sleeping one.
+  it("leaves a snoozed card asleep when bringing every put-aside card back", () => {
+    const aside = card({ id: "aside", status: "ready" });
+    const asleep = card({ id: "asleep", status: "ready" });
+    const minimize = vi.fn(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { cards: { minimize, list: async () => [] } } });
+    state().applyCards([
+      { ...aside, minimized: true },
+      { ...asleep, minimized: true, snoozedUntil: Date.now() + 3_600_000 },
+    ]);
+    state().bringBackEveryCard();
+    expect(minimize.mock.calls).toEqual([["aside", false]]);
+  });
+
   it("returns to the resting list when bringing back multiple put-aside cards in list view", async () => {
     const first = card({ id: "first", status: "ready" });
     const second = card({ id: "second", status: "ready" });

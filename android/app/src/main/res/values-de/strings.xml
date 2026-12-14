@@ -1337,6 +1337,11 @@
     <string name="commandCardsShowFilesWords">Aufgabe, Protokoll, Tab, Dateien, Bilder, Aufnahmen, Downloads</string>
     <string name="commandCardsShowInfo">Info anzeigen</string>
     <string name="commandCardsShowInfoWords">Aufgabe, Protokoll, Tab, öffnen</string>
+    <string name="commandCardsSnooze">Karte zurückstellen</string>
+    <string name="commandCardsSnoozeHour">Karte 1 Stunde zurückstellen</string>
+    <string name="commandCardsSnoozeTomorrow">Karte bis morgen zurückstellen</string>
+    <string name="commandCardsSnoozeTonight">Karte bis heute Abend zurückstellen</string>
+    <string name="commandCardsSnoozeWords">später, erinnern, aufschieben, verschieben, ausblenden</string>
     <string name="commandCardsSound">Ton der Karte abspielen oder anhalten</string>
     <string name="commandCardsSoundWords">Karte, Ton, Audio, anhören, abspielen, anhalten, Sprecher</string>
     <string name="commandCardsThread">Verlauf der Karte ein- oder ausblenden</string>
@@ -2960,6 +2965,7 @@
     <string name="nowPanelRowNoNewWork">nimmt keine neue Arbeit an</string>
     <string name="nowPanelRowPutOff">verschoben</string>
     <string name="nowPanelRowRestarting">wird neu gestartet</string>
+    <string name="nowPanelRowSnoozedUntil">Zurückgestellt bis %1$s</string>
     <string name="nowPanelRowStart">Starten</string>
     <string name="nowPanelRowStarting">startet</string>
     <string name="nowPanelRowTryAgain">Erneut versuchen</string>
@@ -4402,6 +4408,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">Gerade sichert kein Update Arbeit</string>
     <string name="refuseNoUpdateWasLetGo">Kein Update wurde zurückgestellt</string>
     <string name="refuseNothingIsBeingFound">In dieser Karte wird gerade nichts gesucht</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Nur eine offene Karte kann zurückgestellt werden</string>
     <string name="refuseOnlyOneFirstMate">Hier gibt es nur einen ersten Offizier</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
@@ -4440,6 +4447,7 @@
     <string name="refuseThisCardIsWorking">Diese Karte arbeitet gerade</string>
     <string name="refuseThisCardTakesNoReply">Diese Karte nimmt keine Antwort an</string>
     <string name="refuseThisIsTheOnlyCard">Das ist die einzige Karte</string>
+    <string name="refuseTonightIsOfferedUntil8">Heute Abend gibt es von 4:00 bis 20:00 Uhr</string>
     <string name="refuseUpdatesAreOffInThisBuild">Updates sind in diesem Build ausgeschaltet</string>
     <string name="resetCommandDone">Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.</string>
     <string name="resetCommandHelp">Löscht alles, was Infinitary hier aufbewahrt, sobald du bestätigst, dass du es bist.</string>
@@ -7629,6 +7637,7 @@
     <string name="uiCardPutEveryCardAside">Alle Karten beiseitelegen</string>
     <string name="uiCardPutEveryCardAsideRest">Alle Karten beiseitelegen · jede wartet in Aufgaben, kommt zurück, sobald sich etwas ändert</string>
     <string name="uiCardRestore">Karte wiederherstellen</string>
+    <string name="uiCardSnoozedUntil">Zurückgestellt bis %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s neu</item>
         <item quantity="other">%1$s neu</item>
@@ -7694,6 +7703,10 @@
     <string name="uiSlotLow">Einfach</string>
     <string name="uiSlotMedium">Normal</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 Stunde</string>
+    <string name="uiSnoozeMenuLabel">Karte zurückstellen bis</string>
+    <string name="uiSnoozeTomorrow">Morgen</string>
+    <string name="uiSnoozeTonight">Heute Abend</string>
     <string name="uiSubscriptionPinModel">Modell anheften</string>
     <string name="uiSubscriptionUnpinModel">Modell lösen</string>
     <string name="uiTaskFactsAllDone">Alles erledigt</string>

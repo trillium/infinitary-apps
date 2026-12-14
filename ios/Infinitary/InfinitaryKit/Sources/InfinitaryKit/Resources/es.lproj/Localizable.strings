@@ -1103,6 +1103,11 @@
 "commandCardsShowFilesWords" = "tarea, registro, pestaña, archivos, imágenes, grabaciones, descargas";
 "commandCardsShowInfo" = "Mostrar información";
 "commandCardsShowInfoWords" = "tarea, registro, pestaña, abrir";
+"commandCardsSnooze" = "Posponer tarjeta";
+"commandCardsSnoozeHour" = "Posponer tarjeta 1 hora";
+"commandCardsSnoozeTomorrow" = "Posponer tarjeta hasta mañana";
+"commandCardsSnoozeTonight" = "Posponer tarjeta hasta esta noche";
+"commandCardsSnoozeWords" = "después, recordar, aplazar, posponer, ocultar";
 "commandCardsSound" = "Reproducir o pausar el sonido de la tarjeta";
 "commandCardsSoundWords" = "tarjeta, sonido, audio, escuchar, reproducir, pausar, narración";
 "commandCardsThread" = "Mostrar u ocultar el hilo de la tarjeta";
@@ -2562,6 +2567,7 @@
 "nowPanelRowNoNewWork" = "no recibe trabajo nuevo";
 "nowPanelRowPutOff" = "pospuesto";
 "nowPanelRowRestarting" = "reiniciándose";
+"nowPanelRowSnoozedUntil" = "Pospuesta hasta %1$@";
 "nowPanelRowStart" = "Iniciar";
 "nowPanelRowStarting" = "iniciando";
 "nowPanelRowTryAgain" = "Volver a intentar";
@@ -3740,6 +3746,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "Ninguna actualización está guardando trabajo ahora";
 "refuseNoUpdateWasLetGo" = "No se dejó pasar ninguna actualización";
 "refuseNothingIsBeingFound" = "No se está buscando nada en esta tarjeta";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Solo se puede posponer una tarjeta abierta";
 "refuseOnlyOneFirstMate" = "Aquí solo hay un primer oficial";
 "refuseRunbooksFolderOn" = "Tu carpeta de manuales está en %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secretos no está en esta compilación";
@@ -3778,6 +3785,7 @@
 "refuseThisCardIsWorking" = "Esta tarjeta está trabajando";
 "refuseThisCardTakesNoReply" = "Esta tarjeta no admite respuesta";
 "refuseThisIsTheOnlyCard" = "Esta es la única tarjeta";
+"refuseTonightIsOfferedUntil8" = "Esta noche se ofrece de 4:00 a 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Las actualizaciones están desactivadas en esta compilación";
 "resetCommandDone" = "Infinitary se restableció. La próxima vez se abre en la pantalla de bienvenida.";
 "resetCommandHelp" = "Elimina todo lo que Infinitary guarda aquí, una vez que confirmes que eres tú.";
@@ -6699,6 +6707,7 @@
 "uiCardPutEveryCardAside" = "Apartar todas las tarjetas";
 "uiCardPutEveryCardAsideRest" = "Apartar todas las tarjetas · cada una espera en Tareas y vuelve cuando cambie";
 "uiCardRestore" = "Restaurar la tarjeta";
+"uiCardSnoozedUntil" = "Pospuesta hasta %1$@";
 "uiCardStackNext" = "Tarjeta siguiente";
 "uiCardStackPrevious" = "Tarjeta anterior";
 "uiCardStackShowNew" = "Mostrar la siguiente tarjeta nueva";
@@ -6760,6 +6769,10 @@
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normal";
 "uiSlotPremium" = "Premium";
+"uiSnoozeHour" = "1 hora";
+"uiSnoozeMenuLabel" = "Posponer tarjeta hasta";
+"uiSnoozeTomorrow" = "Mañana";
+"uiSnoozeTonight" = "Esta noche";
 "uiSubscriptionPinModel" = "Fijar modelo";
 "uiSubscriptionUnpinModel" = "Desfijar modelo";
 "uiTaskFactsAllDone" = "Todo hecho";

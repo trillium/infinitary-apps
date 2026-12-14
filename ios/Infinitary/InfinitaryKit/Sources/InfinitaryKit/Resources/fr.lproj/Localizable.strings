@@ -1103,6 +1103,11 @@
 "commandCardsShowFilesWords" = "tâche, fiche, onglet, fichiers, images, enregistrements, téléchargements";
 "commandCardsShowInfo" = "Afficher Infos";
 "commandCardsShowInfoWords" = "tâche, fiche, onglet, ouvrir";
+"commandCardsSnooze" = "Reporter la carte";
+"commandCardsSnoozeHour" = "Reporter la carte d’une heure";
+"commandCardsSnoozeTomorrow" = "Reporter la carte à demain";
+"commandCardsSnoozeTonight" = "Reporter la carte à ce soir";
+"commandCardsSnoozeWords" = "plus tard, rappel, différer, reporter, masquer";
 "commandCardsSound" = "Lire ou mettre en pause le son de la carte";
 "commandCardsSoundWords" = "carte, son, audio, écouter, lire, pause, narration";
 "commandCardsThread" = "Afficher ou masquer le fil de la carte";
@@ -2562,6 +2567,7 @@
 "nowPanelRowNoNewWork" = "n’accepte rien de nouveau";
 "nowPanelRowPutOff" = "reporté";
 "nowPanelRowRestarting" = "en cours de redémarrage";
+"nowPanelRowSnoozedUntil" = "Reportée jusqu’à %1$@";
 "nowPanelRowStart" = "Démarrer";
 "nowPanelRowStarting" = "démarrage";
 "nowPanelRowTryAgain" = "Réessayer";
@@ -3740,6 +3746,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "Aucune mise à jour n’enregistre de travail en ce moment";
 "refuseNoUpdateWasLetGo" = "Aucune mise à jour n’a été abandonnée";
 "refuseNothingIsBeingFound" = "Aucune recherche n’est en cours dans cette carte";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Seule une carte ouverte peut être reportée";
 "refuseOnlyOneFirstMate" = "Un seul second est gardé ici";
 "refuseRunbooksFolderOn" = "Votre dossier de procédures est sur %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets n’est pas inclus dans cette version";
@@ -3778,6 +3785,7 @@
 "refuseThisCardIsWorking" = "Cette carte est en cours de traitement";
 "refuseThisCardTakesNoReply" = "Cette carte n’accepte pas de réponse";
 "refuseThisIsTheOnlyCard" = "C’est la seule carte";
+"refuseTonightIsOfferedUntil8" = "Ce soir est proposé de 4 h à 20 h";
 "refuseUpdatesAreOffInThisBuild" = "Les mises à jour sont désactivées dans cette version";
 "resetCommandDone" = "Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois.";
 "resetCommandHelp" = "Supprime tout ce qu’Infinitary garde ici, une fois que vous avez confirmé que c’est bien vous.";
@@ -6699,6 +6707,7 @@
 "uiCardPutEveryCardAside" = "Mettre toutes les cartes de côté";
 "uiCardPutEveryCardAsideRest" = "Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change";
 "uiCardRestore" = "Restaurer la carte";
+"uiCardSnoozedUntil" = "Reportée jusqu’à %1$@";
 "uiCardStackNext" = "Carte suivante";
 "uiCardStackPrevious" = "Carte précédente";
 "uiCardStackShowNew" = "Afficher la carte nouvelle suivante";
@@ -6760,6 +6769,10 @@
 "uiSlotLow" = "Simple";
 "uiSlotMedium" = "Normale";
 "uiSlotPremium" = "Premium";
+"uiSnoozeHour" = "1 heure";
+"uiSnoozeMenuLabel" = "Reporter la carte jusqu’à";
+"uiSnoozeTomorrow" = "Demain";
+"uiSnoozeTonight" = "Ce soir";
 "uiSubscriptionPinModel" = "Épingler le modèle";
 "uiSubscriptionUnpinModel" = "Désépingler le modèle";
 "uiTaskFactsAllDone" = "Tout est terminé";

@@ -23,6 +23,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
+import { snoozedUntilWords } from "../snoozeWords";
 import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
 import { useTaskKeyNames } from "../taskKeyNames";
 import "./cardList.css";
@@ -767,7 +768,7 @@ function ListRow({
   );
 }
 
-function AsideRow({
+export function AsideRow({
   card,
   working,
   phone,
@@ -813,9 +814,39 @@ function AsideRow({
         <RowPriority facts={row} />
         <RowKey facts={row} />
       </span>
-      <span style={{ ...titleLine(phone), fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {row.title}
-        {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+      <span
+        style={{
+          ...titleLine(phone),
+          fontSize: "var(--text-sm)",
+          color: "var(--fg-2)",
+          // The title is cut first, so the time a snoozed card returns stays whole.
+          ...(card.snoozedUntil !== undefined && !phone
+            ? { display: "flex", gap: "var(--space-2)", overflow: "hidden", textOverflow: "clip" }
+            : {}),
+        }}
+      >
+        <span
+          style={
+            card.snoozedUntil !== undefined && !phone ? { ...ellipsis, minWidth: 0 } : undefined
+          }
+        >
+          {row.title}
+          {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+        </span>
+        {card.snoozedUntil !== undefined && (
+          <span
+            data-list-snoozed=""
+            style={{
+              color: "var(--fg-3)",
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+              // Off the phone the title cell's flex gap spaces it; there the words run on.
+              ...(phone ? { marginInlineStart: "var(--space-2)" } : {}),
+            }}
+          >
+            {snoozedUntilWords(card.snoozedUntil)}
+          </span>
+        )}
       </span>
       <span
         style={{

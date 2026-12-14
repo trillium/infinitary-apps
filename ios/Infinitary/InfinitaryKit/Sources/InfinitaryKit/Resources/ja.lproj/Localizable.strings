@@ -1103,6 +1103,11 @@
 "commandCardsShowFilesWords" = "タスク, 記録, タブ, ファイル, 画像, 録画, ダウンロード";
 "commandCardsShowInfo" = "情報を表示";
 "commandCardsShowInfoWords" = "タスク, 記録, タブ, 開く";
+"commandCardsSnooze" = "カードをスヌーズ";
+"commandCardsSnoozeHour" = "カードを1時間スヌーズ";
+"commandCardsSnoozeTomorrow" = "カードを明日までスヌーズ";
+"commandCardsSnoozeTonight" = "カードを今夜までスヌーズ";
+"commandCardsSnoozeWords" = "あとで, リマインド, 延期, 先送り, 隠す";
 "commandCardsSound" = "カードのサウンドを再生または一時停止";
 "commandCardsSoundWords" = "カード, サウンド, 音声, 聞く, 再生, 一時停止, ナレーション";
 "commandCardsThread" = "カードのスレッドを表示/非表示";
@@ -2562,6 +2567,7 @@
 "nowPanelRowNoNewWork" = "新しい作業は受けません";
 "nowPanelRowPutOff" = "後回し";
 "nowPanelRowRestarting" = "再起動中";
+"nowPanelRowSnoozedUntil" = "%1$@までスヌーズ中";
 "nowPanelRowStart" = "開始";
 "nowPanelRowStarting" = "開始中";
 "nowPanelRowTryAgain" = "もう一度試す";
@@ -3740,6 +3746,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "作業を保存中のアップデートはありません";
 "refuseNoUpdateWasLetGo" = "見送られたアップデートはありません";
 "refuseNothingIsBeingFound" = "このカードでは何も検索していません";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "スヌーズできるのは開いているカードだけです";
 "refuseOnlyOneFirstMate" = "ここにある一等航海士は1人だけです";
 "refuseRunbooksFolderOn" = "ランブックのフォルダは %1$@ にあります";
 "refuseSecretsIsNotInThisBuild" = "このビルドにはシークレットがありません";
@@ -3778,6 +3785,7 @@
 "refuseThisCardIsWorking" = "このカードは処理中です";
 "refuseThisCardTakesNoReply" = "このカードは返信を受け付けません";
 "refuseThisIsTheOnlyCard" = "カードはこれだけです";
+"refuseTonightIsOfferedUntil8" = "「今夜」は午前4:00から午後8:00まで選べます";
 "refuseUpdatesAreOffInThisBuild" = "このビルドではアップデートが無効です";
 "resetCommandDone" = "Infinitary をリセットしました。次に開くとようこそ画面が表示されます。";
 "resetCommandHelp" = "本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。";
@@ -6699,6 +6707,7 @@
 "uiCardPutEveryCardAside" = "すべてのカードを脇に置く";
 "uiCardPutEveryCardAsideRest" = "すべてのカードを脇に置く · 各カードはタスクで待機し、変化があると戻ります";
 "uiCardRestore" = "カードを元に戻す";
+"uiCardSnoozedUntil" = "%1$@までスヌーズ中";
 "uiCardStackNext" = "次のカード";
 "uiCardStackPrevious" = "前のカード";
 "uiCardStackShowNew" = "次の新着カードを表示";
@@ -6760,6 +6769,10 @@
 "uiSlotLow" = "簡単";
 "uiSlotMedium" = "普通";
 "uiSlotPremium" = "プレミアム";
+"uiSnoozeHour" = "1時間";
+"uiSnoozeMenuLabel" = "カードをスヌーズする時間";
+"uiSnoozeTomorrow" = "明日";
+"uiSnoozeTonight" = "今夜";
 "uiSubscriptionPinModel" = "モデルを固定";
 "uiSubscriptionUnpinModel" = "モデルの固定を解除";
 "uiTaskFactsAllDone" = "すべて完了";

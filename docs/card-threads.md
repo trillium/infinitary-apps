@@ -228,6 +228,7 @@ The `tip` hold ends at the same bound counted from the captain's reply, so a cre
 
 The version the card showed is the offer the stage last showed (`CardStore.lastAvailableOffer`); a revision written while the card is held, which INF-834 still takes while checks run, reaches the stage only with its return.
 While held, the stage keeps that version beside its thread, with the host's live facts: Merge off and the line saying why ("A merge card behind its change"), which follows its reason while it holds: commits never pushed under the `tip` hold, then a newer version pushed once the push lands, and the fact strip reading the new version's checks.
+A snoozed card is Put aside with a return time (`Card.snoozedUntil`, only ever beside `Card.minimized`; `CardService.snooze`), and the section "Snooze" below says how it comes back.
 A held card the captain put aside stays aside while it is held, whether he put it aside before its author's answer or between later turns, a restart included: the close-out reads the hold before it brings the card back, and saves a card the stage kept aside (`StageHold.aside`) as aside again; only a restart between its author's line and that turn's end brings it back, as above.
 `CardService.recheckHeld` returns the card once nothing holds it - after a record change, after the read, and on every tick - once, unread, with no crewmate turn needed; its `card_raised` event carries `heldFor`, the fact that last held it, and the task's timeline carries one note once the record shows the newer version with its checks watched, never for the crewmate's work or the read alone.
 A reply that changed nothing returns once the crewmate's turn and background jobs end, within one read of the change; one that committed without pushing stays away until the push, or until the `tip` hold's bound (INF-8206, the captain's words on INF-8100: "the card would come back before the card content was even updated, and before the change is actually ready for me to review").
@@ -749,3 +750,21 @@ A draft's notes are never folded: a desktop view that keeps card drafts and does
 `tests/cardNotes.test.ts` holds the place's bounds, the numbering and the author's lines, and `cardCompatibility.test.ts` the fold for a view that reads no place.
 `tests/browser/card-picture-marks.test.tsx` marks a drawing by keys in the real viewer, marks over the note being written, opens the viewer from the queued note, reads the note of a replaced picture, and reads the pictures a reply carries: one per marked picture, at its own size, with its marks drawn in.
 A journey in `tests/e2e/card-annotations.spec.ts` marks a card's picture by pointer and its drawing by keys, and reads the crewmate's side: each numbered place and one picture per marked picture.
+
+## Snooze
+
+Snooze takes a card off the stack until a time and brings it back on its own; nothing else about it differs from Put aside.
+The captain asks for it by `cards.snooze` (⇧⌘S, which opens a menu of times on the shown card or the list's lit row), by `cards.snooze-hour`, `cards.snooze-tonight` or `cards.snooze-tomorrow` (no key; the window's `run` and a voice command take them), by holding or right-clicking a card's minus, or in a terminal by `infinitary-axi card act <id> snooze [--until 1h|tonight|tomorrow|<time>]`, which means one hour when bare.
+`src/shared/cardSnooze.ts` owns the choices: one hour; Tonight at 9:00 PM, offered only from 4:00 AM until 8:00 PM; Tomorrow at 8:00 AM.
+The day turns at 4:00 AM, so Tomorrow at 1:00 AM is that same morning, and every time is read in the time zone of the screen that asked.
+The request is the channel `inf:cards:snooze` (`[cardId, { choice, zone } | { at }]`, reach views); the home reads its own clock, so a view's clock decides nothing, and a web page that only watches refuses it as it refuses Put aside.
+`CardService.snooze` sets `minimized` and `snoozedUntil`; an ended card, a record and a window panel take none, and snoozing a card again replaces its time.
+Any return clears both: `CardService.setMinimized(false)`, Show card and a press on its row end the snooze early, and `releaseSnoozed` ends it at its time.
+`releaseSnoozed` runs on the shared tick beside `recheckHeld` and at boot, and puts each due card on top (`topPriority`) as one the captain has not seen, so a card due while the app was closed is back on the first start after.
+`CardNotifier` tells a card that returns as a new card, a Mac notification and a phone push where those are on.
+An author's revision, answer or close-out never brings a snoozed card back: it stays aside until its time.
+A card's `stackHold` is `aside` with `until`, and `stackHoldWords` tells the first mate and crew it is snoozed until then, to be brought back early only when the captain asks.
+`cards.minimize-all` on an empty stack brings back the cards put aside and leaves snoozed ones to their time.
+The list's put-aside fold, command search and the Tasks rows say "Snoozed until" its time; the card's task stays under Waiting on you.
+`emit_card` refuses an author's button with the id `snooze`, which is the app's own.
+Snooze is never a footer button, so it ends no work and the corner stays the one way a card leaves without an answer (`docs/card-authoring.md`).

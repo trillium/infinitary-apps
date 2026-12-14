@@ -120,7 +120,7 @@ export class CardRelease {
     // revision or an answer - waited here, so he never saw it: it comes
     // back with it, the same as a write on a card already aside (INF-1472).
     const written = wrote || shown !== undefined || answer;
-    if (card.minimized && !card.awaiting && written) {
+    if (card.minimized && !card.snoozedUntil && !card.awaiting && written) {
       const { minimized: _aside, ...back } = card;
       this.ops.saveCard(back);
       card = back;
@@ -191,7 +191,13 @@ export class CardRelease {
     }
     const before = this.stage.of(card).forChecks;
     this.stage.release(card, "forMerge", "forChecks");
-    const { awaiting: _awaiting, sentBackAt: _sentBackAt, minimized: _aside, ...shown } = card;
+    const {
+      awaiting: _awaiting,
+      sentBackAt: _sentBackAt,
+      minimized: _aside,
+      snoozedUntil: _snoozed,
+      ...shown
+    } = card;
     this.host.cardStore.transaction(() => {
       this.host.cardStore.upsert(shown);
       this.evidence.noteStage({ head: shown, shown }, "close-out", {

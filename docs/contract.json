@@ -32746,6 +32746,11 @@
               "type": "boolean",
               "const": true
             },
+            "snoozedUntil": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "sentBackAt": {
               "type": "integer",
               "minimum": 0,
@@ -33189,6 +33194,67 @@
         "required": [
           "ok"
         ]
+      }
+    },
+    "inf:cards:snooze": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "choice": {
+                    "type": "string",
+                    "enum": [
+                      "hour",
+                      "tonight",
+                      "tomorrow"
+                    ]
+                  },
+                  "zone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "choice",
+                  "zone"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "at"
+                ]
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "until": {
+            "type": "number"
+          },
+          "refusal": {
+            "type": "string"
+          }
+        }
       }
     },
     "inf:cards:show": {
@@ -34453,6 +34519,11 @@
               "minimized": {
                 "type": "boolean",
                 "const": true
+              },
+              "snoozedUntil": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               },
               "sentBackAt": {
                 "type": "integer",
@@ -78070,6 +78141,9 @@
                 "minimizedCardId": {
                   "type": "string"
                 },
+                "snoozedUntil": {
+                  "type": "number"
+                },
                 "waitingCardMerges": {
                   "type": "boolean",
                   "const": true
@@ -80119,6 +80193,9 @@
           "minimizedCardId": {
             "type": "string"
           },
+          "snoozedUntil": {
+            "type": "number"
+          },
           "waitingCardMerges": {
             "type": "boolean",
             "const": true
@@ -82083,6 +82160,9 @@
                 },
                 "minimizedCardId": {
                   "type": "string"
+                },
+                "snoozedUntil": {
+                  "type": "number"
                 },
                 "waitingCardMerges": {
                   "type": "boolean",
@@ -88944,6 +89024,9 @@
             "minimizedCardId": {
               "type": "string"
             },
+            "snoozedUntil": {
+              "type": "number"
+            },
             "waitingCardMerges": {
               "type": "boolean",
               "const": true
@@ -90906,6 +90989,9 @@
             },
             "minimizedCardId": {
               "type": "string"
+            },
+            "snoozedUntil": {
+              "type": "number"
             },
             "waitingCardMerges": {
               "type": "boolean",
@@ -156937,6 +157023,11 @@
               "type": "boolean",
               "const": true
             },
+            "snoozedUntil": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "sentBackAt": {
               "type": "integer",
               "minimum": 0,
@@ -159921,6 +160012,9 @@
                 "minimizedCardId": {
                   "type": "string"
                 },
+                "snoozedUntil": {
+                  "type": "number"
+                },
                 "waitingCardMerges": {
                   "type": "boolean",
                   "const": true
@@ -161932,6 +162026,9 @@
                 },
                 "minimizedCardId": {
                   "type": "string"
+                },
+                "snoozedUntil": {
+                  "type": "number"
                 },
                 "waitingCardMerges": {
                   "type": "boolean",

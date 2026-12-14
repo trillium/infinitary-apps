@@ -1395,6 +1395,11 @@
     <string name="commandCardsShowFilesWords">tâche, fiche, onglet, fichiers, images, enregistrements, téléchargements</string>
     <string name="commandCardsShowInfo">Afficher Infos</string>
     <string name="commandCardsShowInfoWords">tâche, fiche, onglet, ouvrir</string>
+    <string name="commandCardsSnooze">Reporter la carte</string>
+    <string name="commandCardsSnoozeHour">Reporter la carte d’une heure</string>
+    <string name="commandCardsSnoozeTomorrow">Reporter la carte à demain</string>
+    <string name="commandCardsSnoozeTonight">Reporter la carte à ce soir</string>
+    <string name="commandCardsSnoozeWords">plus tard, rappel, différer, reporter, masquer</string>
     <string name="commandCardsSound">Lire ou mettre en pause le son de la carte</string>
     <string name="commandCardsSoundWords">carte, son, audio, écouter, lire, pause, narration</string>
     <string name="commandCardsThread">Afficher ou masquer le fil de la carte</string>
@@ -3059,6 +3064,7 @@
     <string name="nowPanelRowNoNewWork">n’accepte rien de nouveau</string>
     <string name="nowPanelRowPutOff">reporté</string>
     <string name="nowPanelRowRestarting">en cours de redémarrage</string>
+    <string name="nowPanelRowSnoozedUntil">Reportée jusqu’à %1$s</string>
     <string name="nowPanelRowStart">Démarrer</string>
     <string name="nowPanelRowStarting">démarrage</string>
     <string name="nowPanelRowTryAgain">Réessayer</string>
@@ -4567,6 +4573,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">Aucune mise à jour n’enregistre de travail en ce moment</string>
     <string name="refuseNoUpdateWasLetGo">Aucune mise à jour n’a été abandonnée</string>
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
@@ -4605,6 +4612,7 @@
     <string name="refuseThisCardIsWorking">Cette carte est en cours de traitement</string>
     <string name="refuseThisCardTakesNoReply">Cette carte n’accepte pas de réponse</string>
     <string name="refuseThisIsTheOnlyCard">C’est la seule carte</string>
+    <string name="refuseTonightIsOfferedUntil8">Ce soir est proposé de 4 h à 20 h</string>
     <string name="refuseUpdatesAreOffInThisBuild">Les mises à jour sont désactivées dans cette version</string>
     <string name="resetCommandDone">Infinitary est réinitialisé. Il s’ouvrira sur l’écran d’accueil la prochaine fois.</string>
     <string name="resetCommandHelp">Supprime tout ce qu’Infinitary garde ici, une fois que vous avez confirmé que c’est bien vous.</string>
@@ -7861,6 +7869,7 @@
     <string name="uiCardPutEveryCardAside">Mettre toutes les cartes de côté</string>
     <string name="uiCardPutEveryCardAsideRest">Mettre toutes les cartes de côté · chacune attend dans Tâches, revient dès qu’elle change</string>
     <string name="uiCardRestore">Restaurer la carte</string>
+    <string name="uiCardSnoozedUntil">Reportée jusqu’à %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s nouvelle</item>
         <item quantity="many">%1$s nouvelles</item>
@@ -7927,6 +7936,10 @@
     <string name="uiSlotLow">Simple</string>
     <string name="uiSlotMedium">Normale</string>
     <string name="uiSlotPremium">Premium</string>
+    <string name="uiSnoozeHour">1 heure</string>
+    <string name="uiSnoozeMenuLabel">Reporter la carte jusqu’à</string>
+    <string name="uiSnoozeTomorrow">Demain</string>
+    <string name="uiSnoozeTonight">Ce soir</string>
     <string name="uiSubscriptionPinModel">Épingler le modèle</string>
     <string name="uiSubscriptionUnpinModel">Désépingler le modèle</string>
     <string name="uiTaskFactsAllDone">Tout est terminé</string>

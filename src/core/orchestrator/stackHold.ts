@@ -19,7 +19,7 @@ export type StackHold =
   | { why: "merge" }
   | { why: "close-out"; writer: Writer }
   | { why: "answer" }
-  | { why: "aside" };
+  | { why: "aside"; until?: number };
 
 type Writer = { kind: "firstmate" } | { kind: "crewmate"; taskId: string } | { kind: "author" };
 
@@ -32,7 +32,10 @@ export function stackHold(card: Card, hold: StageHold): StackHold | undefined {
     if (card.awaiting === "answer") return { why: "answer" };
     return { why: "close-out", writer: writerOf(card, hold) };
   }
-  if (card.minimized || hold.aside) return { why: "aside" };
+  if (card.minimized || hold.aside)
+    return card.minimized && card.snoozedUntil
+      ? { why: "aside", until: card.snoozedUntil }
+      : { why: "aside" };
   return undefined;
 }
 
@@ -57,7 +60,10 @@ export function stackHoldWords(hold: StackHold, key: (taskId: string) => string)
     case "answer":
       return `${off}: waiting for its author's answer to the captain's reply`;
     case "aside":
-      return "put aside by the captain: off their stack until they bring it back or its author answers on it";
+      return hold.until
+        ? // i18n-exempt: served to the first mate and crew on their card reads, never shown to a person
+          `snoozed by the captain until ${new Date(hold.until).toISOString()}: off their stack until then; it comes back on its own, and you bring it back early only when the captain asks`
+        : "put aside by the captain: off their stack until they bring it back or its author answers on it";
     case "close-out":
       switch (hold.writer.kind) {
         case "firstmate":

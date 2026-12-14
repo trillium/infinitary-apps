@@ -708,6 +708,66 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // FORK-440: Snooze takes an open card; a snoozed card is not one ⌥⇧⌘M brings back.
+  it("snoozes an open card, refuses what cannot be snoozed, and leaves snoozed cards to their time", () => {
+    for (const id of ["cards.snooze", "cards.snooze-hour", "cards.snooze-tomorrow"] as const)
+      expect(commandRefusal(id, HOME, CLEAR)).toBeNull();
+    expect(commandRefusal("cards.snooze", { ...HOME, cards: [] }, CLEAR)).toBe("No card is shown");
+    expect(commandRefusal("cards.snooze", { ...HOME, view: "settings" }, CLEAR)).toBe(
+      "Settings is open",
+    );
+    const ended = {
+      ...HOME,
+      cards: [
+        card("a", { ended: { by: "crewmate", at: 2, line: "The crewmate ended this card." } }),
+      ],
+    };
+    expect(commandRefusal("cards.snooze-hour", ended, CLEAR)).toBe(
+      "Only an open card can be snoozed",
+    );
+    const view = {
+      role: "view",
+      name: "Mac mini",
+      address: "192.168.1.30",
+      joinedAt: 0,
+      contact: "closed",
+      readOnly: null,
+      heardAt: null,
+      caughtUp: 1,
+    } as const;
+    expect(commandRefusal("cards.snooze", { ...HOME, thisMac: view }, CLEAR)).toBe(
+      "Changes are off until Mac mini is back",
+    );
+    // A view whose home lacks card-snooze offers none, and says to update there.
+    expect(
+      commandRefusal("cards.snooze", { ...HOME, thisMac: { ...view, contact: "in-reach" } }, CLEAR),
+    ).toBe("Update Infinitary on Mac mini to do this from here.");
+    expect(
+      commandRefusal(
+        "cards.snooze",
+        { ...HOME, thisMac: { ...view, contact: "in-reach", cardSnooze: true } },
+        CLEAR,
+      ),
+    ).toBeNull();
+    // Tonight is offered from 4:00 AM until 8:00 PM, whatever the zone.
+    vi.useFakeTimers();
+    try {
+      vi.setSystemTime(new Date(2026, 11, 13, 22, 0));
+      expect(commandRefusal("cards.snooze-tonight", HOME, CLEAR)).toBe(
+        "Tonight is offered from 4:00 AM until 8:00 PM",
+      );
+      expect(commandRefusal("cards.snooze-tomorrow", HOME, CLEAR)).toBeNull();
+      vi.setSystemTime(new Date(2026, 11, 13, 10, 0));
+      expect(commandRefusal("cards.snooze-tonight", HOME, CLEAR)).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+    const asleep = { ...HOME, cards: [card("a", { minimized: true, snoozedUntil: 9_000_000 })] };
+    expect(commandRefusal("cards.minimize-all", asleep, CLEAR)).toBe(
+      "No card is shown or put aside",
+    );
+  });
+
   it("moves between the window's parts from home or Settings, but not during a recording", () => {
     for (const id of ["regions.next", "regions.previous"] as const) {
       expect(commandRefusal(id, { ...HOME, view: "settings" }, CLEAR)).toBeNull();

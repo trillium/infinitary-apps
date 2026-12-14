@@ -738,6 +738,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.supervisor.cards.setMinimized(cardId, minimized);
       return { ok: true as const };
     },
+    "inf:cards:snooze": (cardId, request) => {
+      return services.supervisor.cards.snooze(cardId, request);
+    },
     "inf:cards:show": (cardId) => {
       const { cards } = services.supervisor;
       if (cards.has(cardId)) cards.showOpenCard(cardId);

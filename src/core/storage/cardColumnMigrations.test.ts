@@ -9,6 +9,7 @@ import {
   REVERSE_ANSWERED_BY,
   REVERSE_CARD_FILES,
   REVERSE_CARD_LIVE_READS,
+  REVERSE_CARD_SNOOZE,
   REVERSE_MIGRATION_57,
   REVERSE_MIGRATION_59,
   REVERSE_MIGRATION_65,
@@ -30,6 +31,7 @@ import {
   CARD_ANSWERER_MIGRATION_VERSION,
   CARD_FILES_MIGRATION_VERSION,
   CARD_LIVE_READS_MIGRATION_VERSION,
+  CARD_SNOOZE_MIGRATION_VERSION,
   openDatabase,
 } from "./db";
 import { dropViews } from "./views";
@@ -490,6 +492,28 @@ const CARD_COLUMNS: CardColumnCase[] = [
       expect(store.get(offer.id)).not.toHaveProperty("sql");
     },
     reverse: REVERSE_CARD_LIVE_READS,
+    rows: "older card",
+  },
+  // Snooze (docs/card-threads.md, "Snooze"): a card keeps the time it returns
+  // at across a restart; a save with none takes it away.
+  {
+    it: "upgrades existing cards with no snooze, keeps a snoozed card's return time across reopen and reverses without losing it",
+    from: CARD_SNOOZE_MIGRATION_VERSION - 1,
+    added: "snoozed_until",
+    card: olderCard("crewmate"),
+    id: "card-old",
+    legacy: (offer) => expect(offer).not.toHaveProperty("snoozedUntil"),
+    write: (offer, store) =>
+      store.upsert({ ...offer, minimized: true, snoozedUntil: 1_800_000_000_000 }),
+    readBack: (store, offer) => {
+      expect(store.get(offer.id)).toMatchObject({
+        minimized: true,
+        snoozedUntil: 1_800_000_000_000,
+      });
+      store.upsert(offer);
+      expect(store.get(offer.id)).not.toHaveProperty("snoozedUntil");
+    },
+    reverse: REVERSE_CARD_SNOOZE,
     rows: "older card",
   },
 ];

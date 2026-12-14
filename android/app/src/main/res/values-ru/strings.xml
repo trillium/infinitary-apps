@@ -1453,6 +1453,11 @@
     <string name="commandCardsShowFilesWords">задача, журнал, вкладка, файлы, изображения, записи, загрузки</string>
     <string name="commandCardsShowInfo">Показать вкладку «Сведения»</string>
     <string name="commandCardsShowInfoWords">задача, журнал, вкладка, открыть</string>
+    <string name="commandCardsSnooze">Отложить карточку</string>
+    <string name="commandCardsSnoozeHour">Отложить карточку на 1 час</string>
+    <string name="commandCardsSnoozeTomorrow">Отложить карточку до завтра</string>
+    <string name="commandCardsSnoozeTonight">Отложить карточку до вечера</string>
+    <string name="commandCardsSnoozeWords">позже, напомнить, отложить, отсрочить, скрыть</string>
     <string name="commandCardsSound">Воспроизвести или приостановить звук карточки</string>
     <string name="commandCardsSoundWords">карточка, звук, аудио, слушать, играть, пауза, озвучка</string>
     <string name="commandCardsThread">Показать или скрыть переписку карточки</string>
@@ -3158,6 +3163,7 @@
     <string name="nowPanelRowNoNewWork">не берёт новую работу</string>
     <string name="nowPanelRowPutOff">отложено</string>
     <string name="nowPanelRowRestarting">перезапускается</string>
+    <string name="nowPanelRowSnoozedUntil">Отложена до %1$s</string>
     <string name="nowPanelRowStart">Запустить</string>
     <string name="nowPanelRowStarting">запускается</string>
     <string name="nowPanelRowTryAgain">Повторить</string>
@@ -4732,6 +4738,7 @@
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>
     <string name="refuseNoUpdateWasLetGo">Нет прерванного обновления</string>
     <string name="refuseNothingIsBeingFound">Поиск в этой карточке не идёт</string>
+    <string name="refuseOnlyAnOpenCardCanBeSnoozed">Отложить можно только открытую карточку</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
@@ -4770,6 +4777,7 @@
     <string name="refuseThisCardIsWorking">Эта карточка ещё выполняет действие</string>
     <string name="refuseThisCardTakesNoReply">Эта карточка не принимает ответов</string>
     <string name="refuseThisIsTheOnlyCard">Это единственная карточка</string>
+    <string name="refuseTonightIsOfferedUntil8">«Сегодня вечером» доступно с 4:00 до 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">В этой сборке обновления выключены</string>
     <string name="resetCommandDone">Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.</string>
     <string name="resetCommandHelp">Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.</string>
@@ -8093,6 +8101,7 @@
     <string name="uiCardPutEveryCardAside">Убрать все карточки в сторону</string>
     <string name="uiCardPutEveryCardAsideRest">Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится</string>
     <string name="uiCardRestore">Восстановить размер карточки</string>
+    <string name="uiCardSnoozedUntil">Отложена до %1$s</string>
     <plurals name="uiCardStackNew">
         <item quantity="one">%1$s новая</item>
         <item quantity="few">%1$s новые</item>
@@ -8160,6 +8169,10 @@
     <string name="uiSlotLow">Простая</string>
     <string name="uiSlotMedium">Обычная</string>
     <string name="uiSlotPremium">Премиум</string>
+    <string name="uiSnoozeHour">1 час</string>
+    <string name="uiSnoozeMenuLabel">Отложить карточку до</string>
+    <string name="uiSnoozeTomorrow">Завтра</string>
+    <string name="uiSnoozeTonight">Сегодня вечером</string>
     <string name="uiSubscriptionPinModel">Закрепить модель</string>
     <string name="uiSubscriptionUnpinModel">Открепить модель</string>
     <string name="uiTaskFactsAllDone">Всё готово</string>

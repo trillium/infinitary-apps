@@ -22,6 +22,8 @@ source:
     "fcd6ef23f15f740f"
   "#putting-a-card-aside":
     "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
   "#maximizing-a-card":
     "85b900b8ab9b6012"
   "#when-a-card-no-longer-fits":
@@ -196,6 +198,14 @@ Sur une décision, le travail qui attend cette décision reste en suspens jusqu�
 - **Mettre toutes les cartes de côté ou les ramener** : ⌥⇧⌘M (Ctrl+Alt+Shift+M sous Linux et Windows).
 
 Pour ramener une carte, cliquez sur sa tâche dans Tâches.
+
+## Reporter une carte {#snoozing-a-card}
+
+Maintenez le moins d’une carte ou faites un clic droit dessus, ou appuyez sur **Reporter la carte** (⇧⌘S, Ctrl+Maj+S sous Linux et Windows), pour la mettre de côté jusqu’à l’heure choisie : **1 heure**, **Ce soir** à 21 h (proposé jusqu’à 20 h) ou **Demain** à 8 h.
+La journée change à 4 h, donc Demain à 1 h désigne ce même matin, et les heures suivent le fuseau horaire de cet écran.
+La carte quitte votre pile et attend dans le groupe des cartes mises de côté de la liste et sous En attente de vous dans Tâches, avec la mention **Reportée jusqu’à** son heure.
+À l’heure dite elle revient au sommet comme une nouvelle carte, et l’ouvrir plus tôt met fin au report.
+Dans un terminal, `infinitary-axi card act <card id> snooze --until tomorrow` fait la même chose, et sans `--until` le report dure 1 heure.
 
 ## Agrandir une carte {#maximizing-a-card}
 

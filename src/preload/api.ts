@@ -471,6 +471,7 @@ export function createApi(
           invoke("inf:cards:act", cardId, actionId, source, value, submission),
         ),
       minimize: (cardId, minimized) => invoke("inf:cards:minimize", cardId, minimized),
+      snooze: (cardId, request) => invoke("inf:cards:snooze", cardId, request),
       close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
         value

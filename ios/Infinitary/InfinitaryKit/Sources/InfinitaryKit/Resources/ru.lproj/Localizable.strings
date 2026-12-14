@@ -1103,6 +1103,11 @@
 "commandCardsShowFilesWords" = "задача, журнал, вкладка, файлы, изображения, записи, загрузки";
 "commandCardsShowInfo" = "Показать вкладку «Сведения»";
 "commandCardsShowInfoWords" = "задача, журнал, вкладка, открыть";
+"commandCardsSnooze" = "Отложить карточку";
+"commandCardsSnoozeHour" = "Отложить карточку на 1 час";
+"commandCardsSnoozeTomorrow" = "Отложить карточку до завтра";
+"commandCardsSnoozeTonight" = "Отложить карточку до вечера";
+"commandCardsSnoozeWords" = "позже, напомнить, отложить, отсрочить, скрыть";
 "commandCardsSound" = "Воспроизвести или приостановить звук карточки";
 "commandCardsSoundWords" = "карточка, звук, аудио, слушать, играть, пауза, озвучка";
 "commandCardsThread" = "Показать или скрыть переписку карточки";
@@ -2562,6 +2567,7 @@
 "nowPanelRowNoNewWork" = "не берёт новую работу";
 "nowPanelRowPutOff" = "отложено";
 "nowPanelRowRestarting" = "перезапускается";
+"nowPanelRowSnoozedUntil" = "Отложена до %1$@";
 "nowPanelRowStart" = "Запустить";
 "nowPanelRowStarting" = "запускается";
 "nowPanelRowTryAgain" = "Повторить";
@@ -3740,6 +3746,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "Сейчас никакое обновление не сохраняет работу";
 "refuseNoUpdateWasLetGo" = "Нет прерванного обновления";
 "refuseNothingIsBeingFound" = "Поиск в этой карточке не идёт";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
@@ -3778,6 +3785,7 @@
 "refuseThisCardIsWorking" = "Эта карточка ещё выполняет действие";
 "refuseThisCardTakesNoReply" = "Эта карточка не принимает ответов";
 "refuseThisIsTheOnlyCard" = "Это единственная карточка";
+"refuseTonightIsOfferedUntil8" = "«Сегодня вечером» доступно с 4:00 до 20:00";
 "refuseUpdatesAreOffInThisBuild" = "В этой сборке обновления выключены";
 "resetCommandDone" = "Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.";
 "resetCommandHelp" = "Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.";
@@ -6699,6 +6707,7 @@
 "uiCardPutEveryCardAside" = "Убрать все карточки в сторону";
 "uiCardPutEveryCardAsideRest" = "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится";
 "uiCardRestore" = "Восстановить размер карточки";
+"uiCardSnoozedUntil" = "Отложена до %1$@";
 "uiCardStackNext" = "Следующая карточка";
 "uiCardStackPrevious" = "Предыдущая карточка";
 "uiCardStackShowNew" = "Показать следующую новую карточку";
@@ -6760,6 +6769,10 @@
 "uiSlotLow" = "Простая";
 "uiSlotMedium" = "Обычная";
 "uiSlotPremium" = "Премиум";
+"uiSnoozeHour" = "1 час";
+"uiSnoozeMenuLabel" = "Отложить карточку до";
+"uiSnoozeTomorrow" = "Завтра";
+"uiSnoozeTonight" = "Сегодня вечером";
 "uiSubscriptionPinModel" = "Закрепить модель";
 "uiSubscriptionUnpinModel" = "Открепить модель";
 "uiTaskFactsAllDone" = "Всё готово";

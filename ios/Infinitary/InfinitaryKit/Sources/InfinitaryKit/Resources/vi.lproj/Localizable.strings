@@ -1103,6 +1103,11 @@
 "commandCardsShowFilesWords" = "tác vụ, hồ sơ, tab, tệp, ảnh, bản ghi, tải xuống";
 "commandCardsShowInfo" = "Hiện Thông tin";
 "commandCardsShowInfoWords" = "tác vụ, hồ sơ, tab, thẻ mục, mở";
+"commandCardsSnooze" = "Hoãn thẻ";
+"commandCardsSnoozeHour" = "Hoãn thẻ 1 giờ";
+"commandCardsSnoozeTomorrow" = "Hoãn thẻ đến ngày mai";
+"commandCardsSnoozeTonight" = "Hoãn thẻ đến tối nay";
+"commandCardsSnoozeWords" = "sau, nhắc, hoãn, trì hoãn, ẩn";
 "commandCardsSound" = "Phát hoặc tạm dừng âm thanh của thẻ";
 "commandCardsSoundWords" = "thẻ, âm thanh, nghe, phát, tạm dừng, thuyết minh";
 "commandCardsThread" = "Hiện hoặc ẩn chuỗi trao đổi của thẻ";
@@ -2562,6 +2567,7 @@
 "nowPanelRowNoNewWork" = "không nhận việc mới";
 "nowPanelRowPutOff" = "đã hoãn";
 "nowPanelRowRestarting" = "đang khởi chạy lại";
+"nowPanelRowSnoozedUntil" = "Hoãn đến %1$@";
 "nowPanelRowStart" = "Bắt đầu";
 "nowPanelRowStarting" = "đang khởi chạy";
 "nowPanelRowTryAgain" = "Thử lại";
@@ -3740,6 +3746,7 @@
 "refuseNoUpdateIsSavingWorkNow" = "Hiện không có bản cập nhật nào đang lưu công việc";
 "refuseNoUpdateWasLetGo" = "Không có bản cập nhật nào bị bỏ qua";
 "refuseNothingIsBeingFound" = "Không có nội dung nào đang được tìm trong thẻ này";
+"refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
@@ -3778,6 +3785,7 @@
 "refuseThisCardIsWorking" = "Thẻ này đang xử lý";
 "refuseThisCardTakesNoReply" = "Thẻ này không nhận phản hồi";
 "refuseThisIsTheOnlyCard" = "Đây là thẻ duy nhất";
+"refuseTonightIsOfferedUntil8" = "Lựa chọn tối nay có từ 4:00 đến 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Cập nhật đã tắt trong bản dựng này";
 "resetCommandDone" = "Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.";
 "resetCommandHelp" = "Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.";
@@ -6699,6 +6707,7 @@
 "uiCardPutEveryCardAside" = "Gác tất cả thẻ sang một bên";
 "uiCardPutEveryCardAsideRest" = "Gác tất cả thẻ sang một bên · mỗi thẻ chờ trong Tác vụ và quay lại khi có thay đổi";
 "uiCardRestore" = "Khôi phục kích thước thẻ";
+"uiCardSnoozedUntil" = "Hoãn đến %1$@";
 "uiCardStackNext" = "Thẻ tiếp theo";
 "uiCardStackPrevious" = "Thẻ trước";
 "uiCardStackShowNew" = "Hiện thẻ mới tiếp theo";
@@ -6760,6 +6769,10 @@
 "uiSlotLow" = "Đơn giản";
 "uiSlotMedium" = "Thường";
 "uiSlotPremium" = "Cao cấp";
+"uiSnoozeHour" = "1 giờ";
+"uiSnoozeMenuLabel" = "Hoãn thẻ đến";
+"uiSnoozeTomorrow" = "Ngày mai";
+"uiSnoozeTonight" = "Tối nay";
 "uiSubscriptionPinModel" = "Ghim mô hình";
 "uiSubscriptionUnpinModel" = "Bỏ ghim mô hình";
 "uiTaskFactsAllDone" = "Đã xong hết";

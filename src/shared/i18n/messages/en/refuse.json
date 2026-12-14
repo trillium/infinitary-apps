@@ -26,6 +26,7 @@
   "refuseNoUpdateIsSavingWorkNow": "No update is saving work now",
   "refuseNoUpdateWasLetGo": "No update was let go",
   "refuseNothingIsBeingFound": "Nothing is being found in this card",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Only an open card can be snoozed",
   "refuseOnlyOneFirstMate": "Only one first mate is kept here",
   "refuseRunbooksFolderOn": "Your runbooks folder is on {computer}",
   "refuseSecretsIsNotInThisBuild": "Secrets is not in this build",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "This card is working",
   "refuseThisCardTakesNoReply": "This card takes no reply",
   "refuseThisIsTheOnlyCard": "This is the only card",
+  "refuseTonightIsOfferedUntil8": "Tonight is offered from 4:00 AM until 8:00 PM",
   "refuseUpdatesAreOffInThisBuild": "Updates are off in this build"
 }

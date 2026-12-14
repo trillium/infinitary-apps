@@ -179,6 +179,15 @@ export function addCardLiveReads(db: AppDatabase): void {
 }
 
 /**
+ * When a card returns from a snooze (docs/saved-data-compatibility.md,
+ * "Snoozed cards"), as milliseconds: null on every existing card. `CardStore`
+ * is the only writer; no published view reads it. Dropping the column reverses it.
+ */
+export function addCardSnooze(db: AppDatabase): void {
+  addColumn(db, "cards", "snoozed_until", "INTEGER");
+}
+
+/**
  * Shared cards (INF-2225, docs/card-threads.md "Shared cards"): who actually
  * wrote a thread line on a card that is not theirs, which captain message a
  * final answer ends, a closed card's dated clarification, the response a

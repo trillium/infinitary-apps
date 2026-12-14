@@ -26,6 +26,7 @@
   "refuseNoUpdateIsSavingWorkNow": "지금 작업을 저장 중인 업데이트가 없어요",
   "refuseNoUpdateWasLetGo": "미뤄진 업데이트가 없어요",
   "refuseNothingIsBeingFound": "이 카드에서 찾고 있는 것이 없어요",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "열려 있는 카드만 다시 알림을 설정할 수 있어요",
   "refuseOnlyOneFirstMate": "여기에는 일등항해사가 한 명뿐이에요",
   "refuseRunbooksFolderOn": "런북 폴더는 {computer}에 있어요",
   "refuseSecretsIsNotInThisBuild": "이 빌드에는 비밀 정보가 없어요",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "이 카드는 처리 중이에요",
   "refuseThisCardTakesNoReply": "이 카드에는 답장할 수 없어요",
   "refuseThisIsTheOnlyCard": "카드가 이것뿐이에요",
+  "refuseTonightIsOfferedUntil8": "오늘 밤은 오전 4:00부터 오후 8:00까지 고를 수 있어요",
   "refuseUpdatesAreOffInThisBuild": "이 빌드에서는 업데이트가 꺼져 있어요"
 }

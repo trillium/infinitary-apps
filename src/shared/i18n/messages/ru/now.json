@@ -180,6 +180,7 @@
   "nowPanelRowNoNewWork": "не берёт новую работу",
   "nowPanelRowPutOff": "отложено",
   "nowPanelRowRestarting": "перезапускается",
+  "nowPanelRowSnoozedUntil": "Отложена до {when}",
   "nowPanelRowStart": "Запустить",
   "nowPanelRowStarting": "запускается",
   "nowPanelRowTryAgain": "Повторить",

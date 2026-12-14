@@ -26,6 +26,7 @@
   "refuseNoUpdateIsSavingWorkNow": "Ninguna actualización está guardando trabajo ahora",
   "refuseNoUpdateWasLetGo": "No se dejó pasar ninguna actualización",
   "refuseNothingIsBeingFound": "No se está buscando nada en esta tarjeta",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Solo se puede posponer una tarjeta abierta",
   "refuseOnlyOneFirstMate": "Aquí solo hay un primer oficial",
   "refuseRunbooksFolderOn": "Tu carpeta de manuales está en {computer}",
   "refuseSecretsIsNotInThisBuild": "Secretos no está en esta compilación",
@@ -64,5 +65,6 @@
   "refuseThisCardIsWorking": "Esta tarjeta está trabajando",
   "refuseThisCardTakesNoReply": "Esta tarjeta no admite respuesta",
   "refuseThisIsTheOnlyCard": "Esta es la única tarjeta",
+  "refuseTonightIsOfferedUntil8": "Esta noche se ofrece de 4:00 a 20:00",
   "refuseUpdatesAreOffInThisBuild": "Las actualizaciones están desactivadas en esta compilación"
 }

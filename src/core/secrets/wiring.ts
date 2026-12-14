@@ -1,3 +1,4 @@
+import { execFile } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import type { Card } from "@shared/cards";
 import type { Said } from "@shared/i18n/said";
@@ -17,6 +18,13 @@ import type { WorkingCopy } from "./recipient";
 import type { SecretUseConsent } from "./requesters";
 import type { EndedUseReceipt } from "./requests";
 import { SecretsSettings } from "./settings";
+
+/** Opens a folder in this computer's file manager; a failure leaves nothing to say. */
+function revealFolder(folder: string): void {
+  const platform = hostPlatform();
+  const program = platform === "darwin" ? "open" : platform === "win32" ? "explorer" : "xdg-open";
+  execFile(program, [folder], { env: hostEnv() }, () => undefined);
+}
 
 /**
  * A task's working copy for Secrets (docs/secrets.md, "A decision that
@@ -181,7 +189,13 @@ export function startSecrets(options: {
     started: (task, request, consent) => supervisor.steer.secretsUseStarted(task, request, consent),
     settled: (task, receipt, restarted) =>
       supervisor.steer.secretsUseEnded(task, receipt, restarted),
-    ...(host ? { asksFile: join(userData, "secret-asks.json") } : {}),
+    ...(host
+      ? {
+          asksFile: join(userData, "secret-asks.json"),
+          dropRoot: join(userData, "secrets-drop"),
+          reveal: revealFolder,
+        }
+      : {}),
     asked: (task, ended) => supervisor.steer.secretsAskEnded(task, ended),
     taskOpen,
     taskTitle,

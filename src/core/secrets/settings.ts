@@ -24,6 +24,8 @@ import {
   type SecretEnrollInput,
   type SecretEntryInput,
   type SecretKeep,
+  type SecretKeepFile,
+  type SecretKeepFileInput,
   type SecretKeepInput,
   type SecretRehearsal,
   type SecretRehearsalInput,
@@ -161,6 +163,10 @@ export type SecretsSettingsOptions = {
   taskTitle?: (task: string) => string | undefined;
   /** Where the asks waiting for the captain are kept across a restart (`SecretAskBook`); none keeps them in memory. */
   asksFile?: string;
+  /** Where each waiting ask's drop folder is made (`SecretDrops`); none offers no drop. */
+  dropRoot?: string;
+  /** Shows a folder in this computer's file manager, for Show drop folder. */
+  reveal?: (folder: string) => void;
   /**
    * An ask ended (docs/secrets.md, "Asking to keep a secret"): its asker, a
    * task or the first mate (null), hears once through its inbox, never a value.
@@ -1756,6 +1762,11 @@ export class SecretsSettings {
 
   resumeAsks(): Promise<void> {
     return this.asks.resumeAsks();
+  }
+
+  /** A file for an ask card, or its template or folder (`SecretAsks.dropRequest`). */
+  keepFile(input: SecretKeepFileInput): Promise<SecretKeepFile> {
+    return this.asks.dropRequest(input);
   }
 
   /** Keep on an ask card, with the values typed on it (`SecretAsks.keep`). */

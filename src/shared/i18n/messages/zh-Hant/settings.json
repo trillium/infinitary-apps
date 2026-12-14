@@ -2433,6 +2433,7 @@
   "settingsSecretsHistoryExported": "已匯出歷史紀錄。",
   "settingsSecretsKeptDecisionModels": "Infinitary 為你開啟的決定模型保存此金鑰，並在傳送時不再詢問：用金鑰開啟該模型即表示你已同意。在設定 → 智慧等級 中更換或移除。",
   "settingsSecretsKeptForProgram": "Infinitary 為你在整合中新增的伺服器保存此項，並在伺服器每次啟動時直接交給它，不再詢問：隨伺服器一起新增即表示你已同意。在那裡移除該伺服器即可忘記它。",
+  "settingsSecretsKeptFromDroppedFile": "來自拖入的檔案",
   "settingsSecretsKeptLeftOver": "已沒有報告連線使用此標頭，忘記它不會遺失任何東西。",
   "settingsSecretsKeptLiveVoice": "Infinitary 為 Gemini 即時語音模型保存此金鑰，並在傳送時不再詢問：在設定 → 智慧等級 中新增它即表示你已同意。在那裡更換或移除。",
   "settingsSecretsKeptSignIn": "Infinitary 為你在整合中完成的登入保存此項，並在使用時不再詢問：登入即表示你已同意。在那裡登出即可移除。",

@@ -40,6 +40,7 @@ const pairedSecretsChannels = [
   "inf:secrets:entry",
   "inf:secrets:history",
   "inf:secrets:keep",
+  "inf:secrets:keep-file",
   "inf:secrets:paired-copy",
   "inf:secrets:shown",
   "inf:secrets:view",

@@ -224,6 +224,8 @@ import type {
   SecretAction,
   SecretEntryInput,
   SecretKeep,
+  SecretKeepFile,
+  SecretKeepFileInput,
   SecretKeepInput,
   SecretRehearsal,
   SecretRehearsalInput,
@@ -290,6 +292,10 @@ export type FirstmateApi = {
     rehearse: (input: SecretRehearsalInput) => Promise<SecretRehearsal>;
     /** Keep on an ask card: its one-time pass and the values typed into its masked fields. */
     keep: (input: SecretKeepInput) => Promise<SecretKeep>;
+    /** A file for an ask card: its pass and a path or bytes (`secrets-ask-file`). */
+    keepFile: (input: SecretKeepFileInput) => Promise<SecretKeepFile>;
+    /** The path of a dropped or chosen file on this computer, or "" when it has none. */
+    pathOf: (file: File) => string;
     /** Bring into Secrets on a bring card: its pass and the ticked rows, never a value. */
     bring: (input: SecretBringInput) => Promise<SecretBringAnswer>;
     exportHistory: () => Promise<{ saved: boolean }>;

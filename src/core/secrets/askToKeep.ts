@@ -4,11 +4,20 @@ import { HOME } from "@shared/deviceNames";
 import {
   SECRET_ASK_CARD_WORDS,
   type SecretKeep,
+  type SecretKeepFile,
+  type SecretKeepFileInput,
   type SecretKeepInput,
   type SecretKeepOffer,
 } from "@shared/secrets";
 import { hostPlatform } from "../platform";
 import { secretAllowsWhere } from "./approvalCard";
+import { type KeepTrouble, keepFields } from "./askKeepLoop";
+import { askTemplate } from "./askTemplate";
+import { canonical, sha256 } from "./custody";
+import { SecretDrops } from "./secretDrops";
+import { dropValues, readDropFile } from "./dropRead";
+import { basename } from "node:path";
+import { rm } from "node:fs/promises";
 import { secretAskBody, secretAskCardId, secretAskTitle } from "./askCard";
 import { secretAskHow } from "./askHow";
 import {
@@ -93,6 +102,10 @@ export type AskHost = {
     asksFile?: string;
     asked?: (task: string | null, ended: SecretAskEnded) => void;
     taskOpen?: (task: string) => boolean;
+    /** Where an ask's drop folder goes (`SecretDrops`); none offers no drop. */
+    dropRoot?: string;
+    /** Shows a folder in the computer's file manager (the first mate's window). */
+    reveal?: (folder: string) => void;
   };
   /** Every pass the controller holds, which its `decide` and this `keep` spend. */
   offers: Map<string, Pass>;
@@ -124,9 +137,21 @@ export class SecretAsks {
    * so none is kept across a restart.
    */
   private readonly ended = new Map<string, SecretAskEnded>();
+  /** Where an ask's drop folder is made; absent where no root was given. */
+  private readonly drops?: SecretDrops;
+  /**
+   * What dropped files gave each ask, by field: the file is already gone, so
+   * these buffers hold the value until Save keeps it (or the ask ends, and
+   * they are zero-filled). Never written anywhere; a restart drops them.
+   */
+  private readonly held = new Map<string, Map<string, { value: Buffer; file: string }>>();
+  /** Why the newest drop on an ask was not taken, said on its card. */
+  private readonly dropNotes = new Map<string, string>();
 
   constructor(private readonly host: AskHost) {
     this.asks = new SecretAskBook(host.options.asksFile);
+    if (host.options.dropRoot)
+      this.drops = new SecretDrops(host.options.dropRoot, (key, path) => void this.ingest(key, path));
   }
 
   /**
@@ -175,6 +200,10 @@ export class SecretAsks {
     for (const secret of copied.secrets) {
       const name = secret.name?.trim() ?? "";
       const place = secret.place?.trim() ?? "";
+      const marks = {
+        ...(secret.scope?.trim() ? { scope: secret.scope.trim() } : {}),
+        ...(secret.file !== undefined ? { file: secret.file } : {}),
+      };
       if (secret.replace !== undefined) {
         // The card names the kept secret and its version, so it must be read now.
         if (!entries) {
@@ -194,13 +223,14 @@ export class SecretAsks {
           id: `s${fields.length + 1}`,
           name: entry.label,
           place: entry.environment ?? "",
+          ...marks,
           replaces: { ref: entry.ref, version: entry.version, revision: entry.revision },
         });
         continue;
       }
       const kept = entries?.find((one) => one.label === name && (one.environment ?? "") === place);
       if (kept) already.push({ ref: kept.ref, name, place, version: kept.version });
-      else fields.push({ id: `s${fields.length + 1}`, name, place });
+      else fields.push({ id: `s${fields.length + 1}`, name, place, ...marks });
     }
     if (fields.length === 0) {
       const kept = { ask: copied.id, state: "kept" as const, secrets: already };
@@ -339,6 +369,8 @@ export class SecretAsks {
             : await standing(await this.host.ready().catch(() => undefined));
           const current = this.asks.get(ask.key);
           if (!current) return;
+          // Files that waited for storage to open are read now.
+          if (unlocked) void this.drops?.rescan(ask.key);
           // The same reading after the press is said as still so; a new one as itself.
           const still =
             now === "locked" && locked
@@ -354,11 +386,19 @@ export class SecretAsks {
     const keep = unlock || cannotKeep ? undefined : randomUUID();
     if (keep)
       this.host.offers.set(keep, { group, run: async () => {}, place: "keep", ask: ask.key });
+    const held = this.held.get(ask.key);
     const offer: SecretKeepOffer = {
+      ...(this.drops ? { drop: true as const } : {}),
+      ...(this.drops && (ask.fields.length > 1 || ask.fields.some((f) => f.scope || f.file))
+        ? { template: true as const }
+        : {}),
       fields: ask.fields.map((field) => ({
         id: field.id,
         name: field.name,
         ...(field.place ? { place: field.place } : {}),
+        ...(field.scope ? { scope: field.scope } : {}),
+        ...(field.file !== undefined ? { file: field.file } : {}),
+        ...(held?.has(field.id) ? { filled: held.get(field.id)?.file } : {}),
         ...(field.replaces
           ? { replaces: { ref: field.replaces.ref, version: field.replaces.version } }
           : {}),
@@ -378,6 +418,11 @@ export class SecretAsks {
     } else if (trouble && !answered)
       notice = words[trouble as "recovery" | "unavailable" | "stale"];
     if (noScreen) notice = words.noScreen(this.host.options.homeName?.() ?? HOME.The);
+    else if (this.dropNotes.has(ask.key)) notice = this.dropNotes.get(ask.key);
+    if (this.drops && !setup) {
+      await this.drops.open(ask.key).catch(() => undefined);
+      if (this.raises.get(ask.key) !== raise || !this.asks.get(ask.key)) return;
+    }
     const taskTitle = ask.task ? (this.host.options.taskTitle?.(ask.task) ?? null) : null;
     // Whoever asked answers a reply under the card, and its head names them:
     // a crewmate's ask heads with its task, the first mate's with the first mate.
@@ -435,6 +480,7 @@ export class SecretAsks {
     const ask = this.asks.drop(key);
     if (!ask) return;
     this.ended.set(key, ended);
+    this.letGoOfDrop(key);
     const group = `ask-${key}`;
     for (const [id, offer] of this.host.offers)
       if (offer.group === group) this.host.offers.delete(id);
@@ -475,10 +521,11 @@ export class SecretAsks {
   /**
    * Keep on an ask card (`inf:secrets:keep`), from the window that shows
    * it: here, another Mac or the phone. Its pass is spent once, and only
-   * with one value for every field the card asked for; each value goes
-   * straight to the protected owner, as Settings' Add secret does, and is
-   * zero-filled. Nothing records a value. A Keep that cannot finish leaves
-   * the card up with a new pass and says why on it.
+   * with one value for every field the card asked for, typed or taken from a
+   * dropped file the host holds; each value goes straight to the protected
+   * owner, as Settings' Add secret does, and is zero-filled. Nothing records
+   * a value. A Keep that cannot finish leaves the card up with a new pass and
+   * says why on it.
    */
   async keep(input: SecretKeepInput): Promise<SecretKeep> {
     const words = SECRET_ASK_CARD_WORDS;
@@ -494,25 +541,28 @@ export class SecretAsks {
       if (values.has(one.field)) return { kept: false, words: words.empty };
       values.set(one.field, one.value);
     }
-    if (values.size !== ask.fields.length || ask.fields.some((field) => !values.get(field.id)))
+    const held = this.held.get(ask.key);
+    if (ask.fields.some((field) => !values.get(field.id) && !held?.has(field.id)))
+      return { kept: false, words: words.empty };
+    if ([...values.keys()].some((id) => !ask.fields.some((field) => field.id === id)))
       return { kept: false, words: words.empty };
     // Spent before anything is written, so a second Keep in flight does nothing.
     for (const [id, one] of this.host.offers)
       if (one.group === offer.group) this.host.offers.delete(id);
-    const buffers = new Map(
-      ask.fields.map((field) => [field.id, Buffer.from(values.get(field.id) ?? "")]),
-    );
+    const typed: Buffer[] = [];
+    const buffers = new Map<string, Buffer>();
+    for (const field of ask.fields) {
+      const text = values.get(field.id);
+      if (text) {
+        const buffer = Buffer.from(text);
+        typed.push(buffer);
+        buffers.set(field.id, buffer);
+      } else buffers.set(field.id, held?.get(field.id)?.value as Buffer);
+    }
     values.clear();
-    const kept: KeptSecret[] = [];
-    const left: WaitingSecretAsk["fields"] = [];
-    let trouble:
-      | "locked"
-      | CustodySetup
-      | "recovery"
-      | "unreadable"
-      | "unavailable"
-      | "stale"
-      | undefined;
+    let kept: (KeptSecret & { field: string })[] = [];
+    let left: WaitingSecretAsk["fields"] = [];
+    let trouble: KeepTrouble | undefined;
     try {
       const owner = await this.host.ready(true).catch(() => undefined);
       const state = owner
@@ -536,80 +586,51 @@ export class SecretAsks {
         // never one whose custody locked while its uses still wait or run.
         if (owner && owner.protected.availability !== "available") this.host.letGo();
       } else {
-        const metadata = await owner.protected.metadata();
-        const taken = [
-          ...metadata.map((entry) => entry.ref),
-          ...namedSecrets(owner.protected.authority()),
-          ...owner.protected.history().flatMap((item) => item.secrets),
-        ];
-        for (const field of ask.fields) {
-          if (trouble) {
-            left.push(field);
-            continue;
-          }
-          const value = buffers.get(field.id) as Buffer;
-          const ref = field.replaces?.ref ?? newReference(field.name, taken);
-          taken.push(ref);
-          const written = await owner.protected
-            .putSecret(ref, field.name, value, {
-              discoverable: true,
-              expectedVersion: field.replaces?.version ?? 0,
-              expectedRevision: field.replaces?.revision ?? null,
-              ...(field.place ? { environment: field.place } : {}),
-            })
-            .catch(() => undefined);
-          if (written) {
-            kept.push({
-              ref: written.ref,
-              name: field.name,
-              place: field.place,
-              version: written.version,
-            });
-            continue;
-          }
-          if (!field.replaces) {
-            trouble = "unavailable";
-            left.push(field);
-            continue;
-          }
-          // What it replaces changed since the card asked: the card names its current version.
-          const current = (await owner.protected.metadata()).find(
-            (entry) => entry.ref === field.replaces?.ref && entry.discoverable,
-          );
-          trouble = "stale";
-          if (current)
-            left.push({
-              ...field,
-              replaces: { ref: current.ref, version: current.version, revision: current.revision },
-            });
-        }
+        const done = await keepFields(owner, ask.fields, buffers);
+        kept = done.kept;
+        left = done.left;
+        trouble = done.trouble;
+        await this.journalDropped(owner.protected, ask, kept, held).catch(() => undefined);
       }
     } catch {
       trouble = "unavailable";
     } finally {
-      for (const buffer of buffers.values()) buffer.fill(0);
+      for (const buffer of typed) buffer.fill(0);
       buffers.clear();
+      // A held value that was kept is gone from memory; one still to keep stays for the next Save.
+      for (const one of kept) {
+        held?.get(one.field)?.value.fill(0);
+        held?.delete(one.field);
+      }
     }
+    const plain = kept.map(({ field: _, ...secret }) => secret);
+    const fromFile = plain.length > 0 && kept.every((one) => this.wasDropped.has(`${ask.key}:${one.field}`));
+    for (const one of kept) this.wasDropped.delete(`${ask.key}:${one.field}`);
     if (!trouble) {
-      this.endAsk(ask.key, { ask: ask.id, state: "kept", secrets: [...ask.already, ...kept] });
+      this.endAsk(ask.key, {
+        ask: ask.id,
+        state: "kept",
+        secrets: [...ask.already, ...plain],
+        ...(fromFile ? { from: "file" as const } : {}),
+      });
       return { kept: true };
     }
     // What was kept stays kept; the card asks again only for the rest.
-    const remaining = kept.length || trouble === "stale" ? left : ask.fields;
+    const remaining = plain.length || trouble === "stale" ? left : ask.fields;
     if (remaining.length === 0) {
       // Everything it replaced is gone: nothing is left to ask for.
       this.endAsk(
         ask.key,
-        kept.length
-          ? { ask: ask.id, state: "kept", secrets: [...ask.already, ...kept] }
+        plain.length
+          ? { ask: ask.id, state: "kept", secrets: [...ask.already, ...plain] }
           : { ask: ask.id, state: "withdrawn", why: SECRET_ASK_WORDS.noSuchSecret },
       );
-      return kept.length ? { kept: true } : { kept: false, words: SECRET_ASK_CARD_WORDS.gone };
+      return plain.length ? { kept: true } : { kept: false, words: SECRET_ASK_CARD_WORDS.gone };
     }
     const next: WaitingSecretAsk = {
       ...ask,
       fields: remaining,
-      already: [...ask.already, ...kept],
+      already: [...ask.already, ...plain],
     };
     this.asks.put(next);
     await this.raiseAsk(next, trouble, true);
@@ -621,5 +642,152 @@ export class SecretAsks {
           ? SECRET_ASK_CARD_WORDS.notSaved
           : SECRET_ASK_CARD_WORDS[trouble as "recovery" | "unavailable" | "stale"],
     };
+  }
+
+  /** Fields whose held value came from a dropped file, so the end says `from: "file"`. */
+  private readonly wasDropped = new Set<string>();
+
+  /** The drop folder's own words for a window: its template, or showing the folder. */
+  async dropRequest(input: SecretKeepFileInput): Promise<SecretKeepFile> {
+    const words = SECRET_ASK_CARD_WORDS;
+    const offer = this.host.offers.get(input.pass);
+    const ask = offer?.place === "keep" && offer.ask ? this.asks.get(offer.ask) : undefined;
+    if (!offer || !ask || !this.drops) return { taken: false, words: words.gone };
+    if (input.show) {
+      const folder = await this.drops.open(ask.key).catch(() => undefined);
+      if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
+      this.host.options.reveal?.(folder);
+      return { taken: false };
+    }
+    if (input.template) return { taken: false, template: askTemplate(ask) };
+    const owner = this.host.owner();
+    if (!owner || (await owner.protected.status().catch(() => "unavailable")) !== "available")
+      return { taken: false, words: words.dropWaits };
+    const folder = await this.drops.open(ask.key).catch(() => undefined);
+    if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
+    if (input.path !== undefined) {
+      const taken = await this.take(ask.key, input.path, input.name);
+      return taken ? { taken: false, words: taken } : { taken: true };
+    }
+    const bytes = Buffer.from(input.bytes ?? "", "base64");
+    try {
+      const taken = await this.takeBytes(ask.key, bytes, input.name ?? "file");
+      return taken ? { taken: false, words: taken } : { taken: true };
+    } finally {
+      bytes.fill(0);
+    }
+  }
+
+  /** A file landed in an ask's folder: take it when storage is open, else leave it for the next scan. */
+  private async ingest(key: string, path: string): Promise<void> {
+    if (!this.asks.get(key)) return;
+    const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
+    const state = owner ? await owner.protected.status().catch(() => "unavailable" as const) : null;
+    if (state !== "available") return;
+    const why = await this.take(key, path);
+    if (why) await this.said(key, why);
+  }
+
+  /** Reads a file at a path, then removes it once its values are held; returns why it was not taken. */
+  private async take(key: string, path: string, name?: string): Promise<string | undefined> {
+    const ask = this.asks.get(key);
+    if (!ask) return SECRET_ASK_CARD_WORDS.gone;
+    const read = await readDropFile(path);
+    if (!Buffer.isBuffer(read)) return SECRET_ASK_CARD_WORDS.dropRefused(read.refused);
+    try {
+      const why = await this.takeBytes(key, read, name ?? basename(path), async () => {
+        await rm(path, { force: true });
+        return true;
+      });
+      return why;
+    } finally {
+      read.fill(0);
+    }
+  }
+
+  /** Holds what the bytes give the ask's fields and fills its card; `remove` takes the file away first. */
+  private async takeBytes(
+    key: string,
+    bytes: Buffer,
+    name: string,
+    remove?: () => Promise<boolean>,
+  ): Promise<string | undefined> {
+    const ask = this.asks.get(key);
+    if (!ask) return SECRET_ASK_CARD_WORDS.gone;
+    const base = basename(name);
+    const got = dropValues(bytes, base, ask.fields.filter((field) => !this.held.get(key)?.has(field.id)));
+    if ("refused" in got) return SECRET_ASK_CARD_WORDS.dropRefused(got.refused);
+    if (got.extra.length > 0) {
+      for (const value of got.values.values()) value.fill(0);
+      return SECRET_ASK_CARD_WORDS.dropExtra;
+    }
+    const held = this.held.get(key) ?? new Map<string, { value: Buffer; file: string }>();
+    this.held.set(key, held);
+    for (const [field, value] of got.values) {
+      held.get(field)?.value.fill(0);
+      held.set(field, { value, file: base });
+      this.wasDropped.add(`${key}:${field}`);
+    }
+    // The file goes as soon as its values are held, so it is never left lying about.
+    const removed = remove ? await remove().catch(() => false) : true;
+    this.dropNotes.delete(key);
+    await this.raiseAsItStands(ask);
+    this.host.options.changed();
+    return removed ? undefined : SECRET_ASK_CARD_WORDS.dropNotRemoved;
+  }
+
+  /** Says on the card why a drop was not taken. */
+  private async said(key: string, words: string): Promise<void> {
+    const ask = this.asks.get(key);
+    if (!ask) return;
+    this.dropNotes.set(key, words);
+    await this.raiseAsItStands(ask);
+  }
+
+  /** The ask ended: its folder and everything held for it go. */
+  private letGoOfDrop(key: string): void {
+    for (const one of this.held.get(key)?.values() ?? []) one.value.fill(0);
+    this.held.delete(key);
+    this.dropNotes.delete(key);
+    for (const mark of [...this.wasDropped]) if (mark.startsWith(`${key}:`)) this.wasDropped.delete(mark);
+    void this.drops?.close(key);
+  }
+
+  /** The journal's lines for fields kept from a file: its base name and the references, never a value. */
+  private async journalDropped(
+    owner: ProtectedSecrets,
+    ask: WaitingSecretAsk,
+    kept: readonly (KeptSecret & { field: string })[],
+    held: Map<string, { value: Buffer; file: string }> | undefined,
+  ): Promise<void> {
+    const byFile = new Map<string, string[]>();
+    for (const one of kept) {
+      const file = held?.get(one.field)?.file;
+      if (file && this.wasDropped.has(`${ask.key}:${one.field}`))
+        byFile.set(file, [...(byFile.get(file) ?? []), one.ref]);
+    }
+    for (const [file, refs] of byFile) {
+      const request = randomUUID();
+      const facts = { ask: ask.key, file, refs };
+      await owner.journalBring({
+        kind: "requested",
+        request,
+        intent: `${ask.key}:${request}`,
+        inputDigest: sha256(canonical(facts)),
+        digest: sha256(canonical({ request, facts })),
+        secrets: refs,
+        program: "",
+        reason: ask.reason,
+        rule: "ask",
+        dropped: file,
+      });
+      await owner.journalBring({ kind: "consumed", request });
+      await owner.journalBring({ kind: "completed", request, exitCode: 0 });
+    }
+  }
+
+  /** Stops the drop watchers when Secrets shuts down, leaving folders for the next start to scan. */
+  stopDrops(): void {
+    this.drops?.stop();
   }
 }

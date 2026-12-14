@@ -1140,6 +1140,14 @@ export function createApi(
       action: (input) => invoke("inf:secrets:action", input),
       rehearse: (input) => invoke("inf:secrets:rehearse", input),
       keep: (input) => invoke("inf:secrets:keep", input),
+      keepFile: (input) => invoke("inf:secrets:keep-file", input),
+      pathOf: (file) => {
+        try {
+          return files.pathForFile(file);
+        } catch {
+          return "";
+        }
+      },
       bring: (input) => invoke("inf:secrets:bring", input),
       exportHistory: () => invoke("inf:secrets:export"),
       onChange: (listener) => subscribe("inf:secrets:changed", listener),

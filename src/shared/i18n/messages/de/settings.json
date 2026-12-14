@@ -2482,6 +2482,7 @@
   "settingsSecretsHistoryExported": "Verlauf exportiert.",
   "settingsSecretsKeptDecisionModels": "Infinitary bewahrt diesen Schlüssel für ein Entscheidungsmodell auf, das du eingeschaltet hast, und sendet ihn ohne Rückfrage: Das Einschalten des Modells mit seinem Schlüssel war deine Zustimmung. Ersetze oder entferne ihn in Einstellungen → Intelligenz.",
   "settingsSecretsKeptForProgram": "Infinitary bewahrt dies für einen Server auf, den du in Integrationen hinzugefügt hast, und gibt es dem Server bei jedem Start ohne Rückfrage: Es mit dem Server hinzuzufügen war deine Zustimmung. Entferne den Server dort, um es zu vergessen.",
+  "settingsSecretsKeptFromDroppedFile": "Aus abgelegter Datei gespeichert",
   "settingsSecretsKeptLeftOver": "Keine Berichtsverbindung nutzt diesen Header mehr, also geht nichts verloren, wenn du ihn vergisst.",
   "settingsSecretsKeptLiveVoice": "Infinitary bewahrt diesen Schlüssel für Gemini-Live-Sprachmodelle auf und sendet ihn ohne Rückfrage: Das Hinzufügen unter Einstellungen → Intelligenz war deine Zustimmung. Ersetze oder entferne ihn dort.",
   "settingsSecretsKeptSignIn": "Infinitary bewahrt dies für eine Anmeldung auf, die du in Integrationen vorgenommen hast, und nutzt es ohne Rückfrage: Die Anmeldung war deine Zustimmung. Melde dich dort ab, um es zu entfernen.",

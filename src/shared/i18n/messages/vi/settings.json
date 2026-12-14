@@ -2433,6 +2433,7 @@
   "settingsSecretsHistoryExported": "Đã xuất lịch sử.",
   "settingsSecretsKeptDecisionModels": "Infinitary giữ khóa này cho một mô hình quyết định bạn đã bật và gửi đi mà không hỏi lại: việc bật mô hình cùng khóa của nó là sự đồng ý của bạn. Thay hoặc gỡ bỏ trong Cài đặt → Trí tuệ.",
   "settingsSecretsKeptForProgram": "Infinitary giữ mục này cho một máy chủ bạn đã thêm trong Tích hợp và trao cho máy chủ mỗi lần khởi động mà không hỏi lại: việc thêm cùng máy chủ là sự đồng ý của bạn. Gỡ máy chủ ở đó để quên mục này.",
+  "settingsSecretsKeptFromDroppedFile": "Đã giữ từ một tệp được thả",
   "settingsSecretsKeptLeftOver": "Không còn kết nối báo cáo nào dùng tiêu đề (header) này nữa, nên bạn sẽ không mất gì nếu quên nó.",
   "settingsSecretsKeptLiveVoice": "Infinitary giữ khóa này cho các mô hình giọng nói trực tiếp của Gemini và gửi đi mà không hỏi lại: việc thêm khóa trong Cài đặt → Trí tuệ là sự đồng ý của bạn. Thay hoặc gỡ bỏ ở đó.",
   "settingsSecretsKeptSignIn": "Infinitary giữ mục này cho một tài khoản đăng nhập bạn đã thực hiện trong Tích hợp và dùng mà không hỏi lại: việc đăng nhập là sự đồng ý của bạn. Đăng xuất ở đó để gỡ bỏ.",

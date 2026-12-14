@@ -140,6 +140,8 @@ export const secretHistorySchema = z.strictObject({
   brought: z.string().optional(),
   /** The captain copied the value in Settings (docs/secrets.md, "Copying a value"); no program received it. */
   copied: z.literal(true).optional(),
+  /** The captain answered an ask with a dropped file, by its base name (docs/secrets.md, "Answering with a file"). */
+  dropped: z.string().optional(),
   /**
    * Its task's allowance covered it, which the person confirmed on an earlier
    * card (docs/secrets.md, "Allow for this task"), so it has no `approval`.
@@ -1623,6 +1625,12 @@ export const secretAskFieldSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]{1,32}$/),
   name: z.string().trim().min(1),
   place: z.string().optional(),
+  /** One line: what the key must be allowed to do. */
+  scope: z.string().optional(),
+  /** It arrives as a whole file: `true`, or a name pattern such as `AuthKey_*.p8`. */
+  file: z.union([z.literal(true), z.string()]).optional(),
+  /** A dropped file filled it, by the file's base name; the value stays on the home. */
+  filled: z.string().optional(),
   replaces: z
     .strictObject({ ref: secretRefSchema, version: z.number().int().positive() })
     .optional(),
@@ -1635,6 +1643,10 @@ export type SecretAskField = z.infer<typeof secretAskFieldSchema>;
  * button's id is the one-time pass the window's Keep sends.
  */
 export const secretKeepOfferSchema = z.strictObject({
+  /** The home keeps a drop folder for this ask (`secrets-ask-file`). */
+  drop: z.literal(true).optional(),
+  /** The card offers Save template. */
+  template: z.literal(true).optional(),
   fields: z.array(secretAskFieldSchema).min(1),
 });
 export type SecretKeepOffer = z.infer<typeof secretKeepOfferSchema>;
@@ -1643,7 +1655,7 @@ export type SecretKeepOffer = z.infer<typeof secretKeepOfferSchema>;
 export function secretKeepFields(card: {
   author: string;
   actions: readonly { id: string; effect?: unknown }[];
-}): { pass: string; fields: SecretAskField[] } | undefined {
+}): { pass: string; fields: SecretAskField[]; drop?: true; template?: true } | undefined {
   if (card.author !== "host") return undefined;
   for (const action of card.actions) {
     const effect = action.effect as { kind?: unknown; op?: unknown; arg?: unknown } | undefined;
@@ -1651,7 +1663,13 @@ export function secretKeepFields(card: {
       continue;
     try {
       const offer = secretKeepOfferSchema.safeParse(JSON.parse(effect.arg));
-      if (offer.success) return { pass: action.id, fields: offer.data.fields };
+      if (offer.success)
+        return {
+          pass: action.id,
+          fields: offer.data.fields,
+          ...(offer.data.drop ? { drop: true as const } : {}),
+          ...(offer.data.template ? { template: true as const } : {}),
+        };
     } catch {
       return undefined;
     }
@@ -1675,6 +1693,37 @@ export const secretKeepSchema = z.strictObject({
   words: z.string().optional(),
 });
 export type SecretKeep = z.infer<typeof secretKeepSchema>;
+
+/**
+ * A window's file for an ask (`inf:secrets:keep-file`, contract change
+ * `secrets-ask-file`): by path on the first mate's computer, or as bytes from
+ * another, with the card's pass; or Show drop folder, or the template. The home
+ * reads and removes a file at once and fills the card; Save keeps it.
+ */
+export const secretKeepFileInputSchema = z
+  .strictObject({
+    pass: z.string().min(1).max(64),
+    name: z.string().max(255).optional(),
+    path: z.string().min(1).max(4096).optional(),
+    /** The file's bytes, base64, at most 8 MiB. */
+    bytes: z.string().max(11_200_000).optional(),
+    show: z.literal(true).optional(),
+    template: z.literal(true).optional(),
+  })
+  .refine(
+    (input) =>
+      [input.path, input.bytes, input.show, input.template].filter((one) => one !== undefined)
+        .length === 1,
+    { message: "Name one of a path, bytes, show or template." },
+  );
+export type SecretKeepFileInput = z.infer<typeof secretKeepFileInputSchema>;
+export const secretKeepFileSchema = z.strictObject({
+  /** The file's values are held and the card is filled; nothing is kept until Save. */
+  taken: z.boolean(),
+  words: z.string().optional(),
+  template: z.string().optional(),
+});
+export type SecretKeepFile = z.infer<typeof secretKeepFileSchema>;
 
 /**
  * The ask card's own words (INF-4239, direction A; INF-5516's plan): Add
@@ -1794,4 +1843,67 @@ export const SECRET_ASK_CARD_WORDS = {
   get ended() {
     return m.secretsAskEnded();
   },
+  /** Why a dropped file was not taken, in words for the card (`DropRefusal`, `DropValues`). */
+  dropRefused: (
+    why:
+      | "link"
+      | "not-a-file"
+      | "other-owner"
+      | "too-large"
+      | "not-text"
+      | "empty"
+      | "nothing"
+      | "which"
+      | "gone"
+      | "changed",
+  ) => {
+    switch (why) {
+      case "too-large":
+        return m.secretsAskDropTooLarge();
+      case "not-text":
+        return m.secretsAskDropNotText();
+      case "empty":
+      case "nothing":
+        return m.secretsAskDropNothing();
+      case "which":
+        return m.secretsAskDropWhich();
+      case "gone":
+      case "changed":
+        return m.secretsAskDropChanged();
+      default:
+        return m.secretsAskDropNotFile();
+    }
+  },
+  get dropExtra() {
+    return m.secretsAskDropExtra();
+  },
+  get dropNotRemoved() {
+    return m.secretsAskDropNotRemoved();
+  },
+  get dropWaits() {
+    return m.secretsAskDropWaits();
+  },
+  get dropTitle() {
+    return m.secretsAskDropTitle();
+  },
+  get dropShow() {
+    return m.secretsAskDropShow();
+  },
+  get dropChoose() {
+    return m.secretsAskDropChoose();
+  },
+  get dropTarget() {
+    return m.secretsAskDropTarget();
+  },
+  get dropTemplate() {
+    return m.secretsAskDropTemplate();
+  },
+  get dropNote() {
+    return m.secretsAskDropNote();
+  },
+  dropFilled: (file: string) => m.secretsAskDropFilled({ file }),
+  scope: (scope: string) => m.secretsAskScope({ scope }),
+  /** A field that arrives as a whole file, with its name pattern when it has one. */
+  file: (mark: true | string) =>
+    mark === true ? m.secretsAskFileAny() : m.secretsAskFilePattern({ pattern: mark }),
 };

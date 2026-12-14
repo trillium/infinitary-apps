@@ -1,6 +1,6 @@
 import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
 
 /**
@@ -18,11 +18,14 @@ import { SecretField, type SecretFieldHandle } from "../design";
 export function SecretAskFields({
   cardId,
   fields,
+  drop,
   disabled,
   onKeep,
 }: {
   cardId: string;
   fields: readonly SecretAskField[];
+  /** Where the home keeps a drop folder for this ask (`secrets-ask-file`); `local` when this window is the first mate's own. */
+  drop?: { pass: string; template: boolean; local: boolean };
   disabled?: boolean;
   onKeep: () => void;
 }) {
@@ -101,6 +104,21 @@ export function SecretAskFields({
                 </span>
               ) : null}
             </div>
+            {field.scope || field.file !== undefined ? (
+              <p style={{ margin: "0 0 6px", fontSize: "var(--text-xs)", color: "var(--fg-3)", overflowWrap: "anywhere" }}>
+                {[field.scope ? words.scope(field.scope) : "", field.file !== undefined ? words.file(field.file) : ""]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            ) : null}
+            {field.filled ? (
+              <p
+                data-secret-ask-filled={field.id}
+                style={{ margin: 0, padding: "8px 12px", border: "1px solid var(--line-2)", borderRadius: "var(--radius-m)", color: "var(--fg-1)", fontSize: "var(--text-sm)", overflowWrap: "anywhere" }}
+              >
+                {words.dropFilled(field.filled)}
+              </p>
+            ) : (
             <SecretField
               id={id}
               data-secret-ask-field={field.id}
@@ -118,14 +136,146 @@ export function SecretAskFields({
                 else onKeep();
               }}
             />
+            )}
           </div>
         );
       })}
       <p style={{ margin: 0, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
         {words.note(fields.length > 1)}
       </p>
+      {drop ? <DropStrip cardId={cardId} drop={drop} disabled={disabled} /> : null}
     </fieldset>
   );
+}
+
+/**
+ * The drop strip (host chrome, like the fields): a drag target, Choose file,
+ * Show drop folder on the first mate's own computer, and Save template. A
+ * file goes to the home by its path when this window is the home's own, and
+ * as bytes from another computer; the home reads it, removes it and fills
+ * the card, and nothing here ever holds a value.
+ */
+function DropStrip({
+  cardId,
+  drop,
+  disabled,
+}: {
+  cardId: string;
+  drop: { pass: string; template: boolean; local: boolean };
+  disabled?: boolean;
+}) {
+  const words = SECRET_ASK_CARD_WORDS;
+  const [said, setSaid] = useState<string>();
+  const [over, setOver] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const send = async (file: File) => {
+    setSaid(undefined);
+    const path = drop.local ? window.infinitary.secrets.pathOf(file) : "";
+    try {
+      const answer = await window.infinitary.secrets.keepFile(
+        path
+          ? { pass: drop.pass, path, name: file.name }
+          : {
+              pass: drop.pass,
+              name: file.name,
+              bytes: await toBase64(await file.arrayBuffer()),
+            },
+      );
+      if (answer.words) setSaid(answer.words);
+    } catch {
+      setSaid(words.dropRefused("changed"));
+    }
+  };
+  const saveTemplate = async () => {
+    const answer = await window.infinitary.secrets.keepFile({ pass: drop.pass, template: true });
+    if (!answer.template) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([answer.template], { type: "text/plain" }));
+    link.download = "secrets-template.env";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const button: React.CSSProperties = {
+    font: "inherit",
+    fontSize: "var(--text-sm)",
+    padding: "4px 10px",
+    border: "1px solid var(--line-2)",
+    borderRadius: "var(--radius-m)",
+    background: "var(--bg-1)",
+    color: "var(--fg-1)",
+    cursor: disabled ? "default" : "pointer",
+  };
+  return (
+    <div
+      data-secret-ask-drop={cardId}
+      onDragOver={(event) => {
+        if (disabled) return;
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setOver(false);
+        const file = event.dataTransfer.files[0];
+        if (file && !disabled) void send(file);
+      }}
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "center",
+        gap: "var(--space-2)",
+        padding: "var(--space-3)",
+        border: `1px dashed ${over ? "var(--accent)" : "var(--line-2)"}`,
+        borderRadius: "var(--radius-m)",
+      }}
+    >
+      <span style={{ flex: "1 1 12rem", color: "var(--fg-2)", fontSize: "var(--text-sm)" }}>
+        {words.dropTitle}: {words.dropTarget}
+      </span>
+      <input
+        ref={picker}
+        type="file"
+        hidden
+        data-secret-ask-file={cardId}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) void send(file);
+        }}
+      />
+      <button type="button" style={button} disabled={disabled} onClick={() => picker.current?.click()}>
+        {words.dropChoose}
+      </button>
+      {drop.local ? (
+        <button
+          type="button"
+          style={button}
+          disabled={disabled}
+          onClick={() => void window.infinitary.secrets.keepFile({ pass: drop.pass, show: true })}
+        >
+          {words.dropShow}
+        </button>
+      ) : null}
+      {drop.template ? (
+        <button type="button" style={button} disabled={disabled} onClick={() => void saveTemplate()}>
+          {words.dropTemplate}
+        </button>
+      ) : null}
+      <p style={{ flexBasis: "100%", margin: 0, fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
+        {said ?? words.dropNote}
+      </p>
+    </div>
+  );
+}
+
+async function toBase64(bytes: ArrayBuffer): Promise<string> {
+  let binary = "";
+  const view = new Uint8Array(bytes);
+  for (let at = 0; at < view.length; at += 0x8000)
+    binary += String.fromCharCode(...view.subarray(at, at + 0x8000));
+  view.fill(0);
+  return btoa(binary);
 }
 
 /** The fields' group name, read by a screen reader and drawn nowhere: each field's own name labels it. */

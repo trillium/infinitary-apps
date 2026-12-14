@@ -25,11 +25,11 @@ test("a model's Use when rule saved in the app holds it and its panel names the 
     const from = (new Date().getHours() + 2) % 24;
     const to = (from + 1) % 24;
     await page.evaluate(
-      ([k, a, b]) =>
+      ({ k, a, b }) =>
         window.infinitary.models.setUseWhen(k, {
-          when: [{ k: "hours", from: Number(a), to: Number(b), days: "every" }],
+          when: [{ k: "hours", from: a, to: b, days: "every" }],
         }),
-      [key, from, to],
+      { k: key, a: from, b: to },
     );
     await expect
       .poll(

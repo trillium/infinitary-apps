@@ -147,9 +147,10 @@ test("with no model nothing is written and every hunk is listed with why", async
   }
 });
 
-test("an indentation-only edit by one side is carried, and two different edits are not written", () => {
+test("an indentation-only edit by one side is carried unless the other side added lines or edited it too", () => {
   const base = ["- run: a"];
-  assert.deepEqual(writeByRule({ base, fork: ["- run: a", "- run: c"], upstream: ["  - run: a"] }), ["  - run: a", "- run: c"]);
+  assert.deepEqual(writeByRule({ base, fork: ["- run: a"], upstream: ["  - run: a"] }), ["  - run: a"]);
+  assert.equal(writeByRule({ base, fork: ["- run: a", "- run: c"], upstream: ["  - run: a"] }), null);
   assert.equal(writeByRule({ base, fork: ["    - run: a"], upstream: ["  - run: a"] }), null);
 });
 

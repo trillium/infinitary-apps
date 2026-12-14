@@ -77,10 +77,13 @@ export function writeByRule({ fork, base, upstream }) {
   for (let p = 0; p <= base.length; p++) {
     out.push(...mergeRuns(f.ins[p], u.ins[p]));
     if (p < base.length && f.keep[p] && u.keep[p]) {
-      // A kept line may differ from the base only in its indentation; the side that changed it wins, and two different edits are not this rule's to settle.
+      // A kept line may differ from the base only in its indentation; the side that changed it wins, unless the other side added lines (they would not match its indentation) or both edited it differently, which are not this rule's to settle.
       const fl = f.at[p];
       const ul = u.at[p];
       if (fl !== base[p] && ul !== base[p] && fl !== ul) return null;
+      // The other side's added lines sit at the base's indentation, so they would not line up with a re-indented line.
+      const otherAdds = (fl !== base[p] ? u : f).ins.some((run) => run.length > 0);
+      if (fl !== ul && otherAdds) return null;
       out.push(fl !== base[p] ? fl : ul);
     }
   }

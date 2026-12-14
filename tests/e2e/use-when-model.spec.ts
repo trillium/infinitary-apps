@@ -1,7 +1,20 @@
 import { expect, test } from "@playwright/test";
+import { ModelRules } from "../../src/core/routing/modelRules";
+import { Router } from "../../src/core/routing/router";
+import { openDatabase } from "../../src/core/storage/db";
+import { DecisionStore } from "../../src/core/storage/decisionStore";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { seedTask } from "../../src/core/tasks/seedTask";
+import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { launchSignedInClaude } from "./claudeAccount";
 import { launchClaudeCrew } from "./claudeCrew";
 import type { LaunchedApp } from "./launch";
+import { writeMockClaudeClient } from "./mockClaudeClient";
+import { expandDock, nowRow, openGroup, recordCard, taskFact } from "./rails";
+import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
 
 /**
@@ -48,5 +61,130 @@ test("a model's Use when rule saved in the app holds it and its panel names the 
     await expect(line.locator("[data-use-when-why]")).toContainText("Skipped:");
   } finally {
     await launched?.close();
+  }
+});
+
+const CLAUDE = { provider: "anthropic-claude", id: starterFor("anthropic-claude", "high") };
+const CODEX = { provider: "openai-codex", id: starterFor("openai-codex", "high") };
+const CLAUDE_ACCOUNT = "acct_cl_personal";
+
+/**
+ * A task routed through the real Router and ModelRules while a rule holds
+ * Codex, dispatched on Claude and left in the record the way a start leaves
+ * it; the rule opens in two hours, so it holds the model whatever the clock reads.
+ */
+function startTaskPastHeldModel(userDataDir: string, named: boolean): string {
+  const db = openDatabase(userDataDir);
+  try {
+    const settings = new SettingsStore(db);
+    const from = (new Date().getHours() + 2) % 24;
+    settings.setModelUseWhen(`${CODEX.provider}/${CODEX.id}`, {
+      when: [{ k: "hours", from, to: (from + 1) % 24, days: "every" }],
+    });
+    const tasks = new TaskService({ db });
+    const router = new Router({
+      decisions: new DecisionStore(db),
+      settings,
+      quota: {
+        latestModels: () => ({
+          generatedAt: new Date().toISOString(),
+          models: [
+            { provider: "claude", id: CLAUDE.id, label: "Claude", effectivePercentRemaining: 60 },
+            { provider: "codex", id: CODEX.id, label: "Codex", effectivePercentRemaining: 60 },
+          ],
+        }),
+        latest: () => undefined,
+      } as never,
+      availableModels: () => [CLAUDE, CODEX],
+      modelRules: new ModelRules({
+        rules: () => settings.modelUseWhen(),
+        tasks: { listActive: () => [] },
+        hereNow: () => false,
+        lastHereAt: () => undefined,
+        now: () => Date.now(),
+      }),
+    });
+    const id = named ? "named-task" : "compared-task";
+    seedTask(tasks, { id, title: id, status: "queued" });
+    const routed = router.decide(
+      id,
+      id,
+      {
+        kind: "implement",
+        basis: "plan",
+        basis_verified: true,
+        ...(named ? { override_model_id: CLAUDE.id } : {}),
+      },
+      { placed: { work: [], samples: [], charges: {} } },
+    );
+    expect(routed?.choice).toEqual(CLAUDE);
+    tasks.starts.dispatch(id, {
+      workspace: { repoDir: "", worktreeDir: "", branch: "" },
+      accountId: CLAUDE_ACCOUNT,
+      assignee: "crewmate",
+      model: CLAUDE,
+    });
+    tasks.close(id, { status: "done", reason: "settled", actor: "host" });
+    return id;
+  } finally {
+    db.close();
+  }
+}
+
+test("a task's Why this model lists the model a rule passed over, and a named task lists none", async () => {
+  test.setTimeout(4 * 60_000);
+  const userDataDir = scratchDir("infinitary-use-when-why-");
+  seedAccountStore(userDataDir, "anthropic-claude", CLAUDE_ACCOUNT, { recursive: true });
+  seedAccountRegistry(
+    userDataDir,
+    [
+      {
+        id: CLAUDE_ACCOUNT,
+        providerId: "anthropic-claude",
+        kind: "subscription_oauth",
+        label: "Personal",
+        enabled: true,
+        createdAt: 1,
+      },
+    ],
+    {},
+    {},
+  );
+  const compared = startTaskPastHeldModel(userDataDir, false);
+  const named = startTaskPastHeldModel(userDataDir, true);
+  const launched = await launchSignedInClaude(CLAUDE_ACCOUNT, {
+    withMockProvider: true,
+    userDataDir,
+    env: {
+      INFINITARY_CLAUDE_CLI: writeMockClaudeClient(scratchDir("infinitary-use-when-why-claude-")),
+    },
+  });
+  try {
+    await expandDock(launched.page, "now");
+    await openGroup(launched.page, "landed");
+    for (const [id, listed] of [
+      [compared, true],
+      [named, false],
+    ] as const) {
+      const detail = await launched.page.evaluate(
+        (taskId) => window.infinitary.tasks.detail(taskId),
+        id,
+      );
+      await pressKey(nowRow(launched.page, detail.key), "Enter");
+      const why = taskFact(recordCard(launched.page), "why");
+      await pressKey(why.locator("summary"), "Enter");
+      const skipped = why.locator("[data-task-why-skipped]");
+      if (listed) {
+        await expect(skipped.locator("li")).toHaveCount(1);
+        await expect(skipped).toContainText(m.uiTaskFactsModelSkipped());
+        await expect(skipped.locator("li")).toContainText("Skipped:");
+      } else {
+        await expect(skipped).toHaveCount(0);
+      }
+      await launched.page.keyboard.press("Escape");
+      await expect(recordCard(launched.page)).toBeHidden();
+    }
+  } finally {
+    await launched.close();
   }
 });

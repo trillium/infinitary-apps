@@ -16,6 +16,8 @@ import { type RouteOptions, Router } from "./router";
 
 const OPUS = { provider: "anthropic-claude", id: "claude-opus-5-5" };
 const GPT = { provider: "openai-codex", id: "gpt-5.5" };
+// A model an account serves that no level places, as when the person set levels in Settings.
+const OFF_LEVEL = { provider: "openai-codex", id: "gpt-5-mini" };
 const UNCLEAR: WorkShape = { kind: "unclear", kind_source: "none" };
 const named = (id: string): WorkShape => ({ ...UNCLEAR, override_model_id: id });
 
@@ -41,6 +43,8 @@ function setup(options: {
   /** Model ids an account's own Use when rule holds on this Mac, and when it next allows them. */
   accountHeld?: string[];
   accountUntil?: number;
+  /** Levels in Settings that place OPUS and GPT only, while an account also serves OFF_LEVEL. */
+  levels?: boolean;
 }) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
@@ -75,8 +79,25 @@ function setup(options: {
     decisions: new DecisionStore(db),
     settings,
     quota,
-    availableModels: () => [OPUS, GPT],
+    availableModels: () => (options.levels ? [OPUS, GPT, OFF_LEVEL] : [OPUS, GPT]),
     modelRules: rules,
+    ...(options.levels
+      ? {
+          slots: {
+            routable: (pooled: { provider: string; id: string }[]) => ({
+              models: pooled
+                .filter((model) => [OPUS.id, GPT.id].includes(model.id))
+                .map((model) => ({ ...model, slot: "medium" })),
+              note: "levels",
+              placed: true,
+              rung: "placed",
+            }),
+            state: () => null,
+            slotsOf: () => ["medium"],
+            listedAmong: () => [],
+          } as never,
+        }
+      : {}),
     ...(options.accountHeld
       ? {
           servesRules: (_provider: string, _task?: string, id?: string) =>
@@ -284,6 +305,46 @@ describe("a model's own Use when rule in routing", () => {
     const full = setup({ rules, active: [{ id: "a", model: OPUS.id }] }).router.routingState();
     const freed = setup({ rules, active: [] }).router.routingState();
     expect(freed).not.toBe(full);
+  });
+
+  // FORK-245, the captain's words: with nothing left, the turn waits and says until when.
+  it("waits and says until when once every model the levels place is held, whatever an account serves off them", () => {
+    const { preview } = setup({
+      rules: { [key(OPUS)]: NIGHTS, [key(GPT)]: NIGHTS },
+      levels: true,
+    });
+    const { result } = preview(UNCLEAR);
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenOnly).toBe(true);
+    expect(result.useWhenUntil).toBe(at(23));
+    expect(result.useWhenCause).toBe("models");
+  });
+
+  it("does not wait while a model the levels place can still take the task", () => {
+    const { preview } = setup({ rules: { [key(OPUS)]: NIGHTS }, levels: true });
+    const { result } = preview(UNCLEAR);
+    expect(result.useWhenOnly).toBeUndefined();
+    expect(result.choice).toEqual(GPT);
+  });
+
+  // FORK-245, the captain's words: a waiting task starts again when a rule allows it.
+  it("changes the routing state when the hours open on a model whose cap its let-go task still fills", () => {
+    const rules = {
+      [key(OPUS)]: {
+        when: [
+          { k: "hours" as const, from: 23, to: 7, days: "every" as const },
+          { k: "agents" as const, max: 1 },
+        ],
+      },
+    };
+    const active = [{ id: "let-go", model: OPUS.id }];
+    const before = setup({ rules, active }).router.routingState();
+    const after = setup({
+      rules,
+      active,
+      now: new Date(2026, 11, 9, 23, 30),
+    }).router.routingState();
+    expect(after).not.toBe(before);
   });
 
   // FORK-245, the captain's choice on the review: the task's Why this model names each skipped model.

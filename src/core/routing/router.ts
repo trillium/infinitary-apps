@@ -692,7 +692,7 @@ export class Router {
       useWhenCause,
       modelRuleReasons,
       // Only the models the levels hold were ever compared for this task.
-      modelRuledOut: modelRuledOut.filter(heldByLevels).flatMap((model) => {
+      modelRuledOut: modelRuledOut.filter(pickable).flatMap((model) => {
         const verdict = modelVerdict(model);
         return verdict.ok || verdict.by === undefined || verdict.by === "say"
           ? []
@@ -1011,9 +1011,15 @@ export class Router {
         (model) => `${servedModelKey(model)}@${model.slot}`,
       ),
       available.map((model) => servedModelKey(model)),
-      // A model's own rule changing takes a waiting task back to routing.
+      // A model's own rule changing takes a waiting task back to routing. The
+      // cap-free reading goes beside the full verdict: a task let go from a
+      // model still counts against its cap, so its hours opening must show
+      // on its own.
       this.options.modelRules
-        ? available.map((model) => this.options.modelRules?.verdict(model).ok)
+        ? available.map((model) => [
+            this.options.modelRules?.verdict(model).ok,
+            this.options.modelRules?.stopsRunning(model),
+          ])
         : null,
     ]);
   }

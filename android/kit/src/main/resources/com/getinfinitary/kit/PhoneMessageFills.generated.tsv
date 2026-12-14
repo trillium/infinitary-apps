@@ -282,6 +282,10 @@ accountsCustomApiNotSavedField
 accountsCustomApiNotSavedRow		
 accountsCustomApiNothingAnswered	operation,where	
 accountsCustomApiNothingAnsweredV1	operation,where	
+accountsCustomApiOllamaConflict	model	
+accountsCustomApiOllamaMemory	model	
+accountsCustomApiOllamaOld		
+accountsCustomApiOllamaWindow	model	
 accountsCustomApiOperationAddress		
 accountsCustomApiOutput		
 accountsCustomApiOutputFor	name	

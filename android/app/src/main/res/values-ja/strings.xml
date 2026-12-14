@@ -292,6 +292,10 @@
     <string name="accountsCustomApiNotSavedRow">保存されていません。印の付いた行を直して、もう一度「保存」を押してください。</string>
     <string name="accountsCustomApiNothingAnswered">%2$s/%1$s から応答がありませんでした。</string>
     <string name="accountsCustomApiNothingAnsweredV1">%2$s/%1$s から応答がありませんでした。多くのサーバーのアドレスは /v1 で終わります。</string>
+    <string name="accountsCustomApiOllamaConflict">Ollama には、Infinitary が %1$s 用に用意するモデルがすでにありますが、設定が異なります。Infinitary は変更しませんでした。Ollama で削除するか、別のモデルを選んでください。</string>
+    <string name="accountsCustomApiOllamaMemory">%1$s は 65,536 トークンのウィンドウでは Ollama のグラフィックスメモリに収まりません。ほかのモデルを閉じるか、より小さいモデルを選んでから、もう一度保存してください。</string>
+    <string name="accountsCustomApiOllamaOld">この Ollama は 0.34.2 より古いバージョンです。長すぎるプロンプトを切り詰めずにエラーにするため、Infinitary は 0.34.2 以降を必要とします。Ollama を更新してから、もう一度保存してください。</string>
+    <string name="accountsCustomApiOllamaWindow">%1$s は、Infinitary が Ollama で必要とする 65,536 トークンのウィンドウに対応していません。コンテキストウィンドウがより大きいモデルを選んでください。</string>
     <string name="accountsCustomApiOperationAddress">これは個別の操作のアドレスです。サーバーのベースアドレスを使ってください。</string>
     <string name="accountsCustomApiOutput">出力</string>
     <string name="accountsCustomApiOutputFor">%1$s の出力トークン数</string>

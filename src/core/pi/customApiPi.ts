@@ -234,7 +234,7 @@ function enforcePolicy(input: CustomGeneration, payload: unknown): Record<string
   return body;
 }
 
-function validateReply(message: AssistantMessage, input: CustomGeneration): void {
+export function validateReply(message: AssistantMessage, input: CustomGeneration): void {
   if (!["stop", "toolUse", "length"].includes(message.stopReason))
     throw new CustomApiError("incompatible");
   const tools = getCurrentTools(input.context.messages);

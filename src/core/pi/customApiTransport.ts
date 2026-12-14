@@ -86,8 +86,48 @@ export const CUSTOM_API_TURN_LIMITS: CustomApiReplyLimits = {
  * `props` is llama.cpp's server properties, which sit beside
  * `/v1` rather than under it; it is read the same way, for the window it serves.
  */
-type Operation = "models" | "model/info" | "props" | "chat/completions" | "responses" | "messages";
+/**
+ * The `ollama/*` operations are Ollama's native API, `{base without /v1}/api/*`.
+ * They reach only the connection's own approved destination: the caller names
+ * an operation, never a URL, and each goes through the same checked DNS answers,
+ * credential and bounds as the others (`customApiOllama.ts`).
+ */
+export type OllamaOperation =
+  | "ollama/version"
+  | "ollama/tags"
+  | "ollama/ps"
+  | "ollama/show"
+  | "ollama/create"
+  | "ollama/delete"
+  | "ollama/load"
+  | "ollama/chat";
+export type Operation =
+  | "models"
+  | "model/info"
+  | "props"
+  | "chat/completions"
+  | "responses"
+  | "messages"
+  | OllamaOperation;
 const LISTINGS: readonly Operation[] = ["models", "model/info", "props"];
+/** Bodyless reads. */
+const READS: readonly Operation[] = [...LISTINGS, "ollama/version", "ollama/tags", "ollama/ps"];
+const OPERATIONS: readonly Operation[] = [
+  ...READS,
+  "chat/completions",
+  "responses",
+  "messages",
+  "ollama/show",
+  "ollama/create",
+  "ollama/delete",
+  "ollama/load",
+  "ollama/chat",
+];
+/**
+ * Preparing a model on Ollama (creating its alias, loading it into memory)
+ * takes longer than a connection check's request; only `ollama/chat` is bounded as a generation.
+ */
+const NATIVE_PREPARE_LIMITS: CustomApiReplyLimits = { totalMs: 120_000, replyBytes: MAX_BYTES };
 /** Anthropic's documented API version; the Messages request carries it, never the connection. */
 const ANTHROPIC_VERSION = "2023-06-01";
 export type CustomApiHeader = Readonly<{ name: string; value: string; secret: boolean }>;
@@ -228,15 +268,13 @@ export function createCustomApiTransport(
     requestKey = key,
   ): Promise<Response> {
     if (closed) throw new CustomApiError("closed");
-    if (
-      !["models", "model/info", "props", "chat/completions", "responses", "messages"].includes(
-        operation,
-      )
-    ) {
+    if (!OPERATIONS.includes(operation)) {
       throw new CustomApiError("address");
     }
-    const listing = LISTINGS.includes(operation);
-    if (listing !== (body === undefined)) throw new CustomApiError("malformed");
+    const native = operation.startsWith("ollama/");
+    // A read, and Ollama's setup calls, answer with a status only: their bodies are never read for a reason.
+    const listing = LISTINGS.includes(operation) || (native && operation !== "ollama/chat");
+    if (READS.includes(operation) !== (body === undefined)) throw new CustomApiError("malformed");
     if (
       body !== undefined &&
       Buffer.byteLength(body) > customApiRequestBytes(context, pictureBytes)
@@ -246,7 +284,13 @@ export function createCustomApiTransport(
       throw new CustomApiError("context-limit");
     }
     if (signal?.aborted) throw new CustomApiError("cancelled");
-    const limits = listing ? LIST_LIMITS : generation;
+    const limits = native
+      ? operation === "ollama/chat"
+        ? generation
+        : NATIVE_PREPARE_LIMITS
+      : listing
+        ? LIST_LIMITS
+        : generation;
     const releaseToken = requestKey === undefined ? undefined : token?.retain(requestKey);
 
     // Bounds start before DNS; cancellation/close also cuts off pending lookup.
@@ -293,15 +337,24 @@ export function createCustomApiTransport(
         else assertCustomApiAddresses(addresses, destination.mode);
         const address = addresses[0];
         if (!address) throw new CustomApiError("destination");
-        const url =
-          operation === "props"
+        const url = native
+          ? new URL(
+              `${destination.baseUrl.replace(/\/v1\/?$/, "")}/api/${
+                operation === "ollama/load" ? "chat" : operation.slice("ollama/".length)
+              }`,
+            )
+          : operation === "props"
             ? new URL(`${destination.baseUrl.replace(/\/v1$/, "")}/props`)
             : new URL(`${destination.baseUrl}/${operation}`);
         const send = url.protocol === "https:" ? httpsRequest : httpRequest;
         req = send(
           url,
           {
-            method: listing ? "GET" : "POST",
+            method: READS.includes(operation)
+              ? "GET"
+              : operation === "ollama/delete"
+                ? "DELETE"
+                : "POST",
             agent: false,
             // One checked address keeps an explicit family, which disables Node's
             // multi-address connect. Several go to that connect, which tries the
@@ -325,7 +378,11 @@ export function createCustomApiTransport(
               ...(opencodeSession && session && !listing
                 ? { [OPENCODE_SESSION_HEADER]: session }
                 : {}),
-              Accept: listing ? "application/json" : "text/event-stream",
+              Accept: native
+                ? "application/json, application/x-ndjson"
+                : listing
+                  ? "application/json"
+                  : "text/event-stream",
               ...(options.anthropic
                 ? {
                     "anthropic-version": ANTHROPIC_VERSION,
@@ -380,7 +437,10 @@ export function createCustomApiTransport(
               return;
             }
             const type = reply.headers["content-type"]?.split(";", 1)[0]?.trim().toLowerCase();
-            if (type !== (listing ? "application/json" : "text/event-stream")) {
+            const expected = native
+              ? type === "application/json" || type === "application/x-ndjson"
+              : type === (listing ? "application/json" : "text/event-stream");
+            if (!expected) {
               fail(new CustomApiError("malformed"));
               reply.destroy();
               return;

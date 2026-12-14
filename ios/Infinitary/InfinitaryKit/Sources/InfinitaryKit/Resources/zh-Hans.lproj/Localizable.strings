@@ -280,6 +280,10 @@
 "accountsCustomApiNotSavedRow" = "未保存。请修正标出的那一行，然后再次点击“保存”。";
 "accountsCustomApiNothingAnswered" = "%2$@/%1$@ 没有任何响应。";
 "accountsCustomApiNothingAnsweredV1" = "%2$@/%1$@ 没有任何响应。许多服务器的地址以 /v1 结尾。";
+"accountsCustomApiOllamaConflict" = "Ollama 中已有 Infinitary 会为 %1$@ 准备的模型，但配置不同。Infinitary 没有改动它；请在 Ollama 中删除它，或选择其他模型。";
+"accountsCustomApiOllamaMemory" = "%1$@ 在 65,536 个词元的窗口下放不进 Ollama 的显存。请关闭其他模型或选择更小的模型，然后再次保存。";
+"accountsCustomApiOllamaOld" = "此 Ollama 版本低于 0.34.2。Infinitary 需要 0.34.2 或更高版本，这样过长的提示会报错而不是被截断。请更新 Ollama，然后再次保存。";
+"accountsCustomApiOllamaWindow" = "%1$@ 无法容纳 65,536 个词元的窗口，而这是 Infinitary 在 Ollama 上所需的。请选择上下文窗口更大的模型。";
 "accountsCustomApiOperationAddress" = "这是某个具体操作的地址。请使用服务器的基础地址。";
 "accountsCustomApiOutput" = "输出";
 "accountsCustomApiOutputFor" = "%1$@ 的输出 token 数";

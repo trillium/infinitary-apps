@@ -298,6 +298,10 @@
     <string name="accountsCustomApiNotSavedRow">Não salvo. Corrija a linha marcada e clique em Salvar de novo.</string>
     <string name="accountsCustomApiNothingAnswered">Nada respondeu em %2$s/%1$s.</string>
     <string name="accountsCustomApiNothingAnsweredV1">Nada respondeu em %2$s/%1$s. Muitos servidores terminam em /v1.</string>
+    <string name="accountsCustomApiOllamaConflict">O Ollama já tem um modelo que o Infinitary prepararia para %1$s, mas configurado de outro jeito. O Infinitary o deixou como estava; remova-o no Ollama ou escolha outro modelo.</string>
+    <string name="accountsCustomApiOllamaMemory">%1$s não cabe na memória gráfica do Ollama com uma janela de 65.536 tokens. Feche outros modelos ou escolha um menor e salve de novo.</string>
+    <string name="accountsCustomApiOllamaOld">Este Ollama é anterior à versão 0.34.2, que o Infinitary exige para que um prompt longo demais falhe em vez de ser cortado. Atualize o Ollama e salve de novo.</string>
+    <string name="accountsCustomApiOllamaWindow">%1$s não comporta uma janela de 65.536 tokens, de que o Infinitary precisa no Ollama. Escolha um modelo com janela de contexto maior.</string>
     <string name="accountsCustomApiOperationAddress">Este é o endereço de uma única operação. Use o endereço base do servidor.</string>
     <string name="accountsCustomApiOutput">Saída</string>
     <string name="accountsCustomApiOutputFor">Tokens de saída de %1$s</string>

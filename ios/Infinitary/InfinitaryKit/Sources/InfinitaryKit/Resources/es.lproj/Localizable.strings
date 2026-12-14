@@ -280,6 +280,10 @@
 "accountsCustomApiNotSavedRow" = "No se guardó. Corrige la fila marcada y vuelve a presionar Guardar.";
 "accountsCustomApiNothingAnswered" = "Nada respondió en %2$@/%1$@.";
 "accountsCustomApiNothingAnsweredV1" = "Nada respondió en %2$@/%1$@. Muchos servidores terminan en /v1.";
+"accountsCustomApiOllamaConflict" = "Ollama ya tiene un modelo que Infinitary prepararía para %1$@, pero configurado de otra forma. Infinitary lo dejó sin cambios; elimínalo en Ollama o elige otro modelo.";
+"accountsCustomApiOllamaMemory" = "%1$@ no cabe en la memoria gráfica de Ollama con una ventana de 65 536 tokens. Cierra otros modelos o elige uno más pequeño y vuelve a guardar.";
+"accountsCustomApiOllamaOld" = "Esta versión de Ollama es anterior a la 0.34.2, que Infinitary necesita para que un prompt demasiado largo falle en lugar de recortarse. Actualiza Ollama y vuelve a guardar.";
+"accountsCustomApiOllamaWindow" = "%1$@ no admite una ventana de 65 536 tokens, que Infinitary necesita con Ollama. Elige un modelo con una ventana de contexto mayor.";
 "accountsCustomApiOperationAddress" = "Esta es la dirección de una sola operación. Usa la dirección base del servidor.";
 "accountsCustomApiOutput" = "Salida";
 "accountsCustomApiOutputFor" = "Tokens de salida de %1$@";

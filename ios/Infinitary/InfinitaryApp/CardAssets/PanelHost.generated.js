@@ -30961,37 +30961,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hide · the task goes on`;
   }
-  function cardLinkChoose() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أي رابط تريد فتحه؟`;
-      case "de":
-        return `Welchen Link soll ich öffnen?`;
-      case "es":
-        return `¿Qué enlace quieres abrir?`;
-      case "fr":
-        return `Quel lien ouvrir ?`;
-      case "ja":
-        return `どのリンクを開きますか？`;
-      case "ko":
-        return `어떤 링크를 열까요?`;
-      case "pt-BR":
-        return `Qual link abrir?`;
-      case "ru":
-        return `Какую ссылку открыть?`;
-      case "vi":
-        return `Mở liên kết nào?`;
-      case "zh-Hans":
-        return `要打开哪个链接？`;
-      case "zh-Hant":
-        return `要打開哪個連結？`;
-      case "en-XA":
-        return `[Ŵĥîçĥ ļîñķ šĥöûļð öþéñ? ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Which link should open?‬`;
-    }
-    return `Which link should open?`;
-  }
   function cardLinkGone() {
     switch (currentLanguage()) {
       case "ar":
@@ -207452,7 +207421,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHide,
     cardLeaveHidePanelRest,
     cardLeaveHideRest,
-    cardLinkChoose,
     cardLinkGone,
     cardLinkRefused,
     cardLinkRefusedDismiss,
@@ -213396,7 +213364,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHide": [],
     "cardLeaveHidePanelRest": [],
     "cardLeaveHideRest": [],
-    "cardLinkChoose": [],
     "cardLinkGone": [],
     "cardLinkRefused": [],
     "cardLinkRefusedDismiss": [],

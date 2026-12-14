@@ -5,7 +5,7 @@ import Foundation
 /// into `PhoneAddressRule`; the trimming and opener logic here are twins of `trimTrailingUrlPunctuation` and
 /// `isSafeCardHref`, held to the computer's split of the same replies by `PhoneLinkedWordsTests`.
 public enum PhoneLinkedWords {
-    public enum Part: Hashable, Sendable {
+    public enum Part: Equatable, Sendable {
         case text(String)
         case address(String)
         /// A card id the computer keeps a card for (`PhoneCardIdRule`).

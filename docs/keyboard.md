@@ -840,7 +840,8 @@ A main-process command chosen there (a size step) is asked of the main process b
 - **In front.**
   `window run <id> --front` asks the window on this computer to come to the front before the command runs (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the catalog's refusal comes first, so an unknown name never fronts the window, and a window kept hidden stays hidden.
 - **Pressing a card's button.**
-  A connected program that runs `cards.done`, `cards.decline` or `cards.choice-N` (`WINDOW_PRESS_COMMANDS`) first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").
+  A connected program that runs `cards.done`, `cards.decline` or `cards.choice-N` (`WINDOW_PRESS_COMMANDS`) needs the `answer` ability beside `commands`, and is refused in `choose`'s words before any screen is asked without it.
+  With it, the program first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").
   The person's own command presses in the window and asks no one.
 - **Never the crew's.**
   The verb is the person's own command (`docs/axi-commands.md`, "Never the crew's"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.

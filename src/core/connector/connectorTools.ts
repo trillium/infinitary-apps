@@ -1416,7 +1416,7 @@ export class ConnectorTools {
         name: "window_run",
         ability: "commands",
         description:
-          "Run a window command by id on a screen, as pressing its key would. Done, Decline and the numbered choices press the card's button as choose does, so the same consents are checked. target names where a go-to command goes: a card id, a task key or a panel id.",
+          "Run a window command by id on a screen, as pressing its key would. Done, Decline and the numbered choices press the card's button as choose does, so they need the answer ability too and the same consents are checked. target names where a go-to command goes: a card id, a task key or a panel id.",
         input: z.strictObject({
           command: text(128),
           screen: text(80).optional(),
@@ -1433,6 +1433,10 @@ export class ConnectorTools {
               ...(dry ? [true] : []),
             ])) as WindowRunResult;
           if (WINDOW_PRESS_COMMANDS.includes(input.command)) {
+            if (!this.store.get(caller.service)?.abilities.includes("answer"))
+              throw new ToolRefused(
+                `${caller.service} was not allowed to answer; window_run ${input.command} presses a card's button as choose does, and choose is in that ability`,
+              );
             const peeked = await ran(true);
             if (!peeked.press) throw new ToolRefused(peeked.message);
             const open = await this.openCard(peeked.press.card, caller.service);

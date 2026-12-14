@@ -58,17 +58,17 @@ export const WINDOW_PRESS_COMMANDS: readonly string[] = [
 ];
 
 /**
- * The screen an outside run or list is for (`window run --on`): `here` is
- * this computer's window, `browser` the web view's page last used,
- * `iphone` the one phone or `phone:<name>` a named one, and any other word
- * a computer by its name.
- */
-/**
  * The contract change that adds screens and targets to a run, and the
  * connector's `commands` ability (`src/shared/contract-changes/window-run-screens.md`).
  */
 export const WINDOW_RUN_SCREENS_CHANGE = "window-run-screens";
 
+/**
+ * The screen an outside run or list is for (`window run --on`): `here` is
+ * this computer's window, `browser` the web view's page last used,
+ * `iphone` the one phone or `phone:<name>` a named one, and any other word
+ * a computer by its name.
+ */
 export const windowScreenSchema = z.string().min(1).max(80);
 export const HERE_SCREEN = "here";
 export const BROWSER_SCREEN = "browser";

@@ -795,6 +795,30 @@ describe("window commands by id (the commands ability)", () => {
     expect(refused.content[0].text).toContain("toaster is not a screen");
   });
 
+  // docs/connector.md: a press through window_run answers a card as choose does, so it needs the answer tick too.
+  it("refuses Done, Decline and a numbered choice without answer, in choose's words, and asks no screen", async () => {
+    const connector = await connected(["read", "commands"]);
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    for (const command of ["cards.done", "cards.decline", "cards.choice-2"]) {
+      const result = await call(connector, "chatbot", "window_run", { command });
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("chatbot was not allowed to answer");
+      expect(result.content[0].text).toContain(`window_run ${command}`);
+      expect(result.content[0].text).toContain("choose is in that ability");
+    }
+    expect(windowRuns).toEqual([]);
+    expect(pressed).toEqual([]);
+    expect(noted).toEqual([]);
+    windowAnswer = { ran: true, message: "ran" };
+    const moved = await call(connector, "chatbot", "window_run", { command: "cards.next" });
+    expect(moved.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.next", false, "here", undefined]]);
+  });
+
   it("refuses window_run until the captain ticks commands, even with screens ticked", async () => {
     const connector = await connected(["read", "answer", "screens"]);
     const result = await call(connector, "chatbot", "window_run", { command: "cards.go-to" });

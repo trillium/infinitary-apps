@@ -7835,6 +7835,7 @@
     <string name="viewSecretsUpdateThere">Update Infinitary on %1$s to manage Secrets from here.</string>
     <string name="viewSignInAnotherUpdateThere">Update Infinitary on %1$s to switch another computer\'s Google account from here.</string>
     <string name="viewTrailUpdateThere">Update Infinitary on %1$s to read its interaction trail from here.</string>
+    <string name="viewUpdateThere">Update Infinitary on %1$s to do this from here.</string>
     <string name="viewWorkAppPlace">This computer cannot run work for %1$s: Infinitary opens from a disk image or its download folder. Move it to Applications, open it from there, then try again.</string>
     <string name="viewWorkBackgroundOff">This computer cannot run work for %1$s: Infinitary is not allowed to run in the background. On a Mac, turn it on in System Settings › General › Login Items, then try again.</string>
     <string name="viewWorkFolded">This computer\'s work: see why</string>

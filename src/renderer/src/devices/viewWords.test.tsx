@@ -1,3 +1,4 @@
+import { setCurrentLanguage } from "@shared/i18n/current";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { HERE } from "../../../shared/deviceNames";
@@ -171,6 +172,20 @@ describe("controlling another Mac", () => {
     expect(sectionWaitsForUpdate(older, {})).toBe(true);
     expect(sectionWaitsForUpdate(older, { onAnOlderFirstMate: true })).toBe(false);
     expect(sectionWaitsForUpdate(PRO, {})).toBe(false);
+  });
+
+  // FORK-525, AGENTS.md's rule that every word a person reads is in the catalog in every
+  // catalog language: Settings, the first-run gate, command search and a card's button draw
+  // these words, so a window set to German reads them in German.
+  it("says the other computer needs an update in the window's language", () => {
+    setCurrentLanguage("de");
+    try {
+      expect(updateThereWords(PRO)).toBe(
+        "Aktualisiere Infinitary auf MacBook Pro, um das von hier aus zu tun.",
+      );
+    } finally {
+      setCurrentLanguage("en");
+    }
   });
 
   // INF-3454's plan, the captain's answer direction=catch-here: a first mate too old to take

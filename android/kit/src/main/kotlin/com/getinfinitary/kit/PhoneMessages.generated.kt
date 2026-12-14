@@ -7118,6 +7118,7 @@ object PhoneMessages {
     fun `viewSecretsUpdateThere`(`mac`: String): String = PhoneWords.format("viewSecretsUpdateThere", listOf(`mac`))
     fun `viewSignInAnotherUpdateThere`(`mac`: String): String = PhoneWords.format("viewSignInAnotherUpdateThere", listOf(`mac`))
     fun `viewTrailUpdateThere`(`mac`: String): String = PhoneWords.format("viewTrailUpdateThere", listOf(`mac`))
+    fun `viewUpdateThere`(`mac`: String): String = PhoneWords.format("viewUpdateThere", listOf(`mac`))
     fun `viewWorkAppPlace`(`home`: String): String = PhoneWords.format("viewWorkAppPlace", listOf(`home`))
     fun `viewWorkBackgroundOff`(`home`: String): String = PhoneWords.format("viewWorkBackgroundOff", listOf(`home`))
     fun `viewWorkFolded`(): String = PhoneWords.format("viewWorkFolded", listOf())

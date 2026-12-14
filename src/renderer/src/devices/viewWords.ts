@@ -76,7 +76,7 @@ export function fromHomeWords(mac: ViewMac): string {
 
 /** What this app says of something the first mate there is too old to answer. */
 export function updateThereWords(mac: ViewMac): string {
-  return `Update Infinitary on ${mac.name} to do this from here.`;
+  return m.viewUpdateThere({ mac: mac.name });
 }
 
 /** Whether the first mate there is too old to answer what this version asks of it. */

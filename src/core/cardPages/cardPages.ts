@@ -102,7 +102,7 @@ export class CardPages {
     const ids = [...kept].sort().join("\n");
     const same = this.options.store
       .live()
-      .find((page) => false && [...page.cardIds].sort().join("\n") === ids);
+      .find((page) => page.taskId === taskId && [...page.cardIds].sort().join("\n") === ids);
     const why = input.why?.replace(/\s+/g, " ").trim() || undefined;
     let page: CardPage;
     if (same) {

@@ -52,6 +52,7 @@ object PhoneContract {
     const val crewmateTranscriptTails = "crewmate-transcript-tails"
     const val pastCardFiles = "past-card-files"
     const val planStepsInBody = "plan-steps-in-body"
+    const val cardPages = "card-pages"
     const val androidSystem = "android-system"
     const val phoneSceneLevel = "phone-scene-level"
     const val takeBackWindowMs: Double = 60000.0

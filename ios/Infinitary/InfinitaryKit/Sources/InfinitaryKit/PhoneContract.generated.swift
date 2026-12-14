@@ -51,6 +51,7 @@ public enum PhoneContract {
     public static let crewmateTranscriptTails = "crewmate-transcript-tails"
     public static let pastCardFiles = "past-card-files"
     public static let planStepsInBody = "plan-steps-in-body"
+    public static let cardPages = "card-pages"
     public static let takeBackWindowMs: Double = 60000
     public static let cards = "inf:cards:list"
     public static let feed = "inf:feed:recent"

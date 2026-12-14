@@ -39,28 +39,10 @@ public enum PhoneSnooze {
         return instant(year: year, month: month, day: day, hour: PhoneSnoozeClock.tomorrowAt, minute: 0, zone: zone)
     }
 
-    /// The clock today, the weekday within a week, the date beyond it, as the Mac's `snoozedUntilWords`.
-    public static func when(_ until: Double, now: Double, zone: TimeZone, locale: Locale) -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = zone
-        let start = calendar.startOfDay(for: Date(timeIntervalSince1970: now / 1000))
-        let dayEnd = start.addingTimeInterval(24 * 3600).timeIntervalSince1970 * 1000
-        let weekEnd = start.addingTimeInterval(6 * 24 * 3600).timeIntervalSince1970 * 1000
-        let date = Date(timeIntervalSince1970: until / 1000)
-        let style = Date.FormatStyle(date: .omitted, time: .omitted, locale: locale, timeZone: zone)
-        if until < dayEnd {
-            return date.formatted(style.hour().minute())
-        }
-        if until < weekEnd {
-            return date.formatted(style.weekday(.abbreviated).hour().minute())
-        }
-        return date.formatted(style.month(.abbreviated).day().hour().minute())
-    }
-
     /// The record's Cards line, or nil when the card is not snoozed so the caller keeps Put aside or On stage.
     public static func recordLine(minimized: Bool, until: Double?, now: Double, zone: TimeZone, locale: Locale) -> String? {
         guard minimized, let until else { return nil }
-        return PhoneMessages.uiCardSnoozedUntil(when: when(until, now: now, zone: zone, locale: locale))
+        return PhoneMessages.uiCardSnoozedUntil(when: PhoneFormats.snoozedUntil(until, now: now, zone: zone, locale: locale))
     }
 
     public static func request(card: String, choice: Choice, zone: String) -> [PhoneJSON] {

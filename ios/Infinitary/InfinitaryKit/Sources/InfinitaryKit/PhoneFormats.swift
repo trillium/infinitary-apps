@@ -72,6 +72,24 @@ public enum PhoneFormats {
         date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: locale))
     }
 
+    /// The clock today, the weekday within a week, the date beyond it, as the Mac's `snoozedUntilWords`.
+    public static func snoozedUntil(_ until: Double, now: Double = Date().timeIntervalSince1970 * 1000, zone: TimeZone = .current, locale: Locale = locale) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let start = calendar.startOfDay(for: Date(timeIntervalSince1970: now / 1000))
+        let dayEnd = start.addingTimeInterval(24 * 3600).timeIntervalSince1970 * 1000
+        let weekEnd = start.addingTimeInterval(6 * 24 * 3600).timeIntervalSince1970 * 1000
+        let date = Date(timeIntervalSince1970: until / 1000)
+        let style = Date.FormatStyle(date: .omitted, time: .omitted, locale: locale, timeZone: zone)
+        if until < dayEnd {
+            return date.formatted(style.hour().minute())
+        }
+        if until < weekEnd {
+            return date.formatted(style.weekday(.abbreviated).hour().minute())
+        }
+        return date.formatted(style.month(.abbreviated).day().hour().minute())
+    }
+
     /// INF-4207 piece 2: the time of day, with the month and day in front when it is not today: `3:12 PM`, `Oct 5, 3:12 PM`.
     public static func since(_ date: Date, now: Date = Date(), locale: Locale = locale) -> String {
         Calendar.current.isDate(date, inSameDayAs: now)

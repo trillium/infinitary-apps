@@ -633,13 +633,15 @@ struct PhoneTasks: View {
                 Text(card.title).font(PhoneFont.body).foregroundStyle(PhoneTheme.text).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let until = card.snoozedUntil {
-                    Text(PhoneMessages.nowPanelRowSnoozedUntil(when: PhoneSnooze.when(until, now: Date().timeIntervalSince1970 * 1000, zone: .current, locale: .current)))
+                    Text(PhoneMessages.nowPanelRowSnoozedUntil(when: PhoneFormats.snoozedUntil(until)))
                         .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                 }
             }.padding(.vertical, PhoneTheme.space3).frame(minHeight: 44)
                 .contentShape(Rectangle())
         }.buttonStyle(.plain).disabled(!session.canChange).accessibilityIdentifier("minimized-card")
             .accessibilityLabel(card.title).accessibilityHint(PhoneMessages.phoneTasksRestoreHint())
+            // The label stays the title the journeys match on; a snoozed card's time is the row's value.
+            .accessibilityValue(card.snoozedUntil.map { PhoneMessages.nowPanelRowSnoozedUntil(when: PhoneFormats.snoozedUntil($0)) } ?? "")
         .overlay(alignment: .bottom) {
             if !last { Rectangle().fill(PhoneTheme.line).frame(height: 1).padding(.leading, Self.markWidth + PhoneTheme.space3) }
         }

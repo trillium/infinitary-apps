@@ -45,6 +45,24 @@ struct PhoneBoardTests {
         #expect(PhoneBoard.minimized(of: try #require(shown.tasks.first), in: cards).map(\.id) == ["c-chart"])
     }
 
+    /// FORK-440: a crewmate card's task row, the usual place a snooze shows, says when the card returns; one only put aside keeps its word.
+    @Test func aSnoozedCardsTaskRowSaysWhenItReturns() throws {
+        let raw = try board([task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "idle")])
+        let zone = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let locale = Locale(identifier: "en_US")
+        let now = 1781560800000.0
+        let until = 1781582400000.0
+        let aside = try card("c-chart", title: "The chart is ready", task: "t-chart", minimized: true)
+        let snoozed = try card("c-chart", title: "The chart is ready", task: "t-chart", minimized: false).minimizing(true, until: until)
+        let snoozedRow = try #require(raw.presenting([snoozed]).tasks.first)
+        #expect(snoozedRow.snoozedUntil == until)
+        let said = PhoneTaskList.word(snoozedRow, now: now, zone: zone, locale: locale).replacingOccurrences(of: "\u{202F}", with: " ")
+        #expect(said == "Snoozed until 9:00 PM")
+        let asideRow = try #require(raw.presenting([aside]).tasks.first)
+        #expect(asideRow.snoozedUntil == nil)
+        #expect(PhoneTaskList.word(asideRow, now: now, zone: zone, locale: locale) != said)
+    }
+
     /// INF-1293's mask: while the author still works, putting its card aside does not give the captain the turn.
     @Test func aWorkingAuthorKeepsItsTaskUnderWorking() throws {
         let raw = try board([task("t-chart", key: "INF-12", title: "Chart the northern entrance", status: "active", activity: "running")])

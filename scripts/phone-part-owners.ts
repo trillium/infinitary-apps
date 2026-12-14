@@ -277,6 +277,11 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSecretAsk.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSecretBring.swift",
   ] },
+  // FORK-440: the Snooze times and their generated clock, which the cards-snooze part's menu and rows read.
+  { parts: ["cards-snooze"], files: [
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSnooze.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneSnoozeClock.generated.swift",
+  ] },
   // INF-5531 piece 2: the reads a card's page and a panel's page run, and the test home's live card.
   { parts: [...family("cards"), ...family("panels")], files: ["ios/Infinitary/CardRuntime/phoneReads.ts"] },
   // INF-6926: the reveal that keeps a typing text box in view, in a card's body (the body-field part) and in a panel's

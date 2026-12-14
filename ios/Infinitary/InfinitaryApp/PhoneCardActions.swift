@@ -168,7 +168,11 @@ extension PhoneCardPane {
     func snooze(_ choice: PhoneSnooze.Choice) {
         deckBridge?.flushBeforeTap?()
         let now = Date().timeIntervalSince1970 * 1000
-        guard let until = PhoneSnooze.at(choice, now: now, zone: .current) else { return }
+        // A menu opened before 8 PM can outlast Tonight; the Mac's refusal words say so.
+        guard let until = PhoneSnooze.at(choice, now: now, zone: .current) else {
+            problem = PhoneMessages.refuseTonightIsOfferedUntil8()
+            return
+        }
         let prepared = PhoneSwipePreparedSend(
             cardID: card.id, label: snoozeTitle(choice),
             intent: .putAside(card: card.id, lifecycle: card.lifecycleID, offer: card.offerID, until: until),
@@ -176,13 +180,16 @@ extension PhoneCardPane {
             words: "", photos: [], notes: [], clearsDraft: false
         )
         perform {
-            let sent = await dispatchPrepared(prepared, flyOff: .downward)
+            let sent = await dispatchPrepared(prepared, flyOff: .downward, refusalWords: { _ in
+                choice == .tonight ? PhoneMessages.refuseTonightIsOfferedUntil8() : PhoneMessages.refuseOnlyAnOpenCardCanBeSnoozed()
+            })
             if sent { host.chosen = true }
         }
     }
 
     /// Plays deck fly-off while the tapped card is still on stage, clears its draft (when carried), and sends through `session.change`.
-    private func dispatchPrepared(_ prepared: PhoneSwipePreparedSend, flyOff: PhoneSwipeTapDirection) async -> Bool {
+    private func dispatchPrepared(_ prepared: PhoneSwipePreparedSend, flyOff: PhoneSwipeTapDirection,
+                                  refusalWords: ((String) -> String)? = nil) async -> Bool {
         // INF-11143: a fly-off that Undo, a chevron, the count's menu, the switch or a close took over sends nothing.
         if let fly = deckBridge?.tapFlyOff, !(await fly(card.id, flyOff)) { return false }
         let id = card.id
@@ -194,16 +201,17 @@ extension PhoneCardPane {
             held.take(from: $photos, $notes)
         }
         return await send(prepared.intent, prepared.channel, prepared.args,
-                          restore: prepared.clearsDraft ? held.restoring(words: prepared.words, $reply, $photos, $notes) : nil)
+                          restore: prepared.clearsDraft ? held.restoring(words: prepared.words, $reply, $photos, $notes) : nil,
+                          refusalWords: refusalWords)
     }
 
     /// Sends one change through the session's intent layer, which shows it now and says why when it is taken back,
     /// so the pane itself says nothing more; true once the computer accepted it.
     func send(_ kind: PhoneIntent.Kind, _ channel: PhoneCardRequest, _ args: [PhoneJSON],
-                      restore: (@MainActor () -> Void)? = nil) async -> Bool {
+                      restore: (@MainActor () -> Void)? = nil, refusalWords: ((String) -> String)? = nil) async -> Bool {
         do {
             if channel != .reply { CharacterCues.pressed(card.id) }
-            let answered = try await session.change(kind, channel, args, restore: restore)
+            let answered = try await session.change(kind, channel, args, restore: restore, refusalWords: refusalWords)
             // Open the page: the home answers the press with the page's address, for this device's browser alone.
             let effect = answered["effect"]
             if effect["target"].text == "card-page", let address = effect["cardPage"]["address"].text {

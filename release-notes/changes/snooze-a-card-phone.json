@@ -7,7 +7,7 @@
       "title": "Snooze a card on your iPhone and iPad",
       "body": "Hold a card's minus, or press Shift-Command-S with a keyboard, to snooze it for 1 hour, until tonight at 9:00 PM or until tomorrow at 8:00 AM, in your phone's time zone. The card leaves your stack at once, shows as Snoozed until its time in Tasks, and comes back when its time comes; a tap on its row in Tasks brings it back early. It needs a computer with Snooze.",
       "noPicture": "The change is a menu of times over a card's minus, which the release notes' hero pictures do not stage.",
-      "docsSite": ["cards-and-decisions"],
+      "noDocsSite": "The Snoozing a card section of the cards page already tells a person to hold a card's minus or press Shift-Command-S, which now holds on the iPhone and iPad too.",
       "provenance": { "origin": "change" }
     }
   ],

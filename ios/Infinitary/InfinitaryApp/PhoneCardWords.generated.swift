@@ -25,9 +25,6 @@ enum PhoneCardWords {
     static let hour = PhoneMessages.`uiSnoozeHour`()
     static let tonight = PhoneMessages.`uiSnoozeTonight`()
     static let tomorrow = PhoneMessages.`uiSnoozeTomorrow`()
-    static func snoozedUntil(_ when: String) -> String {
-        PhoneMessages.`uiCardSnoozedUntil`(when: when)
-    }
     static let requiredActionsLead = PhoneMessages.`cardRequiredActionsLead`()
     static let captainStepsLead = PhoneMessages.`cardCaptainStepsLead`()
     static let afterMergeLead = PhoneMessages.`cardAfterMergeLead`()

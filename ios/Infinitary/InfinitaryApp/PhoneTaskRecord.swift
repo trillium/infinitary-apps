@@ -465,7 +465,7 @@ struct PhoneTaskRecord: View {
     /// A snoozed card reads Snoozed until its time, as the Mac's Tasks row does; one only put aside keeps its word.
     private func asideWords(_ card: PhoneTask.CardRow, now: Double) -> String {
         let until = session.cards.first { $0.id == card.id }?.snoozedUntil
-        return PhoneSnooze.recordLine(minimized: true, until: until, now: now, zone: .current, locale: .current)
+        return PhoneSnooze.recordLine(minimized: true, until: until, now: now, zone: .current, locale: PhoneFormats.locale)
             ?? PhoneMessages.phoneRecordCardAside()
     }
 

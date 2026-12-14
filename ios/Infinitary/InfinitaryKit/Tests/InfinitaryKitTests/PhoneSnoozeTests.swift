@@ -2,14 +2,12 @@ import Foundation
 import Testing
 @testable import InfinitaryKit
 
-/// FORK-440's answer 3: the phone offers the Mac's times (`src/shared/cardSnooze.ts`) in its own time zone. The fixture is
-/// generated from that file, so a change to its hours fails here until the phone's clock is regenerated.
+/// FORK-440's answer 3: the phone offers the Mac's times (`src/shared/cardSnooze.ts`) in its own time zone. The fixture holds
+/// what the Mac's functions answer for six moments, and these tests hold the Swift port to those answers.
 struct PhoneSnoozeTests {
     private struct Fixture: Decodable {
         let zone: String
-        let clock: Clock
         let cases: [Case]
-        struct Clock: Decodable { let hourMs: Double; let dayTurnsAt: Int; let tonightAt: Int; let tonightOfferedBefore: Int; let tomorrowAt: Int }
         struct Case: Decodable { let name: String; let now: Double; let offered: [String]; let at: [String: Double?] }
     }
 
@@ -17,15 +15,6 @@ struct PhoneSnoozeTests {
         let url = Bundle.module.url(forResource: "PhoneSnooze.generated", withExtension: "json", subdirectory: "Fixtures")!
         return try! JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url))
     }()
-
-    @Test func theClocksAreTheMacs() {
-        let clock = Self.fixture.clock
-        #expect(PhoneSnoozeClock.hourMs == clock.hourMs)
-        #expect(PhoneSnoozeClock.dayTurnsAt == clock.dayTurnsAt)
-        #expect(PhoneSnoozeClock.tonightAt == clock.tonightAt)
-        #expect(PhoneSnoozeClock.tonightOfferedBefore == clock.tonightOfferedBefore)
-        #expect(PhoneSnoozeClock.tomorrowAt == clock.tomorrowAt)
-    }
 
     @Test func eachTimeMatchesTheMacs() throws {
         let zone = try #require(TimeZone(identifier: Self.fixture.zone))

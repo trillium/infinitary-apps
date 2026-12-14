@@ -160,6 +160,7 @@ function withoutPictures(input: CustomGeneration): CustomGeneration["context"] {
     ...input.context,
     messages: input.context.messages.map((message) => {
       if (typeof message.content === "string") return message;
+      // i18n-exempt: served to the model, never shown
       const note = `(${message.role === "toolResult" ? "tool image" : "image"} omitted: model does not support images)`;
       return {
         ...message,

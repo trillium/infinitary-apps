@@ -281,8 +281,7 @@ export async function createServices(
   // Optional query index builds run after startCore returns (INF-9443, INF-9464).
   const db = openCheckedDatabase(paths.userData, undefined, { deferQueryIndexes: true });
   startTimings.mark("database-open");
-  // The one decision ledger (P6): routing, account and whose-turn sort rows,
-  // one writer.
+  // The one decision ledger (P6): routing, account and whose-turn sort rows, one writer.
   const ledger = new DecisionStore(db);
   // The `sql` read: its own process and read-only connection; the database path goes to it, no plugin.
   const recordReader = new RecordReader(host.recordProcess, join(paths.userData, "firstmate.db"));
@@ -424,9 +423,8 @@ export async function createServices(
     now: ticker.now,
   });
   const search = homeSearch(recordReader, tasks.projects, knowledge);
-  // The durable inbox (design A): rows a dead process left in-flight go
-  // back to pending before anything can drain - the boot half of
-  // ack-after-handling (at-least-once; a rare duplicate over a silent loss).
+  // The durable inbox (design A): rows a dead process left in-flight go back to pending before
+  // anything can drain - the boot half of ack-after-handling (at-least-once).
   // Dev/e2e may shorten the grace between delivery attempts, so a journey
   // that quits mid-turn sees its redelivery without waiting it out; a
   // packaged build always uses the design's.

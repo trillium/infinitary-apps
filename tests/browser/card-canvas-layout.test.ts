@@ -311,7 +311,7 @@ test("a group of pictures at their own size is a row with its caption under it",
   const third = await rect("g3");
   expect(third.top).toBe(first.top);
   expect(third.left).toBeGreaterThan(second.left + SHOT_WIDTH);
-  const fresh = await Promise.all(["n1", "n3"].map((id) => rect(id)));
+  const fresh = await Promise.all(["n1", "n2"].map((id) => rect(id)));
   expect(fresh[1]?.top).toBe(fresh[0]?.top);
   expect(
     await inFrame(

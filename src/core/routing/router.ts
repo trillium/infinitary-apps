@@ -508,14 +508,34 @@ export class Router {
       ? kept(options.pool.ruledOut ?? [])
       : leftOut.filter((model) => useOnAllows?.(model) !== false);
     const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
+    // R0's tier is whichever slot the named model sits in; a model in no
+    // slot (off, but still pinnable) leaves the engine's medium default.
+    const bucket = tier.bucket ?? (askPin ? this.slotOf(askPin) : undefined);
+    // An unnamed task takes only a pinned model or one placed at a level its
+    // own level falls back to (`route`, `fallbackRank`). This Mac's levels
+    // are read with the models a limit keeps out still in them, so a model
+    // no such level places is never one left to the task, and one a limit
+    // keeps out there never holds it. A computer's pool already leaves those
+    // models out of its levels, so there every model counts.
+    const pickable = (model: { provider: string; id: string }) =>
+      options.pool !== undefined ||
+      !levels ||
+      levels.models.length === 0 ||
+      levels.models.some(
+        (level) =>
+          Number.isFinite(fallbackRank(bucket ?? "medium", level.slot)) &&
+          servedModelKey(level) === servedModelKey(model),
+      ) ||
+      pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
+    const noneLeft = !available.some(pickable);
     const useOnOnly = modelId
       ? !askPin && findNamedOffering(modelId, useOnLeft) !== undefined
-      : available.length === 0 && useOnLeft.length > 0;
+      : noneLeft && useOnLeft.some(pickable);
     const useWhenOnly =
       !useOnOnly &&
       (modelId
         ? !askPin && findNamedOffering(modelId, ruledOut) !== undefined
-        : available.length === 0 && ruledOut.length > 0);
+        : noneLeft && ruledOut.some(pickable));
     const useWhenUntil = useWhenOnly
       ? options.pool
         ? options.pool.ruleUntil
@@ -536,9 +556,6 @@ export class Router {
         : available.length === 0 && unapproved.length > 0)
         ? approval
         : undefined;
-    // R0's tier is whichever slot the named model sits in; a model in no
-    // slot (off, but still pinnable) leaves the engine's medium default.
-    const bucket = tier.bucket ?? (askPin ? this.slotOf(askPin) : undefined);
     // Taking turns (INF-3782) reads, for each model a person placed that has
     // no allowance row, the newest routing row that chose it.
     const unowned = options.pool?.unowned ? kept(options.pool.unowned) : undefined;

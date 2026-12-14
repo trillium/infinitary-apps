@@ -294,6 +294,7 @@
   "devicesTerminalWorkOnly": "Il prend seulement du travail et ne peut pas contrôler votre second.",
   "devicesUpdateApp": "Mettre à jour l’app",
   "devicesUpdateAppNamed": "Mettre à jour l’app sur {device}",
+  "devicesUpdateAskedHere": "La mise à jour de {device} demande un mot de passe ou une confirmation qui ne peut être donné que sur {home}. Mettez-le à jour là-bas.",
   "devicesUpdateLater": "Mettre à jour plus tard",
   "devicesUpdateLaterFailed": "Impossible de reporter la mise à jour.",
   "devicesUpdateLaterNamed": "Mettre à jour {device} plus tard",

@@ -1867,6 +1867,7 @@
     <string name="devicesTerminalWorkOnly">작업만 맡고 일등항해사는 조작할 수 없어요.</string>
     <string name="devicesUpdateApp">앱 업데이트</string>
     <string name="devicesUpdateAppNamed">%1$s의 앱 업데이트</string>
+    <string name="devicesUpdateAskedHere">%1$s 업데이트에 비밀번호나 확인이 필요한데, %2$s에서만 답할 수 있어요. 거기서 업데이트하세요.</string>
     <string name="devicesUpdateLater">나중에 업데이트</string>
     <string name="devicesUpdateLaterFailed">업데이트를 미룰 수 없습니다.</string>
     <string name="devicesUpdateLaterNamed">%1$s을(를) 나중에 업데이트</string>

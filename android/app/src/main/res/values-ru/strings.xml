@@ -2065,6 +2065,7 @@
     <string name="devicesTerminalWorkOnly">Он только берёт работу и не может управлять старпомом.</string>
     <string name="devicesUpdateApp">Обновить приложение</string>
     <string name="devicesUpdateAppNamed">Обновить приложение на устройстве %1$s</string>
+    <string name="devicesUpdateAskedHere">Для обновления %1$s нужен пароль или подтверждение, которые можно дать только на одном компьютере: %2$s. Обновите его там.</string>
     <string name="devicesUpdateLater">Обновить позже</string>
     <string name="devicesUpdateLaterFailed">Не удалось отменить обновление.</string>
     <string name="devicesUpdateLaterNamed">Обновить компьютер %1$s позже</string>

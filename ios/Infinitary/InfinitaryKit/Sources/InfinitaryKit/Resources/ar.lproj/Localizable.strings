@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "يأخذ العمل فقط، ولا يمكنه التحكم في نائب القبطان.";
 "devicesUpdateApp" = "تحديث التطبيق";
 "devicesUpdateAppNamed" = "تحديث التطبيق على %1$@";
+"devicesUpdateAskedHere" = "يطلب تحديث %1$@ كلمة مرور أو تأكيدًا لا يمكن إعطاؤهما إلا على %2$@. حدّثه من هناك.";
 "devicesUpdateLater" = "التحديث لاحقًا";
 "devicesUpdateLaterFailed" = "تعذّر إلغاء التحديث.";
 "devicesUpdateLaterNamed" = "تحديث %1$@ لاحقًا";

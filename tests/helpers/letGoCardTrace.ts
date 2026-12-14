@@ -183,6 +183,8 @@ async function release(crew: Crew) {
     },
     pauseTasks: standInSave(saves),
   });
+  // The card's Update now is the home's host op, which runs the nudge's own click.
+  crew.supervisor.hostOps.setUpdateComputer((id, now) => at.nudge?.clicked(id, now) ?? false);
   const before = at.start({ appVersion: "0.1.20" });
   // Once that copy is replaced, the computer starts again on the home's version.
   void before.ended.then((ended) => {
@@ -247,10 +249,12 @@ async function source(crew: Crew) {
     homeApp: () => undefined,
     sourceAllowed: (id) => computers.sourceAllowed(id),
     failedHere: (id) => computers.failedHere(id),
-    update: (id) => computers.update(id),
+    update: (id, options) => computers.update(id, options),
+    allowSource: (id) => computers.allowSource(id),
     cards: crewCards(crew),
     broadcastEvent: () => undefined,
   });
+  crew.supervisor.hostOps.setUpdateComputer((id, now) => nudge.clicked(id, now));
   connection.tellVersion(deviceId, hello(OTHER_COMMIT));
   // The captain's earlier Match let it run this Mac's source: it is matched by itself.
   computers.allowSource(deviceId);

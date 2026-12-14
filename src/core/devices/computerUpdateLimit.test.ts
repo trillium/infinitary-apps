@@ -1,5 +1,5 @@
 import { type DeviceView, deviceLabel } from "@shared/devices";
-import { deviceUpdateCardId } from "@shared/deviceUpdateNudge";
+import { deviceUpdateCardId, updateComputerArg } from "@shared/deviceUpdateNudge";
 import * as m from "@shared/i18n/messages.generated";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -330,7 +330,7 @@ describe("a computer paired over Remote Login whose update its save let go", () 
 describe("a computer that connects on an older version than the home's", () => {
   // INF-7992's approved plan: an update by itself is let go at its limit,
   // never cut, and its card then says why and offers Update now.
-  // The press itself, from the card through Devices to this computer's update with
+  // The press itself, from the card through the home's op to this computer's update with
   // no wait, is tests/browser/devices-tab-let-go-release-card.test.tsx.
   it("whose update by itself passes its save's limit is let go, never cut, and its card offers Update now", async () => {
     const { limits, schedule } = heldLimit();
@@ -358,11 +358,11 @@ describe("a computer that connects on an older version than the home's", () => {
     expect(at.nudged.raised[0]?.body).toContain(
       m.devicesUpdateLetGoRow({ tasks: "Fix the footer", minutes: "30" }),
     );
-    // Its default is Update now, which opens Devices to update with no wait.
+    // Its default is Update now, which the home runs with no wait.
     expect(at.nudged.raised[0]?.actions[0]).toMatchObject({
       label: "Update now",
       default: true,
-      effect: { kind: "open", target: "devices", updateNow: at.deviceId },
+      effect: { kind: "host", op: "update-computer", arg: updateComputerArg(at.deviceId, true) },
     });
   });
 });

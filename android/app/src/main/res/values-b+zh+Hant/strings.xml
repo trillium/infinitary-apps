@@ -1867,6 +1867,7 @@
     <string name="devicesTerminalWorkOnly">它只接工作，無法控制你的大副。</string>
     <string name="devicesUpdateApp">更新應用程式</string>
     <string name="devicesUpdateAppNamed">更新 %1$s 上的應用程式</string>
+    <string name="devicesUpdateAskedHere">更新 %1$s 需要密碼或確認，只能在%2$s上提供。請在那裡更新。</string>
     <string name="devicesUpdateLater">稍後更新</string>
     <string name="devicesUpdateLaterFailed">無法延後此次更新。</string>
     <string name="devicesUpdateLaterNamed">稍後更新 %1$s</string>

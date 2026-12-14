@@ -1999,6 +1999,7 @@
     <string name="devicesTerminalWorkOnly">Solo acepta trabajo y no puede controlar a tu primer oficial.</string>
     <string name="devicesUpdateApp">Actualizar app</string>
     <string name="devicesUpdateAppNamed">Actualizar la app en %1$s</string>
+    <string name="devicesUpdateAskedHere">Actualizar %1$s pide una contraseña o una confirmación que solo se puede dar en %2$s. Actualízalo allí.</string>
     <string name="devicesUpdateLater">Actualizar más tarde</string>
     <string name="devicesUpdateLaterFailed">No se pudo dejar la actualización para más tarde.</string>
     <string name="devicesUpdateLaterNamed">Actualizar %1$s más tarde</string>

@@ -60444,6 +60444,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update the app on ${device}`;
   }
+  function devicesUpdateAskedHere(input2) {
+    const device = input2.device;
+    const home = input2.home;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يطلب تحديث ${device} كلمة مرور أو تأكيدًا لا يمكن إعطاؤهما إلا على ${home}. حدّثه من هناك.`;
+      case "de":
+        return `Beim Aktualisieren von ${device} wird ein Passwort oder eine Bestätigung verlangt, die nur auf ${home} gegeben werden kann. Dort aktualisieren.`;
+      case "es":
+        return `Actualizar ${device} pide una contraseña o una confirmación que solo se puede dar en ${home}. Actualízalo allí.`;
+      case "fr":
+        return `La mise à jour de ${device} demande un mot de passe ou une confirmation qui ne peut être donné que sur ${home}. Mettez-le à jour là-bas.`;
+      case "ja":
+        return `${device} のアップデートにはパスワードか確認が必要で、${home}でしか答えられません。そこでアップデートしてください。`;
+      case "ko":
+        return `${device} 업데이트에 비밀번호나 확인이 필요한데, ${home}에서만 답할 수 있어요. 거기서 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualizar ${device} pede uma senha ou uma confirmação que só pode ser dada em ${home}. Atualize por lá.`;
+      case "ru":
+        return `Для обновления ${device} нужен пароль или подтверждение, которые можно дать только на одном компьютере: ${home}. Обновите его там.`;
+      case "vi":
+        return `Cập nhật ${device} cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên ${home}. Hãy cập nhật ở đó.`;
+      case "zh-Hans":
+        return `更新 ${device} 需要密码或确认，只能在${home}上给出。请在那里更新。`;
+      case "zh-Hant":
+        return `更新 ${device} 需要密碼或確認，只能在${home}上提供。請在那裡更新。`;
+      case "en-XA":
+        return `[Ûþðáţîñĝ ${device} ášķš ƒöŕ á þáššŵöŕð öŕ á çöñƒîŕɱáţîöñ ţĥáţ çáñ öñļý ƀé ĝîṽéñ öñ ${home}. Ûþðáţé îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Updating ‬${device}‮ asks for a password or a confirmation that can only be given on ‬${home}‮. Update it there.‬`;
+    }
+    return `Updating ${device} asks for a password or a confirmation that can only be given on ${home}. Update it there.`;
+  }
   function devicesUpdateLater() {
     switch (currentLanguage()) {
       case "ar":
@@ -208207,6 +208240,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesTerminalWorkOnly,
     devicesUpdateApp,
     devicesUpdateAppNamed,
+    devicesUpdateAskedHere,
     devicesUpdateLater,
     devicesUpdateLaterFailed,
     devicesUpdateLaterNamed,
@@ -214154,6 +214188,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesTerminalWorkOnly": [],
     "devicesUpdateApp": [],
     "devicesUpdateAppNamed": ["device"],
+    "devicesUpdateAskedHere": ["device", "home"],
     "devicesUpdateLater": [],
     "devicesUpdateLaterFailed": [],
     "devicesUpdateLaterNamed": ["device"],
@@ -218863,7 +218898,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "secrets-bring",
     "answer-run-card",
     "connector-allow",
-    "connector-decline"
+    "connector-decline",
+    "update-computer"
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),

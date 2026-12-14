@@ -1867,6 +1867,7 @@
     <string name="devicesTerminalWorkOnly">作業を引き受けるだけで、一等航海士は操作できません。</string>
     <string name="devicesUpdateApp">アプリをアップデート</string>
     <string name="devicesUpdateAppNamed">%1$s のアプリをアップデート</string>
+    <string name="devicesUpdateAskedHere">%1$s のアップデートにはパスワードか確認が必要で、%2$sでしか答えられません。そこでアップデートしてください。</string>
     <string name="devicesUpdateLater">後でアップデート</string>
     <string name="devicesUpdateLaterFailed">アップデートを見送れませんでした。</string>
     <string name="devicesUpdateLaterNamed">%1$s を後でアップデート</string>

@@ -15,7 +15,12 @@ import {
 } from "../orchestrator/hostCards";
 import { integrationApprovalCard } from "../orchestrator/integrationApprovalCard";
 import { bringCardBody } from "../secrets/bringCard";
-import { frameWithoutTaskAllow, readsTaskAllow } from "./taskAllow";
+import {
+  actionReadsFor,
+  frameWithoutTaskAllow,
+  frameWithoutUnreadActions,
+  readsTaskAllow,
+} from "./taskAllow";
 
 // INF-2993: a view that does not list `integration-task-allow` reads a
 // request_write's choices strictly, so the home leaves Allow for the rest of
@@ -755,4 +760,53 @@ it("drops a service's mark from a thread push and a captain-turn push for a view
   expect((await turnOf(old)).text).toBe("Status?");
   expect((await turnOf(current)).through).toBe("connector:chatbot");
   for (const one of [old, current]) await one.close();
+});
+
+// FORK-182: a Mac view whose hello lacks `update-computer` reads a card's host op as a closed set,
+// so it gets the buttons as the open effect its own window runs; a phone keeps the host op.
+describe("an update card for a view without update-computer", () => {
+  const card = {
+    id: "card-device-update-m1studio1",
+    actions: [
+      {
+        id: "update@0.8.17>0.8.16",
+        label: "Update it",
+        effect: { kind: "host", op: "update-computer", arg: "m1studio1" },
+      },
+      {
+        id: "update@source:c",
+        label: "Update now",
+        effect: { kind: "host", op: "update-computer", arg: "now:mac-mini" },
+      },
+      { id: "not-now@0.8.17>0.8.16", label: "Not now" },
+    ],
+  };
+  const frame = JSON.stringify({ payload: [card] });
+  const effects = (text: string) =>
+    JSON.parse(text).payload[0].actions.map((action: { effect?: unknown }) => action.effect);
+
+  it("reads Update it and Update now as the open effects that update on arrival", () => {
+    const reads = actionReadsFor({
+      protocolVersion: PROTOCOL_VERSION,
+      changes: [],
+      system: "macos",
+    });
+    expect(reads.updateComputer).toBe(false);
+    expect(effects(frameWithoutUnreadActions(frame, reads))).toEqual([
+      { kind: "open", target: "devices", update: "m1studio1" },
+      { kind: "open", target: "devices", updateNow: "mac-mini" },
+      undefined,
+    ]);
+  });
+
+  it("keeps the host op for a desktop view that lists the change and for a phone", () => {
+    for (const hello of [
+      { changes: ["update-computer"], system: "macos" },
+      { changes: [], system: "ios" },
+      { changes: [], system: "android" },
+    ]) {
+      const reads = actionReadsFor({ protocolVersion: PROTOCOL_VERSION, ...hello });
+      expect(frameWithoutUnreadActions(frame, reads)).toBe(frame);
+    }
+  });
 });

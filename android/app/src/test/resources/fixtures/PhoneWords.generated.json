@@ -1742,6 +1742,7 @@
   {"said":{"m":"devicesTerminalWorkOnly"},"words":"It takes work only and cannot control your first mate."},
   {"said":{"m":"devicesUpdateApp"},"words":"Update app"},
   {"said":{"m":"devicesUpdateAppNamed","a":{"device":"‹device›"}},"words":"Update the app on ‹device›"},
+  {"said":{"m":"devicesUpdateAskedHere","a":{"device":"‹device›","home":"‹home›"}},"words":"Updating ‹device› asks for a password or a confirmation that can only be given on ‹home›. Update it there."},
   {"said":{"m":"devicesUpdateLater"},"words":"Update later"},
   {"said":{"m":"devicesUpdateLaterFailed"},"words":"Could not let the update go."},
   {"said":{"m":"devicesUpdateLaterNamed","a":{"device":"‹device›"}},"words":"Update ‹device› later"},

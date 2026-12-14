@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "Он только берёт работу и не может управлять старпомом.";
 "devicesUpdateApp" = "Обновить приложение";
 "devicesUpdateAppNamed" = "Обновить приложение на устройстве %1$@";
+"devicesUpdateAskedHere" = "Для обновления %1$@ нужен пароль или подтверждение, которые можно дать только на одном компьютере: %2$@. Обновите его там.";
 "devicesUpdateLater" = "Обновить позже";
 "devicesUpdateLaterFailed" = "Не удалось отменить обновление.";
 "devicesUpdateLaterNamed" = "Обновить компьютер %1$@ позже";

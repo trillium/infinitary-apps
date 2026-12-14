@@ -1867,6 +1867,7 @@
     <string name="devicesTerminalWorkOnly">Máy này chỉ nhận công việc và không thể điều khiển thuyền phó của bạn.</string>
     <string name="devicesUpdateApp">Cập nhật ứng dụng</string>
     <string name="devicesUpdateAppNamed">Cập nhật ứng dụng trên %1$s</string>
+    <string name="devicesUpdateAskedHere">Cập nhật %1$s cần mật khẩu hoặc một xác nhận mà chỉ có thể đưa ra trên %2$s. Hãy cập nhật ở đó.</string>
     <string name="devicesUpdateLater">Cập nhật sau</string>
     <string name="devicesUpdateLaterFailed">Không thể bỏ qua đợt cập nhật này.</string>
     <string name="devicesUpdateLaterNamed">Cập nhật %1$s sau</string>

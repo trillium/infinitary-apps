@@ -1933,6 +1933,7 @@
     <string name="devicesTerminalWorkOnly">It takes work only and cannot control your first mate.</string>
     <string name="devicesUpdateApp">Update app</string>
     <string name="devicesUpdateAppNamed">Update the app on %1$s</string>
+    <string name="devicesUpdateAskedHere">Updating %1$s asks for a password or a confirmation that can only be given on %2$s. Update it there.</string>
     <string name="devicesUpdateLater">Update later</string>
     <string name="devicesUpdateLaterFailed">Could not let the update go.</string>
     <string name="devicesUpdateLaterNamed">Update %1$s later</string>

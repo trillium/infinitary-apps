@@ -2,7 +2,7 @@ import type { HandoverOffer } from "./actions";
 import { type AppFollowReport, appFollowWhy } from "./appFollow";
 import { shortCommit } from "./buildIdentity";
 import type { CardAction } from "./cards";
-import { HERE } from "./deviceNames";
+import { HERE, PLACE_SAID } from "./deviceNames";
 import {
   type DeviceOtherVersion,
   type DeviceSystem,
@@ -55,6 +55,12 @@ export type DeviceUpdateNudgeFacts = {
    * offers Update now, which waits for none of them.
    */
   letGo?: readonly string[] | undefined;
+  /**
+   * The update the captain's click ran met a question only this computer can
+   * answer (a password, a changed host, an update address): the card comes
+   * back with the form that opens Devices on its row, naming this computer.
+   */
+  askedHere?: boolean | undefined;
 };
 
 export type DeviceUpdateRefusalLine = { text: string; said?: Said | undefined };
@@ -77,6 +83,9 @@ function slug(id: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** The line that opens a card's account of an update the computer refused. */
+export const UPDATE_REFUSED_HEAD = "The last update was refused.";
+
 /** The card's id; the Firstmate's own offer for the same computer is the same card. */
 export function deviceUpdateCardId(deviceId: string): string {
   return `card-device-update-${slug(deviceId)}`;
@@ -93,6 +102,51 @@ export function deviceUpdateCardOfOffer(offerCardId: string): string | undefined
   return offerCardId.startsWith(prefix)
     ? `card-device-update-${offerCardId.slice(prefix.length)}`
     : undefined;
+}
+
+/** What an Update now press of `update-computer` puts in front of the computer's id. */
+const UPDATE_NOW_PREFIX = "now:";
+
+/** The `update-computer` host op's argument: the computer's id, with Update now in front when it waits for no running work. */
+export function updateComputerArg(deviceId: string, now: boolean): string {
+  return now ? `${UPDATE_NOW_PREFIX}${deviceId}` : deviceId;
+}
+
+/** The computer and whether it is Update now, from an `update-computer` argument. */
+export function parseUpdateComputerArg(arg: string): { deviceId: string; now: boolean } {
+  return arg.startsWith(UPDATE_NOW_PREFIX)
+    ? { deviceId: arg.slice(UPDATE_NOW_PREFIX.length), now: true }
+    : { deviceId: arg, now: false };
+}
+
+/**
+ * Whether Update it runs from any view: this computer updates that one over
+ * the connection with no password, command or package line asked of the
+ * captain, so the click is the whole decision. Remote Login, an install
+ * there, a command to run, a Linux package route, and a computer whose last
+ * run asked something only this computer can answer keep the open effect.
+ */
+export function updatesOverConnection(
+  facts: Pick<
+    DeviceUpdateNudgeFacts,
+    | "system"
+    | "remoteLogin"
+    | "systemPackage"
+    | "packageOrder"
+    | "packageLine"
+    | "other"
+    | "askedHere"
+  >,
+): boolean {
+  return (
+    !installedThere(facts) &&
+    facts.other.updateBy === "connection" &&
+    !facts.remoteLogin &&
+    !facts.systemPackage &&
+    !facts.packageOrder &&
+    !facts.packageLine &&
+    facts.askedHere !== true
+  );
 }
 
 /** The actions the card declares; the host reads them only as resolutions, each for one gap. */
@@ -243,10 +297,7 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
     );
   if (facts.refusal && facts.refusal.length > 0)
     paragraphs.push(
-      bodyHtml([
-        "The last update was refused.",
-        ...facts.refusal.map((line) => line.said ?? line.text),
-      ]),
+      bodyHtml([UPDATE_REFUSED_HEAD, ...facts.refusal.map((line) => line.said ?? line.text)]),
     );
   if (facts.letGo) {
     const minutes = String(UPDATE_SAVE_LIMIT_MS / 60_000);
@@ -258,6 +309,12 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
       ]),
     );
   }
+  if (facts.askedHere)
+    paragraphs.push(
+      bodyHtml([
+        said("devicesUpdateAskedHere", { device: deviceLabel(facts), home: PLACE_SAID.this }),
+      ]),
+    );
   return paragraphs.map((text) => `<p>${text}</p>`).join("\n");
 }
 
@@ -279,16 +336,22 @@ export function deviceUpdateActions(facts: DeviceUpdateNudgeFacts): CardAction[]
       id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.update, gap),
       label: command ? "Make the command" : facts.letGo ? m.devicesUpdateNow() : "Update it",
       default: true,
-      effect: {
-        kind: "open",
-        target: "devices",
-        ...(command
-          ? { make: hereAsUser ? ("user-command" as const) : ("command" as const) }
-          : // An update by itself its save let go: Update now cuts the work it waited for.
-            facts.letGo
-            ? { updateNow: facts.deviceId }
-            : { update: facts.deviceId }),
-      },
+      effect: updatesOverConnection(facts)
+        ? {
+            kind: "host",
+            op: "update-computer",
+            arg: updateComputerArg(facts.deviceId, facts.letGo !== undefined),
+          }
+        : {
+            kind: "open",
+            target: "devices",
+            ...(command
+              ? { make: hereAsUser ? ("user-command" as const) : ("command" as const) }
+              : // An update by itself its save let go: Update now cuts the work it waited for.
+                facts.letGo
+                ? { updateNow: facts.deviceId }
+                : { update: facts.deviceId }),
+          },
     },
     {
       id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.notNow, gap),
@@ -420,6 +483,8 @@ export type SourceMatchCardFacts = {
    * still running then: the card says so and offers Update now.
    */
   letGo?: readonly string[] | undefined;
+  /** The click's update met a question only this computer answers (`DeviceUpdateNudgeFacts.askedHere`). */
+  askedHere?: boolean | undefined;
 };
 
 /** What names a source card's gap: the commit this computer runs. */
@@ -446,6 +511,8 @@ export function sourceMatchCard(facts: SourceMatchCardFacts): {
   ];
   if (facts.refusal && facts.refusal.length > 0)
     paragraphs.push(m.devicesSourceCardRefused({ why: facts.refusal.join(" ") }));
+  if (facts.askedHere)
+    paragraphs.push(m.devicesUpdateAskedHere({ device: facts.device, home: HERE.this }));
   if (facts.letGo) {
     const minutes = String(UPDATE_SAVE_LIMIT_MS / 60_000);
     paragraphs.push(
@@ -469,11 +536,18 @@ export function sourceMatchCard(facts: SourceMatchCardFacts): {
             ? m.devicesSourceCardMatchAgain()
             : m.devicesSourceCardMatch(),
         default: true,
-        effect: {
-          kind: "open",
-          target: "devices",
-          ...(facts.letGo ? { updateNow: facts.deviceId } : { update: facts.deviceId }),
-        },
+        // A match builds over the connection whichever way the computer was added.
+        effect: facts.askedHere
+          ? {
+              kind: "open",
+              target: "devices",
+              ...(facts.letGo ? { updateNow: facts.deviceId } : { update: facts.deviceId }),
+            }
+          : {
+              kind: "host",
+              op: "update-computer",
+              arg: updateComputerArg(facts.deviceId, facts.letGo !== undefined),
+            },
       },
       {
         id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.notNow, gap),

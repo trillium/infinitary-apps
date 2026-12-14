@@ -8,6 +8,7 @@ import {
   deviceLabel,
   parsePairingLink,
 } from "@shared/devices";
+import { updateComputerArg } from "@shared/deviceUpdateNudge";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
@@ -1011,7 +1012,7 @@ describe("matching a computer to this Mac's source", () => {
     await vi.waitFor(() => expect(raised).toHaveLength(1));
     expect(raised[0]?.actions.find((action) => action.default)).toMatchObject({
       label: "Update now",
-      effect: { kind: "open", target: "devices", updateNow: deviceId },
+      effect: { kind: "host", op: "update-computer", arg: updateComputerArg(deviceId, true) },
     });
   });
 

@@ -1667,6 +1667,7 @@
 "devicesTerminalWorkOnly" = "Er übernimmt nur Arbeit und kann deinen ersten Offizier nicht steuern.";
 "devicesUpdateApp" = "App aktualisieren";
 "devicesUpdateAppNamed" = "Die App auf %1$@ aktualisieren";
+"devicesUpdateAskedHere" = "Beim Aktualisieren von %1$@ wird ein Passwort oder eine Bestätigung verlangt, die nur auf %2$@ gegeben werden kann. Dort aktualisieren.";
 "devicesUpdateLater" = "Später aktualisieren";
 "devicesUpdateLaterFailed" = "Das Update konnte nicht abgebrochen werden.";
 "devicesUpdateLaterNamed" = "%1$@ später aktualisieren";

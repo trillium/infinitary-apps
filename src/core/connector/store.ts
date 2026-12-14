@@ -89,7 +89,21 @@ type Service = {
   channels: Record<string, Channel>;
 };
 
-type Kept = { version: 1; services: Service[] };
+type KeptService = Service & { clientAbilities?: ConnectorAbility[] };
+
+type Kept = { version: 1; services: KeptService[] };
+
+/**
+ * A service as the file holds it. A client's own abilities go under
+ * `clientAbilities`, and `abilities` and `grants` say it holds nothing: every
+ * build reads those two, but a build from before the limit drops `project`,
+ * so it would otherwise serve a client every project's cards
+ * (docs/saved-data-compatibility.md, "A connected program's one-project limit").
+ */
+function keptOf(service: Service): KeptService {
+  if (!service.project) return service;
+  return { ...service, abilities: [], grants: [], clientAbilities: service.abilities };
+}
 
 function listOf<T extends string>(value: unknown, known: readonly T[]): T[] {
   return Array.isArray(value) ? known.filter((one) => (value as unknown[]).includes(one)) : [];
@@ -106,8 +120,11 @@ function serviceOf(raw: unknown): Service | undefined {
     name: one.name,
     state,
     paused: one.paused === true,
-    // A client keeps only what its limit allows, whatever an edited file says.
-    abilities: listOf(one.abilities, project ? CLIENT_ABILITIES : CONNECTOR_ABILITIES),
+    // A client keeps only what its limit allows, whatever an edited file says. The limit's
+    // first build kept a client's abilities in `abilities`, so a file it wrote has no `clientAbilities`.
+    abilities: project
+      ? listOf(one.clientAbilities ?? one.abilities, CLIENT_ABILITIES)
+      : listOf(one.abilities, CONNECTOR_ABILITIES),
     grants: project ? [] : listOf(one.grants, CONSENT_KINDS),
     asked: {
       abilities: listOf(asked.abilities, CONNECTOR_ABILITIES),
@@ -188,7 +205,7 @@ export class ConnectorStore {
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
       temp,
-      `${JSON.stringify({ version: 1, services: this.services } satisfies Kept)}\n`,
+      `${JSON.stringify({ version: 1, services: this.services.map(keptOf) } satisfies Kept)}\n`,
       {
         mode: 0o600,
       },

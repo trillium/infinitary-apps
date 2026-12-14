@@ -64,6 +64,7 @@ The marker is never rewritten on a refusal.
 
 **Before writing any future incompatible non-database format**, increase `PERSISTED_FORMAT_REVISION` in `savedDataCompatibility.ts`, define exactly which older revisions are supported/migrated, and extend compatibility tests.
 Compatible additions do not require an increase.
+An addition that narrows what something may do is written so a reader that ignores it narrows too: the fields an older build reads say the narrower thing, and the addition holds what this build reads instead ("A connected program's one-project limit").
 Database format changes continue to require an embedded migration.
 Do not use app-version comparisons to substitute for either boundary.
 The window host keeps `saved-card-files/<card-id-hash>.json` under its profile, one private record per card with saved file IDs, destinations and the latest Save all folder.
@@ -1049,3 +1050,14 @@ The work folder's optional `home-browser-engine.json` holds a version, the grant
 An answer saved under another grant, a missing file or one that does not read counts as a home never heard.
 An older app never reads or writes it and leaves it in place; a newer one reads it only for its own grant.
 No database migration or saved-data format boundary changes.
+
+## A connected program's one-project limit
+
+A connected program the person limits to one project, a client, keeps the project in an optional `project` field of its service in `connector/connector.json` (`docs/connector.md`, "A client of one project").
+Every build since the connector reads a service's `abilities` and `grants` and drops each field it does not know when it writes the file back, so a build from before the limit would read a client as a service allowed on every project's cards.
+So a client's own abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty.
+A build from before the limit reads it as a connected service allowed nothing: it lists the program no tool, refuses every call, and its Settings shows the service with nothing ticked, where the person may tick it again as any service.
+The limit's first build, which reads `project` but keeps a client's abilities in `abilities`, reads it as a client allowed nothing.
+This build reads a file that build wrote, with no `clientAbilities`, as a client with the abilities it kept.
+Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
+The format revision therefore stays at 1.

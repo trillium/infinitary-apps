@@ -1,10 +1,12 @@
 import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { AxiChannel } from "@core/axi/channel";
 import { INBOX_OFF_WORDS } from "@core/axi/commandDoor";
 import { openLocalDoor, readLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
+import { firstMateAnswers } from "@core/homeMove/arriving";
 import { forkChildProcess } from "@core/sql/forkChildProcess";
 import {
   COMMAND_RELAY_WORDS,
@@ -167,6 +169,26 @@ describe("the window's own door: its files", () => {
     for (const name of readdirSync(dir)) expect(statSync(join(dir, name)).mode & 0o777).toBe(0o600);
     door.close();
     expect(existsSync(dir)).toBe(false);
+  });
+
+  // Take over and moving the first mate here ask this folder whether a first mate runs there:
+  // an open window door must answer no, and a first mate's door yes.
+  it("does not answer as a first mate while open, and a first mate's door written after it does", async () => {
+    const stand = await standUp();
+    const dir = join(stand.data, "local-door");
+    expect(await firstMateAnswers(dir)).toBe(false);
+    stand.door.close();
+
+    const server = createServer((socket) => socket.destroy());
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const first = openLocalDoor(
+      dir,
+      `127.0.0.1:${(server.address() as { port: number }).port}`,
+      createKeyIdentity("a first mate").cert,
+    );
+    expect(await firstMateAnswers(dir)).toBe(true);
+    first.close();
+    server.close();
   });
 
   it("makes a new key each time it opens", async () => {

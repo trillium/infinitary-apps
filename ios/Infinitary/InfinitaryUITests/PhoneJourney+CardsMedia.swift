@@ -100,6 +100,18 @@ extension PhoneJourney {
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
+        // Pinching out to the whole width and resting on another block keeps that zoom: the page's zoom floor is the layout
+        // width, which a pinch does not change, so the canvas never snaps back to reading size.
+        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        canvas.pinch(withScale: 0.4, velocity: -1)
+        let pinchedOut = canvas.frame.width / max(1, canvasPicture.frame.width)
+        picture("canvas-pinched-out")
+        canvas.swipeDown()
+        if canvasPicture.exists {
+            XCTAssertGreaterThan(canvas.frame.width / max(1, canvasPicture.frame.width), pinchedOut * 0.8,
+                                 "A pinch out and a rest on a new block snapped the canvas back to reading size")
+        }
+        canvas.swipeUp()
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         tapOnPhone(app.buttons["Done"])

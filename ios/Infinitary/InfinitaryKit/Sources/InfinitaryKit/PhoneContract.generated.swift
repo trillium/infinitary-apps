@@ -129,8 +129,9 @@ public enum PhoneCardRequest: String, Sendable {
     case `draft` = "inf:cards:draft"
     case `file` = "inf:cards:file"
     case `screenShown` = "inf:screens:shown"
+    case `viewAnswer` = "inf:view:answer"
     public var changes: Bool {
-        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .screenShown: true; default: false }
+        switch self { case .act, .close, .seen, .seenUpdate, .reply, .minimize, .noteDone, .draft, .screenShown, .viewAnswer: true; default: false }
     }
 }
 
@@ -677,4 +678,68 @@ public enum PhoneStandbyContract {
     public static let offer = "inf:standby:offer"
     public static let takeOver = "inf:standby:take-over"
     public static let routes = "inf:home:routes"
+}
+
+public enum PhoneWindowRun {
+    public static let change = "window-run-phone"
+    public enum Action: String, Sendable {
+        case nextCard = "next-card"
+        case previousCard = "previous-card"
+        case goToCard = "go-to-card"
+        case goToTask = "go-to-task"
+        case showInfo = "show-info"
+        case showCards = "show-cards"
+        case showFiles = "show-files"
+        case showActivity = "show-activity"
+        case showCrewmate = "show-crewmate"
+        case nextTab = "next-tab"
+        case previousTab = "previous-tab"
+        case messageBox = "message-box"
+        case done = "done"
+        case decline = "decline"
+    }
+    public struct Command: Sendable, Equatable {
+        public let id: String
+        public let label: String
+        public let does: Action
+        public let takes: String?
+        public let android: Bool
+    }
+    public static let commands: [Command] = [
+        Command(id: "cards.next", label: "Show the next card", does: .nextCard, takes: nil, android: true),
+        Command(id: "cards.previous", label: "Show the previous card", does: .previousCard, takes: nil, android: true),
+        Command(id: "cards.go-to", label: "Go to a card", does: .goToCard, takes: "card", android: true),
+        Command(id: "tasks.go-to", label: "Go to a task", does: .goToTask, takes: "task", android: false),
+        Command(id: "cards.show-info", label: "Show Info", does: .showInfo, takes: nil, android: false),
+        Command(id: "cards.show-cards", label: "Show Cards", does: .showCards, takes: nil, android: false),
+        Command(id: "cards.show-files", label: "Show Files", does: .showFiles, takes: nil, android: false),
+        Command(id: "cards.show-activity", label: "Show Activity", does: .showActivity, takes: nil, android: false),
+        Command(id: "cards.show-crewmate", label: "Show Crewmate", does: .showCrewmate, takes: nil, android: false),
+        Command(id: "cards.next-tab", label: "Next tab", does: .nextTab, takes: nil, android: false),
+        Command(id: "cards.previous-tab", label: "Previous tab", does: .previousTab, takes: nil, android: false),
+        Command(id: "focus.main-message", label: "Go to the main message", does: .messageBox, takes: nil, android: false),
+        Command(id: "cards.done", label: "Press the note's Done or Got it", does: .done, takes: nil, android: true),
+        Command(id: "cards.decline", label: "End the card with none of its choices", does: .decline, takes: nil, android: true)
+    ]
+    public enum Words {
+        public static let notOnPhone = "{command} is not on the phone."
+        public static let needsTarget = "{command} needs --target on the phone, {what}."
+        public static let targetCard = "a card's id"
+        public static let targetTask = "a task's key"
+        public static let noTarget = "No card is named {target}. window run goes to one by its id."
+        public static let noTask = "No task is named {target}. window run goes to one by its key."
+        public static let noCardShown = "No card is shown on the phone."
+        public static let noOtherCard = "No other card is open on the phone."
+        public static let noRecord = "No task's record is shown on the phone."
+        public static let noTab = "The task shown has no {tab} tab."
+        public static let noButton = "The card shown has no {button} button."
+        public static let noMessageBox = "The message box is not on the phone's screen now."
+        public static let outOfReach = "The phone is out of reach of its computer, so it cannot press a card's button."
+        public static let busy = "The phone is sending a change, so it cannot press a card's button yet."
+        public static let ran = "ran"
+        public static let wouldPress = "would press"
+        public static let notAPress = "{command} presses no card button, so a dry run says nothing and runs nothing."
+        public static let notRun = "{command} could not run just now, so nothing was done. Try again."
+        public static let takesNoTarget = "{command} goes nowhere by name, so it takes no --target."
+    }
 }

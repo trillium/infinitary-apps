@@ -209,7 +209,26 @@ extension PhoneCardPane {
             do { try await operation() } catch { problem = error.localizedDescription }
         }
     }
+    /// FORK-446: while this card is the shown, settled one, the first mate's Done and Decline press its buttons as taps do.
+    func registerRunPane() {
+        let runs = messageContext.runs
+        guard shown && visible && !card.isPast else {
+            if runs.pane?.card == card.id { runs.pane = nil }
+            return
+        }
+        runs.pane = PhoneRunBridge.Pane(card: card.id) { button in
+            guard !host.changing else { return PhoneWindowRun.Words.busy }
+            switch button.kind {
+            case .done: pressNote()
+            case .decline:
+                guard let action = card.actions.first(where: { $0["id"].text == button.action }) else { return PhoneWindowRun.Words.noButton.replacingOccurrences(of: "{button}", with: button.kind.named) }
+                choose(action)
+            }
+            return nil
+        }
+    }
     func connectHost() {
+        registerRunPane()
         atRest.visible = visible
         bindDeckBridge()
         host.onDrawn = { markSeen(); syncNotes(); startWaitingReading() }

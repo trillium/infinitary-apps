@@ -1,6 +1,10 @@
 import type { ShellEffect } from "@shared/cards";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
-import { WINDOW_RUN_WORDS } from "@shared/windowRun";
+import {
+  WINDOW_RUN_PHONE_CHANGE,
+  WINDOW_RUN_SCREENS_CHANGE,
+  WINDOW_RUN_WORDS,
+} from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { NoWindow, type ViewWindows } from "./viewWindows";
@@ -19,13 +23,24 @@ const devices = [
   { id: "slate", name: "Slate", system: "android" },
 ];
 
-type Asked = { window: { deviceId: string; name: string }; channel: string; args: unknown[] };
+type Asked = {
+  window: { deviceId: string; name: string };
+  channel: string;
+  args: unknown[];
+  change?: string;
+};
 
 function channels(options: { live?: Set<string>; result?: unknown } = {}) {
   const asked: Asked[] = [];
   const windows = {
-    ask: async (window: Asked["window"], channel: string, args: unknown[]) => {
-      asked.push({ window, channel, args });
+    ask: async (
+      window: Asked["window"],
+      channel: string,
+      args: unknown[],
+      _changes?: unknown,
+      asking?: { change?: string },
+    ) => {
+      asked.push({ window, channel, args, ...(asking?.change ? { change: asking.change } : {}) });
       if (options.live && !options.live.has(window.deviceId))
         throw new NoWindow(WINDOW_ASK_WORDS.noWindow(window.name));
       return { result: options.result ?? { ran: true, message: "ran" } };
@@ -101,6 +116,24 @@ describe("running a command on a screen", () => {
       window: { deviceId: "mini" },
       args: ["cards.go-to", false, "here", "card-1"],
     });
+  });
+
+  // window-run-phone.md: a phone is asked only once it lists its own change, a computer on window-run-screens.
+  it("asks a phone only if it lists window-run-phone and another computer only if it lists window-run-screens", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.next", false, "iphone");
+    await core["inf:window:run"]("cards.next", false, "phone:Slate");
+    await core["inf:window:run"]("cards.next", false, "mini");
+    await core["inf:window:run"]("cards.next");
+    expect(core.asked.map((entry) => entry.change)).toEqual([
+      WINDOW_RUN_PHONE_CHANGE,
+      WINDOW_RUN_PHONE_CHANGE,
+      WINDOW_RUN_SCREENS_CHANGE,
+      undefined,
+    ]);
+    const listing = channels({ result: { commands: [] } });
+    await listing["inf:window:commands"]("iphone");
+    expect(listing.asked[0]?.change).toBe(WINDOW_RUN_PHONE_CHANGE);
   });
 
   it("sends a browser run to this computer's window to forward", async () => {

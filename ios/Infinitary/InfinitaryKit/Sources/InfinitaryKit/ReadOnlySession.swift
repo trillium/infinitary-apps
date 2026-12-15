@@ -157,6 +157,8 @@ import Observation
     /// this screen: a card brought to the front, a press drawn before the card leaves (docs/screens.md).
     @ObservationIgnored public private(set) var screens: PhoneScreens!
     @ObservationIgnored private var homeKeepsScreens = false
+    /// FORK-446: answers the first mate's `inf:window:run` and `inf:window:commands`; the app sets its `screen`.
+    @ObservationIgnored public let windowRuns = PhoneWindowRuns()
     /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
     @ObservationIgnored private var frontWaiting: String?
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
@@ -860,7 +862,7 @@ import Observation
         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
         PhoneContract.homeMoveReachPhone,
         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses, PhoneContract.screens,
-        PhoneContract.cardPages,
+        PhoneContract.cardPages, PhoneWindowRun.change,
     ]
 
     /// INF-2668: the captain's patience, two missed heartbeats. In reach may stay this long on a quiet connection.
@@ -1574,6 +1576,11 @@ import Observation
                let value = try? PhoneJSON.read(payload), let front = screens.heard(value) {
                 bringToFront(front)
             }
+            // FORK-446: the first mate hands this phone a screen command; the answer goes back by `inf:view:answer`.
+            if frame["channel"] as? String == "inf:view:ask", let payload = frame["payload"],
+               let value = try? PhoneJSON.read(payload), let id = value["id"].text, let channel = value["channel"].text {
+                answerWindowRun(id: id, channel: channel, args: value["args"].list)
+            }
             // The first mate moved: keep where the new home answers, then end this connection and dial there.
             if frame["channel"] as? String == PhoneHomeMove.movedChannel,
                let followed = PhoneHomeMove.followed(mac, payload: frame["payload"]) {
@@ -1597,6 +1604,14 @@ import Observation
             contact = "removed"; finishLeave(); onRemoved?()
             socket.cancel(with: .normalClosure, reason: nil)
         default: break // Later envelope fields and frame kinds do not widen what this client sends.
+        }
+    }
+
+    private func answerWindowRun(id: String, channel: String, args: [PhoneJSON]) {
+        Task { [weak self] in
+            guard let self else { return }
+            let result = await self.windowRuns.answer(channel: channel, args: args)
+            _ = try? await self.ask(.viewAnswer, [.string(id), .object(["ok": .bool(true), "result": result])])
         }
     }
 

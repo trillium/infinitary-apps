@@ -2,13 +2,13 @@ import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { INBOX_OFF_WORDS } from "../../src/core/axi/commandDoor";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { HOST_CARD_PRIORITY } from "../../src/core/orchestrator/hostCards";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
-import { INBOX_OFF_WORDS } from "../../src/core/axi/commandDoor";
-import * as m from "../../src/shared/i18n/messages.generated";
 import { COMPUTER } from "../../src/shared/deviceNames";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardsArrived } from "./cardArrival";
@@ -215,11 +215,9 @@ test("the outside command runs from a computer whose window controls another, an
     await first.getByLabel(`The link from your other ${COMPUTER.one}`).fill(invite.link);
     await first.getByRole("button", { name: "Continue" }).click();
     await first.getByRole("button", { name: "Control it from here" }).click();
-    await expect(first.locator("[data-remote-control]")).toHaveAttribute(
-      "data-freshness",
-      "live",
-      { timeout: 30_000 },
-    );
+    await expect(first.locator("[data-remote-control]")).toHaveAttribute("data-freshness", "live", {
+      timeout: 30_000,
+    });
 
     // The same line, aimed at the window's own data folder: the door there is the window's.
     const windowLine = homeLine.replace(home.userDataDir, joined.userDataDir);
@@ -249,9 +247,7 @@ test("the outside command runs from a computer whose window controls another, an
     expect((await run(windowLine, ["window", "commands"])).exitCode).toBe(1);
     expect((await run(windowLine, ["allowance"])).exitCode).toBe(1);
     await setSwitch(home, true, linkDir);
-    await expect
-      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
-      .toBe(0);
+    await expect.poll(async () => (await run(windowLine, ["window", "commands"])).exitCode).toBe(0);
 
     // The window closes and opens again as a view, which reopens its door; then it leaves.
     const before = joined;
@@ -263,14 +259,10 @@ test("the outside command runs from a computer whose window controls another, an
       env: { INFINITARY_DEVICE_NAME: "Window Mac" },
     });
     const { page } = joined;
-    await expect(page.locator("[data-remote-control]")).toHaveAttribute(
-      "data-freshness",
-      "live",
-      { timeout: 30_000 },
-    );
-    await expect
-      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
-      .toBe(0);
+    await expect(page.locator("[data-remote-control]")).toHaveAttribute("data-freshness", "live", {
+      timeout: 30_000,
+    });
+    await expect.poll(async () => (await run(windowLine, ["window", "commands"])).exitCode).toBe(0);
 
     // The service's connect card, raised by the relayed call, is answered from the window.
     const connect = m.settingsConnectorCardTitle({ service: "kiosk" });
@@ -286,9 +278,7 @@ test("the outside command runs from a computer whose window controls another, an
     await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible({ timeout: 30_000 });
     await chooseWhereFirstMateLives(page, "here");
     await setSwitch(joined, true);
-    await expect
-      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
-      .toBe(0);
+    await expect.poll(async () => (await run(windowLine, ["window", "commands"])).exitCode).toBe(0);
   } finally {
     await joined?.close();
     await home.close();

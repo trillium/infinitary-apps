@@ -38,6 +38,19 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: none; the link goes into a scratch folder through
  *   `INFINITARY_INBOX_LINK_DIR`, never the real `/usr/local/bin`.
+ *
+ * The last journey runs two apps, one joined to the other (docs/connection.md,
+ * "The window's own door"):
+ * - Promised result: a computer whose window controls another answers
+ *   `infinitary-axi` from a shell at its own data folder: `window run` is
+ *   answered by that window alone, other verbs and `mcp-call` by the first
+ *   mate, every verb is refused while the first mate's switch is off, and the
+ *   same line answers again after a restart and once the computer runs its own
+ *   first mate.
+ * - Data: two fresh scratch apps and one invite link.
+ * - Completion signal: the shell's exit codes and output, which page shows
+ *   the Settings section the run opened, the door folder's absence after quit,
+ *   and the service's connect card in the window.
  */
 
 let launched: LaunchedApp | undefined;
@@ -229,6 +242,12 @@ test("the outside command runs from a computer whose window controls another, an
     const ran = await run(windowLine, ["window", "run", "regions.next"]);
     expect(ran.exitCode, ran.stdout).toBe(0);
     expect(ran.stdout).toContain("result: ran");
+    // The effect shows in this computer's window alone: the first mate's own window, open on
+    // Integrations, stays where it was, so a run sent to the first mate would show there instead.
+    const shown = await run(windowLine, ["window", "run", "settings.keyboard"]);
+    expect(shown.exitCode, shown.stdout).toBe(0);
+    await expect(settingsSection(first, "keyboard")).toBeVisible();
+    await expect(settingsSection(home.page, "keyboard")).toHaveCount(0);
 
     // Any other verb is the first mate's, sent over the window's own connection, mcp included.
     const relayed = await run(windowLine, ["allowance"]);

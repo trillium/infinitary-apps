@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { JoinedHome } from "@core/devices/joinedHome";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { otherMac, stopEachTest } from "../../tests/helpers/shellStandIns";
 import { viewShell } from "../../tests/helpers/viewShell";
@@ -64,15 +64,19 @@ describe("the window's own door and the shell's modes", () => {
     expect(stand.opened).toHaveLength(1);
   });
 
-  it("closes a door that finishes opening during a switch, so none is kept over the first mate's files", async () => {
+  it("waits for a door still opening before it starts this Mac's own first mate, then closes it", async () => {
     let finish = () => {};
     const stand = door(new Promise<void>((resolve) => (finish = resolve)));
     const air = viewShell(await joinedDir(), undefined, { windowDoor: stand.factory });
     await air.shell.start();
     const left = air.shell.leave();
+    // The first mate here would write its own door files: nothing starts while the window's door is half open.
+    for (let turn = 0; turn < 100; turn += 1) await new Promise((resolve) => setImmediate(resolve));
+    expect(air.startCore).not.toHaveBeenCalled();
     finish();
     await left;
-    await vi.waitFor(() => expect(stand.opened).toHaveLength(1));
+    expect(air.startCore).toHaveBeenCalledTimes(1);
+    expect(stand.opened).toHaveLength(1);
     expect(stand.opened[0]?.closed).toBe(1);
   });
 

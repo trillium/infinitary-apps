@@ -130,6 +130,7 @@ import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrc
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
+import type { ModelUseWhen } from "./modelUseWhen";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
@@ -1183,6 +1184,8 @@ export type FirstmateApi = {
     /** Keeps one offering to simple work (docs/routing.md, "Simple work only"), or lets it go. */
     setSimpleOnly: (key: string, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
+    /** Saves one model's Use when rule (null for always); returns the refreshed view. */
+    setUseWhen: (key: string, rule: ModelUseWhen | null) => Promise<ModelSlotsView>;
     setReasoning: (
       key: string,
       slot: Slot,

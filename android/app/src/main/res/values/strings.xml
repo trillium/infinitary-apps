@@ -1623,6 +1623,7 @@
     <string name="crewmateQueued">queued</string>
     <string name="crewmateReport">Report</string>
     <string name="crewmateRoutedAgain">%1$s is on no level in Settings any more, so this task now uses %2$s</string>
+    <string name="crewmateRoutedByRule">%1$s\'s Use when rule does not allow it now, so this task now uses %2$s</string>
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the crewmate</string>
     <string name="crewmateShowCard">Show the card</string>
@@ -1645,7 +1646,9 @@
     <string name="crewmateUnreadable">This crewmate\'s session could not be read.</string>
     <string name="crewmateWaiting">Waiting on you</string>
     <string name="crewmateWaitsForModel">%1$s is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can</string>
+    <string name="crewmateWaitsForModelByRule">%1$s\'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can</string>
     <string name="crewmateWaitsForUpdate">%2$s is on no level in Settings any more, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s\'s Use when rule does not allow it now, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
     <string name="crewmateWorking">Working…</string>
     <string name="devicesAbilityCardControlOff">Infinitary open there stops showing your first mate. It keeps taking work.</string>
     <string name="devicesAbilityCardControlOffTitle">Stop %1$s controlling your first mate?</string>
@@ -3040,6 +3043,7 @@
     <string name="panelChangeKeptJobCheck">Check a kept job</string>
     <string name="panelChangeLanguage">Language</string>
     <string name="panelChangeModelPins">Which model each kind of task uses</string>
+    <string name="panelChangeModelUseWhen">When a model may be used</string>
     <string name="panelChangeModelsCheck">Check for new models</string>
     <string name="panelChangeNoDelete">A panel never deletes anything of yours. Nothing was changed.</string>
     <string name="panelChangeNotAsked">Only your own click or key press in this panel changes a setting. Nothing was changed.</string>
@@ -4023,11 +4027,25 @@
     <string name="placeUseOnNoneHere">No account on this computer may run this project\'s work. Add the project to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseOnWait">Waiting: no account it could use may run %1$s. Add %1$s to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseWhenWait">Waiting: no account it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <string name="placeUseWhenWaitAny">Waiting: no account or model it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
+        <item quantity="other">Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitAnyOpen">Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
         <item quantity="other">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitModels">Waiting: no model it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Waiting: no model it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
+        <item quantity="other">Waiting: no model it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitModelsOpen">Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="placeUseWhenWaitOpen">Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="planNeedEvent">%1$s arrives</string>
     <string name="planNeedPartApproved">part %1$s is approved to merge</string>
@@ -7178,6 +7196,12 @@
     <string name="settingsUseWhenMenuPreferHour">Prefer for crew work for an hour</string>
     <string name="settingsUseWhenMenuUseWhen">Use when…</string>
     <string name="settingsUseWhenMenuWhy">Why this account</string>
+    <string name="settingsUseWhenModelEditNone">No conditions: agents may be placed on it whenever it is ready.</string>
+    <string name="settingsUseWhenModelHintAgents">Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.</string>
+    <string name="settingsUseWhenModelNotSaved">Could not save the rule. Please try again.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Its rule allows it now.</string>
+    <string name="settingsUseWhenModelWhyPinned">You set it to Try first, so its rules are passed over.</string>
+    <string name="settingsUseWhenModelWhyTitle">Why this model</string>
     <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back.</string>
     <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>
@@ -7738,6 +7762,7 @@
         <item quantity="other">%1$s more</item>
     </plurals>
     <string name="uiTaskFactsModel">Model</string>
+    <string name="uiTaskFactsModelSkipped">Passed over by its Use when rule</string>
     <string name="uiTaskFactsNow">Now</string>
     <string name="uiTaskFactsOpen">Open</string>
     <string name="uiTaskFactsPlanCount">%1$s of %2$s</string>

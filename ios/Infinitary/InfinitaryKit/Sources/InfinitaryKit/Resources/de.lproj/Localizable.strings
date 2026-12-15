@@ -1369,6 +1369,7 @@
 "crewmateQueued" = "eingereiht";
 "crewmateReport" = "Bericht";
 "crewmateRoutedAgain" = "%1$@ ist in den Einstellungen auf keiner Stufe mehr, deshalb nutzt diese Aufgabe jetzt %2$@";
+"crewmateRoutedByRule" = "Die Regel „Verwenden wenn“ von %1$@ erlaubt es jetzt nicht, deshalb nutzt diese Aufgabe jetzt %2$@";
 "crewmateRunning" = "läuft …";
 "crewmateSendsTo" = "an das Crewmitglied";
 "crewmateShowCard" = "Karte anzeigen";
@@ -1391,7 +1392,9 @@
 "crewmateUnreadable" = "Die Unterhaltung dieses Crewmitglieds konnte nicht gelesen werden.";
 "crewmateWaiting" = "Wartet auf dich";
 "crewmateWaitsForModel" = "%1$@ ist in den Einstellungen auf keiner Stufe mehr, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann";
+"crewmateWaitsForModelByRule" = "Die Regel „Verwenden wenn“ von %1$@ erlaubt es jetzt nicht, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann";
 "crewmateWaitsForUpdate" = "%2$@ ist in den Einstellungen auf keiner Stufe mehr, und %1$@ braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin";
+"crewmateWaitsForUpdateByRule" = "Die Regel „Verwenden wenn“ von %2$@ erlaubt es jetzt nicht, und %1$@ braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin";
 "crewmateWorking" = "Arbeitet …";
 "devicesAbilityCardControlOff" = "Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.";
 "devicesAbilityCardControlOffTitle" = "Soll %1$@ deinen ersten Offizier nicht mehr steuern?";
@@ -2626,6 +2629,7 @@
 "panelChangeKeptJobCheck" = "Behaltenen Auftrag prüfen";
 "panelChangeLanguage" = "Sprache";
 "panelChangeModelPins" = "Welches Modell jede Art von Aufgabe nutzt";
+"panelChangeModelUseWhen" = "Wann ein Modell eingesetzt werden darf";
 "panelChangeModelsCheck" = "Nach neuen Modellen suchen";
 "panelChangeNoDelete" = "Ein Panel löscht nie etwas von dir. Nichts wurde geändert.";
 "panelChangeNotAsked" = "Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.";
@@ -3485,7 +3489,13 @@
 "placeUseOnNoneHere" = "Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
 "placeUseOnWait" = "Wartet: Kein Konto, das sie nutzen könnte, darf %1$@ ausführen. Füge %1$@ unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
 "placeUseWhenWait" = "Wartet: Bis %1$@ darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitAny" = "Wartet: Bis %1$@ darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitAnyLater" = "Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitAnyOpen" = "Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
 "placeUseWhenWaitLater" = "Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitModels" = "Wartet: Bis %1$@ darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitModelsLater" = "Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
+"placeUseWhenWaitModelsOpen" = "Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
 "placeUseWhenWaitOpen" = "Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
 "planNeedEvent" = "%1$@ da ist";
 "planNeedPartApproved" = "Teil %1$@ zum Zusammenführen freigegeben ist";
@@ -6280,6 +6290,12 @@
 "settingsUseWhenMenuPreferHour" = "Eine Stunde für Crew-Arbeit bevorzugen";
 "settingsUseWhenMenuUseWhen" = "Verwenden wenn …";
 "settingsUseWhenMenuWhy" = "Warum dieses Konto";
+"settingsUseWhenModelEditNone" = "Keine Bedingungen: Arbeit darf darauf verteilt werden, sobald es bereit ist.";
+"settingsUseWhenModelHintAgents" = "Zählt Crewmitglieder und Reviews, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.";
+"settingsUseWhenModelNotSaved" = "Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.";
+"settingsUseWhenModelWhyAllowed" = "Seine Regel erlaubt es jetzt.";
+"settingsUseWhenModelWhyPinned" = "Du hast es auf „Zuerst versuchen“ gesetzt, daher werden seine Regeln übergangen.";
+"settingsUseWhenModelWhyTitle" = "Warum dieses Modell";
 "settingsUseWhenPreferHour" = "Crew-Arbeit startet hier bis %1$@.";
 "settingsUseWhenPreferSwitched" = "Crew-Arbeit startet hier, bis du zurückschaltest.";
 "settingsUseWhenRemoveNamed" = "Diese Bedingung entfernen: %1$@";
@@ -6796,6 +6812,7 @@
 "uiTaskFactsChecks" = "Überprüfungen";
 "uiTaskFactsDifficulty" = "Schwierigkeit";
 "uiTaskFactsModel" = "Modell";
+"uiTaskFactsModelSkipped" = "Übersprungen wegen der Regel „Verwenden wenn“";
 "uiTaskFactsNow" = "Jetzt";
 "uiTaskFactsOpen" = "Öffnen";
 "uiTaskFactsPlanCount" = "%1$@ von %2$@";

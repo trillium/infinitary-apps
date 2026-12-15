@@ -1560,6 +1560,7 @@
     <string name="crewmateQueued">đang xếp hàng</string>
     <string name="crewmateReport">Báo cáo</string>
     <string name="crewmateRoutedAgain">%1$s không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$s</string>
+    <string name="crewmateRoutedByRule">Quy tắc “Dùng khi” của %1$s hiện không cho phép dùng nó, nên tác vụ này hiện dùng %2$s</string>
     <string name="crewmateRunning">đang chạy…</string>
     <string name="crewmateSendsTo">tới thủy thủ</string>
     <string name="crewmateShowCard">Hiện thẻ</string>
@@ -1582,7 +1583,9 @@
     <string name="crewmateUnreadable">Không thể đọc cuộc trò chuyện của thủy thủ này.</string>
     <string name="crewmateWaiting">Đang chờ bạn</string>
     <string name="crewmateWaitsForModel">%1$s không còn nằm ở mức nào trong Cài đặt nữa, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp</string>
+    <string name="crewmateWaitsForModelByRule">Quy tắc “Dùng khi” của %1$s hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp</string>
     <string name="crewmateWaitsForUpdate">%2$s không còn nằm ở mức nào trong Cài đặt nữa, và %1$s cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó</string>
+    <string name="crewmateWaitsForUpdateByRule">Quy tắc “Dùng khi” của %2$s hiện không cho phép dùng nó, và %1$s cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó</string>
     <string name="crewmateWorking">Đang làm việc…</string>
     <string name="devicesAbilityCardControlOff">Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.</string>
     <string name="devicesAbilityCardControlOffTitle">Ngừng cho %1$s điều khiển thuyền phó của bạn?</string>
@@ -2937,6 +2940,7 @@
     <string name="panelChangeKeptJobCheck">Kiểm tra một công việc đã lưu</string>
     <string name="panelChangeLanguage">Ngôn ngữ</string>
     <string name="panelChangeModelPins">Mô hình mà từng loại tác vụ sử dụng</string>
+    <string name="panelChangeModelUseWhen">Khi nào được dùng một mô hình</string>
     <string name="panelChangeModelsCheck">Kiểm tra mô hình mới</string>
     <string name="panelChangeNoDelete">Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.</string>
     <string name="panelChangeNotAsked">Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.</string>
@@ -3889,10 +3893,22 @@
     <string name="placeUseOnNoneHere">Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseOnWait">Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$s. Hãy thêm %1$s vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseWhenWait">Đang chờ: đến %1$s, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitAny">Đang chờ: đến %1$s, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitAnyOpen">Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitModels">Đang chờ: đến %1$s, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitModelsOpen">Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.</string>
     <string name="placeUseWhenWaitOpen">Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.</string>
     <string name="planNeedEvent">%1$s xuất hiện</string>
     <string name="planNeedPartApproved">phần %1$s được phê duyệt gộp</string>
@@ -6954,6 +6970,12 @@
     <string name="settingsUseWhenMenuPreferHour">Ưu tiên cho công việc thủy thủ đoàn trong một giờ</string>
     <string name="settingsUseWhenMenuUseWhen">Dùng khi…</string>
     <string name="settingsUseWhenMenuWhy">Vì sao tài khoản này</string>
+    <string name="settingsUseWhenModelEditNone">Không có điều kiện: có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.</string>
+    <string name="settingsUseWhenModelHintAgents">Đếm các thủy thủ và lượt rà soát đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.</string>
+    <string name="settingsUseWhenModelNotSaved">Không lưu được quy tắc. Vui lòng thử lại.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Quy tắc của nó cho phép dùng ngay bây giờ.</string>
+    <string name="settingsUseWhenModelWhyPinned">Bạn đã đặt nó là “Thử trước”, nên quy tắc của nó được bỏ qua.</string>
+    <string name="settingsUseWhenModelWhyTitle">Vì sao chọn mô hình này</string>
     <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.</string>
     <string name="settingsUseWhenRemoveNamed">Xóa điều kiện này: %1$s</string>
@@ -7503,6 +7525,7 @@
         <item quantity="other">còn %1$s mục</item>
     </plurals>
     <string name="uiTaskFactsModel">Mô hình</string>
+    <string name="uiTaskFactsModelSkipped">Bị bỏ qua bởi quy tắc “Dùng khi”</string>
     <string name="uiTaskFactsNow">Hiện tại</string>
     <string name="uiTaskFactsOpen">Mở</string>
     <string name="uiTaskFactsPlanCount">%1$s / %2$s</string>

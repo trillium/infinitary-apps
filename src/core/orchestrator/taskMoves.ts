@@ -541,6 +541,11 @@ export class TaskMoves {
     return this.reroutes.mayRouteAgain(taskId);
   }
 
+  /** Whether a live conversation's routed model no longer holds by its own hours or nobody-here rule. */
+  modelRuleStops(taskId: string): boolean {
+    return this.reroutes.modelRuleStops(taskId);
+  }
+
   keepsModel(...asked: Parameters<ModelReroutes["keepsModel"]>): Promise<boolean> {
     return this.reroutes.keepsModel(...asked);
   }

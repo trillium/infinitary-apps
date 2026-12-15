@@ -1369,6 +1369,7 @@
 "crewmateQueued" = "대기 중";
 "crewmateReport" = "보고";
 "crewmateRoutedAgain" = "%1$@이(가) 설정의 어떤 수준에도 없어서 이 작업은 이제 %2$@을(를) 사용합니다";
+"crewmateRoutedByRule" = "%1$@이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없어서 이 작업은 이제 %2$@을(를) 사용합니다";
 "crewmateRunning" = "실행 중…";
 "crewmateSendsTo" = "선원에게";
 "crewmateShowCard" = "카드 보기";
@@ -1391,7 +1392,9 @@
 "crewmateUnreadable" = "이 선원의 대화를 읽을 수 없었어요.";
 "crewmateWaiting" = "선장님을 기다림";
 "crewmateWaitsForModel" = "%1$@이(가) 설정의 어떤 수준에도 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다";
+"crewmateWaitsForModelByRule" = "%1$@이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다";
 "crewmateWaitsForUpdate" = "%2$@이(가) 설정의 어떤 수준에도 없습니다. %1$@을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다";
+"crewmateWaitsForUpdateByRule" = "%2$@이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없습니다. %1$@을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다";
 "crewmateWorking" = "작업 중…";
 "devicesAbilityCardControlOff" = "그곳에서 연 Infinitary에 일등항해사가 더 이상 보이지 않아요. 작업은 계속 맡아요.";
 "devicesAbilityCardControlOffTitle" = "%1$@ 컴퓨터에서 일등항해사를 조작하지 못하게 할까요?";
@@ -2626,6 +2629,7 @@
 "panelChangeKeptJobCheck" = "유지 중인 작업 확인";
 "panelChangeLanguage" = "언어";
 "panelChangeModelPins" = "작업 종류별 모델";
+"panelChangeModelUseWhen" = "모델을 사용할 수 있는 때";
 "panelChangeModelsCheck" = "새 모델 확인";
 "panelChangeNoDelete" = "패널은 내 것을 절대 삭제하지 않아요. 아무것도 바뀌지 않았어요.";
 "panelChangeNotAsked" = "이 패널 안에서 직접 클릭하거나 키를 누를 때만 설정이 바뀝니다. 아무것도 바뀌지 않았습니다.";
@@ -3485,7 +3489,13 @@
 "placeUseOnNoneHere" = "이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.";
 "placeUseOnWait" = "대기 중: 쓸 수 있는 계정 가운데 %1$@을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 %1$@을(를) 추가하세요.";
 "placeUseWhenWait" = "대기 중: %1$@까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitAny" = "대기 중: %1$@까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitAnyLater" = "대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitAnyOpen" = "대기 중: 지금은 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.";
 "placeUseWhenWaitLater" = "대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitModels" = "대기 중: %1$@까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitModelsLater" = "대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.";
+"placeUseWhenWaitModelsOpen" = "대기 중: 지금은 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.";
 "placeUseWhenWaitOpen" = "대기 중: 지금은 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.";
 "planNeedEvent" = "%1$@이(가) 오면";
 "planNeedPartApproved" = "%1$@번 부분의 병합이 승인되면";
@@ -6282,6 +6292,12 @@
 "settingsUseWhenMenuPreferHour" = "한 시간 동안 선원 작업에 우선 사용";
 "settingsUseWhenMenuUseWhen" = "사용 조건…";
 "settingsUseWhenMenuWhy" = "이 계정인 이유";
+"settingsUseWhenModelEditNone" = "조건 없음: 준비되면 언제든 작업을 배정할 수 있습니다.";
+"settingsUseWhenModelHintAgents" = "이 모델에서 작업 중인 선원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.";
+"settingsUseWhenModelNotSaved" = "규칙을 저장하지 못했습니다. 다시 시도해 주세요.";
+"settingsUseWhenModelWhyAllowed" = "이 규칙은 지금 사용을 허용합니다.";
+"settingsUseWhenModelWhyPinned" = "'먼저 시도'로 설정했으므로 이 모델의 규칙은 건너뜁니다.";
+"settingsUseWhenModelWhyTitle" = "이 모델이 선택된 이유";
 "settingsUseWhenPreferHour" = "%1$@까지 선원 작업이 여기서 시작됩니다.";
 "settingsUseWhenPreferSwitched" = "되돌리기 전까지 선원 작업이 여기서 시작됩니다.";
 "settingsUseWhenRemoveNamed" = "이 조건 삭제: %1$@";
@@ -6798,6 +6814,7 @@
 "uiTaskFactsChecks" = "검사";
 "uiTaskFactsDifficulty" = "난이도";
 "uiTaskFactsModel" = "모델";
+"uiTaskFactsModelSkipped" = "사용 조건 규칙으로 건너뛴 모델";
 "uiTaskFactsNow" = "지금";
 "uiTaskFactsOpen" = "열기";
 "uiTaskFactsPlanCount" = "%2$@개 중 %1$@개";

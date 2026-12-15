@@ -1369,6 +1369,7 @@
 "crewmateQueued" = "en attente";
 "crewmateReport" = "Rapport";
 "crewmateRoutedAgain" = "%1$@ n’est plus dans aucun niveau des Réglages, donc cette tâche utilise désormais %2$@";
+"crewmateRoutedByRule" = "La règle « Utiliser quand » de %1$@ ne l’autorise pas maintenant, donc cette tâche utilise désormais %2$@";
 "crewmateRunning" = "en cours…";
 "crewmateSendsTo" = "à l’équipier";
 "crewmateShowCard" = "Afficher la carte";
@@ -1391,7 +1392,9 @@
 "crewmateUnreadable" = "La conversation de cet équipier n’a pas pu être lue.";
 "crewmateWaiting" = "En attente de vous";
 "crewmateWaitsForModel" = "%1$@ n’est plus dans aucun niveau des Réglages et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse";
+"crewmateWaitsForModelByRule" = "La règle « Utiliser quand » de %1$@ ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse";
 "crewmateWaitsForUpdate" = "%2$@ n’est plus dans aucun niveau des Réglages, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
+"crewmateWaitsForUpdateByRule" = "La règle « Utiliser quand » de %2$@ ne l’autorise pas maintenant, et %1$@ doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là";
 "crewmateWorking" = "En cours…";
 "devicesAbilityCardControlOff" = "Infinitary ouvert là-bas n'affiche plus votre second. Il continue à prendre du travail.";
 "devicesAbilityCardControlOffTitle" = "Empêcher %1$@ de contrôler votre second ?";
@@ -2626,6 +2629,7 @@
 "panelChangeKeptJobCheck" = "Vérifier une tâche conservée";
 "panelChangeLanguage" = "Langue";
 "panelChangeModelPins" = "Le modèle de chaque type de tâche";
+"panelChangeModelUseWhen" = "Quand un modèle peut être utilisé";
 "panelChangeModelsCheck" = "Rechercher de nouveaux modèles";
 "panelChangeNoDelete" = "Un panneau ne supprime jamais rien qui vous appartient. Rien n’a été modifié.";
 "panelChangeNotAsked" = "Seul votre propre clic ou appui sur une touche dans ce panneau modifie un réglage. Rien n’a été modifié.";
@@ -3485,7 +3489,13 @@
 "placeUseOnNoneHere" = "Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.";
 "placeUseOnWait" = "En attente : aucun compte utilisable ne peut faire tourner %1$@. Ajoutez %1$@ au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.";
 "placeUseWhenWait" = "En attente : jusqu’à %1$@, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitAny" = "En attente : jusqu’à %1$@, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitAnyLater" = "En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitAnyOpen" = "En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.";
 "placeUseWhenWaitLater" = "En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitModels" = "En attente : jusqu’à %1$@, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitModelsLater" = "En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
+"placeUseWhenWaitModelsOpen" = "En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.";
 "placeUseWhenWaitOpen" = "En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.";
 "planNeedEvent" = "%1$@ arrive";
 "planNeedPartApproved" = "la partie %1$@ est approuvée pour la fusion";
@@ -6280,6 +6290,12 @@
 "settingsUseWhenMenuPreferHour" = "Privilégier pour le travail de l’équipage pendant une heure";
 "settingsUseWhenMenuUseWhen" = "Utiliser quand…";
 "settingsUseWhenMenuWhy" = "Pourquoi ce compte";
+"settingsUseWhenModelEditNone" = "Aucune condition : du travail peut lui être confié dès qu'il est prêt.";
+"settingsUseWhenModelHintAgents" = "Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.";
+"settingsUseWhenModelNotSaved" = "Impossible d'enregistrer la règle. Réessayez.";
+"settingsUseWhenModelWhyAllowed" = "Sa règle l'autorise maintenant.";
+"settingsUseWhenModelWhyPinned" = "Vous l'avez réglé sur « Essayer en priorité », donc ses règles sont ignorées.";
+"settingsUseWhenModelWhyTitle" = "Pourquoi ce modèle";
 "settingsUseWhenPreferHour" = "Le travail de l’équipage démarre ici jusqu’à %1$@.";
 "settingsUseWhenPreferSwitched" = "Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.";
 "settingsUseWhenRemoveNamed" = "Retirer cette condition : %1$@";
@@ -6796,6 +6812,7 @@
 "uiTaskFactsChecks" = "Vérifications";
 "uiTaskFactsDifficulty" = "Difficulté";
 "uiTaskFactsModel" = "Modèle";
+"uiTaskFactsModelSkipped" = "Ignorés à cause de leur règle « Utiliser quand »";
 "uiTaskFactsNow" = "Maintenant";
 "uiTaskFactsOpen" = "Ouvrir";
 "uiTaskFactsPlanCount" = "%1$@ sur %2$@";

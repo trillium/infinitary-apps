@@ -13,6 +13,15 @@
   "placeUseOnNoneHere": "Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.",
   "placeUseOnWait": "Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar {project}. Añade {project} al «Usar en» de una cuenta en Configuración → Inteligencia.",
   "placeUseWhenWait": "Esperando: hasta {time}, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitAny": "Esperando: hasta {time}, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "Esperando: hasta {time}, dentro de {count} día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+    "many": "Esperando: hasta {time}, dentro de {count} de días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+    "other": "Esperando: hasta {time}, dentro de {count} días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces."
+  },
+  "placeUseWhenWaitAnyLater": "Esperando: hasta otro día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitAnyOpen": "Esperando: ahora mismo, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "one": "Esperando: hasta {time}, dentro de {count} día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
@@ -20,5 +29,14 @@
     "other": "Esperando: hasta {time}, dentro de {count} días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces."
   },
   "placeUseWhenWaitLater": "Esperando: hasta otro día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitModels": "Esperando: hasta {time}, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "Esperando: hasta {time}, dentro de {count} día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+    "many": "Esperando: hasta {time}, dentro de {count} de días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+    "other": "Esperando: hasta {time}, dentro de {count} días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces."
+  },
+  "placeUseWhenWaitModelsLater": "Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.",
+  "placeUseWhenWaitModelsOpen": "Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.",
   "placeUseWhenWaitOpen": "Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita."
 }

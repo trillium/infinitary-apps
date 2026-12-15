@@ -1369,6 +1369,7 @@
 "crewmateQueued" = "排队中";
 "crewmateReport" = "汇报";
 "crewmateRoutedAgain" = "%1$@ 已不在设置中的任何级别里，所以这个任务现在改用 %2$@";
+"crewmateRoutedByRule" = "%1$@ 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 %2$@";
 "crewmateRunning" = "运行中…";
 "crewmateSendsTo" = "发给船员";
 "crewmateShowCard" = "显示卡片";
@@ -1391,7 +1392,9 @@
 "crewmateUnreadable" = "无法读取这名船员的对话。";
 "crewmateWaiting" = "等你处理";
 "crewmateWaitsForModel" = "%1$@ 已不在设置中的任何级别里，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手";
+"crewmateWaitsForModelByRule" = "%1$@ 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手";
 "crewmateWaitsForUpdate" = "%2$@ 已不在设置中的任何级别里，而 %1$@ 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时";
+"crewmateWaitsForUpdateByRule" = "%2$@ 的“使用时机”规则现在不允许使用它，而 %1$@ 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时";
 "crewmateWorking" = "处理中…";
 "devicesAbilityCardControlOff" = "在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允许 %1$@ 控制你的大副？";
@@ -2626,6 +2629,7 @@
 "panelChangeKeptJobCheck" = "检查保留的作业";
 "panelChangeLanguage" = "语言";
 "panelChangeModelPins" = "每类任务使用的模型";
+"panelChangeModelUseWhen" = "模型何时可以使用";
 "panelChangeModelsCheck" = "检查新模型";
 "panelChangeNoDelete" = "面板从不删除你的任何内容。没有任何更改。";
 "panelChangeNotAsked" = "只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。";
@@ -3485,7 +3489,13 @@
 "placeUseOnNoneHere" = "这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。";
 "placeUseOnWait" = "等待中：可用的账户都不能运行 %1$@。在 设置 → 智能 中把 %1$@ 加入某个账户的“用于”。";
 "placeUseWhenWait" = "等待中：在 %1$@ 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAny" = "等待中：在 %1$@ 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyLater" = "等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyOpen" = "等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。";
 "placeUseWhenWaitLater" = "等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModels" = "等待中：在 %1$@ 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsLater" = "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。";
 "planNeedEvent" = "%1$@到来";
 "planNeedPartApproved" = "第 %1$@ 部分获准合并";
@@ -6280,6 +6290,12 @@
 "settingsUseWhenMenuPreferHour" = "优先用于船员工作一小时";
 "settingsUseWhenMenuUseWhen" = "使用时机…";
 "settingsUseWhenMenuWhy" = "为何用这个账户";
+"settingsUseWhenModelEditNone" = "没有条件：只要准备就绪，就可以把工作分配给它。";
+"settingsUseWhenModelHintAgents" = "统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。";
+"settingsUseWhenModelNotSaved" = "无法保存规则。请重试。";
+"settingsUseWhenModelWhyAllowed" = "它的规则现在允许使用。";
+"settingsUseWhenModelWhyPinned" = "你把它设为“优先尝试”，所以它的规则会被跳过。";
+"settingsUseWhenModelWhyTitle" = "为什么选这个模型";
 "settingsUseWhenPreferHour" = "到 %1$@ 为止，船员工作都从这里开始。";
 "settingsUseWhenPreferSwitched" = "直到你切换回来，船员工作都从这里开始。";
 "settingsUseWhenRemoveNamed" = "删除此条件：%1$@";
@@ -6796,6 +6812,7 @@
 "uiTaskFactsChecks" = "检查";
 "uiTaskFactsDifficulty" = "难度";
 "uiTaskFactsModel" = "模型";
+"uiTaskFactsModelSkipped" = "因“使用时机”规则被跳过的模型";
 "uiTaskFactsNow" = "当前";
 "uiTaskFactsOpen" = "打开";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";

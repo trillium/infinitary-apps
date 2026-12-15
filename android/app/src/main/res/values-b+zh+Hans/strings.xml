@@ -1560,6 +1560,7 @@
     <string name="crewmateQueued">排队中</string>
     <string name="crewmateReport">汇报</string>
     <string name="crewmateRoutedAgain">%1$s 已不在设置中的任何级别里，所以这个任务现在改用 %2$s</string>
+    <string name="crewmateRoutedByRule">%1$s 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 %2$s</string>
     <string name="crewmateRunning">运行中…</string>
     <string name="crewmateSendsTo">发给船员</string>
     <string name="crewmateShowCard">显示卡片</string>
@@ -1582,7 +1583,9 @@
     <string name="crewmateUnreadable">无法读取这名船员的对话。</string>
     <string name="crewmateWaiting">等你处理</string>
     <string name="crewmateWaitsForModel">%1$s 已不在设置中的任何级别里，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手</string>
+    <string name="crewmateWaitsForModelByRule">%1$s 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手</string>
     <string name="crewmateWaitsForUpdate">%2$s 已不在设置中的任何级别里，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s 的“使用时机”规则现在不允许使用它，而 %1$s 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时</string>
     <string name="crewmateWorking">处理中…</string>
     <string name="devicesAbilityCardControlOff">在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允许 %1$s 控制你的大副？</string>
@@ -2937,6 +2940,7 @@
     <string name="panelChangeKeptJobCheck">检查保留的作业</string>
     <string name="panelChangeLanguage">语言</string>
     <string name="panelChangeModelPins">每类任务使用的模型</string>
+    <string name="panelChangeModelUseWhen">模型何时可以使用</string>
     <string name="panelChangeModelsCheck">检查新模型</string>
     <string name="panelChangeNoDelete">面板从不删除你的任何内容。没有任何更改。</string>
     <string name="panelChangeNotAsked">只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。</string>
@@ -3889,10 +3893,22 @@
     <string name="placeUseOnNoneHere">这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。</string>
     <string name="placeUseOnWait">等待中：可用的账户都不能运行 %1$s。在 设置 → 智能 中把 %1$s 加入某个账户的“用于”。</string>
     <string name="placeUseWhenWait">等待中：在 %1$s 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <string name="placeUseWhenWaitAny">等待中：在 %1$s 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">等待中：在 %1$s天后的%2$s 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <string name="placeUseWhenWaitAnyOpen">等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">等待中：在 %1$s天后的%2$s 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</item>
     </plurals>
     <string name="placeUseWhenWaitLater">等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <string name="placeUseWhenWaitModels">等待中：在 %1$s 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">等待中：在 %1$s天后的%2$s 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    <string name="placeUseWhenWaitModelsOpen">等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。</string>
     <string name="placeUseWhenWaitOpen">等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。</string>
     <string name="planNeedEvent">%1$s到来</string>
     <string name="planNeedPartApproved">第 %1$s 部分获准合并</string>
@@ -6954,6 +6970,12 @@
     <string name="settingsUseWhenMenuPreferHour">优先用于船员工作一小时</string>
     <string name="settingsUseWhenMenuUseWhen">使用时机…</string>
     <string name="settingsUseWhenMenuWhy">为何用这个账户</string>
+    <string name="settingsUseWhenModelEditNone">没有条件：只要准备就绪，就可以把工作分配给它。</string>
+    <string name="settingsUseWhenModelHintAgents">统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。</string>
+    <string name="settingsUseWhenModelNotSaved">无法保存规则。请重试。</string>
+    <string name="settingsUseWhenModelWhyAllowed">它的规则现在允许使用。</string>
+    <string name="settingsUseWhenModelWhyPinned">你把它设为“优先尝试”，所以它的规则会被跳过。</string>
+    <string name="settingsUseWhenModelWhyTitle">为什么选这个模型</string>
     <string name="settingsUseWhenPreferHour">到 %1$s 为止，船员工作都从这里开始。</string>
     <string name="settingsUseWhenPreferSwitched">直到你切换回来，船员工作都从这里开始。</string>
     <string name="settingsUseWhenRemoveNamed">删除此条件：%1$s</string>
@@ -7503,6 +7525,7 @@
         <item quantity="other">还有 %1$s 项</item>
     </plurals>
     <string name="uiTaskFactsModel">模型</string>
+    <string name="uiTaskFactsModelSkipped">因“使用时机”规则被跳过的模型</string>
     <string name="uiTaskFactsNow">当前</string>
     <string name="uiTaskFactsOpen">打开</string>
     <string name="uiTaskFactsPlanCount">%1$s / %2$s</string>

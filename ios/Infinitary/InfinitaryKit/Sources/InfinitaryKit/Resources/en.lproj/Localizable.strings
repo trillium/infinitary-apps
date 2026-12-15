@@ -1369,6 +1369,7 @@
 "crewmateQueued" = "queued";
 "crewmateReport" = "Report";
 "crewmateRoutedAgain" = "%1$@ is on no level in Settings any more, so this task now uses %2$@";
+"crewmateRoutedByRule" = "%1$@'s Use when rule does not allow it now, so this task now uses %2$@";
 "crewmateRunning" = "running…";
 "crewmateSendsTo" = "to the crewmate";
 "crewmateShowCard" = "Show the card";
@@ -1391,7 +1392,9 @@
 "crewmateUnreadable" = "This crewmate's session could not be read.";
 "crewmateWaiting" = "Waiting on you";
 "crewmateWaitsForModel" = "%1$@ is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can";
+"crewmateWaitsForModelByRule" = "%1$@'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can";
 "crewmateWaitsForUpdate" = "%2$@ is on no level in Settings any more, and %1$@ needs an update before this task can move to another model there, so it waits until then";
+"crewmateWaitsForUpdateByRule" = "%2$@'s Use when rule does not allow it now, and %1$@ needs an update before this task can move to another model there, so it waits until then";
 "crewmateWorking" = "Working…";
 "devicesAbilityCardControlOff" = "Infinitary open there stops showing your first mate. It keeps taking work.";
 "devicesAbilityCardControlOffTitle" = "Stop %1$@ controlling your first mate?";
@@ -2626,6 +2629,7 @@
 "panelChangeKeptJobCheck" = "Check a kept job";
 "panelChangeLanguage" = "Language";
 "panelChangeModelPins" = "Which model each kind of task uses";
+"panelChangeModelUseWhen" = "When a model may be used";
 "panelChangeModelsCheck" = "Check for new models";
 "panelChangeNoDelete" = "A panel never deletes anything of yours. Nothing was changed.";
 "panelChangeNotAsked" = "Only your own click or key press in this panel changes a setting. Nothing was changed.";
@@ -3485,7 +3489,13 @@
 "placeUseOnNoneHere" = "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.";
 "placeUseOnWait" = "Waiting: no account it could use may run %1$@. Add %1$@ to an account's Use on in Settings → Intelligence.";
 "placeUseWhenWait" = "Waiting: no account it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitAny" = "Waiting: no account or model it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitAnyLater" = "Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitAnyOpen" = "Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitLater" = "Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitModels" = "Waiting: no model it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitModelsLater" = "Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitModelsOpen" = "Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitOpen" = "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "planNeedEvent" = "%1$@ arrives";
 "planNeedPartApproved" = "part %1$@ is approved to merge";
@@ -6280,6 +6290,12 @@
 "settingsUseWhenMenuPreferHour" = "Prefer for crew work for an hour";
 "settingsUseWhenMenuUseWhen" = "Use when…";
 "settingsUseWhenMenuWhy" = "Why this account";
+"settingsUseWhenModelEditNone" = "No conditions: agents may be placed on it whenever it is ready.";
+"settingsUseWhenModelHintAgents" = "Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.";
+"settingsUseWhenModelNotSaved" = "Could not save the rule. Please try again.";
+"settingsUseWhenModelWhyAllowed" = "Its rule allows it now.";
+"settingsUseWhenModelWhyPinned" = "You set it to Try first, so its rules are passed over.";
+"settingsUseWhenModelWhyTitle" = "Why this model";
 "settingsUseWhenPreferHour" = "Crew work starts here until %1$@.";
 "settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back.";
 "settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";
@@ -6796,6 +6812,7 @@
 "uiTaskFactsChecks" = "Checks";
 "uiTaskFactsDifficulty" = "Difficulty";
 "uiTaskFactsModel" = "Model";
+"uiTaskFactsModelSkipped" = "Passed over by its Use when rule";
 "uiTaskFactsNow" = "Now";
 "uiTaskFactsOpen" = "Open";
 "uiTaskFactsPlanCount" = "%1$@ of %2$@";

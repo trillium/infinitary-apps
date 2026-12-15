@@ -1560,6 +1560,7 @@
     <string name="crewmateQueued">대기 중</string>
     <string name="crewmateReport">보고</string>
     <string name="crewmateRoutedAgain">%1$s이(가) 설정의 어떤 수준에도 없어서 이 작업은 이제 %2$s을(를) 사용합니다</string>
+    <string name="crewmateRoutedByRule">%1$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없어서 이 작업은 이제 %2$s을(를) 사용합니다</string>
     <string name="crewmateRunning">실행 중…</string>
     <string name="crewmateSendsTo">선원에게</string>
     <string name="crewmateShowCard">카드 보기</string>
@@ -1582,7 +1583,9 @@
     <string name="crewmateUnreadable">이 선원의 대화를 읽을 수 없었어요.</string>
     <string name="crewmateWaiting">선장님을 기다림</string>
     <string name="crewmateWaitsForModel">%1$s이(가) 설정의 어떤 수준에도 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다</string>
+    <string name="crewmateWaitsForModelByRule">%1$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다</string>
     <string name="crewmateWaitsForUpdate">%2$s이(가) 설정의 어떤 수준에도 없습니다. %1$s을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없습니다. %1$s을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다</string>
     <string name="crewmateWorking">작업 중…</string>
     <string name="devicesAbilityCardControlOff">그곳에서 연 Infinitary에 일등항해사가 더 이상 보이지 않아요. 작업은 계속 맡아요.</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s 컴퓨터에서 일등항해사를 조작하지 못하게 할까요?</string>
@@ -2937,6 +2940,7 @@
     <string name="panelChangeKeptJobCheck">유지 중인 작업 확인</string>
     <string name="panelChangeLanguage">언어</string>
     <string name="panelChangeModelPins">작업 종류별 모델</string>
+    <string name="panelChangeModelUseWhen">모델을 사용할 수 있는 때</string>
     <string name="panelChangeModelsCheck">새 모델 확인</string>
     <string name="panelChangeNoDelete">패널은 내 것을 절대 삭제하지 않아요. 아무것도 바뀌지 않았어요.</string>
     <string name="panelChangeNotAsked">이 패널 안에서 직접 클릭하거나 키를 누를 때만 설정이 바뀝니다. 아무것도 바뀌지 않았습니다.</string>
@@ -3889,10 +3893,22 @@
     <string name="placeUseOnNoneHere">이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.</string>
     <string name="placeUseOnWait">대기 중: 쓸 수 있는 계정 가운데 %1$s을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 %1$s을(를) 추가하세요.</string>
     <string name="placeUseWhenWait">대기 중: %1$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitAny">대기 중: %1$s까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitAnyOpen">대기 중: 지금은 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitModels">대기 중: %1$s까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitModelsOpen">대기 중: 지금은 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.</string>
     <string name="placeUseWhenWaitOpen">대기 중: 지금은 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.</string>
     <string name="planNeedEvent">%1$s이(가) 오면</string>
     <string name="planNeedPartApproved">%1$s번 부분의 병합이 승인되면</string>
@@ -6954,6 +6970,12 @@
     <string name="settingsUseWhenMenuPreferHour">한 시간 동안 선원 작업에 우선 사용</string>
     <string name="settingsUseWhenMenuUseWhen">사용 조건…</string>
     <string name="settingsUseWhenMenuWhy">이 계정인 이유</string>
+    <string name="settingsUseWhenModelEditNone">조건 없음: 준비되면 언제든 작업을 배정할 수 있습니다.</string>
+    <string name="settingsUseWhenModelHintAgents">이 모델에서 작업 중인 선원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.</string>
+    <string name="settingsUseWhenModelNotSaved">규칙을 저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="settingsUseWhenModelWhyAllowed">이 규칙은 지금 사용을 허용합니다.</string>
+    <string name="settingsUseWhenModelWhyPinned">\'먼저 시도\'로 설정했으므로 이 모델의 규칙은 건너뜁니다.</string>
+    <string name="settingsUseWhenModelWhyTitle">이 모델이 선택된 이유</string>
     <string name="settingsUseWhenPreferHour">%1$s까지 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenPreferSwitched">되돌리기 전까지 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenRemoveNamed">이 조건 삭제: %1$s</string>
@@ -7503,6 +7525,7 @@
         <item quantity="other">%1$s개 더</item>
     </plurals>
     <string name="uiTaskFactsModel">모델</string>
+    <string name="uiTaskFactsModelSkipped">사용 조건 규칙으로 건너뛴 모델</string>
     <string name="uiTaskFactsNow">지금</string>
     <string name="uiTaskFactsOpen">열기</string>
     <string name="uiTaskFactsPlanCount">%2$s개 중 %1$s개</string>

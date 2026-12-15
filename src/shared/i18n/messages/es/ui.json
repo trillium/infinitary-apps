@@ -127,6 +127,7 @@
     "other": "{count} más"
   },
   "uiTaskFactsModel": "Modelo",
+  "uiTaskFactsModelSkipped": "Omitidos por su regla «Usar cuando»",
   "uiTaskFactsNow": "Ahora",
   "uiTaskFactsOpen": "Abrir",
   "uiTaskFactsPlanCount": "{done} de {total}",

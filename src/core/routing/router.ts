@@ -1,5 +1,12 @@
+import type { UseWhenVerdict } from "@shared/accountUseWhen";
 import type { ApprovalMode } from "@shared/approvalMode";
-import { findNamedOffering, offeringKey, type Slot, slotSchema } from "@shared/modelSlots";
+import {
+  findNamedOffering,
+  namesOffering,
+  offeringKey,
+  type Slot,
+  slotSchema,
+} from "@shared/modelSlots";
 import { backendForProvider, providerFencesReaders } from "@shared/providers";
 import {
   type CatalogModelView,
@@ -19,6 +26,7 @@ import {
   type ModelCapabilityLookup,
   PROMPT_CONTEXT_HEADROOM_TOKENS,
 } from "./capability";
+import type { ModelRules } from "./modelRules";
 import type { ModelSlots } from "./modelSlots";
 import type { PlacedWorkData, PlacedWorkScores, RankedModel } from "./placedWork";
 import { tierFor } from "./policy";
@@ -73,6 +81,8 @@ export type RouteResult = {
    */
   useWhenOnly?: true;
   useWhenUntil?: number;
+  /** Which rules hold the task, when its models' own rules do: unset means its accounts' alone. */
+  useWhenCause?: "models" | "both";
   /**
    * Set when the crew's approval mode alone (`Router` option `crewMode`)
    * keeps from the task every model it could take where it runs, or the one
@@ -266,6 +276,12 @@ export class Router {
       ) => boolean;
       ruleWaitUntil?: (taskId?: string) => number | undefined;
       /**
+       * Whether a model's own Use when rule lets routing place work on it now
+       * (`ModelRules.verdict`, docs/use-when.md, "On a model"). A model the
+       * task names or a Settings pin names is never read by it.
+       */
+      modelRules?: Pick<ModelRules, "verdict" | "stopsRunning">;
+      /**
        * The account of this Mac a crewmate on that model would bind now
        * (`AccountSelector.crewAccount`): the model is ranked by its reading.
        */
@@ -450,7 +466,30 @@ export class Router {
     const reader = shape.unsafe_data_reader === true;
     const approval = this.crewModeOn(options.pool?.deviceId);
     const approves = (model: { provider: string }) => this.approvesModel(model, approval);
-    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+    const tier = tierFor(shape);
+    const modelId = tier.pin;
+    // A model the task names or a Settings pin names still runs whatever its own rule says.
+    const named = (model: { provider: string; id: string }) =>
+      (modelId !== undefined && namesOffering(modelId, model)) ||
+      pins.some((pin) => servedModelKey(pin) === servedModelKey(model));
+    const modelRules = this.options.modelRules;
+    const modelVerdicts = new Map<string, UseWhenVerdict>();
+    const modelVerdict = (model: { provider: string; id: string }): UseWhenVerdict => {
+      const key = offeringKey(model);
+      let verdict = modelVerdicts.get(key);
+      if (!verdict) {
+        verdict =
+          !modelRules || named(model) ? { ok: true } : modelRules.verdict(model, options.taskId);
+        modelVerdicts.set(key, verdict);
+      }
+      return verdict;
+    };
+    const sameOffering = (
+      a: { provider: string; id: string },
+      b: { provider: string; id: string },
+    ) => offeringKey(a) === offeringKey(b);
+    const modelRuled = (model: { provider: string; id: string }) => !modelVerdict(model).ok;
+    const keptBeyondRules = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>
           (!without || model.provider !== without) &&
@@ -458,6 +497,8 @@ export class Router {
           (!reader || providerFencesReaders(servedProviderOf(model.provider))) &&
           approves(model),
       );
+    const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
+      keptBeyondRules(models).filter((model) => !modelRuled(model));
     const rawCatalog = options.pool
       ? options.pool.catalog
       : (this.options.quota.latestModels()?.models ?? []);
@@ -485,7 +526,7 @@ export class Router {
     const available = kept(pooled);
     // What Use on alone keeps from this task: the models it would route among but for that.
     const leftOut = options.pool
-      ? kept(options.pool.leftOut ?? [])
+      ? keptBeyondRules(options.pool.leftOut ?? [])
       : forTask
         ? pooled.filter(
             (model) =>
@@ -499,13 +540,16 @@ export class Router {
     // never lets the starter map stand in; `only` then narrows what they hold.
     const levels = this.options.slots?.routable(pooled);
     const routable =
-      levels && only ? { ...levels, models: levels.models.filter((model) => only(model)) } : levels;
-    const tier = tierFor(shape);
-    const modelId = tier.pin;
+      levels && (only || modelRules)
+        ? {
+            ...levels,
+            models: levels.models.filter((model) => (!only || only(model)) && !modelRuled(model)),
+          }
+        : levels;
     const askPin = modelId ? findNamedOffering(modelId, available) : undefined;
     // What Use when alone keeps out: Use on allows the model, its rules do not.
     const ruledOut = options.pool
-      ? kept(options.pool.ruledOut ?? [])
+      ? keptBeyondRules(options.pool.ruledOut ?? [])
       : leftOut.filter((model) => useOnAllows?.(model) !== false);
     const useOnLeft = leftOut.filter((model) => !ruledOut.includes(model));
     // R0's tier is whichever slot the named model sits in; a model in no
@@ -515,10 +559,12 @@ export class Router {
     // own level falls back to (`route`, `fallbackRank`). This Mac's levels
     // are read with the models a limit keeps out still in them, so a model
     // no such level places is never one left to the task, and one a limit
-    // keeps out there never holds it. A computer's pool already leaves those
-    // models out of its levels, so there every model counts.
+    // keeps out there never holds it. A computer's pool already leaves the
+    // models an account's limit keeps out of its levels, so there each of those
+    // counts; a model it serves, held by its own rule or not, is judged by its level.
     const pickable = (model: { provider: string; id: string }) =>
-      options.pool !== undefined ||
+      (options.pool !== undefined &&
+        !pooled.some((served) => servedModelKey(served) === servedModelKey(model))) ||
       !levels ||
       levels.models.length === 0 ||
       levels.models.some(
@@ -531,16 +577,58 @@ export class Router {
     const useOnOnly = modelId
       ? !askPin && findNamedOffering(modelId, useOnLeft) !== undefined
       : noneLeft && useOnLeft.some(pickable);
+    // What a model's own rule alone keeps out: everything else would serve it.
+    const modelRuledOut = modelRules ? keptBeyondRules(pooled).filter(modelRuled) : [];
+    const ruledOutAll = [
+      ...ruledOut,
+      ...modelRuledOut.filter((model) => !ruledOut.some((held) => sameOffering(held, model))),
+    ];
     const useWhenOnly =
       !useOnOnly &&
       (modelId
-        ? !askPin && findNamedOffering(modelId, ruledOut) !== undefined
-        : noneLeft && ruledOut.some(pickable));
-    const useWhenUntil = useWhenOnly
-      ? options.pool
-        ? options.pool.ruleUntil
-        : this.options.ruleWaitUntil?.(options.taskId)
-      : undefined;
+        ? !askPin && findNamedOffering(modelId, ruledOutAll) !== undefined
+        : noneLeft && ruledOutAll.some(pickable));
+    // The moment each model's rule next allows it, when a clock alone decides that.
+    const modelUntil = (model: { provider: string; id: string }) => {
+      const verdict = modelVerdict(model);
+      return verdict.ok ? undefined : verdict.until;
+    };
+    // A model held by its account's rule and its own waits for the later moment.
+    // Without a named model, only the models a pick can reach count: the others
+    // never take this turn, so their rules say nothing about when it may start.
+    const accountUntil = options.pool
+      ? options.pool.ruleUntil
+      : this.options.ruleWaitUntil?.(options.taskId);
+    const releaseOf = (model: { provider: string; id: string }): number | undefined => {
+      const byAccount = ruledOut.some((held) => sameOffering(held, model));
+      const byModel = modelRuled(model);
+      const moments = [
+        ...(byAccount ? [accountUntil] : []),
+        ...(byModel ? [modelUntil(model)] : []),
+      ];
+      return moments.length === 0 || moments.some((moment) => moment === undefined)
+        ? undefined
+        : Math.max(...(moments as number[]));
+    };
+    // A model an account's rule holds can hold its own rule too, so each is read for both.
+    const counted = modelId ? [] : ruledOutAll.filter(pickable);
+    const untils = modelId ? (ruledOut.length > 0 ? [accountUntil] : []) : counted.map(releaseOf);
+    const useWhenUntil =
+      useWhenOnly && untils.length > 0 && !untils.some((until) => until === undefined)
+        ? Math.min(...(untils as number[]))
+        : undefined;
+    const useWhenCause: RouteResult["useWhenCause"] = !counted.some(modelRuled)
+      ? undefined
+      : counted.some((model) => ruledOut.some((held) => sameOffering(held, model)))
+        ? "both"
+        : "models";
+    const modelRuleReasons = modelRuledOut.flatMap((model) => {
+      const verdict = modelVerdict(model);
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      return verdict.ok
+        ? []
+        : [`skipped ${offeringKey(model)}: its Use when rule (${verdict.why})`];
+    });
     // What the crew's approval mode alone keeps from this task.
     const unapproved = pooled.filter(
       (model) =>
@@ -603,8 +691,27 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      useWhenCause,
+      modelRuleReasons,
+      // Only the models this task could pick (`pickable`) were ever compared for it.
+      modelRuledOut: modelRuledOut.filter(pickable).flatMap((model) => {
+        const verdict = modelVerdict(model);
+        return verdict.ok || verdict.by === undefined || verdict.by === "say"
+          ? []
+          : [
+              {
+                model: offeringKey(model),
+                by: verdict.by,
+                ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+              },
+            ];
+      }),
       approvalOnly,
       preferMissing: Boolean(shape.review_model && !prefer),
+      preferHeld: shape.review_model
+        ? ruledOutAll.find((model) => offeringKey(model) === shape.review_model)
+        : undefined,
+      modelVerdict,
       pooled,
     };
   }
@@ -623,13 +730,25 @@ export class Router {
       useOnOnly,
       useWhenOnly,
       useWhenUntil,
+      useWhenCause,
+      modelRuleReasons,
+      modelRuledOut: ruledModels,
       approvalOnly,
       preferMissing,
+      preferHeld,
+      modelVerdict,
       pooled,
     } = this.inputFor(prompt, shape, options);
     const decision = route(input);
+    decision.reasons.push(...modelRuleReasons);
     if (preferMissing) {
-      decision.preferPassed = "no sign-in serves it here";
+      const held = preferHeld ? modelVerdict(preferHeld) : undefined;
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      decision.preferPassed = preferHeld
+        ? held && !held.ok
+          ? `its Use when rule (${held.why})`
+          : "its account's Use when rule"
+        : "no sign-in serves it here";
       decision.reasons.push(
         `passed over the preferred ${shape.review_model}: ${decision.preferPassed}`,
       );
@@ -702,6 +821,7 @@ export class Router {
         ? {
             useWhenOnly: true as const,
             ...(useWhenUntil !== undefined ? { useWhenUntil } : {}),
+            ...(useWhenCause ? { useWhenCause } : {}),
           }
         : {}),
       ...(approvalOnly ? { approvalOnly } : {}),
@@ -768,6 +888,10 @@ export class Router {
               floorPercent: CREW_NEAR_FLOOR_PERCENT,
               computer: pool?.place ?? "home",
               ...(decision.turns ? { turns: true as const } : {}),
+              // A model the person named or pinned shows no comparison, so no skipped models either.
+              ...(ruledModels.length > 0 && decision.decidedBy !== "pin"
+                ? { ruledOut: ruledModels }
+                : {}),
               ...(decision.reviewer
                 ? {
                     reviewer: {
@@ -860,6 +984,15 @@ export class Router {
   }
 
   /**
+   * Whether a task routed (not named) to `ref` must route again because the
+   * model's own hours or nobody-here rule no longer holds; its agent cap
+   * never moves a running task (`ModelRules.stopsRunning`).
+   */
+  modelRuleStops(ref: PiModelRef): boolean {
+    return this.options.modelRules?.stopsRunning(ref) === true;
+  }
+
+  /**
    * What routing reads here of Settings and the models, for a wait to compare
    * (`TaskMoves.waitsForModel`): the pins and levels, the slot record - a
    * model only another computer serves included - what each level holds
@@ -880,6 +1013,16 @@ export class Router {
         (model) => `${servedModelKey(model)}@${model.slot}`,
       ),
       available.map((model) => servedModelKey(model)),
+      // A model's own rule changing takes a waiting task back to routing. The
+      // cap-free reading goes beside the full verdict: a task let go from a
+      // model still counts against its cap, so its hours opening must show
+      // on its own.
+      this.options.modelRules
+        ? available.map((model) => [
+            this.options.modelRules?.verdict(model).ok,
+            this.options.modelRules?.stopsRunning(model),
+          ])
+        : null,
     ]);
   }
 

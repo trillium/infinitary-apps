@@ -200,6 +200,7 @@ describe("the shared task facts", () => {
       why: {
         line: "Building from the plan in SCR-1",
         unrecorded: true,
+        skipped: [],
         choice: null,
         comparison: null,
       },
@@ -397,6 +398,7 @@ describe("the shared task facts", () => {
     expect(why).toEqual({
       line: "Building from the plan in SCR-1",
       unrecorded: false,
+      skipped: [],
       choice:
         "Nano Banana Pro had more allowance to spare than mock-1, which had 10% or less left.",
       comparison: {
@@ -429,9 +431,37 @@ describe("the shared task facts", () => {
     expect(named).toEqual({
       line: "You asked for this model",
       unrecorded: false,
+      skipped: [],
       choice: null,
       comparison: null,
     });
+  });
+
+  // FORK-245, the captain's choice on the review: Why this model names each model a rule skipped.
+  it("names each model a Use when rule passed over, with the condition and when it allows again", () => {
+    const hours = { k: "hours", from: 23, to: 7, days: "every" } as const;
+    const choice: ModelChoice = {
+      decidedBy: "only-candidate",
+      floorPercent: 10,
+      candidates: [{ model: "fm-mock/mock-1", picked: true }],
+      ruledOut: [{ model: "openrouter/google/gemini-3-pro-image", by: hours, until: 1_000 }],
+    };
+    expect(taskFactsOf(detail({ modelChoice: choice }), names).why?.skipped).toEqual([
+      { name: "Nano Banana Pro", by: hours, until: 1_000 },
+    ]);
+  });
+
+  it("lists no skipped model beside a model the captain named or pinned", () => {
+    const hours = { k: "hours", from: 23, to: 7, days: "every" } as const;
+    for (const decidedBy of ["named", "pinned"] as const) {
+      const choice: ModelChoice = {
+        decidedBy,
+        floorPercent: 10,
+        candidates: [],
+        ruledOut: [{ model: "fm-mock/mock-1", by: hours }],
+      };
+      expect(taskFactsOf(detail({ modelChoice: choice }), names).why?.skipped).toEqual([]);
+    }
   });
 
   it("names a branch on a plain Git host, and the checks before any change", () => {

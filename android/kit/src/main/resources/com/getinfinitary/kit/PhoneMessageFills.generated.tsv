@@ -1431,6 +1431,7 @@ crewmateProgress
 crewmateQueued		
 crewmateReport		
 crewmateRoutedAgain	left,model	
+crewmateRoutedByRule	left,model	
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
@@ -1453,7 +1454,9 @@ crewmateUndelivered
 crewmateUnreadable		
 crewmateWaiting		
 crewmateWaitsForModel	left	
+crewmateWaitsForModelByRule	left	
 crewmateWaitsForUpdate	computer,left	
+crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
@@ -2728,6 +2731,7 @@ panelChangeIntegrationSettings
 panelChangeKeptJobCheck		
 panelChangeLanguage		
 panelChangeModelPins		
+panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNoDelete		
 panelChangeNotAsked		
@@ -3618,8 +3622,16 @@ placeThisComputer
 placeUseOnNoneHere		
 placeUseOnWait	project	
 placeUseWhenWait	time	
+placeUseWhenWaitAny	time	
+placeUseWhenWaitAnyDays	count,time	count
+placeUseWhenWaitAnyLater		
+placeUseWhenWaitAnyOpen		
 placeUseWhenWaitDays	count,time	count
 placeUseWhenWaitLater		
+placeUseWhenWaitModels	time	
+placeUseWhenWaitModelsDays	count,time	count
+placeUseWhenWaitModelsLater		
+placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	
@@ -6503,6 +6515,12 @@ settingsUseWhenMark	rule
 settingsUseWhenMenuPreferHour		
 settingsUseWhenMenuUseWhen		
 settingsUseWhenMenuWhy		
+settingsUseWhenModelEditNone		
+settingsUseWhenModelHintAgents		
+settingsUseWhenModelNotSaved		
+settingsUseWhenModelWhyAllowed		
+settingsUseWhenModelWhyPinned		
+settingsUseWhenModelWhyTitle		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		
 settingsUseWhenRemoveNamed	condition	
@@ -7030,6 +7048,7 @@ uiTaskFactsDifficulty
 uiTaskFactsFoldedDone	count	count
 uiTaskFactsFoldedMore	count	count
 uiTaskFactsModel		
+uiTaskFactsModelSkipped		
 uiTaskFactsNow		
 uiTaskFactsOpen		
 uiTaskFactsPlanCount	done,total	

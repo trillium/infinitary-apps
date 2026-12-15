@@ -1686,6 +1686,7 @@
     <string name="crewmateQueued">na fila</string>
     <string name="crewmateReport">Relatório</string>
     <string name="crewmateRoutedAgain">%1$s não está mais em nenhum nível dos Ajustes, então esta tarefa agora usa %2$s</string>
+    <string name="crewmateRoutedByRule">A regra “Usar quando” de %1$s não o permite agora, então esta tarefa agora usa %2$s</string>
     <string name="crewmateRunning">executando…</string>
     <string name="crewmateSendsTo">ao tripulante</string>
     <string name="crewmateShowCard">Mostrar o cartão</string>
@@ -1708,7 +1709,9 @@
     <string name="crewmateUnreadable">Não foi possível ler a sessão deste tripulante.</string>
     <string name="crewmateWaiting">Aguardando você</string>
     <string name="crewmateWaitsForModel">%1$s não está mais em nenhum nível dos Ajustes e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
+    <string name="crewmateWaitsForModelByRule">A regra “Usar quando” de %1$s não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
     <string name="crewmateWaitsForUpdate">%2$s não está mais em nenhum nível dos Ajustes e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
+    <string name="crewmateWaitsForUpdateByRule">A regra “Usar quando” de %2$s não o permite agora e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
     <string name="crewmateWorking">Trabalhando…</string>
     <string name="devicesAbilityCardControlOff">O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.</string>
     <string name="devicesAbilityCardControlOffTitle">Impedir que %1$s controle seu imediato?</string>
@@ -3143,6 +3146,7 @@
     <string name="panelChangeKeptJobCheck">Verificar um trabalho mantido</string>
     <string name="panelChangeLanguage">Idioma</string>
     <string name="panelChangeModelPins">Qual modelo cada tipo de tarefa usa</string>
+    <string name="panelChangeModelUseWhen">Quando um modelo pode ser usado</string>
     <string name="panelChangeModelsCheck">Verificar novos modelos</string>
     <string name="panelChangeNoDelete">Um painel nunca apaga nada seu. Nada foi alterado.</string>
     <string name="panelChangeNotAsked">Só o seu próprio clique ou tecla neste painel altera uma configuração. Nada foi alterado.</string>
@@ -4157,12 +4161,28 @@
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseWhenWait">Aguardando: até %1$s, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <string name="placeUseWhenWaitAny">Aguardando: até %1$s, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitAnyOpen">Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModels">Aguardando: até %1$s, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModelsOpen">Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
     <string name="planNeedEvent">%1$s chegar</string>
     <string name="planNeedPartApproved">a parte %1$s for aprovada para mesclagem</string>
@@ -7402,6 +7422,12 @@
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
+    <string name="settingsUseWhenModelEditNone">Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.</string>
+    <string name="settingsUseWhenModelHintAgents">Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.</string>
+    <string name="settingsUseWhenModelNotSaved">Não foi possível salvar a regra. Tente novamente.</string>
+    <string name="settingsUseWhenModelWhyAllowed">A regra dele o permite agora.</string>
+    <string name="settingsUseWhenModelWhyPinned">Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.</string>
+    <string name="settingsUseWhenModelWhyTitle">Por que este modelo</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>
     <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>
@@ -7973,6 +7999,7 @@
         <item quantity="other">mais %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Modelo</string>
+    <string name="uiTaskFactsModelSkipped">Ignorados pela regra “Usar quando”</string>
     <string name="uiTaskFactsNow">Agora</string>
     <string name="uiTaskFactsOpen">Abrir</string>
     <string name="uiTaskFactsPlanCount">%1$s de %2$s</string>

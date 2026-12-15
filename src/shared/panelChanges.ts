@@ -111,6 +111,7 @@ export const PANEL_CHANGES = {
   "crew-simple-only": true,
   "crew-reasoning": true,
   "crew-slots-reset": true,
+  "model-use-when": true,
   "model-pins": true,
   "decision-model": true,
   "refresh-usage": true,

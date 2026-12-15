@@ -1623,6 +1623,7 @@
     <string name="crewmateQueued">eingereiht</string>
     <string name="crewmateReport">Bericht</string>
     <string name="crewmateRoutedAgain">%1$s ist in den Einstellungen auf keiner Stufe mehr, deshalb nutzt diese Aufgabe jetzt %2$s</string>
+    <string name="crewmateRoutedByRule">Die Regel „Verwenden wenn“ von %1$s erlaubt es jetzt nicht, deshalb nutzt diese Aufgabe jetzt %2$s</string>
     <string name="crewmateRunning">läuft …</string>
     <string name="crewmateSendsTo">an das Crewmitglied</string>
     <string name="crewmateShowCard">Karte anzeigen</string>
@@ -1645,7 +1646,9 @@
     <string name="crewmateUnreadable">Die Unterhaltung dieses Crewmitglieds konnte nicht gelesen werden.</string>
     <string name="crewmateWaiting">Wartet auf dich</string>
     <string name="crewmateWaitsForModel">%1$s ist in den Einstellungen auf keiner Stufe mehr, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann</string>
+    <string name="crewmateWaitsForModelByRule">Die Regel „Verwenden wenn“ von %1$s erlaubt es jetzt nicht, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann</string>
     <string name="crewmateWaitsForUpdate">%2$s ist in den Einstellungen auf keiner Stufe mehr, und %1$s braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin</string>
+    <string name="crewmateWaitsForUpdateByRule">Die Regel „Verwenden wenn“ von %2$s erlaubt es jetzt nicht, und %1$s braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin</string>
     <string name="crewmateWorking">Arbeitet …</string>
     <string name="devicesAbilityCardControlOff">Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.</string>
     <string name="devicesAbilityCardControlOffTitle">Soll %1$s deinen ersten Offizier nicht mehr steuern?</string>
@@ -3040,6 +3043,7 @@
     <string name="panelChangeKeptJobCheck">Behaltenen Auftrag prüfen</string>
     <string name="panelChangeLanguage">Sprache</string>
     <string name="panelChangeModelPins">Welches Modell jede Art von Aufgabe nutzt</string>
+    <string name="panelChangeModelUseWhen">Wann ein Modell eingesetzt werden darf</string>
     <string name="panelChangeModelsCheck">Nach neuen Modellen suchen</string>
     <string name="panelChangeNoDelete">Ein Panel löscht nie etwas von dir. Nichts wurde geändert.</string>
     <string name="panelChangeNotAsked">Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.</string>
@@ -4023,11 +4027,25 @@
     <string name="placeUseOnNoneHere">Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseOnWait">Wartet: Kein Konto, das sie nutzen könnte, darf %1$s ausführen. Füge %1$s unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseWhenWait">Wartet: Bis %1$s darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitAny">Wartet: Bis %1$s darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+        <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitAnyOpen">Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
         <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitModels">Wartet: Bis %1$s darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Wartet: Bis %2$s, in %1$s Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+        <item quantity="other">Wartet: Bis %2$s, in %1$s Tagen darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
+    <string name="placeUseWhenWaitModelsOpen">Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="placeUseWhenWaitOpen">Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="planNeedEvent">%1$s da ist</string>
     <string name="planNeedPartApproved">Teil %1$s zum Zusammenführen freigegeben ist</string>
@@ -7178,6 +7196,12 @@
     <string name="settingsUseWhenMenuPreferHour">Eine Stunde für Crew-Arbeit bevorzugen</string>
     <string name="settingsUseWhenMenuUseWhen">Verwenden wenn …</string>
     <string name="settingsUseWhenMenuWhy">Warum dieses Konto</string>
+    <string name="settingsUseWhenModelEditNone">Keine Bedingungen: Arbeit darf darauf verteilt werden, sobald es bereit ist.</string>
+    <string name="settingsUseWhenModelHintAgents">Zählt Crewmitglieder und Reviews, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.</string>
+    <string name="settingsUseWhenModelNotSaved">Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Seine Regel erlaubt es jetzt.</string>
+    <string name="settingsUseWhenModelWhyPinned">Du hast es auf „Zuerst versuchen“ gesetzt, daher werden seine Regeln übergangen.</string>
+    <string name="settingsUseWhenModelWhyTitle">Warum dieses Modell</string>
     <string name="settingsUseWhenPreferHour">Crew-Arbeit startet hier bis %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew-Arbeit startet hier, bis du zurückschaltest.</string>
     <string name="settingsUseWhenRemoveNamed">Diese Bedingung entfernen: %1$s</string>
@@ -7738,6 +7762,7 @@
         <item quantity="other">%1$s weitere</item>
     </plurals>
     <string name="uiTaskFactsModel">Modell</string>
+    <string name="uiTaskFactsModelSkipped">Übersprungen wegen der Regel „Verwenden wenn“</string>
     <string name="uiTaskFactsNow">Jetzt</string>
     <string name="uiTaskFactsOpen">Öffnen</string>
     <string name="uiTaskFactsPlanCount">%1$s von %2$s</string>

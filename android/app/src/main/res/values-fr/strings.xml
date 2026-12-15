@@ -1686,6 +1686,7 @@
     <string name="crewmateQueued">en attente</string>
     <string name="crewmateReport">Rapport</string>
     <string name="crewmateRoutedAgain">%1$s n’est plus dans aucun niveau des Réglages, donc cette tâche utilise désormais %2$s</string>
+    <string name="crewmateRoutedByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant, donc cette tâche utilise désormais %2$s</string>
     <string name="crewmateRunning">en cours…</string>
     <string name="crewmateSendsTo">à l’équipier</string>
     <string name="crewmateShowCard">Afficher la carte</string>
@@ -1708,7 +1709,9 @@
     <string name="crewmateUnreadable">La conversation de cet équipier n’a pas pu être lue.</string>
     <string name="crewmateWaiting">En attente de vous</string>
     <string name="crewmateWaitsForModel">%1$s n’est plus dans aucun niveau des Réglages et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
+    <string name="crewmateWaitsForModelByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
     <string name="crewmateWaitsForUpdate">%2$s n’est plus dans aucun niveau des Réglages, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
+    <string name="crewmateWaitsForUpdateByRule">La règle « Utiliser quand » de %2$s ne l’autorise pas maintenant, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
     <string name="crewmateWorking">En cours…</string>
     <string name="devicesAbilityCardControlOff">Infinitary ouvert là-bas n\'affiche plus votre second. Il continue à prendre du travail.</string>
     <string name="devicesAbilityCardControlOffTitle">Empêcher %1$s de contrôler votre second ?</string>
@@ -3143,6 +3146,7 @@
     <string name="panelChangeKeptJobCheck">Vérifier une tâche conservée</string>
     <string name="panelChangeLanguage">Langue</string>
     <string name="panelChangeModelPins">Le modèle de chaque type de tâche</string>
+    <string name="panelChangeModelUseWhen">Quand un modèle peut être utilisé</string>
     <string name="panelChangeModelsCheck">Rechercher de nouveaux modèles</string>
     <string name="panelChangeNoDelete">Un panneau ne supprime jamais rien qui vous appartient. Rien n’a été modifié.</string>
     <string name="panelChangeNotAsked">Seul votre propre clic ou appui sur une touche dans ce panneau modifie un réglage. Rien n’a été modifié.</string>
@@ -4157,12 +4161,28 @@
     <string name="placeUseOnNoneHere">Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseOnWait">En attente : aucun compte utilisable ne peut faire tourner %1$s. Ajoutez %1$s au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseWhenWait">En attente : jusqu’à %1$s, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitAny">En attente : jusqu’à %1$s, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitAnyOpen">En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
         <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
         <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitModels">En attente : jusqu’à %1$s, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitModelsOpen">En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.</string>
     <string name="placeUseWhenWaitOpen">En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.</string>
     <string name="planNeedEvent">%1$s arrive</string>
     <string name="planNeedPartApproved">la partie %1$s est approuvée pour la fusion</string>
@@ -7402,6 +7422,12 @@
     <string name="settingsUseWhenMenuPreferHour">Privilégier pour le travail de l’équipage pendant une heure</string>
     <string name="settingsUseWhenMenuUseWhen">Utiliser quand…</string>
     <string name="settingsUseWhenMenuWhy">Pourquoi ce compte</string>
+    <string name="settingsUseWhenModelEditNone">Aucune condition : du travail peut lui être confié dès qu\'il est prêt.</string>
+    <string name="settingsUseWhenModelHintAgents">Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.</string>
+    <string name="settingsUseWhenModelNotSaved">Impossible d\'enregistrer la règle. Réessayez.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Sa règle l\'autorise maintenant.</string>
+    <string name="settingsUseWhenModelWhyPinned">Vous l\'avez réglé sur « Essayer en priorité », donc ses règles sont ignorées.</string>
+    <string name="settingsUseWhenModelWhyTitle">Pourquoi ce modèle</string>
     <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.</string>
     <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>
@@ -7973,6 +7999,7 @@
         <item quantity="other">%1$s de plus</item>
     </plurals>
     <string name="uiTaskFactsModel">Modèle</string>
+    <string name="uiTaskFactsModelSkipped">Ignorés à cause de leur règle « Utiliser quand »</string>
     <string name="uiTaskFactsNow">Maintenant</string>
     <string name="uiTaskFactsOpen">Ouvrir</string>
     <string name="uiTaskFactsPlanCount">%1$s sur %2$s</string>

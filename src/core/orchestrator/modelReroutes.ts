@@ -93,7 +93,9 @@ type ModelReroutesHost = Pick<
 
 /**
  * A started task routing again when the model it routed to left every
- * level (docs/routing.md, "A model that left every level"), with its wait
+ * level, or its own Use when hours or nobody-here rule stopped holding
+ * (docs/routing.md, "A model that left every level"; docs/use-when.md, "On a
+ * model"), with its wait
  * for a model and the conversations a computer that runs work holds that
  * this Mac refused. Callers reach it through `TaskMoves`, which keeps
  * each public method.
@@ -130,8 +132,9 @@ export class ModelReroutes {
   ) {}
 
   /**
-   * A task's next conversation when the model it routed to left every level
-   * (docs/routing.md, "A model that left every level"): before a reopen or a
+   * A task's next conversation when the model it routed to left every level,
+   * or its own hours or nobody-here rule stopped holding (docs/routing.md,
+   * "A model that left every level"; docs/use-when.md, "On a model"): before a reopen or a
    * restart opens a new conversation - on this Mac, on a computer that runs
    * work, or where a move to another computer took it - the task routes
    * again on its own shape, as its start did - a review still away from its
@@ -175,7 +178,7 @@ export class ModelReroutes {
    * Whether the task's next conversation may need routing again
    * (`routeAgainIfLeft`), read at once from the record and Settings: it is
    * active, its newest model was routed rather than named, and no pin or
-   * level holds that model. A no clears its wait for a model.
+   * level holds that model or its own rule no longer lets a running task keep it. A no clears its wait for a model.
    */
   mayRouteAgain(taskId: string): boolean {
     const router = this.options.router;
@@ -187,7 +190,8 @@ export class ModelReroutes {
       !!routed &&
       !routed.named &&
       // A pool known to be empty: only a pin or a level holds it.
-      router.holdsAtALevel(routed.model, [], this.host.machineOf(taskId)) !== true;
+      (router.holdsAtALevel(routed.model, [], this.host.machineOf(taskId)) !== true ||
+        router.modelRuleStops(routed.model));
     if (!may) {
       this.modelWaits.delete(taskId);
       this.failedOpens.delete(taskId);
@@ -196,9 +200,27 @@ export class ModelReroutes {
   }
 
   /**
+   * Whether the model the task's live conversation runs on, routed rather
+   * than named, no longer holds by its own hours or nobody-here rule
+   * (docs/use-when.md, "On a model"): the conversation lets go at its next
+   * turn, so its reopen routes again (`routeAgainIfLeft`).
+   */
+  modelRuleStops(taskId: string): boolean {
+    const router = this.options.router;
+    const routed = this.reopensOn(taskId);
+    return (
+      !!router &&
+      this.options.tasks.get(taskId)?.status === "active" &&
+      !!routed &&
+      !routed.named &&
+      router.modelRuleStops(routed.model)
+    );
+  }
+
+  /**
    * Whether a conversation that opened anew on the task's routed model,
    * routing nothing, keeps it: the task names it, a level where it opened
-   * holds it, or nothing can have left (`routeAgainIfLeft`). One that does
+   * holds it and its own rule still allows it, or nothing can have left (`routeAgainIfLeft`). One that does
    * not takes no words, and its task routes again.
    */
   async keepsModel(taskId: string, machine = this.host.machineOf(taskId)): Promise<boolean> {
@@ -210,7 +232,9 @@ export class ModelReroutes {
     if (!local && !pool) return true;
     const routed = this.reopensOn(taskId);
     if (!routed || routed.named) return true;
-    const kept = router.holdsAtALevel(routed.model, pool?.available, machine) === true;
+    const kept =
+      router.holdsAtALevel(routed.model, pool?.available, machine) === true &&
+      !router.modelRuleStops(routed.model);
     if (!kept) this.host.refuseOpened(taskId, machine);
     return kept;
   }
@@ -271,10 +295,15 @@ export class ModelReroutes {
       // The newest model named and served - at the start or by a move - is kept.
       if (routed.named) return undefined;
       // Undefined: what this Mac's accounts serve is not read yet.
-      return router.holdsAtALevel(routed.model, on?.available, machine) === false
+      return router.holdsAtALevel(routed.model, on?.available, machine) === false ||
+        router.modelRuleStops(routed.model)
         ? routed.model
         : undefined;
     };
+    // The model is still on its level when only its own rule holds it: the lines say that, not a level.
+    const byRule = (model: { provider: string; id: string }) =>
+      router.holdsAtALevel(model, pool?.available, machine) !== false &&
+      router.modelRuleStops(model);
     const asked = left(this.options.tasks.get(taskId));
     if (!asked) {
       // Whether the defaults standing in for levels hold it is not known
@@ -293,7 +322,7 @@ export class ModelReroutes {
     // the task waits until that computer is updated, or holds no
     // conversation of it open, whatever else could take it.
     if (asking.attach) {
-      this.waitForModel(taskId, asked, machine, true);
+      this.waitForModel(taskId, asked, machine, true, undefined, byRule(asked));
       return "wait";
     }
     // A stop, a quit, a close or a move - to another model or computer -
@@ -349,7 +378,7 @@ export class ModelReroutes {
         !passed.has(offeringKey(model)) &&
         failed?.has(offeringKey(model)) !== true;
       let useOnOnly = false; // The newest look found none as Use on alone keeps them out.
-      let useWhen: { until?: number } | undefined; // Or as Use when alone does.
+      let useWhen: { until?: number; cause?: "models" | "both" } | undefined; // Or as Use when alone does.
       let approvalOnly: RouteResult["approvalOnly"]; // Or as the crew's approval mode alone does.
       const look = (on = prepared) => {
         const preview = router.preview(record.prompt, shape, { ...on, only, taskId });
@@ -361,6 +390,7 @@ export class ModelReroutes {
                 ...(preview.result.useWhenUntil !== undefined
                   ? { until: preview.result.useWhenUntil }
                   : {}),
+                ...(preview.result.useWhenCause ? { cause: preview.result.useWhenCause } : {}),
               }
             : undefined;
         approvalOnly = choice ? undefined : preview.result.approvalOnly;
@@ -414,7 +444,7 @@ export class ModelReroutes {
           found = look();
           continue;
         }
-        const fact = said("crewmateRoutedAgain", {
+        const fact = said(byRule(from) ? "crewmateRoutedByRule" : "crewmateRoutedAgain", {
           left: this.host.modelName(from),
           model: this.host.modelName(to),
         });
@@ -505,13 +535,14 @@ export class ModelReroutes {
               ? {
                   useWhenOnly: true as const,
                   ...(useWhen.until !== undefined ? { useWhenUntil: useWhen.until } : {}),
+                  ...(useWhen.cause ? { useWhenCause: useWhen.cause } : {}),
                 }
               : {}),
             ...(approvalOnly ? { approvalOnly } : {}),
           },
           this.host.now(),
         );
-      this.waitForModel(taskId, from, machine, false, useOn);
+      this.waitForModel(taskId, from, machine, false, useOn, byRule(from));
       return "wait";
     });
   }
@@ -576,17 +607,21 @@ export class ModelReroutes {
     machine: string,
     update = false,
     useOn?: PlacementWait | false,
+    byRule = false,
   ) {
     this.modelWaits.set(taskId, this.modelsNow(taskId, machine));
     this.waitCauses.set(taskId, update ? "update" : "none");
     this.failedOpens.delete(taskId);
     const key = `${offeringKey(from)}${update ? "#update" : useOn ? "#useOn" : ""}`;
     const fact = update
-      ? said("crewmateWaitsForUpdate", {
+      ? said(byRule ? "crewmateWaitsForUpdateByRule" : "crewmateWaitsForUpdate", {
           left: this.host.modelName(from),
           computer: this.host.computerName(machine),
         })
-      : (useOn && useOn.said) || said("crewmateWaitsForModel", { left: this.host.modelName(from) });
+      : (useOn && useOn.said) ||
+        said(byRule ? "crewmateWaitsForModelByRule" : "crewmateWaitsForModel", {
+          left: this.host.modelName(from),
+        });
     this.waitWords.set(taskId, fact);
     // Use on waits share one guard with a computer's refusal; a same-model reopen writes no reroute.
     const last = useOn

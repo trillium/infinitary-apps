@@ -1437,6 +1437,7 @@ public enum PhoneMessages {
     public static func `crewmateQueued`() -> String { PhoneWords.format("crewmateQueued", []) }
     public static func `crewmateReport`() -> String { PhoneWords.format("crewmateReport", []) }
     public static func `crewmateRoutedAgain`(`left`: String, `model`: String) -> String { PhoneWords.format("crewmateRoutedAgain", [`left`, `model`]) }
+    public static func `crewmateRoutedByRule`(`left`: String, `model`: String) -> String { PhoneWords.format("crewmateRoutedByRule", [`left`, `model`]) }
     public static func `crewmateRunning`() -> String { PhoneWords.format("crewmateRunning", []) }
     public static func `crewmateSendsTo`() -> String { PhoneWords.format("crewmateSendsTo", []) }
     public static func `crewmateShowCard`() -> String { PhoneWords.format("crewmateShowCard", []) }
@@ -1459,7 +1460,9 @@ public enum PhoneMessages {
     public static func `crewmateUnreadable`() -> String { PhoneWords.format("crewmateUnreadable", []) }
     public static func `crewmateWaiting`() -> String { PhoneWords.format("crewmateWaiting", []) }
     public static func `crewmateWaitsForModel`(`left`: String) -> String { PhoneWords.format("crewmateWaitsForModel", [`left`]) }
+    public static func `crewmateWaitsForModelByRule`(`left`: String) -> String { PhoneWords.format("crewmateWaitsForModelByRule", [`left`]) }
     public static func `crewmateWaitsForUpdate`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdate", [`computer`, `left`]) }
+    public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
@@ -2734,6 +2737,7 @@ public enum PhoneMessages {
     public static func `panelChangeKeptJobCheck`() -> String { PhoneWords.format("panelChangeKeptJobCheck", []) }
     public static func `panelChangeLanguage`() -> String { PhoneWords.format("panelChangeLanguage", []) }
     public static func `panelChangeModelPins`() -> String { PhoneWords.format("panelChangeModelPins", []) }
+    public static func `panelChangeModelUseWhen`() -> String { PhoneWords.format("panelChangeModelUseWhen", []) }
     public static func `panelChangeModelsCheck`() -> String { PhoneWords.format("panelChangeModelsCheck", []) }
     public static func `panelChangeNoDelete`() -> String { PhoneWords.format("panelChangeNoDelete", []) }
     public static func `panelChangeNotAsked`() -> String { PhoneWords.format("panelChangeNotAsked", []) }
@@ -3624,8 +3628,16 @@ public enum PhoneMessages {
     public static func `placeUseOnNoneHere`() -> String { PhoneWords.format("placeUseOnNoneHere", []) }
     public static func `placeUseOnWait`(`project`: String) -> String { PhoneWords.format("placeUseOnWait", [`project`]) }
     public static func `placeUseWhenWait`(`time`: String) -> String { PhoneWords.format("placeUseWhenWait", [`time`]) }
+    public static func `placeUseWhenWaitAny`(`time`: String) -> String { PhoneWords.format("placeUseWhenWaitAny", [`time`]) }
+    public static func `placeUseWhenWaitAnyDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitAnyDays", [`count`, `time`]) }
+    public static func `placeUseWhenWaitAnyLater`() -> String { PhoneWords.format("placeUseWhenWaitAnyLater", []) }
+    public static func `placeUseWhenWaitAnyOpen`() -> String { PhoneWords.format("placeUseWhenWaitAnyOpen", []) }
     public static func `placeUseWhenWaitDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitDays", [`count`, `time`]) }
     public static func `placeUseWhenWaitLater`() -> String { PhoneWords.format("placeUseWhenWaitLater", []) }
+    public static func `placeUseWhenWaitModels`(`time`: String) -> String { PhoneWords.format("placeUseWhenWaitModels", [`time`]) }
+    public static func `placeUseWhenWaitModelsDays`(`count`: Int, `time`: String) -> String { PhoneWords.format("placeUseWhenWaitModelsDays", [`count`, `time`]) }
+    public static func `placeUseWhenWaitModelsLater`() -> String { PhoneWords.format("placeUseWhenWaitModelsLater", []) }
+    public static func `placeUseWhenWaitModelsOpen`() -> String { PhoneWords.format("placeUseWhenWaitModelsOpen", []) }
     public static func `placeUseWhenWaitOpen`() -> String { PhoneWords.format("placeUseWhenWaitOpen", []) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
     public static func `planNeedPartApproved`(`part`: String) -> String { PhoneWords.format("planNeedPartApproved", [`part`]) }
@@ -6509,6 +6521,12 @@ public enum PhoneMessages {
     public static func `settingsUseWhenMenuPreferHour`() -> String { PhoneWords.format("settingsUseWhenMenuPreferHour", []) }
     public static func `settingsUseWhenMenuUseWhen`() -> String { PhoneWords.format("settingsUseWhenMenuUseWhen", []) }
     public static func `settingsUseWhenMenuWhy`() -> String { PhoneWords.format("settingsUseWhenMenuWhy", []) }
+    public static func `settingsUseWhenModelEditNone`() -> String { PhoneWords.format("settingsUseWhenModelEditNone", []) }
+    public static func `settingsUseWhenModelHintAgents`() -> String { PhoneWords.format("settingsUseWhenModelHintAgents", []) }
+    public static func `settingsUseWhenModelNotSaved`() -> String { PhoneWords.format("settingsUseWhenModelNotSaved", []) }
+    public static func `settingsUseWhenModelWhyAllowed`() -> String { PhoneWords.format("settingsUseWhenModelWhyAllowed", []) }
+    public static func `settingsUseWhenModelWhyPinned`() -> String { PhoneWords.format("settingsUseWhenModelWhyPinned", []) }
+    public static func `settingsUseWhenModelWhyTitle`() -> String { PhoneWords.format("settingsUseWhenModelWhyTitle", []) }
     public static func `settingsUseWhenPreferHour`(`time`: String) -> String { PhoneWords.format("settingsUseWhenPreferHour", [`time`]) }
     public static func `settingsUseWhenPreferSwitched`() -> String { PhoneWords.format("settingsUseWhenPreferSwitched", []) }
     public static func `settingsUseWhenRemoveNamed`(`condition`: String) -> String { PhoneWords.format("settingsUseWhenRemoveNamed", [`condition`]) }
@@ -7036,6 +7054,7 @@ public enum PhoneMessages {
     public static func `uiTaskFactsFoldedDone`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedDone", [`count`]) }
     public static func `uiTaskFactsFoldedMore`(`count`: Int) -> String { PhoneWords.format("uiTaskFactsFoldedMore", [`count`]) }
     public static func `uiTaskFactsModel`() -> String { PhoneWords.format("uiTaskFactsModel", []) }
+    public static func `uiTaskFactsModelSkipped`() -> String { PhoneWords.format("uiTaskFactsModelSkipped", []) }
     public static func `uiTaskFactsNow`() -> String { PhoneWords.format("uiTaskFactsNow", []) }
     public static func `uiTaskFactsOpen`() -> String { PhoneWords.format("uiTaskFactsOpen", []) }
     public static func `uiTaskFactsPlanCount`(`done`: String, `total`: String) -> String { PhoneWords.format("uiTaskFactsPlanCount", [`done`, `total`]) }
@@ -8680,6 +8699,7 @@ extension PhoneWords {
         "crewmateQueued": [],
         "crewmateReport": [],
         "crewmateRoutedAgain": ["left", "model"],
+        "crewmateRoutedByRule": ["left", "model"],
         "crewmateRunning": [],
         "crewmateSendsTo": [],
         "crewmateShowCard": [],
@@ -8702,7 +8722,9 @@ extension PhoneWords {
         "crewmateUnreadable": [],
         "crewmateWaiting": [],
         "crewmateWaitsForModel": ["left"],
+        "crewmateWaitsForModelByRule": ["left"],
         "crewmateWaitsForUpdate": ["computer", "left"],
+        "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],
@@ -9977,6 +9999,7 @@ extension PhoneWords {
         "panelChangeKeptJobCheck": [],
         "panelChangeLanguage": [],
         "panelChangeModelPins": [],
+        "panelChangeModelUseWhen": [],
         "panelChangeModelsCheck": [],
         "panelChangeNoDelete": [],
         "panelChangeNotAsked": [],
@@ -10867,8 +10890,16 @@ extension PhoneWords {
         "placeUseOnNoneHere": [],
         "placeUseOnWait": ["project"],
         "placeUseWhenWait": ["time"],
+        "placeUseWhenWaitAny": ["time"],
+        "placeUseWhenWaitAnyDays": ["count", "time"],
+        "placeUseWhenWaitAnyLater": [],
+        "placeUseWhenWaitAnyOpen": [],
         "placeUseWhenWaitDays": ["count", "time"],
         "placeUseWhenWaitLater": [],
+        "placeUseWhenWaitModels": ["time"],
+        "placeUseWhenWaitModelsDays": ["count", "time"],
+        "placeUseWhenWaitModelsLater": [],
+        "placeUseWhenWaitModelsOpen": [],
         "placeUseWhenWaitOpen": [],
         "planNeedEvent": ["event"],
         "planNeedPartApproved": ["part"],
@@ -13752,6 +13783,12 @@ extension PhoneWords {
         "settingsUseWhenMenuPreferHour": [],
         "settingsUseWhenMenuUseWhen": [],
         "settingsUseWhenMenuWhy": [],
+        "settingsUseWhenModelEditNone": [],
+        "settingsUseWhenModelHintAgents": [],
+        "settingsUseWhenModelNotSaved": [],
+        "settingsUseWhenModelWhyAllowed": [],
+        "settingsUseWhenModelWhyPinned": [],
+        "settingsUseWhenModelWhyTitle": [],
         "settingsUseWhenPreferHour": ["time"],
         "settingsUseWhenPreferSwitched": [],
         "settingsUseWhenRemoveNamed": ["condition"],
@@ -14279,6 +14316,7 @@ extension PhoneWords {
         "uiTaskFactsFoldedDone": ["count"],
         "uiTaskFactsFoldedMore": ["count"],
         "uiTaskFactsModel": [],
+        "uiTaskFactsModelSkipped": [],
         "uiTaskFactsNow": [],
         "uiTaskFactsOpen": [],
         "uiTaskFactsPlanCount": ["done", "total"],
@@ -14623,7 +14661,9 @@ extension PhoneWords {
         "phoneTaskFactsWaitingOnTasks": "count",
         "phoneWidgetMore": "count",
         "phoneWidgetWorking": "count",
+        "placeUseWhenWaitAnyDays": "count",
         "placeUseWhenWaitDays": "count",
+        "placeUseWhenWaitModelsDays": "count",
         "projectSummaryIdle": "count",
         "projectSummaryWaiting": "count",
         "projectSummaryWorking": "count",

@@ -3,6 +3,7 @@ import { crewSpeedSchema } from "../crewSpeed";
 import { localOrchestratorSettingSchema, localOrchestratorViewSchema } from "../localOrchestrator";
 import { modelCheckSchema } from "../modelCheck";
 import { modelSlotsViewSchema, reasoningChoiceSchema, slotSchema } from "../modelSlots";
+import { modelUseWhenSchema } from "../modelUseWhen";
 import {
   modelsCatalogViewSchema,
   piModelRefViewSchema,
@@ -152,6 +153,14 @@ export const modelChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([z.string(), slotSchema, reasoningChoiceSchema.nullable()]),
+    response: modelSlotsViewSchema,
+  },
+  "inf:models:use-when": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    /** key, rule - saves one model's Use when rule; null puts it back to always. */
+    request: z.tuple([z.string().min(1), modelUseWhenSchema.nullable()]),
     response: modelSlotsViewSchema,
   },
   "inf:models:slots:reset": {

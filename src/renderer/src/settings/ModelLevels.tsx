@@ -2,6 +2,7 @@ import type { CrewSpeed } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningChoice, Slot, SlotModelView } from "@shared/modelSlots";
 import { offeringKey, SLOTS } from "@shared/modelSlots";
+import type { ModelUseWhen } from "@shared/modelUseWhen";
 import { reasoningWord } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type React from "react";
@@ -23,6 +24,7 @@ import {
   removeAllLine,
   usedLine,
 } from "./levelDrops";
+import { ModelUseWhenLine } from "./ModelUseWhen";
 import { MODELS_WORDS, removeFromLevelOnly } from "./modelsWords";
 import { ReasoningControl } from "./ReasoningControl";
 import { SpeedControl } from "./SpeedControl";
@@ -186,6 +188,7 @@ export function ModelLevels({
   onSetSimpleOnly,
   onSetReasoning,
   onSetSpeed,
+  onSetUseWhen,
 }: {
   models: SlotModelView[];
   byName: SlotModelView[];
@@ -199,6 +202,8 @@ export function ModelLevels({
   /** Keeps one model to simple work, or lets it go (docs/routing.md, "Simple work only"). */
   onSetSimpleOnly?: (key: string, on: boolean) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
+  /** Saves one model's Use when rule; null puts it back to always. */
+  onSetUseWhen?: (key: string, rule: ModelUseWhen | null) => Promise<boolean>;
 }) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   // The model whose refused level a person pressed, shown its reason beside the checks.
@@ -668,6 +673,14 @@ export function ModelLevels({
               }}
             />
           </div>
+        )}
+        {onSetUseWhen && (
+          <ModelUseWhenLine
+            label={model.label}
+            rule={model.useWhen}
+            state={model.useWhenState}
+            onSave={(rule) => onSetUseWhen(key, rule)}
+          />
         )}
         <div className="fm-models-panel-row">
           <div>

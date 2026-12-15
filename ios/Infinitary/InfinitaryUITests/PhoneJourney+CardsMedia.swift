@@ -93,6 +93,7 @@ extension PhoneJourney {
         XCTAssertFalse(app.webViews["card-picture"].exists, "A body's picture opens the canvas, not the viewer")
         XCTAssertTrue(canvas.images["Blue harbour survey"].firstMatch.waitForPresence(timeout: 10), "The canvas shows the picture it opened at")
         waitForSteadyTarget(app.buttons["Done"])
+        let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
@@ -100,18 +101,19 @@ extension PhoneJourney {
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
-        // Pinching out to the whole width and resting on another block keeps that zoom: the page's zoom floor is the layout
-        // width, which a pinch does not change, so the canvas never snaps back to reading size.
+        // Pinching out to the whole width and resting keeps that zoom: the page's zoom floor is the layout width, which a pinch
+        // does not change, so the canvas never snaps back to reading size. The frame reports a rest after a 250 ms settle, so
+        // the width is read for 1.5 s, past it, and never returns to the width it had when the canvas opened.
         let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
         canvas.pinch(withScale: 0.4, velocity: -1)
-        let pinchedOut = canvas.frame.width / max(1, canvasPicture.frame.width)
         picture("canvas-pinched-out")
-        canvas.swipeDown()
-        if canvasPicture.exists {
-            XCTAssertGreaterThan(canvas.frame.width / max(1, canvasPicture.frame.width), pinchedOut * 0.8,
-                                 "A pinch out and a rest on a new block snapped the canvas back to reading size")
+        let settleEnds = Date().addingTimeInterval(1.5)
+        while Date() < settleEnds {
+            XCTAssertLessThan(canvasPicture.frame.width, readingWidth * 0.8,
+                              "A pinch out snapped the canvas back to reading size\n\(app.debugDescription)")
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
         }
-        canvas.swipeUp()
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         tapOnPhone(app.buttons["Done"])

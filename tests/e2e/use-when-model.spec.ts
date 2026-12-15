@@ -20,6 +20,7 @@ import {
   nowRow,
   openGroup,
   recordCard,
+  reportLine,
   startedLine,
   taskFact,
   taskKey,
@@ -211,7 +212,7 @@ test("a task's Why this model lists the model a rule passed over, and a named ta
 });
 
 test("a task the app starts waits while every slotted model's rule holds it, and starts by itself once one allows it", async () => {
-  test.setTimeout(4 * 60_000);
+  test.setTimeout(8 * 60_000);
   const launched = await launchClaudeCrew();
   try {
     const { page } = launched;
@@ -260,8 +261,9 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     const allowed = `${CLAUDE.provider}/${CLAUDE.id}`;
     await page.evaluate((id) => window.infinitary.models.setUseWhen(id, null), allowed);
     // No first mate turn is sent: the waiting task starts on the model whose rule opened.
-    await expect(startedLine(page, key)).toBeVisible({ timeout: 60_000 });
-    await expect.poll(modelOf, { timeout: 60_000 }).toBe(allowed);
+    // The start retries on the host's one-minute tick.
+    await expect(startedLine(page, key)).toBeVisible({ timeout: 150_000 });
+    await expect.poll(modelOf, { timeout: 150_000 }).toBe(allowed);
 
     // The running task's model is held again and another opens: its next turn moves there.
     const other = slotted.find((id) => id !== allowed && id.startsWith(`${CLAUDE.provider}/`));
@@ -278,11 +280,13 @@ test("a task the app starts waits while every slotted model's rule holds it, and
       key,
     );
     if (!taskId) throw new Error("the board lists no such task");
+    // A steer sent mid-turn rides that turn; the next turn opens once the task has reported.
+    await expect(reportLine(page, key)).toBeVisible({ timeout: 60_000 });
     await page.evaluate(([id, words]) => window.infinitary.task.steer(id, words), [
       taskId,
       "keep going",
     ] as const);
-    await expect.poll(modelOf, { timeout: 90_000 }).toBe(other);
+    await expect.poll(modelOf, { timeout: 150_000 }).toBe(other);
   } finally {
     await launched.close();
   }

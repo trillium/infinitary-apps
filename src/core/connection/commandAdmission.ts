@@ -29,6 +29,7 @@ export function refusedCommand(
           : null;
   if (!refusal) return false;
   request.resume();
+  // i18n-exempt: a terminal answer to the command, never a screen
   response
     .writeHead(refusal[0], { "content-type": "text/plain; charset=utf-8", Connection: "close" })
     .end(`1\nerror: ${refusal[1]}\ncode: NO_CHANNEL\n`);

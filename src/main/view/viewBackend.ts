@@ -43,13 +43,7 @@ import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import { ACTIONS } from "@shared/actions";
 import { APP_FOLLOWS_HOME, APP_UPDATE_LIVE, appUpdateAskSchema } from "@shared/appFollow";
-import {
-  COMMAND_RELAY_CHANGE,
-  COMMAND_RELAY_WORDS,
-  type CommandRelayAnswer,
-  type CommandRelayOp,
-  commandRelayAnswerSchema,
-} from "@shared/commandRelay";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   type FoldedInto16,
   hasSince16,
@@ -98,7 +92,6 @@ import {
   type WorkSetupReport,
   workSetupAskSchema,
 } from "@shared/workSetup";
-import { z } from "zod";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
 import { askOf } from "../windowRuns";
@@ -113,6 +106,7 @@ import { MacApprover } from "./macApprover";
 import { namedCards, namedHere, namedHereError } from "./namedHere";
 import { PairedClipboard } from "./pairedClipboard";
 import { projectsListedFrom } from "./projectsListed";
+import { ViewCommands } from "./viewCommands";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
@@ -120,12 +114,6 @@ import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
-/** The two facts of the integrations list that say whether the command is on: its inbox row, and that row's pause. */
-const INBOX_ROWS = z.object({
-  integrations: z.array(z.object({ kind: z.string(), paused: z.boolean() })),
-});
-/** A command run on this computer, relayed to the first mate (`command-relay.md`). */
-const COMMAND_RELAY = contractChange(COMMAND_RELAY_CHANGE);
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -477,6 +465,7 @@ const APP_FOLLOWS = contractChange(APP_FOLLOWS_HOME);
 export class ViewBackend {
   readonly look: ViewLook;
   private readonly link: Link;
+  private readonly commands: ViewCommands;
   private readonly notices: ViewNotices;
   private readonly approver: MacApprover;
   private readonly pairedClipboard: PairedClipboard | undefined;
@@ -497,8 +486,6 @@ export class ViewBackend {
   private linkBack = 0;
   /** Whether the link was welcomed before, so the next welcome is a return. */
   private welcomedOnce = false;
-  /** The command's switch as the first mate last said (`commandOn`). */
-  private commandSwitch = false;
   /** A return counted that the window has not been told yet. */
   private linkBackUntold = false;
   /** The pushes a replaying welcome sent again are still arriving. */
@@ -671,7 +658,7 @@ export class ViewBackend {
           this.heardOwnList(payload);
         }
         if (channel === "inf:devices") this.heardDevices(payload);
-        if (channel === "inf:integrations") this.heardCommandSwitch(payload);
+        if (channel === "inf:integrations") this.commands.heardSwitch(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
@@ -753,7 +740,7 @@ export class ViewBackend {
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followLook();
         void this.readPanels();
-        void this.readCommandSwitch();
+        void this.commands.readSwitch();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
@@ -780,6 +767,7 @@ export class ViewBackend {
       },
       onState: (state) => this.followed(state),
     });
+    this.commands = new ViewCommands(this.link);
     this.unsubLocalTailscale = options.localTailscale?.subscribe((status) => {
       if (!this.disposed && this.link.state().contact === "in-reach") this.sayTailscale(status);
     });
@@ -843,44 +831,14 @@ export class ViewBackend {
     );
   }
 
-  /**
-   * One operation of `infinitary-axi` run on this computer, sent to the
-   * first mate over this window's own connection as the captain here
-   * (`inf:command:op`; docs/connection.md, "The window's own door").
-   */
-  async relayCommand(
-    op: CommandRelayOp,
-    input: Record<string, unknown>,
-  ): Promise<CommandRelayAnswer> {
-    const { homeChanges } = this.link.state();
-    // Before a first welcome the home's changes are unknown: the link's own
-    // out-of-reach error answers, never a word that it is older.
-    if (homeChanges !== null && !listsChange(homeChanges, COMMAND_RELAY))
-      throw new Error(COMMAND_RELAY_WORDS.noRelay);
-    return commandRelayAnswerSchema.parse(await this.link.invoke("inf:command:op", [op, input]));
+  /** One operation of `infinitary-axi` run on this computer, sent to the first mate (`ViewCommands`). */
+  relayCommand(op: CommandRelayOp, input: Record<string, unknown>): Promise<CommandRelayAnswer> {
+    return this.commands.relay(op, input);
   }
 
-  /**
-   * Whether the command's switch there was last heard on: the inbox's row,
-   * kept and not paused, in the first mate's integrations list, read at each
-   * welcome and followed by its push. False until heard.
-   */
+  /** Whether the command's switch there was last heard on. */
   commandOn(): boolean {
-    return this.commandSwitch;
-  }
-
-  private heardCommandSwitch(payload: unknown): void {
-    const heard = INBOX_ROWS.safeParse(payload);
-    if (!heard.success) return;
-    this.commandSwitch = heard.data.integrations.some((row) => row.kind === "inbox" && !row.paused);
-  }
-
-  private async readCommandSwitch(): Promise<void> {
-    try {
-      this.heardCommandSwitch(await this.link.invoke("inf:integrations:list", []));
-    } catch {
-      // Out of reach: the next welcome reads it.
-    }
+    return this.commands.on;
   }
 
   thisMac(): ThisMac {

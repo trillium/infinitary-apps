@@ -391,7 +391,7 @@ test("the frame tells the host which block the view rests on, and where a block 
 });
 
 test("a hosted canvas follows what its host says is in view and asks the host to move", async () => {
-  const heard = await mounted({ ...STAMP, hosted: true });
+  const heard = await mounted({ ...STAMP, hosted: true, at: { picture: 1 } });
   const page = await inFrame(() => document.documentElement.getBoundingClientRect().height, null);
   // The phone's web view pinched to twice the size and rests two thirds down the page.
   const top = Math.round(page * 0.66);
@@ -408,6 +408,10 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   // The start asks the host to place the view first; the tap's ask is the one after it.
   const scrolls = () => heard.filter((message) => message.type === "canvas-scroll");
   await expect.poll(() => scrolls().length).toBeGreaterThan(0);
+  // The start asks for the tapped picture 16 points from the left and 56 above it, in page points.
+  const target = await rect("after");
+  expect(scrolls()[0]?.left as number).toBeCloseTo(target.left - 16, 0);
+  expect(scrolls()[0]?.top as number).toBeCloseTo(target.top - 56, 0);
   const before = scrolls().length;
   // The page's size reaches the host before the first ask to move, so the host has a page to scroll.
   const order = heard.map((message) => message.type);
@@ -436,10 +440,35 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   expect(asked.top as number).toBeGreaterThan(page - 300);
   expect(asked.top as number).toBeLessThanOrEqual(page);
 
+  // An arrow pans 48 screen points, which are 24 points of a page the web view shows at twice the size.
+  const beforeKeys = scrolls().length;
+  await press("ArrowRight");
+  await expect.poll(() => scrolls().length).toBeGreaterThan(beforeKeys);
+  expect(scrolls().at(-1)?.left as number).toBeCloseTo(100 + 24, 0);
+  expect(scrolls().at(-1)?.top as number).toBeCloseTo(top, 0);
+
+  // Zooming in a quarter keeps the middle of the view (270, top + 150) in the middle of it.
+  const beforeZoom = scrolls().length;
+  await press("+");
+  await expect.poll(() => scrolls().length).toBeGreaterThan(beforeZoom);
+  expect(scrolls().at(-1)?.left as number).toBeCloseTo(270 * 1.25 - 170, 0);
+  expect(scrolls().at(-1)?.top as number).toBeCloseTo((top + 150) * 1.25 - 150, 0);
+
   // Fitting the width fits what is in view: 340 frame points, which the web view then magnifies.
+  const beforeFit = scrolls().length;
   await press("f");
   const wide = await inFrame(() => Math.max(750, document.body.scrollWidth), null);
+  await expect.poll(() => scrolls().length).toBeGreaterThan(beforeFit);
   expect(await zoom()).toBeCloseTo(340 / wide, 2);
+  // The same middle stays in view at the fitted zoom, never left of the page.
+  expect(scrolls().at(-1)?.left as number).toBeCloseTo(
+    Math.max(0, (270 / 1.25) * (340 / wide) - 170),
+    0,
+  );
+  expect(scrolls().at(-1)?.top as number).toBeCloseTo(
+    Math.max(0, ((top + 150) / 1.25) * (340 / wide) - 150),
+    0,
+  );
 
   // The place the view rests on is read against what the host says is in view.
   host.show({

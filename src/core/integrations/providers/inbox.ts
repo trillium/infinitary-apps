@@ -227,8 +227,9 @@ export class Inbox {
   }
 
   /**
-   * The captain's own switch in Settings; only the window sets it, never the
-   * command. The door reads it at each request; the push lets Settings draw it.
+   * The switch in Settings, set by the window's request, which the command
+   * never reaches. The door reads it at each request; the push lets Settings
+   * draw it.
    */
   letCrew(on: boolean): { on: boolean } {
     if (!on) rmSync(this.path("crew"), { force: true });

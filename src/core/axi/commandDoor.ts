@@ -60,7 +60,7 @@ import { AXI_CREW_HEADER, AXI_KEY_HEADER, type CaptainOpInput } from "./protocol
 
 export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Infinitary started asked while Let the crew run it is off, so nothing was sent.`;
 
-/** The refusal's next step: only the captain's own click turns the crew's reach on. */
+/** The refusal's next step: no request through the command turns the switch on, so it names Settings. */
 export const CREW_REFUSED_HELP = "You can turn on Let the crew run it in Settings → Integrations"; // i18n-exempt: a terminal command's answer, never shown in the window
 
 /** The same step while the command is off, since Settings shows the crew's switch only once it is on. */
@@ -92,16 +92,15 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
     !VIEWER_CHANNELS.has(channel) &&
     // Only the window's own program asks these, such as a link it holds.
     !PROGRAM_ONLY_CHANNELS.has(channel) &&
-    // Let the crew run it is the captain's own click in Settings, never a program's.
+    // No request through the command turns Let the crew run it on: that is a click in Settings.
     channel !== "inf:integrations:command-crew:set"
   );
 }
 
 /**
  * What a program the crew started reaches once the captain lets the crew run
- * the command: the reads the command reaches, never a change, so the
- * crew's own switch, a card press or a word to the first mate stays the
- * captain's.
+ * the command: the reads the command reaches, never a change, such as a
+ * card press, a word to the first mate or the crew's own switch.
  */
 export function crewReaches(channel: CoreInvokeChannel): boolean {
   return commandReaches(channel) && invokeContract[channel].effect === "read";

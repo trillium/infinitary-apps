@@ -728,7 +728,7 @@ export const signInChannels = {
     request: z.tuple([]),
     response: commandCrewSchema,
   },
-  // Only the window sets it: the command never reaches this request (`commandReaches`).
+  // The window's request: the command never reaches it (`commandReaches`).
   "inf:integrations:command-crew:set": {
     effect: "change",
     surface: "core",

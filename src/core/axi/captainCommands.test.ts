@@ -800,7 +800,7 @@ describe("infinitary-axi", () => {
         expect(asked.exitCode).toBe(1);
         expect(listed.map((row) => row.channel)).not.toContain(channel);
       }
-      // The crew's switch is the captain's click in Settings alone, never the command's.
+      // No request through the command reaches the crew's switch, the person's own included.
       const own = await run(["api", "inf:integrations:command-crew:set", "false"]);
       expect(own.exitCode).toBe(1);
       expect(own.stdout).toContain(

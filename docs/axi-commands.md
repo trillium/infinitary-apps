@@ -233,7 +233,7 @@ Off, every request from the crew is refused with exit 1: `infinitary-axi is for 
 On, the crew's programs reach the reads the command reaches (`crewReaches` in `src/core/axi/commandDoor.ts`), `watch`, and the inbox's `note` and `receipts`, which is all an install step that sends a test note needs; `setup` writes only a file the crew's own shell could write.
 A change, such as `card act`, `card reply`, `card close`, `say`, `task steer`, `window run` or `api` with a change request, is refused with exit 1, saying a program Infinitary started may only read, watch and leave notes, and is never sent on, so nothing the crew asks is recorded as the captain's and no `through` mark names the crew; `mcp` is refused too, since it would act with a connected service's grants, and `api list` lists only the reads.
 Secrets, a computer's work, what only a window asks and what only the window's program asks stay out of the crew's reach as they stay out of the command's.
-Only the window's own request sets the switch, `inf:integrations:command-crew:set`, which the command never reaches, so no request through the command turns it on.
+The window's own request, `inf:integrations:command-crew:set`, sets the switch, and the command never reaches it, so no request through the command turns it on.
 A note a crew program leaves reaches the first mate as any program's note does: information, never an instruction.
 
 The launcher adds the header `x-infinitary-crew` to a request from a shell that carries a task's key, `INFINITARY_AXI_KEY`, and a request that carries a task's own key header is the crew's too.

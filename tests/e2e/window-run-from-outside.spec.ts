@@ -86,8 +86,7 @@ test("the outside command runs a window command with the window open", async () 
   expect(line).toContain(INFINITARY_COMMAND);
 
   // The window is open: its commands list, and an outside run performs a command the list says is ready.
-  // The list shows 50 rows unless --limit asks for more, and the whole catalog is longer.
-  const listed = await run(line, ["window", "commands", "--limit", "500"]);
+  const listed = await run(line, ["window", "commands"]);
   expect(listed.exitCode).toBe(0);
   expect(listed.stdout).toContain("cards.show-cards");
 

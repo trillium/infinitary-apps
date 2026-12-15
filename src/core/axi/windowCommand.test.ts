@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { COMMAND_IDS, KEYBOARD_COMMANDS } from "../../shared/keyboard";
 import { type CaptainConnection, captainAxi } from "./captainCommands";
 import { runTaskAxiCli } from "./cli";
 
@@ -167,5 +168,18 @@ describe("infinitary-axi window", () => {
     const out = await run(open, ["window", "commands", "--target", "x"]);
     expect(out.exitCode).toBe(2);
     expect(asked).toEqual([]);
+  });
+
+  // A program looks a command up in this list; a cut at 50 rows hid Show Cards from it.
+  it("commands prints every command the window answers, and fewer only when --limit asks", async () => {
+    const commands = COMMAND_IDS.map((id) => ({ id, label: KEYBOARD_COMMANDS[id].label }));
+    const { open } = connection({ "inf:window:commands": { commands } });
+    const ids = async (...flags: string[]) => {
+      const out = await run(open, ["window", "commands", "--json", ...flags]);
+      return (JSON.parse(out.text).commands as { id: string }[]).map((row) => row.id);
+    };
+
+    expect(await ids()).toEqual(commands.map((row) => row.id));
+    expect(await ids("--limit", "3")).toEqual(commands.slice(0, 3).map((row) => row.id));
   });
 });

@@ -36,10 +36,12 @@ const unusedUpdates: UpdateChecker = {
  */
 function windowOnThisMac(
   extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {},
-  homeChanges: string[] = [],
+  homeChanges: string[] | null = [],
+  integrations: unknown = { integrations: [] },
 ) {
   const invoked: { channel: string; args: unknown }[] = [];
   let hear: HomeLinkOptions["onLive"];
+  let push: HomeLinkOptions["onPush"] | undefined;
   const view = new ViewBackend({
     joined: new JoinedHome(scratchDir("view-reach-")),
     record: {
@@ -62,6 +64,7 @@ function windowOnThisMac(
     updates: unusedUpdates,
     link: (options) => {
       hear = options.onLive;
+      push = options.onPush;
       return {
         start: () => {},
         state: () => ({
@@ -77,6 +80,7 @@ function windowOnThisMac(
         }),
         invoke: (async (channel: string, args: unknown) => {
           invoked.push({ channel, args });
+          if (channel === "inf:integrations:list") return integrations;
           return channel === "inf:command:op" ? { ok: true, data: { value: 1 } } : { ok: true };
         }) as never,
         leave: async () => true,
@@ -88,7 +92,12 @@ function windowOnThisMac(
   views.push(view);
   const ask = (args: unknown[], channel = "inf:window:run") =>
     hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel, args });
-  return { invoked, ask, view };
+  return {
+    invoked,
+    ask,
+    view,
+    push: (channel: string, payload: unknown) => push?.(channel, payload, false),
+  };
 }
 
 it("hands a window run, its target and its dry word to this Mac's shell page and answers what it said", async () => {
@@ -153,4 +162,38 @@ it("says the first mate is older, and asks it nothing, when it does not list the
     view.relayCommand("captain.request", { channel: "inf:cards:list", args: [] }),
   ).rejects.toThrow("older than this Infinitary");
   expect(invoked).toEqual([]);
+});
+
+it("does not call a first mate it has not reached yet older than this Infinitary", async () => {
+  const { view } = windowOnThisMac({}, null);
+  await expect(
+    view.relayCommand("captain.request", { channel: "inf:cards:list", args: [] }),
+  ).resolves.toEqual({ ok: true, data: { value: 1 } });
+});
+
+// The command's switch in Settings, Integrations, is read here so no window command makes a trip to learn it.
+const inboxRow = (paused: boolean) => ({
+  integrations: [
+    {
+      id: "inbox",
+      kind: "inbox",
+      name: "Infinitary Inbox",
+      account: null,
+      health: "ok",
+      paused,
+      actions: [],
+    },
+  ],
+});
+
+it("knows the command is off until the first mate's list says the inbox is kept and running", async () => {
+  const { view, push } = windowOnThisMac({}, ["command-relay"]);
+  expect(view.commandOn()).toBe(false);
+  push("inf:integrations", inboxRow(false));
+  expect(view.commandOn()).toBe(true);
+  push("inf:integrations", inboxRow(true));
+  expect(view.commandOn()).toBe(false);
+  push("inf:integrations", inboxRow(false));
+  push("inf:integrations", { integrations: [] });
+  expect(view.commandOn()).toBe(false);
 });

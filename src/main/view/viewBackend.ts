@@ -98,6 +98,7 @@ import {
   type WorkSetupReport,
   workSetupAskSchema,
 } from "@shared/workSetup";
+import { z } from "zod";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
 import { askOf } from "../windowRuns";
@@ -118,9 +119,13 @@ import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTak
 import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
+const HOME_RESET = contractChange("home-reset");
+/** The two facts of the integrations list that say whether the command is on: its inbox row, and that row's pause. */
+const INBOX_ROWS = z.object({
+  integrations: z.array(z.object({ kind: z.string(), paused: z.boolean() })),
+});
 /** A command run on this computer, relayed to the first mate (`command-relay.md`). */
 const COMMAND_RELAY = contractChange(COMMAND_RELAY_CHANGE);
-const HOME_RESET = contractChange("home-reset");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -492,6 +497,8 @@ export class ViewBackend {
   private linkBack = 0;
   /** Whether the link was welcomed before, so the next welcome is a return. */
   private welcomedOnce = false;
+  /** The command's switch as the first mate last said (`commandOn`). */
+  private commandSwitch = false;
   /** A return counted that the window has not been told yet. */
   private linkBackUntold = false;
   /** The pushes a replaying welcome sent again are still arriving. */
@@ -664,6 +671,7 @@ export class ViewBackend {
           this.heardOwnList(payload);
         }
         if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "inf:integrations") this.heardCommandSwitch(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
@@ -745,6 +753,7 @@ export class ViewBackend {
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followLook();
         void this.readPanels();
+        void this.readCommandSwitch();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
@@ -843,9 +852,35 @@ export class ViewBackend {
     op: CommandRelayOp,
     input: Record<string, unknown>,
   ): Promise<CommandRelayAnswer> {
-    if (!listsChange(this.link.state().homeChanges, COMMAND_RELAY))
+    const { homeChanges } = this.link.state();
+    // Before a first welcome the home's changes are unknown: the link's own
+    // out-of-reach error answers, never a word that it is older.
+    if (homeChanges !== null && !listsChange(homeChanges, COMMAND_RELAY))
       throw new Error(COMMAND_RELAY_WORDS.noRelay);
     return commandRelayAnswerSchema.parse(await this.link.invoke("inf:command:op", [op, input]));
+  }
+
+  /**
+   * Whether the command's switch there was last heard on: the inbox's row,
+   * kept and not paused, in the first mate's integrations list, read at each
+   * welcome and followed by its push. False until heard.
+   */
+  commandOn(): boolean {
+    return this.commandSwitch;
+  }
+
+  private heardCommandSwitch(payload: unknown): void {
+    const heard = INBOX_ROWS.safeParse(payload);
+    if (!heard.success) return;
+    this.commandSwitch = heard.data.integrations.some((row) => row.kind === "inbox" && !row.paused);
+  }
+
+  private async readCommandSwitch(): Promise<void> {
+    try {
+      this.heardCommandSwitch(await this.link.invoke("inf:integrations:list", []));
+    } catch {
+      // Out of reach: the next welcome reads it.
+    }
   }
 
   thisMac(): ThisMac {

@@ -55,16 +55,47 @@ import type { CaptainOpInput, InboxOpInput } from "./protocol";
  * with `reloaded`.
  */
 
-const INBOX_OFF_WORDS = `${INFINITARY_COMMAND} is off in Settings → Integrations.`;
+/** The next step for a command whose switch is off. */
+export const INBOX_OFF_HELP = "Turn it on in Settings → Integrations";
+
+/** What a command answers while its switch in Settings, Integrations, is off. */
+export const INBOX_OFF_WORDS = `${INFINITARY_COMMAND} is off in Settings → Integrations.`;
 
 export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
 
 const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
 
 /** A refusal `person` answers: its words, and a help line when there is a next step. */
-type Refusal = { refused: string; help?: string };
+export type Refusal = { refused: string; help?: string };
 
-const UNREAD: Refusal = { refused: CALLER_UNREAD, help: `Run ${INFINITARY_COMMAND} again` };
+export const UNREAD: Refusal = { refused: CALLER_UNREAD, help: `Run ${INFINITARY_COMMAND} again` };
+
+/**
+ * The refusal for a request whose other end is the crew's - a program the
+ * app started (`appPid`), one in a crewmate shell's group (`shells`), or one
+ * under another process the crew runs in (`alsoPids`) - or whose caller the
+ * system could not name. Shared by the first mate's door and a window app's.
+ */
+export async function crewRefusalOf(
+  request: IncomingMessage,
+  options: {
+    appPid?: number;
+    alsoPids?: readonly number[];
+    shells?: (group: number) => ShellGroup | undefined;
+  },
+): Promise<Refusal | undefined> {
+  const { remotePort, localPort } = request.socket;
+  const reading = await loopbackCaller(
+    { clientPort: Number(remotePort), serverPort: Number(localPort) },
+    {
+      appPid: options.appPid ?? process.pid,
+      ...(options.alsoPids ? { alsoPids: options.alsoPids } : {}),
+      ...(options.shells ? { shells: options.shells } : {}),
+    },
+  );
+  if (reading.status === "checked") return reading.crew ? { refused: CREW_REFUSED } : undefined;
+  return reading.status === "unreadable" ? UNREAD : undefined;
+}
 
 /** Whether `infinitary-axi` reaches a core request at all, read or change. */
 export function commandReaches(channel: CoreInvokeChannel): boolean {
@@ -314,7 +345,7 @@ export class CommandDoor {
                   // turn-on, nor after Delete in Data (the captain's answer on F17).
                   help: inbox.kept
                     ? "Turn it on in Settings → Integrations; your saved notes stay"
-                    : "Turn it on in Settings → Integrations",
+                    : INBOX_OFF_HELP,
                 }),
         );
       });
@@ -327,15 +358,12 @@ export class CommandDoor {
    * name. A system the app cannot read callers on leaves the launcher's own
    * check, of a task shell's key, as the only one.
    */
-  private async crewRefusal(request: IncomingMessage): Promise<Refusal | undefined> {
-    const { remotePort, localPort } = request.socket;
+  private crewRefusal(request: IncomingMessage): Promise<Refusal | undefined> {
     const { crewShell } = this.options;
-    const reading = await loopbackCaller(
-      { clientPort: Number(remotePort), serverPort: Number(localPort) },
-      { appPid: this.options.appPid ?? process.pid, ...(crewShell ? { shells: crewShell } : {}) },
-    );
-    if (reading.status === "checked") return reading.crew ? { refused: CREW_REFUSED } : undefined;
-    return reading.status === "unreadable" ? UNREAD : undefined;
+    return crewRefusalOf(request, {
+      ...(this.options.appPid === undefined ? {} : { appPid: this.options.appPid }),
+      ...(crewShell ? { shells: crewShell } : {}),
+    });
   }
 
   /**

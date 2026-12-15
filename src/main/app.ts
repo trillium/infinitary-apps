@@ -20,6 +20,7 @@ import { type Core, startCore } from "@core/index";
 import { HomeTrail } from "@core/interactionTrail/homeTrail";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
+import { readShellGroups, SHELL_GROUPS_FILE } from "@core/placed/shellGroups";
 import { dataFolderRefusal } from "@core/storage/dataFolderRefusal";
 import { clearPrivateTemp, keepDataFolderPrivate } from "@core/storage/ownerOnly";
 import {
@@ -975,7 +976,7 @@ export async function startApp(
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
         windowRuns: (ask) => windowRuns.ask(ask),
-        windowDoor: async (relay) => {
+        windowDoor: async (relay, commandOn) => {
           const paths = appPathsFor(dataDir);
           const channel = await AxiChannel.open({
             spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
@@ -993,6 +994,8 @@ export async function startApp(
               relay,
               windowOpen: mainWindowOpen,
               workRun: () => folderHolder(work.place.dataDir),
+              shells: () => readShellGroups(join(work.place.dataDir, SHELL_GROUPS_FILE)),
+              commandOn,
             });
             return {
               close: () => {

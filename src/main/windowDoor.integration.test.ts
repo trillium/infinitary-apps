@@ -1,8 +1,10 @@
 import { type ChildProcess, execFile, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { AxiChannel } from "@core/axi/channel";
-import { CREW_REFUSED } from "@core/axi/commandDoor";
+import { CREW_REFUSED, INBOX_OFF_WORDS } from "@core/axi/commandDoor";
+import { openLocalDoor, readLocalDoor } from "@core/connection/localDoor";
+import { createKeyIdentity } from "@core/devices/identity";
 import { forkChildProcess } from "@core/sql/forkChildProcess";
 import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import { LOCAL_DOOR_FILES } from "@shared/connection";
@@ -47,6 +49,9 @@ type Stand = {
   relayed: { op: CommandRelayOp; input: Record<string, unknown> }[];
   open: boolean;
   workRun: number | null;
+  /** The process group a crewmate shell left, as the work run kept it. */
+  group: number | null;
+  on: boolean;
   appPid: number;
   answer: CommandRelayAnswer;
   door: WindowDoor;
@@ -61,6 +66,8 @@ async function standUp(appPid = 2 ** 22 - 1): Promise<Stand> {
     relayed: [],
     open: true,
     workRun: null,
+    group: null,
+    on: true,
     appPid,
     answer: { ok: true, data: { value: { echoed: true } } },
     door: undefined as never,
@@ -80,23 +87,21 @@ async function standUp(appPid = 2 ** 22 - 1): Promise<Stand> {
     },
     windowOpen: () => stand.open,
     workRun: () => stand.workRun,
+    shells: () => (group) =>
+      group === stand.group ? { owner: "a-task", shellEnded: true } : undefined,
+    commandOn: () => stand.on,
     appPid: stand.appPid,
   });
   return stand;
 }
 
 /** The command as a person's own shell runs it, from this test's own process. */
-function run(
-  stand: Stand,
-  args: string[],
-  from: { parent?: ChildProcess } = {},
-): Promise<{ stdout: string; exitCode: number }> {
+function run(stand: Stand, args: string[]): Promise<{ stdout: string; exitCode: number }> {
   const env = {
     PATH: process.env.PATH ?? "",
     HOME: scratchDir("infinitary-window-door-home-"),
     INFINITARY_DATA: stand.data,
   };
-  if (from.parent) return Promise.reject(new Error("use underWorkRun"));
   return new Promise((done) => {
     execFile(
       "/bin/sh",
@@ -132,7 +137,7 @@ function underProcess(
 
 describe("the window's own door: its files", () => {
   // FORK-435 door-everywhere (1): the folder 0700, its files 0600, emptied at start, removed at quit.
-  it("opens the three files at 0600 in a 0700 folder, empties a stale one, and removes it at close", async () => {
+  it("opens its files at 0600 in a 0700 folder, empties a stale one, and removes it at close", async () => {
     const data = scratchDir("infinitary-window-door-files-");
     const dir = join(data, "local-door");
     mkdirSync(dir, { recursive: true });
@@ -143,9 +148,15 @@ describe("the window's own door: its files", () => {
       windowRuns: async () => ({ ran: true, message: "ran" }),
       relay: async () => ({ ok: true, data: {} }),
       windowOpen: () => true,
+      commandOn: () => true,
     });
     expect(readdirSync(dir).sort()).toEqual(
-      [LOCAL_DOOR_FILES.address, LOCAL_DOOR_FILES.key, LOCAL_DOOR_FILES.pin].sort(),
+      [
+        LOCAL_DOOR_FILES.address,
+        LOCAL_DOOR_FILES.key,
+        LOCAL_DOOR_FILES.pin,
+        LOCAL_DOOR_FILES.window,
+      ].sort(),
     );
     expect(statSync(dir).mode & 0o777).toBe(0o700);
     for (const name of readdirSync(dir)) expect(statSync(join(dir, name)).mode & 0o777).toBe(0o600);
@@ -165,6 +176,7 @@ describe("the window's own door: its files", () => {
       windowRuns: async () => ({ ran: true, message: "ran" }),
       relay: async () => ({ ok: true, data: {} }),
       windowOpen: () => true,
+      commandOn: () => true,
     });
     const next = await import("node:fs").then((fs) =>
       fs.readFileSync(join(first.data, "local-door", LOCAL_DOOR_FILES.key), "utf8"),
@@ -317,22 +329,36 @@ describe("the window's own door: no window, and the crew", () => {
   });
 
   it("refuses a program this app started", async () => {
-    const stand = await standUp();
-    // The app's own process is the one holding the connection's other end.
-    stand.workRun = null;
-    const parent = spawn("/bin/sh", ["-c", "sleep 30"]);
-    const door = await WindowDoor.open({
-      dir: join(stand.data, "local-door"),
-      channel,
-      windowRuns: async () => ({ ran: true, message: "ran" }),
-      relay: async () => ({ ok: true, data: {} }),
-      windowOpen: () => true,
-      appPid: process.pid,
-    });
+    // The test's own process holds the connection's other end through the launcher's child.
+    const stand = await standUp(process.pid);
     const answered = await run(stand, ["window", "run", "cards.done"]);
     expect(answered.stdout).toContain(CREW_REFUSED);
-    door.close();
-    parent.kill();
+    expect(stand.asked).toEqual([]);
+    stand.door.close();
+  });
+
+  // door-everywhere (4): a program a crewmate's shell left running, whose shell is gone and whose parent is the system's.
+  it("refuses a program a crewmate's shell left running in its group after the shell ended", async () => {
+    const stand = await standUp();
+    const out = join(stand.data, "left-running.out");
+    const shell = spawn(
+      "/bin/sh",
+      ["-c", `('${join(BIN_DIR, COMMAND)}' window run cards.done > '${out}' 2>&1 &) ; exit 0`],
+      {
+        detached: true,
+        env: {
+          PATH: process.env.PATH ?? "",
+          HOME: scratchDir("infinitary-window-door-home-"),
+          INFINITARY_DATA: stand.data,
+        },
+      },
+    );
+    stand.group = shell.pid ?? null;
+    await vi.waitFor(() => expect(existsSync(out) && readFileSync(out, "utf8")).toContain("crew"), {
+      timeout: 15_000,
+    });
+    expect(readFileSync(out, "utf8")).toContain(CREW_REFUSED);
+    expect(stand.asked).toEqual([]);
     stand.door.close();
   });
 
@@ -345,30 +371,44 @@ describe("the window's own door: no window, and the crew", () => {
   });
 });
 
-const timings = process.env.WINDOW_DOOR_TIMINGS;
-describe("the window's own door: how long a window run takes", () => {
-  // door-everywhere (6): the median and slowest of 50 runs through the launcher, curl and a command process.
-  it.skipIf(!timings)(
-    "times 50 window run calls through the door",
-    async () => {
-      const stand = await standUp();
-      const ms: number[] = [];
-      for (let i = 0; i < 50; i += 1) {
-        const started = performance.now();
-        const answered = await run(stand, ["window", "run", "cards.done"]);
-        ms.push(performance.now() - started);
-        expect(answered.exitCode).toBe(0);
-      }
-      ms.sort((a, b) => a - b);
-      const report = {
-        calls: ms.length,
-        medianMs: Math.round(((ms[24] ?? 0) + (ms[25] ?? 0)) / 2),
-        slowestMs: Math.round(ms.at(-1) ?? 0),
-        fastestMs: Math.round(ms[0] ?? 0),
-      };
-      writeFileSync(timings as string, `${JSON.stringify(report)}\n`);
-      stand.door.close();
-    },
-    120_000,
-  );
+describe("the window's own door: the command's switch", () => {
+  // The switch in Settings, Integrations, is the command's: off, every verb is refused (docs/axi-commands.md).
+  it("refuses a window command and a note while the switch is off or not yet heard, and sends nothing", async () => {
+    const stand = await standUp();
+    stand.on = false;
+    const ran = await run(stand, ["window", "run", "cards.done"]);
+    expect(ran.exitCode).toBe(1);
+    expect(ran.stdout).toContain(INBOX_OFF_WORDS);
+    const noted = await run(stand, ["note", "hello"]);
+    expect(noted.exitCode).toBe(1);
+    expect(stand.asked).toEqual([]);
+    expect(stand.relayed).toEqual([]);
+    stand.on = true;
+    expect((await run(stand, ["window", "run", "cards.done"])).exitCode).toBe(0);
+    stand.door.close();
+  });
+});
+
+describe("the window's own door: the folder it shares with a first mate's door", () => {
+  // A window's door must never read as a first mate (Take over and moving the first mate here ask the folder).
+  it("marks its folder as a window's, which a first mate's door does not", async () => {
+    const stand = await standUp();
+    const dir = join(stand.data, "local-door");
+    expect(readLocalDoor(dir)?.window).toBe(true);
+    stand.door.close();
+    const first = openLocalDoor(dir, "127.0.0.1:1", createKeyIdentity("a first mate").cert);
+    expect(readLocalDoor(dir)?.window).toBe(false);
+    first.close();
+  });
+
+  it("leaves the files of a door that opened there since, when it closes", async () => {
+    const stand = await standUp();
+    const dir = join(stand.data, "local-door");
+    const first = openLocalDoor(dir, "127.0.0.1:1", createKeyIdentity("a first mate").cert);
+    const key = readFileSync(join(dir, LOCAL_DOOR_FILES.key), "utf8");
+    stand.door.close();
+    expect(readFileSync(join(dir, LOCAL_DOOR_FILES.key), "utf8")).toBe(key);
+    first.close();
+    expect(existsSync(dir)).toBe(false);
+  });
 });

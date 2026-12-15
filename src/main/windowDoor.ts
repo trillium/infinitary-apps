@@ -4,16 +4,21 @@ import { createServer, type Server } from "node:https";
 import type { AddressInfo } from "node:net";
 import { type AxiChannel, CaptainInvalid, type CaptainTool } from "@core/axi/channel";
 import {
-  CREW_REFUSED,
   channelsAnswer,
+  crewRefusalOf,
+  INBOX_OFF_HELP,
+  INBOX_OFF_WORDS,
   parsedArguments,
   RELAYED_CHANNELS,
+  type Refusal,
+  UNREAD,
 } from "@core/axi/commandDoor";
 import type { CaptainOpInput, InboxOpInput } from "@core/axi/protocol";
+import { refusedCommand } from "@core/connection/commandAdmission";
 import { type OpenLocalDoor, openLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
-import { loopbackCaller } from "@core/placed/loopbackCaller";
+import type { ShellGroup } from "@core/placed/shellGroups";
 import type { ViewWindows } from "@core/viewWindows";
 import { windowRunChannels } from "@core/windowRunChannels";
 import {
@@ -62,6 +67,13 @@ export type WindowDoorOptions = {
   workRun?: () => number | null;
   /** This app's own process, whose programs are the crew's. */
   appPid?: number;
+  /** The groups a crewmate's shell on this computer left, read afresh at each request. */
+  shells?: () => (group: number) => ShellGroup | undefined;
+  /**
+   * Whether the command's switch in Settings, Integrations, is on, as the
+   * first mate last said; false until it has said, so nothing runs unasked.
+   */
+  commandOn: () => boolean;
 };
 
 /** The name its key's certificate carries, which the launcher never reads: it pins the key. */
@@ -128,7 +140,7 @@ export class WindowDoor {
     const { port } = server.address() as AddressInfo;
     let opened: OpenLocalDoor;
     try {
-      opened = openLocalDoor(options.dir, `127.0.0.1:${port}`, identity.cert);
+      opened = openLocalDoor(options.dir, `127.0.0.1:${port}`, identity.cert, undefined, true);
     } catch (error) {
       server.close();
       throw error;
@@ -145,22 +157,13 @@ export class WindowDoor {
   }
 
   private handle(request: IncomingMessage, response: ServerResponse): void {
-    // i18n-exempt: a terminal answer to the command, which the first mate's own door words the same way
-    const refuse = (status: number, words: string): void => {
-      request.resume();
-      // i18n-exempt: a terminal answer to the command, which the first mate's own door words the same way
-      response
-        .writeHead(status, { "content-type": "text/plain; charset=utf-8", Connection: "close" })
-        .end(`1\nerror: ${words}\ncode: NO_CHANNEL\n`);
-    };
     const path = new URL(request.url ?? "/", "https://window").pathname;
-    // i18n-exempt: a terminal answer to the command, which the first mate's own door words the same way
-    if (request.headers.origin !== undefined) refuse(403, "No web page reaches this door.");
-    else if (path !== COMMAND_PATH) refuse(404, "This is not a request the command makes.");
-    else if (request.method !== "POST") refuse(405, "The command posts its request.");
-    else if (!this.door.admits(request))
-      refuse(401, "This key opens nothing now: Infinitary started again since it was read.");
-    else void this.serve(request, response);
+    if (path !== COMMAND_PATH) {
+      request.resume();
+      response.writeHead(404, { Connection: "close" }).end();
+    } else if (!refusedCommand(request, response, this.door.admits(request))) {
+      void this.serve(request, response);
+    }
   }
 
   private async serve(request: IncomingMessage, response: ServerResponse): Promise<void> {
@@ -188,28 +191,22 @@ export class WindowDoor {
     );
   }
 
-  /** What stops a request: no window to answer, the crew asking, or a caller the system could not name. */
-  private async refusal(
-    request: IncomingMessage,
-  ): Promise<"no-window" | { refused: string; help?: string } | undefined> {
+  /**
+   * What stops a request: no window to answer, the crew asking, a caller the
+   * system could not name, or the command's switch off or not yet heard.
+   */
+  private async refusal(request: IncomingMessage): Promise<"no-window" | Refusal | undefined> {
     if (!this.options.windowOpen()) return "no-window";
-    const { remotePort, localPort } = request.socket;
     const workRun = this.options.workRun?.() ?? null;
-    const reading = await loopbackCaller(
-      { clientPort: Number(remotePort), serverPort: Number(localPort) },
-      {
-        appPid: this.options.appPid ?? process.pid,
-        ...(workRun === null ? {} : { alsoPids: [workRun] }),
-      },
-    ).catch(() => ({ status: "unreadable" as const }));
-    if (reading.status === "checked") return reading.crew ? { refused: CREW_REFUSED } : undefined;
-    // i18n-exempt: a terminal answer to the command, which the first mate's own door words the same way
-    return reading.status === "unreadable"
-      ? {
-          refused: "Infinitary could not tell which program asked, so nothing was sent.",
-          help: `Run ${INFINITARY_COMMAND} again`,
-        }
-      : undefined;
+    const crew = await crewRefusalOf(request, {
+      ...(this.options.appPid === undefined ? {} : { appPid: this.options.appPid }),
+      ...(workRun === null ? {} : { alsoPids: [workRun] }),
+      ...(this.options.shells ? { shells: this.options.shells() } : {}),
+    }).catch((): Refusal => UNREAD);
+    if (crew) return crew;
+    return this.options.commandOn()
+      ? undefined
+      : { refused: INBOX_OFF_WORDS, help: INBOX_OFF_HELP };
   }
 
   /** This computer's own screens' window commands, answered as the first mate's core answers them. */

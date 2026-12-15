@@ -93,6 +93,7 @@ import {
   withoutFileKinds,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
+import { refusedCommand } from "./commandAdmission";
 import type { Client, Run } from "./connectionState";
 import type {
   ConnectionOptions,
@@ -1211,20 +1212,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       response: ServerResponse,
       door: { open: OpenLocalDoor | null },
     ) => {
-      const refuse = (status: number, words: string) => {
-        request.resume();
-        response
-          .writeHead(status, { "content-type": "text/plain; charset=utf-8", Connection: "close" })
-          .end(`1\nerror: ${words}\ncode: NO_CHANNEL\n`);
-      };
-      if (request.headers.origin !== undefined)
-        return refuse(403, "No web page reaches this door.");
-      if (request.method !== "POST") return refuse(405, "The command posts its request.");
-      if (!door.open?.admits(request) || !run)
-        return refuse(
-          401,
-          "This key opens nothing now: Infinitary started again since it was read.",
-        );
+      if (refusedCommand(request, response, !!door.open?.admits(request) && !!run)) return;
       options.command?.(request, response);
     };
 

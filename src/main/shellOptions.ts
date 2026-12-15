@@ -121,10 +121,10 @@ export type ShellOptions = {
   /**
    * Opens this window's own door for `infinitary-axi` while the window is a
    * view of a first mate on another computer, which sends each operation
-   * the window does not answer through `relay` (docs/connection.md, "The
+   * the window does not answer through `relay`, and `commandOn` says whether the command's switch is on there (docs/connection.md, "The
    * window's own door"). Absent, no command reaches this computer's window.
    */
-  windowDoor?: (relay: WindowDoorRelay) => Promise<{ close(): void }>;
+  windowDoor?: (relay: WindowDoorRelay, commandOn: () => boolean) => Promise<{ close(): void }>;
   broadcast: (channel: PushChannel, payload: unknown) => void;
   /** Join by its address with no first mate here (`shellSignIn`); absent, such a computer joins by link alone. */
   signIn?: () => AddressSignIn;

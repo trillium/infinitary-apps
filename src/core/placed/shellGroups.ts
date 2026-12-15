@@ -1,3 +1,5 @@
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { hostPlatform } from "../platform";
 import { TaskService } from "../tasks/taskService";
 import { descendsFrom, type ProcessReading, readProcesses } from "./processResources";
@@ -25,8 +27,25 @@ export class ShellGroups {
   private readonly groups = new Map<number, ShellGroup>();
   private readonly owners = new Map<string, Set<number>>();
 
-  /** `open` says whether an owner's task is still open; absent, every owner's is. */
-  constructor(private readonly open: (owner: string) => boolean = () => true) {}
+  /**
+   * `open` says whether an owner's task is still open; absent, every owner's
+   * is. `changed` hears the open groups after each change, so a program in
+   * another process can read them (`keepShellGroups`).
+   */
+  constructor(
+    private readonly open: (owner: string) => boolean = () => true,
+    private readonly changed?: (groups: ReadonlyMap<number, ShellGroup>) => void,
+  ) {}
+
+  private tell(): void {
+    if (!this.changed) return;
+    const live = new Map<number, ShellGroup>();
+    for (const group of this.groups.keys()) {
+      const shell = this.of(group);
+      if (shell) live.set(group, shell);
+    }
+    this.changed(live);
+  }
 
   /** A shell started leading `group` for `owner`, born at `started` when known; the answer marks its end. */
   add(group: number, owner: string, started?: string): () => void {
@@ -39,8 +58,10 @@ export class ShellGroups {
     const owned = this.owners.get(owner) ?? new Set<number>();
     owned.add(group);
     this.owners.set(owner, owned);
+    this.tell();
     return () => {
       shell.shellEnded = true;
+      this.tell();
     };
   }
 
@@ -55,6 +76,7 @@ export class ShellGroups {
       for (const group of this.owners.get(owner) ?? []) this.groups.delete(group);
       this.owners.delete(owner);
     }
+    this.tell();
   }
 }
 
@@ -62,11 +84,18 @@ export class ShellGroups {
  * The home's shell groups, each the crew's while its task is open and
  * forgotten once it closes or is removed.
  */
-export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): ShellGroups {
-  const groups = new ShellGroups((owner) => {
-    const record = tasks.get(owner);
-    return record !== undefined && !TaskService.isClosed(record);
-  });
+export function shellGroupsOf(
+  tasks: Pick<TaskService, "get" | "onChange">,
+  keepAt?: string,
+): ShellGroups {
+  const groups = new ShellGroups(
+    (owner) => {
+      const record = tasks.get(owner);
+      return record !== undefined && !TaskService.isClosed(record);
+    },
+    keepAt ? (live) => keepShellGroups(keepAt, live) : undefined,
+  );
+  if (keepAt) keepShellGroups(keepAt, new Map());
   tasks.onChange(({ taskIds, removed }) => groups.forgetClosed([...taskIds, ...removed]));
   return groups;
 }
@@ -120,4 +149,34 @@ export async function claimShellGroup(
   if (descendsFrom(leader.pid, options.appPid ?? process.pid, byPid) !== true) return false;
   groups.add(leader.pid, owner, leader.started);
   return true;
+}
+
+/** The file in a run's data folder that holds its open shell groups. */
+export const SHELL_GROUPS_FILE = "shell-groups.json";
+
+/**
+ * Writes the open groups to `path`, where a window app on the same computer
+ * reads them (`readShellGroups`): its door refuses a program a crewmate's
+ * shell left running, whose shell this run started. A failed write leaves the
+ * earlier file.
+ */
+export function keepShellGroups(path: string, groups: ReadonlyMap<number, ShellGroup>): void {
+  try {
+    mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
+    const temporary = `${path}.${process.pid}.tmp`;
+    writeFileSync(temporary, JSON.stringify([...groups]), { mode: 0o600 });
+    renameSync(temporary, path);
+  } catch (error) {
+    console.warn(`[shell-groups] could not keep the shell groups: ${String(error)}`);
+  }
+}
+
+/** The groups another run kept at `path`, read afresh at each call; none where unreadable. */
+export function readShellGroups(path: string): (group: number) => ShellGroup | undefined {
+  try {
+    const kept = new Map(JSON.parse(readFileSync(path, "utf8")) as [number, ShellGroup][]);
+    return (group) => kept.get(group);
+  } catch {
+    return () => undefined;
+  }
 }

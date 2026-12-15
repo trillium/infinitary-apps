@@ -1,5 +1,5 @@
 import { createHash, randomBytes, timingSafeEqual, X509Certificate } from "node:crypto";
-import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { IncomingMessage } from "node:http";
 import { join } from "node:path";
 import {
@@ -42,6 +42,8 @@ export type LocalDoorAddress = {
   readonly key: string;
   /** The run that opened the door, where it named itself; null for one that did not. */
   readonly run: LocalDoorRun | null;
+  /** Whether a window app opened it, which serves the command and runs no first mate. */
+  readonly window: boolean;
 };
 
 /** The run each socket dialed through a local door reached, where that door named it. */
@@ -91,6 +93,7 @@ export function openLocalDoor(
   address: string,
   cert: string,
   run?: LocalDoorRun,
+  window = false,
 ): OpenLocalDoor {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -110,6 +113,8 @@ export function openLocalDoor(
         `${JSON.stringify({ pid: run.pid, startedAt: run.startedAt })}\n`,
         { mode: 0o600, flag: "wx" },
       );
+    if (window)
+      writeFileSync(join(dir, LOCAL_DOOR_FILES.window), "\n", { mode: 0o600, flag: "wx" });
     writeFileSync(join(dir, LOCAL_DOOR_FILES.key), `${key}\n`, { mode: 0o600, flag: "wx" });
   } catch (error) {
     rmSync(dir, { recursive: true, force: true });
@@ -129,6 +134,14 @@ export function openLocalDoor(
     close: () => {
       if (closed) return;
       closed = true;
+      // Another door may have emptied the folder and written its own since
+      // (a first mate that started here): only this door's own key says the
+      // files are still this door's to remove.
+      try {
+        if (readFileSync(join(dir, LOCAL_DOOR_FILES.key), "utf8").trim() !== key) return;
+      } catch {
+        return;
+      }
       rmSync(dir, { recursive: true, force: true });
     },
   };
@@ -153,7 +166,7 @@ export function readLocalDoor(dir: string): LocalDoorAddress | null {
       before && after && before.pid === after.pid && before.startedAt === after.startedAt
         ? before
         : null;
-    return { address, pin, key, run };
+    return { address, pin, key, run, window: existsSync(join(dir, LOCAL_DOOR_FILES.window)) };
   } catch {
     return null;
   }
@@ -167,7 +180,7 @@ export function readLocalDoor(dir: string): LocalDoorAddress | null {
  */
 export async function dialLocalDoor(dir: string, timeoutMs?: number): Promise<WebSocket> {
   const door = readLocalDoor(dir);
-  if (!door) throw new Error("The first mate on this computer is not open.");
+  if (!door || door.window) throw new Error("The first mate on this computer is not open.");
   const socket = await pinnedSocket({ address: door.address }, door.pin, null, {
     relay: null,
     ...(timeoutMs === undefined ? {} : { timeoutMs }),

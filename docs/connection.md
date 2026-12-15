@@ -95,7 +95,11 @@ It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by i
 A Mac whose window controls a first mate elsewhere has no connection of its own, so its terminal's `infinitary-axi` would find no door.
 That window app opens one in the same place and shape (`WindowDoor`, `src/main/windowDoor.ts`): `<data folder>/local-door` with `address`, `pin` and `key`, the folder 0700 and the files 0600, emptied at start and removed at quit, so the launcher reads it unchanged (`docs/axi-commands.md`, "Infinitary from your terminal").
 It is open only while the window controls another first mate; the first mate's own door takes the folder when this Mac becomes the home again.
+The folder says whose door it is: the window's own door also writes a `window` file (0600), so a first mate running here is told by a door without one, and taking over or moving the first mate here, which ask the folder whether a first mate runs, never read the window's door as one.
+A door removes the folder only while its `key` is still this door's own, so a first mate that wrote its own files there since keeps them, and a switch away from controlling waits for a door still opening before it starts.
 
+- **The switch is the first mate's.**
+  The command's switch in Settings, Integrations, applies as at the first mate's door: the window follows it from the first mate's integrations list and its push, and refuses every verb while it is off or not yet heard, with no trip to ask.
 - **`window` verbs stay here.**
   `window run` and `window commands` for this computer, `--on here` or `--on browser` or no `--on`, are answered by this window's own main process (`WindowRuns`), with no trip to the first mate.
 - **Every other verb goes to the first mate.**
@@ -103,7 +107,7 @@ It is open only while the window controls another first mate; the first mate's o
   The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
   A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
 - **The crew is refused.**
-  `loopbackCaller` counts a program as the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door (`docs/axi-commands.md`, "Never the crew's").
+  `loopbackCaller` counts a program as the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps its open shell groups in `shell-groups.json` in its data folder (`keepShellGroups`), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "Never the crew's").
 - **No window open.**
   The door answers `Infinitary is not open on this computer.` with `NO_CHANNEL` and exit 1 while no window is open.
 
@@ -396,7 +400,8 @@ The names are open strings: a client ignores one it does not know, and a newer h
 
 - `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
-- `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused, and no window open.
+- `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's and one a crewmate's shell left running), the switch off, no window open, and another door's files kept when it closes.
+- `src/main/shell.windowDoor.test.ts`: the shell opening the door in a view and closing it on a switch, a switch while it opens and quit.
 - `src/core/axi/commandRelay.test.ts`: the first mate running a relayed verb as the captain, and refusing what a view may not ask.
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.

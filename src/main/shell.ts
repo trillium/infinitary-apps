@@ -863,11 +863,14 @@ export class Shell {
       return;
     }
     if (this.door || this.doorOpening) return;
-    this.doorOpening = open((op, input) => {
-      const mode = this.mode;
-      if (mode?.kind !== "view") throw new Error(COMMAND_RELAY_WORDS.noFirstMate);
-      return mode.view.relayCommand(op, input);
-    })
+    this.doorOpening = open(
+      (op, input) => {
+        const mode = this.mode;
+        if (mode?.kind !== "view") throw new Error(COMMAND_RELAY_WORDS.noFirstMate);
+        return mode.view.relayCommand(op, input);
+      },
+      () => this.mode?.kind === "view" && this.mode.view.commandOn(),
+    )
       .then((door) => {
         if (this.mode?.kind === "view") this.door = door;
         else door.close();
@@ -1213,8 +1216,12 @@ export class Shell {
   /** Changes mode; the windows start again for the new one unless `keepWindows` (the same home, carried on). */
   private switchTo(change: () => Promise<void>, keepWindows = false): Promise<void> {
     this.switching = (async () => {
-      // The first mate that may start here opens the connection's door in this door's folder.
-      if (this.mode?.kind === "view") this.closeDoor();
+      // The first mate that may start here opens the connection's door in this
+      // door's folder: wait for a door still opening, so none is kept over it.
+      if (this.mode?.kind === "view") {
+        await this.doorOpening;
+        this.closeDoor();
+      }
       try {
         await change();
       } finally {

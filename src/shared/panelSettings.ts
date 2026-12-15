@@ -142,6 +142,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "crew-simple-only": { unreadable: "unchecked" },
   "crew-reasoning": { unreadable: "unchecked" },
   "crew-slots-reset": { unreadable: "unchecked" },
+  "model-use-when": { unreadable: "unchecked" },
   "model-pins": { unreadable: "unchecked" },
   "decision-model": { unreadable: "unchecked" },
   "refresh-usage": { unreadable: "read" },

@@ -153,17 +153,20 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   // The room the project row may open into: between what the bar holds at
-  // its start and its buttons, which right to left are at its left.
+  // its start and its buttons, which right to left are at its left, or the
+  // whole bar inside its padding, which clears the window's own buttons.
   const room = useCallback((): BarRoom | null => {
     const bar = barRef.current;
     const start = startRef.current?.getBoundingClientRect();
     const end = endRef.current?.getBoundingClientRect();
     if (!bar || !start || !end) return null;
-    const { left } = bar.getBoundingClientRect();
+    const { left, width } = bar.getBoundingClientRect();
+    const { direction, paddingLeft, paddingRight } = getComputedStyle(bar);
     const span = (from: number, to: number) => ({ left: from - left, right: to - left });
-    return getComputedStyle(bar).direction === "rtl"
-      ? { beside: span(end.right, start.left), whole: span(end.left, start.left) }
-      : { beside: span(start.right, end.left), whole: span(start.right, end.right) };
+    return {
+      beside: direction === "rtl" ? span(end.right, start.left) : span(start.right, end.left),
+      whole: { left: parseFloat(paddingLeft), right: width - parseFloat(paddingRight) },
+    };
   }, []);
   return (
     <div
@@ -188,7 +191,11 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         } as React.CSSProperties
       }
     >
-      <div ref={startRef} style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <div
+        ref={startRef}
+        style={{ display: "flex", alignItems: "center", gap: 10 }}
+        data-topbar-start
+      >
         {view === "settings" && (
           <IconButton
             label={m.shellTopBarBack()}

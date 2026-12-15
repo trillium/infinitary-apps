@@ -1,11 +1,14 @@
+import type { ThisMac } from "@shared/devices";
 import type { InvokeResponse } from "@shared/ipc";
 import type { UpdateStatus } from "@shared/update";
 import { DEFAULT_USAGE_QUERY } from "@shared/usage";
 import { afterEach, expect, test, vi } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
+import { refreshUpdateStatus } from "../../src/renderer/src/app/updateState";
 import { type Answers, fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { windowBox, within } from "./layout";
+import { all, atRest, menuItems, nameOf, one, openMore, phase, press, taken } from "./projectRow";
 import { messageBox } from "./prompt";
 import { APP_WINDOW, openWindow } from "./window";
 
@@ -13,7 +16,8 @@ import { APP_WINDOW, openWindow } from "./window";
 // top bar's buttons, so a tap on its +N pill opened the update notice and its
 // closing arrow could not be pressed. Every pill of the row, its +N pill and
 // its closing arrow can be read and tapped whole, with the buttons the bar
-// holds in December and in a right-to-left language too.
+// holds in December, on a page whose computer controls another one's first
+// mate and in a right-to-left language too.
 
 const PHONE = { width: 402, height: 874 };
 
@@ -40,21 +44,21 @@ const UPDATE: UpdateStatus = {
   upgradeCommand: "brew upgrade",
 };
 
+/** A computer that controls the first mate on another, whose name the bar's start then says. */
+const CONTROLS: ThisMac = {
+  role: "view",
+  name: "Mac mini",
+  address: "192.168.1.20",
+  joinedAt: Date.now() - 3_600_000,
+  contact: "in-reach",
+  readOnly: null,
+  heardAt: Date.now(),
+  caughtUp: 0,
+};
+
 afterEach(() => {
   vi.useRealTimers();
 });
-
-const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
-
-function one(selector: string): HTMLElement {
-  const [found] = all(selector);
-  if (!found) throw new Error(`The window drew no ${selector}`);
-  return found;
-}
-
-const press = (selector: string) => userEvent.click(page.elementLocator(one(selector)));
-
-const phase = () => one("[data-project-focus]").dataset.projectFocus;
 
 /** The bar's own buttons, one per item: a closed panel keeps its buttons in the page beside its own. */
 const buttons = () =>
@@ -63,20 +67,6 @@ const buttons = () =>
   );
 
 const shown = (element: HTMLElement) => getComputedStyle(element).visibility === "visible";
-
-const nameOf = (element: HTMLElement) =>
-  element.getAttribute("aria-label") ?? element.textContent ?? "";
-
-/** The places on a control a finger may land that something else takes, or none. */
-function taken(control: HTMLElement): string[] {
-  const { left, right, top, bottom } = control.getBoundingClientRect();
-  const [x, y] = [(left + right) / 2, (top + bottom) / 2];
-  const places = { middle: [x, y], start: [left + 6, y], end: [right - 6, y], top: [x, top + 3] };
-  return Object.entries(places).flatMap(([place, [px = 0, py = 0]]) => {
-    const hit = document.elementFromPoint(px, py)?.closest<HTMLElement>("button");
-    return hit === control ? [] : [`${place} by ${hit ? nameOf(hit) : "nothing to press"}`];
-  });
-}
 
 /** Every control drawn in the row and the bar lies in the page and takes a tap anywhere on it. */
 function readsWhole(when: string): void {
@@ -97,17 +87,6 @@ const inRow = () =>
     .map((pill) => pill.dataset.projectFocusOption)
     .slice(1);
 
-/** The row and the bar's buttons at rest: no glide or fade still plays. */
-async function atRest() {
-  await expect
-    .poll(() =>
-      one("[data-topbar]")
-        .getAnimations({ subtree: true })
-        .filter((animation) => animation.playState !== "finished"),
-    )
-    .toEqual([]);
-}
-
 async function openRow() {
   await press("[data-project-focus-pill]");
   await expect.poll(phase).toBe("open");
@@ -123,14 +102,8 @@ async function foldRow() {
 /** Opens the +N pill's menu, whole in the page, with each project the row leaves out. */
 async function openMenu(when: string) {
   const left = PROJECTS.map((project) => project.key).filter((key) => !inRow().includes(key));
-  await press("[data-project-focus-more]");
-  await expect.poll(() => all("[data-project-focus-menu]")).toHaveLength(1);
-  const menu = one("[data-project-focus-menu]");
-  expect(
-    [...menu.querySelectorAll<HTMLElement>("button")].map(
-      (item) => item.dataset.projectFocusOption,
-    ),
-  ).toEqual(left);
+  const menu = await openMore();
+  expect(menuItems(menu).map((item) => item.dataset.projectFocusOption)).toEqual(left);
   expect(within(menu.getBoundingClientRect(), windowBox()), `the menu, ${when}`).toEqual([]);
 }
 
@@ -145,9 +118,10 @@ test("on a phone's page every control of the open project row can be tapped besi
   >;
   const usage = await usageOf(DEFAULT_USAGE_QUERY);
   let finishedEver = 0;
+  let update: UpdateStatus = { ...UPDATE, latestVersion: null, updateAvailable: false };
   const bridge = fakeBridge({
     ...seeded,
-    "inf:update:status": UPDATE,
+    "inf:update:status": () => update,
     "inf:usage:summary": () => ({ ...usage, finishedEver }),
     // The window saves the project it is focused on.
     "inf:settings:layout:set": (layout) => layout,
@@ -163,6 +137,23 @@ test("on a phone's page every control of the open project row can be tapped besi
   await expect.poll(() => messageBox()?.disabled).toBe(false);
   bridge.push("inf:tasks", board);
   await expect.poll(() => all("[data-project-focus-pill]")).toHaveLength(1);
+
+  // Section: with no update waiting, the focused project keeps its pill
+  // without its counts, and the rest go behind the +N pill.
+  await openRow();
+  await openMenu("with no update waiting");
+  await press('[data-project-focus-menu] [data-project-focus-option="WEB"]');
+  await expect.poll(phase).toBe("closed");
+  await openRow();
+  readsWhole("focused on a short name");
+  expect(inRow()).toEqual(["WEB"]);
+  expect(one('[data-project-focus-option="WEB"]').getAttribute("aria-checked")).toBe("true");
+  expect(buttons().filter(shown)).toHaveLength(buttons().length);
+  await press('[data-project-focus-option="all"]');
+  await expect.poll(phase).toBe("closed");
+
+  update = UPDATE;
+  await refreshUpdateStatus();
   await expect.poll(() => buttons().map(nameOf)).toContain("Update available: 0.1.31");
   const held = buttons().length;
 
@@ -190,6 +181,20 @@ test("on a phone's page every control of the open project row can be tapped besi
   await userEvent.keyboard("{Escape}");
   await press('[data-project-focus-option="all"]');
   await expect.poll(phase).toBe("closed");
+
+  // Section: on a page whose computer controls another, the line that says so
+  // takes the bar's start, and steps aside with the buttons.
+  bridge.push("inf:devices:this-mac", CONTROLS);
+  await expect.poll(() => all("[data-remote-control]")).toHaveLength(1);
+  await press("[data-project-focus-pill] .fm-pf-arrow");
+  await expect.poll(phase).toBe("open");
+  await atRest();
+  readsWhole("while its computer controls another");
+  expect([one("[data-remote-control]"), ...buttons()].filter(shown)).toEqual([]);
+  await foldRow();
+  expect([one("[data-remote-control]"), ...buttons()].filter(shown)).toHaveLength(held + 1);
+  bridge.push("inf:devices:this-mac", { role: "home", left: null });
+  await expect.poll(() => all("[data-remote-control]")).toHaveLength(0);
 
   // Section: Wrapped's labelled button leaves no room for the row beside it,
   // so the bar's buttons step aside while the row is open and come back.

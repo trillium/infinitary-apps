@@ -34,7 +34,7 @@ type Span = { left: number; right: number };
 export type BarRoom = {
   /** Between what the bar holds at its start and its buttons. */
   beside: Span;
-  /** The same with the buttons' own place, for a row nothing else makes fit. */
+  /** The whole bar, for a row nothing else makes fit: everything else it holds steps aside. */
   whole: Span;
 };
 
@@ -57,7 +57,7 @@ type Placement = {
   shown: readonly string[];
   /** The pills leave their counts out. */
   tight: boolean;
-  /** The row takes the bar's buttons' place, and they step aside while it is open. */
+  /** The row takes the whole bar, and what else it holds steps aside while it is open. */
   covers: boolean;
   /** Each drawn item's start, px from its place: "all", project ids, "more", "fold". */
   from: Readonly<Record<string, number>>;
@@ -73,7 +73,7 @@ type Fit = { shown: readonly string[]; tight: boolean; covers: boolean; width: n
  * row"). Projects go behind the +N pill from the end; when All projects, the
  * focused project and +N are still too wide, the pills leave their counts
  * out, then the focused project goes behind +N too, and last the row takes
- * the buttons' place.
+ * the whole bar.
  */
 function fitRow(
   ids: readonly string[],

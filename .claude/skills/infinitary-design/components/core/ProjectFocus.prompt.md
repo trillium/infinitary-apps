@@ -13,8 +13,8 @@ After that, a quiet mono `--text-xs` `--fg-3` tail, "2 waiting elsewhere", count
 A radio group, "Focus on a project": All projects, then one pill per project in the task board's order, 6px apart, each with its counts.
 The checked pill has the focused pill's accent; a project with nothing waiting, working or idle has its name in `--fg-3`.
 The row is centred on the bar, the same line as the folded pill, and held 12px inside the room between the bar's two groups when it is wider.
-A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`), held 12px inside the bar.
-Where even All projects, the focused project and +N are too wide, as on a phone's page, the pills drop their counts, then the focused project goes behind +N, which wears the focused pill's accent, and last the bar's buttons fade out over `--dur-fast` while the row is open.
+A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`), held 12px inside the bar and 12px above the page's end, where a longer list scrolls.
+Where even All projects, the focused project and +N are too wide, as on a phone's page, the pills drop their counts, then the focused project goes behind +N, which wears the focused pill's accent, and last the row takes the whole bar: both its groups fade out over `--dur-fast` while the row is open.
 No control of the row is ever drawn under a button or past the bar.
 The row ends in a 26px icon button, the same chevron turned back to point left, Close the project row, with the key Esc.
 

@@ -103,16 +103,17 @@
 }
 
 /*
- * A room too narrow for the row at all: the bar's buttons step aside while
- * it is open, and come back as it folds.
+ * A room too narrow for the row at all: what the bar holds at its start and
+ * its buttons step aside while it is open, and come back as it folds.
  */
-[data-topbar-actions] {
+:is([data-topbar-start], [data-topbar-actions]) {
   transition:
     opacity var(--dur-fast),
     visibility var(--dur-fast);
 }
 
-[data-topbar]:has([data-project-focus="open"][data-pf-covers]) [data-topbar-actions] {
+[data-topbar]:has([data-project-focus="open"][data-pf-covers])
+  :is([data-topbar-start], [data-topbar-actions]) {
   opacity: 0;
   visibility: hidden;
 }
@@ -166,6 +167,10 @@
   position: absolute;
   top: 44px;
   z-index: 5;
+  box-sizing: border-box;
+  /* Down to 12px above the page's end; a longer list scrolls. */
+  max-height: calc(100dvh - 44px - 12px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -177,6 +182,7 @@
 }
 
 .fm-pf-item {
+  flex: none; /* a long list scrolls: in the capped menu its items would shrink instead */
   display: flex;
   align-items: center;
   justify-content: space-between;

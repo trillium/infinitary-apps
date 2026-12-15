@@ -23,4 +23,4 @@ Upstream main 9d6fd513b has the project focus itself (src/renderer/src/app/proje
 
 ## For the merge
 
-Keep. The Projects group sits in CommandSearch.tsx beside upstream's `useProjectFocus` import; keep both.
+Keep. The conflict is in CommandSearch.tsx at `const { projectNames } = useProjectFocus();`: upstream adds `shown: projectsShown` (used by its `projects: projectsShown || ...` line), while the fork writes `const focus = useProjectFocus()`. Keep both: upstream's `shown` and the fork's `focus`, with the Projects group reading the fork's rows. Upstream also edits docs/project-focus.md, docs/keyboard.md, docs-site projects.md and tests/e2e/project-focus.spec.ts; keep its changes beside this commit's.

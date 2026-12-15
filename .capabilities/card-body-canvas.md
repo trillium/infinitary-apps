@@ -23,4 +23,7 @@ Upstream main 9d6fd513b has no canvas.ts or frameCanvasScript.ts, and its card f
 
 ## For the merge
 
-Keep. frameScript.ts and bridge.ts are edited where upstream's card frame and plugin bridge also change; keep both sides' additions.
+Keep. Upstream has changed these files since 7fdd090c2 where this commit also edits them; keep both sides' additions in each:
+- src/shared/plugins/frameScript.ts and bridge.ts: this commit's canvas hooks sit beside upstream's card frame and plugin bridge edits.
+- src/renderer/src/cards/prototypeSrcdoc.ts and src/shared/plugins/framePictureScript.ts: this commit's canvas changes and upstream's edits to the same frame text.
+- docs/card-authoring.md (13 upstream commits): keep the canvas section beside upstream's new text.

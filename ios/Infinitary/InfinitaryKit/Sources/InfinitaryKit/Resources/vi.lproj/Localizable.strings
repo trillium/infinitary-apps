@@ -840,6 +840,13 @@
 "cardOverlayHide" = "Ẩn các thẻ";
 "cardOverlayNothing" = "Không có thẻ nào đang chờ";
 "cardOverlayOpensWindow" = "Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.";
+"cardPageEnd" = "Kết thúc trang";
+"cardPageNoteClosedMark" = "đã đóng";
+"cardPageNoteLead" = "Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.";
+"cardPageNoteMeta" = "Trang thẻ";
+"cardPageNoteTitle" = "Thẻ cần quyết định: %1$@";
+"cardPageOpen" = "Mở trang";
+"cardPageOpenRefused" = "Thiết bị này không mở được địa chỉ của trang.";
 "cardPastMark" = "Đã qua";
 "cardPastMeta" = "thẻ đã qua";
 "cardPastSentLead" = "Đã gửi cùng lựa chọn của bạn:";

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "gather-cards-onto-one-page",
+      "reason": "Held: agents get a tool that gathers chosen cards onto one page, but it refuses every call until the page that opens them is served, so no note reaches a person yet; the change that serves the page carries the note people read."
+    }
+  ]
+}

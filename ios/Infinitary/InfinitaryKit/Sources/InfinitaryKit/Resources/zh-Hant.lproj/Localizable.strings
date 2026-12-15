@@ -840,6 +840,13 @@
 "cardOverlayHide" = "隱藏卡片";
 "cardOverlayNothing" = "沒有等待中的卡片";
 "cardOverlayOpensWindow" = "這個選項會打開 Infinitary 的視窗，請在那裡選擇。";
+"cardPageEnd" = "結束頁面";
+"cardPageNoteClosedMark" = "已關閉";
+"cardPageNoteLead" = "這些卡片在同一個私密頁面上，你可以在那裡逐張決定。";
+"cardPageNoteMeta" = "卡片頁面";
+"cardPageNoteTitle" = "待決定的卡片：%1$@";
+"cardPageOpen" = "開啟頁面";
+"cardPageOpenRefused" = "此裝置無法開啟該頁面的位址。";
 "cardPastMark" = "過去";
 "cardPastMeta" = "過去的卡片";
 "cardPastSentLead" = "隨你的選擇送出：";

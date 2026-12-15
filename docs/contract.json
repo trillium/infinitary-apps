@@ -32145,7 +32145,9 @@
                               "answer-run-card",
                               "connector-allow",
                               "connector-decline",
-                              "update-computer"
+                              "update-computer",
+                              "open-card-page",
+                              "end-card-page"
                             ]
                           },
                           "arg": {
@@ -32970,7 +32972,21 @@
                   "projects",
                   "devices",
                   "browser",
-                  "wrapped"
+                  "wrapped",
+                  "card-page"
+                ]
+              },
+              "cardPage": {
+                "type": "object",
+                "properties": {
+                  "address": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "address"
                 ]
               },
               "browser": {
@@ -33920,7 +33936,9 @@
                                 "answer-run-card",
                                 "connector-allow",
                                 "connector-decline",
-                                "update-computer"
+                                "update-computer",
+                                "open-card-page",
+                                "end-card-page"
                               ]
                             },
                             "arg": {
@@ -141607,7 +141625,9 @@
                                     "answer-run-card",
                                     "connector-allow",
                                     "connector-decline",
-                                    "update-computer"
+                                    "update-computer",
+                                    "open-card-page",
+                                    "end-card-page"
                                   ]
                                 },
                                 "arg": {
@@ -142732,6 +142752,75 @@
               "task",
               "callId",
               "cardId"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    "inf:work:gather-cards": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "cardIds": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "why": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "cardIds",
+                  "title"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "input"
             ]
           }
         ],
@@ -162272,7 +162361,9 @@
                               "answer-run-card",
                               "connector-allow",
                               "connector-decline",
-                              "update-computer"
+                              "update-computer",
+                              "open-card-page",
+                              "end-card-page"
                             ]
                           },
                           "arg": {

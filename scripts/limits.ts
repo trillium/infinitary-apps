@@ -74,6 +74,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     TRAIL_MESSAGE_MAX: physical("a longer message is cut at 500 characters, its start kept"),
     TRAIL_STACK_MAX: physical("a longer stack is cut at 4,000 characters, its innermost frames kept"),
   },
+  // The captain's ask for gather_cards (docs/card-pages.md): 1 to 12 cards, a title of at most 64 characters, a one-line why.
+  "src/shared/cardPages.ts": {
+    CARD_PAGE_MAX_CARDS: record("gather the cards in more than one page, one per call"),
+    CARD_PAGE_TITLE_MAX: record("the refusal names the length; give a shorter title"),
+    CARD_PAGE_WHY_MAX: record("the refusal names the length; say it in one shorter line"),
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",

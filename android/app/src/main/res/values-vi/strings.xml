@@ -983,6 +983,13 @@
     <string name="cardOverlayHide">Ẩn các thẻ</string>
     <string name="cardOverlayNothing">Không có thẻ nào đang chờ</string>
     <string name="cardOverlayOpensWindow">Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.</string>
+    <string name="cardPageEnd">Kết thúc trang</string>
+    <string name="cardPageNoteClosedMark">đã đóng</string>
+    <string name="cardPageNoteLead">Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.</string>
+    <string name="cardPageNoteMeta">Trang thẻ</string>
+    <string name="cardPageNoteTitle">Thẻ cần quyết định: %1$s</string>
+    <string name="cardPageOpen">Mở trang</string>
+    <string name="cardPageOpenRefused">Thiết bị này không mở được địa chỉ của trang.</string>
     <string name="cardPastMark">Đã qua</string>
     <string name="cardPastMeta">thẻ đã qua</string>
     <plurals name="cardPastPictures">

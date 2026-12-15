@@ -840,6 +840,13 @@
 "cardOverlayHide" = "إخفاء البطاقات";
 "cardOverlayNothing" = "لا بطاقات تنتظر";
 "cardOverlayOpensWindow" = "هذا الخيار يفتح نافذة Infinitary، فاختره هناك.";
+"cardPageEnd" = "أنهِ الصفحة";
+"cardPageNoteClosedMark" = "مغلقة";
+"cardPageNoteLead" = "هذه البطاقات على صفحة خاصة واحدة، حيث يمكنك البتّ في كل منها.";
+"cardPageNoteMeta" = "صفحة البطاقات";
+"cardPageNoteTitle" = "بطاقات للبتّ فيها: %1$@";
+"cardPageOpen" = "افتح الصفحة";
+"cardPageOpenRefused" = "لا يستطيع هذا الجهاز فتح عنوان الصفحة.";
 "cardPastMark" = "سابقة";
 "cardPastMeta" = "بطاقة سابقة";
 "cardPastSentLead" = "أُرسل مع اختيارك:";

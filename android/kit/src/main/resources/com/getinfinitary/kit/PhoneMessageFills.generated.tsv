@@ -886,6 +886,13 @@ cardNoteUnavailable
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardPageEnd		
+cardPageNoteClosedMark		
+cardPageNoteLead		
+cardPageNoteMeta		
+cardPageNoteTitle	title	
+cardPageOpen		
+cardPageOpenRefused		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count

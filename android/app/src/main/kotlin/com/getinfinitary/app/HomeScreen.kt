@@ -368,12 +368,19 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         CharacterReactions.pressed(card.id)
         session.launch {
             try {
-                session.change(
+                val answered = session.change(
                     PhoneIntent.Kind.Choose(card.id, card.lifecycleId, card.offerId), PhoneCardRequest.`act`,
                     listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("chrome"),
                         PhoneJson.obj("answers" to JsonArray(answers())), submission()),
                     restore = { drafts.type(card.id, words) }, taps = true,
                 )
+                // Open the page: the home answers the press with the page's address, for this device's browser alone.
+                val effect = answered["effect"]
+                if (effect["target"].text == "card-page") effect["cardPage"]["address"].text?.let { address ->
+                    // The address carries the page's key, so a refused open says so in the catalog's words, never with the address.
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(address))) }
+                        .onFailure { session.say(PhoneMessages.`cardPageOpenRefused`(), card.id) }
+                }
                 drafts.type(card.id, "")
             } catch (_: Exception) {
             } finally { busy = false }

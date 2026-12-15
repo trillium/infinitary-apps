@@ -411,6 +411,13 @@
   "cardOverlayHide": "Скрыть карточки",
   "cardOverlayNothing": "Нет ожидающих карточек",
   "cardOverlayOpensWindow": "Этот выбор открывает окно Infinitary, поэтому сделайте его там.",
+  "cardPageEnd": "Завершить страницу",
+  "cardPageNoteClosedMark": "закрыта",
+  "cardPageNoteLead": "Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.",
+  "cardPageNoteMeta": "Страница карточек",
+  "cardPageNoteTitle": "Карточки для решения: {title}",
+  "cardPageOpen": "Открыть страницу",
+  "cardPageOpenRefused": "Это устройство не может открыть адрес страницы.",
   "cardPastMark": "Прошлая",
   "cardPastMeta": "прошлая карточка",
   "cardPastPictures": {

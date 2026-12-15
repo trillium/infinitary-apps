@@ -94,6 +94,9 @@ const HOST_OP_PLACE: Record<(typeof HOST_OPS)[number], "ordinary" | "window"> = 
   "connector-decline": "window",
   // It updates a computer, which restarts its crew's work: the captain's own press.
   "update-computer": "window",
+  // Opening hands the captain's own device the page's key, and ending closes it: the window's alone.
+  "open-card-page": "window",
+  "end-card-page": "window",
 };
 
 /**

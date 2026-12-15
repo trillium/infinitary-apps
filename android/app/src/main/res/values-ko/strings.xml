@@ -983,6 +983,13 @@
     <string name="cardOverlayHide">카드 숨기기</string>
     <string name="cardOverlayNothing">기다리는 카드가 없어요</string>
     <string name="cardOverlayOpensWindow">이 선택은 Infinitary 창을 여니 거기서 골라 주세요.</string>
+    <string name="cardPageEnd">페이지 끝내기</string>
+    <string name="cardPageNoteClosedMark">닫힘</string>
+    <string name="cardPageNoteLead">이 카드들은 비공개 페이지 한 곳에 있으며, 각각을 거기서 결정할 수 있습니다.</string>
+    <string name="cardPageNoteMeta">카드 페이지</string>
+    <string name="cardPageNoteTitle">결정할 카드: %1$s</string>
+    <string name="cardPageOpen">페이지 열기</string>
+    <string name="cardPageOpenRefused">이 기기에서는 페이지 주소를 열 수 없습니다.</string>
     <string name="cardPastMark">지난 카드</string>
     <string name="cardPastMeta">지난 카드</string>
     <plurals name="cardPastPictures">

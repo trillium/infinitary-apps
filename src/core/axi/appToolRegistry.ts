@@ -1,7 +1,7 @@
 import { ownTaskCommand } from "./names";
 
 /**
- * The six task commands that bridge 22 crewmate app tools onto the task
+ * The six task commands that bridge 23 crewmate app tools onto the task
  * channel (INF-9584 part 1, `command-bridge`). The three unsafe-data-reader
  * tools (`web_read`, `integrations`, `use_integration`) are never bridged
  * because a reader has no shell.
@@ -50,11 +50,12 @@ export const APP_TOOL_COMMANDS = [
     command: CARD_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Show cards to the captain, close your own cards, reply in card threads, and revise required actions.",
+      "Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
       { verb: "emit", tool: "emit_card", does: "show cards to the captain" },
       { verb: "close", tool: "close_card", does: "close your own cards" },
+      { verb: "gather", tool: "gather_cards", does: "gather cards onto one page" },
       { verb: "reply", tool: "reply", does: "reply in card threads" },
       { verb: "revise-action", tool: "revise_required_action", does: "revise required actions" },
     ],

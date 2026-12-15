@@ -892,6 +892,13 @@ public enum PhoneMessages {
     public static func `cardOverlayHide`() -> String { PhoneWords.format("cardOverlayHide", []) }
     public static func `cardOverlayNothing`() -> String { PhoneWords.format("cardOverlayNothing", []) }
     public static func `cardOverlayOpensWindow`() -> String { PhoneWords.format("cardOverlayOpensWindow", []) }
+    public static func `cardPageEnd`() -> String { PhoneWords.format("cardPageEnd", []) }
+    public static func `cardPageNoteClosedMark`() -> String { PhoneWords.format("cardPageNoteClosedMark", []) }
+    public static func `cardPageNoteLead`() -> String { PhoneWords.format("cardPageNoteLead", []) }
+    public static func `cardPageNoteMeta`() -> String { PhoneWords.format("cardPageNoteMeta", []) }
+    public static func `cardPageNoteTitle`(`title`: String) -> String { PhoneWords.format("cardPageNoteTitle", [`title`]) }
+    public static func `cardPageOpen`() -> String { PhoneWords.format("cardPageOpen", []) }
+    public static func `cardPageOpenRefused`() -> String { PhoneWords.format("cardPageOpenRefused", []) }
     public static func `cardPastMark`() -> String { PhoneWords.format("cardPastMark", []) }
     public static func `cardPastMeta`() -> String { PhoneWords.format("cardPastMeta", []) }
     public static func `cardPastPictures`(`count`: Int, `names`: String) -> String { PhoneWords.format("cardPastPictures", [`count`, `names`]) }
@@ -8154,6 +8161,13 @@ extension PhoneWords {
         "cardOverlayHide": [],
         "cardOverlayNothing": [],
         "cardOverlayOpensWindow": [],
+        "cardPageEnd": [],
+        "cardPageNoteClosedMark": [],
+        "cardPageNoteLead": [],
+        "cardPageNoteMeta": [],
+        "cardPageNoteTitle": ["title"],
+        "cardPageOpen": [],
+        "cardPageOpenRefused": [],
         "cardPastMark": [],
         "cardPastMeta": [],
         "cardPastPictures": ["count", "names"],

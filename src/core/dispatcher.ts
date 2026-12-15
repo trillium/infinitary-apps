@@ -894,7 +894,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:presence:dock", { showInDock: settings.showInDock });
       return { startAtLogin: startsAtLogin, showInDock: services.settings.getShowInDock() };
     },
-
     // Answered below, where the window that answers is known.
     "inf:view:answer": () => {
       throw new Error("A window's answer is heard only from that window.");
@@ -904,6 +903,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ownWindow?.answer(id, answer);
       return { ok: true as const };
     },
+    "inf:command:op": (op, input) => services.commandRelay.run(op, input),
     ...windowRunChannels(viewWindows, {
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,

@@ -291,6 +291,11 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 - **When the door cannot open**, when it never welcomes the window, or when it refuses the window's key, and for a command's first mate, which has no window, the window asks the core directly as before, and the log says why.
   A window that lost the door reads everything again from the core.
 
+## The command door on a controlling Mac
+
+A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
+Its `window` verbs for this computer run in this window's main process; every other verb goes to the first mate over the connection as the captain at this computer.
+
 ## What the window asks
 
 `ViewBackend.dispatch` answers each core channel the window asks:

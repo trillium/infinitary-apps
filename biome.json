@@ -599,6 +599,7 @@
         "!src/core/axi/secretAskStatus.test.ts",
         "!src/core/axi/secretsStorageList.test.ts",
         "!src/core/axi/captainCommands.test.ts",
+        "!src/main/windowDoor.integration.test.ts",
         "!src/core/axi/connectorLauncher.test.ts",
         "!src/core/integrations/providers/inbox.test.ts",
         "!src/core/secrets/protected.test.ts",

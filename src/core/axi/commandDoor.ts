@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
@@ -17,7 +18,8 @@ import { INFINITARY_COMMAND, type Inbox } from "../integrations";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { type AxiChannel, CaptainInvalid, type CaptainTool } from "./channel";
-import type { CaptainOpInput } from "./protocol";
+import type { CommandRelay } from "./commandRelay";
+import type { CaptainOpInput, InboxOpInput } from "./protocol";
 
 /**
  * The door `infinitary-axi` enters through (docs/axi-commands.md,
@@ -53,6 +55,8 @@ import type { CaptainOpInput } from "./protocol";
  * with `reloaded`.
  */
 
+const INBOX_OFF_WORDS = `${INFINITARY_COMMAND} is off in Settings → Integrations.`;
+
 export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
 
 const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
@@ -71,6 +75,25 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
     !VIEWER_CHANNELS.has(channel) &&
     // Only the window's own program asks these, such as a link it holds.
     !PROGRAM_ONLY_CHANNELS.has(channel)
+  );
+}
+
+/** The window requests a program may run through another computer's window: its own screens' (`window run --on`). */
+const RELAYED_WINDOW_CHANNELS: ReadonlySet<string> = new Set([
+  "inf:window:run",
+  "inf:window:commands",
+]);
+
+/**
+ * Whether a command run from a computer whose window controls this first
+ * mate may ask `channel`: what that window may ask (`reach: "views"`), and
+ * the screens' window requests, which only the first mate can send on to
+ * another screen. Nothing the command's own door refuses.
+ */
+export function relayReaches(channel: CoreInvokeChannel): boolean {
+  return (
+    commandReaches(channel) &&
+    (invokeContract[channel].reach === "views" || RELAYED_WINDOW_CHANNELS.has(channel))
   );
 }
 
@@ -175,6 +198,52 @@ export function refusalOf(error: z.ZodError, channel: string, args: readonly unk
   return `${channel}: ${parts.join(" ")}`;
 }
 
+/**
+ * What `api list` and `api show` answer for the requests a door reaches,
+ * read from the published contract alone; a window's door lists its own.
+ */
+export function channelsAnswer(
+  input: CaptainOpInput["captain.channels"],
+  reached: readonly CoreInvokeChannel[],
+): Record<string, unknown> {
+  if (input.channel === undefined) {
+    return {
+      channels: reached.map((channel) => ({
+        channel,
+        effect: invokeContract[channel].effect,
+        args: argumentsOf(channel).rows.length,
+      })),
+    };
+  }
+  const channel = input.channel as CoreInvokeChannel;
+  if (!reached.includes(channel))
+    throw new CaptainInvalid(
+      `${input.channel} is not a request ${INFINITARY_COMMAND} reaches; list them with \`${INFINITARY_COMMAND} api list\``,
+    );
+  const { required, rows } = argumentsOf(channel);
+  return { channel, effect: invokeContract[channel].effect, required, args: rows };
+}
+
+/** The requests a command run from a computer whose window controls this one reaches. */
+export const RELAYED_CHANNELS: readonly CoreInvokeChannel[] =
+  CORE_INVOKE_CHANNELS.filter(relayReaches);
+
+/**
+ * The arguments of one request as the contract takes them: counted, then
+ * parsed, refusing in words that name the argument (exit 2).
+ */
+export function parsedArguments(channel: CoreInvokeChannel, given: unknown): never {
+  const args = Array.isArray(given) ? given : [];
+  const { required, rows } = argumentsOf(channel);
+  if (args.length < required || args.length > rows.length)
+    throw new CaptainInvalid(
+      `${channel} takes ${required === rows.length ? required : `${required} to ${rows.length}`} argument${rows.length === 1 ? "" : "s"}, ${args.length} given`,
+    );
+  const parsed = invokeContract[channel].request.safeParse(args);
+  if (!parsed.success) throw new CaptainInvalid(refusalOf(parsed.error, channel, args));
+  return parsed.data as never;
+}
+
 export type CommandDoorOptions = {
   channel: Pick<AxiChannel, "person">;
   dispatch: CoreDispatch;
@@ -240,7 +309,7 @@ export class CommandDoor {
             (inbox.on
               ? { captain: this.tool, inbox: inbox.door }
               : {
-                  refused: `${INFINITARY_COMMAND} is off in Settings → Integrations.`,
+                  refused: INBOX_OFF_WORDS,
                   // Notes stay only while they are kept: never before the first
                   // turn-on, nor after Delete in Data (the captain's answer on F17).
                   help: inbox.kept
@@ -269,6 +338,66 @@ export class CommandDoor {
     return reading.status === "unreadable" ? UNREAD : undefined;
   }
 
+  /**
+   * One operation of `infinitary-axi` run on another computer, sent over the
+   * connection of the window that controls this first mate
+   * (`inf:command:op`; docs/connection.md, "The window's own door"). It is
+   * the captain at that computer: the inbox's switch applies as it does at
+   * the local door, a request only reaches what that window may ask
+   * (`relayReaches`), and what it changes is recorded as the command's.
+   */
+  async relay(op: CommandRelayOp, input: Record<string, unknown>): Promise<CommandRelayAnswer> {
+    const { inbox } = this.options;
+    if (!inbox.on)
+      return {
+        ok: false,
+        invalid: false,
+        text: INBOX_OFF_WORDS,
+      };
+    try {
+      switch (op) {
+        case "captain.request":
+          return {
+            ok: true,
+            data: await this.request(input as CaptainOpInput["captain.request"], relayReaches),
+          };
+        case "captain.watch":
+          return { ok: true, data: await this.watch(input as CaptainOpInput["captain.watch"]) };
+        case "captain.connector":
+          return {
+            ok: true,
+            data: await this.connect(input as CaptainOpInput["captain.connector"]),
+          };
+        case "inbox.note": {
+          const { text, requestId, source } = input as InboxOpInput["inbox.note"];
+          return {
+            ok: true,
+            data: {
+              ...inbox.door.note({
+                text: String(text ?? ""),
+                ...(typeof requestId === "string" ? { requestId } : {}),
+                ...(typeof source === "string" ? { source } : {}),
+              }),
+            },
+          };
+        }
+        case "inbox.receipts": {
+          const { after } = input as InboxOpInput["inbox.receipts"];
+          return {
+            ok: true,
+            data: { ...inbox.door.receipts(Number.isInteger(after) ? after : 0) },
+          };
+        }
+      }
+    } catch (error) {
+      return {
+        ok: false,
+        invalid: error instanceof CaptainInvalid,
+        text: error instanceof Error ? error.message : String(error),
+      };
+    }
+  }
+
   /** The app quits: nothing more is kept, and a waiting watch answers now. */
   close(): void {
     this.detach();
@@ -284,26 +413,22 @@ export class CommandDoor {
 
   private async request(
     input: CaptainOpInput["captain.request"],
+    reaches: (channel: CoreInvokeChannel) => boolean = commandReaches,
   ): Promise<Record<string, unknown>> {
     const channel = String(input.channel ?? "") as CoreInvokeChannel;
     if (!Object.hasOwn(invokeContract, channel) || !CORE_INVOKE_CHANNELS.includes(channel))
       throw new CaptainInvalid(`${channel || "That"} is not a request of the published contract`);
-    if (!commandReaches(channel))
+    if (!reaches(channel))
       throw new Error(
         invokeContract[channel].reach === "work"
           ? `${channel} is asked only by a computer that runs work.`
-          : `${channel} is answered only in the window.`,
+          : commandReaches(channel)
+            ? `${channel} is asked only on the computer this first mate runs on.`
+            : `${channel} is answered only in the window.`,
       );
-    const args = Array.isArray(input.args) ? input.args : [];
-    const { required, rows } = argumentsOf(channel);
-    if (args.length < required || args.length > rows.length)
-      throw new CaptainInvalid(
-        `${channel} takes ${required === rows.length ? required : `${required} to ${rows.length}`} argument${rows.length === 1 ? "" : "s"}, ${args.length} given`,
-      );
-    const parsed = invokeContract[channel].request.safeParse(args);
-    if (!parsed.success) throw new CaptainInvalid(refusalOf(parsed.error, channel, args));
+    const parsed = parsedArguments(channel, input.args);
     const value = await asTheCommand(() =>
-      this.options.dispatch(channel, parsed.data, { kind: "captain" }),
+      this.options.dispatch(channel, parsed, { kind: "captain" }),
     );
     return { value: value as unknown };
   }
@@ -317,22 +442,7 @@ export class CommandDoor {
   }
 
   private channels(input: CaptainOpInput["captain.channels"]): Record<string, unknown> {
-    if (input.channel === undefined) {
-      return {
-        channels: COMMAND_CHANNELS.map((channel) => ({
-          channel,
-          effect: invokeContract[channel].effect,
-          args: argumentsOf(channel).rows.length,
-        })),
-      };
-    }
-    const channel = input.channel as CoreInvokeChannel;
-    if (!COMMAND_CHANNELS.includes(channel))
-      throw new CaptainInvalid(
-        `${input.channel} is not a request ${INFINITARY_COMMAND} reaches; list them with \`${INFINITARY_COMMAND} api list\``,
-      );
-    const { required, rows } = argumentsOf(channel);
-    return { channel, effect: invokeContract[channel].effect, required, args: rows };
+    return channelsAnswer(input, COMMAND_CHANNELS);
   }
 
   private async watch(input: CaptainOpInput["captain.watch"]): Promise<Record<string, unknown>> {
@@ -437,6 +547,7 @@ export function openCommandDoor(
       integrationInbox: Pick<Inbox, "on" | "kept" | "door">;
       shellGroups?: Pick<ShellGroups, "of">;
       connector?: Connector;
+      commandRelay?: Pick<CommandRelay, "use">;
     };
   },
   options: Pick<CommandDoorOptions, "appPid"> = {},
@@ -445,7 +556,7 @@ export function openCommandDoor(
   const groups = core.services.shellGroups;
   const connector = core.services.connector;
   bindConnector(core);
-  return channel
+  const door = channel
     ? new CommandDoor({
         ...(connector ? { connector } : {}),
         channel,
@@ -456,4 +567,6 @@ export function openCommandDoor(
         ...options,
       })
     : undefined;
+  if (door) core.services.commandRelay?.use(door);
+  return door;
 }

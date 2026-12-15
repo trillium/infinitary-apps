@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "command-door-on-every-mac",
+      "kind": "feature",
+      "area": "other",
+      "title": "Run infinitary-axi on a Mac that controls another first mate",
+      "body": "infinitary-axi and infinitary-axi mcp now work on a Mac whose window controls a first mate on another computer. Commands for this screen run here; everything else goes to your first mate as you. Programs your agents run are still refused, and with no window open the command says Infinitary is not open on this computer.",
+      "noDocsSite": "The Integrations page already says infinitary-axi runs from your terminal and as an MCP server, and says nothing about which computer; this makes it hold on every Mac.",
+      "noPicture": "A terminal command; the window shows nothing new.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -34,7 +34,10 @@ const unusedUpdates: UpdateChecker = {
  * This Mac's window joined to a first mate whose link only records what the
  * window sends it, and delivers what the home pushes through `hear`.
  */
-function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {}) {
+function windowOnThisMac(
+  extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {},
+  homeChanges: string[] = [],
+) {
   const invoked: { channel: string; args: unknown }[] = [];
   let hear: HomeLinkOptions["onLive"];
   const view = new ViewBackend({
@@ -65,7 +68,7 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
           contact: "in-reach",
           access: "full",
           homeVersion: PROTOCOL_VERSION,
-          homeChanges: [],
+          homeChanges,
           name: null,
           takesWork: null,
           onHomeMac: null,
@@ -74,7 +77,7 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
         }),
         invoke: (async (channel: string, args: unknown) => {
           invoked.push({ channel, args });
-          return { ok: true };
+          return channel === "inf:command:op" ? { ok: true, data: { value: 1 } } : { ok: true };
         }) as never,
         leave: async () => true,
         close: () => {},
@@ -85,7 +88,7 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
   views.push(view);
   const ask = (args: unknown[], channel = "inf:window:run") =>
     hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel, args });
-  return { invoked, ask };
+  return { invoked, ask, view };
 }
 
 it("hands a window run, its target and its dry word to this Mac's shell page and answers what it said", async () => {
@@ -126,4 +129,28 @@ it("answers a window run with an error when this Mac has no shell page to hand i
     channel: "inf:view:answer",
     args: ["ask-1", { ok: false }],
   });
+});
+
+// FORK-435 door-everywhere (3): a command run on this Mac goes to a first mate that lists the relay, over this window's own connection.
+it("sends a command's operation to the first mate over this window's connection", async () => {
+  const { invoked, view } = windowOnThisMac({}, ["command-relay"]);
+  const answer = await view.relayCommand("captain.request", {
+    channel: "inf:cards:list",
+    args: [],
+  });
+  expect(answer).toEqual({ ok: true, data: { value: 1 } });
+  expect(invoked).toEqual([
+    {
+      channel: "inf:command:op",
+      args: ["captain.request", { channel: "inf:cards:list", args: [] }],
+    },
+  ]);
+});
+
+it("says the first mate is older, and asks it nothing, when it does not list the relay", async () => {
+  const { invoked, view } = windowOnThisMac();
+  await expect(
+    view.relayCommand("captain.request", { channel: "inf:cards:list", args: [] }),
+  ).rejects.toThrow("older than this Infinitary");
+  expect(invoked).toEqual([]);
 });

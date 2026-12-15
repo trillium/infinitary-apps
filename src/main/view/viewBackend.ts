@@ -44,6 +44,13 @@ import type { UpdateChecker } from "@core/update/updateChecker";
 import { ACTIONS } from "@shared/actions";
 import { APP_FOLLOWS_HOME, APP_UPDATE_LIVE, appUpdateAskSchema } from "@shared/appFollow";
 import {
+  COMMAND_RELAY_CHANGE,
+  COMMAND_RELAY_WORDS,
+  type CommandRelayAnswer,
+  type CommandRelayOp,
+  commandRelayAnswerSchema,
+} from "@shared/commandRelay";
+import {
   type FoldedInto16,
   hasSince16,
   homeAnswersUpdate,
@@ -111,6 +118,8 @@ import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTak
 import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
+/** A command run on this computer, relayed to the first mate (`command-relay.md`). */
+const COMMAND_RELAY = contractChange(COMMAND_RELAY_CHANGE);
 const HOME_RESET = contractChange("home-reset");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
@@ -823,6 +832,20 @@ export class ViewBackend {
     return (
       this.link.state().name ?? this.joined.read()?.name ?? this.record.name ?? this.homeAddress()
     );
+  }
+
+  /**
+   * One operation of `infinitary-axi` run on this computer, sent to the
+   * first mate over this window's own connection as the captain here
+   * (`inf:command:op`; docs/connection.md, "The window's own door").
+   */
+  async relayCommand(
+    op: CommandRelayOp,
+    input: Record<string, unknown>,
+  ): Promise<CommandRelayAnswer> {
+    if (!listsChange(this.link.state().homeChanges, COMMAND_RELAY))
+      throw new Error(COMMAND_RELAY_WORDS.noRelay);
+    return commandRelayAnswerSchema.parse(await this.link.invoke("inf:command:op", [op, input]));
   }
 
   thisMac(): ThisMac {

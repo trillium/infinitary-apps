@@ -259,6 +259,7 @@ export const PHONE_RUN_WORDS = {
   targetTask: "a task's key",
   noTarget: WINDOW_RUN_WORDS.noTarget("card", "{target}"),
   noTask: WINDOW_RUN_WORDS.noTarget("task", "{target}"),
+  notOnHome: "{target} is not on the phone's Home now, so it cannot be shown.",
   noCardShown: "No card is shown on the phone.",
   noOtherCard: "No other card is open on the phone.",
   noRecord: "No task's record is shown on the phone.",

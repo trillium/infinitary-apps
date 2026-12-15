@@ -536,20 +536,21 @@ The phone is one of the screens a program the captain allowed reads and drives t
 Its hello lists the `screens` change; a computer whose welcome does not list it hears nothing, and the phone draws no program's press.
 `PhoneScreens` keeps the phone's own screen id, says what Home shows and takes each `inf:screens:show` frame (`InfinitaryKit`, `PhoneScreensTests`).
 
+- The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
+- A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
+- A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`, design skill Button, "A program's press") on whichever card shows it, marks it selected for accessibility, and keeps the card's other buttons off until the press ends or the card leaves.
+- A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").
+  The phone lists no connected services and no program's mark, so the ticks stay in the desktop window.
+- The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, has the connector's `window_run` page Home and go to a card, and has a press take the card off Home (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
+
 ### Screen commands from the first mate
 
 Its hello lists `window-run-phone`, so the first mate hands it `inf:window:run` and `inf:window:commands` as `inf:view:ask` live frames, and the phone answers each by `inf:view:answer` (`ReadOnlySession.answerWindowRun`, `docs/keyboard.md`, "From outside the window").
 `PhoneWindowRuns` (`InfinitaryKit`) holds the rules: it answers the commands of `PhoneWindowRun.commands`, generated from `src/shared/windowRun.ts` so no id is copied here, through the `PhoneRunScreen` the app gives it, and any other id in words that it is not on the phone.
-`PhoneRunBridge` is that screen, and each view registers with it while it shows: Home's row for next and previous card (the chevrons' move), the workspace for Home, the message box and Go to a task (the move a `infinitary://open` link to a task makes), the open task record for its tabs, and the shown card's pane for Done (a note's own button) and Decline (the card's no button, `PhoneRunButtons`), which press as a tap does.
+`PhoneRunBridge` is that screen, and each view registers with it while it shows: Home's row for next and previous card (the chevrons' move), the workspace for the message box and Go to a task (the move a `infinitary://open` link to a task makes, after reading the closed rows the board left out) and to bring Home forward before a card command; Go to a card goes through `PhoneMessageContext.openCard`, which brings a put-aside card back first, and a card awaiting its author is answered in words that it is not on Home now, the open task record for its tabs, and the shown card's pane for Done (a note's own button) and Decline (the card's no button, `PhoneRunButtons`), which press as a tap does.
+The button is decided from the front card, and a pane not drawn yet while the row moves answers try again.
 A command that cannot run now, such as a tab the shown task has not, a card with no Decline or a phone out of reach, answers why in words, and `commands` lists each with that refusal.
 `PhoneWindowRunTests` holds the answers against a stand-in screen.
-
-- The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
-- A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
-- A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").
-  The phone lists no connected services and no program's mark, so the ticks stay in the desktop window.
-- A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`, design skill Button, "A program's press") on whichever card shows it, marks it selected for accessibility, and keeps the card's other buttons off until the press ends or the card leaves.
-- The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, and has a press take the card off Home (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
 
 ### Text size
 

@@ -139,8 +139,7 @@ import com.getinfinitary.kit.PhoneNewWalk
 import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneReach
 import com.getinfinitary.kit.PhoneRunButton
-import com.getinfinitary.kit.PhoneRunButtons
-import com.getinfinitary.kit.PhoneRunScreen
+import com.getinfinitary.kit.PhoneRunHome
 import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
@@ -220,6 +219,13 @@ fun HomeStage(
             view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY)
         }
     }
+    // The first mate's screen commands reach Home through this, with or without a card up (`PhoneRunHome`); the card row
+    // fills in its moves while it shows, and the swipe deck, which has none, leaves the commands answering try again.
+    val runHome = remember(session) { PhoneRunHome(known = { session.cards.value }, canChange = { session.canChange }) }
+    DisposableEffect(runHome) {
+        session.windowRuns.screen = runHome
+        onDispose { session.windowRuns.screen = null }
+    }
     // An empty stage is the crew's: the scene draws under the whole window and this frame lines it up (`CrewStage`).
     val firstRun by session.firstRun.collectAsState()
     val lastTurn by session.lastTurn.collectAsState()
@@ -228,7 +234,7 @@ fun HomeStage(
     if (stage.isEmpty() && greets) StageGreeting(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask, greetingDraft!!)
     else if (stage.isEmpty()) CrewStage(session, scene, focus, modifier.fillMaxWidth(), frosted, openTask)
     else if (swipe) CardDeck(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast, scene)
-    else CardRow(session, stage, bodies, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
+    else CardRow(session, stage, bodies, runHome, fieldPhotos, modifier, panels, pagerKeys, keeper, typing, pagerAside, snug, inView, onHidePast)
 }
 
 /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
@@ -340,7 +346,7 @@ class PagerKeys {
  */
 @Composable
 private fun CardRow(
-    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, fieldPhotos: CardFieldPhotos, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?, keeper: CardBodyKeeper?,
+    session: PhoneSession, stage: List<PhoneCard>, bodies: MutableMap<String, Int>, runHome: PhoneRunHome, fieldPhotos: CardFieldPhotos, modifier: Modifier, panels: PanelsModel?, pagerKeys: PagerKeys?, keeper: CardBodyKeeper?,
     typing: CardTyping?, pagerAside: Boolean, snug: Boolean, inView: (PhoneCard?) -> Unit, onHidePast: () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -434,25 +440,17 @@ private fun CardRow(
     // The first mate's next, previous, Go to a card, Done and Decline commands move this row as its pager and buttons do.
     val runPane = remember { RunPane() }
     val liveStage by rememberUpdatedState(stage)
-    DisposableEffect(session) {
-        session.windowRuns.screen = object : PhoneRunScreen {
-            override val openCards get() = liveStage.map { it.id }
-            override val frontCard get() = liveStage.getOrNull(pager.currentPage)?.id
-            override val changeRefusal get() = if (session.canChange) null else PhoneWindowRun.outOfReach
-            override fun canShow(card: String) = liveStage.any { it.id == card }
-            override fun page(delta: Int) {
-                scope.launch { pager.animateScrollToPage((pager.currentPage + delta + liveStage.size) % liveStage.size) }
-            }
-            override fun show(card: String) {
-                scope.launch { liveStage.indexOfFirst { it.id == card }.takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) } }
-            }
-            override fun button(kind: PhoneRunButton.Kind) = liveStage.getOrNull(pager.currentPage)?.let { PhoneRunButtons.button(kind, it) }
-            override fun press(button: PhoneRunButton): String? {
-                val press = runPane.press?.takeIf { runPane.card == button.card } ?: return PhoneWindowRun.noCardShown
-                return press(button)
-            }
-        }
-        onDispose { session.windowRuns.screen = null }
+    DisposableEffect(runHome) {
+        runHome.row = PhoneRunHome.Row(
+            front = { liveStage.getOrNull(pager.currentPage)?.id },
+            page = { delta -> scope.launch { pager.animateScrollToPage((pager.currentPage + delta + liveStage.size) % liveStage.size) } },
+            show = { card -> scope.launch { liveStage.indexOfFirst { it.id == card }.takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) } } },
+            press = press@{ button ->
+                val press = runPane.press?.takeIf { runPane.card == button.card } ?: return@press PhoneWindowRun.notRun
+                press(button)
+            },
+        )
+        onDispose { runHome.row = null }
     }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(

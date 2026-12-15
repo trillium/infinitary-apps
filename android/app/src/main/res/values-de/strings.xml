@@ -3404,7 +3404,6 @@
     <string name="phoneLookDark">Dunkel</string>
     <string name="phoneLookDevice">Gerät</string>
     <string name="phoneLookLight">Hell</string>
-    <string name="phoneMediaCanvasLabel">Canvas</string>
     <string name="phoneMediaLoadingRecording">Aufnahme wird geladen</string>
     <string name="phoneMediaNextPicture">Nächstes Bild</string>
     <plurals name="phoneMediaPicturePosition">

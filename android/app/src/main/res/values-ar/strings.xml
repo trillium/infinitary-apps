@@ -3844,7 +3844,6 @@
     <string name="phoneLookDark">داكن</string>
     <string name="phoneLookDevice">الجهاز</string>
     <string name="phoneLookLight">فاتح</string>
-    <string name="phoneMediaCanvasLabel">لوحة</string>
     <string name="phoneMediaLoadingRecording">جارٍ تحميل التسجيل</string>
     <string name="phoneMediaNextPicture">الصورة التالية</string>
     <plurals name="phoneMediaPicturePosition">

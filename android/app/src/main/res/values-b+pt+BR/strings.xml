@@ -3514,7 +3514,6 @@
     <string name="phoneLookDark">Escuro</string>
     <string name="phoneLookDevice">Dispositivo</string>
     <string name="phoneLookLight">Claro</string>
-    <string name="phoneMediaCanvasLabel">Tela</string>
     <string name="phoneMediaLoadingRecording">Carregando a gravação</string>
     <string name="phoneMediaNextPicture">Próxima imagem</string>
     <plurals name="phoneMediaPicturePosition">

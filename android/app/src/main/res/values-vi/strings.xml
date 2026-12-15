@@ -3294,7 +3294,6 @@
     <string name="phoneLookDark">Tối</string>
     <string name="phoneLookDevice">Theo thiết bị</string>
     <string name="phoneLookLight">Sáng</string>
-    <string name="phoneMediaCanvasLabel">Canvas</string>
     <string name="phoneMediaLoadingRecording">Đang tải bản ghi</string>
     <string name="phoneMediaNextPicture">Ảnh tiếp theo</string>
     <plurals name="phoneMediaPicturePosition">

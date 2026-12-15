@@ -97,6 +97,26 @@
   gap: 6px;
 }
 
+/* A room too narrow for the counts: each project pill's own label still says them. */
+[data-pf-tight] .fm-pf-pill [data-pf-count] {
+  display: none;
+}
+
+/*
+ * A room too narrow for the row at all: the bar's buttons step aside while
+ * it is open, and come back as it folds.
+ */
+[data-topbar-actions] {
+  transition:
+    opacity var(--dur-fast),
+    visibility var(--dur-fast);
+}
+
+[data-topbar]:has([data-project-focus="open"][data-pf-covers]) [data-topbar-actions] {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* Measured before it is drawn: the row as wide as every pill. */
 [data-project-focus="measuring"] {
   visibility: hidden;

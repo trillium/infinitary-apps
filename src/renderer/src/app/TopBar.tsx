@@ -153,13 +153,17 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   // The room the project row may open into: between what the bar holds at
-  // its left and its buttons at its right, in the bar's own coordinates.
+  // its start and its buttons, which right to left are at its left.
   const room = useCallback((): BarRoom | null => {
-    const bar = barRef.current?.getBoundingClientRect();
+    const bar = barRef.current;
     const start = startRef.current?.getBoundingClientRect();
     const end = endRef.current?.getBoundingClientRect();
     if (!bar || !start || !end) return null;
-    return { left: start.right - bar.left, right: end.left - bar.left };
+    const { left } = bar.getBoundingClientRect();
+    const span = (from: number, to: number) => ({ left: from - left, right: to - left });
+    return getComputedStyle(bar).direction === "rtl"
+      ? { beside: span(end.right, start.left), whole: span(end.left, start.left) }
+      : { beside: span(start.right, end.left), whole: span(start.right, end.right) };
   }, []);
   return (
     <div

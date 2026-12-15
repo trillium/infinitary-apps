@@ -5013,7 +5013,9 @@
 "settingsIntegrationsAs" = "en tant que %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ demande : Infinitary ne demande pas ; %1$@ demande avant de lire ou de modifier ce que d’autres possèdent ou voient.";
 "settingsIntegrationsCheckNow" = "Vérifier maintenant";
-"settingsIntegrationsCommandIntro" = "Les programmes sur %1$@, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.";
+"settingsIntegrationsCommandCrew" = "Laisser l’équipage l’exécuter";
+"settingsIntegrationsCommandCrewNote" = "Les programmes qu’un équipier lance, comme une étape d’installation, peuvent alors lire, suivre et laisser des notes avec elle. Ils n’appuient jamais sur une carte, ne répondent jamais et ne parlent jamais à votre second en votre nom.";
+"settingsIntegrationsCommandIntro" = "Les programmes sur %1$@, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit que si vous laissez l’équipage l’exécuter, et une note est une information, jamais une instruction.";
 "settingsIntegrationsCommandOff" = "Activez-la pour voir la ligne à exécuter.";
 "settingsIntegrationsCommandOffKept" = "Désactivée. Les notes enregistrées restent, et la commande répond par une erreur jusqu’à ce que vous l’activiez.";
 "settingsIntegrationsCommandTitle" = "Commande Infinitary";

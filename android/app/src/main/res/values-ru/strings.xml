@@ -6209,7 +6209,9 @@
     <string name="settingsIntegrationsAs">как %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s спрашивает: Infinitary не спрашивает; %1$s спрашивает, прежде чем читать или изменять то, чем владеют или что видят другие.</string>
     <string name="settingsIntegrationsCheckNow">Проверить сейчас</string>
-    <string name="settingsIntegrationsCommandIntro">Программы, которые запускает %1$s, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.</string>
+    <string name="settingsIntegrationsCommandCrew">Разрешить экипажу запускать её</string>
+    <string name="settingsIntegrationsCommandCrewNote">Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.</string>
+    <string name="settingsIntegrationsCommandIntro">Программы, которые запускает %1$s, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа получает её, только если вы разрешите экипажу запускать её, а заметка — это информация, но никогда не инструкция.</string>
     <string name="settingsIntegrationsCommandOff">Включите её, чтобы увидеть строку для запуска.</string>
     <string name="settingsIntegrationsCommandOffKept">Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.</string>
     <string name="settingsIntegrationsCommandTitle">Команда Infinitary</string>

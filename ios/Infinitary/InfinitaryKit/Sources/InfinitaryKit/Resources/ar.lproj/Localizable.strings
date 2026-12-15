@@ -5013,7 +5013,9 @@
 "settingsIntegrationsAs" = "باسم %1$@";
 "settingsIntegrationsAskerLine" = "يسأل %1$@: لا يسأل Infinitary؛ يسأل %1$@ قبل قراءة ما يملكه الآخرون أو يرونه أو تغييره.";
 "settingsIntegrationsCheckNow" = "التحقق الآن";
-"settingsIntegrationsCommandIntro" = "تستطيع البرامج على %1$@ ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.";
+"settingsIntegrationsCommandCrew" = "السماح للطاقم بتشغيله";
+"settingsIntegrationsCommandCrewNote" = "يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.";
+"settingsIntegrationsCommandIntro" = "تستطيع البرامج على %1$@ ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم إلا إذا سمحت للطاقم بتشغيله، والملاحظة معلومة وليست تعليمات أبدًا.";
 "settingsIntegrationsCommandOff" = "فعّله لترى السطر الذي تشغّله.";
 "settingsIntegrationsCommandOffKept" = "متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.";
 "settingsIntegrationsCommandTitle" = "أمر Infinitary";

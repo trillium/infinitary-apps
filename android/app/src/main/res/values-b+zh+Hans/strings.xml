@@ -5612,7 +5612,9 @@
     <string name="settingsIntegrationsAs">以 %1$s 身份</string>
     <string name="settingsIntegrationsAskerLine">%1$s 询问：Infinitary 不再询问；在读取或更改他人拥有或可见的内容之前，%1$s 会询问你。</string>
     <string name="settingsIntegrationsCheckNow">立即检查</string>
-    <string name="settingsIntegrationsCommandIntro">%1$s 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。船员永远拿不到它，而且便条只是信息，从来不是指令。</string>
+    <string name="settingsIntegrationsCommandCrew">允许船员运行</string>
+    <string name="settingsIntegrationsCommandCrewNote">船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。</string>
+    <string name="settingsIntegrationsCommandIntro">%1$s 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。只有在你允许船员运行时，船员才能用它，而且便条只是信息，从来不是指令。</string>
     <string name="settingsIntegrationsCommandOff">开启后即可看到要运行的命令行。</string>
     <string name="settingsIntegrationsCommandOffKept">已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary 命令</string>

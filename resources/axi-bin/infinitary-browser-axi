@@ -84,15 +84,14 @@ curl=/usr/bin/curl
 # <data>/integrations/inbox, in INFINITARY_INBOX instead: the data folder
 # is the one above it. The key travels as a header read from a file only
 # this user can read, never on a command line. No shell's limit applies.
+# From a task's shell, which carries a task's key, the request also says the
+# crew asked, and the app answers it only as far as the person lets the
+# crew run the command (docs/axi-commands.md, "The crew's programs").
 person=
 case $tool in
   infinitary-axi | infinitary-inbox-axi) person=1 ;;
 esac
 if [ -n "$person" ]; then
-  if [ -n "${INFINITARY_AXI_KEY:-}" ]; then
-    printf 'error: %s is for you, never for the crew, so it does not run in a task'"'"'s shell\ncode: REFUSED\n' "$tool"
-    exit 1
-  fi
   # `mcp --as <name>` is an MCP server on stdio for a program of this user
   # (docs/connector.md): each line the client writes is one request to the
   # door, run as the hidden mcp-call, and each answer is one line back.
@@ -245,6 +244,7 @@ if [ -n "$person" ]; then
   IFS= read -r secret <"$door/key" || :
   printf 'x-infinitary-local-key: %s\n' "$secret" >"$header"
   secret=
+  [ -z "$key" ] || printf 'x-infinitary-crew: 1\n' >>"$header"
   cwd=$PWD
   count=$#
   while [ "$count" -gt 0 ]; do

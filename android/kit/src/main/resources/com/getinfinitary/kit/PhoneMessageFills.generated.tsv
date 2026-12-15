@@ -5211,6 +5211,8 @@ settingsIntegrationsActionsLabel	name
 settingsIntegrationsAs	account	
 settingsIntegrationsAskerLine	asker	
 settingsIntegrationsCheckNow		
+settingsIntegrationsCommandCrew		
+settingsIntegrationsCommandCrewNote		
 settingsIntegrationsCommandIntro	computer	
 settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		

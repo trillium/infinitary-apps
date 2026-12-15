@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "687c5a549bd60a3f"
   "#private-sites":
@@ -347,7 +347,8 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính này, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
-Thủy thủ không bao giờ được cấp lệnh này.
+Chương trình của thủy thủ chỉ được dùng lệnh này khi bạn bật **Cho thủy thủ đoàn chạy lệnh** trong cùng ô, và mục này tắt cho đến khi bạn bật.
+Khi đó, một chương trình do thủy thủ chạy, như một bước cài đặt, có thể đọc, theo dõi và để lại ghi chú, và không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.
 
 Lệnh tắt cho đến khi bạn bật nó.
 Khi đã bật, ô hiển thị dòng lệnh cần chạy, kèm **Sao chép**, và **Liên kết** đề xuất một tên ngắn hơn khi có thể.
@@ -355,7 +356,7 @@ Lần đầu bạn bật nó, nó cũng bật một tự động hóa, **Sự ki
 Ghi chú là thông tin, không bao giờ là chỉ dẫn.
 
 Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn còn.
-**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh.
+**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh, cùng với **Cho thủy thủ đoàn chạy lệnh**.
 
 ### Kết nối một chương trình làm dịch vụ {#connect-a-program-as-a-service}
 

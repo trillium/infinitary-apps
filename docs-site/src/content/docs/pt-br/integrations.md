@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "687c5a549bd60a3f"
   "#private-sites":
@@ -347,7 +347,8 @@ Veja [Automação](/pt-br/automation/#when-it-runs).
 
 A caixa **Comando Infinitary** serve para programas que você roda neste computador e para seus próprios agentes de IA.
 Com um único comando, eles podem ler e agir sobre seus cartões e tarefas e falar com seu imediato em seu nome.
-Um tripulante nunca o recebe.
+Os programas de um tripulante só o recebem depois que você ativa **Deixar a tripulação executá-lo** na mesma caixa, que fica desativado até você ativá-lo.
+Então um programa que um tripulante executa, como uma etapa de instalação, pode ler, acompanhar e deixar notas, e nunca pressiona um cartão, responde ou fala com seu imediato em seu nome.
 
 Ele fica desativado até você ativá-lo.
 Depois de ativado, a caixa mostra a linha a executar, com **Copiar**, e **Vincular** oferece um nome mais curto quando possível.
@@ -355,7 +356,7 @@ Na primeira vez que você o ativa, ele também ativa uma automação, **Eventos 
 Uma nota é informação, nunca uma instrução.
 
 Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
-**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa.
+**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa, junto com **Deixar a tripulação executá-lo**.
 
 ### Conectar um programa como serviço {#connect-a-program-as-a-service}
 

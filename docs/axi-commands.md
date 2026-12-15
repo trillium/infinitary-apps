@@ -20,7 +20,7 @@ Its record leaves the command's calls out, as it leaves out the app's own tools,
 
 `resources/axi-bin/infinitary-axi` is the one launcher, a POSIX shell script, and every `infinitary-<tool>-axi` in that folder is an identical copy of it; the name it ran as says which command it is.
 They are copies, not links, because a Windows checkout writes a link as a text file and the build's copy of the source cannot make one there.
-The folder also holds `infinitary-crew-shell`, no command of a crewmate's but the program Claude's client and the Windows `.cmd` task command launchers run through ("Never the crew's" below).
+The folder also holds `infinitary-crew-shell`, no command of a crewmate's but the program Claude's client and the Windows `.cmd` task command launchers run through ("The crew's programs" below).
 On Windows, each crew task command (`infinitary-browser-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-client-copy-axi`, `infinitary-feedback-axi`, `infinitary-files-axi`, `infinitary-forge-axi`, `infinitary-integrations-axi`, `infinitary-knowledge-axi`, `infinitary-load-axi`, `infinitary-panel-axi`, `infinitary-secrets-axi`, `infinitary-stops-axi` and `infinitary-task-axi`) also has an identical `.cmd` launcher beside it, found by name through `PATHEXT` from PowerShell and Command Prompt.
 The `.cmd` launcher reads `!cmdcmdline!` with delayed expansion so the batch file passes that raw line through `infinitary-crew-shell --exec` into `infinitary-win-launch` in the app's chosen Git Bash (`INFINITARY_AXI_BASH`, set from `windowsBash()`) without a second `cmd.exe` parse (`cmd.exe` itself still parses the `/c` line before the batch runs), and ends the `/c` path with `exit %ERRORLEVEL%` rather than `exit /b` so `cmd.exe` stops before any chained command.
 Starting Git Bash directly on `infinitary-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `infinitary-win-launch` runs; `infinitary-win-launch` accepts only those fourteen crew command names (never `infinitary-axi` or `infinitary-inbox-axi`), refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2, `VALIDATION_ERROR`), refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`, `|`, `<` or `>` outside quotes (exit 2, `VALIDATION_ERROR`; a redirection or pipe still acts before the batch runs), reconstructs arguments from the `/c` line, and runs the target script inside that claimed job.
@@ -191,7 +191,7 @@ A missing name or `--out`, a file that is not `.html`, and an unknown or ambiguo
 `infinitary-axi` (`src/core/axi/captainCommands.ts`, door `src/core/axi/commandDoor.ts`; INF-1894 and INF-1895, from INF-1880's and INF-1893's agreed plans) is the one command a person runs rather than a crewmate: Infinitary from any shell of theirs on the first mate's computer, as the captain.
 It uses the same launcher, but it enters through the connection's local door (`docs/connection.md`, "The local door"), never the task channel: the launcher reads the door's `address`, `pin` and `key` from `local-door/` in the data folder, `INFINITARY_DATA` or else the release's own (`~/Library/Application Support/infinitary` on a Mac, `$XDG_CONFIG_HOME/infinitary` or `~/.config/infinitary` on Linux), and posts to the door's `/command` path over TLS 1.3 with curl pinned to the door's key, the door's key in a header read from a file only this user can read.
 No door files mean the app is closed: it prints `NO_CHANNEL` and exits 1.
-A task's shell, which carries `INFINITARY_AXI_KEY`, is refused at once, and the door refuses the crew's programs even with that variable cleared: the command is never for the crew ("Never the crew's" below).
+A request from the crew's programs, a task's shell that carries `INFINITARY_AXI_KEY` or anything it started, even with that variable cleared, is refused unless the captain lets the crew run the command, and then reaches only reads, `watch` and notes ("The crew's programs" below).
 The connection answers the path by the door's key alone, never from a web page, and the door runs each request in a command process of its own as the captain, the actor the window on this computer has (`AxiChannel.person`).
 It sends no shell limit, start or id, so no answer is kept for a later command.
 The inbox's switch in Settings, Integrations, is the command's: off, every verb is refused with exit 1 and the notes stay (`docs/integrations.md`, "The inbox").
@@ -209,7 +209,7 @@ Its changes are the window's own buttons, as the captain: `say <words>` sends th
 Nothing to do is an answer with exit 0 that says so: a closed card closed again answers `closed: already`, a stopped task stopped again `stopped: already`, a running one started again `started: already`.
 A button the card does not have, an unknown question or a verb the noun does not know exits 2 naming the valid ones; the app's own refusal prints its words with exit 1.
 `api` reaches any request of the published contract the command reaches (`docs/contract.json`): `api list` lists them, `api show <channel>` its arguments, and `api <channel> [arg]...` sends one, each argument read as JSON when it parses and else as words (`--string` keeps words, `--input` reads the list from a file); the arguments are checked against the contract before anything is sent, and a refusal names the argument's position with exit 2.
-It reaches every core request a view of this computer reaches, not a computer's work, not Secrets, not what only a window asks (`VIEWER_CHANNELS`, `src/core/dispatcher/viewerChannels.ts`: a task browser's pictures, and this computer's own window saying it is open or holding work for an update) and not what only the window's program asks (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`: the link Join by its address holds there), reads and changes alike.
+It reaches every core request a view of this computer reaches, not a computer's work, not Secrets, not what only a window asks (`VIEWER_CHANNELS`, `src/core/dispatcher/viewerChannels.ts`: a task browser's pictures, and this computer's own window saying it is open or holding work for an update), not what only the window's program asks (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`: the link Join by its address holds there), and not the switch Let the crew run it (`inf:integrations:command-crew:set`), reads and changes alike.
 Each refused request exits 1 with the app's words and is never sent on, and `api list` names none of them.
 Every request runs as the command's (`asTheCommand`, `src/core/askedFromTheCommand.ts`), so each event the captain's change writes on a task's timeline carries `through: "command"` (`TaskWriter.addEvent`), and the record's Activity line ends "From infinitary-axi."
 (`condenseActivity`): the record and the first mate reading it tell a change from the command from a click in the window.
@@ -225,12 +225,20 @@ A request id or source is one word of letters, digits and `._:@/+-`, at most 128
 A script written for the old inbox may name the inbox's folder, `<data>/integrations/inbox`, in `INFINITARY_INBOX`; when `INFINITARY_DATA` names no data folder, the launcher takes the one above it.
 Each run of the old name keeps when it ran and from which working folder in the inbox's folder (`old-name.json`), and the Infinitary command box in Settings shows that one line, so the captain sees what still runs it before retiring it, and a recorded run raises a card, once per folder, that the next version removes the name (`docs/integrations.md`, "The inbox").
 
-## Never the crew's
+## The crew's programs
 
-`infinitary-axi` acts as the captain, so a crewmate never runs it, and two checks refuse the crew (INF-3901).
-The launcher refuses a shell that carries a task's key, `INFINITARY_AXI_KEY`, before it reads the door.
+`infinitary-axi` acts as the captain, so the door tells the crew's programs from the person's (INF-3901) and answers them only as far as the captain allows.
+Let the crew run it, a second switch under the Infinitary command in Settings, Integrations, is off until the captain turns it on; it is a file of its own, `crew`, in the inbox's folder (`Inbox.crewMay`), so going back to a build without it leaves the crew refused, and Delete in Data removes it with the rest.
+Off, every request from the crew is refused with exit 1: `infinitary-axi is for you, and a program Infinitary started asked while Let the crew run it is off, so nothing was sent.`, with help naming the switch.
+On, the crew's programs reach the reads the command reaches (`crewReaches` in `src/core/axi/commandDoor.ts`), `watch`, and the inbox's `note` and `receipts`, which is all an install step that sends a test note needs; `setup` writes only a file the crew's own shell could write.
+A change, such as `card act`, `card reply`, `card close`, `say`, `task steer`, `window run` or `api` with a change request, is refused with exit 1, saying a program Infinitary started may only read, watch and leave notes, and is never sent on, so nothing the crew asks is recorded as the captain's and no `through` mark names the crew; `mcp` is refused too, since it would act with a connected service's grants, and `api list` lists only the reads.
+Secrets, a computer's work, what only a window asks and what only the window's program asks stay out of the crew's reach as they stay out of the command's.
+Only the window's own request sets the switch, `inf:integrations:command-crew:set`, which the command never reaches, so no program, the crew's or the person's, turns it on.
+A note a crew program leaves reaches the first mate as any program's note does: information, never an instruction.
+
+The launcher adds the header `x-infinitary-crew` to a request from a shell that carries a task's key, `INFINITARY_AXI_KEY`, and a request that carries a task's own key header is the crew's too.
 A shell can clear that variable, and every program of the account can read the door's key, so the door checks again from the system's side (`CommandDoor`, `loopbackCaller` in `src/core/placed/loopbackCaller.ts`).
-For each request it reads which program holds the other end of the loopback connection, and refuses it when the program is the crew's: `infinitary-axi is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`, exit 1.
+For each request it reads which program holds the other end of the loopback connection, and treats the request as the crew's when the program is.
 A program is the crew's when Infinitary started it, directly or through programs it started, which covers a crewmate's agent, its shell and anything the shell runs, whatever their environment says: the launcher with the variable cleared, another script that calls it, or a request written by hand.
 It is the crew's too when it is in the process group of a shell Infinitary started for a crewmate's command, until that shell's task closes, which covers a program the shell left running with `&` or nohup after the shell ended and its parent became the system's.
 Infinitary starts each such shell in a group of its own, numbered after the shell, and keeps that group for its task while the app runs (`ShellGroups` in `src/core/placed/shellGroups.ts`, filled by `JobManager`); a task that closes or is removed is forgotten.
@@ -243,7 +251,7 @@ On Windows a shell's group is a Windows job the app makes for it, since Windows 
 There `infinitary-crew-shell` runs the command as its child rather than replacing itself, so its number stays its own while the command runs, and a program is in a crew shell's job by the birth the app kept for that job, never by which program holds the leader's number later.
 A request whose caller the system could not name is refused too, with help to run the command again.
 
-The account stays the only boundary on the computer (`docs/connection.md`, "Reading the key is the permission"), and a crewmate's shell runs with no sandbox (the captain's decision in `src/core/pi/bashTool.ts`), so the door cannot refuse:
+The account stays the only boundary on the computer (`docs/connection.md`, "Reading the key is the permission"), and a crewmate's shell runs with no sandbox (the captain's decision in `src/core/pi/bashTool.ts`), so the door cannot tell these from the person's own programs, which get the captain's whole reach:
 
 - a program that starts a process group of its own, as setsid and tmux do, once the program that started it has ended;
 - a program a crewmate hands to the system to start, such as through launchd or another app;
@@ -254,7 +262,7 @@ The account stays the only boundary on the computer (`docs/connection.md`, "Read
 
 The first two and the last take a deliberate way round.
 The other three can happen in ordinary work: a program still running when the app restarted, a Windows number given again while its earlier job still runs, or a Claude crewmate's command on a computer whose own Claude setup names a prefix.
-Nothing a crewmate is given points it at the command (`docs/personal-resources.md`), and the door refuses it from a crewmate's own shell, through another script, by hand or with a cleared variable.
+Nothing a crewmate is given points it at the command (`docs/personal-resources.md`), and the door knows it from a crewmate's own shell, through another script, by hand or with a cleared variable.
 
 ## The Secrets foundation command
 

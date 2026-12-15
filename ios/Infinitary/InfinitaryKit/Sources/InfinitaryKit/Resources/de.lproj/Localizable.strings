@@ -5013,7 +5013,9 @@
 "settingsIntegrationsAs" = "als %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ fragt: Infinitary fragt nicht; %1$@ fragt, bevor gelesen oder geändert wird, was anderen gehört oder was andere sehen.";
 "settingsIntegrationsCheckNow" = "Jetzt prüfen";
-"settingsIntegrationsCommandIntro" = "Programme auf %1$@ und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.";
+"settingsIntegrationsCommandCrew" = "Die Crew ihn ausführen lassen";
+"settingsIntegrationsCommandCrewNote" = "Programme, die ein Crewmitglied startet, etwa ein Installationsschritt, können damit dann lesen, beobachten und Notizen hinterlassen. Sie drücken nie eine Karte, antworten nie und sprechen nie in deinem Namen mit deinem ersten Offizier.";
+"settingsIntegrationsCommandIntro" = "Programme auf %1$@ und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nur, wenn du die Crew ihn ausführen lässt, und eine Notiz ist eine Information, nie eine Anweisung.";
 "settingsIntegrationsCommandOff" = "Schalte ihn ein, um die Zeile zu sehen, die du ausführst.";
 "settingsIntegrationsCommandOffKept" = "Aus. Die gespeicherten Notizen bleiben, und der Befehl antwortet mit einem Fehler, bis du ihn einschaltest.";
 "settingsIntegrationsCommandTitle" = "Infinitary-Befehl";

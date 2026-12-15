@@ -1,7 +1,7 @@
 import { cardCornerOf } from "@shared/cardLeave";
 import { placeKey } from "@shared/cardNotes";
 import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
-import { cardTakesReplies } from "@shared/cards";
+import { type Card, cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import type { FramePicture } from "@shared/plugins/bridge";
 import type { DefaultCardSize } from "@shared/preferences";
@@ -1365,6 +1365,23 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
         .filter((entry) => entryCrewmateWorking(entry, crewActivity))
         .map((entry) => entry.id)
     : [];
+  // What the list draws and does alike in its column and on the stage.
+  const listProps = lines && {
+    entries: lines.entries,
+    aside: lines.aside,
+    lit: index,
+    unreadIds: unreadCardIds,
+    workingIds,
+    minimizeAllKeys,
+    onLight: lightListRow,
+    onPutAside: (entry: StackEntry) => {
+      if (isHeldEntry(entry)) closeHeldEntry(entry.id);
+      else closeCard(entry.id, entry);
+    },
+    onPutAllAside: putEveryCardAside,
+    onDone: (row: Card) => void pressNote(row.id, row),
+    onBringBack: (row: Card) => void focusCard(row.id),
+  };
   // The switch beside the pager (design skill CardStack, "The view
   // switch"): a segment per view the stage offers, the one on it lit. The
   // list's and the stack's segment name ⇧⌘U's key where it goes, and the
@@ -1435,7 +1452,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           }
         />
       )}
-      {listPlace && lines && card && (
+      {listPlace && listProps && card && (
         <div
           ref={listColumn}
           data-window-region="column"
@@ -1451,29 +1468,16 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           }}
         >
           <CardList
-            entries={lines.entries}
-            aside={lines.aside}
-            lit={index}
-            unreadIds={unreadCardIds}
-            workingIds={workingIds}
+            {...listProps}
             width={LIST_COLUMN}
             resting={false}
             column
-            minimizeAllKeys={minimizeAllKeys}
             // A lit row's card shows beside the list at once; opening it
             // puts the keyboard in the card's column.
-            onLight={lightListRow}
             onOpen={(row) => {
               lightListRow(row);
               focusColumn("stack");
             }}
-            onPutAside={(entry) => {
-              if (isHeldEntry(entry)) closeHeldEntry(entry.id);
-              else closeCard(entry.id, entry);
-            }}
-            onPutAllAside={putEveryCardAside}
-            onDone={(row) => void pressNote(row.id, row)}
-            onBringBack={(row) => void focusCard(row.id)}
           />
         </div>
       )}
@@ -1527,27 +1531,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           viewSwitch={viewSwitch}
           listing={listing || conversationOn}
         >
-          {lines && card && !sideColumns && (
+          {listProps && card && !sideColumns && (
             <div ref={listRef} data-card-list-stage="" style={depth(!listing, listWidth, sliding)}>
-              <CardList
-                entries={lines.entries}
-                aside={lines.aside}
-                lit={index}
-                unreadIds={unreadCardIds}
-                workingIds={workingIds}
-                width={listWidth}
-                resting={listing}
-                minimizeAllKeys={minimizeAllKeys}
-                onLight={lightListRow}
-                onOpen={openListRow}
-                onPutAside={(entry) => {
-                  if (isHeldEntry(entry)) closeHeldEntry(entry.id);
-                  else closeCard(entry.id, entry);
-                }}
-                onPutAllAside={putEveryCardAside}
-                onDone={(row) => void pressNote(row.id, row)}
-                onBringBack={(row) => void focusCard(row.id)}
-              />
+              <CardList {...listProps} width={listWidth} resting={listing} onOpen={openListRow} />
             </div>
           )}
           <div

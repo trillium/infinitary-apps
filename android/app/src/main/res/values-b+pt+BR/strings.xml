@@ -3143,6 +3143,7 @@
     <string name="panelChangeKeptJobCheck">Verificar um trabalho mantido</string>
     <string name="panelChangeLanguage">Idioma</string>
     <string name="panelChangeModelPins">Qual modelo cada tipo de tarefa usa</string>
+    <string name="panelChangeModelUseWhen">Quando um modelo pode ser usado</string>
     <string name="panelChangeModelsCheck">Verificar novos modelos</string>
     <string name="panelChangeNoDelete">Um painel nunca apaga nada seu. Nada foi alterado.</string>
     <string name="panelChangeNotAsked">Só o seu próprio clique ou tecla neste painel altera uma configuração. Nada foi alterado.</string>

@@ -3143,6 +3143,7 @@
     <string name="panelChangeKeptJobCheck">Comprobar un trabajo conservado</string>
     <string name="panelChangeLanguage">Idioma</string>
     <string name="panelChangeModelPins">Qué modelo usa cada tipo de tarea</string>
+    <string name="panelChangeModelUseWhen">Cuándo se puede usar un modelo</string>
     <string name="panelChangeModelsCheck">Buscar modelos nuevos</string>
     <string name="panelChangeNoDelete">Un panel nunca borra nada tuyo. No se cambió nada.</string>
     <string name="panelChangeNotAsked">Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.</string>

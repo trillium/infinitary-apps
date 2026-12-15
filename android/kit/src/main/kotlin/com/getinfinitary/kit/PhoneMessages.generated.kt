@@ -2734,6 +2734,7 @@ object PhoneMessages {
     fun `panelChangeKeptJobCheck`(): String = PhoneWords.format("panelChangeKeptJobCheck", listOf())
     fun `panelChangeLanguage`(): String = PhoneWords.format("panelChangeLanguage", listOf())
     fun `panelChangeModelPins`(): String = PhoneWords.format("panelChangeModelPins", listOf())
+    fun `panelChangeModelUseWhen`(): String = PhoneWords.format("panelChangeModelUseWhen", listOf())
     fun `panelChangeModelsCheck`(): String = PhoneWords.format("panelChangeModelsCheck", listOf())
     fun `panelChangeNoDelete`(): String = PhoneWords.format("panelChangeNoDelete", listOf())
     fun `panelChangeNotAsked`(): String = PhoneWords.format("panelChangeNotAsked", listOf())

@@ -80772,6 +80772,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which model each kind of task uses`;
   }
+  function panelChangeModelUseWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يمكن استخدام نموذج`;
+      case "de":
+        return `Wann ein Modell eingesetzt werden darf`;
+      case "es":
+        return `Cuándo se puede usar un modelo`;
+      case "fr":
+        return `Quand un modèle peut être utilisé`;
+      case "ja":
+        return `モデルを使える時間と条件`;
+      case "ko":
+        return `모델을 사용할 수 있는 때`;
+      case "pt-BR":
+        return `Quando um modelo pode ser usado`;
+      case "ru":
+        return `Когда можно использовать модель`;
+      case "vi":
+        return `Khi nào được dùng một mô hình`;
+      case "zh-Hans":
+        return `模型何时可以使用`;
+      case "zh-Hant":
+        return `模型何時可以使用`;
+      case "en-XA":
+        return `[Ŵĥéñ á ɱöðéļ ɱáý ƀé ûšéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a model may be used‬`;
+    }
+    return `When a model may be used`;
+  }
   function panelChangeModelsCheck() {
     switch (currentLanguage()) {
       case "ar":
@@ -209811,6 +209842,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeKeptJobCheck,
     panelChangeLanguage,
     panelChangeModelPins,
+    panelChangeModelUseWhen,
     panelChangeModelsCheck,
     panelChangeNoDelete,
     panelChangeNotAsked,
@@ -215777,6 +215809,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeKeptJobCheck": [],
     "panelChangeLanguage": [],
     "panelChangeModelPins": [],
+    "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
     "panelChangeNoDelete": [],
     "panelChangeNotAsked": [],

@@ -2728,6 +2728,7 @@ panelChangeIntegrationSettings
 panelChangeKeptJobCheck		
 panelChangeLanguage		
 panelChangeModelPins		
+panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNoDelete		
 panelChangeNotAsked		

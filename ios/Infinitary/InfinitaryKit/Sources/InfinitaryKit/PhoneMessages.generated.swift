@@ -2734,6 +2734,7 @@ public enum PhoneMessages {
     public static func `panelChangeKeptJobCheck`() -> String { PhoneWords.format("panelChangeKeptJobCheck", []) }
     public static func `panelChangeLanguage`() -> String { PhoneWords.format("panelChangeLanguage", []) }
     public static func `panelChangeModelPins`() -> String { PhoneWords.format("panelChangeModelPins", []) }
+    public static func `panelChangeModelUseWhen`() -> String { PhoneWords.format("panelChangeModelUseWhen", []) }
     public static func `panelChangeModelsCheck`() -> String { PhoneWords.format("panelChangeModelsCheck", []) }
     public static func `panelChangeNoDelete`() -> String { PhoneWords.format("panelChangeNoDelete", []) }
     public static func `panelChangeNotAsked`() -> String { PhoneWords.format("panelChangeNotAsked", []) }
@@ -9991,6 +9992,7 @@ extension PhoneWords {
         "panelChangeKeptJobCheck": [],
         "panelChangeLanguage": [],
         "panelChangeModelPins": [],
+        "panelChangeModelUseWhen": [],
         "panelChangeModelsCheck": [],
         "panelChangeNoDelete": [],
         "panelChangeNotAsked": [],

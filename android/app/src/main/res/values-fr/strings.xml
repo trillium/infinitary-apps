@@ -3143,6 +3143,7 @@
     <string name="panelChangeKeptJobCheck">Vérifier une tâche conservée</string>
     <string name="panelChangeLanguage">Langue</string>
     <string name="panelChangeModelPins">Le modèle de chaque type de tâche</string>
+    <string name="panelChangeModelUseWhen">Quand un modèle peut être utilisé</string>
     <string name="panelChangeModelsCheck">Rechercher de nouveaux modèles</string>
     <string name="panelChangeNoDelete">Un panneau ne supprime jamais rien qui vous appartient. Rien n’a été modifié.</string>
     <string name="panelChangeNotAsked">Seul votre propre clic ou appui sur une touche dans ce panneau modifie un réglage. Rien n’a été modifié.</string>

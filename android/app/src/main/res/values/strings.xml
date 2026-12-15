@@ -3040,6 +3040,7 @@
     <string name="panelChangeKeptJobCheck">Check a kept job</string>
     <string name="panelChangeLanguage">Language</string>
     <string name="panelChangeModelPins">Which model each kind of task uses</string>
+    <string name="panelChangeModelUseWhen">When a model may be used</string>
     <string name="panelChangeModelsCheck">Check for new models</string>
     <string name="panelChangeNoDelete">A panel never deletes anything of yours. Nothing was changed.</string>
     <string name="panelChangeNotAsked">Only your own click or key press in this panel changes a setting. Nothing was changed.</string>

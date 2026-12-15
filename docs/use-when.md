@@ -101,7 +101,7 @@ The phone reads the rule only: `AccountView.useWhen`, laid on by the home for it
 
 ## On a model
 
-A model keeps its own Use when rule too, saved at the home by offering key (`provider/id`) in the settings (`SettingsStore.modelUseWhen`, written by `inf:models:use-when`, read with each row of `inf:models:slots` as `useWhen` and `useWhenState`).
+A model keeps its own Use when rule too, saved at the home by offering key (`provider/id`) in the settings (`SettingsStore.modelUseWhen`, written by `inf:models:use-when`, which the first mate reaches as the asked action `model-use-when`, whose Activity line names the model and says it is used by its rule or always; read with each row of `inf:models:slots` as `useWhen` and `useWhenState`).
 Its conditions are the account rules' hours and days, agents at once and nobody here (`MODEL_USE_WHEN_KINDS`, `src/shared/modelUseWhen.ts`); shares stay on accounts, and a model has no Only when I say and no preference.
 `ModelRules.verdict` reads it through `evaluateUseWhen`, so a model and an account judge a condition alike.
 Agents at once counts the active tasks whose record names the model, across all its accounts and every computer, with the same slot rule as an account's cap (a task waiting on the captain holds none; the task being placed never counts itself).

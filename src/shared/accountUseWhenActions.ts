@@ -44,6 +44,8 @@ export const accountUseWhenLines = {
     line: 'Set when routing may place work on one provider/model offering, as {when: [conditions]}; null puts it back to always. All conditions must hold: {k:"hours",from,to,days:"every"|"weekdays"|"weekends"} in the first mate\'s computer\'s time, a stretch past midnight belonging to the day it starts; {k:"agents",max} at most that many agents at once on the model across all its accounts; {k:"away",minutes} nobody at the captain\'s computers for that long. A running task routed to it leaves at its next turn once its hours or nobody-here rule stops holding; a task that names the model keeps it.',
     toRequest: (v) => [v.key, v.rule],
     readValue: (c) => ({ slots: c }),
+    // The answer is the slots view, which names neither the model nor its rule; the request does.
+    trailOf: ([key, rule]) => ({ key, rule }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `${v.key} used ${v.rule === null ? "always" : "by its rule"}`,
   },

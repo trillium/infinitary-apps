@@ -1,7 +1,7 @@
 # The card list groups its rows by project, and a web view page keeps its own project pick
 
 - Status: kept (compared with upstream main 706e9a6e1)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `9fe0cbfb0`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/app/stage/cardListGroups.ts` `src/renderer/src/app/projectFocus.webView.test.ts`
 

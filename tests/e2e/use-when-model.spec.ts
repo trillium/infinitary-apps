@@ -128,18 +128,17 @@ function startTaskPastHeldModel(userDataDir: string, named: boolean): string {
       }),
     });
     const id = named ? "named-task" : "compared-task";
-    seedTask(tasks, { id, title: id, status: "queued" });
-    const routed = router.decide(
-      id,
-      id,
-      {
-        kind: "implement",
-        basis: "plan",
-        basis_verified: true,
-        ...(named ? { override_model_id: CLAUDE.id } : {}),
-      },
-      { placed: { work: [], samples: [], charges: {} } },
-    );
+    // A named task's record keeps the shape it was routed with, which says it named its model.
+    const shape = {
+      kind: "implement" as const,
+      basis: "plan" as const,
+      basis_verified: true,
+      ...(named ? { override_model_id: CLAUDE.id } : {}),
+    };
+    seedTask(tasks, { id, title: id, status: "queued", shape });
+    const routed = router.decide(id, id, shape, {
+      placed: { work: [], samples: [], charges: {} },
+    });
     expect(routed?.choice).toEqual(CLAUDE);
     tasks.starts.dispatch(id, {
       workspace: { repoDir: "", worktreeDir: "", branch: "" },

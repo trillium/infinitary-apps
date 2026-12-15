@@ -10,7 +10,7 @@ extension PhoneJourney {
     /// it brings the second card to the phone's front; the press it sends is drawn on that card's button, the others
     /// waiting, until the press ends; and its press through the connector takes the card off the phone. It fails when
     /// the phone says nothing of its front card, says a card while Tasks shows, ignores a program's show, draws no press
-    /// or keeps it after it ends, ignores a window command that moves the cards, or keeps a card the program answered.
+    /// or keeps it after it ends, ignores a window command that moves the cards, keeps a card the program answered, or ignores the first mate's real Decline, which takes the front card off Home.
     func testScreens() async throws {
         try await launchJoined()
         let first = try await home("screens-connect")
@@ -73,6 +73,7 @@ extension PhoneJourney {
         try await screensWait(firstID)
 
         // A real Decline, sent as the first mate's own run to the phone: the card's no button is pressed and the card leaves Home.
+        waitUntilEnabled(app.buttons["card-action-tomorrow"])
         let declined = try await home("screens-run-real", body: try Self.json(["command": "cards.decline"]))
         XCTAssertEqual(declined["ran"] as? String, "yes", "\(declined)")
         XCTAssertTrue(cardHeading(firstTitle).waitForAbsence(timeout: 10), app.debugDescription)

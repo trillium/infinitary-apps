@@ -42,7 +42,7 @@ type ScreenRow = {
  * The screens part's computer side (ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md): a
  * program the captain allowed to see the screens, read cards and answer them, connected to the test home's real core
  * through its real connector, reads which card the phone shows in front, brings another card to its front and presses
- * a button on it. Every reading and move goes through the connector's own tools; `press` and `release` send the same
+ * a button on it. Every reading and move goes through the connector's own tools, except `run-real`, which sends `inf:window:run` through the core; `press` and `release` send the same
  * frames the connector's press sends, held until the part says, since the connector holds a press for its drawn time
  * alone.
  */
@@ -124,13 +124,13 @@ export function phoneScreensControls(core: Core) {
      */
     async "run-real"(body: string) {
       const { command, target } = JSON.parse(body) as { command: string; target?: string };
-      const answer = (await core.dispatch("inf:window:run", [
+      const answer = await core.dispatch("inf:window:run", [
         command,
         false,
         "iphone",
-        target ?? null,
+        target,
         false,
-      ] as never)) as { ran: boolean; message: string };
+      ]);
       return { ran: answer.ran ? "yes" : "no", message: answer.message };
     },
     /** The frame the connector's press sends before it presses `button` on `card`, held until `release`. */

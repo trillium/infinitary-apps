@@ -1,7 +1,7 @@
 # Let the crew's programs read and leave notes with infinitary-axi
 
 - Status: kept (compared with upstream main 736d425cd)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `fa3aab60d`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/settings/InboxCrewRow.tsx` `src/shared/contract-changes/command-crew-switch.md`
 
@@ -19,7 +19,7 @@ src/core/axi (commandDoor.ts, channel.ts, protocol.ts), resources/axi-bin/infini
 
 ## Checked against upstream
 
-Upstream main 736d425cd has no `command-crew`, `crewMay` or Let the crew run it words; its launcher still refuses a shell that carries `INFINITARY_AXI_KEY`, and its door still refuses every crew program. Upstream's commits since the recorded sync point that meet this change do other work: f7c00bda0 adds `PERSON_HERE_CHANNELS` to `commandReaches` in commandDoor.ts (a yes at a computer that only the person there gives); 09830652d moves dispatcher.ts's integration handlers to src/core/dispatcher/integrationHandlers.ts, a file this change already has with the same bodies, since dispatcher.ts here stands at the 1,800-line warning line; f0b45730f and 425982126 rework IntegrationsTab.tsx and its imports; 1cc6bc21b, aaed26178 and a85508599 edit other parts of channel.ts.
+Upstream main 736d425cd has no `command-crew`, `crewMay` or Let the crew run it words; its launcher still refuses a shell that carries `INFINITARY_AXI_KEY`, and its door still refuses every crew program. Upstream's commits since the recorded sync point that meet this change do other work: f7c00bda0 adds `PERSON_HERE_CHANNELS` to `commandReaches` in commandDoor.ts (a yes at a computer that only the person there gives); 09830652d moves dispatcher.ts's integration handlers to src/core/dispatcher/integrationHandlers.ts, a file this change already has with the same bodies, since dispatcher.ts on the fork's main had passed the 1,800-line warning line (1,801 lines before the move, 1,762 after); f0b45730f and 425982126 rework IntegrationsTab.tsx and its imports; 1cc6bc21b, aaed26178 and a85508599 edit other parts of channel.ts.
 
 ## For the merge
 

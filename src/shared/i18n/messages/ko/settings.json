@@ -351,6 +351,7 @@
   "settingsCommandStopTitle": "일등항해사는 이 창 없이도 계속 일해요",
   "settingsCommandStopping": "중지하는 중...",
   "settingsConnectorAbilityAnswer": "대신 카드에 답하기",
+  "settingsConnectorAbilityCommands": "내 화면에서 Infinitary 명령 실행하기",
   "settingsConnectorAbilityNotes": "받은 편지함에 메모 남기기",
   "settingsConnectorAbilityRead": "카드, 작업, 대화 읽기",
   "settingsConnectorAbilityRun": "작업 시작, 중지, 대기열 추가",

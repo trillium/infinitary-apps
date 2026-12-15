@@ -1691,6 +1691,8 @@
     <string name="commandPanelNowGroupWords">ترتيب, وسوم, تصنيف</string>
     <string name="commandPanelNowTagFilter">تصفية المهام حسب الوسم</string>
     <string name="commandPanelNowTagFilterWords">وسوم, وسم, تصنيف</string>
+    <string name="commandPanelsGoTo">الانتقال إلى لوحة</string>
+    <string name="commandPanelsGoToWords">تبديل, فتح, انتقال, لوحة, شريط, إظهار</string>
     <string name="commandProjectFocusClear">عرض كل المشاريع</string>
     <string name="commandProjectFocusClearWords">تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح</string>
     <string name="commandProjectFocusGroup">المشاريع</string>
@@ -1737,6 +1739,8 @@
     <string name="commandTaskEditTagsWords">وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة</string>
     <string name="commandTaskMoveComputer">نقل المهمة إلى حاسوب آخر</string>
     <string name="commandTaskMoveComputerWords">حاسوب, جهاز, نقل, سجل</string>
+    <string name="commandTasksGoTo">الانتقال إلى مهمة</string>
+    <string name="commandTasksGoToWords">تبديل, فتح, انتقال, مهمة, سجل</string>
     <string name="commandTrailExport">تصدير سجل التفاعلات</string>
     <string name="commandTrailExportWords">سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ</string>
     <string name="commandUpdatesCheck">التحقق من وجود تحديثات</string>
@@ -5097,9 +5101,12 @@
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
     <string name="refuseNoCardsAreOpen">لا توجد بطاقات مفتوحة</string>
+    <string name="refuseNoKeyForCommand">لا يوجد مفتاح له الآن، فلا شيء يمكن الضغط عليه</string>
+    <string name="refuseNoMessageFieldFocused">يتطلب حقل رسالة يوجد فيه المؤشر</string>
     <string name="refuseNoMessageToRevert">لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها</string>
     <string name="refuseNoOtherCardIsNew">لا توجد بطاقة جديدة أخرى</string>
     <string name="refuseNoPageToPointAt">لا توجد صفحة معروضة للإشارة إليها</string>
+    <string name="refuseNoPanelsToGoTo">لا توجد لوحات للانتقال إليها</string>
     <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
     <string name="refuseNoTrailInABrowser">نافذة Infinitary وحدها تحتفظ بسجل التفاعلات</string>
@@ -5826,6 +5833,7 @@
     <string name="settingsCommandStopTitle">يواصل نائب القبطان العمل من دون هذه النافذة</string>
     <string name="settingsCommandStopping">جارٍ الإيقاف...</string>
     <string name="settingsConnectorAbilityAnswer">الرد على البطاقات نيابةً عنك</string>
+    <string name="settingsConnectorAbilityCommands">تشغيل أوامر Infinitary على شاشاتك</string>
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
@@ -8374,6 +8382,8 @@
     <string name="shellNextKeysHint">Esc للإلغاء · أي مفتاح آخر يعمل كالمعتاد</string>
     <string name="shellNextKeysLabel">المفاتيح التالية</string>
     <string name="shellNextKeysThen">ثم</string>
+    <string name="shellPanelSearchGroup">اللوحات</string>
+    <string name="shellPanelSearchLabel">البحث في اللوحات</string>
     <string name="shellProjectAll">كل المشاريع</string>
     <string name="shellProjectCloseRow">إغلاق صف المشاريع</string>
     <string name="shellProjectFocusPill">التركيز على مشروع: %1$s</string>
@@ -8405,6 +8415,8 @@
     <string name="shellReducedMotionMateText">صورة ثابتة واحدة. لا يُظهر متى يستمع أو يعمل، ولا يتفاعل أو يرمش أو يتبع المؤشر.</string>
     <string name="shellReducedMotionWaveformSubject">موجة الصوت</string>
     <string name="shellReducedMotionWaveformText">تبقى ساكنة أثناء حديثك.</string>
+    <string name="shellTaskSearchGroup">المهام</string>
+    <string name="shellTaskSearchLabel">البحث في المهام</string>
     <string name="shellTopBarBack">رجوع</string>
     <string name="shellTopBarCloseWindow">إغلاق النافذة</string>
     <string name="shellTopBarMaximize">تكبير</string>

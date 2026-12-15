@@ -351,6 +351,7 @@
   "settingsCommandStopTitle": "一等航海士はこのウインドウがなくても作業を続けます",
   "settingsCommandStopping": "停止中...",
   "settingsConnectorAbilityAnswer": "あなたに代わってカードに答える",
+  "settingsConnectorAbilityCommands": "Infinitaryのコマンドを画面で実行する",
   "settingsConnectorAbilityNotes": "受信箱にメモを残す",
   "settingsConnectorAbilityRead": "カード、タスク、会話を読む",
   "settingsConnectorAbilityRun": "タスクを開始、停止、キュー登録する",

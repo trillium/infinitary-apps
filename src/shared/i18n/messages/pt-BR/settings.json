@@ -361,6 +361,7 @@
   "settingsCommandStopTitle": "Seu imediato continua trabalhando sem esta janela",
   "settingsCommandStopping": "Parando...",
   "settingsConnectorAbilityAnswer": "Responder cartões por você",
+  "settingsConnectorAbilityCommands": "Executar os comandos do Infinitary nas suas telas",
   "settingsConnectorAbilityNotes": "Deixar notas na caixa de entrada",
   "settingsConnectorAbilityRead": "Ler seus cartões, tarefas e conversa",
   "settingsConnectorAbilityRun": "Iniciar, parar e enfileirar tarefas",

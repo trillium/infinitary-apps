@@ -1517,6 +1517,8 @@
     <string name="commandPanelNowGroupWords">trier, étiquettes, ordre</string>
     <string name="commandPanelNowTagFilter">Filtrer les tâches par étiquette</string>
     <string name="commandPanelNowTagFilterWords">étiquettes, tags</string>
+    <string name="commandPanelsGoTo">Aller à un panneau</string>
+    <string name="commandPanelsGoToWords">changer, ouvrir, aller, panneau, barre, afficher</string>
     <string name="commandProjectFocusClear">Afficher tous les projets</string>
     <string name="commandProjectFocusClearWords">filtrer par projet, filtre, concentrer, projet, effacer</string>
     <string name="commandProjectFocusGroup">Projets</string>
@@ -1563,6 +1565,8 @@
     <string name="commandTaskEditTagsWords">étiquettes, étiquette, tag, catégorie, genre, fiche, tâche</string>
     <string name="commandTaskMoveComputer">Déplacer la tâche vers un autre ordinateur</string>
     <string name="commandTaskMoveComputerWords">ordinateur, déplacer, appareil, fiche</string>
+    <string name="commandTasksGoTo">Aller à une tâche</string>
+    <string name="commandTasksGoToWords">changer, ouvrir, aller, tâche, fiche</string>
     <string name="commandTrailExport">Exporter l’historique des interactions</string>
     <string name="commandTrailExportWords">historique, interactions, clics, bug, reproduire, diagnostic, exporter, ticket</string>
     <string name="commandUpdatesCheck">Rechercher les mises à jour</string>
@@ -4596,9 +4600,12 @@
     <string name="refuseNoCardIsShownOrPutAside">Aucune carte n’est affichée ni mise de côté</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Aucun fil de carte n’est lu au-dessus de son dernier message</string>
     <string name="refuseNoCardsAreOpen">Aucune carte ouverte</string>
+    <string name="refuseNoKeyForCommand">N\'a plus de touche, donc il n\'y a rien à presser</string>
+    <string name="refuseNoMessageFieldFocused">Nécessite un champ de message où se trouve le curseur</string>
     <string name="refuseNoMessageToRevert">Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé</string>
     <string name="refuseNoOtherCardIsNew">Aucune autre carte n’est nouvelle</string>
     <string name="refuseNoPageToPointAt">Aucune page n’est affichée à désigner</string>
+    <string name="refuseNoPanelsToGoTo">Aucun panneau où aller</string>
     <string name="refuseNoPictureIsOpen">Ouvre d’abord une image ou un fichier d’une carte</string>
     <string name="refuseNoReleaseNotesYet">Pas encore de notes de version</string>
     <string name="refuseNoTrailInABrowser">Seule la fenêtre d’Infinitary garde un historique des interactions</string>
@@ -5274,6 +5281,7 @@
     <string name="settingsCommandStopTitle">Votre second continue de travailler sans cette fenêtre</string>
     <string name="settingsCommandStopping">Arrêt en cours...</string>
     <string name="settingsConnectorAbilityAnswer">Répondre aux cartes pour vous</string>
+    <string name="settingsConnectorAbilityCommands">Exécuter les commandes d\'Infinitary sur vos écrans</string>
     <string name="settingsConnectorAbilityNotes">Déposer des notes dans la boîte de réception</string>
     <string name="settingsConnectorAbilityRead">Lire vos cartes, tâches et conversation</string>
     <string name="settingsConnectorAbilityRun">Démarrer, arrêter et mettre des tâches en file</string>
@@ -7687,6 +7695,8 @@
     <string name="shellNextKeysHint">Esc annule · une autre touche agit comme d’habitude</string>
     <string name="shellNextKeysLabel">Touches suivantes</string>
     <string name="shellNextKeysThen">puis</string>
+    <string name="shellPanelSearchGroup">Panneaux</string>
+    <string name="shellPanelSearchLabel">Rechercher des panneaux</string>
     <string name="shellProjectAll">Tous les projets</string>
     <string name="shellProjectCloseRow">Fermer la rangée des projets</string>
     <string name="shellProjectFocusPill">Se concentrer sur un projet : %1$s</string>
@@ -7715,6 +7725,8 @@
     <string name="shellReducedMotionMateText">est une image fixe. Il ne montre pas quand il écoute ou travaille, et ne réagit pas, ne cligne pas des yeux ni ne suit votre pointeur.</string>
     <string name="shellReducedMotionWaveformSubject">L’onde vocale</string>
     <string name="shellReducedMotionWaveformText">reste immobile pendant que vous parlez.</string>
+    <string name="shellTaskSearchGroup">Tâches</string>
+    <string name="shellTaskSearchLabel">Rechercher des tâches</string>
     <string name="shellTopBarBack">Retour</string>
     <string name="shellTopBarCloseWindow">Fermer la fenêtre</string>
     <string name="shellTopBarMaximize">Agrandir</string>

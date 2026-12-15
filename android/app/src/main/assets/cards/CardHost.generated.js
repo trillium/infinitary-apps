@@ -45652,6 +45652,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, label`;
   }
+  function commandPanelsGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى لوحة`;
+      case "de":
+        return `Zu einem Bereich wechseln`;
+      case "es":
+        return `Ir a un panel`;
+      case "fr":
+        return `Aller à un panneau`;
+      case "ja":
+        return `パネルに移動`;
+      case "ko":
+        return `패널로 이동`;
+      case "pt-BR":
+        return `Ir para um painel`;
+      case "ru":
+        return `Перейти к панели`;
+      case "vi":
+        return `Đi tới một bảng`;
+      case "zh-Hans":
+        return `前往面板`;
+      case "zh-Hant":
+        return `前往面板`;
+      case "en-XA":
+        return `[Ĝö ţö á þáñéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Go to a panel‬`;
+    }
+    return `Go to a panel`;
+  }
+  function commandPanelsGoToWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل, فتح, انتقال, لوحة, شريط, إظهار`;
+      case "de":
+        return `wechseln, öffnen, springen, Bereich, Leiste, zeigen`;
+      case "es":
+        return `cambiar, abrir, saltar, panel, barra, mostrar`;
+      case "fr":
+        return `changer, ouvrir, aller, panneau, barre, afficher`;
+      case "ja":
+        return `切り替え, 開く, ジャンプ, パネル, レール, 表示`;
+      case "ko":
+        return `전환, 열기, 이동, 패널, 레일, 표시`;
+      case "pt-BR":
+        return `alternar, abrir, ir, painel, barra, mostrar`;
+      case "ru":
+        return `переключить, открыть, перейти, панель, колонка, показать`;
+      case "vi":
+        return `chuyển, mở, nhảy tới, bảng, thanh, hiện`;
+      case "zh-Hans":
+        return `切换, 打开, 跳转, 面板, 侧栏, 显示`;
+      case "zh-Hant":
+        return `切換, 開啟, 跳轉, 面板, 側欄, 顯示`;
+      case "en-XA":
+        return `[šŵîţçĥ, öþéñ, ĵûɱþ, þáñéļ, ŕáîļ, šĥöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮switch, open, jump, panel, rail, show‬`;
+    }
+    return `switch, open, jump, panel, rail, show`;
+  }
   function commandProjectFocusClear() {
     switch (currentLanguage()) {
       case "ar":
@@ -47078,6 +47140,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮computer, mac, machine, move, device, record‬`;
     }
     return `computer, mac, machine, move, device, record`;
+  }
+  function commandTasksGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى مهمة`;
+      case "de":
+        return `Zu einer Aufgabe wechseln`;
+      case "es":
+        return `Ir a una tarea`;
+      case "fr":
+        return `Aller à une tâche`;
+      case "ja":
+        return `タスクに移動`;
+      case "ko":
+        return `작업으로 이동`;
+      case "pt-BR":
+        return `Ir para uma tarefa`;
+      case "ru":
+        return `Перейти к задаче`;
+      case "vi":
+        return `Đi tới một tác vụ`;
+      case "zh-Hans":
+        return `前往任务`;
+      case "zh-Hant":
+        return `前往任務`;
+      case "en-XA":
+        return `[Ĝö ţö á ţášķ ~~~~]`;
+      case "ar-XB":
+        return `‮Go to a task‬`;
+    }
+    return `Go to a task`;
+  }
+  function commandTasksGoToWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل, فتح, انتقال, مهمة, سجل`;
+      case "de":
+        return `wechseln, öffnen, springen, Aufgabe, Eintrag`;
+      case "es":
+        return `cambiar, abrir, saltar, tarea, registro`;
+      case "fr":
+        return `changer, ouvrir, aller, tâche, fiche`;
+      case "ja":
+        return `切り替え, 開く, ジャンプ, タスク, 記録`;
+      case "ko":
+        return `전환, 열기, 이동, 작업, 기록`;
+      case "pt-BR":
+        return `alternar, abrir, ir, tarefa, registro`;
+      case "ru":
+        return `переключить, открыть, перейти, задача, запись`;
+      case "vi":
+        return `chuyển, mở, nhảy tới, tác vụ, hồ sơ`;
+      case "zh-Hans":
+        return `切换, 打开, 跳转, 任务, 记录`;
+      case "zh-Hant":
+        return `切換, 開啟, 跳轉, 任務, 紀錄`;
+      case "en-XA":
+        return `[šŵîţçĥ, öþéñ, ĵûɱþ, ţášķ, ŕéçöŕð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮switch, open, jump, task, record‬`;
+    }
+    return `switch, open, jump, task, record`;
   }
   function commandTrailExport() {
     switch (currentLanguage()) {
@@ -97151,6 +97275,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No cards are open`;
   }
+  function refuseNoKeyForCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد مفتاح له الآن، فلا شيء يمكن الضغط عليه`;
+      case "de":
+        return `Hat gerade keine Taste, also gibt es nichts zu drücken`;
+      case "es":
+        return `Ahora no tiene tecla, así que no hay nada que pulsar`;
+      case "fr":
+        return `N'a plus de touche, donc il n'y a rien à presser`;
+      case "ja":
+        return `今はキーがないため、押すものがありません`;
+      case "ko":
+        return `지금은 키가 없어 누를 것이 없습니다`;
+      case "pt-BR":
+        return `Não tem tecla agora, então não há o que pressionar`;
+      case "ru":
+        return `Сейчас у него нет клавиши, нажимать нечего`;
+      case "vi":
+        return `Hiện không có phím, nên không có gì để bấm`;
+      case "zh-Hans":
+        return `现在没有按键，所以无从按下`;
+      case "zh-Hant":
+        return `現在沒有按鍵，所以無從按下`;
+      case "en-XA":
+        return `[Ĥáš ñö ķéý ñöŵ, šö ţĥéŕé îš ñöţĥîñĝ ţö þŕéšš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Has no key now, so there is nothing to press‬`;
+    }
+    return `Has no key now, so there is nothing to press`;
+  }
+  function refuseNoMessageFieldFocused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتطلب حقل رسالة يوجد فيه المؤشر`;
+      case "de":
+        return `Braucht ein Nachrichtenfeld mit dem Cursor darin`;
+      case "es":
+        return `Necesita un campo de mensaje con el cursor dentro`;
+      case "fr":
+        return `Nécessite un champ de message où se trouve le curseur`;
+      case "ja":
+        return `カーソルがあるメッセージ欄が必要です`;
+      case "ko":
+        return `커서가 있는 메시지 입력란이 필요합니다`;
+      case "pt-BR":
+        return `Precisa de um campo de mensagem com o cursor nele`;
+      case "ru":
+        return `Нужно поле сообщения с курсором`;
+      case "vi":
+        return `Cần một ô tin nhắn đang có con trỏ`;
+      case "zh-Hans":
+        return `需要光标所在的消息输入框`;
+      case "zh-Hant":
+        return `需要游標所在的訊息輸入框`;
+      case "en-XA":
+        return `[Ñééðš á ɱéššáĝé ƒîéļð ŵîţĥ ţĥé çáŕéţ îñ îţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs a message field with the caret in it‬`;
+    }
+    return `Needs a message field with the caret in it`;
+  }
   function refuseNoMessageToRevert() {
     switch (currentLanguage()) {
       case "ar":
@@ -97243,6 +97429,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No page is shown to point at‬`;
     }
     return `No page is shown to point at`;
+  }
+  function refuseNoPanelsToGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد لوحات للانتقال إليها`;
+      case "de":
+        return `Keine Bereiche zum Wechseln`;
+      case "es":
+        return `No hay paneles a los que ir`;
+      case "fr":
+        return `Aucun panneau où aller`;
+      case "ja":
+        return `移動できるパネルがありません`;
+      case "ko":
+        return `이동할 패널이 없습니다`;
+      case "pt-BR":
+        return `Nenhum painel para ir`;
+      case "ru":
+        return `Нет панелей для перехода`;
+      case "vi":
+        return `Không có bảng để đi tới`;
+      case "zh-Hans":
+        return `没有可前往的面板`;
+      case "zh-Hant":
+        return `沒有可前往的面板`;
+      case "en-XA":
+        return `[Ñö þáñéļš ţö ĝö ţö ~~~~~~]`;
+      case "ar-XB":
+        return `‮No panels to go to‬`;
+    }
+    return `No panels to go to`;
   }
   function refuseNoPictureIsOpen() {
     switch (currentLanguage()) {
@@ -117573,6 +117790,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Answer cards for you‬`;
     }
     return `Answer cards for you`;
+  }
+  function settingsConnectorAbilityCommands() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل أوامر Infinitary على شاشاتك`;
+      case "de":
+        return `Infinitary-Befehle auf deinen Bildschirmen ausführen`;
+      case "es":
+        return `Ejecutar los comandos de Infinitary en tus pantallas`;
+      case "fr":
+        return `Exécuter les commandes d'Infinitary sur vos écrans`;
+      case "ja":
+        return `Infinitaryのコマンドを画面で実行する`;
+      case "ko":
+        return `내 화면에서 Infinitary 명령 실행하기`;
+      case "pt-BR":
+        return `Executar os comandos do Infinitary nas suas telas`;
+      case "ru":
+        return `Выполнять команды Infinitary на ваших экранах`;
+      case "vi":
+        return `Chạy lệnh Infinitary trên các màn hình của bạn`;
+      case "zh-Hans":
+        return `在你的屏幕上运行 Infinitary 命令`;
+      case "zh-Hant":
+        return `在你的螢幕上執行 Infinitary 指令`;
+      case "en-XA":
+        return `[Ŕûñ Îñƒîñîţáŕý'š çöɱɱáñðš öñ ýöûŕ šçŕééñš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Run Infinitary's commands on your screens‬`;
+    }
+    return `Run Infinitary's commands on your screens`;
   }
   function settingsConnectorAbilityNotes() {
     switch (currentLanguage()) {
@@ -191108,6 +191356,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `then`;
   }
+  function shellPanelSearchGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات`;
+      case "de":
+        return `Bereiche`;
+      case "es":
+        return `Paneles`;
+      case "fr":
+        return `Panneaux`;
+      case "ja":
+        return `パネル`;
+      case "ko":
+        return `패널`;
+      case "pt-BR":
+        return `Painéis`;
+      case "ru":
+        return `Панели`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `面板`;
+      case "zh-Hant":
+        return `面板`;
+      case "en-XA":
+        return `[Þáñéļš ~~]`;
+      case "ar-XB":
+        return `‮Panels‬`;
+    }
+    return `Panels`;
+  }
+  function shellPanelSearchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في اللوحات`;
+      case "de":
+        return `Bereiche durchsuchen`;
+      case "es":
+        return `Buscar paneles`;
+      case "fr":
+        return `Rechercher des panneaux`;
+      case "ja":
+        return `パネルを検索`;
+      case "ko":
+        return `패널 검색`;
+      case "pt-BR":
+        return `Buscar painéis`;
+      case "ru":
+        return `Поиск панелей`;
+      case "vi":
+        return `Tìm bảng`;
+      case "zh-Hans":
+        return `搜索面板`;
+      case "zh-Hant":
+        return `搜尋面板`;
+      case "en-XA":
+        return `[Šéáŕçĥ þáñéļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Search panels‬`;
+    }
+    return `Search panels`;
+  }
   function shellProjectAll() {
     switch (currentLanguage()) {
       case "ar":
@@ -191936,6 +192246,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮holds still while you talk.‬`;
     }
     return `holds still while you talk.`;
+  }
+  function shellTaskSearchGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام`;
+      case "de":
+        return `Aufgaben`;
+      case "es":
+        return `Tareas`;
+      case "fr":
+        return `Tâches`;
+      case "ja":
+        return `タスク`;
+      case "ko":
+        return `작업`;
+      case "pt-BR":
+        return `Tarefas`;
+      case "ru":
+        return `Задачи`;
+      case "vi":
+        return `Tác vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Ţášķš ~~]`;
+      case "ar-XB":
+        return `‮Tasks‬`;
+    }
+    return `Tasks`;
+  }
+  function shellTaskSearchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في المهام`;
+      case "de":
+        return `Aufgaben durchsuchen`;
+      case "es":
+        return `Buscar tareas`;
+      case "fr":
+        return `Rechercher des tâches`;
+      case "ja":
+        return `タスクを検索`;
+      case "ko":
+        return `작업 검색`;
+      case "pt-BR":
+        return `Buscar tarefas`;
+      case "ru":
+        return `Поиск задач`;
+      case "vi":
+        return `Tìm tác vụ`;
+      case "zh-Hans":
+        return `搜索任务`;
+      case "zh-Hant":
+        return `搜尋任務`;
+      case "en-XA":
+        return `[Šéáŕçĥ ţášķš ~~~~]`;
+      case "ar-XB":
+        return `‮Search tasks‬`;
+    }
+    return `Search tasks`;
   }
   function shellTopBarBack() {
     switch (currentLanguage()) {
@@ -208889,6 +209261,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowGroupWords,
     commandPanelNowTagFilter,
     commandPanelNowTagFilterWords,
+    commandPanelsGoTo,
+    commandPanelsGoToWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
     commandProjectFocusGroup,
@@ -208935,6 +209309,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskEditTagsWords,
     commandTaskMoveComputer,
     commandTaskMoveComputerWords,
+    commandTasksGoTo,
+    commandTasksGoToWords,
     commandTrailExport,
     commandTrailExportWords,
     commandUpdatesCheck,
@@ -210388,9 +210764,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
+    refuseNoKeyForCommand,
+    refuseNoMessageFieldFocused,
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
+    refuseNoPanelsToGoTo,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
     refuseNoTrailInABrowser,
@@ -210998,6 +211377,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCommandStopTitle,
     settingsCommandStopping,
     settingsConnectorAbilityAnswer,
+    settingsConnectorAbilityCommands,
     settingsConnectorAbilityNotes,
     settingsConnectorAbilityRead,
     settingsConnectorAbilityRun,
@@ -213231,6 +213611,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellNextKeysHint,
     shellNextKeysLabel,
     shellNextKeysThen,
+    shellPanelSearchGroup,
+    shellPanelSearchLabel,
     shellProjectAll,
     shellProjectCloseRow,
     shellProjectFocusPill,
@@ -213255,6 +213637,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellReducedMotionMateText,
     shellReducedMotionWaveformSubject,
     shellReducedMotionWaveformText,
+    shellTaskSearchGroup,
+    shellTaskSearchLabel,
     shellTopBarBack,
     shellTopBarCloseWindow,
     shellTopBarMaximize,
@@ -214867,6 +215251,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowGroupWords": [],
     "commandPanelNowTagFilter": [],
     "commandPanelNowTagFilterWords": [],
+    "commandPanelsGoTo": [],
+    "commandPanelsGoToWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
     "commandProjectFocusGroup": [],
@@ -214913,6 +215299,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskEditTagsWords": [],
     "commandTaskMoveComputer": [],
     "commandTaskMoveComputerWords": [],
+    "commandTasksGoTo": [],
+    "commandTasksGoToWords": [],
     "commandTrailExport": [],
     "commandTrailExportWords": [],
     "commandUpdatesCheck": [],
@@ -216366,9 +216754,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
+    "refuseNoKeyForCommand": [],
+    "refuseNoMessageFieldFocused": [],
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
+    "refuseNoPanelsToGoTo": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
     "refuseNoTrailInABrowser": [],
@@ -216976,6 +217367,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCommandStopTitle": [],
     "settingsCommandStopping": [],
     "settingsConnectorAbilityAnswer": [],
+    "settingsConnectorAbilityCommands": [],
     "settingsConnectorAbilityNotes": [],
     "settingsConnectorAbilityRead": [],
     "settingsConnectorAbilityRun": [],
@@ -219209,6 +219601,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellNextKeysHint": [],
     "shellNextKeysLabel": [],
     "shellNextKeysThen": [],
+    "shellPanelSearchGroup": [],
+    "shellPanelSearchLabel": [],
     "shellProjectAll": [],
     "shellProjectCloseRow": [],
     "shellProjectFocusPill": ["words"],
@@ -219233,6 +219627,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellReducedMotionMateText": [],
     "shellReducedMotionWaveformSubject": [],
     "shellReducedMotionWaveformText": [],
+    "shellTaskSearchGroup": [],
+    "shellTaskSearchLabel": [],
     "shellTopBarBack": [],
     "shellTopBarCloseWindow": [],
     "shellTopBarMaximize": [],
@@ -228230,6 +228626,32 @@ ${FRAME_KEYBOARD_SCRIPT}
       },
       get searchWords() {
         return searchWords(commandCardsGoToWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: []
+    },
+    "tasks.go-to": {
+      get label() {
+        return commandTasksGoTo();
+      },
+      get searchWords() {
+        return searchWords(commandTasksGoToWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: []
+    },
+    "panels.go-to": {
+      get label() {
+        return commandPanelsGoTo();
+      },
+      get searchWords() {
+        return searchWords(commandPanelsGoToWords());
       },
       scope: "window",
       runs: "shell",

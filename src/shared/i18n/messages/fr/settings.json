@@ -361,6 +361,7 @@
   "settingsCommandStopTitle": "Votre second continue de travailler sans cette fenêtre",
   "settingsCommandStopping": "Arrêt en cours...",
   "settingsConnectorAbilityAnswer": "Répondre aux cartes pour vous",
+  "settingsConnectorAbilityCommands": "Exécuter les commandes d'Infinitary sur vos écrans",
   "settingsConnectorAbilityNotes": "Déposer des notes dans la boîte de réception",
   "settingsConnectorAbilityRead": "Lire vos cartes, tâches et conversation",
   "settingsConnectorAbilityRun": "Démarrer, arrêter et mettre des tâches en file",

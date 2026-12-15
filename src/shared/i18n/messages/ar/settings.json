@@ -376,6 +376,7 @@
   "settingsCommandStopTitle": "يواصل نائب القبطان العمل من دون هذه النافذة",
   "settingsCommandStopping": "جارٍ الإيقاف...",
   "settingsConnectorAbilityAnswer": "الرد على البطاقات نيابةً عنك",
+  "settingsConnectorAbilityCommands": "تشغيل أوامر Infinitary على شاشاتك",
   "settingsConnectorAbilityNotes": "ترك ملاحظات في صندوق الوارد",
   "settingsConnectorAbilityRead": "قراءة بطاقاتك ومهامك والمحادثة",
   "settingsConnectorAbilityRun": "بدء المهام وإيقافها ووضعها في الطابور",

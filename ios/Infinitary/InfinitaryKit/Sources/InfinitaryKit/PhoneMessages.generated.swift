@@ -1288,6 +1288,8 @@ public enum PhoneMessages {
     public static func `commandPanelNowGroupWords`() -> String { PhoneWords.format("commandPanelNowGroupWords", []) }
     public static func `commandPanelNowTagFilter`() -> String { PhoneWords.format("commandPanelNowTagFilter", []) }
     public static func `commandPanelNowTagFilterWords`() -> String { PhoneWords.format("commandPanelNowTagFilterWords", []) }
+    public static func `commandPanelsGoTo`() -> String { PhoneWords.format("commandPanelsGoTo", []) }
+    public static func `commandPanelsGoToWords`() -> String { PhoneWords.format("commandPanelsGoToWords", []) }
     public static func `commandProjectFocusClear`() -> String { PhoneWords.format("commandProjectFocusClear", []) }
     public static func `commandProjectFocusClearWords`() -> String { PhoneWords.format("commandProjectFocusClearWords", []) }
     public static func `commandProjectFocusGroup`() -> String { PhoneWords.format("commandProjectFocusGroup", []) }
@@ -1334,6 +1336,8 @@ public enum PhoneMessages {
     public static func `commandTaskEditTagsWords`() -> String { PhoneWords.format("commandTaskEditTagsWords", []) }
     public static func `commandTaskMoveComputer`() -> String { PhoneWords.format("commandTaskMoveComputer", []) }
     public static func `commandTaskMoveComputerWords`() -> String { PhoneWords.format("commandTaskMoveComputerWords", []) }
+    public static func `commandTasksGoTo`() -> String { PhoneWords.format("commandTasksGoTo", []) }
+    public static func `commandTasksGoToWords`() -> String { PhoneWords.format("commandTasksGoToWords", []) }
     public static func `commandTrailExport`() -> String { PhoneWords.format("commandTrailExport", []) }
     public static func `commandTrailExportWords`() -> String { PhoneWords.format("commandTrailExportWords", []) }
     public static func `commandUpdatesCheck`() -> String { PhoneWords.format("commandUpdatesCheck", []) }
@@ -3931,9 +3935,12 @@ public enum PhoneMessages {
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
     public static func `refuseNoCardsAreOpen`() -> String { PhoneWords.format("refuseNoCardsAreOpen", []) }
+    public static func `refuseNoKeyForCommand`() -> String { PhoneWords.format("refuseNoKeyForCommand", []) }
+    public static func `refuseNoMessageFieldFocused`() -> String { PhoneWords.format("refuseNoMessageFieldFocused", []) }
     public static func `refuseNoMessageToRevert`() -> String { PhoneWords.format("refuseNoMessageToRevert", []) }
     public static func `refuseNoOtherCardIsNew`() -> String { PhoneWords.format("refuseNoOtherCardIsNew", []) }
     public static func `refuseNoPageToPointAt`() -> String { PhoneWords.format("refuseNoPageToPointAt", []) }
+    public static func `refuseNoPanelsToGoTo`() -> String { PhoneWords.format("refuseNoPanelsToGoTo", []) }
     public static func `refuseNoPictureIsOpen`() -> String { PhoneWords.format("refuseNoPictureIsOpen", []) }
     public static func `refuseNoReleaseNotesYet`() -> String { PhoneWords.format("refuseNoReleaseNotesYet", []) }
     public static func `refuseNoTrailInABrowser`() -> String { PhoneWords.format("refuseNoTrailInABrowser", []) }
@@ -4541,6 +4548,7 @@ public enum PhoneMessages {
     public static func `settingsCommandStopTitle`() -> String { PhoneWords.format("settingsCommandStopTitle", []) }
     public static func `settingsCommandStopping`() -> String { PhoneWords.format("settingsCommandStopping", []) }
     public static func `settingsConnectorAbilityAnswer`() -> String { PhoneWords.format("settingsConnectorAbilityAnswer", []) }
+    public static func `settingsConnectorAbilityCommands`() -> String { PhoneWords.format("settingsConnectorAbilityCommands", []) }
     public static func `settingsConnectorAbilityNotes`() -> String { PhoneWords.format("settingsConnectorAbilityNotes", []) }
     public static func `settingsConnectorAbilityRead`() -> String { PhoneWords.format("settingsConnectorAbilityRead", []) }
     public static func `settingsConnectorAbilityRun`() -> String { PhoneWords.format("settingsConnectorAbilityRun", []) }
@@ -6774,6 +6782,8 @@ public enum PhoneMessages {
     public static func `shellNextKeysHint`() -> String { PhoneWords.format("shellNextKeysHint", []) }
     public static func `shellNextKeysLabel`() -> String { PhoneWords.format("shellNextKeysLabel", []) }
     public static func `shellNextKeysThen`() -> String { PhoneWords.format("shellNextKeysThen", []) }
+    public static func `shellPanelSearchGroup`() -> String { PhoneWords.format("shellPanelSearchGroup", []) }
+    public static func `shellPanelSearchLabel`() -> String { PhoneWords.format("shellPanelSearchLabel", []) }
     public static func `shellProjectAll`() -> String { PhoneWords.format("shellProjectAll", []) }
     public static func `shellProjectCloseRow`() -> String { PhoneWords.format("shellProjectCloseRow", []) }
     public static func `shellProjectFocusPill`(`words`: String) -> String { PhoneWords.format("shellProjectFocusPill", [`words`]) }
@@ -6798,6 +6808,8 @@ public enum PhoneMessages {
     public static func `shellReducedMotionMateText`() -> String { PhoneWords.format("shellReducedMotionMateText", []) }
     public static func `shellReducedMotionWaveformSubject`() -> String { PhoneWords.format("shellReducedMotionWaveformSubject", []) }
     public static func `shellReducedMotionWaveformText`() -> String { PhoneWords.format("shellReducedMotionWaveformText", []) }
+    public static func `shellTaskSearchGroup`() -> String { PhoneWords.format("shellTaskSearchGroup", []) }
+    public static func `shellTaskSearchLabel`() -> String { PhoneWords.format("shellTaskSearchLabel", []) }
     public static func `shellTopBarBack`() -> String { PhoneWords.format("shellTopBarBack", []) }
     public static func `shellTopBarCloseWindow`() -> String { PhoneWords.format("shellTopBarCloseWindow", []) }
     public static func `shellTopBarMaximize`() -> String { PhoneWords.format("shellTopBarMaximize", []) }
@@ -8557,6 +8569,8 @@ extension PhoneWords {
         "commandPanelNowGroupWords": [],
         "commandPanelNowTagFilter": [],
         "commandPanelNowTagFilterWords": [],
+        "commandPanelsGoTo": [],
+        "commandPanelsGoToWords": [],
         "commandProjectFocusClear": [],
         "commandProjectFocusClearWords": [],
         "commandProjectFocusGroup": [],
@@ -8603,6 +8617,8 @@ extension PhoneWords {
         "commandTaskEditTagsWords": [],
         "commandTaskMoveComputer": [],
         "commandTaskMoveComputerWords": [],
+        "commandTasksGoTo": [],
+        "commandTasksGoToWords": [],
         "commandTrailExport": [],
         "commandTrailExportWords": [],
         "commandUpdatesCheck": [],
@@ -11200,9 +11216,12 @@ extension PhoneWords {
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
         "refuseNoCardsAreOpen": [],
+        "refuseNoKeyForCommand": [],
+        "refuseNoMessageFieldFocused": [],
         "refuseNoMessageToRevert": [],
         "refuseNoOtherCardIsNew": [],
         "refuseNoPageToPointAt": [],
+        "refuseNoPanelsToGoTo": [],
         "refuseNoPictureIsOpen": [],
         "refuseNoReleaseNotesYet": [],
         "refuseNoTrailInABrowser": [],
@@ -11810,6 +11829,7 @@ extension PhoneWords {
         "settingsCommandStopTitle": [],
         "settingsCommandStopping": [],
         "settingsConnectorAbilityAnswer": [],
+        "settingsConnectorAbilityCommands": [],
         "settingsConnectorAbilityNotes": [],
         "settingsConnectorAbilityRead": [],
         "settingsConnectorAbilityRun": [],
@@ -14043,6 +14063,8 @@ extension PhoneWords {
         "shellNextKeysHint": [],
         "shellNextKeysLabel": [],
         "shellNextKeysThen": [],
+        "shellPanelSearchGroup": [],
+        "shellPanelSearchLabel": [],
         "shellProjectAll": [],
         "shellProjectCloseRow": [],
         "shellProjectFocusPill": ["words"],
@@ -14067,6 +14089,8 @@ extension PhoneWords {
         "shellReducedMotionMateText": [],
         "shellReducedMotionWaveformSubject": [],
         "shellReducedMotionWaveformText": [],
+        "shellTaskSearchGroup": [],
+        "shellTaskSearchLabel": [],
         "shellTopBarBack": [],
         "shellTopBarCloseWindow": [],
         "shellTopBarMaximize": [],

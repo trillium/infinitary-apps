@@ -1459,6 +1459,8 @@
     <string name="commandPanelNowGroupWords">sort, tags, order</string>
     <string name="commandPanelNowTagFilter">Filter tasks by tag</string>
     <string name="commandPanelNowTagFilterWords">tags, label</string>
+    <string name="commandPanelsGoTo">Go to a panel</string>
+    <string name="commandPanelsGoToWords">switch, open, jump, panel, rail, show</string>
     <string name="commandProjectFocusClear">Show all projects</string>
     <string name="commandProjectFocusClearWords">filter by project, focus, clear</string>
     <string name="commandProjectFocusGroup">Projects</string>
@@ -1505,6 +1507,8 @@
     <string name="commandTaskEditTagsWords">tags, tag, label, labels, category, kind, record, task</string>
     <string name="commandTaskMoveComputer">Move the task to another computer</string>
     <string name="commandTaskMoveComputerWords">computer, mac, machine, move, device, record</string>
+    <string name="commandTasksGoTo">Go to a task</string>
+    <string name="commandTasksGoToWords">switch, open, jump, task, record</string>
     <string name="commandTrailExport">Export interaction trail</string>
     <string name="commandTrailExportWords">trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue</string>
     <string name="commandUpdatesCheck">Check for updates</string>
@@ -4429,9 +4433,12 @@
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
     <string name="refuseNoCardsAreOpen">No cards are open</string>
+    <string name="refuseNoKeyForCommand">Has no key now, so there is nothing to press</string>
+    <string name="refuseNoMessageFieldFocused">Needs a message field with the caret in it</string>
     <string name="refuseNoMessageToRevert">No message to revert: it is past a minute old or already reverted</string>
     <string name="refuseNoOtherCardIsNew">No other card is new</string>
     <string name="refuseNoPageToPointAt">No page is shown to point at</string>
+    <string name="refuseNoPanelsToGoTo">No panels to go to</string>
     <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
@@ -5090,6 +5097,7 @@
     <string name="settingsCommandStopTitle">Your first mate keeps working without this window</string>
     <string name="settingsCommandStopping">Stopping...</string>
     <string name="settingsConnectorAbilityAnswer">Answer cards for you</string>
+    <string name="settingsConnectorAbilityCommands">Run Infinitary\'s commands on your screens</string>
     <string name="settingsConnectorAbilityNotes">Drop notes in the inbox</string>
     <string name="settingsConnectorAbilityRead">Read your cards, tasks and conversation</string>
     <string name="settingsConnectorAbilityRun">Start, stop and queue tasks</string>
@@ -7458,6 +7466,8 @@
     <string name="shellNextKeysHint">Esc cancels · another key acts as usual</string>
     <string name="shellNextKeysLabel">Next keys</string>
     <string name="shellNextKeysThen">then</string>
+    <string name="shellPanelSearchGroup">Panels</string>
+    <string name="shellPanelSearchLabel">Search panels</string>
     <string name="shellProjectAll">All projects</string>
     <string name="shellProjectCloseRow">Close the project row</string>
     <string name="shellProjectFocusPill">Focus on a project: %1$s</string>
@@ -7485,6 +7495,8 @@
     <string name="shellReducedMotionMateText">is one still picture. It does not show when it is listening or working, react, blink or follow your pointer.</string>
     <string name="shellReducedMotionWaveformSubject">The voice waveform</string>
     <string name="shellReducedMotionWaveformText">holds still while you talk.</string>
+    <string name="shellTaskSearchGroup">Tasks</string>
+    <string name="shellTaskSearchLabel">Search tasks</string>
     <string name="shellTopBarBack">Back</string>
     <string name="shellTopBarCloseWindow">Close window</string>
     <string name="shellTopBarMaximize">Maximize</string>

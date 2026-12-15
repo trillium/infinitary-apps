@@ -88,7 +88,7 @@ Export Interaction Trail… in the Help menu, and the window command `trail.expo
 - The file holds `format` (`infinitary-interaction-trail`), `version`, `exportedAt`, `minutes`, the app's `env` and the `records`.
 - When the first mate cannot be asked, or is a version without the change (a view refuses the read itself then, `viewTrailUpdateThere`), the file still holds the app's records and its `homeMissing` says why; the box says the first mate's side is missing.
 
-`window run` refuses `trail.export`, as it does every command that writes a file (`STATE_CHANGES`, `src/shared/windowRun.ts`).
+`window run` takes `trail.export` like any other command, and the file is written on the screen it ran on.
 
 ## What it does not follow
 

@@ -1401,6 +1401,8 @@
     <string name="commandPanelNowGroupWords">並べ替え, タグ, 順序</string>
     <string name="commandPanelNowTagFilter">タグでタスクを絞り込む</string>
     <string name="commandPanelNowTagFilterWords">タグ, ラベル</string>
+    <string name="commandPanelsGoTo">パネルに移動</string>
+    <string name="commandPanelsGoToWords">切り替え, 開く, ジャンプ, パネル, レール, 表示</string>
     <string name="commandProjectFocusClear">すべてのプロジェクトを表示</string>
     <string name="commandProjectFocusClearWords">プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除</string>
     <string name="commandProjectFocusGroup">プロジェクト</string>
@@ -1447,6 +1449,8 @@
     <string name="commandTaskEditTagsWords">タグ, ラベル, 分類, 種類, 記録, タスク</string>
     <string name="commandTaskMoveComputer">タスクを別のコンピューターへ移す</string>
     <string name="commandTaskMoveComputerWords">コンピューター, マック, マシン, 移動, デバイス, 記録</string>
+    <string name="commandTasksGoTo">タスクに移動</string>
+    <string name="commandTasksGoToWords">切り替え, 開く, ジャンプ, タスク, 記録</string>
     <string name="commandTrailExport">操作履歴を書き出す</string>
     <string name="commandTrailExportWords">履歴, 操作, クリック, バグ, 再現, 診断, 書き出し, Issue</string>
     <string name="commandUpdatesCheck">アップデートを確認</string>
@@ -4262,9 +4266,12 @@
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>
     <string name="refuseNoCardsAreOpen">開いているカードはありません</string>
+    <string name="refuseNoKeyForCommand">今はキーがないため、押すものがありません</string>
+    <string name="refuseNoMessageFieldFocused">カーソルがあるメッセージ欄が必要です</string>
     <string name="refuseNoMessageToRevert">取り消せるメッセージがありません。送信から 1 分を過ぎたか、すでに取り消しています</string>
     <string name="refuseNoOtherCardIsNew">ほかに新着カードはありません</string>
     <string name="refuseNoPageToPointAt">指し示せるページが表示されていません</string>
+    <string name="refuseNoPanelsToGoTo">移動できるパネルがありません</string>
     <string name="refuseNoPictureIsOpen">まずカードの画像かファイルを開いてください</string>
     <string name="refuseNoReleaseNotesYet">リリースノートはまだありません</string>
     <string name="refuseNoTrailInABrowser">操作履歴を残すのは Infinitary のウインドウだけです</string>
@@ -4906,6 +4913,7 @@
     <string name="settingsCommandStopTitle">一等航海士はこのウインドウがなくても作業を続けます</string>
     <string name="settingsCommandStopping">停止中...</string>
     <string name="settingsConnectorAbilityAnswer">あなたに代わってカードに答える</string>
+    <string name="settingsConnectorAbilityCommands">Infinitaryのコマンドを画面で実行する</string>
     <string name="settingsConnectorAbilityNotes">受信箱にメモを残す</string>
     <string name="settingsConnectorAbilityRead">カード、タスク、会話を読む</string>
     <string name="settingsConnectorAbilityRun">タスクを開始、停止、キュー登録する</string>
@@ -7229,6 +7237,8 @@
     <string name="shellNextKeysHint">Esc で取り消し · 他のキーは通常どおり動作</string>
     <string name="shellNextKeysLabel">次のキー</string>
     <string name="shellNextKeysThen">続けて</string>
+    <string name="shellPanelSearchGroup">パネル</string>
+    <string name="shellPanelSearchLabel">パネルを検索</string>
     <string name="shellProjectAll">すべてのプロジェクト</string>
     <string name="shellProjectCloseRow">プロジェクトの列を閉じる</string>
     <string name="shellProjectFocusPill">プロジェクトに絞り込む：%1$s</string>
@@ -7255,6 +7265,8 @@
     <string name="shellReducedMotionMateText">は1枚の静止画になります。聞いているときや作業中であることを示さず、反応したり、まばたきしたり、ポインタを追ったりしません。</string>
     <string name="shellReducedMotionWaveformSubject">音声の波形</string>
     <string name="shellReducedMotionWaveformText">は話している間も静止します。</string>
+    <string name="shellTaskSearchGroup">タスク</string>
+    <string name="shellTaskSearchLabel">タスクを検索</string>
     <string name="shellTopBarBack">戻る</string>
     <string name="shellTopBarCloseWindow">ウインドウを閉じる</string>
     <string name="shellTopBarMaximize">最大化</string>

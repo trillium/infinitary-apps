@@ -53194,7 +53194,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -53953,7 +53954,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -54071,7 +54073,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   },
                   "on": {
@@ -54785,7 +54788,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -55541,7 +55545,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -56351,7 +56356,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -57119,7 +57125,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -58222,7 +58229,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -58978,7 +58986,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -59750,7 +59759,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -60520,7 +60530,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -61336,7 +61347,8 @@
                           "talk",
                           "answer",
                           "run",
-                          "screens"
+                          "screens",
+                          "commands"
                         ]
                       }
                     },
@@ -62098,7 +62110,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -62863,7 +62876,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -63648,7 +63662,8 @@
                           "talk",
                           "answer",
                           "run",
-                          "screens"
+                          "screens",
+                          "commands"
                         ]
                       }
                     },
@@ -64469,7 +64484,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -65218,7 +65234,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },
@@ -140582,11 +140599,24 @@
           },
           {
             "type": "boolean"
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          {
+            "type": "boolean"
           }
         ],
         "items": false,
         "minItems": 1,
-        "maxItems": 2
+        "maxItems": 5
       },
       "response": {
         "type": "object",
@@ -140597,6 +140627,30 @@
           "message": {
             "type": "string",
             "maxLength": 400
+          },
+          "why": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "closed"
+            ]
+          },
+          "press": {
+            "type": "object",
+            "properties": {
+              "card": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "action": {
+                "type": "string",
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "card"
+            ]
           }
         },
         "required": [
@@ -140610,8 +140664,15 @@
       "reach": "home",
       "request": {
         "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        ],
         "items": false,
-        "maxItems": 0
+        "maxItems": 1
       },
       "response": {
         "type": "object",
@@ -140638,6 +140699,22 @@
                 "refusal": {
                   "type": "string",
                   "maxLength": 400
+                },
+                "keys": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 40
+                  }
+                },
+                "takes": {
+                  "type": "string",
+                  "enum": [
+                    "card",
+                    "task",
+                    "panel"
+                  ]
                 }
               },
               "required": [
@@ -140645,6 +140722,10 @@
                 "label"
               ]
             }
+          },
+          "unknownScreen": {
+            "type": "string",
+            "maxLength": 400
           }
         },
         "required": [
@@ -174012,7 +174093,8 @@
                       "talk",
                       "answer",
                       "run",
-                      "screens"
+                      "screens",
+                      "commands"
                     ]
                   }
                 },

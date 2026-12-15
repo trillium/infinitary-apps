@@ -11,6 +11,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
 import { SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
 import { Button } from "../design";
 
@@ -72,9 +73,19 @@ export function ConnectorsSection(props: {
 /** The contract change a home lists once it takes a project limit as a tick (`connector-client-project.md`). */
 const CLIENT_PROJECT_CHANGE = "connector-client-project";
 
-/** The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens (docs/screens.md). */
+/**
+ * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
+ * (docs/screens.md), and `commands` until it runs window commands on screens (docs/keyboard.md).
+ */
 export function abilitiesToTick(homeChanges: readonly string[]): readonly ConnectorAbility[] {
-  return CONNECTOR_ABILITIES.filter((one) => one !== "screens" || homeChanges.includes(SCREENS));
+  const newer: Partial<Record<ConnectorAbility, string>> = {
+    screens: SCREENS,
+    commands: WINDOW_RUN_SCREENS_CHANGE,
+  };
+  return CONNECTOR_ABILITIES.filter((one) => {
+    const change = newer[one];
+    return change === undefined || homeChanges.includes(change);
+  });
 }
 
 export function ConnectorsSectionView({

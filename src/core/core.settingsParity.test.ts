@@ -1081,9 +1081,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   // The approved plan for moving the window by voice: `infinitary-axi window
-  // run` asks this computer's own window as a window ask, and the core says no
-  // to a close or an edit before the window is asked at all.
-  it("runs a window command in this computer's own window, refusing a close before asking it", async () => {
+  // run` asks this computer's own window as a window ask.
+  // docs/keyboard.md, "From outside the window": every catalog command runs as its key would, a
+  // press and a state change included, and the window says whether it can; only a name that is no
+  // command is refused before the window is asked.
+  it("runs any catalog command in this computer's own window, refusing only a name that is no command before asking it", async () => {
     const asked: { channel: string; args: readonly unknown[] }[] = [];
     let open = true;
     const window = vi
@@ -1130,33 +1132,39 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
 
       asked.length = 0;
-      const refused = await core.dispatch("inf:window:run", ["cards.choice-1", true]);
-      expect(refused.ran).toBe(false);
-      expect(refused.message).toContain("card act");
-      expect(asked).toEqual([]);
-      // The six state-changing navigate commands are refused here too, before any front.
       for (const id of [
+        "cards.choice-1",
         "updates.now",
-        "updates.later",
         "automation.pause-all",
-        "browser.control",
-        "viewer.save-picture",
         "message.take-back",
       ])
-        expect((await core.dispatch("inf:window:run", [id, true])).ran).toBe(false);
-      expect(asked).toEqual([]);
+        expect(await core.dispatch("inf:window:run", [id, true])).toEqual({
+          ran: true,
+          message: "ran",
+        });
+      expect(asked.map((one) => one.args)).toEqual([
+        ["cards.choice-1", true],
+        ["updates.now", true],
+        ["automation.pause-all", true],
+        ["message.take-back", true],
+      ]);
 
-      for (const id of ["updates.now", "automation.pause-all"]) {
-        const stopped = await core.dispatch("inf:window:run", [id]);
-        expect(stopped.ran, id).toBe(false);
-        expect(stopped.message, id).toContain("never does");
-      }
+      asked.length = 0;
+      expect(await core.dispatch("inf:window:run", ["cards.fly", true])).toEqual({
+        ran: false,
+        why: "unknown",
+        message:
+          "cards.fly is not a window command. window commands lists the ones window run takes.",
+      });
       expect(asked).toEqual([]);
 
       open = false;
-      await expect(core.dispatch("inf:window:run", ["settings.open"])).rejects.toThrow(
-        WINDOW_ASK_WORDS.noWindow("this computer"),
-      );
+      expect(await core.dispatch("inf:window:run", ["settings.open"])).toEqual({
+        ran: false,
+        why: "closed",
+        message:
+          "Infinitary is not open on this computer, or the window there is from before it could be asked this.",
+      });
       // Never the first mate's: it changes nothing of a window outside its catalog.
       await expect(
         core.dispatch("inf:window:run", ["settings.open"], {

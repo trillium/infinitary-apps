@@ -366,6 +366,7 @@
   "settingsCommandStopTitle": "Ваш старпом работает и без этого окна",
   "settingsCommandStopping": "Остановка…",
   "settingsConnectorAbilityAnswer": "Отвечать на карточки за вас",
+  "settingsConnectorAbilityCommands": "Выполнять команды Infinitary на ваших экранах",
   "settingsConnectorAbilityNotes": "Оставлять заметки во входящих",
   "settingsConnectorAbilityRead": "Читать ваши карточки, задачи и разговор",
   "settingsConnectorAbilityRun": "Запускать, останавливать и ставить в очередь задачи",

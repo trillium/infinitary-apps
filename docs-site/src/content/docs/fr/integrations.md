@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
 Son premier appel affiche une carte qui demande s'il est autorisé.
-La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches et voir quelle carte chaque écran affiche, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
@@ -375,6 +375,8 @@ Un consentement que tu n'as pas coché est refusé à ce programme et laissé à
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
+Un programme autorisé à exécuter les commandes d'Infinitary exécute n'importe quelle commande de la recherche de commandes sur un écran qu'il nomme, comme le ferait la touche de cette commande à cet endroit.
+Une commande qui presse un bouton d'une carte, comme un choix numéroté, ne s'exécute que pour un programme aussi autorisé à répondre aux cartes, et vérifie les mêmes consentements que ses autres pressions.
 
 Choisissez un projet dans la ligne **Limiter à un projet** pour faire du programme un client de ce projet.
 Il voit alors chaque carte ouverte des tâches de ce projet et y répond aussitôt, marqué **De** son nom, et rien d'autre ; ses cases de capacités et de consentements cèdent la place à une note nommant le projet, et aucun consentement n'est jamais pressé pour lui.

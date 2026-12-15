@@ -254,7 +254,9 @@ type ShellCore = {
   /** Command search is open over the window (docs/keyboard.md). */
   commandSearchOpen: boolean;
   commandSearchCardsOnly: boolean;
-  setCommandSearchOpen: (open: boolean, cardsOnly?: boolean) => void;
+  /** Command search lists the tasks or the panels to go to, as Go to a task or a panel opens it. */
+  commandSearchPicks: "task" | "panel" | null;
+  setCommandSearchOpen: (open: boolean, cardsOnly?: boolean, picks?: "task" | "panel") => void;
   clearSettingsSection: () => void;
   clearSettingsItem: () => void;
   clearAccountArrival: () => void;
@@ -664,10 +666,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   setSettingsPage: (settingsPage) => set({ settingsPage }),
   commandSearchOpen: false,
   commandSearchCardsOnly: false,
-  setCommandSearchOpen: (commandSearchOpen, cardsOnly) =>
+  commandSearchPicks: null,
+  setCommandSearchOpen: (commandSearchOpen, cardsOnly, picks) =>
     set({
       commandSearchOpen,
       ...(cardsOnly === undefined ? {} : { commandSearchCardsOnly: cardsOnly }),
+      ...(commandSearchOpen ? { commandSearchPicks: picks ?? null } : {}),
     }),
   clearSettingsSection: () => set({ settingsSection: null }),
   clearSettingsItem: () => set({ settingsItem: null }),

@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
-Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen und sehen, welche Karte jeder Bildschirm zeigt, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
+Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
@@ -375,6 +375,8 @@ Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
+Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
+Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.
 
 Wähle im Feld **Auf ein Projekt beschränken** ein Projekt, damit das Programm zum Client dieses Projekts wird.
 Es sieht und beantwortet dann jede offene Karte der Aufgaben dieses Projekts sofort und mit **Von** seinem Namen gekennzeichnet, und sonst nichts; seine Häkchen für Fähigkeiten und Zustimmungen weichen einer Notiz mit dem Projektnamen, und für es wird nie eine Zustimmung gedrückt.

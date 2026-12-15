@@ -1517,6 +1517,8 @@
     <string name="commandPanelNowGroupWords">ordenar, etiquetas, orden</string>
     <string name="commandPanelNowTagFilter">Filtrar tareas por etiqueta</string>
     <string name="commandPanelNowTagFilterWords">etiquetas, tags</string>
+    <string name="commandPanelsGoTo">Ir a un panel</string>
+    <string name="commandPanelsGoToWords">cambiar, abrir, saltar, panel, barra, mostrar</string>
     <string name="commandProjectFocusClear">Mostrar todos los proyectos</string>
     <string name="commandProjectFocusClearWords">filtrar por proyecto, filtrar, enfocar, proyecto, borrar</string>
     <string name="commandProjectFocusGroup">Proyectos</string>
@@ -1563,6 +1565,8 @@
     <string name="commandTaskEditTagsWords">etiquetas, etiqueta, tag, categoría, tipo, registro, tarea</string>
     <string name="commandTaskMoveComputer">Mover la tarea a otra computadora</string>
     <string name="commandTaskMoveComputerWords">computadora, equipo, mover, dispositivo, registro</string>
+    <string name="commandTasksGoTo">Ir a una tarea</string>
+    <string name="commandTasksGoToWords">cambiar, abrir, saltar, tarea, registro</string>
     <string name="commandTrailExport">Exportar el historial de interacciones</string>
     <string name="commandTrailExportWords">historial, interacciones, clics, error, reproducir, diagnóstico, exportar, incidencia</string>
     <string name="commandUpdatesCheck">Buscar actualizaciones</string>
@@ -4596,9 +4600,12 @@
     <string name="refuseNoCardIsShownOrPutAside">No se muestra ni está apartada ninguna tarjeta</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ningún hilo de tarjeta está leído por encima de su último mensaje</string>
     <string name="refuseNoCardsAreOpen">No hay tarjetas abiertas</string>
+    <string name="refuseNoKeyForCommand">Ahora no tiene tecla, así que no hay nada que pulsar</string>
+    <string name="refuseNoMessageFieldFocused">Necesita un campo de mensaje con el cursor dentro</string>
     <string name="refuseNoMessageToRevert">No hay mensaje que revertir: tiene más de un minuto o ya se revirtió</string>
     <string name="refuseNoOtherCardIsNew">No hay otra tarjeta nueva</string>
     <string name="refuseNoPageToPointAt">No se muestra ninguna página que señalar</string>
+    <string name="refuseNoPanelsToGoTo">No hay paneles a los que ir</string>
     <string name="refuseNoPictureIsOpen">Abre primero una imagen o un archivo de una tarjeta</string>
     <string name="refuseNoReleaseNotesYet">Aún no hay notas de la versión</string>
     <string name="refuseNoTrailInABrowser">Solo la ventana de Infinitary guarda un historial de interacciones</string>
@@ -5274,6 +5281,7 @@
     <string name="settingsCommandStopTitle">Tu primer oficial sigue trabajando sin esta ventana</string>
     <string name="settingsCommandStopping">Deteniendo...</string>
     <string name="settingsConnectorAbilityAnswer">Responder tarjetas por ti</string>
+    <string name="settingsConnectorAbilityCommands">Ejecutar los comandos de Infinitary en tus pantallas</string>
     <string name="settingsConnectorAbilityNotes">Dejar notas en la bandeja de entrada</string>
     <string name="settingsConnectorAbilityRead">Leer tus tarjetas, tareas y conversación</string>
     <string name="settingsConnectorAbilityRun">Iniciar, detener y poner en cola tareas</string>
@@ -7687,6 +7695,8 @@
     <string name="shellNextKeysHint">Esc cancela · cualquier otra tecla actúa como siempre</string>
     <string name="shellNextKeysLabel">Teclas siguientes</string>
     <string name="shellNextKeysThen">luego</string>
+    <string name="shellPanelSearchGroup">Paneles</string>
+    <string name="shellPanelSearchLabel">Buscar paneles</string>
     <string name="shellProjectAll">Todos los proyectos</string>
     <string name="shellProjectCloseRow">Cerrar la fila de proyectos</string>
     <string name="shellProjectFocusPill">Centrarse en un proyecto: %1$s</string>
@@ -7715,6 +7725,8 @@
     <string name="shellReducedMotionMateText">es una sola imagen fija. No muestra cuándo escucha o trabaja, ni reacciona, parpadea o sigue tu puntero.</string>
     <string name="shellReducedMotionWaveformSubject">La onda de voz</string>
     <string name="shellReducedMotionWaveformText">se queda quieta mientras hablas.</string>
+    <string name="shellTaskSearchGroup">Tareas</string>
+    <string name="shellTaskSearchLabel">Buscar tareas</string>
     <string name="shellTopBarBack">Atrás</string>
     <string name="shellTopBarCloseWindow">Cerrar la ventana</string>
     <string name="shellTopBarMaximize">Maximizar</string>

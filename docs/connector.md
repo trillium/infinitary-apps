@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 23 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, and reads and moves the cards each screen shows (`docs/screens.md`).
+Through 25 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows (`docs/screens.md`), and runs the window's own commands on any screen by id.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -16,11 +16,11 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 ## Connecting
 
 A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
-It lists the six abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
+It lists the seven abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
 
-## The 23 tools
+## The 25 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -30,6 +30,7 @@ Until the captain answers, every call is refused naming the card.
 | run | `task_button` |
 | notes | `note` |
 | screens | `screens`, `show_card` |
+| commands | `window_commands`, `window_run` |
 
 A tool is served only when its ability is ticked.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
@@ -52,6 +53,9 @@ Answers on a reply need the answer ability, because giving a card's questions an
 After it come the newest tasks whose key, title or goal holds the words: the board's matches, then the closed work the board leaves out (`inf:tasks:search`, its newest 50), up to 80 rows; older matches drop out, and narrower words reach them.
 Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
 `cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
+`window_commands` and `window_run` drive any screen by command id (`docs/keyboard.md`, "From outside the window"): `screen` is `here`, a computer's name, `iphone`, `phone:<name>` or `browser`, and `target` names where a go-to command goes.
+`window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and a button only the window presses is refused; every other command runs on the screen as its key would.
+A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents
@@ -118,5 +122,5 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 
 ## A new feature
 
-A new tool goes in `connectorTools.ts` under one of the six abilities and in the table above.
+A new tool goes in `connectorTools.ts` under one of the seven abilities and in the table above.
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page.

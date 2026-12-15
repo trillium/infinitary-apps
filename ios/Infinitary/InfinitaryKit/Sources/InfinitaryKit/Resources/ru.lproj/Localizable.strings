@@ -1225,6 +1225,8 @@
 "commandPanelNowGroupWords" = "сортировка, метки, порядок";
 "commandPanelNowTagFilter" = "Отфильтровать задачи по метке";
 "commandPanelNowTagFilterWords" = "метки, ярлык";
+"commandPanelsGoTo" = "Перейти к панели";
+"commandPanelsGoToWords" = "переключить, открыть, перейти, панель, колонка, показать";
 "commandProjectFocusClear" = "Показать все проекты";
 "commandProjectFocusClearWords" = "фильтр по проекту, фильтр, фокус, проект, сбросить";
 "commandProjectFocusGroup" = "Проекты";
@@ -1271,6 +1273,8 @@
 "commandTaskEditTagsWords" = "метки, метка, ярлык, ярлыки, категория, вид, журнал, задача";
 "commandTaskMoveComputer" = "Перенести задачу на другой компьютер";
 "commandTaskMoveComputerWords" = "компьютер, mac, машина, перенести, устройство, журнал";
+"commandTasksGoTo" = "Перейти к задаче";
+"commandTasksGoToWords" = "переключить, открыть, перейти, задача, запись";
 "commandTrailExport" = "Экспортировать историю действий";
 "commandTrailExportWords" = "история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue";
 "commandUpdatesCheck" = "Проверить обновления";
@@ -3759,9 +3763,12 @@
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";
 "refuseNoCardThreadIsReadAboveIts" = "Ни одна переписка карточки не прокручена выше последнего сообщения";
 "refuseNoCardsAreOpen" = "Открытых карточек нет";
+"refuseNoKeyForCommand" = "Сейчас у него нет клавиши, нажимать нечего";
+"refuseNoMessageFieldFocused" = "Нужно поле сообщения с курсором";
 "refuseNoMessageToRevert" = "Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали";
 "refuseNoOtherCardIsNew" = "Других новых карточек нет";
 "refuseNoPageToPointAt" = "Не показана страница, на которую можно указать";
+"refuseNoPanelsToGoTo" = "Нет панелей для перехода";
 "refuseNoPictureIsOpen" = "Сначала откройте изображение или файл в карточке";
 "refuseNoReleaseNotesYet" = "Примечаний к выпуску пока нет";
 "refuseNoTrailInABrowser" = "Историю действий ведёт только окно Infinitary";
@@ -4352,6 +4359,7 @@
 "settingsCommandStopTitle" = "Ваш старпом работает и без этого окна";
 "settingsCommandStopping" = "Остановка…";
 "settingsConnectorAbilityAnswer" = "Отвечать на карточки за вас";
+"settingsConnectorAbilityCommands" = "Выполнять команды Infinitary на ваших экранах";
 "settingsConnectorAbilityNotes" = "Оставлять заметки во входящих";
 "settingsConnectorAbilityRead" = "Читать ваши карточки, задачи и разговор";
 "settingsConnectorAbilityRun" = "Запускать, останавливать и ставить в очередь задачи";
@@ -6540,6 +6548,8 @@
 "shellNextKeysHint" = "Esc — отмена · другие клавиши работают как обычно";
 "shellNextKeysLabel" = "Следующие клавиши";
 "shellNextKeysThen" = "затем";
+"shellPanelSearchGroup" = "Панели";
+"shellPanelSearchLabel" = "Поиск панелей";
 "shellProjectAll" = "Все проекты";
 "shellProjectCloseRow" = "Закрыть строку проектов";
 "shellProjectFocusPill" = "Фокус на проекте: %1$@";
@@ -6563,6 +6573,8 @@
 "shellReducedMotionMateText" = "— одно неподвижное изображение. Он не показывает, что слушает или работает, не реагирует, не моргает и не следит за указателем.";
 "shellReducedMotionWaveformSubject" = "Волна голоса";
 "shellReducedMotionWaveformText" = "остаётся неподвижной, пока вы говорите.";
+"shellTaskSearchGroup" = "Задачи";
+"shellTaskSearchLabel" = "Поиск задач";
 "shellTopBarBack" = "Назад";
 "shellTopBarCloseWindow" = "Закрыть окно";
 "shellTopBarMaximize" = "Развернуть";

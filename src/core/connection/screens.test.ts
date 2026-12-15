@@ -1,5 +1,6 @@
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { SCREENS, type ScreenShow } from "@shared/screens";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
 import { changed, home } from "../../../tests/helpers/connectionHome";
@@ -63,7 +64,7 @@ it("leaves a service's screens ability off a view that cannot read it", async ()
   });
   const older = await connectClient(await at.join(), { changes: ["connector-services"] });
   const current = await connectClient(await at.join(), {
-    changes: ["connector-services", SCREENS],
+    changes: ["connector-services", SCREENS, WINDOW_RUN_SCREENS_CHANGE],
   });
   const olderReads = {
     ...view,
@@ -75,6 +76,48 @@ it("leaves a service's screens ability off a view that cannot read it", async ()
   expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
   expect(await current.invoke("inf:connector:pause", ["kiosk", true])).toEqual(view);
   for (const one of [older, current]) await one.close();
+});
+
+// window-run-screens.md: the commands ability came after screens, so a view that reads a
+// service's screens ability but lists no window-run-screens still decodes the abilities as a
+// closed list without commands, and the home leaves commands off what it sends that view.
+it("leaves a service's commands ability off a view that cannot read it", async () => {
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "kiosk",
+        state: "connected",
+        paused: false,
+        abilities: ["read", "screens", "commands"],
+        grants: [],
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:integrations:list" || channel === "inf:connector:allowed") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const screensOnly = await connectClient(await at.join(), {
+    changes: ["connector-services", SCREENS],
+  });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", SCREENS, WINDOW_RUN_SCREENS_CHANGE],
+  });
+  const screensOnlyReads = {
+    ...view,
+    connectors: [{ ...view.connectors[0], abilities: ["read", "screens"] }],
+  };
+  expect(await screensOnly.invoke("inf:integrations:list", [])).toEqual(screensOnlyReads);
+  expect(
+    await screensOnly.invoke("inf:connector:allowed", ["kiosk", { ability: "read", on: true }]),
+  ).toEqual(screensOnlyReads);
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  for (const one of [screensOnly, current]) await one.close();
 });
 
 // connector-client-project.md: a service's `project` is a field an older desktop view's strict

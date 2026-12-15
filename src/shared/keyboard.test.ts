@@ -140,6 +140,9 @@ describe("the command catalog", () => {
       "devices.update-now", // INF-7992: Update now on Devices is chosen by name.
       "devices.try-again",
       "cards.go-to",
+      // FORK-435's plan: Go to a task and Go to a panel open their pickers, chosen by name.
+      "tasks.go-to",
+      "panels.go-to",
     ]);
   });
 
@@ -280,6 +283,9 @@ describe("the command catalog", () => {
       "devices.update-now",
       "devices.try-again",
       "cards.go-to",
+      // FORK-435's plan: the shell page opens the task and panel pickers.
+      "tasks.go-to",
+      "panels.go-to",
     ]);
     expect(MAIN_COMMAND_IDS).toEqual([
       "move.left",

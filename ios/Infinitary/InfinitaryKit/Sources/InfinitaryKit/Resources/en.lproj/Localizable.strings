@@ -1225,6 +1225,8 @@
 "commandPanelNowGroupWords" = "sort, tags, order";
 "commandPanelNowTagFilter" = "Filter tasks by tag";
 "commandPanelNowTagFilterWords" = "tags, label";
+"commandPanelsGoTo" = "Go to a panel";
+"commandPanelsGoToWords" = "switch, open, jump, panel, rail, show";
 "commandProjectFocusClear" = "Show all projects";
 "commandProjectFocusClearWords" = "filter by project, focus, clear";
 "commandProjectFocusGroup" = "Projects";
@@ -1271,6 +1273,8 @@
 "commandTaskEditTagsWords" = "tags, tag, label, labels, category, kind, record, task";
 "commandTaskMoveComputer" = "Move the task to another computer";
 "commandTaskMoveComputerWords" = "computer, mac, machine, move, device, record";
+"commandTasksGoTo" = "Go to a task";
+"commandTasksGoToWords" = "switch, open, jump, task, record";
 "commandTrailExport" = "Export interaction trail";
 "commandTrailExportWords" = "trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue";
 "commandUpdatesCheck" = "Check for updates";
@@ -3759,9 +3763,12 @@
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
 "refuseNoCardsAreOpen" = "No cards are open";
+"refuseNoKeyForCommand" = "Has no key now, so there is nothing to press";
+"refuseNoMessageFieldFocused" = "Needs a message field with the caret in it";
 "refuseNoMessageToRevert" = "No message to revert: it is past a minute old or already reverted";
 "refuseNoOtherCardIsNew" = "No other card is new";
 "refuseNoPageToPointAt" = "No page is shown to point at";
+"refuseNoPanelsToGoTo" = "No panels to go to";
 "refuseNoPictureIsOpen" = "Open a picture or a file in a card first";
 "refuseNoReleaseNotesYet" = "No release notes yet";
 "refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
@@ -4352,6 +4359,7 @@
 "settingsCommandStopTitle" = "Your first mate keeps working without this window";
 "settingsCommandStopping" = "Stopping...";
 "settingsConnectorAbilityAnswer" = "Answer cards for you";
+"settingsConnectorAbilityCommands" = "Run Infinitary's commands on your screens";
 "settingsConnectorAbilityNotes" = "Drop notes in the inbox";
 "settingsConnectorAbilityRead" = "Read your cards, tasks and conversation";
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
@@ -6540,6 +6548,8 @@
 "shellNextKeysHint" = "Esc cancels · another key acts as usual";
 "shellNextKeysLabel" = "Next keys";
 "shellNextKeysThen" = "then";
+"shellPanelSearchGroup" = "Panels";
+"shellPanelSearchLabel" = "Search panels";
 "shellProjectAll" = "All projects";
 "shellProjectCloseRow" = "Close the project row";
 "shellProjectFocusPill" = "Focus on a project: %1$@";
@@ -6563,6 +6573,8 @@
 "shellReducedMotionMateText" = "is one still picture. It does not show when it is listening or working, react, blink or follow your pointer.";
 "shellReducedMotionWaveformSubject" = "The voice waveform";
 "shellReducedMotionWaveformText" = "holds still while you talk.";
+"shellTaskSearchGroup" = "Tasks";
+"shellTaskSearchLabel" = "Search tasks";
 "shellTopBarBack" = "Back";
 "shellTopBarCloseWindow" = "Close window";
 "shellTopBarMaximize" = "Maximize";

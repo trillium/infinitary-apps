@@ -328,7 +328,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks and see which card each screen shows, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
@@ -342,6 +342,8 @@ A consent you did not tick is refused to that program and left for your own clic
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
+A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
+A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.
 
 Pick a project in the **Limit to a project** row to make a program a client of that project.
 It then sees and answers every open card of that project's tasks, at once and marked **From** its name, and nothing else; its ability and consent ticks give way to a note naming the project, and no consent is ever pressed for it.

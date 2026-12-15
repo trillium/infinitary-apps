@@ -48,9 +48,7 @@ export type WindowCommandRunner = "main" | "shell";
 /**
  * What running a command may change: how the window looks, the focused
  * field's words, where focus is and what the window shows (nothing saved),
- * or a card it closes for good. A navigate command that changes saved or running state or
- * writes a file goes in `STATE_CHANGES` (`windowRun.ts`), which `window run`
- * refuses.
+ * or a card it closes for good. `window run` takes every command.
  */
 export type CommandRisk = "view" | "edit" | "navigate" | "close";
 
@@ -1675,6 +1673,32 @@ export const KEYBOARD_COMMANDS = {
     },
     get searchWords() {
       return searchWords(m.commandCardsGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "tasks.go-to": {
+    get label() {
+      return m.commandTasksGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandTasksGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "panels.go-to": {
+    get label() {
+      return m.commandPanelsGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandPanelsGoToWords());
     },
     scope: "window",
     runs: "shell",

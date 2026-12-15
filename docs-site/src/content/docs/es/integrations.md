@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "00ddff5c32438108"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -361,7 +361,7 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 
 Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
 Su primera llamada muestra una tarjeta que pregunta si lo permites.
-La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas y ver qué tarjeta muestra cada pantalla, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
+La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas, ver qué tarjeta muestra cada pantalla y ejecutar los comandos de Infinitary en tus pantallas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
 Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
 Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene rechazado hasta que lo quites.
 
@@ -375,6 +375,8 @@ Un consentimiento que no marcaste se rechaza a ese programa y queda para tu prop
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
+Un programa con permiso para ejecutar los comandos de Infinitary ejecuta cualquier comando de la búsqueda de comandos en una pantalla que nombra, como lo haría pulsar la tecla del comando allí.
+Un comando que pulsa un botón de una tarjeta, como una opción numerada, solo se ejecuta para un programa que también puede responder tarjetas, y comprueba los mismos consentimientos que sus otras pulsaciones.
 
 Elige un proyecto en la fila **Limitar a un proyecto** para que el programa sea cliente de ese proyecto.
 Entonces ve y responde al instante cada tarjeta abierta de las tareas de ese proyecto, marcada **De** su nombre, y nada más; sus casillas de capacidades y consentimientos dan paso a una nota con el nombre del proyecto, y nunca se pulsa un consentimiento por él.

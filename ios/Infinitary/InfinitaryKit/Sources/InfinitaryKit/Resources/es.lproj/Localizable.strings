@@ -1225,6 +1225,8 @@
 "commandPanelNowGroupWords" = "ordenar, etiquetas, orden";
 "commandPanelNowTagFilter" = "Filtrar tareas por etiqueta";
 "commandPanelNowTagFilterWords" = "etiquetas, tags";
+"commandPanelsGoTo" = "Ir a un panel";
+"commandPanelsGoToWords" = "cambiar, abrir, saltar, panel, barra, mostrar";
 "commandProjectFocusClear" = "Mostrar todos los proyectos";
 "commandProjectFocusClearWords" = "filtrar por proyecto, filtrar, enfocar, proyecto, borrar";
 "commandProjectFocusGroup" = "Proyectos";
@@ -1271,6 +1273,8 @@
 "commandTaskEditTagsWords" = "etiquetas, etiqueta, tag, categoría, tipo, registro, tarea";
 "commandTaskMoveComputer" = "Mover la tarea a otra computadora";
 "commandTaskMoveComputerWords" = "computadora, equipo, mover, dispositivo, registro";
+"commandTasksGoTo" = "Ir a una tarea";
+"commandTasksGoToWords" = "cambiar, abrir, saltar, tarea, registro";
 "commandTrailExport" = "Exportar el historial de interacciones";
 "commandTrailExportWords" = "historial, interacciones, clics, error, reproducir, diagnóstico, exportar, incidencia";
 "commandUpdatesCheck" = "Buscar actualizaciones";
@@ -3759,9 +3763,12 @@
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
 "refuseNoCardsAreOpen" = "No hay tarjetas abiertas";
+"refuseNoKeyForCommand" = "Ahora no tiene tecla, así que no hay nada que pulsar";
+"refuseNoMessageFieldFocused" = "Necesita un campo de mensaje con el cursor dentro";
 "refuseNoMessageToRevert" = "No hay mensaje que revertir: tiene más de un minuto o ya se revirtió";
 "refuseNoOtherCardIsNew" = "No hay otra tarjeta nueva";
 "refuseNoPageToPointAt" = "No se muestra ninguna página que señalar";
+"refuseNoPanelsToGoTo" = "No hay paneles a los que ir";
 "refuseNoPictureIsOpen" = "Abre primero una imagen o un archivo de una tarjeta";
 "refuseNoReleaseNotesYet" = "Aún no hay notas de la versión";
 "refuseNoTrailInABrowser" = "Solo la ventana de Infinitary guarda un historial de interacciones";
@@ -4352,6 +4359,7 @@
 "settingsCommandStopTitle" = "Tu primer oficial sigue trabajando sin esta ventana";
 "settingsCommandStopping" = "Deteniendo...";
 "settingsConnectorAbilityAnswer" = "Responder tarjetas por ti";
+"settingsConnectorAbilityCommands" = "Ejecutar los comandos de Infinitary en tus pantallas";
 "settingsConnectorAbilityNotes" = "Dejar notas en la bandeja de entrada";
 "settingsConnectorAbilityRead" = "Leer tus tarjetas, tareas y conversación";
 "settingsConnectorAbilityRun" = "Iniciar, detener y poner en cola tareas";
@@ -6540,6 +6548,8 @@
 "shellNextKeysHint" = "Esc cancela · cualquier otra tecla actúa como siempre";
 "shellNextKeysLabel" = "Teclas siguientes";
 "shellNextKeysThen" = "luego";
+"shellPanelSearchGroup" = "Paneles";
+"shellPanelSearchLabel" = "Buscar paneles";
 "shellProjectAll" = "Todos los proyectos";
 "shellProjectCloseRow" = "Cerrar la fila de proyectos";
 "shellProjectFocusPill" = "Centrarse en un proyecto: %1$@";
@@ -6563,6 +6573,8 @@
 "shellReducedMotionMateText" = "es una sola imagen fija. No muestra cuándo escucha o trabaja, ni reacciona, parpadea o sigue tu puntero.";
 "shellReducedMotionWaveformSubject" = "La onda de voz";
 "shellReducedMotionWaveformText" = "se queda quieta mientras hablas.";
+"shellTaskSearchGroup" = "Tareas";
+"shellTaskSearchLabel" = "Buscar tareas";
 "shellTopBarBack" = "Atrás";
 "shellTopBarCloseWindow" = "Cerrar la ventana";
 "shellTopBarMaximize" = "Maximizar";

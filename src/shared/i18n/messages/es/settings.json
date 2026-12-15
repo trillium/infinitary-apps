@@ -361,6 +361,7 @@
   "settingsCommandStopTitle": "Tu primer oficial sigue trabajando sin esta ventana",
   "settingsCommandStopping": "Deteniendo...",
   "settingsConnectorAbilityAnswer": "Responder tarjetas por ti",
+  "settingsConnectorAbilityCommands": "Ejecutar los comandos de Infinitary en tus pantallas",
   "settingsConnectorAbilityNotes": "Dejar notas en la bandeja de entrada",
   "settingsConnectorAbilityRead": "Leer tus tarjetas, tareas y conversación",
   "settingsConnectorAbilityRun": "Iniciar, detener y poner en cola tareas",

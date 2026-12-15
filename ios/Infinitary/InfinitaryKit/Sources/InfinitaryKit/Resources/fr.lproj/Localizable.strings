@@ -1225,6 +1225,8 @@
 "commandPanelNowGroupWords" = "trier, étiquettes, ordre";
 "commandPanelNowTagFilter" = "Filtrer les tâches par étiquette";
 "commandPanelNowTagFilterWords" = "étiquettes, tags";
+"commandPanelsGoTo" = "Aller à un panneau";
+"commandPanelsGoToWords" = "changer, ouvrir, aller, panneau, barre, afficher";
 "commandProjectFocusClear" = "Afficher tous les projets";
 "commandProjectFocusClearWords" = "filtrer par projet, filtre, concentrer, projet, effacer";
 "commandProjectFocusGroup" = "Projets";
@@ -1271,6 +1273,8 @@
 "commandTaskEditTagsWords" = "étiquettes, étiquette, tag, catégorie, genre, fiche, tâche";
 "commandTaskMoveComputer" = "Déplacer la tâche vers un autre ordinateur";
 "commandTaskMoveComputerWords" = "ordinateur, déplacer, appareil, fiche";
+"commandTasksGoTo" = "Aller à une tâche";
+"commandTasksGoToWords" = "changer, ouvrir, aller, tâche, fiche";
 "commandTrailExport" = "Exporter l’historique des interactions";
 "commandTrailExportWords" = "historique, interactions, clics, bug, reproduire, diagnostic, exporter, ticket";
 "commandUpdatesCheck" = "Rechercher les mises à jour";
@@ -3759,9 +3763,12 @@
 "refuseNoCardIsShownOrPutAside" = "Aucune carte n’est affichée ni mise de côté";
 "refuseNoCardThreadIsReadAboveIts" = "Aucun fil de carte n’est lu au-dessus de son dernier message";
 "refuseNoCardsAreOpen" = "Aucune carte ouverte";
+"refuseNoKeyForCommand" = "N'a plus de touche, donc il n'y a rien à presser";
+"refuseNoMessageFieldFocused" = "Nécessite un champ de message où se trouve le curseur";
 "refuseNoMessageToRevert" = "Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé";
 "refuseNoOtherCardIsNew" = "Aucune autre carte n’est nouvelle";
 "refuseNoPageToPointAt" = "Aucune page n’est affichée à désigner";
+"refuseNoPanelsToGoTo" = "Aucun panneau où aller";
 "refuseNoPictureIsOpen" = "Ouvre d’abord une image ou un fichier d’une carte";
 "refuseNoReleaseNotesYet" = "Pas encore de notes de version";
 "refuseNoTrailInABrowser" = "Seule la fenêtre d’Infinitary garde un historique des interactions";
@@ -4352,6 +4359,7 @@
 "settingsCommandStopTitle" = "Votre second continue de travailler sans cette fenêtre";
 "settingsCommandStopping" = "Arrêt en cours...";
 "settingsConnectorAbilityAnswer" = "Répondre aux cartes pour vous";
+"settingsConnectorAbilityCommands" = "Exécuter les commandes d'Infinitary sur vos écrans";
 "settingsConnectorAbilityNotes" = "Déposer des notes dans la boîte de réception";
 "settingsConnectorAbilityRead" = "Lire vos cartes, tâches et conversation";
 "settingsConnectorAbilityRun" = "Démarrer, arrêter et mettre des tâches en file";
@@ -6540,6 +6548,8 @@
 "shellNextKeysHint" = "Esc annule · une autre touche agit comme d’habitude";
 "shellNextKeysLabel" = "Touches suivantes";
 "shellNextKeysThen" = "puis";
+"shellPanelSearchGroup" = "Panneaux";
+"shellPanelSearchLabel" = "Rechercher des panneaux";
 "shellProjectAll" = "Tous les projets";
 "shellProjectCloseRow" = "Fermer la rangée des projets";
 "shellProjectFocusPill" = "Se concentrer sur un projet : %1$@";
@@ -6563,6 +6573,8 @@
 "shellReducedMotionMateText" = "est une image fixe. Il ne montre pas quand il écoute ou travaille, et ne réagit pas, ne cligne pas des yeux ni ne suit votre pointeur.";
 "shellReducedMotionWaveformSubject" = "L’onde vocale";
 "shellReducedMotionWaveformText" = "reste immobile pendant que vous parlez.";
+"shellTaskSearchGroup" = "Tâches";
+"shellTaskSearchLabel" = "Rechercher des tâches";
 "shellTopBarBack" = "Retour";
 "shellTopBarCloseWindow" = "Fermer la fenêtre";
 "shellTopBarMaximize" = "Agrandir";

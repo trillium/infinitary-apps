@@ -896,22 +896,36 @@ async function allowance(args: AxiArguments, connection: CaptainConnection): Pro
   );
 }
 
-const WINDOW_USAGE = "window [commands | run <id> [--front]] [--json]";
+const WINDOW_USAGE =
+  "window [commands | run <id> [--target <card id | task key | panel id>] [--on <screen>] [--front]] [--on <screen>] [--json]";
 
 /**
- * This computer's window, moved by name: `commands` lists what `run` takes,
- * `run` does one as command search would, and says "ran" or the window's
- * own words for why not (docs/axi-commands.md, "Infinitary from your terminal"). A
- * close or an edit is refused: a card's button is pressed with card act.
+ * A screen's window, moved by name: `commands` lists what `run` takes, `run`
+ * does one as pressing its key or choosing it in command search would, and
+ * says "ran" or the screen's own words for why not (docs/axi-commands.md,
+ * "Infinitary from your terminal"). `--on` names the screen: here (this
+ * computer's), a computer's name, iphone, phone:<name> or browser. A caller's
+ * mistake, an id or target no screen has, exits 2; a screen that is not
+ * open, or its refusal, exits 1.
  */
 async function windowRun(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const verb = verbOf(args, ["commands", "run"], "window");
+  const onFlag = args.flags["--on"];
+  const on = typeof onFlag === "string" ? onFlag : undefined;
   if (verb === "commands") {
     // i18n-exempt: a terminal command's answer, never shown in the window
     if (args.positional.length > 1) invalid("window commands takes no words");
     // i18n-exempt: a terminal command's answer, never shown in the window
     if (args.flags["--front"] === true) invalid("--front belongs to window run");
-    const { commands } = await read<WindowCommands>(connection, "window", "inf:window:commands");
+    // i18n-exempt: a terminal command's answer, never shown in the window
+    if (args.flags["--target"] !== undefined) invalid("--target belongs to window run");
+    const { commands, unknownScreen } = await read<WindowCommands>(
+      connection,
+      "window",
+      "inf:window:commands",
+      on ? [on] : [],
+    );
+    if (unknownScreen !== undefined) invalid(unknownScreen);
     return printed(
       args,
       listed(
@@ -920,9 +934,11 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
           id: row.id,
           label: row.label,
           panel: row.panel ?? "",
+          keys: (row.keys ?? []).join(" "),
+          takes: row.takes ?? "",
           now: row.refusal ?? "ready",
         })),
-        ["id", "label", "panel", "now"],
+        ["id", "label", "panel", "keys", "takes", "now"],
         args,
         // i18n-exempt: a terminal command's answer, never shown in the window
         "0 window commands",
@@ -933,14 +949,22 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
   }
   // i18n-exempt: a terminal command's answer, never shown in the window
   const id = one(args, "command id", WINDOW_USAGE);
-  // --front asks the window to come to the front first, so the move shows where the person is looking.
-  const result = await read<WindowRunResult>(
-    connection,
-    "window",
-    "inf:window:run",
-    args.flags["--front"] === true ? [id, true] : [id],
-  );
-  if (!result.ran) throw new AxiError(result.message, "REFUSED");
+  const targetFlag = args.flags["--target"];
+  const target = typeof targetFlag === "string" ? targetFlag : undefined;
+  // Words are sent only when a caller names them: an older home refuses the extra ones.
+  const asked: unknown[] =
+    target !== undefined
+      ? [id, args.flags["--front"] === true, on ?? "here", target]
+      : on !== undefined
+        ? [id, args.flags["--front"] === true, on]
+        : args.flags["--front"] === true
+          ? [id, true]
+          : [id];
+  const result = await read<WindowRunResult>(connection, "window", "inf:window:run", asked);
+  if (!result.ran) {
+    if (result.why === "unknown") invalid(result.message);
+    throw new AxiError(result.message, "REFUSED");
+  }
   return printed(args, { window: id, result: WINDOW_RUN_WORDS.ran }, []);
 }
 
@@ -1452,8 +1476,8 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       usage: WINDOW_USAGE,
       // i18n-exempt: a terminal command's help, never shown in the window
       description:
-        "This computer's window, moved by name as command search moves it: commands lists the window's commands that navigate or show, with why one cannot run now, and run <id> does one and answers ran or the window's words for why not, bringing the window to the front first with --front. A close or an edit is refused: press a card's button with card act.",
-      flags: { ...LIST_FLAGS, "--front": "switch" },
+        "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front first brings to the front the window of the computer it runs on, or for browser the window serving the page). --on names the screen: here (the default), a computer's name, iphone, phone:<name> or browser. --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
+      flags: { ...LIST_FLAGS, "--front": "switch", "--on": "value", "--target": "value" },
       run: windowRun,
     },
     project: {

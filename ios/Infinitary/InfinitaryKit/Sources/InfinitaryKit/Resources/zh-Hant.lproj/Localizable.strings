@@ -1225,6 +1225,8 @@
 "commandPanelNowGroupWords" = "排序, 標籤, 順序";
 "commandPanelNowTagFilter" = "依標籤篩選任務";
 "commandPanelNowTagFilterWords" = "標籤, 分類";
+"commandPanelsGoTo" = "前往面板";
+"commandPanelsGoToWords" = "切換, 開啟, 跳轉, 面板, 側欄, 顯示";
 "commandProjectFocusClear" = "顯示所有專案";
 "commandProjectFocusClearWords" = "依專案篩選, 篩選, 聚焦, 專案, 清除";
 "commandProjectFocusGroup" = "專案";
@@ -1271,6 +1273,8 @@
 "commandTaskEditTagsWords" = "標籤, 標記, 分類, 類別, 紀錄, 任務";
 "commandTaskMoveComputer" = "把任務移到另一台電腦";
 "commandTaskMoveComputerWords" = "電腦, 機器, 移動, 裝置, 紀錄";
+"commandTasksGoTo" = "前往任務";
+"commandTasksGoToWords" = "切換, 開啟, 跳轉, 任務, 紀錄";
 "commandTrailExport" = "匯出操作軌跡";
 "commandTrailExportWords" = "軌跡, 操作, 點按, 錯誤, 重現, 診斷, 匯出, 議題";
 "commandUpdatesCheck" = "檢查更新";
@@ -3759,9 +3763,12 @@
 "refuseNoCardIsShownOrPutAside" = "目前沒有顯示或放到一旁的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "沒有卡片討論串停在最新訊息之前";
 "refuseNoCardsAreOpen" = "沒有開啟的卡片";
+"refuseNoKeyForCommand" = "現在沒有按鍵，所以無從按下";
+"refuseNoMessageFieldFocused" = "需要游標所在的訊息輸入框";
 "refuseNoMessageToRevert" = "沒有可撤回的訊息：已超過一分鐘或已經撤回";
 "refuseNoOtherCardIsNew" = "沒有其他新卡片";
 "refuseNoPageToPointAt" = "沒有可指向的頁面";
+"refuseNoPanelsToGoTo" = "沒有可前往的面板";
 "refuseNoPictureIsOpen" = "請先開啟卡片中的圖片或檔案";
 "refuseNoReleaseNotesYet" = "還沒有版本說明";
 "refuseNoTrailInABrowser" = "只有 Infinitary 的視窗會保留操作軌跡";
@@ -4352,6 +4359,7 @@
 "settingsCommandStopTitle" = "沒有這個視窗，你的大副也會繼續工作";
 "settingsCommandStopping" = "正在停止…";
 "settingsConnectorAbilityAnswer" = "替你回答卡片";
+"settingsConnectorAbilityCommands" = "在你的螢幕上執行 Infinitary 指令";
 "settingsConnectorAbilityNotes" = "在收件匣留下備註";
 "settingsConnectorAbilityRead" = "讀取你的卡片、任務和對話";
 "settingsConnectorAbilityRun" = "啟動、停止和排入任務";
@@ -6540,6 +6548,8 @@
 "shellNextKeysHint" = "Esc 取消 · 按其他鍵則照常運作";
 "shellNextKeysLabel" = "接續按鍵";
 "shellNextKeysThen" = "接著";
+"shellPanelSearchGroup" = "面板";
+"shellPanelSearchLabel" = "搜尋面板";
 "shellProjectAll" = "所有專案";
 "shellProjectCloseRow" = "關閉專案列";
 "shellProjectFocusPill" = "聚焦在一個專案：%1$@";
@@ -6563,6 +6573,8 @@
 "shellReducedMotionMateText" = "是一張靜態圖片。它不會顯示正在聆聽或工作，也不會有反應、眨眼或跟著你的指標移動。";
 "shellReducedMotionWaveformSubject" = "語音波形";
 "shellReducedMotionWaveformText" = "在你說話時保持靜止。";
+"shellTaskSearchGroup" = "任務";
+"shellTaskSearchLabel" = "搜尋任務";
 "shellTopBarBack" = "返回";
 "shellTopBarCloseWindow" = "關閉視窗";
 "shellTopBarMaximize" = "最大化";

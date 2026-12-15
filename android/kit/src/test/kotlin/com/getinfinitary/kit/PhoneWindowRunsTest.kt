@@ -21,10 +21,15 @@ class PhoneWindowRunsTest {
         )
         override fun canShow(card: String) = card in openCards
         override fun page(delta: Int) { moves += "page $delta" }
-        override fun show(card: String) { moves += "card $card" }
+        override fun show(card: String): PhoneRunGo { moves += "card $card"; return PhoneRunGo.Went }
         override fun button(kind: PhoneRunButton.Kind) = buttons[kind]
         override fun press(button: PhoneRunButton): String? { moves += "press ${button.card} ${button.action ?: "-"}"; return null }
     }
+
+    private fun card(idText: String, vararg fields: Pair<String, JsonElement>) = PhoneCard.read(PhoneJson.obj(
+        "id" to id(idText), "title" to id("Merge it"), "author" to id("crewmate"), "body" to id("<p>x</p>"), "actions" to JsonArray(emptyList()),
+    ).let { PhoneJson.obj(*(it.entries.map { e -> e.key to e.value }.toTypedArray()), *fields) })
+    private fun card(vararg fields: Pair<String, JsonElement>) = card("c1", *fields)
 
     private val screen = Screen()
     private val runs = PhoneWindowRuns().also { it.screen = screen }
@@ -50,6 +55,31 @@ class PhoneWindowRunsTest {
         assertEquals(listOf("card c"), screen.moves)
     }
 
+    @Test fun aCardThePhoneCannotShowAnswersWhyNotThatItIsUnknown() {
+        val home = PhoneRunHome(known = { listOf(card("a"), card("p", "minimized" to JsonPrimitive(true))) }, canChange = { true })
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        val answer = rows.answer("inf:window:run", listOf(id("cards.go-to"), JsonPrimitive(false), id("here"), id("p")))
+        assertEquals(false, answer["ran"].flag)
+        assertNull(answer["why"].text)
+        assertEquals(PhoneWindowRun.notOnHome.replace("{target}", "p"), answer["message"].text)
+    }
+
+    @Test fun anEmptyHomeSaysNoCardIsShownAndAnUnknownNameIsUnknown() {
+        val home = PhoneRunHome(known = { emptyList() }, canChange = { true })
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        assertEquals(PhoneWindowRun.noCardShown, rows.answer("inf:window:run", listOf(id("cards.next")))["message"].text)
+        assertEquals("unknown", rows.answer("inf:window:run", listOf(id("cards.go-to"), JsonPrimitive(false), id("here"), id("zz")))["why"].text)
+        val list = rows.answer("inf:window:commands", emptyList())["commands"].list
+        assertEquals(PhoneWindowRun.noCardShown, list.first { it["id"].text == "cards.done" }["refusal"].text)
+    }
+
+    @Test fun aRowNotDrawnYetIsTryAgainNotAMissingButton() {
+        val home = PhoneRunHome(known = { listOf(card("a", "noteDone" to PhoneJson.obj("label" to id("Got it")), "actions" to JsonArray(emptyList()))) }, canChange = { true })
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        home.row = PhoneRunHome.Row(front = { "a" }, page = {}, show = {}, press = { PhoneWindowRun.notRun })
+        assertEquals("cards.done could not run just now, so nothing was done. Try again.", rows.answer("inf:window:run", listOf(id("cards.done")))["message"].text)
+    }
+
     @Test fun doneAndDeclinePressTheShownCardsButtonsAndAPhoneOutOfReachRefuses() {
         run(id("cards.done")); run(id("cards.decline"))
         assertEquals(listOf("press a -", "press a later"), screen.moves)
@@ -73,10 +103,16 @@ class PhoneWindowRunsTest {
         assertEquals(PhoneWindowRun.noCardShown, rows.first { it["id"].text == "cards.next" }["refusal"].text)
     }
 
+    @Test fun aSecretsCardsDeclineButtonIsPressedAsATapSendsIt() {
+        val secrets = card("actions" to JsonArray(listOf(
+            PhoneJson.obj("id" to id("save"), "default" to JsonPrimitive(true)),
+            PhoneJson.obj("id" to id("dont-save"), "declines" to JsonPrimitive(true),
+                "effect" to PhoneJson.obj("kind" to id("host"), "op" to id("secrets-decision"))),
+        )))
+        assertEquals("dont-save", PhoneRunButtons.button(PhoneRunButton.Kind.Decline, secrets)?.action)
+    }
+
     @Test fun declineIsTheNoButtonAndDoneIsOnlyANotesOwn() {
-        fun card(vararg fields: Pair<String, JsonElement>) = PhoneCard.read(PhoneJson.obj(
-            "id" to id("c1"), "title" to id("Merge it"), "author" to id("crewmate"), "body" to id("<p>x</p>"), *fields,
-        ))
         val merge = card("actions" to JsonArray(listOf(
             PhoneJson.obj("id" to id("merge"), "default" to JsonPrimitive(true)),
             PhoneJson.obj("id" to id("later"), "declines" to JsonPrimitive(true)),

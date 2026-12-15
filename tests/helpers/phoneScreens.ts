@@ -80,7 +80,7 @@ export function phoneScreensControls(core: Core) {
     async connect() {
       await connector.handle(SERVICE, rpc("tools/list", {}));
       connector.allow(SERVICE, [
-        { name: "abilities", values: ["screens", "read", "answer"], changed: true },
+        { name: "abilities", values: ["screens", "read", "answer", "commands"], changed: true },
         { name: "grants", values: [], changed: true },
       ]);
       await clearPhoneCards(core);
@@ -112,6 +112,11 @@ export function phoneScreensControls(core: Core) {
     async show(body: string) {
       const { card } = JSON.parse(body) as { card: string };
       return call("show_card", { screen: (await phoneRow()).screen, card });
+    },
+    /** The program runs a window command on the iPhone, as the first mate hands it to the phone's own screens. */
+    async run(body: string) {
+      const { command, target } = JSON.parse(body) as { command: string; target?: string };
+      return call("window_run", { command, screen: "iphone", ...(target ? { target } : {}) });
     },
     /** The frame the connector's press sends before it presses `button` on `card`, held until `release`. */
     press(body: string) {

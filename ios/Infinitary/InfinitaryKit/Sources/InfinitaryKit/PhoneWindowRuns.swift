@@ -20,6 +20,9 @@ public struct PhoneRunRecord: Equatable, Sendable {
     public init(tabs: [String], shown: String) { self.tabs = tabs; self.shown = shown }
 }
 
+/// What a go-to move came to: it went, there is nothing by that name, or the phone cannot take it now, in words.
+public enum PhoneRunGo: Equatable, Sendable { case went, none, refused(String) }
+
 /// What the phone's own screens give a window run (`window-run-phone.md`): where it stands, and the moves its links
 /// and buttons already make. The app implements it once; a test stands in for it.
 @MainActor public protocol PhoneRunScreen: AnyObject {
@@ -32,12 +35,14 @@ public struct PhoneRunRecord: Equatable, Sendable {
     var messageBoxAvailable: Bool { get }
     /// Why the phone cannot change anything now, nil when it can.
     var changeRefusal: String? { get }
-    /// Whether a card by this id is open or can be read again, so a link to it opens it.
+    /// Whether a card by this id exists on the phone, open, put aside or ended, so the run can tell a name it does not
+    /// know from a card it cannot show now.
     func canShow(card id: String) -> Bool
     func page(_ delta: Int)
-    func show(card id: String)
-    /// A task by its key, or its id; false when the board holds none.
-    func show(task key: String) -> Bool
+    /// Brings the card to Home's front as a link to it does, which brings a put-aside card back first.
+    func show(card id: String) -> PhoneRunGo
+    /// A task by its key or its id, as a link to it opens its record, after reading the closed rows the board left out.
+    func show(task key: String) async -> PhoneRunGo
     func show(tab id: String)
     func focusMessageBox()
     /// The front card's button of this kind, nil when it has none.
@@ -91,11 +96,9 @@ public struct PhoneRunRecord: Equatable, Sendable {
                 guard screen.canShow(card: target) else {
                     return Self.result(false, Words.noTarget.replacingOccurrences(of: "{target}", with: target), why: "unknown")
                 }
-                screen.show(card: target)
+                if let refusal = Self.refusal(screen.show(card: target), Words.noTarget, target, id) { return refusal }
             case .goToTask:
-                guard screen.show(task: target) else {
-                    return Self.result(false, Words.noTask.replacingOccurrences(of: "{target}", with: target), why: "unknown")
-                }
+                if let refusal = Self.refusal(await screen.show(task: target), Words.noTask, target, id) { return refusal }
             default: break
             }
             return Self.result(true, Words.ran)
@@ -117,7 +120,7 @@ public struct PhoneRunRecord: Equatable, Sendable {
         case .messageBox: screen.focusMessageBox()
         case .done, .decline:
             guard let button = screen.button(command.does == .done ? .done : .decline) else { break }
-            if let refusal = await screen.press(button) { return Self.result(false, refusal) }
+            if let refusal = await screen.press(button) { return Self.result(false, refusal.replacingOccurrences(of: "{command}", with: id)) }
         }
         return Self.result(true, Words.ran)
     }
@@ -159,6 +162,14 @@ public struct PhoneRunRecord: Equatable, Sendable {
                 return Words.noButton.replacingOccurrences(of: "{button}", with: kind.named)
             }
             return screen.changeRefusal
+        }
+    }
+
+    private static func refusal(_ go: PhoneRunGo, _ none: String, _ target: String, _ id: String) -> PhoneJSON? {
+        switch go {
+        case .went: nil
+        case .none: result(false, none.replacingOccurrences(of: "{target}", with: target), why: "unknown")
+        case .refused(let words): result(false, words.replacingOccurrences(of: "{command}", with: id).replacingOccurrences(of: "{target}", with: target))
         }
     }
 

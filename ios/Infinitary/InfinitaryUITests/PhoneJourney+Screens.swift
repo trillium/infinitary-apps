@@ -10,7 +10,7 @@ extension PhoneJourney {
     /// it brings the second card to the phone's front; the press it sends is drawn on that card's button, the others
     /// waiting, until the press ends; and its press through the connector takes the card off the phone. It fails when
     /// the phone says nothing of its front card, says a card while Tasks shows, ignores a program's show, draws no press
-    /// or keeps it after it ends, or keeps a card the program answered.
+    /// or keeps it after it ends, ignores a window command that moves the cards, or keeps a card the program answered.
     func testScreens() async throws {
         try await launchJoined()
         let first = try await home("screens-connect")
@@ -55,6 +55,16 @@ extension PhoneJourney {
                        "The phone kept drawing a press that ended")
         waitUntilEnabled(later)
         XCTAssertTrue(cardHeading(secondTitle).exists, "A press that ended leaves its card on the phone")
+
+        // FORK-446: the first mate hands the phone its own screen commands, which move Home as the chevrons and a link do.
+        let previous = try await home("screens-run", body: try Self.json(["command": "cards.previous"]))
+        XCTAssertEqual(previous["ran"] as? String, "yes", "\(previous)")
+        XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 10), app.debugDescription)
+        try await screensWait(firstID)
+        let goTo = try await home("screens-run", body: try Self.json(["command": "cards.go-to", "target": secondID]))
+        XCTAssertEqual(goTo["ran"] as? String, "yes", "\(goTo)")
+        XCTAssertTrue(cardHeading(secondTitle).waitForPresence(timeout: 10), app.debugDescription)
+        try await screensWait(secondID)
 
         let chose = try await home("screens-choose", body: try Self.json(["button": "book"]))
         XCTAssertEqual(chose["pressed"] as? String, "Book the crane", "\(chose)")

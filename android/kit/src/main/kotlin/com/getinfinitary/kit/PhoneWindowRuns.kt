@@ -9,6 +9,13 @@ data class PhoneRunButton(val kind: Kind, val card: String, val action: String?)
     enum class Kind { Done, Decline }
 }
 
+/** What a go-to move came to: it went, there is nothing by that name, or the phone cannot take it now, in words. */
+sealed class PhoneRunGo {
+    data object Went : PhoneRunGo()
+    data object None : PhoneRunGo()
+    data class Refused(val words: String) : PhoneRunGo()
+}
+
 /**
  * What the phone's own screens give a window run (`window-run-phone`): where Home stands and the moves its pager and
  * buttons already make. The app implements it once; a test stands in for it. This phone has Home's row of cards only,
@@ -20,9 +27,10 @@ interface PhoneRunScreen {
     val frontCard: String?
     /** Why the phone cannot change anything now, null when it can. */
     val changeRefusal: String?
+    /** Whether a card by this id exists on the phone, on Home or put aside, so a name it does not know is told from a card it cannot show. */
     fun canShow(card: String): Boolean
     fun page(delta: Int)
-    fun show(card: String)
+    fun show(card: String): PhoneRunGo
     /** The front card's button of this kind, null when it has none. */
     fun button(kind: PhoneRunButton.Kind): PhoneRunButton?
     /** Presses it as its tap does; the refusal in words, null once pressed. */
@@ -52,11 +60,9 @@ object PhoneRunButtons {
                 val no = others.firstOrNull { it["declines"].flag }
                     ?: others.firstOrNull { it["id"].text == APP_DECLINE }
                     ?: if (merge) others.firstOrNull { it["id"].text == MERGE_NOT_NOW } else null
-                val effect = no?.get("effect")
-                // A button that opens something on the computer is its own to press.
+                // A tap on any footer button sends it as `act`, so a button with an effect on the computer is pressed too.
                 val id = no?.get("id").text
-                if (no == null || id == null || effect["kind"].text == "open" || effect["kind"].text == "host") null
-                else PhoneRunButton(kind, card.id, id)
+                if (id == null) null else PhoneRunButton(kind, card.id, id)
             }
         }
     }
@@ -93,8 +99,11 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
         }
         if (target != null) {
             if (!screen.canShow(target)) return result(false, PhoneWindowRun.noTarget.replace("{target}", target), why = "unknown")
-            screen.show(target)
-            return result(true, PhoneWindowRun.ran)
+            return when (val went = screen.show(target)) {
+                PhoneRunGo.Went -> result(true, PhoneWindowRun.ran)
+                PhoneRunGo.None -> result(false, PhoneWindowRun.noTarget.replace("{target}", target), why = "unknown")
+                is PhoneRunGo.Refused -> result(false, went.words.replace("{command}", id).replace("{target}", target))
+            }
         }
         refusal(command)?.let { return result(false, it) }
         when (command.does) {
@@ -104,7 +113,7 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
                 return result(false, PhoneWindowRun.needsTarget.replace("{command}", id).replace("{what}", PhoneWindowRun.targetCard))
             PhoneWindowRun.Action.DONE, PhoneWindowRun.Action.DECLINE -> {
                 val button = screen.button(kindOf(command)) ?: return result(false, PhoneWindowRun.notRun.replace("{command}", id))
-                screen.press(button)?.let { return result(false, it) }
+                screen.press(button)?.let { return result(false, it.replace("{command}", id)) }
             }
             else -> return result(false, PhoneWindowRun.notOnPhone.replace("{command}", id))
         }
@@ -147,4 +156,40 @@ class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = Phone
 
     private fun result(ran: Boolean, message: String, why: String? = null): JsonElement =
         PhoneJson.obj("ran" to JsonPrimitive(ran), "message" to JsonPrimitive(message), "why" to why?.let(::JsonPrimitive))
+}
+
+/**
+ * Home as the app shows it, for a window run: the cards the stage holds, the row that pages them while one shows, and
+ * every card the phone knows, so a card put aside is told from a name it has never heard. The app sets `row` while its
+ * row of cards is drawn, which an empty stage replaces with the crew scene.
+ */
+class PhoneRunHome(private val known: () -> List<PhoneCard>, private val canChange: () -> Boolean) : PhoneRunScreen {
+    /** The row of cards: the card in front, the pager's move, its jump to a card, and the shown card's button press. */
+    class Row(val front: () -> String?, val page: (Int) -> Unit, val show: (String) -> Unit, val press: (PhoneRunButton) -> String?)
+
+    @Volatile var row: Row? = null
+
+    override val openCards: List<String> get() = stage(known()).map { it.id }
+    override val frontCard: String? get() = row?.front()
+    override val changeRefusal: String? get() = if (canChange()) null else PhoneWindowRun.outOfReach
+    override fun canShow(card: String) = known().any { it.id == card }
+    override fun page(delta: Int) { row?.page(delta) }
+    override fun show(card: String): PhoneRunGo {
+        if (openCards.none { it == card }) return PhoneRunGo.Refused(PhoneWindowRun.notOnHome)
+        val row = row ?: return PhoneRunGo.Refused(PhoneWindowRun.notRun)
+        row.show(card)
+        return PhoneRunGo.Went
+    }
+    override fun button(kind: PhoneRunButton.Kind): PhoneRunButton? {
+        val front = frontCard ?: return null
+        return known().firstOrNull { it.id == front }?.let { PhoneRunButtons.button(kind, it) }
+    }
+    override fun press(button: PhoneRunButton): String? =
+        row?.takeIf { it.front() == button.card }?.press?.invoke(button) ?: PhoneWindowRun.notRun
+
+    companion object {
+        /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */
+        fun stage(cards: List<PhoneCard>): List<PhoneCard> =
+            cards.filter { (it.awaiting == null || it.sentBackAt != null) && !it.minimized && !it.isPast }
+    }
 }

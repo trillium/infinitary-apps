@@ -30,18 +30,42 @@ import SwiftUI
         return session.cards.contains { $0.id == id } || session.pastCards.contains { $0.id == id }
     }
     func page(_ delta: Int) { goHome?(); cards?.page(delta) }
-    func show(card id: String) { session?.openCard(id) }
-    func show(task key: String) -> Bool {
-        guard let task = session?.board?.tasks.first(where: { $0.key == key || $0.id == key }) else { return false }
+    /// A link to a card brings a put-aside one back first (`PhoneMessageContext.openCard`); one awaiting its author never
+    /// shows, and a put-aside one cannot come back while the phone cannot change anything.
+    func show(card id: String) -> PhoneRunGo {
+        guard let session else { return .refused(PhoneWindowRun.Words.notRun) }
+        if let card = session.cards.first(where: { $0.id == id }) {
+            if card.awaiting != nil && card.sentBackAt == nil { return .refused(PhoneWindowRun.Words.notOnHome) }
+            if card.minimized && !session.canChange { return .refused(PhoneWindowRun.Words.outOfReach) }
+        }
+        goHome?()
+        context.openCard(id, in: session)
+        return .went
+    }
+    /// The task's record opens as a link to it does; a key the board left out may be closed work, so the closed rows are
+    /// read first and the key is looked for again within the ask's time.
+    func show(task key: String) async -> PhoneRunGo {
+        guard let session, session.board != nil else { return .refused(PhoneWindowRun.Words.notRun) }
+        func held() -> PhoneTask? { session.board?.tasks.first { $0.key == key || $0.id == key } }
+        if held() == nil, session.board?.closedLeftOut != nil {
+            session.readClosedRows()
+            for _ in 0..<30 where held() == nil && session.board?.closedLeftOut != nil { try? await Task.sleep(for: .milliseconds(100)) }
+            if held() == nil && session.board?.closedLeftOut != nil { return .refused(PhoneWindowRun.Words.notRun) }
+        }
+        guard let task = held() else { return .none }
         context.pointTask = .init(id: task.id, record: true)
-        return true
+        return .went
     }
     func show(tab id: String) { recordHooks?.show(id) }
     func focusMessageBox() { goHome?(); context.focusComposer = true }
 
+    /// Decided from the card in front, which is known before its pane is drawn while the row still moves.
     func button(_ kind: PhoneRunButton.Kind) -> PhoneRunButton? {
-        guard let pane, let card = session?.cards.first(where: { $0.id == pane.card }) else { return nil }
+        guard let front = cards?.front(), let card = session?.cards.first(where: { $0.id == front }) else { return nil }
         return PhoneRunButtons.button(kind, on: card)
     }
-    func press(_ button: PhoneRunButton) async -> String? { pane?.press(button) }
+    func press(_ button: PhoneRunButton) async -> String? {
+        guard let pane, pane.card == button.card else { return PhoneWindowRun.Words.notRun }
+        return pane.press(button)
+    }
 }

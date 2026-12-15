@@ -104,6 +104,9 @@ extension PhoneJourney {
         // no click, so before the fix a 1.5 s press could open nothing.
         XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(pictureElement.waitForPresence(timeout: 10), "Done hands the card back at the place the canvas rested")
+        // The card's own scroller followed the canvas to the block it rested on, so that block is on the screen, not only in the page.
+        XCTAssertTrue(app.scrollViews["card-scroll"].frame.insetBy(dx: -1, dy: -1).intersects(pictureElement.frame),
+                      "Done left the card away from the place the canvas rested\n\(app.debugDescription)")
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         pictureElement.press(forDuration: 1.5)
         XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),

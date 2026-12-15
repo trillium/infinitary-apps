@@ -3514,7 +3514,6 @@
     <string name="phoneLookDark">Sombre</string>
     <string name="phoneLookDevice">Appareil</string>
     <string name="phoneLookLight">Clair</string>
-    <string name="phoneMediaCanvasLabel">Canevas</string>
     <string name="phoneMediaLoadingRecording">Chargement de l’enregistrement</string>
     <string name="phoneMediaNextPicture">Image suivante</string>
     <plurals name="phoneMediaPicturePosition">

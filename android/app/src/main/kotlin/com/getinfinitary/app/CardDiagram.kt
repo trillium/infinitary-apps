@@ -37,20 +37,44 @@ import kotlinx.serialization.json.JsonElement
  */
 @Composable
 fun CardDiagramCover(card: PhoneCard, opened: PhoneCardPlace, session: PhoneSession, onClose: (PhoneCardPlace?) -> Unit) {
+    var place by remember { mutableStateOf<PhoneCardPlace?>(null) }
+    CardPartCover(
+        title = PhoneMessages.`phoneMediaTitleDiagram`(),
+        tag = "card-diagram",
+        close = { onClose(place) },
+        onExpand = { place = it },
+        onEscape = {},
+        build = { context, dark, events, scope -> CardBody(context, card, dark, JsonArray(emptyList()), events, scope, CardBody.assets(context, session), covering = opened) },
+        release = {},
+    )
+}
+
+/**
+ * The full-screen cover both the card's diagram and its canvas open in: a dialog with a head, the body as a second host
+ * that hears only where it rests and when to close, with no choices, draft, sound or viewer of its own. Its frame fills
+ * the room under the head.
+ */
+@Composable
+internal fun CardPartCover(
+    title: String,
+    tag: String,
+    close: () -> Unit,
+    onExpand: (PhoneCardPlace) -> Unit,
+    onEscape: () -> Unit,
+    build: (android.content.Context, Boolean, CardBody.Events, kotlinx.coroutines.CoroutineScope) -> CardBody,
+    release: (CardBody) -> Unit,
+) {
     val palette = LocalPalette.current
     val dark = LocalDark.current
     val scope = rememberCoroutineScope()
-    var place by remember { mutableStateOf<PhoneCardPlace?>(null) }
-    val close = { onClose(place) }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect { window?.let { WindowCompat.getInsetsController(it, it.decorView).isAppearanceLightStatusBars = !dark } }
-        Column(Modifier.fillMaxSize().background(palette.background).safeDrawingPadding().then(escapeOrBackCloses(close)).testTag("card-diagram-cover")) {
-            ViewerHead(PhoneMessages.`phoneMediaTitleDiagram`(), close)
+        Column(Modifier.fillMaxSize().background(palette.background).safeDrawingPadding().then(escapeOrBackCloses(close)).testTag("$tag-cover")) {
+            ViewerHead(title, close)
             AndroidView(
-                modifier = Modifier.weight(1f).fillMaxWidth().testTag("card-diagram"),
+                modifier = Modifier.weight(1f).fillMaxWidth().testTag(tag),
                 factory = { context ->
-                    // The cover hears only where its part stands; it has no choices, draft, sound or viewer of its own.
                     val events = object : CardBody.Events {
                         override fun drawn(height: Int) {}
                         override fun answers(reading: JsonElement) {}
@@ -59,14 +83,13 @@ fun CardDiagramCover(card: PhoneCard, opened: PhoneCardPlace, session: PhoneSess
                         override fun notice(words: String) {}
                         override fun present(presentation: JsonElement) {}
                         override fun sound(clip: JsonElement) {}
-                        override fun expand(stands: PhoneCardPlace) { place = stands }
+                        override fun expand(stands: PhoneCardPlace) { onExpand(stands) }
+                        override fun canvasEscape() { onEscape() }
                         override suspend fun action(id: String, value: JsonElement): JsonElement = throw IllegalStateException()
                     }
-                    CardBody(context, card, dark, JsonArray(emptyList()), events, scope, CardBody.assets(context, session), covering = opened)
-                        // The part's frame fills the page, so the view fills the room under the head.
-                        .apply { layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT) }
+                    build(context, dark, events, scope).apply { layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT) }
                 },
-                onRelease = { it.close() },
+                onRelease = { release(it); it.close() },
             )
         }
     }

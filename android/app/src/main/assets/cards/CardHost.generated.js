@@ -243802,7 +243802,7 @@ svg { ${pinned} }
           frame.style.width = `${Math.max(1, message.width)}px`;
           frame.style.height = `${Math.max(48, message.height)}px`;
           const meta = window.document.querySelector('meta[name="viewport"]');
-          const whole = Math.min(1, window.innerWidth / Math.max(1, message.width));
+          const whole = Math.min(1, document.documentElement.clientWidth / Math.max(1, message.width));
           meta?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${whole.toFixed(3)}, maximum-scale=4, user-scalable=yes`);
         }
         sendCanvasVisible();

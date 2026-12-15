@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "95a9d05bbec70fe6"
+    "72ab0e59f724a6b8"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,7 +263,7 @@ Dans la grande vue, les touches fléchées ou les flèches sur ses côtés parco
 Un enregistrement de démo a un bouton de lecture.
 Sur un iPhone, un iPad ou un téléphone Android, un appui sur une image d’une carte ouvre à la place le canevas de la carte : les mots et les images de la carte disposés comme sur l’ordinateur, chaque image à sa taille réelle, que vous parcourez en faisant glisser et en pinçant.
 Une petite carte dans le coin saute à un endroit, et **OK** ramène la carte là où vous vous étiez arrêté.
-Un schéma, un enregistrement et les images d’une carte passée s’ouvrent toujours en plein écran.
+Un schéma, un enregistrement et une image que vous avez envoyée s’ouvrent toujours en plein écran.
 
 **Le dessin du risque.**
 En haut à droite de la carte, un petit dessin évalue le changement sur sept points : Étendue des effets, Comportement, Annulation, Éléments, Sensibilité, Nouveauté et Dépendances.

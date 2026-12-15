@@ -224,7 +224,7 @@ In the larger view, the arrow keys or the arrows at its sides go through every p
 A demo recording has a play button.
 On an iPhone, iPad or Android phone, a tap on a picture in a card opens the card canvas instead: the card's words and pictures laid out as on the computer, with each picture at its own size, which you drag and pinch to move around.
 A small map in the corner jumps to a place, and **Done** returns the card to where you stopped.
-A diagram, a recording and the pictures of a past card still open full screen.
+A diagram, a recording and a picture you sent still open full screen.
 
 **The risk drawing.**
 At the card's top right, a small drawing rates the change on seven things: Blast radius, Behavior, Undo, Evidence, Sensitivity, Novelty and Dependencies.

@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "95a9d05bbec70fe6"
+    "72ab0e59f724a6b8"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,7 +263,7 @@ Na visualização maior, as teclas de seta ou as setas nas laterais passam por t
 Uma gravação de demonstração tem um botão de reproduzir.
 Em um iPhone, iPad ou celular Android, tocar em uma imagem de um cartão abre no lugar a tela do cartão: as palavras e as imagens do cartão dispostas como no computador, cada imagem no seu próprio tamanho, que você percorre arrastando e pinçando.
 Um pequeno mapa no canto salta para um lugar, e **Concluir** devolve o cartão ao ponto onde você parou.
-Um diagrama, uma gravação e as imagens de um cartão passado continuam abrindo em tela cheia.
+Um diagrama, uma gravação e uma imagem que você enviou continuam abrindo em tela cheia.
 
 **O desenho de risco.**
 No canto superior direito do cartão, um pequeno desenho avalia a mudança em sete aspectos: Alcance, Comportamento, Desfazer, Evidências, Sensibilidade, Novidade e Dependências.

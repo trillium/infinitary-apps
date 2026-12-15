@@ -3294,7 +3294,6 @@
     <string name="phoneLookDark">다크</string>
     <string name="phoneLookDevice">기기 설정</string>
     <string name="phoneLookLight">라이트</string>
-    <string name="phoneMediaCanvasLabel">캔버스</string>
     <string name="phoneMediaLoadingRecording">녹화본 불러오는 중</string>
     <string name="phoneMediaNextPicture">다음 사진</string>
     <plurals name="phoneMediaPicturePosition">

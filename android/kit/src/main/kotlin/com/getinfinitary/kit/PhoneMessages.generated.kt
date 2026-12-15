@@ -3077,7 +3077,6 @@ object PhoneMessages {
     fun `phoneLookDark`(): String = PhoneWords.format("phoneLookDark", listOf())
     fun `phoneLookDevice`(): String = PhoneWords.format("phoneLookDevice", listOf())
     fun `phoneLookLight`(): String = PhoneWords.format("phoneLookLight", listOf())
-    fun `phoneMediaCanvasLabel`(): String = PhoneWords.format("phoneMediaCanvasLabel", listOf())
     fun `phoneMediaLoadingRecording`(): String = PhoneWords.format("phoneMediaLoadingRecording", listOf())
     fun `phoneMediaNextPicture`(): String = PhoneWords.format("phoneMediaNextPicture", listOf())
     fun `phoneMediaPicturePosition`(`count`: Int, `position`: String): String = PhoneWords.format("phoneMediaPicturePosition", listOf(`count`, `position`), count = `count`)

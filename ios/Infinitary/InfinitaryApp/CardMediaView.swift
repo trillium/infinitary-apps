@@ -360,6 +360,26 @@ private struct CardRecordingPlayer: UIViewControllerRepresentable {
     }
 }
 
+/// The full-screen cover both a card's diagram and its canvas open in: a second host of the same body, read-only, under a
+/// title with Done. The caller says what Done hands back.
+private struct CardPartCover: View {
+    let part: CardWebHost
+    let title: String
+    let done: () -> Void
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let failure = part.failure { Text(failure).foregroundStyle(PhoneTheme.warning).padding() }
+                else { CardWebView(host: part) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(PhoneTheme.background)
+            .phoneTitle(title)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { done() } } }
+        }
+    }
+}
+
 /// INF-3881: one of a card's parts, such as the map, live and filling the screen: the same body read-only, opened where the
 /// part stood in the card. A drag moves it, a pinch zooms and a tap chooses, all the part's own; Done hands back where it
 /// stands now, so the card's part follows.
@@ -372,20 +392,10 @@ struct CardDiagramCover: View {
         _cover = State(initialValue: CardWebHost(card: host.card, session: session, fill: .array([]), part: .cover, covering: request))
     }
     var body: some View {
-        NavigationStack {
-            Group {
-                if let failure = cover.failure { Text(failure).foregroundStyle(PhoneTheme.warning).padding() }
-                else { CardWebView(host: cover) }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(PhoneTheme.background)
-            .phoneTitle(PhoneMessages.phoneMediaTitleDiagram())
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { close() } } }
+        CardPartCover(part: cover, title: PhoneMessages.phoneMediaTitleDiagram()) {
+            if let place = cover.place { host.handBack(place) }
+            dismiss()
         }
-    }
-    private func close() {
-        if let place = cover.place { host.handBack(place) }
-        dismiss()
     }
 }
 
@@ -402,17 +412,8 @@ struct CardCanvasCover: View {
         _canvas = State(initialValue: CardWebHost(card: host.card, session: session, fill: .array([]), part: .canvas, canvasAt: at))
     }
     var body: some View {
-        NavigationStack {
-            Group {
-                if let failure = canvas.failure { Text(failure).foregroundStyle(PhoneTheme.warning).padding() }
-                else { CardWebView(host: canvas).accessibilityLabel(PhoneMessages.phoneMediaCanvasLabel()) }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(PhoneTheme.background)
-            .phoneTitle(PhoneMessages.phoneMediaTitleCanvas())
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { close() } } }
-        }
-        .onAppear { canvas.onCanvasEscape = { close() } }
+        CardPartCover(part: canvas, title: PhoneMessages.phoneMediaTitleCanvas()) { close() }
+            .onAppear { canvas.onCanvasEscape = { close() } }
     }
     private func close() {
         if let block = canvas.canvasBlock { Task { await host.showBlock(block) } }

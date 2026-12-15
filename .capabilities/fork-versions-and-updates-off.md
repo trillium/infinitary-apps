@@ -1,12 +1,12 @@
 # Fork versions and builds that take no upstream updates
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d`
+- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833`
 - Upstream change: none
 
 ## What
 
-A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree.
+A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree. Its switch refuses while a load run or load supervisor runs from the live bundle (`--wait-idle` waits for them), starts the agents before the window, and refuses within `--min-gap` (two hours unless given) of the last switch that touched the app, unless `--force`.
 
 ## Why
 

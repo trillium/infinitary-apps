@@ -56,6 +56,7 @@ import {
   knowledgeDirectionChangeSchema,
 } from "./knowledge";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
+import { modelUseWhenSchema } from "./modelUseWhen";
 import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
 import { AUTOMATIC_COMPUTER } from "./placement";
@@ -1362,6 +1363,22 @@ const actionLines = {
     readValue: (c) => ({ slots: c }),
     done: (v) =>
       `${v.key} at ${v.slot}: ${v.level === null ? "Use level default" : reasoningWordInEnglish({ level: reasoningChoiceSchema.parse(v.level) })}`,
+  },
+  "model-use-when": {
+    area: "intelligence",
+    tier: "asked",
+    change: "inf:models:use-when",
+    current: "inf:models:slots",
+    value: z.strictObject({
+      key: z.string().regex(/^[^/]+\/.+$/),
+      rule: modelUseWhenSchema.nullable(),
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Set when routing may place work on one provider/model offering, as {when: [conditions]}; null puts it back to always. All conditions must hold: {k:"hours",from,to,days:"every"|"weekdays"|"weekends"} in the first mate\'s computer\'s time, a stretch past midnight belonging to the day it starts; {k:"agents",max} at most that many agents at once on the model across all its accounts; {k:"away",minutes} nobody at the captain\'s computers for that long. A running task routed to it leaves at its next turn once its hours or nobody-here rule stops holding; a task that names the model keeps it.',
+    toRequest: (v) => [v.key, v.rule],
+    readValue: (c) => ({ slots: c }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `${v.key} used ${v.rule === null ? "always" : "by its rule"}`,
   },
   "crew-slots-reset": {
     area: "intelligence",

@@ -30,7 +30,7 @@ It also edits files shared with upstream: src/core/axi/captainCommands.ts (the `
 
 ## Checked against upstream
 
-git grep for windowRun and 'infinitary-axi window' over upstream main finds only an unrelated test. Upstream's axi commits since the sync point are 0e7363d73, 5c1f0784f, a50137c8f, 4d03c5a9e and 0c5730612; they add and fix other commands and do not add a window run.
+git grep for windowRun and 'infinitary-axi window' over upstream main 9eb601623 finds only an unrelated test. Its axi commits 0e7363d73, 5c1f0784f, a50137c8f, 4d03c5a9e and 0c5730612, which the fork has carried since 7fdd090c2, add and fix other commands and do not add a window run.
 
 Upstream main 9d6fd513b and release v0.8.18 still have no window run: the same grep finds only src/core/placed/diskBrakeWindow.test.ts, a disk test with a helper of that name. Three upstream commits since 7fdd090c2 meet it: 77e1ac07b adds Find a setting to command search, 202e491df removes the `updates.now` and `devices.update-now` commands, and f0b45730f adds a field to the integrations list that older windows cannot read.
 

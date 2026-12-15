@@ -6,12 +6,16 @@ import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { HOST_CARD_PRIORITY } from "../../src/core/orchestrator/hostCards";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { INBOX_OFF_WORDS } from "../../src/core/axi/commandDoor";
+import * as m from "../../src/shared/i18n/messages.generated";
+import { COMPUTER } from "../../src/shared/deviceNames";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardsArrived } from "./cardArrival";
+import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { type LaunchedApp, launchApp } from "./launch";
 import { settingsSection } from "./settings";
-import { expectNoCard, shownCard } from "./stack";
+import { expectNoCard, showCard, shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -167,4 +171,126 @@ test("the outside command goes to a card by its id and presses its Done", async 
   expect(done.exitCode, done.stdout).toBe(0);
   await expectNoCard(page, seeded.second);
   await expect(shownCard(page, seeded.first)).toBeVisible();
+});
+
+/** The command's switch in Settings -> Integrations of `shown`'s app, set to `on`; the answer is its link line while on; with a `linkDir` it also links the command there. */
+async function setSwitch(shown: LaunchedApp, on: boolean, linkDir?: string): Promise<string> {
+  const { app, page } = shown;
+  await runFromSearch(app, page, "settings.integrations");
+  const integrations = settingsSection(page, "integrations");
+  const toggle = integrations.getByRole("switch", { name: INBOX_WORDS.toggle });
+  if ((await toggle.getAttribute("aria-checked")) !== String(on)) {
+    await focusOn(toggle);
+    await pressKey(toggle, "Space");
+  }
+  await expect(toggle).toHaveAttribute("aria-checked", String(on));
+  if (on && linkDir && !existsSync(join(linkDir, INFINITARY_COMMAND))) {
+    const link = integrations.getByRole("button", { name: INBOX_WORDS.link });
+    await focusOn(link);
+    await pressKey(link, "Enter");
+    await expect.poll(() => existsSync(join(linkDir, INFINITARY_COMMAND))).toBe(true);
+  }
+  // Settings shows the line only while the switch is on.
+  const line = on ? ((await integrations.locator("[data-inbox-line]").textContent()) ?? "") : "";
+  return line;
+}
+
+test("the outside command runs from a computer whose window controls another, and keeps working once it runs its own", async () => {
+  test.setTimeout(240_000);
+  const linkDir = scratchDir("infinitary-window-link-");
+  const home = await launchApp({
+    withMockProvider: true,
+    env: { INFINITARY_INBOX_LINK_DIR: linkDir, INFINITARY_DEVICE_NAME: "Home Mac" },
+  });
+  let joined: LaunchedApp | undefined;
+  try {
+    const homeLine = await setSwitch(home, true, linkDir);
+    const invite = await home.page.evaluate(() =>
+      window.infinitary.devices.invite({ kind: "mac" }),
+    );
+    joined = await launchApp({ env: { INFINITARY_DEVICE_NAME: "Window Mac" } });
+    const first = joined.page;
+    await chooseWhereFirstMateLives(first, "running");
+    await first.locator("[data-join-chip]").click();
+    await first.getByLabel(`The link from your other ${COMPUTER.one}`).fill(invite.link);
+    await first.getByRole("button", { name: "Continue" }).click();
+    await first.getByRole("button", { name: "Control it from here" }).click();
+    await expect(first.locator("[data-remote-control]")).toHaveAttribute(
+      "data-freshness",
+      "live",
+      { timeout: 30_000 },
+    );
+
+    // The same line, aimed at the window's own data folder: the door there is the window's.
+    const windowLine = homeLine.replace(home.userDataDir, joined.userDataDir);
+    expect(windowLine).not.toBe(homeLine);
+
+    // The window's own commands are answered here, with no trip to the first mate.
+    const listed = await run(windowLine, ["window", "commands", "--limit", "500"]);
+    expect(listed.exitCode, listed.stdout).toBe(0);
+    expect(listed.stdout).toContain("cards.show-cards");
+    const ran = await run(windowLine, ["window", "run", "regions.next"]);
+    expect(ran.exitCode, ran.stdout).toBe(0);
+    expect(ran.stdout).toContain("result: ran");
+
+    // Any other verb is the first mate's, sent over the window's own connection, mcp included.
+    const relayed = await run(windowLine, ["allowance"]);
+    expect(relayed.exitCode, relayed.stdout).toBe(0);
+    const sent = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} });
+    const mcp = await run(windowLine, ["mcp-call", "kiosk", `'${sent}'`]);
+    expect(mcp.exitCode, mcp.stdout).toBe(0);
+    expect(JSON.parse(mcp.stdout)).toMatchObject({ jsonrpc: "2.0", id: 1 });
+
+    // Off in Settings on the first mate, every verb here is refused; on again, it answers.
+    await setSwitch(home, false, linkDir);
+    await expect
+      .poll(async () => (await run(windowLine, ["window", "commands"])).stdout)
+      .toContain(INBOX_OFF_WORDS);
+    expect((await run(windowLine, ["window", "commands"])).exitCode).toBe(1);
+    expect((await run(windowLine, ["allowance"])).exitCode).toBe(1);
+    await setSwitch(home, true, linkDir);
+    await expect
+      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
+      .toBe(0);
+
+    // The window closes and opens again as a view, which reopens its door; then it leaves.
+    const before = joined;
+    await before.close();
+    expect(existsSync(join(before.userDataDir, "local-door"))).toBe(false);
+    joined = await launchApp({
+      userDataDir: before.userDataDir,
+      homeDir: before.homeDir,
+      env: { INFINITARY_DEVICE_NAME: "Window Mac" },
+    });
+    const { page } = joined;
+    await expect(page.locator("[data-remote-control]")).toHaveAttribute(
+      "data-freshness",
+      "live",
+      { timeout: 30_000 },
+    );
+    await expect
+      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
+      .toBe(0);
+
+    // The service's connect card, raised by the relayed call, is answered from the window.
+    const connect = m.settingsConnectorCardTitle({ service: "kiosk" });
+    await showCard(page, connect);
+    await page.getByRole("button", { name: m.settingsConnectorCardNotNow() }).click();
+    await expectNoCard(page, connect);
+
+    // Leave: the computer runs a first mate of its own, whose door answers the same line.
+    await page.getByRole("button", { name: "Settings" }).click();
+    await page.getByRole("tab", { name: "Devices", exact: true }).click();
+    await page.getByRole("button", { name: "Leave Home Mac" }).click();
+    await page.getByRole("button", { name: "Leave", exact: true }).click();
+    await expect(page.locator('[data-first-run-gate="open"]')).toBeVisible({ timeout: 30_000 });
+    await chooseWhereFirstMateLives(page, "here");
+    await setSwitch(joined, true);
+    await expect
+      .poll(async () => (await run(windowLine, ["window", "commands"])).exitCode)
+      .toBe(0);
+  } finally {
+    await joined?.close();
+    await home.close();
+  }
 });

@@ -112,7 +112,7 @@ extension PhoneJourney {
         while Date() < settleEnds {
             XCTAssertLessThan(canvasPicture.frame.width, readingWidth * 0.8,
                               "A pinch out snapped the canvas back to reading size\n\(app.debugDescription)")
-            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+            try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
         XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")

@@ -744,7 +744,8 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
   it("--wait-idle waits for the load run to end, then switches", async () => {
     const { w, v2 } = setup(false);
     await ready(w, 2);
-    startLoadRun(w, 3);
+    // Long enough to still be running when the one-shot job reaches its idle check.
+    startLoadRun(w, 8);
 
     const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--wait-idle", "20"])]);
 

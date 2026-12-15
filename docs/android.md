@@ -926,7 +926,7 @@ Every other id answers in words that it is not on the phone, and the list leaves
 `PhoneRunHome` (`kit`) is the `PhoneRunScreen`, registered by Home with or without a card up, so an empty Home answers that no card is shown.
 `CardRow` gives it the row while it is drawn: the pager moves as the chevrons do, and the shown card's page presses Done or Decline through the same `noteDone` and `choose` as its buttons, a secrets card's included.
 A card put aside is answered in words that it is not on Home now, since the phone has no way to bring it back; a row not drawn yet answers try again.
-`PhoneWindowRunsTest` holds the answers against a stand-in screen; the iPhone's rules and tests are the same (`docs/ios.md`).
+`PhoneWindowRunsTest` holds the answers against a stand-in screen; the iPhone shares the command table and the words (`docs/ios.md`) and differs in two rules: it brings a put-aside card back where Android refuses it, and it refuses a Decline that opens something on the computer where Android presses it.
 
 ## The parity ledger
 

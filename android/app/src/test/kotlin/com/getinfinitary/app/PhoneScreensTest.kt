@@ -1597,4 +1597,39 @@ class PhoneScreensTest : PhoneScreenFixture() {
         assertEquals("would press", result["message"].text)
         assertEquals("later", result["press"]["action"].text)
     }
+
+    /** A real Done sends `inf:cards:note-done` as the note's own button does, and the run answers ran. */
+    @Test fun aWindowRunDoneOnANotePressesItAndAnswersRan() {
+        val note = PhoneJson.obj(
+            "id" to JsonPrimitive("c-note"), "title" to JsonPrimitive("The tide note"), "author" to JsonPrimitive("firstmate"),
+            "body" to JsonPrimitive("<p>The next tide is in the morning.</p>"), "actions" to JsonArray(emptyList()),
+            "noteDone" to PhoneJson.obj("label" to JsonPrimitive("Got it"), "restWords" to JsonPrimitive("Got it"), "closesTask" to JsonPrimitive(false)),
+            "lifecycleId" to JsonPrimitive("life-note-2"), "offerId" to JsonPrimitive("offer-note-2"),
+        )
+        val computer = StandInComputer()
+        val session = inReach(computer, cards = JsonArray(listOf(note)))
+        ask(computer, "ask-10", "cards.done")
+        assertEquals("ran", answerTo(computer, "ask-10")["message"].text)
+        assertTrue(computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" })
+        until { session.cards.value.none { it.id == "c-note" } }
+    }
+
+    /** A real Decline sends the card's no button as `act`, and the run answers ran. */
+    @Test fun aWindowRunDeclinePressesTheNoButtonAndAnswersRan() {
+        val card = PhoneJson.obj(
+            "id" to JsonPrimitive("c-two"), "title" to JsonPrimitive("Book the crane"), "author" to JsonPrimitive("firstmate"),
+            "body" to JsonPrimitive("<p>Thursday.</p>"),
+            "actions" to JsonArray(listOf(
+                PhoneJson.obj("id" to JsonPrimitive("later"), "label" to JsonPrimitive("Ask again later"), "declines" to JsonPrimitive(true)),
+                PhoneJson.obj("id" to JsonPrimitive("book"), "label" to JsonPrimitive("Book"), "default" to JsonPrimitive(true)),
+            )),
+            "lifecycleId" to JsonPrimitive("life-2"), "offerId" to JsonPrimitive("offer-2"),
+        )
+        val computer = StandInComputer()
+        inReach(computer, cards = JsonArray(listOf(card)))
+        ask(computer, "ask-11", "cards.decline")
+        assertEquals("ran", answerTo(computer, "ask-11")["message"].text)
+        val act = computer.invokes.last { it["channel"].text == PhoneCardRequest.`act`.raw }
+        assertEquals(listOf("c-two", "later"), act["args"].list.take(2).map { it.text })
+    }
 }

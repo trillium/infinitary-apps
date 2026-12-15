@@ -71,6 +71,11 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(secondTitle).waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(cardHeading(firstTitle).waitForPresence(timeout: 10), app.debugDescription)
         try await screensWait(firstID)
+
+        // A real Decline, sent as the first mate's own run to the phone: the card's no button is pressed and the card leaves Home.
+        let declined = try await home("screens-run-real", body: try Self.json(["command": "cards.decline"]))
+        XCTAssertEqual(declined["ran"] as? String, "yes", "\(declined)")
+        XCTAssertTrue(cardHeading(firstTitle).waitForAbsence(timeout: 10), app.debugDescription)
     }
 
     /// Waits until the program's screens tool lists the phone showing `card` in front, nil for none, and answers its row.

@@ -1610,7 +1610,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         val session = inReach(computer, cards = JsonArray(listOf(note)))
         ask(computer, "ask-10", "cards.done")
         assertEquals("ran", answerTo(computer, "ask-10")["message"].text)
-        assertTrue(computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" })
+        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`noteDone`.raw && it["args"].list[0].text == "c-note" } }
         until { session.cards.value.none { it.id == "c-note" } }
     }
 
@@ -1629,6 +1629,7 @@ class PhoneScreensTest : PhoneScreenFixture() {
         inReach(computer, cards = JsonArray(listOf(card)))
         ask(computer, "ask-11", "cards.decline")
         assertEquals("ran", answerTo(computer, "ask-11")["message"].text)
+        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`act`.raw } }
         val act = computer.invokes.last { it["channel"].text == PhoneCardRequest.`act`.raw }
         assertEquals(listOf("c-two", "later"), act["args"].list.take(2).map { it.text })
     }

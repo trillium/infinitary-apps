@@ -16,16 +16,21 @@ import { writeMockClaudeClient } from "./mockClaudeClient";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
   expandDock,
+  noteLines,
   nowRow,
   openGroup,
   recordCard,
   startedLine,
   taskFact,
   taskKey,
-  taskLine,
 } from "./rails";
 import { starterFor } from "./starters";
 import { pressKey } from "./windowKeys";
+
+/** Words of a catalog message around its blank, so a spec reads them from their owner. */
+const HOLE = "\uE000";
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const around = (message: string) => message.split(HOLE) as [string, string];
 
 /**
  * Use when on a model (FORK-223's part model-rules, docs/use-when.md, "On a
@@ -66,9 +71,13 @@ test("a model's Use when rule saved in the app holds it and its panel names the 
     await pressKey(pill, "Enter");
     const line = page.locator("[data-model-use-when]");
     await expect(line).toBeVisible();
-    await expect(line.locator("[data-use-when-tag]")).toContainText(/waits for/);
+    await expect(line.locator("[data-use-when-tag]")).toContainText(
+      around(m.settingsUseWhenTagWaitsFor({ time: HOLE }))[0].trim(),
+    );
     await pressKey(line.getByRole("button", { name: m.settingsUseWhenModelWhyTitle() }), "Enter");
-    await expect(line.locator("[data-use-when-why]")).toContainText("Skipped:");
+    await expect(line.locator("[data-use-when-why]")).toContainText(
+      around(m.settingsUseWhenWhySkipped({ reason: HOLE }))[0].trim(),
+    );
   } finally {
     await launched?.close();
   }
@@ -187,7 +196,9 @@ test("a task's Why this model lists the model a rule passed over, and a named ta
       if (listed) {
         await expect(skipped.locator("li")).toHaveCount(1);
         await expect(skipped).toContainText(m.uiTaskFactsModelSkipped());
-        await expect(skipped.locator("li")).toContainText("Skipped:");
+        await expect(skipped.locator("li")).toContainText(
+          around(m.settingsUseWhenWhySkipped({ reason: HOLE }))[0].trim(),
+        );
       } else {
         await expect(skipped).toHaveCount(0);
       }
@@ -224,31 +235,54 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await input.press("Enter");
     const key = await taskKey(page, title);
-    const wait = taskLine(page, key, "progress", "status", "note", "report").filter({
-      hasText:
-        /Waiting: no model it could use is allowed to run this by its Use when rules until .*It starts by itself then/,
+    const [head, tail] = around(m.placeUseWhenWaitModels({ time: HOLE }));
+    const wait = noteLines(page, key).filter({
+      hasText: new RegExp(`${escaped(head)}.*${escaped(tail)}`),
     });
     await expect(wait).toBeVisible({ timeout: 30_000 });
+    // Held, the task has no start line and no model.
+    await expect(startedLine(page, key)).toHaveCount(0);
 
+    const modelOf = () =>
+      page.evaluate(
+        async (id) =>
+          (await window.infinitary.tasks.board()).tasks.find((t) => t.key === id)?.model,
+        key,
+      );
+    const hold = (modelKey: string) =>
+      page.evaluate(
+        ({ k, a, b }) =>
+          window.infinitary.models.setUseWhen(k, {
+            when: [{ k: "hours", from: a, to: b, days: "every" }],
+          }),
+        { k: modelKey, a: from, b: (from + 1) % 24 },
+      );
     const allowed = `${CLAUDE.provider}/${CLAUDE.id}`;
-    const runsOn = () =>
-      page.evaluate(async (needle) => {
-        const found: string[] = [];
-        const walk = (node: unknown): void => {
-          if (!node || typeof node !== "object") return;
-          const entry = node as { title?: unknown; model?: unknown };
-          if (typeof entry.title === "string" && entry.title.includes(needle))
-            found.push(String(entry.model));
-          for (const value of Object.values(node)) walk(value);
-        };
-        walk(await window.infinitary.tasks.board());
-        return found;
-      }, title);
-    expect(await runsOn()).not.toContain(allowed);
-    await page.evaluate((key) => window.infinitary.models.setUseWhen(key, null), allowed);
+    await page.evaluate((id) => window.infinitary.models.setUseWhen(id, null), allowed);
     // No first mate turn is sent: the waiting task starts on the model whose rule opened.
     await expect(startedLine(page, key)).toBeVisible({ timeout: 60_000 });
-    await expect.poll(runsOn, { timeout: 60_000 }).toContain(allowed);
+    await expect.poll(modelOf, { timeout: 60_000 }).toBe(allowed);
+
+    // The running task's model is held again and another opens: its next turn moves there.
+    const other = slotted.find((id) => id !== allowed && id.startsWith(`${CLAUDE.provider}/`));
+    if (!other) throw new Error("no second slotted Claude model");
+    // The same level as the running task, so its next conversation may open there.
+    await page.evaluate(
+      (id) => window.infinitary.models.setSlotMembership(id, "high", true),
+      other,
+    );
+    await page.evaluate((id) => window.infinitary.models.setUseWhen(id, null), other);
+    await hold(allowed);
+    const taskId = await page.evaluate(
+      async (id) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === id)?.id,
+      key,
+    );
+    if (!taskId) throw new Error("the board lists no such task");
+    await page.evaluate(([id, words]) => window.infinitary.task.steer(id, words), [
+      taskId,
+      "keep going",
+    ] as const);
+    await expect.poll(modelOf, { timeout: 90_000 }).toBe(other);
   } finally {
     await launched.close();
   }

@@ -48,6 +48,7 @@ import {
   APP_UPDATE_LIVE,
   appUpdateAskSchema,
 } from "@shared/appFollow";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   type FoldedInto16,
   hasSince16,
@@ -88,6 +89,7 @@ import {
   type WindowKeyReminders,
 } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ONLY_CHANNELS, windowAskSchema } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
 import {
   type DeviceWorkSetup,
   deviceWorkSetupSchema,
@@ -97,6 +99,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
+import { askOf } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -109,6 +112,7 @@ import { namedCards, namedHere, namedHereError } from "./namedHere";
 import { PairedClipboard } from "./pairedClipboard";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
+import { ViewCommands } from "./viewCommands";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
@@ -394,6 +398,8 @@ export type ViewBackendOptions = {
   onSetUpWork?: () => void;
   /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** A window command the first mate asks of this Mac's window, answered by its shell page (`../windowRuns.ts`). */
+  windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
    * version"): no window of it in front and none holding words not yet sent.
@@ -468,6 +474,7 @@ const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
 export class ViewBackend {
   readonly look: ViewLook;
   private readonly link: Link;
+  private readonly commands: ViewCommands;
   private readonly notices: ViewNotices;
   private readonly approver: MacApprover;
   private readonly pairedClipboard: PairedClipboard | undefined;
@@ -665,6 +672,7 @@ export class ViewBackend {
           this.heardOwnList(payload);
         }
         if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "inf:integrations") this.commands.heardSwitch(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
@@ -704,9 +712,13 @@ export class ViewBackend {
                       options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
                       options.remoteAccessSignal,
                     )
-                  : WINDOW_ONLY_CHANNELS.has(asked)
-                    ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                    : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                  : asked === "inf:window:run" || asked === "inf:window:commands"
+                    ? options.windowRuns
+                      ? options.windowRuns(askOf(asked, args))
+                      : Promise.reject(new Error(WINDOW_RUN_WORDS.noPage))
+                    : WINDOW_ONLY_CHANNELS.has(asked)
+                      ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                      : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.
@@ -743,6 +755,7 @@ export class ViewBackend {
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followLook();
         void this.readPanels();
+        void this.commands.readSwitch();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
@@ -769,6 +782,7 @@ export class ViewBackend {
       },
       onState: (state) => this.followed(state),
     });
+    this.commands = new ViewCommands(this.link);
     this.unsubLocalTailscale = options.localTailscale?.subscribe((status) => {
       if (!this.disposed && this.link.state().contact === "in-reach") this.sayTailscale(status);
     });
@@ -830,6 +844,16 @@ export class ViewBackend {
     return (
       this.link.state().name ?? this.joined.read()?.name ?? this.record.name ?? this.homeAddress()
     );
+  }
+
+  /** One operation of `infinitary-axi` run on this computer, sent to the first mate (`ViewCommands`). */
+  relayCommand(op: CommandRelayOp, input: Record<string, unknown>): Promise<CommandRelayAnswer> {
+    return this.commands.relay(op, input);
+  }
+
+  /** Whether the command's switch there was last heard on; null before it was heard. */
+  commandOn(): boolean | null {
+    return this.commands.on;
   }
 
   thisMac(): ThisMac {

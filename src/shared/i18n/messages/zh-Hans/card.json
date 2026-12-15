@@ -389,6 +389,13 @@
   "cardOverlayHide": "隐藏卡片",
   "cardOverlayNothing": "没有等待中的卡片",
   "cardOverlayOpensWindow": "这个选项会打开 Infinitary 的窗口，请在那里选择。",
+  "cardPageEnd": "结束页面",
+  "cardPageNoteClosedMark": "已关闭",
+  "cardPageNoteLead": "这些卡片在同一个私密页面上，你可以在那里逐张决定。",
+  "cardPageNoteMeta": "卡片页面",
+  "cardPageNoteTitle": "待决定的卡片：{title}",
+  "cardPageOpen": "打开页面",
+  "cardPageOpenRefused": "此设备无法打开该页面的地址。",
   "cardPastMark": "过往",
   "cardPastMeta": "过往卡片",
   "cardPastPictures": {

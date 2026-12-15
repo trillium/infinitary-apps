@@ -1103,6 +1103,13 @@
     <string name="cardOverlayHide">Hide the cards</string>
     <string name="cardOverlayNothing">No cards waiting</string>
     <string name="cardOverlayOpensWindow">This choice opens Infinitary’s window, so make it there.</string>
+    <string name="cardPageEnd">End the page</string>
+    <string name="cardPageNoteClosedMark">closed</string>
+    <string name="cardPageNoteLead">These cards are on one private page, where you can decide each one.</string>
+    <string name="cardPageNoteMeta">Card page</string>
+    <string name="cardPageNoteTitle">Cards to decide: %1$s</string>
+    <string name="cardPageOpen">Open the page</string>
+    <string name="cardPageOpenRefused">This device cannot open the page’s address.</string>
     <string name="cardPastMark">Past</string>
     <string name="cardPastMeta">past card</string>
     <plurals name="cardPastPictures">
@@ -1569,10 +1576,15 @@
     <string name="commandPanelNowGroupWords">sort, tags, order</string>
     <string name="commandPanelNowTagFilter">Filter tasks by tag</string>
     <string name="commandPanelNowTagFilterWords">tags, label</string>
+    <string name="commandPanelsGoTo">Go to a panel</string>
+    <string name="commandPanelsGoToWords">switch, open, jump, panel, rail, show</string>
     <string name="commandProjectFocusClear">Show all projects</string>
-    <string name="commandProjectFocusClearWords">filter, focus, project, clear</string>
+    <string name="commandProjectFocusClearWords">filter by project, focus, clear</string>
+    <string name="commandProjectFocusGroup">Projects</string>
+    <string name="commandProjectFocusOn">Focus on %1$s</string>
+    <string name="commandProjectFocusOnWords">filter by project, focus, show only</string>
     <string name="commandProjectFocusOpen">Focus on a project</string>
-    <string name="commandProjectFocusOpenWords">filter, project, pill</string>
+    <string name="commandProjectFocusOpenWords">filter by project, pill</string>
     <string name="commandProjectsMoveFromFirstmate">Migrate a kunchenguid/firstmate setup</string>
     <string name="commandProjectsMoveFromFirstmateWords">move, migrate, import, projects, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Go to the part of the window below</string>
@@ -1616,6 +1628,8 @@
     <string name="commandTaskMoveComputerWords">computer, mac, machine, move, device, record</string>
     <string name="commandTaskSwitchModel">Switch the task\'s model</string>
     <string name="commandTaskSwitchModelWords">model, switch, change, level, difficulty, record</string>
+    <string name="commandTasksGoTo">Go to a task</string>
+    <string name="commandTasksGoToWords">switch, open, jump, task, record</string>
     <string name="commandTrailExport">Export interaction trail</string>
     <string name="commandTrailExportWords">trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue</string>
     <string name="commandUpdatesCheck">Check for updates</string>
@@ -1772,6 +1786,7 @@
     <string name="crewmateQueued">queued</string>
     <string name="crewmateReport">Report</string>
     <string name="crewmateRoutedAgain">%1$s is on no level in Settings any more, so this task now uses %2$s</string>
+    <string name="crewmateRoutedByRule">%1$s\'s Use when rule does not allow it now, so this task now uses %2$s</string>
     <string name="crewmateRunning">running…</string>
     <string name="crewmateSendsTo">to the crewmate</string>
     <string name="crewmateShowCard">Show the card</string>
@@ -1794,7 +1809,9 @@
     <string name="crewmateUnreadable">This crewmate\'s session could not be read.</string>
     <string name="crewmateWaiting">Waiting on you</string>
     <string name="crewmateWaitsForModel">%1$s is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can</string>
+    <string name="crewmateWaitsForModelByRule">%1$s\'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can</string>
     <string name="crewmateWaitsForUpdate">%2$s is on no level in Settings any more, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s\'s Use when rule does not allow it now, and %1$s needs an update before this task can move to another model there, so it waits until then</string>
     <string name="crewmateWorking">Working…</string>
     <string name="devicesAbilityCardControlOff">Infinitary open there stops showing your first mate. It keeps taking work.</string>
     <string name="devicesAbilityCardControlOffTitle">Stop %1$s controlling your first mate?</string>
@@ -3288,6 +3305,7 @@
     <string name="panelChangeKeptJobCheck">Check a kept job</string>
     <string name="panelChangeLanguage">Language</string>
     <string name="panelChangeModelPins">Which model each kind of task uses</string>
+    <string name="panelChangeModelUseWhen">When a model may be used</string>
     <string name="panelChangeModelsCheck">Check for new models</string>
     <string name="panelChangeNoDelete">A panel never deletes anything of yours. Nothing was changed.</string>
     <string name="panelChangeNotAsked">Only your own click or key press in this panel changes a setting. Nothing was changed.</string>
@@ -4284,11 +4302,25 @@
     <string name="placeUseOnNoneHere">No account on this computer may run this project\'s work. Add the project to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseOnWait">Waiting: no account it could use may run %1$s. Add %1$s to an account\'s Use on in Settings → Intelligence.</string>
     <string name="placeUseWhenWait">Waiting: no account it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <string name="placeUseWhenWaitAny">Waiting: no account or model it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
+        <item quantity="other">Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitAnyOpen">Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
         <item quantity="other">Waiting: no account it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitModels">Waiting: no model it could use is allowed to run this by its Use when rules until %1$s. It starts by itself then.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Waiting: no model it could use is allowed to run this by its Use when rules until %2$s, %1$s day from now. It starts by itself then.</item>
+        <item quantity="other">Waiting: no model it could use is allowed to run this by its Use when rules until %2$s, %1$s days from now. It starts by itself then.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
+    <string name="placeUseWhenWaitModelsOpen">Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="placeUseWhenWaitOpen">Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="planNeedEvent">%1$s arrives</string>
     <string name="planNeedPartApproved">part %1$s is approved to merge</string>
@@ -4690,9 +4722,12 @@
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
     <string name="refuseNoCardsAreOpen">No cards are open</string>
+    <string name="refuseNoKeyForCommand">Has no key now, so there is nothing to press</string>
+    <string name="refuseNoMessageFieldFocused">Needs a message field with the caret in it</string>
     <string name="refuseNoMessageToRevert">No message to revert: it is past a minute old or already reverted</string>
     <string name="refuseNoOtherCardIsNew">No other card is new</string>
     <string name="refuseNoPageToPointAt">No page is shown to point at</string>
+    <string name="refuseNoPanelsToGoTo">No panels to go to</string>
     <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
@@ -4701,6 +4736,7 @@
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
+    <string name="refuseProjectFocusedNow">It is focused now</string>
     <string name="refuseRunbooksFolderOn">Your runbooks folder is on %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets is not in this build</string>
     <string name="refuseSecretsTab">Secrets</string>
@@ -5351,6 +5387,7 @@
     <string name="settingsCommandStopTitle">Your first mate keeps working without this window</string>
     <string name="settingsCommandStopping">Stopping...</string>
     <string name="settingsConnectorAbilityAnswer">Answer cards for you</string>
+    <string name="settingsConnectorAbilityCommands">Run Infinitary\'s commands on your screens</string>
     <string name="settingsConnectorAbilityNotes">Drop notes in the inbox</string>
     <string name="settingsConnectorAbilityRead">Read your cards, tasks and conversation</string>
     <string name="settingsConnectorAbilityRun">Start, stop and queue tasks</string>
@@ -6151,7 +6188,9 @@
     <string name="settingsIntegrationsAs">as %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s asks: Infinitary does not ask; %1$s asks before reading or changing what others own or see.</string>
     <string name="settingsIntegrationsCheckNow">Check now</string>
-    <string name="settingsIntegrationsCommandIntro">Programs on %1$s, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.</string>
+    <string name="settingsIntegrationsCommandCrew">Let the crew run it</string>
+    <string name="settingsIntegrationsCommandCrewNote">Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.</string>
+    <string name="settingsIntegrationsCommandIntro">Programs on %1$s, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.</string>
     <string name="settingsIntegrationsCommandOff">Turn it on to see the line to run.</string>
     <string name="settingsIntegrationsCommandOffKept">Off. The saved notes stay, and the command answers with an error until you turn it on.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary command</string>
@@ -7596,6 +7635,12 @@
     <string name="settingsUseWhenMenuPreferHour">Prefer for crew work for an hour</string>
     <string name="settingsUseWhenMenuUseWhen">Use when…</string>
     <string name="settingsUseWhenMenuWhy">Why this account</string>
+    <string name="settingsUseWhenModelEditNone">No conditions: agents may be placed on it whenever it is ready.</string>
+    <string name="settingsUseWhenModelHintAgents">Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.</string>
+    <string name="settingsUseWhenModelNotSaved">Could not save the rule. Please try again.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Its rule allows it now.</string>
+    <string name="settingsUseWhenModelWhyPinned">You set it to Try first, so its rules are passed over.</string>
+    <string name="settingsUseWhenModelWhyTitle">Why this model</string>
     <string name="settingsUseWhenPreferHour">Crew work starts here until %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Crew work starts here until you switch back.</string>
     <string name="settingsUseWhenRemoveNamed">Remove this condition: %1$s</string>
@@ -7845,6 +7890,8 @@
     <string name="shellNextKeysHint">Esc cancels · another key acts as usual</string>
     <string name="shellNextKeysLabel">Next keys</string>
     <string name="shellNextKeysThen">then</string>
+    <string name="shellPanelSearchGroup">Panels</string>
+    <string name="shellPanelSearchLabel">Search panels</string>
     <string name="shellProjectAll">All projects</string>
     <string name="shellProjectCloseRow">Close the project row</string>
     <string name="shellProjectFocusPill">Focus on a project: %1$s</string>
@@ -7875,6 +7922,8 @@
     <string name="shellSettingSearchGroup">Settings</string>
     <string name="shellSettingSearchHint">Arrow keys choose · Enter opens · Escape goes back</string>
     <string name="shellSettingSearchLabel">Search settings</string>
+    <string name="shellTaskSearchGroup">Tasks</string>
+    <string name="shellTaskSearchLabel">Search tasks</string>
     <string name="shellTopBarBack">Back</string>
     <string name="shellTopBarCloseWindow">Close window</string>
     <string name="shellTopBarMaximize">Maximize</string>
@@ -8099,6 +8148,7 @@
         <item quantity="other">%1$s cards</item>
     </plurals>
     <string name="uiCardListLabel">Cards waiting on you</string>
+    <string name="uiCardListNoProject">No project</string>
     <string name="uiCardListShow">List</string>
     <string name="uiCardListStack">Stack</string>
     <string name="uiCardListTitle">Waiting on you</string>
@@ -8196,6 +8246,7 @@
         <item quantity="other">%1$s more</item>
     </plurals>
     <string name="uiTaskFactsModel">Model</string>
+    <string name="uiTaskFactsModelSkipped">Passed over by its Use when rule</string>
     <string name="uiTaskFactsNow">Now</string>
     <string name="uiTaskFactsOpen">Open</string>
     <string name="uiTaskFactsPlanCount">%1$s of %2$s</string>

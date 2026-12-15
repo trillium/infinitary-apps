@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { crewSpeedSchema } from "./crewSpeed";
+import { modelRuleStateSchema, modelUseWhenSchema } from "./modelUseWhen";
 import { catalogEntry } from "./providers";
 import { reasoningSchema } from "./reasoning";
 
@@ -449,6 +450,9 @@ export const slotModelViewSchema = z.object({
   isNew: z.boolean().optional(),
   /** The computer the model runs on, when it is not this Mac's. */
   place: z.string().min(1).max(64).optional(),
+  /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+  useWhen: modelUseWhenSchema.optional(),
+  useWhenState: modelRuleStateSchema.optional(),
 });
 export type SlotModelView = z.infer<typeof slotModelViewSchema>;
 

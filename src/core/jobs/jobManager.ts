@@ -154,7 +154,7 @@ export type JobManagerOptions = {
   /**
    * Where each shell's own process group is kept for its owner, after the
    * shell ends, so a program it left running is still known as the crew's
-   * (docs/axi-commands.md, "Never the crew's"). The home keeps them, where
+   * (docs/axi-commands.md, "The crew's programs"). The home keeps them, where
    * the Infinitary command's door reads them; absent keeps none.
    */
   shellGroups?: Pick<ShellGroups, "add">;

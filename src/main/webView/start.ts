@@ -6,6 +6,7 @@ import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
+import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { createWebViewControl, type WebViewControl } from "./control";
 import {
   startWebView,
@@ -62,6 +63,11 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     "inf:voice:mic-access": none({ access: "unknown" }),
     "inf:devices:this-mac": () => shell.thisMac(),
     "inf:frames:alive": none({ ok: true }),
+    // A page answers a window command asked of the browser (docs/web-view.md, "Commands").
+    "inf:keyboard:run-answer": (args) => {
+      windowRuns.answered(String(args[0]), args[1]);
+      return { ok: true };
+    },
   };
   const port = Number(settingFrom(process.env, "WEB_VIEW_PORT")) || WEB_VIEW_DEFAULT_PORT;
   const web = await startWebView({
@@ -77,6 +83,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
+  serveBrowserRuns(() => web.activePage());
   return web;
 }
 

@@ -1,4 +1,6 @@
-import { WINDOW_RUN_WORDS, type WindowRunAsked } from "@shared/windowRun";
+import type { ViewWindows } from "@core/viewWindows";
+import { windowRunChannels } from "@core/windowRunChannels";
+import { WINDOW_RUN_WORDS, type WindowRunAsk, type WindowRunAsked } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { type RunPage, WindowRuns } from "./windowRuns";
 
@@ -80,5 +82,56 @@ describe("window commands asked of the shell page", () => {
     timeout();
     await expect(asked).rejects.toThrow(WINDOW_RUN_WORDS.noAnswer);
     runs.answered(sent[0]?.payload.id ?? "", { ran: true, message: "ran" });
+  });
+});
+
+describe("window commands asked of a browser page", () => {
+  it("sends the ask to the browser page alone, and a watching page takes only what moves or shows", async () => {
+    const { own, sent } = page();
+    const browser = page();
+    const runs = new WindowRuns({
+      page: () => own,
+      browser: () => ({ page: browser.own, reach: "watch" }),
+      wait: () => {},
+    });
+    const asked = runs.ask({ kind: "run", command: "cards.next", screen: "browser" });
+    expect(sent).toEqual([]);
+    expect(browser.sent).toHaveLength(1);
+    runs.answered(browser.sent[0]?.payload.id ?? "", { ran: true, message: "ran" });
+    await expect(asked).resolves.toEqual({ ran: true, message: "ran" });
+    await expect(
+      runs.ask({ kind: "run", command: "cards.done", screen: "browser" }),
+    ).resolves.toEqual({ ran: false, message: WINDOW_RUN_WORDS.watchOnly("cards.done") });
+    expect(browser.sent).toHaveLength(1);
+  });
+
+  // The review of the commands work: the window's refusal for a browser with no page must be one
+  // the core reads as a closed screen, so `window run --on browser` answers why instead of failing.
+  it("says Infinitary is not open on a browser when no page is connected, through the core", async () => {
+    const { own } = page();
+    const runs = new WindowRuns({ page: () => own, browser: () => undefined });
+    // As ViewWindows does, the window's refusal reaches the core as an error with its words.
+    const windows = {
+      ask: async (_window: unknown, channel: string, args: unknown[]) => {
+        const ask: WindowRunAsk =
+          channel === "inf:window:run"
+            ? { kind: "run", command: String(args[0]), screen: "browser" }
+            : { kind: "list", screen: "browser" };
+        try {
+          return { result: await runs.ask(ask) };
+        } catch (error) {
+          throw new Error((error as Error).message);
+        }
+      },
+    } as unknown as ViewWindows;
+    const core = windowRunChannels(windows, { devices: () => [], ownName: () => "Studio" });
+    expect(await core["inf:window:run"]("cards.next", false, "browser")).toEqual({
+      ran: false,
+      why: "closed",
+      message: "Infinitary is not open on a browser.",
+    });
+    await expect(core["inf:window:commands"]("browser")).rejects.toThrow(
+      "Infinitary is not open on a browser.",
+    );
   });
 });

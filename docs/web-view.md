@@ -118,6 +118,12 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 
 `tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/record-head-phone.test.tsx` a task record's head, `tests/browser/record-find-phone.test.tsx` the find field in a task's record and Crewmate tab, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/record-bar-phone.test.tsx` a task record's action bar, `tests/browser/card-list-room.test.tsx` a long card list with its put-aside fold open staying above the pager there and in the smallest window, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest on a page whose device answers no fine pointer and no hover.
 
+## The project focus
+
+A page's own top bar pill focuses that page on one project, and the page keeps the pick in its browser, never in the computer's layout (`docs/project-focus.md`, "In the web view"): a reload keeps it, and a pick in one browser moves neither the Mac's window nor another browser.
+The page's card list groups its rows by project as the window's does (`docs/renderer.md`, "The list view").
+`src/renderer/src/app/projectFocus.webView.test.ts` holds the kept pick.
+
 ## A page that is not a secure context
 
 A browser defines `crypto.randomUUID`, `navigator.clipboard`, `navigator.mediaDevices` and `navigator.share` only on `https` or `localhost`.
@@ -153,6 +159,12 @@ To read them, send the run's token as a bearer:
 `?limit=n` bounds it (100 by default, 500 at most).
 `?refresh=1` first asks every open page, with a `logs-wanted` frame, to send again what it still holds, and waits under a second, so a line the rate limit dropped can still be read.
 It answers `401` without the token, and sets no CORS header, so a page of another site cannot read it.
+
+## Commands
+
+A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
+With no page connected the answer is `Infinitary is not open on a browser.` at once.
+A page that only watches takes the commands that navigate or view and a panel's, which only move what it already shows, and says `window run` cannot press or change from it for any other; a page with full reach runs them as the window does.
 
 ## Signing in from a page
 

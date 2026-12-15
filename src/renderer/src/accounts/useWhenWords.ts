@@ -187,6 +187,14 @@ function skippedWords(state: UseWhenState, rule: AccountUseWhen | undefined): st
     : m.settingsUseWhenWhySkipped({ reason });
 }
 
+/** A model its own rule passed over, as a task's Why this model says it: the condition and, when a clock decides, when it allows again. */
+export function modelSkippedWords(by: UseWhenCondition, until: number | undefined): string {
+  return skippedWords(
+    { ok: false, by, ...(until !== undefined ? { until } : {}), agents: 0, preferred: false },
+    undefined,
+  );
+}
+
 /** The words under a row whose account crew work prefers: its end, and the way back. */
 export function preferWords(preferEnd: number | undefined): string {
   return preferEnd === undefined

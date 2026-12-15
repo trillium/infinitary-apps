@@ -27,6 +27,7 @@ import type {
 } from "@shared/usageConnection";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
+import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
@@ -161,7 +162,7 @@ export type CoreServices = {
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;
-  /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "Never the crew's"). */
+  /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "The crew's programs"). */
   shellGroups: ShellGroups;
   /** Provider rows across every registered backend, for the Subscriptions tab. */
   providerViews: () => ProviderView[];
@@ -278,6 +279,8 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
+  /** Where a command run on a computer whose window controls this first mate is answered. */
+  commandRelay: CommandRelay;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */

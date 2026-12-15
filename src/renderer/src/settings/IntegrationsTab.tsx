@@ -62,6 +62,7 @@ import {
   googleNextWords,
   useGoogleReturnCheck,
 } from "./GoogleClientSetup";
+import { InboxCrewRow } from "./InboxCrewRow";
 import { ActionPlaceKept, ActionPlaces, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
@@ -1441,6 +1442,7 @@ function InboxSection({
         </p>
       )}
       {on && inbox.door && <InboxDoorPanel door={inbox.door} rules={rules} onLink={onLink} />}
+      {on && <InboxCrewRow changed={inbox} />}
     </div>
   );
 }

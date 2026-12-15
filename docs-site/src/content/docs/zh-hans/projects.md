@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Bitbucket 项目也可以选择批量拉取请求，它的合并遵循它的主�
 点击它，或按 ⇧⌘P（Linux 和 Windows 上为 Ctrl+Shift+P），即可打开一排你的项目。
 每个项目按钮都会计数等你处理的任务、正在工作的船员，以及在“处理中”下空闲的任务，例如等待检查的任务。
 选择一个项目，窗口就会聚焦于它。
+要用键盘聚焦，按 ⌘K（Linux 和 Windows 上为 Ctrl+K），输入 **按项目筛选** 和项目名称，例如 **按项目筛选 website**，然后按 Enter。
+按顺序输入名称中的几个字母就够了：**按项目筛选 qlab** 会找到 quota-lab。
 
 当一个项目处于聚焦状态时：
 

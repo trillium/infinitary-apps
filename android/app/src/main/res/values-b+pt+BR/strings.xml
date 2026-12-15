@@ -1156,6 +1156,13 @@
     <string name="cardOverlayHide">Ocultar os cartões</string>
     <string name="cardOverlayNothing">Nenhum cartão esperando</string>
     <string name="cardOverlayOpensWindow">Esta escolha abre a janela do Infinitary, então faça-a lá.</string>
+    <string name="cardPageEnd">Encerrar a página</string>
+    <string name="cardPageNoteClosedMark">fechado</string>
+    <string name="cardPageNoteLead">Estes cartões estão em uma página privada, onde você pode decidir cada um.</string>
+    <string name="cardPageNoteMeta">Página de cartões</string>
+    <string name="cardPageNoteTitle">Cartões para decidir: %1$s</string>
+    <string name="cardPageOpen">Abrir a página</string>
+    <string name="cardPageOpenRefused">Este dispositivo não consegue abrir o endereço da página.</string>
     <string name="cardPastMark">Anterior</string>
     <string name="cardPastMeta">cartão anterior</string>
     <plurals name="cardPastPictures">
@@ -1634,10 +1641,15 @@
     <string name="commandPanelNowGroupWords">ordenar, etiquetas, ordem</string>
     <string name="commandPanelNowTagFilter">Filtrar tarefas por etiqueta</string>
     <string name="commandPanelNowTagFilterWords">etiquetas, tags</string>
+    <string name="commandPanelsGoTo">Ir para um painel</string>
+    <string name="commandPanelsGoToWords">alternar, abrir, ir, painel, barra, mostrar</string>
     <string name="commandProjectFocusClear">Mostrar todos os projetos</string>
-    <string name="commandProjectFocusClearWords">filtro, foco, projeto, limpar</string>
+    <string name="commandProjectFocusClearWords">filtrar por projeto, filtro, foco, projeto, limpar</string>
+    <string name="commandProjectFocusGroup">Projetos</string>
+    <string name="commandProjectFocusOn">Focar em %1$s</string>
+    <string name="commandProjectFocusOnWords">filtrar por projeto, filtrar, filtro, foco, projeto</string>
     <string name="commandProjectFocusOpen">Focar em um projeto</string>
-    <string name="commandProjectFocusOpenWords">filtrar, filtro, projeto, etiqueta</string>
+    <string name="commandProjectFocusOpenWords">filtrar por projeto, filtrar, filtro, projeto, etiqueta</string>
     <string name="commandProjectsMoveFromFirstmate">Migrar uma configuração do kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">migrar, mover, importar, projetos, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Ir para a parte da janela abaixo</string>
@@ -1681,6 +1693,8 @@
     <string name="commandTaskMoveComputerWords">computador, máquina, mover, dispositivo, registro</string>
     <string name="commandTaskSwitchModel">Trocar o modelo da tarefa</string>
     <string name="commandTaskSwitchModelWords">modelo, trocar, mudar, nível, dificuldade, registro</string>
+    <string name="commandTasksGoTo">Ir para uma tarefa</string>
+    <string name="commandTasksGoToWords">alternar, abrir, ir, tarefa, registro</string>
     <string name="commandTrailExport">Exportar o histórico de interações</string>
     <string name="commandTrailExportWords">histórico, interações, cliques, bug, reproduzir, diagnóstico, exportar, issue</string>
     <string name="commandUpdatesCheck">Verificar atualizações</string>
@@ -1842,6 +1856,7 @@
     <string name="crewmateQueued">na fila</string>
     <string name="crewmateReport">Relatório</string>
     <string name="crewmateRoutedAgain">%1$s não está mais em nenhum nível dos Ajustes, então esta tarefa agora usa %2$s</string>
+    <string name="crewmateRoutedByRule">A regra “Usar quando” de %1$s não o permite agora, então esta tarefa agora usa %2$s</string>
     <string name="crewmateRunning">executando…</string>
     <string name="crewmateSendsTo">ao tripulante</string>
     <string name="crewmateShowCard">Mostrar o cartão</string>
@@ -1864,7 +1879,9 @@
     <string name="crewmateUnreadable">Não foi possível ler a sessão deste tripulante.</string>
     <string name="crewmateWaiting">Aguardando você</string>
     <string name="crewmateWaitsForModel">%1$s não está mais em nenhum nível dos Ajustes e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
+    <string name="crewmateWaitsForModelByRule">A regra “Usar quando” de %1$s não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa</string>
     <string name="crewmateWaitsForUpdate">%2$s não está mais em nenhum nível dos Ajustes e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
+    <string name="crewmateWaitsForUpdateByRule">A regra “Usar quando” de %2$s não o permite agora e %1$s precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá</string>
     <string name="crewmateWorking">Trabalhando…</string>
     <string name="devicesAbilityCardControlOff">O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.</string>
     <string name="devicesAbilityCardControlOffTitle">Impedir que %1$s controle seu imediato?</string>
@@ -3401,6 +3418,7 @@
     <string name="panelChangeKeptJobCheck">Verificar um trabalho mantido</string>
     <string name="panelChangeLanguage">Idioma</string>
     <string name="panelChangeModelPins">Qual modelo cada tipo de tarefa usa</string>
+    <string name="panelChangeModelUseWhen">Quando um modelo pode ser usado</string>
     <string name="panelChangeModelsCheck">Verificar novos modelos</string>
     <string name="panelChangeNoDelete">Um painel nunca apaga nada seu. Nada foi alterado.</string>
     <string name="panelChangeNotAsked">Só o seu próprio clique ou tecla neste painel altera uma configuração. Nada foi alterado.</string>
@@ -4428,12 +4446,28 @@
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseWhenWait">Aguardando: até %1$s, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <string name="placeUseWhenWaitAny">Aguardando: até %1$s, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitAnyOpen">Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
         <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModels">Aguardando: até %1$s, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Aguardando: até %2$s, em %1$s dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="many">Aguardando: até %2$s, em %1$s de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+        <item quantity="other">Aguardando: até %2$s, em %1$s dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
+    <string name="placeUseWhenWaitModelsOpen">Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
     <string name="planNeedEvent">%1$s chegar</string>
     <string name="planNeedPartApproved">a parte %1$s for aprovada para mesclagem</string>
@@ -4865,9 +4899,12 @@
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>
     <string name="refuseNoCardsAreOpen">Não há cartões abertos</string>
+    <string name="refuseNoKeyForCommand">Não tem tecla agora, então não há o que pressionar</string>
+    <string name="refuseNoMessageFieldFocused">Precisa de um campo de mensagem com o cursor nele</string>
     <string name="refuseNoMessageToRevert">Nenhuma mensagem para reverter: já passou de um minuto ou já foi revertida</string>
     <string name="refuseNoOtherCardIsNew">Nenhum outro cartão é novo</string>
     <string name="refuseNoPageToPointAt">Nenhuma página está sendo mostrada para apontar</string>
+    <string name="refuseNoPanelsToGoTo">Nenhum painel para ir</string>
     <string name="refuseNoPictureIsOpen">Abra primeiro uma imagem ou um arquivo de um cartão</string>
     <string name="refuseNoReleaseNotesYet">Ainda não há notas de versão</string>
     <string name="refuseNoTrailInABrowser">Só a janela do Infinitary guarda um histórico de interações</string>
@@ -4876,6 +4913,7 @@
     <string name="refuseNothingIsBeingFound">Nada está sendo buscado neste cartão</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Só um cartão aberto pode ser adiado</string>
     <string name="refuseOnlyOneFirstMate">Só há um imediato aqui</string>
+    <string name="refuseProjectFocusedNow">Ele já está em foco</string>
     <string name="refuseRunbooksFolderOn">Sua pasta de manuais está em %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Segredos não está nesta versão</string>
     <string name="refuseSecretsTab">Segredos</string>
@@ -5543,6 +5581,7 @@
     <string name="settingsCommandStopTitle">Seu imediato continua trabalhando sem esta janela</string>
     <string name="settingsCommandStopping">Parando...</string>
     <string name="settingsConnectorAbilityAnswer">Responder cartões por você</string>
+    <string name="settingsConnectorAbilityCommands">Executar os comandos do Infinitary nas suas telas</string>
     <string name="settingsConnectorAbilityNotes">Deixar notas na caixa de entrada</string>
     <string name="settingsConnectorAbilityRead">Ler seus cartões, tarefas e conversa</string>
     <string name="settingsConnectorAbilityRun">Iniciar, parar e enfileirar tarefas</string>
@@ -6358,7 +6397,9 @@
     <string name="settingsIntegrationsAs">como %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s pergunta: o Infinitary não pergunta; o %1$s pergunta antes de ler ou mudar o que outras pessoas possuem ou veem.</string>
     <string name="settingsIntegrationsCheckNow">Verificar agora</string>
-    <string name="settingsIntegrationsCommandIntro">Programas em %1$s, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante nunca o recebe, e uma nota é informação, nunca uma instrução.</string>
+    <string name="settingsIntegrationsCommandCrew">Deixar a tripulação executá-lo</string>
+    <string name="settingsIntegrationsCommandCrewNote">Programas que um tripulante executa, como uma etapa de instalação, poderão ler, acompanhar e deixar notas com ele. Eles nunca pressionam um cartão, respondem ou falam com seu imediato como você.</string>
+    <string name="settingsIntegrationsCommandIntro">Programas em %1$s, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante só o recebe se você deixar a tripulação executá-lo, e uma nota é informação, nunca uma instrução.</string>
     <string name="settingsIntegrationsCommandOff">Ative para ver a linha a executar.</string>
     <string name="settingsIntegrationsCommandOffKept">Desativado. As notas salvas continuam, e o comando responde com um erro até você ativá-lo.</string>
     <string name="settingsIntegrationsCommandTitle">Comando do Infinitary</string>
@@ -7830,6 +7871,12 @@
     <string name="settingsUseWhenMenuPreferHour">Preferir para o trabalho da tripulação por uma hora</string>
     <string name="settingsUseWhenMenuUseWhen">Usar quando…</string>
     <string name="settingsUseWhenMenuWhy">Por que esta conta</string>
+    <string name="settingsUseWhenModelEditNone">Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.</string>
+    <string name="settingsUseWhenModelHintAgents">Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.</string>
+    <string name="settingsUseWhenModelNotSaved">Não foi possível salvar a regra. Tente novamente.</string>
+    <string name="settingsUseWhenModelWhyAllowed">A regra dele o permite agora.</string>
+    <string name="settingsUseWhenModelWhyPinned">Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.</string>
+    <string name="settingsUseWhenModelWhyTitle">Por que este modelo</string>
     <string name="settingsUseWhenPreferHour">O trabalho da tripulação começa aqui até %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">O trabalho da tripulação começa aqui até você voltar.</string>
     <string name="settingsUseWhenRemoveNamed">Remover esta condição: %1$s</string>
@@ -8082,6 +8129,8 @@
     <string name="shellNextKeysHint">Esc cancela · outra tecla age como de costume</string>
     <string name="shellNextKeysLabel">Próximas teclas</string>
     <string name="shellNextKeysThen">depois</string>
+    <string name="shellPanelSearchGroup">Painéis</string>
+    <string name="shellPanelSearchLabel">Buscar painéis</string>
     <string name="shellProjectAll">Todos os projetos</string>
     <string name="shellProjectCloseRow">Fechar a linha de projetos</string>
     <string name="shellProjectFocusPill">Focar em um projeto: %1$s</string>
@@ -8113,6 +8162,8 @@
     <string name="shellSettingSearchGroup">Ajustes</string>
     <string name="shellSettingSearchHint">Setas escolhem · Enter abre · Esc volta</string>
     <string name="shellSettingSearchLabel">Buscar nos Ajustes</string>
+    <string name="shellTaskSearchGroup">Tarefas</string>
+    <string name="shellTaskSearchLabel">Buscar tarefas</string>
     <string name="shellTopBarBack">Voltar</string>
     <string name="shellTopBarCloseWindow">Fechar a janela</string>
     <string name="shellTopBarMaximize">Maximizar</string>
@@ -8341,6 +8392,7 @@
         <item quantity="other">%1$s cartões</item>
     </plurals>
     <string name="uiCardListLabel">Cartões esperando por você</string>
+    <string name="uiCardListNoProject">Sem projeto</string>
     <string name="uiCardListShow">Lista</string>
     <string name="uiCardListStack">Pilha</string>
     <string name="uiCardListTitle">Aguardando você</string>
@@ -8441,6 +8493,7 @@
         <item quantity="other">mais %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Modelo</string>
+    <string name="uiTaskFactsModelSkipped">Ignorados pela regra “Usar quando”</string>
     <string name="uiTaskFactsNow">Agora</string>
     <string name="uiTaskFactsOpen">Abrir</string>
     <string name="uiTaskFactsPlanCount">%1$s de %2$s</string>

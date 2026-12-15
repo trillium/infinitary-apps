@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Bitbucket 프로젝트에서도 GitHub, GitLab처럼 선원들이 프로젝트�
 그것을 누르거나 ⇧⌘P(Linux와 Windows에서는 Ctrl+Shift+P)를 누르면 프로젝트 줄이 열려요.
 알약마다 선장님을 기다리는 작업, 지금 일하는 크루, 그리고 작업 중 아래에서 유휴 상태인 작업(검사를 기다리는 작업 등) 수를 세어 보여 줘요.
 프로젝트를 고르면 창이 그 프로젝트에 집중해요.
+키보드로 집중하려면 ⌘K(Linux와 Windows에서는 Ctrl+K)를 누르고 **프로젝트별 필터**와 프로젝트 이름(예: **프로젝트별 필터 website**)을 입력한 뒤 Enter를 누르세요.
+이름의 글자 몇 개를 순서대로만 입력해도 돼요: **프로젝트별 필터 qlab**으로 quota-lab을 찾아요.
 
 프로젝트에 집중하는 동안:
 

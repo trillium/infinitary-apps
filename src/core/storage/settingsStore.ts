@@ -64,6 +64,7 @@ import {
   savedServedStartersSchema,
   servedBaselinesSchema,
 } from "@shared/modelSlots";
+import { type ModelUseWhen, type ModelUseWhenMap, modelUseWhenSchema } from "@shared/modelUseWhen";
 import { type OfferDecline, offerDeclinesSchema } from "@shared/offerAnswers";
 import { ownColorThemesSchema } from "@shared/ownColorThemes";
 import type { OwnList, OwnListChange } from "@shared/ownList";
@@ -330,6 +331,31 @@ export class SettingsStore {
 
   setRecommendationTool(setting: RecommendationToolSetting): void {
     this.set("recommendation-tool", recommendationToolSchema.parse(setting));
+  }
+
+  /**
+   * Every model's Use when rule by offering key (`provider/id`), kept at the
+   * home (docs/use-when.md, "On a model"). An entry that does not parse is
+   * left out, so one hand-edited rule never turns off the others.
+   */
+  modelUseWhen(): ModelUseWhenMap {
+    const raw = this.get("model-use-when");
+    if (typeof raw !== "object" || raw === null) return {};
+    const kept: ModelUseWhenMap = {};
+    for (const [key, value] of Object.entries(raw)) {
+      const one = modelUseWhenSchema.safeParse(value);
+      if (one.success && one.data.when.length > 0) kept[key] = one.data;
+    }
+    return kept;
+  }
+
+  /** Saves a model's rule; null, or a rule with no condition, puts it back to always. */
+  setModelUseWhen(key: string, rule: ModelUseWhen | null): void {
+    const all = this.modelUseWhen();
+    const parsed = rule === null ? null : modelUseWhenSchema.parse(rule);
+    if (parsed === null || parsed.when.length === 0) delete all[key];
+    else all[key] = parsed;
+    this.set("model-use-when", all);
   }
 
   /** When each account's Prefer for crew work ends, in ms, by account key; no entry holds until switched back. */

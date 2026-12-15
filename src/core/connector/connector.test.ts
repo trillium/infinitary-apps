@@ -47,6 +47,8 @@ let lastTurn: Turn | null;
 let takenBack: unknown[];
 let takeBackAnswer: unknown;
 let noted: unknown[][];
+/** Whom each note-done was dispatched as. */
+let notedThrough: (string | undefined)[];
 let sends: number;
 let pastCards: {
   id: string;
@@ -57,6 +59,8 @@ let pastCards: {
 }[] = [];
 /** What the core does to the stage after a press, as a closing choice or a revision would. */
 let afterPress: ((card: string, action: string) => void) | undefined;
+let windowRuns: unknown[][] = [];
+let windowAnswer: unknown = { ran: true, message: "ran" };
 
 function open(): Connector {
   const connector = new Connector({
@@ -103,7 +107,13 @@ function open(): Connector {
         return pastCards.find((one) => one.id === args[0]) ?? null;
       case "inf:cards:note-done":
         noted.push(args);
+        notedThrough.push(throughNow());
         return {};
+      case "inf:window:run":
+        windowRuns.push(args);
+        return windowAnswer;
+      case "inf:window:commands":
+        return windowAnswer;
       case "inf:tasks:board":
         return { tasks: [] };
       default:
@@ -135,6 +145,9 @@ beforeEach(() => {
   takenBack = [];
   takeBackAnswer = { outcome: "taken-back" };
   noted = [];
+  notedThrough = [];
+  windowRuns = [];
+  windowAnswer = { ran: true, message: "ran" };
   sends = 0;
   cards = [
     {
@@ -154,7 +167,7 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("connecting a service", () => {
-  it("refuses its tools until the captain allows it on the card, then lists all 23", async () => {
+  it("refuses its tools until the captain allows it on the card, then lists all 25", async () => {
     const connector = open();
     const refused = JSON.parse(await connector.handle("chatbot", rpc(1, "tools/list")));
     expect(refused.error.message).toContain("waiting for you to allow it");
@@ -165,7 +178,7 @@ describe("connecting a service", () => {
       { name: "grants", values: [], changed: true },
     ]);
     const listed = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list")));
-    expect(listed.result.tools).toHaveLength(23);
+    expect(listed.result.tools).toHaveLength(25);
   });
 
   it("leaves a service the captain answered Not now unconnected", async () => {
@@ -725,6 +738,124 @@ describe("replying under a card", () => {
     expect(unoffered.isError).toBe(true);
     expect(unoffered.content[0].text).toContain("archive is not an option of where");
     expect(replies).toEqual([]);
+  });
+});
+
+describe("window commands by id (the commands ability)", () => {
+  async function connected(abilities: string[] = [...CONNECTOR_ABILITIES]) {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: abilities, changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    return connector;
+  }
+
+  it("runs a command that moves on the screen named, and says ran", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "window_run", {
+      command: "cards.go-to",
+      screen: "browser",
+      target: "card-ship",
+    });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.go-to", false, "browser", "card-ship"]]);
+  });
+
+  it("presses the button a Decline or Done would press as choose does, never by clicking in the window", async () => {
+    const connector = await connected();
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.decline" });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.decline", false, "here", undefined, true]]);
+    expect(pressed.map((one) => [one.card, one.action, one.through])).toEqual([
+      ["card-ship", "go", "connector:chatbot"],
+    ]);
+  });
+
+  // docs/keyboard.md, "Pressing a card's button": a note's Done has no button, so it ends the note as done does.
+  it("ends a note through its own Done, as the service, when the screen would press no button", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "would press", press: { card: "card-ship" } };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBeUndefined();
+    expect(JSON.parse(result.content[0].text)).toEqual({
+      screen: "here",
+      command: "cards.done",
+      card: "card-ship",
+      done: "yes",
+    });
+    expect(windowRuns).toEqual([["cards.done", false, "here", undefined, true]]);
+    expect(noted).toEqual([
+      [
+        "card-ship",
+        expect.objectContaining({
+          id: expect.stringMatching(/^connector-/),
+          offerId: "o1",
+          lifecycleId: "l1",
+        }),
+      ],
+    ]);
+    expect(notedThrough).toEqual(["connector:chatbot"]);
+    expect(pressed).toEqual([]);
+  });
+
+  it("says the screen's own words when it cannot run a command, and presses nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "No card is open to press." };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("No card is open to press.");
+    expect(pressed).toEqual([]);
+  });
+
+  it("lists a screen's commands, and says the words for a screen that is nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { commands: [{ id: "cards.next", label: "Next card", keys: ["J"] }] };
+    const listed = await call(connector, "chatbot", "window_commands", { screen: "browser" });
+    expect(listed.isError).toBeUndefined();
+    expect(listed.content[0].text).toContain("cards.next");
+    windowAnswer = { commands: [], unknownScreen: "toaster is not a screen: use here." };
+    const refused = await call(connector, "chatbot", "window_commands", { screen: "toaster" });
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("toaster is not a screen");
+  });
+
+  // docs/connector.md: a press through window_run answers a card as choose does, so it needs the answer tick too.
+  it("refuses Done, Decline and a numbered choice without answer, in choose's words, and asks no screen", async () => {
+    const connector = await connected(["read", "commands"]);
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    for (const command of ["cards.done", "cards.decline", "cards.choice-2"]) {
+      const result = await call(connector, "chatbot", "window_run", { command });
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("chatbot was not allowed to answer");
+      expect(result.content[0].text).toContain(`window_run ${command}`);
+      expect(result.content[0].text).toContain("choose is in that ability");
+    }
+    expect(windowRuns).toEqual([]);
+    expect(pressed).toEqual([]);
+    expect(noted).toEqual([]);
+    windowAnswer = { ran: true, message: "ran" };
+    const moved = await call(connector, "chatbot", "window_run", { command: "cards.next" });
+    expect(moved.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.next", false, "here", undefined]]);
+  });
+
+  it("refuses window_run until the captain ticks commands, even with screens ticked", async () => {
+    const connector = await connected(["read", "answer", "screens"]);
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.go-to" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("was not allowed to commands");
+    expect(windowRuns).toEqual([]);
   });
 });
 

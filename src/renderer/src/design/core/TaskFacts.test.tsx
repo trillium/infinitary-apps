@@ -362,6 +362,37 @@ describe("the crew summary of a reviewer", () => {
       renderToStaticMarkup(<CrewSummary taskId={task.id} facts={{ task, modelName }} />),
     ).not.toContain("data-crew-reviewing");
   });
+
+  // FORK-245, the captain's choice on the review: Why this model names each model a Use when rule passed over.
+  it("lists each model a Use when rule passed over, with the rule and when it allows again", () => {
+    const skipped = {
+      ...task,
+      modelChoice: {
+        decidedBy: "only-candidate",
+        floorPercent: 10,
+        candidates: [{ model: "openrouter/google/gemini-3-pro-image", picked: true }],
+        ruledOut: [
+          {
+            model: "openrouter/google/gemini-3-pro-image",
+            by: { k: "hours", from: 23, to: 7, days: "every" },
+            until: new Date(2026, 11, 9, 23, 0).getTime(),
+          },
+        ],
+      },
+    } as unknown as TaskDetail;
+    const html = renderToStaticMarkup(
+      <TaskFactStrip facts={taskFactsOf(skipped, modelName)} onOpenChange={() => {}} why />,
+    );
+    const doc = parseDocument(html) as unknown as Node;
+    let shown = "";
+    walk(doc, (node) => {
+      if (node.attribs?.["data-task-why-skipped"] !== undefined) shown = textOf(node);
+    });
+    expect(shown).toContain("Passed over by its Use when rule");
+    expect(shown).toContain("Nano Banana Pro");
+    expect(shown).toContain("Skipped:");
+    expect(shown).toContain("Next chance:");
+  });
 });
 
 // INF-11730, the captain's drawing A: Why this model draws the kind of work,

@@ -49,7 +49,7 @@ export const windowAskSchema = z.strictObject({
   /** The window's own device id; every other window ignores the ask. */
   deviceId: z.string().min(1).max(64),
   channel: z.enum(WINDOW_CHANNELS),
-  args: z.array(z.unknown()).max(4),
+  args: z.array(z.unknown()).max(5),
   /**
    * For a change to a shared value, every field this request sets, each
    * with its value as the first mate read it: the window sets only those, and

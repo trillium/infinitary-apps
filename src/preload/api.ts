@@ -730,6 +730,8 @@ export function createApi(
         ),
       setSpeed: (key, speed) =>
         readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
+      setUseWhen: (key, rule) =>
+        readableRequest("inf:models:use-when", () => invoke("inf:models:use-when", key, rule)),
       setReasoning: (key, slot, level) =>
         readableRequest("inf:models:reasoning:set", () =>
           invoke("inf:models:reasoning:set", key, slot, level),
@@ -1080,6 +1082,8 @@ export function createApi(
           : invoke("inf:integrations:sign-in-cancel"),
       signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
       linkInbox: () => invoke("inf:integrations:inbox-link"),
+      commandCrew: () => invoke("inf:integrations:command-crew:get"),
+      setCommandCrew: (on) => invoke("inf:integrations:command-crew:set", on),
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),

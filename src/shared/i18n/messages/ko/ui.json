@@ -20,6 +20,7 @@
     "other": "카드 {count}개"
   },
   "uiCardListLabel": "기다리는 카드",
+  "uiCardListNoProject": "프로젝트 없음",
   "uiCardListShow": "목록",
   "uiCardListStack": "스택",
   "uiCardListTitle": "선장님을 기다림",
@@ -117,6 +118,7 @@
     "other": "{count}개 더"
   },
   "uiTaskFactsModel": "모델",
+  "uiTaskFactsModelSkipped": "사용 조건 규칙으로 건너뛴 모델",
   "uiTaskFactsNow": "지금",
   "uiTaskFactsOpen": "열기",
   "uiTaskFactsPlanCount": "{total}개 중 {done}개",

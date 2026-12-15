@@ -92,6 +92,16 @@ class PhoneSessionTest {
         assertEquals("shown", computer.sent.last()["t"].text)
     }
 
+    // FORK-495: a card page's note keeps Open the page and End the page only for a view whose hello lists card-pages.
+    @Test fun theHelloListsCardPagesSoTheHomeKeepsAPageNotesButtons() = runTest {
+        val h = harness()
+        val computer = h.computer()
+        h.session.start()
+        runCurrent()
+        val changes = computer.sent.first()["changes"].list.map { it.text }
+        assertTrue("The hello lists $changes", "card-pages" in changes)
+    }
+
     @Test fun silencePastThePatienceCutsTheConnectionAndTheWordsSayOutOfReach() = runTest {
         val h = harness()
         val first = h.computer()

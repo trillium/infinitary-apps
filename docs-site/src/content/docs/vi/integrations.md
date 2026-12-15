@@ -25,9 +25,9 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -347,7 +347,8 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính này, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
-Thủy thủ không bao giờ được cấp lệnh này.
+Chương trình của thủy thủ chỉ được dùng lệnh này khi bạn bật **Cho thủy thủ đoàn chạy lệnh** trong cùng ô, và mục này tắt cho đến khi bạn bật.
+Khi đó, một chương trình do thủy thủ chạy, như một bước cài đặt, có thể đọc, theo dõi và để lại ghi chú, và không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.
 
 Lệnh tắt cho đến khi bạn bật nó.
 Khi đã bật, ô hiển thị dòng lệnh cần chạy, kèm **Sao chép**, và **Liên kết** đề xuất một tên ngắn hơn khi có thể.
@@ -355,13 +356,13 @@ Lần đầu bạn bật nó, nó cũng bật một tự động hóa, **Sự ki
 Ghi chú là thông tin, không bao giờ là chỉ dẫn.
 
 Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn còn.
-**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh.
+**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh, cùng với **Cho thủy thủ đoàn chạy lệnh**.
 
 ### Kết nối một chương trình làm dịch vụ {#connect-a-program-as-a-service}
 
 Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
 Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
-Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ và xem mỗi màn hình đang hiện thẻ nào, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
+Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ, xem mỗi màn hình đang hiện thẻ nào và chạy lệnh Infinitary trên các màn hình của bạn, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
 Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 
@@ -375,6 +376,8 @@ Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chư
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
+Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
+Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.
 
 Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
 Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.

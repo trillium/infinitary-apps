@@ -18,6 +18,8 @@ export type WorkLocalYesOptions = {
   /** This run's own version, the one an update would replace. */
   version: string | undefined;
   log: (line: string) => void;
+  /** The run's crew shell groups, when it keeps them where a window app reads them (`keptShellGroups`). */
+  shellGroups?: ShellGroups;
 };
 
 /**
@@ -48,7 +50,7 @@ export function startWorkLocalYes(options: WorkLocalYesOptions): {
   // The groups the crew's shells here started in, which the door refuses as
   // the crew's even once a program they left running is no longer the run's
   // (docs/axi-commands.md, "Never the crew's"); kept for this run.
-  const shellGroups = new ShellGroups();
+  const shellGroups = options.shellGroups ?? new ShellGroups();
   const door = new LocalYesDoorServer({
     folder: options.dataDir,
     yes,

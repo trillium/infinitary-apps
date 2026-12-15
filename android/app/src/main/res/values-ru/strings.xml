@@ -1209,6 +1209,13 @@
     <string name="cardOverlayHide">Скрыть карточки</string>
     <string name="cardOverlayNothing">Нет ожидающих карточек</string>
     <string name="cardOverlayOpensWindow">Этот выбор открывает окно Infinitary, поэтому сделайте его там.</string>
+    <string name="cardPageEnd">Завершить страницу</string>
+    <string name="cardPageNoteClosedMark">закрыта</string>
+    <string name="cardPageNoteLead">Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.</string>
+    <string name="cardPageNoteMeta">Страница карточек</string>
+    <string name="cardPageNoteTitle">Карточки для решения: %1$s</string>
+    <string name="cardPageOpen">Открыть страницу</string>
+    <string name="cardPageOpenRefused">Это устройство не может открыть адрес страницы.</string>
     <string name="cardPastMark">Прошлая</string>
     <string name="cardPastMeta">прошлая карточка</string>
     <plurals name="cardPastPictures">
@@ -1699,10 +1706,15 @@
     <string name="commandPanelNowGroupWords">сортировка, метки, порядок</string>
     <string name="commandPanelNowTagFilter">Отфильтровать задачи по метке</string>
     <string name="commandPanelNowTagFilterWords">метки, ярлык</string>
+    <string name="commandPanelsGoTo">Перейти к панели</string>
+    <string name="commandPanelsGoToWords">переключить, открыть, перейти, панель, колонка, показать</string>
     <string name="commandProjectFocusClear">Показать все проекты</string>
-    <string name="commandProjectFocusClearWords">фильтр, фокус, проект, сбросить</string>
+    <string name="commandProjectFocusClearWords">фильтр по проекту, фильтр, фокус, проект, сбросить</string>
+    <string name="commandProjectFocusGroup">Проекты</string>
+    <string name="commandProjectFocusOn">Показать только проект %1$s</string>
+    <string name="commandProjectFocusOnWords">фильтр по проекту, фильтр, фокус, проект</string>
     <string name="commandProjectFocusOpen">Показать только один проект</string>
-    <string name="commandProjectFocusOpenWords">фильтр, проект, плашка</string>
+    <string name="commandProjectFocusOpenWords">фильтр по проекту, фильтр, проект, плашка</string>
     <string name="commandProjectsMoveFromFirstmate">Перенести настройку kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">перенести, миграция, импорт, проекты, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Перейти к части окна ниже</string>
@@ -1746,6 +1758,8 @@
     <string name="commandTaskMoveComputerWords">компьютер, mac, машина, перенести, устройство, журнал</string>
     <string name="commandTaskSwitchModel">Сменить модель задачи</string>
     <string name="commandTaskSwitchModelWords">модель, сменить, переключить, уровень, сложность, журнал</string>
+    <string name="commandTasksGoTo">Перейти к задаче</string>
+    <string name="commandTasksGoToWords">переключить, открыть, перейти, задача, запись</string>
     <string name="commandTrailExport">Экспортировать историю действий</string>
     <string name="commandTrailExportWords">история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue</string>
     <string name="commandUpdatesCheck">Проверить обновления</string>
@@ -1912,6 +1926,7 @@
     <string name="crewmateQueued">в очереди</string>
     <string name="crewmateReport">Отчёт</string>
     <string name="crewmateRoutedAgain">Модели %1$s больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$s</string>
+    <string name="crewmateRoutedByRule">Правило «Использовать когда» модели %1$s сейчас её не разрешает, поэтому эта задача теперь использует модель %2$s</string>
     <string name="crewmateRunning">выполняется…</string>
     <string name="crewmateSendsTo">члену экипажа</string>
     <string name="crewmateShowCard">Показать карточку</string>
@@ -1934,7 +1949,9 @@
     <string name="crewmateUnreadable">Не удалось прочитать разговор этого члена экипажа.</string>
     <string name="crewmateWaiting">Ждёт вас</string>
     <string name="crewmateWaitsForModel">Модели %1$s больше нет ни на одном уровне в Настройках, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится</string>
+    <string name="crewmateWaitsForModelByRule">Правило «Использовать когда» модели %1$s сейчас её не разрешает, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится</string>
     <string name="crewmateWaitsForUpdate">Модели %2$s больше нет ни на одном уровне в Настройках, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
+    <string name="crewmateWaitsForUpdateByRule">Правило «Использовать когда» модели %2$s сейчас её не разрешает, а компьютеру %1$s нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор</string>
     <string name="crewmateWorking">Работает…</string>
     <string name="devicesAbilityCardControlOff">Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.</string>
     <string name="devicesAbilityCardControlOffTitle">Запретить компьютеру %1$s управлять вашим старпомом?</string>
@@ -3514,6 +3531,7 @@
     <string name="panelChangeKeptJobCheck">Проверить оставленное задание</string>
     <string name="panelChangeLanguage">Язык</string>
     <string name="panelChangeModelPins">Какую модель использует каждый вид задач</string>
+    <string name="panelChangeModelUseWhen">Когда можно использовать модель</string>
     <string name="panelChangeModelsCheck">Проверить наличие новых моделей</string>
     <string name="panelChangeNoDelete">Панель никогда не удаляет ваши данные. Ничего не изменено.</string>
     <string name="panelChangeNotAsked">Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.</string>
@@ -4572,6 +4590,15 @@
     <string name="placeUseOnNoneHere">Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>
     <string name="placeUseOnWait">Ожидание: ни один подходящий аккаунт не может выполнять работу проекта %1$s. Добавьте проект %1$s в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>
     <string name="placeUseWhenWait">Ожидание: до %1$s ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <string name="placeUseWhenWaitAny">Ожидание: до %1$s ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">Ожидание: до %2$s, через %1$s день ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="few">Ожидание: до %2$s, через %1$s дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="many">Ожидание: до %2$s, через %1$s дней ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="other">Ожидание: до %2$s, через %1$s дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Ожидание: до другого дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <string name="placeUseWhenWaitAnyOpen">Ожидание: сейчас ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт или такая модель появится.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">Ожидание: до %2$s, через %1$s день ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
         <item quantity="few">Ожидание: до %2$s, через %1$s дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
@@ -4579,6 +4606,15 @@
         <item quantity="other">Ожидание: до %2$s, через %1$s дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Ожидание: до другого дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <string name="placeUseWhenWaitModels">Ожидание: до %1$s ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">Ожидание: до %2$s, через %1$s день ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="few">Ожидание: до %2$s, через %1$s дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="many">Ожидание: до %2$s, через %1$s дней ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+        <item quantity="other">Ожидание: до %2$s, через %1$s дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Ожидание: до другого дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    <string name="placeUseWhenWaitModelsOpen">Ожидание: сейчас ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такая модель появится.</string>
     <string name="placeUseWhenWaitOpen">Ожидание: сейчас ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт появится.</string>
     <string name="planNeedEvent">придёт %1$s</string>
     <string name="planNeedPartApproved">часть %1$s одобрена к слиянию</string>
@@ -5040,9 +5076,12 @@
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>
     <string name="refuseNoCardsAreOpen">Открытых карточек нет</string>
+    <string name="refuseNoKeyForCommand">Сейчас у него нет клавиши, нажимать нечего</string>
+    <string name="refuseNoMessageFieldFocused">Нужно поле сообщения с курсором</string>
     <string name="refuseNoMessageToRevert">Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали</string>
     <string name="refuseNoOtherCardIsNew">Других новых карточек нет</string>
     <string name="refuseNoPageToPointAt">Не показана страница, на которую можно указать</string>
+    <string name="refuseNoPanelsToGoTo">Нет панелей для перехода</string>
     <string name="refuseNoPictureIsOpen">Сначала откройте изображение или файл в карточке</string>
     <string name="refuseNoReleaseNotesYet">Примечаний к выпуску пока нет</string>
     <string name="refuseNoTrailInABrowser">Историю действий ведёт только окно Infinitary</string>
@@ -5051,6 +5090,7 @@
     <string name="refuseNothingIsBeingFound">Поиск в этой карточке не идёт</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Отложить можно только открытую карточку</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
+    <string name="refuseProjectFocusedNow">Он уже показан один</string>
     <string name="refuseRunbooksFolderOn">Папка ваших руководств находится на компьютере %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Раздела «Секреты» нет в этой сборке</string>
     <string name="refuseSecretsTab">Секреты</string>
@@ -5735,6 +5775,7 @@
     <string name="settingsCommandStopTitle">Ваш старпом работает и без этого окна</string>
     <string name="settingsCommandStopping">Остановка…</string>
     <string name="settingsConnectorAbilityAnswer">Отвечать на карточки за вас</string>
+    <string name="settingsConnectorAbilityCommands">Выполнять команды Infinitary на ваших экранах</string>
     <string name="settingsConnectorAbilityNotes">Оставлять заметки во входящих</string>
     <string name="settingsConnectorAbilityRead">Читать ваши карточки, задачи и разговор</string>
     <string name="settingsConnectorAbilityRun">Запускать, останавливать и ставить в очередь задачи</string>
@@ -6565,7 +6606,9 @@
     <string name="settingsIntegrationsAs">как %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s спрашивает: Infinitary не спрашивает; %1$s спрашивает, прежде чем читать или изменять то, чем владеют или что видят другие.</string>
     <string name="settingsIntegrationsCheckNow">Проверить сейчас</string>
-    <string name="settingsIntegrationsCommandIntro">Программы, которые запускает %1$s, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.</string>
+    <string name="settingsIntegrationsCommandCrew">Разрешить экипажу запускать её</string>
+    <string name="settingsIntegrationsCommandCrewNote">Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.</string>
+    <string name="settingsIntegrationsCommandIntro">Программы, которые запускает %1$s, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа получает её, только если вы разрешите экипажу запускать её, а заметка — это информация, но никогда не инструкция.</string>
     <string name="settingsIntegrationsCommandOff">Включите её, чтобы увидеть строку для запуска.</string>
     <string name="settingsIntegrationsCommandOffKept">Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.</string>
     <string name="settingsIntegrationsCommandTitle">Команда Infinitary</string>
@@ -8064,6 +8107,12 @@
     <string name="settingsUseWhenMenuPreferHour">Предпочитать для экипажа на час</string>
     <string name="settingsUseWhenMenuUseWhen">Использовать когда…</string>
     <string name="settingsUseWhenMenuWhy">Почему этот аккаунт</string>
+    <string name="settingsUseWhenModelEditNone">Без условий: ей можно отдавать работу, когда она готова.</string>
+    <string name="settingsUseWhenModelHintAgents">Считает членов экипажа и ревью, работающих на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.</string>
+    <string name="settingsUseWhenModelNotSaved">Не удалось сохранить правило. Попробуйте ещё раз.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Её правило разрешает её сейчас.</string>
+    <string name="settingsUseWhenModelWhyPinned">Вы выбрали для неё «Пробовать первой», поэтому её правила пропускаются.</string>
+    <string name="settingsUseWhenModelWhyTitle">Почему эта модель</string>
     <string name="settingsUseWhenPreferHour">До %1$s работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenPreferSwitched">Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.</string>
     <string name="settingsUseWhenRemoveNamed">Удалить это условие: %1$s</string>
@@ -8319,6 +8368,8 @@
     <string name="shellNextKeysHint">Esc — отмена · другие клавиши работают как обычно</string>
     <string name="shellNextKeysLabel">Следующие клавиши</string>
     <string name="shellNextKeysThen">затем</string>
+    <string name="shellPanelSearchGroup">Панели</string>
+    <string name="shellPanelSearchLabel">Поиск панелей</string>
     <string name="shellProjectAll">Все проекты</string>
     <string name="shellProjectCloseRow">Закрыть строку проектов</string>
     <string name="shellProjectFocusPill">Фокус на проекте: %1$s</string>
@@ -8351,6 +8402,8 @@
     <string name="shellSettingSearchGroup">Настройки</string>
     <string name="shellSettingSearchHint">Стрелки — выбор · Enter — открыть · Escape — назад</string>
     <string name="shellSettingSearchLabel">Поиск настроек</string>
+    <string name="shellTaskSearchGroup">Задачи</string>
+    <string name="shellTaskSearchLabel">Поиск задач</string>
     <string name="shellTopBarBack">Назад</string>
     <string name="shellTopBarCloseWindow">Закрыть окно</string>
     <string name="shellTopBarMaximize">Развернуть</string>
@@ -8583,6 +8636,7 @@
         <item quantity="other">%1$s карточки</item>
     </plurals>
     <string name="uiCardListLabel">Карточки, которые ждут вас</string>
+    <string name="uiCardListNoProject">Без проекта</string>
     <string name="uiCardListShow">Список</string>
     <string name="uiCardListStack">Стопка</string>
     <string name="uiCardListTitle">Ждут вас</string>
@@ -8686,6 +8740,7 @@
         <item quantity="other">ещё %1$s</item>
     </plurals>
     <string name="uiTaskFactsModel">Модель</string>
+    <string name="uiTaskFactsModelSkipped">Пропущены правилом «Использовать когда»</string>
     <string name="uiTaskFactsNow">Сейчас</string>
     <string name="uiTaskFactsOpen">Открыть</string>
     <string name="uiTaskFactsPlanCount">%1$s из %2$s</string>

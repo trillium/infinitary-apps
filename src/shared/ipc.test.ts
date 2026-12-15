@@ -604,6 +604,7 @@ describe("ipc contract", () => {
       "inf:cards:thread",
       "inf:cards:typeface",
       "inf:claude-policy:get",
+      "inf:command:op",
       "inf:computers:presence",
       "inf:computers:resources",
       "inf:connector:allowed",
@@ -695,6 +696,8 @@ describe("ipc contract", () => {
       "inf:integrations:add",
       "inf:integrations:check",
       "inf:integrations:client",
+      "inf:integrations:command-crew:get",
+      "inf:integrations:command-crew:set",
       "inf:integrations:configure",
       "inf:integrations:forget-place",
       "inf:integrations:inbox-link",
@@ -727,6 +730,7 @@ describe("ipc contract", () => {
       "inf:models:slots:reset",
       "inf:models:slots:set",
       "inf:models:speed:set",
+      "inf:models:use-when",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.
@@ -917,6 +921,7 @@ describe("ipc contract", () => {
       "inf:work:events",
       "inf:work:files",
       "inf:work:followup",
+      "inf:work:gather-cards",
       "inf:work:github-read",
       "inf:work:github-write",
       "inf:work:handover-file",

@@ -1516,6 +1516,7 @@ declare module "@infinitary/contracts" {
     | "crew-simple-only"
     | "crew-slots"
     | "crew-slots-reset"
+    | "model-use-when"
     | "crew-speed"
     | "custom-connection-file"
     | "decision-model"

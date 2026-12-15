@@ -71,6 +71,7 @@
   "crewmateQueued": "en cola",
   "crewmateReport": "Informe",
   "crewmateRoutedAgain": "{left} ya no está en ningún nivel de Configuración, así que esta tarea ahora usa {model}",
+  "crewmateRoutedByRule": "La regla «Usar cuando» de {left} no lo permite ahora, así que esta tarea ahora usa {model}",
   "crewmateRunning": "en curso…",
   "crewmateSendsTo": "para el tripulante",
   "crewmateShowCard": "Mostrar la tarjeta",
@@ -93,6 +94,8 @@
   "crewmateUnreadable": "No se pudieron leer las notas de este tripulante.",
   "crewmateWaiting": "Esperándote",
   "crewmateWaitsForModel": "{left} ya no está en ningún nivel de Configuración y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda",
+  "crewmateWaitsForModelByRule": "La regla «Usar cuando» de {left} no lo permite ahora y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda",
   "crewmateWaitsForUpdate": "{left} ya no está en ningún nivel de Configuración y {computer} necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces",
+  "crewmateWaitsForUpdateByRule": "La regla «Usar cuando» de {left} no lo permite ahora y {computer} necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces",
   "crewmateWorking": "Trabajando…"
 }

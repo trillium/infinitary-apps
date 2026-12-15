@@ -185,7 +185,11 @@ const isolatedUnit = [
   // window store has already loaded unmocked.
   "src/renderer/src/app/cardDrafts.test.ts",
   "src/renderer/src/app/commandRefusals.test.ts",
+  "src/renderer/src/app/goTo.test.ts",
+  "src/renderer/src/app/windowRunDry.test.ts",
   "src/renderer/src/app/composer.test.ts",
+  // Reloads the window's modules as a page reload does, with the board's reader mocked.
+  "src/renderer/src/app/projectFocus.webView.test.ts",
   "src/renderer/src/app/savedCardAnswers.test.ts",
   "src/renderer/src/app/stack.test.ts",
   "src/renderer/src/app/stackActions.test.ts",

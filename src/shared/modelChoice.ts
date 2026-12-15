@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { useWhenConditionSchema } from "./accountUseWhen";
 import { quotaBudgetSchema } from "./budget";
 import { formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
@@ -124,6 +125,19 @@ export const modelChoiceSchema = z.object({
   dropped: z.array(modelChoiceCandidateSchema).optional(),
   /** How many offered models sat at no level; absent on a decision saved before INF-11730. */
   unplaced: z.number().int().nonnegative().optional(),
+  /**
+   * Models a model's own Use when rule passed over for this choice, with the
+   * condition that held each one and when it next allows it.
+   */
+  ruledOut: z
+    .array(
+      z.object({
+        model: z.string(),
+        by: useWhenConditionSchema,
+        until: z.number().optional(),
+      }),
+    )
+    .optional(),
 });
 export type ModelChoice = z.infer<typeof modelChoiceSchema>;
 

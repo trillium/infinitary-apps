@@ -13,10 +13,24 @@
   "placeUseOnNoneHere": "Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.",
   "placeUseOnWait": "Đang chờ: không có tài khoản phù hợp nào được phép chạy {project}. Hãy thêm {project} vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.",
   "placeUseWhenWait": "Đang chờ: đến {time}, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitAny": "Đang chờ: đến {time}, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "other": "Đang chờ: đến {time}, {count} ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó."
+  },
+  "placeUseWhenWaitAnyLater": "Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitAnyOpen": "Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "other": "Đang chờ: đến {time}, {count} ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó."
   },
   "placeUseWhenWaitLater": "Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitModels": "Đang chờ: đến {time}, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "other": "Đang chờ: đến {time}, {count} ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó."
+  },
+  "placeUseWhenWaitModelsLater": "Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.",
+  "placeUseWhenWaitModelsOpen": "Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.",
   "placeUseWhenWaitOpen": "Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép."
 }

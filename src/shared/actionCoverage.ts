@@ -193,6 +193,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
   ],
   "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
+  "inf:integrations:command-crew:set": [
+    "consent",
+    "Lets the crew's programs run the captain's own command to read, watch and leave notes; the captain's consent, given by their click in Settings",
+  ],
   "inf:connector:pause": [
     "consent",
     "The captain stops a connected service in Settings; a service never pauses or resumes itself, and the first mate has no tool for it",
@@ -473,7 +477,12 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:window:run": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "Runs one of this computer's window commands for a program the captain runs; a window's own act, never a setting",
+    "Runs one of a screen's window commands for a program the captain runs; a window's own act, never a setting",
+  ],
+  "inf:command:op": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A command a program the captain runs sends from the computer their window controls this one through; it asks the same requests the window does, never a setting of its own",
   ],
   "inf:window:front": [
     "window",
@@ -521,6 +530,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:card": WORK_REQUEST,
   "inf:work:card-refused": WORK_REQUEST,
   "inf:work:close-card": WORK_REQUEST,
+  "inf:work:gather-cards": WORK_REQUEST,
   "inf:work:followup": WORK_REQUEST,
   "inf:work:start-program": WORK_REQUEST,
   "inf:work:progress": WORK_REQUEST,

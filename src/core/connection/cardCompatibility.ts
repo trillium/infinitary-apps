@@ -20,6 +20,7 @@ import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import { SCREENS } from "@shared/screens";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
@@ -158,6 +159,12 @@ export const SCREENS_CHANGE = contractChange(SCREENS);
 
 /** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
 export const SCREENS_ABILITY_UNREAD = "screensAbility";
+
+/** A service's `commands` ability, which came with running window commands on screens (`window-run-screens.md`). */
+export const COMMANDS_CHANGE = contractChange(WINDOW_RUN_SCREENS_CHANGE);
+
+/** What `unreadLook` names for a view that cannot read a service's `commands` ability. */
+export const COMMANDS_ABILITY_UNREAD = "commandsAbility";
 
 /** A service limited to one project (`connector-client-project.md`). */
 export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
@@ -416,7 +423,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         : listed;
       const named = unread.includes("connectors")
         ? (without(rows, ["connectors"]) as Listed)
-        : unread.includes(SCREENS_ABILITY_UNREAD) || unread.includes(CLIENT_PROJECT_UNREAD)
+        : unread.includes(SCREENS_ABILITY_UNREAD) ||
+            unread.includes(COMMANDS_ABILITY_UNREAD) ||
+            unread.includes(CLIENT_PROJECT_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       return unread.includes("signInAttempt") && listed.signingIn
@@ -499,14 +508,15 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("signInAttempt") ||
       unread.includes("connectors") ||
       unread.includes(SCREENS_ABILITY_UNREAD) ||
+      unread.includes(COMMANDS_ABILITY_UNREAD) ||
       unread.includes(CLIENT_PROJECT_UNREAD))
   );
 }
 
 /**
- * The connected services as a view before `screens.md` or
- * `connector-client-project.md` reads them: with no `screens` ability and no
- * `project`, which its strict list does not hold.
+ * The connected services as a view before `screens.md`, `window-run-screens.md`
+ * or `connector-client-project.md` reads them: with no `screens` or `commands`
+ * ability and no `project`, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   listed: T,
@@ -520,8 +530,12 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
         ? (without(row, ["project"]) as object)
         : row;
       const { abilities } = kept as { abilities?: unknown };
-      return unread.includes(SCREENS_ABILITY_UNREAD) && Array.isArray(abilities)
-        ? { ...kept, abilities: abilities.filter((one) => one !== "screens") }
+      const unreadAbilities = [
+        ...(unread.includes(SCREENS_ABILITY_UNREAD) ? ["screens"] : []),
+        ...(unread.includes(COMMANDS_ABILITY_UNREAD) ? ["commands"] : []),
+      ];
+      return unreadAbilities.length > 0 && Array.isArray(abilities)
+        ? { ...kept, abilities: abilities.filter((one) => !unreadAbilities.includes(one)) }
         : kept;
     }),
   };

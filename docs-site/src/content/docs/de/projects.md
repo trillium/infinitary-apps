@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Bei zwei oder mehr Projekten zeigt die obere Leiste eine Projektauswahl.
 Drück darauf oder drück ⇧⌘P (Ctrl+Shift+P unter Linux und Windows), um eine Reihe deiner Projekte zu öffnen.
 Jede Auswahl zählt die Aufgaben, die auf dich warten, die Crew, die gerade arbeitet, und die Aufgaben, die unter „In Arbeit“ im Leerlauf sind, etwa eine, die auf ihre Prüfungen wartet.
 Wähl ein Projekt, um das Fenster darauf zu konzentrieren.
+Um dich mit der Tastatur zu konzentrieren, drück ⌘K (Ctrl+K unter Linux und Windows), tipp **nach Projekt filtern** und den Namen des Projekts, etwa **nach Projekt filtern website**, und drück Enter.
+Ein paar Buchstaben des Namens in ihrer Reihenfolge genügen: **nach Projekt filtern qlab** findet quota-lab.
 
 Solange ein Projekt im Fokus ist:
 

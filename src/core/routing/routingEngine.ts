@@ -588,7 +588,7 @@ export function route(input: RoutingInput): RoutingDecision {
           `skipped ${ref.provider}/${ref.id}: kept to simple work, and this ${bucket} request fell to simple`,
         );
         // i18n-exempt: a routing record's candidate status, read by the first mate's model, never shown as is.
-        mark(ref, "skipped: kept to simple work");
+        mark(ref, "skipped: kept to simple work", "cannot-serve");
         return [];
       }
       // A spent allowance stays out unless its account keeps going on
@@ -628,6 +628,8 @@ export function route(input: RoutingInput): RoutingDecision {
         skipped.push(
           `skipped ${key}: kept to simple work, and this ${bucket} request fell to simple`,
         );
+        // i18n-exempt: the routing engine's saved status, never shown
+        markExtra(ref, "skipped: kept to simple work", "cannot-serve");
         continue;
       }
       seenExtra.add(key);

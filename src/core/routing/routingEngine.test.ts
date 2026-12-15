@@ -1243,6 +1243,8 @@ describe("route - a model kept to simple work (docs/routing.md, 'Simple work onl
     expect(run("low", keptAtSimple).choice).toEqual(free);
   });
 
+  // A skipped model's record keeps an outcome that says it could not serve,
+  // so Why this model never names it as the one the pick beat (modelWhy.ts).
   it("is skipped when a Normal or Premium request falls to Simple, and the record says so", () => {
     for (const bucket of ["medium", "premium"] as const) {
       const decision = run(bucket, keptAtSimple);
@@ -1250,15 +1252,18 @@ describe("route - a model kept to simple work (docs/routing.md, 'Simple work onl
       expect(decision.reasons).toContain(
         `skipped ${free.provider}/${free.id}: kept to simple work, and this ${bucket} request fell to simple`,
       );
+      const fact = decision.candidates.find((candidate) => candidate.model === free.id);
+      expect(fact?.status, bucket).toBe("skipped: kept to simple work");
+      expect(fact?.outcome, bucket).toBe("cannot-serve");
     }
   });
 
   it("falls to a catalog model kept to simple work no differently: skipped, never picked", () => {
     const decision = run("medium", [{ ...paid, slot: "low", simpleOnly: true }]);
     expect(decision.choice).toBeUndefined();
-    expect(decision.candidates.find((fact) => fact.model === paid.id)?.status).toBe(
-      "skipped: kept to simple work",
-    );
+    const fact = decision.candidates.find((candidate) => candidate.model === paid.id);
+    expect(fact?.status).toBe("skipped: kept to simple work");
+    expect(fact?.outcome).toBe("cannot-serve");
   });
 
   it("falls to a model not kept to simple work at the same level", () => {

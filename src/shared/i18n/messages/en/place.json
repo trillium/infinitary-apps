@@ -13,11 +13,27 @@
   "placeUseOnNoneHere": "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.",
   "placeUseOnWait": "Waiting: no account it could use may run {project}. Add {project} to an account's Use on in Settings → Intelligence.",
   "placeUseWhenWait": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}. It starts by itself then.",
+  "placeUseWhenWaitAny": "Waiting: no account or model it could use is allowed to run this by its Use when rules until {time}. It starts by itself then.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "Waiting: no account or model it could use is allowed to run this by its Use when rules until {time}, {count} day from now. It starts by itself then.",
+    "other": "Waiting: no account or model it could use is allowed to run this by its Use when rules until {time}, {count} days from now. It starts by itself then."
+  },
+  "placeUseWhenWaitAnyLater": "Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.",
+  "placeUseWhenWaitAnyOpen": "Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "one": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}, {count} day from now. It starts by itself then.",
     "other": "Waiting: no account it could use is allowed to run this by its Use when rules until {time}, {count} days from now. It starts by itself then."
   },
   "placeUseWhenWaitLater": "Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.",
+  "placeUseWhenWaitModels": "Waiting: no model it could use is allowed to run this by its Use when rules until {time}. It starts by itself then.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "Waiting: no model it could use is allowed to run this by its Use when rules until {time}, {count} day from now. It starts by itself then.",
+    "other": "Waiting: no model it could use is allowed to run this by its Use when rules until {time}, {count} days from now. It starts by itself then."
+  },
+  "placeUseWhenWaitModelsLater": "Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.",
+  "placeUseWhenWaitModelsOpen": "Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.",
   "placeUseWhenWaitOpen": "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is."
 }

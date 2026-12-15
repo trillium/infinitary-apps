@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Vos fichiers restent tels quels jusqu’à ce que vous fusionniez un changement.
 Appuyez dessus, ou appuyez sur ⇧⌘P (Ctrl+Shift+P sous Linux et Windows), pour ouvrir une rangée de vos projets.
 Chaque pastille compte les tâches qui vous attendent, l'équipage qui travaille en ce moment et les tâches au repos sous En cours, comme une tâche qui attend ses vérifications.
 Choisissez un projet pour y concentrer la fenêtre.
+Pour vous concentrer au clavier, appuyez sur ⌘K (Ctrl+K sous Linux et Windows), tapez **filtrer par projet** et le nom du projet, comme **filtrer par projet website**, puis appuyez sur Entrée.
+Quelques lettres du nom dans l'ordre suffisent : **filtrer par projet qlab** trouve quota-lab.
 
 Tant qu’un projet a le focus :
 

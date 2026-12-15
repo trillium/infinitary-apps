@@ -162,6 +162,10 @@ export const taskKeyIndex = {
   task(key: string): TaskView | undefined {
     return boardRows.get(key) ?? earlier.get(key);
   },
+  /** The tasks of the board as last read, while a reader holds it. */
+  rows(): TaskView[] {
+    return [...boardById.values()];
+  },
   byId(id: string): TaskView | undefined {
     return boardById.get(id);
   },

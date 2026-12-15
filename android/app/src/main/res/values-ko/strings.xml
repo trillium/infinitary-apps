@@ -1050,6 +1050,13 @@
     <string name="cardOverlayHide">카드 숨기기</string>
     <string name="cardOverlayNothing">기다리는 카드가 없어요</string>
     <string name="cardOverlayOpensWindow">이 선택은 Infinitary 창을 여니 거기서 골라 주세요.</string>
+    <string name="cardPageEnd">페이지 끝내기</string>
+    <string name="cardPageNoteClosedMark">닫힘</string>
+    <string name="cardPageNoteLead">이 카드들은 비공개 페이지 한 곳에 있으며, 각각을 거기서 결정할 수 있습니다.</string>
+    <string name="cardPageNoteMeta">카드 페이지</string>
+    <string name="cardPageNoteTitle">결정할 카드: %1$s</string>
+    <string name="cardPageOpen">페이지 열기</string>
+    <string name="cardPageOpenRefused">이 기기에서는 페이지 주소를 열 수 없습니다.</string>
     <string name="cardPastMark">지난 카드</string>
     <string name="cardPastMeta">지난 카드</string>
     <plurals name="cardPastPictures">
@@ -1504,10 +1511,15 @@
     <string name="commandPanelNowGroupWords">정렬, 태그, 순서</string>
     <string name="commandPanelNowTagFilter">태그로 작업 필터링</string>
     <string name="commandPanelNowTagFilterWords">태그, 라벨</string>
+    <string name="commandPanelsGoTo">패널로 이동</string>
+    <string name="commandPanelsGoToWords">전환, 열기, 이동, 패널, 레일, 표시</string>
     <string name="commandProjectFocusClear">모든 프로젝트 보기</string>
-    <string name="commandProjectFocusClearWords">필터, 집중, 프로젝트, 지우기</string>
+    <string name="commandProjectFocusClearWords">프로젝트별 필터, 필터, 집중, 프로젝트, 지우기</string>
+    <string name="commandProjectFocusGroup">프로젝트</string>
+    <string name="commandProjectFocusOn">%1$s에 집중</string>
+    <string name="commandProjectFocusOnWords">프로젝트별 필터, 필터, 집중, 프로젝트</string>
     <string name="commandProjectFocusOpen">프로젝트에 집중</string>
-    <string name="commandProjectFocusOpenWords">필터, 프로젝트, 알약</string>
+    <string name="commandProjectFocusOpenWords">프로젝트별 필터, 필터, 프로젝트, 알약</string>
     <string name="commandProjectsMoveFromFirstmate">kunchenguid/firstmate 설정 옮겨 오기</string>
     <string name="commandProjectsMoveFromFirstmateWords">이전, 옮기기, 가져오기, 프로젝트, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">창의 아래 부분으로 이동</string>
@@ -1551,6 +1563,8 @@
     <string name="commandTaskMoveComputerWords">컴퓨터, 맥, 옮기기, 기기, 기록</string>
     <string name="commandTaskSwitchModel">작업의 모델 전환</string>
     <string name="commandTaskSwitchModelWords">모델, 전환, 변경, 수준, 난이도, 기록</string>
+    <string name="commandTasksGoTo">작업으로 이동</string>
+    <string name="commandTasksGoToWords">전환, 열기, 이동, 작업, 기록</string>
     <string name="commandTrailExport">조작 내역 내보내기</string>
     <string name="commandTrailExportWords">내역, 조작, 클릭, 버그, 재현, 진단, 내보내기, 이슈</string>
     <string name="commandUpdatesCheck">업데이트 확인</string>
@@ -1702,6 +1716,7 @@
     <string name="crewmateQueued">대기 중</string>
     <string name="crewmateReport">보고</string>
     <string name="crewmateRoutedAgain">%1$s이(가) 설정의 어떤 수준에도 없어서 이 작업은 이제 %2$s을(를) 사용합니다</string>
+    <string name="crewmateRoutedByRule">%1$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없어서 이 작업은 이제 %2$s을(를) 사용합니다</string>
     <string name="crewmateRunning">실행 중…</string>
     <string name="crewmateSendsTo">선원에게</string>
     <string name="crewmateShowCard">카드 보기</string>
@@ -1724,7 +1739,9 @@
     <string name="crewmateUnreadable">이 선원의 대화를 읽을 수 없었어요.</string>
     <string name="crewmateWaiting">선장님을 기다림</string>
     <string name="crewmateWaitsForModel">%1$s이(가) 설정의 어떤 수준에도 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다</string>
+    <string name="crewmateWaitsForModelByRule">%1$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다</string>
     <string name="crewmateWaitsForUpdate">%2$s이(가) 설정의 어떤 수준에도 없습니다. %1$s을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다</string>
+    <string name="crewmateWaitsForUpdateByRule">%2$s이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없습니다. %1$s을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다</string>
     <string name="crewmateWorking">작업 중…</string>
     <string name="devicesAbilityCardControlOff">그곳에서 연 Infinitary에 일등항해사가 더 이상 보이지 않아요. 작업은 계속 맡아요.</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s 컴퓨터에서 일등항해사를 조작하지 못하게 할까요?</string>
@@ -3175,6 +3192,7 @@
     <string name="panelChangeKeptJobCheck">유지 중인 작업 확인</string>
     <string name="panelChangeLanguage">언어</string>
     <string name="panelChangeModelPins">작업 종류별 모델</string>
+    <string name="panelChangeModelUseWhen">모델을 사용할 수 있는 때</string>
     <string name="panelChangeModelsCheck">새 모델 확인</string>
     <string name="panelChangeNoDelete">패널은 내 것을 절대 삭제하지 않아요. 아무것도 바뀌지 않았어요.</string>
     <string name="panelChangeNotAsked">이 패널 안에서 직접 클릭하거나 키를 누를 때만 설정이 바뀝니다. 아무것도 바뀌지 않았습니다.</string>
@@ -4140,10 +4158,22 @@
     <string name="placeUseOnNoneHere">이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.</string>
     <string name="placeUseOnWait">대기 중: 쓸 수 있는 계정 가운데 %1$s을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 %1$s을(를) 추가하세요.</string>
     <string name="placeUseWhenWait">대기 중: %1$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitAny">대기 중: %1$s까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitAnyOpen">대기 중: 지금은 쓸 수 있는 계정과 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitModels">대기 중: %1$s까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">대기 중: %1$s일 후 %2$s까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.</string>
+    <string name="placeUseWhenWaitModelsOpen">대기 중: 지금은 쓸 수 있는 모델 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.</string>
     <string name="placeUseWhenWaitOpen">대기 중: 지금은 쓸 수 있는 계정 중 \'사용 조건\' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.</string>
     <string name="planNeedEvent">%1$s이(가) 오면</string>
     <string name="planNeedPartApproved">%1$s번 부분의 병합이 승인되면</string>
@@ -4515,9 +4545,12 @@
     <string name="refuseNoCardIsShownOrPutAside">표시된 카드도 치워 둔 카드도 없어요</string>
     <string name="refuseNoCardThreadIsReadAboveIts">최신 메시지보다 위를 읽고 있는 카드 스레드가 없어요</string>
     <string name="refuseNoCardsAreOpen">열린 카드가 없습니다</string>
+    <string name="refuseNoKeyForCommand">지금은 키가 없어 누를 것이 없습니다</string>
+    <string name="refuseNoMessageFieldFocused">커서가 있는 메시지 입력란이 필요합니다</string>
     <string name="refuseNoMessageToRevert">되돌릴 메시지가 없어요. 1분이 지났거나 이미 되돌렸어요</string>
     <string name="refuseNoOtherCardIsNew">다른 새 카드가 없어요</string>
     <string name="refuseNoPageToPointAt">가리킬 페이지가 표시되어 있지 않아요</string>
+    <string name="refuseNoPanelsToGoTo">이동할 패널이 없습니다</string>
     <string name="refuseNoPictureIsOpen">먼저 카드의 사진이나 파일을 여세요</string>
     <string name="refuseNoReleaseNotesYet">아직 릴리스 노트가 없어요</string>
     <string name="refuseNoTrailInABrowser">조작 내역은 Infinitary 창에만 남아요</string>
@@ -4526,6 +4559,7 @@
     <string name="refuseNothingIsBeingFound">이 카드에서 찾고 있는 것이 없어요</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">열려 있는 카드만 다시 알림을 설정할 수 있어요</string>
     <string name="refuseOnlyOneFirstMate">여기에는 일등항해사가 한 명뿐이에요</string>
+    <string name="refuseProjectFocusedNow">지금 집중 중이에요</string>
     <string name="refuseRunbooksFolderOn">런북 폴더는 %1$s에 있어요</string>
     <string name="refuseSecretsIsNotInThisBuild">이 빌드에는 비밀 정보가 없어요</string>
     <string name="refuseSecretsTab">비밀 정보</string>
@@ -5159,6 +5193,7 @@
     <string name="settingsCommandStopTitle">일등항해사는 이 창 없이도 계속 일해요</string>
     <string name="settingsCommandStopping">중지하는 중...</string>
     <string name="settingsConnectorAbilityAnswer">대신 카드에 답하기</string>
+    <string name="settingsConnectorAbilityCommands">내 화면에서 Infinitary 명령 실행하기</string>
     <string name="settingsConnectorAbilityNotes">받은 편지함에 메모 남기기</string>
     <string name="settingsConnectorAbilityRead">카드, 작업, 대화 읽기</string>
     <string name="settingsConnectorAbilityRun">작업 시작, 중지, 대기열 추가</string>
@@ -5944,7 +5979,9 @@
     <string name="settingsIntegrationsAs">%1$s 계정으로</string>
     <string name="settingsIntegrationsAskerLine">%1$s에서 물어봄: Infinitary는 묻지 않아요. 다른 사람이 소유하거나 볼 수 있는 것을 읽거나 바꾸기 전에는 %1$s에서 물어봐요.</string>
     <string name="settingsIntegrationsCheckNow">지금 확인</string>
-    <string name="settingsIntegrationsCommandIntro">%1$s의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 절대 이걸 받지 않고, 메모는 정보일 뿐 지시가 아니에요.</string>
+    <string name="settingsIntegrationsCommandCrew">선원들도 실행하게 하기</string>
+    <string name="settingsIntegrationsCommandCrewNote">선원이 실행하는 프로그램(예: 설치 단계)이 이 명령으로 읽고, 지켜보고, 메모를 남길 수 있어요. 내 이름으로 카드를 누르거나 답하거나 일등항해사와 대화하지는 않아요.</string>
+    <string name="settingsIntegrationsCommandIntro">%1$s의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 선원들의 실행을 허용했을 때만 이걸 받고, 메모는 정보일 뿐 지시가 아니에요.</string>
     <string name="settingsIntegrationsCommandOff">켜면 실행할 줄이 보여요.</string>
     <string name="settingsIntegrationsCommandOffKept">꺼져 있어요. 저장된 메모는 남고, 켤 때까지 명령은 오류로 답해요.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary 명령</string>
@@ -7362,6 +7399,12 @@
     <string name="settingsUseWhenMenuPreferHour">한 시간 동안 선원 작업에 우선 사용</string>
     <string name="settingsUseWhenMenuUseWhen">사용 조건…</string>
     <string name="settingsUseWhenMenuWhy">이 계정인 이유</string>
+    <string name="settingsUseWhenModelEditNone">조건 없음: 준비되면 언제든 작업을 배정할 수 있습니다.</string>
+    <string name="settingsUseWhenModelHintAgents">이 모델에서 작업 중인 선원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.</string>
+    <string name="settingsUseWhenModelNotSaved">규칙을 저장하지 못했습니다. 다시 시도해 주세요.</string>
+    <string name="settingsUseWhenModelWhyAllowed">이 규칙은 지금 사용을 허용합니다.</string>
+    <string name="settingsUseWhenModelWhyPinned">\'먼저 시도\'로 설정했으므로 이 모델의 규칙은 건너뜁니다.</string>
+    <string name="settingsUseWhenModelWhyTitle">이 모델이 선택된 이유</string>
     <string name="settingsUseWhenPreferHour">%1$s까지 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenPreferSwitched">되돌리기 전까지 선원 작업이 여기서 시작됩니다.</string>
     <string name="settingsUseWhenRemoveNamed">이 조건 삭제: %1$s</string>
@@ -7608,6 +7651,8 @@
     <string name="shellNextKeysHint">Esc로 취소 · 다른 키는 평소대로 동작</string>
     <string name="shellNextKeysLabel">다음 키</string>
     <string name="shellNextKeysThen">그다음</string>
+    <string name="shellPanelSearchGroup">패널</string>
+    <string name="shellPanelSearchLabel">패널 검색</string>
     <string name="shellProjectAll">모든 프로젝트</string>
     <string name="shellProjectCloseRow">프로젝트 줄 닫기</string>
     <string name="shellProjectFocusPill">프로젝트에 집중: %1$s</string>
@@ -7637,6 +7682,8 @@
     <string name="shellSettingSearchGroup">설정</string>
     <string name="shellSettingSearchHint">화살표 키로 고르기 · Enter로 열기 · Escape로 돌아가기</string>
     <string name="shellSettingSearchLabel">설정 검색</string>
+    <string name="shellTaskSearchGroup">작업</string>
+    <string name="shellTaskSearchLabel">작업 검색</string>
     <string name="shellTopBarBack">뒤로</string>
     <string name="shellTopBarCloseWindow">창 닫기</string>
     <string name="shellTopBarMaximize">최대화</string>
@@ -7857,6 +7904,7 @@
         <item quantity="other">카드 %1$s개</item>
     </plurals>
     <string name="uiCardListLabel">기다리는 카드</string>
+    <string name="uiCardListNoProject">프로젝트 없음</string>
     <string name="uiCardListShow">목록</string>
     <string name="uiCardListStack">스택</string>
     <string name="uiCardListTitle">선장님을 기다림</string>
@@ -7951,6 +7999,7 @@
         <item quantity="other">%1$s개 더</item>
     </plurals>
     <string name="uiTaskFactsModel">모델</string>
+    <string name="uiTaskFactsModelSkipped">사용 조건 규칙으로 건너뛴 모델</string>
     <string name="uiTaskFactsNow">지금</string>
     <string name="uiTaskFactsOpen">열기</string>
     <string name="uiTaskFactsPlanCount">%2$s개 중 %1$s개</string>

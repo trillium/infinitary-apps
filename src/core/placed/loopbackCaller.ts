@@ -8,7 +8,7 @@ import { readWindowsLoopbackOwners } from "./windowsProcesses";
 
 /**
  * Who asked over a loopback connection this app accepted, as the system
- * lists it (docs/axi-commands.md, "Never the crew's"): the program holding
+ * lists it (docs/axi-commands.md, "The crew's programs"): the program holding
  * the connection's other end, and whether it is the crew's. It is when this
  * app started it, directly or through programs it started, or when it is in
  * the process group a crewmate shell started while that shell's task is
@@ -141,13 +141,20 @@ export async function loopbackPeers(ends: LoopbackEnds): Promise<number[] | null
 /**
  * Who holds the client end of a loopback connection, and whether it is the
  * crew's: started by the app (`appPid`, this process unless named), or in a
- * crewmate shell's group while its task is open (`shells`). A program
- * holding no end, or one gone from the table before it was read, is
+ * crewmate shell's group while its task is open (`shells`), or by a
+ * process the crew's work runs in beside it (`alsoPids`: the work run of a
+ * computer whose window controls a first mate elsewhere, which starts that
+ * computer's crewmates). A program holding no end, or one gone from the table before it was read, is
  * unreadable.
  */
 export async function loopbackCaller(
   ends: LoopbackEnds,
-  options: { appPid?: number; shells?: (group: number) => ShellGroup | undefined } = {},
+  options: {
+    appPid?: number;
+    /** Other processes whose programs are the crew's, such as the work run's. */
+    alsoPids?: readonly number[];
+    shells?: (group: number) => ShellGroup | undefined;
+  } = {},
 ): Promise<CallerReading> {
   const platform = hostPlatform();
   if (platform !== "darwin" && platform !== "linux" && platform !== "win32")
@@ -164,7 +171,12 @@ export async function loopbackCaller(
   const answers = peers.map((pid) => {
     const row = byPid.get(pid);
     if (row && shells && inCrewShell(row, byPid, shells)) return true;
-    return descendsFrom(pid, appPid, byPid);
+    return [appPid, ...(options.alsoPids ?? [])]
+      .map((owner) => descendsFrom(pid, owner, byPid))
+      .reduce<boolean | undefined>(
+        (found, one) => (found === true || one === true ? true : (found ?? one)),
+        undefined,
+      );
   });
   if (answers.includes(true)) return { status: "checked", crew: true };
   if (answers.includes(undefined)) return { status: "unreadable" };

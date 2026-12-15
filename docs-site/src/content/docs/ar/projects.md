@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ description: كيف تضيف مشروعًا إلى Infinitary، وتضع فيه 
 اضغطه، أو اضغط <bdi dir="ltr">⇧⌘P</bdi> (<bdi dir="ltr">Ctrl+Shift+P</bdi> على Linux وWindows)، لفتح صف بمشاريعك.
 يعدّ كل زر المهام التي تنتظرك، والطاقم الذي يعمل الآن، والمهام الخاملة ضمن قيد العمل، مثل مهمة تنتظر فحوصها.
 اختر مشروعًا لتركيز النافذة عليه.
+للتركيز من لوحة المفاتيح، اضغط <bdi dir="ltr">⌘K</bdi> (<bdi dir="ltr">Ctrl+K</bdi> على Linux وWindows)، واكتب **تصفية حسب المشروع** واسم المشروع، مثل **تصفية حسب المشروع website**، ثم اضغط Enter.
+تكفي بضعة أحرف من الاسم بترتيبها: **تصفية حسب المشروع qlab** تجد quota-lab.
 
 ما دام مشروع في موضع التركيز:
 

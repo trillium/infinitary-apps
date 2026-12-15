@@ -437,6 +437,13 @@
   "cardOverlayHide": "Ocultar os cartões",
   "cardOverlayNothing": "Nenhum cartão esperando",
   "cardOverlayOpensWindow": "Esta escolha abre a janela do Infinitary, então faça-a lá.",
+  "cardPageEnd": "Encerrar a página",
+  "cardPageNoteClosedMark": "fechado",
+  "cardPageNoteLead": "Estes cartões estão em uma página privada, onde você pode decidir cada um.",
+  "cardPageNoteMeta": "Página de cartões",
+  "cardPageNoteTitle": "Cartões para decidir: {title}",
+  "cardPageOpen": "Abrir a página",
+  "cardPageOpenRefused": "Este dispositivo não consegue abrir o endereço da página.",
   "cardPastMark": "Anterior",
   "cardPastMeta": "cartão anterior",
   "cardPastPictures": {

@@ -941,6 +941,13 @@ cardNoteUnavailable
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardPageEnd		
+cardPageNoteClosedMark		
+cardPageNoteLead		
+cardPageNoteMeta		
+cardPageNoteTitle	title	
+cardPageOpen		
+cardPageOpenRefused		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1371,8 +1378,13 @@ commandPanelNowGroup
 commandPanelNowGroupWords		
 commandPanelNowTagFilter		
 commandPanelNowTagFilterWords		
+commandPanelsGoTo		
+commandPanelsGoToWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
+commandProjectFocusGroup		
+commandProjectFocusOn	name	
+commandProjectFocusOnWords		
 commandProjectFocusOpen		
 commandProjectFocusOpenWords		
 commandProjectsMoveFromFirstmate		
@@ -1418,6 +1430,8 @@ commandTaskMoveComputer
 commandTaskMoveComputerWords		
 commandTaskSwitchModel		
 commandTaskSwitchModelWords		
+commandTasksGoTo		
+commandTasksGoToWords		
 commandTrailExport		
 commandTrailExportWords		
 commandUpdatesCheck		
@@ -1559,6 +1573,7 @@ crewmateProgress
 crewmateQueued		
 crewmateReport		
 crewmateRoutedAgain	left,model	
+crewmateRoutedByRule	left,model	
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
@@ -1581,7 +1596,9 @@ crewmateUndelivered
 crewmateUnreadable		
 crewmateWaiting		
 crewmateWaitsForModel	left	
+crewmateWaitsForModelByRule	left	
 crewmateWaitsForUpdate	computer,left	
+crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
@@ -2946,6 +2963,7 @@ panelChangeIntegrationSettings
 panelChangeKeptJobCheck		
 panelChangeLanguage		
 panelChangeModelPins		
+panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNoDelete		
 panelChangeNotAsked		
@@ -3849,8 +3867,16 @@ placeThisComputer
 placeUseOnNoneHere		
 placeUseOnWait	project	
 placeUseWhenWait	time	
+placeUseWhenWaitAny	time	
+placeUseWhenWaitAnyDays	count,time	count
+placeUseWhenWaitAnyLater		
+placeUseWhenWaitAnyOpen		
 placeUseWhenWaitDays	count,time	count
 placeUseWhenWaitLater		
+placeUseWhenWaitModels	time	
+placeUseWhenWaitModelsDays	count,time	count
+placeUseWhenWaitModelsLater		
+placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	
@@ -4162,9 +4188,12 @@ refuseNoCardIsShown
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
+refuseNoKeyForCommand		
+refuseNoMessageFieldFocused		
 refuseNoMessageToRevert		
 refuseNoOtherCardIsNew		
 refuseNoPageToPointAt		
+refuseNoPanelsToGoTo		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
 refuseNoTrailInABrowser		
@@ -4173,6 +4202,7 @@ refuseNoUpdateIsSavingWorkNow
 refuseNothingIsBeingFound		
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
+refuseProjectFocusedNow		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
@@ -4772,6 +4802,7 @@ settingsCommandStopFailed
 settingsCommandStopTitle		
 settingsCommandStopping		
 settingsConnectorAbilityAnswer		
+settingsConnectorAbilityCommands		
 settingsConnectorAbilityNotes		
 settingsConnectorAbilityRead		
 settingsConnectorAbilityRun		
@@ -5527,6 +5558,8 @@ settingsIntegrationsActionsLabel	name
 settingsIntegrationsAs	account	
 settingsIntegrationsAskerLine	asker	
 settingsIntegrationsCheckNow		
+settingsIntegrationsCommandCrew		
+settingsIntegrationsCommandCrewNote		
 settingsIntegrationsCommandIntro	computer	
 settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		
@@ -6891,6 +6924,12 @@ settingsUseWhenMark	rule
 settingsUseWhenMenuPreferHour		
 settingsUseWhenMenuUseWhen		
 settingsUseWhenMenuWhy		
+settingsUseWhenModelEditNone		
+settingsUseWhenModelHintAgents		
+settingsUseWhenModelNotSaved		
+settingsUseWhenModelWhyAllowed		
+settingsUseWhenModelWhyPinned		
+settingsUseWhenModelWhyTitle		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		
 settingsUseWhenRemoveNamed	condition	
@@ -7131,6 +7170,8 @@ shellMainMessageRecording
 shellNextKeysHint		
 shellNextKeysLabel		
 shellNextKeysThen		
+shellPanelSearchGroup		
+shellPanelSearchLabel		
 shellProjectAll		
 shellProjectCloseRow		
 shellProjectFocusPill	words	
@@ -7158,6 +7199,8 @@ shellReducedMotionWaveformText
 shellSettingSearchGroup		
 shellSettingSearchHint		
 shellSettingSearchLabel		
+shellTaskSearchGroup		
+shellTaskSearchLabel		
 shellTopBarBack		
 shellTopBarCloseWindow		
 shellTopBarMaximize		
@@ -7370,6 +7413,7 @@ uiCardKindTask
 uiCardListAside	count	count
 uiCardListCount	count	count
 uiCardListLabel		
+uiCardListNoProject		
 uiCardListShow		
 uiCardListStack		
 uiCardListTitle		
@@ -7458,6 +7502,7 @@ uiTaskFactsDifficulty
 uiTaskFactsFoldedDone	count	count
 uiTaskFactsFoldedMore	count	count
 uiTaskFactsModel		
+uiTaskFactsModelSkipped		
 uiTaskFactsNow		
 uiTaskFactsOpen		
 uiTaskFactsPlanCount	done,total	

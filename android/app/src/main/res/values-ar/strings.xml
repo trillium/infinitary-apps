@@ -1315,6 +1315,13 @@
     <string name="cardOverlayHide">إخفاء البطاقات</string>
     <string name="cardOverlayNothing">لا بطاقات تنتظر</string>
     <string name="cardOverlayOpensWindow">هذا الخيار يفتح نافذة Infinitary، فاختره هناك.</string>
+    <string name="cardPageEnd">أنهِ الصفحة</string>
+    <string name="cardPageNoteClosedMark">مغلقة</string>
+    <string name="cardPageNoteLead">هذه البطاقات على صفحة خاصة واحدة، حيث يمكنك البتّ في كل منها.</string>
+    <string name="cardPageNoteMeta">صفحة البطاقات</string>
+    <string name="cardPageNoteTitle">بطاقات للبتّ فيها: %1$s</string>
+    <string name="cardPageOpen">افتح الصفحة</string>
+    <string name="cardPageOpenRefused">لا يستطيع هذا الجهاز فتح عنوان الصفحة.</string>
     <string name="cardPastMark">سابقة</string>
     <string name="cardPastMeta">بطاقة سابقة</string>
     <plurals name="cardPastPictures">
@@ -1829,10 +1836,15 @@
     <string name="commandPanelNowGroupWords">ترتيب, وسوم, تصنيف</string>
     <string name="commandPanelNowTagFilter">تصفية المهام حسب الوسم</string>
     <string name="commandPanelNowTagFilterWords">وسوم, وسم, تصنيف</string>
+    <string name="commandPanelsGoTo">الانتقال إلى لوحة</string>
+    <string name="commandPanelsGoToWords">تبديل, فتح, انتقال, لوحة, شريط, إظهار</string>
     <string name="commandProjectFocusClear">عرض كل المشاريع</string>
-    <string name="commandProjectFocusClearWords">تصفية, تركيز, مشروع, مسح</string>
+    <string name="commandProjectFocusClearWords">تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح</string>
+    <string name="commandProjectFocusGroup">المشاريع</string>
+    <string name="commandProjectFocusOn">التركيز على %1$s</string>
+    <string name="commandProjectFocusOnWords">تصفية حسب المشروع, تصفية, تركيز, مشروع</string>
     <string name="commandProjectFocusOpen">التركيز على مشروع</string>
-    <string name="commandProjectFocusOpenWords">تصفية, مشروع, شارة</string>
+    <string name="commandProjectFocusOpenWords">تصفية حسب المشروع, تصفية, مشروع, شارة</string>
     <string name="commandProjectsMoveFromFirstmate">ترحيل إعداد kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">نقل, ترحيل, استيراد, مشاريع, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">الانتقال إلى الجزء السفلي من النافذة</string>
@@ -1876,6 +1888,8 @@
     <string name="commandTaskMoveComputerWords">حاسوب, جهاز, نقل, سجل</string>
     <string name="commandTaskSwitchModel">تبديل نموذج المهمة</string>
     <string name="commandTaskSwitchModelWords">نموذج, تبديل, تغيير, مستوى, صعوبة, سجل</string>
+    <string name="commandTasksGoTo">الانتقال إلى مهمة</string>
+    <string name="commandTasksGoToWords">تبديل, فتح, انتقال, مهمة, سجل</string>
     <string name="commandTrailExport">تصدير سجل التفاعلات</string>
     <string name="commandTrailExportWords">سجل, تفاعلات, نقرات, خطأ, إعادة, تشخيص, تصدير, بلاغ</string>
     <string name="commandUpdatesCheck">التحقق من وجود تحديثات</string>
@@ -2052,6 +2066,7 @@
     <string name="crewmateQueued">في قائمة الانتظار</string>
     <string name="crewmateReport">التقرير</string>
     <string name="crewmateRoutedAgain">لم يعد %1$s في أي مستوى في الإعدادات، لذا تستخدم هذه المهمة الآن %2$s</string>
+    <string name="crewmateRoutedByRule">قاعدة «الاستخدام عندما» لـ%1$s لا تسمح به الآن، لذا تستخدم هذه المهمة الآن %2$s</string>
     <string name="crewmateRunning">قيد التشغيل…</string>
     <string name="crewmateSendsTo">إلى فرد الطاقم</string>
     <string name="crewmateShowCard">عرض البطاقة</string>
@@ -2074,7 +2089,9 @@
     <string name="crewmateUnreadable">تعذّرت قراءة محادثة فرد الطاقم هذا.</string>
     <string name="crewmateWaiting">بانتظارك</string>
     <string name="crewmateWaitsForModel">لم يعد %1$s في أي مستوى في الإعدادات، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها</string>
+    <string name="crewmateWaitsForModelByRule">قاعدة «الاستخدام عندما» لـ%1$s لا تسمح به الآن، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها</string>
     <string name="crewmateWaitsForUpdate">لم يعد %2$s في أي مستوى في الإعدادات، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
+    <string name="crewmateWaitsForUpdateByRule">قاعدة «الاستخدام عندما» لـ%2$s لا تسمح به الآن، ويحتاج %1$s إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين</string>
     <string name="crewmateWorking">جارٍ العمل…</string>
     <string name="devicesAbilityCardControlOff">يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.</string>
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>
@@ -3740,6 +3757,7 @@
     <string name="panelChangeKeptJobCheck">فحص مهمة محفوظة</string>
     <string name="panelChangeLanguage">اللغة</string>
     <string name="panelChangeModelPins">النموذج لكل نوع من المهام</string>
+    <string name="panelChangeModelUseWhen">متى يمكن استخدام نموذج</string>
     <string name="panelChangeModelsCheck">التحقق من نماذج جديدة</string>
     <string name="panelChangeNoDelete">لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.</string>
     <string name="panelChangeNotAsked">لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.</string>
@@ -4860,6 +4878,17 @@
     <string name="placeUseOnNoneHere">لا يوجد حساب على هذا الكمبيوتر مسموح له بتشغيل عمل هذا المشروع. أضف المشروع إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
     <string name="placeUseOnWait">في الانتظار: لا يوجد حساب يمكن استخدامه مسموح له بتشغيل %1$s. أضف %1$s إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
     <string name="placeUseWhenWait">في الانتظار: حتى %1$s لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <string name="placeUseWhenWaitAny">في الانتظار: حتى %1$s لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="zero">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="one">في الانتظار: حتى %2$s، بعد يوم واحد لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="two">في الانتظار: حتى %2$s، بعد يومين لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="few">في الانتظار: حتى %2$s، بعد %1$s أيام لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="many">في الانتظار: حتى %2$s، بعد %1$s يومًا لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="other">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">في الانتظار: حتى يوم لاحق لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <string name="placeUseWhenWaitAnyOpen">في الانتظار: لا يُسمح الآن لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="zero">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
         <item quantity="one">في الانتظار: حتى %2$s، بعد يوم واحد لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
@@ -4869,6 +4898,17 @@
         <item quantity="other">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">في الانتظار: حتى يوم لاحق لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <string name="placeUseWhenWaitModels">في الانتظار: حتى %1$s لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="zero">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="one">في الانتظار: حتى %2$s، بعد يوم واحد لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="two">في الانتظار: حتى %2$s، بعد يومين لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="few">في الانتظار: حتى %2$s، بعد %1$s أيام لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="many">في الانتظار: حتى %2$s، بعد %1$s يومًا لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+        <item quantity="other">في الانتظار: حتى %2$s، بعد %1$s يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    <string name="placeUseWhenWaitModelsOpen">في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <string name="placeUseWhenWaitOpen">في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <string name="planNeedEvent">وصول %1$s</string>
     <string name="planNeedPartApproved">الموافقة على دمج الجزء %1$s</string>
@@ -5390,9 +5430,12 @@
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
     <string name="refuseNoCardsAreOpen">لا توجد بطاقات مفتوحة</string>
+    <string name="refuseNoKeyForCommand">لا يوجد مفتاح له الآن، فلا شيء يمكن الضغط عليه</string>
+    <string name="refuseNoMessageFieldFocused">يتطلب حقل رسالة يوجد فيه المؤشر</string>
     <string name="refuseNoMessageToRevert">لا توجد رسالة للتراجع عنها: مرّت عليها أكثر من دقيقة أو تم التراجع عنها</string>
     <string name="refuseNoOtherCardIsNew">لا توجد بطاقة جديدة أخرى</string>
     <string name="refuseNoPageToPointAt">لا توجد صفحة معروضة للإشارة إليها</string>
+    <string name="refuseNoPanelsToGoTo">لا توجد لوحات للانتقال إليها</string>
     <string name="refuseNoPictureIsOpen">افتح صورة أو ملفًا في بطاقة أولًا</string>
     <string name="refuseNoReleaseNotesYet">لا توجد ملاحظات إصدار بعد</string>
     <string name="refuseNoTrailInABrowser">نافذة Infinitary وحدها تحتفظ بسجل التفاعلات</string>
@@ -5401,6 +5444,7 @@
     <string name="refuseNothingIsBeingFound">لا يجري البحث عن شيء في هذه البطاقة</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">لا يمكن تأجيل إلا بطاقة مفتوحة</string>
     <string name="refuseOnlyOneFirstMate">لا يوجد هنا سوى نائب قبطان واحد</string>
+    <string name="refuseProjectFocusedNow">إنه في التركيز الآن</string>
     <string name="refuseRunbooksFolderOn">مجلد أدلة التشغيل على %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">الأسرار غير موجودة في هذا الإصدار</string>
     <string name="refuseSecretsTab">الأسرار</string>
@@ -6119,6 +6163,7 @@
     <string name="settingsCommandStopTitle">يواصل نائب القبطان العمل من دون هذه النافذة</string>
     <string name="settingsCommandStopping">جارٍ الإيقاف...</string>
     <string name="settingsConnectorAbilityAnswer">الرد على البطاقات نيابةً عنك</string>
+    <string name="settingsConnectorAbilityCommands">تشغيل أوامر Infinitary على شاشاتك</string>
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
@@ -6979,7 +7024,9 @@
     <string name="settingsIntegrationsAs">باسم %1$s</string>
     <string name="settingsIntegrationsAskerLine">يسأل %1$s: لا يسأل Infinitary؛ يسأل %1$s قبل قراءة ما يملكه الآخرون أو يرونه أو تغييره.</string>
     <string name="settingsIntegrationsCheckNow">التحقق الآن</string>
-    <string name="settingsIntegrationsCommandIntro">تستطيع البرامج على %1$s ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.</string>
+    <string name="settingsIntegrationsCommandCrew">السماح للطاقم بتشغيله</string>
+    <string name="settingsIntegrationsCommandCrewNote">يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.</string>
+    <string name="settingsIntegrationsCommandIntro">تستطيع البرامج على %1$s ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم إلا إذا سمحت للطاقم بتشغيله، والملاحظة معلومة وليست تعليمات أبدًا.</string>
     <string name="settingsIntegrationsCommandOff">فعّله لترى السطر الذي تشغّله.</string>
     <string name="settingsIntegrationsCommandOffKept">متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.</string>
     <string name="settingsIntegrationsCommandTitle">أمر Infinitary</string>
@@ -8532,6 +8579,12 @@
     <string name="settingsUseWhenMenuPreferHour">التفضيل لعمل الطاقم لمدة ساعة</string>
     <string name="settingsUseWhenMenuUseWhen">الاستخدام عندما…</string>
     <string name="settingsUseWhenMenuWhy">لماذا هذا الحساب</string>
+    <string name="settingsUseWhenModelEditNone">لا شروط: يجوز إسناد العمل إليه متى كان جاهزًا.</string>
+    <string name="settingsUseWhenModelHintAgents">يحسب أفراد الطاقم وعمليات المراجعة العاملة على هذا النموذج عبر جميع حساباته. تحتفظ المهمة الجارية بمكانها.</string>
+    <string name="settingsUseWhenModelNotSaved">تعذّر حفظ القاعدة. حاول مرة أخرى.</string>
+    <string name="settingsUseWhenModelWhyAllowed">قاعدته تسمح به الآن.</string>
+    <string name="settingsUseWhenModelWhyPinned">ضبطتَه على «جرّب أولاً»، فلا تُطبَّق قواعده.</string>
+    <string name="settingsUseWhenModelWhyTitle">لماذا هذا النموذج</string>
     <string name="settingsUseWhenPreferHour">يبدأ عمل الطاقم هنا حتى %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">يبدأ عمل الطاقم هنا حتى تعود.</string>
     <string name="settingsUseWhenRemoveNamed">إزالة هذا الشرط: %1$s</string>
@@ -8793,6 +8846,8 @@
     <string name="shellNextKeysHint">Esc للإلغاء · أي مفتاح آخر يعمل كالمعتاد</string>
     <string name="shellNextKeysLabel">المفاتيح التالية</string>
     <string name="shellNextKeysThen">ثم</string>
+    <string name="shellPanelSearchGroup">اللوحات</string>
+    <string name="shellPanelSearchLabel">البحث في اللوحات</string>
     <string name="shellProjectAll">كل المشاريع</string>
     <string name="shellProjectCloseRow">إغلاق صف المشاريع</string>
     <string name="shellProjectFocusPill">التركيز على مشروع: %1$s</string>
@@ -8827,6 +8882,8 @@
     <string name="shellSettingSearchGroup">الإعدادات</string>
     <string name="shellSettingSearchHint">مفاتيح الأسهم للاختيار · Enter للفتح · Escape للرجوع</string>
     <string name="shellSettingSearchLabel">البحث في الإعدادات</string>
+    <string name="shellTaskSearchGroup">المهام</string>
+    <string name="shellTaskSearchLabel">البحث في المهام</string>
     <string name="shellTopBarBack">رجوع</string>
     <string name="shellTopBarCloseWindow">إغلاق النافذة</string>
     <string name="shellTopBarMaximize">تكبير</string>
@@ -9067,6 +9124,7 @@
         <item quantity="other">%1$s بطاقة</item>
     </plurals>
     <string name="uiCardListLabel">بطاقات تنتظرك</string>
+    <string name="uiCardListNoProject">بلا مشروع</string>
     <string name="uiCardListShow">القائمة</string>
     <string name="uiCardListStack">الكومة</string>
     <string name="uiCardListTitle">بانتظارك</string>
@@ -9176,6 +9234,7 @@
         <item quantity="other">%1$s أخرى</item>
     </plurals>
     <string name="uiTaskFactsModel">النموذج</string>
+    <string name="uiTaskFactsModelSkipped">تم تخطّيه بسبب قاعدة «الاستخدام عندما»</string>
     <string name="uiTaskFactsNow">الآن</string>
     <string name="uiTaskFactsOpen">فتح</string>
     <string name="uiTaskFactsPlanCount">%1$s من %2$s</string>

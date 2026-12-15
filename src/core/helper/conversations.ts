@@ -31,6 +31,7 @@ import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { diskPausesAt } from "../placed/diskPauses";
+import { keptShellGroups, SHELL_GROUPS_FILE } from "../placed/shellGroups";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
@@ -236,6 +237,8 @@ function recordedWhenLoaded(
 
 export type Conversations = {
   host: SessionHost;
+  /** The shells' manager, whose groups the run keeps for the window app here (`SHELL_GROUPS_FILE`). */
+  jobs?: JobManager;
   /** This computer's task browsers, where it has a browser engine (docs/task-browser.md, "On another computer"). */
   browsers?: ComputerBrowsers;
   close: () => Promise<void>;
@@ -264,7 +267,10 @@ export async function startConversations(options: {
   /** This computer's own session factories, each failed turn heard (`OrgTelemetry.factories`). */
   watchFactories?: (factories: Partial<SessionFactories>) => Partial<SessionFactories>;
   load?: import("../placed/loadLine").LoadLine;
-  /** Where the crew's shells here are kept (`ShellGroups`), which the yes door refuses. */
+  /**
+   * Where the crew's shells here are kept (`ShellGroups`), which the yes door
+   * refuses; absent, the conversations keep their own in the data folder.
+   */
   shellGroups?: import("../placed/shellGroups").ShellGroups;
   /** What this computer's finished tasks left, which a cleanup look acts on (docs/leftover-programs.md). */
   leftBehind?: import("../tasks/leftBehind").LeftBehindHere;
@@ -332,14 +338,21 @@ export async function startConversations(options: {
   copies.sweep();
   const tasks = options.tasks;
   let host: SessionHost | undefined;
+  // The crewmates' shell groups, kept where a window app here reads them
+  // to refuse a program a shell left running (docs/axi-commands.md, "The crew's programs");
+  // the run's own, which its yes door also reads, when it passes them.
+  const shellGroups =
+    options.shellGroups ??
+    keptShellGroups((task) => !tasks.state(task).closed, join(options.dataDir, SHELL_GROUPS_FILE));
+  tasks.onClosed = (task) => shellGroups.forgetClosed([task]);
   const jobs = new JobManager({
+    shellGroups,
     // Each job's row in its task's folder, so the next start can tell the
     // home of a job this run's end cuts off (`SessionHost`).
     rows: tasks.jobRowStore,
     onChange: () => host?.jobsChanged(),
     onExit: (exit) => host?.jobExit(exit),
     now: ticker.now,
-    ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
     // Below the UI on the home's own Mac, where its window draws the
     // character; on a separate Mac, at the run's own priority.
     belowUi: options.belowUi,
@@ -369,7 +382,7 @@ export async function startConversations(options: {
           workingCopy: (task) => tasks.folders(task).work,
           // A command that reached this computer keeps its shell waiting for its answer.
           answering: (shell) => jobs.answering(shell),
-          ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
+          shellGroups,
           tell,
           ask: options.ask,
           log: (line) => log(`browser: ${line}`),
@@ -536,6 +549,7 @@ export async function startConversations(options: {
   const held = host;
   return {
     host: held,
+    jobs,
     ...(browsers ? { browsers } : {}),
     close: async () => {
       const closing = held.close();

@@ -13,6 +13,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
+import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_EXPAND_SCRIPT } from "./frameExpandScript";
 import { FRAME_FIND_SCRIPT } from "./frameFindScript";
 import { FRAME_FORM_SCRIPT } from "./frameFormScript";
@@ -339,8 +340,10 @@ ${FRAME_HOLD_SCRIPT}
     var next = document.createElement("template");
     next.innerHTML = html;
     morphChildren(document.body, next.content);
+    // A canvas copy's stamp arrives with the body's markup, after the document is parsed.
+    canvasSetup();
   }
-${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
+${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
   document.addEventListener("DOMContentLoaded", function () {
     if (pendingMarkup === undefined) return;
     var html = pendingMarkup;
@@ -549,6 +552,13 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
       if (back) back.dispatchEvent(new CustomEvent("inf-expanded", { detail: detail }));
+    } else if (data.type === "canvas-block") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.block)) return;
+      var place = canvasPlace(data.block);
+      post({ type: "canvas-block-at", seq: data.seq, top: place ? place.top : undefined, height: place ? place.height : undefined });
+    } else if (data.type === "canvas-visible") {
+      if (data.document !== documentId) return;
+      canvasSeen(data);
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -864,6 +874,8 @@ ${FRAME_PRESS_SCRIPT}
       if (playing) showDemo(playing, true);
       return;
     }
+    // A canvas is panned and pinched, never read a picture at a time: its pictures open nothing.
+    if (canvasOn) return;
     var picture = target.closest("img");
     if (picture) {
       if (picture.closest("button, summary, label")) return;
@@ -1010,4 +1022,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-374HGg3lEj5U5TkNrIc9HnhqmeklB6eZRT1ftYJtvLU=";
+export const FRAME_BRIDGE_SHA256 = "sha256-S8tCn1FRfKunHrwzRqsiVnzIoJD+W9G9DyKPPIDitpI=";

@@ -63,6 +63,7 @@
   "crewmateQueued": "đang xếp hàng",
   "crewmateReport": "Báo cáo",
   "crewmateRoutedAgain": "{left} không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng {model}",
+  "crewmateRoutedByRule": "Quy tắc “Dùng khi” của {left} hiện không cho phép dùng nó, nên tác vụ này hiện dùng {model}",
   "crewmateRunning": "đang chạy…",
   "crewmateSendsTo": "tới thủy thủ",
   "crewmateShowCard": "Hiện thẻ",
@@ -85,6 +86,8 @@
   "crewmateUnreadable": "Không thể đọc cuộc trò chuyện của thủy thủ này.",
   "crewmateWaiting": "Đang chờ bạn",
   "crewmateWaitsForModel": "{left} không còn nằm ở mức nào trong Cài đặt nữa, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp",
+  "crewmateWaitsForModelByRule": "Quy tắc “Dùng khi” của {left} hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp",
   "crewmateWaitsForUpdate": "{left} không còn nằm ở mức nào trong Cài đặt nữa, và {computer} cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó",
+  "crewmateWaitsForUpdateByRule": "Quy tắc “Dùng khi” của {left} hiện không cho phép dùng nó, và {computer} cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó",
   "crewmateWorking": "Đang làm việc…"
 }

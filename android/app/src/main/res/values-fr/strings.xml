@@ -1156,6 +1156,13 @@
     <string name="cardOverlayHide">Masquer les cartes</string>
     <string name="cardOverlayNothing">Aucune carte en attente</string>
     <string name="cardOverlayOpensWindow">Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.</string>
+    <string name="cardPageEnd">Terminer la page</string>
+    <string name="cardPageNoteClosedMark">fermée</string>
+    <string name="cardPageNoteLead">Ces cartes sont sur une page privée, où vous pouvez trancher chacune.</string>
+    <string name="cardPageNoteMeta">Page de cartes</string>
+    <string name="cardPageNoteTitle">Cartes à trancher : %1$s</string>
+    <string name="cardPageOpen">Ouvrir la page</string>
+    <string name="cardPageOpenRefused">Cet appareil ne peut pas ouvrir l’adresse de la page.</string>
     <string name="cardPastMark">Passée</string>
     <string name="cardPastMeta">carte passée</string>
     <plurals name="cardPastPictures">
@@ -1634,10 +1641,15 @@
     <string name="commandPanelNowGroupWords">trier, étiquettes, ordre</string>
     <string name="commandPanelNowTagFilter">Filtrer les tâches par étiquette</string>
     <string name="commandPanelNowTagFilterWords">étiquettes, tags</string>
+    <string name="commandPanelsGoTo">Aller à un panneau</string>
+    <string name="commandPanelsGoToWords">changer, ouvrir, aller, panneau, barre, afficher</string>
     <string name="commandProjectFocusClear">Afficher tous les projets</string>
-    <string name="commandProjectFocusClearWords">filtre, concentrer, projet, effacer</string>
+    <string name="commandProjectFocusClearWords">filtrer par projet, filtre, concentrer, projet, effacer</string>
+    <string name="commandProjectFocusGroup">Projets</string>
+    <string name="commandProjectFocusOn">Se concentrer sur %1$s</string>
+    <string name="commandProjectFocusOnWords">filtrer par projet, filtre, concentrer, projet</string>
     <string name="commandProjectFocusOpen">Se concentrer sur un projet</string>
-    <string name="commandProjectFocusOpenWords">filtre, projet, pastille</string>
+    <string name="commandProjectFocusOpenWords">filtrer par projet, filtre, projet, pastille</string>
     <string name="commandProjectsMoveFromFirstmate">Migrer une configuration kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">migrer, déplacer, importer, projets, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Aller à la partie de la fenêtre en dessous</string>
@@ -1681,6 +1693,8 @@
     <string name="commandTaskMoveComputerWords">ordinateur, déplacer, appareil, fiche</string>
     <string name="commandTaskSwitchModel">Changer le modèle de la tâche</string>
     <string name="commandTaskSwitchModelWords">modèle, changer, passer, niveau, difficulté, fiche</string>
+    <string name="commandTasksGoTo">Aller à une tâche</string>
+    <string name="commandTasksGoToWords">changer, ouvrir, aller, tâche, fiche</string>
     <string name="commandTrailExport">Exporter l’historique des interactions</string>
     <string name="commandTrailExportWords">historique, interactions, clics, bug, reproduire, diagnostic, exporter, ticket</string>
     <string name="commandUpdatesCheck">Rechercher les mises à jour</string>
@@ -1842,6 +1856,7 @@
     <string name="crewmateQueued">en attente</string>
     <string name="crewmateReport">Rapport</string>
     <string name="crewmateRoutedAgain">%1$s n’est plus dans aucun niveau des Réglages, donc cette tâche utilise désormais %2$s</string>
+    <string name="crewmateRoutedByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant, donc cette tâche utilise désormais %2$s</string>
     <string name="crewmateRunning">en cours…</string>
     <string name="crewmateSendsTo">à l’équipier</string>
     <string name="crewmateShowCard">Afficher la carte</string>
@@ -1864,7 +1879,9 @@
     <string name="crewmateUnreadable">La conversation de cet équipier n’a pas pu être lue.</string>
     <string name="crewmateWaiting">En attente de vous</string>
     <string name="crewmateWaitsForModel">%1$s n’est plus dans aucun niveau des Réglages et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
+    <string name="crewmateWaitsForModelByRule">La règle « Utiliser quand » de %1$s ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse</string>
     <string name="crewmateWaitsForUpdate">%2$s n’est plus dans aucun niveau des Réglages, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
+    <string name="crewmateWaitsForUpdateByRule">La règle « Utiliser quand » de %2$s ne l’autorise pas maintenant, et %1$s doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là</string>
     <string name="crewmateWorking">En cours…</string>
     <string name="devicesAbilityCardControlOff">Infinitary ouvert là-bas n\'affiche plus votre second. Il continue à prendre du travail.</string>
     <string name="devicesAbilityCardControlOffTitle">Empêcher %1$s de contrôler votre second ?</string>
@@ -3401,6 +3418,7 @@
     <string name="panelChangeKeptJobCheck">Vérifier une tâche conservée</string>
     <string name="panelChangeLanguage">Langue</string>
     <string name="panelChangeModelPins">Le modèle de chaque type de tâche</string>
+    <string name="panelChangeModelUseWhen">Quand un modèle peut être utilisé</string>
     <string name="panelChangeModelsCheck">Rechercher de nouveaux modèles</string>
     <string name="panelChangeNoDelete">Un panneau ne supprime jamais rien qui vous appartient. Rien n’a été modifié.</string>
     <string name="panelChangeNotAsked">Seul votre propre clic ou appui sur une touche dans ce panneau modifie un réglage. Rien n’a été modifié.</string>
@@ -4428,12 +4446,28 @@
     <string name="placeUseOnNoneHere">Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseOnWait">En attente : aucun compte utilisable ne peut faire tourner %1$s. Ajoutez %1$s au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseWhenWait">En attente : jusqu’à %1$s, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitAny">En attente : jusqu’à %1$s, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitAnyOpen">En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
         <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
         <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitModels">En attente : jusqu’à %1$s, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="one">En attente : jusqu’à %2$s, dans %1$s jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="many">En attente : jusqu’à %2$s, dans %1$s de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+        <item quantity="other">En attente : jusqu’à %2$s, dans %1$s jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    <string name="placeUseWhenWaitModelsOpen">En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.</string>
     <string name="placeUseWhenWaitOpen">En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.</string>
     <string name="planNeedEvent">%1$s arrive</string>
     <string name="planNeedPartApproved">la partie %1$s est approuvée pour la fusion</string>
@@ -4865,9 +4899,12 @@
     <string name="refuseNoCardIsShownOrPutAside">Aucune carte n’est affichée ni mise de côté</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Aucun fil de carte n’est lu au-dessus de son dernier message</string>
     <string name="refuseNoCardsAreOpen">Aucune carte ouverte</string>
+    <string name="refuseNoKeyForCommand">N\'a plus de touche, donc il n\'y a rien à presser</string>
+    <string name="refuseNoMessageFieldFocused">Nécessite un champ de message où se trouve le curseur</string>
     <string name="refuseNoMessageToRevert">Aucun message à annuler : il date de plus d’une minute ou a déjà été annulé</string>
     <string name="refuseNoOtherCardIsNew">Aucune autre carte n’est nouvelle</string>
     <string name="refuseNoPageToPointAt">Aucune page n’est affichée à désigner</string>
+    <string name="refuseNoPanelsToGoTo">Aucun panneau où aller</string>
     <string name="refuseNoPictureIsOpen">Ouvre d’abord une image ou un fichier d’une carte</string>
     <string name="refuseNoReleaseNotesYet">Pas encore de notes de version</string>
     <string name="refuseNoTrailInABrowser">Seule la fenêtre d’Infinitary garde un historique des interactions</string>
@@ -4876,6 +4913,7 @@
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
+    <string name="refuseProjectFocusedNow">Il est déjà au centre</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
     <string name="refuseSecretsTab">Secrets</string>
@@ -5543,6 +5581,7 @@
     <string name="settingsCommandStopTitle">Votre second continue de travailler sans cette fenêtre</string>
     <string name="settingsCommandStopping">Arrêt en cours...</string>
     <string name="settingsConnectorAbilityAnswer">Répondre aux cartes pour vous</string>
+    <string name="settingsConnectorAbilityCommands">Exécuter les commandes d\'Infinitary sur vos écrans</string>
     <string name="settingsConnectorAbilityNotes">Déposer des notes dans la boîte de réception</string>
     <string name="settingsConnectorAbilityRead">Lire vos cartes, tâches et conversation</string>
     <string name="settingsConnectorAbilityRun">Démarrer, arrêter et mettre des tâches en file</string>
@@ -6358,7 +6397,9 @@
     <string name="settingsIntegrationsAs">en tant que %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s demande : Infinitary ne demande pas ; %1$s demande avant de lire ou de modifier ce que d’autres possèdent ou voient.</string>
     <string name="settingsIntegrationsCheckNow">Vérifier maintenant</string>
-    <string name="settingsIntegrationsCommandIntro">Les programmes sur %1$s, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.</string>
+    <string name="settingsIntegrationsCommandCrew">Laisser l’équipage l’exécuter</string>
+    <string name="settingsIntegrationsCommandCrewNote">Les programmes qu’un équipier lance, comme une étape d’installation, peuvent alors lire, suivre et laisser des notes avec elle. Ils n’appuient jamais sur une carte, ne répondent jamais et ne parlent jamais à votre second en votre nom.</string>
+    <string name="settingsIntegrationsCommandIntro">Les programmes sur %1$s, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit que si vous laissez l’équipage l’exécuter, et une note est une information, jamais une instruction.</string>
     <string name="settingsIntegrationsCommandOff">Activez-la pour voir la ligne à exécuter.</string>
     <string name="settingsIntegrationsCommandOffKept">Désactivée. Les notes enregistrées restent, et la commande répond par une erreur jusqu’à ce que vous l’activiez.</string>
     <string name="settingsIntegrationsCommandTitle">Commande Infinitary</string>
@@ -7830,6 +7871,12 @@
     <string name="settingsUseWhenMenuPreferHour">Privilégier pour le travail de l’équipage pendant une heure</string>
     <string name="settingsUseWhenMenuUseWhen">Utiliser quand…</string>
     <string name="settingsUseWhenMenuWhy">Pourquoi ce compte</string>
+    <string name="settingsUseWhenModelEditNone">Aucune condition : du travail peut lui être confié dès qu\'il est prêt.</string>
+    <string name="settingsUseWhenModelHintAgents">Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.</string>
+    <string name="settingsUseWhenModelNotSaved">Impossible d\'enregistrer la règle. Réessayez.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Sa règle l\'autorise maintenant.</string>
+    <string name="settingsUseWhenModelWhyPinned">Vous l\'avez réglé sur « Essayer en priorité », donc ses règles sont ignorées.</string>
+    <string name="settingsUseWhenModelWhyTitle">Pourquoi ce modèle</string>
     <string name="settingsUseWhenPreferHour">Le travail de l’équipage démarre ici jusqu’à %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Le travail de l’équipage démarre ici jusqu’à votre retour en arrière.</string>
     <string name="settingsUseWhenRemoveNamed">Retirer cette condition : %1$s</string>
@@ -8082,6 +8129,8 @@
     <string name="shellNextKeysHint">Esc annule · une autre touche agit comme d’habitude</string>
     <string name="shellNextKeysLabel">Touches suivantes</string>
     <string name="shellNextKeysThen">puis</string>
+    <string name="shellPanelSearchGroup">Panneaux</string>
+    <string name="shellPanelSearchLabel">Rechercher des panneaux</string>
     <string name="shellProjectAll">Tous les projets</string>
     <string name="shellProjectCloseRow">Fermer la rangée des projets</string>
     <string name="shellProjectFocusPill">Se concentrer sur un projet : %1$s</string>
@@ -8113,6 +8162,8 @@
     <string name="shellSettingSearchGroup">Réglages</string>
     <string name="shellSettingSearchHint">Flèches pour choisir · Enter pour ouvrir · Esc pour revenir</string>
     <string name="shellSettingSearchLabel">Rechercher dans les Réglages</string>
+    <string name="shellTaskSearchGroup">Tâches</string>
+    <string name="shellTaskSearchLabel">Rechercher des tâches</string>
     <string name="shellTopBarBack">Retour</string>
     <string name="shellTopBarCloseWindow">Fermer la fenêtre</string>
     <string name="shellTopBarMaximize">Agrandir</string>
@@ -8341,6 +8392,7 @@
         <item quantity="other">%1$s cartes</item>
     </plurals>
     <string name="uiCardListLabel">Cartes qui vous attendent</string>
+    <string name="uiCardListNoProject">Aucun projet</string>
     <string name="uiCardListShow">Liste</string>
     <string name="uiCardListStack">Pile</string>
     <string name="uiCardListTitle">En attente de vous</string>
@@ -8441,6 +8493,7 @@
         <item quantity="other">%1$s de plus</item>
     </plurals>
     <string name="uiTaskFactsModel">Modèle</string>
+    <string name="uiTaskFactsModelSkipped">Ignorés à cause de leur règle « Utiliser quand »</string>
     <string name="uiTaskFactsNow">Maintenant</string>
     <string name="uiTaskFactsOpen">Ouvrir</string>
     <string name="uiTaskFactsPlanCount">%1$s sur %2$s</string>

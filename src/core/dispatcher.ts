@@ -55,6 +55,7 @@ import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -311,6 +312,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
 
   const accounts = accountHandlers(services);
+  const modelRules = modelRuleHandlers(services, emit);
   const signInActions = signInActionHandlers(services, {
     stoppable,
     reapplyCustomFile: () => options.customApiFile?.reapply(),
@@ -898,7 +900,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:presence:dock", { showInDock: settings.showInDock });
       return { startAtLogin: startsAtLogin, showInDock: services.settings.getShowInDock() };
     },
-
     // Answered below, where the window that answers is known.
     "inf:view:answer": () => {
       throw new Error("A window's answer is heard only from that window.");
@@ -908,7 +909,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ownWindow?.answer(id, answer);
       return { ok: true as const };
     },
-    ...windowRunChannels(viewWindows),
+    "inf:command:op": (op, input) => services.commandRelay.run(op, input),
+    ...windowRunChannels(viewWindows, {
+      devices: () => services.devices.list(),
+      ownName: () => services.ownComputerName,
+    }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
       return { ok: true as const };
@@ -1265,6 +1270,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...signInActions,
     ...accounts,
+    ...modelRules,
     ...resetHandlers(services, host),
 
     // The sign-ins where projects live (git integration PR 1.2): the

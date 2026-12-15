@@ -42,6 +42,8 @@ export function integrationHandlers(
       services.integrationInbox.link();
       return services.integrations.changed();
     },
+    "inf:integrations:command-crew:get": () => ({ on: services.integrationInbox.crewMay }),
+    "inf:integrations:command-crew:set": (on) => services.integrationInbox.letCrew(on),
     "inf:integrations:configure": (id, patch) =>
       "runs" in patch
         ? services.integrations.editRuns(id, patch.runs, patch.expected)

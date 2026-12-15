@@ -437,6 +437,13 @@
   "cardOverlayHide": "Masquer les cartes",
   "cardOverlayNothing": "Aucune carte en attente",
   "cardOverlayOpensWindow": "Ce choix ouvre la fenêtre d’Infinitary : faites-le là-bas.",
+  "cardPageEnd": "Terminer la page",
+  "cardPageNoteClosedMark": "fermée",
+  "cardPageNoteLead": "Ces cartes sont sur une page privée, où vous pouvez trancher chacune.",
+  "cardPageNoteMeta": "Page de cartes",
+  "cardPageNoteTitle": "Cartes à trancher : {title}",
+  "cardPageOpen": "Ouvrir la page",
+  "cardPageOpenRefused": "Cet appareil ne peut pas ouvrir l’adresse de la page.",
   "cardPastMark": "Passée",
   "cardPastMeta": "carte passée",
   "cardPastPictures": {

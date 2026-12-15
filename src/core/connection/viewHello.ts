@@ -12,6 +12,8 @@ import {
   CLIENT_PROJECT_CHANGE,
   CLIENT_PROJECT_UNREAD,
   COLOR_THEME,
+  COMMANDS_ABILITY_UNREAD,
+  COMMANDS_CHANGE,
   COMPUTER_RESTARTING,
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
@@ -162,6 +164,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(readsConnector(hello.changes) ? [] : ["connectors"]),
     // A service's screens ability, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SCREENS_CHANGE) ? [] : [SCREENS_ABILITY_UNREAD]),
+    // A service's commands ability, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, COMMANDS_CHANGE) ? [] : [COMMANDS_ABILITY_UNREAD]),
     // A service's project limit, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.

@@ -87,6 +87,7 @@ import { workLoadLine } from "../placed/loadLine";
 import { answerPlacementFacts } from "../placed/placementFacts";
 import { readProcessPass } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
+import { keptShellGroups, SHELL_GROUPS_FILE } from "../placed/shellGroups";
 import { hostPlatform } from "../platform";
 import { gateHomeOrder } from "../policy/localYesOrders";
 import { createManagedPolicy } from "../policy/managedPolicy";
@@ -255,13 +256,20 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   // Each task's key as its home opened it here, once the conversations
   // have loaded (below); none before, as a computer given no work has none.
   let taskKeyOf = (_task: string): string | null => null;
+  // The one PlacedTasks of this run, which the conversations write through,
+  // so the open tasks it keeps in memory see every close (docs/helper.md).
+  const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
+  // The groups the crew's shells here start in, each the crew's while its task
+  // is open: the yes door below refuses them, and a window app here reads them
+  // from the data folder (docs/axi-commands.md, "The crew's programs").
+  const shellGroups = keptShellGroups(
+    (task) => !placedTasks.state(task).closed,
+    join(dataDir, SHELL_GROUPS_FILE),
+  );
   // The yes at this computer: its home's orders wait for its person while its own policy asks.
-  const {
-    yes: localYes,
-    shellGroups,
-    stop: stopLocalYes,
-  } = startWorkLocalYes({
+  const { yes: localYes, stop: stopLocalYes } = startWorkLocalYes({
     dataDir,
+    shellGroups,
     required: () => heldPolicy.effective.requireLocalApproval === true,
     ...(options.now ? { now: options.now } : {}),
     ...(options.notifications?.ask ? { ask: options.notifications.ask } : {}),
@@ -288,9 +296,6 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),
   });
-  // The one PlacedTasks of this run, which the conversations write through,
-  // so the open tasks it keeps in memory see every close (docs/helper.md).
-  const placedTasks = new PlacedTasks(dataDir, worktreesDirOf(dataDir));
   // What this computer's finished tasks left (docs/leftover-programs.md,
   // "What a close leaves"), which the home lists and a cleanup look acts on.
   const leftBehind = leftBehindHere({

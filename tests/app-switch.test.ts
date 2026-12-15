@@ -10,7 +10,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { BackgroundContext } from "../src/core/helper/background.ts";
 import { retireStrays, writeInstalled } from "../src/core/helper/background.ts";
@@ -297,6 +297,8 @@ function options(w: World, extra: string[] = []) {
     "3",
     "--stop-timeout",
     "10",
+    "--min-gap",
+    "0",
     ...extra,
   ];
 }
@@ -711,6 +713,83 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(bundlesIn(w.apps)).toEqual([".switch", "Infinitary.app"]);
     expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
     expect(readResult(w.apps).state).toBe("failed");
+  });
+
+  /** A load run in v1, as a worker's heavy run is: it lives under the bundle and ignores the agents' stop. */
+  function startLoadRun(w: World, seconds: number) {
+    const file = join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-run");
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `#!/bin/bash\nsleep ${seconds}\n`);
+    chmodSync(file, 0o755);
+    const child = spawn(file, [], { detached: true, stdio: "ignore" });
+    child.unref();
+    return child.pid ?? 0;
+  }
+
+  it("refuses while a load run lives in v1, prints its pid and stops nothing", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    const pid = startLoadRun(w, 30);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(2);
+    expect(r.stdout + r.stderr).toContain(String(pid));
+    expect(readResult(w.apps).state).toBe("refused");
+    const v1 = join(w.apps, "Infinitary.app");
+    expect(marker(v1)).toBe("0.8.16-fork.3");
+    expect(
+      readFileSync(join(v1, "Contents/MacOS/Infinitary.log"), "utf8").split("\n").filter(Boolean),
+    ).toHaveLength(2);
+  });
+
+  it("--wait-idle waits for the load run to end, then switches", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    startLoadRun(w, 3);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--wait-idle", "20"])]);
+
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("waiting up to 20s for load runs");
+    expect(readResult(w.apps).state).toBe("switched");
+  });
+
+  it("refuses a second switch inside --min-gap and --force skips the gap", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    mkdirSync(join(w.apps, ".switch"), { recursive: true });
+    writeFileSync(join(w.apps, ".switch/last-finished"), "");
+
+    const refused = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--min-gap", "2h"])]);
+    expect(refused.status, refused.stderr).toBe(2);
+    expect(refused.stderr).toContain("--min-gap 2h");
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
+
+    const forced = sh(w, [
+      "switch",
+      v2,
+      ...options(w, [...probe, ...facts(), "--min-gap", "2h", "--force"]),
+    ]);
+    expect(forced.status, forced.stderr + forced.stdout).toBe(0);
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
+  });
+
+  it("is not switched when the run agent will not start", async () => {
+    const { w, v2 } = setup(false);
+    await ready(w, 2);
+    const wrapper = join(w.root, "bin/launchctl-no-run");
+    writeFileSync(
+      wrapper,
+      `#!/bin/bash\n[[ "$1" == bootstrap && "$3" == *".run.plist" ]] && exit 5\nexec "${launchctl(w)}" "$@"\n`,
+    );
+    chmodSync(wrapper, 0o755);
+
+    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--launchctl", wrapper])]);
+
+    expect(r.status).not.toBe(0);
+    expect(r.stdout).toContain("could NOT start agent");
+    expect(readResult(w.apps).state).not.toBe("switched");
   });
 
   it("reverses itself once when v2 does not answer, keeping both bundles and v1's agents running", async () => {

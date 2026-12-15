@@ -558,6 +558,15 @@
   gap: 2px;
   margin-top: 2px;
 }
+/* The models a Use when rule passed over, listed under the steps. */
+.fm-task-facts .why-skipped {
+  margin-top: 6px;
+}
+.fm-task-facts .why-skipped .why-others {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
 .fm-task-facts .why-other {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 52px 32px;

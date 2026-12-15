@@ -889,6 +889,13 @@
 "cardOverlayHide" = "Скрыть карточки";
 "cardOverlayNothing" = "Нет ожидающих карточек";
 "cardOverlayOpensWindow" = "Этот выбор открывает окно Infinitary, поэтому сделайте его там.";
+"cardPageEnd" = "Завершить страницу";
+"cardPageNoteClosedMark" = "закрыта";
+"cardPageNoteLead" = "Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.";
+"cardPageNoteMeta" = "Страница карточек";
+"cardPageNoteTitle" = "Карточки для решения: %1$@";
+"cardPageOpen" = "Открыть страницу";
+"cardPageOpenRefused" = "Это устройство не может открыть адрес страницы.";
 "cardPastMark" = "Прошлая";
 "cardPastMeta" = "прошлая карточка";
 "cardPastSentLead" = "Отправлено вместе с вашим выбором:";
@@ -1307,10 +1314,15 @@
 "commandPanelNowGroupWords" = "сортировка, метки, порядок";
 "commandPanelNowTagFilter" = "Отфильтровать задачи по метке";
 "commandPanelNowTagFilterWords" = "метки, ярлык";
+"commandPanelsGoTo" = "Перейти к панели";
+"commandPanelsGoToWords" = "переключить, открыть, перейти, панель, колонка, показать";
 "commandProjectFocusClear" = "Показать все проекты";
-"commandProjectFocusClearWords" = "фильтр, фокус, проект, сбросить";
+"commandProjectFocusClearWords" = "фильтр по проекту, фильтр, фокус, проект, сбросить";
+"commandProjectFocusGroup" = "Проекты";
+"commandProjectFocusOn" = "Показать только проект %1$@";
+"commandProjectFocusOnWords" = "фильтр по проекту, фильтр, фокус, проект";
 "commandProjectFocusOpen" = "Показать только один проект";
-"commandProjectFocusOpenWords" = "фильтр, проект, плашка";
+"commandProjectFocusOpenWords" = "фильтр по проекту, фильтр, проект, плашка";
 "commandProjectsMoveFromFirstmate" = "Перенести настройку kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "перенести, миграция, импорт, проекты, firstmate, kunchenguid";
 "commandRegionsDown" = "Перейти к части окна ниже";
@@ -1354,6 +1366,8 @@
 "commandTaskMoveComputerWords" = "компьютер, mac, машина, перенести, устройство, журнал";
 "commandTaskSwitchModel" = "Сменить модель задачи";
 "commandTaskSwitchModelWords" = "модель, сменить, переключить, уровень, сложность, журнал";
+"commandTasksGoTo" = "Перейти к задаче";
+"commandTasksGoToWords" = "переключить, открыть, перейти, задача, запись";
 "commandTrailExport" = "Экспортировать историю действий";
 "commandTrailExportWords" = "история, действия, нажатия, ошибка, воспроизвести, диагностика, экспорт, issue";
 "commandUpdatesCheck" = "Проверить обновления";
@@ -1490,6 +1504,7 @@
 "crewmateQueued" = "в очереди";
 "crewmateReport" = "Отчёт";
 "crewmateRoutedAgain" = "Модели %1$@ больше нет ни на одном уровне в Настройках, поэтому эта задача теперь использует модель %2$@";
+"crewmateRoutedByRule" = "Правило «Использовать когда» модели %1$@ сейчас её не разрешает, поэтому эта задача теперь использует модель %2$@";
 "crewmateRunning" = "выполняется…";
 "crewmateSendsTo" = "члену экипажа";
 "crewmateShowCard" = "Показать карточку";
@@ -1512,7 +1527,9 @@
 "crewmateUnreadable" = "Не удалось прочитать разговор этого члена экипажа.";
 "crewmateWaiting" = "Ждёт вас";
 "crewmateWaitsForModel" = "Модели %1$@ больше нет ни на одном уровне в Настройках, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится";
+"crewmateWaitsForModelByRule" = "Правило «Использовать когда» модели %1$@ сейчас её не разрешает, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится";
 "crewmateWaitsForUpdate" = "Модели %2$@ больше нет ни на одном уровне в Настройках, а компьютеру %1$@ нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор";
+"crewmateWaitsForUpdateByRule" = "Правило «Использовать когда» модели %2$@ сейчас её не разрешает, а компьютеру %1$@ нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор";
 "crewmateWorking" = "Работает…";
 "devicesAbilityCardControlOff" = "Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.";
 "devicesAbilityCardControlOffTitle" = "Запретить компьютеру %1$@ управлять вашим старпомом?";
@@ -2834,6 +2851,7 @@
 "panelChangeKeptJobCheck" = "Проверить оставленное задание";
 "panelChangeLanguage" = "Язык";
 "panelChangeModelPins" = "Какую модель использует каждый вид задач";
+"panelChangeModelUseWhen" = "Когда можно использовать модель";
 "panelChangeModelsCheck" = "Проверить наличие новых моделей";
 "panelChangeNoDelete" = "Панель никогда не удаляет ваши данные. Ничего не изменено.";
 "panelChangeNotAsked" = "Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.";
@@ -3706,7 +3724,13 @@
 "placeUseOnNoneHere" = "Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → Интеллект.";
 "placeUseOnWait" = "Ожидание: ни один подходящий аккаунт не может выполнять работу проекта %1$@. Добавьте проект %1$@ в «Использовать в» у аккаунта в разделе Настройки → Интеллект.";
 "placeUseWhenWait" = "Ожидание: до %1$@ ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitAny" = "Ожидание: до %1$@ ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitAnyLater" = "Ожидание: до другого дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitAnyOpen" = "Ожидание: сейчас ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт или такая модель появится.";
 "placeUseWhenWaitLater" = "Ожидание: до другого дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitModels" = "Ожидание: до %1$@ ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitModelsLater" = "Ожидание: до другого дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
+"placeUseWhenWaitModelsOpen" = "Ожидание: сейчас ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такая модель появится.";
 "placeUseWhenWaitOpen" = "Ожидание: сейчас ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт появится.";
 "planNeedEvent" = "придёт %1$@";
 "planNeedPartApproved" = "часть %1$@ одобрена к слиянию";
@@ -3988,9 +4012,12 @@
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";
 "refuseNoCardThreadIsReadAboveIts" = "Ни одна переписка карточки не прокручена выше последнего сообщения";
 "refuseNoCardsAreOpen" = "Открытых карточек нет";
+"refuseNoKeyForCommand" = "Сейчас у него нет клавиши, нажимать нечего";
+"refuseNoMessageFieldFocused" = "Нужно поле сообщения с курсором";
 "refuseNoMessageToRevert" = "Нет сообщения, которое можно отозвать: прошло больше минуты или его уже отозвали";
 "refuseNoOtherCardIsNew" = "Других новых карточек нет";
 "refuseNoPageToPointAt" = "Не показана страница, на которую можно указать";
+"refuseNoPanelsToGoTo" = "Нет панелей для перехода";
 "refuseNoPictureIsOpen" = "Сначала откройте изображение или файл в карточке";
 "refuseNoReleaseNotesYet" = "Примечаний к выпуску пока нет";
 "refuseNoTrailInABrowser" = "Историю действий ведёт только окно Infinitary";
@@ -3999,6 +4026,7 @@
 "refuseNothingIsBeingFound" = "Поиск в этой карточке не идёт";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
+"refuseProjectFocusedNow" = "Он уже показан один";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
 "refuseSecretsTab" = "Секреты";
@@ -4581,6 +4609,7 @@
 "settingsCommandStopTitle" = "Ваш старпом работает и без этого окна";
 "settingsCommandStopping" = "Остановка…";
 "settingsConnectorAbilityAnswer" = "Отвечать на карточки за вас";
+"settingsConnectorAbilityCommands" = "Выполнять команды Infinitary на ваших экранах";
 "settingsConnectorAbilityNotes" = "Оставлять заметки во входящих";
 "settingsConnectorAbilityRead" = "Читать ваши карточки, задачи и разговор";
 "settingsConnectorAbilityRun" = "Запускать, останавливать и ставить в очередь задачи";
@@ -5321,7 +5350,9 @@
 "settingsIntegrationsAs" = "как %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ спрашивает: Infinitary не спрашивает; %1$@ спрашивает, прежде чем читать или изменять то, чем владеют или что видят другие.";
 "settingsIntegrationsCheckNow" = "Проверить сейчас";
-"settingsIntegrationsCommandIntro" = "Программы, которые запускает %1$@, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.";
+"settingsIntegrationsCommandCrew" = "Разрешить экипажу запускать её";
+"settingsIntegrationsCommandCrewNote" = "Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.";
+"settingsIntegrationsCommandIntro" = "Программы, которые запускает %1$@, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа получает её, только если вы разрешите экипажу запускать её, а заметка — это информация, но никогда не инструкция.";
 "settingsIntegrationsCommandOff" = "Включите её, чтобы увидеть строку для запуска.";
 "settingsIntegrationsCommandOffKept" = "Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.";
 "settingsIntegrationsCommandTitle" = "Команда Infinitary";
@@ -6658,6 +6689,12 @@
 "settingsUseWhenMenuPreferHour" = "Предпочитать для экипажа на час";
 "settingsUseWhenMenuUseWhen" = "Использовать когда…";
 "settingsUseWhenMenuWhy" = "Почему этот аккаунт";
+"settingsUseWhenModelEditNone" = "Без условий: ей можно отдавать работу, когда она готова.";
+"settingsUseWhenModelHintAgents" = "Считает членов экипажа и ревью, работающих на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.";
+"settingsUseWhenModelNotSaved" = "Не удалось сохранить правило. Попробуйте ещё раз.";
+"settingsUseWhenModelWhyAllowed" = "Её правило разрешает её сейчас.";
+"settingsUseWhenModelWhyPinned" = "Вы выбрали для неё «Пробовать первой», поэтому её правила пропускаются.";
+"settingsUseWhenModelWhyTitle" = "Почему эта модель";
 "settingsUseWhenPreferHour" = "До %1$@ работа экипажа начинается здесь.";
 "settingsUseWhenPreferSwitched" = "Пока вы не вернёте прежний порядок, работа экипажа начинается здесь.";
 "settingsUseWhenRemoveNamed" = "Удалить это условие: %1$@";
@@ -6895,6 +6932,8 @@
 "shellNextKeysHint" = "Esc — отмена · другие клавиши работают как обычно";
 "shellNextKeysLabel" = "Следующие клавиши";
 "shellNextKeysThen" = "затем";
+"shellPanelSearchGroup" = "Панели";
+"shellPanelSearchLabel" = "Поиск панелей";
 "shellProjectAll" = "Все проекты";
 "shellProjectCloseRow" = "Закрыть строку проектов";
 "shellProjectFocusPill" = "Фокус на проекте: %1$@";
@@ -6921,6 +6960,8 @@
 "shellSettingSearchGroup" = "Настройки";
 "shellSettingSearchHint" = "Стрелки — выбор · Enter — открыть · Escape — назад";
 "shellSettingSearchLabel" = "Поиск настроек";
+"shellTaskSearchGroup" = "Задачи";
+"shellTaskSearchLabel" = "Поиск задач";
 "shellTopBarBack" = "Назад";
 "shellTopBarCloseWindow" = "Закрыть окно";
 "shellTopBarMaximize" = "Развернуть";
@@ -7129,6 +7170,7 @@
 "uiCardKindNote" = "Заметка";
 "uiCardKindTask" = "Задача";
 "uiCardListLabel" = "Карточки, которые ждут вас";
+"uiCardListNoProject" = "Без проекта";
 "uiCardListShow" = "Список";
 "uiCardListStack" = "Стопка";
 "uiCardListTitle" = "Ждут вас";
@@ -7214,6 +7256,7 @@
 "uiTaskFactsChecks" = "Проверки";
 "uiTaskFactsDifficulty" = "Сложность";
 "uiTaskFactsModel" = "Модель";
+"uiTaskFactsModelSkipped" = "Пропущены правилом «Использовать когда»";
 "uiTaskFactsNow" = "Сейчас";
 "uiTaskFactsOpen" = "Открыть";
 "uiTaskFactsPlanCount" = "%1$@ из %2$@";

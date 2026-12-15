@@ -889,6 +889,13 @@
 "cardOverlayHide" = "隐藏卡片";
 "cardOverlayNothing" = "没有等待中的卡片";
 "cardOverlayOpensWindow" = "这个选项会打开 Infinitary 的窗口，请在那里选择。";
+"cardPageEnd" = "结束页面";
+"cardPageNoteClosedMark" = "已关闭";
+"cardPageNoteLead" = "这些卡片在同一个私密页面上，你可以在那里逐张决定。";
+"cardPageNoteMeta" = "卡片页面";
+"cardPageNoteTitle" = "待决定的卡片：%1$@";
+"cardPageOpen" = "打开页面";
+"cardPageOpenRefused" = "此设备无法打开该页面的地址。";
 "cardPastMark" = "过往";
 "cardPastMeta" = "过往卡片";
 "cardPastSentLead" = "已随你的选择发送：";
@@ -1307,10 +1314,15 @@
 "commandPanelNowGroupWords" = "排序, 标签, 顺序";
 "commandPanelNowTagFilter" = "按标签筛选任务";
 "commandPanelNowTagFilterWords" = "标签, 分类";
+"commandPanelsGoTo" = "前往面板";
+"commandPanelsGoToWords" = "切换, 打开, 跳转, 面板, 侧栏, 显示";
 "commandProjectFocusClear" = "显示所有项目";
-"commandProjectFocusClearWords" = "筛选, 聚焦, 项目, 清除";
+"commandProjectFocusClearWords" = "按项目筛选, 筛选, 聚焦, 项目, 清除";
+"commandProjectFocusGroup" = "项目";
+"commandProjectFocusOn" = "聚焦于 %1$@";
+"commandProjectFocusOnWords" = "按项目筛选, 筛选, 聚焦, 项目";
 "commandProjectFocusOpen" = "聚焦于一个项目";
-"commandProjectFocusOpenWords" = "筛选, 项目, 标签";
+"commandProjectFocusOpenWords" = "按项目筛选, 筛选, 项目, 标签";
 "commandProjectsMoveFromFirstmate" = "迁移 kunchenguid/firstmate 配置";
 "commandProjectsMoveFromFirstmateWords" = "迁移, 导入, 迁入, 项目, firstmate, kunchenguid";
 "commandRegionsDown" = "前往窗口下方的部分";
@@ -1354,6 +1366,8 @@
 "commandTaskMoveComputerWords" = "电脑, 计算机, 设备, 移动, 迁移, 记录";
 "commandTaskSwitchModel" = "切换任务的模型";
 "commandTaskSwitchModelWords" = "模型, 切换, 更改, 级别, 难度, 记录";
+"commandTasksGoTo" = "前往任务";
+"commandTasksGoToWords" = "切换, 打开, 跳转, 任务, 记录";
 "commandTrailExport" = "导出操作轨迹";
 "commandTrailExportWords" = "轨迹, 操作, 点击, 错误, 重现, 诊断, 导出, 议题";
 "commandUpdatesCheck" = "检查更新";
@@ -1490,6 +1504,7 @@
 "crewmateQueued" = "排队中";
 "crewmateReport" = "汇报";
 "crewmateRoutedAgain" = "%1$@ 已不在设置中的任何级别里，所以这个任务现在改用 %2$@";
+"crewmateRoutedByRule" = "%1$@ 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 %2$@";
 "crewmateRunning" = "运行中…";
 "crewmateSendsTo" = "发给船员";
 "crewmateShowCard" = "显示卡片";
@@ -1512,7 +1527,9 @@
 "crewmateUnreadable" = "无法读取这名船员的对话。";
 "crewmateWaiting" = "等你处理";
 "crewmateWaitsForModel" = "%1$@ 已不在设置中的任何级别里，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手";
+"crewmateWaitsForModelByRule" = "%1$@ 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手";
 "crewmateWaitsForUpdate" = "%2$@ 已不在设置中的任何级别里，而 %1$@ 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时";
+"crewmateWaitsForUpdateByRule" = "%2$@ 的“使用时机”规则现在不允许使用它，而 %1$@ 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时";
 "crewmateWorking" = "处理中…";
 "devicesAbilityCardControlOff" = "在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允许 %1$@ 控制你的大副？";
@@ -2834,6 +2851,7 @@
 "panelChangeKeptJobCheck" = "检查保留的作业";
 "panelChangeLanguage" = "语言";
 "panelChangeModelPins" = "每类任务使用的模型";
+"panelChangeModelUseWhen" = "模型何时可以使用";
 "panelChangeModelsCheck" = "检查新模型";
 "panelChangeNoDelete" = "面板从不删除你的任何内容。没有任何更改。";
 "panelChangeNotAsked" = "只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。";
@@ -3706,7 +3724,13 @@
 "placeUseOnNoneHere" = "这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。";
 "placeUseOnWait" = "等待中：可用的账户都不能运行 %1$@。在 设置 → 智能 中把 %1$@ 加入某个账户的“用于”。";
 "placeUseWhenWait" = "等待中：在 %1$@ 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAny" = "等待中：在 %1$@ 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyLater" = "等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitAnyOpen" = "等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。";
 "placeUseWhenWaitLater" = "等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModels" = "等待中：在 %1$@ 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsLater" = "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
+"placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。";
 "planNeedEvent" = "%1$@到来";
 "planNeedPartApproved" = "第 %1$@ 部分获准合并";
@@ -3988,9 +4012,12 @@
 "refuseNoCardIsShownOrPutAside" = "没有显示或放到一边的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "没有哪张卡片的讨论停在最新消息之上";
 "refuseNoCardsAreOpen" = "没有打开的卡片";
+"refuseNoKeyForCommand" = "现在没有按键，所以无从按下";
+"refuseNoMessageFieldFocused" = "需要光标所在的消息输入框";
 "refuseNoMessageToRevert" = "没有可撤回的消息：已超过一分钟或已经撤回";
 "refuseNoOtherCardIsNew" = "没有其他新卡片";
 "refuseNoPageToPointAt" = "没有可指向的页面";
+"refuseNoPanelsToGoTo" = "没有可前往的面板";
 "refuseNoPictureIsOpen" = "请先打开卡片中的图片或文件";
 "refuseNoReleaseNotesYet" = "还没有发布说明";
 "refuseNoTrailInABrowser" = "只有 Infinitary 的窗口会保留操作轨迹";
@@ -3999,6 +4026,7 @@
 "refuseNothingIsBeingFound" = "此卡片中没有正在查找的内容";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能推迟未结束的卡片";
 "refuseOnlyOneFirstMate" = "这里只有一位大副";
+"refuseProjectFocusedNow" = "已在聚焦";
 "refuseRunbooksFolderOn" = "你的操作手册文件夹在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "此版本不包含机密功能";
 "refuseSecretsTab" = "机密";
@@ -4581,6 +4609,7 @@
 "settingsCommandStopTitle" = "没有这个窗口，你的大副也会继续工作";
 "settingsCommandStopping" = "正在停止...";
 "settingsConnectorAbilityAnswer" = "替你回答卡片";
+"settingsConnectorAbilityCommands" = "在你的屏幕上运行 Infinitary 命令";
 "settingsConnectorAbilityNotes" = "在收件箱留下备注";
 "settingsConnectorAbilityRead" = "读取你的卡片、任务和对话";
 "settingsConnectorAbilityRun" = "启动、停止和排队任务";
@@ -5321,7 +5350,9 @@
 "settingsIntegrationsAs" = "以 %1$@ 身份";
 "settingsIntegrationsAskerLine" = "%1$@ 询问：Infinitary 不再询问；在读取或更改他人拥有或可见的内容之前，%1$@ 会询问你。";
 "settingsIntegrationsCheckNow" = "立即检查";
-"settingsIntegrationsCommandIntro" = "%1$@ 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。船员永远拿不到它，而且便条只是信息，从来不是指令。";
+"settingsIntegrationsCommandCrew" = "允许船员运行";
+"settingsIntegrationsCommandCrewNote" = "船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。";
+"settingsIntegrationsCommandIntro" = "%1$@ 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。只有在你允许船员运行时，船员才能用它，而且便条只是信息，从来不是指令。";
 "settingsIntegrationsCommandOff" = "开启后即可看到要运行的命令行。";
 "settingsIntegrationsCommandOffKept" = "已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。";
 "settingsIntegrationsCommandTitle" = "Infinitary 命令";
@@ -6658,6 +6689,12 @@
 "settingsUseWhenMenuPreferHour" = "优先用于船员工作一小时";
 "settingsUseWhenMenuUseWhen" = "使用时机…";
 "settingsUseWhenMenuWhy" = "为何用这个账户";
+"settingsUseWhenModelEditNone" = "没有条件：只要准备就绪，就可以把工作分配给它。";
+"settingsUseWhenModelHintAgents" = "统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。";
+"settingsUseWhenModelNotSaved" = "无法保存规则。请重试。";
+"settingsUseWhenModelWhyAllowed" = "它的规则现在允许使用。";
+"settingsUseWhenModelWhyPinned" = "你把它设为“优先尝试”，所以它的规则会被跳过。";
+"settingsUseWhenModelWhyTitle" = "为什么选这个模型";
 "settingsUseWhenPreferHour" = "到 %1$@ 为止，船员工作都从这里开始。";
 "settingsUseWhenPreferSwitched" = "直到你切换回来，船员工作都从这里开始。";
 "settingsUseWhenRemoveNamed" = "删除此条件：%1$@";
@@ -6895,6 +6932,8 @@
 "shellNextKeysHint" = "Esc 取消 · 其他按键照常生效";
 "shellNextKeysLabel" = "后续按键";
 "shellNextKeysThen" = "然后";
+"shellPanelSearchGroup" = "面板";
+"shellPanelSearchLabel" = "搜索面板";
 "shellProjectAll" = "所有项目";
 "shellProjectCloseRow" = "关闭项目栏";
 "shellProjectFocusPill" = "聚焦于一个项目：%1$@";
@@ -6921,6 +6960,8 @@
 "shellSettingSearchGroup" = "设置";
 "shellSettingSearchHint" = "方向键选择 · Enter 打开 · Escape 返回";
 "shellSettingSearchLabel" = "搜索设置";
+"shellTaskSearchGroup" = "任务";
+"shellTaskSearchLabel" = "搜索任务";
 "shellTopBarBack" = "返回";
 "shellTopBarCloseWindow" = "关闭窗口";
 "shellTopBarMaximize" = "最大化";
@@ -7129,6 +7170,7 @@
 "uiCardKindNote" = "便笺";
 "uiCardKindTask" = "任务";
 "uiCardListLabel" = "等你处理的卡片";
+"uiCardListNoProject" = "无项目";
 "uiCardListShow" = "列表";
 "uiCardListStack" = "卡片堆";
 "uiCardListTitle" = "等你处理";
@@ -7214,6 +7256,7 @@
 "uiTaskFactsChecks" = "检查";
 "uiTaskFactsDifficulty" = "难度";
 "uiTaskFactsModel" = "模型";
+"uiTaskFactsModelSkipped" = "因“使用时机”规则被跳过的模型";
 "uiTaskFactsNow" = "当前";
 "uiTaskFactsOpen" = "打开";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";

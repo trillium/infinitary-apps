@@ -889,6 +889,13 @@
 "cardOverlayHide" = "Ẩn các thẻ";
 "cardOverlayNothing" = "Không có thẻ nào đang chờ";
 "cardOverlayOpensWindow" = "Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.";
+"cardPageEnd" = "Kết thúc trang";
+"cardPageNoteClosedMark" = "đã đóng";
+"cardPageNoteLead" = "Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.";
+"cardPageNoteMeta" = "Trang thẻ";
+"cardPageNoteTitle" = "Thẻ cần quyết định: %1$@";
+"cardPageOpen" = "Mở trang";
+"cardPageOpenRefused" = "Thiết bị này không mở được địa chỉ của trang.";
 "cardPastMark" = "Đã qua";
 "cardPastMeta" = "thẻ đã qua";
 "cardPastSentLead" = "Đã gửi cùng lựa chọn của bạn:";
@@ -1307,10 +1314,15 @@
 "commandPanelNowGroupWords" = "sắp xếp, nhãn, thứ tự";
 "commandPanelNowTagFilter" = "Lọc tác vụ theo nhãn";
 "commandPanelNowTagFilterWords" = "nhãn";
+"commandPanelsGoTo" = "Đi tới một bảng";
+"commandPanelsGoToWords" = "chuyển, mở, nhảy tới, bảng, thanh, hiện";
 "commandProjectFocusClear" = "Hiện tất cả dự án";
-"commandProjectFocusClearWords" = "lọc, tập trung, dự án, xóa lọc";
+"commandProjectFocusClearWords" = "lọc theo dự án, lọc, tập trung, dự án, xóa lọc";
+"commandProjectFocusGroup" = "Dự án";
+"commandProjectFocusOn" = "Tập trung vào %1$@";
+"commandProjectFocusOnWords" = "lọc theo dự án, lọc, tập trung, dự án";
 "commandProjectFocusOpen" = "Tập trung vào một dự án";
-"commandProjectFocusOpenWords" = "lọc, dự án, thẻ lọc";
+"commandProjectFocusOpenWords" = "lọc theo dự án, lọc, dự án, thẻ lọc";
 "commandProjectsMoveFromFirstmate" = "Chuyển thiết lập kunchenguid/firstmate sang đây";
 "commandProjectsMoveFromFirstmateWords" = "chuyển, di chuyển, nhập, dự án, firstmate, kunchenguid";
 "commandRegionsDown" = "Đi tới phần cửa sổ bên dưới";
@@ -1354,6 +1366,8 @@
 "commandTaskMoveComputerWords" = "máy tính, mac, di chuyển, thiết bị, hồ sơ";
 "commandTaskSwitchModel" = "Chuyển mô hình của tác vụ";
 "commandTaskSwitchModelWords" = "mô hình, chuyển, đổi, mức, độ khó, hồ sơ";
+"commandTasksGoTo" = "Đi tới một tác vụ";
+"commandTasksGoToWords" = "chuyển, mở, nhảy tới, tác vụ, hồ sơ";
 "commandTrailExport" = "Xuất lịch sử thao tác";
 "commandTrailExportWords" = "lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề";
 "commandUpdatesCheck" = "Kiểm tra bản cập nhật";
@@ -1490,6 +1504,7 @@
 "crewmateQueued" = "đang xếp hàng";
 "crewmateReport" = "Báo cáo";
 "crewmateRoutedAgain" = "%1$@ không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$@";
+"crewmateRoutedByRule" = "Quy tắc “Dùng khi” của %1$@ hiện không cho phép dùng nó, nên tác vụ này hiện dùng %2$@";
 "crewmateRunning" = "đang chạy…";
 "crewmateSendsTo" = "tới thủy thủ";
 "crewmateShowCard" = "Hiện thẻ";
@@ -1512,7 +1527,9 @@
 "crewmateUnreadable" = "Không thể đọc cuộc trò chuyện của thủy thủ này.";
 "crewmateWaiting" = "Đang chờ bạn";
 "crewmateWaitsForModel" = "%1$@ không còn nằm ở mức nào trong Cài đặt nữa, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp";
+"crewmateWaitsForModelByRule" = "Quy tắc “Dùng khi” của %1$@ hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp";
 "crewmateWaitsForUpdate" = "%2$@ không còn nằm ở mức nào trong Cài đặt nữa, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
+"crewmateWaitsForUpdateByRule" = "Quy tắc “Dùng khi” của %2$@ hiện không cho phép dùng nó, và %1$@ cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó";
 "crewmateWorking" = "Đang làm việc…";
 "devicesAbilityCardControlOff" = "Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.";
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";
@@ -2834,6 +2851,7 @@
 "panelChangeKeptJobCheck" = "Kiểm tra một công việc đã lưu";
 "panelChangeLanguage" = "Ngôn ngữ";
 "panelChangeModelPins" = "Mô hình mà từng loại tác vụ sử dụng";
+"panelChangeModelUseWhen" = "Khi nào được dùng một mô hình";
 "panelChangeModelsCheck" = "Kiểm tra mô hình mới";
 "panelChangeNoDelete" = "Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.";
 "panelChangeNotAsked" = "Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.";
@@ -3706,7 +3724,13 @@
 "placeUseOnNoneHere" = "Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.";
 "placeUseOnWait" = "Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$@. Hãy thêm %1$@ vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.";
 "placeUseWhenWait" = "Đang chờ: đến %1$@, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitAny" = "Đang chờ: đến %1$@, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitAnyLater" = "Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitAnyOpen" = "Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.";
 "placeUseWhenWaitLater" = "Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitModels" = "Đang chờ: đến %1$@, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitModelsLater" = "Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
+"placeUseWhenWaitModelsOpen" = "Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.";
 "placeUseWhenWaitOpen" = "Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.";
 "planNeedEvent" = "%1$@ xuất hiện";
 "planNeedPartApproved" = "phần %1$@ được phê duyệt gộp";
@@ -3988,9 +4012,12 @@
 "refuseNoCardIsShownOrPutAside" = "Không có thẻ nào đang hiển thị hoặc được gác lại";
 "refuseNoCardThreadIsReadAboveIts" = "Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất";
 "refuseNoCardsAreOpen" = "Không có thẻ nào đang mở";
+"refuseNoKeyForCommand" = "Hiện không có phím, nên không có gì để bấm";
+"refuseNoMessageFieldFocused" = "Cần một ô tin nhắn đang có con trỏ";
 "refuseNoMessageToRevert" = "Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi";
 "refuseNoOtherCardIsNew" = "Không có thẻ mới nào khác";
 "refuseNoPageToPointAt" = "Không có trang nào đang hiển thị để chỉ vào";
+"refuseNoPanelsToGoTo" = "Không có bảng để đi tới";
 "refuseNoPictureIsOpen" = "Hãy mở một ảnh hoặc tệp trong thẻ trước";
 "refuseNoReleaseNotesYet" = "Chưa có ghi chú phát hành";
 "refuseNoTrailInABrowser" = "Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác";
@@ -3999,6 +4026,7 @@
 "refuseNothingIsBeingFound" = "Không có nội dung nào đang được tìm trong thẻ này";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
+"refuseProjectFocusedNow" = "Dự án này đang được tập trung";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
 "refuseSecretsTab" = "Bí mật";
@@ -4581,6 +4609,7 @@
 "settingsCommandStopTitle" = "Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này";
 "settingsCommandStopping" = "Đang dừng…";
 "settingsConnectorAbilityAnswer" = "Trả lời thẻ thay bạn";
+"settingsConnectorAbilityCommands" = "Chạy lệnh Infinitary trên các màn hình của bạn";
 "settingsConnectorAbilityNotes" = "Thả ghi chú vào hộp thư đến";
 "settingsConnectorAbilityRead" = "Đọc thẻ, tác vụ và cuộc trò chuyện của bạn";
 "settingsConnectorAbilityRun" = "Bắt đầu, dừng và xếp hàng tác vụ";
@@ -5321,7 +5350,9 @@
 "settingsIntegrationsAs" = "dưới tên %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ hỏi: Infinitary không hỏi; %1$@ hỏi trước khi đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy.";
 "settingsIntegrationsCheckNow" = "Kiểm tra ngay";
-"settingsIntegrationsCommandIntro" = "Các chương trình trên %1$@ và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.";
+"settingsIntegrationsCommandCrew" = "Cho thủy thủ đoàn chạy lệnh";
+"settingsIntegrationsCommandCrewNote" = "Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.";
+"settingsIntegrationsCommandIntro" = "Các chương trình trên %1$@ và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ chỉ được cấp lệnh này khi bạn cho thủy thủ đoàn chạy lệnh, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.";
 "settingsIntegrationsCommandOff" = "Bật lên để xem dòng lệnh cần chạy.";
 "settingsIntegrationsCommandOffKept" = "Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.";
 "settingsIntegrationsCommandTitle" = "Lệnh Infinitary";
@@ -6658,6 +6689,12 @@
 "settingsUseWhenMenuPreferHour" = "Ưu tiên cho công việc thủy thủ đoàn trong một giờ";
 "settingsUseWhenMenuUseWhen" = "Dùng khi…";
 "settingsUseWhenMenuWhy" = "Vì sao tài khoản này";
+"settingsUseWhenModelEditNone" = "Không có điều kiện: có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.";
+"settingsUseWhenModelHintAgents" = "Đếm các thủy thủ và lượt rà soát đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.";
+"settingsUseWhenModelNotSaved" = "Không lưu được quy tắc. Vui lòng thử lại.";
+"settingsUseWhenModelWhyAllowed" = "Quy tắc của nó cho phép dùng ngay bây giờ.";
+"settingsUseWhenModelWhyPinned" = "Bạn đã đặt nó là “Thử trước”, nên quy tắc của nó được bỏ qua.";
+"settingsUseWhenModelWhyTitle" = "Vì sao chọn mô hình này";
 "settingsUseWhenPreferHour" = "Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$@.";
 "settingsUseWhenPreferSwitched" = "Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.";
 "settingsUseWhenRemoveNamed" = "Xóa điều kiện này: %1$@";
@@ -6895,6 +6932,8 @@
 "shellNextKeysHint" = "Esc hủy · phím khác hoạt động như bình thường";
 "shellNextKeysLabel" = "Phím tiếp theo";
 "shellNextKeysThen" = "rồi";
+"shellPanelSearchGroup" = "Bảng";
+"shellPanelSearchLabel" = "Tìm bảng";
 "shellProjectAll" = "Tất cả dự án";
 "shellProjectCloseRow" = "Đóng hàng dự án";
 "shellProjectFocusPill" = "Tập trung vào một dự án: %1$@";
@@ -6921,6 +6960,8 @@
 "shellSettingSearchGroup" = "Cài đặt";
 "shellSettingSearchHint" = "Phím mũi tên chọn · Enter mở · Escape quay lại";
 "shellSettingSearchLabel" = "Tìm trong Cài đặt";
+"shellTaskSearchGroup" = "Tác vụ";
+"shellTaskSearchLabel" = "Tìm tác vụ";
 "shellTopBarBack" = "Quay lại";
 "shellTopBarCloseWindow" = "Đóng cửa sổ";
 "shellTopBarMaximize" = "Phóng to";
@@ -7129,6 +7170,7 @@
 "uiCardKindNote" = "Ghi chú";
 "uiCardKindTask" = "Tác vụ";
 "uiCardListLabel" = "Các thẻ đang chờ bạn";
+"uiCardListNoProject" = "Không thuộc dự án nào";
 "uiCardListShow" = "Danh sách";
 "uiCardListStack" = "Xếp chồng";
 "uiCardListTitle" = "Đang chờ bạn";
@@ -7214,6 +7256,7 @@
 "uiTaskFactsChecks" = "Các kiểm tra";
 "uiTaskFactsDifficulty" = "Độ khó";
 "uiTaskFactsModel" = "Mô hình";
+"uiTaskFactsModelSkipped" = "Bị bỏ qua bởi quy tắc “Dùng khi”";
 "uiTaskFactsNow" = "Hiện tại";
 "uiTaskFactsOpen" = "Mở";
 "uiTaskFactsPlanCount" = "%1$@ / %2$@";

@@ -942,9 +942,10 @@ function place(from: string, to: string): void {
 }
 
 /** Whether a first mate answers at this data folder's local door now. */
-async function firstMateAnswers(doorDir: string): Promise<boolean> {
+export async function firstMateAnswers(doorDir: string): Promise<boolean> {
   const door = readLocalDoor(doorDir);
-  if (!door) return false;
+  // A window app's own door opens this folder too, and answers no first mate.
+  if (!door || door.window) return false;
   const [host, port] = door.address.split(":");
   return new Promise((resolve) => {
     const socket = connect({ host, port: Number(port) });

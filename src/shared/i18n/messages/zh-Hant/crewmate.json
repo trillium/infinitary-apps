@@ -63,6 +63,7 @@
   "crewmateQueued": "已排入佇列",
   "crewmateReport": "回報",
   "crewmateRoutedAgain": "{left} 已不在設定中的任何等級裡，所以這個任務現在改用 {model}",
+  "crewmateRoutedByRule": "{left} 的「使用時機」規則現在不允許使用它，所以這個任務現在改用 {model}",
   "crewmateRunning": "執行中…",
   "crewmateSendsTo": "給船員",
   "crewmateShowCard": "顯示卡片",
@@ -85,6 +86,8 @@
   "crewmateUnreadable": "無法讀取這位船員的對話。",
   "crewmateWaiting": "等你處理",
   "crewmateWaitsForModel": "{left} 已不在設定中的任何等級裡，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手",
+  "crewmateWaitsForModelByRule": "{left} 的「使用時機」規則現在不允許使用它，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手",
   "crewmateWaitsForUpdate": "{left} 已不在設定中的任何等級裡，而 {computer} 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時",
+  "crewmateWaitsForUpdateByRule": "{left} 的「使用時機」規則現在不允許使用它，而 {computer} 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時",
   "crewmateWorking": "處理中…"
 }

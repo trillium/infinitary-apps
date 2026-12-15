@@ -889,6 +889,13 @@
 "cardOverlayHide" = "Hide the cards";
 "cardOverlayNothing" = "No cards waiting";
 "cardOverlayOpensWindow" = "This choice opens Infinitary’s window, so make it there.";
+"cardPageEnd" = "End the page";
+"cardPageNoteClosedMark" = "closed";
+"cardPageNoteLead" = "These cards are on one private page, where you can decide each one.";
+"cardPageNoteMeta" = "Card page";
+"cardPageNoteTitle" = "Cards to decide: %1$@";
+"cardPageOpen" = "Open the page";
+"cardPageOpenRefused" = "This device cannot open the page’s address.";
 "cardPastMark" = "Past";
 "cardPastMeta" = "past card";
 "cardPastSentLead" = "Sent with your choice:";
@@ -1307,10 +1314,15 @@
 "commandPanelNowGroupWords" = "sort, tags, order";
 "commandPanelNowTagFilter" = "Filter tasks by tag";
 "commandPanelNowTagFilterWords" = "tags, label";
+"commandPanelsGoTo" = "Go to a panel";
+"commandPanelsGoToWords" = "switch, open, jump, panel, rail, show";
 "commandProjectFocusClear" = "Show all projects";
-"commandProjectFocusClearWords" = "filter, focus, project, clear";
+"commandProjectFocusClearWords" = "filter by project, focus, clear";
+"commandProjectFocusGroup" = "Projects";
+"commandProjectFocusOn" = "Focus on %1$@";
+"commandProjectFocusOnWords" = "filter by project, focus, show only";
 "commandProjectFocusOpen" = "Focus on a project";
-"commandProjectFocusOpenWords" = "filter, project, pill";
+"commandProjectFocusOpenWords" = "filter by project, pill";
 "commandProjectsMoveFromFirstmate" = "Migrate a kunchenguid/firstmate setup";
 "commandProjectsMoveFromFirstmateWords" = "move, migrate, import, projects, firstmate, kunchenguid";
 "commandRegionsDown" = "Go to the part of the window below";
@@ -1354,6 +1366,8 @@
 "commandTaskMoveComputerWords" = "computer, mac, machine, move, device, record";
 "commandTaskSwitchModel" = "Switch the task's model";
 "commandTaskSwitchModelWords" = "model, switch, change, level, difficulty, record";
+"commandTasksGoTo" = "Go to a task";
+"commandTasksGoToWords" = "switch, open, jump, task, record";
 "commandTrailExport" = "Export interaction trail";
 "commandTrailExportWords" = "trail, interaction, presses, clicks, bug, replay, diagnostics, export, issue";
 "commandUpdatesCheck" = "Check for updates";
@@ -1490,6 +1504,7 @@
 "crewmateQueued" = "queued";
 "crewmateReport" = "Report";
 "crewmateRoutedAgain" = "%1$@ is on no level in Settings any more, so this task now uses %2$@";
+"crewmateRoutedByRule" = "%1$@'s Use when rule does not allow it now, so this task now uses %2$@";
 "crewmateRunning" = "running…";
 "crewmateSendsTo" = "to the crewmate";
 "crewmateShowCard" = "Show the card";
@@ -1512,7 +1527,9 @@
 "crewmateUnreadable" = "This crewmate's session could not be read.";
 "crewmateWaiting" = "Waiting on you";
 "crewmateWaitsForModel" = "%1$@ is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can";
+"crewmateWaitsForModelByRule" = "%1$@'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can";
 "crewmateWaitsForUpdate" = "%2$@ is on no level in Settings any more, and %1$@ needs an update before this task can move to another model there, so it waits until then";
+"crewmateWaitsForUpdateByRule" = "%2$@'s Use when rule does not allow it now, and %1$@ needs an update before this task can move to another model there, so it waits until then";
 "crewmateWorking" = "Working…";
 "devicesAbilityCardControlOff" = "Infinitary open there stops showing your first mate. It keeps taking work.";
 "devicesAbilityCardControlOffTitle" = "Stop %1$@ controlling your first mate?";
@@ -2834,6 +2851,7 @@
 "panelChangeKeptJobCheck" = "Check a kept job";
 "panelChangeLanguage" = "Language";
 "panelChangeModelPins" = "Which model each kind of task uses";
+"panelChangeModelUseWhen" = "When a model may be used";
 "panelChangeModelsCheck" = "Check for new models";
 "panelChangeNoDelete" = "A panel never deletes anything of yours. Nothing was changed.";
 "panelChangeNotAsked" = "Only your own click or key press in this panel changes a setting. Nothing was changed.";
@@ -3706,7 +3724,13 @@
 "placeUseOnNoneHere" = "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.";
 "placeUseOnWait" = "Waiting: no account it could use may run %1$@. Add %1$@ to an account's Use on in Settings → Intelligence.";
 "placeUseWhenWait" = "Waiting: no account it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitAny" = "Waiting: no account or model it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitAnyLater" = "Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitAnyOpen" = "Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitLater" = "Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitModels" = "Waiting: no model it could use is allowed to run this by its Use when rules until %1$@. It starts by itself then.";
+"placeUseWhenWaitModelsLater" = "Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
+"placeUseWhenWaitModelsOpen" = "Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitOpen" = "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "planNeedEvent" = "%1$@ arrives";
 "planNeedPartApproved" = "part %1$@ is approved to merge";
@@ -3988,9 +4012,12 @@
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
 "refuseNoCardsAreOpen" = "No cards are open";
+"refuseNoKeyForCommand" = "Has no key now, so there is nothing to press";
+"refuseNoMessageFieldFocused" = "Needs a message field with the caret in it";
 "refuseNoMessageToRevert" = "No message to revert: it is past a minute old or already reverted";
 "refuseNoOtherCardIsNew" = "No other card is new";
 "refuseNoPageToPointAt" = "No page is shown to point at";
+"refuseNoPanelsToGoTo" = "No panels to go to";
 "refuseNoPictureIsOpen" = "Open a picture or a file in a card first";
 "refuseNoReleaseNotesYet" = "No release notes yet";
 "refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
@@ -3999,6 +4026,7 @@
 "refuseNothingIsBeingFound" = "Nothing is being found in this card";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
+"refuseProjectFocusedNow" = "It is focused now";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
 "refuseSecretsTab" = "Secrets";
@@ -4581,6 +4609,7 @@
 "settingsCommandStopTitle" = "Your first mate keeps working without this window";
 "settingsCommandStopping" = "Stopping...";
 "settingsConnectorAbilityAnswer" = "Answer cards for you";
+"settingsConnectorAbilityCommands" = "Run Infinitary's commands on your screens";
 "settingsConnectorAbilityNotes" = "Drop notes in the inbox";
 "settingsConnectorAbilityRead" = "Read your cards, tasks and conversation";
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
@@ -5321,7 +5350,9 @@
 "settingsIntegrationsAs" = "as %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ asks: Infinitary does not ask; %1$@ asks before reading or changing what others own or see.";
 "settingsIntegrationsCheckNow" = "Check now";
-"settingsIntegrationsCommandIntro" = "Programs on %1$@, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.";
+"settingsIntegrationsCommandCrew" = "Let the crew run it";
+"settingsIntegrationsCommandCrewNote" = "Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.";
+"settingsIntegrationsCommandIntro" = "Programs on %1$@, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.";
 "settingsIntegrationsCommandOff" = "Turn it on to see the line to run.";
 "settingsIntegrationsCommandOffKept" = "Off. The saved notes stay, and the command answers with an error until you turn it on.";
 "settingsIntegrationsCommandTitle" = "Infinitary command";
@@ -6658,6 +6689,12 @@
 "settingsUseWhenMenuPreferHour" = "Prefer for crew work for an hour";
 "settingsUseWhenMenuUseWhen" = "Use when…";
 "settingsUseWhenMenuWhy" = "Why this account";
+"settingsUseWhenModelEditNone" = "No conditions: agents may be placed on it whenever it is ready.";
+"settingsUseWhenModelHintAgents" = "Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.";
+"settingsUseWhenModelNotSaved" = "Could not save the rule. Please try again.";
+"settingsUseWhenModelWhyAllowed" = "Its rule allows it now.";
+"settingsUseWhenModelWhyPinned" = "You set it to Try first, so its rules are passed over.";
+"settingsUseWhenModelWhyTitle" = "Why this model";
 "settingsUseWhenPreferHour" = "Crew work starts here until %1$@.";
 "settingsUseWhenPreferSwitched" = "Crew work starts here until you switch back.";
 "settingsUseWhenRemoveNamed" = "Remove this condition: %1$@";
@@ -6895,6 +6932,8 @@
 "shellNextKeysHint" = "Esc cancels · another key acts as usual";
 "shellNextKeysLabel" = "Next keys";
 "shellNextKeysThen" = "then";
+"shellPanelSearchGroup" = "Panels";
+"shellPanelSearchLabel" = "Search panels";
 "shellProjectAll" = "All projects";
 "shellProjectCloseRow" = "Close the project row";
 "shellProjectFocusPill" = "Focus on a project: %1$@";
@@ -6921,6 +6960,8 @@
 "shellSettingSearchGroup" = "Settings";
 "shellSettingSearchHint" = "Arrow keys choose · Enter opens · Escape goes back";
 "shellSettingSearchLabel" = "Search settings";
+"shellTaskSearchGroup" = "Tasks";
+"shellTaskSearchLabel" = "Search tasks";
 "shellTopBarBack" = "Back";
 "shellTopBarCloseWindow" = "Close window";
 "shellTopBarMaximize" = "Maximize";
@@ -7129,6 +7170,7 @@
 "uiCardKindNote" = "Note";
 "uiCardKindTask" = "Task";
 "uiCardListLabel" = "Cards waiting on you";
+"uiCardListNoProject" = "No project";
 "uiCardListShow" = "List";
 "uiCardListStack" = "Stack";
 "uiCardListTitle" = "Waiting on you";
@@ -7214,6 +7256,7 @@
 "uiTaskFactsChecks" = "Checks";
 "uiTaskFactsDifficulty" = "Difficulty";
 "uiTaskFactsModel" = "Model";
+"uiTaskFactsModelSkipped" = "Passed over by its Use when rule";
 "uiTaskFactsNow" = "Now";
 "uiTaskFactsOpen" = "Open";
 "uiTaskFactsPlanCount" = "%1$@ of %2$@";

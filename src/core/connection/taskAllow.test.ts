@@ -19,6 +19,7 @@ import {
   actionReadsFor,
   frameWithoutTaskAllow,
   frameWithoutUnreadActions,
+  readsCardPages,
   readsTaskAllow,
 } from "./taskAllow";
 
@@ -808,5 +809,36 @@ describe("an update card for a view without update-computer", () => {
       const reads = actionReadsFor({ protocolVersion: PROTOCOL_VERSION, ...hello });
       expect(frameWithoutUnreadActions(frame, reads)).toBe(frame);
     }
+  });
+});
+
+// FORK-495: a view that does not list `card-pages` reads a host operation as a
+// closed set, so it gets a card page's note with no buttons.
+describe("a card page's note for a view without the card-pages change", () => {
+  const note = JSON.stringify({
+    id: "card-page-pg-0123456789ab",
+    actions: [
+      {
+        id: "open-card-page",
+        effect: { kind: "host", op: "open-card-page", arg: "pg-0123456789ab" },
+      },
+      {
+        id: "end-card-page",
+        effect: { kind: "host", op: "end-card-page", arg: "pg-0123456789ab" },
+      },
+    ],
+  });
+
+  it("drops both buttons for an older view and keeps them for one that lists the change", () => {
+    expect(readsCardPages([])).toBe(false);
+    expect(readsCardPages(["card-pages"])).toBe(true);
+    expect(
+      JSON.parse(
+        frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: false }),
+      ).actions,
+    ).toEqual([]);
+    expect(
+      frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: true }),
+    ).toBe(note);
   });
 });

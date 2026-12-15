@@ -1050,6 +1050,13 @@
     <string name="cardOverlayHide">Ẩn các thẻ</string>
     <string name="cardOverlayNothing">Không có thẻ nào đang chờ</string>
     <string name="cardOverlayOpensWindow">Lựa chọn này sẽ mở cửa sổ Infinitary, nên hãy chọn tại đó.</string>
+    <string name="cardPageEnd">Kết thúc trang</string>
+    <string name="cardPageNoteClosedMark">đã đóng</string>
+    <string name="cardPageNoteLead">Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.</string>
+    <string name="cardPageNoteMeta">Trang thẻ</string>
+    <string name="cardPageNoteTitle">Thẻ cần quyết định: %1$s</string>
+    <string name="cardPageOpen">Mở trang</string>
+    <string name="cardPageOpenRefused">Thiết bị này không mở được địa chỉ của trang.</string>
     <string name="cardPastMark">Đã qua</string>
     <string name="cardPastMeta">thẻ đã qua</string>
     <plurals name="cardPastPictures">
@@ -1504,10 +1511,15 @@
     <string name="commandPanelNowGroupWords">sắp xếp, nhãn, thứ tự</string>
     <string name="commandPanelNowTagFilter">Lọc tác vụ theo nhãn</string>
     <string name="commandPanelNowTagFilterWords">nhãn</string>
+    <string name="commandPanelsGoTo">Đi tới một bảng</string>
+    <string name="commandPanelsGoToWords">chuyển, mở, nhảy tới, bảng, thanh, hiện</string>
     <string name="commandProjectFocusClear">Hiện tất cả dự án</string>
-    <string name="commandProjectFocusClearWords">lọc, tập trung, dự án, xóa lọc</string>
+    <string name="commandProjectFocusClearWords">lọc theo dự án, lọc, tập trung, dự án, xóa lọc</string>
+    <string name="commandProjectFocusGroup">Dự án</string>
+    <string name="commandProjectFocusOn">Tập trung vào %1$s</string>
+    <string name="commandProjectFocusOnWords">lọc theo dự án, lọc, tập trung, dự án</string>
     <string name="commandProjectFocusOpen">Tập trung vào một dự án</string>
-    <string name="commandProjectFocusOpenWords">lọc, dự án, thẻ lọc</string>
+    <string name="commandProjectFocusOpenWords">lọc theo dự án, lọc, dự án, thẻ lọc</string>
     <string name="commandProjectsMoveFromFirstmate">Chuyển thiết lập kunchenguid/firstmate sang đây</string>
     <string name="commandProjectsMoveFromFirstmateWords">chuyển, di chuyển, nhập, dự án, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Đi tới phần cửa sổ bên dưới</string>
@@ -1551,6 +1563,8 @@
     <string name="commandTaskMoveComputerWords">máy tính, mac, di chuyển, thiết bị, hồ sơ</string>
     <string name="commandTaskSwitchModel">Chuyển mô hình của tác vụ</string>
     <string name="commandTaskSwitchModelWords">mô hình, chuyển, đổi, mức, độ khó, hồ sơ</string>
+    <string name="commandTasksGoTo">Đi tới một tác vụ</string>
+    <string name="commandTasksGoToWords">chuyển, mở, nhảy tới, tác vụ, hồ sơ</string>
     <string name="commandTrailExport">Xuất lịch sử thao tác</string>
     <string name="commandTrailExportWords">lịch sử, thao tác, nhấp, lỗi, tái hiện, chẩn đoán, xuất, vấn đề</string>
     <string name="commandUpdatesCheck">Kiểm tra bản cập nhật</string>
@@ -1702,6 +1716,7 @@
     <string name="crewmateQueued">đang xếp hàng</string>
     <string name="crewmateReport">Báo cáo</string>
     <string name="crewmateRoutedAgain">%1$s không còn nằm ở mức nào trong Cài đặt nữa, nên tác vụ này hiện dùng %2$s</string>
+    <string name="crewmateRoutedByRule">Quy tắc “Dùng khi” của %1$s hiện không cho phép dùng nó, nên tác vụ này hiện dùng %2$s</string>
     <string name="crewmateRunning">đang chạy…</string>
     <string name="crewmateSendsTo">tới thủy thủ</string>
     <string name="crewmateShowCard">Hiện thẻ</string>
@@ -1724,7 +1739,9 @@
     <string name="crewmateUnreadable">Không thể đọc cuộc trò chuyện của thủy thủ này.</string>
     <string name="crewmateWaiting">Đang chờ bạn</string>
     <string name="crewmateWaitsForModel">%1$s không còn nằm ở mức nào trong Cài đặt nữa, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp</string>
+    <string name="crewmateWaitsForModelByRule">Quy tắc “Dùng khi” của %1$s hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp</string>
     <string name="crewmateWaitsForUpdate">%2$s không còn nằm ở mức nào trong Cài đặt nữa, và %1$s cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó</string>
+    <string name="crewmateWaitsForUpdateByRule">Quy tắc “Dùng khi” của %2$s hiện không cho phép dùng nó, và %1$s cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó</string>
     <string name="crewmateWorking">Đang làm việc…</string>
     <string name="devicesAbilityCardControlOff">Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.</string>
     <string name="devicesAbilityCardControlOffTitle">Ngừng cho %1$s điều khiển thuyền phó của bạn?</string>
@@ -3175,6 +3192,7 @@
     <string name="panelChangeKeptJobCheck">Kiểm tra một công việc đã lưu</string>
     <string name="panelChangeLanguage">Ngôn ngữ</string>
     <string name="panelChangeModelPins">Mô hình mà từng loại tác vụ sử dụng</string>
+    <string name="panelChangeModelUseWhen">Khi nào được dùng một mô hình</string>
     <string name="panelChangeModelsCheck">Kiểm tra mô hình mới</string>
     <string name="panelChangeNoDelete">Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.</string>
     <string name="panelChangeNotAsked">Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.</string>
@@ -4140,10 +4158,22 @@
     <string name="placeUseOnNoneHere">Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseOnWait">Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$s. Hãy thêm %1$s vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseWhenWait">Đang chờ: đến %1$s, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitAny">Đang chờ: đến %1$s, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <plurals name="placeUseWhenWaitAnyDays">
+        <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
+    </plurals>
+    <string name="placeUseWhenWaitAnyLater">Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitAnyOpen">Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.</string>
     <plurals name="placeUseWhenWaitDays">
         <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
     </plurals>
     <string name="placeUseWhenWaitLater">Đang chờ: đến một ngày khác, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitModels">Đang chờ: đến %1$s, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <plurals name="placeUseWhenWaitModelsDays">
+        <item quantity="other">Đang chờ: đến %2$s, %1$s ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</item>
+    </plurals>
+    <string name="placeUseWhenWaitModelsLater">Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    <string name="placeUseWhenWaitModelsOpen">Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.</string>
     <string name="placeUseWhenWaitOpen">Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.</string>
     <string name="planNeedEvent">%1$s xuất hiện</string>
     <string name="planNeedPartApproved">phần %1$s được phê duyệt gộp</string>
@@ -4515,9 +4545,12 @@
     <string name="refuseNoCardIsShownOrPutAside">Không có thẻ nào đang hiển thị hoặc được gác lại</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất</string>
     <string name="refuseNoCardsAreOpen">Không có thẻ nào đang mở</string>
+    <string name="refuseNoKeyForCommand">Hiện không có phím, nên không có gì để bấm</string>
+    <string name="refuseNoMessageFieldFocused">Cần một ô tin nhắn đang có con trỏ</string>
     <string name="refuseNoMessageToRevert">Không có tin nhắn nào để hoàn tác: tin nhắn đã quá một phút hoặc đã được hoàn tác rồi</string>
     <string name="refuseNoOtherCardIsNew">Không có thẻ mới nào khác</string>
     <string name="refuseNoPageToPointAt">Không có trang nào đang hiển thị để chỉ vào</string>
+    <string name="refuseNoPanelsToGoTo">Không có bảng để đi tới</string>
     <string name="refuseNoPictureIsOpen">Hãy mở một ảnh hoặc tệp trong thẻ trước</string>
     <string name="refuseNoReleaseNotesYet">Chưa có ghi chú phát hành</string>
     <string name="refuseNoTrailInABrowser">Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác</string>
@@ -4526,6 +4559,7 @@
     <string name="refuseNothingIsBeingFound">Không có nội dung nào đang được tìm trong thẻ này</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Chỉ có thể hoãn thẻ đang mở</string>
     <string name="refuseOnlyOneFirstMate">Ở đây chỉ giữ một thuyền phó</string>
+    <string name="refuseProjectFocusedNow">Dự án này đang được tập trung</string>
     <string name="refuseRunbooksFolderOn">Thư mục quy trình của bạn nằm trên %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Bí mật không có trong bản dựng này</string>
     <string name="refuseSecretsTab">Bí mật</string>
@@ -5159,6 +5193,7 @@
     <string name="settingsCommandStopTitle">Thuyền phó của bạn vẫn tiếp tục làm việc khi đóng cửa sổ này</string>
     <string name="settingsCommandStopping">Đang dừng…</string>
     <string name="settingsConnectorAbilityAnswer">Trả lời thẻ thay bạn</string>
+    <string name="settingsConnectorAbilityCommands">Chạy lệnh Infinitary trên các màn hình của bạn</string>
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
@@ -5944,7 +5979,9 @@
     <string name="settingsIntegrationsAs">dưới tên %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s hỏi: Infinitary không hỏi; %1$s hỏi trước khi đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy.</string>
     <string name="settingsIntegrationsCheckNow">Kiểm tra ngay</string>
-    <string name="settingsIntegrationsCommandIntro">Các chương trình trên %1$s và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.</string>
+    <string name="settingsIntegrationsCommandCrew">Cho thủy thủ đoàn chạy lệnh</string>
+    <string name="settingsIntegrationsCommandCrewNote">Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.</string>
+    <string name="settingsIntegrationsCommandIntro">Các chương trình trên %1$s và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ chỉ được cấp lệnh này khi bạn cho thủy thủ đoàn chạy lệnh, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.</string>
     <string name="settingsIntegrationsCommandOff">Bật lên để xem dòng lệnh cần chạy.</string>
     <string name="settingsIntegrationsCommandOffKept">Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.</string>
     <string name="settingsIntegrationsCommandTitle">Lệnh Infinitary</string>
@@ -7362,6 +7399,12 @@
     <string name="settingsUseWhenMenuPreferHour">Ưu tiên cho công việc thủy thủ đoàn trong một giờ</string>
     <string name="settingsUseWhenMenuUseWhen">Dùng khi…</string>
     <string name="settingsUseWhenMenuWhy">Vì sao tài khoản này</string>
+    <string name="settingsUseWhenModelEditNone">Không có điều kiện: có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.</string>
+    <string name="settingsUseWhenModelHintAgents">Đếm các thủy thủ và lượt rà soát đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.</string>
+    <string name="settingsUseWhenModelNotSaved">Không lưu được quy tắc. Vui lòng thử lại.</string>
+    <string name="settingsUseWhenModelWhyAllowed">Quy tắc của nó cho phép dùng ngay bây giờ.</string>
+    <string name="settingsUseWhenModelWhyPinned">Bạn đã đặt nó là “Thử trước”, nên quy tắc của nó được bỏ qua.</string>
+    <string name="settingsUseWhenModelWhyTitle">Vì sao chọn mô hình này</string>
     <string name="settingsUseWhenPreferHour">Công việc của thủy thủ đoàn bắt đầu ở đây đến %1$s.</string>
     <string name="settingsUseWhenPreferSwitched">Công việc của thủy thủ đoàn bắt đầu ở đây cho đến khi bạn chuyển lại.</string>
     <string name="settingsUseWhenRemoveNamed">Xóa điều kiện này: %1$s</string>
@@ -7608,6 +7651,8 @@
     <string name="shellNextKeysHint">Esc hủy · phím khác hoạt động như bình thường</string>
     <string name="shellNextKeysLabel">Phím tiếp theo</string>
     <string name="shellNextKeysThen">rồi</string>
+    <string name="shellPanelSearchGroup">Bảng</string>
+    <string name="shellPanelSearchLabel">Tìm bảng</string>
     <string name="shellProjectAll">Tất cả dự án</string>
     <string name="shellProjectCloseRow">Đóng hàng dự án</string>
     <string name="shellProjectFocusPill">Tập trung vào một dự án: %1$s</string>
@@ -7637,6 +7682,8 @@
     <string name="shellSettingSearchGroup">Cài đặt</string>
     <string name="shellSettingSearchHint">Phím mũi tên chọn · Enter mở · Escape quay lại</string>
     <string name="shellSettingSearchLabel">Tìm trong Cài đặt</string>
+    <string name="shellTaskSearchGroup">Tác vụ</string>
+    <string name="shellTaskSearchLabel">Tìm tác vụ</string>
     <string name="shellTopBarBack">Quay lại</string>
     <string name="shellTopBarCloseWindow">Đóng cửa sổ</string>
     <string name="shellTopBarMaximize">Phóng to</string>
@@ -7857,6 +7904,7 @@
         <item quantity="other">%1$s thẻ</item>
     </plurals>
     <string name="uiCardListLabel">Các thẻ đang chờ bạn</string>
+    <string name="uiCardListNoProject">Không thuộc dự án nào</string>
     <string name="uiCardListShow">Danh sách</string>
     <string name="uiCardListStack">Xếp chồng</string>
     <string name="uiCardListTitle">Đang chờ bạn</string>
@@ -7951,6 +7999,7 @@
         <item quantity="other">còn %1$s mục</item>
     </plurals>
     <string name="uiTaskFactsModel">Mô hình</string>
+    <string name="uiTaskFactsModelSkipped">Bị bỏ qua bởi quy tắc “Dùng khi”</string>
     <string name="uiTaskFactsNow">Hiện tại</string>
     <string name="uiTaskFactsOpen">Mở</string>
     <string name="uiTaskFactsPlanCount">%1$s / %2$s</string>

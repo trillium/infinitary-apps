@@ -14,6 +14,11 @@ import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
+import {
+  WINDOW_PRESS_COMMANDS,
+  type WindowCommands,
+  type WindowRunResult,
+} from "@shared/windowRun";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
@@ -23,10 +28,10 @@ import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
- * The 23 tools a connected service calls (docs/connector.md, "The tools").
+ * The 25 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
  * (`ConnectorHost.dispatch`), marked From the service, and each is in one of
- * six abilities the captain ticked on the connect card.
+ * seven abilities the captain ticked on the connect card.
  */
 
 export type ConnectorHost = {
@@ -1113,8 +1118,9 @@ export class ConnectorTools {
         input: z.strictObject({ card: text(128) }),
         run: async (input: { card: string }, caller) => {
           const open = await this.openCard(input.card, caller.service);
-          // The window's minus on a live card puts it aside without telling its author, which
-          // no grant covers; only an ended card closes this way.
+          // Only an ended card closes this way. Putting a live card aside without telling its
+          // author is the window's minus, which a service reaches only as window_run's
+          // cards.minimize under the commands ability.
           if (!open.ended)
             throw new ToolRefused(
               `${input.card} is still live; close_card closes only a card its author ended. Use done on a note, or choose a button`,
@@ -1382,6 +1388,79 @@ export class ConnectorTools {
                 shown: "not yet",
                 note: "The screen was asked but has not said it shows the card; screens says what it shows now.",
               };
+        },
+      }),
+      t({
+        name: "window_commands",
+        ability: "commands",
+        description:
+          "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name> or browser.",
+        input: z.strictObject({ screen: text(80).optional() }),
+        run: async (input: { screen?: string }) => {
+          const { commands, unknownScreen } = (await this.host.dispatch(
+            "inf:window:commands",
+            input.screen ? [input.screen] : [],
+          )) as WindowCommands;
+          if (unknownScreen) throw new ToolRefused(unknownScreen);
+          return {
+            commands: commands.slice(0, ROWS * 20).map((one) => ({
+              id: one.id,
+              label: one.label,
+              ...(one.keys?.length ? { keys: one.keys } : {}),
+              ...(one.takes ? { takes: one.takes } : {}),
+              now: one.refusal ?? "ready",
+            })),
+          };
+        },
+      }),
+      t({
+        name: "window_run",
+        ability: "commands",
+        description:
+          "Run a window command by id on a screen, as pressing its key would. Done, Decline and the numbered choices press the card's button as choose does, so they need the answer ability too and the same consents are checked. target names where a go-to command goes: a card id, a task key or a panel id.",
+        input: z.strictObject({
+          command: text(128),
+          screen: text(80).optional(),
+          target: text(256).optional(),
+        }),
+        run: async (input: { command: string; screen?: string; target?: string }, caller) => {
+          const on = input.screen ?? "here";
+          const ran = async (dry: boolean) =>
+            (await this.host.dispatch("inf:window:run", [
+              input.command,
+              false,
+              on,
+              input.target,
+              ...(dry ? [true] : []),
+            ])) as WindowRunResult;
+          if (WINDOW_PRESS_COMMANDS.includes(input.command)) {
+            if (!this.store.get(caller.service)?.abilities.includes("answer"))
+              throw new ToolRefused(
+                `${caller.service} was not allowed to answer; window_run ${input.command} presses a card's button as choose does, and choose is in that ability`,
+              );
+            const peeked = await ran(true);
+            if (!peeked.press) throw new ToolRefused(peeked.message);
+            const open = await this.openCard(peeked.press.card, caller.service);
+            if (peeked.press.action === undefined) {
+              await this.host.dispatch("inf:cards:note-done", [
+                open.id,
+                { id: `connector-${randomUUID()}`, ...readVersion(versionOf(open)) },
+              ]);
+              return { screen: on, command: input.command, card: open.id, done: "yes" };
+            }
+            return {
+              screen: on,
+              command: input.command,
+              ...(await this.press(caller, {
+                card: open.id,
+                version: versionOf(open),
+                button: peeked.press.action,
+              })),
+            };
+          }
+          const done = await ran(false);
+          if (!done.ran) throw new ToolRefused(done.message);
+          return { screen: on, command: input.command, ran: "yes" };
         },
       }),
       t({

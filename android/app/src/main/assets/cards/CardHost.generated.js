@@ -33929,6 +33929,224 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This choice opens Infinitary’s window, so make it there.`;
   }
+  function cardPageEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهِ الصفحة`;
+      case "de":
+        return `Seite beenden`;
+      case "es":
+        return `Terminar la página`;
+      case "fr":
+        return `Terminer la page`;
+      case "ja":
+        return `ページを終了`;
+      case "ko":
+        return `페이지 끝내기`;
+      case "pt-BR":
+        return `Encerrar a página`;
+      case "ru":
+        return `Завершить страницу`;
+      case "vi":
+        return `Kết thúc trang`;
+      case "zh-Hans":
+        return `结束页面`;
+      case "zh-Hant":
+        return `結束頁面`;
+      case "en-XA":
+        return `[Éñð ţĥé þáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮End the page‬`;
+    }
+    return `End the page`;
+  }
+  function cardPageNoteClosedMark() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مغلقة`;
+      case "de":
+        return `geschlossen`;
+      case "es":
+        return `cerrada`;
+      case "fr":
+        return `fermée`;
+      case "ja":
+        return `閉じました`;
+      case "ko":
+        return `닫힘`;
+      case "pt-BR":
+        return `fechado`;
+      case "ru":
+        return `закрыта`;
+      case "vi":
+        return `đã đóng`;
+      case "zh-Hans":
+        return `已关闭`;
+      case "zh-Hant":
+        return `已關閉`;
+      case "en-XA":
+        return `[çļöšéð ~~]`;
+      case "ar-XB":
+        return `‮closed‬`;
+    }
+    return `closed`;
+  }
+  function cardPageNoteLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه البطاقات على صفحة خاصة واحدة، حيث يمكنك البتّ في كل منها.`;
+      case "de":
+        return `Diese Karten stehen auf einer privaten Seite, auf der du jede entscheiden kannst.`;
+      case "es":
+        return `Estas tarjetas están en una página privada, donde puedes decidir cada una.`;
+      case "fr":
+        return `Ces cartes sont sur une page privée, où vous pouvez trancher chacune.`;
+      case "ja":
+        return `これらのカードは1つの非公開ページにあり、それぞれをそこで決められます。`;
+      case "ko":
+        return `이 카드들은 비공개 페이지 한 곳에 있으며, 각각을 거기서 결정할 수 있습니다.`;
+      case "pt-BR":
+        return `Estes cartões estão em uma página privada, onde você pode decidir cada um.`;
+      case "ru":
+        return `Эти карточки собраны на одной закрытой странице, где вы можете решить каждую.`;
+      case "vi":
+        return `Các thẻ này nằm trên một trang riêng tư, nơi bạn có thể quyết định từng thẻ.`;
+      case "zh-Hans":
+        return `这些卡片在同一个私密页面上，你可以在那里逐张决定。`;
+      case "zh-Hant":
+        return `這些卡片在同一個私密頁面上，你可以在那裡逐張決定。`;
+      case "en-XA":
+        return `[Ţĥéšé çáŕðš áŕé öñ öñé þŕîṽáţé þáĝé, ŵĥéŕé ýöû çáñ ðéçîðé éáçĥ öñé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These cards are on one private page, where you can decide each one.‬`;
+    }
+    return `These cards are on one private page, where you can decide each one.`;
+  }
+  function cardPageNoteMeta() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة البطاقات`;
+      case "de":
+        return `Kartenseite`;
+      case "es":
+        return `Página de tarjetas`;
+      case "fr":
+        return `Page de cartes`;
+      case "ja":
+        return `カードページ`;
+      case "ko":
+        return `카드 페이지`;
+      case "pt-BR":
+        return `Página de cartões`;
+      case "ru":
+        return `Страница карточек`;
+      case "vi":
+        return `Trang thẻ`;
+      case "zh-Hans":
+        return `卡片页面`;
+      case "zh-Hant":
+        return `卡片頁面`;
+      case "en-XA":
+        return `[Çáŕð þáĝé ~~~]`;
+      case "ar-XB":
+        return `‮Card page‬`;
+    }
+    return `Card page`;
+  }
+  function cardPageNoteTitle(input2) {
+    const title = input2.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بطاقات للبتّ فيها: ${title}`;
+      case "de":
+        return `Karten zum Entscheiden: ${title}`;
+      case "es":
+        return `Tarjetas por decidir: ${title}`;
+      case "fr":
+        return `Cartes à trancher : ${title}`;
+      case "ja":
+        return `決めるカード: ${title}`;
+      case "ko":
+        return `결정할 카드: ${title}`;
+      case "pt-BR":
+        return `Cartões para decidir: ${title}`;
+      case "ru":
+        return `Карточки для решения: ${title}`;
+      case "vi":
+        return `Thẻ cần quyết định: ${title}`;
+      case "zh-Hans":
+        return `待决定的卡片：${title}`;
+      case "zh-Hant":
+        return `待決定的卡片：${title}`;
+      case "en-XA":
+        return `[Çáŕðš ţö ðéçîðé: ${title} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards to decide: ‬${title}`;
+    }
+    return `Cards to decide: ${title}`;
+  }
+  function cardPageOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح الصفحة`;
+      case "de":
+        return `Seite öffnen`;
+      case "es":
+        return `Abrir la página`;
+      case "fr":
+        return `Ouvrir la page`;
+      case "ja":
+        return `ページを開く`;
+      case "ko":
+        return `페이지 열기`;
+      case "pt-BR":
+        return `Abrir a página`;
+      case "ru":
+        return `Открыть страницу`;
+      case "vi":
+        return `Mở trang`;
+      case "zh-Hans":
+        return `打开页面`;
+      case "zh-Hant":
+        return `開啟頁面`;
+      case "en-XA":
+        return `[Öþéñ ţĥé þáĝé ~~~~~]`;
+      case "ar-XB":
+        return `‮Open the page‬`;
+    }
+    return `Open the page`;
+  }
+  function cardPageOpenRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع هذا الجهاز فتح عنوان الصفحة.`;
+      case "de":
+        return `Dieses Gerät kann die Adresse der Seite nicht öffnen.`;
+      case "es":
+        return `Este dispositivo no puede abrir la dirección de la página.`;
+      case "fr":
+        return `Cet appareil ne peut pas ouvrir l’adresse de la page.`;
+      case "ja":
+        return `このデバイスではページのアドレスを開けません。`;
+      case "ko":
+        return `이 기기에서는 페이지 주소를 열 수 없습니다.`;
+      case "pt-BR":
+        return `Este dispositivo não consegue abrir o endereço da página.`;
+      case "ru":
+        return `Это устройство не может открыть адрес страницы.`;
+      case "vi":
+        return `Thiết bị này không mở được địa chỉ của trang.`;
+      case "zh-Hans":
+        return `此设备无法打开该页面的地址。`;
+      case "zh-Hant":
+        return `此裝置無法開啟該頁面的位址。`;
+      case "en-XA":
+        return `[Ţĥîš ðéṽîçé çáññöţ öþéñ ţĥé þáĝé’š áððŕéšš. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This device cannot open the page’s address.‬`;
+    }
+    return `This device cannot open the page’s address.`;
+  }
   function cardPastMark() {
     switch (currentLanguage()) {
       case "ar":
@@ -48315,6 +48533,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, label`;
   }
+  function commandPanelsGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى لوحة`;
+      case "de":
+        return `Zu einem Bereich wechseln`;
+      case "es":
+        return `Ir a un panel`;
+      case "fr":
+        return `Aller à un panneau`;
+      case "ja":
+        return `パネルに移動`;
+      case "ko":
+        return `패널로 이동`;
+      case "pt-BR":
+        return `Ir para um painel`;
+      case "ru":
+        return `Перейти к панели`;
+      case "vi":
+        return `Đi tới một bảng`;
+      case "zh-Hans":
+        return `前往面板`;
+      case "zh-Hant":
+        return `前往面板`;
+      case "en-XA":
+        return `[Ĝö ţö á þáñéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Go to a panel‬`;
+    }
+    return `Go to a panel`;
+  }
+  function commandPanelsGoToWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل, فتح, انتقال, لوحة, شريط, إظهار`;
+      case "de":
+        return `wechseln, öffnen, springen, Bereich, Leiste, zeigen`;
+      case "es":
+        return `cambiar, abrir, saltar, panel, barra, mostrar`;
+      case "fr":
+        return `changer, ouvrir, aller, panneau, barre, afficher`;
+      case "ja":
+        return `切り替え, 開く, ジャンプ, パネル, レール, 表示`;
+      case "ko":
+        return `전환, 열기, 이동, 패널, 레일, 표시`;
+      case "pt-BR":
+        return `alternar, abrir, ir, painel, barra, mostrar`;
+      case "ru":
+        return `переключить, открыть, перейти, панель, колонка, показать`;
+      case "vi":
+        return `chuyển, mở, nhảy tới, bảng, thanh, hiện`;
+      case "zh-Hans":
+        return `切换, 打开, 跳转, 面板, 侧栏, 显示`;
+      case "zh-Hant":
+        return `切換, 開啟, 跳轉, 面板, 側欄, 顯示`;
+      case "en-XA":
+        return `[šŵîţçĥ, öþéñ, ĵûɱþ, þáñéļ, ŕáîļ, šĥöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮switch, open, jump, panel, rail, show‬`;
+    }
+    return `switch, open, jump, panel, rail, show`;
+  }
   function commandProjectFocusClear() {
     switch (currentLanguage()) {
       case "ar":
@@ -48349,33 +48629,127 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandProjectFocusClearWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تصفية, تركيز, مشروع, مسح`;
+        return `تصفية حسب المشروع, تصفية, تركيز, مشروع, مسح`;
       case "de":
-        return `Filter, Fokus, Projekt, zurücksetzen, aufheben`;
+        return `nach Projekt filtern, Filter, Fokus, Projekt, zurücksetzen, aufheben`;
       case "es":
-        return `filtrar, enfocar, proyecto, borrar`;
+        return `filtrar por proyecto, filtrar, enfocar, proyecto, borrar`;
       case "fr":
-        return `filtre, concentrer, projet, effacer`;
+        return `filtrer par projet, filtre, concentrer, projet, effacer`;
       case "ja":
-        return `フィルター, 絞り込み, プロジェクト, 解除`;
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除`;
       case "ko":
-        return `필터, 집중, 프로젝트, 지우기`;
+        return `프로젝트별 필터, 필터, 집중, 프로젝트, 지우기`;
       case "pt-BR":
-        return `filtro, foco, projeto, limpar`;
+        return `filtrar por projeto, filtro, foco, projeto, limpar`;
       case "ru":
-        return `фильтр, фокус, проект, сбросить`;
+        return `фильтр по проекту, фильтр, фокус, проект, сбросить`;
       case "vi":
-        return `lọc, tập trung, dự án, xóa lọc`;
+        return `lọc theo dự án, lọc, tập trung, dự án, xóa lọc`;
       case "zh-Hans":
-        return `筛选, 聚焦, 项目, 清除`;
+        return `按项目筛选, 筛选, 聚焦, 项目, 清除`;
       case "zh-Hant":
-        return `篩選, 聚焦, 專案, 清除`;
+        return `依專案篩選, 篩選, 聚焦, 專案, 清除`;
       case "en-XA":
-        return `[ƒîļţéŕ, ƒöçûš, þŕöĵéçţ, çļéáŕ ~~~~~~~~~~]`;
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, ƒöçûš, çļéáŕ ~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮filter, focus, project, clear‬`;
+        return `‮filter by project, focus, clear‬`;
     }
-    return `filter, focus, project, clear`;
+    return `filter by project, focus, clear`;
+  }
+  function commandProjectFocusGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاريع`;
+      case "de":
+        return `Projekte`;
+      case "es":
+        return `Proyectos`;
+      case "fr":
+        return `Projets`;
+      case "ja":
+        return `プロジェクト`;
+      case "ko":
+        return `프로젝트`;
+      case "pt-BR":
+        return `Projetos`;
+      case "ru":
+        return `Проекты`;
+      case "vi":
+        return `Dự án`;
+      case "zh-Hans":
+        return `项目`;
+      case "zh-Hant":
+        return `專案`;
+      case "en-XA":
+        return `[Þŕöĵéçţš ~~~]`;
+      case "ar-XB":
+        return `‮Projects‬`;
+    }
+    return `Projects`;
+  }
+  function commandProjectFocusOn(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `التركيز على ${name}`;
+      case "de":
+        return `Auf ${name} konzentrieren`;
+      case "es":
+        return `Centrarse en ${name}`;
+      case "fr":
+        return `Se concentrer sur ${name}`;
+      case "ja":
+        return `${name} に絞り込む`;
+      case "ko":
+        return `${name}에 집중`;
+      case "pt-BR":
+        return `Focar em ${name}`;
+      case "ru":
+        return `Показать только проект ${name}`;
+      case "vi":
+        return `Tập trung vào ${name}`;
+      case "zh-Hans":
+        return `聚焦于 ${name}`;
+      case "zh-Hant":
+        return `聚焦在 ${name}`;
+      case "en-XA":
+        return `[Ƒöçûš öñ ${name} ~~~]`;
+      case "ar-XB":
+        return `‮Focus on ‬${name}`;
+    }
+    return `Focus on ${name}`;
+  }
+  function commandProjectFocusOnWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية حسب المشروع, تصفية, تركيز, مشروع`;
+      case "de":
+        return `nach Projekt filtern, Filter, filtern, Fokus, Projekt`;
+      case "es":
+        return `filtrar por proyecto, filtrar, enfocar, proyecto`;
+      case "fr":
+        return `filtrer par projet, filtre, concentrer, projet`;
+      case "ja":
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト`;
+      case "ko":
+        return `프로젝트별 필터, 필터, 집중, 프로젝트`;
+      case "pt-BR":
+        return `filtrar por projeto, filtrar, filtro, foco, projeto`;
+      case "ru":
+        return `фильтр по проекту, фильтр, фокус, проект`;
+      case "vi":
+        return `lọc theo dự án, lọc, tập trung, dự án`;
+      case "zh-Hans":
+        return `按项目筛选, 筛选, 聚焦, 项目`;
+      case "zh-Hant":
+        return `依專案篩選, 篩選, 聚焦, 專案`;
+      case "en-XA":
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, ƒöçûš, šĥöŵ öñļý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮filter by project, focus, show only‬`;
+    }
+    return `filter by project, focus, show only`;
   }
   function commandProjectFocusOpen() {
     switch (currentLanguage()) {
@@ -48411,33 +48785,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function commandProjectFocusOpenWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `تصفية, مشروع, شارة`;
+        return `تصفية حسب المشروع, تصفية, مشروع, شارة`;
       case "de":
-        return `Filter, filtern, Projekt`;
+        return `nach Projekt filtern, Filter, filtern, Projekt`;
       case "es":
-        return `filtrar, proyecto, etiqueta`;
+        return `filtrar por proyecto, filtrar, proyecto, etiqueta`;
       case "fr":
-        return `filtre, projet, pastille`;
+        return `filtrer par projet, filtre, projet, pastille`;
       case "ja":
-        return `フィルター, 絞り込み, プロジェクト`;
+        return `プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト`;
       case "ko":
-        return `필터, 프로젝트, 알약`;
+        return `프로젝트별 필터, 필터, 프로젝트, 알약`;
       case "pt-BR":
-        return `filtrar, filtro, projeto, etiqueta`;
+        return `filtrar por projeto, filtrar, filtro, projeto, etiqueta`;
       case "ru":
-        return `фильтр, проект, плашка`;
+        return `фильтр по проекту, фильтр, проект, плашка`;
       case "vi":
-        return `lọc, dự án, thẻ lọc`;
+        return `lọc theo dự án, lọc, dự án, thẻ lọc`;
       case "zh-Hans":
-        return `筛选, 项目, 标签`;
+        return `按项目筛选, 筛选, 项目, 标签`;
       case "zh-Hant":
-        return `篩選, 專案, 標籤`;
+        return `依專案篩選, 篩選, 專案, 標籤`;
       case "en-XA":
-        return `[ƒîļţéŕ, þŕöĵéçţ, þîļļ ~~~~~~~]`;
+        return `[ƒîļţéŕ ƀý þŕöĵéçţ, þîļļ ~~~~~~~~]`;
       case "ar-XB":
-        return `‮filter, project, pill‬`;
+        return `‮filter by project, pill‬`;
     }
-    return `filter, project, pill`;
+    return `filter by project, pill`;
   }
   function commandProjectsMoveFromFirstmate() {
     switch (currentLanguage()) {
@@ -49771,6 +50145,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮model, switch, change, level, difficulty, record‬`;
     }
     return `model, switch, change, level, difficulty, record`;
+  }
+  function commandTasksGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى مهمة`;
+      case "de":
+        return `Zu einer Aufgabe wechseln`;
+      case "es":
+        return `Ir a una tarea`;
+      case "fr":
+        return `Aller à une tâche`;
+      case "ja":
+        return `タスクに移動`;
+      case "ko":
+        return `작업으로 이동`;
+      case "pt-BR":
+        return `Ir para uma tarefa`;
+      case "ru":
+        return `Перейти к задаче`;
+      case "vi":
+        return `Đi tới một tác vụ`;
+      case "zh-Hans":
+        return `前往任务`;
+      case "zh-Hant":
+        return `前往任務`;
+      case "en-XA":
+        return `[Ĝö ţö á ţášķ ~~~~]`;
+      case "ar-XB":
+        return `‮Go to a task‬`;
+    }
+    return `Go to a task`;
+  }
+  function commandTasksGoToWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل, فتح, انتقال, مهمة, سجل`;
+      case "de":
+        return `wechseln, öffnen, springen, Aufgabe, Eintrag`;
+      case "es":
+        return `cambiar, abrir, saltar, tarea, registro`;
+      case "fr":
+        return `changer, ouvrir, aller, tâche, fiche`;
+      case "ja":
+        return `切り替え, 開く, ジャンプ, タスク, 記録`;
+      case "ko":
+        return `전환, 열기, 이동, 작업, 기록`;
+      case "pt-BR":
+        return `alternar, abrir, ir, tarefa, registro`;
+      case "ru":
+        return `переключить, открыть, перейти, задача, запись`;
+      case "vi":
+        return `chuyển, mở, nhảy tới, tác vụ, hồ sơ`;
+      case "zh-Hans":
+        return `切换, 打开, 跳转, 任务, 记录`;
+      case "zh-Hant":
+        return `切換, 開啟, 跳轉, 任務, 紀錄`;
+      case "en-XA":
+        return `[šŵîţçĥ, öþéñ, ĵûɱþ, ţášķ, ŕéçöŕð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮switch, open, jump, task, record‬`;
+    }
+    return `switch, open, jump, task, record`;
   }
   function commandTrailExport() {
     switch (currentLanguage()) {
@@ -54606,6 +55042,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, so this task now uses ${model}`;
   }
+  function crewmateRoutedByRule(input2) {
+    const left = input2.left;
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، لذا تستخدم هذه المهمة الآن ${model}`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, deshalb nutzt diese Aufgabe jetzt ${model}`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora, así que esta tarea ahora usa ${model}`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant, donc cette tâche utilise désormais ${model}`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えないため、このタスクは今後 ${model} を使います`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없어서 이 작업은 이제 ${model}을(를) 사용합니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora, então esta tarefa agora usa ${model}`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, поэтому эта задача теперь использует модель ${model}`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, nên tác vụ này hiện dùng ${model}`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，所以这个任务现在改用 ${model}`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，所以這個任務現在改用 ${model}`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, šö ţĥîš ţášķ ñöŵ ûšéš ${model} ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, so this task now uses ‬${model}`;
+    }
+    return `${left}'s Use when rule does not allow it now, so this task now uses ${model}`;
+  }
   function crewmateRunning() {
     switch (currentLanguage()) {
       case "ar":
@@ -55299,6 +55768,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${left} is on no level in Settings any more, and no other model on your levels can take this task, so it waits until one can`;
   }
+  function crewmateWaitsForModelByRule(input2) {
+    const left = input2.left;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، ولا يستطيع أي نموذج آخر في مستوياتك تولي هذه المهمة، لذا تنتظر حتى يستطيع أحدها`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, und kein anderes Modell auf deinen Stufen kann diese Aufgabe übernehmen, deshalb wartet sie, bis eines es kann`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant et aucun autre modèle de vos niveaux ne peut prendre cette tâche, donc elle attend qu’un modèle le puisse`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えず、レベル上の他のモデルもこのタスクを引き受けられないため、引き受けられるモデルが現れるまで待ちます`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없고 수준에 있는 다른 모델도 이 작업을 맡을 수 없어서, 맡을 수 있는 모델이 생길 때까지 기다립니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora e nenhum outro modelo dos seus níveis pode assumir esta tarefa, então ela espera até que um possa`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, и ни одна другая модель на ваших уровнях не может взять эту задачу, поэтому она ждёт, пока такая модель появится`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, và không có mô hình nào khác ở các mức của bạn có thể đảm nhận tác vụ này, nên nó đang chờ đến khi có mô hình phù hợp`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，你的级别中也没有其他模型能接手这个任务，所以它会等到有模型能接手`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，你的等級中也沒有其他模型能接手這個任務，所以它會等到有模型能接手`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, áñð ñö öţĥéŕ ɱöðéļ öñ ýöûŕ ļéṽéļš çáñ ţáķé ţĥîš ţášķ, šö îţ ŵáîţš ûñţîļ öñé çáñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can‬`;
+    }
+    return `${left}'s Use when rule does not allow it now, and no other model on your levels can take this task, so it waits until one can`;
+  }
   function crewmateWaitsForUpdate(input2) {
     const computer = input2.computer;
     const left = input2.left;
@@ -55331,6 +55832,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${left}‮ is on no level in Settings any more, and ‬${computer}‮ needs an update before this task can move to another model there, so it waits until then‬`;
     }
     return `${left} is on no level in Settings any more, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
+  }
+  function crewmateWaitsForUpdateByRule(input2) {
+    const computer = input2.computer;
+    const left = input2.left;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدة «الاستخدام عندما» لـ${left} لا تسمح به الآن، ويحتاج ${computer} إلى تحديث قبل أن تنتقل هذه المهمة إلى نموذج آخر هناك، لذا تنتظر حتى ذلك الحين`;
+      case "de":
+        return `Die Regel „Verwenden wenn“ von ${left} erlaubt es jetzt nicht, und ${computer} braucht ein Update, bevor diese Aufgabe dort zu einem anderen Modell wechseln kann, deshalb wartet sie bis dahin`;
+      case "es":
+        return `La regla «Usar cuando» de ${left} no lo permite ahora y ${computer} necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces`;
+      case "fr":
+        return `La règle « Utiliser quand » de ${left} ne l’autorise pas maintenant, et ${computer} doit être mis à jour avant que cette tâche puisse passer à un autre modèle là-bas, donc elle attend jusque-là`;
+      case "ja":
+        return `${left} は使用条件のルールで今は使えません。${computer} を更新するまで、このタスクはそこで別のモデルに移れないため、それまで待ちます`;
+      case "ko":
+        return `${left}이(가) 사용 조건 규칙 때문에 지금은 쓸 수 없습니다. ${computer}을(를) 업데이트해야 이 작업이 그곳에서 다른 모델로 옮겨갈 수 있으므로 그때까지 기다립니다`;
+      case "pt-BR":
+        return `A regra “Usar quando” de ${left} não o permite agora e ${computer} precisa de uma atualização antes que esta tarefa possa passar para outro modelo lá, então ela espera até lá`;
+      case "ru":
+        return `Правило «Использовать когда» модели ${left} сейчас её не разрешает, а компьютеру ${computer} нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор`;
+      case "vi":
+        return `Quy tắc “Dùng khi” của ${left} hiện không cho phép dùng nó, và ${computer} cần cập nhật trước khi tác vụ này có thể chuyển sang mô hình khác ở đó, nên nó đang chờ đến lúc đó`;
+      case "zh-Hans":
+        return `${left} 的“使用时机”规则现在不允许使用它，而 ${computer} 需要更新后这个任务才能在那里改用其他模型，所以它会等到那时`;
+      case "zh-Hant":
+        return `${left} 的「使用時機」規則現在不允許使用它，而 ${computer} 需要更新後這個任務才能在那裡改用其他模型，所以它會等到那時`;
+      case "en-XA":
+        return `[${left}'š Ûšé ŵĥéñ ŕûļé ðöéš ñöţ áļļöŵ îţ ñöŵ, áñð ${computer} ñééðš áñ ûþðáţé ƀéƒöŕé ţĥîš ţášķ çáñ ɱöṽé ţö áñöţĥéŕ ɱöðéļ ţĥéŕé, šö îţ ŵáîţš ûñţîļ ţĥéñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${left}‮'s Use when rule does not allow it now, and ‬${computer}‮ needs an update before this task can move to another model there, so it waits until then‬`;
+    }
+    return `${left}'s Use when rule does not allow it now, and ${computer} needs an update before this task can move to another model there, so it waits until then`;
   }
   function crewmateWorking() {
     switch (currentLanguage()) {
@@ -87500,6 +88034,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Which model each kind of task uses`;
   }
+  function panelChangeModelUseWhen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متى يمكن استخدام نموذج`;
+      case "de":
+        return `Wann ein Modell eingesetzt werden darf`;
+      case "es":
+        return `Cuándo se puede usar un modelo`;
+      case "fr":
+        return `Quand un modèle peut être utilisé`;
+      case "ja":
+        return `モデルを使える時間と条件`;
+      case "ko":
+        return `모델을 사용할 수 있는 때`;
+      case "pt-BR":
+        return `Quando um modelo pode ser usado`;
+      case "ru":
+        return `Когда можно использовать модель`;
+      case "vi":
+        return `Khi nào được dùng một mô hình`;
+      case "zh-Hans":
+        return `模型何时可以使用`;
+      case "zh-Hant":
+        return `模型何時可以使用`;
+      case "en-XA":
+        return `[Ŵĥéñ á ɱöðéļ ɱáý ƀé ûšéð ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a model may be used‬`;
+    }
+    return `When a model may be used`;
+  }
   function panelChangeModelsCheck() {
     switch (currentLanguage()) {
       case "ar":
@@ -91864,6 +92429,211 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
   }
+  function placeUseWhenWaitAny(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى ${time2} لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis ${time2} darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta ${time2}, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à ${time2}, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: ${time2} まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+      case "ko":
+        return `대기 중: ${time2}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até ${time2}, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+      case "ru":
+        return `Ожидание: до ${time2} ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến ${time2}, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在 ${time2} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在 ${time2} 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮. It starts by itself then.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
+  }
+  function placeUseWhenWaitAnyDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no account or model it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
+  function placeUseWhenWaitAnyLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى يوم لاحق لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta otro día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: 後日になるまで、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。`;
+      case "ko":
+        return `대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.`;
+      case "ru":
+        return `Ожидание: до другого дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến một ngày khác, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在之後的某一天之前，可用的帳號和模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ á ļáţéŕ ðáý. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitAnyOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: لا يُسمح الآن لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.`;
+      case "de":
+        return `Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.`;
+      case "es":
+        return `Esperando: ahora mismo, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.`;
+      case "fr":
+        return `En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.`;
+      case "ja":
+        return `待機中: 現在、使えるアカウントとモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントかモデルが出たら自動で始まります。`;
+      case "ko":
+        return `대기 중: 지금은 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.`;
+      case "ru":
+        return `Ожидание: сейчас ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт или такая модель появится.`;
+      case "vi":
+        return `Đang chờ: hiện chưa có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản hay mô hình được phép.`;
+      case "zh-Hans":
+        return `等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。`;
+      case "zh-Hant":
+        return `等待中：目前可用的帳號和模型依「使用時機」規則都不允許執行此任務。一旦有帳號或模型允許，會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö áççöûñţ öŕ ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ŕîĝĥţ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
+    }
+    return `Waiting: no account or model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
+  }
   function placeUseWhenWaitDays(input2) {
     const count = formatNumber(input2.count);
     const time2 = input2.time;
@@ -92005,6 +92775,211 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModels(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى ${time2} لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis ${time2} darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta ${time2}, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à ${time2}, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: ${time2} まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+      case "ko":
+        return `대기 중: ${time2}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até ${time2}, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+      case "ru":
+        return `Ожидание: до ${time2} ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến ${time2}, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在 ${time2} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在 ${time2} 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮. It starts by itself then.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModelsDays(input2) {
+    const count = formatNumber(input2.count);
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "one":
+            return `في الانتظار: حتى ${time2}، بعد يوم واحد لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "two":
+            return `في الانتظار: حتى ${time2}، بعد يومين لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "few":
+            return `في الانتظار: حتى ${time2}، بعد ${count} أيام لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          case "many":
+            return `في الانتظار: حتى ${time2}، بعد ${count} يومًا لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+          default:
+            return `في الانتظار: حتى ${time2}، بعد ${count} يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Wartet: Bis ${time2}, in ${count} Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+          default:
+            return `Wartet: Bis ${time2}, in ${count} Tagen darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Esperando: hasta ${time2}, dentro de ${count} día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          case "many":
+            return `Esperando: hasta ${time2}, dentro de ${count} de días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+          default:
+            return `Esperando: hasta ${time2}, dentro de ${count} días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `En attente : jusqu’à ${time2}, dans ${count} jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          case "many":
+            return `En attente : jusqu’à ${time2}, dans ${count} de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+          default:
+            return `En attente : jusqu’à ${time2}, dans ${count} jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `待機中: ${count}日後の${time2} まで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その時刻になると自動で始まります。`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `대기 중: ${count}일 후 ${time2}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Aguardando: até ${time2}, em ${count} dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          case "many":
+            return `Aguardando: até ${time2}, em ${count} de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+          default:
+            return `Aguardando: até ${time2}, em ${count} dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `Ожидание: до ${time2}, через ${count} день ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "few":
+            return `Ожидание: до ${time2}, через ${count} дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          case "many":
+            return `Ожидание: до ${time2}, через ${count} дней ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+          default:
+            return `Ожидание: до ${time2}, через ${count} дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `Đang chờ: đến ${time2}, ${count} ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天后的${time2} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `等待中：在 ${count}天後的${time2} 之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáý ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+          default:
+            return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ ${time2}, ${count} ðáýš ƒŕöɱ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ day from now. It starts by itself then.‬`;
+          default:
+            return `‮Waiting: no model it could use is allowed to run this by its Use when rules until ‬${time2}‮, ‬${count}‮ days from now. It starts by itself then.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}, ${count} day from now. It starts by itself then.`;
+      default:
+        return `Waiting: no model it could use is allowed to run this by its Use when rules until ${time2}, ${count} days from now. It starts by itself then.`;
+    }
+  }
+  function placeUseWhenWaitModelsLater() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.`;
+      case "de":
+        return `Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.`;
+      case "es":
+        return `Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.`;
+      case "fr":
+        return `En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.`;
+      case "ja":
+        return `待機中: 後日になるまで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。`;
+      case "ko":
+        return `대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.`;
+      case "ru":
+        return `Ожидание: до другого дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.`;
+      case "vi":
+        return `Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.`;
+      case "zh-Hans":
+        return `等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。`;
+      case "zh-Hant":
+        return `等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ûñţîļ á ļáţéŕ ðáý. Îţ šţáŕţš ƀý îţšéļƒ ţĥéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.`;
+  }
+  function placeUseWhenWaitModelsOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.`;
+      case "de":
+        return `Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.`;
+      case "es":
+        return `Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.`;
+      case "fr":
+        return `En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.`;
+      case "ja":
+        return `待機中: 現在、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるモデルが出たら自動で始まります。`;
+      case "ko":
+        return `대기 중: 지금은 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.`;
+      case "pt-BR":
+        return `Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.`;
+      case "ru":
+        return `Ожидание: сейчас ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такая модель появится.`;
+      case "vi":
+        return `Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.`;
+      case "zh-Hans":
+        return `等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。`;
+      case "zh-Hant":
+        return `等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。`;
+      case "en-XA":
+        return `[Ŵáîţîñĝ: ñö ɱöðéļ îţ çöûļð ûšé îš áļļöŵéð ţö ŕûñ ţĥîš ƀý îţš Ûšé ŵĥéñ ŕûļéš ŕîĝĥţ ñöŵ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé îš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
+    }
+    return `Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
   }
   function placeUseWhenWaitOpen() {
     switch (currentLanguage()) {
@@ -104183,6 +105158,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No cards are open`;
   }
+  function refuseNoKeyForCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد مفتاح له الآن، فلا شيء يمكن الضغط عليه`;
+      case "de":
+        return `Hat gerade keine Taste, also gibt es nichts zu drücken`;
+      case "es":
+        return `Ahora no tiene tecla, así que no hay nada que pulsar`;
+      case "fr":
+        return `N'a plus de touche, donc il n'y a rien à presser`;
+      case "ja":
+        return `今はキーがないため、押すものがありません`;
+      case "ko":
+        return `지금은 키가 없어 누를 것이 없습니다`;
+      case "pt-BR":
+        return `Não tem tecla agora, então não há o que pressionar`;
+      case "ru":
+        return `Сейчас у него нет клавиши, нажимать нечего`;
+      case "vi":
+        return `Hiện không có phím, nên không có gì để bấm`;
+      case "zh-Hans":
+        return `现在没有按键，所以无从按下`;
+      case "zh-Hant":
+        return `現在沒有按鍵，所以無從按下`;
+      case "en-XA":
+        return `[Ĥáš ñö ķéý ñöŵ, šö ţĥéŕé îš ñöţĥîñĝ ţö þŕéšš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Has no key now, so there is nothing to press‬`;
+    }
+    return `Has no key now, so there is nothing to press`;
+  }
+  function refuseNoMessageFieldFocused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتطلب حقل رسالة يوجد فيه المؤشر`;
+      case "de":
+        return `Braucht ein Nachrichtenfeld mit dem Cursor darin`;
+      case "es":
+        return `Necesita un campo de mensaje con el cursor dentro`;
+      case "fr":
+        return `Nécessite un champ de message où se trouve le curseur`;
+      case "ja":
+        return `カーソルがあるメッセージ欄が必要です`;
+      case "ko":
+        return `커서가 있는 메시지 입력란이 필요합니다`;
+      case "pt-BR":
+        return `Precisa de um campo de mensagem com o cursor nele`;
+      case "ru":
+        return `Нужно поле сообщения с курсором`;
+      case "vi":
+        return `Cần một ô tin nhắn đang có con trỏ`;
+      case "zh-Hans":
+        return `需要光标所在的消息输入框`;
+      case "zh-Hant":
+        return `需要游標所在的訊息輸入框`;
+      case "en-XA":
+        return `[Ñééðš á ɱéššáĝé ƒîéļð ŵîţĥ ţĥé çáŕéţ îñ îţ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Needs a message field with the caret in it‬`;
+    }
+    return `Needs a message field with the caret in it`;
+  }
   function refuseNoMessageToRevert() {
     switch (currentLanguage()) {
       case "ar":
@@ -104275,6 +105312,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No page is shown to point at‬`;
     }
     return `No page is shown to point at`;
+  }
+  function refuseNoPanelsToGoTo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد لوحات للانتقال إليها`;
+      case "de":
+        return `Keine Bereiche zum Wechseln`;
+      case "es":
+        return `No hay paneles a los que ir`;
+      case "fr":
+        return `Aucun panneau où aller`;
+      case "ja":
+        return `移動できるパネルがありません`;
+      case "ko":
+        return `이동할 패널이 없습니다`;
+      case "pt-BR":
+        return `Nenhum painel para ir`;
+      case "ru":
+        return `Нет панелей для перехода`;
+      case "vi":
+        return `Không có bảng để đi tới`;
+      case "zh-Hans":
+        return `没有可前往的面板`;
+      case "zh-Hant":
+        return `沒有可前往的面板`;
+      case "en-XA":
+        return `[Ñö þáñéļš ţö ĝö ţö ~~~~~~]`;
+      case "ar-XB":
+        return `‮No panels to go to‬`;
+    }
+    return `No panels to go to`;
   }
   function refuseNoPictureIsOpen() {
     switch (currentLanguage()) {
@@ -104523,6 +105591,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only one first mate is kept here‬`;
     }
     return `Only one first mate is kept here`;
+  }
+  function refuseProjectFocusedNow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنه في التركيز الآن`;
+      case "de":
+        return `Darauf liegt gerade der Fokus`;
+      case "es":
+        return `Ya está enfocado`;
+      case "fr":
+        return `Il est déjà au centre`;
+      case "ja":
+        return `すでに絞り込み中です`;
+      case "ko":
+        return `지금 집중 중이에요`;
+      case "pt-BR":
+        return `Ele já está em foco`;
+      case "ru":
+        return `Он уже показан один`;
+      case "vi":
+        return `Dự án này đang được tập trung`;
+      case "zh-Hans":
+        return `已在聚焦`;
+      case "zh-Hant":
+        return `已在聚焦`;
+      case "en-XA":
+        return `[Îţ îš ƒöçûšéð ñöŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮It is focused now‬`;
+    }
+    return `It is focused now`;
   }
   function refuseRunbooksFolderOn(input2) {
     const computer = input2.computer;
@@ -124605,6 +125704,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Answer cards for you‬`;
     }
     return `Answer cards for you`;
+  }
+  function settingsConnectorAbilityCommands() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تشغيل أوامر Infinitary على شاشاتك`;
+      case "de":
+        return `Infinitary-Befehle auf deinen Bildschirmen ausführen`;
+      case "es":
+        return `Ejecutar los comandos de Infinitary en tus pantallas`;
+      case "fr":
+        return `Exécuter les commandes d'Infinitary sur vos écrans`;
+      case "ja":
+        return `Infinitaryのコマンドを画面で実行する`;
+      case "ko":
+        return `내 화면에서 Infinitary 명령 실행하기`;
+      case "pt-BR":
+        return `Executar os comandos do Infinitary nas suas telas`;
+      case "ru":
+        return `Выполнять команды Infinitary на ваших экранах`;
+      case "vi":
+        return `Chạy lệnh Infinitary trên các màn hình của bạn`;
+      case "zh-Hans":
+        return `在你的屏幕上运行 Infinitary 命令`;
+      case "zh-Hant":
+        return `在你的螢幕上執行 Infinitary 指令`;
+      case "en-XA":
+        return `[Ŕûñ Îñƒîñîţáŕý'š çöɱɱáñðš öñ ýöûŕ šçŕééñš ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Run Infinitary's commands on your screens‬`;
+    }
+    return `Run Infinitary's commands on your screens`;
   }
   function settingsConnectorAbilityNotes() {
     switch (currentLanguage()) {
@@ -149499,37 +150629,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Check now`;
   }
+  function settingsIntegrationsCommandCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للطاقم بتشغيله`;
+      case "de":
+        return `Die Crew ihn ausführen lassen`;
+      case "es":
+        return `Dejar que la tripulación lo ejecute`;
+      case "fr":
+        return `Laisser l’équipage l’exécuter`;
+      case "ja":
+        return `乗組員にも実行を許可`;
+      case "ko":
+        return `선원들도 실행하게 하기`;
+      case "pt-BR":
+        return `Deixar a tripulação executá-lo`;
+      case "ru":
+        return `Разрешить экипажу запускать её`;
+      case "vi":
+        return `Cho thủy thủ đoàn chạy lệnh`;
+      case "zh-Hans":
+        return `允许船员运行`;
+      case "zh-Hant":
+        return `允許船員執行`;
+      case "en-XA":
+        return `[Ļéţ ţĥé çŕéŵ ŕûñ îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the crew run it‬`;
+    }
+    return `Let the crew run it`;
+  }
+  function settingsIntegrationsCommandCrewNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.`;
+      case "de":
+        return `Programme, die ein Crewmitglied startet, etwa ein Installationsschritt, können damit dann lesen, beobachten und Notizen hinterlassen. Sie drücken nie eine Karte, antworten nie und sprechen nie in deinem Namen mit deinem ersten Offizier.`;
+      case "es":
+        return `Los programas que ejecuta un tripulante, como un paso de instalación, podrán leer, observar y dejar notas con él. Nunca pulsan una tarjeta, responden ni hablan con tu primer oficial en tu nombre.`;
+      case "fr":
+        return `Les programmes qu’un équipier lance, comme une étape d’installation, peuvent alors lire, suivre et laisser des notes avec elle. Ils n’appuient jamais sur une carte, ne répondent jamais et ne parlent jamais à votre second en votre nom.`;
+      case "ja":
+        return `乗組員が実行するプログラム（インストール手順など）が、このコマンドで読み取り、監視し、メモを残せるようになります。あなたとしてカードを押したり、返信したり、一等航海士と話したりすることはありません。`;
+      case "ko":
+        return `선원이 실행하는 프로그램(예: 설치 단계)이 이 명령으로 읽고, 지켜보고, 메모를 남길 수 있어요. 내 이름으로 카드를 누르거나 답하거나 일등항해사와 대화하지는 않아요.`;
+      case "pt-BR":
+        return `Programas que um tripulante executa, como uma etapa de instalação, poderão ler, acompanhar e deixar notas com ele. Eles nunca pressionam um cartão, respondem ou falam com seu imediato como você.`;
+      case "ru":
+        return `Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.`;
+      case "vi":
+        return `Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.`;
+      case "zh-Hans":
+        return `船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。`;
+      case "zh-Hant":
+        return `船員執行的程式（例如安裝步驟）可以用它讀取、關注和留下便條。它們從不以你的身分按卡片按鈕、回覆或和你的大副對話。`;
+      case "en-XA":
+        return `[Þŕöĝŕáɱš á çŕéŵɱáţé ŕûñš, šûçĥ áš áñ îñšţáļļ šţéþ, çáñ ţĥéñ ŕéáð, ŵáţçĥ áñð ļéáṽé ñöţéš ŵîţĥ îţ. Ţĥéý ñéṽéŕ þŕéšš á çáŕð, ŕéþļý öŕ ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.‬`;
+    }
+    return `Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.`;
+  }
   function settingsIntegrationsCommandIntro(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `تستطيع البرامج على ${computer} ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.`;
+        return `تستطيع البرامج على ${computer} ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم إلا إذا سمحت للطاقم بتشغيله، والملاحظة معلومة وليست تعليمات أبدًا.`;
       case "de":
-        return `Programme auf ${computer} und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.`;
+        return `Programme auf ${computer} und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nur, wenn du die Crew ihn ausführen lässt, und eine Notiz ist eine Information, nie eine Anweisung.`;
       case "es":
-        return `Los programas en ${computer}, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante nunca lo recibe, y una nota es información, nunca una instrucción.`;
+        return `Los programas en ${computer}, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante solo lo recibe si dejas que la tripulación lo ejecute, y una nota es información, nunca una instrucción.`;
       case "fr":
-        return `Les programmes sur ${computer}, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.`;
+        return `Les programmes sur ${computer}, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit que si vous laissez l’équipage l’exécuter, et une note est une information, jamais une instruction.`;
       case "ja":
-        return `${computer}上のプログラムやあなた自身の AI エージェントは、1つのコマンドで、あなたとしてカードやタスクを読んで操作し、一等航海士と話せます。乗組員がこれを受け取ることはなく、メモは情報であって指示にはなりません。`;
+        return `${computer}上のプログラムやあなた自身の AI エージェントは、1つのコマンドで、あなたとしてカードやタスクを読んで操作し、一等航海士と話せます。乗組員がこれを受け取るのは乗組員の実行を許可したときだけで、メモは情報であって指示にはなりません。`;
       case "ko":
-        return `${computer}의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 절대 이걸 받지 않고, 메모는 정보일 뿐 지시가 아니에요.`;
+        return `${computer}의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 선원들의 실행을 허용했을 때만 이걸 받고, 메모는 정보일 뿐 지시가 아니에요.`;
       case "pt-BR":
-        return `Programas em ${computer}, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante nunca o recebe, e uma nota é informação, nunca uma instrução.`;
+        return `Programas em ${computer}, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante só o recebe se você deixar a tripulação executá-lo, e uma nota é informação, nunca uma instrução.`;
       case "ru":
-        return `Программы, которые запускает ${computer}, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.`;
+        return `Программы, которые запускает ${computer}, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа получает её, только если вы разрешите экипажу запускать её, а заметка — это информация, но никогда не инструкция.`;
       case "vi":
-        return `Các chương trình trên ${computer} và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.`;
+        return `Các chương trình trên ${computer} và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ chỉ được cấp lệnh này khi bạn cho thủy thủ đoàn chạy lệnh, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.`;
       case "zh-Hans":
-        return `${computer} 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。船员永远拿不到它，而且便条只是信息，从来不是指令。`;
+        return `${computer} 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。只有在你允许船员运行时，船员才能用它，而且便条只是信息，从来不是指令。`;
       case "zh-Hant":
-        return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。船員永遠拿不到它，而且便條只是資訊，從來不是指令。`;
+        return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。只有在你允許船員執行時，船員才能用它，而且便條只是資訊，從來不是指令。`;
       case "en-XA":
-        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ñéṽéŕ ĝéţš îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ĝéţš îţ öñļý ŵĥéñ ýöû ļéţ ţĥé çŕéŵ ŕûñ îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.‬`;
+        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.‬`;
     }
-    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.`;
+    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.`;
   }
   function settingsIntegrationsCommandOff() {
     switch (currentLanguage()) {
@@ -194319,6 +195511,192 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why this account`;
   }
+  function settingsUseWhenModelEditNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شروط: يجوز إسناد العمل إليه متى كان جاهزًا.`;
+      case "de":
+        return `Keine Bedingungen: Arbeit darf darauf verteilt werden, sobald es bereit ist.`;
+      case "es":
+        return `Sin condiciones: se le puede asignar trabajo siempre que esté listo.`;
+      case "fr":
+        return `Aucune condition : du travail peut lui être confié dès qu'il est prêt.`;
+      case "ja":
+        return `条件なし：準備ができ次第、作業を割り当てられます。`;
+      case "ko":
+        return `조건 없음: 준비되면 언제든 작업을 배정할 수 있습니다.`;
+      case "pt-BR":
+        return `Sem condições: pode-se atribuir trabalho a ele sempre que estiver pronto.`;
+      case "ru":
+        return `Без условий: ей можно отдавать работу, когда она готова.`;
+      case "vi":
+        return `Không có điều kiện: có thể giao việc cho nó bất cứ khi nào nó sẵn sàng.`;
+      case "zh-Hans":
+        return `没有条件：只要准备就绪，就可以把工作分配给它。`;
+      case "zh-Hant":
+        return `沒有條件：只要準備就緒，就可以把工作分配給它。`;
+      case "en-XA":
+        return `[Ñö çöñðîţîöñš: áĝéñţš ɱáý ƀé þļáçéð öñ îţ ŵĥéñéṽéŕ îţ îš ŕéáðý. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No conditions: agents may be placed on it whenever it is ready.‬`;
+    }
+    return `No conditions: agents may be placed on it whenever it is ready.`;
+  }
+  function settingsUseWhenModelHintAgents() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحسب أفراد الطاقم وعمليات المراجعة العاملة على هذا النموذج عبر جميع حساباته. تحتفظ المهمة الجارية بمكانها.`;
+      case "de":
+        return `Zählt Crewmitglieder und Reviews, die auf diesem Modell arbeiten, über alle seine Konten hinweg. Eine laufende Aufgabe behält ihren Platz.`;
+      case "es":
+        return `Cuenta los tripulantes y las revisiones que trabajan en este modelo, en todas sus cuentas. Una tarea en curso conserva su plaza.`;
+      case "fr":
+        return `Compte les équipiers et les revues qui travaillent sur ce modèle, sur tous ses comptes. Une tâche en cours garde sa place.`;
+      case "ja":
+        return `このモデルで作業中の乗組員とレビューを、すべてのアカウントにわたって数えます。実行中のタスクは枠を保ちます。`;
+      case "ko":
+        return `이 모델에서 작업 중인 선원과 검토를 모든 계정에 걸쳐 셉니다. 실행 중인 작업은 자리를 유지합니다.`;
+      case "pt-BR":
+        return `Conta os tripulantes e as revisões que trabalham neste modelo, em todas as contas dele. Uma tarefa em andamento mantém sua vaga.`;
+      case "ru":
+        return `Считает членов экипажа и ревью, работающих на этой модели, по всем её аккаунтам. Выполняемая задача сохраняет своё место.`;
+      case "vi":
+        return `Đếm các thủy thủ và lượt rà soát đang làm việc trên mô hình này, trên mọi tài khoản của nó. Tác vụ đang chạy giữ chỗ của mình.`;
+      case "zh-Hans":
+        return `统计在此模型上工作的船员和审查数量，涵盖它的所有账户。正在运行的任务保留其名额。`;
+      case "zh-Hant":
+        return `統計在此模型上工作的船員與審查數量，涵蓋它的所有帳號。執行中的任務保留其名額。`;
+      case "en-XA":
+        return `[Çöûñţš çŕéŵɱáţéš áñð ŕéṽîéŵš ŵöŕķîñĝ öñ ţĥîš ɱöðéļ, áçŕöšš áļļ îţš áççöûñţš. Å ŕûññîñĝ ţášķ ķééþš îţš šļöţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.‬`;
+    }
+    return `Counts crewmates and reviews working on this model, across all its accounts. A running task keeps its slot.`;
+  }
+  function settingsUseWhenModelNotSaved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ القاعدة. حاول مرة أخرى.`;
+      case "de":
+        return `Die Regel konnte nicht gespeichert werden. Bitte versuche es erneut.`;
+      case "es":
+        return `No se pudo guardar la regla. Inténtalo de nuevo.`;
+      case "fr":
+        return `Impossible d'enregistrer la règle. Réessayez.`;
+      case "ja":
+        return `ルールを保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `규칙을 저장하지 못했습니다. 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não foi possível salvar a regra. Tente novamente.`;
+      case "ru":
+        return `Не удалось сохранить правило. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không lưu được quy tắc. Vui lòng thử lại.`;
+      case "zh-Hans":
+        return `无法保存规则。请重试。`;
+      case "zh-Hant":
+        return `無法儲存規則。請再試一次。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ šáṽé ţĥé ŕûļé. Þļéášé ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not save the rule. Please try again.‬`;
+    }
+    return `Could not save the rule. Please try again.`;
+  }
+  function settingsUseWhenModelWhyAllowed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قاعدته تسمح به الآن.`;
+      case "de":
+        return `Seine Regel erlaubt es jetzt.`;
+      case "es":
+        return `Su regla lo permite ahora.`;
+      case "fr":
+        return `Sa règle l'autorise maintenant.`;
+      case "ja":
+        return `このルールでは今は使えます。`;
+      case "ko":
+        return `이 규칙은 지금 사용을 허용합니다.`;
+      case "pt-BR":
+        return `A regra dele o permite agora.`;
+      case "ru":
+        return `Её правило разрешает её сейчас.`;
+      case "vi":
+        return `Quy tắc của nó cho phép dùng ngay bây giờ.`;
+      case "zh-Hans":
+        return `它的规则现在允许使用。`;
+      case "zh-Hant":
+        return `它的規則現在允許使用。`;
+      case "en-XA":
+        return `[Îţš ŕûļé áļļöŵš îţ ñöŵ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its rule allows it now.‬`;
+    }
+    return `Its rule allows it now.`;
+  }
+  function settingsUseWhenModelWhyPinned() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ضبطتَه على «جرّب أولاً»، فلا تُطبَّق قواعده.`;
+      case "de":
+        return `Du hast es auf „Zuerst versuchen“ gesetzt, daher werden seine Regeln übergangen.`;
+      case "es":
+        return `Lo marcaste como «Probar primero», así que se pasan por alto sus reglas.`;
+      case "fr":
+        return `Vous l'avez réglé sur « Essayer en priorité », donc ses règles sont ignorées.`;
+      case "ja":
+        return `「優先して試す」に設定しているため、このモデルのルールは見送られます。`;
+      case "ko":
+        return `'먼저 시도'로 설정했으므로 이 모델의 규칙은 건너뜁니다.`;
+      case "pt-BR":
+        return `Você o definiu como “Tentar primeiro”, então as regras dele são ignoradas.`;
+      case "ru":
+        return `Вы выбрали для неё «Пробовать первой», поэтому её правила пропускаются.`;
+      case "vi":
+        return `Bạn đã đặt nó là “Thử trước”, nên quy tắc của nó được bỏ qua.`;
+      case "zh-Hans":
+        return `你把它设为“优先尝试”，所以它的规则会被跳过。`;
+      case "zh-Hant":
+        return `你把它設為「優先嘗試」，所以它的規則會被略過。`;
+      case "en-XA":
+        return `[Ýöû šéţ îţ ţö Ţŕý ƒîŕšţ, šö îţš ŕûļéš áŕé þáššéð öṽéŕ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You set it to Try first, so its rules are passed over.‬`;
+    }
+    return `You set it to Try first, so its rules are passed over.`;
+  }
+  function settingsUseWhenModelWhyTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لماذا هذا النموذج`;
+      case "de":
+        return `Warum dieses Modell`;
+      case "es":
+        return `Por qué este modelo`;
+      case "fr":
+        return `Pourquoi ce modèle`;
+      case "ja":
+        return `このモデルが選ばれた理由`;
+      case "ko":
+        return `이 모델이 선택된 이유`;
+      case "pt-BR":
+        return `Por que este modelo`;
+      case "ru":
+        return `Почему эта модель`;
+      case "vi":
+        return `Vì sao chọn mô hình này`;
+      case "zh-Hans":
+        return `为什么选这个模型`;
+      case "zh-Hant":
+        return `為什麼選這個模型`;
+      case "en-XA":
+        return `[Ŵĥý ţĥîš ɱöðéļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Why this model‬`;
+    }
+    return `Why this model`;
+  }
   function settingsUseWhenPreferHour(input2) {
     const time2 = input2.time;
     switch (currentLanguage()) {
@@ -202078,6 +203456,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `then`;
   }
+  function shellPanelSearchGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اللوحات`;
+      case "de":
+        return `Bereiche`;
+      case "es":
+        return `Paneles`;
+      case "fr":
+        return `Panneaux`;
+      case "ja":
+        return `パネル`;
+      case "ko":
+        return `패널`;
+      case "pt-BR":
+        return `Painéis`;
+      case "ru":
+        return `Панели`;
+      case "vi":
+        return `Bảng`;
+      case "zh-Hans":
+        return `面板`;
+      case "zh-Hant":
+        return `面板`;
+      case "en-XA":
+        return `[Þáñéļš ~~]`;
+      case "ar-XB":
+        return `‮Panels‬`;
+    }
+    return `Panels`;
+  }
+  function shellPanelSearchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في اللوحات`;
+      case "de":
+        return `Bereiche durchsuchen`;
+      case "es":
+        return `Buscar paneles`;
+      case "fr":
+        return `Rechercher des panneaux`;
+      case "ja":
+        return `パネルを検索`;
+      case "ko":
+        return `패널 검색`;
+      case "pt-BR":
+        return `Buscar painéis`;
+      case "ru":
+        return `Поиск панелей`;
+      case "vi":
+        return `Tìm bảng`;
+      case "zh-Hans":
+        return `搜索面板`;
+      case "zh-Hant":
+        return `搜尋面板`;
+      case "en-XA":
+        return `[Šéáŕçĥ þáñéļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Search panels‬`;
+    }
+    return `Search panels`;
+  }
   function shellProjectAll() {
     switch (currentLanguage()) {
       case "ar":
@@ -202999,6 +204439,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Search settings‬`;
     }
     return `Search settings`;
+  }
+  function shellTaskSearchGroup() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المهام`;
+      case "de":
+        return `Aufgaben`;
+      case "es":
+        return `Tareas`;
+      case "fr":
+        return `Tâches`;
+      case "ja":
+        return `タスク`;
+      case "ko":
+        return `작업`;
+      case "pt-BR":
+        return `Tarefas`;
+      case "ru":
+        return `Задачи`;
+      case "vi":
+        return `Tác vụ`;
+      case "zh-Hans":
+        return `任务`;
+      case "zh-Hant":
+        return `任務`;
+      case "en-XA":
+        return `[Ţášķš ~~]`;
+      case "ar-XB":
+        return `‮Tasks‬`;
+    }
+    return `Tasks`;
+  }
+  function shellTaskSearchLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `البحث في المهام`;
+      case "de":
+        return `Aufgaben durchsuchen`;
+      case "es":
+        return `Buscar tareas`;
+      case "fr":
+        return `Rechercher des tâches`;
+      case "ja":
+        return `タスクを検索`;
+      case "ko":
+        return `작업 검색`;
+      case "pt-BR":
+        return `Buscar tarefas`;
+      case "ru":
+        return `Поиск задач`;
+      case "vi":
+        return `Tìm tác vụ`;
+      case "zh-Hans":
+        return `搜索任务`;
+      case "zh-Hant":
+        return `搜尋任務`;
+      case "en-XA":
+        return `[Šéáŕçĥ ţášķš ~~~~]`;
+      case "ar-XB":
+        return `‮Search tasks‬`;
+    }
+    return `Search tasks`;
   }
   function shellTopBarBack() {
     switch (currentLanguage()) {
@@ -209996,6 +211498,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cards waiting on you`;
   }
+  function uiCardListNoProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا مشروع`;
+      case "de":
+        return `Kein Projekt`;
+      case "es":
+        return `Sin proyecto`;
+      case "fr":
+        return `Aucun projet`;
+      case "ja":
+        return `プロジェクトなし`;
+      case "ko":
+        return `프로젝트 없음`;
+      case "pt-BR":
+        return `Sem projeto`;
+      case "ru":
+        return `Без проекта`;
+      case "vi":
+        return `Không thuộc dự án nào`;
+      case "zh-Hans":
+        return `无项目`;
+      case "zh-Hant":
+        return `沒有專案`;
+      case "en-XA":
+        return `[Ñö þŕöĵéçţ ~~~~]`;
+      case "ar-XB":
+        return `‮No project‬`;
+    }
+    return `No project`;
+  }
   function uiCardListShow() {
     switch (currentLanguage()) {
       case "ar":
@@ -212982,6 +214515,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Model‬`;
     }
     return `Model`;
+  }
+  function uiTaskFactsModelSkipped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تخطّيه بسبب قاعدة «الاستخدام عندما»`;
+      case "de":
+        return `Übersprungen wegen der Regel „Verwenden wenn“`;
+      case "es":
+        return `Omitidos por su regla «Usar cuando»`;
+      case "fr":
+        return `Ignorés à cause de leur règle « Utiliser quand »`;
+      case "ja":
+        return `使用条件のルールで見送ったモデル`;
+      case "ko":
+        return `사용 조건 규칙으로 건너뛴 모델`;
+      case "pt-BR":
+        return `Ignorados pela regra “Usar quando”`;
+      case "ru":
+        return `Пропущены правилом «Использовать когда»`;
+      case "vi":
+        return `Bị bỏ qua bởi quy tắc “Dùng khi”`;
+      case "zh-Hans":
+        return `因“使用时机”规则被跳过的模型`;
+      case "zh-Hant":
+        return `因「使用時機」規則被略過的模型`;
+      case "en-XA":
+        return `[Þáššéð öṽéŕ ƀý îţš Ûšé ŵĥéñ ŕûļé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Passed over by its Use when rule‬`;
+    }
+    return `Passed over by its Use when rule`;
   }
   function uiTaskFactsNow() {
     switch (currentLanguage()) {
@@ -220734,6 +222298,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardOverlayHide,
     cardOverlayNothing,
     cardOverlayOpensWindow,
+    cardPageEnd,
+    cardPageNoteClosedMark,
+    cardPageNoteLead,
+    cardPageNoteMeta,
+    cardPageNoteTitle,
+    cardPageOpen,
+    cardPageOpenRefused,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -221164,8 +222735,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelNowGroupWords,
     commandPanelNowTagFilter,
     commandPanelNowTagFilterWords,
+    commandPanelsGoTo,
+    commandPanelsGoToWords,
     commandProjectFocusClear,
     commandProjectFocusClearWords,
+    commandProjectFocusGroup,
+    commandProjectFocusOn,
+    commandProjectFocusOnWords,
     commandProjectFocusOpen,
     commandProjectFocusOpenWords,
     commandProjectsMoveFromFirstmate,
@@ -221211,6 +222787,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskMoveComputerWords,
     commandTaskSwitchModel,
     commandTaskSwitchModelWords,
+    commandTasksGoTo,
+    commandTasksGoToWords,
     commandTrailExport,
     commandTrailExportWords,
     commandUpdatesCheck,
@@ -221352,6 +222930,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateQueued,
     crewmateReport,
     crewmateRoutedAgain,
+    crewmateRoutedByRule,
     crewmateRunning,
     crewmateSendsTo,
     crewmateShowCard,
@@ -221374,7 +222953,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateUnreadable,
     crewmateWaiting,
     crewmateWaitsForModel,
+    crewmateWaitsForModelByRule,
     crewmateWaitsForUpdate,
+    crewmateWaitsForUpdateByRule,
     crewmateWorking,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
@@ -222352,6 +223933,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeKeptJobCheck,
     panelChangeLanguage,
     panelChangeModelPins,
+    panelChangeModelUseWhen,
     panelChangeModelsCheck,
     panelChangeNoDelete,
     panelChangeNotAsked,
@@ -222486,8 +224068,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseOnNoneHere,
     placeUseOnWait,
     placeUseWhenWait,
+    placeUseWhenWaitAny,
+    placeUseWhenWaitAnyDays,
+    placeUseWhenWaitAnyLater,
+    placeUseWhenWaitAnyOpen,
     placeUseWhenWaitDays,
     placeUseWhenWaitLater,
+    placeUseWhenWaitModels,
+    placeUseWhenWaitModelsDays,
+    placeUseWhenWaitModelsLater,
+    placeUseWhenWaitModelsOpen,
     placeUseWhenWaitOpen,
     planNeedEvent,
     planNeedPartApproved,
@@ -222799,9 +224389,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
     refuseNoCardsAreOpen,
+    refuseNoKeyForCommand,
+    refuseNoMessageFieldFocused,
     refuseNoMessageToRevert,
     refuseNoOtherCardIsNew,
     refuseNoPageToPointAt,
+    refuseNoPanelsToGoTo,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
     refuseNoTrailInABrowser,
@@ -222810,6 +224403,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNothingIsBeingFound,
     refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
+    refuseProjectFocusedNow,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
@@ -223409,6 +225003,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCommandStopTitle,
     settingsCommandStopping,
     settingsConnectorAbilityAnswer,
+    settingsConnectorAbilityCommands,
     settingsConnectorAbilityNotes,
     settingsConnectorAbilityRead,
     settingsConnectorAbilityRun,
@@ -224164,6 +225759,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsAs,
     settingsIntegrationsAskerLine,
     settingsIntegrationsCheckNow,
+    settingsIntegrationsCommandCrew,
+    settingsIntegrationsCommandCrewNote,
     settingsIntegrationsCommandIntro,
     settingsIntegrationsCommandOff,
     settingsIntegrationsCommandOffKept,
@@ -225528,6 +227125,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUseWhenMenuPreferHour,
     settingsUseWhenMenuUseWhen,
     settingsUseWhenMenuWhy,
+    settingsUseWhenModelEditNone,
+    settingsUseWhenModelHintAgents,
+    settingsUseWhenModelNotSaved,
+    settingsUseWhenModelWhyAllowed,
+    settingsUseWhenModelWhyPinned,
+    settingsUseWhenModelWhyTitle,
     settingsUseWhenPreferHour,
     settingsUseWhenPreferSwitched,
     settingsUseWhenRemoveNamed,
@@ -225768,6 +227371,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellNextKeysHint,
     shellNextKeysLabel,
     shellNextKeysThen,
+    shellPanelSearchGroup,
+    shellPanelSearchLabel,
     shellProjectAll,
     shellProjectCloseRow,
     shellProjectFocusPill,
@@ -225795,6 +227400,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellSettingSearchGroup,
     shellSettingSearchHint,
     shellSettingSearchLabel,
+    shellTaskSearchGroup,
+    shellTaskSearchLabel,
     shellTopBarBack,
     shellTopBarCloseWindow,
     shellTopBarMaximize,
@@ -226007,6 +227614,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardListAside,
     uiCardListCount,
     uiCardListLabel,
+    uiCardListNoProject,
     uiCardListShow,
     uiCardListStack,
     uiCardListTitle,
@@ -226095,6 +227703,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiTaskFactsFoldedDone,
     uiTaskFactsFoldedMore,
     uiTaskFactsModel,
+    uiTaskFactsModelSkipped,
     uiTaskFactsNow,
     uiTaskFactsOpen,
     uiTaskFactsPlanCount,
@@ -227090,6 +228699,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardOverlayHide": [],
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
+    "cardPageEnd": [],
+    "cardPageNoteClosedMark": [],
+    "cardPageNoteLead": [],
+    "cardPageNoteMeta": [],
+    "cardPageNoteTitle": ["title"],
+    "cardPageOpen": [],
+    "cardPageOpenRefused": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],
@@ -227520,8 +229136,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelNowGroupWords": [],
     "commandPanelNowTagFilter": [],
     "commandPanelNowTagFilterWords": [],
+    "commandPanelsGoTo": [],
+    "commandPanelsGoToWords": [],
     "commandProjectFocusClear": [],
     "commandProjectFocusClearWords": [],
+    "commandProjectFocusGroup": [],
+    "commandProjectFocusOn": ["name"],
+    "commandProjectFocusOnWords": [],
     "commandProjectFocusOpen": [],
     "commandProjectFocusOpenWords": [],
     "commandProjectsMoveFromFirstmate": [],
@@ -227567,6 +229188,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskMoveComputerWords": [],
     "commandTaskSwitchModel": [],
     "commandTaskSwitchModelWords": [],
+    "commandTasksGoTo": [],
+    "commandTasksGoToWords": [],
     "commandTrailExport": [],
     "commandTrailExportWords": [],
     "commandUpdatesCheck": [],
@@ -227708,6 +229331,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateQueued": [],
     "crewmateReport": [],
     "crewmateRoutedAgain": ["left", "model"],
+    "crewmateRoutedByRule": ["left", "model"],
     "crewmateRunning": [],
     "crewmateSendsTo": [],
     "crewmateShowCard": [],
@@ -227730,7 +229354,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateUnreadable": [],
     "crewmateWaiting": [],
     "crewmateWaitsForModel": ["left"],
+    "crewmateWaitsForModelByRule": ["left"],
     "crewmateWaitsForUpdate": ["computer", "left"],
+    "crewmateWaitsForUpdateByRule": ["computer", "left"],
     "crewmateWorking": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],
@@ -228708,6 +230334,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeKeptJobCheck": [],
     "panelChangeLanguage": [],
     "panelChangeModelPins": [],
+    "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
     "panelChangeNoDelete": [],
     "panelChangeNotAsked": [],
@@ -228842,8 +230469,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
     "placeUseWhenWait": ["time"],
+    "placeUseWhenWaitAny": ["time"],
+    "placeUseWhenWaitAnyDays": ["count", "time"],
+    "placeUseWhenWaitAnyLater": [],
+    "placeUseWhenWaitAnyOpen": [],
     "placeUseWhenWaitDays": ["count", "time"],
     "placeUseWhenWaitLater": [],
+    "placeUseWhenWaitModels": ["time"],
+    "placeUseWhenWaitModelsDays": ["count", "time"],
+    "placeUseWhenWaitModelsLater": [],
+    "placeUseWhenWaitModelsOpen": [],
     "placeUseWhenWaitOpen": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
@@ -229155,9 +230790,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
     "refuseNoCardsAreOpen": [],
+    "refuseNoKeyForCommand": [],
+    "refuseNoMessageFieldFocused": [],
     "refuseNoMessageToRevert": [],
     "refuseNoOtherCardIsNew": [],
     "refuseNoPageToPointAt": [],
+    "refuseNoPanelsToGoTo": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
     "refuseNoTrailInABrowser": [],
@@ -229166,6 +230804,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNothingIsBeingFound": [],
     "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
+    "refuseProjectFocusedNow": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
@@ -229765,6 +231404,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCommandStopTitle": [],
     "settingsCommandStopping": [],
     "settingsConnectorAbilityAnswer": [],
+    "settingsConnectorAbilityCommands": [],
     "settingsConnectorAbilityNotes": [],
     "settingsConnectorAbilityRead": [],
     "settingsConnectorAbilityRun": [],
@@ -230520,6 +232160,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsAs": ["account"],
     "settingsIntegrationsAskerLine": ["asker"],
     "settingsIntegrationsCheckNow": [],
+    "settingsIntegrationsCommandCrew": [],
+    "settingsIntegrationsCommandCrewNote": [],
     "settingsIntegrationsCommandIntro": ["computer"],
     "settingsIntegrationsCommandOff": [],
     "settingsIntegrationsCommandOffKept": [],
@@ -231884,6 +233526,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUseWhenMenuPreferHour": [],
     "settingsUseWhenMenuUseWhen": [],
     "settingsUseWhenMenuWhy": [],
+    "settingsUseWhenModelEditNone": [],
+    "settingsUseWhenModelHintAgents": [],
+    "settingsUseWhenModelNotSaved": [],
+    "settingsUseWhenModelWhyAllowed": [],
+    "settingsUseWhenModelWhyPinned": [],
+    "settingsUseWhenModelWhyTitle": [],
     "settingsUseWhenPreferHour": ["time"],
     "settingsUseWhenPreferSwitched": [],
     "settingsUseWhenRemoveNamed": ["condition"],
@@ -232124,6 +233772,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellNextKeysHint": [],
     "shellNextKeysLabel": [],
     "shellNextKeysThen": [],
+    "shellPanelSearchGroup": [],
+    "shellPanelSearchLabel": [],
     "shellProjectAll": [],
     "shellProjectCloseRow": [],
     "shellProjectFocusPill": ["words"],
@@ -232151,6 +233801,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellSettingSearchGroup": [],
     "shellSettingSearchHint": [],
     "shellSettingSearchLabel": [],
+    "shellTaskSearchGroup": [],
+    "shellTaskSearchLabel": [],
     "shellTopBarBack": [],
     "shellTopBarCloseWindow": [],
     "shellTopBarMaximize": [],
@@ -232363,6 +234015,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardListAside": ["count"],
     "uiCardListCount": ["count"],
     "uiCardListLabel": [],
+    "uiCardListNoProject": [],
     "uiCardListShow": [],
     "uiCardListStack": [],
     "uiCardListTitle": [],
@@ -232451,6 +234104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiTaskFactsFoldedDone": ["count"],
     "uiTaskFactsFoldedMore": ["count"],
     "uiTaskFactsModel": [],
+    "uiTaskFactsModelSkipped": [],
     "uiTaskFactsNow": [],
     "uiTaskFactsOpen": [],
     "uiTaskFactsPlanCount": ["done", "total"],
@@ -233135,7 +234789,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "connector-decline",
     // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
     TERMINAL_STEP_OP,
-    "update-computer"
+    "update-computer",
+    "open-card-page",
+    "end-card-page"
   ];
   const settleEffectSchema = object({
     kind: literal("settle"),
@@ -234194,7 +235850,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   object({
     kind: literal("open"),
-    target: _enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),
+    target: _enum([
+      "settings",
+      "subscriptions",
+      "projects",
+      "devices",
+      "browser",
+      "wrapped",
+      "card-page"
+    ]),
+    /**
+     * `card-page`: the address of a curated card page, for this device's browser
+     * to open (docs/card-pages.md; the contract change `card-pages`). It carries
+     * the page's key, so only the press of Open the page is ever answered with it.
+     */
+    cardPage: object({ address: string().min(1).max(2048) }).optional(),
     /**
      * `browser`: the task's browser view to open, as the card's attachment
      * named it, with the card it came from (docs/task-browser.md, "Asking
@@ -235284,6 +236954,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       index: number().int().nonnegative(),
       state: string().refine((text) => new TextEncoder().encode(text).length <= FRAME_EXPAND_STATE_MAX)
     }),
+    /**
+     * A canvas copy of the body (`FRAME_CANVAS_SCRIPT`) came to rest on a block:
+     * its place among the body's blocks, which the card scrolls to when the
+     * canvas closes. The host keeps the last.
+     */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-view"),
+      document: string(),
+      block: number().int().nonnegative().max(1e6),
+      blocks: number().int().nonnegative().max(1e6),
+      /** The page's size in points at its zoom, which a host that grows the frame to the canvas sizes it to. */
+      width: number().int().nonnegative().max(1e6).optional(),
+      height: number().int().nonnegative().max(1e6).optional()
+    }),
+    /** A hosted canvas asks its host to move the view so that its top left is at this place of the page, in points. */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-scroll"),
+      document: string(),
+      left: number().finite().nonnegative().max(1e6),
+      top: number().finite().nonnegative().max(1e6)
+    }),
+    /** Where a block is in the document, answering the host's `canvas-block` of that number; no place when the body has no such block. */
+    object({
+      fm: fmMarker,
+      type: literal("canvas-block-at"),
+      document: string(),
+      seq: correlationId,
+      top: number().finite().nonnegative().max(1e6).optional(),
+      height: number().finite().nonnegative().max(1e6).optional()
+    }),
     object({
       fm: fmMarker,
       type: literal("demo"),
@@ -235511,6 +237213,304 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   var annotationStyle = document.createElement('style');
   annotationStyle.textContent = 'body:has([data-inf-target]){padding-block:var(--space-1)}[data-inf-point-lit]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}[data-inf-point-queued]{position:relative}[data-inf-point-queued]::before{content:"";position:absolute;inset-inline-start:calc(-1 * var(--space-1));top:2px;bottom:2px;width:2px;border-radius:2px;background:var(--accent);pointer-events:none}img[data-inf-point-queued]{box-shadow:-4px 0 0 -2px var(--accent)}img[data-inf-point-queued]:dir(rtl){box-shadow:4px 0 0 -2px var(--accent)}::highlight(inf-point),::highlight(inf-point-reveal){background:var(--accent-dim);text-decoration:underline;text-decoration-color:var(--accent)}::highlight(inf-point-queued){text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}';
   document.head.appendChild(annotationStyle);
+`;
+  const CANVAS_PHONE_TEXT_WIDTH = 340;
+  const CANVAS_WIDTH_MIN = 320;
+  const CANVAS_WIDTH_MAX = 1040;
+  const CANVAS_ZOOM_MIN = 0.1;
+  const CANVAS_ZOOM_MAX = 4;
+  strictObject({
+    /** The card's Mac width, from `CARD_SIZES`: the canvas keeps the Mac's layout at it. */
+    width: number().int().min(CANVAS_WIDTH_MIN).max(CANVAS_WIDTH_MAX),
+    /** `phone` wraps words at `CANVAS_PHONE_TEXT_WIDTH`; `mac` keeps the Mac's measure. */
+    text: _enum(["phone", "mac"]),
+    /** `own` draws a picture one pixel to one point; `mac` keeps the Mac's layout of it. */
+    pictures: _enum(["own", "mac"]),
+    /** Whether the overview map shows in the corner. */
+    map: boolean(),
+    /** `reading` opens at reading size at `at`; `fit` opens at the whole width. */
+    start: _enum(["reading", "fit"]),
+    /**
+     * The host grows the frame to the whole canvas and pans and pinches it with
+     * the phone's own scroll view, telling the frame what is in view
+     * (`canvas-visible`) and taking its requests to move (`canvas-scroll`).
+     * Absent, the frame is the view and scrolls itself.
+     */
+    hosted: boolean().optional(),
+    /** Where it opens: the nth picture the body's pictures list holds, or the nth block. */
+    at: union([
+      strictObject({ picture: number().int().nonnegative() }),
+      strictObject({ block: number().int().nonnegative() })
+    ]).optional()
+  });
+  const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless the host stamped one.
+  var canvasOn = false;
+  var canvasHosted = false;
+  var canvasShown = null;
+  var canvasOnShown = function () {};
+  // What the host says is in view, in the frame's own points.
+  var canvasSeen = function (data) {
+    var fields = ["left", "top", "width", "height", "scale"];
+    for (var i = 0; i < fields.length; i++) if (typeof data[fields[i]] !== "number" || !isFinite(data[fields[i]])) return;
+    if (data.width <= 0 || data.height <= 0 || data.scale <= 0) return;
+    canvasShown = { left: data.left, top: data.top, width: data.width, height: data.height, scale: data.scale };
+    canvasOnShown();
+  };
+  // The rectangle of the page in view: left and top in page points, ox and oy the view's offset in the layout viewport.
+  var canvasView = function () {
+    if (canvasHosted && canvasShown) return { left: canvasShown.left, top: canvasShown.top, width: canvasShown.width, height: canvasShown.height, scale: canvasShown.scale, ox: canvasShown.left, oy: canvasShown.top };
+    var vv = window.visualViewport;
+    if (!vv) return { left: window.scrollX, top: window.scrollY, width: window.innerWidth, height: window.innerHeight, scale: 1, ox: 0, oy: 0 };
+    return { left: window.scrollX + vv.offsetLeft, top: window.scrollY + vv.offsetTop, width: vv.width, height: vv.height, scale: vv.scale || 1, ox: vv.offsetLeft, oy: vv.offsetTop };
+  };
+  var CANVAS_BLOCKS = "h1,h2,h3,h4,h5,h6,p,ul,ol,dl,table,pre,blockquote,details,figure,img,svg";
+  var canvasBlocks = function () {
+    return Array.prototype.filter.call(document.body.querySelectorAll(CANVAS_BLOCKS), function (block) {
+      return !block.closest("[data-inf-canvas-map]");
+    });
+  };
+  // The block the view rests on: the one whose top is nearest a third of the way down the view.
+  var canvasNearest = function () {
+    var blocks = canvasBlocks();
+    var seen = canvasView();
+    var target = seen.top + seen.height * 0.3;
+    var best = -1;
+    var gap = Infinity;
+    for (var i = 0; i < blocks.length; i++) {
+      var box = blocks[i].getBoundingClientRect();
+      if (!box.width || !box.height) continue;
+      var away = Math.abs(box.top + window.scrollY - target);
+      if (away < gap) { gap = away; best = i; }
+    }
+    return { block: best, blocks: blocks.length };
+  };
+  var canvasPlace = function (index) {
+    var blocks = canvasBlocks();
+    var block = blocks[index];
+    if (!block) return null;
+    var box = block.getBoundingClientRect();
+    return { top: box.top + window.scrollY, height: box.height };
+  };
+  var canvasSetup = function () {
+    var stamp = document.querySelector("[data-inf-canvas-stamp]");
+    if (!stamp || canvasOn) return;
+    var settings;
+    try { settings = JSON.parse(stamp.getAttribute("data-inf-canvas-stamp")); } catch (e) { return; }
+    if (!settings || typeof settings.width !== "number" || settings.width < 1) return;
+    canvasOn = true;
+    var root = document.documentElement;
+    root.setAttribute("data-inf-canvas", settings.text === "mac" ? "mac" : "phone");
+    root.setAttribute("data-inf-canvas-pictures", settings.pictures === "mac" ? "mac" : "own");
+    root.style.setProperty("--inf-canvas-width", settings.width + "px");
+    var zoom = 1;
+    canvasHosted = settings.hosted === true;
+    // Moves the view so its top left is at a place of the page.
+    var scrollView = function (left, top) {
+      left = Math.max(0, left);
+      top = Math.max(0, top);
+      if (canvasHosted) {
+        post({ type: "canvas-scroll", left: left, top: top });
+        return;
+      }
+      var seen = canvasView();
+      window.scrollTo(left - seen.ox, top - seen.oy);
+    };
+    var contentWidth = function () { return Math.max(settings.width, document.body.scrollWidth); };
+    // The page is the body at its zoom: its own box says how far it scrolls.
+    var sizePage = function () {
+      root.style.setProperty("--inf-canvas-zoom", String(zoom));
+      root.style.width = Math.ceil(contentWidth() * zoom) + "px";
+      root.style.height = Math.ceil(document.body.scrollHeight * zoom) + "px";
+      // A host that grows the frame needs the new size before the move that follows this one.
+      tell();
+    };
+    var clampZoom = function (value) { return Math.min(${CANVAS_ZOOM_MAX}, Math.max(${CANVAS_ZOOM_MIN}, value)); };
+    // Zooms about the middle of what the person sees, so the same words stay in view.
+    var zoomTo = function (next) {
+      next = clampZoom(next);
+      var view = canvasView();
+      var cx = (view.left + view.width / 2) / zoom;
+      var cy = (view.top + view.height / 2) / zoom;
+      zoom = next;
+      sizePage();
+      scrollView(cx * zoom - view.width / 2, cy * zoom - view.height / 2);
+      // The map is drawn in the page's own size, which the zoom just changed.
+      drawMap();
+      settled();
+    };
+    // The width in view, in the frame's points: the web view's own magnification then scales the fitted page to the screen.
+    var fitZoom = function () { return clampZoom(canvasView().width / contentWidth()); };
+    var panBy = function (dx, dy) {
+      var view = canvasView();
+      scrollView(view.left + dx / view.scale, view.top + dy / view.scale);
+    };
+
+    // The overview map: a block per picture and line of words, and a box for the view.
+    var NS = "http://www.w3.org/2000/svg";
+    var map = null;
+    var box = null;
+    var ratio = 1;
+    var shape = function (name, attrs) {
+      var node = document.createElementNS(NS, name);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      return node;
+    };
+    var drawBox = function () {
+      if (!map || !box) return;
+      var view = canvasView();
+      box.setAttribute("x", view.left);
+      box.setAttribute("y", view.top);
+      box.setAttribute("width", view.width);
+      box.setAttribute("height", view.height);
+      // Fixed to the layout viewport, so a pinch would carry it off: it follows the visual one at its own size.
+      var scale = view.scale || 1;
+      var width = parseFloat(map.style.width) || 0;
+      var height = parseFloat(map.style.height) || 0;
+      map.style.transform = "translate(" + (view.ox + view.width - (width + 8) / scale) + "px," + (view.oy + view.height - (height + 8) / scale) + "px) scale(" + 1 / scale + ")";
+    };
+    var drawMap = function () {
+      if (!settings.map) return;
+      var pageWidth = Math.ceil(contentWidth() * zoom);
+      var pageHeight = Math.ceil(document.body.scrollHeight * zoom);
+      if (!pageWidth || !pageHeight) return;
+      if (!map) {
+        map = shape("svg", { "data-inf-canvas-map": "", "aria-hidden": "true" });
+        root.appendChild(map);
+        var jump = function (event) {
+          var at = map.getBoundingClientRect();
+          var view = canvasView();
+          // The map is drawn at 1/scale of its size, so a place on it is a share of its box, not a count of pixels.
+          var x = (event.clientX - at.left) / at.width * (map.viewBox.baseVal.width);
+          var y = (event.clientY - at.top) / at.height * (map.viewBox.baseVal.height);
+          scrollView(x - view.width / 2, y - view.height / 2);
+        };
+        var dragging = false;
+        map.addEventListener("pointerdown", function (event) {
+          event.stopPropagation();
+          event.preventDefault();
+          dragging = true;
+          try { map.setPointerCapture(event.pointerId); } catch (e) {}
+          jump(event);
+        });
+        map.addEventListener("pointermove", function (event) { if (dragging) jump(event); });
+        var release = function () { dragging = false; settled(); };
+        map.addEventListener("pointerup", release);
+        map.addEventListener("pointercancel", release);
+      }
+      while (map.firstChild) map.removeChild(map.firstChild);
+      ratio = Math.min(56 / pageWidth, 96 / pageHeight);
+      map.setAttribute("viewBox", "0 0 " + pageWidth + " " + pageHeight);
+      map.style.width = Math.round(pageWidth * ratio) + "px";
+      map.style.height = Math.round(pageHeight * ratio) + "px";
+      var drawn = document.body.querySelectorAll("img,h1,h2,h3,h4,h5,h6,p,li,pre,table,summary");
+      for (var i = 0; i < drawn.length; i++) {
+        var at = drawn[i].getBoundingClientRect();
+        if (at.width < 1 || at.height < 1) continue;
+        map.appendChild(shape("rect", {
+          x: at.left + window.scrollX,
+          y: at.top + window.scrollY,
+          width: at.width,
+          height: Math.max(at.height, 6 / ratio),
+          "class": drawn[i].localName === "img" ? "p" : "b"
+        }));
+      }
+      box = shape("rect", { "class": "v", "vector-effect": "non-scaling-stroke" });
+      map.appendChild(box);
+      drawBox();
+    };
+
+    // Where the view rests, told to the host once it stops moving.
+    var told = -2;
+    var toldSize = "";
+    var tell = function () {
+      var rest = canvasNearest();
+      var size = Math.ceil(contentWidth() * zoom) + "x" + Math.ceil(document.body.scrollHeight * zoom);
+      if (rest.block === told && size === toldSize) return;
+      told = rest.block;
+      toldSize = size;
+      post({ type: "canvas-view", block: Math.max(0, rest.block), blocks: rest.blocks, width: Math.ceil(contentWidth() * zoom), height: Math.ceil(document.body.scrollHeight * zoom) });
+    };
+    var settleTimer = 0;
+    var settled = function () {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        tell();
+      }, 250);
+    };
+    var onMove = function () { drawBox(); settled(); };
+    canvasOnShown = onMove;
+    window.addEventListener("scroll", onMove, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("scroll", onMove);
+      window.visualViewport.addEventListener("resize", onMove);
+    }
+    var redrawTimer = 0;
+    var relayout = function () {
+      clearTimeout(redrawTimer);
+      redrawTimer = setTimeout(function () { sizePage(); drawMap(); }, 60);
+    };
+    window.addEventListener("resize", relayout);
+    if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
+
+    // The start: reading size at the tapped place, or the whole width.
+    var start = function () {
+      var at = settings.at;
+      var target = null;
+      if (at && typeof at.picture === "number") target = bodyPictures()[at.picture] || null;
+      else if (at && typeof at.block === "number") target = canvasBlocks()[at.block] || null;
+      zoom = settings.start === "fit" ? fitZoom() : 1;
+      sizePage();
+      var found = target ? target.getBoundingClientRect() : null;
+      var lead = settings.start === "fit" ? 40 : 56;
+      scrollView(found && settings.start !== "fit" ? found.left + window.scrollX - 16 : 0, found ? found.top + window.scrollY - lead : 0);
+      drawMap();
+      settled();
+    };
+    var begun = false;
+    var begin = function () {
+      if (begun) return;
+      begun = true;
+      // Words and pictures that still load move what the view is placed against.
+      var loading = [];
+      if (document.fonts && document.fonts.ready) loading.push(document.fonts.ready);
+      // A hosted canvas fits the width of what the host says is in view.
+      if (canvasHosted && !canvasShown) loading.push(new Promise(function (resolve) {
+        var before = canvasOnShown;
+        canvasOnShown = function () { canvasOnShown = before; before(); resolve(); };
+      }));
+      Array.prototype.forEach.call(document.images, function (image) {
+        if (image.complete) return;
+        loading.push(new Promise(function (resolve) {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }));
+      });
+      var go = function () { requestAnimationFrame(start); };
+      Promise.race([Promise.all(loading), new Promise(function (resolve) { setTimeout(resolve, 3000); })]).then(go, go);
+    };
+    begin();
+
+    // Keys that pan and zoom; a key typed into a field, or with a command key held, is not ours.
+    document.addEventListener("keydown", function (event) {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+      var target = event.target;
+      if (target && target.nodeType === 1 && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      var step = event.shiftKey ? 240 : 48;
+      var key = event.key;
+      if (key === "ArrowLeft") panBy(-step, 0);
+      else if (key === "ArrowRight") panBy(step, 0);
+      else if (key === "ArrowUp") panBy(0, -step);
+      else if (key === "ArrowDown") panBy(0, step);
+      else if (key === "+" || key === "=") zoomTo(zoom * 1.25);
+      else if (key === "-" || key === "_") zoomTo(zoom * 0.8);
+      else if (key === "0") zoomTo(1);
+      else if (key === "f" || key === "F") zoomTo(fitZoom());
+      else return;
+      event.preventDefault();
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", canvasSetup, { once: true });
+  else canvasSetup();
 `;
   const FRAME_EXPAND_SCRIPT = `  var expandable = function () { return Array.prototype.slice.call(document.querySelectorAll("[data-inf-expand]")); };
   // inf.expand: false when the host opens none or the state is too large.
@@ -237552,7 +239552,7 @@ ${FRAME_TAG_SCRIPT}
   });
   function tagPictures() {
     decorateSounds();
-    if (!caps.pictures || !document.body) return;
+    if (!caps.pictures || canvasOn || !document.body) return;
     var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {
@@ -238665,8 +240665,10 @@ ${FRAME_HOLD_SCRIPT}
     var next = document.createElement("template");
     next.innerHTML = html;
     morphChildren(document.body, next.content);
+    // A canvas copy's stamp arrives with the body's markup, after the document is parsed.
+    canvasSetup();
   }
-${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
+${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
   document.addEventListener("DOMContentLoaded", function () {
     if (pendingMarkup === undefined) return;
     var html = pendingMarkup;
@@ -238875,6 +240877,13 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}
       var detail;
       try { detail = back && JSON.parse(data.state); } catch (e) { return; }
       if (back) back.dispatchEvent(new CustomEvent("inf-expanded", { detail: detail }));
+    } else if (data.type === "canvas-block") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.block)) return;
+      var place = canvasPlace(data.block);
+      post({ type: "canvas-block-at", seq: data.seq, top: place ? place.top : undefined, height: place ? place.height : undefined });
+    } else if (data.type === "canvas-visible") {
+      if (data.document !== documentId) return;
+      canvasSeen(data);
     } else if (data.type === "focus") {
       returnFocus();
     } else if (data.type === "move") {
@@ -239189,6 +241198,8 @@ ${FRAME_PRESS_SCRIPT}
       if (playing) showDemo(playing, true);
       return;
     }
+    // A canvas is panned and pinched, never read a picture at a time: its pictures open nothing.
+    if (canvasOn) return;
     var picture = target.closest("img");
     if (picture) {
       if (picture.closest("button, summary, label")) return;
@@ -239329,7 +241340,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-374HGg3lEj5U5TkNrIc9HnhqmeklB6eZRT1ftYJtvLU=";
+  const FRAME_BRIDGE_SHA256 = "sha256-S8tCn1FRfKunHrwzRqsiVnzIoJD+W9G9DyKPPIDitpI=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";
@@ -241114,6 +243125,32 @@ ${FRAME_KEYBOARD_SCRIPT}
       risk: "navigate",
       keys: []
     },
+    "tasks.go-to": {
+      get label() {
+        return commandTasksGoTo();
+      },
+      get searchWords() {
+        return searchWords(commandTasksGoToWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: []
+    },
+    "panels.go-to": {
+      get label() {
+        return commandPanelsGoTo();
+      },
+      get searchWords() {
+        return searchWords(commandPanelsGoToWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: []
+    },
     "message.delete-to-line-start": {
       get label() {
         return commandMessageDeleteToLineStart();
@@ -241448,6 +243485,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "crew-simple-only": true,
     "crew-reasoning": true,
     "crew-slots-reset": true,
+    "model-use-when": true,
     "model-pins": true,
     "decision-model": true,
     "refresh-usage": true,
@@ -246305,9 +248343,51 @@ ${CARD_CHANGES_STYLE}
 ${CARD_INSET_STYLE}
 ${AFTER_MERGE_STYLE}
 ${REVISION_HIGHLIGHT_STYLE}
-${CARD_MAXIMIZED_STYLE}`;
+${CARD_MAXIMIZED_STYLE}
+${CARD_CANVAS_STYLE}`;
     return cardStyle;
   }
+  const CARD_CANVAS_STYLE = `
+  html[data-inf-canvas] { overflow: auto; touch-action: pan-x pan-y pinch-zoom; }
+  html[data-inf-canvas] body {
+    box-sizing: border-box; width: var(--inf-canvas-width); max-width: none; margin: 0;
+    padding: var(--space-3) var(--space-3) var(--space-5);
+    transform: scale(var(--inf-canvas-zoom, 1)); transform-origin: 0 0;
+  }
+  html[data-inf-canvas] img, html[data-inf-canvas] svg[data-inf-picture] { cursor: default; }
+  html[data-inf-canvas] table { display: table; max-width: none; overflow: visible; }
+  html[data-inf-canvas="phone"] :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, figcaption, summary) {
+    max-width: ${CANVAS_PHONE_TEXT_WIDTH}px;
+  }
+  html[data-inf-canvas="phone"] .inf-pictures > figcaption { padding-right: 0; }
+  html[data-inf-canvas-pictures="own"] img {
+    max-width: none; max-height: none; width: auto; height: auto; object-fit: fill;
+  }
+  /* A row of pictures with the caption under it: the frame's full-width line break and caption basis
+     would each resolve to the whole row, so the group is a grid of its own. */
+  html[data-inf-canvas-pictures="own"] .inf-pictures {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
+    column-gap: var(--space-2); align-items: start;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures:not([data-inf-new])::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > img { grid-row: 1; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
+    position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);
+    width: auto; height: auto; counter-increment: none;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures::after { display: none; }
+  html[data-inf-canvas-pictures="own"] table { table-layout: auto !important; width: max-content !important; }
+  /* The overview map: an element the bridge draws, fixed over the view in the corner. */
+  [data-inf-canvas-map] {
+    position: fixed; left: 0; top: 0; z-index: 5; transform-origin: 0 0; box-sizing: content-box;
+    background: var(--bg-0); border: 1px solid var(--line-2); border-radius: var(--radius-xs);
+    opacity: 0.9; cursor: pointer; touch-action: none;
+  }
+  [data-inf-canvas-map] .b { fill: var(--line-2); }
+  [data-inf-canvas-map] .p { fill: var(--fg-3); }
+  [data-inf-canvas-map] .v { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+`;
   const REVISION_HIGHLIGHT_STYLE = `
   [data-inf-revision-highlight] { background-color: var(--accent-dim); box-shadow: var(--focus-ring-inset); }
 `;
@@ -248281,6 +250361,17 @@ ${startersHtml()}`;
     confirmed: string().optional(),
     reason: string().optional()
   });
+  const MODEL_USE_WHEN_KINDS = ["hours", "agents", "away"];
+  const modelConditionSchema = useWhenConditionSchema.refine(
+    (condition) => MODEL_USE_WHEN_KINDS.includes(condition.k),
+    // i18n-exempt: a refusal for a first mate's tool or a script, not a person's screen.
+    { message: "A model rule reads hours, agents at once and nobody here only" }
+  );
+  const modelUseWhenSchema = strictObject({
+    when: array(modelConditionSchema).max(MODEL_USE_WHEN_KINDS.length)
+  });
+  record(string().min(1), modelUseWhenSchema);
+  const modelRuleStateSchema = useWhenStateSchema;
   const reasoningSchema = object({
     level: _enum(["off", "minimal", "low", "medium", "high", "xhigh", "max", "default"]),
     lower: _enum(["quick", "capped"]).optional()
@@ -248357,7 +250448,10 @@ ${startersHtml()}`;
      */
     isNew: boolean().optional(),
     /** The computer the model runs on, when it is not this Mac's. */
-    place: string().min(1).max(64).optional()
+    place: string().min(1).max(64).optional(),
+    /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+    useWhen: modelUseWhenSchema.optional(),
+    useWhenState: modelRuleStateSchema.optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */
@@ -253341,7 +255435,18 @@ ${startersHtml()}`;
      */
     dropped: array(modelChoiceCandidateSchema).optional(),
     /** How many offered models sat at no level; absent on a decision saved before INF-11730. */
-    unplaced: number().int().nonnegative().optional()
+    unplaced: number().int().nonnegative().optional(),
+    /**
+     * Models a model's own Use when rule passed over for this choice, with the
+     * condition that held each one and when it next allows it.
+     */
+    ruledOut: array(
+      object({
+        model: string(),
+        by: useWhenConditionSchema,
+        until: number().optional()
+      })
+    ).optional()
   });
   const folderRefreshCauseSchema = _enum([
     "missing",

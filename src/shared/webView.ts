@@ -55,6 +55,8 @@ export const webViewRequestFrame = z.discriminatedUnion("kind", [
     page: z.string().min(1).max(64),
     entries: z.array(webViewLogEntry).min(1).max(WEB_VIEW_LOG_BATCH),
   }),
+  /** The person used this page (a key, a press or the focus came to it): the page a browser command goes to. */
+  z.object({ kind: z.literal("active") }),
   z.object({
     kind: z.literal("invoke"),
     id: z.number().int().nonnegative(),

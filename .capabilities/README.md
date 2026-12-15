@@ -2,13 +2,13 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both, except 64f3a0a2e on the limit-wait row, which is only in upstream main 736d425cd and release v0.8.18 3941e74d6; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.18. The 237 upstream commits from 7fdd090c2 to v0.8.18 were read by subject against each entry's area, and each entry's code was confirmed in the merged tree; the merge re-wired four entries onto code upstream moved, and each of those entries' For the merge section says how. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
+No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.18, except one part: upstream's action gate (64f3a0a2e, in v0.8.18) removes the Crew actions limit from routing, so the merge onto v0.8.18 dropped the Crew actions part of the limit-wait entry (limit-holds-say-their-wait.md). The 237 upstream commits from 7fdd090c2 to v0.8.18 were read by subject against each entry's area, and each entry's code was confirmed in the merged tree; the merge re-wired four entries onto code upstream moved, and each of those entries' For the merge section says how. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
 
 ## Statuses
 
@@ -58,11 +58,16 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
-| [Keep a model to Simple work only](simple-work-only-models.md) | kept | none |
-| [A Mac's download is counted with the Mac's own stat](mac-download-own-stat.md) | kept | none |
-| [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-out-of-reach.md) | kept | none |
-| [A Mac's copy folder is made with the Mac's own mktemp](mac-own-mktemp.md) | kept | none |
-| [A computer's Update it and Match from any view](phone-update-it.md) | kept | none |
+| [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
+| [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
+| [Keep a model to Simple work only](simple-work-only.md) | kept | none |
+| [The phone presses a computer's Update it](phone-presses-update-it.md) | kept | none |
+| [A task a Use when, Use on or Crew actions limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
+| [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
+| [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
+| [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
+| [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
+| [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 
 ## How it was checked
 

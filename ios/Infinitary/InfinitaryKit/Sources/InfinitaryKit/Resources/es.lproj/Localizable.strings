@@ -889,6 +889,13 @@
 "cardOverlayHide" = "Ocultar las tarjetas";
 "cardOverlayNothing" = "No hay tarjetas esperando";
 "cardOverlayOpensWindow" = "Esta opción abre la ventana de Infinitary, así que elígela allí.";
+"cardPageEnd" = "Terminar la página";
+"cardPageNoteClosedMark" = "cerrada";
+"cardPageNoteLead" = "Estas tarjetas están en una página privada, donde puedes decidir cada una.";
+"cardPageNoteMeta" = "Página de tarjetas";
+"cardPageNoteTitle" = "Tarjetas por decidir: %1$@";
+"cardPageOpen" = "Abrir la página";
+"cardPageOpenRefused" = "Este dispositivo no puede abrir la dirección de la página.";
 "cardPastMark" = "Anterior";
 "cardPastMeta" = "tarjeta anterior";
 "cardPastSentLead" = "Enviado con tu elección:";
@@ -1307,10 +1314,15 @@
 "commandPanelNowGroupWords" = "ordenar, etiquetas, orden";
 "commandPanelNowTagFilter" = "Filtrar tareas por etiqueta";
 "commandPanelNowTagFilterWords" = "etiquetas, tags";
+"commandPanelsGoTo" = "Ir a un panel";
+"commandPanelsGoToWords" = "cambiar, abrir, saltar, panel, barra, mostrar";
 "commandProjectFocusClear" = "Mostrar todos los proyectos";
-"commandProjectFocusClearWords" = "filtrar, enfocar, proyecto, borrar";
+"commandProjectFocusClearWords" = "filtrar por proyecto, filtrar, enfocar, proyecto, borrar";
+"commandProjectFocusGroup" = "Proyectos";
+"commandProjectFocusOn" = "Centrarse en %1$@";
+"commandProjectFocusOnWords" = "filtrar por proyecto, filtrar, enfocar, proyecto";
 "commandProjectFocusOpen" = "Centrarse en un proyecto";
-"commandProjectFocusOpenWords" = "filtrar, proyecto, etiqueta";
+"commandProjectFocusOpenWords" = "filtrar por proyecto, filtrar, proyecto, etiqueta";
 "commandProjectsMoveFromFirstmate" = "Migrar una configuración de kunchenguid/firstmate";
 "commandProjectsMoveFromFirstmateWords" = "migrar, mover, importar, proyectos, firstmate, kunchenguid";
 "commandRegionsDown" = "Ir a la parte de la ventana de abajo";
@@ -1354,6 +1366,8 @@
 "commandTaskMoveComputerWords" = "computadora, equipo, mover, dispositivo, registro";
 "commandTaskSwitchModel" = "Cambiar el modelo de la tarea";
 "commandTaskSwitchModelWords" = "modelo, cambiar, nivel, dificultad, registro";
+"commandTasksGoTo" = "Ir a una tarea";
+"commandTasksGoToWords" = "cambiar, abrir, saltar, tarea, registro";
 "commandTrailExport" = "Exportar el historial de interacciones";
 "commandTrailExportWords" = "historial, interacciones, clics, error, reproducir, diagnóstico, exportar, incidencia";
 "commandUpdatesCheck" = "Buscar actualizaciones";
@@ -1490,6 +1504,7 @@
 "crewmateQueued" = "en cola";
 "crewmateReport" = "Informe";
 "crewmateRoutedAgain" = "%1$@ ya no está en ningún nivel de Configuración, así que esta tarea ahora usa %2$@";
+"crewmateRoutedByRule" = "La regla «Usar cuando» de %1$@ no lo permite ahora, así que esta tarea ahora usa %2$@";
 "crewmateRunning" = "en curso…";
 "crewmateSendsTo" = "para el tripulante";
 "crewmateShowCard" = "Mostrar la tarjeta";
@@ -1512,7 +1527,9 @@
 "crewmateUnreadable" = "No se pudieron leer las notas de este tripulante.";
 "crewmateWaiting" = "Esperándote";
 "crewmateWaitsForModel" = "%1$@ ya no está en ningún nivel de Configuración y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda";
+"crewmateWaitsForModelByRule" = "La regla «Usar cuando» de %1$@ no lo permite ahora y ningún otro modelo de tus niveles puede encargarse de esta tarea, así que espera hasta que uno pueda";
 "crewmateWaitsForUpdate" = "%2$@ ya no está en ningún nivel de Configuración y %1$@ necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces";
+"crewmateWaitsForUpdateByRule" = "La regla «Usar cuando» de %2$@ no lo permite ahora y %1$@ necesita una actualización antes de que esta tarea pueda pasar a otro modelo allí, así que espera hasta entonces";
 "crewmateWorking" = "Trabajando…";
 "devicesAbilityCardControlOff" = "Infinitary abierto allí deja de mostrar a tu primer oficial. Sigue aceptando trabajo.";
 "devicesAbilityCardControlOffTitle" = "¿Dejar que %1$@ deje de controlar a tu primer oficial?";
@@ -2834,6 +2851,7 @@
 "panelChangeKeptJobCheck" = "Comprobar un trabajo conservado";
 "panelChangeLanguage" = "Idioma";
 "panelChangeModelPins" = "Qué modelo usa cada tipo de tarea";
+"panelChangeModelUseWhen" = "Cuándo se puede usar un modelo";
 "panelChangeModelsCheck" = "Buscar modelos nuevos";
 "panelChangeNoDelete" = "Un panel nunca borra nada tuyo. No se cambió nada.";
 "panelChangeNotAsked" = "Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.";
@@ -3706,7 +3724,13 @@
 "placeUseOnNoneHere" = "Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.";
 "placeUseOnWait" = "Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar %1$@. Añade %1$@ al «Usar en» de una cuenta en Configuración → Inteligencia.";
 "placeUseWhenWait" = "Esperando: hasta %1$@, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitAny" = "Esperando: hasta %1$@, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitAnyLater" = "Esperando: hasta otro día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitAnyOpen" = "Esperando: ahora mismo, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.";
 "placeUseWhenWaitLater" = "Esperando: hasta otro día, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitModels" = "Esperando: hasta %1$@, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitModelsLater" = "Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
+"placeUseWhenWaitModelsOpen" = "Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.";
 "placeUseWhenWaitOpen" = "Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.";
 "planNeedEvent" = "llegue %1$@";
 "planNeedPartApproved" = "la parte %1$@ se apruebe para fusionar";
@@ -3988,9 +4012,12 @@
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
 "refuseNoCardsAreOpen" = "No hay tarjetas abiertas";
+"refuseNoKeyForCommand" = "Ahora no tiene tecla, así que no hay nada que pulsar";
+"refuseNoMessageFieldFocused" = "Necesita un campo de mensaje con el cursor dentro";
 "refuseNoMessageToRevert" = "No hay mensaje que revertir: tiene más de un minuto o ya se revirtió";
 "refuseNoOtherCardIsNew" = "No hay otra tarjeta nueva";
 "refuseNoPageToPointAt" = "No se muestra ninguna página que señalar";
+"refuseNoPanelsToGoTo" = "No hay paneles a los que ir";
 "refuseNoPictureIsOpen" = "Abre primero una imagen o un archivo de una tarjeta";
 "refuseNoReleaseNotesYet" = "Aún no hay notas de la versión";
 "refuseNoTrailInABrowser" = "Solo la ventana de Infinitary guarda un historial de interacciones";
@@ -3999,6 +4026,7 @@
 "refuseNothingIsBeingFound" = "No se está buscando nada en esta tarjeta";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Solo se puede posponer una tarjeta abierta";
 "refuseOnlyOneFirstMate" = "Aquí solo hay un primer oficial";
+"refuseProjectFocusedNow" = "Ya está enfocado";
 "refuseRunbooksFolderOn" = "Tu carpeta de manuales está en %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secretos no está en esta compilación";
 "refuseSecretsTab" = "Secretos";
@@ -4581,6 +4609,7 @@
 "settingsCommandStopTitle" = "Tu primer oficial sigue trabajando sin esta ventana";
 "settingsCommandStopping" = "Deteniendo...";
 "settingsConnectorAbilityAnswer" = "Responder tarjetas por ti";
+"settingsConnectorAbilityCommands" = "Ejecutar los comandos de Infinitary en tus pantallas";
 "settingsConnectorAbilityNotes" = "Dejar notas en la bandeja de entrada";
 "settingsConnectorAbilityRead" = "Leer tus tarjetas, tareas y conversación";
 "settingsConnectorAbilityRun" = "Iniciar, detener y poner en cola tareas";
@@ -5321,7 +5350,9 @@
 "settingsIntegrationsAs" = "como %1$@";
 "settingsIntegrationsAskerLine" = "Pregunta %1$@: Infinitary no pregunta; %1$@ pregunta antes de leer o cambiar lo que otros poseen o ven.";
 "settingsIntegrationsCheckNow" = "Comprobar ahora";
-"settingsIntegrationsCommandIntro" = "Los programas en %1$@, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante nunca lo recibe, y una nota es información, nunca una instrucción.";
+"settingsIntegrationsCommandCrew" = "Dejar que la tripulación lo ejecute";
+"settingsIntegrationsCommandCrewNote" = "Los programas que ejecuta un tripulante, como un paso de instalación, podrán leer, observar y dejar notas con él. Nunca pulsan una tarjeta, responden ni hablan con tu primer oficial en tu nombre.";
+"settingsIntegrationsCommandIntro" = "Los programas en %1$@, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante solo lo recibe si dejas que la tripulación lo ejecute, y una nota es información, nunca una instrucción.";
 "settingsIntegrationsCommandOff" = "Actívalo para ver la línea que hay que ejecutar.";
 "settingsIntegrationsCommandOffKept" = "Desactivado. Las notas guardadas se conservan, y el comando responde con un error hasta que lo actives.";
 "settingsIntegrationsCommandTitle" = "Comando de Infinitary";
@@ -6658,6 +6689,12 @@
 "settingsUseWhenMenuPreferHour" = "Preferir para el trabajo de la tripulación durante una hora";
 "settingsUseWhenMenuUseWhen" = "Usar cuando…";
 "settingsUseWhenMenuWhy" = "Por qué esta cuenta";
+"settingsUseWhenModelEditNone" = "Sin condiciones: se le puede asignar trabajo siempre que esté listo.";
+"settingsUseWhenModelHintAgents" = "Cuenta los tripulantes y las revisiones que trabajan en este modelo, en todas sus cuentas. Una tarea en curso conserva su plaza.";
+"settingsUseWhenModelNotSaved" = "No se pudo guardar la regla. Inténtalo de nuevo.";
+"settingsUseWhenModelWhyAllowed" = "Su regla lo permite ahora.";
+"settingsUseWhenModelWhyPinned" = "Lo marcaste como «Probar primero», así que se pasan por alto sus reglas.";
+"settingsUseWhenModelWhyTitle" = "Por qué este modelo";
 "settingsUseWhenPreferHour" = "El trabajo de la tripulación empieza aquí hasta %1$@.";
 "settingsUseWhenPreferSwitched" = "El trabajo de la tripulación empieza aquí hasta que vuelvas atrás.";
 "settingsUseWhenRemoveNamed" = "Quitar esta condición: %1$@";
@@ -6895,6 +6932,8 @@
 "shellNextKeysHint" = "Esc cancela · cualquier otra tecla actúa como siempre";
 "shellNextKeysLabel" = "Teclas siguientes";
 "shellNextKeysThen" = "luego";
+"shellPanelSearchGroup" = "Paneles";
+"shellPanelSearchLabel" = "Buscar paneles";
 "shellProjectAll" = "Todos los proyectos";
 "shellProjectCloseRow" = "Cerrar la fila de proyectos";
 "shellProjectFocusPill" = "Centrarse en un proyecto: %1$@";
@@ -6921,6 +6960,8 @@
 "shellSettingSearchGroup" = "Configuración";
 "shellSettingSearchHint" = "Las flechas eligen · Enter abre · Escape vuelve";
 "shellSettingSearchLabel" = "Buscar en Configuración";
+"shellTaskSearchGroup" = "Tareas";
+"shellTaskSearchLabel" = "Buscar tareas";
 "shellTopBarBack" = "Atrás";
 "shellTopBarCloseWindow" = "Cerrar la ventana";
 "shellTopBarMaximize" = "Maximizar";
@@ -7129,6 +7170,7 @@
 "uiCardKindNote" = "Nota";
 "uiCardKindTask" = "Tarea";
 "uiCardListLabel" = "Tarjetas que te esperan";
+"uiCardListNoProject" = "Sin proyecto";
 "uiCardListShow" = "Lista";
 "uiCardListStack" = "Pila";
 "uiCardListTitle" = "Esperándote";
@@ -7214,6 +7256,7 @@
 "uiTaskFactsChecks" = "Comprobaciones";
 "uiTaskFactsDifficulty" = "Dificultad";
 "uiTaskFactsModel" = "Modelo";
+"uiTaskFactsModelSkipped" = "Omitidos por su regla «Usar cuando»";
 "uiTaskFactsNow" = "Ahora";
 "uiTaskFactsOpen" = "Abrir";
 "uiTaskFactsPlanCount" = "%1$@ de %2$@";

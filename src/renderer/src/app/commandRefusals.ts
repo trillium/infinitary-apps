@@ -30,6 +30,7 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
+import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
@@ -403,6 +404,8 @@ const REFUSALS: Readonly<
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
   "settings.find": () => null,
+  "tasks.go-to": () => null,
+  "panels.go-to": () => (pluginHost.sidePanels.list().length > 0 ? null : m.refuseNoPanelsToGoTo()),
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,
   "cards.next-new": (s) => {

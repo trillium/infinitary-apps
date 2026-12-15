@@ -98,6 +98,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
     ),
   },
+  // The captain's ask for gather_cards (docs/card-pages.md): 1 to 12 cards, a title of at most 64 characters, a one-line why.
+  "src/shared/cardPages.ts": {
+    CARD_PAGE_MAX_CARDS: record("gather the cards in more than one page, one per call"),
+    CARD_PAGE_TITLE_MAX: record("the refusal names the length; give a shorter title"),
+    CARD_PAGE_WHY_MAX: record("the refusal names the length; say it in one shorter line"),
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",
@@ -1286,6 +1292,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_LOG_NAME_MAX: physical("clipped by the bridge; the card body keeps the whole line"),
     FRAME_STORE_KEY_MAX: physical("refused as a malformed request (bad_request); the bound is unnamed"),
     FRAME_DATA_SRC_MAX: record("none needed: every data address the host mints fits; others are refused"),
+  },
+  "src/shared/plugins/canvas.ts": {
+    CANVAS_WIDTH_MIN: record("none needed: the host stamps its card's own Mac width; a stamp outside the range is refused and the card opens as it was"),
+    CANVAS_WIDTH_MAX: record("none needed: the host stamps its card's own Mac width, which no card draws wider than a full card"),
+    CANVAS_ZOOM_MIN: physical("the keys stop zooming out; the phone's own pinch goes on"),
+    CANVAS_ZOOM_MAX: physical("the keys stop zooming in; the phone's own pinch goes on"),
   },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(

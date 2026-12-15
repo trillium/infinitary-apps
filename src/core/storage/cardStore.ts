@@ -854,6 +854,12 @@ export class CardStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /** A card's title and whether it is closed, open or resolved; absent for an id never stored. */
+  look(cardId: string): { title: string; closed: boolean } | undefined {
+    const row = this.row(cardId);
+    return row ? { title: row.title, closed: row.resolved_at !== null } : undefined;
+  }
+
   /**
    * A card returning to the stack under a stable id it once had (a host
    * singleton raised again, an emitter reusing an id): clear the resolution

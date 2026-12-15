@@ -1,5 +1,6 @@
 import type { AttachmentRef } from "@shared/attachments";
 import type { CutOff, CutOffClass } from "@shared/authFailure";
+import type { GatherCardsInput } from "@shared/cardPages";
 import type { Card, CardAnswer, CardThread, TurnImage } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
@@ -116,6 +117,15 @@ export type ProjectSetupHandler = {
 export type ConnectorConsentHandler = {
   allow: (service: string, answers?: readonly CardAnswer[]) => void;
   decline: (service: string) => void;
+};
+
+/** A card page's note's two host ops (docs/card-pages.md): the page is the argument. */
+export type CardPageHandler = {
+  /** The address that opens the page, only for the view that pressed Open the page. */
+  open: (pageId: string) => string | undefined;
+  end: (pageId: string) => void;
+  /** `gather_cards`'s answer for the asking task, or the first mate when none. */
+  gather: (asker: string | undefined, input: GatherCardsInput) => string;
 };
 
 export type FirstmateHooks = {

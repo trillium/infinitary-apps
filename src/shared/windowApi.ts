@@ -112,6 +112,7 @@ import type { HomeUpdate } from "./homeUpdate";
 import type { HookFileText, HooksChange, HooksView } from "./hooks";
 import type { ImageGenerationRow, ImageGenerationView } from "./imageGeneration";
 import type {
+  CommandCrew,
   IntegrationAddHow,
   IntegrationConfigure,
   IntegrationKind,
@@ -134,6 +135,7 @@ import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
 import type { SwitchOptions } from "./modelSwitch";
+import type { ModelUseWhen } from "./modelUseWhen";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
@@ -1208,6 +1210,8 @@ export type FirstmateApi = {
     /** Keeps one offering to simple work (docs/routing.md, "Simple work only"), or lets it go. */
     setSimpleOnly: (key: string, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
+    /** Saves one model's Use when rule (null for always); returns the refreshed view. */
+    setUseWhen: (key: string, rule: ModelUseWhen | null) => Promise<ModelSlotsView>;
     setReasoning: (
       key: string,
       slot: Slot,
@@ -1556,6 +1560,10 @@ export type FirstmateApi = {
     signInReturn: (id: string, address: string) => Promise<{ status: number; page: string }>;
     /** Link the inbox's command into /usr/local/bin, where that is free and writable. */
     linkInbox: () => Promise<IntegrationsView>;
+    /** Whether the crew's programs may run the Infinitary command (Let the crew run it). */
+    commandCrew: () => Promise<CommandCrew>;
+    /** Turn Let the crew run it on or off: the captain's own click in Settings. */
+    setCommandCrew: (on: boolean) => Promise<CommandCrew>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;

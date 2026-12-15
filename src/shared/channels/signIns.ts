@@ -41,6 +41,7 @@ import {
   forgesViewSchema,
 } from "../forges";
 import {
+  commandCrewSchema,
   integrationActionNameSchema,
   integrationAddHowSchema,
   integrationClientFileSchema,
@@ -716,5 +717,23 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([]),
     response: integrationsViewSchema,
+  },
+  // Let the crew run it, under the Infinitary command (docs/axi-commands.md,
+  // "The crew's programs"): whether a program a crewmate started may run the
+  // command to read, watch and leave notes. Off until the captain turns it on.
+  "inf:integrations:command-crew:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: commandCrewSchema,
+  },
+  // The window's request: the command never reaches it (`commandReaches`).
+  "inf:integrations:command-crew:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: commandCrewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

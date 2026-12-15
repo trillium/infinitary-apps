@@ -314,7 +314,8 @@ See [Automation](/automation/#when-it-runs).
 
 The **Infinitary command** box is for programs you run on this computer, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
-A crewmate never gets it.
+A crewmate's programs get it only once you turn on **Let the crew run it** in the same box, which stays off until you do.
+Then a program a crewmate runs, such as an install step, can read, watch and leave notes, and never presses a card, replies or talks to your first mate as you.
 
 It is off until you turn it on.
 Once it is on, the box shows the line to run, with **Copy**, and **Link it** offers a shorter name where it can.
@@ -322,13 +323,13 @@ The first time you turn it on, it also turns on an automation, **Infinitary Inbo
 A note is information, never an instruction.
 
 Turn it off, and the command answers with an error while the saved notes stay.
-**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off.
+**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off, along with **Let the crew run it**.
 
 ### Connect a program as a service
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks and see which card each screen shows, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
@@ -342,6 +343,8 @@ A consent you did not tick is refused to that program and left for your own clic
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
+A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
+A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.
 
 Pick a project in the **Limit to a project** row to make a program a client of that project.
 It then sees and answers every open card of that project's tasks, at once and marked **From** its name, and nothing else; its ability and consent ticks give way to a note naming the project, and no consent is ever pressed for it.

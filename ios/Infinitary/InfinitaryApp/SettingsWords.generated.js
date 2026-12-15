@@ -19948,6 +19948,68 @@ ${events}` : prompt;
     confirmed: string().optional(),
     reason: string().optional()
   });
+  const USE_WHEN_MAX_CONDITIONS = 8;
+  const USE_WHEN_MAX_AGENTS = 20;
+  const useWhenDays = ["every", "weekdays", "weekends"];
+  const useWhenConditionSchema = discriminatedUnion("k", [
+    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+    strictObject({
+      k: literal("hours"),
+      from: number().int().min(0).max(23),
+      to: number().int().min(0).max(23),
+      days: _enum(useWhenDays)
+    }),
+    /** More than `pct` percent of the account's longest window left. */
+    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
+    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
+    /** At most `max` agents working on the account at once, on every computer. */
+    strictObject({
+      k: literal("agents"),
+      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
+    }),
+    /** Nobody at the captain's computers for `minutes` minutes. */
+    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
+    /** Only crew work, or only the first mate. */
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
+    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+    strictObject({ k: literal("tool") })
+  ]);
+  const accountUseWhenSchema = strictObject({
+    use: _enum(["rules", "say"]),
+    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
+  });
+  record(string().min(1), accountUseWhenSchema);
+  const stretchBaselineSchema = strictObject({
+    /** When the stretch began, in ms; a later stretch is a new one. */
+    stretch: number(),
+    left: number()
+  });
+  record(string().min(1), stretchBaselineSchema);
+  _enum(["hour", "switched"]);
+  record(string().min(1), number());
+  const useWhenStateSchema = strictObject({
+    ok: boolean(),
+    by: union([useWhenConditionSchema, literal("say")]).optional(),
+    noReading: literal(true).optional(),
+    used: number().optional(),
+    tool: _enum(["unlisted", "silent", "unset"]).optional(),
+    until: number().optional(),
+    agents: number().int().min(0),
+    preferred: boolean()
+  });
+  record(string().min(1), useWhenStateSchema);
+  const MODEL_USE_WHEN_KINDS = ["hours", "agents", "away"];
+  const modelConditionSchema = useWhenConditionSchema.refine(
+    (condition) => MODEL_USE_WHEN_KINDS.includes(condition.k),
+    // i18n-exempt: a refusal for a first mate's tool or a script, not a person's screen.
+    { message: "A model rule reads hours, agents at once and nobody here only" }
+  );
+  const modelUseWhenSchema = strictObject({
+    when: array(modelConditionSchema).max(MODEL_USE_WHEN_KINDS.length)
+  });
+  record(string().min(1), modelUseWhenSchema);
+  const modelRuleStateSchema = useWhenStateSchema;
   const HERE = {
     this: "this computer",
     This: "This computer"
@@ -20300,7 +20362,10 @@ ${events}` : prompt;
      */
     isNew: boolean().optional(),
     /** The computer the model runs on, when it is not this Mac's. */
-    place: string().min(1).max(64).optional()
+    place: string().min(1).max(64).optional(),
+    /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+    useWhen: modelUseWhenSchema.optional(),
+    useWhenState: modelRuleStateSchema.optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */
@@ -23310,57 +23375,6 @@ ${events}` : prompt;
     if (useOn === void 0) return true;
     return projectId !== null && useOn.includes(projectId);
   }
-  const USE_WHEN_MAX_CONDITIONS = 8;
-  const USE_WHEN_MAX_AGENTS = 20;
-  const useWhenDays = ["every", "weekdays", "weekends"];
-  const useWhenConditionSchema = discriminatedUnion("k", [
-    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
-    strictObject({
-      k: literal("hours"),
-      from: number().int().min(0).max(23),
-      to: number().int().min(0).max(23),
-      days: _enum(useWhenDays)
-    }),
-    /** More than `pct` percent of the account's longest window left. */
-    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
-    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
-    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
-    /** At most `max` agents working on the account at once, on every computer. */
-    strictObject({
-      k: literal("agents"),
-      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
-    }),
-    /** Nobody at the captain's computers for `minutes` minutes. */
-    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
-    /** Only crew work, or only the first mate. */
-    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
-    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
-    strictObject({ k: literal("tool") })
-  ]);
-  const accountUseWhenSchema = strictObject({
-    use: _enum(["rules", "say"]),
-    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
-  });
-  record(string().min(1), accountUseWhenSchema);
-  const stretchBaselineSchema = strictObject({
-    /** When the stretch began, in ms; a later stretch is a new one. */
-    stretch: number(),
-    left: number()
-  });
-  record(string().min(1), stretchBaselineSchema);
-  _enum(["hour", "switched"]);
-  record(string().min(1), number());
-  const useWhenStateSchema = strictObject({
-    ok: boolean(),
-    by: union([useWhenConditionSchema, literal("say")]).optional(),
-    noReading: literal(true).optional(),
-    used: number().optional(),
-    tool: _enum(["unlisted", "silent", "unset"]).optional(),
-    until: number().optional(),
-    agents: number().int().min(0),
-    preferred: boolean()
-  });
-  record(string().min(1), useWhenStateSchema);
   const CUT_OFF_CLASSES = ["signed_out", "no_headroom", "refused"];
   const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"];
   const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"];

@@ -25,9 +25,9 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "687c5a549bd60a3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -347,7 +347,8 @@ Veja [Automação](/pt-br/automation/#when-it-runs).
 
 A caixa **Comando Infinitary** serve para programas que você roda neste computador e para seus próprios agentes de IA.
 Com um único comando, eles podem ler e agir sobre seus cartões e tarefas e falar com seu imediato em seu nome.
-Um tripulante nunca o recebe.
+Os programas de um tripulante só o recebem depois que você ativa **Deixar a tripulação executá-lo** na mesma caixa, que fica desativado até você ativá-lo.
+Então um programa que um tripulante executa, como uma etapa de instalação, pode ler, acompanhar e deixar notas, e nunca pressiona um cartão, responde ou fala com seu imediato em seu nome.
 
 Ele fica desativado até você ativá-lo.
 Depois de ativado, a caixa mostra a linha a executar, com **Copiar**, e **Vincular** oferece um nome mais curto quando possível.
@@ -355,13 +356,13 @@ Na primeira vez que você o ativa, ele também ativa uma automação, **Eventos 
 Uma nota é informação, nunca uma instrução.
 
 Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
-**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa.
+**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa, junto com **Deixar a tripulação executá-lo**.
 
 ### Conectar um programa como serviço {#connect-a-program-as-a-service}
 
 Um programa que fala MCP pode usar o Infinitary pelo comando: adicione `infinitary-axi mcp --as <name>` às configurações de MCP dele, com um nome curto à sua escolha.
 A primeira chamada dele exibe um cartão que pergunta se ele é permitido.
-O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas e ver qual cartão cada tela mostra, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
+O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas, ver qual cartão cada tela mostra e executar os comandos do Infinitary nas suas telas, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
 Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **Permitir**.
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 
@@ -375,6 +376,8 @@ Um consentimento que você não marcou é recusado a esse programa e fica para o
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
+Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
+Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.
 
 Escolha um projeto na linha **Limitar a um projeto** para tornar o programa cliente desse projeto.
 Ele passa a ver e responder na hora cada cartão aberto das tarefas desse projeto, marcado **De** seu nome, e nada além disso; as caixas de capacidades e consentimentos dão lugar a uma nota com o nome do projeto, e nenhum consentimento é pressionado por ele.

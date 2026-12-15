@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "filter-by-project-search",
+      "kind": "feature",
+      "title": "Filter by project from command search",
+      "body": "Press ⌘K and type filter by project and a project's name, such as filter by project website, then press Enter to focus the window on that project. A few of the name's letters in order are enough, so filter by project qlab finds quota-lab. The focused project's row says it is focused now, and the same words find Show all projects.",
+      "area": "projects",
+      "picture": {
+        "dark": "filter-by-project-search-dark.webp",
+        "light": "filter-by-project-search-light.webp",
+        "alt": "Command search with filter by project typed, listing Focus on a project and Show all projects, then a Projects group with Focus on infinitary, website and quota-lab"
+      },
+      "docsSite": ["projects"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

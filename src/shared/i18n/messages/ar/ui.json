@@ -30,6 +30,7 @@
     "other": "{count} بطاقة"
   },
   "uiCardListLabel": "بطاقات تنتظرك",
+  "uiCardListNoProject": "بلا مشروع",
   "uiCardListShow": "القائمة",
   "uiCardListStack": "الكومة",
   "uiCardListTitle": "بانتظارك",
@@ -142,6 +143,7 @@
     "other": "{count} أخرى"
   },
   "uiTaskFactsModel": "النموذج",
+  "uiTaskFactsModelSkipped": "تم تخطّيه بسبب قاعدة «الاستخدام عندما»",
   "uiTaskFactsNow": "الآن",
   "uiTaskFactsOpen": "فتح",
   "uiTaskFactsPlanCount": "{done} من {total}",

@@ -20,6 +20,7 @@
     "other": "{count} thẻ"
   },
   "uiCardListLabel": "Các thẻ đang chờ bạn",
+  "uiCardListNoProject": "Không thuộc dự án nào",
   "uiCardListShow": "Danh sách",
   "uiCardListStack": "Xếp chồng",
   "uiCardListTitle": "Đang chờ bạn",
@@ -117,6 +118,7 @@
     "other": "còn {count} mục"
   },
   "uiTaskFactsModel": "Mô hình",
+  "uiTaskFactsModelSkipped": "Bị bỏ qua bởi quy tắc “Dùng khi”",
   "uiTaskFactsNow": "Hiện tại",
   "uiTaskFactsOpen": "Mở",
   "uiTaskFactsPlanCount": "{done} / {total}",

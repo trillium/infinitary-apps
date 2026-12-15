@@ -7,7 +7,7 @@
 # usage: scripts/app-switch.sh install <bundle.app>      copy v2 complete, verified, beside v1
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
-#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run]
+#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force]
 #        scripts/app-switch.sh rollback [--detach]       the same switch, back to the bundle it replaced
 #        scripts/app-switch.sh status                    the last switch's result
 #
@@ -17,6 +17,7 @@
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
+#   [--wait-idle <seconds>] [--min-gap <duration>] [--force]
 #
 # The app dir holds only Infinitary.app (v1, what the agents run): the app's own
 # start-up deletes every other .app beside it. Every other bundle is kept as
@@ -32,6 +33,14 @@
 # `switch` and `rollback` always run as that job unless this shell is already
 # outside the tree and --foreground is given (rehearsals); by hand they start the
 # job and follow its log until its result file appears.
+# `switch` bounces the app for 20-100 seconds, so run it once per batch of work, not once per
+# build: `install` (and `verify`) can run as often as needed, since they never touch what runs.
+# `switch` refuses while an infinitary-load-supervisor or load-run process runs from the live bundle
+# (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
+# also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
+# 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
+# is never held back by the gap. The first-start order is: agents, then the answer probe, and only
+# then the window, so the window cannot take over the home from a run agent still starting.
 # The script prints paths, versions and counts, never a file's contents.
 set -euo pipefail
 
@@ -61,6 +70,9 @@ DETACHED_RUN_DIR=""
 DETACHED_LABEL=""
 JOB_LABEL=""
 SIDE_DIR=""
+WAIT_IDLE=0
+MIN_GAP="2h"
+FORCE=0
 
 # A refusal inside the one-shot job still writes the result file and unloads the job.
 fail() {
@@ -104,6 +116,9 @@ while [[ $# -gt 0 ]]; do
     --detach) DETACH=1; shift ;;
     --foreground) FOREGROUND=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --wait-idle) WAIT_IDLE="${2:-}"; shift 2 ;;
+    --min-gap) MIN_GAP="${2:-}"; shift 2 ;;
+    --force) FORCE=1; shift ;;
     --side-dir) SIDE_DIR="${2:-}"; shift 2 ;;
     --run-dir) RUN_DIR="${2:-}"; shift 2 ;;
     --job-label) JOB_LABEL="${2:-}"; shift 2 ;;
@@ -161,11 +176,26 @@ bundle_pids() {
   ps -axo pid=,command= | awk -v b="$1/" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (index($0, b) == 1) print pid }'
 }
 
-# The window is the bundle's own executable with no words after it; the agents carry "run" or "work run".
+# The window is the bundle's own executable with no words after it, or with --start-here; the agents carry "run" or "work run".
 window_pids() {
   local exe
   exe="$1/Contents/MacOS/$(bundle_exe "$1")"
-  ps -axo pid=,command= | awk -v e="$exe" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if ($0 == e) print pid }'
+  ps -axo pid=,command= | awk -v e="$exe" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if ($0 == e || index($0, e " --start-here") == 1) print pid }'
+}
+
+# Load runs and their supervisors outlive the agents' stop, so a switch during one only times out.
+busy_pids() { # busy_pids <bundle>: pid and command of each load-supervisor or load-run from the bundle
+  ps -axo pid=,command= | awk -v b="$1/" -v me="$$" '{ pid = $1; sub(/^ *[0-9]+ +/, ""); if (pid != me && index($0, b) > 0 && $0 ~ /load-(supervisor|run)/) print pid "  " $0 }'
+}
+idle() { [[ -z "$(busy_pids "$1")" ]]; }
+
+duration_seconds() { # 90, 90s, 30m, 2h -> seconds; empty when not a duration
+  case "$1" in
+    *[!0-9smh]* | "") return 1 ;;
+  esac
+  local n="${1%[smh]}" u="${1: -1}"
+  [[ "$n" =~ ^[0-9]+$ ]] || return 1
+  case "$u" in m) echo $((n * 60)) ;; h) echo $((n * 3600)) ;; *) echo "$n" ;; esac
 }
 
 # Refuse when this shell descends from a process of any bundle in the app dir or the side folder.
@@ -369,6 +399,8 @@ write_result() { # write_result <state> <reason>
   mv "$RUN_DIR/result.json.tmp" "$RUN_DIR/result.json"
   mkdir -p "$SWITCH_DIR"
   ln -sfn "$RUN_DIR" "$SWITCH_DIR/last"
+  # A run that bounced the app counts for --min-gap; one that was refused before touching it does not.
+  if [[ "$RESULT_STATE" != "refused" ]]; then touch "$SWITCH_DIR/last-finished"; fi
   # Only a run that left the other bundle live moves this one, so a refused or failed run cannot hide what rollback undoes.
   if [[ "$RESULT_STATE" == "switched" ]]; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
 }
@@ -436,8 +468,7 @@ switch_once() { # switch_once <aside name> <incoming>
   local aside="$1" incoming="$2"
   if ! stop_everything "$LIVE"; then
     say "could not stop everything; putting back what was stopped, no name was changed"
-    start_agents || true
-    open_window "$LIVE"
+    restore_old
     return 2
   fi
   if [[ "$BACKUP_WANTED" -eq 1 ]]; then
@@ -445,22 +476,27 @@ switch_once() { # switch_once <aside name> <incoming>
     if ! backup_data; then
       BACKUP_FAILED=1
       say "could not copy the saved data; nothing was renamed, putting back what was stopped"
-      start_agents || true
-      open_window "$LIVE"
+      restore_old
       return 2
     fi
   fi
   if ! swap_bundles "$aside" "$incoming"; then
     say "a rename failed; names are as they were"
-    start_agents || true
-    open_window "$LIVE"
+    restore_old
     return 2
   fi
   say "renamed: $(basename "$aside") is the bundle that ran; Infinitary.app is now $(bundle_version "$LIVE")"
-  start_agents || true
+  # Agents first, the window only once they answer: a window opened while the run agent still
+  # starts takes over the home and leaves the run agent unloaded. A failed start is a failed switch.
+  start_agents || { say "an agent did not start from the swapped-in bundle"; return 1; }
+  answers || return 1
   open_window "$LIVE"
-  if answers; then return 0; fi
-  return 1
+}
+
+# Put back what a refused step stopped: agents, then the window once they answer. Never touches data.
+restore_old() {
+  if ! start_agents; then RESULT_NOTE="An agent could not be started again after the refused step; start it by hand."; return 0; fi
+  answers && open_window "$LIVE" || true
 }
 
 engine() { # the switch, in this process
@@ -479,6 +515,16 @@ engine() { # the switch, in this process
   fi
   echo $$ >"$lock/pid"
   trap 'rm -rf "$SWITCH_DIR/lock"' EXIT
+
+  # Before anything is stopped: a load run or its supervisor would outlast the stop and time it out.
+  if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
+    say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
+    wait_for "$WAIT_IDLE" idle "$LIVE" || true
+  fi
+  if ! idle "$LIVE"; then
+    RESULT_PROBE="not tried"
+    finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
+  fi
 
   v1_version="$(bundle_version "$LIVE")"
   v2_version="$(bundle_version "$target")"
@@ -553,7 +599,7 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     echo "<string>/bin/bash</string><string>$(xml_escape "$copy")</string><string>switch</string><string>$(xml_escape "$target")</string><string>--foreground</string><string>--run-dir</string><string>$(xml_escape "$run_dir")</string><string>--job-label</string><string>$(xml_escape "$label")</string>"
     for arg in --app-dir "$APP_DIR" --side-dir "$SIDE_DIR" --data-dir "$DATA_DIR" --repo "$REPO" --run-label "$RUN_LABEL" --work-label "$WORK_LABEL" \
       --launchctl "$LAUNCHCTL" --open "$OPEN" --codesign "$CODESIGN" --answer-timeout "$ANSWER_TIMEOUT" --probe-interval "$PROBE_INTERVAL" \
-      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT"; do echo "<string>$(xml_escape "$arg")</string>"; done
+      --quit-timeout "$QUIT_TIMEOUT" --stop-timeout "$STOP_TIMEOUT" --wait-idle "$WAIT_IDLE"; do echo "<string>$(xml_escape "$arg")</string>"; done
     [[ -z "$VERIFY_CODESIGN" ]] || echo "<string>--verify-codesign</string><string>$(xml_escape "$VERIFY_CODESIGN")</string>"
     [[ -z "$FACTS" ]] || echo "<string>--facts</string><string>$(xml_escape "$FACTS")</string>"
     [[ -z "$PROBE" ]] || echo "<string>--probe</string><string>$(xml_escape "$PROBE")</string>"
@@ -644,7 +690,7 @@ check_agent_programs() {
 # Follow the one-shot job's log until its result file appears, then print it and exit with its code.
 follow_job() { # follow_job <run dir> <label>
   local dir="$1" label="$2" shown=0 total waited=0 limit state
-  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + 120))
+  limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + WAIT_IDLE + 120))
   while [[ ! -f "$dir/result.json" ]]; do
     if [[ -f "$dir/switch.log" ]]; then
       total="$(wc -l <"$dir/switch.log" | tr -d ' ')"
@@ -688,6 +734,15 @@ cmd_switch() {
   [[ -d "$SIDE_DIR" && "$(dirname "$target")" == "$SIDE_DIR" ]] || fail "$target is not in $SIDE_DIR; install it there first (scripts/app-switch.sh install), so both renames stay on one volume and the app's own clean-up never sees it" 2
   [[ "$(/usr/bin/stat -f %d "$target")" == "$(/usr/bin/stat -f %d "$LIVE")" ]] || fail "$target and $LIVE are on different volumes" 2
   check_agent_programs
+  # The one-shot job (--foreground) was already checked by the shell that started it.
+  if [[ "$COMMAND" == "switch" && "$FORCE" -eq 0 && "$FOREGROUND" -eq 0 && -e "$SWITCH_DIR/last-finished" ]]; then
+    local gap age
+    gap="$(duration_seconds "$MIN_GAP")" || fail "--min-gap '$MIN_GAP' is not a duration (seconds, or 90s, 30m, 2h)" 2
+    age=$(($(now) - $(/usr/bin/stat -f %m "$SWITCH_DIR/last-finished")))
+    if [[ "$age" -lt "$gap" ]]; then
+      fail "the last switch finished ${age}s ago, inside --min-gap $MIN_GAP: one switch per batch of work; pass --force for a hotfix" 2
+    fi
+  fi
 
   say "verifying $(basename "$target") before any switch"
   verify_bundle "$target" || fail "$(basename "$target") did not verify; nothing was changed" 1

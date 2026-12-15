@@ -237,7 +237,7 @@ function recordedWhenLoaded(
 export type Conversations = {
   host: SessionHost;
   /** The shells' manager, whose groups the run keeps for the window app here (`SHELL_GROUPS_FILE`). */
-  jobs: JobManager;
+  jobs?: JobManager;
   /** This computer's task browsers, where it has a browser engine (docs/task-browser.md, "On another computer"). */
   browsers?: ComputerBrowsers;
   close: () => Promise<void>;

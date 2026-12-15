@@ -32,12 +32,12 @@ describe("the shell groups a work run keeps", () => {
     const file = join(dataDir, SHELL_GROUPS_FILE);
     expect(readShellGroups(file)(1)).toBeUndefined();
 
-    const outcome = await parts.jobs.run({
+    const outcome = await parts.jobs?.run({
       ownerId: "task-1",
       command: "echo $$",
       cwd: dataDir,
     });
-    expect(outcome.kind).toBe("done");
+    expect(outcome?.kind).toBe("done");
     const group = Number((outcome as { output: string }).output.trim());
     expect(Number.isInteger(group)).toBe(true);
     expect(readShellGroups(file)(group)).toMatchObject({ owner: "task-1", shellEnded: true });

@@ -302,6 +302,21 @@ describe("shell groups kept for a window app on the same computer", () => {
     expect(readShellGroups(path)(SHELL)).toBeUndefined();
   });
 
+  it("writes only when a group really changed", () => {
+    const writes: number[] = [];
+    let open = true;
+    const groups = new ShellGroups(
+      () => open,
+      (live) => writes.push(live.size),
+    );
+    groups.add(SHELL, "task-1");
+    groups.forgetClosed(["task-1", "task-2"]);
+    expect(writes).toEqual([1]);
+    open = false;
+    groups.forgetClosed(["task-1"]);
+    expect(writes).toEqual([1, 0]);
+  });
+
   it("reads no group from a file that is not there", () => {
     expect(readShellGroups(join(scratchDir("infinitary-shell-groups-"), "none.json"))(1)).toBe(
       undefined,

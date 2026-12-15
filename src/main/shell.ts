@@ -869,7 +869,7 @@ export class Shell {
         if (mode?.kind !== "view") throw new Error(COMMAND_RELAY_WORDS.noFirstMate);
         return mode.view.relayCommand(op, input);
       },
-      () => this.mode?.kind === "view" && this.mode.view.commandOn(),
+      () => (this.mode?.kind === "view" ? this.mode.view.commandOn() : null),
     )
       .then((door) => {
         if (this.mode?.kind === "view") this.door = door;

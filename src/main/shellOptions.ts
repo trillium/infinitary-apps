@@ -124,7 +124,10 @@ export type ShellOptions = {
    * the window does not answer through `relay`, and `commandOn` says whether the command's switch is on there (docs/connection.md, "The
    * window's own door"). Absent, no command reaches this computer's window.
    */
-  windowDoor?: (relay: WindowDoorRelay, commandOn: () => boolean) => Promise<{ close(): void }>;
+  windowDoor?: (
+    relay: WindowDoorRelay,
+    commandOn: () => boolean | null,
+  ) => Promise<{ close(): void }>;
   broadcast: (channel: PushChannel, payload: unknown) => void;
   /** Join by its address with no first mate here (`shellSignIn`); absent, such a computer joins by link alone. */
   signIn?: () => AddressSignIn;

@@ -42,6 +42,7 @@ function windowOnThisMac(
   const invoked: { channel: string; args: unknown }[] = [];
   let hear: HomeLinkOptions["onLive"];
   let push: HomeLinkOptions["onPush"] | undefined;
+  let welcomed: HomeLinkOptions["onCaughtUp"] | undefined;
   const view = new ViewBackend({
     joined: new JoinedHome(scratchDir("view-reach-")),
     record: {
@@ -65,6 +66,7 @@ function windowOnThisMac(
     link: (options) => {
       hear = options.onLive;
       push = options.onPush;
+      welcomed = options.onCaughtUp;
       return {
         start: () => {},
         state: () => ({
@@ -97,6 +99,7 @@ function windowOnThisMac(
     ask,
     view,
     push: (channel: string, payload: unknown) => push?.(channel, payload, false),
+    welcome: () => welcomed?.("reload"),
   };
 }
 
@@ -186,9 +189,9 @@ const inboxRow = (paused: boolean) => ({
   ],
 });
 
-it("knows the command is off until the first mate's list says the inbox is kept and running", async () => {
+it("knows the command's switch is not heard, then off, then on, from the first mate's pushes", async () => {
   const { view, push } = windowOnThisMac({}, ["command-relay"]);
-  expect(view.commandOn()).toBe(false);
+  expect(view.commandOn()).toBeNull();
   push("inf:integrations", inboxRow(false));
   expect(view.commandOn()).toBe(true);
   push("inf:integrations", inboxRow(true));
@@ -196,4 +199,11 @@ it("knows the command is off until the first mate's list says the inbox is kept 
   push("inf:integrations", inboxRow(false));
   push("inf:integrations", { integrations: [] });
   expect(view.commandOn()).toBe(false);
+});
+
+it("reads the command's switch from the first mate's list at each welcome", async () => {
+  const { view, welcome } = windowOnThisMac({}, ["command-relay"], inboxRow(false));
+  expect(view.commandOn()).toBeNull();
+  welcome();
+  await expect.poll(() => view.commandOn(), { timeout: 4_000 }).toBe(true);
 });

@@ -107,7 +107,7 @@ A door removes the folder only while its `key` is still this door's own, so a fi
   The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
   A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
 - **The crew is refused.**
-  `loopbackCaller` counts a program as the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps its open shell groups in `shell-groups.json` in its data folder (`keepShellGroups`), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "Never the crew's").
+  `loopbackCaller` counts a program as the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps the groups of the shells its own job manager and task channel start in `shell-groups.json` in its data folder (`keptShellGroups`, forgotten when its task closes), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "Never the crew's").
 - **No window open.**
   The door answers `Infinitary is not open on this computer.` with `NO_CHANNEL` and exit 1 while no window is open.
 

@@ -24,12 +24,12 @@ const INBOX_ROWS = z.object({
  * as the first mate last said it, so no window command makes a trip to learn it.
  */
 export class ViewCommands {
-  private switchOn = false;
+  private switchOn: boolean | null = null;
 
   constructor(private readonly link: Pick<HomeLink, "invoke" | "state">) {}
 
-  /** The first mate's inbox row, kept and not paused, in its integrations list; false until heard. */
-  get on(): boolean {
+  /** The first mate's inbox row, kept and not paused, in its integrations list; null until heard. */
+  get on(): boolean | null {
     return this.switchOn;
   }
 

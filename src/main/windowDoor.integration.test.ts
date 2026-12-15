@@ -6,7 +6,11 @@ import { CREW_REFUSED, INBOX_OFF_WORDS } from "@core/axi/commandDoor";
 import { openLocalDoor, readLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
 import { forkChildProcess } from "@core/sql/forkChildProcess";
-import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
+import {
+  COMMAND_RELAY_WORDS,
+  type CommandRelayAnswer,
+  type CommandRelayOp,
+} from "@shared/commandRelay";
 import { LOCAL_DOOR_FILES } from "@shared/connection";
 import type { WindowRunAsk } from "@shared/windowRun";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -51,7 +55,8 @@ type Stand = {
   workRun: number | null;
   /** The process group a crewmate shell left, as the work run kept it. */
   group: number | null;
-  on: boolean;
+  /** The switch as the first mate last said it; null before it said. */
+  on: boolean | null;
   appPid: number;
   answer: CommandRelayAnswer;
   door: WindowDoor;
@@ -373,7 +378,7 @@ describe("the window's own door: no window, and the crew", () => {
 
 describe("the window's own door: the command's switch", () => {
   // The switch in Settings, Integrations, is the command's: off, every verb is refused (docs/axi-commands.md).
-  it("refuses a window command and a note while the switch is off or not yet heard, and sends nothing", async () => {
+  it("refuses a window command and a note while the switch is off, says the first mate was not reached while it is not yet heard, and sends nothing", async () => {
     const stand = await standUp();
     stand.on = false;
     const ran = await run(stand, ["window", "run", "cards.done"]);
@@ -383,6 +388,11 @@ describe("the window's own door: the command's switch", () => {
     expect(noted.exitCode).toBe(1);
     expect(stand.asked).toEqual([]);
     expect(stand.relayed).toEqual([]);
+    stand.on = null;
+    const unheard = await run(stand, ["window", "run", "cards.done"]);
+    expect(unheard.exitCode).toBe(1);
+    expect(unheard.stdout).toContain(COMMAND_RELAY_WORDS.noFirstMate);
+    expect(unheard.stdout).not.toContain(INBOX_OFF_WORDS);
     stand.on = true;
     expect((await run(stand, ["window", "run", "cards.done"])).exitCode).toBe(0);
     stand.door.close();

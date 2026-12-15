@@ -87,7 +87,7 @@ import { servePlacedToCrew } from "./placed/homePlacedCrew";
 import { startHomePlacedSessions } from "./placed/homePlacedSessions";
 import { accountKey, accountOnKey } from "./placed/placedAccounts";
 import type { PlacedBrowsers } from "./placed/placedBrowsers";
-import { SHELL_GROUPS_FILE, shellGroupsOf } from "./placed/shellGroups";
+import { shellGroupsOf } from "./placed/shellGroups";
 import { hostPlatform } from "./platform";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
@@ -499,7 +499,7 @@ export async function createServices(
     now: ticker.now,
     log: (line) => console.warn(`[jobs] ${line}`),
   });
-  const shellGroups = shellGroupsOf(tasks, join(paths.userData, SHELL_GROUPS_FILE));
+  const shellGroups = shellGroupsOf(tasks);
   const jobs = new JobManager({
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),

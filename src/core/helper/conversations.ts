@@ -29,6 +29,7 @@ import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { diskPausesAt } from "../placed/diskPauses";
+import { keptShellGroups, SHELL_GROUPS_FILE } from "../placed/shellGroups";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
@@ -329,7 +330,15 @@ export async function startConversations(options: {
   copies.sweep();
   const tasks = options.tasks;
   let host: SessionHost | undefined;
+  // The crewmates' shell groups, kept where a window app here reads them
+  // to refuse a program a shell left running (docs/axi-commands.md, "Never the crew's").
+  const shellGroups = keptShellGroups(
+    (task) => !tasks.state(task).closed,
+    join(options.dataDir, SHELL_GROUPS_FILE),
+  );
+  tasks.onClosed = (task) => shellGroups.forgetClosed([task]);
   const jobs = new JobManager({
+    shellGroups,
     // Each job's row in its task's folder, so the next start can tell the
     // home of a job this run's end cuts off (`SessionHost`).
     rows: tasks.jobRowStore,
@@ -362,6 +371,7 @@ export async function startConversations(options: {
           workingCopy: (task) => tasks.folders(task).work,
           // A command that reached this computer keeps its shell waiting for its answer.
           answering: (shell) => jobs.answering(shell),
+          shellGroups,
           tell,
           ask: options.ask,
           log: (line) => log(`browser: ${line}`),
@@ -523,6 +533,8 @@ export async function startConversations(options: {
   const held = host;
   return {
     host: held,
+    /** The shells' manager, whose groups the run keeps for the window app here (`SHELL_GROUPS_FILE`). */
+    jobs,
     ...(browsers ? { browsers } : {}),
     close: async () => {
       const closing = held.close();

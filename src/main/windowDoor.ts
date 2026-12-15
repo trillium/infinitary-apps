@@ -71,9 +71,9 @@ export type WindowDoorOptions = {
   shells?: () => (group: number) => ShellGroup | undefined;
   /**
    * Whether the command's switch in Settings, Integrations, is on, as the
-   * first mate last said; false until it has said, so nothing runs unasked.
+   * first mate last said; null until it has said, and nothing runs unasked.
    */
-  commandOn: () => boolean;
+  commandOn: () => boolean | null;
 };
 
 /** The name its key's certificate carries, which the launcher never reads: it pins the key. */
@@ -204,9 +204,9 @@ export class WindowDoor {
       ...(this.options.shells ? { shells: this.options.shells() } : {}),
     }).catch((): Refusal => UNREAD);
     if (crew) return crew;
-    return this.options.commandOn()
-      ? undefined
-      : { refused: INBOX_OFF_WORDS, help: INBOX_OFF_HELP };
+    const on = this.options.commandOn();
+    if (on === null) return { refused: COMMAND_RELAY_WORDS.noFirstMate };
+    return on ? undefined : { refused: INBOX_OFF_WORDS, help: INBOX_OFF_HELP };
   }
 
   /** This computer's own screens' window commands, answered as the first mate's core answers them. */

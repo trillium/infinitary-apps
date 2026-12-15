@@ -836,8 +836,8 @@ export class ViewBackend {
     return this.commands.relay(op, input);
   }
 
-  /** Whether the command's switch there was last heard on. */
-  commandOn(): boolean {
+  /** Whether the command's switch there was last heard on; null before it was heard. */
+  commandOn(): boolean | null {
     return this.commands.on;
   }
 

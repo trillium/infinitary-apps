@@ -71,12 +71,16 @@ export class ShellGroups {
   }
 
   forgetClosed(owners: Iterable<string>): void {
+    let forgot = false;
     for (const owner of owners) {
       if (this.open(owner)) continue;
-      for (const group of this.owners.get(owner) ?? []) this.groups.delete(group);
+      for (const group of this.owners.get(owner) ?? []) {
+        this.groups.delete(group);
+        forgot = true;
+      }
       this.owners.delete(owner);
     }
-    this.tell();
+    if (forgot) this.tell();
   }
 }
 
@@ -84,20 +88,24 @@ export class ShellGroups {
  * The home's shell groups, each the crew's while its task is open and
  * forgotten once it closes or is removed.
  */
-export function shellGroupsOf(
-  tasks: Pick<TaskService, "get" | "onChange">,
-  keepAt?: string,
-): ShellGroups {
-  const groups = new ShellGroups(
-    (owner) => {
-      const record = tasks.get(owner);
-      return record !== undefined && !TaskService.isClosed(record);
-    },
-    keepAt ? (live) => keepShellGroups(keepAt, live) : undefined,
-  );
-  if (keepAt) keepShellGroups(keepAt, new Map());
+export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): ShellGroups {
+  const groups = new ShellGroups((owner) => {
+    const record = tasks.get(owner);
+    return record !== undefined && !TaskService.isClosed(record);
+  });
   tasks.onChange(({ taskIds, removed }) => groups.forgetClosed([...taskIds, ...removed]));
   return groups;
+}
+
+/**
+ * A work run's shell groups, each the crew's while `open` says its task is
+ * and written to `path` after every change, where a window app on the same
+ * computer reads them (`readShellGroups`). The file starts empty: a group a
+ * run before this one kept is not this run's to vouch for.
+ */
+export function keptShellGroups(open: (owner: string) => boolean, path: string): ShellGroups {
+  keepShellGroups(path, new Map());
+  return new ShellGroups(open, (live) => keepShellGroups(path, live));
 }
 
 /**

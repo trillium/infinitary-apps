@@ -6,7 +6,7 @@
 
 ## What
 
-infinitary-axi window run runs the window's navigate and view commands from outside the window and answers ran false when the run itself refuses; it refuses the navigate commands that change saved or running state, browser control and saving a picture; --front brings the window forward through a spare command process the captain's door starts once the command has answered.
+infinitary-axi window run runs the window's navigate and view commands from outside the window and answers ran false when the run itself refuses; it refuses the navigate commands that change saved or running state, browser control and saving a picture; window commands prints every command it takes unless --limit is given; --front brings the window forward through a spare command process the captain's door starts once the command has answered.
 
 ## Why
 
@@ -14,7 +14,7 @@ A crewmate or script needs to drive the window's own commands without the captai
 
 ## Where it lives
 
-src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi/cardWords.ts, tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
+src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi/captainCommands.ts, src/core/axi/cardWords.ts, tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
 
 ## Checked against upstream
 

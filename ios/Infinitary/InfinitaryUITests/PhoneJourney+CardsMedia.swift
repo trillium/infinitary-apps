@@ -97,7 +97,7 @@ extension PhoneJourney {
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
-        // Several swipes carry the canvas past the picture's block, to a later one for Done to hand back.
+        // The swipes pan the zoomed picture and move the view before the pinch out, which then rests at the whole width.
         for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")

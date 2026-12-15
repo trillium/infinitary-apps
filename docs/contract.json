@@ -66983,6 +66983,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -67126,6 +67138,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -67141,6 +67165,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -67452,6 +67484,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -67595,6 +67639,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -67610,6 +67666,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -67960,6 +68024,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -68103,6 +68179,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -68118,6 +68206,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -68135,356 +68231,6 @@
                     "ok",
                     "agents",
                     "preferred"
-                  ]
-                }
-              },
-              "required": [
-                "provider",
-                "providerLabel",
-                "id",
-                "label",
-                "slots"
-              ]
-            }
-          },
-          "byName": {
-            "default": [],
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "provider": {
-                  "type": "string"
-                },
-                "providerLabel": {
-                  "type": "string"
-                },
-                "id": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                },
-                "slots": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "premium",
-                      "high",
-                      "medium",
-                      "low"
-                    ]
-                  }
-                },
-                "simpleOnly": {
-                  "type": "boolean"
-                },
-                "reasoningCapabilities": {
-                  "type": "object",
-                  "properties": {
-                    "levels": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high",
-                          "xhigh",
-                          "max"
-                        ]
-                      }
-                    },
-                    "fixed": {
-                      "type": "string",
-                      "enum": [
-                        "off",
-                        "default"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "levels"
-                  ]
-                },
-                "speed": {
-                  "type": "string",
-                  "enum": [
-                    "standard",
-                    "fast",
-                    "ultrafast"
-                  ]
-                },
-                "speeds": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "standard",
-                      "fast",
-                      "ultrafast"
-                    ]
-                  }
-                },
-                "reasoning": {
-                  "type": "object",
-                  "propertyNames": {
-                    "type": "string",
-                    "enum": [
-                      "premium",
-                      "high",
-                      "medium",
-                      "low"
-                    ]
-                  },
-                  "additionalProperties": {
-                    "type": "object",
-                    "properties": {
-                      "chosen": {
-                        "type": "string",
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high",
-                          "xhigh",
-                          "max"
-                        ]
-                      },
-                      "effective": {
-                        "type": "object",
-                        "properties": {
-                          "level": {
-                            "type": "string",
-                            "enum": [
-                              "off",
-                              "minimal",
-                              "low",
-                              "medium",
-                              "high",
-                              "xhigh",
-                              "max",
-                              "default"
-                            ]
-                          },
-                          "lower": {
-                            "type": "string",
-                            "enum": [
-                              "quick",
-                              "capped"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "level"
-                        ]
-                      }
-                    }
-                  }
-                },
-                "isNew": {
-                  "type": "boolean"
-                },
-                "place": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 64
-                },
-                "crewActions": {
-                  "type": "string",
-                  "enum": [
-                    "auto",
-                    "ask"
-                  ]
-                }
-              },
-              "required": [
-                "provider",
-                "providerLabel",
-                "id",
-                "label",
-                "slots"
-              ]
-            }
-          },
-          "usingDefaults": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "models",
-          "byName",
-          "usingDefaults"
-        ]
-      }
-    },
-    "inf:models:simple-only:set": {
-      "effect": "change",
-      "reach": "views",
-      "request": {
-        "type": "array",
-        "prefixItems": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "boolean"
-          }
-        ],
-        "items": false,
-        "minItems": 2,
-        "maxItems": 2
-      },
-      "response": {
-        "type": "object",
-        "properties": {
-          "models": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "provider": {
-                  "type": "string"
-                },
-                "providerLabel": {
-                  "type": "string"
-                },
-                "id": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                },
-                "slots": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "premium",
-                      "high",
-                      "medium",
-                      "low"
-                    ]
-                  }
-                },
-                "simpleOnly": {
-                  "type": "boolean"
-                },
-                "reasoningCapabilities": {
-                  "type": "object",
-                  "properties": {
-                    "levels": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high",
-                          "xhigh",
-                          "max"
-                        ]
-                      }
-                    },
-                    "fixed": {
-                      "type": "string",
-                      "enum": [
-                        "off",
-                        "default"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "levels"
-                  ]
-                },
-                "speed": {
-                  "type": "string",
-                  "enum": [
-                    "standard",
-                    "fast",
-                    "ultrafast"
-                  ]
-                },
-                "speeds": {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "standard",
-                      "fast",
-                      "ultrafast"
-                    ]
-                  }
-                },
-                "reasoning": {
-                  "type": "object",
-                  "propertyNames": {
-                    "type": "string",
-                    "enum": [
-                      "premium",
-                      "high",
-                      "medium",
-                      "low"
-                    ]
-                  },
-                  "additionalProperties": {
-                    "type": "object",
-                    "properties": {
-                      "chosen": {
-                        "type": "string",
-                        "enum": [
-                          "low",
-                          "medium",
-                          "high",
-                          "xhigh",
-                          "max"
-                        ]
-                      },
-                      "effective": {
-                        "type": "object",
-                        "properties": {
-                          "level": {
-                            "type": "string",
-                            "enum": [
-                              "off",
-                              "minimal",
-                              "low",
-                              "medium",
-                              "high",
-                              "xhigh",
-                              "max",
-                              "default"
-                            ]
-                          },
-                          "lower": {
-                            "type": "string",
-                            "enum": [
-                              "quick",
-                              "capped"
-                            ]
-                          }
-                        },
-                        "required": [
-                          "level"
-                        ]
-                      }
-                    }
-                  }
-                },
-                "isNew": {
-                  "type": "boolean"
-                },
-                "place": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 64
-                },
-                "crewActions": {
-                  "type": "string",
-                  "enum": [
-                    "auto",
-                    "ask"
                   ]
                 }
               },
@@ -68779,6 +68525,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -68922,6 +68680,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -68937,6 +68707,1046 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
+                    },
+                    "until": {
+                      "type": "number"
+                    },
+                    "agents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "preferred": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "agents",
+                    "preferred"
+                  ]
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "usingDefaults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "models",
+          "byName",
+          "usingDefaults"
+        ]
+      }
+    },
+    "inf:models:simple-only:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "simpleOnly": {
+                  "type": "boolean"
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "crewActions": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "ask"
+                  ]
+                },
+                "useWhen": {
+                  "type": "object",
+                  "properties": {
+                    "when": {
+                      "maxItems": 3,
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "hours"
+                              },
+                              "from": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "to": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "days": {
+                                "type": "string",
+                                "enum": [
+                                  "every",
+                                  "weekdays",
+                                  "weekends"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "from",
+                              "to",
+                              "days"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "keep"
+                              },
+                              "pct": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 99
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "pct"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "stretch"
+                              },
+                              "points": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "points"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "agents"
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "max"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "away"
+                              },
+                              "minutes": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1440
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "minutes"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "only"
+                              },
+                              "who": {
+                                "type": "string",
+                                "enum": [
+                                  "crew",
+                                  "firstmate"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "who"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "when"
+                  ]
+                },
+                "useWhenState": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "by": {
+                      "anyOf": [
+                        {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "hours"
+                                },
+                                "from": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 23
+                                },
+                                "to": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 23
+                                },
+                                "days": {
+                                  "type": "string",
+                                  "enum": [
+                                    "every",
+                                    "weekdays",
+                                    "weekends"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "from",
+                                "to",
+                                "days"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "keep"
+                                },
+                                "pct": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 99
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "pct"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "stretch"
+                                },
+                                "points": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "points"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "agents"
+                                },
+                                "max": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 20
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "max"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "away"
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1440
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "minutes"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "only"
+                                },
+                                "who": {
+                                  "type": "string",
+                                  "enum": [
+                                    "crew",
+                                    "firstmate"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "who"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "const": "say"
+                        }
+                      ]
+                    },
+                    "noReading": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "used": {
+                      "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
+                    },
+                    "until": {
+                      "type": "number"
+                    },
+                    "agents": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "preferred": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "agents",
+                    "preferred"
+                  ]
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "byName": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "simpleOnly": {
+                  "type": "boolean"
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "crewActions": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "ask"
+                  ]
+                },
+                "useWhen": {
+                  "type": "object",
+                  "properties": {
+                    "when": {
+                      "maxItems": 3,
+                      "type": "array",
+                      "items": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "hours"
+                              },
+                              "from": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "to": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23
+                              },
+                              "days": {
+                                "type": "string",
+                                "enum": [
+                                  "every",
+                                  "weekdays",
+                                  "weekends"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "from",
+                              "to",
+                              "days"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "keep"
+                              },
+                              "pct": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 99
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "pct"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "stretch"
+                              },
+                              "points": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "points"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "agents"
+                              },
+                              "max": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 20
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "max"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "away"
+                              },
+                              "minutes": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1440
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "minutes"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "only"
+                              },
+                              "who": {
+                                "type": "string",
+                                "enum": [
+                                  "crew",
+                                  "firstmate"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "k",
+                              "who"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "when"
+                  ]
+                },
+                "useWhenState": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "by": {
+                      "anyOf": [
+                        {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "hours"
+                                },
+                                "from": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 23
+                                },
+                                "to": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 23
+                                },
+                                "days": {
+                                  "type": "string",
+                                  "enum": [
+                                    "every",
+                                    "weekdays",
+                                    "weekends"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "from",
+                                "to",
+                                "days"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "keep"
+                                },
+                                "pct": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 99
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "pct"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "stretch"
+                                },
+                                "points": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 100
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "points"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "agents"
+                                },
+                                "max": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 20
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "max"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "away"
+                                },
+                                "minutes": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 1440
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "minutes"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "only"
+                                },
+                                "who": {
+                                  "type": "string",
+                                  "enum": [
+                                    "crew",
+                                    "firstmate"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "k",
+                                "who"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string",
+                          "const": "say"
+                        }
+                      ]
+                    },
+                    "noReading": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "used": {
+                      "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -69283,6 +70093,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -69426,6 +70248,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -69441,6 +70275,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -69752,6 +70594,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -69895,6 +70749,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -69910,6 +70776,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -70274,6 +71148,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -70417,6 +71303,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -70432,6 +71330,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -70743,6 +71649,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -70886,6 +71804,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -70901,6 +71831,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -71091,6 +72029,19 @@
                             "who"
                           ],
                           "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
+                          ],
+                          "additionalProperties": false
                         }
                       ]
                     }
@@ -71142,6 +72093,9 @@
                       "low"
                     ]
                   }
+                },
+                "simpleOnly": {
+                  "type": "boolean"
                 },
                 "reasoningCapabilities": {
                   "type": "object",
@@ -71392,6 +72346,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -71535,6 +72501,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -71550,6 +72528,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -71609,6 +72595,9 @@
                     ]
                   }
                 },
+                "simpleOnly": {
+                  "type": "boolean"
+                },
                 "reasoningCapabilities": {
                   "type": "object",
                   "properties": {
@@ -71858,6 +72847,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -72001,6 +73002,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -72016,6 +73029,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -72363,6 +73384,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -72506,6 +73539,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -72521,6 +73566,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -72832,6 +73885,18 @@
                               "k",
                               "who"
                             ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "k": {
+                                "type": "string",
+                                "const": "tool"
+                              }
+                            },
+                            "required": [
+                              "k"
+                            ]
                           }
                         ]
                       }
@@ -72975,6 +74040,18 @@
                                 "k",
                                 "who"
                               ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "k": {
+                                  "type": "string",
+                                  "const": "tool"
+                                }
+                              },
+                              "required": [
+                                "k"
+                              ]
                             }
                           ]
                         },
@@ -72990,6 +74067,14 @@
                     },
                     "used": {
                       "type": "number"
+                    },
+                    "tool": {
+                      "type": "string",
+                      "enum": [
+                        "unlisted",
+                        "silent",
+                        "unset"
+                      ]
                     },
                     "until": {
                       "type": "number"
@@ -89244,6 +90329,18 @@
                           "required": [
                             "k",
                             "who"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "k": {
+                              "type": "string",
+                              "const": "tool"
+                            }
+                          },
+                          "required": [
+                            "k"
                           ]
                         }
                       ]

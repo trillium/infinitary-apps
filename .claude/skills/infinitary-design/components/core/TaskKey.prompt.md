@@ -26,6 +26,7 @@ One rule, one summary and one way of opening serve every place; a card body's ke
 - **Long names.**
   In a dense row (a Tasks row, a board tile, the Cards list, an Activity line) a drawn key is cut with an ellipsis past 24 characters, and its accessible name keeps the whole key.
   An Activity line cuts it at half the line when that is shorter, so the line keeps its words.
+  A Cards list row in two lines (the column beside a card, and a phone's width) cuts it only at the end of its own line, since the title has the next one (`../cards/CardStack`).
   A column that sizes itself for keys sizes from the keys it lists, never from every project's name.
 - **Which words.**
   Only a key that is exactly a recorded task's key: a word shaped like a key that names no task (`F13-572` where no project F13 exists), a lowercase short code, or part of a longer word (`FI3-594-plan`) stays text.

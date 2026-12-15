@@ -465,7 +465,7 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
   );
 }
 
-/** The most characters a drawn key takes in a dense row; a longer one is cut with an ellipsis. */
+/** The most characters a drawn key takes in a one-line row; a longer one is cut with an ellipsis. */
 const KEY_NAME_MAX = 24;
 
 /**

@@ -64,7 +64,7 @@ const C = INFINITARY_COMMAND;
 
 const DESCRIPTION = "Infinitary from your terminal, as you: your cards, your tasks and your crew.";
 
-/** Rows a list prints unless `--limit` asks for others. */
+/** Rows a list prints unless `--limit` asks for others or the list prints whole. */
 const ROWS = 50;
 /** Characters of a body or report a show prints unless `--full` asks for all of it. */
 const CUT = 1000;
@@ -108,15 +108,21 @@ function words(text: string | null | undefined, full: boolean): Record<string, u
   };
 }
 
+/**
+ * `whole` is for a list of the app's own names, such as the window's commands:
+ * a program looks one up there, so a cut would read as the name not existing.
+ */
 function listed(
   name: string,
   all: Record<string, unknown>[],
   fields: string[],
   args: AxiArguments,
   empty: string,
+  { whole = false } = {},
 ): Record<string, unknown> {
   const limitRaw = args.flags["--limit"];
-  const limit = typeof limitRaw === "string" ? Number(limitRaw) : ROWS;
+  const unasked = whole ? Math.max(1, all.length) : ROWS;
+  const limit = typeof limitRaw === "string" ? Number(limitRaw) : unasked;
   if (!Number.isInteger(limit) || limit < 1)
     invalid("--limit takes a whole number of rows, 1 or more");
   const asked = typeof args.flags["--fields"] === "string" ? args.flags["--fields"].split(",") : [];
@@ -942,6 +948,7 @@ async function windowRun(args: AxiArguments, connection: CaptainConnection): Pro
         args,
         // i18n-exempt: a terminal command's answer, never shown in the window
         "0 window commands",
+        { whole: true },
       ),
       // i18n-exempt: a terminal command's answer, never shown in the window
       [`Run one with: ${C} window run <id>`],
@@ -1233,14 +1240,9 @@ async function api(
       "channels",
       rows,
       ["channel", "effect", "args"],
-      {
-        ...args,
-        flags: {
-          ...args.flags,
-          "--limit": args.flags["--limit"] ?? String(Math.max(1, rows.length)),
-        },
-      },
+      args,
       `0 of ${all.length} channels${filter ? ` (filter: ${filter})` : ""}`,
+      { whole: true },
     );
     if (rows.length > 0)
       out.count = `${(out.channels as unknown[]).length} of ${all.length} channels${filter ? ` (filter: ${filter})` : ""}`;

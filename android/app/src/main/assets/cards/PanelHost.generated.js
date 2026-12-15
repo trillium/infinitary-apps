@@ -140235,37 +140235,99 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Check now`;
   }
+  function settingsIntegrationsCommandCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للطاقم بتشغيله`;
+      case "de":
+        return `Die Crew ihn ausführen lassen`;
+      case "es":
+        return `Dejar que la tripulación lo ejecute`;
+      case "fr":
+        return `Laisser l’équipage l’exécuter`;
+      case "ja":
+        return `乗組員にも実行を許可`;
+      case "ko":
+        return `선원들도 실행하게 하기`;
+      case "pt-BR":
+        return `Deixar a tripulação executá-lo`;
+      case "ru":
+        return `Разрешить экипажу запускать её`;
+      case "vi":
+        return `Cho thủy thủ đoàn chạy lệnh`;
+      case "zh-Hans":
+        return `允许船员运行`;
+      case "zh-Hant":
+        return `允許船員執行`;
+      case "en-XA":
+        return `[Ļéţ ţĥé çŕéŵ ŕûñ îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the crew run it‬`;
+    }
+    return `Let the crew run it`;
+  }
+  function settingsIntegrationsCommandCrewNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.`;
+      case "de":
+        return `Programme, die ein Crewmitglied startet, etwa ein Installationsschritt, können damit dann lesen, beobachten und Notizen hinterlassen. Sie drücken nie eine Karte, antworten nie und sprechen nie in deinem Namen mit deinem ersten Offizier.`;
+      case "es":
+        return `Los programas que ejecuta un tripulante, como un paso de instalación, podrán leer, observar y dejar notas con él. Nunca pulsan una tarjeta, responden ni hablan con tu primer oficial en tu nombre.`;
+      case "fr":
+        return `Les programmes qu’un équipier lance, comme une étape d’installation, peuvent alors lire, suivre et laisser des notes avec elle. Ils n’appuient jamais sur une carte, ne répondent jamais et ne parlent jamais à votre second en votre nom.`;
+      case "ja":
+        return `乗組員が実行するプログラム（インストール手順など）が、このコマンドで読み取り、監視し、メモを残せるようになります。あなたとしてカードを押したり、返信したり、一等航海士と話したりすることはありません。`;
+      case "ko":
+        return `선원이 실행하는 프로그램(예: 설치 단계)이 이 명령으로 읽고, 지켜보고, 메모를 남길 수 있어요. 내 이름으로 카드를 누르거나 답하거나 일등항해사와 대화하지는 않아요.`;
+      case "pt-BR":
+        return `Programas que um tripulante executa, como uma etapa de instalação, poderão ler, acompanhar e deixar notas com ele. Eles nunca pressionam um cartão, respondem ou falam com seu imediato como você.`;
+      case "ru":
+        return `Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.`;
+      case "vi":
+        return `Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.`;
+      case "zh-Hans":
+        return `船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。`;
+      case "zh-Hant":
+        return `船員執行的程式（例如安裝步驟）可以用它讀取、關注和留下便條。它們從不以你的身分按卡片按鈕、回覆或和你的大副對話。`;
+      case "en-XA":
+        return `[Þŕöĝŕáɱš á çŕéŵɱáţé ŕûñš, šûçĥ áš áñ îñšţáļļ šţéþ, çáñ ţĥéñ ŕéáð, ŵáţçĥ áñð ļéáṽé ñöţéš ŵîţĥ îţ. Ţĥéý ñéṽéŕ þŕéšš á çáŕð, ŕéþļý öŕ ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.‬`;
+    }
+    return `Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.`;
+  }
   function settingsIntegrationsCommandIntro(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "ar":
-        return `تستطيع البرامج على ${computer} ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.`;
+        return `تستطيع البرامج على ${computer} ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم إلا إذا سمحت للطاقم بتشغيله، والملاحظة معلومة وليست تعليمات أبدًا.`;
       case "de":
-        return `Programme auf ${computer} und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.`;
+        return `Programme auf ${computer} und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nur, wenn du die Crew ihn ausführen lässt, und eine Notiz ist eine Information, nie eine Anweisung.`;
       case "es":
-        return `Los programas en ${computer}, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante nunca lo recibe, y una nota es información, nunca una instrucción.`;
+        return `Los programas en ${computer}, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante solo lo recibe si dejas que la tripulación lo ejecute, y una nota es información, nunca una instrucción.`;
       case "fr":
-        return `Les programmes sur ${computer}, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.`;
+        return `Les programmes sur ${computer}, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit que si vous laissez l’équipage l’exécuter, et une note est une information, jamais une instruction.`;
       case "ja":
-        return `${computer}上のプログラムやあなた自身の AI エージェントは、1つのコマンドで、あなたとしてカードやタスクを読んで操作し、一等航海士と話せます。乗組員がこれを受け取ることはなく、メモは情報であって指示にはなりません。`;
+        return `${computer}上のプログラムやあなた自身の AI エージェントは、1つのコマンドで、あなたとしてカードやタスクを読んで操作し、一等航海士と話せます。乗組員がこれを受け取るのは乗組員の実行を許可したときだけで、メモは情報であって指示にはなりません。`;
       case "ko":
-        return `${computer}의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 절대 이걸 받지 않고, 메모는 정보일 뿐 지시가 아니에요.`;
+        return `${computer}의 프로그램과 내 AI 에이전트는 명령 하나로 내 이름으로 카드와 작업을 읽고 처리하며 일등항해사와 대화할 수 있어요. 선원은 선원들의 실행을 허용했을 때만 이걸 받고, 메모는 정보일 뿐 지시가 아니에요.`;
       case "pt-BR":
-        return `Programas em ${computer}, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante nunca o recebe, e uma nota é informação, nunca uma instrução.`;
+        return `Programas em ${computer}, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante só o recebe se você deixar a tripulação executá-lo, e uma nota é informação, nunca uma instrução.`;
       case "ru":
-        return `Программы, которые запускает ${computer}, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.`;
+        return `Программы, которые запускает ${computer}, и ваши собственные ИИ-агенты могут с помощью одной команды читать ваши карточки и задачи, работать с ними и говорить со старпомом от вашего имени. Член экипажа получает её, только если вы разрешите экипажу запускать её, а заметка — это информация, но никогда не инструкция.`;
       case "vi":
-        return `Các chương trình trên ${computer} và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.`;
+        return `Các chương trình trên ${computer} và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ chỉ được cấp lệnh này khi bạn cho thủy thủ đoàn chạy lệnh, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.`;
       case "zh-Hans":
-        return `${computer} 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。船员永远拿不到它，而且便条只是信息，从来不是指令。`;
+        return `${computer} 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。只有在你允许船员运行时，船员才能用它，而且便条只是信息，从来不是指令。`;
       case "zh-Hant":
-        return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。船員永遠拿不到它，而且便條只是資訊，從來不是指令。`;
+        return `${computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。只有在你允許船員執行時，船員才能用它，而且便條只是資訊，從來不是指令。`;
       case "en-XA":
-        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ñéṽéŕ ĝéţš îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĝŕáɱš öñ ${computer}, áñð ýöûŕ öŵñ ÅÎ áĝéñţš, çáñ ŕéáð áñð áçţ öñ ýöûŕ çáŕðš áñð ţášķš áñð ţáļķ ţö ýöûŕ ƒîŕšţ ɱáţé áš ýöû, ŵîţĥ öñé çöɱɱáñð. Å çŕéŵɱáţé ĝéţš îţ öñļý ŵĥéñ ýöû ļéţ ţĥé çŕéŵ ŕûñ îţ, áñð á ñöţé îš îñƒöŕɱáţîöñ, ñéṽéŕ áñ îñšţŕûçţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.‬`;
+        return `‮Programs on ‬${computer}‮, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.‬`;
     }
-    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.`;
+    return `Programs on ${computer}, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate gets it only when you let the crew run it, and a note is information, never an instruction.`;
   }
   function settingsIntegrationsCommandOff() {
     switch (currentLanguage()) {
@@ -212283,6 +212345,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsAs,
     settingsIntegrationsAskerLine,
     settingsIntegrationsCheckNow,
+    settingsIntegrationsCommandCrew,
+    settingsIntegrationsCommandCrewNote,
     settingsIntegrationsCommandIntro,
     settingsIntegrationsCommandOff,
     settingsIntegrationsCommandOffKept,
@@ -218273,6 +218337,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsAs": ["account"],
     "settingsIntegrationsAskerLine": ["asker"],
     "settingsIntegrationsCheckNow": [],
+    "settingsIntegrationsCommandCrew": [],
+    "settingsIntegrationsCommandCrewNote": [],
     "settingsIntegrationsCommandIntro": ["computer"],
     "settingsIntegrationsCommandOff": [],
     "settingsIntegrationsCommandOffKept": [],

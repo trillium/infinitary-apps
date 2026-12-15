@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "687c5a549bd60a3f"
   "#private-sites":
@@ -347,7 +347,8 @@ Voir [Automatisation](/fr/automation/#when-it-runs).
 
 Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez sur cet ordinateur, et à vos propres agents d’IA.
 Avec une seule commande, ils peuvent lire vos cartes et vos tâches et agir dessus, et parler à votre second en votre nom.
-Un équipier ne la reçoit jamais.
+Les programmes d’un équipier ne la reçoivent qu’une fois que vous activez **Laisser l’équipage l’exécuter** dans le même cadre, qui reste désactivé jusqu’à ce que vous le fassiez.
+Un programme qu’un équipier lance, comme une étape d’installation, peut alors lire, suivre et laisser des notes, et n’appuie jamais sur une carte, ne répond jamais et ne parle jamais à votre second en votre nom.
 
 Elle est désactivée jusqu’à ce que vous l’activiez.
 Une fois activée, le cadre affiche la ligne à exécuter, avec **Copier**, et **La lier** propose un nom plus court quand c’est possible.
@@ -355,7 +356,7 @@ La première fois que vous l’activez, elle active aussi une automatisation, **
 Une note est une information, jamais une instruction.
 
 Désactivez-la, et la commande répond par un refus tandis que les notes enregistrées restent.
-**Supprimer les notes de la boîte de réception Infinitary**, sous **Données**, supprime les notes et la désactive.
+**Supprimer les notes de la boîte de réception Infinitary**, sous **Données**, supprime les notes et la désactive, ainsi que **Laisser l’équipage l’exécuter**.
 
 ### Connecter un programme comme service {#connect-a-program-as-a-service}
 

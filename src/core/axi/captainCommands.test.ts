@@ -11,7 +11,12 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { secretsChannels } from "@shared/channels/secrets";
 import { COMMAND_PATH, LOCAL_DOOR_KEY_HEADER } from "@shared/connection";
-import { CORE_INVOKE_CHANNELS, invokeContract, PROGRAM_ONLY_CHANNELS } from "@shared/ipc";
+import {
+  CORE_INVOKE_CHANNELS,
+  type CoreInvokeChannel,
+  invokeContract,
+  PROGRAM_ONLY_CHANNELS,
+} from "@shared/ipc";
 import { decode } from "@toon-format/toon";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
@@ -32,7 +37,13 @@ import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { SKILL_TEXT } from "./captainCommands";
-import { CREW_REFUSED, openCommandDoor } from "./commandDoor";
+import {
+  CREW_REFUSED,
+  CREW_REFUSED_HELP,
+  CREW_REFUSED_HELP_OFF,
+  crewChangeRefused,
+  openCommandDoor,
+} from "./commandDoor";
 import { AXI_KEY_HEADER } from "./protocol";
 
 // The core chains real git here and is not about the utility-QoS clamp, so
@@ -85,6 +96,7 @@ const stuck = [
   "axi-mark",
   "axi-version",
   "axi-snooze",
+  "axi-let",
 ] as const;
 
 beforeAll(async () => {
@@ -290,6 +302,9 @@ function asClaudeRuns(
     child.on("exit", (code) => done(code));
   });
 }
+
+/** What the door prints to a crew program while Let the crew run it is off. */
+const CREW_REFUSAL = `error: ${CREW_REFUSED}\ncode: REFUSED\nhelp[1]: ${CREW_REFUSED_HELP}\n`;
 
 function answer(stdout: string): Record<string, unknown> {
   return decode(stdout.split(/\nhelp\[/)[0] ?? "") as Record<string, unknown>;
@@ -509,10 +524,11 @@ describe("infinitary-axi", () => {
     expect(wrong.exitCode).toBe(1);
     expect(wrong.stdout).toContain("code: NO_CHANNEL");
 
-    // A task's shell is the crew's: the launcher refuses it, and so does the door.
+    // A task's shell is the crew's: the launcher marks it, and the door refuses it
+    // while Let the crew run it is off.
     const shell = await run(["allowance"], { INFINITARY_AXI_KEY: "/nowhere" });
     expect(shell.exitCode).toBe(1);
-    expect(shell.stdout).toContain("never for the crew");
+    expect(shell.stdout).toBe(CREW_REFUSAL);
     const [host, port] = door.address.split(":");
     const crew = await new Promise<string>((done, fail) => {
       const request = httpsRequest(
@@ -547,6 +563,15 @@ describe("infinitary-axi", () => {
       expect(off.stdout).toContain(`${INFINITARY_COMMAND} is off in Settings → Integrations`);
       // Turned on before, its notes are kept, and the refusal says so (the captain's answer on F17).
       expect(off.stdout).toContain("your saved notes stay");
+      // The crew's switch shows only under a command that is on, so the crew's refusal
+      // names both switches in order while it is off (FORK-618 review, crew-refusal-help-when-off).
+      const crewOff = await run(["note", "the watcher's test note"], {
+        INFINITARY_AXI_KEY: "/nowhere",
+      });
+      expect(crewOff.stdout).toBe(
+        `error: ${CREW_REFUSED}\ncode: REFUSED\nhelp[1]: ${CREW_REFUSED_HELP_OFF}\n`,
+      );
+      expect(crewOff.stdout).toMatch(/help\[1\]: .*Infinitary command.*then Let the crew run it/);
       await core.dispatch("inf:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
         kind: "captain",
       });
@@ -609,25 +634,26 @@ describe("infinitary-axi", () => {
   });
 
   it("refuses a crewmate's shell at the door, even with the task's key cleared", async () => {
-    // INF-3901: a crewmate's shell that clears its task's key passes the
-    // launcher's own check, and the door's key is readable by the account;
-    // the door reads who asked and refuses every program the app started.
+    // INF-3901: a crewmate's shell that clears its task's key carries no crew
+    // mark, and the door's key is readable by the account; the door reads who
+    // asked and refuses every program the app started while Let the crew run
+    // it is off (FORK-618).
     const cardId = "card-stall-axi-crew";
     const live = core.services.supervisor.cards.snapshot().find((one) => one.id === cardId);
     const button = live?.actions[0];
     if (!button) throw new Error("the stall card has no button");
 
-    // As given, the shell's key stops the launcher before it reaches the door.
+    // As given, the shell's key marks the request as the crew's, and the door refuses it.
     const given = await inTheCrewsShell(`${INFINITARY_COMMAND} card act ${cardId} ${button.id}`);
     expect(given.exitCode).toBe(1);
-    expect(given.stdout).toContain("does not run in a task's shell");
+    expect(given.stdout).toBe(CREW_REFUSAL);
 
     // Cleared, the request reaches the door, which refuses it and presses nothing.
     const cleared = await inTheCrewsShell(
       `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`,
     );
     expect(cleared.exitCode).toBe(1);
-    expect(cleared.stdout).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n`);
+    expect(cleared.stdout).toBe(CREW_REFUSAL);
     expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).toContain(cardId);
     expect(
       core.services.tasks.timeline("axi-crew").filter((event) => event.kind === "card_resolved"),
@@ -651,9 +677,9 @@ describe("infinitary-axi", () => {
     const press = `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`;
 
     const backgrounded = await leftRunning("axi-background", (script) => script, press);
-    expect(await backgrounded.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
+    expect(await backgrounded.go()).toBe(`${CREW_REFUSAL}[exit 1]\n`);
     const nohup = await leftRunning("axi-background", (script) => `nohup ${script}`, press);
-    expect(await nohup.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
+    expect(await nohup.go()).toBe(`${CREW_REFUSAL}[exit 1]\n`);
     expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).toContain(cardId);
     expect(
       core.services.tasks
@@ -683,13 +709,124 @@ describe("infinitary-axi", () => {
     const press = `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card act ${cardId} ${button.id}`;
 
     const backgrounded = await leftRunning("axi-claude", (script) => script, press, "claude");
-    expect(await backgrounded.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
+    expect(await backgrounded.go()).toBe(`${CREW_REFUSAL}[exit 1]\n`);
     const nohup = await leftRunning("axi-claude", (script) => `nohup ${script}`, press, "claude");
-    expect(await nohup.go()).toBe(`error: ${CREW_REFUSED}\ncode: REFUSED\n[exit 1]\n`);
+    expect(await nohup.go()).toBe(`${CREW_REFUSAL}[exit 1]\n`);
     expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).toContain(cardId);
     expect(
       core.services.tasks.timeline("axi-claude").filter((event) => event.kind === "card_resolved"),
     ).toEqual([]);
+  });
+
+  it("lets a crewmate's shell read, watch and leave notes once you let the crew run it, and never act as you", async () => {
+    // FORK-618, the captain's ask: let the crew run infinitary-axi, such as a
+    // watcher's install step leaving its note, once the captain turns it on in
+    // Settings; a crew program still never presses a card, talks to the first
+    // mate or changes anything in the captain's name, nor reaches what the
+    // command never reaches, its own switch included.
+    const cardId = "card-stall-axi-let";
+    const button = core.services.supervisor.cards.snapshot().find((one) => one.id === cardId)
+      ?.actions[0];
+    if (!button) throw new Error("the stall card has no button");
+    const lastTurn = core.services.tasks.capture.lastTurn();
+    expect(await core.dispatch("inf:integrations:command-crew:get", [])).toEqual({ on: false });
+    await core.dispatch("inf:integrations:command-crew:set", [true], { kind: "captain" });
+    try {
+      expect(await core.dispatch("inf:integrations:command-crew:get", [])).toEqual({ on: true });
+      const noted = await inTheCrewsShell(
+        `${INFINITARY_COMMAND} note --source github-pr-watch --request-id gh-watch-install-1 'The watcher is installed'`,
+      );
+      expect(noted.exitCode).toBe(0);
+      expect(answer(noted.stdout)).toMatchObject({ recorded: true });
+      const receipts = await inTheCrewsShell(`${INFINITARY_COMMAND} receipts --json`);
+      expect(receipts.exitCode).toBe(0);
+      expect(JSON.parse(receipts.stdout).receipts).toContainEqual(
+        expect.objectContaining({ request_id: "gh-watch-install-1", source: "github-pr-watch" }),
+      );
+      // With the task's key cleared, the door still knows the crew asked, and lets it read.
+      const home = await inTheCrewsShell(`INFINITARY_AXI_KEY= ${INFINITARY_COMMAND}`);
+      expect(home.exitCode).toBe(0);
+      expect((decode(home.stdout) as { tasks: string }).tasks).toMatch(/^\d+ waiting on you · /);
+      const shown = await inTheCrewsShell(
+        `INFINITARY_AXI_KEY= ${INFINITARY_COMMAND} card show ${cardId}`,
+      );
+      expect(shown.exitCode).toBe(0);
+      expect(answer(shown.stdout)).toMatchObject({ id: cardId });
+      const watched = await inTheCrewsShell(`${INFINITARY_COMMAND} watch --for 0`);
+      expect(watched.exitCode).toBe(0);
+      expect(answer(watched.stdout)).toHaveProperty("cursor");
+      const listed = JSON.parse(
+        (await inTheCrewsShell(`${INFINITARY_COMMAND} api list --json`)).stdout,
+      ).channels as { channel: string; effect: string }[];
+      expect(listed.map((row) => row.channel)).toContain("inf:tasks:detail");
+      expect(listed.filter((row) => row.effect !== "read")).toEqual([]);
+
+      // Every change is refused before it reaches the core, and nothing is pressed or said.
+      sent.length = 0;
+      const changes: [string, string][] = [
+        [`card act ${cardId} ${button.id}`, "inf:cards:act"],
+        [`card reply ${cardId} 'From a crew program'`, "inf:cards:reply"],
+        ["say 'From a crew program'", "inf:converse"],
+        ["window run settings.integrations", "inf:window:run"],
+        [`api inf:cards:act ${cardId} ${button.id} chrome`, "inf:cards:act"],
+      ];
+      for (const [line, channel] of changes) {
+        const asked = await inTheCrewsShell(`${INFINITARY_COMMAND} ${line}`);
+        expect(asked.exitCode).toBe(1);
+        expect(asked.stdout).toContain(crewChangeRefused(channel));
+        expect(asked.stdout).toContain("code: REFUSED");
+      }
+      expect(
+        sent.filter((channel) => invokeContract[channel as CoreInvokeChannel]?.effect !== "read"),
+      ).toEqual([]);
+      expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).toContain(cardId);
+      expect(core.services.tasks.capture.lastTurn()).toEqual(lastTurn);
+      const line = await inTheCrewsShell(
+        `printf '%s\\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | ${INFINITARY_COMMAND} mcp --as crew-probe`,
+      );
+      expect(line.stdout).toContain(crewChangeRefused("A connected service's line"));
+
+      // What the command never reaches stays out of the crew's reach and list too.
+      const never = [
+        CORE_INVOKE_CHANNELS.find((channel) => invokeContract[channel].reach === "work"),
+        Object.keys(secretsChannels)[0],
+        [...VIEWER_CHANNELS][0],
+        [...PROGRAM_ONLY_CHANNELS][0],
+        "inf:integrations:command-crew:set",
+      ];
+      for (const channel of never) {
+        if (!channel) throw new Error("a refused kind has no request");
+        const asked = await inTheCrewsShell(`${INFINITARY_COMMAND} api ${channel} true`);
+        expect(asked.exitCode).toBe(1);
+        expect(listed.map((row) => row.channel)).not.toContain(channel);
+      }
+      // No request through the command reaches the crew's switch, the person's own included.
+      const own = await run(["api", "inf:integrations:command-crew:set", "false"]);
+      expect(own.exitCode).toBe(1);
+      expect(own.stdout).toContain(
+        "inf:integrations:command-crew:set is answered only in the window",
+      );
+      expect(core.services.integrationInbox.crewMay).toBe(true);
+      expect(
+        sent.filter((channel) => invokeContract[channel as CoreInvokeChannel]?.effect !== "read"),
+      ).toEqual([]);
+
+      // The person's own shell still acts as you while the crew's switch is on.
+      const pressed = await run(["card", "act", cardId, button.id]);
+      expect(pressed.exitCode).toBe(0);
+      expect(core.services.supervisor.cards.snapshot().map((one) => one.id)).not.toContain(cardId);
+    } finally {
+      await core.dispatch("inf:integrations:command-crew:set", [false], { kind: "captain" });
+    }
+    // Off again, the crew's note is refused, and nothing is recorded.
+    const refused = await inTheCrewsShell(
+      `${INFINITARY_COMMAND} note --request-id gh-watch-install-2 'Refused'`,
+    );
+    expect(refused.stdout).toBe(CREW_REFUSAL);
+    const after = JSON.parse((await run(["receipts", "--json"])).stdout).receipts as {
+      request_id?: string;
+    }[];
+    expect(after.map((row) => row.request_id)).not.toContain("gh-watch-install-2");
   });
 
   it("answers its old name with a notice until you retire it, and keeps the inbox's note", async () => {

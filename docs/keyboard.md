@@ -844,7 +844,7 @@ A main-process command chosen there (a size step) is asked of the main process b
   With it, the program first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").
   The person's own command presses in the window and asks no one.
 - **Never the crew's.**
-  The verb is the person's own command (`docs/axi-commands.md`, "Never the crew's"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
+  The verb is the person's own command, which refuses `window run` to the crew's programs even when the captain lets the crew run it (`docs/axi-commands.md`, "The crew's programs"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
 - **Older sides.**
   A window or phone that does not list `window-run-screens` is never asked a screen, a target or a dry ask, and is never asked at all: the caller is told Infinitary is not open there, or that its window is from before it could be asked this (`src/shared/contract-changes/window-run-screens.md`).
 

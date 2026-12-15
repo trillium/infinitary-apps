@@ -333,7 +333,7 @@ export async function startConversations(options: {
   const tasks = options.tasks;
   let host: SessionHost | undefined;
   // The crewmates' shell groups, kept where a window app here reads them
-  // to refuse a program a shell left running (docs/axi-commands.md, "Never the crew's").
+  // to refuse a program a shell left running (docs/axi-commands.md, "The crew's programs").
   const shellGroups = keptShellGroups(
     (task) => !tasks.state(task).closed,
     join(options.dataDir, SHELL_GROUPS_FILE),

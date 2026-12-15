@@ -2,7 +2,7 @@ import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { AxiChannel } from "@core/axi/channel";
-import { CREW_REFUSED, INBOX_OFF_WORDS } from "@core/axi/commandDoor";
+import { INBOX_OFF_WORDS } from "@core/axi/commandDoor";
 import { openLocalDoor, readLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
 import { forkChildProcess } from "@core/sql/forkChildProcess";
@@ -327,7 +327,7 @@ describe("the window's own door: no window, and the crew", () => {
     const stand = await standUp();
     const answered = await underProcess(stand, ["window", "run", "cards.done"]);
     expect(answered.exitCode).toBe(1);
-    expect(answered.stdout).toContain(CREW_REFUSED);
+    expect(answered.stdout).toContain(WINDOW_CREW_REFUSED);
     expect(stand.asked).toEqual([]);
     expect(stand.relayed).toEqual([]);
     stand.door.close();
@@ -337,7 +337,7 @@ describe("the window's own door: no window, and the crew", () => {
     // The test's own process holds the connection's other end through the launcher's child.
     const stand = await standUp(process.pid);
     const answered = await run(stand, ["window", "run", "cards.done"]);
-    expect(answered.stdout).toContain(CREW_REFUSED);
+    expect(answered.stdout).toContain(WINDOW_CREW_REFUSED);
     expect(stand.asked).toEqual([]);
     stand.door.close();
   });
@@ -362,7 +362,7 @@ describe("the window's own door: no window, and the crew", () => {
     await vi.waitFor(() => expect(existsSync(out) && readFileSync(out, "utf8")).toContain("crew"), {
       timeout: 15_000,
     });
-    expect(readFileSync(out, "utf8")).toContain(CREW_REFUSED);
+    expect(readFileSync(out, "utf8")).toContain(WINDOW_CREW_REFUSED);
     expect(stand.asked).toEqual([]);
     stand.door.close();
   });

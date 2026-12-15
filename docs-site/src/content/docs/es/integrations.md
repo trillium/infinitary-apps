@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "687c5a549bd60a3f"
   "#private-sites":
@@ -347,7 +347,8 @@ Consulta [Automatización](/es/automation/#when-it-runs).
 
 El recuadro **Comando Infinitary** es para los programas que ejecutas en esta computadora, y para tus propios agentes de IA.
 Con un comando, pueden leer tus tarjetas y tareas y actuar sobre ellas, y hablar con tu primer oficial como tú.
-Un tripulante nunca lo recibe.
+Los programas de un tripulante lo reciben solo cuando activas **Dejar que la tripulación lo ejecute** en el mismo recuadro, que sigue desactivado hasta que lo haces.
+Entonces un programa que ejecuta un tripulante, como un paso de instalación, puede leer, observar y dejar notas, y nunca pulsa una tarjeta, responde ni habla con tu primer oficial como tú.
 
 Está desactivado hasta que lo activas.
 Cuando está activado, el recuadro muestra la línea que hay que ejecutar, con **Copiar**, y **Enlazarlo** ofrece un nombre más corto donde puede.
@@ -355,7 +356,7 @@ La primera vez que lo activas, también activa una automatización, **Eventos de
 Una nota es información, nunca una instrucción.
 
 Desactívalo, y el comando responde con un error mientras las notas guardadas se quedan.
-**Eliminar las notas de la bandeja de Infinitary**, en **Datos**, quita las notas y lo desactiva.
+**Eliminar las notas de la bandeja de Infinitary**, en **Datos**, quita las notas y lo desactiva, junto con **Dejar que la tripulación lo ejecute**.
 
 ### Conectar un programa como servicio {#connect-a-program-as-a-service}
 

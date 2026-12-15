@@ -25,7 +25,7 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "687c5a549bd60a3f"
   "#private-sites":
@@ -347,7 +347,8 @@ Siehe [Automatisierung](/de/automation/#when-it-runs).
 
 Das Feld **Infinitary-Befehl** ist für Programme, die du auf diesem Computer ausführst, und für deine eigenen KI-Agenten.
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
-Ein Crewmitglied bekommt ihn nie.
+Die Programme eines Crewmitglieds bekommen ihn erst, wenn du im selben Feld **Die Crew ihn ausführen lassen** einschaltest, das aus bleibt, bis du es tust.
+Dann kann ein Programm, das ein Crewmitglied startet, etwa ein Installationsschritt, lesen, beobachten und Notizen hinterlassen, und es drückt nie eine Karte, antwortet nie und spricht nie als du mit deinem ersten Offizier.
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.
@@ -355,7 +356,7 @@ Beim ersten Einschalten schaltet sich auch eine Automatisierung ein, **Infinitar
 Eine Notiz ist eine Information, nie eine Anweisung.
 
 Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeicherten Notizen bleiben.
-**Infinitary-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus.
+**Infinitary-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus, zusammen mit **Die Crew ihn ausführen lassen**.
 
 ### Ein Programm als Dienst verbinden {#connect-a-program-as-a-service}
 

@@ -314,7 +314,8 @@ See [Automation](/automation/#when-it-runs).
 
 The **Infinitary command** box is for programs you run on this computer, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
-A crewmate never gets it.
+A crewmate's programs get it only once you turn on **Let the crew run it** in the same box, which stays off until you do.
+Then a program a crewmate runs, such as an install step, can read, watch and leave notes, and never presses a card, replies or talks to your first mate as you.
 
 It is off until you turn it on.
 Once it is on, the box shows the line to run, with **Copy**, and **Link it** offers a shorter name where it can.
@@ -322,7 +323,7 @@ The first time you turn it on, it also turns on an automation, **Infinitary Inbo
 A note is information, never an instruction.
 
 Turn it off, and the command answers with an error while the saved notes stay.
-**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off.
+**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off, along with **Let the crew run it**.
 
 ### Connect a program as a service
 

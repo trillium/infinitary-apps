@@ -52,6 +52,7 @@ import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import { type CoreHandlers, createCatalogDispatch } from "./dispatcher/catalogDispatch";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
+import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
@@ -86,7 +87,7 @@ import type { AuthInteractionBridge } from "./pi/piAuth";
 import { releaseNotesView } from "./releaseNotes/shown";
 import { secretsHandlers } from "./secrets/handlers";
 import { plainSettingsChannels } from "./settingsChannels";
-import { SIGN_IN_RETURN_WORDS, type SignInReturns } from "./signInReturns";
+import type { SignInReturns } from "./signInReturns";
 import { standbyHandlers } from "./standby/handlers";
 import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
@@ -1369,8 +1370,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...secretsHandlers(services),
     ...homeMoveHandlers(options.homeMove),
     ...standbyHandlers(options.standbys),
-    // Integrations (docs/integrations.md): Settings and app_change alike.
-    "inf:integrations:list": () => services.integrations.view(),
+    ...integrationHandlers(services, options.signInReturns, say),
     "inf:connector:pause": (name, paused) => {
       services.connector.pause(name, paused);
       return services.integrations.changed();
@@ -1383,45 +1383,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.remove(name);
       return services.integrations.changed();
     },
-    "inf:integrations:add": (server, how) =>
-      services.integrations.add("mcp", server, how?.signIn === true, how?.attempt, how?.app),
-    "inf:integrations:sign-in-again": (id) => services.integrations.signInAgain(id),
-    "inf:integrations:sign-in-page": (only) => services.integrations.openSignInPage(only?.attempt),
-    "inf:integrations:sign-in": async (kind, consent) => {
-      const signedIn = await services.integrations.signIn(kind, consent);
-      // Adding the inbox turns its rule on with it (docs/integrations.md, "The inbox").
-      if (kind === "inbox") services.integrationInbox.added(say);
-      return signedIn;
-    },
-    // What a browser on the computer the person is at brought back to a
-    // sign-in waiting here (docs/view.md, "A sign-in that returns to the
-    // first mate's computer").
-    "inf:integrations:sign-in-return": ({ id, address }) => {
-      if (!options.signInReturns) throw new Error(SIGN_IN_RETURN_WORDS.gone);
-      return options.signInReturns.deliver(id, address);
-    },
-    "inf:integrations:sign-in-cancel": (only) => {
-      services.integrations.cancelSignIn(only?.attempt);
-      return services.integrations.view();
-    },
-    "inf:integrations:inbox-link": () => {
-      services.integrationInbox.link();
-      return services.integrations.changed();
-    },
-    "inf:integrations:configure": (id, patch) =>
-      "runs" in patch
-        ? services.integrations.editRuns(id, patch.runs, patch.expected)
-        : services.integrations.configure(id, patch),
-    "inf:integrations:rule": (id, action, allowed, expected) =>
-      services.integrations.setRule(id, action, allowed, expected),
-    "inf:integrations:places": () => services.integrations.places(),
-    "inf:integrations:forget-place": (id, action, scope) =>
-      services.integrations.forgetPlace(id, action, scope),
-    "inf:integrations:remove": (id) => services.integrations.remove(id),
-    "inf:integrations:check": (id) => services.integrations.check(id),
-    "inf:integrations:secret": (id, slot, value) =>
-      services.integrations.setSecret(id, slot, value),
-    "inf:integrations:client": (kind, file) => services.integrations.keepClient(kind, file),
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 

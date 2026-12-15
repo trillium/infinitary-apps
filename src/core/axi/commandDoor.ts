@@ -17,9 +17,9 @@ import type { CoreEventBus } from "../events";
 import { INFINITARY_COMMAND, type Inbox } from "../integrations";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
-import { type AxiChannel, CaptainInvalid, type CaptainTool } from "./channel";
+import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
 import type { CommandRelay } from "./commandRelay";
-import type { CaptainOpInput, InboxOpInput } from "./protocol";
+import { AXI_CREW_HEADER, AXI_KEY_HEADER, type CaptainOpInput, type InboxOpInput } from "./protocol";
 
 /**
  * The door `infinitary-axi` enters through (docs/axi-commands.md,
@@ -38,15 +38,20 @@ import type { CaptainOpInput, InboxOpInput } from "./protocol";
  * the command. Every argument list is checked against the published
  * contract before it is sent.
  *
- * It is never the crew's (docs/axi-commands.md, "Never the crew's"): a
- * request from a program this app started, directly or through programs it
- * started - a crewmate's agent, its shell, a script it ran - is refused
- * whatever that shell carries, and so is one from a program a crewmate
- * shell the app started left running in its process group, with `&` or
- * nohup, until that shell's task closes. Both are read from the system's
- * process table (`loopbackCaller`). A program that starts a group of its
- * own, as setsid and tmux do, is not caught; a request whose caller cannot
- * be read is refused.
+ * The crew's programs (docs/axi-commands.md, "The crew's programs") are
+ * refused until the captain turns on Let the crew run it under the switch:
+ * a request from a program this app started, directly or through programs
+ * it started - a crewmate's agent, its shell, a script it ran - whatever
+ * that shell carries, and one from a program a crewmate shell the app
+ * started left running in its process group, with `&` or nohup, until that
+ * shell's task closes. Both are read from the system's process table
+ * (`loopbackCaller`); a request that carries a task's key or the launcher's
+ * crew mark (`AXI_CREW_HEADER`) is the crew's too. A program that starts a
+ * group of its own, as setsid and tmux do, is not caught; a request whose
+ * caller cannot be read is refused. Turned on, the crew reaches only what
+ * reads (`crewReaches`), `watch`, and the inbox's notes and receipts: it
+ * never acts in the captain's name, so nothing it asks is recorded as the
+ * captain's, and a connected service's grants stay out of its reach.
  *
  * It keeps the pushes the core sends while the switch is on, in the
  * connection's own `EventJournal` bounded in bytes, so `watch` prints what
@@ -61,7 +66,20 @@ export const INBOX_OFF_HELP = "Turn it on in Settings → Integrations";
 /** What a command answers while its switch in Settings, Integrations, is off. */
 export const INBOX_OFF_WORDS = `${INFINITARY_COMMAND} is off in Settings → Integrations.`;
 
-export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, never for the crew, and a program Infinitary started asked, so nothing was sent.`;
+export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Infinitary started asked while Let the crew run it is off, so nothing was sent.`;
+
+/** The refusal's next step: no request through the command turns the switch on, so it names Settings. */
+export const CREW_REFUSED_HELP = "You can turn on Let the crew run it in Settings → Integrations"; // i18n-exempt: a terminal command's answer, never shown in the window
+
+/** The same step while the command is off, since Settings shows the crew's switch only once it is on. */
+export const CREW_REFUSED_HELP_OFF =
+  "You can turn on the Infinitary command, then Let the crew run it, in Settings → Integrations"; // i18n-exempt: a terminal command's answer, never shown in the window
+
+/** A crew program asked for a change: what it may ask, and that nothing was sent. */
+export function crewChangeRefused(what: string): string {
+  // i18n-exempt: a terminal command's answer, never shown in the window
+  return `${what} acts in your name, and a program Infinitary started may only read, watch and leave notes with ${INFINITARY_COMMAND}, so nothing was sent.`;
+}
 
 const CALLER_UNREAD = `Infinitary could not tell which program asked, so nothing was sent.`;
 
@@ -70,20 +88,31 @@ export type Refusal = { refused: string; help?: string };
 
 export const UNREAD: Refusal = { refused: CALLER_UNREAD, help: `Run ${INFINITARY_COMMAND} again` };
 
+/** Who asked a door: the crew or the person, or a refusal when the system could not tell. */
+export type Asker = { crew: boolean } | { refused: Refusal };
+
 /**
- * The refusal for a request whose other end is the crew's - a program the
+ * Who asked, for the first mate's door and a window app's alike: the crew -
+ * a request carrying a task's key or the launcher's crew mark, a program the
  * app started (`appPid`), one in a crewmate shell's group (`shells`), or one
- * under another process the crew runs in (`alsoPids`) - or whose caller the
- * system could not name. Shared by the first mate's door and a window app's.
+ * under another process the crew runs in (`alsoPids`) - or the person;
+ * refused when the system could not name the caller. A system the app cannot
+ * read callers on leaves the launcher's mark, from a shell that carries a
+ * task's key, as the only sign of the crew.
  */
-export async function crewRefusalOf(
+export async function askerOf(
   request: IncomingMessage,
   options: {
     appPid?: number;
     alsoPids?: readonly number[];
     shells?: (group: number) => ShellGroup | undefined;
   },
-): Promise<Refusal | undefined> {
+): Promise<Asker> {
+  if (
+    request.headers[AXI_CREW_HEADER] !== undefined ||
+    request.headers[AXI_KEY_HEADER] !== undefined
+  )
+    return { crew: true };
   const { remotePort, localPort } = request.socket;
   const reading = await loopbackCaller(
     { clientPort: Number(remotePort), serverPort: Number(localPort) },
@@ -93,8 +122,8 @@ export async function crewRefusalOf(
       ...(options.shells ? { shells: options.shells } : {}),
     },
   );
-  if (reading.status === "checked") return reading.crew ? { refused: CREW_REFUSED } : undefined;
-  return reading.status === "unreadable" ? UNREAD : undefined;
+  if (reading.status === "checked") return { crew: reading.crew };
+  return reading.status === "unreadable" ? { refused: UNREAD } : { crew: false };
 }
 
 /** Whether `infinitary-axi` reaches a core request at all, read or change. */
@@ -105,7 +134,9 @@ export function commandReaches(channel: CoreInvokeChannel): boolean {
     // Only a window asks these: a task browser's pictures, and this computer's own window.
     !VIEWER_CHANNELS.has(channel) &&
     // Only the window's own program asks these, such as a link it holds.
-    !PROGRAM_ONLY_CHANNELS.has(channel)
+    !PROGRAM_ONLY_CHANNELS.has(channel) &&
+    // No request through the command turns Let the crew run it on: that is a click in Settings.
+    channel !== "inf:integrations:command-crew:set"
   );
 }
 
@@ -128,6 +159,15 @@ export function relayReaches(channel: CoreInvokeChannel): boolean {
   );
 }
 
+/**
+ * What a program the crew started reaches once the captain lets the crew run
+ * the command: the reads the command reaches, never a change, such as a
+ * card press, a word to the first mate or the crew's own switch.
+ */
+export function crewReaches(channel: CoreInvokeChannel): boolean {
+  return commandReaches(channel) && invokeContract[channel].effect === "read";
+}
+
 /** The pushes `watch` never prints: Secrets stay the window's alone. */
 function watchSees(channel: string): boolean {
   return !channel.includes("secret") && channel !== "inf:browser:frame";
@@ -135,6 +175,8 @@ function watchSees(channel: string): boolean {
 
 export const COMMAND_CHANNELS: readonly CoreInvokeChannel[] =
   CORE_INVOKE_CHANNELS.filter(commandReaches);
+
+const CREW_CHANNELS: readonly CoreInvokeChannel[] = CORE_INVOKE_CHANNELS.filter(crewReaches);
 
 /**
  * What the door keeps for `watch --after`: a short history, bounded in bytes
@@ -275,15 +317,21 @@ export function parsedArguments(channel: CoreInvokeChannel, given: unknown): nev
   return parsed.data as never;
 }
 
+type CommandInbox = Pick<Inbox, "on" | "kept" | "door"> & Partial<Pick<Inbox, "crewMay">>;
+
 export type CommandDoorOptions = {
   channel: Pick<AxiChannel, "person">;
   dispatch: CoreDispatch;
   events: Pick<CoreEventBus, "subscribe">;
-  /** The inbox, whose switch is the command's and whose notes `note` drops. */
-  inbox: Pick<Inbox, "on" | "kept" | "door">;
+  /**
+   * The inbox, whose switch is the command's and whose notes `note` drops,
+   * and whose second switch, Let the crew run it, admits the crew's
+   * programs; an inbox without that switch never admits them.
+   */
+  inbox: CommandInbox;
   /**
    * The app's own process: a program it started, directly or not, is the
-   * crew's and refused. This process unless named.
+   * crew's. This process unless named.
    */
   appPid?: number;
   /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
@@ -325,42 +373,48 @@ export class CommandDoor {
   }
 
   /**
-   * One request the local door admitted: refused when a program this app
-   * started asked, else as the captain while the switch is on.
+   * One request the local door admitted: refused when the crew asked and
+   * the captain has not let the crew run the command, else, while the switch
+   * is on, as the captain or with the crew's reach.
    */
   readonly serve = (request: IncomingMessage, response: ServerResponse): void => {
-    void this.crewRefusal(request)
-      .catch(() => UNREAD)
-      .then((refusal) => {
+    void this.asker(request)
+      .catch((): Asker => ({ refused: UNREAD }))
+      .then((asker) => {
         const { inbox } = this.options;
-        return this.options.channel.person(
-          request,
-          response,
-          refusal ??
-            (inbox.on
-              ? { captain: this.tool, inbox: inbox.door }
-              : {
-                  refused: INBOX_OFF_WORDS,
-                  // Notes stay only while they are kept: never before the first
-                  // turn-on, nor after Delete in Data (the captain's answer on F17).
-                  help: inbox.kept
-                    ? "Turn it on in Settings → Integrations; your saved notes stay"
-                    : INBOX_OFF_HELP,
-                }),
-        );
+        const tools: TaskTools | Refusal =
+          "refused" in asker
+            ? asker.refused
+            : asker.crew && inbox.crewMay !== true
+              ? {
+                  refused: CREW_REFUSED,
+                  help: inbox.on ? CREW_REFUSED_HELP : CREW_REFUSED_HELP_OFF,
+                }
+              : !inbox.on
+                ? {
+                    refused: INBOX_OFF_WORDS,
+                    // Notes stay only while they are kept: never before the first
+                    // turn-on, nor after Delete in Data (the captain's answer on F17).
+                    help: inbox.kept
+                      ? "Turn it on in Settings → Integrations; your saved notes stay"
+                      : INBOX_OFF_HELP,
+                  }
+                : { captain: asker.crew ? this.crewTool : this.tool, inbox: inbox.door };
+        return this.options.channel.person(request, response, tools);
       });
   };
 
   /**
-   * The refusal for a request the crew made, whatever its shell carries -
-   * a program this app started, or one left in a crewmate shell's group
-   * while its task is open - or for one whose caller the system could not
-   * name. A system the app cannot read callers on leaves the launcher's own
-   * check, of a task shell's key, as the only one.
+   * Who asked: the crew - a request carrying a task's key or the launcher's
+   * crew mark, a program this app started, or one left in a crewmate
+   * shell's group while its task is open - or the person; refused when the
+   * system could not name the caller. A system the app cannot read callers
+   * on leaves the launcher's mark, from a shell that carries a task's key,
+   * as the only sign of the crew.
    */
-  private crewRefusal(request: IncomingMessage): Promise<Refusal | undefined> {
+  private asker(request: IncomingMessage): Promise<Asker> {
     const { crewShell } = this.options;
-    return crewRefusalOf(request, {
+    return askerOf(request, {
       ...(this.options.appPid === undefined ? {} : { appPid: this.options.appPid }),
       ...(crewShell ? { shells: crewShell } : {}),
     });
@@ -387,7 +441,7 @@ export class CommandDoor {
         case "captain.request":
           return {
             ok: true,
-            data: await this.request(input as CaptainOpInput["captain.request"], relayReaches),
+            data: await this.request(input as CaptainOpInput["captain.request"], false, relayReaches),
           };
         case "captain.watch":
           return { ok: true, data: await this.watch(input as CaptainOpInput["captain.watch"]) };
@@ -433,14 +487,30 @@ export class CommandDoor {
   }
 
   private readonly tool: CaptainTool = {
-    "captain.request": (input) => this.request(input),
-    "captain.channels": async (input) => this.channels(input),
+    "captain.request": (input) => this.request(input, false),
+    "captain.channels": async (input) => this.channels(input, false),
     "captain.watch": (input) => this.watch(input),
     "captain.connector": async (input) => this.connect(input),
   };
 
+  /**
+   * The crew's reach, once the captain lets the crew run the command: reads,
+   * `watch` and the inbox alone. A connected service's MCP line is refused,
+   * since it would act with that service's grants.
+   */
+  private readonly crewTool: CaptainTool = {
+    "captain.request": (input) => this.request(input, true),
+    "captain.channels": async (input) => this.channels(input, true),
+    "captain.watch": (input) => this.watch(input),
+    "captain.connector": async () => {
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      throw new Error(crewChangeRefused("A connected service's line"));
+    },
+  };
+
   private async request(
     input: CaptainOpInput["captain.request"],
+    crew = false,
     reaches: (channel: CoreInvokeChannel) => boolean = commandReaches,
   ): Promise<Record<string, unknown>> {
     const channel = String(input.channel ?? "") as CoreInvokeChannel;
@@ -454,6 +524,7 @@ export class CommandDoor {
             ? `${channel} is asked only on the computer this first mate runs on.`
             : `${channel} is answered only in the window.`,
       );
+    if (crew && !crewReaches(channel)) throw new Error(crewChangeRefused(channel));
     const parsed = parsedArguments(channel, input.args);
     const value = await asTheCommand(() =>
       this.options.dispatch(channel, parsed, { kind: "captain" }),
@@ -469,8 +540,11 @@ export class CommandDoor {
     return { line: await connector.handle(input.service, input.line) };
   }
 
-  private channels(input: CaptainOpInput["captain.channels"]): Record<string, unknown> {
-    return channelsAnswer(input, COMMAND_CHANNELS);
+  private channels(
+    input: CaptainOpInput["captain.channels"],
+    crew: boolean,
+  ): Record<string, unknown> {
+    return channelsAnswer(input, crew ? CREW_CHANNELS : COMMAND_CHANNELS);
   }
 
   private async watch(input: CaptainOpInput["captain.watch"]): Promise<Record<string, unknown>> {
@@ -572,7 +646,7 @@ export function openCommandDoor(
     events: Pick<CoreEventBus, "subscribe">;
     services: {
       taskCommands?: Pick<AxiChannel, "person">;
-      integrationInbox: Pick<Inbox, "on" | "kept" | "door">;
+      integrationInbox: CommandInbox;
       shellGroups?: Pick<ShellGroups, "of">;
       connector?: Connector;
       commandRelay?: Pick<CommandRelay, "use">;

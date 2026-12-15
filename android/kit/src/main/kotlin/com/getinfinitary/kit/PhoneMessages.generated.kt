@@ -5217,6 +5217,8 @@ object PhoneMessages {
     fun `settingsIntegrationsAs`(`account`: String): String = PhoneWords.format("settingsIntegrationsAs", listOf(`account`))
     fun `settingsIntegrationsAskerLine`(`asker`: String): String = PhoneWords.format("settingsIntegrationsAskerLine", listOf(`asker`))
     fun `settingsIntegrationsCheckNow`(): String = PhoneWords.format("settingsIntegrationsCheckNow", listOf())
+    fun `settingsIntegrationsCommandCrew`(): String = PhoneWords.format("settingsIntegrationsCommandCrew", listOf())
+    fun `settingsIntegrationsCommandCrewNote`(): String = PhoneWords.format("settingsIntegrationsCommandCrewNote", listOf())
     fun `settingsIntegrationsCommandIntro`(`computer`: String): String = PhoneWords.format("settingsIntegrationsCommandIntro", listOf(`computer`))
     fun `settingsIntegrationsCommandOff`(): String = PhoneWords.format("settingsIntegrationsCommandOff", listOf())
     fun `settingsIntegrationsCommandOffKept`(): String = PhoneWords.format("settingsIntegrationsCommandOffKept", listOf())

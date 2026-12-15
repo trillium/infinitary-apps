@@ -4,8 +4,8 @@ import { createServer, type Server } from "node:https";
 import type { AddressInfo } from "node:net";
 import { type AxiChannel, CaptainInvalid, type CaptainTool } from "@core/axi/channel";
 import {
+  askerOf,
   channelsAnswer,
-  crewRefusalOf,
   INBOX_OFF_HELP,
   INBOX_OFF_WORDS,
   parsedArguments,
@@ -30,6 +30,9 @@ import { COMMAND_PATH } from "@shared/connection";
 import type { WindowRunAnswer, WindowRunAsk } from "@shared/windowRun";
 import { BROWSER_SCREEN, HERE_SCREEN } from "@shared/windowRun";
 import { askOf } from "./windowRuns";
+
+/** What a crew program is told here: this door never admits it, whatever the first mate's switches say. */
+export const WINDOW_CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Infinitary started asked on a computer that only controls a first mate, which never lets the crew run it, so nothing was sent.`; // i18n-exempt: a terminal command's answer, never shown in the window
 
 /**
  * The door `infinitary-axi` enters through on a computer whose window
@@ -198,12 +201,14 @@ export class WindowDoor {
   private async refusal(request: IncomingMessage): Promise<"no-window" | Refusal | undefined> {
     if (!this.options.windowOpen()) return "no-window";
     const workRun = this.options.workRun?.() ?? null;
-    const crew = await crewRefusalOf(request, {
+    const asker = await askerOf(request, {
       ...(this.options.appPid === undefined ? {} : { appPid: this.options.appPid }),
       ...(workRun === null ? {} : { alsoPids: [workRun] }),
       ...(this.options.shells ? { shells: this.options.shells() } : {}),
-    }).catch((): Refusal => UNREAD);
-    if (crew) return crew;
+    }).catch((): { refused: Refusal } => ({ refused: UNREAD }));
+    if ("refused" in asker) return asker.refused;
+    // Let the crew run it is the first mate's switch, which this door does not follow.
+    if (asker.crew) return { refused: WINDOW_CREW_REFUSED };
     const on = this.options.commandOn();
     if (on === null) return { refused: COMMAND_RELAY_WORDS.noFirstMate };
     return on ? undefined : { refused: INBOX_OFF_WORDS, help: INBOX_OFF_HELP };

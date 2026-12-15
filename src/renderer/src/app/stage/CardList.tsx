@@ -33,13 +33,13 @@ import "./cardList.css";
 /**
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
- * (one row each in the pager's order: 44 px in a window, two lines below
- * 640 px; under a heading per project while they are about two projects or
- * more, `cardListGroups.ts`), and the cards put aside folded at its foot, all within the room
- * the stage gives a card (`CARD_MAX_HEIGHT`). The head's minus is a Tab stop
- * before the listbox; F6 lands on the listbox's lit row (`cardIndex`), so the
- * window's card commands act on it, and opening a row shows that entry in
- * front of the list.
+ * (one row each in the pager's order: 44 px on a window's stage, two lines in
+ * the column beside a card and below 640 px; under a heading per project while
+ * they are about two projects or more, `cardListGroups.ts`), and the cards put
+ * aside folded at its foot, all within the room the stage gives a card
+ * (`CARD_MAX_HEIGHT`). The head's minus is a Tab stop before the listbox; F6
+ * lands on the listbox's lit row (`cardIndex`), so the window's card commands
+ * act on it, and opening a row shows that entry in front of the list.
  */
 export type CardListProps = {
   entries: readonly StackEntry[];
@@ -173,7 +173,7 @@ export function CardList({
   onBringBack,
 }: CardListProps) {
   const { labels } = useTaskKeyNames();
-  const phone = usePhoneWidth();
+  const twoLines = usePhoneWidth() || column;
   const touchOnly = useTouchOnly();
   // A row's task can reach the board after the list drew; its key then widens the column.
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
@@ -250,7 +250,7 @@ export function CardList({
         lit={index === litIndex}
         fresh={unreadIds.includes(entry.id)}
         working={workingIds.includes(entry.id)}
-        phone={phone}
+        twoLines={twoLines}
         onPress={() => onOpen(index)}
         onPutAside={() => onPutAside(entry)}
         onDone={onDone}
@@ -390,7 +390,7 @@ export function CardList({
                     key={card.id}
                     card={card}
                     working={workingIds.includes(card.id)}
-                    phone={phone}
+                    twoLines={twoLines}
                     onPress={() => onBringBack(card)}
                   />
                 ))}
@@ -540,13 +540,15 @@ const rowGrid: React.CSSProperties = {
 };
 
 /**
- * A row below 640 px (docs/web-view.md, "A phone's width"): the columns
- * above leave a 402 px page's title about 50 px, one word, so the dot, chip,
- * key and time keep the first line and the title wraps whole on the next,
- * from the chip's edge to the row's end. Only the title cell is placed
- * (`titleLine`); the others fill the first line in their order.
+ * A row in a list too narrow for `rowGrid`: below 640 px (docs/web-view.md,
+ * "A phone's width") and in the 440 px column beside a card. The other cells
+ * leave the title about 50 px of a 402 px page, and none of the column once
+ * the widest key takes its own, so the dot, chip, key and time keep the first
+ * line and the title wraps whole on the next, from the chip's edge to the
+ * row's end. Only the title cell is placed (`titleLine`); the others fill the
+ * first line in their order.
  */
-const phoneRowGrid: React.CSSProperties = {
+const twoLineRowGrid: React.CSSProperties = {
   ...rowGrid,
   gridTemplateColumns: `6px ${CHIP_WIDTH}px minmax(0, 1fr) ${QUICK_WIDTH}px`,
   rowGap: "var(--space-1)",
@@ -561,9 +563,9 @@ const ellipsis: React.CSSProperties = {
   whiteSpace: "nowrap",
 };
 
-/** The title cell's line: one cut line beside the key, or its own wrapped line on a phone. */
-const titleLine = (phone: boolean): React.CSSProperties =>
-  phone ? { gridColumn: "2 / -1", gridRow: 2, overflowWrap: "anywhere" } : ellipsis;
+/** The title cell's line: one cut line beside the key, or its own wrapped line under it. */
+const titleLine = (twoLines: boolean): React.CSSProperties =>
+  twoLines ? { gridColumn: "2 / -1", gridRow: 2, overflowWrap: "anywhere" } : ellipsis;
 
 export function CardListHead({
   minimizeAllKeys,
@@ -689,7 +691,7 @@ function ListRow({
   lit,
   fresh,
   working,
-  phone,
+  twoLines,
   onPress,
   onPutAside,
   onDone,
@@ -700,7 +702,7 @@ function ListRow({
   lit: boolean;
   fresh: boolean;
   working: boolean;
-  phone: boolean;
+  twoLines: boolean;
   onPress: () => void;
   onPutAside: () => void;
   onDone: (card: Card) => void;
@@ -735,7 +737,7 @@ function ListRow({
       data-list-row-working={working ? "" : undefined}
       data-list-row-lit={lit ? "" : undefined}
       onClick={onPress}
-      style={phone ? phoneRowGrid : rowGrid}
+      style={twoLines ? twoLineRowGrid : rowGrid}
     >
       {mark === "working" ? (
         <WorkingDot id={workingId} />
@@ -770,7 +772,7 @@ function ListRow({
         <RowPriority facts={facts} />
         <RowKey facts={facts} />
       </span>
-      <span style={{ ...titleLine(phone), fontSize: "var(--text-sm)" }}>
+      <span style={{ ...titleLine(twoLines), fontSize: "var(--text-sm)" }}>
         <span
           data-list-row-title=""
           style={{
@@ -858,12 +860,12 @@ function ListRow({
 export function AsideRow({
   card,
   working,
-  phone,
+  twoLines,
   onPress,
 }: {
   card: Card;
   working: boolean;
-  phone: boolean;
+  twoLines: boolean;
   onPress: () => void;
 }) {
   const row = useCardRow(card);
@@ -880,7 +882,7 @@ export function AsideRow({
       style={{
         boxSizing: "border-box",
         width: "100%",
-        ...(phone ? phoneRowGrid : rowGrid),
+        ...(twoLines ? twoLineRowGrid : rowGrid),
       }}
     >
       {working ? <WorkingDot id={workingId} /> : <span />}
@@ -903,18 +905,18 @@ export function AsideRow({
       </span>
       <span
         style={{
-          ...titleLine(phone),
+          ...titleLine(twoLines),
           fontSize: "var(--text-sm)",
           color: "var(--fg-2)",
           // The title is cut first, so the time a snoozed card returns stays whole.
-          ...(card.snoozedUntil !== undefined && !phone
+          ...(card.snoozedUntil !== undefined && !twoLines
             ? { display: "flex", gap: "var(--space-2)", overflow: "hidden", textOverflow: "clip" }
             : {}),
         }}
       >
         <span
           style={
-            card.snoozedUntil !== undefined && !phone ? { ...ellipsis, minWidth: 0 } : undefined
+            card.snoozedUntil !== undefined && !twoLines ? { ...ellipsis, minWidth: 0 } : undefined
           }
         >
           {row.title}
@@ -927,8 +929,8 @@ export function AsideRow({
               color: "var(--fg-3)",
               flexShrink: 0,
               whiteSpace: "nowrap",
-              // Off the phone the title cell's flex gap spaces it; there the words run on.
-              ...(phone ? { marginInlineStart: "var(--space-2)" } : {}),
+              // On one line the title cell's flex gap spaces it; on its own line the words run on.
+              ...(twoLines ? { marginInlineStart: "var(--space-2)" } : {}),
             }}
           >
             {snoozedUntilWords(card.snoozedUntil)}

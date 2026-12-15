@@ -80,6 +80,16 @@ class PhoneWindowRunsTest {
         assertEquals("cards.done could not run just now, so nothing was done. Try again.", rows.answer("inf:window:run", listOf(id("cards.done")))["message"].text)
     }
 
+    @Test fun aPressedButtonAnswersRanThroughTheHomeRow() {
+        val home = PhoneRunHome(known = { listOf(card("a", "noteDone" to PhoneJson.obj("label" to id("Got it")), "actions" to JsonArray(emptyList()))) }, canChange = { true })
+        val rows = PhoneWindowRuns().also { it.screen = home }
+        val pressed = mutableListOf<String>()
+        home.row = PhoneRunHome.Row(front = { "a" }, page = {}, show = {}, press = { pressed += it.card; null })
+        val answer = rows.answer("inf:window:run", listOf(id("cards.done")))
+        assertEquals(true, answer["ran"].flag)
+        assertEquals(listOf("a"), pressed)
+    }
+
     @Test fun doneAndDeclinePressTheShownCardsButtonsAndAPhoneOutOfReachRefuses() {
         run(id("cards.done")); run(id("cards.decline"))
         assertEquals(listOf("press a -", "press a later"), screen.moves)

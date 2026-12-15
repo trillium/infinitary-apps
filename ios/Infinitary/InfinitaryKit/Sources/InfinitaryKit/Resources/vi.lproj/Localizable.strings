@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "Lọc tác vụ theo nhãn";
 "commandPanelNowTagFilterWords" = "nhãn";
 "commandProjectFocusClear" = "Hiện tất cả dự án";
-"commandProjectFocusClearWords" = "lọc, tập trung, dự án, xóa lọc";
+"commandProjectFocusClearWords" = "lọc theo dự án, lọc, tập trung, dự án, xóa lọc";
+"commandProjectFocusGroup" = "Dự án";
+"commandProjectFocusOn" = "Tập trung vào %1$@";
+"commandProjectFocusOnWords" = "lọc theo dự án, lọc, tập trung, dự án";
 "commandProjectFocusOpen" = "Tập trung vào một dự án";
-"commandProjectFocusOpenWords" = "lọc, dự án, thẻ lọc";
+"commandProjectFocusOpenWords" = "lọc theo dự án, lọc, dự án, thẻ lọc";
 "commandProjectsMoveFromFirstmate" = "Chuyển thiết lập kunchenguid/firstmate sang đây";
 "commandProjectsMoveFromFirstmateWords" = "chuyển, di chuyển, nhập, dự án, firstmate, kunchenguid";
 "commandRegionsDown" = "Đi tới phần cửa sổ bên dưới";
@@ -3751,6 +3754,7 @@
 "refuseNothingIsBeingFound" = "Không có nội dung nào đang được tìm trong thẻ này";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
+"refuseProjectFocusedNow" = "Dự án này đang được tập trung";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
 "refuseSecretsTab" = "Bí mật";

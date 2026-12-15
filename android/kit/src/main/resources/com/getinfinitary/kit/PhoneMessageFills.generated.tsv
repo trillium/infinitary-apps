@@ -1277,6 +1277,9 @@ commandPanelNowTagFilter
 commandPanelNowTagFilterWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
+commandProjectFocusGroup		
+commandProjectFocusOn	name	
+commandProjectFocusOnWords		
 commandProjectFocusOpen		
 commandProjectFocusOpenWords		
 commandProjectsMoveFromFirstmate		
@@ -3915,6 +3918,7 @@ refuseNoUpdateWasLetGo
 refuseNothingIsBeingFound		
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
+refuseProjectFocusedNow		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		

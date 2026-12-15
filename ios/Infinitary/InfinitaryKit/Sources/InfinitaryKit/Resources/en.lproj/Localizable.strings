@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "Filter tasks by tag";
 "commandPanelNowTagFilterWords" = "tags, label";
 "commandProjectFocusClear" = "Show all projects";
-"commandProjectFocusClearWords" = "filter, focus, project, clear";
+"commandProjectFocusClearWords" = "filter by project, focus, clear";
+"commandProjectFocusGroup" = "Projects";
+"commandProjectFocusOn" = "Focus on %1$@";
+"commandProjectFocusOnWords" = "filter by project, focus, show only";
 "commandProjectFocusOpen" = "Focus on a project";
-"commandProjectFocusOpenWords" = "filter, project, pill";
+"commandProjectFocusOpenWords" = "filter by project, pill";
 "commandProjectsMoveFromFirstmate" = "Migrate a kunchenguid/firstmate setup";
 "commandProjectsMoveFromFirstmateWords" = "move, migrate, import, projects, firstmate, kunchenguid";
 "commandRegionsDown" = "Go to the part of the window below";
@@ -3751,6 +3754,7 @@
 "refuseNothingIsBeingFound" = "Nothing is being found in this card";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
+"refuseProjectFocusedNow" = "It is focused now";
 "refuseRunbooksFolderOn" = "Your runbooks folder is on %1$@";
 "refuseSecretsIsNotInThisBuild" = "Secrets is not in this build";
 "refuseSecretsTab" = "Secrets";

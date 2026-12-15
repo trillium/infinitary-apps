@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "Không có nội dung nào đang được tìm trong thẻ này",
   "refuseOnlyAnOpenCardCanBeSnoozed": "Chỉ có thể hoãn thẻ đang mở",
   "refuseOnlyOneFirstMate": "Ở đây chỉ giữ một thuyền phó",
+  "refuseProjectFocusedNow": "Dự án này đang được tập trung",
   "refuseRunbooksFolderOn": "Thư mục quy trình của bạn nằm trên {computer}",
   "refuseSecretsIsNotInThisBuild": "Bí mật không có trong bản dựng này",
   "refuseSecretsTab": "Bí mật",

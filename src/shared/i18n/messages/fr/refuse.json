@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "Aucune recherche n’est en cours dans cette carte",
   "refuseOnlyAnOpenCardCanBeSnoozed": "Seule une carte ouverte peut être reportée",
   "refuseOnlyOneFirstMate": "Un seul second est gardé ici",
+  "refuseProjectFocusedNow": "Il est déjà au centre",
   "refuseRunbooksFolderOn": "Votre dossier de procédures est sur {computer}",
   "refuseSecretsIsNotInThisBuild": "Secrets n’est pas inclus dans cette version",
   "refuseSecretsTab": "Secrets",

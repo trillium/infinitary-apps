@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "Nothing is being found in this card",
   "refuseOnlyAnOpenCardCanBeSnoozed": "Only an open card can be snoozed",
   "refuseOnlyOneFirstMate": "Only one first mate is kept here",
+  "refuseProjectFocusedNow": "It is focused now",
   "refuseRunbooksFolderOn": "Your runbooks folder is on {computer}",
   "refuseSecretsIsNotInThisBuild": "Secrets is not in this build",
   "refuseSecretsTab": "Secrets",

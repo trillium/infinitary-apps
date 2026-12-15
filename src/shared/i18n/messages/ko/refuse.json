@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "이 카드에서 찾고 있는 것이 없어요",
   "refuseOnlyAnOpenCardCanBeSnoozed": "열려 있는 카드만 다시 알림을 설정할 수 있어요",
   "refuseOnlyOneFirstMate": "여기에는 일등항해사가 한 명뿐이에요",
+  "refuseProjectFocusedNow": "지금 집중 중이에요",
   "refuseRunbooksFolderOn": "런북 폴더는 {computer}에 있어요",
   "refuseSecretsIsNotInThisBuild": "이 빌드에는 비밀 정보가 없어요",
   "refuseSecretsTab": "비밀 정보",

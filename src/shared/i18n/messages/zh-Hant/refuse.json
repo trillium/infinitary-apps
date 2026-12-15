@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "這張卡片中沒有正在尋找的內容",
   "refuseOnlyAnOpenCardCanBeSnoozed": "只能延後未結束的卡片",
   "refuseOnlyOneFirstMate": "這裡只有一位大副",
+  "refuseProjectFocusedNow": "已在聚焦",
   "refuseRunbooksFolderOn": "你的作業手冊資料夾在 {computer} 上",
   "refuseSecretsIsNotInThisBuild": "這個版本沒有機密功能",
   "refuseSecretsTab": "機密",

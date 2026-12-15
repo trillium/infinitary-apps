@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "按标签筛选任务";
 "commandPanelNowTagFilterWords" = "标签, 分类";
 "commandProjectFocusClear" = "显示所有项目";
-"commandProjectFocusClearWords" = "筛选, 聚焦, 项目, 清除";
+"commandProjectFocusClearWords" = "按项目筛选, 筛选, 聚焦, 项目, 清除";
+"commandProjectFocusGroup" = "项目";
+"commandProjectFocusOn" = "聚焦于 %1$@";
+"commandProjectFocusOnWords" = "按项目筛选, 筛选, 聚焦, 项目";
 "commandProjectFocusOpen" = "聚焦于一个项目";
-"commandProjectFocusOpenWords" = "筛选, 项目, 标签";
+"commandProjectFocusOpenWords" = "按项目筛选, 筛选, 项目, 标签";
 "commandProjectsMoveFromFirstmate" = "迁移 kunchenguid/firstmate 配置";
 "commandProjectsMoveFromFirstmateWords" = "迁移, 导入, 迁入, 项目, firstmate, kunchenguid";
 "commandRegionsDown" = "前往窗口下方的部分";
@@ -3751,6 +3754,7 @@
 "refuseNothingIsBeingFound" = "此卡片中没有正在查找的内容";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能推迟未结束的卡片";
 "refuseOnlyOneFirstMate" = "这里只有一位大副";
+"refuseProjectFocusedNow" = "已在聚焦";
 "refuseRunbooksFolderOn" = "你的操作手册文件夹在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "此版本不包含机密功能";
 "refuseSecretsTab" = "机密";

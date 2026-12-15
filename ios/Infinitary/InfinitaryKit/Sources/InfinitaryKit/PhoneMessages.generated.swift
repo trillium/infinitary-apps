@@ -1283,6 +1283,9 @@ public enum PhoneMessages {
     public static func `commandPanelNowTagFilterWords`() -> String { PhoneWords.format("commandPanelNowTagFilterWords", []) }
     public static func `commandProjectFocusClear`() -> String { PhoneWords.format("commandProjectFocusClear", []) }
     public static func `commandProjectFocusClearWords`() -> String { PhoneWords.format("commandProjectFocusClearWords", []) }
+    public static func `commandProjectFocusGroup`() -> String { PhoneWords.format("commandProjectFocusGroup", []) }
+    public static func `commandProjectFocusOn`(`name`: String) -> String { PhoneWords.format("commandProjectFocusOn", [`name`]) }
+    public static func `commandProjectFocusOnWords`() -> String { PhoneWords.format("commandProjectFocusOnWords", []) }
     public static func `commandProjectFocusOpen`() -> String { PhoneWords.format("commandProjectFocusOpen", []) }
     public static func `commandProjectFocusOpenWords`() -> String { PhoneWords.format("commandProjectFocusOpenWords", []) }
     public static func `commandProjectsMoveFromFirstmate`() -> String { PhoneWords.format("commandProjectsMoveFromFirstmate", []) }
@@ -3921,6 +3924,7 @@ public enum PhoneMessages {
     public static func `refuseNothingIsBeingFound`() -> String { PhoneWords.format("refuseNothingIsBeingFound", []) }
     public static func `refuseOnlyAnOpenCardCanBeSnoozed`() -> String { PhoneWords.format("refuseOnlyAnOpenCardCanBeSnoozed", []) }
     public static func `refuseOnlyOneFirstMate`() -> String { PhoneWords.format("refuseOnlyOneFirstMate", []) }
+    public static func `refuseProjectFocusedNow`() -> String { PhoneWords.format("refuseProjectFocusedNow", []) }
     public static func `refuseRunbooksFolderOn`(`computer`: String) -> String { PhoneWords.format("refuseRunbooksFolderOn", [`computer`]) }
     public static func `refuseSecretsIsNotInThisBuild`() -> String { PhoneWords.format("refuseSecretsIsNotInThisBuild", []) }
     public static func `refuseSecretsTab`() -> String { PhoneWords.format("refuseSecretsTab", []) }
@@ -8522,6 +8526,9 @@ extension PhoneWords {
         "commandPanelNowTagFilterWords": [],
         "commandProjectFocusClear": [],
         "commandProjectFocusClearWords": [],
+        "commandProjectFocusGroup": [],
+        "commandProjectFocusOn": ["name"],
+        "commandProjectFocusOnWords": [],
         "commandProjectFocusOpen": [],
         "commandProjectFocusOpenWords": [],
         "commandProjectsMoveFromFirstmate": [],
@@ -11160,6 +11167,7 @@ extension PhoneWords {
         "refuseNothingIsBeingFound": [],
         "refuseOnlyAnOpenCardCanBeSnoozed": [],
         "refuseOnlyOneFirstMate": [],
+        "refuseProjectFocusedNow": [],
         "refuseRunbooksFolderOn": ["computer"],
         "refuseSecretsIsNotInThisBuild": [],
         "refuseSecretsTab": [],

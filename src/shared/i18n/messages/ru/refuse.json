@@ -28,6 +28,7 @@
   "refuseNothingIsBeingFound": "Поиск в этой карточке не идёт",
   "refuseOnlyAnOpenCardCanBeSnoozed": "Отложить можно только открытую карточку",
   "refuseOnlyOneFirstMate": "Здесь хранится только один старпом",
+  "refuseProjectFocusedNow": "Он уже показан один",
   "refuseRunbooksFolderOn": "Папка ваших руководств находится на компьютере {computer}",
   "refuseSecretsIsNotInThisBuild": "Раздела «Секреты» нет в этой сборке",
   "refuseSecretsTab": "Секреты",

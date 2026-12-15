@@ -1453,9 +1453,12 @@
     <string name="commandPanelNowTagFilter">Filter tasks by tag</string>
     <string name="commandPanelNowTagFilterWords">tags, label</string>
     <string name="commandProjectFocusClear">Show all projects</string>
-    <string name="commandProjectFocusClearWords">filter, focus, project, clear</string>
+    <string name="commandProjectFocusClearWords">filter by project, focus, clear</string>
+    <string name="commandProjectFocusGroup">Projects</string>
+    <string name="commandProjectFocusOn">Focus on %1$s</string>
+    <string name="commandProjectFocusOnWords">filter by project, focus, show only</string>
     <string name="commandProjectFocusOpen">Focus on a project</string>
-    <string name="commandProjectFocusOpenWords">filter, project, pill</string>
+    <string name="commandProjectFocusOpenWords">filter by project, pill</string>
     <string name="commandProjectsMoveFromFirstmate">Migrate a kunchenguid/firstmate setup</string>
     <string name="commandProjectsMoveFromFirstmateWords">move, migrate, import, projects, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Go to the part of the window below</string>
@@ -4413,6 +4416,7 @@
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
+    <string name="refuseProjectFocusedNow">It is focused now</string>
     <string name="refuseRunbooksFolderOn">Your runbooks folder is on %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets is not in this build</string>
     <string name="refuseSecretsTab">Secrets</string>

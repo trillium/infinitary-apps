@@ -1511,9 +1511,12 @@
     <string name="commandPanelNowTagFilter">Filtrar tarefas por etiqueta</string>
     <string name="commandPanelNowTagFilterWords">etiquetas, tags</string>
     <string name="commandProjectFocusClear">Mostrar todos os projetos</string>
-    <string name="commandProjectFocusClearWords">filtro, foco, projeto, limpar</string>
+    <string name="commandProjectFocusClearWords">filtrar por projeto, filtro, foco, projeto, limpar</string>
+    <string name="commandProjectFocusGroup">Projetos</string>
+    <string name="commandProjectFocusOn">Focar em %1$s</string>
+    <string name="commandProjectFocusOnWords">filtrar por projeto, filtrar, filtro, foco, projeto</string>
     <string name="commandProjectFocusOpen">Focar em um projeto</string>
-    <string name="commandProjectFocusOpenWords">filtrar, filtro, projeto, etiqueta</string>
+    <string name="commandProjectFocusOpenWords">filtrar por projeto, filtrar, filtro, projeto, etiqueta</string>
     <string name="commandProjectsMoveFromFirstmate">Migrar uma configuração do kunchenguid/firstmate</string>
     <string name="commandProjectsMoveFromFirstmateWords">migrar, mover, importar, projetos, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Ir para a parte da janela abaixo</string>
@@ -4578,6 +4581,7 @@
     <string name="refuseNothingIsBeingFound">Nada está sendo buscado neste cartão</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Só um cartão aberto pode ser adiado</string>
     <string name="refuseOnlyOneFirstMate">Só há um imediato aqui</string>
+    <string name="refuseProjectFocusedNow">Ele já está em foco</string>
     <string name="refuseRunbooksFolderOn">Sua pasta de manuais está em %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Segredos não está nesta versão</string>
     <string name="refuseSecretsTab">Segredos</string>

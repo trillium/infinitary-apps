@@ -1395,9 +1395,12 @@
     <string name="commandPanelNowTagFilter">タグでタスクを絞り込む</string>
     <string name="commandPanelNowTagFilterWords">タグ, ラベル</string>
     <string name="commandProjectFocusClear">すべてのプロジェクトを表示</string>
-    <string name="commandProjectFocusClearWords">フィルター, 絞り込み, プロジェクト, 解除</string>
+    <string name="commandProjectFocusClearWords">プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除</string>
+    <string name="commandProjectFocusGroup">プロジェクト</string>
+    <string name="commandProjectFocusOn">%1$s に絞り込む</string>
+    <string name="commandProjectFocusOnWords">プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト</string>
     <string name="commandProjectFocusOpen">プロジェクトに絞り込む</string>
-    <string name="commandProjectFocusOpenWords">フィルター, 絞り込み, プロジェクト</string>
+    <string name="commandProjectFocusOpenWords">プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト</string>
     <string name="commandProjectsMoveFromFirstmate">kunchenguid/firstmate の環境を移行</string>
     <string name="commandProjectsMoveFromFirstmateWords">移行, インポート, 移す, プロジェクト, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">ウインドウの下の部分へ移動</string>
@@ -4248,6 +4251,7 @@
     <string name="refuseNothingIsBeingFound">このカードでは何も検索していません</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">スヌーズできるのは開いているカードだけです</string>
     <string name="refuseOnlyOneFirstMate">ここにある一等航海士は1人だけです</string>
+    <string name="refuseProjectFocusedNow">すでに絞り込み中です</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
     <string name="refuseSecretsTab">シークレット</string>

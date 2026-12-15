@@ -159,8 +159,8 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `models.check`, Check for new models | window, run by the shell page | none: chosen by name (models, refresh, new, list, subscription and account find it too) |
 | `devices.update-now`, Update a let-go computer now | window, run by the shell page | none: chosen by name (devices, update, now, let go and computers find it too), only where Devices shows |
 | `devices.try-again`, Try again to reach your computers | window, run by the shell page | none: chosen by name (devices, ssh, reconnect and connect find it too), only where Devices shows |
-| `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter, project and pill find it too) |
-| `project-focus.clear`, Show all projects | window, run by the shell page | none: chosen by name (filter, focus, project and clear find it too) |
+| `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter by project and pill find it too) |
+| `project-focus.clear`, Show all projects | window, run by the shell page | none: chosen by name (filter by project, focus and clear find it too) |
 | `first-mates.open`, Switch first mate | window, run by the shell page | ⌘I (first mate, computer, switch and other find it too) |
 | `size.larger` | window | ⌘+ and ⌘= (and ⌃+, ⌃=) |
 | `size.smaller` | window | ⌘- (and ⌃-) |
@@ -802,6 +802,11 @@ Enter or a click closes search and focuses the card, bringing it back from aside
 A put-aside card in a read-only view still matches but says why it cannot come back.
 If a selected result disappears while either search is open, Enter does not open another result in its place.
 Select a new result or change the query to continue.
+
+While the top bar's project pill shows, **Projects** follows the window's commands and the first mates, before the cards: Focus on <name> for each project the pill offers, in its order, with the project's key under it (`projectSearchRows`, `src/renderer/src/app/projectSearchRows.ts`).
+A row is found by its words, filter by project, focus, its name and its key, the way a command is, or by its name's letters in order with anything between them, so "filter by project qlab" finds quota-lab (`holdsInOrder`, the captain's "a VSCode fuzzy search eg command K 'filter by project <name>'").
+The letters-in-order match reads only a project's name, since a few letters in order would find most of the window's long command labels too, and the rows whose words hold every typed word come before the ones only that match found, so Enter takes the closer match.
+Enter or a click focuses the window on that project as a pick in the pill's row does (`projectFocus.pick`); the focused project's row says "It is focused now" and runs nothing.
 
 **Go to a card** opens the same dialog as **Search open cards**, with all open cards and no commands before you type; it has no default key and refuses if no cards are open.
 While it is open its keys reach nothing underneath, and the window's other commands refuse ("Command search is open").

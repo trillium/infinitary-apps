@@ -32,7 +32,7 @@ import {
   WORK_POSTURE_QUIET_MARKER,
 } from "./scenarios/backgroundPosture";
 import { cardLeave, cardReply, pager, showCard, shownCard, stageAtRest } from "./stack";
-import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
+import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * Focusing the window on one project from the top bar (INF-1091, the
@@ -54,6 +54,10 @@ import { pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * All projects picked, under a card, kept by a Crewmate tab /feedback line,
  * and from a paired phone as the phone's own focus, or every project at All
  * projects (INF-2820 piece 2, the captain's answer "messages: focus").
+ * Command search focuses on a project by "filter by project" and its name, or
+ * its name's letters in order (the captain's "a VSCode fuzzy search eg command
+ * K 'filter by project <name>'"); the focused project's row there says it is
+ * focused now and Enter runs nothing, and the same words find Show all projects.
  */
 
 const PROJECTS = [
@@ -327,6 +331,61 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
       expect(await filterLineFor(launched, "What is waiting on me?")).toEqual(
         expect.stringMatching(/^All projects - the project filter at the top/),
       );
+    });
+
+    await test.step("command search focuses on the project 'filter by project' and its name, or its letters in order, find", async () => {
+      const search = commandSearch(page);
+      const focusFromSearch = async (words: string, name: string) => {
+        await pressWindowKey(app, "k", ["meta"]);
+        await expect
+          .poll(() => search.field.evaluate((field) => field.ownerDocument.activeElement === field))
+          .toBe(true);
+        await search.field.fill(words);
+        const projectRows = search.dialog.locator("[data-command-project]");
+        await expect(projectRows).toHaveCount(1);
+        await expect(projectRows).toContainText(m.commandProjectFocusOn({ name }));
+        await expect(projectRows).toHaveAttribute("aria-selected", "true");
+        await page.keyboard.press("Enter");
+        await expect(search.dialog).toHaveCount(0);
+      };
+      await focusFromSearch("filter by project website", "website");
+      await expect(pill(page)).toContainText("website");
+      await expect(pill(page)).toHaveAttribute("data-pf-focused", "");
+      await expect.poll(() => listedKeys(page)).toEqual(await keysOf("WEB"));
+      await focusFromSearch("filter by project qlab", "quota-lab");
+      await expect(pill(page)).toContainText("quota-lab");
+      await expect.poll(() => listedKeys(page)).toEqual(await keysOf("LAB"));
+    });
+
+    await test.step("command search refuses the focused project's row, and 'filter by project' finds Show all projects", async () => {
+      const search = commandSearch(page);
+      await pressWindowKey(app, "k", ["meta"]);
+      await expect
+        .poll(() => search.field.evaluate((field) => field.ownerDocument.activeElement === field))
+        .toBe(true);
+      await search.field.fill("filter by project qlab");
+      const focusedRow = search.dialog.locator("[data-command-project]");
+      await expect(focusedRow).toHaveCount(1);
+      await expect(focusedRow).toHaveAttribute("aria-disabled", "true");
+      await expect(focusedRow.locator("[data-command-refusal]")).toHaveText(
+        m.refuseProjectFocusedNow(),
+      );
+      await page.keyboard.press("Enter");
+      await expect(search.dialog).toBeVisible();
+      await expect(pill(page)).toContainText("quota-lab");
+      await search.field.fill("filter by project");
+      await expect(search.row("project-focus.clear")).toBeVisible();
+      for (
+        let i = await search.rows.count();
+        i > 0 && (await search.row("project-focus.clear").getAttribute("aria-selected")) !== "true";
+        i--
+      )
+        await page.keyboard.press("ArrowDown");
+      await expect(search.row("project-focus.clear")).toHaveAttribute("aria-selected", "true");
+      await page.keyboard.press("Enter");
+      await expect(search.dialog).toHaveCount(0);
+      await expect(pill(page)).toContainText("All projects");
+      await expect.poll(() => listedKeys(page)).toEqual(everyKey);
     });
   } finally {
     await launched.close();

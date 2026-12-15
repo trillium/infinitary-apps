@@ -1453,9 +1453,12 @@
     <string name="commandPanelNowTagFilter">Aufgaben nach Tag filtern</string>
     <string name="commandPanelNowTagFilterWords">Tags, Label</string>
     <string name="commandProjectFocusClear">Alle Projekte anzeigen</string>
-    <string name="commandProjectFocusClearWords">Filter, Fokus, Projekt, zurücksetzen, aufheben</string>
+    <string name="commandProjectFocusClearWords">nach Projekt filtern, Filter, Fokus, Projekt, zurücksetzen, aufheben</string>
+    <string name="commandProjectFocusGroup">Projekte</string>
+    <string name="commandProjectFocusOn">Auf %1$s konzentrieren</string>
+    <string name="commandProjectFocusOnWords">nach Projekt filtern, Filter, filtern, Fokus, Projekt</string>
     <string name="commandProjectFocusOpen">Auf ein Projekt konzentrieren</string>
-    <string name="commandProjectFocusOpenWords">Filter, filtern, Projekt</string>
+    <string name="commandProjectFocusOpenWords">nach Projekt filtern, Filter, filtern, Projekt</string>
     <string name="commandProjectsMoveFromFirstmate">Ein kunchenguid/firstmate-Setup übernehmen</string>
     <string name="commandProjectsMoveFromFirstmateWords">umziehen, migrieren, übernehmen, importieren, Projekte, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">Zum Teil des Fensters darunter gehen</string>
@@ -4413,6 +4416,7 @@
     <string name="refuseNothingIsBeingFound">In dieser Karte wird gerade nichts gesucht</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Nur eine offene Karte kann zurückgestellt werden</string>
     <string name="refuseOnlyOneFirstMate">Hier gibt es nur einen ersten Offizier</string>
+    <string name="refuseProjectFocusedNow">Darauf liegt gerade der Fokus</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
     <string name="refuseSecretsTab">Geheimnisse</string>

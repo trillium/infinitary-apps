@@ -1219,9 +1219,12 @@
 "commandPanelNowTagFilter" = "タグでタスクを絞り込む";
 "commandPanelNowTagFilterWords" = "タグ, ラベル";
 "commandProjectFocusClear" = "すべてのプロジェクトを表示";
-"commandProjectFocusClearWords" = "フィルター, 絞り込み, プロジェクト, 解除";
+"commandProjectFocusClearWords" = "プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト, 解除";
+"commandProjectFocusGroup" = "プロジェクト";
+"commandProjectFocusOn" = "%1$@ に絞り込む";
+"commandProjectFocusOnWords" = "プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト";
 "commandProjectFocusOpen" = "プロジェクトに絞り込む";
-"commandProjectFocusOpenWords" = "フィルター, 絞り込み, プロジェクト";
+"commandProjectFocusOpenWords" = "プロジェクトで絞り込む, フィルター, 絞り込み, プロジェクト";
 "commandProjectsMoveFromFirstmate" = "kunchenguid/firstmate の環境を移行";
 "commandProjectsMoveFromFirstmateWords" = "移行, インポート, 移す, プロジェクト, firstmate, kunchenguid";
 "commandRegionsDown" = "ウインドウの下の部分へ移動";
@@ -3751,6 +3754,7 @@
 "refuseNothingIsBeingFound" = "このカードでは何も検索していません";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "スヌーズできるのは開いているカードだけです";
 "refuseOnlyOneFirstMate" = "ここにある一等航海士は1人だけです";
+"refuseProjectFocusedNow" = "すでに絞り込み中です";
 "refuseRunbooksFolderOn" = "ランブックのフォルダは %1$@ にあります";
 "refuseSecretsIsNotInThisBuild" = "このビルドにはシークレットがありません";
 "refuseSecretsTab" = "シークレット";

@@ -1395,9 +1395,12 @@
     <string name="commandPanelNowTagFilter">태그로 작업 필터링</string>
     <string name="commandPanelNowTagFilterWords">태그, 라벨</string>
     <string name="commandProjectFocusClear">모든 프로젝트 보기</string>
-    <string name="commandProjectFocusClearWords">필터, 집중, 프로젝트, 지우기</string>
+    <string name="commandProjectFocusClearWords">프로젝트별 필터, 필터, 집중, 프로젝트, 지우기</string>
+    <string name="commandProjectFocusGroup">프로젝트</string>
+    <string name="commandProjectFocusOn">%1$s에 집중</string>
+    <string name="commandProjectFocusOnWords">프로젝트별 필터, 필터, 집중, 프로젝트</string>
     <string name="commandProjectFocusOpen">프로젝트에 집중</string>
-    <string name="commandProjectFocusOpenWords">필터, 프로젝트, 알약</string>
+    <string name="commandProjectFocusOpenWords">프로젝트별 필터, 필터, 프로젝트, 알약</string>
     <string name="commandProjectsMoveFromFirstmate">kunchenguid/firstmate 설정 옮겨 오기</string>
     <string name="commandProjectsMoveFromFirstmateWords">이전, 옮기기, 가져오기, 프로젝트, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">창의 아래 부분으로 이동</string>
@@ -4248,6 +4251,7 @@
     <string name="refuseNothingIsBeingFound">이 카드에서 찾고 있는 것이 없어요</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">열려 있는 카드만 다시 알림을 설정할 수 있어요</string>
     <string name="refuseOnlyOneFirstMate">여기에는 일등항해사가 한 명뿐이에요</string>
+    <string name="refuseProjectFocusedNow">지금 집중 중이에요</string>
     <string name="refuseRunbooksFolderOn">런북 폴더는 %1$s에 있어요</string>
     <string name="refuseSecretsIsNotInThisBuild">이 빌드에는 비밀 정보가 없어요</string>
     <string name="refuseSecretsTab">비밀 정보</string>

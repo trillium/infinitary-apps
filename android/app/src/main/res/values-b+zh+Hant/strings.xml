@@ -1395,9 +1395,12 @@
     <string name="commandPanelNowTagFilter">依標籤篩選任務</string>
     <string name="commandPanelNowTagFilterWords">標籤, 分類</string>
     <string name="commandProjectFocusClear">顯示所有專案</string>
-    <string name="commandProjectFocusClearWords">篩選, 聚焦, 專案, 清除</string>
+    <string name="commandProjectFocusClearWords">依專案篩選, 篩選, 聚焦, 專案, 清除</string>
+    <string name="commandProjectFocusGroup">專案</string>
+    <string name="commandProjectFocusOn">聚焦在 %1$s</string>
+    <string name="commandProjectFocusOnWords">依專案篩選, 篩選, 聚焦, 專案</string>
     <string name="commandProjectFocusOpen">聚焦在一個專案</string>
-    <string name="commandProjectFocusOpenWords">篩選, 專案, 標籤</string>
+    <string name="commandProjectFocusOpenWords">依專案篩選, 篩選, 專案, 標籤</string>
     <string name="commandProjectsMoveFromFirstmate">移轉 kunchenguid/firstmate 設定</string>
     <string name="commandProjectsMoveFromFirstmateWords">移轉, 遷移, 匯入, 專案, firstmate, kunchenguid</string>
     <string name="commandRegionsDown">前往視窗下方的部分</string>
@@ -4248,6 +4251,7 @@
     <string name="refuseNothingIsBeingFound">這張卡片中沒有正在尋找的內容</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">只能延後未結束的卡片</string>
     <string name="refuseOnlyOneFirstMate">這裡只有一位大副</string>
+    <string name="refuseProjectFocusedNow">已在聚焦</string>
     <string name="refuseRunbooksFolderOn">你的作業手冊資料夾在 %1$s 上</string>
     <string name="refuseSecretsIsNotInThisBuild">這個版本沒有機密功能</string>
     <string name="refuseSecretsTab">機密</string>

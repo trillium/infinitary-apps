@@ -6,7 +6,7 @@
 
 ## What
 
-infinitary-axi window run runs the window's navigate and view commands from outside the window and answers ran false when the run itself refuses; it refuses the navigate commands that change saved or running state, browser control and saving a picture; --front brings the window forward through a spare command process the captain's door starts once the command has answered.
+infinitary-axi window run runs the window's navigate and view commands from outside the window and answers ran false when the run itself refuses; it refuses the navigate commands that change saved or running state, browser control and saving a picture; --front brings the window forward through a spare command process the captain's door starts once the command has answered. On a computer whose window controls another first mate, the window's own door (`<data folder>/local-door`) answers `window run` for this computer from the window itself, with no trip to that first mate, and relays every other verb, `mcp-call` included, to the first mate over the window's connection as the captain at this computer; it refuses the crew's programs and obeys the first mate's command switch.
 
 ## Why
 
@@ -14,7 +14,7 @@ A crewmate or script needs to drive the window's own commands without the captai
 
 ## Where it lives
 
-src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi/cardWords.ts, tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
+src/main/windowRuns.ts, src/main/windowDoor.ts, src/core/axi/commandRelay.ts, src/main/shellWindowRuns.ts, src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/core/axi/cardWords.ts, tests/e2e/window-run-from-outside.spec.ts, docs/axi-commands.md
 
 ## Checked against upstream
 

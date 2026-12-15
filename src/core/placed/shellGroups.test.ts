@@ -317,7 +317,7 @@ describe("shell groups kept for a window app on the same computer", () => {
     expect(writes).toEqual([1, 0]);
   });
 
-  it("asks whether a task is open once per read of a group, never once per kept group", () => {
+  it("asks nothing of a task while groups are kept", () => {
     let asked = 0;
     const groups = new ShellGroups(
       () => {

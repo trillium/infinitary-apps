@@ -19,7 +19,12 @@ import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
 import type { CommandRelay } from "./commandRelay";
-import { AXI_CREW_HEADER, AXI_KEY_HEADER, type CaptainOpInput, type InboxOpInput } from "./protocol";
+import {
+  AXI_CREW_HEADER,
+  AXI_KEY_HEADER,
+  type CaptainOpInput,
+  type InboxOpInput,
+} from "./protocol";
 
 /**
  * The door `infinitary-axi` enters through (docs/axi-commands.md,
@@ -441,7 +446,11 @@ export class CommandDoor {
         case "captain.request":
           return {
             ok: true,
-            data: await this.request(input as CaptainOpInput["captain.request"], false, relayReaches),
+            data: await this.request(
+              input as CaptainOpInput["captain.request"],
+              false,
+              relayReaches,
+            ),
           };
         case "captain.watch":
           return { ok: true, data: await this.watch(input as CaptainOpInput["captain.watch"]) };

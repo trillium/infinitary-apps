@@ -110,6 +110,7 @@ import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
 import type {
+  CommandCrew,
   IntegrationAddHow,
   IntegrationConfigure,
   IntegrationKind,
@@ -1517,6 +1518,10 @@ export type FirstmateApi = {
     signInReturn: (id: string, address: string) => Promise<{ status: number; page: string }>;
     /** Link the inbox's command into /usr/local/bin, where that is free and writable. */
     linkInbox: () => Promise<IntegrationsView>;
+    /** Whether the crew's programs may run the Infinitary command (Let the crew run it). */
+    commandCrew: () => Promise<CommandCrew>;
+    /** Turn Let the crew run it on or off: the captain's own click in Settings. */
+    setCommandCrew: (on: boolean) => Promise<CommandCrew>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;

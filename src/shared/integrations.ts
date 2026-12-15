@@ -225,6 +225,14 @@ export const integrationDoorViewSchema = z
   .strict();
 export type IntegrationDoorView = z.infer<typeof integrationDoorViewSchema>;
 
+/**
+ * Let the crew run it (docs/axi-commands.md, "The crew's programs"): whether a
+ * program a crewmate started may run the Infinitary command to read, watch
+ * and leave notes, never to act in the captain's name.
+ */
+export const commandCrewSchema = z.strictObject({ on: z.boolean() });
+export type CommandCrew = z.infer<typeof commandCrewSchema>;
+
 /** Google's Workspace MCP services the setup turns on, by the name before `mcp.googleapis.com`. */
 export const GOOGLE_MCP_SERVICES = ["gmail", "calendar", "drive", "docs", "sheets"] as const;
 export type GoogleMcpService = (typeof GOOGLE_MCP_SERVICES)[number];
@@ -705,6 +713,13 @@ export const INBOX_WORDS = {
     return m.settingsIntegrationsCommandOffKept();
   },
   toggle: "Infinitary command on",
+  /** Let the crew run it: the switch for programs a crewmate starts (docs/axi-commands.md, "The crew's programs"). */
+  get crew() {
+    return m.settingsIntegrationsCommandCrew();
+  },
+  get crewNote() {
+    return m.settingsIntegrationsCommandCrewNote();
+  },
   exampleNote:
     'Run it bare to see what waits on you, or with card, task, say, watch and the rest. Add note "your words" to send your first mate a note.',
   /** The thin skill that points the person's own AI agents at the command, by its short name once linked. */

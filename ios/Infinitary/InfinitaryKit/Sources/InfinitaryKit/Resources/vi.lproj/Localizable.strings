@@ -5013,7 +5013,9 @@
 "settingsIntegrationsAs" = "dưới tên %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ hỏi: Infinitary không hỏi; %1$@ hỏi trước khi đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy.";
 "settingsIntegrationsCheckNow" = "Kiểm tra ngay";
-"settingsIntegrationsCommandIntro" = "Các chương trình trên %1$@ và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.";
+"settingsIntegrationsCommandCrew" = "Cho thủy thủ đoàn chạy lệnh";
+"settingsIntegrationsCommandCrewNote" = "Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.";
+"settingsIntegrationsCommandIntro" = "Các chương trình trên %1$@ và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ chỉ được cấp lệnh này khi bạn cho thủy thủ đoàn chạy lệnh, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.";
 "settingsIntegrationsCommandOff" = "Bật lên để xem dòng lệnh cần chạy.";
 "settingsIntegrationsCommandOffKept" = "Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.";
 "settingsIntegrationsCommandTitle" = "Lệnh Infinitary";

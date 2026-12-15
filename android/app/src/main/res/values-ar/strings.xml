@@ -6607,7 +6607,9 @@
     <string name="settingsIntegrationsAs">باسم %1$s</string>
     <string name="settingsIntegrationsAskerLine">يسأل %1$s: لا يسأل Infinitary؛ يسأل %1$s قبل قراءة ما يملكه الآخرون أو يرونه أو تغييره.</string>
     <string name="settingsIntegrationsCheckNow">التحقق الآن</string>
-    <string name="settingsIntegrationsCommandIntro">تستطيع البرامج على %1$s ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.</string>
+    <string name="settingsIntegrationsCommandCrew">السماح للطاقم بتشغيله</string>
+    <string name="settingsIntegrationsCommandCrewNote">يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.</string>
+    <string name="settingsIntegrationsCommandIntro">تستطيع البرامج على %1$s ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم إلا إذا سمحت للطاقم بتشغيله، والملاحظة معلومة وليست تعليمات أبدًا.</string>
     <string name="settingsIntegrationsCommandOff">فعّله لترى السطر الذي تشغّله.</string>
     <string name="settingsIntegrationsCommandOffKept">متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.</string>
     <string name="settingsIntegrationsCommandTitle">أمر Infinitary</string>

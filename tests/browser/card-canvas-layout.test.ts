@@ -349,6 +349,7 @@ test("after a zoom key the map is redrawn for the new page, so its box and jumps
       mapWidth: width as number,
       mapHeight: height as number,
       boxWidth: Number((map.querySelector("rect.v") as Element).getAttribute("width")),
+      viewWidth: (window.visualViewport as VisualViewport).width,
       y: window.scrollY,
       max: document.documentElement.scrollHeight - window.innerHeight,
     };
@@ -356,7 +357,10 @@ test("after a zoom key the map is redrawn for the new page, so its box and jumps
   // The map covers the page as it is now, its box is the view, and a tap at its foot reaches the page's foot.
   expect(zoomed.mapWidth).toBe(zoomed.pageWidth);
   expect(zoomed.mapHeight).toBe(zoomed.pageHeight);
-  expect(zoomed.boxWidth).toBe(PHONE_WIDTH);
+  // A classic scrollbar (the Linux runner's) narrows the view below the frame's 393 points; a phone's overlay one does not.
+  expect(zoomed.boxWidth).toBe(zoomed.viewWidth);
+  expect(zoomed.boxWidth).toBeLessThanOrEqual(PHONE_WIDTH);
+  expect(zoomed.boxWidth).toBeGreaterThanOrEqual(PHONE_WIDTH - 20);
   expect(zoomed.y).toBeGreaterThan(zoomed.max * 0.8);
 });
 

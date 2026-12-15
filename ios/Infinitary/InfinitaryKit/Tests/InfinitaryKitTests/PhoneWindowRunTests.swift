@@ -81,10 +81,12 @@ import Testing
     }
 
     @Test func aTaskThatArrivesTooLateIsTryAgainNotUnknown() async {
-        let (runs, _) = setUp()
+        let (runs, screen) = setUp()
         let answer = await ask(runs, [.string("tasks.go-to"), .bool(false), .string("here"), .string("FORK-LATE")])
+        // The runs hold their screen weakly, so the answer below is the refusal and not a missing screen's.
+        #expect(screen.moves.isEmpty)
         #expect(answer["why"].text == nil)
-        #expect(answer["message"].text?.contains("Try again") == true)
+        #expect(answer["message"].text == "tasks.go-to could not run just now, so nothing was done. Try again.")
     }
 
     @Test func aPaneNotReadyYetIsTryAgainNotMissingButton() async {

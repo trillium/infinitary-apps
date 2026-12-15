@@ -177,7 +177,7 @@ export type TaskTools = {
    * The inbox's door (docs/integrations.md, "The inbox"): only the
    * captain's own command reaches it (`person`), never a task's.
    */
-  inbox?: InboxDoor;
+  inbox?: InboxDoor | AsyncInboxDoor;
   /**
    * What `infinitary-axi` asks as the captain (`CommandDoor`,
    * docs/axi-commands.md, "Infinitary from your terminal"): only a request
@@ -192,6 +192,16 @@ export type TaskTools = {
   /** Optional read-only state provider for each bare app-tool command's home view. */
   appHome?: (command: string) => Record<string, unknown> | Promise<Record<string, unknown>>;
 };
+
+/**
+ * The inbox's door where the inbox is on another computer: a window whose
+ * first mate runs elsewhere asks it over its connection.
+ */
+export type AsyncInboxDoor = {
+  [Op in "note" | "receipts"]: (
+    ...input: Parameters<InboxDoor[Op]>
+  ) => Promise<ReturnType<InboxDoor[Op]>>;
+} & Pick<InboxDoor, "oldNameRan">;
 
 /** A captain's ask the contract refuses as it is written: the command exits 2. */
 export class CaptainInvalid extends Error {}
@@ -1291,7 +1301,7 @@ export class AxiChannel {
         case "inbox.note": {
           const { text, requestId, source } = (message.input ?? {}) as InboxOpInput["inbox.note"];
           return {
-            data: inbox.note({
+            data: await inbox.note({
               text: String(text ?? ""),
               ...(typeof requestId === "string" ? { requestId } : {}),
               ...(typeof source === "string" ? { source } : {}),
@@ -1300,7 +1310,7 @@ export class AxiChannel {
         }
         case "inbox.receipts": {
           const { after } = (message.input ?? {}) as InboxOpInput["inbox.receipts"];
-          return { data: inbox.receipts(Number.isInteger(after) ? after : 0) };
+          return { data: await inbox.receipts(Number.isInteger(after) ? after : 0) };
         }
         default:
           return { text: "That is not an inbox operation.", refused: "invalid" };

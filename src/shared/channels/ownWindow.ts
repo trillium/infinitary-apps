@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { COMMAND_RELAY_OPS, commandRelayAnswerSchema } from "../commandRelay";
 import { savedKeymapSchema } from "../keymap";
 import {
   dockPresenceSchema,
@@ -76,6 +77,17 @@ export const ownWindowChannels = {
       z.boolean().optional(),
     ]),
     response: windowRunResultSchema,
+  },
+  /**
+   * One operation of `infinitary-axi` from a computer whose window controls
+   * this first mate, run as the captain at that computer (`command-relay.md`).
+   */
+  "inf:command:op": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.enum(COMMAND_RELAY_OPS), z.record(z.string(), z.unknown())]),
+    response: commandRelayAnswerSchema,
   },
   /** The commands `inf:window:run` takes, each with why it cannot run now. */
   "inf:window:commands": {

@@ -14,6 +14,8 @@
 
 A connected program reaches the same two as `window_commands` and `window_run`, under their own ability, `commands` (Run Infinitary's commands on your screens). Pressing a card's button that way also needs the `answer` ability, and the button's consents are checked as `choose` checks them. A program the crew started is refused `window run`, even while Let the crew run it is on (crew-runs-infinitary-axi.md).
 
+On a computer whose window controls another first mate, the window's own door (`<data folder>/local-door`) answers `window run` for this computer from the window itself, with no trip to that first mate, and relays every other verb, `mcp-call` included, to the first mate over the window's connection as the captain at this computer; it refuses the crew's programs always (Let the crew run it is the first mate's door's switch) and obeys the first mate's command switch.
+
 The captain's door keeps a spare command process once a `window` command has answered, so the captain's next command skips a process start.
 
 ## Why
@@ -24,7 +26,7 @@ It first took only the commands that navigate or show. The captain then chose ev
 
 ## Where it lives
 
-src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/renderer/src/app/goTo.ts (a place by its id or key), src/core/axi/cardWords.ts, src/shared/contract-changes (window-run.md, window-run-front.md, window-run-screens.md), tests/e2e/window-run-from-outside.spec.ts, docs/keyboard.md ("From outside the window"), docs/axi-commands.md
+src/shared/windowRun.ts, src/core/windowRunChannels.ts, src/main/windowDoor.ts, src/core/axi/commandRelay.ts, src/main/windowRuns.ts, src/main/shellWindowRuns.ts, src/renderer/src/app/goTo.ts (a place by its id or key), src/core/axi/cardWords.ts, src/shared/contract-changes (window-run.md, window-run-front.md, window-run-screens.md), tests/e2e/window-run-from-outside.spec.ts, docs/keyboard.md ("From outside the window"), docs/axi-commands.md
 
 It also edits files shared with upstream: src/core/axi/captainCommands.ts (the `window` command), src/core/axi/channel.ts (the spare process), src/core/viewWindows.ts, src/core/dispatcher.ts, src/core/connection (cardCompatibility.ts, viewHello.ts), src/main (app.ts, besideWindow.ts, shell.ts, ipc/index.ts, view/localWindow.ts, view/viewBackend.ts), src/preload/api.ts, src/renderer/src/app (shellCommands.ts, CommandSearch.tsx, commandRefusals.ts, store.ts, stage/CardList.tsx, stage/StackedCard.tsx), src/renderer/src/cards/taskLinks.ts, src/renderer/src/design/core/ComposerField.tsx, src/shared (keyboardCommands.ts, windowAsks.ts, windowApi.ts, actionCoverage.ts, ipc.ts, channels/ownWindow.ts, channels/shell.ts), and the catalogs. The `commands` ability is in the connector's files (axi-connector.md), and the browser page's side in the web view's (web-view.md).
 

@@ -43,6 +43,7 @@ import { AppFollowsHome } from "@core/update/appFollowsHome";
 import type { UpdateChecker } from "@core/update/updateChecker";
 import { ACTIONS } from "@shared/actions";
 import { APP_FOLLOWS_HOME, APP_UPDATE_LIVE, appUpdateAskSchema } from "@shared/appFollow";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   type FoldedInto16,
   hasSince16,
@@ -105,6 +106,7 @@ import { MacApprover } from "./macApprover";
 import { namedCards, namedHere, namedHereError } from "./namedHere";
 import { PairedClipboard } from "./pairedClipboard";
 import { projectsListedFrom } from "./projectsListed";
+import { ViewCommands } from "./viewCommands";
 import { ViewLook } from "./viewLook";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
@@ -463,6 +465,7 @@ const APP_FOLLOWS = contractChange(APP_FOLLOWS_HOME);
 export class ViewBackend {
   readonly look: ViewLook;
   private readonly link: Link;
+  private readonly commands: ViewCommands;
   private readonly notices: ViewNotices;
   private readonly approver: MacApprover;
   private readonly pairedClipboard: PairedClipboard | undefined;
@@ -655,6 +658,7 @@ export class ViewBackend {
           this.heardOwnList(payload);
         }
         if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "inf:integrations") this.commands.heardSwitch(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
@@ -736,6 +740,7 @@ export class ViewBackend {
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followLook();
         void this.readPanels();
+        void this.commands.readSwitch();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
@@ -762,6 +767,7 @@ export class ViewBackend {
       },
       onState: (state) => this.followed(state),
     });
+    this.commands = new ViewCommands(this.link);
     this.unsubLocalTailscale = options.localTailscale?.subscribe((status) => {
       if (!this.disposed && this.link.state().contact === "in-reach") this.sayTailscale(status);
     });
@@ -823,6 +829,16 @@ export class ViewBackend {
     return (
       this.link.state().name ?? this.joined.read()?.name ?? this.record.name ?? this.homeAddress()
     );
+  }
+
+  /** One operation of `infinitary-axi` run on this computer, sent to the first mate (`ViewCommands`). */
+  relayCommand(op: CommandRelayOp, input: Record<string, unknown>): Promise<CommandRelayAnswer> {
+    return this.commands.relay(op, input);
+  }
+
+  /** Whether the command's switch there was last heard on; null before it was heard. */
+  commandOn(): boolean | null {
+    return this.commands.on;
   }
 
   thisMac(): ThisMac {

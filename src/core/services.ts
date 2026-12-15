@@ -13,6 +13,7 @@ import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { createOwnAccounts } from "./accounts/ownAccounts";
 import { providerViewsOf } from "./accounts/providerViews";
 import { initAttachmentsDir } from "./attachments";
+import { CommandRelay } from "./axi/commandRelay";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
@@ -1734,6 +1735,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    commandRelay: new CommandRelay(),
     secrets,
     secretBrings,
     savedOutsideData,

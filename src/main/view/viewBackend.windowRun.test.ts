@@ -34,9 +34,15 @@ const unusedUpdates: UpdateChecker = {
  * This Mac's window joined to a first mate whose link only records what the
  * window sends it, and delivers what the home pushes through `hear`.
  */
-function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {}) {
+function windowOnThisMac(
+  extra: Partial<ConstructorParameters<typeof ViewBackend>[0]> = {},
+  homeChanges: string[] | null = [],
+  integrations: unknown = { integrations: [] },
+) {
   const invoked: { channel: string; args: unknown }[] = [];
   let hear: HomeLinkOptions["onLive"];
+  let push: HomeLinkOptions["onPush"] | undefined;
+  let welcomed: HomeLinkOptions["onCaughtUp"] | undefined;
   const view = new ViewBackend({
     joined: new JoinedHome(scratchDir("view-reach-")),
     record: {
@@ -59,13 +65,15 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
     updates: unusedUpdates,
     link: (options) => {
       hear = options.onLive;
+      push = options.onPush;
+      welcomed = options.onCaughtUp;
       return {
         start: () => {},
         state: () => ({
           contact: "in-reach",
           access: "full",
           homeVersion: PROTOCOL_VERSION,
-          homeChanges: [],
+          homeChanges,
           name: null,
           takesWork: null,
           onHomeMac: null,
@@ -74,7 +82,8 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
         }),
         invoke: (async (channel: string, args: unknown) => {
           invoked.push({ channel, args });
-          return { ok: true };
+          if (channel === "inf:integrations:list") return integrations;
+          return channel === "inf:command:op" ? { ok: true, data: { value: 1 } } : { ok: true };
         }) as never,
         leave: async () => true,
         close: () => {},
@@ -85,7 +94,13 @@ function windowOnThisMac(extra: Partial<ConstructorParameters<typeof ViewBackend
   views.push(view);
   const ask = (args: unknown[], channel = "inf:window:run") =>
     hear?.(WINDOW_ASK_LIVE, { id: "ask-1", deviceId: "view", channel, args });
-  return { invoked, ask };
+  return {
+    invoked,
+    ask,
+    view,
+    push: (channel: string, payload: unknown) => push?.(channel, payload, false),
+    welcome: () => welcomed?.("reload"),
+  };
 }
 
 it("hands a window run, its target and its dry word to this Mac's shell page and answers what it said", async () => {
@@ -126,4 +141,69 @@ it("answers a window run with an error when this Mac has no shell page to hand i
     channel: "inf:view:answer",
     args: ["ask-1", { ok: false }],
   });
+});
+
+// FORK-435 door-everywhere (3): a command run on this Mac goes to a first mate that lists the relay, over this window's own connection.
+it("sends a command's operation to the first mate over this window's connection", async () => {
+  const { invoked, view } = windowOnThisMac({}, ["command-relay"]);
+  const answer = await view.relayCommand("captain.request", {
+    channel: "inf:cards:list",
+    args: [],
+  });
+  expect(answer).toEqual({ ok: true, data: { value: 1 } });
+  expect(invoked).toEqual([
+    {
+      channel: "inf:command:op",
+      args: ["captain.request", { channel: "inf:cards:list", args: [] }],
+    },
+  ]);
+});
+
+it("says the first mate is older, and asks it nothing, when it does not list the relay", async () => {
+  const { invoked, view } = windowOnThisMac();
+  await expect(
+    view.relayCommand("captain.request", { channel: "inf:cards:list", args: [] }),
+  ).rejects.toThrow("older than this Infinitary");
+  expect(invoked).toEqual([]);
+});
+
+it("does not call a first mate it has not reached yet older than this Infinitary", async () => {
+  const { view } = windowOnThisMac({}, null);
+  await expect(
+    view.relayCommand("captain.request", { channel: "inf:cards:list", args: [] }),
+  ).resolves.toEqual({ ok: true, data: { value: 1 } });
+});
+
+// The command's switch in Settings, Integrations, is read here so no window command makes a trip to learn it.
+const inboxRow = (paused: boolean) => ({
+  integrations: [
+    {
+      id: "inbox",
+      kind: "inbox",
+      name: "Infinitary Inbox",
+      account: null,
+      health: "ok",
+      paused,
+      actions: [],
+    },
+  ],
+});
+
+it("knows the command's switch is not heard, then off, then on, from the first mate's pushes", async () => {
+  const { view, push } = windowOnThisMac({}, ["command-relay"]);
+  expect(view.commandOn()).toBeNull();
+  push("inf:integrations", inboxRow(false));
+  expect(view.commandOn()).toBe(true);
+  push("inf:integrations", inboxRow(true));
+  expect(view.commandOn()).toBe(false);
+  push("inf:integrations", inboxRow(false));
+  push("inf:integrations", { integrations: [] });
+  expect(view.commandOn()).toBe(false);
+});
+
+it("reads the command's switch from the first mate's list at each welcome", async () => {
+  const { view, welcome } = windowOnThisMac({}, ["command-relay"], inboxRow(false));
+  expect(view.commandOn()).toBeNull();
+  welcome();
+  await expect.poll(() => view.commandOn(), { timeout: 4_000 }).toBe(true);
 });

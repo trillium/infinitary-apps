@@ -23,7 +23,7 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
-import { projectOfTask, useProjectFocus } from "../projectFocus";
+import { boardPlaces, useProjectFocus } from "../projectFocus";
 import { snoozedUntilWords } from "../snoozeWords";
 import { isHeldEntry, type StackEntry } from "../stack";
 import { useTaskKeyNames } from "../taskKeyNames";
@@ -179,7 +179,7 @@ export function CardList({
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   // Each board read can move a row's project, and names each group's.
   const { projectNames } = useProjectFocus();
-  const { groups, order } = listOrder(entries, projectOfTask);
+  const { groups, order } = listOrder(entries, boardPlaces);
   const listRef = useRef<HTMLDivElement>(null);
   const [asideOpen, setAsideOpen] = useState(false);
   const rowId = useId();

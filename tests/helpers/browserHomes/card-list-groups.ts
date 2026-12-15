@@ -13,8 +13,12 @@ type Project = { repoId: string; name: string; key: string };
 
 type Work = { id: string; title: string; repoId: string };
 
-/** A waiting card, about one of `work`'s tasks or, with no task, the first mate's own. */
-type Row = { id: string; title: string; taskId?: string };
+/**
+ * A waiting card, about one of `work`'s tasks or, with no task, the first
+ * mate's own; `related` are the tasks such a card names, whose projects its
+ * row then shows.
+ */
+type Row = { id: string; title: string; taskId?: string; related?: string[] };
 
 type Input = { projects: Project[]; work: Work[]; rows: Row[] };
 
@@ -26,6 +30,7 @@ export const asked: HomeRead[] = [
   "card-lab-1",
   "card-inf-2",
   "card-web-2",
+  "card-mate-web",
 ].map((id) => ["inf:cards:thread", [id]]);
 
 function repo(dir: string): string {
@@ -80,6 +85,15 @@ export default function seed(userDataDir: string, { projects, work, rows }: Inpu
         status: "ready",
         createdAt: 1000 + order,
       });
+      // The decision the first mate's card files, as `emit_card` files one: its
+      // line keeps the tasks the card names.
+      if (row.related)
+        tasks.capture.fileDecision({
+          id: `decision-${row.id}`,
+          title: row.title,
+          cardId: row.id,
+          related: row.related,
+        });
     });
   } finally {
     db.close();

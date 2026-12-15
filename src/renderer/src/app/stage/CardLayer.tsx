@@ -78,7 +78,7 @@ import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
 import { useCommandKeys } from "../keyHints";
 import { oncePressesHeard, pressesSoFar } from "../presses";
-import { projectOfTask } from "../projectFocus";
+import { boardPlaces } from "../projectFocus";
 import { firstTabbable, lastTabbable } from "../regions";
 import { foldRails, type ShellLayout, useShellLayout } from "../shellLayout";
 import {
@@ -1235,7 +1235,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const page = (dir: 1 | -1) => {
     // The resting list's arrows light the next row in the order it draws
     // them, group by group, and open nothing.
-    if (listing) return lightListRow(steppedRow(listOrder(shown, projectOfTask).order, index, dir));
+    if (listing) return lightListRow(steppedRow(listOrder(shown, boardPlaces).order, index, dir));
     // From the conversation an arrow steps to the stack, at the entry it held.
     if (conversationOn) {
       turned.current = null;

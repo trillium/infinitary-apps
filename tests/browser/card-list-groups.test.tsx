@@ -14,6 +14,8 @@ import { openSize, openWindow } from "./window";
 // Source too: the defect that stepping onto a group's first row, in a list
 // long enough to scroll, left its heading cut off above it. The goal is the
 // heading in sight with its row.
+// The captain's answer on FORK-534: a first mate card sits under the first
+// project its row names.
 
 const PROJECTS = [
   { repoId: "repo-inf", name: "infinitary", key: "INF" },
@@ -29,7 +31,10 @@ const WORK = [
   { id: "lab-1", title: "Read the quota ledger again", repoId: "repo-lab" },
 ];
 
-/** The stack's order, the most urgent first; the first mate's own card is about no task. */
+/**
+ * The stack's order, the most urgent first. The first mate's own two are
+ * about no task: one names no project, the other the website, then infinitary.
+ */
 const ROWS = [
   { id: "card-web-1", taskId: "web-1", title: "Merge the new pricing page?" },
   { id: "card-inf-1", taskId: "inf-1", title: "Which window buttons should Linux draw?" },
@@ -37,6 +42,11 @@ const ROWS = [
   { id: "card-lab-1", taskId: "lab-1", title: "Which ledger row is right?" },
   { id: "card-inf-2", taskId: "inf-2", title: "Which test owns the flaky retry?" },
   { id: "card-web-2", taskId: "web-2", title: "Keep the old blog addresses?" },
+  {
+    id: "card-mate-web",
+    related: ["web-2", "inf-2"],
+    title: "Move the blog before the launch?",
+  },
 ];
 
 const listbox = () =>
@@ -72,16 +82,25 @@ test("the card list groups its rows by project, and its keys step through them a
   await openSize();
   await openWindow(bridge);
 
-  // Section: the website's rows, then infinitary's, the first mate's and quota-lab's.
+  // Section: the website's rows, the first mate's card naming it last, then
+  // infinitary's, the first mate's card naming no project and quota-lab's.
   await expect
     .poll(() => groups().map((group) => group.name))
     .toEqual(["website", "infinitary", "No project", "quota-lab"]);
   expect(groups()).toEqual([
-    { name: "website", head: "WEBSITE\n2", rows: ["card-web-1", "card-web-2"] },
+    { name: "website", head: "WEBSITE\n3", rows: ["card-web-1", "card-web-2", "card-mate-web"] },
     { name: "infinitary", head: "INFINITARY\n2", rows: ["card-inf-1", "card-inf-2"] },
     { name: "No project", head: "NO PROJECT\n1", rows: ["card-mate"] },
     { name: "quota-lab", head: "QUOTA-LAB\n1", rows: ["card-lab-1"] },
   ]);
+  // Its row names both projects, the website first, as its heading says.
+  expect(
+    [
+      ...(listbox()?.querySelectorAll<HTMLElement>(
+        '[data-list-row-id="card-mate-web"] [data-project-key-part]',
+      ) ?? []),
+    ].map((part) => part.dataset.projectKeyPart),
+  ).toEqual(["WEB", "INF"]);
   // The headings are drawn for the eye: the rows stay the listbox's only options.
   expect(listbox()?.querySelectorAll('[role="option"]')).toHaveLength(ROWS.length);
 
@@ -100,8 +119,9 @@ test("the card list groups its rows by project, and its keys step through them a
   await expect.poll(litRow).toBe("card-web-1");
   const steps: [string, string][] = [
     ["{ArrowDown}", "card-web-2"],
+    ["{ArrowDown}", "card-mate-web"],
     ["{ArrowDown}", "card-inf-1"],
-    ["{ArrowUp}", "card-web-2"],
+    ["{ArrowUp}", "card-mate-web"],
     ["{End}", "card-lab-1"],
     ["{ArrowDown}", "card-web-1"],
     ["{ArrowUp}", "card-lab-1"],

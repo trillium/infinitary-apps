@@ -9,18 +9,33 @@ import { pagedIndex, type StackEntry } from "../stack";
 /** One group of rows: its project, null for the rows about no project, and its entries' indices in the stack's order. */
 export type ListGroup = { projectId: string | null; indices: readonly number[] };
 
+/** What names an entry's project: the tasks it is about, and the projects a first mate card's row names. */
+type Placed = Pick<
+  StackEntry,
+  "taskId" | "recordTaskId" | "browserTaskId" | "crewmateTaskId" | "projects"
+>;
+
+/** The board as last read: a task's project, null for one it does not place, and whether it lists a project. */
+export type BoardPlaces = {
+  projectOf: (taskId: string) => string | null;
+  lists: (projectId: string) => boolean;
+};
+
 /**
- * The project an entry is about, by the rule the project focus holds cards
- * back with (`holdsBack`, docs/project-focus.md): its task's project, the
- * task a held view shows for a record, a crewmate tab or a browser. A card
- * about no task, or one whose task the board does not place, is about none.
+ * The project an entry sits under: its task's, the task a held view shows
+ * for a record, a crewmate tab or a browser; else the first project its row
+ * names (`Card.projects`), so a heading never contradicts the row under it
+ * (the captain's answer on FORK-534). The project focus reads the task
+ * alone (`holdsBack`, docs/project-focus.md), so it never holds such a card
+ * back. A project the board does not list has no name to head a group, as
+ * none has before the board is read: that card sits under none.
  */
-export function entryProject(
-  entry: Pick<StackEntry, "taskId" | "recordTaskId" | "browserTaskId" | "crewmateTaskId">,
-  projectOf: (taskId: string) => string | null,
-): string | null {
+export function entryProject(entry: Placed, board: BoardPlaces): string | null {
   const taskId = entry.recordTaskId ?? entry.browserTaskId ?? entry.crewmateTaskId ?? entry.taskId;
-  return taskId === undefined ? null : projectOf(taskId);
+  const placed = taskId === undefined ? null : board.projectOf(taskId);
+  if (placed !== null) return placed;
+  const named = entry.projects?.[0]?.projectId;
+  return named !== undefined && board.lists(named) ? named : null;
 }
 
 /**
@@ -61,12 +76,9 @@ export function steppedRow(order: readonly number[], lit: number, dir: 1 | -1): 
 
 /** The list's groups and drawn order for these entries. */
 export function listOrder(
-  entries: readonly Pick<
-    StackEntry,
-    "taskId" | "recordTaskId" | "browserTaskId" | "crewmateTaskId"
-  >[],
-  projectOf: (taskId: string) => string | null,
+  entries: readonly Placed[],
+  board: BoardPlaces,
 ): { groups: readonly ListGroup[] | null; order: readonly number[] } {
-  const groups = listGroups(entries.map((entry) => entryProject(entry, projectOf)));
+  const groups = listGroups(entries.map((entry) => entryProject(entry, board)));
   return { groups, order: drawnOrder(entries.length, groups) };
 }

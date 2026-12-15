@@ -97,6 +97,7 @@ How the stack draws it is the design skill's `components/cards/CardStack.prompt.
 - A card about no task stays: the first mate's own, a sign-in, a notice.
   The projects a first mate card's head names (`Card.projects`, `docs/card-authoring.md`) hold nothing back: they say what the card is about, not where it belongs.
   So does a card whose task the board does not list, and before the board is read nothing is held back (`holdsBack`).
+  The card list still groups a first mate card under the first project it names (`docs/renderer.md`, "The list view"), so a list focused on one project shows a heading for another while a card naming that other project waits.
 - Anything the captain opened stays: a task record, a past card, a task's browser, a panel's card.
 - Focusing while another project's card is shown takes it off the stack as a close does, with no question and no message.
 - The pager counts only the cards on the stack; the pill's tail counts what waits on the captain in other projects, held cards among them.

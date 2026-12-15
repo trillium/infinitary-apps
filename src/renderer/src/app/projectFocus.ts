@@ -223,11 +223,12 @@ export function focusHoldsBack(card: { taskId?: string }): boolean {
 }
 
 /**
- * The project a task belongs to, by the board as last read: null for a task
- * the board does not place, and for every task before the board is read.
- * The card list groups its rows by it (`stage/cardListGroups.ts`), the same
- * reading `focusHoldsBack` holds cards back by.
+ * The board as last read, as the card list groups its rows by it
+ * (`stage/cardListGroups.ts`): a task's project, the same reading
+ * `focusHoldsBack` holds cards back by, and whether it lists a project.
+ * Before the board is read it places no task and lists no project.
  */
-export function projectOfTask(taskId: string): string | null {
-  return taskProjects?.get(taskId) ?? null;
-}
+export const boardPlaces = {
+  projectOf: (taskId: string): string | null => taskProjects?.get(taskId) ?? null,
+  lists: (projectId: string): boolean => projectNames.has(projectId),
+};

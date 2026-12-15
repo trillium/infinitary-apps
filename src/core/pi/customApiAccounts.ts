@@ -597,13 +597,13 @@ export class CustomApiAccountOwner {
       capabilities: draft.capabilities,
       reviewedCertificates: draft.reviewedCertificates,
     };
-    // Before the write lists the account, so its models are first served already kept to Simple.
+    this.write(ref, stored);
+    // Before the account is listed, so its models are first served already kept to Simple.
     const kept = new Set(draft.input.models.map((model) => model.id));
     this.keep?.(
       ref.providerId,
       (draft.simpleOnly ?? []).filter((id) => kept.has(id)),
     );
-    this.write(ref, stored);
     if (old) {
       // Apply only at the idle boundary checked by the vault's caller. Keep
       // existing runtime closures alive; their next request reads this owner.

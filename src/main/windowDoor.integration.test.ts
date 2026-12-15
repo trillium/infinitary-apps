@@ -16,7 +16,7 @@ import type { WindowRunAsk } from "@shared/windowRun";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../tests/helpers/axiProcessBundle";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
-import { WindowDoor } from "./windowDoor";
+import { WINDOW_CREW_REFUSED, WindowDoor } from "./windowDoor";
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -364,6 +364,35 @@ describe("the window's own door: no window, and the crew", () => {
     });
     expect(readFileSync(out, "utf8")).toContain(WINDOW_CREW_REFUSED);
     expect(stand.asked).toEqual([]);
+    stand.door.close();
+  });
+
+  // Let the crew run it (the first mate's door): the launcher only marks a shell that carries a
+  // task's key, and a program in no known group, such as one started under setsid or tmux, is
+  // caught by the mark alone.
+  it("refuses a request from a shell that carries a task's key, even from a program in no known group", async () => {
+    const stand = await standUp();
+    const answered = await new Promise<{ stdout: string; exitCode: number }>((done) => {
+      execFile(
+        "/bin/sh",
+        ["-c", `'${join(BIN_DIR, COMMAND)}' window run cards.done`],
+        {
+          env: {
+            PATH: process.env.PATH ?? "",
+            HOME: scratchDir("infinitary-window-door-home-"),
+            INFINITARY_DATA: stand.data,
+            INFINITARY_AXI_KEY: "a-task-key",
+            INFINITARY_AXI_ADDRESS: "127.0.0.1:1",
+          },
+        },
+        (error, stdout) =>
+          done({ stdout, exitCode: error ? Number((error as { code?: number }).code ?? 1) : 0 }),
+      );
+    });
+    expect(answered.exitCode).toBe(1);
+    expect(answered.stdout).toContain(WINDOW_CREW_REFUSED);
+    expect(stand.asked).toEqual([]);
+    expect(stand.relayed).toEqual([]);
     stand.door.close();
   });
 

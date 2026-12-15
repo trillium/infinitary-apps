@@ -317,6 +317,19 @@ describe("shell groups kept for a window app on the same computer", () => {
     expect(writes).toEqual([1, 0]);
   });
 
+  it("asks whether a task is open once per read of a group, never once per kept group", () => {
+    let asked = 0;
+    const groups = new ShellGroups(
+      () => {
+        asked++;
+        return true;
+      },
+      () => {},
+    );
+    for (let group = 100; group < 150; group++) groups.add(group, "task-1");
+    expect(asked).toBe(0);
+  });
+
   it("reads no group from a file that is not there", () => {
     expect(readShellGroups(join(scratchDir("infinitary-shell-groups-"), "none.json"))(1)).toBe(
       undefined,

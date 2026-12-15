@@ -1,7 +1,8 @@
 import { join } from "node:path";
 import { readShellGroups, SHELL_GROUPS_FILE } from "@core/placed/shellGroups";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { configureSettingsPath, resetLoginPathForTests } from "../hostEnv";
 import { startConversations } from "./conversations";
 import { PlacedTasks } from "./placedTasks";
 
@@ -15,11 +16,18 @@ let close: (() => Promise<void>) | undefined;
 afterEach(async () => {
   await close?.();
   close = undefined;
+  vi.unstubAllEnvs();
+  resetLoginPathForTests();
 });
 
 describe("the shell groups a work run keeps", () => {
   it("keeps the group of a shell the run started after it ended, and drops it when its task closes", async () => {
     const dataDir = scratchDir("infinitary-work-run-");
+    // Nothing here reads the person's login shell or Claude folder.
+    vi.stubEnv("HOME", dataDir);
+    vi.stubEnv("CFFIXED_USER_HOME", dataDir);
+    vi.stubEnv("CLAUDE_CONFIG_DIR", join(dataDir, ".claude"));
+    configureSettingsPath([]);
     const tasks = new PlacedTasks(dataDir);
     const parts = await startConversations({
       dataDir,

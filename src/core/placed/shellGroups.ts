@@ -39,12 +39,9 @@ export class ShellGroups {
 
   private tell(): void {
     if (!this.changed) return;
-    const live = new Map<number, ShellGroup>();
-    for (const group of this.groups.keys()) {
-      const shell = this.of(group);
-      if (shell) live.set(group, shell);
-    }
-    this.changed(live);
+    // Not asked of `open` per group: it can read a task's state from disk, and
+    // `forgetClosed` already drops a closed task's groups.
+    this.changed(new Map([...this.groups].map(([group, shell]) => [group, { ...shell }])));
   }
 
   /** A shell started leading `group` for `owner`, born at `started` when known; the answer marks its end. */

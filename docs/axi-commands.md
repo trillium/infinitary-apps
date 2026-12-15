@@ -229,11 +229,11 @@ Each run of the old name keeps when it ran and from which working folder in the 
 
 `infinitary-axi` acts as the captain, so the door tells the crew's programs from the person's (INF-3901) and answers them only as far as the captain allows.
 Let the crew run it, a second switch under the Infinitary command in Settings, Integrations, is off until the captain turns it on; it is a file of its own, `crew`, in the inbox's folder (`Inbox.crewMay`), so going back to a build without it leaves the crew refused, and Delete in Data removes it with the rest.
-Off, every request from the crew is refused with exit 1: `infinitary-axi is for you, and a program Infinitary started asked while Let the crew run it is off, so nothing was sent.`, with help naming the switch.
+Off, every request from the crew is refused with exit 1: `infinitary-axi is for you, and a program Infinitary started asked while Let the crew run it is off, so nothing was sent.`, with help naming the switch, and the command's own switch before it while the command is off, since Settings shows Let the crew run it only under a command that is on.
 On, the crew's programs reach the reads the command reaches (`crewReaches` in `src/core/axi/commandDoor.ts`), `watch`, and the inbox's `note` and `receipts`, which is all an install step that sends a test note needs; `setup` writes only a file the crew's own shell could write.
 A change, such as `card act`, `card reply`, `card close`, `say`, `task steer`, `window run` or `api` with a change request, is refused with exit 1, saying a program Infinitary started may only read, watch and leave notes, and is never sent on, so nothing the crew asks is recorded as the captain's and no `through` mark names the crew; `mcp` is refused too, since it would act with a connected service's grants, and `api list` lists only the reads.
 Secrets, a computer's work, what only a window asks and what only the window's program asks stay out of the crew's reach as they stay out of the command's.
-Only the window's own request sets the switch, `inf:integrations:command-crew:set`, which the command never reaches, so no program, the crew's or the person's, turns it on.
+Only the window's own request sets the switch, `inf:integrations:command-crew:set`, which the command never reaches, so no request through the command turns it on.
 A note a crew program leaves reaches the first mate as any program's note does: information, never an instruction.
 
 The launcher adds the header `x-infinitary-crew` to a request from a shell that carries a task's key, `INFINITARY_AXI_KEY`, and a request that carries a task's own key header is the crew's too.
@@ -261,6 +261,7 @@ The account stays the only boundary on the computer (`docs/connection.md`, "Read
 - the local door's connection path, which the window uses and which admits by the door's key alone.
 
 The first two and the last take a deliberate way round.
+So does writing the switch's own file, `crew` in the inbox's folder, which any program of the account can, a crewmate's shell among them, as it can read the door's key; it turns Let the crew run it on and gives the crew's programs only the reach above.
 The other three can happen in ordinary work: a program still running when the app restarted, a Windows number given again while its earlier job still runs, or a Claude crewmate's command on a computer whose own Claude setup names a prefix.
 Nothing a crewmate is given points it at the command (`docs/personal-resources.md`), and the door knows it from a crewmate's own shell, through another script, by hand or with a cleared variable.
 

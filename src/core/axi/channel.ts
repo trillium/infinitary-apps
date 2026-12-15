@@ -229,8 +229,8 @@ export type AxiChannelOptions = {
   answering?: (shell: string) => void;
   /**
    * Where a crewmate's shell that names itself is kept
-   * (`CREW_SHELL_PROGRAM`), so the command door refuses what it leaves
-   * running until its task closes. Without it, nothing is kept.
+   * (`CREW_SHELL_PROGRAM`), so the command door counts what it leaves
+   * running as the crew's until its task closes. Without it, nothing is kept.
    */
   shellGroups?: Pick<ShellGroups, "add">;
   /** On Windows, the Git Bash the task commands' `.cmd` launchers run in (tests); absent asks `windowsBash`. */

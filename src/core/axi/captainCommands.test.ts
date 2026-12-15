@@ -37,7 +37,13 @@ import { openDatabase } from "../storage/db";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { SKILL_TEXT } from "./captainCommands";
-import { CREW_REFUSED, CREW_REFUSED_HELP, crewChangeRefused, openCommandDoor } from "./commandDoor";
+import {
+  CREW_REFUSED,
+  CREW_REFUSED_HELP,
+  CREW_REFUSED_HELP_OFF,
+  crewChangeRefused,
+  openCommandDoor,
+} from "./commandDoor";
 import { AXI_KEY_HEADER } from "./protocol";
 
 // The core chains real git here and is not about the utility-QoS clamp, so
@@ -557,6 +563,15 @@ describe("infinitary-axi", () => {
       expect(off.stdout).toContain(`${INFINITARY_COMMAND} is off in Settings → Integrations`);
       // Turned on before, its notes are kept, and the refusal says so (the captain's answer on F17).
       expect(off.stdout).toContain("your saved notes stay");
+      // The crew's switch shows only under a command that is on, so the crew's refusal
+      // names both switches in order while it is off (FORK-618 review, crew-refusal-help-when-off).
+      const crewOff = await run(["note", "the watcher's test note"], {
+        INFINITARY_AXI_KEY: "/nowhere",
+      });
+      expect(crewOff.stdout).toBe(
+        `error: ${CREW_REFUSED}\ncode: REFUSED\nhelp[1]: ${CREW_REFUSED_HELP_OFF}\n`,
+      );
+      expect(crewOff.stdout).toMatch(/help\[1\]: .*Infinitary command.*then Let the crew run it/);
       await core.dispatch("inf:cards:act", ["card-stall-axi-off", "discard", "chrome"], {
         kind: "captain",
       });

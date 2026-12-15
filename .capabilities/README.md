@@ -63,6 +63,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | kept | none |
 | [A task a Use when, Use on or Crew actions limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
+| [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
 
 ## How it was checked
 

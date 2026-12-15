@@ -4,8 +4,8 @@ import { descendsFrom, type ProcessReading, readProcesses } from "./processResou
 import { type WindowsJobs, windowsJobs } from "./windowsProcesses";
 
 /**
- * A crewmate shell's own process group (docs/axi-commands.md, "Never the
- * crew's"): whose task it is, whether the shell that leads it has ended, and
+ * A crewmate shell's own process group (docs/axi-commands.md, "The crew's
+ * programs"): whose task it is, whether the shell that leads it has ended, and
  * the leader's birth stamp when the app read it (`claimShellGroup`), which a
  * program that later took the group's number does not share.
  */

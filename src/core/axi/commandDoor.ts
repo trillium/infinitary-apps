@@ -63,6 +63,10 @@ export const CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Inf
 /** The refusal's next step: only the captain's own click turns the crew's reach on. */
 export const CREW_REFUSED_HELP = "You can turn on Let the crew run it in Settings → Integrations"; // i18n-exempt: a terminal command's answer, never shown in the window
 
+/** The same step while the command is off, since Settings shows the crew's switch only once it is on. */
+export const CREW_REFUSED_HELP_OFF =
+  "You can turn on the Infinitary command, then Let the crew run it, in Settings → Integrations"; // i18n-exempt: a terminal command's answer, never shown in the window
+
 /** A crew program asked for a change: what it may ask, and that nothing was sent. */
 export function crewChangeRefused(what: string): string {
   // i18n-exempt: a terminal command's answer, never shown in the window
@@ -220,7 +224,7 @@ export type CommandDoorOptions = {
   inbox: CommandInbox;
   /**
    * The app's own process: a program it started, directly or not, is the
-   * crew's and refused. This process unless named.
+   * crew's. This process unless named.
    */
   appPid?: number;
   /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
@@ -275,7 +279,10 @@ export class CommandDoor {
           "refused" in asker
             ? asker.refused
             : asker.crew && inbox.crewMay !== true
-              ? { refused: CREW_REFUSED, help: CREW_REFUSED_HELP }
+              ? {
+                  refused: CREW_REFUSED,
+                  help: inbox.on ? CREW_REFUSED_HELP : CREW_REFUSED_HELP_OFF,
+                }
               : !inbox.on
                 ? {
                     refused: `${INFINITARY_COMMAND} is off in Settings → Integrations.`,

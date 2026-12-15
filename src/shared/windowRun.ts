@@ -88,6 +88,14 @@ export const WINDOW_SIZE_COMMANDS: readonly string[] = [
 export const WINDOW_RUN_SCREENS_CHANGE = "window-run-screens";
 
 /**
+ * The contract change a phone lists once it answers `inf:window:run` and
+ * `inf:window:commands` for the commands its own screens have
+ * (`src/shared/contract-changes/window-run-phone.md`); the first mate asks a
+ * phone only when it lists this, never on `window-run-screens` alone.
+ */
+export const WINDOW_RUN_PHONE_CHANGE = "window-run-phone";
+
+/**
  * The screen an outside run or list is for (`window run --on`): `here` is
  * this computer's window, `browser` the web view's page last used,
  * `iphone` the one phone or `phone:<name>` a named one, and any other word
@@ -195,6 +203,71 @@ const TARGET_NAMES: Record<WindowTargetKind, string> = {
   task: "key",
   panel: "id",
 };
+
+/**
+ * What a phone does for a window command (`window-run-phone.md`): each action
+ * is a move the phone already makes through its own links and buttons. The
+ * phone apps read this table, generated into their kits, so neither copies an
+ * id; a command not here answers `PHONE_RUN_WORDS.notOnPhone`.
+ */
+export const PHONE_WINDOW_ACTIONS = [
+  "next-card",
+  "previous-card",
+  "go-to-card",
+  "go-to-task",
+  "show-info",
+  "show-cards",
+  "show-files",
+  "show-activity",
+  "show-crewmate",
+  "next-tab",
+  "previous-tab",
+  "message-box",
+  "done",
+  "decline",
+] as const;
+export type PhoneWindowAction = (typeof PHONE_WINDOW_ACTIONS)[number];
+
+/** `android` is false for what only the iPhone's screens have: tasks, their record's tabs and the message box. */
+export const PHONE_WINDOW_COMMANDS = {
+  "cards.next": { does: "next-card", android: true },
+  "cards.previous": { does: "previous-card", android: true },
+  "cards.go-to": { does: "go-to-card", android: true },
+  "tasks.go-to": { does: "go-to-task", android: false },
+  "cards.show-info": { does: "show-info", android: false },
+  "cards.show-cards": { does: "show-cards", android: false },
+  "cards.show-files": { does: "show-files", android: false },
+  "cards.show-activity": { does: "show-activity", android: false },
+  "cards.show-crewmate": { does: "show-crewmate", android: false },
+  "cards.next-tab": { does: "next-tab", android: false },
+  "cards.previous-tab": { does: "previous-tab", android: false },
+  "focus.main-message": { does: "message-box", android: false },
+  "cards.done": { does: "done", android: true },
+  "cards.decline": { does: "decline", android: true },
+} as const satisfies Partial<Record<CommandId, { does: PhoneWindowAction; android: boolean }>>;
+
+/**
+ * The phone's own answers, read in a terminal, so they stay English like
+ * `WINDOW_RUN_WORDS`. `{name}` marks what a phone fills in; the phone apps
+ * read these from their generated kit.
+ */
+// i18n-exempt: answers of `infinitary-axi window`, read in a terminal or by a script, never in the window
+export const PHONE_RUN_WORDS = {
+  notOnPhone: "{command} is not on the phone.",
+  needsTarget: "{command} needs --target on the phone, {what}.",
+  targetCard: "a card's id",
+  targetTask: "a task's key",
+  noTarget: WINDOW_RUN_WORDS.noTarget("card", "{target}"),
+  noTask: WINDOW_RUN_WORDS.noTarget("task", "{target}"),
+  noCardShown: "No card is shown on the phone.",
+  noOtherCard: "No other card is open on the phone.",
+  noRecord: "No task's record is shown on the phone.",
+  noTab: "The task shown has no {tab} tab.",
+  noButton: "The card shown has no {button} button.",
+  noMessageBox: "The message box is not on the phone's screen now.",
+  outOfReach: "The phone is out of reach of its computer, so it cannot press a card's button.",
+  busy: "The phone is sending a change, so it cannot press a card's button yet.",
+} as const;
 
 /**
  * Why a command is not one `window run` takes, or null: every command the

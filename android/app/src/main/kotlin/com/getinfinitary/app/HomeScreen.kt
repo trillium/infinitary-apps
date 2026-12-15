@@ -138,6 +138,9 @@ import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneNewWalk
 import com.getinfinitary.kit.PhonePictureBudget
 import com.getinfinitary.kit.PhoneReach
+import com.getinfinitary.kit.PhoneRunButton
+import com.getinfinitary.kit.PhoneRunButtons
+import com.getinfinitary.kit.PhoneRunScreen
 import com.getinfinitary.kit.PhoneSecretAsk
 import com.getinfinitary.kit.PhoneSecretBring
 import com.getinfinitary.kit.PhoneSecrets
@@ -147,6 +150,7 @@ import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneShown
 import com.getinfinitary.kit.PhoneStandby
 import com.getinfinitary.kit.PhoneTyping
+import com.getinfinitary.kit.PhoneWindowRun
 import com.getinfinitary.kit.secretsHome
 import com.getinfinitary.kit.capability
 import com.getinfinitary.kit.flag
@@ -309,6 +313,12 @@ internal fun since(context: Context, at: Long): String {
     return if (DateUtils.isToday(at)) time else DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH) + " " + time
 }
 
+/** The shown card's Done and Decline, which a window run presses; the page of the card sets it while it is shown. */
+private class RunPane {
+    @Volatile var card: String? = null
+    @Volatile var press: ((PhoneRunButton) -> String?)? = null
+}
+
 /**
  * The way the workspace's pager chords reach Home's card row, as the iPhone's `PhonePagerKeys` anchor does: the row sets
  * `turn` while it is on screen and clears it as it leaves, so a chord finds nothing to turn while no row shows.
@@ -421,6 +431,29 @@ private fun CardRow(
         val kept = stage.indices.filter { abs(it - pager.currentPage) <= neighbours || (shownIndex >= 0 && abs(it - shownIndex) <= neighbours) }
         keeper?.keep(only = kept.map { stage[it].id }.toSet())
     }
+    // The first mate's next, previous, Go to a card, Done and Decline commands move this row as its pager and buttons do.
+    val runPane = remember { RunPane() }
+    val liveStage by rememberUpdatedState(stage)
+    DisposableEffect(session) {
+        session.windowRuns.screen = object : PhoneRunScreen {
+            override val openCards get() = liveStage.map { it.id }
+            override val frontCard get() = liveStage.getOrNull(pager.currentPage)?.id
+            override val changeRefusal get() = if (session.canChange) null else PhoneWindowRun.outOfReach
+            override fun canShow(card: String) = liveStage.any { it.id == card }
+            override fun page(delta: Int) {
+                scope.launch { pager.animateScrollToPage((pager.currentPage + delta + liveStage.size) % liveStage.size) }
+            }
+            override fun show(card: String) {
+                scope.launch { liveStage.indexOfFirst { it.id == card }.takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) } }
+            }
+            override fun button(kind: PhoneRunButton.Kind) = liveStage.getOrNull(pager.currentPage)?.let { PhoneRunButtons.button(kind, it) }
+            override fun press(button: PhoneRunButton): String? {
+                val press = runPane.press?.takeIf { runPane.card == button.card } ?: return PhoneWindowRun.noCardShown
+                return press(button)
+            }
+        }
+        onDispose { session.windowRuns.screen = null }
+    }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(
             state = pager,
@@ -437,7 +470,7 @@ private fun CardRow(
                 if (card.panelEntryId != null && panels != null) PanelCardPage(panels, card.id, shown = pager.currentPage == index)
                 else CardPage(
                     session, card, shown = pager.currentPage == index, keepsBody = abs(pager.currentPage - index) <= neighbours, bodies, keeper, fieldPhotos, typing, snug,
-                    atRest = !departing && pager.settledPage == index && !pager.isScrollInProgress, onRead = { walk = walk.reading(card) }, onHidePast = onHidePast,
+                    atRest = !departing && pager.settledPage == index && !pager.isScrollInProgress, onRead = { walk = walk.reading(card) }, onHidePast = onHidePast, runPane = runPane,
                 )
             }
         }
@@ -567,7 +600,7 @@ internal fun NewCards(count: Int, onPress: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun CardPage(
-    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?, fieldPhotos: CardFieldPhotos, typing: CardTyping?, snug: Boolean,
+    session: PhoneSession, card: PhoneCard, shown: Boolean, keepsBody: Boolean, bodies: MutableMap<String, Int>, keeper: CardBodyKeeper?, fieldPhotos: CardFieldPhotos, typing: CardTyping?, snug: Boolean, runPane: RunPane,
     atRest: Boolean = shown, onRead: () -> Unit = {}, onHidePast: () -> Unit,
     /** Swipe to decide's deck, which the shown card tells how it stands and hands the press a throw holds. */
     deck: CardDeckBridge? = null,
@@ -1167,6 +1200,23 @@ internal fun CardPage(
             deck.answerFirst = { stepQuestion(1, unpicked = true, keyboard = false) }
         }
     }
+    // While this is the shown card, a window run's Done or Decline presses its buttons as a tap does, on the main thread.
+    SideEffect {
+        if (shown) {
+            runPane.card = card.id
+            runPane.press = press@{ button ->
+                if (busy) return@press PhoneWindowRun.busy
+                scope.launch {
+                    when (button.kind) {
+                        PhoneRunButton.Kind.Done -> noteDone()
+                        PhoneRunButton.Kind.Decline -> card.actions.firstOrNull { it["id"].text == button.action }?.let(::choose)
+                    }
+                }
+                null
+            }
+        }
+    }
+    DisposableEffect(shown, card.id) { onDispose { if (runPane.card == card.id) { runPane.card = null; runPane.press = null } } }
     val shape = RoundedCornerShape(PhoneTheme.cardRadius)
     val shadow = PhoneTheme.cardShadows(dark).firstOrNull()
     val keyboardNow = rememberKeyboardUp()

@@ -32,5 +32,7 @@ internal object PhoneHello {
         PhoneContract.integrationUseOn,
         // A card's own pages, which a computer sends only a phone that lists it.
         PhoneContract.cardPages,
+        // A phone that lists it is asked to run the first mate's screen commands.
+        PhoneWindowRun.change,
     )
 }

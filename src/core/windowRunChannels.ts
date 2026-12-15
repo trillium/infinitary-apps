@@ -7,6 +7,7 @@ import {
   HERE_SCREEN,
   IPHONE_SCREEN,
   PHONE_SCREEN_PREFIX,
+  WINDOW_RUN_PHONE_CHANGE,
   WINDOW_RUN_SCREENS_CHANGE,
   WINDOW_RUN_WORDS,
   type WindowRunResult,
@@ -25,6 +26,9 @@ export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 /** A window that takes what a connected program's press opens (`connector-every-button.md`). */
 const PRESS_OPENS = contractChange(CONNECTOR_EVERY_BUTTON);
 
+/** A phone that takes a run for the commands its screens have (`window-run-phone.md`). */
+export const WINDOW_RUN_PHONE = contractChange(WINDOW_RUN_PHONE_CHANGE);
+
 /** A computer or phone the first mate is connected to, as a screen names one. */
 export type ScreenDevice = { id: string; name: string; ownName?: string; system?: string };
 
@@ -35,6 +39,8 @@ export type Screen = {
   label: string;
   /** The web view's page the window on this computer is asked to forward to. */
   forwardTo?: typeof BROWSER_SCREEN;
+  /** A phone, which is asked only when it lists `window-run-phone`. */
+  phone?: true;
 };
 
 // i18n-exempt: names the window in an error a terminal command prints
@@ -67,13 +73,13 @@ export function resolveScreen(
     const iphones = phones.filter((device) => device.system === "ios");
     const [only, ...others] = iphones;
     if (only && others.length === 0)
-      return { device: { deviceId: only.id, name: only.name }, label: IPHONE_SCREEN };
+      return { device: { deviceId: only.id, name: only.name }, label: IPHONE_SCREEN, phone: true };
     if (others.length > 0) throw new UnknownScreen(WINDOW_RUN_WORDS.severalPhones(word));
     return { device: { deviceId: "", name: IPHONE_SCREEN }, label: IPHONE_SCREEN };
   }
   if (lower.startsWith(PHONE_SCREEN_PREFIX)) {
     const named = onlyNamed(phones, word.slice(PHONE_SCREEN_PREFIX.length), word);
-    return { device: { deviceId: named.id, name: named.name }, label: word };
+    return { device: { deviceId: named.id, name: named.name }, label: word, phone: true };
   }
   if (lower === ownName.toLowerCase()) return { device: THIS_WINDOW, label: word };
   const computers = devices.filter((device) => !isPhoneSystem(device.system));
@@ -178,9 +184,11 @@ export function windowRunChannels(
 ) {
   const screenOf = (on: string | undefined) =>
     resolveScreen(on, screens.devices(), screens.ownName());
-  // Another computer's or a phone's window is asked only if it lists the change.
-  const options = (screen: Screen) =>
-    screen.device.deviceId === LOCAL_CLIENT ? {} : { change: WINDOW_RUN_SCREENS };
+  // Another computer's window is asked only if it lists `window-run-screens`, a phone only if it lists `window-run-phone`.
+  const options = (screen: Screen) => {
+    if (screen.device.deviceId === LOCAL_CLIENT) return {};
+    return { change: screen.phone ? WINDOW_RUN_PHONE : WINDOW_RUN_SCREENS };
+  };
   return {
     "inf:window:run": async (
       command: string,

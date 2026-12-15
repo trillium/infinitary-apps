@@ -878,6 +878,14 @@ The Android Publisher API does not have a foldable screenshot type.
 The crew stages the reviewed foldable pictures in Play Console and checks the slots before a production move; the job publishes the supported assets only.
 Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePages.ts` gets the listing's address, so the desktop's Get the app step and `infinitary link --phone` name Google Play beside the App Store.
 
+## Screen commands from the first mate
+
+The phone's hello lists `window-run-phone`, so the first mate hands it `inf:window:run` and `inf:window:commands` as `inf:view:ask` live frames and the phone answers each by `inf:view:answer` (`PhoneSession.answerWindowRun`).
+`PhoneWindowRuns` (`kit`) holds the rules and reads the table generated from `src/shared/windowRun.ts`, narrowed to the commands this app has: `cards.next`, `cards.previous`, `cards.go-to`, `cards.done` and `cards.decline`, since Home's row of cards is the only screen it has.
+Every other id answers in words that it is not on the phone, and the list says so.
+Home's row (`CardRow`) is the `PhoneRunScreen`: it moves the pager as the chevrons do, and the shown card's page presses Done or Decline through the same `noteDone` and `choose` as its buttons.
+`PhoneWindowRunsTest` holds the answers against a stand-in screen; the iPhone's rules and tests are the same (`docs/ios.md`).
+
 ## The parity ledger
 
 The ledger is empty.

@@ -139,11 +139,12 @@ enum class PhoneCardRequest(val raw: String) {
     `draft`("inf:cards:draft"),
     `file`("inf:cards:file"),
     `screenShown`("inf:screens:shown"),
+    `viewAnswer`("inf:view:answer"),
     ;
 
     val changes: Boolean
         get() = when (this) {
-            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `screenShown` -> true
+            `act`, `close`, `seen`, `seenUpdate`, `reply`, `minimize`, `noteDone`, `draft`, `screenShown`, `viewAnswer` -> true
             else -> false
         }
 
@@ -817,4 +818,60 @@ object PhoneStandbyContract {
     const val offer = "inf:standby:offer"
     const val takeOver = "inf:standby:take-over"
     const val routes = "inf:home:routes"
+}
+
+object PhoneWindowRun {
+    const val change = "window-run-phone"
+    enum class Action(val raw: String) {
+        NEXT_CARD("next-card"),
+        PREVIOUS_CARD("previous-card"),
+        GO_TO_CARD("go-to-card"),
+        GO_TO_TASK("go-to-task"),
+        SHOW_INFO("show-info"),
+        SHOW_CARDS("show-cards"),
+        SHOW_FILES("show-files"),
+        SHOW_ACTIVITY("show-activity"),
+        SHOW_CREWMATE("show-crewmate"),
+        NEXT_TAB("next-tab"),
+        PREVIOUS_TAB("previous-tab"),
+        MESSAGE_BOX("message-box"),
+        DONE("done"),
+        DECLINE("decline");
+    }
+    data class Command(val id: String, val label: String, val does: Action, val takes: String?, val android: Boolean)
+    val commands: List<Command> = listOf(
+        Command("cards.next", "Show the next card", Action.NEXT_CARD, null, true),
+        Command("cards.previous", "Show the previous card", Action.PREVIOUS_CARD, null, true),
+        Command("cards.go-to", "Go to a card", Action.GO_TO_CARD, "card", true),
+        Command("tasks.go-to", "Go to a task", Action.GO_TO_TASK, "task", false),
+        Command("cards.show-info", "Show Info", Action.SHOW_INFO, null, false),
+        Command("cards.show-cards", "Show Cards", Action.SHOW_CARDS, null, false),
+        Command("cards.show-files", "Show Files", Action.SHOW_FILES, null, false),
+        Command("cards.show-activity", "Show Activity", Action.SHOW_ACTIVITY, null, false),
+        Command("cards.show-crewmate", "Show Crewmate", Action.SHOW_CREWMATE, null, false),
+        Command("cards.next-tab", "Next tab", Action.NEXT_TAB, null, false),
+        Command("cards.previous-tab", "Previous tab", Action.PREVIOUS_TAB, null, false),
+        Command("focus.main-message", "Go to the main message", Action.MESSAGE_BOX, null, false),
+        Command("cards.done", "Press the note's Done or Got it", Action.DONE, null, true),
+        Command("cards.decline", "End the card with none of its choices", Action.DECLINE, null, true),
+    )
+    val notOnPhone: String = "{command} is not on the phone."
+    val needsTarget: String = "{command} needs --target on the phone, {what}."
+    val targetCard: String = "a card's id"
+    val targetTask: String = "a task's key"
+    val noTarget: String = "No card is named {target}. window run goes to one by its id."
+    val noTask: String = "No task is named {target}. window run goes to one by its key."
+    val noCardShown: String = "No card is shown on the phone."
+    val noOtherCard: String = "No other card is open on the phone."
+    val noRecord: String = "No task's record is shown on the phone."
+    val noTab: String = "The task shown has no {tab} tab."
+    val noButton: String = "The card shown has no {button} button."
+    val noMessageBox: String = "The message box is not on the phone's screen now."
+    val outOfReach: String = "The phone is out of reach of its computer, so it cannot press a card's button."
+    val busy: String = "The phone is sending a change, so it cannot press a card's button yet."
+    val ran: String = "ran"
+    val wouldPress: String = "would press"
+    val notAPress: String = "{command} presses no card button, so a dry run says nothing and runs nothing."
+    val notRun: String = "{command} could not run just now, so nothing was done. Try again."
+    val takesNoTarget: String = "{command} goes nowhere by name, so it takes no --target."
 }

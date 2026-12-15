@@ -536,6 +536,14 @@ The phone is one of the screens a program the captain allowed reads and drives t
 Its hello lists the `screens` change; a computer whose welcome does not list it hears nothing, and the phone draws no program's press.
 `PhoneScreens` keeps the phone's own screen id, says what Home shows and takes each `inf:screens:show` frame (`InfinitaryKit`, `PhoneScreensTests`).
 
+### Screen commands from the first mate
+
+Its hello lists `window-run-phone`, so the first mate hands it `inf:window:run` and `inf:window:commands` as `inf:view:ask` live frames, and the phone answers each by `inf:view:answer` (`ReadOnlySession.answerWindowRun`, `docs/keyboard.md`, "From outside the window").
+`PhoneWindowRuns` (`InfinitaryKit`) holds the rules: it answers the commands of `PhoneWindowRun.commands`, generated from `src/shared/windowRun.ts` so no id is copied here, through the `PhoneRunScreen` the app gives it, and any other id in words that it is not on the phone.
+`PhoneRunBridge` is that screen, and each view registers with it while it shows: Home's row for next and previous card (the chevrons' move), the workspace for Home, the message box and Go to a task (the move a `infinitary://open` link to a task makes), the open task record for its tabs, and the shown card's pane for Done (a note's own button) and Decline (the card's no button, `PhoneRunButtons`), which press as a tap does.
+A command that cannot run now, such as a tab the shown task has not, a card with no Decline or a phone out of reach, answers why in words, and `commands` lists each with that refusal.
+`PhoneWindowRunTests` holds the answers against a stand-in screen.
+
 - The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
 - A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
 - A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").

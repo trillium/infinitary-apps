@@ -1,0 +1,7 @@
+{
+  "entries": [],
+  "exclusions": [{
+    "id": "axi-window-run-ledger",
+    "reason": "Internal: the fork's change ledger names the window command door commit under the window run entry; no person using the app sees it."
+  }]
+}

@@ -111,6 +111,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardActions.swift",
+    // The first mate's screen commands, answered over the cards and the task record (PhoneRunBridge.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneRunBridge.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneWindowRuns.swift",
     // A bring card's tick rows sit on every card's face beside its buttons (PhoneCardFoot.swift).
     "ios/Infinitary/InfinitaryApp/PhoneCardBring.swift",
     "ios/Infinitary/InfinitaryApp/PhoneFont.swift",

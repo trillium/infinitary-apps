@@ -861,6 +861,7 @@ object PhoneWindowRun {
     val targetTask: String = "a task's key"
     val noTarget: String = "No card is named {target}. window run goes to one by its id."
     val noTask: String = "No task is named {target}. window run goes to one by its key."
+    val notOnHome: String = "{target} is not on the phone's Home now, so it cannot be shown."
     val noCardShown: String = "No card is shown on the phone."
     val noOtherCard: String = "No other card is open on the phone."
     val noRecord: String = "No task's record is shown on the phone."

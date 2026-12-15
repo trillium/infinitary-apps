@@ -20,7 +20,7 @@ import { LOCAL_CLIENT } from "./connection/connection";
 import { contractChange } from "./connection/contractChanges";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 
-/** A window or phone that takes a run for a target or another screen (`window-run-screens.md`). */
+/** A window that takes a run for a target or another screen (`window-run-screens.md`); a phone is asked by `WINDOW_RUN_PHONE`. */
 export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 
 /** A window that takes what a connected program's press opens (`connector-every-button.md`). */

@@ -899,8 +899,8 @@ A command added to the list runs by voice in every window that holds a call, so 
 - **Never the crew's.**
   The verb is the person's own command, which refuses `window run` to the crew's programs even when the captain lets the crew run it (`docs/axi-commands.md`, "The crew's programs"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
 - **Older sides.**
-  A window or computer that does not list `window-run-screens` is never asked a screen, a target or a dry ask, and is never asked at all: the caller is told Infinitary is not open there, or that its window is from before it could be asked this (`src/shared/contract-changes/window-run-screens.md`).
-  A phone is asked only when its hello lists `window-run-phone`, which the phones before it do not, even ones that list `window-run-screens` (`src/shared/contract-changes/window-run-phone.md`); a phone with no live connection is told at once that Infinitary is not open there.
+  A window that does not list `window-run-screens` is never asked a screen, a target or a dry ask, and is never asked at all: the caller is told Infinitary is not open there, or that its window is from before it could be asked this (`src/shared/contract-changes/window-run-screens.md`).
+  A phone is asked only when its hello lists `window-run-phone`, which the phones before it do not (`src/shared/contract-changes/window-run-phone.md`); a phone with no live connection is told at once that Infinitary is not open there.
 - **On a phone.**
   The phone answers the commands its own screens have through the moves their buttons and links make, and every other id in words that it is not on the phone (`PHONE_WINDOW_COMMANDS` in `src/shared/windowRun.ts`, generated into both phone kits).
   The iPhone answers `cards.next`, `cards.previous`, `cards.go-to`, `tasks.go-to`, the record's tabs, `focus.main-message`, `cards.done` and `cards.decline`; the Android phone, which has Home's row only, answers the cards' five (`docs/ios.md`, `docs/android.md`).

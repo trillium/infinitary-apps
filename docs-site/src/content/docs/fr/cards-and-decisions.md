@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: Cartes et décisions
 description: Comment votre second et votre équipage vous apportent réponses et décisions sous forme de cartes, et comment y répondre.
 ---
@@ -325,6 +364,9 @@ Un nouvel écran ne montre que Après.
 Cliquez sur une image pour l’agrandir, et pour [désigner un endroit dessus](#pointing-at-a-picture).
 Dans la grande vue, les touches fléchées ou les flèches sur ses côtés parcourent toutes les images de la carte : l’Avant et l’Après d’un écran ne sont qu’à une touche l’un de l’autre.
 Un enregistrement de démo a un bouton de lecture.
+Sur un iPhone, un iPad ou un téléphone Android, un appui sur une image d’une carte ouvre à la place le canevas de la carte : les mots et les images de la carte disposés comme sur l’ordinateur, chaque image à sa taille réelle, que vous parcourez en faisant glisser et en pinçant.
+Une petite carte dans le coin saute à un endroit, et **OK** ramène la carte là où vous vous étiez arrêté.
+Un schéma, un enregistrement et les images d’une carte passée s’ouvrent toujours en plein écran.
 
 **Le dessin du risque.**
 En haut à droite de la carte, un petit dessin évalue le changement sur sept points : Étendue des effets, Comportement, Annulation, Éléments, Sensibilité, Nouveauté et Dépendances.

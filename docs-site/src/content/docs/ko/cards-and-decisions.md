@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: 카드와 결정
 description: 일등항해사와 선원들이 답과 결정을 카드로 가져오는 방식과, 카드에 답하는 방법이에요.
 ---
@@ -327,6 +366,10 @@ Mac에서는 카메라가 필요한 카드에서 처음 **허용**을 선택할 
 사진을 클릭하면 크게 볼 수 있고, [사진 속 한 곳을 가리킬](#pointing-at-a-picture) 수도 있어요.
 크게 보기에서는 화살표 키나 양옆의 화살표로 카드의 모든 사진을 넘겨 볼 수 있어서, 한 화면의 이전과 이후가 키 하나 차이예요.
 데모 녹화본에는 재생 버튼이 있어요.
+iPhone, iPad, Android 휴대전화에서는 카드의 사진을 누르면 대신 카드 캔버스가 열려요.
+카드의 글과 사진이 컴퓨터에서처럼 배치되고, 사진은 원래 크기 그대로여서 끌어서 움직이고 두 손가락으로 오므려 확대해 볼 수 있어요.
+모서리의 작은 지도로 원하는 곳으로 이동하고, **완료**를 누르면 카드가 멈춘 곳으로 돌아가요.
+도표, 녹화, 지난 카드의 사진은 전처럼 전체 화면으로 열려요.
 
 **위험도 그림.**
 카드 오른쪽 위의 작은 그림이 변경을 일곱 가지로 평가해요: 영향 범위, 동작, 되돌리기, 근거, 민감도, 새로움, 의존성이에요.

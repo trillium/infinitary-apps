@@ -59,6 +59,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | camera (a computer's own, which a card may ask for) | cámara | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Puede ejecutar a tu primer oficial; Ejecuta a tu primer oficial | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar la mudanza | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | lienzo | |
 | captain | capitán | The usual word a crew uses for a ship's captain; masculine default form, see the register lines above; lowercase in the middle of a sentence, also as a form of address. |
 | card | tarjeta | Feminine: "Revisada", "Escrita". |
 | certificate (the HTTPS certificate Tailscale gives a computer's name) | certificado | "certificado HTTPS", as the Tailscale rows already say. |

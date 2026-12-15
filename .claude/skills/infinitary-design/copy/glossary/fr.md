@@ -61,6 +61,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | camera (a computer's own, which a card may ask for) | caméra | Feminine; macOS and Windows French say "caméra" for the computer's too. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Annuler le déplacement | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | canevas | |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
 | certificate (the HTTPS certificate Tailscale gives a computer's name) | certificat | "certificat HTTPS", as the Tailscale rows already say. |

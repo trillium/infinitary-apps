@@ -732,6 +732,9 @@ internal fun CardPage(
         if (front) { presentation = it; if (it["type"].text == "demo") CardReader.handle(CardReading.Event.ClipStarted) }
     }
     val expands: (PhoneCardPlace) -> Unit = { if (front) expansion = it }
+    // A press on the nth picture of the body opens the card canvas there; the card scrolls to where the canvas rested.
+    var canvasPicture by remember { mutableStateOf<Int?>(null) }
+    val canvases: (Int) -> Unit = { if (front) canvasPicture = it }
     val refusal by session.changesOff.collectAsState()
     // What waits in the card's field besides its words: photos from the library and the notes queued on its body. A
     // press can run a `choose` kept from an earlier composition, since a skipped `CardChoices` keeps its old callback,
@@ -1481,6 +1484,12 @@ internal fun CardPage(
                                 if (front && !card.isPast) CardSound.play(context, card.id, clip, CardBody.assets(context, session)) { session.call.on }
                             }
                             override fun expand(place: PhoneCardPlace) { expands(place) }
+                            override fun canvas(picture: Int) { canvases(picture) }
+                            override fun canvasPlace(top: Double, height: Double) {
+                                // The block comes a little under the card's top, as the iPhone brings it into the room the card shows.
+                                val room = (PhoneTheme.space4.value * density).toInt()
+                                scope.launch { scroll.scrollTo(maxOf(0, (bodyTop[0] + top * density).toInt() - room)) }
+                            }
                             override fun questioned(top: Double, height: Double) { showInBody(top, height) }
                             override fun focus(box: RectF?) { bodyFocused(box) }
                             override fun readJump(line: Int) { readAloud.jump(line) }
@@ -1610,6 +1619,12 @@ internal fun CardPage(
         }
     }
     presentation?.let { CardPresentation(it, session) { presentation = null } }
+    canvasPicture?.let { picture ->
+        CardCanvasCover(card, picture, session) { block ->
+            canvasPicture = null
+            block?.let { drawnBody.get()?.showBlock(it) }
+        }
+    }
     expansion?.let { opened ->
         CardDiagramCover(card, opened, session) { place ->
             expansion = null

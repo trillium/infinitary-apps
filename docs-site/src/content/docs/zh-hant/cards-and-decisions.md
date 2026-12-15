@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: 卡片與決定
 description: 你的大副和船員如何用卡片帶給你答案和決定，以及你要怎麼回覆。
 ---
@@ -326,6 +365,9 @@ Infinitary 不會保留卡片中的任何畫面或聲音。
 點一下畫面就能放大看，也能[指向上面的某個位置](#pointing-at-a-picture)。
 在放大檢視中，用方向鍵或兩側的箭頭可以瀏覽卡片上的每張圖片，同一個畫面的之前和之後只差一次按鍵。
 示範錄製內容會有一個播放按鈕。
+在 iPhone、iPad 或 Android 手機上，輕點卡片中的圖片會改為開啟卡片畫布：卡片的文字和圖片依電腦上的樣子排列，每張圖片保持原始大小，你可以拖移和雙指捏合來瀏覽。
+角落的小地圖可以跳到某處，按**完成**會讓卡片回到你停下的位置。
+圖表、錄影和過往卡片的圖片仍然全螢幕開啟。
 
 **風險圖。**
 卡片右上角有一張小圖，用七個面向為這個變更評分：影響範圍、行為、復原、證據、敏感度、新穎度和相依套件。

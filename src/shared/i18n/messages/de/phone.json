@@ -290,6 +290,7 @@
   "phoneLookDark": "Dunkel",
   "phoneLookDevice": "Gerät",
   "phoneLookLight": "Hell",
+  "phoneMediaCanvasLabel": "Canvas",
   "phoneMediaLoadingRecording": "Aufnahme wird geladen",
   "phoneMediaNextPicture": "Nächstes Bild",
   "phoneMediaPicturePosition": {
@@ -304,6 +305,7 @@
   "phoneMediaRecordingFinished": "Aufnahme beendet",
   "phoneMediaRecordingLoadFailed": "Diese Aufnahme konnte nicht geladen werden. Versuch es erneut, wenn {computer} in Reichweite ist.",
   "phoneMediaStopRecording": "Aufnahme stoppen",
+  "phoneMediaTitleCanvas": "Canvas der Karte",
   "phoneMediaTitleDiagram": "Diagramm der Karte",
   "phoneMediaTitlePicture": "Bild der Karte",
   "phoneMediaTitleRecording": "Aufnahme der Karte",

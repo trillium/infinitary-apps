@@ -6,6 +6,8 @@ import UIKit
 /// reveals typing, a card's body and a panel's own card on Home (INF-6926), it keeps its page at its top and brings the
 /// field into the room its scroller shows above the keyboard.
 class PhoneTypingWebView: WKWebView {
+    /// A canvas pans by this view's own scroll view, which the typing watch would hold at the top.
+    var pans = false
     /// Whether a field in the page holds the keyboard, which steps the pager and the message box aside for it, as a card's
     /// reply does (INF-2568, INF-3468), and places a foldable's pages (INF-1208's direction C).
     var onTyping: ((Bool) -> Void)?
@@ -38,7 +40,7 @@ class PhoneTypingWebView: WKWebView {
         barWatch = []
         guard on else { readTyping(hides: true); keyboardFrame = nil; return }
         if revealsTyping {
-            if offsetWatch == nil {
+            if offsetWatch == nil, !pans {
                 offsetWatch = scrollView.observe(\.contentOffset) { [weak self] scroll, _ in
                     MainActor.assumeIsolated {
                         guard scroll.contentOffset != .zero else { return }

@@ -295,6 +295,7 @@
   "phoneLookDark": "Sombre",
   "phoneLookDevice": "Appareil",
   "phoneLookLight": "Clair",
+  "phoneMediaCanvasLabel": "Canevas",
   "phoneMediaLoadingRecording": "Chargement de l’enregistrement",
   "phoneMediaNextPicture": "Image suivante",
   "phoneMediaPicturePosition": {
@@ -310,6 +311,7 @@
   "phoneMediaRecordingFinished": "Enregistrement terminé",
   "phoneMediaRecordingLoadFailed": "Cet enregistrement n’a pas pu être chargé. Réessayez quand {computer} sera à portée.",
   "phoneMediaStopRecording": "Arrêter l’enregistrement",
+  "phoneMediaTitleCanvas": "Canevas de la carte",
   "phoneMediaTitleDiagram": "Schéma de la carte",
   "phoneMediaTitlePicture": "Image de la carte",
   "phoneMediaTitleRecording": "Enregistrement de la carte",

@@ -64,6 +64,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | camera (a computer's own, which a card may ask for) | كاميرا | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | يمكنه تشغيل نائب القبطان؛ يشغّل نائب القبطان | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | إلغاء النقل | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | لوحة | |
 | captain | القبطان | The word a ship's crew uses; masculine default, addressed as "أيها القبطان". |
 | card | بطاقة | Feminine. |
 | Careful | متأنٍّ | Chosen over "حذر", which reads as wary rather than thorough. |

@@ -478,6 +478,11 @@ struct PhoneCardPane: View {
         .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
             if let request = host.expansion { CardDiagramCover(host: host, request: request, session: session) }
         }
+        // FORK-468: a press on a picture of the body opens the card canvas at that picture, which hands back the place it
+        // rested on at Done.
+        .fullScreenCover(isPresented: Binding(get: { host.canvasRequest != nil }, set: { if !$0 { host.canvasRequest = nil } })) {
+            if let request = host.canvasRequest { CardCanvasCover(host: host, at: request, session: session) }
+        }
         .photoLibrary(isPresented: $libraryOpen,
                       maxSelectionCount: PhonePictureBudget.selectionLimit(held: photos.map(\.data.count), sets: session.homeTakesPictureSets)) {
             photoSelection = $0

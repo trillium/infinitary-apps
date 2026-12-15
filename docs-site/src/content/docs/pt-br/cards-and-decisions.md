@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: Cartões e decisões
 description: Como o seu imediato e a sua tripulação trazem respostas e decisões para você em cartões, e como respondê-los.
 ---
@@ -325,6 +364,9 @@ Uma tela nova mostra só o Depois.
 Clique em uma imagem para vê-la maior e para [apontar para um lugar nela](#pointing-at-a-picture).
 Na visualização maior, as teclas de seta ou as setas nas laterais passam por todas as imagens do cartão, então o Antes e o Depois de uma tela ficam a uma tecla de distância.
 Uma gravação de demonstração tem um botão de reproduzir.
+Em um iPhone, iPad ou celular Android, tocar em uma imagem de um cartão abre no lugar a tela do cartão: as palavras e as imagens do cartão dispostas como no computador, cada imagem no seu próprio tamanho, que você percorre arrastando e pinçando.
+Um pequeno mapa no canto salta para um lugar, e **Concluir** devolve o cartão ao ponto onde você parou.
+Um diagrama, uma gravação e as imagens de um cartão passado continuam abrindo em tela cheia.
 
 **O desenho de risco.**
 No canto superior direito do cartão, um pequeno desenho avalia a mudança em sete aspectos: Alcance, Comportamento, Desfazer, Evidências, Sensibilidade, Novidade e Dependências.

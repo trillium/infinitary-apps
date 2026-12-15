@@ -64,6 +64,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | camera (a computer's own, which a card may ask for) | Kamera | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Kann deinen ersten Offizier ausführen; Führt deinen ersten Offizier aus | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Umzug abbrechen | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | Canvas | |
 | captain | Kapitän | The usual word a ship's crew uses; masculine default form, see Register. |
 | card | Karte | |
 | certificate | Zertifikat | "CA-Zertifikat" for an organization certificate. |

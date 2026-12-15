@@ -58,6 +58,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | camera (a computer's own, which a card may ask for) | 카메라 | |
 | Can run your first mate, Runs your first mate (a computer's switches) | 일등항해사를 실행할 수 있음; 일등항해사를 실행 중 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 옮기기 취소 | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | 캔버스 | |
 | captain | 선장, 선장님 | 선장님 when addressed in a sentence, 선장 in a label or the feed |
 | card | 카드 | |
 | certificate | 인증서 | An organization CA certificate in the custom API form |

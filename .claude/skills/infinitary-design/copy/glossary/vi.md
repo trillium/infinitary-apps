@@ -62,6 +62,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | camera (a computer's own, which a card may ask for) | camera | |
 | Can run your first mate, Runs your first mate (a computer's switches) | Có thể chạy thuyền phó của bạn; Chạy thuyền phó của bạn | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Hủy chuyển | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | canvas | |
 | captain | thuyền trưởng | The word a ship's crew uses; lowercase mid-sentence ("Chào mừng đến với Infinitary, thuyền trưởng."). |
 | card | thẻ | |
 | certificate (the HTTPS certificate Tailscale gives a computer's name) | chứng chỉ | "chứng chỉ HTTPS", as the Tailscale rows already say. |

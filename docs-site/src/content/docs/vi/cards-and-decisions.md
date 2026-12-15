@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: Thẻ và quyết định
 description: Cách thuyền phó và thủy thủ đoàn của bạn mang đến cho bạn câu trả lời và quyết định dưới dạng thẻ, và cách trả lời chúng.
 ---
@@ -325,6 +364,9 @@ Một màn hình mới chỉ có Sau.
 Nhấp vào một bức ảnh để xem lớn hơn, và để [chỉ vào một chỗ trên ảnh](#pointing-at-a-picture).
 Trong chế độ xem lớn, các phím mũi tên hoặc các mũi tên ở hai bên sẽ đi qua mọi ảnh trên thẻ, nên ảnh Trước và Sau của một màn hình chỉ cách nhau một phím.
 Một bản ghi minh họa có nút phát.
+Trên iPhone, iPad hoặc điện thoại Android, chạm vào một ảnh trong thẻ sẽ mở canvas của thẻ: chữ và ảnh của thẻ được bố trí như trên máy tính, mỗi ảnh ở kích thước gốc, bạn kéo và chụm hai ngón để di chuyển.
+Một bản đồ nhỏ ở góc nhảy tới một chỗ, và **Xong** đưa thẻ về đúng chỗ bạn dừng.
+Sơ đồ, bản ghi và ảnh của thẻ đã qua vẫn mở toàn màn hình.
 
 **Hình vẽ rủi ro.**
 Ở góc trên bên phải thẻ, một hình vẽ nhỏ chấm điểm thay đổi theo bảy khía cạnh: Phạm vi ảnh hưởng, Hành vi, Hoàn tác, Bằng chứng, Độ nhạy cảm, Mức độ mới và Phụ thuộc.

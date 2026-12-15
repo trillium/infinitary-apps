@@ -56,6 +56,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | camera (a computer's own, which a card may ask for) | câmera | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Pode executar seu imediato; Executa seu imediato | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar mudança | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | tela | |
 | captain | capitão | The usual word a ship's crew uses; masculine default form, see Register; lowercase in the middle of a sentence, also as a form of address. |
 | card | cartão | |
 | certificate (the HTTPS certificate Tailscale gives a computer's name) | certificado | "certificado HTTPS", as the Tailscale rows already say. |

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CARD_DEMO_TYPES,
   CARD_MEDIA_KINDS,
+  canvasOpening,
   cardMediaUrl,
   cardPictureFiles,
   cardPictureUrl,
@@ -16,7 +17,7 @@ import {
   withDrawingFaces,
 } from "./cardPictures";
 import { cardDemoSchema } from "./cards";
-import { DRAWING_SOURCE_PREFIX } from "./plugins/bridge";
+import { DRAWING_SOURCE_PREFIX, FRAME_MAX_PICTURES } from "./plugins/bridge";
 
 const served = (n: number) => cardPictureUrl(`task-1-${n.toString(16).padStart(32, "0")}`, "png");
 const png = "data:image/png;base64,iVBORw0KGgo=";
@@ -172,5 +173,32 @@ describe("demo recording names", () => {
     ]) {
       expect(isPlayableDemoSource(src), src).toBe(false);
     }
+  });
+});
+
+// FORK-468 part canvas-phones: the captain chose a card's pictures to open on the canvas on the phones.
+describe("where a phone's card canvas opens", () => {
+  const drawing =
+    DRAWING_SOURCE_PREFIX +
+    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="750" height="120"/>');
+  const group = [{ src: served(1) }, { src: drawing }, { src: png }];
+
+  it("opens at the pressed picture's place among the body's pictures", () => {
+    expect(canvasOpening(0, group, false, false)).toEqual({ picture: 0 });
+    expect(canvasOpening(2, group, false, false)).toEqual({ picture: 2 });
+  });
+
+  it("keeps the picture viewer for a drawing, a script's ask and a playable preview", () => {
+    expect(canvasOpening(1, group, false, false)).toBeUndefined();
+    expect(canvasOpening(0, group, true, false)).toBeUndefined();
+    expect(canvasOpening(0, group, false, true)).toBeUndefined();
+  });
+
+  it("keeps the picture viewer for a picture it would not show, one not there and a window of a longer set", () => {
+    expect(canvasOpening(0, [{ src: "https://example.com/x.png" }], false, false)).toBeUndefined();
+    expect(canvasOpening(5, group, false, false)).toBeUndefined();
+    const window = Array.from({ length: FRAME_MAX_PICTURES }, () => ({ src: png }));
+    expect(canvasOpening(3, window, false, false)).toBeUndefined();
+    expect(canvasOpening(3, window.slice(1), false, false)).toEqual({ picture: 3 });
   });
 });

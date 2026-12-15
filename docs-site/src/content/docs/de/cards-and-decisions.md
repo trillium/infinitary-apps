@@ -1,4 +1,43 @@
 ---
+source:
+  start:
+    "9d7e569be61670c2"
+  "#the-stack":
+    "825662c3f206eb1f"
+  "#which-project-a-card-is-about":
+    "18593b55bd1241fb"
+  "#the-list":
+    "67cce1561ba5ecb6"
+  "#side-by-side-on-a-wide-window":
+    "2de24cc20d9b6468"
+  "#notes-and-decisions":
+    "bf6b3aee1900440d"
+  "#answering-a-decision":
+    "bcfa5ef78ceec0be"
+  "#the-reply-field-and-the-thread":
+    "f631f5ce0887530a"
+  "#pointing-at-part-of-a-card":
+    "e8a0fea915178768"
+  "#pointing-at-a-picture":
+    "fcd6ef23f15f740f"
+  "#putting-a-card-aside":
+    "991e188c22a3d426"
+  "#snoozing-a-card":
+    "70db74ae00e07fc0"
+  "#maximizing-a-card":
+    "85b900b8ab9b6012"
+  "#when-a-card-no-longer-fits":
+    "7933ab3dbe226270"
+  "#finding-words-in-a-card":
+    "b8d71a7e044ef381"
+  "#links-in-a-card":
+    "258c94a7e72b5fe8"
+  "#merge-cards":
+    "95a9d05bbec70fe6"
+  "#things-only-you-can-do":
+    "3394ebb4aa65ec32"
+  "#past-cards":
+    "db44c21a731ab8a2"
 title: Karten und Entscheidungen
 description: Wie dein erster Offizier und deine Crew dir Antworten und Entscheidungen als Karten bringen und wie du sie beantwortest.
 ---
@@ -325,6 +364,9 @@ Ein neuer Bildschirm zeigt nur Nachher.
 Klick auf ein Bild, um es größer zu sehen und um [auf eine Stelle darin zu zeigen](#pointing-at-a-picture).
 In der großen Ansicht gehen die Pfeiltasten oder die Pfeile an ihren Seiten durch alle Bilder der Karte, sodass Vorher und Nachher eines Bildschirms nur eine Taste auseinanderliegen.
 Eine Demo-Aufnahme hat eine Wiedergabetaste.
+Auf einem iPhone, iPad oder Android-Telefon öffnet ein Tipp auf ein Bild in einer Karte stattdessen die Kartenfläche: die Worte und Bilder der Karte so angeordnet wie auf dem Computer, jedes Bild in seiner eigenen Größe, die du mit Ziehen und Zusammenziehen der Finger durchstöberst.
+Eine kleine Übersicht in der Ecke springt zu einer Stelle, und **Fertig** bringt die Karte dorthin zurück, wo du aufgehört hast.
+Ein Diagramm, eine Aufnahme und die Bilder einer vergangenen Karte öffnen sich weiter im Vollbild.
 
 **Die Risikozeichnung.**
 Oben rechts auf der Karte bewertet eine kleine Zeichnung die Änderung nach sieben Punkten: Reichweite, Verhalten, Rückgängig, Belege, Sensibilität, Neuheit und Abhängigkeiten.

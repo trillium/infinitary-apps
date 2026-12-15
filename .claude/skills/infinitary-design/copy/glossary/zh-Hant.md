@@ -60,6 +60,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | camera (a computer's own, which a card may ask for) | 攝影機 | |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
+| canvas (a card laid out to pan and pinch) | 畫布 | |
 | captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
 | card | 卡片 | Counter 張. |
 | certificate | 憑證 | Taiwan's word; 證書 reads as mainland in this sense. |

@@ -310,6 +310,7 @@
   "phoneLookDark": "داكن",
   "phoneLookDevice": "الجهاز",
   "phoneLookLight": "فاتح",
+  "phoneMediaCanvasLabel": "لوحة",
   "phoneMediaLoadingRecording": "جارٍ تحميل التسجيل",
   "phoneMediaNextPicture": "الصورة التالية",
   "phoneMediaPicturePosition": {
@@ -328,6 +329,7 @@
   "phoneMediaRecordingFinished": "انتهى التسجيل",
   "phoneMediaRecordingLoadFailed": "تعذّر تحميل هذا التسجيل. حاول مجددًا عندما يكون {computer} في المتناول.",
   "phoneMediaStopRecording": "إيقاف التسجيل",
+  "phoneMediaTitleCanvas": "لوحة البطاقة",
   "phoneMediaTitleDiagram": "مخطط البطاقة",
   "phoneMediaTitlePicture": "صورة البطاقة",
   "phoneMediaTitleRecording": "تسجيل البطاقة",

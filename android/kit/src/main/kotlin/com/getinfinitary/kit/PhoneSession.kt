@@ -143,6 +143,8 @@ class PhoneSession(
     private val _lastTurn = MutableStateFlow<JsonElement?>(null)
     /** The computer's last turn, with each message this phone is taking back marked taken back at the tap. */
     val lastTurn: StateFlow<JsonElement?> = _lastTurn.asStateFlow()
+    /** Answers the first mate's screen commands; the app sets its `screen` while Home shows. */
+    val windowRuns = PhoneWindowRuns()
     private var syncedTurn: JsonElement? = null
     private val _firstRun = MutableStateFlow<PhoneFirstRun?>(null)
     /** The computer's first-run state, which says whether Home's empty stage greets with its starters. */
@@ -819,6 +821,8 @@ class PhoneSession(
             "live" -> when (frame["channel"].text) {
                 PhoneContract.callLive -> PhoneCallLive.read(frame["payload"])?.let { (id, live) -> call.heard(id, live) }
                 "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
+                // The first mate hands this phone a screen command; the answer goes back by `inf:view:answer`.
+                "inf:view:ask" -> frame["payload"]?.let(::answerWindowRun)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
                 // The home checks a move's addresses from this phone before the move (`home-move-reach-phone`).
@@ -836,6 +840,16 @@ class PhoneSession(
             }
             // Later frame kinds do not widen what this phone sends.
             else -> {}
+        }
+    }
+
+    /** Answers the first mate's `inf:window:run` or `inf:window:commands` as this phone's screens do. */
+    private fun answerWindowRun(ask: JsonElement) {
+        val id = ask["id"].text ?: return
+        val channel = ask["channel"].text ?: return
+        val result = windowRuns.answer(channel, ask["args"].list)
+        scope.launch {
+            runCatching { change(PhoneCardRequest.`viewAnswer`, listOf(JsonPrimitive(id), PhoneJson.obj("ok" to JsonPrimitive(true), "result" to result))) }
         }
     }
 

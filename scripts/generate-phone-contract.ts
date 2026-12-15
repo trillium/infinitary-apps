@@ -114,6 +114,8 @@ const cardRequests = {
   file: "inf:cards:file",
   // The card this phone shows in front, which a program reads (docs/screens.md).
   screenShown: "inf:screens:shown",
+  // A window run asked of this phone (`window-run-phone.md`): its answer to the ask by the ask's id.
+  viewAnswer: "inf:view:answer",
 };
 for (const channel of Object.values(cardRequests)) {
   if (contract.requests[channel]?.reach !== "views") throw new Error(`The phone cannot ask ${channel}`);
@@ -508,7 +510,28 @@ try {
   const { HOME_ROUTES_LIVE } = await runner.import<typeof import("../src/shared/standby.ts")>(join(REPO_ROOT, "src/shared/standby.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${standbyPhone.STANDBY_PHONE_CHANGE}.md`))) throw new Error(`No contract change ${standbyPhone.STANDBY_PHONE_CHANGE}`);
   const standbyEnum = `\npublic enum PhoneStandbyContract {\n    public static let change = ${JSON.stringify(standbyPhone.STANDBY_PHONE_CHANGE)}\n    public static let path = ${JSON.stringify(standbyPhone.STANDBY_PHONE_PATH)}\n    public static let maxFrameBytes = ${standbyPhone.STANDBY_PHONE_FRAME_BYTES}\n    public static let offer = ${JSON.stringify(standbyPhone.STANDBY_PHONE_OFFER)}\n    public static let takeOver = ${JSON.stringify(standbyPhone.STANDBY_PHONE_TAKE_OVER)}\n    public static let routes = ${JSON.stringify(HOME_ROUTES_LIVE)}\n}\n`;
-  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum;
+  // `window-run-phone.md`: the commands a phone answers for a window run, their ids, words and what each does, from the
+  // shared table so a phone copies no id; labels are the catalog's English, since the answer is read in a terminal.
+  const windowRun = await runner.import<typeof import("../src/shared/windowRun.ts")>(join(REPO_ROOT, "src/shared/windowRun.ts"));
+  const commandWords = JSON.parse(readFileSync(join(REPO_ROOT, "src/shared/i18n/messages/en/command.json"), "utf8")) as Record<string, string>;
+  const phoneCommands = Object.entries(windowRun.PHONE_WINDOW_COMMANDS).map(([id, entry]) => {
+    const key = `command${id.split(/[.-]/).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("")}`;
+    const label = commandWords[key];
+    if (typeof label !== "string") throw new Error(`No English words ${key} for the phone command ${id}`);
+    const takes = (windowRun.WINDOW_TARGETS as Record<string, string>)[id] ?? null;
+    return { id, label, does: entry.does as string, takes, android: entry.android };
+  });
+  const phoneRunWords = Object.entries({
+    ...windowRun.PHONE_RUN_WORDS,
+    ran: windowRun.WINDOW_RUN_WORDS.ran,
+    wouldPress: windowRun.WINDOW_RUN_WORDS.wouldPress,
+    notAPress: windowRun.WINDOW_RUN_WORDS.notAPress("{command}"),
+    notRun: windowRun.WINDOW_RUN_WORDS.notRun("{command}"),
+    takesNoTarget: windowRun.WINDOW_RUN_WORDS.takesNoTarget("{command}"),
+  });
+  const actionCase = (does: string) => does.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  const windowRunEnum = `\npublic enum PhoneWindowRun {\n    public static let change = ${JSON.stringify(windowRun.WINDOW_RUN_PHONE_CHANGE)}\n    public enum Action: String, Sendable {\n${windowRun.PHONE_WINDOW_ACTIONS.map((does) => `        case ${actionCase(does)} = ${JSON.stringify(does)}`).join("\n")}\n    }\n    public struct Command: Sendable, Equatable {\n        public let id: String\n        public let label: String\n        public let does: Action\n        public let takes: String?\n        public let android: Bool\n    }\n    public static let commands: [Command] = [\n${phoneCommands.map((command) => `        Command(id: ${JSON.stringify(command.id)}, label: ${JSON.stringify(command.label)}, does: .${actionCase(command.does)}, takes: ${command.takes === null ? "nil" : JSON.stringify(command.takes)}, android: ${command.android})`).join(",\n")}\n    ]\n    public enum Words {\n${phoneRunWords.map(([name, words]) => `        public static let ${name} = ${JSON.stringify(words)}`).join("\n")}\n    }\n}\n`;
+  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum + windowRunEnum;
   if (process.argv.includes("--check")) {
     if (readFileSync(path, "utf8") !== generated) throw staleGeneratedFile(relative(REPO_ROOT, path), "node scripts/generate-phone-contract.ts");
   } else writeFileSync(path, generated);
@@ -724,9 +747,10 @@ try {
     ktConst("maxFrameBytes", standbyPhone.STANDBY_PHONE_FRAME_BYTES), ktConst("offer", standbyPhone.STANDBY_PHONE_OFFER),
     ktConst("takeOver", standbyPhone.STANDBY_PHONE_TAKE_OVER), ktConst("routes", HOME_ROUTES_LIVE),
   ].join("\n")}\n}\n`;
+  const ktWindowRun = `\nobject PhoneWindowRun {\n${ktConst("change", windowRun.WINDOW_RUN_PHONE_CHANGE)}\n    enum class Action(val raw: String) {\n${windowRun.PHONE_WINDOW_ACTIONS.map((does) => `        ${actionCase(does).replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}(${kt(does)})`).join(",\n")};\n    }\n    data class Command(val id: String, val label: String, val does: Action, val takes: String?, val android: Boolean)\n    val commands: List<Command> = listOf(\n${phoneCommands.map((command) => `        Command(${kt(command.id)}, ${kt(command.label)}, Action.${actionCase(command.does).replace(/[A-Z]/g, (letter) => `_${letter}`).toUpperCase()}, ${command.takes === null ? "null" : kt(command.takes)}, ${command.android})`).join(",\n")},\n    )\n${phoneRunWords.map(([name, words]) => `    val ${name}: String = ${kt(words)}`).join("\n")}\n}\n`;
   keepGenerated(
     `${ANDROID_KIT}/PhoneContract.generated.kt`,
-    `${ktHeader("scripts/generate-phone-contract.ts", "docs/contract.json, the computer's word owners and the message catalog", "kit")}\n${ktContract}\n${ktFeed}${ktCardRequests}${ktRequests}${ktRefusals}${ktLimits}${ktGroups}${ktRowWords}${ktRowMoves}${ktRecordWords}${ktPastWords}${ktSsh}${ktAddressRule}${ktDiagnostics}${ktDecision}${ktGoogle}${ktPanel}${ktStandby}`,
+    `${ktHeader("scripts/generate-phone-contract.ts", "docs/contract.json, the computer's word owners and the message catalog", "kit")}\n${ktContract}\n${ktFeed}${ktCardRequests}${ktRequests}${ktRefusals}${ktLimits}${ktGroups}${ktRowWords}${ktRowMoves}${ktRecordWords}${ktPastWords}${ktSsh}${ktAddressRule}${ktDiagnostics}${ktDecision}${ktGoogle}${ktPanel}${ktStandby}${ktWindowRun}`,
     "node scripts/generate-phone-contract.ts",
   );
   keepGenerated(`${ANDROID_APP}/PhoneCardWords.generated.kt`, await phoneCardWordsKotlin(runner), "node scripts/generate-phone-contract.ts");

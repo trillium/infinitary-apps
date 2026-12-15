@@ -58,6 +58,8 @@ extension EnvironmentValues {
     /// it, or straight to its record.
     struct PointTask: Equatable { let id: String; let record: Bool }
     var pointTask: PointTask?
+    /// FORK-446: where the first mate's window commands reach this phone's screens.
+    @ObservationIgnored lazy var runs = PhoneRunBridge(context: self)
     /// INF-3830 piece 3: a card Home brings forward, the computer's or one of a panel's own (`PhonePanelsModel`).
     var showOnHome: String?
     /// INF-1208's direction C: Tasks shows a record in the panel's place, so the sidebar's picker makes way for its back.
@@ -515,6 +517,13 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             guard key != nil, tasks != nil else { return }
             if paged { rail = .tasks; restoreCard() } else { selection = .tasks }
         }
+        // FORK-446: the first mate's window commands reach Home, the message box and Tasks through here.
+        .onAppear {
+            messageContext.runs.session = session
+            session.windowRuns.screen = messageContext.runs
+            messageContext.runs.goHome = { selection = .home }
+        }
+        .onDisappear { messageContext.runs.goHome = nil }
         .onChange(of: paged, initial: true) { _, paged in messageContext.cardSizeOffered = paged }
         .onChange(of: composerOnTop, initial: true) { _, top in messageContext.pencilRoom = top }
         // The Pencil's move rule hears each field's focus and what gave it, and iPadOS's own reading on each return.

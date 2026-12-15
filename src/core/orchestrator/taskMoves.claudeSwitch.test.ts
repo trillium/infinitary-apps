@@ -421,6 +421,7 @@ describe("the Claude switch card's Move", () => {
           servedChoice: () => ({ model: currentModel, slot: "medium" as const, named: false }),
           servedProvider: () => currentModel.provider,
           holdsAtALevel: () => true,
+          modelRuleStops: () => false,
           reasoningChoice: () => undefined,
           recordNamedAccountless: () => {},
         }) as never,

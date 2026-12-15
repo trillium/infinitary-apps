@@ -118,6 +118,21 @@ export function phoneScreensControls(core: Core) {
       const { command, target } = JSON.parse(body) as { command: string; target?: string };
       return call("window_run", { command, screen: "iphone", ...(target ? { target } : {}) });
     },
+    /**
+     * The first mate's own run, sent through the core's `inf:window:run` and not the connector's tool, which asks the
+     * phone a dry question and presses in the core: this one reaches the phone's own press.
+     */
+    async "run-real"(body: string) {
+      const { command, target } = JSON.parse(body) as { command: string; target?: string };
+      const answer = (await core.dispatch("inf:window:run", [
+        command,
+        false,
+        "iphone",
+        target ?? null,
+        false,
+      ] as never)) as { ran: boolean; message: string };
+      return { ran: answer.ran ? "yes" : "no", message: answer.message };
+    },
     /** The frame the connector's press sends before it presses `button` on `card`, held until `release`. */
     press(body: string) {
       const { card, button } = JSON.parse(body) as { card: string; button: string };

@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "ملاحظة";
 "uiCardKindTask" = "مهمة";
 "uiCardListLabel" = "بطاقات تنتظرك";
+"uiCardListNoProject" = "بلا مشروع";
 "uiCardListShow" = "القائمة";
 "uiCardListStack" = "الكومة";
 "uiCardListTitle" = "بانتظارك";

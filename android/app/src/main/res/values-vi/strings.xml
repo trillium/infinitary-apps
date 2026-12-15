@@ -7452,6 +7452,7 @@
         <item quantity="other">%1$s thẻ</item>
     </plurals>
     <string name="uiCardListLabel">Các thẻ đang chờ bạn</string>
+    <string name="uiCardListNoProject">Không thuộc dự án nào</string>
     <string name="uiCardListShow">Danh sách</string>
     <string name="uiCardListStack">Xếp chồng</string>
     <string name="uiCardListTitle">Đang chờ bạn</string>

@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "お知らせ";
 "uiCardKindTask" = "タスク";
 "uiCardListLabel" = "対応を待つカード";
+"uiCardListNoProject" = "プロジェクトなし";
 "uiCardListShow" = "リスト";
 "uiCardListStack" = "スタック";
 "uiCardListTitle" = "あなた待ち";

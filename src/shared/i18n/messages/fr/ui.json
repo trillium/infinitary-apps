@@ -24,6 +24,7 @@
     "other": "{count} cartes"
   },
   "uiCardListLabel": "Cartes qui vous attendent",
+  "uiCardListNoProject": "Aucun projet",
   "uiCardListShow": "Liste",
   "uiCardListStack": "Pile",
   "uiCardListTitle": "En attente de vous",

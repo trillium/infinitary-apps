@@ -1,6 +1,6 @@
 import { CARD_LEAVE } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
-import { formatDate, formatTime } from "@shared/i18n/format";
+import { formatDate, formatNumber, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
 import {
@@ -23,16 +23,19 @@ import { StatusDot } from "../../design/core/StatusDot";
 import { TaskPriorityMark } from "../../design/core/TaskPriorityMark";
 import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
+import { boardPlaces, useProjectFocus } from "../projectFocus";
 import { snoozedUntilWords } from "../snoozeWords";
-import { isHeldEntry, pagedIndex, type StackEntry } from "../stack";
+import { isHeldEntry, type StackEntry } from "../stack";
 import { useTaskKeyNames } from "../taskKeyNames";
+import { type ListGroup, listOrder, steppedRow } from "./cardListGroups";
 import "./cardList.css";
 
 /**
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
  * (one row each in the pager's order: 44 px in a window, two lines below
- * 640 px), and the cards put aside folded at its foot, all within the room
+ * 640 px; under a heading per project while they are about two projects or
+ * more, `cardListGroups.ts`), and the cards put aside folded at its foot, all within the room
  * the stage gives a card (`CARD_MAX_HEIGHT`). The head's minus is a Tab stop
  * before the listbox; F6 lands on the listbox's lit row (`cardIndex`), so the
  * window's card commands act on it, and opening a row shows that entry in
@@ -174,6 +177,9 @@ export function CardList({
   const touchOnly = useTouchOnly();
   // A row's task can reach the board after the list drew; its key then widens the column.
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
+  // Each board read can move a row's project, and names each group's.
+  const { projectNames } = useProjectFocus();
+  const { groups, order } = listOrder(entries, boardPlaces);
   const listRef = useRef<HTMLDivElement>(null);
   const [asideOpen, setAsideOpen] = useState(false);
   const rowId = useId();
@@ -198,24 +204,28 @@ export function CardList({
 
   useLayoutEffect(() => {
     const row = listRef.current?.querySelector<HTMLElement>(`[data-list-index="${litIndex}"]`);
+    // A group's first row brings its heading into sight first, so a row
+    // stepped onto never shows without the project it sits under.
+    const head = row?.previousElementSibling;
+    if (head?.hasAttribute("data-card-list-group-head")) head.scrollIntoView({ block: "nearest" });
     row?.scrollIntoView({ block: "nearest" });
   }, [litIndex]);
 
   // ↓ and ↑ go round past either end, as the pager's arrows do (INF-4541),
   // so neither they nor a key given Move down or Move up, which presses
-  // them, dead-ends on the first or last row.
+  // them, dead-ends on the first or last row. Every key moves in the order
+  // the rows are drawn, group by group.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.nativeEvent.isComposing) return;
-    const last = entries.length - 1;
     const to =
       event.key === "ArrowDown"
-        ? pagedIndex(litIndex, entries.length, 1)
+        ? steppedRow(order, litIndex, 1)
         : event.key === "ArrowUp"
-          ? pagedIndex(litIndex, entries.length, -1)
+          ? steppedRow(order, litIndex, -1)
           : event.key === "Home"
-            ? 0
+            ? (order[0] ?? null)
             : event.key === "End"
-              ? last
+              ? (order[order.length - 1] ?? null)
               : null;
     if (to !== null) {
       event.preventDefault();
@@ -226,6 +236,26 @@ export function CardList({
       event.preventDefault();
       onOpen(litIndex);
     }
+  };
+
+  const row = (index: number) => {
+    const entry = entries[index];
+    if (!entry) return null;
+    return (
+      <ListRow
+        key={entry.id}
+        id={optionId(index)}
+        entry={entry}
+        index={index}
+        lit={index === litIndex}
+        fresh={unreadIds.includes(entry.id)}
+        working={workingIds.includes(entry.id)}
+        phone={phone}
+        onPress={() => onOpen(index)}
+        onPutAside={() => onPutAside(entry)}
+        onDone={onDone}
+      />
+    );
   };
 
   return (
@@ -291,21 +321,22 @@ export function CardList({
             padding: "var(--space-1) 0",
           }}
         >
-          {entries.map((entry, index) => (
-            <ListRow
-              key={entry.id}
-              id={optionId(index)}
-              entry={entry}
-              index={index}
-              lit={index === litIndex}
-              fresh={unreadIds.includes(entry.id)}
-              working={workingIds.includes(entry.id)}
-              phone={phone}
-              onPress={() => onOpen(index)}
-              onPutAside={() => onPutAside(entry)}
-              onDone={onDone}
-            />
-          ))}
+          {groups
+            ? groups.map((group, at) => (
+                <ListGroupRows
+                  key={group.projectId ?? ""}
+                  group={group}
+                  name={
+                    group.projectId === null
+                      ? m.uiCardListNoProject()
+                      : (projectNames.get(group.projectId) ?? group.projectId)
+                  }
+                  first={at === 0}
+                >
+                  {group.indices.map(row)}
+                </ListGroupRows>
+              ))
+            : entries.map((_, index) => row(index))}
         </div>
         {aside.length > 0 && (
           <div
@@ -593,6 +624,60 @@ export function CardListHead({
           {minusIcon}
         </svg>
       </IconButton>
+    </div>
+  );
+}
+
+/**
+ * One project's rows under its heading: the design system's micro label
+ * naming the project, and its count in mono, both lined up with the rows'
+ * kind chips. The group names the rows to a reader; the heading is drawn
+ * for the eye alone, so the listbox's options stay its only stops.
+ */
+function ListGroupRows({
+  group,
+  name,
+  first,
+  children,
+}: {
+  group: ListGroup;
+  name: string;
+  first: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a listbox's group of options, not a form's
+    <div role="group" aria-label={name} data-card-list-group={group.projectId ?? ""}>
+      <div
+        aria-hidden="true"
+        data-card-list-group-head=""
+        style={{
+          display: "flex",
+          alignItems: "baseline",
+          gap: "var(--space-2)",
+          // The row's start padding, its dot and the gap after it, so the
+          // heading starts where the rows' kind chips do.
+          padding: `${first ? "var(--space-2)" : "var(--space-4)"} var(--space-3) var(--space-1) calc(var(--space-4) + 6px + var(--space-3))`,
+          fontSize: "var(--text-xs)",
+          color: "var(--fg-3)",
+        }}
+      >
+        <span
+          style={{
+            ...ellipsis,
+            minWidth: 0,
+            fontWeight: 500,
+            letterSpacing: "var(--tracking-label)",
+            textTransform: "uppercase",
+          }}
+        >
+          {name}
+        </span>
+        <span style={{ flexShrink: 0, fontFamily: "var(--font-mono)" }}>
+          {formatNumber(group.indices.length)}
+        </span>
+      </div>
+      {children}
     </div>
   );
 }

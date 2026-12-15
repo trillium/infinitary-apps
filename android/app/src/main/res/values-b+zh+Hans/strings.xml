@@ -7452,6 +7452,7 @@
         <item quantity="other">%1$s 张卡片</item>
     </plurals>
     <string name="uiCardListLabel">等你处理的卡片</string>
+    <string name="uiCardListNoProject">无项目</string>
     <string name="uiCardListShow">列表</string>
     <string name="uiCardListStack">卡片堆</string>
     <string name="uiCardListTitle">等你处理</string>

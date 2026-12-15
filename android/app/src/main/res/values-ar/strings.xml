@@ -8622,6 +8622,7 @@
         <item quantity="other">%1$s بطاقة</item>
     </plurals>
     <string name="uiCardListLabel">بطاقات تنتظرك</string>
+    <string name="uiCardListNoProject">بلا مشروع</string>
     <string name="uiCardListShow">القائمة</string>
     <string name="uiCardListStack">الكومة</string>
     <string name="uiCardListTitle">بانتظارك</string>

@@ -20,6 +20,7 @@
     "other": "카드 {count}개"
   },
   "uiCardListLabel": "기다리는 카드",
+  "uiCardListNoProject": "프로젝트 없음",
   "uiCardListShow": "목록",
   "uiCardListStack": "스택",
   "uiCardListTitle": "선장님을 기다림",

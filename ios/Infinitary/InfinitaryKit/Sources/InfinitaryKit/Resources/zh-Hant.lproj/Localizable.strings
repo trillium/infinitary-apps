@@ -6748,6 +6748,7 @@
 "uiCardKindNote" = "筆記";
 "uiCardKindTask" = "任務";
 "uiCardListLabel" = "等你處理的卡片";
+"uiCardListNoProject" = "沒有專案";
 "uiCardListShow" = "清單";
 "uiCardListStack" = "卡片堆";
 "uiCardListTitle" = "等你處理";

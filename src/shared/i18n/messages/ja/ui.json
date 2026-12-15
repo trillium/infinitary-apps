@@ -20,6 +20,7 @@
     "other": "{count}枚のカード"
   },
   "uiCardListLabel": "対応を待つカード",
+  "uiCardListNoProject": "プロジェクトなし",
   "uiCardListShow": "リスト",
   "uiCardListStack": "スタック",
   "uiCardListTitle": "あなた待ち",

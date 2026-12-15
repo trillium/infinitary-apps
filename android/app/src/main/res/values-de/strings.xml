@@ -7686,6 +7686,7 @@
         <item quantity="other">%1$s Karten</item>
     </plurals>
     <string name="uiCardListLabel">Karten, die auf dich warten</string>
+    <string name="uiCardListNoProject">Kein Projekt</string>
     <string name="uiCardListShow">Liste</string>
     <string name="uiCardListStack">Stapel</string>
     <string name="uiCardListTitle">Wartet auf dich</string>

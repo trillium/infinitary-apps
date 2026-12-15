@@ -8154,6 +8154,7 @@
         <item quantity="other">%1$s карточки</item>
     </plurals>
     <string name="uiCardListLabel">Карточки, которые ждут вас</string>
+    <string name="uiCardListNoProject">Без проекта</string>
     <string name="uiCardListShow">Список</string>
     <string name="uiCardListStack">Стопка</string>
     <string name="uiCardListTitle">Ждут вас</string>

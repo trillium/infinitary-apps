@@ -6183,6 +6183,7 @@
   {"said":{"m":"uiCardListCount","a":{"count":2}},"words":"2 cards"},
   {"said":{"m":"uiCardListCount","a":{"count":1234}},"words":"1,234 cards"},
   {"said":{"m":"uiCardListLabel"},"words":"Cards waiting on you"},
+  {"said":{"m":"uiCardListNoProject"},"words":"No project"},
   {"said":{"m":"uiCardListShow"},"words":"List"},
   {"said":{"m":"uiCardListStack"},"words":"Stack"},
   {"said":{"m":"uiCardListTitle"},"words":"Waiting on you"},

@@ -6987,6 +6987,7 @@ object PhoneMessages {
     fun `uiCardListAside`(`count`: Int): String = PhoneWords.format("uiCardListAside", listOf(`count`), count = `count`)
     fun `uiCardListCount`(`count`: Int): String = PhoneWords.format("uiCardListCount", listOf(`count`), count = `count`)
     fun `uiCardListLabel`(): String = PhoneWords.format("uiCardListLabel", listOf())
+    fun `uiCardListNoProject`(): String = PhoneWords.format("uiCardListNoProject", listOf())
     fun `uiCardListShow`(): String = PhoneWords.format("uiCardListShow", listOf())
     fun `uiCardListStack`(): String = PhoneWords.format("uiCardListStack", listOf())
     fun `uiCardListTitle`(): String = PhoneWords.format("uiCardListTitle", listOf())

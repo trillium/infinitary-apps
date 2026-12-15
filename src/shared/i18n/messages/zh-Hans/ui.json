@@ -20,6 +20,7 @@
     "other": "{count} 张卡片"
   },
   "uiCardListLabel": "等你处理的卡片",
+  "uiCardListNoProject": "无项目",
   "uiCardListShow": "列表",
   "uiCardListStack": "卡片堆",
   "uiCardListTitle": "等你处理",

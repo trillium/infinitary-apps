@@ -198436,6 +198436,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cards waiting on you`;
   }
+  function uiCardListNoProject() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلا مشروع`;
+      case "de":
+        return `Kein Projekt`;
+      case "es":
+        return `Sin proyecto`;
+      case "fr":
+        return `Aucun projet`;
+      case "ja":
+        return `プロジェクトなし`;
+      case "ko":
+        return `프로젝트 없음`;
+      case "pt-BR":
+        return `Sem projeto`;
+      case "ru":
+        return `Без проекта`;
+      case "vi":
+        return `Không thuộc dự án nào`;
+      case "zh-Hans":
+        return `无项目`;
+      case "zh-Hant":
+        return `沒有專案`;
+      case "en-XA":
+        return `[Ñö þŕöĵéçţ ~~~~]`;
+      case "ar-XB":
+        return `‮No project‬`;
+    }
+    return `No project`;
+  }
   function uiCardListShow() {
     switch (currentLanguage()) {
       case "ar":
@@ -214115,6 +214146,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     uiCardListAside,
     uiCardListCount,
     uiCardListLabel,
+    uiCardListNoProject,
     uiCardListShow,
     uiCardListStack,
     uiCardListTitle,
@@ -220107,6 +220139,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "uiCardListAside": ["count"],
     "uiCardListCount": ["count"],
     "uiCardListLabel": [],
+    "uiCardListNoProject": [],
     "uiCardListShow": [],
     "uiCardListStack": [],
     "uiCardListTitle": [],

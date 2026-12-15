@@ -45,6 +45,8 @@ function setup(options: {
   accountUntil?: number;
   /** Levels in Settings that place OPUS and GPT only, while an account also serves OFF_LEVEL. */
   levels?: boolean;
+  /** With levels, a free premium model, which only a premium request reaches, is one of them. */
+  premiumFree?: boolean;
 }) {
   const db = openInMemoryDatabase();
   const settings = new SettingsStore(db);
@@ -87,7 +89,14 @@ function setup(options: {
             routable: (pooled: { provider: string; id: string }[]) => ({
               models: pooled
                 .filter((model) => [OPUS.id, GPT.id].includes(model.id))
-                .map((model) => ({ ...model, slot: "medium" })),
+                .map((model) => ({ ...model, slot: "medium" }))
+                .concat(
+                  options.premiumFree
+                    ? pooled
+                        .filter((model) => model.id === OFF_LEVEL.id)
+                        .map((model) => ({ ...model, slot: "premium" }))
+                    : [],
+                ),
               note: "levels",
               placed: true,
               rung: "placed",
@@ -318,6 +327,19 @@ describe("a model's own Use when rule in routing", () => {
     expect(result.useWhenOnly).toBe(true);
     expect(result.useWhenUntil).toBe(at(23));
     expect(result.useWhenCause).toBe("models");
+  });
+
+  // R7: the engine never takes a premium model for a medium task, so it is not one left.
+  it("waits and says until when while a free premium model sits beside held models of the task's own ladder", () => {
+    const { preview } = setup({
+      rules: { [key(OPUS)]: NIGHTS, [key(GPT)]: NIGHTS },
+      levels: true,
+      premiumFree: true,
+    });
+    const { result } = preview(UNCLEAR);
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenOnly).toBe(true);
+    expect(result.useWhenUntil).toBe(at(23));
   });
 
   it("does not wait while a model the levels place can still take the task", () => {

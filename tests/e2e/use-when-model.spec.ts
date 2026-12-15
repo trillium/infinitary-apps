@@ -11,7 +11,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { launchSignedInClaude } from "./claudeAccount";
 import { launchClaudeCrew } from "./claudeCrew";
-import type { LaunchedApp } from "./launch";
+import { type LaunchedApp, SHORT_TICK } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
@@ -37,7 +37,10 @@ const around = (message: string) => message.split(HOLE) as [string, string];
  * Use when on a model (FORK-223's part model-rules, docs/use-when.md, "On a
  * model"): in the built app, a rule saved through the real main process holds
  * a model now, and the model's panel in Settings, Intelligence, Models says
- * what holds it and why, reached by keys.
+ * what holds it and why, reached by keys; a task's Why this model lists the
+ * model a rule passed over; and a task the app starts waits while every
+ * model's rule holds it, starts by itself once one allows it, and moves to
+ * another model at its next turn once its own is held.
  */
 
 test("a model's Use when rule saved in the app holds it and its panel names the rule", async () => {
@@ -211,9 +214,9 @@ test("a task's Why this model lists the model a rule passed over, and a named ta
   }
 });
 
-test("a task the app starts waits while every slotted model's rule holds it, and starts by itself once one allows it", async () => {
-  test.setTimeout(8 * 60_000);
-  const launched = await launchClaudeCrew();
+test("a task the app starts waits while every slotted model's rule holds it, starts by itself once one allows it, and moves to another model at its next turn once its own is held", async () => {
+  test.setTimeout(4 * 60_000);
+  const launched = await launchClaudeCrew({ env: SHORT_TICK });
   try {
     const { page } = launched;
     const slotted = (await page.evaluate(() => window.infinitary.models.slots())).models
@@ -261,9 +264,8 @@ test("a task the app starts waits while every slotted model's rule holds it, and
     const allowed = `${CLAUDE.provider}/${CLAUDE.id}`;
     await page.evaluate((id) => window.infinitary.models.setUseWhen(id, null), allowed);
     // No first mate turn is sent: the waiting task starts on the model whose rule opened.
-    // The start retries on the host's one-minute tick.
-    await expect(startedLine(page, key)).toBeVisible({ timeout: 150_000 });
-    await expect.poll(modelOf, { timeout: 150_000 }).toBe(allowed);
+    await expect(startedLine(page, key)).toBeVisible({ timeout: 60_000 });
+    await expect.poll(modelOf, { timeout: 60_000 }).toBe(allowed);
 
     // The running task's model is held again and another opens: its next turn moves there.
     const other = slotted.find((id) => id !== allowed && id.startsWith(`${CLAUDE.provider}/`));
@@ -286,7 +288,7 @@ test("a task the app starts waits while every slotted model's rule holds it, and
       taskId,
       "keep going",
     ] as const);
-    await expect.poll(modelOf, { timeout: 150_000 }).toBe(other);
+    await expect.poll(modelOf, { timeout: 60_000 }).toBe(other);
   } finally {
     await launched.close();
   }

@@ -24,6 +24,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.longClick
+
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -1546,4 +1548,53 @@ class PhoneScreensTest : PhoneScreenFixture() {
     @Test @Config(fontScale = 2.0f) fun messageBoxAtTwiceTheTextSize() = pictureMessageBoxAndConversation("text-200")
     @Test @Config(qualifiers = WIDE) fun messageBoxOnAWideTablet() = pictureMessageBoxAndConversation("wide")
 
+
+    /** The first mate's `inf:view:ask` live frame, as the core sends it to this phone. */
+    private fun ask(computer: StandInComputer, id: String, vararg words: Any?) = computer.frame(
+        "t" to "live", "channel" to "inf:view:ask",
+        "payload" to mapOf("id" to id, "deviceId" to "phone-1", "channel" to "inf:window:run", "args" to words.toList()),
+    )
+
+    private fun answerTo(computer: StandInComputer, id: String): JsonElement {
+        until { computer.invokes.any { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id } }
+        return computer.invokes.last { it["channel"].text == PhoneCardRequest.`viewAnswer`.raw && it["args"].list[0].text == id }["args"].list[1]["result"]!!
+    }
+
+    /** FORK-446: next card, over the real session and Home, pages the row as the chevron does and answers by `inf:view:answer`. */
+    @Test fun aWindowRunNextCardPagesHomeAndIsAnswered() {
+        val computer = StandInComputer()
+        inReach(computer)
+        compose.onNodeWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "1", `total` = "2")).assertIsDisplayed()
+        ask(computer, "ask-7", "cards.next")
+        val result = answerTo(computer, "ask-7")
+        assertEquals("ran", result["message"].text)
+        until { compose.onAllNodesWithText(PhoneMessages.`phoneCardsPagerPosition`(`position` = "2", `total` = "2")).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** With no card up the crew scene replaces the row, and the run still answers in the table's words. */
+    @Test fun aWindowRunOnAnEmptyHomeSaysNoCardIsShown() {
+        val computer = StandInComputer()
+        inReach(computer, cards = JsonArray(emptyList()))
+        ask(computer, "ask-8", "cards.next")
+        assertEquals(com.getinfinitary.kit.PhoneWindowRun.noCardShown, answerTo(computer, "ask-8")["message"].text)
+    }
+
+    /** A dry Decline names the button a tap would press, and a card with none is told so. */
+    @Test fun aWindowRunDryDeclineNamesTheShownCardsNoButton() {
+        val card = PhoneJson.obj(
+            "id" to JsonPrimitive("c-two"), "title" to JsonPrimitive("Book the crane"), "author" to JsonPrimitive("firstmate"),
+            "body" to JsonPrimitive("<p>Thursday.</p>"),
+            "actions" to JsonArray(listOf(
+                PhoneJson.obj("id" to JsonPrimitive("later"), "label" to JsonPrimitive("Ask again later"), "declines" to JsonPrimitive(true)),
+                PhoneJson.obj("id" to JsonPrimitive("book"), "label" to JsonPrimitive("Book"), "default" to JsonPrimitive(true)),
+            )),
+            "lifecycleId" to JsonPrimitive("life-2"), "offerId" to JsonPrimitive("offer-2"),
+        )
+        val computer = StandInComputer()
+        inReach(computer, cards = JsonArray(listOf(card)))
+        ask(computer, "ask-9", "cards.decline", false, "here", null, true)
+        val result = answerTo(computer, "ask-9")
+        assertEquals("would press", result["message"].text)
+        assertEquals("later", result["press"]["action"].text)
+    }
 }

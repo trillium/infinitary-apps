@@ -728,6 +728,7 @@ public enum PhoneWindowRun {
         public static let targetTask = "a task's key"
         public static let noTarget = "No card is named {target}. window run goes to one by its id."
         public static let noTask = "No task is named {target}. window run goes to one by its key."
+        public static let notOnHome = "{target} is not on the phone's Home now, so it cannot be shown."
         public static let noCardShown = "No card is shown on the phone."
         public static let noOtherCard = "No other card is open on the phone."
         public static let noRecord = "No task's record is shown on the phone."

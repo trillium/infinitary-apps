@@ -9,6 +9,7 @@ import Testing
     var messageBoxAvailable = true
     var changeRefusal: String?
     var tasks = ["FORK-1"]
+    var putAside: Set<String> = []
     var moves: [String] = []
     var buttons: [PhoneRunButton.Kind: PhoneRunButton] = [
         .done: PhoneRunButton(kind: .done, card: "a", action: nil),
@@ -16,12 +17,19 @@ import Testing
     ]
     func canShow(card id: String) -> Bool { openCards.contains(id) }
     func page(_ delta: Int) { moves.append("page \(delta)") }
-    func show(card id: String) { moves.append("card \(id)") }
-    func show(task key: String) -> Bool { if tasks.contains(key) { moves.append("task \(key)"); return true }; return false }
+    func show(card id: String) -> PhoneRunGo {
+        if putAside.contains(id) { return .refused(PhoneWindowRun.Words.notOnHome) }
+        moves.append("card \(id)"); return .went
+    }
+    func show(task key: String) async -> PhoneRunGo {
+        if tasks.contains(key) { moves.append("task \(key)"); return .went }
+        return key == "FORK-LATE" ? .refused(PhoneWindowRun.Words.notRun) : .none
+    }
     func show(tab id: String) { moves.append("tab \(id)") }
     func focusMessageBox() { moves.append("message") }
     func button(_ kind: PhoneRunButton.Kind) -> PhoneRunButton? { buttons[kind] }
-    func press(_ button: PhoneRunButton) async -> String? { moves.append("press \(button.card) \(button.action ?? "-")"); return nil }
+    var pressRefusal: String?
+    func press(_ button: PhoneRunButton) async -> String? { if let pressRefusal { return pressRefusal }; moves.append("press \(button.card) \(button.action ?? "-")"); return nil }
 }
 
 @MainActor private func ask(_ runs: PhoneWindowRuns, _ args: [PhoneJSON]) async -> PhoneJSON {
@@ -62,12 +70,37 @@ import Testing
         #expect(screen.moves == ["card c"])
     }
 
+    @Test func aCardThePhoneCannotShowAnswersWhyNotThatItIsUnknown() async {
+        let (runs, screen) = setUp()
+        screen.openCards = ["a", "b", "c", "p"]
+        screen.putAside = ["p"]
+        let answer = await ask(runs, [.string("cards.go-to"), .bool(false), .string("here"), .string("p")])
+        #expect(answer["ran"].flag == false)
+        #expect(answer["why"].text == nil)
+        #expect(answer["message"].text == PhoneWindowRun.Words.notOnHome.replacingOccurrences(of: "{target}", with: "p"))
+    }
+
+    @Test func aTaskThatArrivesTooLateIsTryAgainNotUnknown() async {
+        let (runs, _) = setUp()
+        let answer = await ask(runs, [.string("tasks.go-to"), .bool(false), .string("here"), .string("FORK-LATE")])
+        #expect(answer["why"].text == nil)
+        #expect(answer["message"].text?.contains("Try again") == true)
+    }
+
+    @Test func aPaneNotReadyYetIsTryAgainNotMissingButton() async {
+        let (runs, screen) = setUp()
+        screen.pressRefusal = PhoneWindowRun.Words.notRun
+        let answer = await ask(runs, [.string("cards.done")])
+        #expect(answer["message"].text == "cards.done could not run just now, so nothing was done. Try again.")
+    }
+
     @Test func goToATaskUsesItsKey() async {
         let (runs, screen) = setUp()
         let ok = await ask(runs, [.string("tasks.go-to"), .bool(false), .string("here"), .string("FORK-1")])
         let missing = await ask(runs, [.string("tasks.go-to"), .bool(false), .string("here"), .string("FORK-9")])
         #expect(ok["ran"].flag == true)
         #expect(missing["ran"].flag == false)
+        #expect(missing["why"].text == "unknown")
         #expect(screen.moves == ["task FORK-1"])
     }
 
@@ -144,6 +177,8 @@ struct PhoneRunButtonsTests {
         ])])
         #expect(PhoneRunButtons.button(.decline, on: merge) == PhoneRunButton(kind: .decline, card: "c1", action: "later"))
         #expect(PhoneRunButtons.button(.done, on: merge) == nil)
+        let withLabel = try card(["actions": merge.value["actions"], "noteDone": .object(["label": .string("Got it")])])
+        #expect(PhoneRunButtons.button(.done, on: withLabel) == nil)
     }
 
     @Test func aNoteHasItsOwnDoneAndNoDecline() throws {

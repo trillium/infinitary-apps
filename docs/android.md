@@ -922,8 +922,10 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 
 The phone's hello lists `window-run-phone`, so the first mate hands it `inf:window:run` and `inf:window:commands` as `inf:view:ask` live frames and the phone answers each by `inf:view:answer` (`PhoneSession.answerWindowRun`).
 `PhoneWindowRuns` (`kit`) holds the rules and reads the table generated from `src/shared/windowRun.ts`, narrowed to the commands this app has: `cards.next`, `cards.previous`, `cards.go-to`, `cards.done` and `cards.decline`, since Home's row of cards is the only screen it has.
-Every other id answers in words that it is not on the phone, and the list says so.
-Home's row (`CardRow`) is the `PhoneRunScreen`: it moves the pager as the chevrons do, and the shown card's page presses Done or Decline through the same `noteDone` and `choose` as its buttons.
+Every other id answers in words that it is not on the phone, and the list leaves them out.
+`PhoneRunHome` (`kit`) is the `PhoneRunScreen`, registered by Home with or without a card up, so an empty Home answers that no card is shown.
+`CardRow` gives it the row while it is drawn: the pager moves as the chevrons do, and the shown card's page presses Done or Decline through the same `noteDone` and `choose` as its buttons, a secrets card's included.
+A card put aside is answered in words that it is not on Home now, since the phone has no way to bring it back; a row not drawn yet answers try again.
 `PhoneWindowRunsTest` holds the answers against a stand-in screen; the iPhone's rules and tests are the same (`docs/ios.md`).
 
 ## The parity ledger

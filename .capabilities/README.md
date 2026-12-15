@@ -67,6 +67,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
+| [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 
 ## How it was checked
 

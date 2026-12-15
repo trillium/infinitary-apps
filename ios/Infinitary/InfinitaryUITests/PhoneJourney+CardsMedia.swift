@@ -84,7 +84,9 @@ extension PhoneJourney {
         XCTAssertTrue(pictureElement.waitForPresence(timeout: 10))
         // FORK-468 (the captain's Approve and build): a tap on a picture of the body opens the card canvas at that picture, never
         // the picture viewer, which a diagram, a recording and a picture the captain sent keep.
-        reveal(pictureElement); tapOnPhone(pictureElement)
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        let pictureY = pictureElement.frame.minY
+        tapOnPhone(pictureElement)
         let canvas = app.webViews["card-canvas"]
         XCTAssertTrue(canvas.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.navigationBars["Card canvas"].waitForPresence(timeout: 10), app.debugDescription)
@@ -94,7 +96,8 @@ extension PhoneJourney {
         picture("canvas-opened")
         _ = try await home("capture-picture-start")
         canvas.pinch(withScale: 1.6, velocity: 1)
-        canvas.swipeUp()
+        // Several swipes carry the canvas past the picture's block, to a later one for Done to hand back.
+        for _ in 0..<3 { canvas.swipeUp() }
         picture("canvas-zoomed")
         _ = try await home("capture-stop")
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
@@ -104,9 +107,10 @@ extension PhoneJourney {
         // no click, so before the fix a 1.5 s press could open nothing.
         XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(pictureElement.waitForPresence(timeout: 10), "Done hands the card back at the place the canvas rested")
-        // The card's own scroller followed the canvas to the block it rested on, so that block is on the screen, not only in the page.
-        XCTAssertTrue(app.scrollViews["card-scroll"].frame.insetBy(dx: -1, dy: -1).intersects(pictureElement.frame),
-                      "Done left the card away from the place the canvas rested\n\(app.debugDescription)")
+        // The card's own scroller followed the canvas to a later block than the picture, so the picture moved up the screen.
+        // Without the hand-back the card would stand where it stood before the canvas opened.
+        XCTAssertLessThan(pictureElement.frame.minY, pictureY - 1,
+                          "Done left the card where it was, not at the place the canvas rested\n\(app.debugDescription)")
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         pictureElement.press(forDuration: 1.5)
         XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),

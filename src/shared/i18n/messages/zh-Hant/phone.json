@@ -241,6 +241,7 @@
   "phoneLookDark": "深色",
   "phoneLookDevice": "跟隨裝置",
   "phoneLookLight": "淺色",
+  "phoneMediaCanvasLabel": "畫布",
   "phoneMediaLoadingRecording": "正在載入錄製內容",
   "phoneMediaNextPicture": "下一張圖片",
   "phoneMediaPicturePosition": {
@@ -254,6 +255,7 @@
   "phoneMediaRecordingFinished": "錄製內容已播完",
   "phoneMediaRecordingLoadFailed": "無法載入這段錄製內容。等你的電腦連絡得上時再試一次。",
   "phoneMediaStopRecording": "停止播放",
+  "phoneMediaTitleCanvas": "卡片畫布",
   "phoneMediaTitleDiagram": "卡片圖表",
   "phoneMediaTitlePicture": "卡片圖片",
   "phoneMediaTitleRecording": "卡片錄製內容",

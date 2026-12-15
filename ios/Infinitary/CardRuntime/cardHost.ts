@@ -1,11 +1,13 @@
 import { type Card, cardAnswersSchema, cardQuestionsSchema, isPlayableBody, splitSettleFacts, takesTaskFacts } from "../../../src/shared/cards";
-import { cardDataName, cardDataNames, demoSources, isReadableLogSource, logSources, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
+import { canvasOpening, cardDataName, cardDataNames, demoSources, isReadableLogSource, logSources, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
 import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
 import { FRAME_SANDBOX, frameCsp } from "../../../src/shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins/frameDocument";
 import { isSafeCardHref } from "../../../src/shared/linkify";
 import { taskKeysIn } from "../../../src/shared/taskKeys";
-import { cardBodyHtml, cardBodyMarkup, cardStylesheet, expandedStamp } from "../../../src/renderer/src/cards/prototypeSrcdoc";
+import { CARD_SIZES } from "../../../src/renderer/src/cards/cardGeometry";
+import { cardBodyHtml, cardBodyMarkup, canvasStamp, cardStylesheet, expandedStamp } from "../../../src/renderer/src/cards/prototypeSrcdoc";
+import { PHONE_CANVAS } from "../../../src/shared/plugins/canvas";
 import { type CardNote, cardNoteSchema, cardNotesSchema } from "../../../src/shared/cardNotes";
 import { noteTarget, pickedNote } from "../../../src/shared/cardNoteTargets";
 import { cardNavigationParts, type NavigationPart } from "../../../src/shared/cardParts";
@@ -28,7 +30,7 @@ declare global {
       mount(input: Input): Promise<void>; collect(): Promise<FrameAnswers>; theme(value: FrameTheme, colorTheme?: PhoneColorTheme): void; ping(seq: number): void;
       annotate(state: Annotation): void; annotateSelection(): void; reveal(note: unknown): Promise<Revealed>;
       question(ask: QuestionAsk): Promise<Questioned>; questionKey(key: string, shift: boolean): void;
-      expanded(index: number, state: string): void; textScale(value: number): void; pressMoved(): void;
+      expanded(index: number, state: string): void; canvasVisible(view: CanvasView): void; canvasBlock(block: number): Promise<{ top: number; height: number } | null>; canvasPlace(block: number): Promise<void>; textScale(value: number): void; pressMoved(): void;
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
     };
@@ -51,6 +53,14 @@ type Input = {
    * mounted read-only with the part's index and where it stood stamped on it, and the frame fills the cover.
    */
   expanded?: { index: number; state: string };
+  /**
+   * FORK-468: this page is the card canvas, a copy of the body laid out at the card's Mac width for the phone's own scroll
+   * view to pan and pinch (`hosted`), opened at the nth picture of the body or its nth block. The frame is as big as the
+   * canvas, and the phone tells it what is in view (`canvasVisible`) and takes its requests to move.
+   */
+  canvas?: { at: { picture: number } | { block: number } };
+  /** Whether a press on one of the body's pictures may open the card canvas: the shown card's body, never a fact strip or a cover. */
+  canvasable?: boolean;
   /** The device's Text Size as a factor of the Mac's sizes (docs/ios.md, "Text size"); 1 draws them as the Mac does. */
   textScale?: number;
 } & CardReads;
@@ -75,6 +85,8 @@ type Revealed = { top: number; height: number } | "missing" | "unavailable";
 type QuestionAsk = { step: 1 | -1; unpicked: boolean; keyboard: boolean };
 /** Where a step went: the box of the question now marked, `end` past the last one, or `none` when the body asks none. */
 type Questioned = { top: number; height: number } | "end" | "none";
+/** What a hosted canvas shows (`canvas-visible`): the rectangle of the page in view, in the frame's points, and the web view's zoom. */
+type CanvasView = { left: number; top: number; width: number; height: number; scale: number };
 /** The phone's own stamp, which the bridge's reveal asks for, as the Mac's revision navigation writes its offer. */
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
@@ -94,6 +106,12 @@ let pointing = false;
 let selectionAsked = false;
 const reveals = new Map<number, (revealed: Revealed) => void>();
 const questionings = new Map<number, (questioned: Questioned) => void>();
+/** What the phone last said is in view of the canvas, kept for a frame that was not listening yet. */
+let canvasSeen: CanvasView | undefined;
+function sendCanvasVisible() {
+  if (documentID && input?.canvas && canvasSeen) send({ type: "canvas-visible", document: documentID, ...canvasSeen });
+}
+const canvasBlocks = new Map<number, (place: { top: number; height: number } | null) => void>();
 const questioned = (message: { end?: boolean; top?: number; height?: number }): Questioned =>
   message.end === true ? "end" : message.top === undefined || message.height === undefined ? "none" : { top: message.top, height: message.height };
 /** The captain's own press in the body, as a picture's viewer asks: only then does a link, draft or key leave it. */
@@ -133,7 +151,9 @@ window.addEventListener("message", (event: MessageEvent) => {
     // A card that may still be answered plays its sound clips in the strip under its body, so the bridge draws their
     // Listen buttons there; a past card and a part's cover draw the caption alone (docs/card-authoring.md "Sound clips").
     // INF-7045: a card body's addresses written as words are links, as on the Mac.
-    send({ type: "keys", pictures: true, escape: false, expand: true, addresses: true, ...(input.readOnly || input.expanded ? {} : { sound: true }) });
+    // The canvas copy leaves for its card on an Escape nothing in it used, and holds no part that opens full screen.
+    send({ type: "keys", pictures: true, escape: input.canvas !== undefined, expand: input.canvas === undefined, addresses: true,
+      ...(input.readOnly || input.expanded || input.canvas ? {} : { sound: true }) });
     send({ type: "width", width: input.width });
     // A Text Size change while the body loaded reaches it before it draws.
     send({ type: "text-scale", scale });
@@ -141,6 +161,9 @@ window.addEventListener("message", (event: MessageEvent) => {
     // INF-1562: a picture comes over the connection and waits while the computer is out of reach, so the body draws
     // and takes its height without it; WebKit's fonts.ready alone would wait for every picture.
     send({ type: "initialize", document: documentID, latePictures: true });
+    // The canvas hears the arrow keys, + and - on the frame, so an iPad's keyboard reaches it from the start.
+    if (input.canvas) frame.focus({ preventScroll: true });
+    sendCanvasVisible();
     return;
   }
   if (!documentID || ("document" in message && message.document && message.document !== documentID)) return;
@@ -160,7 +183,7 @@ window.addEventListener("message", (event: MessageEvent) => {
     case "resize":
       // The phone owns one scrolling WebView. The iframe grows within it, not a second scroller. A cover's frame fills
       // the cover instead, so its drawn height only says it drew.
-      if (input.expanded) { if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {}); break; }
+      if (input.expanded || input.canvas) { if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {}); break; }
       frame.style.height = `${Math.max(48, Math.min(1_000_000, message.height))}px`;
       if (message.initialized) void native({ type: "drawn", height: message.height }).catch(() => {});
       break;
@@ -193,6 +216,12 @@ window.addEventListener("message", (event: MessageEvent) => {
     }
     case "image": {
       if (!document.hasFocus() || !navigator.userActivation.isActive) return;
+      // A canvas is panned and pinched, never read a picture at a time.
+      if (input.canvas) return;
+      // FORK-468: a press on a picture of a card's body opens the card canvas at that picture; a drawing, a recording's
+      // poster and a picture the body's script asked for keep the picture viewer.
+      const at = input.canvasable ? canvasOpening(message.index, message.pictures, message.asked === true, isPlayableBody(input.body)) : undefined;
+      if (at) { void native({ type: "canvas", at }).catch(() => {}); break; }
       // INF-3107: a tapped diagram comes as a picture of its own; a playable preview's drawings open
       // nothing from a tap, only when its own script asks (`inf.picture`).
       const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
@@ -204,6 +233,33 @@ window.addEventListener("message", (event: MessageEvent) => {
       // goes back to the card on Done. Neither carries more than the part's own place.
       if (!input.expanded && !pressed()) return;
       void native({ type: "expand", index: message.index, state: message.state }).catch(() => {});
+      break;
+    // The canvas copy came to rest on a block, its page's size known: the frame grows to the whole page for the phone to pan.
+    case "canvas-view":
+      if (!input.canvas || !frame) break;
+      if (message.width !== undefined && message.height !== undefined) {
+        frame.style.width = `${Math.max(1, message.width)}px`;
+        frame.style.height = `${Math.max(48, message.height)}px`;
+        // The phone zooms out to the page's whole width and in to four times it.
+        const meta = window.document.querySelector('meta[name="viewport"]');
+        const whole = Math.min(1, window.innerWidth / Math.max(1, message.width));
+        meta?.setAttribute("content", `width=device-width, initial-scale=1, minimum-scale=${whole.toFixed(3)}, maximum-scale=4, user-scalable=yes`);
+      }
+      sendCanvasVisible();
+      void native({ type: "canvas-view", block: message.block, blocks: message.blocks, width: message.width ?? null, height: message.height ?? null }).catch(() => {});
+      break;
+    case "canvas-scroll":
+      if (input.canvas) void native({ type: "canvas-scroll", left: message.left, top: message.top }).catch(() => {});
+      break;
+    case "canvas-block-at": {
+      const done = canvasBlocks.get(message.seq);
+      if (!done) break;
+      canvasBlocks.delete(message.seq);
+      done(message.top === undefined || message.height === undefined ? null : { top: message.top, height: message.height });
+      break;
+    }
+    case "escape":
+      if (input.canvas) void native({ type: "canvas-escape" }).catch(() => {});
       break;
     case "demo":
       if (document.hasFocus() && navigator.userActivation.isActive && demoSources(input.body).has(message.src) && viewablePictures(0, [message.poster]))
@@ -260,6 +316,16 @@ window.addEventListener("message", (event: MessageEvent) => {
   }
 });
 
+function askCanvasBlock(block: number): Promise<{ top: number; height: number } | null> {
+  if (!documentID || input.canvas || !Number.isSafeInteger(block) || block < 0) return Promise.resolve(null);
+  const seq = ++next;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => { canvasBlocks.delete(seq); resolve(null); }, 3000);
+    canvasBlocks.set(seq, (place) => { clearTimeout(timer); resolve(place); });
+    send({ type: "canvas-block", document: documentID, seq, block });
+  });
+}
+
 window.phoneCard = {
   async mount(given) {
     // The Mac's `useWordedBody` (PrototypeBody.tsx): a body the app wrote itself, in the phone's language, or each
@@ -281,7 +347,8 @@ window.phoneCard = {
     // after every part, so no part's offset moves. A plain-words body is drawn as the Mac draws it, its paragraphs parts.
     const shown = split?.body ?? value.body;
     // INF-3881: a cover's copy opens with its part's stamp before the body, so the part reads it as it starts.
-    const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state) : "";
+    const cover = value.expanded ? expandedStamp(value.expanded.index, value.expanded.state)
+      : value.canvas ? canvasStamp({ width: CARD_SIZES[value.width], ...PHONE_CANVAS, hosted: true, at: value.canvas.at }) : "";
     const drawn = `${cover}${cardBodyHtml(shown)}<i hidden data-inf-revision-offer="${OFFER}"></i>`;
     const toRendered = (start: number) => (split && start > split.at ? start - split.facts.length : start);
     notes = { parts: cardNavigationParts(drawn), source: cardBodyHtml(value.body), toRendered, queued: [] };
@@ -297,8 +364,10 @@ window.phoneCard = {
     frame = window.document.createElement("iframe");
     frame.title = "Card body";
     frame.setAttribute("sandbox", FRAME_SANDBOX);
-    frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0" : "display:block;width:100%;height:48px;border:0";
-    if (value.expanded) window.document.documentElement.style.height = window.document.body.style.height = "100%";
+    // A canvas starts as wide as its Mac layout and grows to the page as the frame reports its size (`canvas-view`).
+    frame.style.cssText = value.expanded ? "display:block;width:100%;height:100%;border:0"
+      : value.canvas ? `display:block;width:${CARD_SIZES[value.width]}px;height:100%;border:0` : "display:block;width:100%;height:48px;border:0";
+    if (value.expanded || value.canvas) window.document.documentElement.style.height = window.document.body.style.height = "100%";
     // INF-6865: a face's frame grows to its body, so the card's own scroller is the only one. WebKit can keep a frame's
     // inner scroller measured at a stale height after a revision in place (folded sections with marked parts, read at
     // the card's end); that scroller then takes the swipe, slides the words up inside the frame and leaves the choices
@@ -378,6 +447,18 @@ window.phoneCard = {
   // A push from the computer, or a reload of what the phone held, which the card's live reads read again on.
   push(channel, payload) { reads.push(channel, payload); },
   resync() { reads.resync(); },
+  // What the phone's scroll view shows of the canvas now, which the frame's map, nearest block and keys read.
+  canvasVisible(view) {
+    canvasSeen = view;
+    sendCanvasVisible();
+  },
+  // Where the nth block of the body stands in the card's own frame, so the card scrolls there once its canvas closes.
+  canvasBlock: askCanvasBlock,
+  // The same, for a host that cannot await a script's promise: the place comes back as a `canvas-place` message.
+  async canvasPlace(block) {
+    const place = await askCanvasBlock(block);
+    if (place) void native({ type: "canvas-place", top: place.top, height: place.height }).catch(() => {});
+  },
   expanded(index, state) {
     if (documentID && !input.expanded && typeof state === "string") send({ type: "expanded", document: documentID, index, state });
   },

@@ -40,6 +40,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | Calendar, Drive, Docs, Sheets (Google's products) | カレンダー、ドライブ、ドキュメント、スプレッドシート | Google's own Japanese names; Gmail stays Gmail. |
 | call (one request an integration action sends) | 呼び出し | 「呼び出しを停止」. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 一等航海士を実行できる; 一等航海士を実行している | Same verb as the runner's fixed reason. |
+| canvas (a card laid out to pan and pinch) | キャンバス | |
 | captain | 船長 | The usual word for a ship's captain, used as a form of address (「ようこそ、船長」). |
 | card | カード | Plain loanword. |
 | Careful | 慎重 | Rigor level. |

@@ -3294,6 +3294,7 @@
     <string name="phoneLookDark">ダーク</string>
     <string name="phoneLookDevice">デバイス</string>
     <string name="phoneLookLight">ライト</string>
+    <string name="phoneMediaCanvasLabel">キャンバス</string>
     <string name="phoneMediaLoadingRecording">録画を読み込み中</string>
     <string name="phoneMediaNextPicture">次の画像</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3306,6 +3307,7 @@
     <string name="phoneMediaRecordingFinished">録画の再生が終わりました</string>
     <string name="phoneMediaRecordingLoadFailed">この録画を読み込めませんでした。コンピューターと連絡がつくときにもう一度お試しください。</string>
     <string name="phoneMediaStopRecording">録画を停止</string>
+    <string name="phoneMediaTitleCanvas">カードのキャンバス</string>
     <string name="phoneMediaTitleDiagram">カードの図</string>
     <string name="phoneMediaTitlePicture">カードの画像</string>
     <string name="phoneMediaTitleRecording">カードの録画</string>

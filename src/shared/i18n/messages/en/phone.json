@@ -246,6 +246,7 @@
   "phoneLookDark": "Dark",
   "phoneLookDevice": "Device",
   "phoneLookLight": "Light",
+  "phoneMediaCanvasLabel": "Canvas",
   "phoneMediaLoadingRecording": "Loading recording",
   "phoneMediaNextPicture": "Next picture",
   "phoneMediaPicturePosition": {
@@ -260,6 +261,7 @@
   "phoneMediaRecordingFinished": "Recording finished",
   "phoneMediaRecordingLoadFailed": "This recording could not load. Try again when your computer is in reach.",
   "phoneMediaStopRecording": "Stop recording",
+  "phoneMediaTitleCanvas": "Card canvas",
   "phoneMediaTitleDiagram": "Card diagram",
   "phoneMediaTitlePicture": "Card picture",
   "phoneMediaTitleRecording": "Card recording",

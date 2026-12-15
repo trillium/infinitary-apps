@@ -40,6 +40,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
+| canvas (a card laid out to pan and pinch) | canevas | |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
 | card | carte | Feminine. |
 | Chat (card button) | Discuter | A verb, as buttons are; pages name it as the button shows. |

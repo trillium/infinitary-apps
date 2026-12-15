@@ -3404,6 +3404,7 @@
     <string name="phoneLookDark">Dark</string>
     <string name="phoneLookDevice">Device</string>
     <string name="phoneLookLight">Light</string>
+    <string name="phoneMediaCanvasLabel">Canvas</string>
     <string name="phoneMediaLoadingRecording">Loading recording</string>
     <string name="phoneMediaNextPicture">Next picture</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3417,6 +3418,7 @@
     <string name="phoneMediaRecordingFinished">Recording finished</string>
     <string name="phoneMediaRecordingLoadFailed">This recording could not load. Try again when your computer is in reach.</string>
     <string name="phoneMediaStopRecording">Stop recording</string>
+    <string name="phoneMediaTitleCanvas">Card canvas</string>
     <string name="phoneMediaTitleDiagram">Card diagram</string>
     <string name="phoneMediaTitlePicture">Card picture</string>
     <string name="phoneMediaTitleRecording">Card recording</string>

@@ -3844,6 +3844,7 @@
     <string name="phoneLookDark">داكن</string>
     <string name="phoneLookDevice">الجهاز</string>
     <string name="phoneLookLight">فاتح</string>
+    <string name="phoneMediaCanvasLabel">لوحة</string>
     <string name="phoneMediaLoadingRecording">جارٍ تحميل التسجيل</string>
     <string name="phoneMediaNextPicture">الصورة التالية</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3861,6 +3862,7 @@
     <string name="phoneMediaRecordingFinished">انتهى التسجيل</string>
     <string name="phoneMediaRecordingLoadFailed">تعذّر تحميل هذا التسجيل. حاول مجددًا عندما يكون حاسوبك في المتناول.</string>
     <string name="phoneMediaStopRecording">إيقاف التسجيل</string>
+    <string name="phoneMediaTitleCanvas">لوحة البطاقة</string>
     <string name="phoneMediaTitleDiagram">مخطط البطاقة</string>
     <string name="phoneMediaTitlePicture">صورة البطاقة</string>
     <string name="phoneMediaTitleRecording">تسجيل البطاقة</string>

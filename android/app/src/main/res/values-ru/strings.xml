@@ -3624,6 +3624,7 @@
     <string name="phoneLookDark">Тёмная</string>
     <string name="phoneLookDevice">Как на устройстве</string>
     <string name="phoneLookLight">Светлая</string>
+    <string name="phoneMediaCanvasLabel">Холст</string>
     <string name="phoneMediaLoadingRecording">Загрузка записи</string>
     <string name="phoneMediaNextPicture">Следующее изображение</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3639,6 +3640,7 @@
     <string name="phoneMediaRecordingFinished">Воспроизведение завершено</string>
     <string name="phoneMediaRecordingLoadFailed">Не удалось загрузить эту запись. Повторите попытку, когда ваш компьютер будет в пределах досягаемости.</string>
     <string name="phoneMediaStopRecording">Остановить воспроизведение</string>
+    <string name="phoneMediaTitleCanvas">Холст карточки</string>
     <string name="phoneMediaTitleDiagram">Схема из карточки</string>
     <string name="phoneMediaTitlePicture">Изображение из карточки</string>
     <string name="phoneMediaTitleRecording">Запись из карточки</string>

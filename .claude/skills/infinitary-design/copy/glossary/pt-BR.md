@@ -38,6 +38,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Documentos, Planilhas | Google's own Brazilian names; Gmail stays Gmail. |
 | call (one request an integration action sends) | chamada | "O {place} parou a chamada". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Pode executar seu imediato; Executa seu imediato | Same verb as the runner's fixed reason. |
+| canvas (a card laid out to pan and pinch) | tela | |
 | captain | capitão | The usual word a ship's crew uses; masculine default form, see Register; lowercase in the middle of a sentence, also as a form of address. |
 | card | cartão | |
 | Chat (card button) | Chat | The established word in Brazilian software; pages name it as the button shows. |

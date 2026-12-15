@@ -3514,6 +3514,7 @@
     <string name="phoneLookDark">Escuro</string>
     <string name="phoneLookDevice">Dispositivo</string>
     <string name="phoneLookLight">Claro</string>
+    <string name="phoneMediaCanvasLabel">Tela</string>
     <string name="phoneMediaLoadingRecording">Carregando a gravação</string>
     <string name="phoneMediaNextPicture">Próxima imagem</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3528,6 +3529,7 @@
     <string name="phoneMediaRecordingFinished">Gravação concluída</string>
     <string name="phoneMediaRecordingLoadFailed">Não foi possível carregar esta gravação. Tente de novo quando seu computador estiver ao alcance.</string>
     <string name="phoneMediaStopRecording">Parar a gravação</string>
+    <string name="phoneMediaTitleCanvas">Tela do cartão</string>
     <string name="phoneMediaTitleDiagram">Diagrama do cartão</string>
     <string name="phoneMediaTitlePicture">Imagem do cartão</string>
     <string name="phoneMediaTitleRecording">Gravação do cartão</string>

@@ -3294,6 +3294,7 @@
     <string name="phoneLookDark">Tối</string>
     <string name="phoneLookDevice">Theo thiết bị</string>
     <string name="phoneLookLight">Sáng</string>
+    <string name="phoneMediaCanvasLabel">Canvas</string>
     <string name="phoneMediaLoadingRecording">Đang tải bản ghi</string>
     <string name="phoneMediaNextPicture">Ảnh tiếp theo</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3306,6 +3307,7 @@
     <string name="phoneMediaRecordingFinished">Đã phát xong bản ghi</string>
     <string name="phoneMediaRecordingLoadFailed">Không thể tải bản ghi này. Hãy thử lại khi máy tính của bạn trong tầm với.</string>
     <string name="phoneMediaStopRecording">Dừng bản ghi</string>
+    <string name="phoneMediaTitleCanvas">Canvas của thẻ</string>
     <string name="phoneMediaTitleDiagram">Sơ đồ thẻ</string>
     <string name="phoneMediaTitlePicture">Ảnh thẻ</string>
     <string name="phoneMediaTitleRecording">Bản ghi thẻ</string>

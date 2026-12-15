@@ -3071,6 +3071,7 @@ phoneJoinYourComputer
 phoneLookDark		
 phoneLookDevice		
 phoneLookLight		
+phoneMediaCanvasLabel		
 phoneMediaLoadingRecording		
 phoneMediaNextPicture		
 phoneMediaPicturePosition	count,position	count
@@ -3081,6 +3082,7 @@ phoneMediaRecordingFailed
 phoneMediaRecordingFinished		
 phoneMediaRecordingLoadFailed		
 phoneMediaStopRecording		
+phoneMediaTitleCanvas		
 phoneMediaTitleDiagram		
 phoneMediaTitlePicture		
 phoneMediaTitleRecording		

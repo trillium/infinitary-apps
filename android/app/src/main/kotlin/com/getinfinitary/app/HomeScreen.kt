@@ -59,6 +59,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -333,6 +335,11 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
     val front by rememberUpdatedState(shown)
     val opens: (JsonElement) -> Unit = { if (front) presentation = it }
     val expands: (PhoneCardPlace) -> Unit = { if (front) expansion = it }
+    // A press on the nth picture of the body opens the card canvas there; the card scrolls to where the canvas rested.
+    var canvasPicture by remember { mutableStateOf<Int?>(null) }
+    val scroll = rememberScrollState()
+    var bodyTop by remember { mutableIntStateOf(0) }
+    val canvases: (Int) -> Unit = { if (front) canvasPicture = it }
     val reply = words[card.id].orEmpty()
     val refusal by session.changesOff.collectAsState()
 
@@ -435,7 +442,7 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         Modifier.fillMaxSize().padding(vertical = PhoneTheme.space2)
             .shadow(shadow?.blur?.div(2) ?: 8.dp, shape, ambientColor = shadow?.color ?: palette.background, spotColor = shadow?.color ?: palette.background)
             .clip(shape).background(palette.raised).border(1.dp, palette.line, shape)
-            .verticalScroll(rememberScrollState()).testTag("card-${card.id}"),
+            .verticalScroll(scroll).testTag("card-${card.id}"),
     ) {
         Box(Modifier.fillMaxWidth().height(PhoneTheme.cardEdgeHeight(dark)).background(PhoneTheme.cardEdge(dark)))
         Row(Modifier.fillMaxWidth().padding(start = PhoneTheme.space4, end = PhoneTheme.space2, top = PhoneTheme.space3), verticalAlignment = Alignment.Top) {
@@ -456,7 +463,8 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         // A card past the cap holds its body's last height with no page, so the row keeps its place without a WebView.
         if (!keepsBody) Box(Modifier.fillMaxWidth().height(bodyHeight).testTag("card-body-held"))
         else if (CardBody.supported) key(card.offerId, card.lifecycleId, card.body, card.actions, card.isPast, card.value["changes"]) { AndroidView(
-            modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body"),
+            modifier = Modifier.fillMaxWidth().height(bodyHeight).padding(horizontal = PhoneTheme.space4).testTag("card-body")
+                .onGloballyPositioned { bodyTop = it.positionInParent().y.toInt() },
             factory = { viewContext ->
                 CardBody(viewContext, card, dark, drafts.fill(card.id), object : CardBody.Events {
                     override fun drawn(height: Int) { bodyDrawn(height) }
@@ -472,6 +480,12 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
                         if (front && !card.isPast) CardSound.play(context, card.id, clip, CardBody.assets(context, session))
                     }
                     override fun expand(place: PhoneCardPlace) { expands(place) }
+                    override fun canvas(picture: Int) { canvases(picture) }
+                    override fun canvasPlace(top: Double, height: Double) {
+                        // The block comes a little under the card's top, as the iPhone brings it into the room the card shows.
+                        val room = (PhoneTheme.space4.value * density).toInt()
+                        scope.launch { scroll.scrollTo(maxOf(0, bodyTop + (top * density).toInt() - room)) }
+                    }
                     override suspend fun action(id: String, value: JsonElement): JsonElement {
                         CharacterReactions.pressed(card.id)
                         return session.change(
@@ -494,6 +508,12 @@ private fun CardPage(session: PhoneSession, card: PhoneCard, shown: Boolean, kee
         Spacer(Modifier.height(PhoneTheme.space3))
     }
     presentation?.let { CardPresentation(it, session) { presentation = null } }
+    canvasPicture?.let { picture ->
+        CardCanvasCover(card, picture, session) { block ->
+            canvasPicture = null
+            block?.let { drawnBody.get()?.showBlock(it) }
+        }
+    }
     expansion?.let { opened ->
         CardDiagramCover(card, opened, session) { place ->
             expansion = null

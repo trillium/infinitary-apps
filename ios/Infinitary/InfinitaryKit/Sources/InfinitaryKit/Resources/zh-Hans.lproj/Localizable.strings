@@ -2962,6 +2962,7 @@
 "phoneLookDark" = "深色";
 "phoneLookDevice" = "跟随设备";
 "phoneLookLight" = "浅色";
+"phoneMediaCanvasLabel" = "画布";
 "phoneMediaLoadingRecording" = "正在载入录制内容";
 "phoneMediaNextPicture" = "下一张图片";
 "phoneMediaPlayAgain" = "再次播放";
@@ -2971,6 +2972,7 @@
 "phoneMediaRecordingFinished" = "录制内容已播完";
 "phoneMediaRecordingLoadFailed" = "无法载入这段录制内容。等你的电脑可以联系时再试一次。";
 "phoneMediaStopRecording" = "停止播放录制内容";
+"phoneMediaTitleCanvas" = "卡片画布";
 "phoneMediaTitleDiagram" = "卡片图示";
 "phoneMediaTitlePicture" = "卡片图片";
 "phoneMediaTitleRecording" = "卡片录制内容";

@@ -2962,6 +2962,7 @@
 "phoneLookDark" = "Sombre";
 "phoneLookDevice" = "Appareil";
 "phoneLookLight" = "Clair";
+"phoneMediaCanvasLabel" = "Canevas";
 "phoneMediaLoadingRecording" = "Chargement de l’enregistrement";
 "phoneMediaNextPicture" = "Image suivante";
 "phoneMediaPlayAgain" = "Rejouer";
@@ -2971,6 +2972,7 @@
 "phoneMediaRecordingFinished" = "Enregistrement terminé";
 "phoneMediaRecordingLoadFailed" = "Cet enregistrement n’a pas pu être chargé. Réessayez quand votre ordinateur sera à portée.";
 "phoneMediaStopRecording" = "Arrêter l’enregistrement";
+"phoneMediaTitleCanvas" = "Canevas de la carte";
 "phoneMediaTitleDiagram" = "Schéma de la carte";
 "phoneMediaTitlePicture" = "Image de la carte";
 "phoneMediaTitleRecording" = "Enregistrement de la carte";

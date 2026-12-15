@@ -1,6 +1,6 @@
 import { SPELLINGS } from "./codeNames";
 import { APP_FRAME_SCHEME } from "./csp";
-import { DRAWING_SOURCE_PREFIX } from "./plugins/bridge";
+import { DRAWING_SOURCE_PREFIX, FRAME_MAX_PICTURES } from "./plugins/bridge";
 
 /**
  * Pictures by reference (card pictures, phase 2 of the locked plan): a
@@ -469,6 +469,25 @@ export function viewablePictures<T extends { src: string }>(
   if (!clicked || !viewable(clicked.src)) return undefined;
   const kept = pictures.filter((picture) => viewable(picture.src));
   return { index: kept.indexOf(clicked), pictures: kept };
+}
+
+/**
+ * Where a phone's card canvas opens from a frame's `image` message (FORK-468, part canvas-phones): the
+ * place of the pressed picture among the body's pictures, which the frame's canvas copy finds again as
+ * the nth picture. `undefined` keeps the picture viewer: a drawing the card wrote out (it stays sharp
+ * at any zoom), one a body script asked for, a playable preview's pictures, a picture the viewer would
+ * not show, and a set the frame cut to a window, whose index no longer counts from the body's first.
+ */
+export function canvasOpening(
+  index: number,
+  pictures: readonly { src: string }[],
+  asked: boolean,
+  playable: boolean,
+): { picture: number } | undefined {
+  const pressed = pictures[index];
+  if (asked || playable || !pressed || pictures.length >= FRAME_MAX_PICTURES) return undefined;
+  if (!isViewablePictureSource(pressed.src) || isDrawingSource(pressed.src)) return undefined;
+  return { picture: index };
 }
 
 /**

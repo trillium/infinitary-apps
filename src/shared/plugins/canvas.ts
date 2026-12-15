@@ -16,6 +16,19 @@ export const CANVAS_WIDTH_MAX = 1_040;
 export const CANVAS_ZOOM_MIN = 0.1;
 export const CANVAS_ZOOM_MAX = 4;
 
+/**
+ * What the phones open a card's pictures at (FORK-468's approved plan: words at the phone's width,
+ * pictures at their own size, the overview map on, reading size to start): the settings the phone's
+ * card host stamps, whatever the Mac's layout. The card's Mac width and the picture it opens at are
+ * the host's own.
+ */
+export const PHONE_CANVAS = {
+  text: "phone",
+  pictures: "own",
+  map: true,
+  start: "reading",
+} as const;
+
 export const canvasStampSchema = z.strictObject({
   /** The card's Mac width, from `CARD_SIZES`: the canvas keeps the Mac's layout at it. */
   width: z.number().int().min(CANVAS_WIDTH_MIN).max(CANVAS_WIDTH_MAX),

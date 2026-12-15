@@ -3404,6 +3404,7 @@
     <string name="phoneLookDark">Dunkel</string>
     <string name="phoneLookDevice">Gerät</string>
     <string name="phoneLookLight">Hell</string>
+    <string name="phoneMediaCanvasLabel">Canvas</string>
     <string name="phoneMediaLoadingRecording">Aufnahme wird geladen</string>
     <string name="phoneMediaNextPicture">Nächstes Bild</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3417,6 +3418,7 @@
     <string name="phoneMediaRecordingFinished">Aufnahme beendet</string>
     <string name="phoneMediaRecordingLoadFailed">Diese Aufnahme konnte nicht geladen werden. Versuch es erneut, wenn dein Computer in Reichweite ist.</string>
     <string name="phoneMediaStopRecording">Aufnahme stoppen</string>
+    <string name="phoneMediaTitleCanvas">Canvas der Karte</string>
     <string name="phoneMediaTitleDiagram">Diagramm der Karte</string>
     <string name="phoneMediaTitlePicture">Bild der Karte</string>
     <string name="phoneMediaTitleRecording">Aufnahme der Karte</string>

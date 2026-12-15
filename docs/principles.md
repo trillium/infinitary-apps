@@ -194,6 +194,9 @@ An approved exception is recorded here with its decision, and each holds on both
   The Android app shows the same sample ([Approved exceptions](android.md#approved-exceptions)).
 - **Swipe to decide (INF-9611's approved plan).**
   An opt-in switch under Settings → Appearance turns Home's cards into a deck answered by throwing on iPhone and iPad, with a popover menu for multiple other choices and a 4-second Undo hold ([Cards on the phone](ios.md#cards-on-the-phone)).
+- **The card canvas (FORK-468's approved plan).**
+  A tap on a picture of a card's body opens the card canvas on iPhone, iPad and Android: the card laid out as on the computer, with its words at the phone's width and its pictures at their own size, panned and pinched from the page's whole width to four times with an overview map in the corner, and Done returning the card to the place the canvas rested on ([Cards on the phone](ios.md#cards-on-the-phone), [A card as a canvas](card-authoring.md)).
+  The captain chose the phones alone: the Mac opens no canvas, and the picture viewer stays for diagrams, recordings, sent pictures and a past card's thumbnails.
 
 ## Accessibility on the phone apps waits for the captain (captain)
 

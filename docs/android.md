@@ -83,6 +83,12 @@ A body's `inf.data(src)` reaches native code only for a data file the body names
 A tap on a picture or a diagram opens it full screen in a web view with no script and no message listener: fitted, a pinch up to eight times fitted, a double-tap to its own size centred where tapped and back, and Done, a swipe down while fitted, Back or Escape to close; a diagram carries the bundled faces it names inside it.
 A part that opens live, such as the architecture map, opens instead in a full-screen cover titled Card diagram (`CardDiagramCover`, INF-3881): in the card one finger on the map scrolls the card, and a tap on it or on its Full screen asks for the cover with where the map stands.
 The cover is a second host of the same body, with no choices, draft or sound, opened at that place with its frame filling the cover; a drag moves the map, a pinch zooms and a tap chooses a box, and Done, Back or Escape hands the last place back to the card's map, which goes there.
+A tap on a picture of the card's body opens the card canvas instead of the full-screen picture (FORK-468; the captain's phones-only approval is recorded in `docs/principles.md`).
+`CardCanvasCover` is a dialog titled Card canvas holding a third host of the same body (`CardBody` with `canvasAt`), whose frame is stamped as a canvas (`docs/card-authoring.md`, "A card as a canvas"): the card's Mac width, words at the phone's width, pictures at their own size, the overview map on, opened at reading size on the pressed picture.
+The WebView's own scroll and pinch pan it from the page's whole width to four times, with zoom on and its on-screen controls off, the parent page setting the viewport's minimum from the page's width; the host tells the frame what is in view as the view moves (`canvas-visible`, the page's scale being `WebView.getScale` over the screen's density) and moves the view where the frame asks (`canvas-scroll`), retrying while the page grows and dropping the request once a finger takes over.
+An attached keyboard reaches the frame's keys, and Escape or Back closes it.
+Done hands back the block the view rested on, and the card's scroller moves to it (`CardBody.showBlock`, answered as `canvasPlace`).
+A diagram, a recording, a proof log, the pictures the captain sent and a past card's thumbnails keep the picture viewer.
 A recording plays in its sheet with Android's media player from memory, writing nothing to disk.
 A sound clip plays in the strip under the body (Play, Pause or Replay, a seek slider and the time), pauses when the app leaves the screen, and stops when its card leaves the front or can no longer be answered.
 A proof log opens in a sheet of its own, in the mono face and selectable, drawn in blocks of whole lines so a half-megabyte log scrolls.
@@ -222,7 +228,7 @@ The ledger is empty when every row names a journey, which is the Phase 3 gate.
 | `cards-files` | `testCardFiles` | Phase 2 |
 | `task-files` | `testTaskFiles` | Phase 2 |
 | `cards-form` | `testCardForm` | Phase 1 |
-| `cards-media` | `testCardMediaAndBody` | Phase 1 |
+| `cards-media` | `testCardMediaAndBody` | Phase 1, its pictures pass opening the card canvas, panning it and handing back with Done included |
 | `address` | `testJoinByAddress` | Phase 2 |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | Phase 1 |
 | `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1 |

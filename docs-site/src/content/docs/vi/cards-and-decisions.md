@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "95a9d05bbec70fe6"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -261,6 +261,9 @@ Một màn hình mới chỉ có Sau.
 Nhấp vào một bức ảnh để xem lớn hơn, và để [chỉ vào một chỗ trên ảnh](#pointing-at-a-picture).
 Trong chế độ xem lớn, các phím mũi tên hoặc các mũi tên ở hai bên sẽ đi qua mọi ảnh trên thẻ, nên ảnh Trước và Sau của một màn hình chỉ cách nhau một phím.
 Một bản ghi minh họa có nút phát.
+Trên iPhone, iPad hoặc điện thoại Android, chạm vào một ảnh trong thẻ sẽ mở canvas của thẻ: chữ và ảnh của thẻ được bố trí như trên máy tính, mỗi ảnh ở kích thước gốc, bạn kéo và chụm hai ngón để di chuyển.
+Một bản đồ nhỏ ở góc nhảy tới một chỗ, và **Xong** đưa thẻ về đúng chỗ bạn dừng.
+Sơ đồ, bản ghi và ảnh của thẻ đã qua vẫn mở toàn màn hình.
 
 **Hình vẽ rủi ro.**
 Ở góc trên bên phải thẻ, một hình vẽ nhỏ chấm điểm thay đổi theo bảy khía cạnh: Phạm vi ảnh hưởng, Hành vi, Hoàn tác, Bằng chứng, Độ nhạy cảm, Mức độ mới và Phụ thuộc.

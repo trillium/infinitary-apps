@@ -2962,6 +2962,7 @@
 "phoneLookDark" = "ダーク";
 "phoneLookDevice" = "デバイス";
 "phoneLookLight" = "ライト";
+"phoneMediaCanvasLabel" = "キャンバス";
 "phoneMediaLoadingRecording" = "録画を読み込み中";
 "phoneMediaNextPicture" = "次の画像";
 "phoneMediaPlayAgain" = "もう一度再生";
@@ -2971,6 +2972,7 @@
 "phoneMediaRecordingFinished" = "録画の再生が終わりました";
 "phoneMediaRecordingLoadFailed" = "この録画を読み込めませんでした。コンピューターと連絡がつくときにもう一度お試しください。";
 "phoneMediaStopRecording" = "録画を停止";
+"phoneMediaTitleCanvas" = "カードのキャンバス";
 "phoneMediaTitleDiagram" = "カードの図";
 "phoneMediaTitlePicture" = "カードの画像";
 "phoneMediaTitleRecording" = "カードの録画";

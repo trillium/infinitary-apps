@@ -3514,6 +3514,7 @@
     <string name="phoneLookDark">Sombre</string>
     <string name="phoneLookDevice">Appareil</string>
     <string name="phoneLookLight">Clair</string>
+    <string name="phoneMediaCanvasLabel">Canevas</string>
     <string name="phoneMediaLoadingRecording">Chargement de l’enregistrement</string>
     <string name="phoneMediaNextPicture">Image suivante</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3528,6 +3529,7 @@
     <string name="phoneMediaRecordingFinished">Enregistrement terminé</string>
     <string name="phoneMediaRecordingLoadFailed">Cet enregistrement n’a pas pu être chargé. Réessayez quand votre ordinateur sera à portée.</string>
     <string name="phoneMediaStopRecording">Arrêter l’enregistrement</string>
+    <string name="phoneMediaTitleCanvas">Canevas de la carte</string>
     <string name="phoneMediaTitleDiagram">Schéma de la carte</string>
     <string name="phoneMediaTitlePicture">Image de la carte</string>
     <string name="phoneMediaTitleRecording">Enregistrement de la carte</string>

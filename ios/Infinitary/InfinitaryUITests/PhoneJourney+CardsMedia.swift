@@ -82,24 +82,35 @@ extension PhoneJourney {
         }
         let pictureElement = app.webViews.images["Blue harbour survey"].firstMatch
         XCTAssertTrue(pictureElement.waitForPresence(timeout: 10))
+        // FORK-468 (the captain's Approve and build): a tap on a picture of the body opens the card canvas at that picture, never
+        // the picture viewer, which a diagram, a recording and a picture the captain sent keep.
         reveal(pictureElement); tapOnPhone(pictureElement)
-        XCTAssertTrue(app.webViews["card-picture"].waitForPresence(timeout: 10))
-        picture("picture-viewer")
+        let canvas = app.webViews["card-canvas"]
+        XCTAssertTrue(canvas.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.navigationBars["Card canvas"].waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(app.webViews["card-picture"].exists, "A body's picture opens the canvas, not the viewer")
+        XCTAssertTrue(canvas.images["Blue harbour survey"].firstMatch.waitForPresence(timeout: 10), "The canvas shows the picture it opened at")
+        waitForSteadyTarget(app.buttons["Done"])
+        picture("canvas-opened")
         _ = try await home("capture-picture-start")
-        app.webViews["card-picture"].pinch(withScale: 1.6, velocity: 1)
-        picture("picture-zoomed")
+        canvas.pinch(withScale: 1.6, velocity: 1)
+        canvas.swipeUp()
+        picture("canvas-zoomed")
         _ = try await home("capture-stop")
+        // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.
+        XCTAssertTrue(canvas.staticTexts.firstMatch.waitForPresence(timeout: 10), "The canvas lays out the body's words too")
         tapOnPhone(app.buttons["Done"])
         // INF-1337: a finger held on the picture opens it too. WebKit can send a press it holds past its own press moment
-        // no click, so before the fix a 1.5 s press could open no viewer.
-        XCTAssertTrue(app.webViews["card-picture"].waitForAbsence(timeout: 10), app.debugDescription)
+        // no click, so before the fix a 1.5 s press could open nothing.
+        XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(pictureElement.waitForPresence(timeout: 10), "Done hands the card back at the place the canvas rested")
         reveal(pictureElement); waitForSteadyTarget(pictureElement)
         pictureElement.press(forDuration: 1.5)
-        XCTAssertTrue(app.webViews["card-picture"].waitForPresence(timeout: 10),
-                      "A held press on the picture opened no viewer\n\(app.debugDescription)")
-        // The viewer's sheet has finished sliding in once its Done holds still, so the picture shows it whole.
+        XCTAssertTrue(app.webViews["card-canvas"].waitForPresence(timeout: 10),
+                      "A held press on the picture opened no canvas\n\(app.debugDescription)")
+        // The canvas's cover has finished sliding in once its Done holds still, so the picture shows it whole.
         waitForSteadyTarget(app.buttons["Done"])
-        picture("picture-viewer-after-a-held-press")
+        picture("canvas-after-a-held-press")
         tapOnPhone(app.buttons["Done"])
         // INF-3107 (the captain's Approve and build): a tapped diagram opens full screen, fitted; a double-tap shows it
         // at its own size where tapped and a second one fits it again; a swipe down while fitted closes it.

@@ -2962,6 +2962,7 @@
 "phoneLookDark" = "다크";
 "phoneLookDevice" = "기기 설정";
 "phoneLookLight" = "라이트";
+"phoneMediaCanvasLabel" = "캔버스";
 "phoneMediaLoadingRecording" = "녹화본 불러오는 중";
 "phoneMediaNextPicture" = "다음 사진";
 "phoneMediaPlayAgain" = "다시 재생";
@@ -2971,6 +2972,7 @@
 "phoneMediaRecordingFinished" = "녹화본 재생이 끝났어요";
 "phoneMediaRecordingLoadFailed" = "이 녹화본을 불러올 수 없어요. 컴퓨터에 연락이 닿을 때 다시 시도하세요.";
 "phoneMediaStopRecording" = "녹화본 정지";
+"phoneMediaTitleCanvas" = "카드 캔버스";
 "phoneMediaTitleDiagram" = "카드 도표";
 "phoneMediaTitlePicture" = "카드 사진";
 "phoneMediaTitleRecording" = "카드 녹화본";

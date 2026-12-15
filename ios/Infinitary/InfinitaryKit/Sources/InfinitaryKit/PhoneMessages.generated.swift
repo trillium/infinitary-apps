@@ -3077,6 +3077,7 @@ public enum PhoneMessages {
     public static func `phoneLookDark`() -> String { PhoneWords.format("phoneLookDark", []) }
     public static func `phoneLookDevice`() -> String { PhoneWords.format("phoneLookDevice", []) }
     public static func `phoneLookLight`() -> String { PhoneWords.format("phoneLookLight", []) }
+    public static func `phoneMediaCanvasLabel`() -> String { PhoneWords.format("phoneMediaCanvasLabel", []) }
     public static func `phoneMediaLoadingRecording`() -> String { PhoneWords.format("phoneMediaLoadingRecording", []) }
     public static func `phoneMediaNextPicture`() -> String { PhoneWords.format("phoneMediaNextPicture", []) }
     public static func `phoneMediaPicturePosition`(`count`: Int, `position`: String) -> String { PhoneWords.format("phoneMediaPicturePosition", [`count`, `position`]) }
@@ -3087,6 +3088,7 @@ public enum PhoneMessages {
     public static func `phoneMediaRecordingFinished`() -> String { PhoneWords.format("phoneMediaRecordingFinished", []) }
     public static func `phoneMediaRecordingLoadFailed`() -> String { PhoneWords.format("phoneMediaRecordingLoadFailed", []) }
     public static func `phoneMediaStopRecording`() -> String { PhoneWords.format("phoneMediaStopRecording", []) }
+    public static func `phoneMediaTitleCanvas`() -> String { PhoneWords.format("phoneMediaTitleCanvas", []) }
     public static func `phoneMediaTitleDiagram`() -> String { PhoneWords.format("phoneMediaTitleDiagram", []) }
     public static func `phoneMediaTitlePicture`() -> String { PhoneWords.format("phoneMediaTitlePicture", []) }
     public static func `phoneMediaTitleRecording`() -> String { PhoneWords.format("phoneMediaTitleRecording", []) }
@@ -10316,6 +10318,7 @@ extension PhoneWords {
         "phoneLookDark": [],
         "phoneLookDevice": [],
         "phoneLookLight": [],
+        "phoneMediaCanvasLabel": [],
         "phoneMediaLoadingRecording": [],
         "phoneMediaNextPicture": [],
         "phoneMediaPicturePosition": ["count", "position"],
@@ -10326,6 +10329,7 @@ extension PhoneWords {
         "phoneMediaRecordingFinished": [],
         "phoneMediaRecordingLoadFailed": [],
         "phoneMediaStopRecording": [],
+        "phoneMediaTitleCanvas": [],
         "phoneMediaTitleDiagram": [],
         "phoneMediaTitlePicture": [],
         "phoneMediaTitleRecording": [],

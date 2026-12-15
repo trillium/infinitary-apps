@@ -256,6 +256,7 @@
   "phoneLookDark": "Тёмная",
   "phoneLookDevice": "Как на устройстве",
   "phoneLookLight": "Светлая",
+  "phoneMediaCanvasLabel": "Холст",
   "phoneMediaLoadingRecording": "Загрузка записи",
   "phoneMediaNextPicture": "Следующее изображение",
   "phoneMediaPicturePosition": {
@@ -272,6 +273,7 @@
   "phoneMediaRecordingFinished": "Воспроизведение завершено",
   "phoneMediaRecordingLoadFailed": "Не удалось загрузить эту запись. Повторите попытку, когда ваш компьютер будет в пределах досягаемости.",
   "phoneMediaStopRecording": "Остановить воспроизведение",
+  "phoneMediaTitleCanvas": "Холст карточки",
   "phoneMediaTitleDiagram": "Схема из карточки",
   "phoneMediaTitlePicture": "Изображение из карточки",
   "phoneMediaTitleRecording": "Запись из карточки",

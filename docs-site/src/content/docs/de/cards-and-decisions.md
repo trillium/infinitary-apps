@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "95a9d05bbec70fe6"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -261,6 +261,9 @@ Ein neuer Bildschirm zeigt nur Nachher.
 Klick auf ein Bild, um es größer zu sehen und um [auf eine Stelle darin zu zeigen](#pointing-at-a-picture).
 In der großen Ansicht gehen die Pfeiltasten oder die Pfeile an ihren Seiten durch alle Bilder der Karte, sodass Vorher und Nachher eines Bildschirms nur eine Taste auseinanderliegen.
 Eine Demo-Aufnahme hat eine Wiedergabetaste.
+Auf einem iPhone, iPad oder Android-Telefon öffnet ein Tipp auf ein Bild in einer Karte stattdessen die Kartenfläche: die Worte und Bilder der Karte so angeordnet wie auf dem Computer, jedes Bild in seiner eigenen Größe, die du mit Ziehen und Zusammenziehen der Finger durchstöberst.
+Eine kleine Übersicht in der Ecke springt zu einer Stelle, und **Fertig** bringt die Karte dorthin zurück, wo du aufgehört hast.
+Ein Diagramm, eine Aufnahme und die Bilder einer vergangenen Karte öffnen sich weiter im Vollbild.
 
 **Die Risikozeichnung.**
 Oben rechts auf der Karte bewertet eine kleine Zeichnung die Änderung nach sieben Punkten: Reichweite, Verhalten, Rückgängig, Belege, Sensibilität, Neuheit und Abhängigkeiten.

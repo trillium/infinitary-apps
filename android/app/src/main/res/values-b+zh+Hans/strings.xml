@@ -3294,6 +3294,7 @@
     <string name="phoneLookDark">深色</string>
     <string name="phoneLookDevice">跟随设备</string>
     <string name="phoneLookLight">浅色</string>
+    <string name="phoneMediaCanvasLabel">画布</string>
     <string name="phoneMediaLoadingRecording">正在载入录制内容</string>
     <string name="phoneMediaNextPicture">下一张图片</string>
     <plurals name="phoneMediaPicturePosition">
@@ -3306,6 +3307,7 @@
     <string name="phoneMediaRecordingFinished">录制内容已播完</string>
     <string name="phoneMediaRecordingLoadFailed">无法载入这段录制内容。等你的电脑可以联系时再试一次。</string>
     <string name="phoneMediaStopRecording">停止播放录制内容</string>
+    <string name="phoneMediaTitleCanvas">卡片画布</string>
     <string name="phoneMediaTitleDiagram">卡片图示</string>
     <string name="phoneMediaTitlePicture">卡片图片</string>
     <string name="phoneMediaTitleRecording">卡片录制内容</string>

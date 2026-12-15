@@ -19,6 +19,18 @@ import SwiftUI
     var expansion: PhoneJSON?
     /// In a cover, where its part last said it stands, which Done hands back to the card.
     private(set) var place: PhoneJSON?
+    /// FORK-468: a picture of the body was pressed and the card opens its canvas there: the body's picture it opens at.
+    var canvasRequest: PhoneJSON?
+    /// In a canvas, the block of the body its view last rested on, which Done hands back to the card so it scrolls there.
+    private(set) var canvasBlock: Int?
+    /// In a canvas, the page's size in points as the frame last reported it, at the zoom the frame keeps.
+    private var canvasPage: CGSize?
+    /// A place of the page the frame asked to move the view to, kept until the page has grown to hold it.
+    private var canvasWanted: CGPoint?
+    private var canvasWatch: [NSKeyValueObservation] = []
+    private var canvasSending = false
+    /// The canvas asked to close, by an Escape nothing in it used.
+    var onCanvasEscape: (() -> Void)?
     var notice: String?
     /// A field in the body holds the keyboard.
     var typing = false
@@ -49,9 +61,11 @@ import SwiftUI
     private let heightLag: TimeInterval
     /// INF-1524: a settle card draws its fact strip in a second, read-only host pinned above its choices, as the Mac does.
     /// INF-3881: a cover draws one part of the same body live and read-only, filling the screen (`covering`).
-    enum Part { case body, facts, cover }
+    /// FORK-468: a canvas is a copy of the body laid out at the card's Mac width for this view's own scrolling and pinch to pan.
+    enum Part { case body, facts, cover, canvas }
     private let part: Part
     private let covering: PhoneJSON?
+    private let canvasAt: PhoneJSON?
     private let keys: [String]
     /// The body's own fact strip, once the page has split it off; nil when the card takes none.
     var facts: String?
@@ -90,9 +104,10 @@ import SwiftUI
     var placedView: WKWebView? { view }
 
     init(card: PhoneCard, session: ReadOnlySession, fill: PhoneJSON, part: Part = .body, keys: [String] = [],
-         heightLag: TimeInterval = 0, covering: PhoneJSON? = nil) {
+         heightLag: TimeInterval = 0, covering: PhoneJSON? = nil, canvasAt: PhoneJSON? = nil) {
         self.card = card; self.session = session; self.fill = fill; self.part = part; self.keys = keys
         self.heightLag = heightLag; self.covering = part == .cover ? covering : nil
+        self.canvasAt = part == .canvas ? canvasAt : nil
         granted = Self.liveReads(card, part: part)
     }
 
@@ -184,6 +199,7 @@ import SwiftUI
         view.scrollView.contentInsetAdjustmentBehavior = .never
         view.scrollView.minimumZoomScale = 1; view.scrollView.maximumZoomScale = 1
         view.scrollView.pinchGestureRecognizer?.isEnabled = false
+        if part == .canvas { panCanvas(view) }
         view.accessibilityIdentifier = identifier
         // INF-1263 / INF-1651: until the reveal, the body is one closed accessibility element that takes no taps.
         // WebKit ignores the hidden-children flag, and hiding the frame inside the page sticks on iOS 27.0.
@@ -196,8 +212,10 @@ import SwiftUI
         // Its own hash policy narrows this parent's inline permission. Neither realm can use the network.
         // INF-3460: a kept body that drew while it moved between places is revealed once it reaches the window again.
         view.onWindow = { [weak self] in self?.loadOnWindow(); self?.revealIfShown() }
+        // i18n-exempt: a viewport meta value, not shown
+        let viewport = part == .canvas ? "width=device-width, initial-scale=1, minimum-scale=0.1, maximum-scale=4, user-scalable=yes" : "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
         page = """
-        <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+        <!doctype html><html><head><meta name="viewport" content="\(viewport)">
         <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' app-frame://runtime; style-src 'unsafe-inline'; frame-src about:; img-src data: app-frame:; font-src app-frame:; base-uri 'none'; form-action 'none'">
         <style>html,body{margin:0;padding:0;background:transparent}iframe{width:100%;border:0}</style>
         <script src="app-frame://runtime/CardHost.generated.js"></script></head><body></body></html>
@@ -233,6 +251,7 @@ import SwiftUI
     }
 
     func close() {
+        canvasWatch.removeAll(); onCanvasEscape = nil
         watchdog?.cancel(); watchdog = nil
         if let id = collection?.id { finishCollection(id, .failure(PhoneRequestError(PhoneMessages.phoneCardWebNoAnswer()))) }
         onReading = nil; onDrawn = nil; onLink = nil; onDraft = nil; onTask = nil
@@ -300,11 +319,13 @@ import SwiftUI
         view.accessibilityIdentifier = aside ? nil : identifier
         view.isAccessibilityElement = aside || !revealed
     }
-    private var identifier: String { part == .facts ? "card-facts" : part == .cover ? "card-diagram" : "card-body" }
+    private var identifier: String {
+        switch part { case .facts: "card-facts"; case .cover: "card-diagram"; case .canvas: "card-canvas"; case .body: "card-body" }
+    }
     private var isShown: Bool {
         guard drawn, !revealed, let view else { return false }
         // A cover's frame fills the cover, whatever height its body drew at.
-        if part == .cover { return view.bounds.height > 0 }
+        if part == .cover || part == .canvas { return view.bounds.height > 0 }
         return abs(view.bounds.height - bodyHeight) < 0.5
     }
 
@@ -361,6 +382,62 @@ import SwiftUI
         view?.callAsyncJavaScript("window.phoneCard.expanded(index, state)", arguments: ["index": index, "state": state],
                                   in: nil, in: .page, completionHandler: nil)
     }
+    /// FORK-468: where a canvas rested when it closed, so the card's own scroller goes to the same block of the body.
+    func showBlock(_ block: Int) async {
+        guard drawn, failure == nil, part == .body, let view,
+              let found = try? await view.callAsyncJavaScript("return await window.phoneCard.canvasBlock(block)", arguments: ["block": block], in: nil, contentWorld: .page),
+              let place = try? PhoneJSON.read(found), let top = place["top"].numeric, let height = place["height"].numeric else { return }
+        (self.view as? CardBodyView)?.reveal(CGRect(x: 0, y: top, width: 1, height: max(1, height)), animated: false)
+    }
+
+    /// A canvas pans and pinches with this web view's own scroll view, from the whole width of the page to four times. The
+    /// frame is a child of the page and cannot see that, so what is in view goes to it whenever the view moves.
+    private func panCanvas(_ view: CardBodyView) {
+        let scroll = view.scrollView
+        view.pans = true
+        scroll.isScrollEnabled = true
+        scroll.bounces = false
+        scroll.minimumZoomScale = 0.1; scroll.maximumZoomScale = 4
+        scroll.pinchGestureRecognizer?.isEnabled = true
+        scroll.showsHorizontalScrollIndicator = false; scroll.showsVerticalScrollIndicator = false
+        canvasWatch = [
+            scroll.observe(\.contentOffset) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
+            scroll.observe(\.zoomScale) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
+            scroll.observe(\.contentSize) { [weak self] _, _ in MainActor.assumeIsolated { self?.applyCanvasScroll(); self?.sendCanvasView() } },
+        ]
+        let layout = view.onLayout
+        view.onLayout = { [weak self] in layout?(); self?.sendCanvasView() }
+    }
+
+    /// Tells the frame the rectangle of its page in view, in the frame's own points, and the web view's zoom. A burst of
+    /// moves while a finger drags goes as one message a turn of the main queue.
+    private func sendCanvasView() {
+        guard part == .canvas, mounted, !canvasSending else { return }
+        canvasSending = true
+        DispatchQueue.main.async { [weak self] in
+            guard let self else { return }
+            self.canvasSending = false
+            guard let view = self.view, view.bounds.width > 0, view.bounds.height > 0 else { return }
+            let scroll = view.scrollView
+            let zoom = max(0.01, scroll.zoomScale)
+            let seen: [String: Any] = ["left": max(0, scroll.contentOffset.x / zoom), "top": max(0, scroll.contentOffset.y / zoom),
+                                       "width": view.bounds.width / zoom, "height": view.bounds.height / zoom, "scale": zoom]
+            view.callAsyncJavaScript("window.phoneCard?.canvasVisible(seen)", arguments: ["seen": seen], in: nil, in: .page, completionHandler: nil)
+        }
+    }
+
+    /// Moves the view to the place the frame asked for, once the page has grown to hold it; a finger on the view since
+    /// then takes it over, and the request is dropped.
+    private func applyCanvasScroll() {
+        guard part == .canvas, let wanted = canvasWanted, let view else { return }
+        let scroll = view.scrollView
+        if scroll.isTracking || scroll.isDragging || scroll.isZooming || scroll.isDecelerating { canvasWanted = nil; return }
+        let zoom = scroll.zoomScale
+        let reach = CGSize(width: max(0, scroll.contentSize.width - view.bounds.width), height: max(0, scroll.contentSize.height - view.bounds.height))
+        scroll.setContentOffset(CGPoint(x: min(max(0, wanted.x * zoom), reach.width), y: min(max(0, wanted.y * zoom), reach.height)), animated: false)
+        if let page = canvasPage, scroll.contentSize.height >= page.height * zoom - 1, scroll.contentSize.width >= page.width * zoom - 1 { canvasWanted = nil }
+    }
+
     /// The selection menu's Annotate: the frame reads the words selected now.
     func annotateSelection() {
         guard annotates, drawn else { return }
@@ -430,6 +507,14 @@ import SwiftUI
             fields["marks"] = card.value["changes"]["marks"] == .null ? .array([]) : card.value["changes"]["marks"]
             input = .object(fields)
         }
+        if let canvasAt, case .object(var fields) = input {
+            fields["canvas"] = .object(["at": canvasAt])
+            input = .object(fields)
+        }
+        if part == .body, case .object(var fields) = input {
+            fields["canvasable"] = .bool(true)
+            input = .object(fields)
+        }
         if let covering, case .object(var fields) = input {
             fields["expanded"] = .object(["index": covering["index"], "state": covering["state"]])
             input = .object(fields)
@@ -472,6 +557,7 @@ import SwiftUI
             } else { height = drawnHeight }
             if !drawn { drawn = true; onDrawn?() }
             if part == .body { PhoneCardRowProbe.shared?.reported(card.id) }
+            sendCanvasView()
             revealIfShown()
             replyHandler(true, nil)
         case "ready": watch.bodyReady(); bodyReady = true; replyHandler(true, nil)
@@ -494,6 +580,27 @@ import SwiftUI
             guard let key = payload["key"].text, keys.contains(key) else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
             onTask?(key); replyHandler(true, nil)
         case "image", "demo", "log": presentation = payload; replyHandler(true, nil)
+        case "canvas":
+            // FORK-468: the page chose a press on a picture of the body to open the card canvas; only the body's own view may.
+            guard part == .body, let picture = payload["at"]["picture"].numeric, picture >= 0, picture == picture.rounded() else {
+                replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return
+            }
+            canvasRequest = .object(["picture": .number(picture)]); replyHandler(true, nil)
+        case "canvas-view":
+            guard part == .canvas else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
+            if let block = payload["block"].numeric, block >= 0 { canvasBlock = Int(block) }
+            if let width = payload["width"].numeric, let height = payload["height"].numeric { canvasPage = CGSize(width: width, height: height) }
+            applyCanvasScroll(); sendCanvasView()
+            replyHandler(true, nil)
+        case "canvas-scroll":
+            guard part == .canvas, let left = payload["left"].numeric, let top = payload["top"].numeric else {
+                replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return
+            }
+            canvasWanted = CGPoint(x: left, y: top); applyCanvasScroll()
+            replyHandler(true, nil)
+        case "canvas-escape":
+            guard part == .canvas else { replyHandler(nil, PhoneMessages.phoneCardWebCannotDo()); return }
+            onCanvasEscape?(); replyHandler(true, nil)
         case "sound":
             // The page checked the clip is one this card's body names; this checks it is a minted clip's name once more.
             guard part == .body, !card.isPast, let src = payload["src"].text,
@@ -592,6 +699,8 @@ import SwiftUI
 /// The card body's own layout is when its drawn height becomes the geometry taps and accessibility use.
 final class CardBodyView: WKWebView {
     var onLayout: (() -> Void)?
+    /// A canvas pans by this view's own scroll view, which the typing watch below would hold at the top.
+    var pans = false
     override func layoutSubviews() { super.layoutSubviews(); onLayout?() }
     /// A number key 1 to 9, Return or Shift-Return that reached this view, for a question's keys (docs/ios.md).
     var onQuestionKey: ((String, Bool) -> Void)?
@@ -639,7 +748,7 @@ final class CardBodyView: WKWebView {
         keyboardWatch.forEach(NotificationCenter.default.removeObserver)
         keyboardWatch = []
         guard on else { readTyping(hides: true); keyboardFrame = nil; return }
-        if offsetWatch == nil {
+        if offsetWatch == nil, !pans {
             offsetWatch = scrollView.observe(\.contentOffset) { [weak self] scroll, _ in
                 MainActor.assumeIsolated {
                     guard scroll.contentOffset != .zero else { return }

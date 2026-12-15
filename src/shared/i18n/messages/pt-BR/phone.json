@@ -251,6 +251,7 @@
   "phoneLookDark": "Escuro",
   "phoneLookDevice": "Dispositivo",
   "phoneLookLight": "Claro",
+  "phoneMediaCanvasLabel": "Tela",
   "phoneMediaLoadingRecording": "Carregando a gravação",
   "phoneMediaNextPicture": "Próxima imagem",
   "phoneMediaPicturePosition": {
@@ -266,6 +267,7 @@
   "phoneMediaRecordingFinished": "Gravação concluída",
   "phoneMediaRecordingLoadFailed": "Não foi possível carregar esta gravação. Tente de novo quando seu computador estiver ao alcance.",
   "phoneMediaStopRecording": "Parar a gravação",
+  "phoneMediaTitleCanvas": "Tela do cartão",
   "phoneMediaTitleDiagram": "Diagrama do cartão",
   "phoneMediaTitlePicture": "Imagem do cartão",
   "phoneMediaTitleRecording": "Gravação do cartão",

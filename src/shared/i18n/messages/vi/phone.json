@@ -241,6 +241,7 @@
   "phoneLookDark": "Tối",
   "phoneLookDevice": "Theo thiết bị",
   "phoneLookLight": "Sáng",
+  "phoneMediaCanvasLabel": "Canvas",
   "phoneMediaLoadingRecording": "Đang tải bản ghi",
   "phoneMediaNextPicture": "Ảnh tiếp theo",
   "phoneMediaPicturePosition": {
@@ -254,6 +255,7 @@
   "phoneMediaRecordingFinished": "Đã phát xong bản ghi",
   "phoneMediaRecordingLoadFailed": "Không thể tải bản ghi này. Hãy thử lại khi máy tính của bạn trong tầm với.",
   "phoneMediaStopRecording": "Dừng bản ghi",
+  "phoneMediaTitleCanvas": "Canvas của thẻ",
   "phoneMediaTitleDiagram": "Sơ đồ thẻ",
   "phoneMediaTitlePicture": "Ảnh thẻ",
   "phoneMediaTitleRecording": "Bản ghi thẻ",

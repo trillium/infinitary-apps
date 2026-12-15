@@ -388,3 +388,34 @@ struct CardDiagramCover: View {
         dismiss()
     }
 }
+
+/// FORK-468: a picture of a card's body opened on the card canvas: the same body laid out at the card's Mac width, with its
+/// words at the phone's width and its pictures at their own size, which this view's own scrolling and pinch pan, from the
+/// whole width of the page to four times. An overview map in its corner jumps to a place. Done, or an Escape from an iPad's
+/// keys, hands back the block the view rested on, and the card's own scroller goes to the same place.
+struct CardCanvasCover: View {
+    let host: CardWebHost
+    @State private var canvas: CardWebHost
+    @Environment(\.dismiss) private var dismiss
+    init(host: CardWebHost, at: PhoneJSON, session: ReadOnlySession) {
+        self.host = host
+        _canvas = State(initialValue: CardWebHost(card: host.card, session: session, fill: .array([]), part: .canvas, canvasAt: at))
+    }
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let failure = canvas.failure { Text(failure).foregroundStyle(PhoneTheme.warning).padding() }
+                else { CardWebView(host: canvas).accessibilityLabel(PhoneMessages.phoneMediaCanvasLabel()) }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(PhoneTheme.background)
+            .phoneTitle(PhoneMessages.phoneMediaTitleCanvas())
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(PhoneMessages.phoneCommonDone()) { close() } } }
+        }
+        .onAppear { canvas.onCanvasEscape = { close() } }
+    }
+    private func close() {
+        if let block = canvas.canvasBlock { Task { await host.showBlock(block) } }
+        dismiss()
+    }
+}

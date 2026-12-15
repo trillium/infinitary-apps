@@ -1,0 +1,7 @@
+{
+  "entries": [],
+  "exclusions": [{
+    "id": "app-switch-test-formatting",
+    "reason": "Internal: two statements in the app switch script's tests are laid out as the project's formatter writes them, so its checks pass again; no person using the app sees it."
+  }]
+}

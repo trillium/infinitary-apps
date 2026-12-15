@@ -1169,6 +1169,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_STORE_KEY_MAX: physical("refused as a malformed request (bad_request); the bound is unnamed"),
     FRAME_DATA_SRC_MAX: record("none needed: every data address the host mints fits; others are refused"),
   },
+  "src/shared/plugins/canvas.ts": {
+    CANVAS_WIDTH_MIN: record("none needed: the host stamps its card's own Mac width; a stamp outside the range is refused and the card opens as it was"),
+    CANVAS_WIDTH_MAX: record("none needed: the host stamps its card's own Mac width, which no card draws wider than a full card"),
+    CANVAS_ZOOM_MIN: physical("the keys stop zooming out; the phone's own pinch goes on"),
+    CANVAS_ZOOM_MAX: physical("the keys stop zooming in; the phone's own pinch goes on"),
+  },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(
       "every card is measured against it before it is shown and handed back to its author with each part's size (cardSizeRefusal); a card body over it still opens words only, its scripts off",

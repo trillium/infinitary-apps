@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-canvas-layout",
+      "reason": "Adds the card frame's canvas layout, map and keys, which no screen opens yet: a card is laid out as before until the phones' picture tap opens a canvas copy in a later change."
+    }
+  ]
+}

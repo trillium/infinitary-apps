@@ -329,7 +329,7 @@ describe("a model's own Use when rule in routing", () => {
     expect(result.useWhenCause).toBe("models");
   });
 
-  // R7: the engine never takes a premium model for a medium task, so it is not one left.
+  // The engine never takes a premium model for a task that asked for no premium, so it is not one left.
   it("waits and says until when while a free premium model sits beside held models of the task's own ladder", () => {
     const { preview } = setup({
       rules: { [key(OPUS)]: NIGHTS, [key(GPT)]: NIGHTS },
@@ -337,6 +337,25 @@ describe("a model's own Use when rule in routing", () => {
       premiumFree: true,
     });
     const { result } = preview(UNCLEAR);
+    expect(result.choice).toBeUndefined();
+    expect(result.useWhenOnly).toBe(true);
+    expect(result.useWhenUntil).toBe(at(23));
+  });
+
+  it("waits on a computer's pool too while a free premium model sits beside held ladder models it serves", () => {
+    const { preview } = setup({
+      rules: { [key(OPUS)]: NIGHTS, [key(GPT)]: NIGHTS },
+      levels: true,
+      premiumFree: true,
+    });
+    const pool = {
+      available: [OPUS, GPT, OFF_LEVEL],
+      catalog: quota.latestModels()?.models ?? [],
+      note: "a computer",
+      leftOut: [],
+      ruledOut: [],
+    } as unknown as RouteOptions["pool"];
+    const { result } = preview(UNCLEAR, { pool });
     expect(result.choice).toBeUndefined();
     expect(result.useWhenOnly).toBe(true);
     expect(result.useWhenUntil).toBe(at(23));

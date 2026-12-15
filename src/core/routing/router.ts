@@ -559,10 +559,12 @@ export class Router {
     // own level falls back to (`route`, `fallbackRank`). This Mac's levels
     // are read with the models a limit keeps out still in them, so a model
     // no such level places is never one left to the task, and one a limit
-    // keeps out there never holds it. A computer's pool already leaves those
-    // models out of its levels, so there every model counts.
+    // keeps out there never holds it. A computer's pool already leaves the
+    // models an account's limit keeps out of its levels, so there each of those
+    // counts; a model it serves, held by its own rule or not, is judged by its level.
     const pickable = (model: { provider: string; id: string }) =>
-      options.pool !== undefined ||
+      (options.pool !== undefined &&
+        !pooled.some((served) => servedModelKey(served) === servedModelKey(model))) ||
       !levels ||
       levels.models.length === 0 ||
       levels.models.some(
@@ -691,7 +693,7 @@ export class Router {
       useWhenUntil,
       useWhenCause,
       modelRuleReasons,
-      // Only the models the levels hold were ever compared for this task.
+      // Only the models this task could pick (`pickable`) were ever compared for it.
       modelRuledOut: modelRuledOut.filter(pickable).flatMap((model) => {
         const verdict = modelVerdict(model);
         return verdict.ok || verdict.by === undefined || verdict.by === "say"

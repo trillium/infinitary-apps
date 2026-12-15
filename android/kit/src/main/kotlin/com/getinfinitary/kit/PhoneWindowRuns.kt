@@ -71,7 +71,8 @@ object PhoneRunButtons {
 /**
  * The phone's answer to `inf:window:run` and `inf:window:commands`: the commands this phone's screens have, each done
  * through the move their button makes, and every other id answered in words that it is not on the phone. The
- * iPhone's `PhoneWindowRuns` holds the same rules; both read the one table generated from `windowRun.ts`.
+ * iPhone's `PhoneWindowRuns` shares the command table and the words, generated from `windowRun.ts`; it differs in
+ * bringing a put-aside card back, and in refusing a Decline that opens something on the computer, which Android presses.
  */
 class PhoneWindowRuns(private val commands: List<PhoneWindowRun.Command> = PhoneWindowRun.commands.filter { it.android }) {
     @Volatile var screen: PhoneRunScreen? = null
@@ -184,8 +185,11 @@ class PhoneRunHome(private val known: () -> List<PhoneCard>, private val canChan
         val front = frontCard ?: return null
         return known().firstOrNull { it.id == front }?.let { PhoneRunButtons.button(kind, it) }
     }
-    override fun press(button: PhoneRunButton): String? =
-        row?.takeIf { it.front() == button.card }?.press?.invoke(button) ?: PhoneWindowRun.notRun
+    /** Null means the button was pressed; a refusal says why it was not. */
+    override fun press(button: PhoneRunButton): String? {
+        val row = row?.takeIf { it.front() == button.card } ?: return PhoneWindowRun.notRun
+        return row.press(button)
+    }
 
     companion object {
         /** The stage's rule: cards awaiting their author leave it unless sent back, and cards put aside wait on their task's row. */

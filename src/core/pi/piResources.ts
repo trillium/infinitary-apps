@@ -101,7 +101,13 @@ export function crewmateBackendNote(backend: CrewmateBackend): string {
       return mode === "commands"
         ? `You run inside Infinitary, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's commands, run in your bash - ${claudeOutputs} - and a turn's final text is read as a report only when you made none. Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor.`
         : `You run inside Infinitary, not a terminal; nothing you write is shown to a person. Guidance above on user output, markdown summaries, clarifying questions and todo tracking does not apply. Your outputs are the app's tools - ${claudeOutputs} - and a turn's final text is read as a report only when you made none. Your bash blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. A command you started in the background wakes you when it ends, so keep working or end your turn; never wait on it with sleep, pgrep or an until-loop, in your bash or a Monitor. ${CLAUDE_TOOL_NAMES_RULE}`;
-    case "opencode":
+    case "opencode": {
+      // The app's plugin keeps every OpenCode shell call in the foreground
+      // (docs/opencode-client.md), against what the program's tool says.
+      const shell =
+        "Every shell command holds your turn until it ends, one you pass background true included: start a server with & and send its output to a file.";
+      return `${crewmateBackendNote("antigravity")} ${shell}`;
+    }
     case "antigravity":
       return mode === "commands"
         ? `You run inside Infinitary, not a terminal or an editor, and nothing you write is shown to a person. Your outputs are the app's commands, run in your shell - ${agyOutputs}. A turn's final text is read as a report only when you made none. Your shell blocks until a command returns: never sleep waiting on pull request checks; the app wakes you on failure and completion, so end your turn. Ask the person nothing in your own words and wait for no approval: a question goes on a card.`

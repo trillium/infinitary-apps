@@ -57,7 +57,7 @@ OpenCode moves a command that outlasts its two-minute limit, or one the model as
 It then answers the prompt, and resumes the model by itself when the command ends, with nothing on the protocol to say when that work is over.
 The app would call the crewmate stopped while it went on, so the task's settings folder holds a plugin that keeps every `shell` call in the foreground with the longest timer OpenCode takes.
 The turn lasts as long as the command, and a stop ends both.
-The plugin was checked against OpenCode 2.5.1 with a stand-in model.
+The crewmate's note says so, and that a server is started with `&` and its output sent to a file.
 
 ## The models
 

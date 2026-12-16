@@ -4,6 +4,7 @@ import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { type CardNote, markNumbers, noteText, noteTexts } from "@shared/cardNotes";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import type { Spelling } from "@shared/codeNames";
+import { CONNECTOR_EVERY_BUTTON, EVERY_BUTTON_KINDS } from "@shared/connector";
 import {
   type DecisionsView,
   decisionsViewBeforeChecks,
@@ -150,6 +151,12 @@ export const COMMANDS_CHANGE = contractChange(WINDOW_RUN_SCREENS_CHANGE);
 
 /** What `unreadLook` names for a view that cannot read a service's `commands` ability. */
 export const COMMANDS_ABILITY_UNREAD = "commandsAbility";
+
+/** The consents that open every button of a card to a connected service (`connector-every-button.md`). */
+export const EVERY_BUTTON_CHANGE = contractChange(CONNECTOR_EVERY_BUTTON);
+
+/** What `unreadLook` names for a view that cannot read a service's newer consents. */
+export const EVERY_BUTTON_UNREAD = "everyButton";
 
 /** A service limited to one project (`connector-client-project.md`). */
 export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
@@ -415,6 +422,7 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         ? (without(rows, ["connectors"]) as Listed)
         : unread.includes(SCREENS_ABILITY_UNREAD) ||
             unread.includes(COMMANDS_ABILITY_UNREAD) ||
+            unread.includes(EVERY_BUTTON_UNREAD) ||
             unread.includes(CLIENT_PROJECT_UNREAD) ||
             unread.includes(ANSWER_PAGE_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
@@ -486,16 +494,18 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("connectors") ||
       unread.includes(SCREENS_ABILITY_UNREAD) ||
       unread.includes(COMMANDS_ABILITY_UNREAD) ||
+      unread.includes(EVERY_BUTTON_UNREAD) ||
       unread.includes(CLIENT_PROJECT_UNREAD) ||
       unread.includes(ANSWER_PAGE_UNREAD))
   );
 }
 
 /**
- * The connected services as a view before `screens.md`, `window-run-screens.md`
- * or `connector-client-project.md` reads them: with no `screens` or `commands`
- * ability and no `project`, and before `connector-answer-page.md` with no
- * `answerLink`, which its strict list does not hold.
+ * The connected services as a view before `screens.md`, `window-run-screens.md`,
+ * `connector-client-project.md`, `connector-answer-page.md` or
+ * `connector-every-button.md` reads them: with no `screens` or `commands`
+ * ability, no `project`, no `answerLink`, and no newer consent or kept pick of
+ * one, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   listed: T,
@@ -510,14 +520,30 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
         ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
       ];
       const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
-      const { abilities } = kept as { abilities?: unknown };
+      const { abilities, grants, picks } = kept as {
+        abilities?: unknown;
+        grants?: unknown;
+        picks?: unknown;
+      };
       const unreadAbilities = [
         ...(unread.includes(SCREENS_ABILITY_UNREAD) ? ["screens"] : []),
         ...(unread.includes(COMMANDS_ABILITY_UNREAD) ? ["commands"] : []),
       ];
-      return unreadAbilities.length > 0 && Array.isArray(abilities)
-        ? { ...kept, abilities: abilities.filter((one) => !unreadAbilities.includes(one)) }
-        : kept;
+      const unreadKinds: readonly unknown[] = unread.includes(EVERY_BUTTON_UNREAD)
+        ? EVERY_BUTTON_KINDS
+        : [];
+      return {
+        ...kept,
+        ...(unreadAbilities.length > 0 && Array.isArray(abilities)
+          ? { abilities: abilities.filter((one) => !unreadAbilities.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(grants)
+          ? { grants: grants.filter((one) => !unreadKinds.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(picks)
+          ? { picks: picks.filter((one) => !unreadKinds.includes(one?.kind)) }
+          : {}),
+      };
     }),
   };
 }

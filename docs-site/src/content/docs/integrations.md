@@ -335,11 +335,14 @@ Until you answer, every call it makes is refused, and **Not now** keeps it refus
 
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
 A program allowed to answer cards presses a card's buttons and answers its questions as your click in the window would: the default button waits for every required answer, and a card that changed since the program read it is refused, with the card as it is now.
-A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button only your window presses.
+A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button that needs you in person.
 Under **Connected services** in the same box, each program shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
 You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
-A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
+A consent you did not tick is refused to that program and left for your own click.
+Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
+**Allow or refuse another program** lets it choose what other programs may do, and a Secrets approval it allows still asks for the system confirmation on your computer.
+A button that takes what you type or tick in Infinitary's own Secrets fields, or an administrator's password, stays yours whatever you tick.
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.

@@ -4397,13 +4397,17 @@
 "settingsConnectorGrants" = "Может нажимать: %1$@";
 "settingsConnectorIntro" = "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.";
 "settingsConnectorKindAllows" = "«Да», сохранённое как разрешение";
+"settingsConnectorKindApp" = "Нажимать кнопки самого приложения, например сменить аккаунт, разрешить расход или открыть страницу";
 "settingsConnectorKindBrowser" = "Передавать браузер задачи";
+"settingsConnectorKindConnector" = "Разрешать или отклонять другую программу";
 "settingsConnectorKindDanger" = "Нажимать необратимую кнопку, например снять задачу";
 "settingsConnectorKindDiscard" = "Отбрасывать задачу";
 "settingsConnectorKindIntegration" = "Одобрять вызов интеграции";
 "settingsConnectorKindMerge" = "Сливать";
 "settingsConnectorKindRequestWrite" = "Отправлять запись, о которой попросил член экипажа";
 "settingsConnectorKindRequiredAction" = "Подтверждать обязательное действие";
+"settingsConnectorKindSecrets" = "Отвечать на запрос одобрения в Секретах";
+"settingsConnectorKindStanding" = "Говорить «да» и делать его постоянным для последующих записей";
 "settingsConnectorKindValidation" = "Одобрять запрос на проверку";
 "settingsConnectorLastUsed" = "Последнее использование: %1$@";
 "settingsConnectorNeverUsed" = "Ещё не использовалась";

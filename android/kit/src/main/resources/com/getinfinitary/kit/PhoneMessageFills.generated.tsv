@@ -4580,13 +4580,17 @@ settingsConnectorClientOf	project,service
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
 settingsConnectorKindAllows		
+settingsConnectorKindApp		
 settingsConnectorKindBrowser		
+settingsConnectorKindConnector		
 settingsConnectorKindDanger		
 settingsConnectorKindDiscard		
 settingsConnectorKindIntegration		
 settingsConnectorKindMerge		
 settingsConnectorKindRequestWrite		
 settingsConnectorKindRequiredAction		
+settingsConnectorKindSecrets		
+settingsConnectorKindStanding		
 settingsConnectorKindValidation		
 settingsConnectorLastUsed	when	
 settingsConnectorNeverUsed		

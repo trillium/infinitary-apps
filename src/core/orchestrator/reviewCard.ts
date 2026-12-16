@@ -24,6 +24,22 @@ export function reviewedTaskOf(
 }
 
 /**
+ * The task a press on a card is about: the builder a reviewer's question
+ * asks about, else the card's own task, else the answer task kept for a card
+ * that names none. `gone` is true when the card names a task with no record.
+ */
+export function associatedTaskOf(
+  card: Pick<Card, "id" | "author" | "taskId" | "reviewTaskId">,
+  tasks: TaskService,
+): { associated: TaskRecord | undefined; gone: boolean } {
+  const asked = reviewedTaskOf(card, tasks) ?? card.taskId;
+  const associated = asked
+    ? tasks.get(asked)
+    : (tasks.capture.openCardTaskFor(card.id) ?? tasks.capture.taskForCard(card.id));
+  return { associated, gone: Boolean(asked && !associated) };
+}
+
+/**
  * Whether a card asks about the task: it is on it, its reviewer asks about
  * it, or it is a shared host card that lists it, such as a Secrets card
  * listing several tasks' uses.

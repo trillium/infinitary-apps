@@ -30,7 +30,7 @@ A restart keeps each live note, which the stack restores with its other cards, a
 Open the page asks the home for the address at the press.
 `inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window or phone hands it to that device's browser.
 Both phone apps list the change in their hello, which Android's `PhoneSessionTest` and the iPhone's `PhoneCardPagesTests` read, and press both buttons as any card button; one that cannot hand the address on says so in the catalog's words, never with the address.
-Both operations are the window's alone for a connected program (`src/core/connector/grants.ts`).
+A connected program presses both on its `app` consent, and its answer names the page without the address (`docs/connector.md`, "Consents").
 Until the page's own listener is serving (`CardPages.serveWith`), `gather_cards` is refused with a plain answer, so no note promises a page that cannot open; `serveWith` redraws every live note.
 A view that does not list the `card-pages` contract change gets the note with no buttons (`src/shared/contract-changes/card-pages.md`).
 

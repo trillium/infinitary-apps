@@ -1,9 +1,12 @@
 import {
   CONNECTOR_ABILITIES,
+  CONNECTOR_EVERY_BUTTON,
   CONSENT_KINDS,
   type ConnectorAbility,
   type ConnectorServiceView,
   type ConnectorTick,
+  type ConsentKind,
+  EVERY_BUTTON_KINDS,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
@@ -68,6 +71,7 @@ export function ConnectorsSection(props: {
       projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
       answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
+      kinds={kindsToTick(homeChanges)}
     />
   );
 }
@@ -93,11 +97,18 @@ export function abilitiesToTick(homeChanges: readonly string[]): readonly Connec
   });
 }
 
+/** The consents a home takes a tick of: one from before `connector-every-button` refuses the kinds that came with it. */
+export function kindsToTick(homeChanges: readonly string[]): readonly ConsentKind[] {
+  if (homeChanges.includes(CONNECTOR_EVERY_BUTTON)) return CONSENT_KINDS;
+  return CONSENT_KINDS.filter((one) => !(EVERY_BUTTON_KINDS as readonly string[]).includes(one));
+}
+
 export function ConnectorsSectionView({
   services,
   onView,
   homeTakesTicks,
   abilities,
+  kinds,
   projects,
   answerPage = false,
 }: {
@@ -105,6 +116,7 @@ export function ConnectorsSectionView({
   onView: (view: IntegrationsView) => void;
   homeTakesTicks: boolean;
   abilities: readonly ConnectorAbility[];
+  kinds: readonly ConsentKind[];
   /** The projects a service can be limited to; absent when the home takes no project limit. */
   projects?: readonly Pick<ProjectView, "id" | "name">[];
   /** The home keeps an answer page for a client. */
@@ -200,7 +212,7 @@ export function ConnectorsSectionView({
                 <legend className="fm-integrations-door-note">
                   {m.settingsConnectorCardPress()}
                 </legend>
-                {CONSENT_KINDS.map((one) => (
+                {kinds.map((one) => (
                   <label key={one} className="fm-connector-tick">
                     <input
                       type="checkbox"

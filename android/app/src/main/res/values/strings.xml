@@ -5135,13 +5135,17 @@
     <string name="settingsConnectorGrants">May press: %1$s</string>
     <string name="settingsConnectorIntro">Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.</string>
     <string name="settingsConnectorKindAllows">A yes kept as allowed</string>
+    <string name="settingsConnectorKindApp">Press the app\'s own buttons, such as switching an account, allowing a cost or opening a page</string>
     <string name="settingsConnectorKindBrowser">Hand over a task\'s browser</string>
+    <string name="settingsConnectorKindConnector">Allow or refuse another program</string>
     <string name="settingsConnectorKindDanger">Press a destructive button, such as dropping a task</string>
     <string name="settingsConnectorKindDiscard">Discard a task</string>
     <string name="settingsConnectorKindIntegration">Approve an integration call</string>
     <string name="settingsConnectorKindMerge">Merge</string>
     <string name="settingsConnectorKindRequestWrite">Send a write a crewmate asked for</string>
     <string name="settingsConnectorKindRequiredAction">Confirm a required action</string>
+    <string name="settingsConnectorKindSecrets">Answer a Secrets approval</string>
+    <string name="settingsConnectorKindStanding">Say yes and make it standing for later writes</string>
     <string name="settingsConnectorKindValidation">Approve a validation request</string>
     <string name="settingsConnectorLastUsed">Last used %1$s</string>
     <string name="settingsConnectorNeverUsed">Not used yet</string>

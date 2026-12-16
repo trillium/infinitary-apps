@@ -5319,13 +5319,17 @@
     <string name="settingsConnectorGrants">Puede pulsar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.</string>
     <string name="settingsConnectorKindAllows">Un sí guardado como permitido</string>
+    <string name="settingsConnectorKindApp">Pulsar los botones propios de la app, como cambiar de cuenta, permitir un coste o abrir una página</string>
     <string name="settingsConnectorKindBrowser">Entregar el navegador de una tarea</string>
+    <string name="settingsConnectorKindConnector">Permitir o rechazar otro programa</string>
     <string name="settingsConnectorKindDanger">Pulsar un botón destructivo, como abandonar una tarea</string>
     <string name="settingsConnectorKindDiscard">Descartar una tarea</string>
     <string name="settingsConnectorKindIntegration">Aprobar una llamada de integración</string>
     <string name="settingsConnectorKindMerge">Fusionar</string>
     <string name="settingsConnectorKindRequestWrite">Enviar una escritura que pidió un tripulante</string>
     <string name="settingsConnectorKindRequiredAction">Confirmar una acción necesaria</string>
+    <string name="settingsConnectorKindSecrets">Responder a una aprobación de Secretos</string>
+    <string name="settingsConnectorKindStanding">Decir que sí y que sea permanente para escrituras posteriores</string>
     <string name="settingsConnectorKindValidation">Aprobar una solicitud de validación</string>
     <string name="settingsConnectorLastUsed">Último uso %1$s</string>
     <string name="settingsConnectorNeverUsed">Aún sin usar</string>

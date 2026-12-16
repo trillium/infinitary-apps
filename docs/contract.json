@@ -53212,7 +53212,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -53257,7 +53261,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -53975,7 +53983,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -54020,7 +54032,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -54107,7 +54123,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   },
                   "on": {
@@ -54812,7 +54832,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -54857,7 +54881,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -55572,7 +55600,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -55617,7 +55649,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -56433,7 +56469,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -56478,7 +56518,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -57205,7 +57249,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -57250,7 +57298,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -58312,7 +58364,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -58357,7 +58413,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -59072,7 +59132,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -59117,7 +59181,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -59848,7 +59916,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -59893,7 +59965,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -60622,7 +60698,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -60667,7 +60747,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -61442,7 +61526,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       }
                     },
@@ -61487,7 +61575,11 @@
                               "required_action",
                               "browser",
                               "integration",
-                              "danger"
+                              "danger",
+                              "standing",
+                              "app",
+                              "secrets",
+                              "connector"
                             ]
                           },
                           "at": {
@@ -62208,7 +62300,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -62253,7 +62349,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -62977,7 +63077,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -63022,7 +63126,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -63766,7 +63874,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       }
                     },
@@ -63811,7 +63923,11 @@
                               "required_action",
                               "browser",
                               "integration",
-                              "danger"
+                              "danger",
+                              "standing",
+                              "app",
+                              "secrets",
+                              "connector"
                             ]
                           },
                           "at": {
@@ -64591,7 +64707,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -64636,7 +64756,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -65344,7 +65468,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -65389,7 +65517,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {
@@ -174325,7 +174457,11 @@
                       "required_action",
                       "browser",
                       "integration",
-                      "danger"
+                      "danger",
+                      "standing",
+                      "app",
+                      "secrets",
+                      "connector"
                     ]
                   }
                 },
@@ -174370,7 +174506,11 @@
                           "required_action",
                           "browser",
                           "integration",
-                          "danger"
+                          "danger",
+                          "standing",
+                          "app",
+                          "secrets",
+                          "connector"
                         ]
                       },
                       "at": {

@@ -4397,13 +4397,17 @@
 "settingsConnectorGrants" = "Pode apertar: %1$@";
 "settingsConnectorIntro" = "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.";
 "settingsConnectorKindAllows" = "Um sim guardado como permitido";
+"settingsConnectorKindApp" = "Apertar os botões do próprio app, como trocar de conta, permitir um custo ou abrir uma página";
 "settingsConnectorKindBrowser" = "Entregar o navegador de uma tarefa";
+"settingsConnectorKindConnector" = "Permitir ou recusar outro programa";
 "settingsConnectorKindDanger" = "Apertar um botão destrutivo, como descartar uma tarefa";
 "settingsConnectorKindDiscard" = "Descartar uma tarefa";
 "settingsConnectorKindIntegration" = "Aprovar uma chamada de integração";
 "settingsConnectorKindMerge" = "Mesclar";
 "settingsConnectorKindRequestWrite" = "Enviar uma gravação que um tripulante pediu";
 "settingsConnectorKindRequiredAction" = "Confirmar uma ação necessária";
+"settingsConnectorKindSecrets" = "Responder a uma aprovação de Segredos";
+"settingsConnectorKindStanding" = "Dizer sim e tornar permanente para gravações futuras";
 "settingsConnectorKindValidation" = "Aprovar um pedido de validação";
 "settingsConnectorLastUsed" = "Último uso %1$@";
 "settingsConnectorNeverUsed" = "Ainda não usado";

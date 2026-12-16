@@ -30,6 +30,10 @@ describe("the connected services Settings lists", () => {
       "browser",
       "integration",
       "danger",
+      "standing",
+      "app",
+      "secrets",
+      "connector",
     ]);
   });
 

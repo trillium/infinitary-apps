@@ -94,7 +94,7 @@ function client(service: string) {
     child.stdin.write(`${JSON.stringify(request)}\n`);
     await waitFor(() => lines.some((one) => one.includes(`"id":${mine},`)), 90_000);
     return JSON.parse(lines.find((one) => one.includes(`"id":${mine},`)) ?? "null") as {
-      result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
+      result?: { tools?: { name: string }[]; isError?: boolean; content?: { text: string }[] };
       error?: { message: string };
     };
   };
@@ -207,7 +207,7 @@ describe("infinitary-axi mcp --as <name>", () => {
     }
   });
 
-  it("refuses a merge without its grant and the connect card's Allow to every service, and presses an ordinary button", async () => {
+  it("refuses a merge and the connect card's Allow without their grants, presses the Allow once it is ticked, and presses an ordinary button", async () => {
     const mcp = client("scripted-chat");
     const other = client("other-chat");
     try {
@@ -234,18 +234,35 @@ describe("infinitary-axi mcp --as <name>", () => {
       expect(merge.result?.isError).toBe(true);
       expect(reading(merge)).toContain("holds no merge grant");
 
-      const allow = await mcp.call("tools/call", {
-        name: "choose",
-        arguments: {
-          card: "card-connector-other-chat",
-          version: await version("card-connector-other-chat"),
-          button: "allow",
-        },
-      });
-      expect(allow.result?.isError).toBe(true);
-      expect(reading(allow)).toContain("cannot press that button");
+      const allow = async () =>
+        mcp.call("tools/call", {
+          name: "choose",
+          arguments: {
+            card: "card-connector-other-chat",
+            version: await version("card-connector-other-chat"),
+            button: "allow",
+            answers: [
+              { name: "abilities", values: ["read"] },
+              { name: "grants", values: [] },
+            ],
+          },
+        });
+      const refused = await allow();
+      expect(refused.result?.isError).toBe(true);
+      expect(reading(refused)).toContain("holds no connector grant");
       expect((await other.call("tools/list")).error?.message).toContain(
         "waiting for you to allow it",
+      );
+
+      // The captain's tick in Settings, Integrations, as its window sends it.
+      await core.dispatch("inf:connector:allowed", [
+        "scripted-chat",
+        { grant: "connector", on: true },
+      ]);
+      const allowed = await allow();
+      expect(allowed.result?.isError, reading(allowed)).toBeUndefined();
+      expect((await other.call("tools/list")).result?.tools?.map((one) => one.name)).toContain(
+        "card",
       );
 
       const plain = await mcp.call("tools/call", {

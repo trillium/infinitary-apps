@@ -2,6 +2,7 @@ import type { ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
+import { cardHolds, type GateRecord } from "./cardGate";
 import { Connector, type ConnectorOptions } from "./connector";
 
 /**
@@ -13,6 +14,8 @@ import { Connector, type ConnectorOptions } from "./connector";
 export function startHomeConnector(options: {
   dataDir: string;
   note: ConnectorOptions["host"]["note"];
+  /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
+  record: GateRecord;
   raiseCard: ConnectorOptions["raiseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
@@ -28,7 +31,7 @@ export function startHomeConnector(options: {
   });
   const connector = new Connector({
     dataDir: options.dataDir,
-    host: { note: options.note, screens },
+    host: { note: options.note, holds: (card) => cardHolds(options.record, card), screens },
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
     style: options.style,

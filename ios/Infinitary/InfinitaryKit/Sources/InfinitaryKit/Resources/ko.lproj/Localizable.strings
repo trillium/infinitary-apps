@@ -4397,13 +4397,17 @@
 "settingsConnectorGrants" = "누를 수 있는 동의: %1$@";
 "settingsConnectorIntro" = "MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.";
 "settingsConnectorKindAllows" = "허용으로 남는 '예'";
+"settingsConnectorKindApp" = "계정 전환, 비용 허용, 페이지 열기처럼 앱 자체의 버튼 누르기";
 "settingsConnectorKindBrowser" = "작업의 브라우저 넘기기";
+"settingsConnectorKindConnector" = "다른 프로그램 허용 또는 거부";
 "settingsConnectorKindDanger" = "작업 삭제처럼 되돌릴 수 없는 버튼 누르기";
 "settingsConnectorKindDiscard" = "작업 폐기";
 "settingsConnectorKindIntegration" = "연동 호출 승인";
 "settingsConnectorKindMerge" = "병합";
 "settingsConnectorKindRequestWrite" = "크루가 요청한 쓰기 보내기";
 "settingsConnectorKindRequiredAction" = "필요한 작업 확인";
+"settingsConnectorKindSecrets" = "비밀 정보 승인에 답하기";
+"settingsConnectorKindStanding" = "'예'라고 답하고 이후 쓰기에도 허용";
 "settingsConnectorKindValidation" = "검증 요청 승인";
 "settingsConnectorLastUsed" = "마지막 사용 %1$@";
 "settingsConnectorNeverUsed" = "아직 사용 안 함";

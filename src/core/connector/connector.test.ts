@@ -3,7 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
+import { cardHolds } from "./cardGate";
 import { Connector } from "./connector";
 
 /**
@@ -29,7 +31,7 @@ let cards: {
     danger?: boolean;
     default?: boolean;
     until?: unknown;
-    effect?: { kind: string; after?: string; target?: string };
+    effect?: { kind: string; after?: string; target?: string; op?: string };
   }[];
   files?: { id: string; name: string; bytes: number }[];
 }[];
@@ -62,10 +64,12 @@ let afterPress: ((card: string, action: string) => void) | undefined;
 let windowRuns: unknown[][] = [];
 let windowAnswer: unknown = { ran: true, message: "ran" };
 
+const record = cardTableRecord(() => cards);
+
 function open(): Connector {
   const connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}) },
+    host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: (card) => raised.push(card),
     withdrawCard: () => {},
   });
@@ -581,12 +585,11 @@ describe("pressing a card", () => {
       ]);
     });
 
-    it("lists each question's recommended and prefilled answers, and marks a button only the window presses", async () => {
-      cards[0]?.actions.push({
-        id: "settings",
-        label: "Open Settings",
-        effect: { kind: "open", target: "settings" },
-      });
+    it("lists each question's recommended and prefilled answers, and marks the buttons the program cannot press", async () => {
+      cards[0]?.actions.push(
+        { id: "settings", label: "Open Settings", effect: { kind: "open", target: "settings" } },
+        { id: "keep", label: "Keep", effect: { kind: "host", op: "secrets-keep" } },
+      );
       const connector = await connected();
       const read = JSON.parse(
         (await call(connector, "chatbot", "card", { card: "card-export" })).content[0].text,
@@ -616,9 +619,13 @@ describe("pressing a card", () => {
           prefilled: ["nightly-export"],
         },
       ]);
-      expect(
-        read.actions.map((one: { id: string; window_only?: true }) => one.window_only),
-      ).toEqual([undefined, undefined, true]);
+      expect(read.actions.slice(-2)).toEqual([
+        { id: "settings", label: "Open Settings", effect: "open", needs_grant: ["app"] },
+        { id: "keep", label: "Keep", effect: "host", window_only: true },
+      ]);
+      expect(read.actions.slice(0, -2)).not.toContainEqual(
+        expect.objectContaining({ needs_grant: expect.anything() }),
+      );
     });
   });
 
@@ -666,9 +673,10 @@ describe("what the tool descriptions tell a program", () => {
   it("names the grants a program holds and the consents it would be refused", async () => {
     const tools = await listed("presser", [...CONNECTOR_ABILITIES], ["merge"]);
     const choose = tools.get("choose") ?? "";
-    expect(choose).toContain("this program holds merge,");
+    expect(choose).toContain("This program holds merge,");
     expect(choose).toContain("discard (dropping a change unmerged)");
     expect(choose).not.toContain("merge (a Merge)");
+    expect(choose).toContain("needs_grant");
     expect(choose).toContain("window_only");
     expect(tools.get("card")).toContain("before choose");
   });

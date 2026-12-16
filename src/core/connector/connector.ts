@@ -189,7 +189,11 @@ export class Connector {
           const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           const kept = this.store.get(service);
-          const allowed = { abilities: kept?.abilities ?? [], grants: kept?.grants ?? [] };
+          const allowed = {
+            abilities: kept?.abilities ?? [],
+            grants: kept?.grants ?? [],
+            limited: kept?.project !== undefined,
+          };
           return reply(id, {
             result: {
               tools: this.tools.tools

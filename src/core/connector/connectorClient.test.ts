@@ -1,11 +1,13 @@
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Card } from "@shared/cards";
 import { CLIENT_TOOLS } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
 import type { TaskRecord } from "../storage/taskRecords";
-import { connectorCardGate } from "./cardGate";
+import { cardHolds, connectorCardGate } from "./cardGate";
 import { Connector } from "./connector";
 import { ConnectorOutOfScope } from "./grants";
 
@@ -86,10 +88,15 @@ const shownByAcme = [
   },
 ];
 
+const record = cardTableRecord(
+  () => open,
+  (id) => board.tasks.find((one) => one.id === id) as Partial<TaskRecord> | undefined,
+);
+
 function start(): Connector {
   const connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}) },
+    host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: () => {},
     withdrawCard: () => {},
   });
@@ -275,7 +282,14 @@ describe("what a client reads", () => {
     const connector = await client();
     const listed = body(await call(connector, "cards", {}));
     expect(listed.cards).toEqual([
-      { id: "card-in", title: "Title of card-in", version: "o1/l1", buttons: ["go", "merge"] },
+      {
+        id: "card-in",
+        title: "Title of card-in",
+        version: "o1/l1",
+        buttons: ["go", "merge"],
+        // A client holds no consent, so its project's Merge is marked as any program's is.
+        held_back: { merge: { needs_grant: ["merge"] } },
+      },
     ]);
   });
 
@@ -365,8 +379,7 @@ describe("what a client presses", () => {
 });
 
 describe("the card gate for a client", () => {
-  const record = (projectId: string) => ({ projectId }) as TaskRecord;
-  const delivery = { allowanceOffer: () => undefined };
+  const taskOf = (projectId: string) => ({ projectId }) as TaskRecord;
   const go = { id: "go", label: "Go" };
   const press = (project: string | undefined, associated: TaskRecord | undefined, action = go) =>
     asTheConnector(
@@ -374,31 +387,32 @@ describe("the card gate for a client", () => {
       () => false,
       () =>
         connectorCardGate(
-          { id: "card-x", taskId: "t", author: "crewmate" },
+          record,
+          { id: "card-x", taskId: "t", author: "crewmate" } as Card,
           action as never,
-          action.id,
           "chrome",
           associated,
-          delivery,
         ),
       project,
     );
 
   it("passes an ordinary choice on a card of its project", () => {
-    expect(() => press("p-acme", record("p-acme"))).not.toThrow();
+    expect(() => press("p-acme", taskOf("p-acme"))).not.toThrow();
   });
 
   it("refuses a card of another project and a card with no task", () => {
-    expect(() => press("p-acme", record("p-other"))).toThrow(ConnectorOutOfScope);
+    expect(() => press("p-acme", taskOf("p-other"))).toThrow(ConnectorOutOfScope);
     expect(() => press("p-acme", undefined)).toThrow(ConnectorOutOfScope);
   });
 
   it("still refuses a consent on its own project's card, since a client holds none", () => {
     const merge = { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } };
-    expect(() => press("p-acme", record("p-acme"), merge as never)).toThrow(/holds no merge grant/);
+    expect(() => press("p-acme", taskOf("p-acme"), merge as never)).toThrow(
+      /holds no merge grant.*limited to one project there/,
+    );
   });
 
   it("leaves a service with no project as it was", () => {
-    expect(() => press(undefined, record("p-other"))).not.toThrow();
+    expect(() => press(undefined, taskOf("p-other"))).not.toThrow();
   });
 });

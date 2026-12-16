@@ -29,9 +29,10 @@ export type ConnectorAbility = (typeof CONNECTOR_ABILITIES)[number];
  * The consents a service presses only on its named grant: each is a row on
  * the connect card, ticked as the service asked and ticked or cleared by the
  * captain. A press of a button of one kind needs that kind's grant, never
- * another's. Secrets' approvals and the host operations that spend, install
- * or reach are not here: no grant covers them, so only the window presses them
- * (`HOST_OP_PLACE` in `core/connector/grants.ts`).
+ * another's. `standing` is a yes that also stands for later writes, `app` the
+ * app's own choices that spend, install or reach and its buttons that open a
+ * page, `secrets` a Secrets approval, and `connector` a connect card's Allow
+ * and Not now (`consentKindsOf` in `core/connector/grants.ts`).
  */
 export const CONSENT_KINDS = [
   "merge",
@@ -43,8 +44,23 @@ export const CONSENT_KINDS = [
   "browser",
   "integration",
   "danger",
+  "standing",
+  "app",
+  "secrets",
+  "connector",
 ] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
+
+/** The contract change that added `EVERY_BUTTON_KINDS` (`contract-changes/connector-every-button.md`). */
+export const CONNECTOR_EVERY_BUTTON = "connector-every-button";
+
+/** The consents a window or a home from before that change refuses to read. */
+export const EVERY_BUTTON_KINDS = [
+  "standing",
+  "app",
+  "secrets",
+  "connector",
+] as const satisfies readonly ConsentKind[];
 
 /**
  * A service the captain limited to one project is a client (docs/connector.md,

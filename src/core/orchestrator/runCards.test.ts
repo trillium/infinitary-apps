@@ -39,6 +39,8 @@ import {
   tick,
 } from "../../../tests/helpers/crewHarness";
 import { builtinOfferRow } from "../../../tests/helpers/readerOffers";
+import { asTheConnector } from "../askedFromTheCommand";
+import { cardHolds } from "../connector/cardGate";
 import type { IntegrationAskTaken } from "../integrations";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { AutomationOrigin, SavedOrigin } from "../tasks/taskOrigin";
@@ -284,6 +286,47 @@ describe("a run's card", () => {
       ),
     ).toThrow();
     expect(h.supervisor.cards.get(one.cardId)).toBeDefined();
+  });
+});
+
+// The captain's ask that a program press every button on the grants they choose (FORK-663). A row
+// refused inside a press only logs and stays open, so the card's own button asks what its rows ask.
+describe("a connected program pressing a run's card", () => {
+  it("is marked and refused until it holds what every row asks, and answers the rows once it does", async () => {
+    const h = await crew(2);
+    const one = await h.ask(0, RUN);
+    const two = await h.ask(1, RUN, {
+      ...question(1),
+      actions: [
+        { id: "close", label: "Close the issue", danger: true, default: true },
+        { id: "keep", label: "Keep it open", declines: true },
+      ],
+    });
+    const as = <T>(kinds: string[], run: () => T) =>
+      asTheConnector("kiosk", (kind) => kinds.includes(kind), run);
+    const marks = (...kinds: string[]) =>
+      as(kinds, () =>
+        Object.fromEntries(
+          cardHolds({ cards: h.supervisor.cards, options: { tasks: h.tasks } }, RUN_CARD),
+        ),
+      );
+    const actions = runCardOf(h.cards())?.actions.map((action) => action.id) ?? [];
+    const [send, decline] = actions as [string, string];
+
+    // Not now answers the dangerous row with its own no, which asks nothing more.
+    expect(marks()).toEqual({
+      [send]: { lacks: ["app", "danger"] },
+      [decline]: { lacks: ["app"] },
+    });
+    expect(marks("app")).toEqual({ [send]: { lacks: ["danger"] } });
+    expect(() => as(["app"], () => press(h, "send"))).toThrow(/holds no danger grant/);
+    expect(h.supervisor.cards.get(one.cardId)).toBeDefined();
+
+    expect(marks("app", "danger")).toEqual({});
+    as(["app", "danger"], () => press(h, "send"));
+    await reportTurn(one.crewmate, one.taskId, "");
+    expect(h.supervisor.cards.resolutionOf(one.cardId)?.action).toBe("short");
+    expect(h.supervisor.cards.resolutionOf(two.cardId)?.action).toBe("close");
   });
 });
 

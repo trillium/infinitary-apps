@@ -41,14 +41,14 @@ A database without the expected tables refuses the session.
 The protocol has no field for instructions, so they head the first prompt, and head the next one again after they change or the conversation is reopened.
 A reopened task asks for its own conversation with `session/resume`, and starts a new one only when the program no longer holds it.
 
+OpenCode's own web search is off, so a crewmate here gets the app's `web_search` while a source on the Web search list is on (`docs/web-search.md`).
+
 ## Stopping and the record
 
 A stop sends `session/cancel` and returns at once; a program that has not ended the turn in ten seconds is stopped.
 A prompt after the program stopped or was let go starts it again and reopens the conversation.
 
 The app writes the conversation's record itself, in the Pi dialect, under the task's record folder, so Activity and Observe read it.
-
-OpenCode's own web search is off, so a crewmate here gets the app's `web_search` while a source on the Web search list is on (`docs/web-search.md`).
 
 ## The models
 

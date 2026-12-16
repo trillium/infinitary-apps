@@ -19063,6 +19063,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `OpenCode's free limit for ${model} is spent until it resets.`;
   }
+  function accountsOpenCodeHelperSession() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأ OpenCode جلسة مساعدة لا يستطيع Infinitary التحقق من نموذجها، لذا توقفت الجولة.`;
+      case "de":
+        return `OpenCode hat eine Hilfssitzung gestartet, deren Modell Infinitary nicht prüfen kann, daher wurde der Durchgang beendet.`;
+      case "es":
+        return `OpenCode inició una sesión auxiliar cuyo modelo Infinitary no puede comprobar, así que el turno se detuvo.`;
+      case "fr":
+        return `OpenCode a lancé une session auxiliaire dont Infinitary ne peut pas vérifier le modèle, le tour s’est donc arrêté.`;
+      case "ja":
+        return `OpenCode が、Infinitary ではモデルを確認できない補助セッションを開始したため、ターンを停止しました。`;
+      case "ko":
+        return `OpenCode가 Infinitary에서 모델을 확인할 수 없는 보조 세션을 시작하여 턴이 중지되었습니다.`;
+      case "pt-BR":
+        return `O OpenCode iniciou uma sessão auxiliar cujo modelo o Infinitary não consegue verificar, então o turno parou.`;
+      case "ru":
+        return `OpenCode запустил вспомогательный сеанс, модель которого Infinitary не может проверить, поэтому ход остановлен.`;
+      case "vi":
+        return `OpenCode đã bắt đầu một phiên phụ có mô hình mà Infinitary không thể kiểm tra, nên lượt đã dừng.`;
+      case "zh-Hans":
+        return `OpenCode 启动了一个 Infinitary 无法核实模型的辅助会话，因此本轮已停止。`;
+      case "zh-Hant":
+        return `OpenCode 啟動了一個 Infinitary 無法核實模型的輔助工作階段，因此本回合已停止。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé šţáŕţéð á ĥéļþéŕ šéššîöñ ŵĥöšé ɱöðéļ Îñƒîñîţáŕý çáññöţ çĥéçķ, šö ţĥé ţûŕñ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode started a helper session whose model Infinitary cannot check, so the turn stopped.‬`;
+    }
+    return `OpenCode started a helper session whose model Infinitary cannot check, so the turn stopped.`;
+  }
   function accountsOpenCodeInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -19410,6 +19441,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The OpenCode on ‬${here}‮ is too old to work with Infinitary. Update it to version ‬${version2}‮ or later.‬`;
     }
     return `The OpenCode on ${here} is too old to work with Infinitary. Update it to version ${version2} or later.`;
+  }
+  function accountsOpenCodeTurnEnded(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنهى OpenCode الجولة مبكرًا (${reason}).`;
+      case "de":
+        return `OpenCode hat den Durchgang vorzeitig beendet (${reason}).`;
+      case "es":
+        return `OpenCode terminó el turno antes de tiempo (${reason}).`;
+      case "fr":
+        return `OpenCode a mis fin au tour avant la fin (${reason}).`;
+      case "ja":
+        return `OpenCode がターンを途中で終了しました（${reason}）。`;
+      case "ko":
+        return `OpenCode가 턴을 일찍 끝냈습니다(${reason}).`;
+      case "pt-BR":
+        return `O OpenCode encerrou o turno antes da hora (${reason}).`;
+      case "ru":
+        return `OpenCode завершил ход досрочно (${reason}).`;
+      case "vi":
+        return `OpenCode đã kết thúc lượt sớm (${reason}).`;
+      case "zh-Hans":
+        return `OpenCode 提前结束了本轮（${reason}）。`;
+      case "zh-Hant":
+        return `OpenCode 提前結束了本回合（${reason}）。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé éñðéð ţĥé ţûŕñ éáŕļý (${reason}). ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode ended the turn early (‬${reason}‮).‬`;
+    }
+    return `OpenCode ended the turn early (${reason}).`;
   }
   function accountsOpenCodeUnconfirmed() {
     switch (currentLanguage()) {
@@ -209892,6 +209955,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiUseProfileSizesFor,
     accountsCustomApiUseTitle,
     accountsOpenCodeFreeLimit,
+    accountsOpenCodeHelperSession,
     accountsOpenCodeInstallFirst,
     accountsOpenCodeInstallLink,
     accountsOpenCodeMissing,
@@ -209903,6 +209967,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsOpenCodeStopped,
     accountsOpenCodeStoppedSaying,
     accountsOpenCodeTooOld,
+    accountsOpenCodeTurnEnded,
     accountsOpenCodeUnconfirmed,
     accountsQuotaOpenCodeGoNoPlan,
     accountsSavedResetBusy,
@@ -215919,6 +215984,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiUseProfileSizesFor": ["name"],
     "accountsCustomApiUseTitle": ["name", "on"],
     "accountsOpenCodeFreeLimit": ["model"],
+    "accountsOpenCodeHelperSession": [],
     "accountsOpenCodeInstallFirst": [],
     "accountsOpenCodeInstallLink": [],
     "accountsOpenCodeMissing": ["here"],
@@ -215930,6 +215996,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsOpenCodeStopped": [],
     "accountsOpenCodeStoppedSaying": ["detail"],
     "accountsOpenCodeTooOld": ["here", "version"],
+    "accountsOpenCodeTurnEnded": ["reason"],
     "accountsOpenCodeUnconfirmed": [],
     "accountsQuotaOpenCodeGoNoPlan": [],
     "accountsSavedResetBusy": ["account"],

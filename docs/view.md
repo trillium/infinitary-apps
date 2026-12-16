@@ -156,6 +156,7 @@ An older first mate refuses that field before it spends the link, so the join cl
 **Switching.**
 `Shell.show` keeps the choice and starts every window over on the chosen one: the link already open to it becomes the shown one, with no new dial, the one shown before stays open in the background, and this computer's own core never stops.
 The window never switches by itself, and opens at its next start on the one it showed last.
+While it shows another first mate, it opens nothing for a connected program's press on a card of this computer's own (`LocalWindow`, `showsAnother`), since its page's requests go to the one shown, and that press is refused with the card still up (`docs/connector.md`, "Consents").
 Every first mate shows with this computer's own look and keys, and with the shown first mate's panels.
 Beside this computer's own first mate, that look is its own first mate's (`OwnLookOver`): the window reads it and the own styles and themes Settings lists there, Remove in Settings goes there (`WINDOW_LOOK`), and every look the window reads or is pushed is `OwnLookOver`'s, never the copy the shown first mate's link keeps.
 With no first mate of its own, it is the top folder's look, which every kept first mate shares, and Settings lists the shown first mate's own styles and themes ("Your own styles and themes").

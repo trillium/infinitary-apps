@@ -91,6 +91,7 @@ Their refusal (`ConnectorWindowOnly`) tells the program which of the two it is.
 A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
 `choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
 Its answer names the page alone, never a card page's address or a token's account.
+A window showing another first mate (`docs/view.md`, "Several first mates") takes no such press, since what its page opens would act on that first mate: it answers that it is showing another, both before the press and to an effect that still reaches it.
 A service connected before `standing`, `app`, `secrets` and `connector` existed holds none of them until Settings ticks them; Settings offers those ticks only when the home lists the `connector-every-button` change, since an older home refuses them (`kindsToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without them (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.

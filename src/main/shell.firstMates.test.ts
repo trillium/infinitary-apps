@@ -1,7 +1,9 @@
 import { join } from "node:path";
+import { LOCAL_CLIENT } from "@core/connection/connection";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { claimLink } from "@core/devices/dial";
 import { FirstMates, PRIMARY } from "@core/devices/firstMates";
+import type { HomeLinkOptions } from "@core/devices/homeLink";
 import { createKeyIdentity } from "@core/devices/identity";
 import { JoinedHome } from "@core/devices/joinedHome";
 import { lockFolder } from "@core/helper/lock";
@@ -19,6 +21,8 @@ import {
   type ShellPreferences,
 } from "@shared/preferences";
 import type { StandbyViews } from "@shared/standby";
+import { WINDOW_ASK_LIVE } from "@shared/windowAsks";
+import type { WindowRunAsk } from "@shared/windowRun";
 import { describe, expect, it, vi } from "vitest";
 import { disposableCustody } from "../../tests/helpers/disposableCustody";
 import { ownCards } from "../../tests/helpers/firstMatesOwnWords";
@@ -41,8 +45,8 @@ stopEachTest();
 
 describe("several first mates on one computer", () => {
   /** A first mate here that was used, so a join keeps it instead of starting over as a view. */
-  function used(work?: ShellOptions["work"]) {
-    const air = shell(undefined, work);
+  function used(work?: ShellOptions["work"], more?: Partial<ShellOptions>) {
+    const air = shell(undefined, work, more);
     // The stand-in core's own answers, but for a first mate that already did something.
     air.own.dispatch.mockImplementation(async (channel) =>
       channel === "inf:app:first-run"
@@ -121,6 +125,71 @@ describe("several first mates on one computer", () => {
     const again = shell(air.joined.folder());
     await again.shell.start();
     expect(again.shell.firstMatesView().shown).toBe(id);
+  });
+
+  // The captain's ask that a connected program can press every button, and the review of that
+  // change: with another first mate shown, a press on a card of this computer's own opened its
+  // page over there, so a sign-in or a computer's removal ran on the wrong first mate.
+  it("opens nothing for a program's press while its window shows another first mate", async () => {
+    const pro = await otherMac({}, { joinsFromAnotherMac: true });
+    const paged: WindowRunAsk[] = [];
+    let onLive: HomeLinkOptions["onLive"];
+    const answers = new Map<string, unknown>();
+    const air = used(undefined, {
+      localDoor: () => "/no/door",
+      windowRuns: async (ask) => {
+        paged.push(ask);
+        return { ran: true, message: "ran" };
+      },
+      localWindow: {
+        link: (options) => {
+          onLive = options.onLive;
+          return {
+            start: () => options.onCaughtUp?.("reload"),
+            invoke: async (channel, args) => {
+              if (channel === "inf:view:answer") answers.set(...(args as [string, unknown]));
+              return { ok: true };
+            },
+            state: () => ({ contact: "in-reach" }) as never,
+            connection: () => ({ welcome: 1, run: null }),
+            close: () => {},
+          };
+        },
+      },
+    });
+    const connection = air.startConnectionSpy();
+    air.startConnectionSpy.mockReturnValue({ ...connection, localDoor: () => "/no/door" });
+    const asked = async (id: string, channel: string, args: unknown[]) => {
+      onLive?.(WINDOW_ASK_LIVE, { id, deviceId: LOCAL_CLIENT, channel, args });
+      await air.until(() => answers.has(id));
+      return answers.get(id);
+    };
+    const signIn = { kind: "open", target: "subscriptions", addAccount: "anthropic" } as const;
+    const ran = { ok: true, result: { ran: true, message: "ran" } };
+    const refused = {
+      ok: true,
+      result: {
+        ran: false,
+        message:
+          "Infinitary's window there is showing another first mate, and it never switches by itself.",
+      },
+    };
+    await air.shell.start();
+    expect(await asked("own", "inf:window:open", [signIn])).toEqual(ran);
+    expect(paged.splice(0)).toEqual([{ kind: "open", effect: signIn }]);
+
+    await air.shell.join(await pro.link("mac"));
+    await air.until(() => air.view().contact === "in-reach");
+    expect(await asked("before-the-press", "inf:window:open", [null])).toEqual(refused);
+    expect(await asked("after-the-press", "inf:window:open", [signIn])).toEqual(refused);
+    expect(paged).toEqual([]);
+    // A window command moves the window as it is shown, so it still goes to the page.
+    expect(await asked("command", "inf:window:run", ["settings.open"])).toEqual(ran);
+    expect(paged.splice(0)).toEqual([{ kind: "run", command: "settings.open" }]);
+
+    await air.shell.show(OWN_FIRST_MATE);
+    expect(await asked("own-again", "inf:window:open", [null])).toEqual(ran);
+    expect(paged).toEqual([{ kind: "open" }]);
   });
 
   // INF-9845, from review INF-9815's S3: beside its own first mate, the window lists that first

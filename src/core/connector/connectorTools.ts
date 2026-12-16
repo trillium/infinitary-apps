@@ -659,7 +659,7 @@ export class ConnectorTools {
       const there = await this.host.opens(null);
       if (!there.ran)
         throw new ToolRefused(
-          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Open Infinitary there, then press it again.`,
+          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Press it again once that window is open and shows this first mate.`,
         );
     }
     // Every screen that shows the card draws the press first, so the captain

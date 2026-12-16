@@ -57,6 +57,12 @@ export type LocalWindowOptions = {
   keyReminders?: () => WindowKeyReminders | null;
   /** A window command asked from outside the window, which the shell page answers (`../windowRuns.ts`). */
   windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
+  /**
+   * Whether the window shows another first mate than this door's (docs/view.md,
+   * "Several first mates"). What its page opens then goes to that one, so a
+   * program's press on a card of this one opens nothing.
+   */
+  showsAnother?: () => boolean;
   /** Opens the link; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
 };
@@ -127,6 +133,8 @@ export class LocalWindow {
             LOCAL_CLIENT,
             async (asked, args) => {
               if (isPageAsk(asked)) {
+                if (asked === "inf:window:open" && options.showsAnother?.())
+                  return { ran: false, message: WINDOW_RUN_WORDS.showsAnother };
                 if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
                 return options.windowRuns(askOf(asked, args));
               }

@@ -154,6 +154,8 @@ export const WINDOW_RUN_WORDS = {
     `${id} presses no card button, so a dry run says nothing and runs nothing.`,
   wouldPress: "would press",
   noPage: "Infinitary's window has no page to run it in now. Open the window, then try again.",
+  showsAnother:
+    "Infinitary's window there is showing another first mate, and it never switches by itself.",
   noBrowser: "No browser page is connected to Infinitary's web view now.",
   noAnswer: "Infinitary's window did not answer in time, so the command may or may not have run.",
   notRun: (id: string) => `${id} could not run just now, so nothing was done. Try again.`,

@@ -349,6 +349,7 @@ The fact lives on the account's registry row (`cutOff`, additive: a row an older
   Crewmates on the held model wait without turns and go on when it ends, as on a held account (`docs/inbox.md`, "A lane on a withheld account"); a computer that runs work reports its own holds on its account rows (`AccountView.modelHolds`), so a crewmate there on the held model waits the same way (`docs/helper.md`, "Its own sign-ins").
   With no room on the plan, or no reading, the cut-off holds the account as above.
   A provider no allowance is ever read for, such as OpenCode free models, has no plan to check: its refusal holds the named model alone, and routing reads that model as spent until the hold's reset (`heldModelRows`).
+  Such a hold carries `freeLimit` (`CutOff.freeLimit`, set by the session), so the feed line, a card's waiting line and what the first mate hears say the model's free limit is spent and never that it needs usage credits.
   The hold keeps the extra usage left the reading showed, and ends at its reset, when a later reading shows more extra usage left (so Recheck allowance ends it once extra usage has room again), when the store names another login, or on the captain's "Try <provider> again".
   The first mate's seat pauses while its own model is held (`Flagship.pause`), and its card offers to move it to another model of the same provider (`docs/architecture.md` §16.8).
 - **Clearing, only when a fact changes** (owner Q1 a: never an automatic attempt).

@@ -1361,6 +1361,7 @@
     <string name="cardThreadSettingsNote">Отправлено автору как контекст. Ответ никогда не одобряет начало работы.</string>
     <string name="cardThreadSettingsSent">Настройки, отправленные с вашим ответом в %1$s</string>
     <string name="cardThreadWaitModelCredits">Сохранено, ещё не отправлено: модели этой задачи нужно дополнительное использование по вашему тарифу %1$s, а оно исчерпано. Сообщение уйдёт само, как только в дополнительном использовании снова появится место или тариф сбросится, — его получит %2$s.</string>
+    <string name="cardThreadWaitModelFreeLimit">Сохранено, ещё не отправлено: у модели этой задачи исчерпан бесплатный предел в %1$s. Сообщение уйдёт само после сброса — его получит %2$s.</string>
     <string name="cardThreadWaitReworkAuthor">Ответ получен. %1$s ещё обновляет эту карточку под новую версию, и она вернётся к вам, когда это будет сделано.</string>
     <string name="cardThreadWaitReworkChecks">Ответ получен. На новой версии выполняются проверки, и эта карточка вернётся к вам, когда они закончатся.</string>
     <string name="cardThreadWhoCaptain">Вы</string>
@@ -2256,6 +2257,7 @@
     <string name="feedMerged">Слита</string>
     <string name="feedMergesOnItsOwn">сливает сам</string>
     <string name="feedModelCreditsRanOut">этой модели нужно дополнительное использование, а оно исчерпано — работа продолжится, когда дополнительное использование снова станет доступно или лимит тарифа обновится</string>
+    <string name="feedModelFreeLimitSpent">бесплатный предел этой модели исчерпан - работа продолжится сама после сброса</string>
     <string name="feedMoved">Передана более сильной модели: продолжается как %1$s</string>
     <string name="feedMovedOnTier">Передана более сильной модели: %2$s; продолжается как %1$s</string>
     <string name="feedNoChecksEnded">Проект %3$s · снова требует проверок пул-реквестов: проверка %2$s выполнена для %1$s.</string>

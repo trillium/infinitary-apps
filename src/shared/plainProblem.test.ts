@@ -276,6 +276,25 @@ describe("plainProblem for a typed failure", () => {
       "this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets",
     );
   });
+
+  // A spent free limit is told as one, never as paid usage that ran out
+  // (approved OpenCode plan, part 2 item 6).
+  it("says a model held on a spent free limit has spent it and goes on at the reset", () => {
+    const message = "hy4-flash-free has spent its free limit on OpenCode.";
+    const typed = typedFailureOf({
+      error: message,
+      failureSignals: "typed",
+      cutOff: {
+        class: "no_headroom",
+        resetsAt: 1797253200000,
+        model: "hy4-flash-free",
+        freeLimit: true,
+      },
+    });
+    expect(plainProblem(message, typed)).toBe(
+      "this model's free limit is spent - it goes on by itself once the limit resets",
+    );
+  });
 });
 
 // INF-3714: a crewmate's request the provider refused (its 400) reads as that,

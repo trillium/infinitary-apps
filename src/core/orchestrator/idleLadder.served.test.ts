@@ -229,7 +229,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
      * until a fact changes, a spent allowance until its reset, and a looser
      * cut-off never replaces one that stands.
      */
-    function claudeLogin() {
+    function claudeLogin(provider = "Claude") {
       let standing: Standing | undefined;
       const current = () =>
         standing?.class === "no_headroom" && (standing.resetsAt ?? 0) <= clock.now
@@ -247,12 +247,15 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       const serveability: AccountServeability = {
         cutOff: (accountId) => (accountId === CLAUDE_ACCOUNT ? current() : undefined),
         modelHeld: (accountId, model) => modelHolds.held(accountId, model),
-        providerName: () => "Claude",
+        providerName: () => provider,
       };
       const noteCutOff = (accountId: string, cutOff: CutOff) => {
         // A credits refusal while the plan has room (`spentAllowanceHold`).
         if (cutOff.model && cutOff.resetsAt !== undefined) {
-          modelHolds.hold(accountId, cutOff.model, { resetsAt: cutOff.resetsAt, creditsLeft: 0 });
+          modelHolds.hold(accountId, cutOff.model, {
+            resetsAt: cutOff.resetsAt,
+            ...(cutOff.freeLimit ? { freeLimit: true } : { creditsLeft: 0 }),
+          });
           return;
         }
         if (accountId !== CLAUDE_ACCOUNT || current()) return;
@@ -337,6 +340,7 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
     function restart(
       harness: Awaited<ReturnType<typeof stopped>>,
       login: ReturnType<typeof claudeLogin>,
+      seen: (reason: string) => void = () => {},
     ) {
       harness.supervisor.disposeAll();
       const ops: string[] = [];
@@ -349,7 +353,10 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
           accounts: login.extras.accounts,
           serveability: login.extras.serveability,
           noteCutOff: login.extras.noteCutOff,
-          recordSort: (input) => input.effect?.(),
+          recordSort: (input) => {
+            seen(input.summary);
+            input.effect?.();
+          },
         },
       );
       return {
@@ -827,6 +834,42 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
       expect(crewmate.promptCalls.slice(prompts)).toEqual([
         "use the other library\n\nand the tests",
       ]);
+    });
+
+    // A spent free limit is told as one, never as paid usage that ran out
+    // (approved OpenCode plan, part 2 item 6).
+    it("a model held on a spent free limit is told as that to the first mate, the card and the ledger", async () => {
+      const login = claudeLogin("OpenCode free models");
+      const harness = await stopped(login.extras, claudeCrewmate());
+      const { taskId } = harness;
+      const model = harness.tasks.get(taskId)?.model?.split("/").pop() ?? "";
+      login.modelHolds.hold(CLAUDE_ACCOUNT, model, {
+        resetsAt: clock.now + minutes(60),
+        freeLimit: true,
+      });
+      const reasons: string[] = [];
+      const { supervisor, ops } = restart(harness, login, (reason) => reasons.push(reason));
+      supervisor.reconcileCutOffs();
+      await settle();
+      expect(ops.filter((line) => line.includes("free limit"))).toEqual([
+        expect.stringContaining(
+          `${model} has spent its free limit on OpenCode free models, so the crewmates on that model are paused while its other models serve: task ${taskId} "Job".`,
+        ),
+      ]);
+      // The ledger row's summary names the task before the reason.
+      expect(reasons).toContain(
+        `"Job": its model ${model} has spent its free limit, so its lane holds with its guidance kept; the first mate heard it once for the model.`,
+      );
+      expect(supervisor.facts.laneHold(taskId)).toEqual({
+        kind: "account",
+        model,
+        freeLimit: true,
+      });
+      expect(ops.filter((line) => line.includes("usage credits"))).toEqual([]);
+      const record = harness.tasks.get(taskId);
+      expect(record && supervisor.postures.workPosture(record)).toMatchObject({
+        hold: { class: "no_headroom", model, freeLimit: true },
+      });
     });
 
     it("an idle crewmate on a cut-off account is not nudged, and nothing stale waits for it", async () => {

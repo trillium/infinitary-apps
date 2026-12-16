@@ -52,6 +52,7 @@ A pay-per-use account with a spending budget joins the same way once its budget 
 OpenRouter and Amazon Bedrock join only while every enabled account of theirs has a budget reading, so a second account without a budget keeps ranking as one no allowance is read for.
 A budget with no priced reply in its period gives no reading, so its models stay unknown here, never 0%; a connection's copy on a computer that runs work is ranked there by the home's budget row.
 Routing admits such a model by its slot alone (`allowanceless` and `unowned` in `src/core/routing/routingEngine.ts`), in the unknown band, so a measured subscription in the same slot comes first; the account selector then picks the account that serves it, as for any model.
+The exception is one held on every account of such a provider, as after a spent free limit (`docs/quota.md`, "A hold on one model"): routing reads it as spent until the first hold resets (`heldModelRows`).
 An install signed in only to OpenRouter has nothing placed, so the slot record's fallback places OpenRouter's listed aliases at medium and a crewmate starts on one under that key (INF-2523).
 Beside a subscription whose starter models are placed, OpenRouter's models arrive off and route only once placed or named; if that subscription's account is withheld, the same fallback reaches them.
 A provider the app does not offer, such as one in the base engine's own `models.json`, is still never a choice.

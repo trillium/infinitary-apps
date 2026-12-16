@@ -69,7 +69,8 @@ export function creditsLeft(windows: readonly QuotaWindowView[]): number {
  * What a credits-only model's refusal is judged against: the least percent
  * left among the account-wide windows (a model's own weekly bounds only that
  * model, so its 0% says nothing of the plan's room), and the credits left.
- * Only Claude names a refused model, so the windows are read as Claude's.
+ * The windows are read as Claude's: of the providers with a reading, only
+ * Claude names a refused model.
  */
 export type SensedRoom = { planLeft?: number; creditsLeft: number };
 

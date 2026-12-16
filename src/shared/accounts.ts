@@ -168,15 +168,22 @@ export const accountViewSchema = z.object({
     })
     .optional(),
   /**
-   * The models of this account held on a spent usage-credits allowance
-   * while it serves its others (docs/quota.md, "A hold on one model"):
+   * The models of this account held on spent usage credits or a spent free
+   * limit (`freeLimit`) while it serves its others (docs/quota.md, "A hold on one model"):
    * each model id, when the hold began and when it resets (epoch ms). A
    * computer that runs work tells its home this with its sign-ins, so a
    * task there on that model waits as one on the home's own accounts does.
    * Absent when none stands.
    */
   modelHolds: z
-    .array(z.object({ model: z.string(), since: z.number(), resetsAt: z.number() }))
+    .array(
+      z.object({
+        model: z.string(),
+        since: z.number(),
+        resetsAt: z.number(),
+        freeLimit: z.literal(true).optional(),
+      }),
+    )
     .optional(),
 });
 export type AccountView = z.infer<typeof accountViewSchema>;

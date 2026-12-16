@@ -61,7 +61,7 @@ async function connected() {
         refresh: () => {},
       },
       id,
-      { class: "no_headroom", model, resetsAt },
+      { class: "no_headroom", model, resetsAt, freeLimit: true },
       Date.now(),
     );
   return { vault, id, refuse };
@@ -122,7 +122,9 @@ it("moves routing past the refused free model and rests it alone, here and on a 
   refuse(OFFERED[0], Date.now() + 3_600_000);
 
   expect(vault.cutOff(id)).toBeUndefined();
-  expect(vault.modelHolds.standing(id).map((hold) => hold.model)).toEqual([OFFERED[0]]);
+  expect(vault.modelHolds.standing(id).map((hold) => [hold.model, hold.freeLimit])).toEqual([
+    [OFFERED[0], true],
+  ]);
   const router = routerOf(vault);
   expect(router.decide("here", "tidy a file", shape, { placed })?.choice).toEqual(MODELS[1]);
   const there = await poolThere(vault, id);

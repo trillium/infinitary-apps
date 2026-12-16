@@ -1303,6 +1303,7 @@
     <string name="cardThreadSettingsNote">Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados con tu respuesta a las %1$s</string>
     <string name="cardThreadWaitModelCredits">Guardado, aún sin enviar: el modelo de esta tarea necesita uso adicional en tu plan de %1$s, y está agotado. Le llega a %2$s por sí solo en cuanto el uso adicional vuelva a tener margen o el plan se restablezca.</string>
+    <string name="cardThreadWaitModelFreeLimit">Guardado, aún sin enviar: el modelo de esta tarea ha agotado su límite gratuito en %1$s. Le llega a %2$s por sí solo en cuanto el límite se restablezca.</string>
     <string name="cardThreadWaitReworkAuthor">Respondido. %1$s todavía está actualizando esta tarjeta para la nueva versión, y vuelve a ti cuando termine.</string>
     <string name="cardThreadWaitReworkChecks">Respondido. Las comprobaciones se están ejecutando en la nueva versión, y esta tarjeta vuelve a ti cuando terminen.</string>
     <string name="cardThreadWhoCaptain">tú</string>
@@ -2188,6 +2189,7 @@
     <string name="feedMerged">Fusionada</string>
     <string name="feedMergesOnItsOwn">fusiona por su cuenta</string>
     <string name="feedModelCreditsRanOut">este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca</string>
+    <string name="feedModelFreeLimitSpent">el límite gratuito de este modelo está agotado - sigue por sí solo en cuanto el límite se restablezca</string>
     <string name="feedMoved">Pasó a un modelo más potente: continúa como %1$s</string>
     <string name="feedMovedOnTier">Pasó a un modelo más potente: %2$s; continúa como %1$s</string>
     <string name="feedNoChecksEnded">Proyecto %3$s · vuelve a exigir comprobaciones: %2$s se ejecutó en %1$s.</string>

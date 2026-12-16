@@ -743,7 +743,11 @@ export class AccountVault {
       return;
     }
     if (cutOff.class === "no_headroom" && cutOff.model && cutOff.resetsAt !== undefined) {
-      this.modelHolds.hold(accountId, cutOff.model, { ...seen, resetsAt: cutOff.resetsAt });
+      this.modelHolds.hold(accountId, cutOff.model, {
+        ...seen,
+        resetsAt: cutOff.resetsAt,
+        ...(cutOff.freeLimit ? { freeLimit: true } : {}),
+      });
       return;
     }
     // A cut-off with a looser way back never replaces a stricter one that

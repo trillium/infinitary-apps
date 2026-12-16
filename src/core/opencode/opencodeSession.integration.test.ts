@@ -212,6 +212,7 @@ it("holds the spent model until the free-limit retry, and does not call the mess
     cutOff: {
       class: "no_headroom",
       model: MODEL,
+      freeLimit: true,
       resetsAt: Date.parse("2026-12-14T13:00:00Z"),
     },
   });

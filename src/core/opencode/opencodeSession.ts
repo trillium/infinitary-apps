@@ -644,7 +644,7 @@ export class OpenCodeSession implements ModelSession {
       const model = bareOpenCodeModelId(this.modelId);
       this.finish(turn, {
         error: m.accountsOpenCodeFreeLimit({ model }),
-        cutOff: { class: "no_headroom", model, resetsAt: resetAt },
+        cutOff: { class: "no_headroom", model, freeLimit: true, resetsAt: resetAt },
       });
       return;
     }

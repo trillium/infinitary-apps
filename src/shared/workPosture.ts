@@ -13,8 +13,10 @@ export const accountHoldSchema = z.object({
   class: z.enum(CUT_OFF_CLASSES),
   provider: z.string(),
   resetsAt: z.number().optional(),
-  /** The model held for usage credits while the plan has room (`docs/quota.md`, "A hold on one model"). */
+  /** The one model held while the account's others serve (`docs/quota.md`, "A hold on one model"). */
   model: z.string().min(1).optional(),
+  /** `model` spent its free limit; absent, it needs usage credits. */
+  freeLimit: z.literal(true).optional(),
   /**
    * Where the account is, for a task on a computer that runs work, which
    * runs on that computer's own sign-in ("on Mac mini", "as Builder");

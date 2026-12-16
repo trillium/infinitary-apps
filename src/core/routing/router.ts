@@ -122,6 +122,8 @@ export type RoutingPool = {
   catalog: CatalogModelView[];
   /** Whose sign-ins these are, for the record. */
   note: string;
+  /** Models held spent there that no reading shows (`heldModelRows`). */
+  heldModels?: RankedModel[];
   /** The computer these sign-ins are on, by name, for the record. */
   place?: string;
   /** The computer these sign-ins are on, by id: its run-out card names it. */
@@ -252,6 +254,8 @@ export class Router {
        * allowance.
        */
       withheldModels?: () => WithheldModel[];
+      /** This Mac's models held spent that no reading shows (`heldModelRows`). */
+      heldModels?: () => RankedModel[];
       /**
        * Whether Use on leaves the task's project an account of this Mac that
        * serves the model (`AccountSelector.servesProject`): a model only
@@ -517,9 +521,14 @@ export class Router {
     const readings =
       options.placed?.readings ??
       (pool ? (pool.readings ?? []) : (this.options.quota.latest()?.providers ?? []));
-    const catalog =
+    const read =
       this.options.placedWork?.catalog(rawCatalog, readings, Date.now(), bound, options.placed) ??
       rawCatalog;
+    const held = (pool ? pool.heldModels : this.options.heldModels?.()) ?? [];
+    const catalog = [
+      ...read.filter((row) => !held.some((model) => servedModelKey(model) === servedModelKey(row))),
+      ...held,
+    ];
     const pooled = (options.pool?.available ?? this.options.availableModels()).filter(
       (model) => !without || model.provider !== without,
     );
@@ -1005,6 +1014,7 @@ export class Router {
       this.options.settings.getRoutingSettings(),
       this.crewModeOn(undefined),
       this.options.poolRead?.() ?? null,
+      this.options.heldModels?.() ?? null,
       this.options.slots?.state() ?? null,
       (this.options.quota.latestModels()?.models ?? []).map(
         (model) => `${model.provider}/${model.id}:${model.effectivePercentRemaining === 0}`,

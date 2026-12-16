@@ -6,7 +6,7 @@
 
 ## What
 
-A crew-only provider, OpenCode free models, runs the person's installed OpenCode 2.5.1 or later as `opencode acp`, with no sign-in. It offers only the typed no-training free models, sets and confirms the model on every open, and rests every free model until the retry when one answers with a spent free limit.
+A crew-only provider, OpenCode free models, runs the person's installed OpenCode 2.5.1 or later as `opencode acp`, with no sign-in. It offers only the typed no-training free models, sets and confirms the model on every open, and rests a model that answers with a spent free limit until its retry, while the others serve on.
 
 ## Why
 

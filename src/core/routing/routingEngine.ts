@@ -465,12 +465,12 @@ export function route(input: RoutingInput): RoutingDecision {
   // zero: its slot alone admits it, in the unknown band, as its catalog row
   // would once a reading came back unknown. They come first among the
   // extras, where their rows would sit.
-  const unread =
-    input.catalog.length === 0
-      ? input.available.filter(
-          (ref) => isOfferedProvider(ref.provider) && isSensedProvider(ref.provider),
-        )
-      : [];
+  // A held model's row is no reading (`heldModelRows`).
+  const unread = input.catalog.every((row) => allowanceless(row) && allowanceSpent(row))
+    ? input.available.filter(
+        (ref) => isOfferedProvider(ref.provider) && isSensedProvider(ref.provider),
+      )
+    : [];
   const placedHere = [...input.available, ...(input.unowned ?? [])].filter((ref) =>
     slotsOf(ref)?.includes(bucket),
   );

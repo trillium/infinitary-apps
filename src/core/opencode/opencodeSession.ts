@@ -115,7 +115,7 @@ type Ending = {
  * (docs/opencode-client.md). Sets and confirms the allowed model on every
  * open. A model update that names another model, or any child session, ends
  * the turn and stops the program. A free-limit error becomes a typed spent
- * reading for the account.
+ * reading for that model.
  */
 export class OpenCodeSession implements ModelSession {
   readonly controlProfile = OPENCODE_CONTROL_PROFILE;
@@ -642,11 +642,9 @@ export class OpenCodeSession implements ModelSession {
     const resetAt = freeLimitResetAt(caught, this.deps.now?.() ?? Date.now());
     if (resetAt !== undefined && this.modelId) {
       const model = bareOpenCodeModelId(this.modelId);
-      // No model on the cut-off: the free models appear to share one limit,
-      // so the whole account rests (docs/opencode-client.md).
       this.finish(turn, {
         error: m.accountsOpenCodeFreeLimit({ model }),
-        cutOff: { class: "no_headroom", resetsAt: resetAt },
+        cutOff: { class: "no_headroom", model, resetsAt: resetAt },
       });
       return;
     }

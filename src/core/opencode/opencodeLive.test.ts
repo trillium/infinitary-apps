@@ -39,4 +39,5 @@ it.skipIf(!LIVE || !program)("asks Hy4 flash Free to reply with the word ready",
     await session.closed();
   }
   expect(texts.join("").toLowerCase()).toContain("ready");
-});
+  // A real free model can take well past the runner's five-second default.
+}, 180_000);

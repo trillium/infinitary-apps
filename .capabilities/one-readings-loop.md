@@ -8,7 +8,7 @@
 
 The feed that reads every computer's processor and memory runs one two-second loop, however many heavy runs come and go. A task change heard while a round is running joins that round; before this it started a second loop that nothing stopped, so each heavy run that started or ended inside a round left one more for as long as the app ran.
 
-The web view drops a page once more than 32 MiB waits for it, and the page reloads when it is back. Before this, what a page in a sleeping computer or a frozen tab did not read waited in the host's process without a limit.
+The web view drops a page once more than 32 MiB of pushes wait for it, answers not counted, and the page reloads when it is back. Before this, what a page in a sleeping computer or a frozen tab did not read waited in the host's process without a limit.
 
 ## Why
 

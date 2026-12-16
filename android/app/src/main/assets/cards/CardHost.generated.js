@@ -248359,7 +248359,7 @@ ${CARD_CANVAS_STYLE}`;
   html[data-inf-canvas="phone"] :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, figcaption, summary) {
     max-width: ${CANVAS_PHONE_TEXT_WIDTH}px;
   }
-  html[data-inf-canvas="phone"] .inf-pictures > figcaption { padding-right: 0; }
+  html[data-inf-canvas="phone"] .inf-pictures > figcaption { padding-inline-end: 0; }
   html[data-inf-canvas-pictures="own"] img {
     max-width: none; max-height: none; width: auto; height: auto; object-fit: fill;
   }

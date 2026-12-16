@@ -17,7 +17,17 @@ export type OpenCodeStandInStep =
   | { limit: { retryAfterMs: number } }
   | { other: { model: string } }
   | { child: true }
-  | { tool: { name: string; args: Record<string, unknown>; result: string } }
+  | {
+      tool: {
+        name: string;
+        args: Record<string, unknown>;
+        result: string;
+        kind?: string;
+        exit?: number;
+        /** The turn ends with the call never completed. */
+        open?: boolean;
+      };
+    }
   | { stop: string }
   | { hang: true }
   | { permission: true };
@@ -30,6 +40,8 @@ export type OpenCodeStandInScenario = {
   /** Offers the thinking levels 2.5.1 offers. */
   effort?: boolean;
   offered?: { value: string; name: string }[];
+  /** A newer list, told after the first: by an update, or by the set answer. */
+  later?: { offered: { value: string; name: string }[]; via: "update" | "set" };
   turns?: OpenCodeStandInStep[];
   /** A saved sign-in the program copies into a new database, as 2.5.1 does. */
   signedIn?: boolean;
@@ -70,7 +82,7 @@ const effort = {
   options: ["low", "high", "max", "default"].map((value) => ({ value, name: value })),
 };
 
-function configOptions(value: string): unknown[] {
+function configOptions(value: string, models = offered): unknown[] {
   return [
     ...(scenario.effort ? [effort] : []),
     {
@@ -78,7 +90,7 @@ function configOptions(value: string): unknown[] {
       category: "model",
       type: "select",
       currentValue: value,
-      options: offered,
+      options: models,
     },
   ];
 }
@@ -171,16 +183,20 @@ function play(id: number | string, step: OpenCodeStandInStep | undefined): void 
     return;
   }
   if ("tool" in step) {
-    const { name, args, result: text } = step.tool;
-    const call = { toolCallId: "call-1", title: name };
+    const { name, args, result: text, kind, exit, open } = step.tool;
+    const toolCallId = `call-${nextId++}`;
+    const call = { toolCallId, title: name, ...(kind ? { kind } : {}) };
     update({ sessionUpdate: "tool_call", ...call, status: "pending", rawInput: {} });
     update({ sessionUpdate: "tool_call_update", ...call, status: "in_progress", rawInput: args });
-    update({
-      sessionUpdate: "tool_call_update",
-      toolCallId: "call-1",
-      status: "completed",
-      content: [{ type: "content", content: { type: "text", text } }],
-    });
+    if (!open) {
+      update({
+        sessionUpdate: "tool_call_update",
+        toolCallId,
+        status: "completed",
+        content: [{ type: "content", content: { type: "text", text } }],
+        ...(exit === undefined ? {} : { rawOutput: { metadata: { exit } } }),
+      });
+    }
     result(id, { stopReason: "end_turn", usage });
     return;
   }
@@ -240,6 +256,12 @@ function handle(message: Record<string, unknown>): void {
     log({ credentials: database?.prepare("SELECT count(*) AS n FROM credential").get()?.n });
     sessionId = "ses_stand_in";
     result(id, { sessionId, configOptions: configOptions(current) });
+    if (scenario.later?.via === "update") {
+      update({
+        sessionUpdate: "config_option_update",
+        configOptions: configOptions(current, scenario.later.offered),
+      });
+    }
     return;
   }
   if (method === "session/resume") {
@@ -254,7 +276,10 @@ function handle(message: Record<string, unknown>): void {
       return;
     }
     if (asked.configId !== "effort" && scenario.confirm !== false) current = asked.value ?? current;
-    result(id, { configOptions: configOptions(current) });
+    // After an update, the answer lists nothing, so the update alone carries the newer list.
+    const later = scenario.later;
+    const models = later && (later.via === "set" ? later.offered : []);
+    result(id, { configOptions: configOptions(current, models) });
     return;
   }
   if (method === "session/prompt") {

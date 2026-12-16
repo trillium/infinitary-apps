@@ -40,6 +40,7 @@ type SetUpOptions = {
   thinking?: ThinkingLevel;
   shell?: TaskShell;
   cancelMs?: number;
+  onOffered?: (accountId: string, models: readonly { id: string }[]) => void;
 };
 
 function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
@@ -55,6 +56,7 @@ function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
   const factory = createOpenCodeSessionFactory({
     clientVersion: "9.9.9-test",
     cancelMs: options.cancelMs ?? 20,
+    ...(options.onOffered ? { onOffered: options.onOffered } : {}),
     now: () => Date.parse("2026-12-14T12:00:00Z"),
     env: () => ({
       HOME: join(home, "person"),
@@ -373,4 +375,54 @@ it("runs at the thinking level asked for, or the nearest the model offers (appro
 it("refuses a set answer that names no model, whatever the opening named (approved OpenCode plan)", async () => {
   const { start } = setUp({ current: WIRE, confirm: "silent" });
   await expect(start()).rejects.toThrow(m.accountsOpenCodeUnconfirmed());
+});
+
+it.each(["update", "set"] as const)(
+  "tells the list the program offers after its first, by its %s answer (approved OpenCode plan)",
+  async (via) => {
+    const first = { value: WIRE, name: "DeepSeek V4.1 Flash Free" };
+    const ember = { value: "opencode/muse-ember-1.1-free", name: "Muse Ember 1.1 Free" };
+    const heard: string[][] = [];
+    const { start } = setUp(
+      { offered: [first], later: { offered: [first, ember], via } },
+      { onOffered: (_account, models) => heard.push(models.map((model) => model.id)) },
+    );
+    await start();
+    expect(heard.at(-1)).toEqual([WIRE, "opencode/muse-ember-1.1-free"]);
+  },
+);
+
+it("sends each shell command to the audit listener alone, once, with its exit code (docs/audit-stream.md)", async () => {
+  const shell = (command: string, more: { exit?: number; open?: boolean }) => ({
+    tool: {
+      name: "shell",
+      kind: "execute",
+      args: { command, description: "Run it", cwd: "sub" },
+      result: "done",
+      ...more,
+    },
+  });
+  const { start, events } = setUp({
+    turns: [shell("false", { exit: 1 }), shell("sleep 60", { open: true })],
+  });
+  const session = await start();
+  const heard: unknown[] = [];
+  session.shellCommands?.((body) => heard.push(body));
+  await session.prompt("one");
+  expect(heard).toEqual([
+    expect.objectContaining({
+      name: "shell.command",
+      command: "false",
+      description: "Run it",
+      folder: "sub",
+      success: false,
+      exitCode: 1,
+    }),
+  ]);
+  await session.prompt("two");
+  expect(heard).toHaveLength(1);
+  session.dispose();
+  expect(heard[1]).toMatchObject({ command: "sleep 60", success: false });
+  expect(heard).toHaveLength(2);
+  expect(JSON.stringify(events)).not.toContain("sleep 60");
 });

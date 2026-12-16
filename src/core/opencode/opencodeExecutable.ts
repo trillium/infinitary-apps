@@ -1,5 +1,6 @@
 import { accessSync, constants, statSync } from "node:fs";
 import { posix, win32 } from "node:path";
+import { settingFrom } from "@shared/envSettings";
 import { hostPlatform } from "../platform";
 
 /**
@@ -35,11 +36,18 @@ export function resolveOpencodeExecutable(
   const pathMod = isWindows ? win32 : posix;
   const program = isWindows ? "opencode.exe" : "opencode";
   const check = options.isExecutable ?? isExecutable;
-  for (const dir of knownHomes(env, isWindows)) {
+  // `INFINITARY_OPENCODE_LOOKUP=home` searches the home's folders alone, so a
+  // journey never finds the program installed on the computer it runs on.
+  const homeOnly = settingFrom(env, "OPENCODE_LOOKUP") === "home";
+  const home = isWindows ? env.USERPROFILE : env.HOME;
+  const known = knownHomes(env, isWindows).filter(
+    (dir) => !homeOnly || (home !== undefined && dir.startsWith(home)),
+  );
+  for (const dir of known) {
     const candidate = pathMod.join(dir, program);
     if (check(candidate) && !candidate.includes(".asar")) return candidate;
   }
-  for (const dir of (env.PATH ?? "").split(pathMod.delimiter)) {
+  for (const dir of homeOnly ? [] : (env.PATH ?? "").split(pathMod.delimiter)) {
     if (!dir) continue;
     const candidate = pathMod.join(dir, program);
     if (check(candidate) && !candidate.includes(".asar")) return candidate;

@@ -15,6 +15,7 @@ A crewmate that reads outside data never routes here, because the program's tool
 The oldest program this backend runs is OpenCode 2.5.1.
 It is started as `opencode acp` in the task's working copy with the task's shell environment, through the shared Agent Client Protocol client.
 It is looked for in `~/.opencode/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin` and then the search path; on Windows in `%USERPROFILE%\.opencode\bin` and then the search path.
+`INFINITARY_OPENCODE_LOOKUP=home` leaves the folders in the home alone, and the e2e launcher sets it, so no journey finds the program installed on the computer it runs on.
 A missing program greys the chip and links OpenCode's install page.
 The app never runs the install script.
 

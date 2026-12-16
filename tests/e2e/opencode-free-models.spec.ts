@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "../../src/shared/opencode";
-import { openCodeStandInOnPath } from "../helpers/opencodeOnPath";
+import { openCodeStandInInHome } from "../helpers/opencodeInHome";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -43,7 +43,7 @@ test("a missing OpenCode program greys the chip and links the install page", asy
 
 test("turning OpenCode free models on adds the account with no sign-in", async () => {
   test.setTimeout(90_000);
-  const launched = await launchApp({ env: openCodeStandInOnPath() });
+  const launched = await launchApp({ prepareHome: openCodeStandInInHome });
   try {
     const { page } = launched;
     await expect(page.locator("[data-first-run-gate]")).toHaveAttribute(

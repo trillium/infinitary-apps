@@ -62,6 +62,20 @@ it("keeps only the listed models the program offered, checked on the session's s
   expect(readdirSync(dir)).toEqual(["offered.json"]);
 });
 
+it.each(["update", "set"] as const)(
+  "keeps the list the program tells after its first, by its %s answer (approved OpenCode plan)",
+  async (via) => {
+    const hy4 = { value: "opencode/hy4-flash-free", name: "Hy4 flash Free" };
+    const ember = { value: "opencode/muse-ember-1.1-free", name: "Muse Ember 1.1 Free" };
+    const { dir, login } = connect({ offered: [hy4], later: { offered: [hy4, ember], via } });
+    await login();
+    expect(readOffered(dir)?.map((model) => model.id)).toEqual([
+      "hy4-flash-free",
+      "muse-ember-1.1-free",
+    ]);
+  },
+);
+
 it("tells a program too old as too old, and leaves no folder behind (approved OpenCode plan)", async () => {
   const { dir, login } = connect({ version: "2.4.0", signedIn: true });
   await expect(login()).rejects.toThrow(/2\.5\.1/);

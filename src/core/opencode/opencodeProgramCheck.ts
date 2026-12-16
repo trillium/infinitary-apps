@@ -3,11 +3,11 @@ import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { isRecord } from "../acp/acpConnection";
-import { modelChoiceOf, type OfferedModel } from "../acp/acpReading";
+import { modelChoiceOf, type OfferedModel, updatedModelChoice } from "../acp/acpReading";
 import { hostEnv } from "../hostEnv";
 import { openOpencodeConnection, startOpencode } from "./acpWords";
 import { openCodeFolder, opencodeLaunchEnv, writeOpenCodeConfig } from "./opencodeIsolation";
-import { allowedOffered, OPENCODE_FREE_MODELS } from "./opencodeModels";
+import { allowedOffered, OPENCODE_FREE_MODELS, wireOpenCodeModelId } from "./opencodeModels";
 import { defaultOpenCodeProgram, type OpenCodeProgram } from "./opencodeSession";
 import { clearSavedSignIns } from "./opencodeSignIns";
 
@@ -22,7 +22,7 @@ export type ProgramCheck = {
 
 /**
  * Asks the installed OpenCode what it offers, with no prompt: initialize,
- * a session with no tools, then close. The program runs on the same settings
+ * a session with no tools, a model set, then close. The program runs on the same settings
  * file a session writes, in a scratch folder removed however the check ends.
  */
 export async function checkOpenCodeProgram(deps: {
@@ -53,13 +53,38 @@ export async function checkOpenCodeProgram(deps: {
       { command: program.command, args: program.args, cwd: scratch, env },
       async () => ({ outcome: { outcome: "cancelled" } }),
     );
+    // The latest list in line order: the first can be short of what the
+    // program offers next.
+    let offered: OfferedModel[] = [];
+    const note = (choice: { offered: OfferedModel[] } | undefined) => {
+      if (choice && choice.offered.length > 0) offered = choice.offered;
+    };
+    acp.onNotification((method, params) => {
+      if (method !== "session/update" || !isRecord(params) || !isRecord(params.update)) return;
+      note(updatedModelChoice(params.update));
+    });
     try {
       const info = await startOpencode(acp, clientVersion, left());
-      const opened = await acp.request("session/new", { cwd: scratch, mcpServers: [] }, left());
+      const opened = await acp.request(
+        "session/new",
+        { cwd: scratch, mcpServers: [] },
+        left(),
+        (reply) => note(modelChoiceOf(reply)),
+      );
       const sessionId =
         isRecord(opened) && typeof opened.sessionId === "string" ? opened.sessionId : undefined;
-      const offered = modelChoiceOf(opened).offered;
       if (sessionId) {
+        const choice = modelChoiceOf(opened);
+        const value = choice.current ?? wireOpenCodeModelId(allowedOffered(offered)[0]?.id ?? "");
+        // A round trip after the first list, so one sent right behind it is read.
+        await acp
+          .request(
+            "session/set_config_option",
+            { sessionId, configId: choice.configId ?? "model", value },
+            left(),
+            (reply) => note(modelChoiceOf(reply)),
+          )
+          .catch(() => undefined);
         await acp.request("session/close", { sessionId }, left()).catch(() => undefined);
       }
       const allowed = allowedOffered(offered);

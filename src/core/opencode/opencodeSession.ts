@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { join } from "node:path";
+import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import { HERE } from "@shared/deviceNames";
 import type { FmUsage } from "@shared/events";
@@ -33,9 +34,10 @@ import type {
   SessionSpec,
   ThinkingLevel,
 } from "../session/session";
+import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import type { BoundTool } from "../session/tools";
-import { OPENCODE_OLDEST, openOpencodeConnection, startOpencode } from "./acpWords";
+import { openOpencodeConnection, startOpencode } from "./acpWords";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
 import { freeLimitResetAt } from "./opencodeFreeLimit";
 import { openCodeFolder, opencodeLaunchEnv, writeOpenCodeConfig } from "./opencodeIsolation";
@@ -137,6 +139,8 @@ export class OpenCodeSession implements ModelSession {
   private instructionsHeld = false;
   private staging: StagingFolder | undefined;
   private runbookSkills: { name: string; dir: string }[] = [];
+  /** The shell commands the program runs for the agent, for the audit stream alone. */
+  private readonly shells: ShellCalls;
 
   private constructor(
     private readonly spec: SessionSpec,
@@ -145,6 +149,7 @@ export class OpenCodeSession implements ModelSession {
     private readonly deps: OpenCodeSessionDeps,
   ) {
     this.toolServer = new AcpToolServer(spec.tools, servedTool);
+    this.shells = new ShellCalls({ workingCopy: spec.cwd });
     this.served = spec.instructions.served;
     let resolve!: () => void;
     const promise = new Promise<void>((done) => {
@@ -203,6 +208,10 @@ export class OpenCodeSession implements ModelSession {
   subscribe(listener: (event: SessionEvent) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
+  }
+
+  shellCommands(listener: (body: ShellAuditBody) => void): () => void {
+    return this.shells.listen(listener);
   }
 
   prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
@@ -278,6 +287,7 @@ export class OpenCodeSession implements ModelSession {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.shells.close();
     const turn = this.turn;
     if (turn.kind === "running") this.finish(turn, { error: m.accountsOpenCodeStopped() });
     const live = this.live;
@@ -349,7 +359,12 @@ export class OpenCodeSession implements ModelSession {
       isRecord(capabilities.sessionCapabilities.resume)
     ) {
       try {
-        opened = await acp.request("session/resume", { sessionId: reopen, cwd, mcpServers }, wait);
+        opened = await acp.request(
+          "session/resume",
+          { sessionId: reopen, cwd, mcpServers },
+          wait,
+          (reply) => this.noteOffered(reply),
+        );
         sessionId = reopen;
       } catch (caught) {
         // A conversation the database no longer holds starts over.
@@ -359,16 +374,15 @@ export class OpenCodeSession implements ModelSession {
     // A reopened conversation gets the instructions again on its next prompt
     // when this session never sent them.
     if (!sessionId) {
-      opened = await acp.request("session/new", { cwd, mcpServers }, wait);
+      opened = await acp.request("session/new", { cwd, mcpServers }, wait, (reply) =>
+        this.noteOffered(reply),
+      );
       sessionId = isRecord(opened) && typeof opened.sessionId === "string" ? opened.sessionId : "";
       this.instructionsHeld = false;
     }
     if (!sessionId) throw new Error(m.accountsOpenCodeStopped());
     starting.sessionId = sessionId;
     const choice = modelChoiceOf(opened);
-    if (this.spec.binding.backend === "opencode") {
-      this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
-    }
     const wire = wireOpenCodeModelId(this.wanted);
     let answer = await acp.request(
       "session/set_config_option",
@@ -376,6 +390,7 @@ export class OpenCodeSession implements ModelSession {
       wait,
       // Heard in line order, so a model update after it is never missed.
       (reply) => {
+        this.noteOffered(reply);
         starting.confirmed = modelChoiceOf(reply).current;
       },
     );
@@ -391,6 +406,7 @@ export class OpenCodeSession implements ModelSession {
         "session/set_config_option",
         { sessionId, configId: levels.configId, value: thinking.value },
         wait,
+        (reply) => this.noteOffered(reply),
       );
       if ((modelChoiceOf(answer).current ?? wire) !== wire) {
         throw new Error(m.accountsOpenCodeUnconfirmed());
@@ -422,6 +438,17 @@ export class OpenCodeSession implements ModelSession {
     return live;
   }
 
+  /**
+   * Takes the model list from any answer or update that carries one, in line
+   * order: a program's first list can be short of what it offers next.
+   */
+  private noteOffered(response: unknown): void {
+    const { offered } = modelChoiceOf(response);
+    if (offered.length > 0 && this.spec.binding.backend === "opencode") {
+      this.deps.onOffered?.(this.spec.binding.accountId, offered);
+    }
+  }
+
   private async answerRequest(method: string, params: unknown): Promise<unknown> {
     if (method === "session/request_permission" && isRecord(params)) {
       const options = Array.isArray(params.options) ? params.options.filter(isRecord) : [];
@@ -449,6 +476,9 @@ export class OpenCodeSession implements ModelSession {
     if (method !== "session/update" || !isRecord(params)) return;
     const update = isRecord(params.update) ? params.update : undefined;
     if (!update) return;
+    if (this.starting?.acp === acp || this.live?.acp === acp) {
+      if (update.sessionUpdate === "config_option_update") this.noteOffered(update);
+    }
     const starting = this.starting;
     if (starting?.acp === acp) {
       // Before the model is confirmed there is nothing to differ from.
@@ -520,6 +550,7 @@ export class OpenCodeSession implements ModelSession {
     // with a later update.
     const args = toolArgsOf(update);
     if (Object.keys(args).length > 0) call.args = args;
+    this.auditShell(callId, update, call.args);
     if (update.status !== "completed" && update.status !== "failed") return;
     if (call.recorded) return;
     call.recorded = true;
@@ -528,6 +559,27 @@ export class OpenCodeSession implements ModelSession {
     record.toolResult(callId, toolResultText(update), isError);
     this.emit({ type: "tool_end", taskId, callId, toolName: call.name, isError });
     this.emit({ type: "request_started" });
+  }
+
+  /** An `execute` call as a shell command: reported once, when it completes or fails. */
+  private auditShell(
+    callId: string,
+    update: Record<string, unknown>,
+    args: Record<string, unknown>,
+  ): void {
+    if (update.kind === "execute" && typeof args.command === "string") {
+      const cwd = typeof args.workdir === "string" ? args.workdir : args.cwd;
+      this.shells.started(callId, {
+        command: args.command,
+        ...(typeof args.description === "string" ? { description: args.description } : {}),
+        ...(typeof cwd === "string" ? { cwd } : {}),
+      });
+    }
+    if (update.status !== "completed" && update.status !== "failed") return;
+    const raw = isRecord(update.rawOutput) ? update.rawOutput : {};
+    const exitCode = isRecord(raw.metadata) ? raw.metadata.exit : undefined;
+    if (typeof exitCode === "number") this.shells.answered(callId, { exitCode });
+    this.shells.ended(callId, update.status === "failed");
   }
 
   /** Work never goes on off the list: the turn ends and the program stops. */

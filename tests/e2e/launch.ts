@@ -522,6 +522,9 @@ export function hermeticEnv(input: {
     // No GitHub CLI unless the spec names its own stand-in, so no test finds
     // or asks the one installed on this Mac (docs/forge.md, "GitHub CLI's sign-in").
     INFINITARY_GITHUB_CLI: "none",
+    // OpenCode is looked for in the throwaway HOME alone, where a spec that
+    // wants one puts its stand-in, never the one installed on this computer.
+    INFINITARY_OPENCODE_LOOKUP: "home",
     // No built-in Tailscale binary unless a spec names its own stand-in.
     INFINITARY_TAILSCALE_BIN: "none",
     // No start entry is in place unless the spec names its own stand-in

@@ -576,9 +576,8 @@ export class OpenCodeSession implements ModelSession {
       });
     }
     if (update.status !== "completed" && update.status !== "failed") return;
-    const raw = isRecord(update.rawOutput) ? update.rawOutput : {};
-    const exitCode = isRecord(raw.metadata) ? raw.metadata.exit : undefined;
-    if (typeof exitCode === "number") this.shells.answered(callId, { exitCode });
+    const answer = shellAnswer(update);
+    if (answer) this.shells.answered(callId, answer);
     this.shells.ended(callId, update.status === "failed");
   }
 
@@ -726,6 +725,19 @@ export class OpenCodeSession implements ModelSession {
   private emit(event: SessionEvent): void {
     for (const listener of this.listeners) listener(event);
   }
+}
+
+/** What an `execute` call's answer says of how the shell ended, as 2.5.1 words it. */
+function shellAnswer(
+  update: Record<string, unknown>,
+): { exitCode: number | null } | { jobId: string } | undefined {
+  const raw = isRecord(update.rawOutput) ? update.rawOutput : {};
+  const meta = isRecord(raw.metadata) ? raw.metadata : {};
+  if (meta.status === "running" && typeof meta.shellID === "string") return { jobId: meta.shellID };
+  if (typeof meta.exit === "number") return { exitCode: meta.exit };
+  // A command a signal or a limit ended names no exit code, and did not succeed.
+  if (meta.signal !== undefined || meta.killed || meta.timeout) return { exitCode: null };
+  return undefined;
 }
 
 function otherModelWords(model: string): string {

@@ -23,7 +23,8 @@ export type OpenCodeStandInStep =
         args: Record<string, unknown>;
         result: string;
         kind?: string;
-        exit?: number;
+        /** The answer's `rawOutput.metadata`, as 2.5.1 sends for a shell call. */
+        metadata?: Record<string, unknown>;
         /** The turn ends with the call never completed. */
         open?: boolean;
       };
@@ -183,7 +184,7 @@ function play(id: number | string, step: OpenCodeStandInStep | undefined): void 
     return;
   }
   if ("tool" in step) {
-    const { name, args, result: text, kind, exit, open } = step.tool;
+    const { name, args, result: text, kind, metadata, open } = step.tool;
     const toolCallId = `call-${nextId++}`;
     const call = { toolCallId, title: name, ...(kind ? { kind } : {}) };
     update({ sessionUpdate: "tool_call", ...call, status: "pending", rawInput: {} });
@@ -194,7 +195,7 @@ function play(id: number | string, step: OpenCodeStandInStep | undefined): void 
         toolCallId,
         status: "completed",
         content: [{ type: "content", content: { type: "text", text } }],
-        ...(exit === undefined ? {} : { rawOutput: { metadata: { exit } } }),
+        ...(metadata ? { rawOutput: { metadata } } : {}),
       });
     }
     result(id, { stopReason: "end_turn", usage });

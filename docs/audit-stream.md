@@ -11,7 +11,7 @@ The collector forwards them to the organization's SIEM by event name.
 | The log records and what of an event leaves | `orgAuditBodies`, `auditSite`, `auditAddress`, `auditInput` (`src/core/usageReport/auditFormats.ts`) |
 | A page and a download, on every engine | `TaskBrowsers`' page policy and `onDownload` (`src/core/browser/taskBrowsers.ts`), `auditDownload` (`src/core/browser/browserAudit.ts`), a refused open in `CrewmateCommands` (`src/core/browser/crewmateCommands.ts`) |
 | An integration call | `IntegrationsService.call` and `sendTaken` (`src/core/integrations/service.ts`), `callAudit` (`src/core/integrations/callAudit.ts`) |
-| A shell command, on every harness | `ShellCalls` (`src/core/session/shellCalls.ts`), fed by the Pi session's tool events and bash runner (`src/core/pi/session.ts`) the Antigravity session's execute calls (`src/core/antigravity/antigravitySession.ts`) and the OpenCode session's execute calls (`src/core/opencode/opencodeSession.ts`), heard through `ModelSession.shellCommands`; a background job's end from `JobManager.run`'s `jobEnded` (`src/core/jobs/jobManager.ts`) |
+| A shell command, on every harness | `ShellCalls` (`src/core/session/shellCalls.ts`), fed by the Pi session's tool events and bash runner (`src/core/pi/session.ts`), the Antigravity session's execute calls (`src/core/antigravity/antigravitySession.ts`) and the OpenCode session's execute calls (`src/core/opencode/opencodeSession.ts`), heard through `ModelSession.shellCommands`; a background job's end from `JobManager.run`'s `jobEnded` (`src/core/jobs/jobManager.ts`) |
 | From a computer that runs work to the home | `ComputerBrowsers` (`src/core/helper/browsers.ts`), `inf:work:browser-event`'s `audit` kind (`src/shared/work.ts`, `src/shared/contract-changes/audit-events.md`), `PlacedBrowsers.heardEvent` (`src/core/placed/placedBrowsers.ts`) |
 
 ## The events
@@ -43,7 +43,8 @@ An OpenCode session hears each `execute` call the program reports, reading `comm
 The record goes once the call's answer reaches the agent, or when the session closes on a call still open, which then goes without a duration and as not successful.
 It carries `tool_use_id`, `success`, `duration_ms` and, on Pi, the exit code as `infinitary.shell.exit_code` where the command ended (a signal leaves it out).
 On Pi, `success` is `true` only for a call answered without error whose command exited 0; Antigravity tells the app no exit code, so its records carry none, and its `success` is the program's own word that the call completed rather than failed.
-OpenCode tells the exit code where the command ended, read as Pi's is, and names no background job's end.
+OpenCode tells the exit code where the command ended, read as Pi's is, and a command a signal ended is not successful.
+The app keeps OpenCode's commands in the foreground (`docs/opencode-client.md`); one it reports still running carries its shell ID as the job, with no job end.
 On Pi it also carries, for a command that became a background job (one the agent sent to the background, or still running when the tool stops waiting, `SYNC_CAP_MS` in `src/core/jobs/jobManager.ts`), the job as `infinitary.shell.job_id` and no exit code: the job's own `infinitary.shell.job_end` follows when it exits on its own, with its `exit_code`, `success` and `duration_ms`, and a job stopped by its task's end or the app's quit sends none.
 
 A Claude session sends none: Claude's own client sends each of its commands to the same managed setup as `claude_code.tool_result`, so the app never repeats one, and what that record holds is the client's own choice.

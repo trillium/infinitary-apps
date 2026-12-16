@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import * as m from "@shared/i18n/messages.generated";
@@ -107,6 +108,8 @@ function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
   const failures = () => events.flatMap((event) => (event.type === "turn_failed" ? [event] : []));
   return { start, events, seenEnv, recordDir, log, spec, asked, pids, failures };
 }
+
+type ShellEvent = { tool: string; input: Record<string, unknown> };
 
 function writeScenario(path: string, scenario: OpenCodeStandInScenario): void {
   writeFileSync(path, JSON.stringify(scenario));
@@ -393,7 +396,10 @@ it.each(["update", "set"] as const)(
 );
 
 it("sends each shell command to the audit listener alone, once, with its exit code (docs/audit-stream.md)", async () => {
-  const shell = (command: string, more: { exit?: number; open?: boolean }) => ({
+  const shell = (
+    command: string,
+    more: { metadata?: Record<string, unknown>; open?: boolean },
+  ) => ({
     tool: {
       name: "shell",
       kind: "execute",
@@ -403,7 +409,7 @@ it("sends each shell command to the audit listener alone, once, with its exit co
     },
   });
   const { start, events } = setUp({
-    turns: [shell("false", { exit: 1 }), shell("sleep 60", { open: true })],
+    turns: [shell("false", { metadata: { exit: 1 } }), shell("sleep 60", { open: true })],
   });
   const session = await start();
   const heard: unknown[] = [];
@@ -425,4 +431,53 @@ it("sends each shell command to the audit listener alone, once, with its exit co
   expect(heard[1]).toMatchObject({ command: "sleep 60", success: false });
   expect(heard).toHaveLength(2);
   expect(JSON.stringify(events)).not.toContain("sleep 60");
+});
+
+// The metadata 2.5.1 sent in a recording against a local fake model.
+it.each([
+  { metadata: { status: "completed", signal: "SIGTERM" }, record: { success: false } },
+  { metadata: { status: "running", shellID: "sh_1" }, record: { jobId: "sh_1" } },
+])("records how a command with no exit code ended: $metadata (docs/audit-stream.md)", async (c) => {
+  const { start } = setUp({
+    turns: [
+      {
+        tool: {
+          name: "shell",
+          kind: "execute",
+          args: { command: "run" },
+          result: "done",
+          metadata: c.metadata,
+        },
+      },
+    ],
+  });
+  const session = await start();
+  const heard: unknown[] = [];
+  session.shellCommands?.((body) => heard.push(body));
+  await session.prompt("one");
+  expect(heard).toEqual([expect.objectContaining({ command: "run", ...c.record })]);
+});
+
+it("has the program keep every shell command in the foreground, so no work runs outside a turn (docs/opencode-client.md)", async () => {
+  const { start, recordDir } = setUp({});
+  await start();
+  const plugin = (await import(
+    pathToFileURL(join(recordDir, "opencode", "plugins", "foreground-shell.js")).href
+  )) as {
+    default: {
+      setup: (ctx: {
+        tool: { hook: (name: string, run: (event: ShellEvent) => void) => void };
+      }) => Promise<void>;
+    };
+  };
+  const hooks = new Map<string, (event: ShellEvent) => void>();
+  await plugin.default.setup({ tool: { hook: (name, run) => void hooks.set(name, run) } });
+  const before = (event: ShellEvent) => {
+    hooks.get("execute.before")?.(event);
+    return event.input;
+  };
+  expect(
+    before({ tool: "shell", input: { command: "pnpm test", background: true, timeout: 1500 } }),
+  ).toEqual({ command: "pnpm test", background: false, timeout: 2147483647 });
+  expect(before({ tool: "read", input: { path: "a" } })).toEqual({ path: "a" });
 });

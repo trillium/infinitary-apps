@@ -21,6 +21,24 @@ const DENIED_TOOLS = [
   "question",
 ] as const;
 
+/**
+ * OpenCode 2.5.1 moves a command past its timeout to the background, answers
+ * the prompt, and later resumes the model by itself, with nothing on the
+ * protocol to say when that work ends. So every command stays in the
+ * foreground: this plugin, run by the program before each `shell` call, takes
+ * the choice away and gives the longest timer there is.
+ */
+const FOREGROUND_PLUGIN = `export default {
+  id: "infinitary.foreground-shell",
+  setup: async (ctx) => {
+    await ctx.tool.hook("execute.before", (event) => {
+      if (event.tool !== "shell") return;
+      event.input = { ...event.input, background: false, timeout: 2147483647 };
+    });
+  },
+};
+`;
+
 export type OpenCodeFolder = { configDir: string; dbPath: string };
 
 /** A 0700 folder beside the record, with the database file named inside it. */
@@ -91,6 +109,10 @@ export function writeOpenCodeConfig(folder: OpenCodeFolder, modelId: string): vo
       { action: "websearch.use", resource: "*", effect: "deny" },
     ],
   };
+  mkdirSync(join(folder.configDir, "plugins"), { recursive: true, mode: 0o700 });
+  writeFileSync(join(folder.configDir, "plugins", "foreground-shell.js"), FOREGROUND_PLUGIN, {
+    mode: 0o600,
+  });
   writeFileSync(
     join(folder.configDir, OPENCODE_CONFIG_FILE),
     `${JSON.stringify(body, null, 2)}\n`,

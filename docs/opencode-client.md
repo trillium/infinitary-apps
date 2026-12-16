@@ -51,6 +51,14 @@ A prompt after the program stopped or was let go starts it again and reopens the
 
 The app writes the conversation's record itself, in the Pi dialect, under the task's record folder, so Activity and Observe read it.
 
+## Shell commands stay in the foreground
+
+OpenCode moves a command that outlasts its two-minute limit, or one the model asks to run in the background, out of the turn.
+It then answers the prompt, and resumes the model by itself when the command ends, with nothing on the protocol to say when that work is over.
+The app would call the crewmate stopped while it went on, so the task's settings folder holds a plugin that keeps every `shell` call in the foreground with the longest timer OpenCode takes.
+The turn lasts as long as the command, and a stop ends both.
+The plugin was checked against OpenCode 2.5.1 with a stand-in model.
+
 ## The models
 
 A typed list decides what is offered.

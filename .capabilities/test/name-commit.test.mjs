@@ -39,6 +39,8 @@ const status = () => git("status", "--porcelain", "--untracked-files=all");
 beforeEach(() => {
   repo = mkdtempSync(join(tmpdir(), "name-commit-"));
   git("init", "-q", "-b", "main");
+  // verify.sh matches nine-character names, which a repository this small would shorten to seven.
+  git("config", "core.abbrev", "9");
   const base = commit("upstream.txt", "root");
   const full = git("rev-parse", "HEAD");
   mkdirSync(join(repo, ".capabilities"));

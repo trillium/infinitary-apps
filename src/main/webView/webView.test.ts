@@ -216,6 +216,38 @@ describe("the socket", () => {
   });
 });
 
+// FORK-657: what a page in a sleeping computer or a frozen tab does not read
+// waited in the home's own process without a limit, gigabytes of it, until
+// clearing it froze every computer's connection.
+describe("a page that stopped reading", () => {
+  it("is let go once 32 MB waits for it, while a page that reads hears every push", async () => {
+    const { web, push } = await serve();
+    const reading = await welcomed(web);
+    const stopped = await welcomed(web);
+    let heard = 0;
+    stopped.on("message", () => heard++);
+    let closed = false;
+    stopped.on("close", () => {
+      closed = true;
+    });
+    stopped.pause();
+
+    const pushes = 64;
+    const text = "x".repeat(1024 * 1024);
+    for (let n = 0; n < pushes; n++) {
+      const arrived = next(reading);
+      push("inf:tasks", { n, text });
+      expect(await arrived).toMatchObject({ kind: "push", payload: { n } });
+    }
+
+    stopped.resume();
+    await until(() => closed || heard === pushes);
+    expect(closed).toBe(true);
+    expect(heard).toBeLessThan(pushes / 2);
+    reading.close();
+  });
+});
+
 it("listens on loopback only unless an address is named", async () => {
   const { web } = await serve();
   expect(web.addresses).toHaveLength(1);

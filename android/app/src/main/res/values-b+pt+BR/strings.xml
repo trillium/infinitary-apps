@@ -403,6 +403,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">Usar estes tamanhos para %1$s</string>
     <string name="accountsCustomApiUseTitle">Usar %1$s %2$s</string>
     <string name="accountsOpenCodeFreeLimit">O limite gratuito do OpenCode para %1$s acabou até a redefinição.</string>
+    <string name="accountsOpenCodeHelperSession">O OpenCode iniciou uma sessão auxiliar cujo modelo o Infinitary não consegue verificar, então o turno parou.</string>
     <string name="accountsOpenCodeInstallFirst">instale o OpenCode primeiro</string>
     <string name="accountsOpenCodeInstallLink">Instalar o OpenCode</string>
     <string name="accountsOpenCodeMissing">O OpenCode não está instalado em %1$s. Instale o OpenCode 2.5.1 ou posterior para executar modelos gratuitos que não são usados para treinamento.</string>
@@ -414,6 +415,7 @@
     <string name="accountsOpenCodeStopped">O OpenCode parou.</string>
     <string name="accountsOpenCodeStoppedSaying">O OpenCode parou: %1$s</string>
     <string name="accountsOpenCodeTooOld">O OpenCode em %1$s é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$s ou posterior.</string>
+    <string name="accountsOpenCodeTurnEnded">O OpenCode encerrou o turno antes da hora (%1$s).</string>
     <string name="accountsOpenCodeUnconfirmed">O OpenCode não confirmou o modelo gratuito, então o Infinitary não enviou trabalho.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">O OpenCode Go não encontrou um plano Go ativo para esta chave.</string>
     <string name="accountsSavedResetBusy">O Infinitary já está usando uma redefinição salva em %1$s. Espere terminar.</string>

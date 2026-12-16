@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import { openOpencodeConnection } from "./acpWords";
+import { openOpencodeConnection, startOpencode } from "./acpWords";
 import type { OpenCodeFolder } from "./opencodeIsolation";
 
 /**
@@ -14,6 +14,7 @@ export async function clearSavedSignIns(input: {
   program: { command: string; args: string[] };
   env: NodeJS.ProcessEnv;
   cwd: string;
+  clientVersion: string | undefined;
   waitMs: number;
 }): Promise<void> {
   // One start and stop makes the database and runs the copy, once per database.
@@ -22,15 +23,8 @@ export async function clearSavedSignIns(input: {
     async () => ({ outcome: { outcome: "cancelled" } }),
   );
   try {
-    await acp.request(
-      "initialize",
-      {
-        protocolVersion: 1,
-        clientCapabilities: {},
-        clientInfo: { name: "infinitary", version: "0" },
-      },
-      input.waitMs,
-    );
+    // An older program is told as too old, before its database is read.
+    await startOpencode(acp, input.clientVersion, input.waitMs);
   } finally {
     await acp.close();
   }

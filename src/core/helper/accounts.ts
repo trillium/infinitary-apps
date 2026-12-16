@@ -438,7 +438,7 @@ export async function startComputerAccounts(
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
-    opencodeSessions: opencode.sessions(options.clientVersion ?? "0.0.0", served, noteCutOff),
+    opencodeSessions: opencode.sessions(options.clientVersion ?? "0.0.0", served),
     readModels: readAccount,
     setKeepGoingOnCredits: (accountId, on) =>
       sensor.setKeepGoingOnCredits(accountId, on, stamped()),

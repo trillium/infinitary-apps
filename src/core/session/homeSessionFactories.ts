@@ -112,6 +112,6 @@ export function startHomeSessionFactories({
     ),
     // Crewmates and the first mate on the person's installed Antigravity (docs/antigravity-client.md).
     antigravity: bounds.factory(antigravity.sessions(version, served, paths)),
-    opencode: bounds.factory(opencode.sessions(version, served, noteCutOff)),
+    opencode: bounds.factory(opencode.sessions(version, served)),
   };
 }

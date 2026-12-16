@@ -22,6 +22,7 @@ import {
   toolArgsOf,
   toolNameOf,
   toolResultText,
+  updatedModelChoice,
   usageOf,
   versionAtLeast,
   versionOf,
@@ -1709,19 +1710,6 @@ function commandNames(list: unknown): string[] {
 
 function cutOf(turn: Running): string | undefined {
   return (turn as { cancel?: { cut?: string } }).cancel?.cut;
-}
-
-/** The model choice a session update carries, when it is a model update. */
-function updatedModelChoice(update: Record<string, unknown>): ModelChoice | undefined {
-  if (update.sessionUpdate === "current_model_update") {
-    return modelChoiceOf({
-      models: { currentModelId: update.currentModelId, availableModels: [] },
-    });
-  }
-  if (update.sessionUpdate === "config_option_update") {
-    return modelChoiceOf({ configOptions: update.configOptions });
-  }
-  return undefined;
 }
 
 function currentModelOf(update: Record<string, unknown>): string | undefined {

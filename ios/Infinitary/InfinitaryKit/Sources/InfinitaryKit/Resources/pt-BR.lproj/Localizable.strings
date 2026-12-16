@@ -371,6 +371,7 @@
 "accountsCustomApiUseProfileSizesFor" = "Usar estes tamanhos para %1$@";
 "accountsCustomApiUseTitle" = "Usar %1$@ %2$@";
 "accountsOpenCodeFreeLimit" = "O limite gratuito do OpenCode para %1$@ acabou até a redefinição.";
+"accountsOpenCodeHelperSession" = "O OpenCode iniciou uma sessão auxiliar cujo modelo o Infinitary não consegue verificar, então o turno parou.";
 "accountsOpenCodeInstallFirst" = "instale o OpenCode primeiro";
 "accountsOpenCodeInstallLink" = "Instalar o OpenCode";
 "accountsOpenCodeMissing" = "O OpenCode não está instalado em %1$@. Instale o OpenCode 2.5.1 ou posterior para executar modelos gratuitos que não são usados para treinamento.";
@@ -382,6 +383,7 @@
 "accountsOpenCodeStopped" = "O OpenCode parou.";
 "accountsOpenCodeStoppedSaying" = "O OpenCode parou: %1$@";
 "accountsOpenCodeTooOld" = "O OpenCode em %1$@ é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$@ ou posterior.";
+"accountsOpenCodeTurnEnded" = "O OpenCode encerrou o turno antes da hora (%1$@).";
 "accountsOpenCodeUnconfirmed" = "O OpenCode não confirmou o modelo gratuito, então o Infinitary não enviou trabalho.";
 "accountsQuotaOpenCodeGoNoPlan" = "O OpenCode Go não encontrou um plano Go ativo para esta chave.";
 "accountsSavedResetBusy" = "O Infinitary já está usando uma redefinição salva em %1$@. Espere terminar.";

@@ -2,17 +2,18 @@ import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { CutOff } from "@shared/authFailure";
 import * as m from "@shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { Type } from "typebox";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { codingSpec } from "../../../tests/helpers/codingSession";
 import type { OpenCodeStandInScenario } from "../../../tests/helpers/opencodeStandIn";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { AcpToolServerAddress } from "../acp/acpToolServer";
-import type { ModelSession, SessionEvent } from "../session/session";
+import { createCrewmateTranscriptResolver } from "../observe/transcriptSource";
+import type { ModelSession, SessionEvent, TaskShell, ThinkingLevel } from "../session/session";
 import type { BoundTool } from "../session/tools";
+import type { TaskRecord } from "../storage/taskRecords";
 import { createOpenCodeSessionFactory } from "./session";
 
 /**
@@ -32,7 +33,14 @@ afterEach(async () => {
   }
 });
 
-type SetUpOptions = { model?: string; tools?: BoundTool[]; resume?: string };
+type SetUpOptions = {
+  model?: string;
+  tools?: BoundTool[];
+  resume?: string;
+  thinking?: ThinkingLevel;
+  shell?: TaskShell;
+  cancelMs?: number;
+};
 
 function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
   const model = options.model ?? MODEL;
@@ -43,13 +51,11 @@ function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
   const scenarioPath = join(home, "scenario.json");
   const logPath = join(home, "opencode-log.jsonl");
   writeScenario(scenarioPath, scenario);
-  const cutOffs: [string, CutOff][] = [];
   const seenEnv: NodeJS.ProcessEnv[] = [];
   const factory = createOpenCodeSessionFactory({
     clientVersion: "9.9.9-test",
-    cancelMs: 20,
+    cancelMs: options.cancelMs ?? 20,
     now: () => Date.parse("2026-12-14T12:00:00Z"),
-    onCutOff: (accountId, cutOff) => cutOffs.push([accountId, cutOff]),
     env: () => ({
       HOME: join(home, "person"),
       XDG_CONFIG_HOME: join(home, "xdg"),
@@ -68,6 +74,8 @@ function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
     recordDir,
     instructions: "You are a crewmate. Report with report.",
     ...(options.tools ? { tools: options.tools } : {}),
+    ...(options.thinking ? { thinking: options.thinking } : {}),
+    ...(options.shell ? { shell: options.shell } : {}),
     ...(options.resume ? { resume: { backend: "opencode", sessionId: options.resume } } : {}),
   });
   const events: SessionEvent[] = [];
@@ -87,9 +95,15 @@ function setUp(scenario: OpenCodeStandInScenario, options: SetUpOptions = {}) {
             in?: { method?: string; params?: unknown };
             permission?: unknown;
             credentials?: number;
+            pid?: number;
           },
       );
-  return { start, events, cutOffs, seenEnv, recordDir, log, spec };
+  /** The requests of one method the program heard, over every start of it. */
+  const asked = (method: string) => log().filter((row) => row.in?.method === method);
+  /** The pid of each program start, the sign-in clearing's included. */
+  const pids = () => log().flatMap((row) => (row.pid ? [row.pid] : []));
+  const failures = () => events.flatMap((event) => (event.type === "turn_failed" ? [event] : []));
+  return { start, events, seenEnv, recordDir, log, spec, asked, pids, failures };
 }
 
 function writeScenario(path: string, scenario: OpenCodeStandInScenario): void {
@@ -110,9 +124,9 @@ it("sets and confirms the allowed model on every open, and keeps the run out of 
   expect(env?.OPENCODE_DB).toBe(join(recordDir, "opencode", "opencode.db"));
   expect(env?.OPENCODE_DISABLE_PROJECT_CONFIG).toBe("1");
   expect(env?.OPENCODE_API_KEY).toBeUndefined();
-  expect(env?.HOME).not.toBe(env?.OPENCODE_CONFIG_DIR);
-  expect(env?.XDG_CONFIG_HOME).toBeDefined();
-  expect("XDG_CONFIG_HOME" in (env ?? {})).toBe(true);
+  // The person's own folders reach the program as they were.
+  expect(env?.HOME).toMatch(/person$/);
+  expect(env?.XDG_CONFIG_HOME).toMatch(/xdg$/);
   const config = JSON.parse(readFileSync(join(recordDir, "opencode", "opencode.json"), "utf8")) as {
     share: string;
     policies: { action: string; effect: string; resource: string }[];
@@ -154,30 +168,49 @@ it("sends no work when OpenCode does not confirm the model (approved OpenCode pl
   await expect(start()).rejects.toThrow(m.accountsOpenCodeUnconfirmed());
 });
 
-it("ends the turn when a child session names another model (approved OpenCode plan)", async () => {
-  const { start, events } = setUp({
-    turns: [{ other: { model: "opencode/big-pickle", child: true } }],
-  });
-  const session = await start();
-  await session.prompt("continue");
-  const failed = events.find((event) => event.type === "turn_failed");
-  expect(failed).toMatchObject({
-    type: "turn_failed",
-    error: m.accountsOpenCodeOtherModel({ model: "opencode/big-pickle" }),
-  });
+it("ends the turn and stops the program on another model, and sets the model again next time (approved OpenCode plan)", async () => {
+  const run = setUp({ turns: [{ other: { model: "opencode/big-pickle" } }, { say: "back" }] });
+  const session = await run.start();
+  await session.prompt("go");
+  expect(run.failures()[0]?.error).toBe(
+    m.accountsOpenCodeOtherModel({ model: "opencode/big-pickle" }),
+  );
+  const first = run.pids().at(-1) ?? 0;
+  await vi.waitFor(() => expect(() => process.kill(first, 0)).toThrow());
+  await session.prompt("again");
+  expect(run.asked("session/set_config_option")).toHaveLength(2);
+  expect(run.failures()).toHaveLength(1);
 });
 
-it("holds the spent model until the free-limit retry, not the whole account (approved OpenCode plan)", async () => {
-  const { start, events, cutOffs } = setUp({
-    turns: [{ limit: { retryAfterMs: 4_400_000 } }],
+it("stops the program when it moves model between turns (approved OpenCode plan)", async () => {
+  const run = setUp({ turns: [{ say: "ready", thenOther: "opencode/big-pickle" }] });
+  const session = await run.start();
+  await session.prompt("go");
+  const first = run.pids().at(-1) ?? 0;
+  await vi.waitFor(() => expect(() => process.kill(first, 0)).toThrow());
+});
+
+it("ends the turn on a child session, which names no model (approved OpenCode plan)", async () => {
+  const run = setUp({ turns: [{ child: true }] });
+  const session = await run.start();
+  await session.prompt("go");
+  expect(run.failures()[0]?.error).toBe(m.accountsOpenCodeHelperSession());
+  expect(run.events.some((event) => event.type === "assistant_delta")).toBe(false);
+});
+
+it("holds the spent model until the free-limit retry, and does not call the message read (approved OpenCode plan)", async () => {
+  const run = setUp({ turns: [{ limit: { retryAfterMs: 3_600_000 } }] });
+  const session = await run.start();
+  await session.prompt("go");
+  expect(run.failures()[0]).toMatchObject({
+    error: m.accountsOpenCodeFreeLimit({ model: MODEL }),
+    cutOff: {
+      class: "no_headroom",
+      model: MODEL,
+      resetsAt: Date.parse("2026-12-14T13:00:00Z"),
+    },
   });
-  const session = await start();
-  await session.prompt("again");
-  const resetAt = Date.parse("2026-12-14T12:00:00Z") + 4_400_000;
-  expect(cutOffs).toEqual([["acct_oc", { class: "no_headroom", model: MODEL, resetsAt: resetAt }]]);
-  expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
-    cutOff: { class: "no_headroom", model: MODEL, resetsAt: resetAt },
-  });
+  expect(run.events.some((event) => event.type === "input_read")).toBe(false);
 });
 
 it("answers a permission question once, never always (approved OpenCode plan)", async () => {
@@ -258,4 +291,86 @@ it("lists each app tool with its fields (approved OpenCode plan)", async () => {
     properties: { text: { type: "string", description: "What happened." } },
     required: ["text"],
   });
+});
+
+it("starts the program in the task's shell environment (approved OpenCode plan)", async () => {
+  const shell = { env: { INFINITARY_TASK: "task-1" }, path: ["/task/bin"] };
+  const run = setUp({}, { shell });
+  await run.start();
+  expect(run.seenEnv[0]?.INFINITARY_TASK).toBe("task-1");
+  expect(run.seenEnv[0]?.PATH?.startsWith("/task/bin")).toBe(true);
+});
+
+it("stops a turn without waiting, and leaves the next turn running (session contract: abort)", async () => {
+  const run = setUp({ turns: [{ hang: true }, { say: "two", afterMs: 600 }] }, { cancelMs: 300 });
+  const session = await run.start();
+  const first = session.prompt("one");
+  await vi.waitFor(() => expect(run.asked("session/prompt")).toHaveLength(1));
+  const before = Date.now();
+  const stopping = session.abort("stopped for a reason");
+  await stopping;
+  expect(Date.now() - before).toBeLessThan(300);
+  await first;
+  await session.prompt("two");
+  expect(run.failures().map((event) => event.error)).toEqual(["stopped for a reason"]);
+  expect(run.events).toContainEqual(expect.objectContaining({ text: "two" }));
+});
+
+it("reattaches to its conversation on the prompt after a detach (session contract: detach)", async () => {
+  const run = setUp({ turns: [{ say: "one" }, { say: "two" }] });
+  const session = await run.start();
+  await session.prompt("first");
+  await session.detach();
+  await session.prompt("second");
+  expect(run.asked("session/resume")).toHaveLength(1);
+  expect(run.failures()).toEqual([]);
+  expect(run.events).toContainEqual(expect.objectContaining({ text: "two" }));
+});
+
+it("tells the turn's usage, and fails a turn the program cut short (approved OpenCode plan: driven as Antigravity is)", async () => {
+  const run = setUp({ turns: [{ say: "one" }, { stop: "max_tokens" }] });
+  const session = await run.start();
+  await session.prompt("first");
+  expect(run.events).toContainEqual(
+    expect.objectContaining({ type: "turn_end", usage: { input: 11, output: 3 } }),
+  );
+  await session.prompt("second");
+  expect(run.failures()[0]?.error).toBe(m.accountsOpenCodeTurnEnded({ reason: "max_tokens" }));
+});
+
+it("keeps a transcript that Activity reads (approved OpenCode plan: driven as Antigravity is)", async () => {
+  const tool = { name: "infinitary_report", args: { text: "done" }, result: "sent" };
+  const run = setUp({ turns: [{ tool }] });
+  const session = await run.start();
+  await session.prompt("please report");
+  const resolve = createCrewmateTranscriptResolver({
+    backendOf: () => "opencode",
+    configDirOf: () => undefined,
+    recordDirOf: () => run.recordDir,
+  });
+  const source = resolve({
+    id: "task-1",
+    accountId: "acct_oc",
+    sessionFile: `opencode:${session.sessionId}`,
+  } as TaskRecord);
+  expect(source.path).toBe(session.recordPath());
+  const written = readFileSync(source.path ?? "", "utf8");
+  expect(written).toContain("please report");
+  expect(written).toContain('"arguments":{"text":"done"}');
+  expect(written).toContain("sent");
+});
+
+it("runs at the thinking level asked for, or the nearest the model offers (approved OpenCode plan: driven as Antigravity is)", async () => {
+  const run = setUp({ effort: true }, { thinking: "high" });
+  const session = await run.start();
+  expect(session.reasoning()?.level).toBe("high");
+  expect(run.asked("session/set_config_option")[1]?.in?.params).toMatchObject({
+    configId: "effort",
+    value: "high",
+  });
+});
+
+it("refuses a set answer that names no model, whatever the opening named (approved OpenCode plan)", async () => {
+  const { start } = setUp({ current: WIRE, confirm: "silent" });
+  await expect(start()).rejects.toThrow(m.accountsOpenCodeUnconfirmed());
 });

@@ -13,7 +13,8 @@ A crewmate that reads outside data never routes here, because the program's tool
 ## The program
 
 The oldest program this backend runs is OpenCode 2.5.1.
-It is started as `opencode acp` in the task's working copy, through the shared Agent Client Protocol client.
+It is started as `opencode acp` in the task's working copy with the task's shell environment, through the shared Agent Client Protocol client.
+It is looked for in `~/.opencode/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `~/.local/bin` and then the search path; on Windows in `%USERPROFILE%\.opencode\bin` and then the search path.
 A missing program greys the chip and links OpenCode's install page.
 The app never runs the install script.
 
@@ -40,6 +41,13 @@ A database without the expected tables refuses the session.
 The protocol has no field for instructions, so they head the first prompt, and head the next one again after they change or the conversation is reopened.
 A reopened task asks for its own conversation with `session/resume`, and starts a new one only when the program no longer holds it.
 
+## Stopping and the record
+
+A stop sends `session/cancel` and returns at once; a program that has not ended the turn in ten seconds is stopped.
+A prompt after the program stopped or was let go starts it again and reopens the conversation.
+
+The app writes the conversation's record itself, in the Pi dialect, under the task's record folder, so Activity and Observe read it.
+
 OpenCode's own web search is off, so a crewmate here gets the app's `web_search` while a source on the Web search list is on (`docs/web-search.md`).
 
 ## The models
@@ -49,8 +57,10 @@ Each row names the model id, OpenCode's privacy words, the day those words were 
 The list today is DeepSeek V4.1 Flash Free, Hy4 flash Free, MiMo-V2.6-Flash Free, SubQ Savant 1.4 Free and Muse Ember 1.1 Free.
 A model stays on the list until a fix ships after the terms change.
 The wire id is `opencode/<id>`.
-Every open sets that id and refuses the turn unless OpenCode confirms it.
-A model update or a child-session update that names any other model ends the turn.
+Every open sets that id and refuses the turn unless OpenCode's answer to that request names it.
+A model is offered only when the program offers it and the list names it.
+A model update that names any other model ends the turn and stops the program; the next prompt reopens the conversation and sets the model again.
+A child session ends the turn the same way, since its updates name no model.
 
 With no allowance reading, these models rank behind measured paid models in the same slot.
 

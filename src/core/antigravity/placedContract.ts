@@ -4,13 +4,13 @@ import { contractChange } from "../connection/contractChanges";
 
 export const ANTIGRAVITY_ON_COMPUTERS = contractChange("antigravity-on-computers");
 
-type PendingEvents = {
+export type PendingEvents = {
   state: { kept: number };
   through: number;
   outbox: readonly PlacedEventRecord[];
 };
 
-function pending({ outbox, through, state }: PendingEvents): PlacedEventRecord[] {
+export function pending({ outbox, through, state }: PendingEvents): PlacedEventRecord[] {
   return outbox.filter((record) => record.seq > Math.max(through, state.kept));
 }
 
@@ -34,7 +34,7 @@ export function eventsForHome(
   return firstUnknown === -1 ? batch : batch.slice(0, firstUnknown);
 }
 
-function comesFromOpenCode({ event }: PlacedEventRecord): boolean {
+export function comesFromOpenCode({ event }: PlacedEventRecord): boolean {
   return event.type === "turn_ended" && event.state?.backend === "opencode";
 }
 

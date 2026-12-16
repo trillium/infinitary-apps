@@ -19,11 +19,6 @@ export const OPENCODE_INSTALL_URL = "https://opencode.ai/download";
 /** OpenCode's privacy terms for the models the typed list cites. */
 export const OPENCODE_MODELS_URL = "https://opencode.ai/docs/console/models/";
 
-/** The note beside the disabled chip while no program is installed. */
-export function opencodeChipInstallNote(): string {
-  return m.accountsOpenCodeInstallFirst();
-}
-
 /** The one sentence a computer with no OpenCode program shows. */
 export function opencodeMissingText(here: string = HERE.this): string {
   return m.accountsOpenCodeMissing({ here });

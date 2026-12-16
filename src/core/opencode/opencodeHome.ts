@@ -1,11 +1,9 @@
 import { join } from "node:path";
-import type { CutOff } from "@shared/authFailure";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import type { CatalogReader } from "../models/servedModels";
-import type { AppPaths } from "../paths";
 import type { SessionFactory } from "../session/session";
 import { OpenCodeAuthBackend, type OpenCodeAuthDeps, readOffered } from "./opencodeAuth";
-import { OpenCodeOffers, openCodeAvailableModels } from "./opencodeModels";
+import { OpenCodeOffers } from "./opencodeModels";
 import type { OpenCodeProgram } from "./opencodeSession";
 import { createOpenCodeSessionFactory } from "./session";
 
@@ -25,20 +23,19 @@ export class OpenCodeHome {
     this.backend = new OpenCodeAuthBackend(deps);
   }
 
-  /** The models a connected account offers: a live reading, then the file login wrote, then the typed list. */
+  /** The models a connected account offers: a live reading, else the file login wrote. */
   catalogReader(): CatalogReader {
     return async ({ accountId }) => {
       const live = this.offers.models(accountId);
       const saved =
         live ?? readOffered(join(this.accountsDir, OPENCODE_FREE_PROVIDER_ID, accountId));
-      return { status: "ok", models: saved ?? openCodeAvailableModels() };
+      return { status: "ok", models: saved ?? [] };
     };
   }
 
   sessions(
     clientVersion: string,
     served: { refresh(accountId: string): Promise<unknown> },
-    noteCutOff?: (accountId: string, cutOff: CutOff) => void,
   ): SessionFactory {
     return createOpenCodeSessionFactory({
       clientVersion,
@@ -47,9 +44,6 @@ export class OpenCodeHome {
       onOffered: (accountId, models) => {
         if (this.offers.note(accountId, models)) void served.refresh(accountId);
       },
-      ...(noteCutOff ? { onCutOff: noteCutOff } : {}),
     });
   }
 }
-
-export type OpenCodeHomePaths = Pick<AppPaths, "accountsDir">;

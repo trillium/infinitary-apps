@@ -397,6 +397,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">Use these sizes for %1$s</string>
     <string name="accountsCustomApiUseTitle">Use %1$s %2$s</string>
     <string name="accountsOpenCodeFreeLimit">OpenCode\'s free limit for %1$s is spent until it resets.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode started a helper session whose model Infinitary cannot check, so the turn stopped.</string>
     <string name="accountsOpenCodeInstallFirst">install OpenCode first</string>
     <string name="accountsOpenCodeInstallLink">Install OpenCode</string>
     <string name="accountsOpenCodeMissing">OpenCode isn\'t installed on %1$s. Install OpenCode 2.5.1 or later to run free models that are not used for training.</string>
@@ -408,6 +409,7 @@
     <string name="accountsOpenCodeStopped">OpenCode stopped.</string>
     <string name="accountsOpenCodeStoppedSaying">OpenCode stopped: %1$s</string>
     <string name="accountsOpenCodeTooOld">The OpenCode on %1$s is too old to work with Infinitary. Update it to version %2$s or later.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode ended the turn early (%1$s).</string>
     <string name="accountsOpenCodeUnconfirmed">OpenCode did not confirm the free model, so Infinitary sent it no work.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go found no active Go plan for this key.</string>
     <string name="accountsSavedResetBusy">Infinitary is already using a saved reset on %1$s. Wait for it to finish.</string>

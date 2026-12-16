@@ -1,5 +1,5 @@
 import * as m from "@shared/i18n/messages.generated";
-import type { PlacedEventRecord } from "@shared/work";
+import { comesFromOpenCode, type PendingEvents, pending } from "../antigravity/placedContract";
 import { contractChange } from "../connection/contractChanges";
 
 /**
@@ -8,20 +8,6 @@ import { contractChange } from "../connection/contractChanges";
  * the `opencode` backend member.
  */
 export const OPENCODE_FREE_MODELS_CHANGE = contractChange("opencode-free-models");
-
-type PendingEvents = {
-  state: { kept: number };
-  through: number;
-  outbox: readonly PlacedEventRecord[];
-};
-
-function pending({ outbox, through, state }: PendingEvents): PlacedEventRecord[] {
-  return outbox.filter((record) => record.seq > Math.max(through, state.kept));
-}
-
-function comesFromOpenCode({ event }: PlacedEventRecord): boolean {
-  return event.type === "turn_ended" && event.state?.backend === "opencode";
-}
 
 /** A save waits while an OpenCode turn is still running or its end is unsent. */
 export function checkOpenCodeSave(

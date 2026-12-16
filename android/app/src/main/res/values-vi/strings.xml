@@ -391,6 +391,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">Dùng các kích thước này cho %1$s</string>
     <string name="accountsCustomApiUseTitle">Dùng %1$s %2$s</string>
     <string name="accountsOpenCodeFreeLimit">Hạn mức miễn phí của OpenCode cho %1$s đã hết cho đến khi được đặt lại.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode đã bắt đầu một phiên phụ có mô hình mà Infinitary không thể kiểm tra, nên lượt đã dừng.</string>
     <string name="accountsOpenCodeInstallFirst">hãy cài OpenCode trước</string>
     <string name="accountsOpenCodeInstallLink">Cài OpenCode</string>
     <string name="accountsOpenCodeMissing">OpenCode chưa được cài trên %1$s. Hãy cài OpenCode 2.5.1 trở lên để chạy các mô hình miễn phí không được dùng để huấn luyện.</string>
@@ -402,6 +403,7 @@
     <string name="accountsOpenCodeStopped">OpenCode đã dừng.</string>
     <string name="accountsOpenCodeStoppedSaying">OpenCode đã dừng: %1$s</string>
     <string name="accountsOpenCodeTooOld">OpenCode trên %1$s quá cũ để làm việc với Infinitary. Hãy cập nhật lên phiên bản %2$s trở lên.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode đã kết thúc lượt sớm (%1$s).</string>
     <string name="accountsOpenCodeUnconfirmed">OpenCode không xác nhận mô hình miễn phí, nên Infinitary không gửi việc cho nó.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go không tìm thấy gói Go nào đang hoạt động cho khóa này.</string>
     <string name="accountsSavedResetBusy">Infinitary đang dùng một lượt đặt lại đã lưu trên %1$s. Hãy chờ quá trình hoàn tất.</string>

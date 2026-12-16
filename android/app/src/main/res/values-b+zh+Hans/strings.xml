@@ -391,6 +391,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">为 %1$s 使用这些大小</string>
     <string name="accountsCustomApiUseTitle">%2$s使用 %1$s</string>
     <string name="accountsOpenCodeFreeLimit">%1$s 的 OpenCode 免费额度已用完，要等到重置后才能再用。</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode 启动了一个 Infinitary 无法核实模型的辅助会话，因此本轮已停止。</string>
     <string name="accountsOpenCodeInstallFirst">请先安装 OpenCode</string>
     <string name="accountsOpenCodeInstallLink">安装 OpenCode</string>
     <string name="accountsOpenCodeMissing">%1$s 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。</string>
@@ -402,6 +403,7 @@
     <string name="accountsOpenCodeStopped">OpenCode 已停止。</string>
     <string name="accountsOpenCodeStoppedSaying">OpenCode 已停止：%1$s</string>
     <string name="accountsOpenCodeTooOld">%1$s 上的 OpenCode 版本过旧，无法与 Infinitary 配合。请更新到 %2$s 或更高版本。</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode 提前结束了本轮（%1$s）。</string>
     <string name="accountsOpenCodeUnconfirmed">OpenCode 没有确认该免费模型，因此 Infinitary 没有向它发送工作。</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go 没有找到这个密钥的有效 Go 套餐。</string>
     <string name="accountsSavedResetBusy">Infinitary 已在 %1$s 上使用已保存的重置。请等待它完成。</string>

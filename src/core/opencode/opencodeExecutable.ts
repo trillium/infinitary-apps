@@ -15,12 +15,15 @@ export type OpenCodeExecutableOptions = {
 };
 
 function knownHomes(env: NodeJS.ProcessEnv, isWindows: boolean): string[] {
-  if (isWindows) return [];
+  if (isWindows) {
+    return env.USERPROFILE ? [win32.join(env.USERPROFILE, ".opencode", "bin")] : [];
+  }
   const home = env.HOME;
   return [
-    ...(home ? [posix.join(home, ".local", "bin"), posix.join(home, ".opencode", "bin")] : []),
+    ...(home ? [posix.join(home, ".opencode", "bin")] : []),
     "/opt/homebrew/bin",
     "/usr/local/bin",
+    ...(home ? [posix.join(home, ".local", "bin")] : []),
   ];
 }
 

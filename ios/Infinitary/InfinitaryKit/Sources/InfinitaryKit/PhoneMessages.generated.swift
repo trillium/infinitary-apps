@@ -382,6 +382,7 @@ public enum PhoneMessages {
     public static func `accountsCustomApiUseProfileSizesFor`(`name`: String) -> String { PhoneWords.format("accountsCustomApiUseProfileSizesFor", [`name`]) }
     public static func `accountsCustomApiUseTitle`(`name`: String, `on`: String) -> String { PhoneWords.format("accountsCustomApiUseTitle", [`name`, `on`]) }
     public static func `accountsOpenCodeFreeLimit`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeFreeLimit", [`model`]) }
+    public static func `accountsOpenCodeHelperSession`() -> String { PhoneWords.format("accountsOpenCodeHelperSession", []) }
     public static func `accountsOpenCodeInstallFirst`() -> String { PhoneWords.format("accountsOpenCodeInstallFirst", []) }
     public static func `accountsOpenCodeInstallLink`() -> String { PhoneWords.format("accountsOpenCodeInstallLink", []) }
     public static func `accountsOpenCodeMissing`(`here`: String) -> String { PhoneWords.format("accountsOpenCodeMissing", [`here`]) }
@@ -393,6 +394,7 @@ public enum PhoneMessages {
     public static func `accountsOpenCodeStopped`() -> String { PhoneWords.format("accountsOpenCodeStopped", []) }
     public static func `accountsOpenCodeStoppedSaying`(`detail`: String) -> String { PhoneWords.format("accountsOpenCodeStoppedSaying", [`detail`]) }
     public static func `accountsOpenCodeTooOld`(`here`: String, `version`: String) -> String { PhoneWords.format("accountsOpenCodeTooOld", [`here`, `version`]) }
+    public static func `accountsOpenCodeTurnEnded`(`reason`: String) -> String { PhoneWords.format("accountsOpenCodeTurnEnded", [`reason`]) }
     public static func `accountsOpenCodeUnconfirmed`() -> String { PhoneWords.format("accountsOpenCodeUnconfirmed", []) }
     public static func `accountsQuotaOpenCodeGoNoPlan`() -> String { PhoneWords.format("accountsQuotaOpenCodeGoNoPlan", []) }
     public static func `accountsSavedResetBusy`(`account`: String) -> String { PhoneWords.format("accountsSavedResetBusy", [`account`]) }
@@ -7700,6 +7702,7 @@ extension PhoneWords {
         "accountsCustomApiUseProfileSizesFor": ["name"],
         "accountsCustomApiUseTitle": ["name", "on"],
         "accountsOpenCodeFreeLimit": ["model"],
+        "accountsOpenCodeHelperSession": [],
         "accountsOpenCodeInstallFirst": [],
         "accountsOpenCodeInstallLink": [],
         "accountsOpenCodeMissing": ["here"],
@@ -7711,6 +7714,7 @@ extension PhoneWords {
         "accountsOpenCodeStopped": [],
         "accountsOpenCodeStoppedSaying": ["detail"],
         "accountsOpenCodeTooOld": ["here", "version"],
+        "accountsOpenCodeTurnEnded": ["reason"],
         "accountsOpenCodeUnconfirmed": [],
         "accountsQuotaOpenCodeGoNoPlan": [],
         "accountsSavedResetBusy": ["account"],

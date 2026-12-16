@@ -421,6 +421,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">استخدام هذه الأحجام لـ %1$s</string>
     <string name="accountsCustomApiUseTitle">استخدام %1$s %2$s</string>
     <string name="accountsOpenCodeFreeLimit">بلغ حد OpenCode المجاني لـ %1$s حتى يُعاد ضبطه.</string>
+    <string name="accountsOpenCodeHelperSession">بدأ OpenCode جلسة مساعدة لا يستطيع Infinitary التحقق من نموذجها، لذا توقفت الجولة.</string>
     <string name="accountsOpenCodeInstallFirst">ثبّت OpenCode أولًا</string>
     <string name="accountsOpenCodeInstallLink">تثبيت OpenCode</string>
     <string name="accountsOpenCodeMissing">OpenCode غير مثبّت على %1$s. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.</string>
@@ -432,6 +433,7 @@
     <string name="accountsOpenCodeStopped">توقف OpenCode.</string>
     <string name="accountsOpenCodeStoppedSaying">توقف OpenCode: %1$s</string>
     <string name="accountsOpenCodeTooOld">إصدار OpenCode على %1$s قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار %2$s أو أحدث.</string>
+    <string name="accountsOpenCodeTurnEnded">أنهى OpenCode الجولة مبكرًا (%1$s).</string>
     <string name="accountsOpenCodeUnconfirmed">لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.</string>
     <string name="accountsSavedResetBusy">يستخدم Infinitary إعادة تعيين محفوظة على %1$s بالفعل. انتظر حتى ينتهي.</string>

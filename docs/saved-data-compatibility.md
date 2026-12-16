@@ -1082,5 +1082,7 @@ Turning on OpenCode's free models writes an ordinary account row whose provider 
 No secret is stored, and the registry stays version 1.
 A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
 A placed conversation's backend may be `opencode` only when both sides list the change `opencode-free-models`; an older side never receives that value.
-An older build that opens the registry keeps the row as written if its reader keeps unknown provider ids, and does not route a turn onto it, because it does not list the change.
+An older build that opens the registry keeps the row as written, since its reader takes any provider id.
+It reads an id it does not know as a Pi provider, and lists no model for it, so no turn routes onto the account.
+A task's saved conversation there starts with `opencode:`, which an older build resumes on no backend, so the task starts a new conversation on the model it is then given.
 The format revision therefore stays at 1.

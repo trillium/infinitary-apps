@@ -409,6 +409,7 @@
     <string name="accountsCustomApiUseProfileSizesFor">Использовать эти размеры для %1$s</string>
     <string name="accountsCustomApiUseTitle">Использовать %1$s %2$s</string>
     <string name="accountsOpenCodeFreeLimit">Бесплатный предел OpenCode для %1$s исчерпан до сброса.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode запустил вспомогательный сеанс, модель которого Infinitary не может проверить, поэтому ход остановлен.</string>
     <string name="accountsOpenCodeInstallFirst">сначала установите OpenCode</string>
     <string name="accountsOpenCodeInstallLink">Установить OpenCode</string>
     <string name="accountsOpenCodeMissing">OpenCode не установлен на %1$s. Установите OpenCode 2.5.1 или новее, чтобы запускать бесплатные модели, которые не используются для обучения.</string>
@@ -420,6 +421,7 @@
     <string name="accountsOpenCodeStopped">OpenCode остановился.</string>
     <string name="accountsOpenCodeStoppedSaying">OpenCode остановился: %1$s</string>
     <string name="accountsOpenCodeTooOld">OpenCode на %1$s слишком старый для работы с Infinitary. Обновите его до версии %2$s или новее.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode завершил ход досрочно (%1$s).</string>
     <string name="accountsOpenCodeUnconfirmed">OpenCode не подтвердил бесплатную модель, поэтому Infinitary не отправил ему работу.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go не нашёл активного тарифа Go для этого ключа.</string>
     <string name="accountsSavedResetBusy">Infinitary уже использует сохранённый сброс для аккаунта %1$s. Дождитесь завершения.</string>

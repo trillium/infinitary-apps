@@ -376,6 +376,7 @@ accountsCustomApiUseProfileSizes
 accountsCustomApiUseProfileSizesFor	name	
 accountsCustomApiUseTitle	name,on	
 accountsOpenCodeFreeLimit	model	
+accountsOpenCodeHelperSession		
 accountsOpenCodeInstallFirst		
 accountsOpenCodeInstallLink		
 accountsOpenCodeMissing	here	
@@ -387,6 +388,7 @@ accountsOpenCodeOtherModel	model
 accountsOpenCodeStopped		
 accountsOpenCodeStoppedSaying	detail	
 accountsOpenCodeTooOld	here,version	
+accountsOpenCodeTurnEnded	reason	
 accountsOpenCodeUnconfirmed		
 accountsQuotaOpenCodeGoNoPlan		
 accountsSavedResetBusy	account	

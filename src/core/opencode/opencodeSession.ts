@@ -2,20 +2,27 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import type { CutOff } from "@shared/authFailure";
 import { HERE } from "@shared/deviceNames";
+import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
-import { AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import type { Reasoning } from "@shared/reasoning";
+import { type AcpConnection, AcpError, isRecord } from "../acp/acpConnection";
 import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import {
   contentText,
   modelChoiceOf,
   type OfferedModel,
+  openingThinking,
+  thinkingChoiceOf,
+  toolArgsOf,
   toolNameOf,
-  versionAtLeast,
-  versionOf,
+  toolResultText,
+  updatedModelChoice,
+  usageOf,
 } from "../acp/acpReading";
 import { AcpToolServer } from "../acp/acpToolServer";
-import { hostEnv } from "../hostEnv";
+import { AntigravityRecord } from "../antigravity/antigravityRecord";
+import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions } from "../orchestrator/seat";
 import { stageRunbookSkills } from "../runbooks/runbooks";
 import type {
@@ -28,23 +35,21 @@ import type {
 } from "../session/session";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import type { BoundTool } from "../session/tools";
-import { openOpencodeConnection } from "./acpWords";
+import { OPENCODE_OLDEST, openOpencodeConnection, startOpencode } from "./acpWords";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
 import { freeLimitResetAt } from "./opencodeFreeLimit";
 import { openCodeFolder, opencodeLaunchEnv, writeOpenCodeConfig } from "./opencodeIsolation";
 import { bareOpenCodeModelId, isAllowedOpenCodeModel, wireOpenCodeModelId } from "./opencodeModels";
 import { clearSavedSignIns } from "./opencodeSignIns";
 
-/** The oldest OpenCode this backend runs. */
-export const OPENCODE_OLDEST = [2, 5, 1] as const;
-
 /** How long a cancel may take before the program is stopped. */
 const CANCEL_MS = 10_000;
 
-/** How long initialize and session/new may take. */
+/** How long each exchange that opens a conversation may take. */
 const OPEN_WAIT_MS = 20_000;
 
-const ACP_PROTOCOL_VERSION = 1;
+/** The session update field a child session's words carry (OpenCode 2.5.1). */
+const CHILD_SESSION_META = "opencode/child-session";
 
 export const OPENCODE_CONTROL_PROFILE = {
   steer: "followup-queue",
@@ -69,42 +74,64 @@ export type OpenCodeSessionDeps = {
   clientVersion?: string;
   openWaitMs?: number;
   now?: () => number;
-  onCutOff?: (accountId: string, cutOff: CutOff) => void;
   onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
   /** The home the person's own instructions and skills are read from; this user's by default. */
   home?: string;
   cancelMs?: number;
 };
 
+type Live = { acp: AcpConnection; sessionId: string };
+
+/** An attachment still setting the model, for the updates that arrive meanwhile. */
+type Starting = { acp: AcpConnection; sessionId?: string; confirmed?: string; other?: string };
+
 type Running = {
   kind: "running";
+  resolve: () => void;
   text: string;
-  started: Set<string>;
-  ended: Set<string>;
+  images?: SessionImage[];
+  order?: string;
   read: boolean;
-  failure?: string;
-  cutOff?: CutOff;
+  /** Asked to stop; with words, the turn reports them as its failure. */
+  cancel?: { cut?: string };
+  /** Calls seen, by id: the name their start told, and whether the record holds them. */
+  calls: Map<string, { name: string; args: Record<string, unknown>; recorded: boolean }>;
 };
 
 type Turn = { kind: "idle" } | Running;
 
+type Ending = {
+  usage?: FmUsage;
+  error?: string;
+  cutOff?: CutOff;
+  cancelled?: boolean;
+  length?: boolean;
+};
+
 /**
  * One crewmate conversation on the person's installed OpenCode
  * (docs/opencode-client.md). Sets and confirms the allowed model on every
- * open. A model or child-session update that names another model ends the
- * turn. A free-limit error becomes a typed spent reading for that model.
+ * open. A model update that names another model, or any child session, ends
+ * the turn and stops the program. A free-limit error becomes a typed spent
+ * reading for that model.
  */
 export class OpenCodeSession implements ModelSession {
   readonly controlProfile = OPENCODE_CONTROL_PROFILE;
   private id: string | undefined;
+  private resumeId: string | undefined;
+  private live: Live | undefined;
+  private attaching: Promise<Live> | undefined;
+  private starting: Starting | undefined;
+  private record: AntigravityRecord | undefined;
   private modelId: string | undefined;
-  private acp: ReturnType<typeof openOpencodeConnection> | undefined;
+  private opened: Reasoning | undefined;
   private readonly toolServer: AcpToolServer;
   private readonly listeners = new Set<(event: SessionEvent) => void>();
   private turn: Turn = { kind: "idle" };
   private readonly undelivered: string[] = [];
+  private afterSettle: (() => void)[] = [];
   private disposed = false;
-  private closedPromise: Promise<void> = Promise.resolve();
+  private readonly retirement: { promise: Promise<void>; resolve: () => void };
   private served: ServedInstructions | undefined;
   /** Whether the conversation holds the current instructions already. */
   private instructionsHeld = false;
@@ -113,10 +140,17 @@ export class OpenCodeSession implements ModelSession {
 
   private constructor(
     private readonly spec: SessionSpec,
+    private readonly recordDir: string,
+    private readonly wanted: string,
     private readonly deps: OpenCodeSessionDeps,
   ) {
     this.toolServer = new AcpToolServer(spec.tools, servedTool);
     this.served = spec.instructions.served;
+    let resolve!: () => void;
+    const promise = new Promise<void>((done) => {
+      resolve = done;
+    });
+    this.retirement = { promise, resolve };
   }
 
   static async open(spec: SessionSpec, deps: OpenCodeSessionDeps): Promise<OpenCodeSession> {
@@ -127,9 +161,12 @@ export class OpenCodeSession implements ModelSession {
     if (!modelId || !isAllowedOpenCodeModel(modelId)) {
       throw new Error(m.accountsOpenCodeNotAllowed({ model: modelId ?? "" }));
     }
-    const session = new OpenCodeSession(spec, deps);
+    const record = spec.shape.record;
+    const session = new OpenCodeSession(spec, record.dir, modelId, deps);
+    session.resumeId = record.resume?.backend === "opencode" ? record.resume.sessionId : undefined;
     try {
-      await session.attach(modelId);
+      await session.stageSkills();
+      await session.attach();
     } catch (caught) {
       session.dispose();
       throw caught;
@@ -146,7 +183,7 @@ export class OpenCodeSession implements ModelSession {
   }
 
   recordPath(): string | undefined {
-    return undefined;
+    return this.record?.path;
   }
 
   modelRef(): { provider: string; id: string } | undefined {
@@ -168,68 +205,25 @@ export class OpenCodeSession implements ModelSession {
     return () => this.listeners.delete(listener);
   }
 
-  async prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
+  prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
+    if (this.disposed) return Promise.reject(new Error(m.accountsOpenCodeStopped()));
     if (this.turn.kind === "running") {
       this.undelivered.push(text);
-      return;
+      return Promise.resolve();
     }
-    const acp = this.acp;
-    const sessionId = this.id;
-    if (!acp || !sessionId) throw new Error(m.accountsOpenCodeStopped());
-    const turn: Running = {
-      kind: "running",
-      text: "",
-      started: new Set(),
-      ended: new Set(),
-      read: false,
-    };
-    this.turn = turn;
-    this.emit({
-      type: "input_read",
-      textSha256: createHash("sha256").update(text).digest("hex"),
-      ...(order ? { order } : {}),
+    return new Promise<void>((resolve) => {
+      const turn: Running = {
+        kind: "running",
+        resolve,
+        text,
+        ...(images?.length ? { images } : {}),
+        ...(order ? { order } : {}),
+        read: false,
+        calls: new Map(),
+      };
+      this.turn = turn;
+      void this.run(turn);
     });
-    try {
-      const lead = this.instructionsHeld ? undefined : this.instructions();
-      await acp.request("session/prompt", {
-        sessionId,
-        prompt: [...(lead ? [{ type: "text", text: lead }] : []), ...acpPromptBlocks(text, images)],
-      });
-      this.instructionsHeld = true;
-      if (turn.failure) {
-        this.emit({
-          type: "turn_failed",
-          taskId: this.spec.owner,
-          error: turn.failure,
-          ...(turn.cutOff ? { cutOff: turn.cutOff } : {}),
-        });
-        return;
-      }
-      this.emit({ type: "turn_closed", text: turn.text || undefined });
-    } catch (caught) {
-      const resetAt = freeLimitResetAt(caught, this.deps.now?.() ?? Date.now());
-      if (resetAt !== undefined && this.modelId) {
-        const model = bareOpenCodeModelId(this.modelId);
-        const cutOff: CutOff = { class: "no_headroom", model, resetsAt: resetAt };
-        if (this.spec.binding.backend === "opencode") {
-          this.deps.onCutOff?.(this.spec.binding.accountId, cutOff);
-        }
-        this.emit({
-          type: "turn_failed",
-          taskId: this.spec.owner,
-          error: m.accountsOpenCodeFreeLimit({ model }),
-          cutOff,
-        });
-        return;
-      }
-      const words =
-        caught instanceof AcpTimeout || caught instanceof AcpError
-          ? caught.message
-          : m.accountsOpenCodeStopped();
-      this.emit({ type: "turn_failed", taskId: this.spec.owner, error: words });
-    } finally {
-      this.turn = { kind: "idle" };
-    }
   }
 
   async steer(text: string): Promise<void> {
@@ -242,8 +236,8 @@ export class OpenCodeSession implements ModelSession {
 
   setThinkingLevel(_level: ThinkingLevel): void {}
 
-  reasoning(): undefined {
-    return undefined;
+  reasoning(): Reasoning | undefined {
+    return this.opened;
   }
 
   serveInstructions(instructions: ServedInstructions): void {
@@ -261,91 +255,99 @@ export class OpenCodeSession implements ModelSession {
   }
 
   async abort(failure?: string): Promise<void> {
-    const acp = this.acp;
-    const sessionId = this.id;
-    if (this.turn.kind === "running" && failure) this.turn.failure = failure;
-    if (!acp || !sessionId) return;
-    acp.notify("session/cancel", { sessionId });
-    // OpenCode's cancel has no typed deadline. Stop the program if the turn
-    // is still running when the deadline passes.
-    await new Promise((resolve) => setTimeout(resolve, this.deps.cancelMs ?? CANCEL_MS));
-    if (this.turn.kind === "running") await acp.close(500);
+    const turn = this.turn;
+    if (turn.kind !== "running") return;
+    turn.cancel = { cut: failure ?? turn.cancel?.cut };
+    const live = this.live;
+    if (!live) return;
+    live.acp.notify("session/cancel", { sessionId: live.sessionId });
+    const timer = setTimeout(() => {
+      // The program did not end the turn: stop it, and its exit ends the turn.
+      if (this.turn === turn && this.live === live) void live.acp.close(500);
+    }, this.deps.cancelMs ?? CANCEL_MS);
+    timer.unref?.();
   }
 
   async detach(): Promise<void> {
-    await this.acp?.close(500);
-    this.acp = undefined;
+    if (this.isStreaming()) await new Promise<void>((done) => this.afterSettle.push(done));
+    const live = this.live;
+    this.live = undefined;
+    await live?.acp.close(500);
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
-    void this.acp?.close(500);
-    void this.toolServer.stop();
-    this.staging?.release();
+    const turn = this.turn;
+    if (turn.kind === "running") this.finish(turn, { error: m.accountsOpenCodeStopped() });
+    const live = this.live;
+    this.live = undefined;
+    void (async () => {
+      await this.starting?.acp.close(500);
+      await this.attaching?.catch(() => undefined);
+      await Promise.all([live?.acp.close(500), this.live?.acp.close(500), this.toolServer.stop()]);
+      this.staging?.release();
+      this.retirement.resolve();
+    })();
   }
 
   closed(): Promise<void> {
-    return this.closedPromise;
+    return this.retirement.promise;
   }
 
-  private async attach(modelId: string): Promise<void> {
-    if (this.spec.shape.turns !== "rolling") return;
-    const record = this.spec.shape.record;
-    await this.stageSkills(record.dir);
-    const folder = openCodeFolder(record.dir);
-    writeOpenCodeConfig(folder, modelId);
-    const base = this.deps.env?.() ?? hostEnv();
+  // ---- the program ------------------------------------------------------------
+
+  private attach(): Promise<Live> {
+    if (this.live) return Promise.resolve(this.live);
+    this.attaching ??= this.connect().finally(() => {
+      this.attaching = undefined;
+    });
+    return this.attaching;
+  }
+
+  private async connect(): Promise<Live> {
+    const folder = openCodeFolder(this.recordDir);
+    writeOpenCodeConfig(folder, this.wanted);
+    const base = withTaskShell(this.deps.env?.() ?? hostEnv(), this.spec.shell);
     const env = opencodeLaunchEnv(base, folder);
     const program = (this.deps.program ?? defaultOpenCodeProgram)(env);
     if (!program) throw new Error(m.accountsOpenCodeMissing({ here: HERE.this }));
     const wait = this.deps.openWaitMs ?? OPEN_WAIT_MS;
-    await clearSavedSignIns({ folder, program, env, cwd: this.spec.cwd, waitMs: wait });
+    const cwd = this.spec.cwd;
+    const clientVersion = this.deps.clientVersion;
+    await clearSavedSignIns({ folder, program, env, cwd, clientVersion, waitMs: wait });
     const address = await this.toolServer.start();
     const acp = openOpencodeConnection(
-      {
-        command: program.command,
-        args: program.args,
-        cwd: this.spec.cwd,
-        env,
-      },
+      { command: program.command, args: program.args, cwd, env },
       (method, params) => this.answerRequest(method, params),
     );
-    this.acp = acp;
-    this.closedPromise = acp.closed();
-    acp.onNotification((method, params) => this.onNotification(method, params));
-    const info = await acp.request(
-      "initialize",
-      {
-        protocolVersion: ACP_PROTOCOL_VERSION,
-        clientCapabilities: {
-          fs: { readTextFile: false, writeTextFile: false },
-          terminal: false,
-        },
-        clientInfo: { name: "infinitary", version: this.deps.clientVersion ?? "0" },
-      },
-      wait,
-    );
-    const agentInfo = isRecord(info) && isRecord(info.agentInfo) ? info.agentInfo : {};
-    const version = versionOf(agentInfo.version);
-    if (!version || !versionAtLeast(version, OPENCODE_OLDEST)) {
-      throw new Error(
-        m.accountsOpenCodeTooOld({ here: HERE.this, version: OPENCODE_OLDEST.join(".") }),
-      );
+    acp.onNotification((method, params) => this.onNotification(acp, method, params));
+    acp.onExit(() => this.onExit(acp));
+    const starting: Starting = { acp };
+    this.starting = starting;
+    try {
+      return await this.handshake(starting, [{ type: "http", ...address }], wait);
+    } catch (caught) {
+      await acp.close(500);
+      throw caught;
+    } finally {
+      this.starting = undefined;
     }
-    const mcpServers = [{ type: "http", ...address }];
+  }
+
+  private async handshake(starting: Starting, mcpServers: unknown[], wait: number): Promise<Live> {
+    const { acp } = starting;
     const cwd = this.spec.cwd;
-    const capabilities =
-      isRecord(info) && isRecord(info.agentCapabilities) ? info.agentCapabilities : {};
-    const reopen =
-      record.resume?.backend === "opencode" &&
-      isRecord(capabilities.sessionCapabilities) &&
-      isRecord(capabilities.sessionCapabilities.resume)
-        ? record.resume.sessionId
-        : undefined;
+    const info = await startOpencode(acp, this.deps.clientVersion, wait);
+    const capabilities = isRecord(info.agentCapabilities) ? info.agentCapabilities : {};
+    const reopen = this.resumeId ?? this.id;
     let opened: unknown;
     let sessionId = "";
-    if (reopen) {
+    if (
+      reopen &&
+      isRecord(capabilities.sessionCapabilities) &&
+      isRecord(capabilities.sessionCapabilities.resume)
+    ) {
       try {
         opened = await acp.request("session/resume", { sessionId: reopen, cwd, mcpServers }, wait);
         sessionId = reopen;
@@ -354,49 +356,70 @@ export class OpenCodeSession implements ModelSession {
         if (!(caught instanceof AcpError)) throw caught;
       }
     }
+    // A reopened conversation gets the instructions again on its next prompt
+    // when this session never sent them.
     if (!sessionId) {
       opened = await acp.request("session/new", { cwd, mcpServers }, wait);
       sessionId = isRecord(opened) && typeof opened.sessionId === "string" ? opened.sessionId : "";
+      this.instructionsHeld = false;
     }
-    const choice = modelChoiceOf(opened);
     if (!sessionId) throw new Error(m.accountsOpenCodeStopped());
-    this.id = sessionId;
+    starting.sessionId = sessionId;
+    const choice = modelChoiceOf(opened);
     if (this.spec.binding.backend === "opencode") {
       this.deps.onOffered?.(this.spec.binding.accountId, choice.offered);
     }
-    const wire = wireOpenCodeModelId(modelId);
-    const set = await acp.request(
+    const wire = wireOpenCodeModelId(this.wanted);
+    let answer = await acp.request(
       "session/set_config_option",
       { sessionId, configId: choice.configId ?? "model", value: wire },
       wait,
+      // Heard in line order, so a model update after it is never missed.
+      (reply) => {
+        starting.confirmed = modelChoiceOf(reply).current;
+      },
     );
-    const confirmed = modelChoiceOf(set).current ?? modelChoiceOf(opened).current;
-    if (confirmed !== wire || !isAllowedOpenCodeModel(confirmed)) {
-      throw new Error(m.accountsOpenCodeUnconfirmed());
+    if (starting.confirmed !== wire) throw new Error(m.accountsOpenCodeUnconfirmed());
+    const levels = thinkingChoiceOf(answer);
+    const thinking = openingThinking(
+      levels,
+      this.spec.thinking.level,
+      this.spec.thinking.quick === true,
+    );
+    if (levels && thinking.value !== undefined) {
+      answer = await acp.request(
+        "session/set_config_option",
+        { sessionId, configId: levels.configId, value: thinking.value },
+        wait,
+      );
+      if ((modelChoiceOf(answer).current ?? wire) !== wire) {
+        throw new Error(m.accountsOpenCodeUnconfirmed());
+      }
     }
-    this.modelId = confirmed;
+    if (starting.other !== undefined) throw new Error(otherModelWords(starting.other));
+    if (this.disposed) throw new Error(m.accountsOpenCodeStopped());
+    // No await from here to `this.live`: the model confirmed above is the one
+    // the next prompt runs on.
+    this.opened = thinking.reasoning;
+    this.modelId = wire;
+    this.resumeId = undefined;
+    if (this.id !== sessionId || !this.record) {
+      this.id = sessionId;
+      this.record = new AntigravityRecord(
+        AntigravityRecord.pathIn(this.recordDir, sessionId),
+        sessionId,
+        cwd,
+        this.deps.now,
+      );
+    }
+    if (this.spec.shape.turns === "rolling") this.record.stamp(this.spec.shape.record.stamp);
+    const live: Live = { acp, sessionId };
+    this.live = live;
     this.emit({
       type: "model_served",
-      model: { provider: OPENCODE_FREE_PROVIDER_ID, id: bareOpenCodeModelId(confirmed) },
+      model: { provider: OPENCODE_FREE_PROVIDER_ID, id: bareOpenCodeModelId(wire) },
     });
-  }
-
-  private instructions(): string {
-    return acpCrewInstructions({
-      spec: this.spec,
-      served: this.served?.text,
-      notes: [],
-      home: this.deps.home,
-      runbookSkills: this.runbookSkills,
-    });
-  }
-
-  /** The runbook skills the instructions name, written beside the task's record. */
-  private async stageSkills(recordDir: string): Promise<void> {
-    const skills = this.spec.runbookSkills;
-    if (!skills || skills.length === 0) return;
-    this.staging = await claimStagingFolder(recordDir);
-    this.runbookSkills = await stageRunbookSkills(skills, join(this.staging.dir, "runbook-skills"));
+    return live;
   }
 
   private async answerRequest(method: string, params: unknown): Promise<unknown> {
@@ -415,54 +438,63 @@ export class OpenCodeSession implements ModelSession {
     throw new AcpError(-32601, `Infinitary does not answer ${method}.`);
   }
 
-  private onNotification(method: string, params: unknown): void {
+  private onExit(acp: AcpConnection): void {
+    if (this.live?.acp !== acp) return;
+    this.live = undefined;
+    const turn = this.turn;
+    if (turn.kind === "running") this.finish(turn, { error: acp.stoppedText() });
+  }
+
+  private onNotification(acp: AcpConnection, method: string, params: unknown): void {
     if (method !== "session/update" || !isRecord(params)) return;
-    if (params.sessionId !== this.id) return;
     const update = isRecord(params.update) ? params.update : undefined;
     if (!update) return;
-    if (this.namesAnotherModel(update)) {
-      const named = this.namedModel(update) ?? "";
-      this.endForOther(named);
+    const starting = this.starting;
+    if (starting?.acp === acp) {
+      // Before the model is confirmed there is nothing to differ from.
+      const named = updatedModelChoice(update)?.current;
+      if (starting.confirmed && named && params.sessionId === starting.sessionId) {
+        if (named !== starting.confirmed) starting.other = named;
+      }
       return;
     }
-    if (this.turn.kind !== "running") return;
+    const live = this.live;
+    if (live?.acp !== acp || params.sessionId !== live.sessionId) return;
+    const meta = isRecord(update._meta) ? update._meta : {};
+    // A child session names no model, and the tool that starts one is denied,
+    // so none can be checked against the list.
+    if (meta[CHILD_SESSION_META] !== undefined) {
+      this.stopForModel(m.accountsOpenCodeHelperSession());
+      return;
+    }
+    const named = updatedModelChoice(update)?.current;
+    if (named && named !== this.modelId) {
+      this.stopForModel(otherModelWords(named));
+      return;
+    }
+    const turn = this.turn;
+    if (turn.kind !== "running" || !this.record) return;
     const taskId = this.spec.owner;
-    const own = new Set(this.spec.tools.map((tool) => tool.name));
     switch (update.sessionUpdate) {
       case "agent_message_chunk": {
         const text = contentText(update.content);
         if (!text) return;
-        this.turn.text += text;
+        this.read(turn);
+        this.record.text(text);
         this.emit({ type: "assistant_delta", taskId, text });
         return;
       }
       case "agent_thought_chunk": {
         const text = contentText(update.content);
         if (!text) return;
+        this.read(turn);
+        this.record.thinking(text);
         this.emit({ type: "thinking_delta", taskId, text });
         return;
       }
       case "tool_call":
       case "tool_call_update": {
-        const callId = typeof update.toolCallId === "string" ? update.toolCallId : "";
-        if (!callId) return;
-        if (!this.turn.started.has(callId) && update.sessionUpdate === "tool_call") {
-          this.turn.started.add(callId);
-          this.emit({ type: "tool_start", taskId, callId, toolName: toolNameOf(update, own) });
-        }
-        if (
-          (update.status === "completed" || update.status === "failed") &&
-          !this.turn.ended.has(callId)
-        ) {
-          this.turn.ended.add(callId);
-          this.emit({
-            type: "tool_end",
-            taskId,
-            callId,
-            toolName: toolNameOf(update, own),
-            isError: update.status === "failed",
-          });
-        }
+        this.onToolCall(turn, update);
         return;
       }
       default:
@@ -470,44 +502,182 @@ export class OpenCodeSession implements ModelSession {
     }
   }
 
-  /** A model or child-session update that names a model other than the confirmed one. */
-  private namesAnotherModel(update: Record<string, unknown>): boolean {
-    const named = this.namedModel(update);
-    // Before the model is confirmed there is nothing to differ from.
-    if (!named || !this.modelId) return false;
-    return bareOpenCodeModelId(named) !== bareOpenCodeModelId(this.modelId);
+  private onToolCall(turn: Running, update: Record<string, unknown>): void {
+    const callId = typeof update.toolCallId === "string" ? update.toolCallId : "";
+    const record = this.record;
+    if (!callId || !record) return;
+    const taskId = this.spec.owner;
+    let call = turn.calls.get(callId);
+    if (!call) {
+      if (update.sessionUpdate !== "tool_call") return;
+      this.read(turn);
+      const own = new Set(this.spec.tools.map((tool) => tool.name));
+      call = { name: toolNameOf(update, own), args: {}, recorded: false };
+      turn.calls.set(callId, call);
+      this.emit({ type: "tool_start", taskId, callId, toolName: call.name });
+    }
+    // The program names a call before its arguments are whole; they arrive
+    // with a later update.
+    const args = toolArgsOf(update);
+    if (Object.keys(args).length > 0) call.args = args;
+    if (update.status !== "completed" && update.status !== "failed") return;
+    if (call.recorded) return;
+    call.recorded = true;
+    const isError = update.status === "failed";
+    record.toolCall(callId, call.name, call.args);
+    record.toolResult(callId, toolResultText(update), isError);
+    this.emit({ type: "tool_end", taskId, callId, toolName: call.name, isError });
+    this.emit({ type: "request_started" });
   }
 
-  private namedModel(update: Record<string, unknown>): string | undefined {
-    const kind = typeof update.sessionUpdate === "string" ? update.sessionUpdate : "";
-    const fromChoice = modelChoiceOf({ configOptions: update.configOptions }).current;
-    const direct =
-      stringField(update, "modelId") ??
-      stringField(update, "currentValue") ??
-      stringField(update, "model");
-    const child = childModel(update);
-    if (
-      kind === "config_option_update" ||
-      kind === "current_model_update" ||
-      kind === "session_info_update" ||
-      kind.includes("child")
-    ) {
-      return fromChoice ?? child ?? direct;
-    }
-    return child;
+  /** Work never goes on off the list: the turn ends and the program stops. */
+  private stopForModel(words: string): void {
+    const live = this.live;
+    this.live = undefined;
+    const turn = this.turn;
+    if (turn.kind === "running") this.finish(turn, { error: words });
+    void live?.acp.close(500);
   }
 
-  private endForOther(named: string): void {
-    const words = m.accountsOpenCodeOtherModel({ model: named });
-    if (this.turn.kind === "running") {
-      this.turn.failure = words;
+  // ---- a turn -----------------------------------------------------------------
+
+  private async run(turn: Running): Promise<void> {
+    let live: Live | undefined;
+    try {
+      live = await this.attach();
+      if (this.turn !== turn) return;
+      if (turn.cancel) {
+        this.finish(turn, { cancelled: true });
+        return;
+      }
+      const lead = this.instructionsHeld ? undefined : this.instructions();
+      this.emit({ type: "request_started" });
+      const answer = await live.acp.request("session/prompt", {
+        sessionId: live.sessionId,
+        prompt: [
+          ...(lead ? [{ type: "text", text: lead }] : []),
+          ...acpPromptBlocks(turn.text, turn.images),
+        ],
+      });
+      this.instructionsHeld = true;
+      if (this.turn === turn) this.settle(turn, answer);
+    } catch (caught) {
+      if (this.turn === turn) this.fail(turn, caught, live);
     }
-    void this.abort(words);
+  }
+
+  /** Ends a turn on the program's answer to its prompt. */
+  private settle(turn: Running, answer: unknown): void {
+    const stop = isRecord(answer) ? answer.stopReason : undefined;
+    const usage = usageOf(answer);
+    if (stop === "cancelled") {
+      this.finish(turn, { usage, cancelled: true });
+      return;
+    }
+    this.read(turn);
+    if (stop === "end_turn") {
+      this.finish(turn, { usage });
+      return;
+    }
+    this.finish(turn, {
+      usage,
+      // i18n-exempt: the protocol's own stop reason
+      error: m.accountsOpenCodeTurnEnded({ reason: String(stop ?? "unknown") }),
+      length: true,
+    });
+  }
+
+  private fail(turn: Running, caught: unknown, live: Live | undefined): void {
+    const resetAt = freeLimitResetAt(caught, this.deps.now?.() ?? Date.now());
+    if (resetAt !== undefined && this.modelId) {
+      const model = bareOpenCodeModelId(this.modelId);
+      this.finish(turn, {
+        error: m.accountsOpenCodeFreeLimit({ model }),
+        cutOff: { class: "no_headroom", model, resetsAt: resetAt },
+      });
+      return;
+    }
+    const words =
+      live && !live.acp.alive
+        ? live.acp.stoppedText()
+        : caught instanceof Error
+          ? caught.message
+          : m.accountsOpenCodeStopped();
+    this.finish(turn, { error: words });
+  }
+
+  /** One exit for a turn: its record, its failure if any, its end and its closing words. */
+  private finish(turn: Running, ending: Ending): void {
+    if (this.turn !== turn) return;
+    this.turn = { kind: "idle" };
+    // The host's own cut is the turn's end, whatever the program answered
+    // while its cancel was on the way.
+    const cut = turn.cancel?.cut;
+    const cancelled = cut !== undefined || ending.cancelled === true;
+    const failure = cut ?? (cancelled ? undefined : ending.error);
+    const taskId = this.spec.owner;
+    const text = this.record?.openText().trim() || undefined;
+    this.record?.end(
+      cancelled ? "aborted" : ending.length ? "length" : failure ? "error" : "stop",
+      this.modelRef(),
+      failure,
+    );
+    if (failure !== undefined) {
+      this.emit({
+        type: "turn_failed",
+        taskId,
+        error: failure,
+        ...(ending.cutOff && cut === undefined ? { cutOff: ending.cutOff } : {}),
+      });
+    }
+    this.emit({ type: "turn_end", taskId, ...(ending.usage ? { usage: ending.usage } : {}) });
+    this.emit({ type: "turn_closed", ...(failure === undefined && text ? { text } : {}) });
+    turn.resolve();
+    const waiting = this.afterSettle;
+    this.afterSettle = [];
+    for (const done of waiting) done();
+  }
+
+  /** The model answered the turn's prompt: its record entry is written, and its read told. */
+  private read(turn: Running): void {
+    if (turn.read) return;
+    turn.read = true;
+    const entry = this.record?.user(turn.text, turn.images);
+    this.emit({
+      type: "input_read",
+      textSha256: createHash("sha256").update(turn.text).digest("hex"),
+      ...(entry && this.id ? { entry: `id:${this.id}/${entry}` } : {}),
+      ...(turn.order ? { order: turn.order } : {}),
+    });
+  }
+
+  // ---- instructions -----------------------------------------------------------
+
+  private instructions(): string {
+    return acpCrewInstructions({
+      spec: this.spec,
+      served: this.served?.text,
+      notes: [],
+      home: this.deps.home,
+      runbookSkills: this.runbookSkills,
+    });
+  }
+
+  /** The runbook skills the instructions name, written beside the task's record. */
+  private async stageSkills(): Promise<void> {
+    const skills = this.spec.runbookSkills;
+    if (!skills || skills.length === 0) return;
+    this.staging = await claimStagingFolder(this.recordDir);
+    this.runbookSkills = await stageRunbookSkills(skills, join(this.staging.dir, "runbook-skills"));
   }
 
   private emit(event: SessionEvent): void {
     for (const listener of this.listeners) listener(event);
   }
+}
+
+function otherModelWords(model: string): string {
+  return m.accountsOpenCodeOtherModel({ model });
 }
 
 function servedTool(tool: BoundTool) {
@@ -516,30 +686,4 @@ function servedTool(tool: BoundTool) {
     description: tool.description,
     inputSchema: tool.parameters as { type: "object" },
   };
-}
-
-function stringField(record: Record<string, unknown>, key: string): string | undefined {
-  const value = record[key];
-  return typeof value === "string" && value ? value : undefined;
-}
-
-function childModel(update: Record<string, unknown>): string | undefined {
-  const lists = [update.childSessions, update.childSession, update.children];
-  for (const list of lists) {
-    const rows = Array.isArray(list) ? list : list ? [list] : [];
-    for (const row of rows) {
-      if (!isRecord(row)) continue;
-      const model =
-        stringField(row, "model") ??
-        stringField(row, "modelId") ??
-        stringField(row, "currentValue");
-      if (model) return model;
-    }
-  }
-  return undefined;
-}
-
-/** A program check's folder lives beside the account store, not a task record. */
-export function programCheckFolder(accountDir: string): string {
-  return join(accountDir, "program-check");
 }

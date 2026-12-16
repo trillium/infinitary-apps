@@ -20,8 +20,8 @@ import type { TaskRecord } from "../storage/taskRecords";
  */
 export type CrewmateTranscriptSource = {
   /**
-   * The dialect of the task's record: its backend's, Pi for an Antigravity
-   * crewmate, whose record the app writes in the Pi dialect; null when its
+   * The dialect of the task's record: its backend's, Pi for an Antigravity or
+   * OpenCode crewmate, whose record the app writes in the Pi dialect; null when its
    * account is gone.
    */
   backend: TranscriptDialect | null;
@@ -61,17 +61,15 @@ export function createCrewmateTranscriptResolver(deps: {
     const backend = deps.backendOf(task.accountId);
     if (!backend) return { backend: null, path: null };
     if (backend === "pi") return { backend, path: task.sessionFile };
-    // The app writes an Antigravity conversation's record itself, in the Pi
-    // dialect, under the task's record folder (docs/antigravity-client.md).
-    if (backend === "antigravity") {
+    // The app writes an Antigravity or OpenCode conversation's record itself,
+    // in the Pi dialect, under the task's record folder.
+    if (backend === "antigravity" || backend === "opencode") {
       if (!task.sessionFile) return { backend: "pi", path: null };
       return {
         backend: "pi",
         path: appCopyOf(deps.recordDirOf(task.id), recordNameOf(task.sessionFile)),
       };
     }
-    // OpenCode keeps the conversation in its own database. The app writes no transcript copy.
-    if (backend === "opencode") return { backend: "pi", path: null };
     if (backend !== "claude" || !task.sessionFile) return { backend, path: null };
     const copy = appCopyOf(deps.recordDirOf(task.id), task.sessionFile);
     const client = clientFileOf(task, task.accountId, task.sessionFile);

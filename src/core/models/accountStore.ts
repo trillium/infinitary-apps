@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
 import { checksModelsFree, type ModelCheckOutcome } from "@shared/modelCheck";
@@ -8,7 +9,7 @@ import {
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
-import { openCodeAvailableModels } from "../opencode/opencodeModels";
+import { readOffered } from "../opencode/opencodeAuth";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";
 import { PI_CATALOG_WINDOW_MS } from "../pi/modelRuntime";
@@ -161,7 +162,11 @@ export function createAccountStore(
         }));
       if (providerId === CLAUDE_PROVIDER_ID) return claudeAvailableModels();
       if (providerId === ANTIGRAVITY_PROVIDER_ID) return antigravityAvailableModels();
-      if (providerId === OPENCODE_FREE_PROVIDER_ID) return openCodeAvailableModels();
+      // What turning it on found the program to offer, never the typed list.
+      if (providerId === OPENCODE_FREE_PROVIDER_ID) {
+        const dir = join(paths.accountsDir, providerId, accountId);
+        return (readOffered(dir) ?? []).map((model) => ({ provider: providerId, ...model }));
+      }
       return [];
     },
     ...(rail === "home"

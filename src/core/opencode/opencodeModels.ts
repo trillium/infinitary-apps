@@ -1,6 +1,6 @@
-import { OPENCODE_FREE_PROVIDER_ID, OPENCODE_MODELS_URL } from "@shared/opencode";
+import { OPENCODE_MODELS_URL } from "@shared/opencode";
 import type { OfferedModel } from "../acp/acpReading";
-import type { CatalogReader, ServedModel } from "../models/servedModels";
+import type { ServedModel } from "../models/servedModels";
 
 /**
  * Free models whose providers do not train on prompts, from OpenCode's
@@ -66,8 +66,8 @@ const BY_ID = new Map(OPENCODE_FREE_MODELS.map((model) => [model.id, model]));
 
 /** The bare id, whether the wire named `opencode/<id>` or the id alone. */
 export function bareOpenCodeModelId(id: string): string {
-  const slash = id.indexOf("/");
-  return slash === -1 ? id : id.slice(slash + 1);
+  // Another provider's prefix stays, so its model never passes as OpenCode's.
+  return id.startsWith("opencode/") ? id.slice("opencode/".length) : id;
 }
 
 /** The id the program's model choice uses. */
@@ -79,10 +79,6 @@ export function isAllowedOpenCodeModel(id: string): boolean {
   return BY_ID.has(bareOpenCodeModelId(id));
 }
 
-export function openCodeFreeModel(id: string): OpenCodeFreeModel | undefined {
-  return BY_ID.get(bareOpenCodeModelId(id));
-}
-
 /** The allowed models among what the program offered, in list order. */
 export function allowedOffered(offered: readonly OfferedModel[]): ServedModel[] {
   const names = new Map(offered.map((model) => [bareOpenCodeModelId(model.id), model.name]));
@@ -92,26 +88,15 @@ export function allowedOffered(offered: readonly OfferedModel[]): ServedModel[] 
   }));
 }
 
-/** The typed list, as a connected account offers it before a program reading. */
-export function openCodeAvailableModels(): { provider: string; id: string; name: string }[] {
-  return OPENCODE_FREE_MODELS.map((model) => ({
-    provider: OPENCODE_FREE_PROVIDER_ID,
-    id: model.id,
-    name: model.name,
-  }));
-}
-
 /**
- * The models the program last offered each account, allowed ones only.
- * Absent is the typed list, so turning the provider on places those models
- * before a later reading narrows them.
+ * The models the program last offered each account, allowed ones only. An
+ * offer with none of them is kept as empty.
  */
 export class OpenCodeOffers {
   private readonly offered = new Map<string, ServedModel[]>();
 
   note(accountId: string, models: readonly OfferedModel[]): boolean {
     const allowed = allowedOffered(models);
-    if (allowed.length === 0) return false;
     const before = this.offered.get(accountId);
     this.offered.set(accountId, allowed);
     return !before || !sameModels(before, allowed);
@@ -120,16 +105,6 @@ export class OpenCodeOffers {
   models(accountId: string): ServedModel[] | undefined {
     const models = this.offered.get(accountId);
     return models ? [...models] : undefined;
-  }
-
-  reader(): CatalogReader {
-    return async ({ accountId }) => {
-      const models = this.offered.get(accountId);
-      return {
-        status: "ok",
-        models: models ? [...models] : openCodeAvailableModels(),
-      };
-    };
   }
 }
 

@@ -371,6 +371,7 @@
 "accountsCustomApiUseProfileSizesFor" = "استخدام هذه الأحجام لـ %1$@";
 "accountsCustomApiUseTitle" = "استخدام %1$@ %2$@";
 "accountsOpenCodeFreeLimit" = "بلغ حد OpenCode المجاني لـ %1$@ حتى يُعاد ضبطه.";
+"accountsOpenCodeHelperSession" = "بدأ OpenCode جلسة مساعدة لا يستطيع Infinitary التحقق من نموذجها، لذا توقفت الجولة.";
 "accountsOpenCodeInstallFirst" = "ثبّت OpenCode أولًا";
 "accountsOpenCodeInstallLink" = "تثبيت OpenCode";
 "accountsOpenCodeMissing" = "OpenCode غير مثبّت على %1$@. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.";
@@ -382,6 +383,7 @@
 "accountsOpenCodeStopped" = "توقف OpenCode.";
 "accountsOpenCodeStoppedSaying" = "توقف OpenCode: %1$@";
 "accountsOpenCodeTooOld" = "إصدار OpenCode على %1$@ قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار %2$@ أو أحدث.";
+"accountsOpenCodeTurnEnded" = "أنهى OpenCode الجولة مبكرًا (%1$@).";
 "accountsOpenCodeUnconfirmed" = "لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.";
 "accountsQuotaOpenCodeGoNoPlan" = "لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.";
 "accountsSavedResetBusy" = "يستخدم Infinitary إعادة تعيين محفوظة على %1$@ بالفعل. انتظر حتى ينتهي.";

@@ -371,6 +371,7 @@
 "accountsCustomApiUseProfileSizesFor" = "为 %1$@ 使用这些大小";
 "accountsCustomApiUseTitle" = "%2$@使用 %1$@";
 "accountsOpenCodeFreeLimit" = "%1$@ 的 OpenCode 免费额度已用完，要等到重置后才能再用。";
+"accountsOpenCodeHelperSession" = "OpenCode 启动了一个 Infinitary 无法核实模型的辅助会话，因此本轮已停止。";
 "accountsOpenCodeInstallFirst" = "请先安装 OpenCode";
 "accountsOpenCodeInstallLink" = "安装 OpenCode";
 "accountsOpenCodeMissing" = "%1$@ 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。";
@@ -382,6 +383,7 @@
 "accountsOpenCodeStopped" = "OpenCode 已停止。";
 "accountsOpenCodeStoppedSaying" = "OpenCode 已停止：%1$@";
 "accountsOpenCodeTooOld" = "%1$@ 上的 OpenCode 版本过旧，无法与 Infinitary 配合。请更新到 %2$@ 或更高版本。";
+"accountsOpenCodeTurnEnded" = "OpenCode 提前结束了本轮（%1$@）。";
 "accountsOpenCodeUnconfirmed" = "OpenCode 没有确认该免费模型，因此 Infinitary 没有向它发送工作。";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go 没有找到这个密钥的有效 Go 套餐。";
 "accountsSavedResetBusy" = "Infinitary 已在 %1$@ 上使用已保存的重置。请等待它完成。";

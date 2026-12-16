@@ -13,16 +13,22 @@ import { createInterface } from "node:readline";
 import { DatabaseSync } from "node:sqlite";
 
 export type OpenCodeStandInStep =
-  | { say: string }
+  | { say: string; afterMs?: number; thenOther?: string }
   | { limit: { retryAfterMs: number } }
-  | { other: { model: string; child?: boolean } }
+  | { other: { model: string } }
+  | { child: true }
+  | { tool: { name: string; args: Record<string, unknown>; result: string } }
+  | { stop: string }
+  | { hang: true }
   | { permission: true };
 
 export type OpenCodeStandInScenario = {
   version?: string;
   current?: string;
-  /** When false, set_config_option keeps the reopened model. */
-  confirm?: boolean;
+  /** False keeps the opening model on a set; "silent" answers naming none. */
+  confirm?: boolean | "silent";
+  /** Offers the thinking levels 2.5.1 offers. */
+  effort?: boolean;
   offered?: { value: string; name: string }[];
   turns?: OpenCodeStandInStep[];
   /** A saved sign-in the program copies into a new database, as 2.5.1 does. */
@@ -41,7 +47,6 @@ const offered = scenario.offered ?? [
   { value: "opencode/deepseek-v4.1-flash-free", name: "DeepSeek V4.1 Flash Free" },
   { value: "opencode/big-pickle", name: "Big Pickle" },
 ];
-const turns = [...(scenario.turns ?? [])];
 let current = scenario.current ?? "opencode/muse-ember-1.1-free";
 let sessionId = "";
 let nextId = 1;
@@ -57,8 +62,17 @@ function send(message: Record<string, unknown>): void {
   process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
 }
 
+const effort = {
+  id: "effort",
+  category: "thought_level",
+  type: "select",
+  currentValue: "default",
+  options: ["low", "high", "max", "default"].map((value) => ({ value, name: value })),
+};
+
 function configOptions(value: string): unknown[] {
   return [
+    ...(scenario.effort ? [effort] : []),
     {
       id: "model",
       category: "model",
@@ -78,6 +92,7 @@ function fail(id: number | string, error: Record<string, unknown>): void {
 }
 
 log({
+  pid: process.pid,
   env: {
     HOME: process.env.HOME,
     XDG_CONFIG_HOME: process.env.XDG_CONFIG_HOME,
@@ -102,21 +117,43 @@ function openDatabase(): DatabaseSync | undefined {
 
 const database = openDatabase();
 
+function update(body: Record<string, unknown>): void {
+  send({ method: "session/update", params: { sessionId, update: body } });
+}
+
+function words(text: string, meta?: Record<string, unknown>): void {
+  update({
+    sessionUpdate: "agent_message_chunk",
+    content: { type: "text", text },
+    ...(meta ? { _meta: meta } : {}),
+  });
+}
+
+function moveTo(model: string): void {
+  update({ sessionUpdate: "config_option_update", configOptions: configOptions(model) });
+}
+
+const usage = { inputTokens: 11, outputTokens: 3, totalTokens: 14 };
+
 function play(id: number | string, step: OpenCodeStandInStep | undefined): void {
-  if (!step || "say" in step) {
-    if (step && "say" in step) {
-      send({
-        method: "session/update",
-        params: {
-          sessionId,
-          update: {
-            sessionUpdate: "agent_message_chunk",
-            content: { type: "text", text: step.say },
-          },
-        },
-      });
-    }
-    result(id, { stopReason: "end_turn" });
+  if (!step) {
+    result(id, { stopReason: "end_turn", usage });
+    return;
+  }
+  if ("say" in step) {
+    pendingPrompt = { id, sessionId };
+    setTimeout(() => {
+      if (pendingPrompt?.id !== id) return;
+      pendingPrompt = undefined;
+      words(step.say);
+      result(id, { stopReason: "end_turn", usage });
+      const other = step.thenOther;
+      if (other) setTimeout(() => moveTo(other), 10);
+    }, step.afterMs ?? 0);
+    return;
+  }
+  if ("stop" in step) {
+    result(id, { stopReason: step.stop, usage });
     return;
   }
   if ("limit" in step) {
@@ -133,20 +170,31 @@ function play(id: number | string, step: OpenCodeStandInStep | undefined): void 
     });
     return;
   }
+  if ("tool" in step) {
+    const { name, args, result: text } = step.tool;
+    const call = { toolCallId: "call-1", title: name };
+    update({ sessionUpdate: "tool_call", ...call, status: "pending", rawInput: {} });
+    update({ sessionUpdate: "tool_call_update", ...call, status: "in_progress", rawInput: args });
+    update({
+      sessionUpdate: "tool_call_update",
+      toolCallId: "call-1",
+      status: "completed",
+      content: [{ type: "content", content: { type: "text", text } }],
+    });
+    result(id, { stopReason: "end_turn", usage });
+    return;
+  }
+  pendingPrompt = { id, sessionId };
+  if ("hang" in step) return;
   if ("other" in step) {
-    const update = step.other.child
-      ? {
-          sessionUpdate: "child_session_update",
-          childSession: { model: step.other.model },
-        }
-      : {
-          sessionUpdate: "config_option_update",
-          configId: "model",
-          currentValue: step.other.model,
-          configOptions: configOptions(step.other.model),
-        };
-    send({ method: "session/update", params: { sessionId, update } });
-    pendingPrompt = { id, sessionId };
+    moveTo(step.other.model);
+    return;
+  }
+  if ("child" in step) {
+    // As 2.5.1 sends a child session's words: the parent's id, the child in `_meta`.
+    words("from the child", {
+      "opencode/child-session": { id: "ses_child", parentID: sessionId, depth: 1 },
+    });
     return;
   }
   const permissionId = nextId++;
@@ -200,16 +248,19 @@ function handle(message: Record<string, unknown>): void {
     return;
   }
   if (method === "session/set_config_option") {
-    const requested =
-      params && typeof params === "object" && "value" in params && typeof params.value === "string"
-        ? params.value
-        : current;
-    if (scenario.confirm !== false) current = requested;
+    const asked = params as { configId?: string; value?: string };
+    if (scenario.confirm === "silent") {
+      result(id, {});
+      return;
+    }
+    if (asked.configId !== "effort" && scenario.confirm !== false) current = asked.value ?? current;
     result(id, { configOptions: configOptions(current) });
     return;
   }
   if (method === "session/prompt") {
-    play(id, turns.shift());
+    // Counted in the log, so a program started again plays the next turn.
+    const heard = readFileSync(logFile, "utf8").split('"method":"session/prompt"').length - 1;
+    play(id, scenario.turns?.[heard - 1]);
     return;
   }
   if (method === "session/close") {

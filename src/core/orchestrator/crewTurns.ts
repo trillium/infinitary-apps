@@ -230,7 +230,7 @@ export class CrewTurns {
     if (
       boundLeftOut(this.core, task.id, task.accountId) ||
       approvalLeftOut(this.core, task) ||
-      this.core.moves.modelRuleStops(task.id)
+      this.core.moves.reroutes.modelRuleStops(task.id)
     ) {
       this.core.options.inbox.reparkUndelivered(inboxIds);
       return releaseLeftOut(this.core, task);

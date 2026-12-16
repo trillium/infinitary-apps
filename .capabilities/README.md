@@ -26,6 +26,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
+| [Every infinitary-axi request over HTTP at the local door](axi-http-commands.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |

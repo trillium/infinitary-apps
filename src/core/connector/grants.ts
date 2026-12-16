@@ -7,6 +7,7 @@ import {
   FSEVENTSD_RESTART_OP,
   type HOST_OPS,
 } from "@shared/hostOps";
+import { SERVED_LOCALE } from "@shared/i18n/format";
 
 /**
  * Which consents a card's button asks for (docs/connector.md, "Consents"):
@@ -182,9 +183,9 @@ export class ConnectorWindowOnly extends Error {
 
 // The refusal is English whatever language the app speaks, so its lists are too.
 const any = (words: readonly string[]) =>
-  new Intl.ListFormat("en", { type: "disjunction" }).format(words);
+  new Intl.ListFormat(SERVED_LOCALE, { type: "disjunction" }).format(words);
 const all = (words: readonly string[]) =>
-  new Intl.ListFormat("en", { type: "conjunction" }).format(words);
+  new Intl.ListFormat(SERVED_LOCALE, { type: "conjunction" }).format(words);
 
 /** A press the service's grants do not cover: kept as its pick, never run. */
 export class ConnectorGrantRefused extends Error {

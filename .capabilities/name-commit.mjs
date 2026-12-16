@@ -36,12 +36,14 @@ const entries = readdirSync(dir).filter((f) => f.endsWith(".md") && !NOT_ENTRIES
 const file = entry.endsWith(".md") ? entry : `${entry}.md`;
 if (!entries.includes(file)) fail(`no entry ${file} in ${dir}; write the entry first`);
 
-if (!succeeds("rev-parse", "--verify", "-q", `${commit}^{commit}`)) fail(`${commit} is not a commit here; fetch first`);
+// A bare fetch updates the current branch's remote, which need not be the one holding main.
+const refresh = `run \`git fetch ${main.replace("/", " ")}\` first`;
+if (!succeeds("rev-parse", "--verify", "-q", `${commit}^{commit}`)) fail(`${commit} is not a commit here; ${refresh}`);
 if (!succeeds("rev-parse", "--verify", "-q", `${main}^{commit}`)) fail(`${main} is not a ref here; pass --main`);
 const full = git("rev-parse", `${commit}^{commit}`);
 // verify.sh compares nine characters.
 const name = full.slice(0, 9);
-if (!succeeds("merge-base", "--is-ancestor", full, main)) fail(`${name} has not landed on ${main}; fetch first`);
+if (!succeeds("merge-base", "--is-ancestor", full, main)) fail(`${name} has not landed on ${main}; ${refresh}`);
 
 const base = readFileSync(join(dir, "verify.sh"), "utf8").match(/^BASE=(\S+)/m)?.[1];
 if (!base) fail("verify.sh names no BASE");

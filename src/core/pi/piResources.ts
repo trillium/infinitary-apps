@@ -104,6 +104,7 @@ export function crewmateBackendNote(backend: CrewmateBackend): string {
     case "opencode": {
       // The app's plugin keeps every OpenCode shell call in the foreground
       // (docs/opencode-client.md), against what the program's tool says.
+      // i18n-exempt: served to a model, which stays English
       const shell =
         "Every shell command holds your turn until it ends, one you pass background true included: start a server with & and send its output to a file.";
       return `${crewmateBackendNote("antigravity")} ${shell}`;

@@ -218,7 +218,7 @@ describe("the socket", () => {
 // waited in the home's own process without a limit, gigabytes of it, until
 // clearing it froze every computer's connection.
 describe("a page that stopped reading", () => {
-  it("is let go once 32 MB waits for it, while a page that reads hears every push", async () => {
+  it("is let go once 32 MB of pushes wait for it, while a page that reads hears every push", async () => {
     const { web, push } = await serve();
     const reading = await welcomed(web);
     const stopped = await welcomed(web);
@@ -243,6 +243,32 @@ describe("a page that stopped reading", () => {
     expect(closed).toBe(true);
     expect(heard).toBeLessThan(pushes / 2);
     reading.close();
+  });
+  it("keeps a page that has more than that waiting in answers it asked for", async () => {
+    const picture = "x".repeat(20 * 1024 * 1024);
+    let asked = 0;
+    const { web, push } = await serve({
+      "inf:keyboard:keymap": () => {
+        asked++;
+        return picture;
+      },
+    });
+    const slow = await welcomed(web);
+    const heard: string[] = [];
+    let closed = false;
+    slow.on("message", (raw) => heard.push((JSON.parse(raw.toString()) as { kind: string }).kind));
+    slow.on("close", () => {
+      closed = true;
+    });
+    slow.pause();
+    for (let id = 1; id <= 3; id++)
+      slow.send(JSON.stringify({ kind: "invoke", id, channel: "inf:keyboard:keymap", args: [] }));
+    await until(() => asked === 3);
+    for (let n = 0; n < 5; n++) push("inf:tasks", { n });
+    slow.resume();
+    await until(() => closed || heard.length === 8);
+    expect(heard).toEqual(["answer", "answer", "answer", "push", "push", "push", "push", "push"]);
+    slow.close();
   });
 });
 

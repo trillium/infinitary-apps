@@ -41,7 +41,9 @@ export type AccountBinding =
   | { via: "own-folder"; configDir: string }
   | { via: "default-login" }
   | { via: "antigravity-login" }
-  | { via: "antigravity-folder"; geminiDir: string };
+  | { via: "antigravity-folder"; geminiDir: string }
+  /** The installed OpenCode program. No path and no secret. */
+  | { via: "opencode-program" };
 
 export type AccountStatus = {
   connected: boolean;

@@ -16,6 +16,7 @@ import {
 } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import type { WorkDeviceContact } from "../connection/connection";
 import {
   type ContractChangeName,
@@ -381,10 +382,14 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const antigravity = this.listsChange(machine, ANTIGRAVITY_ON_COMPUTERS)
       ? this.factory(machine, "antigravity")
       : undefined;
+    const opencode = this.listsChange(machine, OPENCODE_FREE_MODELS_CHANGE)
+      ? this.factory(machine, "opencode")
+      : undefined;
     return {
       pi: this.factory(machine, "pi") as SessionFactory,
       ...(claude ? { claude } : {}),
       ...(antigravity ? { antigravity } : {}),
+      ...(opencode ? { opencode } : {}),
     };
   }
 

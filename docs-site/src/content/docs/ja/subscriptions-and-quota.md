@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -60,7 +62,7 @@ description: AI サブスクリプションの追加方法、プランの利用�
 ## サブスクリプションを追加する {#add-a-subscription}
 
 1. 設定を開き、**インテリジェンス** を選びます。
-2. **AI サブスクリプション** のいちばん下の **アカウントを追加** で、プロバイダーを選びます：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter、Amazon Bedrock のいずれかです。
+2. **AI サブスクリプション** のいちばん下の **アカウントを追加** で、プロバイダーを選びます：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenCode free models、OpenRouter、Amazon Bedrock のいずれかです。
 3. プロバイダーの求める方法でサインインします。
    ブラウザが開くもの、サイトで入力するコードが表示されるもの、キーを貼り付けるものがあります。
 4. サインインが終わると、新しいアカウントが一覧に表示されます。
@@ -144,6 +146,17 @@ Infinitary は起動時、数時間ごと、そして設定の **インテリジ
 Antigravity の Orchestrator モデルは Antigravity 内でのみ動作するため、対象外です。
 既存の行で別の Google アカウントを使うには、アカウントメニューで **別の Google アカウントでサインイン** を選びます。その行の専用フォルダにサインインし、ターミナルの Antigravity はそのまま残ります。
 アクティブなアカウントの利用枠は、乗組員や一等航海士がそれで作業しているあいだ 5 分ごとに確認されます。ほかの Antigravity アカウントは、**インテリジェンス** を開くか **更新** を押したとき、およびアクティブなアカウントの利用枠が尽きたときに一度だけ確認され、切り替えカードに余裕のあるアカウントを示せるようにします。
+
+## OpenCode の無料モデル {#opencodes-free-models}
+
+OpenCode の無料モデルはサインイン不要です。
+Infinitary は、インストールした OpenCode プログラム（バージョン 2.5.1 以降）を実行し、プログラム自体は同梱もダウンロードもしません。
+**アカウントを追加** で **OpenCode free models** を選びます。
+乗組員は、プロバイダーがあなたのメッセージで学習しない無料モデルで作業できます。
+これらのモデルは簡単から始まります。
+一等航海士はそれらには座りません。
+OpenCode がインストールされていないと、チップはグレーになり、横のリンクが [OpenCode のインストールページ](https://opencode.ai/download) を開きます。
+作業を実行するコンピューターは、両方を更新したあと、そこにインストールされた OpenCode プログラムを使えます。
 
 ## プランの利用枠を確認する {#read-your-plans-allowance}
 

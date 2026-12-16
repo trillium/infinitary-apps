@@ -1,0 +1,72 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { wireOpenCodeModelId } from "./opencodeModels";
+
+/**
+ * Isolation for one OpenCode run. `OPENCODE_CONFIG_DIR` and `OPENCODE_DB`
+ * keep settings and the database in the task's own folder. HOME and XDG_*
+ * are never assigned: OpenCode passes those into the model's shell, which
+ * would replace the crew's git, gh and pnpm settings.
+ */
+
+export const OPENCODE_CONFIG_FILE = "opencode.json";
+
+export type OpenCodeFolder = { configDir: string; dbPath: string };
+
+/** A 0700 folder beside the record, with the database file named inside it. */
+export function openCodeFolder(recordDir: string): OpenCodeFolder {
+  const configDir = join(recordDir, "opencode");
+  mkdirSync(configDir, { recursive: true, mode: 0o700 });
+  return { configDir, dbPath: join(configDir, "opencode.db") };
+}
+
+/**
+ * The launch environment. Copies `base` and sets only OpenCode's own
+ * variables. Does not assign HOME or any XDG_* key, and drops
+ * `OPENCODE_API_KEY` so a key on the computer cannot sign this run in.
+ */
+export function opencodeLaunchEnv(
+  base: NodeJS.ProcessEnv,
+  folder: OpenCodeFolder,
+): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { ...base };
+  delete env.OPENCODE_API_KEY;
+  env.OPENCODE_CONFIG_DIR = folder.configDir;
+  env.OPENCODE_DB = folder.dbPath;
+  env.OPENCODE_DISABLE_PROJECT_CONFIG = "1";
+  return env;
+}
+
+/**
+ * Settings for one session. Denies every provider but `opencode`, and allows
+ * `websearch.use`. Share is disabled, update is disabled, snapshots and
+ * automations are off, and the session's model is pinned for the default
+ * agent and the title agent. The title agent otherwise asks on the last
+ * model the program used.
+ *
+ * `automations` is set because the approved plan names it. OpenCode's public
+ * config page does not document that key; an unknown key is ignored, and a
+ * refusal shows up as the program failing to open.
+ */
+export function writeOpenCodeConfig(folder: OpenCodeFolder, modelId: string): void {
+  const model = wireOpenCodeModelId(modelId);
+  const body = {
+    share: "disabled",
+    update: "disable",
+    snapshots: false,
+    automations: false,
+    model,
+    agents: {
+      default: { model },
+      title: { model },
+    },
+    policies: [
+      { action: "provider.use", resource: "*", effect: "deny" },
+      { action: "provider.use", resource: "opencode", effect: "allow" },
+      { action: "websearch.use", resource: "*", effect: "allow" },
+    ],
+  };
+  writeFileSync(join(folder.configDir, OPENCODE_CONFIG_FILE), `${JSON.stringify(body, null, 2)}\n`, {
+    mode: 0o600,
+  });
+}

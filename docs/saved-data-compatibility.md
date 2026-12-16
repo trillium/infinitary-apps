@@ -1075,3 +1075,12 @@ The same write also narrows what an earlier build reads: a placed model's `assig
 Once an earlier build next writes the record, `simpleOnly` is gone and the model stays at Simple until the person places it elsewhere.
 This build reads a record with no `simpleOnly` as no model kept to simple work, and one an earlier build wrote as models at the levels they hold.
 The format revision stays at 1 and no database migration runs, so the build that was running before this one still opens the data after this one has run.
+
+## OpenCode's free models
+
+Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+No secret is stored, and the registry stays version 1.
+A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
+A placed conversation's backend may be `opencode` only when both sides list the change `opencode-free-models`; an older side never receives that value.
+An older build that opens the registry keeps the row as written if its reader keeps unknown provider ids, and does not route a turn onto it, because it does not list the change.
+The format revision therefore stays at 1.

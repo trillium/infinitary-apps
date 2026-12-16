@@ -375,6 +375,19 @@ accountsCustomApiUseOn	on
 accountsCustomApiUseProfileSizes		
 accountsCustomApiUseProfileSizesFor	name	
 accountsCustomApiUseTitle	name,on	
+accountsOpenCodeFreeLimit	model	
+accountsOpenCodeInstallFirst		
+accountsOpenCodeInstallLink		
+accountsOpenCodeMissing	here	
+accountsOpenCodeNoModel		
+accountsOpenCodeNoReader		
+accountsOpenCodeNotAllowed	model	
+accountsOpenCodeNotOn	here	
+accountsOpenCodeOtherModel	model	
+accountsOpenCodeStopped		
+accountsOpenCodeStoppedSaying	detail	
+accountsOpenCodeTooOld	here,version	
+accountsOpenCodeUnconfirmed		
 accountsQuotaOpenCodeGoNoPlan		
 accountsSavedResetBusy	account	
 accountsSavedResetCodexStopped		

@@ -14,6 +14,7 @@ import {
   type QuotaWindowView,
 } from "@shared/quota";
 import { AntigravityHome } from "../antigravity/antigravityHome";
+import { OpenCodeHome } from "../opencode/opencodeHome";
 import type { ClaudeAccess } from "../claude/claudeAccess";
 import { claudeCredentialStamp, clearKeychainLock, readClaudeStore } from "../claude/claudeQuota";
 import { type ClientProbe, readTokenLogin } from "../claude/claudeTokenLoginRead";
@@ -95,6 +96,7 @@ export type OwnClaude = {
 
 export type OwnAccounts = AccountStore & {
   antigravity: AntigravityHome;
+  opencode: OpenCodeHome;
   health: CredentialHealthService;
   allowance: OwnAllowance;
 };
@@ -182,10 +184,14 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   const antigravity = new AntigravityHome(options.antigravity, {
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
   });
+  const opencode = new OpenCodeHome(options.paths.accountsDir, {
+    ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
+  });
   const store = createAccountStore(options.paths, {
     ...options.store,
-    backends: [...(options.store.backends ?? []), antigravity.backend],
+    backends: [...(options.store.backends ?? []), antigravity.backend, opencode.backend],
     antigravityOffers: antigravity.offers,
+    opencodeOffers: opencode.catalogReader(),
     now,
   });
   const { vault } = store;
@@ -209,6 +215,7 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   return {
     ...store,
     antigravity,
+    opencode,
     health,
     allowance: ownAllowance(
       store,

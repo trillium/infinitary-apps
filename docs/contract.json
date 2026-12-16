@@ -155362,7 +155362,8 @@
                                       "enum": [
                                         "pi",
                                         "claude",
-                                        "antigravity"
+                                        "antigravity",
+                                        "opencode"
                                       ]
                                     },
                                     "controlProfile": {
@@ -156585,7 +156586,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156662,7 +156664,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156759,7 +156762,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156876,7 +156880,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156982,7 +156987,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -181045,7 +181051,8 @@
                         "enum": [
                           "pi",
                           "claude",
-                          "antigravity"
+                          "antigravity",
+                          "opencode"
                         ]
                       },
                       "controlProfile": {
@@ -181463,7 +181470,8 @@
                           "enum": [
                             "pi",
                             "claude",
-                            "antigravity"
+                            "antigravity",
+                            "opencode"
                           ]
                         },
                         "accountId": {
@@ -181751,7 +181759,8 @@
                   "enum": [
                     "pi",
                     "claude",
-                    "antigravity"
+                    "antigravity",
+                    "opencode"
                   ]
                 },
                 "controlProfile": {
@@ -182875,7 +182884,8 @@
                   "enum": [
                     "pi",
                     "claude",
-                    "antigravity"
+                    "antigravity",
+                    "opencode"
                   ]
                 },
                 "controlProfile": {

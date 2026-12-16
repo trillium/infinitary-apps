@@ -1,6 +1,7 @@
 import type { CutOff } from "@shared/authFailure";
 import { checkMissingLogin } from "../accounts/loginMissing";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
+import type { OpenCodeHome } from "../opencode/opencodeHome";
 import {
   accessFlagSettings,
   type ResolveClaudeSettings,
@@ -39,6 +40,7 @@ export function startHomeSessionFactories({
   vault,
   served,
   antigravity,
+  opencode,
   loginFolders,
   recordClaudeRateLimit,
   onLimitRefused,
@@ -53,6 +55,7 @@ export function startHomeSessionFactories({
   vault: AccountStore["vault"];
   served: AccountStore["served"];
   antigravity: Pick<AntigravityHome, "sessions">;
+  opencode: Pick<OpenCodeHome, "sessions">;
   loginFolders: () => string[];
   recordClaudeRateLimit: NonNullable<
     Parameters<typeof createClaudeSessionFactory>[0]["onRateLimit"]
@@ -109,5 +112,6 @@ export function startHomeSessionFactories({
     ),
     // Crewmates and the first mate on the person's installed Antigravity (docs/antigravity-client.md).
     antigravity: bounds.factory(antigravity.sessions(version, served, paths)),
+    opencode: bounds.factory(opencode.sessions(version, served, noteCutOff)),
   };
 }

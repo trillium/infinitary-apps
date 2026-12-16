@@ -1,6 +1,7 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ClaudeTokenMint } from "@shared/claudeTokenFolder";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import * as m from "@shared/i18n/messages.generated";
 import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
 import { type AuthPromptView, CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -15,6 +16,7 @@ import {
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { primeClaudeExecutable } from "../claude/claudeCli";
 import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { SETUP_TOKENS } from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
@@ -91,9 +93,11 @@ export function rowsForHome(
   const useOnRows = listsChange(homeChanges, ACCOUNT_USE_ON);
   const holds = listsChange(homeChanges, MODEL_HOLD_ROWS);
   const antigravity = listsChange(homeChanges, ANTIGRAVITY_ON_COMPUTERS);
+  const opencode = listsChange(homeChanges, OPENCODE_FREE_MODELS_CHANGE);
   const setupTokens = listsChange(homeChanges, SETUP_TOKENS);
   return views
     .filter((view) => antigravity || view.providerId !== ANTIGRAVITY_PROVIDER_ID)
+    .filter((view) => opencode || view.providerId !== OPENCODE_FREE_PROVIDER_ID)
     .map(({ claudeLogin, planSide: _never, useOn, modelHolds, setupToken, ...view }) => ({
       ...view,
       ...(login && claudeLogin ? { claudeLogin } : {}),
@@ -144,8 +148,10 @@ export class SignInHost {
     const { accounts, forges } = this.options;
     const changes = this.options.homeChanges?.();
     const showsAntigravity = listsChange(changes, ANTIGRAVITY_ON_COMPUTERS);
+    const showsOpenCode = listsChange(changes, OPENCODE_FREE_MODELS_CHANGE);
     const canRead = (providerId: string) =>
-      showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID;
+      (showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID) &&
+      (showsOpenCode || providerId !== OPENCODE_FREE_PROVIDER_ID);
     const canAddToken = this.options.mints !== undefined && listsChange(changes, SETUP_TOKEN_MINT);
     return signInsReport({
       ...accounts,
@@ -542,6 +548,11 @@ export class SignInHost {
         if (
           provider === ANTIGRAVITY_PROVIDER_ID &&
           !listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS)
+        )
+          throw new Error(m.commandHomeUpdate());
+        if (
+          provider === OPENCODE_FREE_PROVIDER_ID &&
+          !listsChange(this.options.homeChanges?.(), OPENCODE_FREE_MODELS_CHANGE)
         )
           throw new Error(m.commandHomeUpdate());
         if (accountId) {

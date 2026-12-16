@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -60,7 +62,7 @@ Vous les gérez dans les Réglages, sous **Intelligence**, dans la liste **Abonn
 ## Ajouter un abonnement {#add-a-subscription}
 
 1. Ouvrez les Réglages et choisissez **Intelligence**.
-2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter ou Amazon Bedrock.
 3. Connectez-vous de la façon que demande le fournisseur.
    Certains ouvrent votre navigateur, d’autres affichent un code à saisir sur leur site, et d’autres demandent une clé que vous collez.
 4. Une fois la connexion terminée, le nouveau compte apparaît dans la liste.
@@ -144,6 +146,17 @@ Infinitary demande à Antigravity quels modèles Gemini votre forfait actif prop
 Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
 Pour utiliser un autre compte Google sur une ligne existante, choisissez **Se connecter avec un autre compte Google** dans le menu du compte ; cela se connecte dans le dossier propre à cette ligne et laisse l'Antigravity de votre terminal inchangé.
 L’allocation du compte actif est lue toutes les cinq minutes pendant que votre équipage ou votre second y travaille ; les autres comptes Antigravity ne sont lus que lorsque vous ouvrez **Intelligence** ou appuyez sur **Actualiser**, et une fois lorsque le compte actif est épuisé afin que la carte de changement puisse en proposer un qui a de la marge.
+
+## Les modèles gratuits d’OpenCode {#opencodes-free-models}
+
+Les modèles gratuits d’OpenCode n’ont pas besoin de connexion.
+Infinitary lance le programme OpenCode que vous avez installé, version 2.5.1 ou ultérieure, et il n’en livre ni n’en télécharge aucun.
+Sous **Ajouter un compte**, choisissez **OpenCode free models**.
+Vos équipiers peuvent alors travailler sur les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
+Ces modèles commencent à Simple.
+Votre second ne s’y assoit pas.
+Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).
+Un ordinateur qui exécute le travail peut utiliser le programme OpenCode installé là, une fois les deux ordinateurs mis à jour.
 
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}
 

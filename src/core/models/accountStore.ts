@@ -1,4 +1,5 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { settingFrom } from "@shared/envSettings";
 import { checksModelsFree, type ModelCheckOutcome } from "@shared/modelCheck";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -6,6 +7,7 @@ import {
   type AntigravityOffers,
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
+import { openCodeAvailableModels } from "../opencode/opencodeModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";
@@ -45,6 +47,8 @@ export type AccountStoreOptions = Omit<
    * offering (`AntigravityOffers`), handed in by the shared account build.
    */
   antigravityOffers?: AntigravityOffers;
+  /** The models the installed OpenCode last offered each account. */
+  opencodeOffers?: CatalogReader;
   /** The Codex and Grok list requests; the providers' own transport unless a test stands in its own. */
   http?: QuotaHttp;
   /**
@@ -129,6 +133,7 @@ export function createAccountStore(
     claudeConfigDir,
     claudeList,
     antigravityOffers,
+    opencodeOffers,
     http,
     rail,
     onSettled,
@@ -155,6 +160,7 @@ export function createAccountStore(
         }));
       if (providerId === CLAUDE_PROVIDER_ID) return claudeAvailableModels();
       if (providerId === ANTIGRAVITY_PROVIDER_ID) return antigravityAvailableModels();
+      if (providerId === OPENCODE_FREE_PROVIDER_ID) return openCodeAvailableModels();
       return [];
     },
     ...(rail === "home"
@@ -185,6 +191,7 @@ export function createAccountStore(
         ...claudeList,
       }),
       ...(antigravityOffers ? { [ANTIGRAVITY_PROVIDER_ID]: antigravityOffers.reader() } : {}),
+      ...(opencodeOffers ? { [OPENCODE_FREE_PROVIDER_ID]: opencodeOffers } : {}),
       "openai-codex": codexListReader({
         resolveAuth,
         http,

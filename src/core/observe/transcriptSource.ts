@@ -70,6 +70,8 @@ export function createCrewmateTranscriptResolver(deps: {
         path: appCopyOf(deps.recordDirOf(task.id), recordNameOf(task.sessionFile)),
       };
     }
+    // OpenCode keeps the conversation in its own database. The app writes no transcript copy.
+    if (backend === "opencode") return { backend: "pi", path: null };
     if (backend !== "claude" || !task.sessionFile) return { backend, path: null };
     const copy = appCopyOf(deps.recordDirOf(task.id), task.sessionFile);
     const client = clientFileOf(task, task.accountId, task.sessionFile);

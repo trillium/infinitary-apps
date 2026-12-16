@@ -381,6 +381,19 @@ public enum PhoneMessages {
     public static func `accountsCustomApiUseProfileSizes`() -> String { PhoneWords.format("accountsCustomApiUseProfileSizes", []) }
     public static func `accountsCustomApiUseProfileSizesFor`(`name`: String) -> String { PhoneWords.format("accountsCustomApiUseProfileSizesFor", [`name`]) }
     public static func `accountsCustomApiUseTitle`(`name`: String, `on`: String) -> String { PhoneWords.format("accountsCustomApiUseTitle", [`name`, `on`]) }
+    public static func `accountsOpenCodeFreeLimit`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeFreeLimit", [`model`]) }
+    public static func `accountsOpenCodeInstallFirst`() -> String { PhoneWords.format("accountsOpenCodeInstallFirst", []) }
+    public static func `accountsOpenCodeInstallLink`() -> String { PhoneWords.format("accountsOpenCodeInstallLink", []) }
+    public static func `accountsOpenCodeMissing`(`here`: String) -> String { PhoneWords.format("accountsOpenCodeMissing", [`here`]) }
+    public static func `accountsOpenCodeNoModel`() -> String { PhoneWords.format("accountsOpenCodeNoModel", []) }
+    public static func `accountsOpenCodeNoReader`() -> String { PhoneWords.format("accountsOpenCodeNoReader", []) }
+    public static func `accountsOpenCodeNotAllowed`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeNotAllowed", [`model`]) }
+    public static func `accountsOpenCodeNotOn`(`here`: String) -> String { PhoneWords.format("accountsOpenCodeNotOn", [`here`]) }
+    public static func `accountsOpenCodeOtherModel`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeOtherModel", [`model`]) }
+    public static func `accountsOpenCodeStopped`() -> String { PhoneWords.format("accountsOpenCodeStopped", []) }
+    public static func `accountsOpenCodeStoppedSaying`(`detail`: String) -> String { PhoneWords.format("accountsOpenCodeStoppedSaying", [`detail`]) }
+    public static func `accountsOpenCodeTooOld`(`here`: String, `version`: String) -> String { PhoneWords.format("accountsOpenCodeTooOld", [`here`, `version`]) }
+    public static func `accountsOpenCodeUnconfirmed`() -> String { PhoneWords.format("accountsOpenCodeUnconfirmed", []) }
     public static func `accountsQuotaOpenCodeGoNoPlan`() -> String { PhoneWords.format("accountsQuotaOpenCodeGoNoPlan", []) }
     public static func `accountsSavedResetBusy`(`account`: String) -> String { PhoneWords.format("accountsSavedResetBusy", [`account`]) }
     public static func `accountsSavedResetCodexStopped`() -> String { PhoneWords.format("accountsSavedResetCodexStopped", []) }
@@ -7686,6 +7699,19 @@ extension PhoneWords {
         "accountsCustomApiUseProfileSizes": [],
         "accountsCustomApiUseProfileSizesFor": ["name"],
         "accountsCustomApiUseTitle": ["name", "on"],
+        "accountsOpenCodeFreeLimit": ["model"],
+        "accountsOpenCodeInstallFirst": [],
+        "accountsOpenCodeInstallLink": [],
+        "accountsOpenCodeMissing": ["here"],
+        "accountsOpenCodeNoModel": [],
+        "accountsOpenCodeNoReader": [],
+        "accountsOpenCodeNotAllowed": ["model"],
+        "accountsOpenCodeNotOn": ["here"],
+        "accountsOpenCodeOtherModel": ["model"],
+        "accountsOpenCodeStopped": [],
+        "accountsOpenCodeStoppedSaying": ["detail"],
+        "accountsOpenCodeTooOld": ["here", "version"],
+        "accountsOpenCodeUnconfirmed": [],
         "accountsQuotaOpenCodeGoNoPlan": [],
         "accountsSavedResetBusy": ["account"],
         "accountsSavedResetCodexStopped": [],

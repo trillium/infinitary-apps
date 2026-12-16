@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "opencode-free-models",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Crewmates can run on OpenCode's free models that are not used for training",
+      "body": "Under Add account, OpenCode free models turns on the OpenCode program you installed, version 2.5.1 or later, with no sign-in. Crewmates can then use the free models whose providers do not train on your prompts. Those models start at Simple. Your first mate does not sit on them. If OpenCode is not installed, the chip is greyed out and the link beside it opens OpenCode's install page. Infinitary does not download OpenCode.",
+      "picture": {
+        "dark": "opencode-free-models-dark.webp",
+        "light": "opencode-free-models-light.webp",
+        "alt": "The first-run Add account row: OpenCode free models is greyed out under crew only, with an Install OpenCode link beside it"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

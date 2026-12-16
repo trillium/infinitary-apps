@@ -34,6 +34,7 @@ import {
   checkAntigravitySave,
   eventsForHome,
 } from "../antigravity/placedContract";
+import { OPENCODE_FREE_MODELS_CHANGE, checkOpenCodeSave } from "../opencode/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
@@ -469,6 +470,7 @@ export class SessionHost {
     if (channel === "inf:session:roster") return this.roster() as WorkOrderResponse<C>;
     if (channel === WORK_SAVE_ORDER) {
       if (!this.homeTakesAntigravity()) checkAntigravitySave(this.held.values());
+      if (!this.homeTakesOpenCode()) checkOpenCodeSave(this.held.values());
       return this.updates.saveForUpdate() as Promise<WorkOrderResponse<C>>;
     }
     if (channel === WORK_RELEASE_ORDER)
@@ -673,6 +675,10 @@ export class SessionHost {
     return listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS);
   }
 
+  private homeTakesOpenCode(): boolean {
+    return listsChange(this.options.homeChanges?.(), OPENCODE_FREE_MODELS_CHANGE);
+  }
+
   private roster(): WorkOrderResponse<"inf:session:roster"> {
     const open = [...this.held.values()].filter((held) => held.session).map((held) => held.task);
     const copies = this.options.copies;
@@ -688,7 +694,9 @@ export class SessionHost {
       tasks: [...tasks].sort().map((task) => {
         const held = this.hold(task);
         const state =
-          held.session && (held.backend !== "antigravity" || this.homeTakesAntigravity())
+          held.session &&
+          (held.backend !== "antigravity" || this.homeTakesAntigravity()) &&
+          (held.backend !== "opencode" || this.homeTakesOpenCode())
             ? this.stateOf(held)
             : undefined;
         const account = held.account ?? held.state.account;
@@ -730,6 +738,13 @@ export class SessionHost {
     if (
       (spec.binding.backend === "antigravity" || held.backend === "antigravity") &&
       !this.homeTakesAntigravity()
+    ) {
+      if (reattach) return undefined;
+      throw new Error(m.commandHomeUpdate());
+    }
+    if (
+      (spec.binding.backend === "opencode" || held.backend === "opencode") &&
+      !this.homeTakesOpenCode()
     ) {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
@@ -1633,7 +1648,7 @@ export class SessionHost {
     if (held.sending || held.refused || held.removed || this.stopped || !this.live) return;
     // On disk before it is sent: what the home has not kept survives a quit,
     // and a start after a power loss never numbers an event the home holds.
-    const batch = eventsForHome(held, this.homeTakesAntigravity());
+    const batch = eventsForHome(held, this.homeTakesAntigravity(), this.homeTakesOpenCode());
     if (batch.length === 0) {
       this.settleFlushes(held);
       return;

@@ -39249,6 +39249,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Saved, not sent yet: this task's model needs extra usage on your ${provider} plan, and it is used up. It goes to ${who} on its own once extra usage has room again or the plan resets.`;
   }
+  function cardThreadWaitModelFreeLimit(input2) {
+    const provider = input2.provider;
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمّ الحفظ ولم يُرسَل بعد: استنفد نموذج هذه المهمة حدّه المجاني في ${provider}. يصل إلى ${who} تلقائيًا عند إعادة ضبط الحد.`;
+      case "de":
+        return `Gespeichert, noch nicht gesendet: Das Modell dieser Aufgabe hat sein kostenloses Limit bei ${provider} aufgebraucht. Es geht von selbst an ${who}, sobald das Limit zurückgesetzt wird.`;
+      case "es":
+        return `Guardado, aún sin enviar: el modelo de esta tarea ha agotado su límite gratuito en ${provider}. Le llega a ${who} por sí solo en cuanto el límite se restablezca.`;
+      case "fr":
+        return `Enregistré, pas encore envoyé : le modèle de cette tâche a épuisé sa limite gratuite sur ${provider}. Le message part tout seul vers ${who} dès que la limite se réinitialise.`;
+      case "ja":
+        return `保存しました（まだ送信していません）。このタスクのモデルは ${provider} の無料枠を使い切っています。枠がリセットされると、自動で ${who} に届きます。`;
+      case "ko":
+        return `저장했어요. 아직 보내지 않았어요. 이 작업의 모델이 ${provider}의 무료 한도를 모두 썼어요. 한도가 초기화되면 ${who}에게 자동으로 전달돼요.`;
+      case "pt-BR":
+        return `Salvo, ainda não enviado: o modelo desta tarefa esgotou o limite gratuito em ${provider}. Vai para ${who} sozinho assim que o limite for renovado.`;
+      case "ru":
+        return `Сохранено, ещё не отправлено: у модели этой задачи исчерпан бесплатный предел в ${provider}. Сообщение уйдёт само после сброса — его получит ${who}.`;
+      case "vi":
+        return `Đã lưu, chưa gửi: mô hình của tác vụ này đã dùng hết hạn mức miễn phí trên ${provider}. Tin sẽ tự đến ${who} khi hạn mức được đặt lại.`;
+      case "zh-Hans":
+        return `已保存，尚未发送：此任务的模型在 ${provider} 的免费额度已用完。额度重置后会自动发给${who}。`;
+      case "zh-Hant":
+        return `已儲存，尚未傳送：此任務的模型在 ${provider} 的免費額度已用完。額度重設後會自動傳給${who}。`;
+      case "en-XA":
+        return `[Šáṽéð, ñöţ šéñţ ýéţ: ţĥîš ţášķ'š ɱöðéļ ĥáš šþéñţ îţš ƒŕéé ļîɱîţ öñ ${provider}. Îţ ĝöéš ţö ${who} öñ îţš öŵñ öñçé ţĥé ļîɱîţ ŕéšéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Saved, not sent yet: this task's model has spent its free limit on ‬${provider}‮. It goes to ‬${who}‮ on its own once the limit resets.‬`;
+    }
+    return `Saved, not sent yet: this task's model has spent its free limit on ${provider}. It goes to ${who} on its own once the limit resets.`;
+  }
   function cardThreadWaitReworkAuthor(input2) {
     const who = input2.who;
     switch (currentLanguage()) {
@@ -66625,6 +66658,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets‬`;
     }
     return `this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets`;
+  }
+  function feedModelFreeLimitSpent() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نفد الحد المجاني لهذا النموذج - يستمر العمل تلقائيًا عند إعادة ضبط الحد`;
+      case "de":
+        return `das kostenlose Limit dieses Modells ist aufgebraucht - es geht von selbst weiter, sobald das Limit zurückgesetzt wird`;
+      case "es":
+        return `el límite gratuito de este modelo está agotado - sigue por sí solo en cuanto el límite se restablezca`;
+      case "fr":
+        return `la limite gratuite de ce modèle est épuisée - le travail reprend tout seul dès que la limite se réinitialise`;
+      case "ja":
+        return `このモデルの無料枠を使い切っています - 枠がリセットされると自動で再開します`;
+      case "ko":
+        return `이 모델의 무료 한도를 모두 썼어요 - 한도가 초기화되면 자동으로 다시 진행돼요`;
+      case "pt-BR":
+        return `o limite gratuito deste modelo acabou - continua sozinho assim que o limite for renovado`;
+      case "ru":
+        return `бесплатный предел этой модели исчерпан - работа продолжится сама после сброса`;
+      case "vi":
+        return `hạn mức miễn phí của mô hình này đã hết - công việc tự tiếp tục khi hạn mức được đặt lại`;
+      case "zh-Hans":
+        return `此模型的免费额度已用完 - 额度重置后会自动继续`;
+      case "zh-Hant":
+        return `此模型的免費額度已用完 - 額度重設後會自動繼續`;
+      case "en-XA":
+        return `[ţĥîš ɱöðéļ'š ƒŕéé ļîɱîţ îš šþéñţ - îţ ĝöéš öñ ƀý îţšéļƒ öñçé ţĥé ļîɱîţ ŕéšéţš ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮this model's free limit is spent - it goes on by itself once the limit resets‬`;
+    }
+    return `this model's free limit is spent - it goes on by itself once the limit resets`;
   }
   function feedMoved(input2) {
     const key = input2.key;
@@ -210503,6 +210567,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadSettingsNote,
     cardThreadSettingsSent,
     cardThreadWaitModelCredits,
+    cardThreadWaitModelFreeLimit,
     cardThreadWaitReworkAuthor,
     cardThreadWaitReworkChecks,
     cardThreadWhoCaptain,
@@ -211348,6 +211413,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedMerged,
     feedMergesOnItsOwn,
     feedModelCreditsRanOut,
+    feedModelFreeLimitSpent,
     feedMoved,
     feedMovedOnTier,
     feedNoChecksEnded,
@@ -216532,6 +216598,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadSettingsNote": [],
     "cardThreadSettingsSent": ["time"],
     "cardThreadWaitModelCredits": ["provider", "who"],
+    "cardThreadWaitModelFreeLimit": ["provider", "who"],
     "cardThreadWaitReworkAuthor": ["who"],
     "cardThreadWaitReworkChecks": [],
     "cardThreadWhoCaptain": [],
@@ -217377,6 +217444,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedMerged": [],
     "feedMergesOnItsOwn": [],
     "feedModelCreditsRanOut": [],
+    "feedModelFreeLimitSpent": [],
     "feedMoved": ["key"],
     "feedMovedOnTier": ["key", "tier"],
     "feedNoChecksEnded": ["change", "check", "name"],
@@ -231468,14 +231536,21 @@ ${FRAME_KEYBOARD_SCRIPT}
       credits: literal(true).optional()
     }).optional(),
     /**
-     * The models of this account held on a spent usage-credits allowance
-     * while it serves its others (docs/quota.md, "A hold on one model"):
+     * The models of this account held on spent usage credits or a spent free
+     * limit (`freeLimit`) while it serves its others (docs/quota.md, "A hold on one model"):
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
      * Absent when none stands.
      */
-    modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
+    modelHolds: array(
+      object({
+        model: string(),
+        since: number(),
+        resetsAt: number(),
+        freeLimit: literal(true).optional()
+      })
+    ).optional()
   });
   const machineLoginOutcomeSchema = _enum(["signed-out", "kept", "not-signed-out"]);
   const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
@@ -235844,8 +235919,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
     resetsAt: number().optional(),
-    /** The model held for usage credits while the plan has room (`docs/quota.md`, "A hold on one model"). */
+    /** The one model held while the account's others serve (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional(),
     /**
      * Where the account is, for a task on a computer that runs work, which
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
@@ -236018,8 +236095,10 @@ ${FRAME_KEYBOARD_SCRIPT}
   const cutOffSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
-    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
-    model: string().min(1).optional()
+    /** The one model the refusal holds, where the account's other models serve (`docs/quota.md`, "A hold on one model"). */
+    model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional()
   });
   const taskStatusSchema$1 = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });

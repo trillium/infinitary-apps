@@ -20,6 +20,15 @@ export type ModelHold = {
 
 type Row = { modelHolds?: Record<string, ModelHold> };
 
+/** The hold a refusal naming a model asks for, until `resetsAt`. */
+export function refusedHold(
+  resetsAt: number,
+  cutOff: { freeLimit?: true },
+  seen: { creditsLeft?: number } | undefined,
+): { resetsAt: number; creditsLeft?: number; freeLimit?: true } {
+  return { ...seen, resetsAt, ...(cutOff.freeLimit ? { freeLimit: true } : {}) };
+}
+
 /**
  * Hold `model` until `resetsAt`. The same model refused again keeps the
  * hold it has, learning a new reset. Answers whether a new hold began, and

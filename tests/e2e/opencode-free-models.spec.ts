@@ -32,7 +32,7 @@ test("a missing OpenCode program greys the chip and links the install page", asy
     await expect(link).toHaveAttribute("href", "https://opencode.ai/download");
     await resizeWindow(app, page, { width: 1280, height: 900 });
     await heroShot(app, page, {
-      region: page.locator('[data-connect-group="crew"]'),
+      region: page.locator('[data-connect-group="crew"]').locator(".."),
       anchors: [chip, link],
       name: "opencode-free-models",
     });

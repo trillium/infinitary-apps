@@ -278,6 +278,7 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
+  /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;

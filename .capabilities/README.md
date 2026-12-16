@@ -26,7 +26,6 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
-| [Every infinitary-axi request over HTTP at the local door](axi-http-commands.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
@@ -69,6 +68,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
+| [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 
 ## How it was checked
 
@@ -80,4 +80,6 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 [upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
 
-When the fork changes a feature, add or edit its entry in the same change. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+When the fork changes a feature, add or edit its entry in the same change. Until the change lands, the entry's Commits line reads `none yet (named once it lands on the fork's main)`. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+
+To name a landed commit, do not edit the entry by hand: run `git fetch origin main` (a bare `git fetch` on a task branch may update only that branch's own remote), then `node .capabilities/name-commit.mjs <commit> <entry>` on a task branch (`--main <ref>` if the fork's main is not `origin/main`, fetching that ref instead). It writes the name over the placeholder, touches no other entry and adds the release-notes exclusion; commit both files, under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know. Its tests: `node --test .capabilities/test/*.test.mjs`.

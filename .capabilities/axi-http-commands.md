@@ -1,28 +1,26 @@
-# Every infinitary-axi request over HTTP at the local door
+# The local door answers every action over HTTP
 
-- Status: kept (compared with upstream main a24633bc5 and release v0.8.18 3941e74d6)
+- Status: kept (compared with upstream main a24633bc5)
 - Commits: `a02c8153b`
 - Upstream change: none
-- Present in the tree: `src/core/axi/httpCommands.ts` `release-notes/changes/command-over-http.json`
+- Present in the tree: `src/core/axi/httpCommands.ts` `src/core/axi/httpCommands.test.ts`
 
 ## What
 
-The local door that `infinitary-axi` enters through also answers plain JSON. `POST /command` takes one request as a view's `invoke` frame names it (`{channel, args}`) and answers as the socket's `result` does; `GET /command` lists every request a POST reaches, and `?channel=` names one request's arguments. It is the same door with the same TLS pin, key header, `Origin` refusal, crew and command-switch checks, and the same captain's tool, so a change is recorded `through: "command"` as `api` records it. A window app's own door answers it the same way.
+The door `infinitary-axi` enters through also answers plain JSON: `POST /command` takes one request as the socket's invoke frame names it, and `GET /command` lists every request a POST reaches, or one request's arguments. It keeps the command's TLS pin, key, `Origin` refusal, crew and switch checks and captain's tool. A window app's own door answers it too.
 
 ## Why
 
-A program of the person's, such as a voice control script, reaches every request the command's `api` verb reaches without a shell or the launcher.
+A program on the first mate's computer reaches what `infinitary-axi api` reaches without a shell or the launcher.
 
 ## Where it lives
 
-src/core/axi/httpCommands.ts, src/core/axi/httpCommands.test.ts, docs/axi-commands.md ("Infinitary over HTTP"), docs/connection.md, scripts/limits.ts (`HTTP_COMMAND_MAX_BYTES`)
-
-It also edits files shared with upstream: src/core/axi/commandDoor.ts, src/core/connection/commandAdmission.ts, src/core/axi/captainCommands.test.ts and src/main/windowDoor.ts (the window's own door, axi-window-run.md).
+src/core/axi/httpCommands.ts and its test, src/core/axi/commandDoor.ts, src/core/connection/commandAdmission.ts, src/main/windowDoor.ts, scripts/limits.ts, docs/axi-commands.md ("Infinitary over HTTP"), docs/connection.md.
 
 ## Checked against upstream
 
-Upstream main a24633bc5 and release v0.8.18 have no `httpCommands` and no JSON answer at the door: `git grep` for `httpCommands` and `POST /command` over both finds nothing. Upstream's `COMMAND_PATH` in src/shared/connection.ts is the path the launcher posts its form fields to, which this change leaves as it is: a request is JSON only when it is a GET or a POST whose `content-type` is `application/json`.
+git grep for `httpCommands` and `GET /command` over upstream main a24633bc5 finds nothing under src or docs.
 
 ## For the merge
 
-Keep. A clash in commandDoor.ts or commandAdmission.ts keeps upstream's admission and adds the JSON branch beside the launcher's form branch.
+Keep. Keep `commandDoor.ts`'s and `windowDoor.ts`'s HTTP branch beside upstream's door changes.

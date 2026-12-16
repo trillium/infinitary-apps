@@ -738,7 +738,9 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(readResult(w.apps).state).toBe("refused");
     const v1 = join(w.apps, "Infinitary.app");
     expect(marker(v1)).toBe("0.8.16-fork.3");
-    expect(readFileSync(join(v1, "Contents/MacOS/Infinitary.log"), "utf8").split("\n").filter(Boolean)).toHaveLength(2);
+    expect(
+      readFileSync(join(v1, "Contents/MacOS/Infinitary.log"), "utf8").split("\n").filter(Boolean),
+    ).toHaveLength(2);
   });
 
   it("--wait-idle waits for the load run to end, then switches", async () => {
@@ -764,7 +766,11 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(refused.stderr).toContain("--min-gap 2h");
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
 
-    const forced = sh(w, ["switch", v2, ...options(w, [...probe, ...facts(), "--min-gap", "2h", "--force"])]);
+    const forced = sh(w, [
+      "switch",
+      v2,
+      ...options(w, [...probe, ...facts(), "--min-gap", "2h", "--force"]),
+    ]);
     expect(forced.status, forced.stderr + forced.stdout).toBe(0);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
   });

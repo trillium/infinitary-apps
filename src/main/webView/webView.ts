@@ -68,7 +68,7 @@ const MAX_FRAME_BYTES = 8 * 1024 * 1024;
  * gives up, and every push meanwhile waits in this process: each short frame
  * keeps a whole 64 KiB allocation shared with other views' frames, so what
  * waits weighs several times its own length. Answers are not counted: a page
- * asks for each, and a card's pictures alone can pass this on a slow link.
+ * asks for each, and the pictures sent with one message can pass this alone.
  */
 const MAX_WAITING_BYTES = 32 * 1024 * 1024;
 /** The lines the host keeps, across every page, for the read endpoint. */

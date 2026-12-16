@@ -203,7 +203,7 @@ it("ends the turn on a child session, which names no model (approved OpenCode pl
   expect(run.events.some((event) => event.type === "assistant_delta")).toBe(false);
 });
 
-it("holds the spent model until the free-limit retry, and does not call the message read (approved OpenCode plan)", async () => {
+it("rests every free model until the free-limit retry, and does not call the message read (they share one limit)", async () => {
   const run = setUp({ turns: [{ limit: { retryAfterMs: 3_600_000 } }] });
   const session = await run.start();
   await session.prompt("go");
@@ -211,10 +211,11 @@ it("holds the spent model until the free-limit retry, and does not call the mess
     error: m.accountsOpenCodeFreeLimit({ model: MODEL }),
     cutOff: {
       class: "no_headroom",
-      model: MODEL,
       resetsAt: Date.parse("2026-12-14T13:00:00Z"),
     },
   });
+  // A model on the cut-off would hold that model alone.
+  expect(run.failures()[0]?.cutOff).not.toHaveProperty("model");
   expect(run.events.some((event) => event.type === "input_read")).toBe(false);
 });
 

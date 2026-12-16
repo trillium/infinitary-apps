@@ -76,8 +76,7 @@ With no allowance reading, these models rank behind measured paid models in the 
 ## A spent free limit
 
 OpenCode answers a spent free model with JSON-RPC error data `errorName: provider.free-limit`, `status` 429 and `retryAfterMs`.
-That becomes a typed spent reading for that model, held until `retryAfterMs` passes.
-The account itself is not cut off.
+That becomes a typed spent reading for the whole account, held until `retryAfterMs` passes: the free models appear to share one limit, so they all rest together.
 
 ## Computers that run work
 

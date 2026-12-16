@@ -10,12 +10,14 @@ import {
   modelChoiceOf,
   type OfferedModel,
   toolNameOf,
-  toolResultText,
   versionAtLeast,
   versionOf,
 } from "../acp/acpReading";
+import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import { AcpToolServer } from "../acp/acpToolServer";
 import { hostEnv } from "../hostEnv";
+import type { ServedInstructions } from "../orchestrator/seat";
+import { stageRunbookSkills } from "../runbooks/runbooks";
 import type {
   ModelSession,
   SessionEvent,
@@ -24,10 +26,12 @@ import type {
   SessionSpec,
   ThinkingLevel,
 } from "../session/session";
+import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import type { BoundTool } from "../session/tools";
 import { openOpencodeConnection } from "./acpWords";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
 import { freeLimitResetAt } from "./opencodeFreeLimit";
+import { clearSavedSignIns } from "./opencodeSignIns";
 import { openCodeFolder, opencodeLaunchEnv, writeOpenCodeConfig } from "./opencodeIsolation";
 import {
   bareOpenCodeModelId,
@@ -71,6 +75,8 @@ export type OpenCodeSessionDeps = {
   now?: () => number;
   onCutOff?: (accountId: string, cutOff: CutOff) => void;
   onOffered?: (accountId: string, models: readonly OfferedModel[]) => void;
+  /** The home the person's own instructions and skills are read from; this user's by default. */
+  home?: string;
   cancelMs?: number;
 };
 
@@ -103,12 +109,18 @@ export class OpenCodeSession implements ModelSession {
   private readonly undelivered: string[] = [];
   private disposed = false;
   private closedPromise: Promise<void> = Promise.resolve();
+  private served: ServedInstructions | undefined;
+  /** Whether the conversation holds the current instructions already. */
+  private instructionsHeld = false;
+  private staging: StagingFolder | undefined;
+  private runbookSkills: { name: string; dir: string }[] = [];
 
   private constructor(
     private readonly spec: SessionSpec,
     private readonly deps: OpenCodeSessionDeps,
   ) {
     this.toolServer = new AcpToolServer(spec.tools, servedTool);
+    this.served = spec.instructions.served;
   }
 
   static async open(spec: SessionSpec, deps: OpenCodeSessionDeps): Promise<OpenCodeSession> {
@@ -160,7 +172,7 @@ export class OpenCodeSession implements ModelSession {
     return () => this.listeners.delete(listener);
   }
 
-  async prompt(text: string, _images?: SessionImage[], order?: string): Promise<void> {
+  async prompt(text: string, images?: SessionImage[], order?: string): Promise<void> {
     if (this.turn.kind === "running") {
       this.undelivered.push(text);
       return;
@@ -182,10 +194,15 @@ export class OpenCodeSession implements ModelSession {
       ...(order ? { order } : {}),
     });
     try {
+      const lead = this.instructionsHeld ? undefined : this.instructions();
       await acp.request("session/prompt", {
         sessionId,
-        prompt: [{ type: "text", text }],
+        prompt: [
+          ...(lead ? [{ type: "text", text: lead }] : []),
+          ...acpPromptBlocks(text, images),
+        ],
       });
+      this.instructionsHeld = true;
       if (turn.failure) {
         this.emit({
           type: "turn_failed",
@@ -236,7 +253,11 @@ export class OpenCodeSession implements ModelSession {
     return undefined;
   }
 
-  serveInstructions(): void {}
+  serveInstructions(instructions: ServedInstructions): void {
+    if (instructions.sha === this.served?.sha) return;
+    this.served = instructions;
+    this.instructionsHeld = false;
+  }
 
   takeRenewal(): undefined {
     return undefined;
@@ -268,6 +289,7 @@ export class OpenCodeSession implements ModelSession {
     this.disposed = true;
     void this.acp?.close(500);
     void this.toolServer.stop();
+    this.staging?.release();
   }
 
   closed(): Promise<void> {
@@ -276,12 +298,16 @@ export class OpenCodeSession implements ModelSession {
 
   private async attach(modelId: string): Promise<void> {
     if (this.spec.shape.turns !== "rolling") return;
-    const folder = openCodeFolder(this.spec.shape.record.dir);
+    const record = this.spec.shape.record;
+    await this.stageSkills(record.dir);
+    const folder = openCodeFolder(record.dir);
     writeOpenCodeConfig(folder, modelId);
     const base = this.deps.env?.() ?? hostEnv();
     const env = opencodeLaunchEnv(base, folder);
     const program = (this.deps.program ?? defaultOpenCodeProgram)(env);
     if (!program) throw new Error(m.accountsOpenCodeMissing({ here: HERE.this }));
+    const wait = this.deps.openWaitMs ?? OPEN_WAIT_MS;
+    await clearSavedSignIns({ folder, program, env, cwd: this.spec.cwd, waitMs: wait });
     const address = await this.toolServer.start();
     const acp = openOpencodeConnection(
       {
@@ -295,7 +321,6 @@ export class OpenCodeSession implements ModelSession {
     this.acp = acp;
     this.closedPromise = acp.closed();
     acp.onNotification((method, params) => this.onNotification(method, params));
-    const wait = this.deps.openWaitMs ?? OPEN_WAIT_MS;
     const info = await acp.request(
       "initialize",
       {
@@ -315,16 +340,32 @@ export class OpenCodeSession implements ModelSession {
         m.accountsOpenCodeTooOld({ here: HERE.this, version: OPENCODE_OLDEST.join(".") }),
       );
     }
-    const opened = await acp.request(
-      "session/new",
-      {
-        cwd: this.spec.cwd,
-        mcpServers: [{ type: "http", ...address }],
-      },
-      wait,
-    );
+    const mcpServers = [{ type: "http", ...address }];
+    const cwd = this.spec.cwd;
+    const capabilities =
+      isRecord(info) && isRecord(info.agentCapabilities) ? info.agentCapabilities : {};
+    const reopen =
+      record.resume?.backend === "opencode" &&
+      isRecord(capabilities.sessionCapabilities) &&
+      isRecord(capabilities.sessionCapabilities.resume)
+        ? record.resume.sessionId
+        : undefined;
+    let opened: unknown;
+    let sessionId = "";
+    if (reopen) {
+      try {
+        opened = await acp.request("session/resume", { sessionId: reopen, cwd, mcpServers }, wait);
+        sessionId = reopen;
+      } catch (caught) {
+        // A conversation the database no longer holds starts over.
+        if (!(caught instanceof AcpError)) throw caught;
+      }
+    }
+    if (!sessionId) {
+      opened = await acp.request("session/new", { cwd, mcpServers }, wait);
+      sessionId = isRecord(opened) && typeof opened.sessionId === "string" ? opened.sessionId : "";
+    }
     const choice = modelChoiceOf(opened);
-    const sessionId = isRecord(opened) && typeof opened.sessionId === "string" ? opened.sessionId : "";
     if (!sessionId) throw new Error(m.accountsOpenCodeStopped());
     this.id = sessionId;
     if (this.spec.binding.backend === "opencode") {
@@ -345,6 +386,24 @@ export class OpenCodeSession implements ModelSession {
       type: "model_served",
       model: { provider: OPENCODE_FREE_PROVIDER_ID, id: bareOpenCodeModelId(confirmed) },
     });
+  }
+
+  private instructions(): string {
+    return acpCrewInstructions({
+      spec: this.spec,
+      served: this.served?.text,
+      notes: [],
+      home: this.deps.home,
+      runbookSkills: this.runbookSkills,
+    });
+  }
+
+  /** The runbook skills the instructions name, written beside the task's record. */
+  private async stageSkills(recordDir: string): Promise<void> {
+    const skills = this.spec.runbookSkills;
+    if (!skills || skills.length === 0) return;
+    this.staging = await claimStagingFolder(recordDir);
+    this.runbookSkills = await stageRunbookSkills(skills, join(this.staging.dir, "runbook-skills"));
   }
 
   private async answerRequest(method: string, params: unknown): Promise<unknown> {
@@ -409,7 +468,6 @@ export class OpenCodeSession implements ModelSession {
             toolName: toolNameOf(update, own),
             isError: update.status === "failed",
           });
-          void toolResultText(update);
         }
         return;
       }
@@ -421,8 +479,9 @@ export class OpenCodeSession implements ModelSession {
   /** A model or child-session update that names a model other than the confirmed one. */
   private namesAnotherModel(update: Record<string, unknown>): boolean {
     const named = this.namedModel(update);
-    if (!named) return false;
-    return bareOpenCodeModelId(named) !== bareOpenCodeModelId(this.modelId ?? "");
+    // Before the model is confirmed there is nothing to differ from.
+    if (!named || !this.modelId) return false;
+    return bareOpenCodeModelId(named) !== bareOpenCodeModelId(this.modelId);
   }
 
   private namedModel(update: Record<string, unknown>): string | undefined {
@@ -461,7 +520,7 @@ function servedTool(tool: BoundTool) {
   return {
     name: tool.name,
     description: tool.description,
-    inputSchema: { type: "object" as const },
+    inputSchema: tool.parameters as { type: "object" },
   };
 }
 

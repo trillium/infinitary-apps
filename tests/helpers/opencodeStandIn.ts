@@ -8,8 +8,9 @@
  *   node tests/helpers/opencodeStandIn.ts <scenario.json> <log.jsonl>
  */
 
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
+import { DatabaseSync } from "node:sqlite";
 
 export type OpenCodeStandInStep =
   | { say: string }
@@ -24,6 +25,8 @@ export type OpenCodeStandInScenario = {
   confirm?: boolean;
   offered?: { value: string; name: string }[];
   turns?: OpenCodeStandInStep[];
+  /** A saved sign-in the program copies into a new database, as 2.5.1 does. */
+  signedIn?: boolean;
 };
 
 const scenarioPath = process.argv[2];
@@ -44,8 +47,10 @@ let sessionId = "";
 let nextId = 1;
 let pendingPrompt: { id: number | string; sessionId: string; permission?: number } | undefined;
 
+const logFile: string = logPath;
+
 function log(row: Record<string, unknown>): void {
-  appendFileSync(logPath, `${JSON.stringify(row)}\n`);
+  appendFileSync(logFile, `${JSON.stringify(row)}\n`);
 }
 
 function send(message: Record<string, unknown>): void {
@@ -82,6 +87,20 @@ log({
     OPENCODE_API_KEY: process.env.OPENCODE_API_KEY,
   },
 });
+
+/** The database the program makes on its first start, with the tables the app reads. */
+function openDatabase(): DatabaseSync | undefined {
+  const path = process.env.OPENCODE_DB;
+  if (!path) return undefined;
+  const fresh = !existsSync(path);
+  const db = new DatabaseSync(path);
+  db.exec("CREATE TABLE IF NOT EXISTS credential (id TEXT PRIMARY KEY)");
+  db.exec("CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT)");
+  if (fresh && scenario.signedIn) db.exec("INSERT INTO credential (id) VALUES ('saved')");
+  return db;
+}
+
+const database = openDatabase();
 
 function play(id: number | string, step: OpenCodeStandInStep | undefined): void {
   if (!step || "say" in step) {
@@ -162,13 +181,22 @@ function handle(message: Record<string, unknown>): void {
     result(id, {
       protocolVersion: 1,
       agentInfo: { name: "OpenCode", version: scenario.version ?? "2.5.1" },
-      agentCapabilities: { _meta: { "opencode/child-session-updates": true } },
+      agentCapabilities: {
+        sessionCapabilities: { resume: {} },
+        _meta: { "opencode/child-session-updates": true },
+      },
     });
     return;
   }
   if (method === "session/new") {
+    log({ credentials: database?.prepare("SELECT count(*) AS n FROM credential").get()?.n });
     sessionId = "ses_stand_in";
     result(id, { sessionId, configOptions: configOptions(current) });
+    return;
+  }
+  if (method === "session/resume") {
+    sessionId = (params as { sessionId: string }).sessionId;
+    result(id, { configOptions: configOptions(current) });
     return;
   }
   if (method === "session/set_config_option") {

@@ -196,10 +196,9 @@ export function searchOrder(
  * WebSearch, Codex's app search), and whether it gets the app's routed
  * `web_search`. A Claude crewmate whose row is on keeps WebSearch; one whose
  * row is off loses it and gets `web_search` while any other row is on.
- * Every Pi crewmate gets `web_search` while a row it may reach is on.
+ * Every Pi crewmate gets `web_search` while a row it may reach is on, and so
+ * does an OpenCode one, whose program's own search is denied.
  * Antigravity's program keeps its own search, which the app cannot route.
- * OpenCode's free models keep the program's own search (`websearch.use`);
- * the app does not also route the person's other search accounts.
  */
 export type ServedWebSearch = {
   words: CrewSearch | null;
@@ -215,7 +214,7 @@ export function servedWebSearch(
   providerId: string | undefined,
   backend: BackendId,
 ): ServedWebSearch {
-  if (backend === "antigravity" || backend === "opencode")
+  if (backend === "antigravity")
     return { words: crewSearchFor(providerId, backend), providerSearch: true, routed: false };
   const own = ownSearchRow(providerId, backend);
   if (backend === "claude" && own && rowAllowed(choice, own))

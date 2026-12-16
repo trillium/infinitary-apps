@@ -20,7 +20,27 @@ The app never runs the install script.
 Each run keeps its settings and database in a `0700` folder beside the task record, `opencode/`, through `OPENCODE_CONFIG_DIR` and `OPENCODE_DB`.
 `OPENCODE_DISABLE_PROJECT_CONFIG` is set, and `OPENCODE_API_KEY` is dropped, so a key on the computer cannot sign the run in.
 `HOME` and `XDG_*` are never assigned: OpenCode passes those into the model's shell.
-`opencode.json` denies every provider but `opencode`, allows `websearch.use`, disables share and update, turns snapshots and automations off, and pins the session model for the default agent and the title agent.
+`OPENCODE_CONFIG` and `OPENCODE_CONFIG_CONTENT` are dropped, so no other settings file layers over this one.
+`opencode.json` denies every provider but `opencode` and denies web search, disables share and update, turns snapshots and automations off, and pins the session model for the default, title and compaction agents.
+
+It also denies these tools.
+
+- `subagent`, `classify`, `generate_image` and `generate_video` take any model by name, so work sent through one could leave the list below.
+- `skill` and `execute`: the program's own `report` skill hides the app's `report` tool, and without `execute` the app's tools are listed directly, as `infinitary_<name>`.
+- `question`: a crewmate asks on a card.
+
+## No sign-in
+
+OpenCode 2.5.1 copies `~/.local/share/opencode/auth.json` into each database it creates, and no setting stops it without moving `HOME` or `XDG_DATA_HOME`.
+Before every session and program check the app starts and stops the program once, then deletes the copied sign-ins from that database.
+A database without the expected tables refuses the session.
+
+## Instructions and reopening
+
+The protocol has no field for instructions, so they head the first prompt, and head the next one again after they change or the conversation is reopened.
+A reopened task asks for its own conversation with `session/resume`, and starts a new one only when the program no longer holds it.
+
+OpenCode's own web search is off, so a crewmate here gets the app's `web_search` while a source on the Web search list is on (`docs/web-search.md`).
 
 ## The models
 

@@ -11,6 +11,16 @@ import { wireOpenCodeModelId } from "./opencodeModels";
 
 export const OPENCODE_CONFIG_FILE = "opencode.json";
 
+const DENIED_TOOLS = [
+  "skill",
+  "execute",
+  "subagent",
+  "classify",
+  "generate_image",
+  "generate_video",
+  "question",
+] as const;
+
 export type OpenCodeFolder = { configDir: string; dbPath: string };
 
 /** A 0700 folder beside the record, with the database file named inside it. */
@@ -31,6 +41,9 @@ export function opencodeLaunchEnv(
 ): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { ...base };
   delete env.OPENCODE_API_KEY;
+  // Either would layer the person's own settings over this run's.
+  delete env.OPENCODE_CONFIG;
+  delete env.OPENCODE_CONFIG_CONTENT;
   env.OPENCODE_CONFIG_DIR = folder.configDir;
   env.OPENCODE_DB = folder.dbPath;
   env.OPENCODE_DISABLE_PROJECT_CONFIG = "1";
@@ -38,11 +51,21 @@ export function opencodeLaunchEnv(
 }
 
 /**
- * Settings for one session. Denies every provider but `opencode`, and allows
- * `websearch.use`. Share is disabled, update is disabled, snapshots and
- * automations are off, and the session's model is pinned for the default
- * agent and the title agent. The title agent otherwise asks on the last
- * model the program used.
+ * Settings for one session. Denies every provider but `opencode`, and web
+ * search. Share is disabled, update is disabled, snapshots and automations
+ * are off, and the session's model is pinned for the default, title and
+ * compaction agents. The title agent otherwise asks on the last model the
+ * program used.
+ *
+ * `subagent`, `classify`, `generate_image` and `generate_video` take any
+ * model by name, so work sent through one would leave the no-training list
+ * before anything here saw it. `question` asks a person the program does not
+ * have; a crewmate asks on a card.
+ *
+ * `skill` and `execute` are denied because OpenCode 2.5.1's built-in `report`
+ * skill shadows the app's `report` tool, and with code mode off the app's
+ * tools are listed directly. The crew's skills reach the model as files its
+ * instructions name.
  *
  * `automations` is set because the approved plan names it. OpenCode's public
  * config page does not document that key; an unknown key is ignored, and a
@@ -59,11 +82,13 @@ export function writeOpenCodeConfig(folder: OpenCodeFolder, modelId: string): vo
     agents: {
       default: { model },
       title: { model },
+      compaction: { model },
     },
+    permissions: DENIED_TOOLS.map((action) => ({ action, resource: "*", effect: "deny" })),
     policies: [
       { action: "provider.use", resource: "*", effect: "deny" },
       { action: "provider.use", resource: "opencode", effect: "allow" },
-      { action: "websearch.use", resource: "*", effect: "allow" },
+      { action: "websearch.use", resource: "*", effect: "deny" },
     ],
   };
   writeFileSync(join(folder.configDir, OPENCODE_CONFIG_FILE), `${JSON.stringify(body, null, 2)}\n`, {

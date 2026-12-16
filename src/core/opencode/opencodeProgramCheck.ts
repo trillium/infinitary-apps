@@ -9,6 +9,7 @@ import { hostEnv } from "../hostEnv";
 import { openOpencodeConnection } from "./acpWords";
 import { openCodeFolder, opencodeLaunchEnv } from "./opencodeIsolation";
 import { allowedOffered } from "./opencodeModels";
+import { clearSavedSignIns } from "./opencodeSignIns";
 import { defaultOpenCodeProgram, OPENCODE_OLDEST, type OpenCodeProgram } from "./opencodeSession";
 
 /** A program check asks nothing and waits at most this long. */
@@ -37,6 +38,7 @@ export async function checkOpenCodeProgram(deps: {
   const env = opencodeLaunchEnv(deps.env?.() ?? hostEnv(), folder);
   const program = (deps.program ?? defaultOpenCodeProgram)(env);
   if (!program) throw new Error(m.accountsOpenCodeMissing({ here: HERE.this }));
+  await clearSavedSignIns({ folder, program, env, cwd: scratch, waitMs: PROGRAM_CHECK_MS });
   const acp = openOpencodeConnection(
     { command: program.command, args: program.args, cwd: scratch, env },
     async () => ({ outcome: { outcome: "cancelled" } }),

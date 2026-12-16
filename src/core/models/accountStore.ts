@@ -8,6 +8,7 @@ import {
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
 import { openCodeAvailableModels } from "../opencode/opencodeModels";
+import type { CatalogReader } from "./servedModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";

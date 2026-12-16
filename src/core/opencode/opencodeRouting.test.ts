@@ -35,13 +35,11 @@ it("ranks an unmeasured OpenCode free model behind a measured paid model in the 
 });
 
 /**
- * Intent: the approved OpenCode plan. The session allows OpenCode's own
- * search and does not also send queries through the person's other accounts.
+ * Intent: the approved OpenCode plan. The session denies OpenCode's own
+ * search, so a crewmate there searches through the app.
  */
-it("keeps OpenCode's own search and does not route another account's search", () => {
-  expect(servedWebSearch({ exa: true }, () => true, "opencode-free-models", "opencode")).toEqual({
-    words: null,
-    providerSearch: true,
-    routed: false,
-  });
+it("gives an OpenCode crewmate the app's routed search, since its own is denied", () => {
+  expect(
+    servedWebSearch({ exa: true }, () => true, "opencode-free-models", "opencode"),
+  ).toMatchObject({ providerSearch: false, routed: true });
 });

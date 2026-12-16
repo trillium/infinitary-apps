@@ -76,7 +76,7 @@ function open(): Connector {
       const [card, action] = args as [string, string];
       // CardActions refuses a merge to a service holding no merge grant.
       if (action === "merge")
-        throw new ConnectorGrantRefused("kiosk", "merge", card, action, "Merge");
+        throw new ConnectorGrantRefused("kiosk", ["merge"], card, action, "Merge");
       log.push(`act ${card} ${action}`);
       return {};
     }

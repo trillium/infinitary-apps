@@ -99,10 +99,11 @@ export function connectorCardGate(
     throw new ConnectorOutOfScope(service.service, card.id);
   const { windowOnly, lacks } = holdOn(core, card, chosen, associated, service.holds);
   if (windowOnly) throw new ConnectorWindowOnly(service.service, card.id, windowOnly);
-  if (source === "chrome" && lacks?.[0])
+  const [first, ...others] = lacks ?? [];
+  if (source === "chrome" && first)
     throw new ConnectorGrantRefused(
       service.service,
-      lacks[0],
+      [first, ...others],
       card.id,
       chosen.id,
       chosen.label,

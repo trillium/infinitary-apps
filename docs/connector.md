@@ -44,7 +44,7 @@ A Not until is a button of the card like any other; its answer says when the car
 `card` names each question's options, recommended and prefilled answers and whether it takes several values (`questionReadings` in `src/shared/cardQuestions.ts`).
 It marks each button the program cannot press now: `needs_grant` with every consent the press asks for and the program lacks, or `window_only` on one that needs the person there.
 `cards`, `home` and `talk_to_first_mate` list a card's button ids, and name the same marks under `held_back` when a button has one; a version conflict and a screen's front card carry them as `card` does.
-A chat's card line is kept words with numbered buttons, so it carries no mark, and a refused press there names the tick as `choose` does.
+A chat's card line is kept words with numbered buttons, so it carries no mark, and a refused press there names the ticks as `choose` does.
 The marks are the press's own check: `cardHolds` and `connectorCardGate` (`cardGate.ts`) read one answer (`holdOn`) with the same grants, so a button a read leaves unmarked is never refused for a consent when its card and the grants stand as they were read.
 A chat numbers the same options, so every number it offers is one a press accepts.
 The tool descriptions follow the program's own abilities and grants: a program without answer reads that it may not press a card's buttons and why, and `choose` names the consents it holds and lacks.
@@ -78,7 +78,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 | `secrets` | a Secrets approval |
 | `connector` | a connect card's Allow and Not now |
 
-`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names the tick that allows it and keeps the pick in Settings for the captain's own click.
+`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs and keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
 Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and nothing but the captain's tick adds one to a connected service.
 The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
@@ -88,7 +88,9 @@ A Secrets approval pressed on the `secrets` grant goes the way the captain's cli
 A run card answers its rows through their own cards, where a refusal only leaves a row open, so its Send my picks asks for `app` and every consent any button of its rows asks for, and its Not now for `app` and what each row's own no asks for (`rowsOf` in `cardGate.ts`).
 Two kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, and the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed.
 Their refusal (`ConnectorWindowOnly`) tells the program which of the two it is.
-A pressed button that opens a page opens nothing on the program's side: `choose` answers with the page's name, and the card closes as on any press.
+A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
+`choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
+Its answer names the page alone, never a card page's address or a token's account.
 A service connected before `standing`, `app`, `secrets` and `connector` existed holds none of them until Settings ticks them; Settings offers those ticks only when the home lists the `connector-every-button` change, since an older home refuses them (`kindsToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without them (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
@@ -167,6 +169,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
+A refused press on `standing`, `app`, `secrets` or `connector` is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.
@@ -174,4 +177,5 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the seven abilities and in the table above.
-A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-every-button` does.
+A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-every-button` does, with its refused presses kept outside `picks`.
+A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

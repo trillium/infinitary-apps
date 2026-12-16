@@ -10,10 +10,12 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { ShellEffect } from "@shared/cards";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS, type ConsentKind } from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
 import { HOST_OPS } from "@shared/hostOps";
 import { parseInvokeRequest } from "@shared/ipc";
+import type { WindowRunResult } from "@shared/windowRun";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
@@ -136,7 +138,7 @@ function expectAsks(effect: { kind: string; [k: string]: unknown }, kinds: Conse
     expect(marked(h, "card-consent", others)).toEqual({ lacks: [missing] });
     const error = refusal(h, "card-consent", others);
     expect(error).toBeInstanceOf(ConnectorGrantRefused);
-    expect((error as ConnectorGrantRefused).kind).toBe(missing);
+    expect((error as ConnectorGrantRefused).lacks).toEqual([missing]);
     expect(h.supervisor.cards.get("card-consent")?.status).toBe("ready");
   }
   expect(marked(h, "card-consent", () => false)).toEqual({ lacks: kinds });
@@ -209,7 +211,7 @@ describe("a connected service pressing a consent", () => {
       }
     })();
     expect(refusal).toBeInstanceOf(ConnectorGrantRefused);
-    expect((refusal as ConnectorGrantRefused).kind).toBe("danger");
+    expect((refusal as ConnectorGrantRefused).lacks).toEqual(["danger"]);
     expect(h.supervisor.cards.get("card-danger")).toBeDefined();
 
     press(h, "card-danger", "drop", holding("danger"));
@@ -285,7 +287,7 @@ describe("a connected service pressing a consent", () => {
     })();
 
     expect(refusal).toBeInstanceOf(ConnectorGrantRefused);
-    expect((refusal as ConnectorGrantRefused).kind).toBe("validation");
+    expect((refusal as ConnectorGrantRefused).lacks).toEqual(["validation"]);
   });
 });
 
@@ -304,7 +306,13 @@ describe("the connector's tools over the real card gate", () => {
     for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
   });
 
-  function connect(h: Harness, grants: string[]) {
+  const opensAll = async (): Promise<WindowRunResult> => ({ ran: true, message: "ran" });
+
+  function connect(
+    h: Harness,
+    grants: string[],
+    opens: (effect: ShellEffect | null) => Promise<WindowRunResult> = opensAll,
+  ) {
     const dir = mkdtempSync(join(tmpdir(), "infinitary-connector-real-"));
     dirs.push(dir);
     const connector = new Connector({
@@ -317,6 +325,7 @@ describe("the connector's tools over the real card gate", () => {
       raiseCard: () => {},
       withdrawCard: () => {},
     });
+    connector.opensThrough(opens);
     connector.bind(async (channel, args) => {
       switch (channel) {
         case "inf:cards:list":
@@ -435,7 +444,10 @@ describe("the connector's tools over the real card gate", () => {
       expect(Object.keys(listed.cards[0].held_back)).toEqual(["go"]);
       const refused = await choose();
       expect(refused.isError).toBe(true);
-      expect(refused.content[0]?.text).toContain(`tick "${KIND_WORDS[kinds[0]]()}"`);
+      // Every tick it takes is named at once, so one trip to Settings is enough.
+      expect(refused.content[0]?.text).toContain(
+        `tick ${kinds.map((kind) => `"${KIND_WORDS[kind]()}"`).join(" and ")} for it there`,
+      );
       expect(h.tasks.get("ship")?.status).toBe("active");
 
       for (const grant of kinds) expect(call.connector.tick("svc", { grant, on: true })).toBe(true);
@@ -514,6 +526,128 @@ describe("the connector's tools over the real card gate", () => {
       expect(result.isError).toBe(true);
     }
     expect(h.supervisor.cards.get("card-app")?.status).toBe("ready");
+  });
+
+  // Source: the review of FORK-663, which found a ticked program's press on a button whose work a
+  // page does closed the card with no page opened. The captain's own press opens it in the window.
+  describe("a press that opens a page", () => {
+    const ADDRESS = "https://studio.example.ts.net/c/private-key";
+    const opening = [
+      {
+        name: "Add account",
+        effect: { kind: "open", target: "subscriptions", addAccount: "anthropic" },
+        opened: { kind: "open", target: "subscriptions", addAccount: "anthropic" },
+      },
+      {
+        name: "Restore an account",
+        effect: { kind: "host", op: "restore-account", arg: "acct_codex" },
+        opened: { kind: "open", target: "subscriptions", restoreAccountId: "acct_codex" },
+      },
+      {
+        name: "Make a setup token",
+        effect: { kind: "host", op: "mint-setup-token", arg: "acct_claude" },
+        opened: {
+          kind: "open",
+          target: "subscriptions",
+          mintToken: { name: "private-login", computer: "mini" },
+        },
+      },
+      {
+        name: "Use a saved reset",
+        effect: { kind: "host", op: "use-saved-reset", arg: "acct_codex" },
+        opened: { kind: "open", target: "subscriptions", useSavedReset: "acct_codex" },
+      },
+      {
+        name: "Use saved resets from now on",
+        effect: { kind: "host", op: "use-saved-resets", arg: "acct_codex" },
+        opened: { kind: "open", target: "subscriptions", useSavedResets: "acct_codex" },
+      },
+      {
+        name: "Open the page",
+        effect: { kind: "host", op: "open-card-page", arg: "page-1" },
+        opened: { kind: "open", target: "card-page", cardPage: { address: ADDRESS } },
+      },
+    ] as const;
+
+    function offer(one: (typeof opening)[number]) {
+      const h = setup(fakeCrewmate());
+      h.supervisor.hostOps.setSetupTokenMint(() => ({ name: "private-login", computer: "mini" }));
+      h.supervisor.hostOps.setCardPages({ open: () => ADDRESS, end: vi.fn(), gather: () => "" });
+      raise(h, "card-opens", { id: "go", label: one.name, effect: one.effect });
+      return {
+        h,
+        choose: (call: Awaited<ReturnType<typeof connect>>) =>
+          call("choose", { card: "card-opens", version: versionOf(h, "card-opens"), button: "go" }),
+      };
+    }
+
+    it.each(opening)(
+      "hands the whole of $name to the window and tells the program the page alone",
+      async (one) => {
+        const { h, choose } = offer(one);
+        const handed: (ShellEffect | null)[] = [];
+        const call = await connect(h, ["app"], async (effect) => {
+          handed.push(effect);
+          return { ran: true, message: "ran" };
+        });
+
+        const pressed = await choose(call);
+
+        expect(pressed.isError, pressed.content[0]?.text).toBeUndefined();
+        expect(handed).toEqual([null, one.opened]);
+        expect(h.supervisor.cards.get("card-opens")?.status).not.toBe("ready");
+        const said = pressed.content[0]?.text ?? "";
+        expect(said).toContain(`opened ${one.opened.target} in Infinitary's window`);
+        for (const secret of [ADDRESS, "private-login", "acct_codex"])
+          expect(said).not.toContain(secret);
+      },
+    );
+
+    it.each(opening)("leaves $name on its card when no window can open it", async (one) => {
+      const { h, choose } = offer(one);
+      const handed: (ShellEffect | null)[] = [];
+      const call = await connect(h, ["app"], async (effect) => {
+        handed.push(effect);
+        return { ran: false, why: "closed", message: "Infinitary is not open on this computer." };
+      });
+
+      const refused = await choose(call);
+
+      expect(refused.isError).toBe(true);
+      expect(refused.content[0]?.text).toContain("Infinitary is not open on this computer.");
+      expect(refused.content[0]?.text).toContain("Nothing was pressed");
+      expect(handed).toEqual([null]);
+      expect(h.supervisor.cards.get("card-opens")?.status).toBe("ready");
+    });
+
+    it("says which tick is missing, and asks no window, when the program may not press it", async () => {
+      const { h, choose } = offer(opening[0]);
+      const opens = vi.fn(opensAll);
+      const call = await connect(h, [], opens);
+
+      const refused = await choose(call);
+
+      expect(refused.content[0]?.text).toContain(`tick "${KIND_WORDS.app()}"`);
+      expect(call.connector.store.views()[0]?.picks).toMatchObject([
+        { card: "card-opens", action: "go", kind: "app" },
+      ]);
+      expect(opens).not.toHaveBeenCalled();
+    });
+
+    it("says the window did not open it when the press ran and the window then refused", async () => {
+      const { h, choose } = offer(opening[5]);
+      const call = await connect(h, ["app"], async (effect) =>
+        effect
+          ? { ran: false, message: "This page could not be opened." }
+          : { ran: true, message: "ran" },
+      );
+
+      const pressed = await choose(call);
+
+      expect(pressed.isError).toBeUndefined();
+      expect(pressed.content[0]?.text).toContain("did not say it opened");
+      expect(pressed.content[0]?.text).toContain("This page could not be opened.");
+    });
   });
 
   it("refuses a step card's Decline without the required-action grant", async () => {

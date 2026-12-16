@@ -46,7 +46,7 @@ function reply(
 }
 
 export type ConnectorOptions = ConnectorStoreOptions & {
-  host: Omit<ConnectorHost, "dispatch">;
+  host: Omit<ConnectorHost, "dispatch" | "opens">;
   /** The app's own look, which a client's answer page is drawn in. */
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
@@ -62,12 +62,19 @@ export class Connector {
 
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
+  // i18n-exempt: answered to the connected program in English
+  private opener: ConnectorHost["opens"] = async () => ({
+    ran: false,
+    why: "closed",
+    message: "Infinitary is still starting.",
+  });
 
   constructor(private readonly options: ConnectorOptions) {
     this.store = new ConnectorStore(options);
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
       dispatch: (channel, args) => this.dispatcher(channel, args),
+      opens: (effect) => this.opener(effect),
     });
     this.answers = new ConnectorAnswers(this.store, {
       tools: this.tools,
@@ -78,6 +85,11 @@ export class Connector {
   /** The core's dispatch, bound once it exists: every tool asks the contract through it. */
   bind(dispatch: ConnectorHost["dispatch"]): void {
     this.dispatcher = dispatch;
+  }
+
+  /** The window on this computer, bound once the core can ask it: a press that opens a page is refused until then. */
+  opensThrough(opens: ConnectorHost["opens"]): void {
+    this.opener = opens;
   }
 
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */

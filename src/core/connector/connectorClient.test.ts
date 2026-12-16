@@ -10,6 +10,7 @@ import type { TaskRecord } from "../storage/taskRecords";
 import { cardHolds, connectorCardGate } from "./cardGate";
 import { Connector } from "./connector";
 import { ConnectorOutOfScope } from "./grants";
+import { ConnectorStore } from "./store";
 
 /**
  * docs/connector.md, "A client of one project": a service the captain limited
@@ -274,6 +275,38 @@ describe("across a switch to another build", () => {
       grants: [],
       project: "p-acme",
     });
+  });
+});
+
+/**
+ * The review of FORK-663: a build from before the newest consents words each kept press from a
+ * table without them, so one under `picks` would stop its Settings, Integrations from drawing.
+ */
+describe("a press kept for a consent an earlier build has no words for", () => {
+  const file = () => join(dir, "connector", "connector.json");
+
+  it("is kept apart from the presses that build reads, and reads back in the order they came", () => {
+    let now = 1_000;
+    const keep = () =>
+      new ConnectorStore({
+        dataDir: dir,
+        now: () => {
+          now += 1;
+          return now;
+        },
+      });
+    const store = keep();
+    store.ensure("kiosk", { abilities: ["read"], grants: [] });
+    for (const kind of ["merge", "secrets", "danger", "app", "standing", "connector"] as const)
+      store.pick("kiosk", { card: `card-${kind}`, action: "go", label: "Go", kind });
+
+    const kept = JSON.parse(readFileSync(file(), "utf8")).services[0];
+    expect(kept.picks.map((one: { kind: string }) => one.kind)).toEqual(["merge", "danger"]);
+    expect(
+      keep()
+        .views()[0]
+        ?.picks.map((one) => one.kind),
+    ).toEqual(["merge", "secrets", "danger", "app", "standing", "connector"]);
   });
 });
 

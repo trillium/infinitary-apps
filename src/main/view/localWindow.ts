@@ -12,7 +12,7 @@ import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc
 import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
-import { askOf } from "../windowRuns";
+import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { WindowScreens } from "./windowScreens";
 
@@ -126,7 +126,7 @@ export class LocalWindow {
             payload,
             LOCAL_CLIENT,
             async (asked, args) => {
-              if (asked === "inf:window:run" || asked === "inf:window:commands") {
+              if (isPageAsk(asked)) {
                 if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
                 return options.windowRuns(askOf(asked, args));
               }

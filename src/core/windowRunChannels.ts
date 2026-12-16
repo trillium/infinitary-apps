@@ -1,3 +1,5 @@
+import type { ShellEffect } from "@shared/cards";
+import { CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { isPhoneSystem } from "@shared/deviceNames";
 import { deviceNamed } from "@shared/devices";
 import {
@@ -19,6 +21,9 @@ import { NoWindow, type ViewWindows } from "./viewWindows";
 
 /** A window or phone that takes a run for a target or another screen (`window-run-screens.md`). */
 export const WINDOW_RUN_SCREENS = contractChange(WINDOW_RUN_SCREENS_CHANGE);
+
+/** A window that takes what a connected program's press opens (`connector-every-button.md`). */
+const PRESS_OPENS = contractChange(CONNECTOR_EVERY_BUTTON);
 
 /** A computer or phone the first mate is connected to, as a screen names one. */
 export type ScreenDevice = { id: string; name: string; ownName?: string; system?: string };
@@ -94,6 +99,32 @@ function notReached(error: unknown, screen: Screen): string | null {
   )
     return WINDOW_RUN_WORDS.notOpen(screen.label);
   return null;
+}
+
+/**
+ * Hands what a connected program's press opens to the window on this
+ * computer, or with null asks whether one is there to take it. Every failure
+ * is an answer in words, since by the time an effect is handed on its press
+ * has run and cannot be refused.
+ */
+export function openHere(viewWindows: ViewWindows) {
+  return async (effect: ShellEffect | null): Promise<WindowRunResult> => {
+    const screen = { device: THIS_WINDOW, label: THIS_WINDOW.name };
+    try {
+      const { result } = await viewWindows.ask(
+        screen.device,
+        "inf:window:open",
+        [effect],
+        undefined,
+        { change: PRESS_OPENS },
+      );
+      return windowRunResultSchema.parse(result);
+    } catch (error) {
+      const words = notReached(error, screen);
+      if (words !== null) return { ran: false, why: "closed", message: words };
+      return { ran: false, message: error instanceof Error ? error.message : String(error) };
+    }
+  };
 }
 
 /**

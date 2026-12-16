@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
-import type { PastCard } from "@shared/cards";
+import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
   type ChatTagKind,
@@ -10,6 +10,7 @@ import {
   type ConnectorAbility,
   type ConsentKind,
 } from "@shared/connector";
+import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
@@ -24,7 +25,7 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
-import { ConnectorGrantRefused } from "./grants";
+import { ConnectorGrantRefused, needsWindow } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
@@ -44,6 +45,11 @@ export type ConnectorHost = {
   note: (text: string, source: string) => unknown;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
+  /**
+   * Hands what a press opens to Infinitary's window on this computer, or with
+   * null asks whether one is there (`openHere` in `../windowRunChannels.ts`).
+   */
+  opens: (effect: ShellEffect | null) => Promise<WindowRunResult>;
   /** Waits `ms` milliseconds; a press waits `PRESS_SHOWN_MS` this way while the screens draw it. */
   wait?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -83,7 +89,7 @@ export type Card = {
     default?: boolean;
     danger?: boolean;
     until?: unknown;
-    effect?: { kind: string };
+    effect?: CardAction["effect"];
   }[];
 };
 
@@ -647,13 +653,22 @@ export class ConnectorTools {
       ...(input.files?.length ? { files: input.files } : {}),
       ...(input.images?.length ? { images: input.images } : {}),
     };
+    // Asked only of a press the gate will let through, so a program that lacks a
+    // consent hears of that first, and its pick is kept.
+    if (needsWindow(button) && !this.host.holds(open.id).has(button.id)) {
+      const there = await this.host.opens(null);
+      if (!there.ran)
+        throw new ToolRefused(
+          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Open Infinitary there, then press it again.`,
+        );
+    }
     // Every screen that shows the card draws the press first, so the captain
     // sees which button the service pressed before the card leaves
     // (docs/screens.md, "A program's press").
     const screens = this.host.screens;
     const drawn = screens?.press(open.id, button.id) ?? "none";
     if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
-    let result: { refusal?: string; effect?: { target?: string } };
+    let result: InvokeResponse<"inf:cards:act">;
     try {
       result = (await this.host.dispatch("inf:cards:act", [
         open.id,
@@ -661,24 +676,33 @@ export class ConnectorTools {
         "chrome",
         answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
         { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-      ])) as { refusal?: string; effect?: { target?: string } };
+      ])) as InvokeResponse<"inf:cards:act">;
     } finally {
       // After the act's own card push, so a card the press closed is gone
       // before its button would be drawn unpressed.
       if (drawn !== "none") screens?.release(open.id, button.id);
     }
     if (result.refusal) throw new ToolRefused(result.refusal);
+    const opened = result.effect ? await this.openedWords(result.effect) : undefined;
     const now = await this.stateOf(open.id, caller.service);
     return {
       card: open.id,
       pressed: button.label,
-      ...(result.effect?.target
-        ? {
-            window: `This button opens ${result.effect.target} in Infinitary's window; open it there.`,
-          }
-        : {}),
+      ...(opened ? { window: opened } : {}),
       now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
     };
+  }
+
+  /**
+   * Hands what a press opens to the window and says what came of it. The page
+   * is named by its target alone: the effect can carry a card page's private
+   * address or the name of a token's account, which are the window's to use.
+   */
+  private async openedWords(effect: ShellEffect): Promise<string> {
+    const { ran, message } = await this.host.opens(effect);
+    return ran
+      ? `This button opened ${effect.target} in Infinitary's window on the first mate's computer.`
+      : `This button also opens ${effect.target} in Infinitary's window on the first mate's computer, and the window did not say it opened: ${message} Open it there if it has not.`;
   }
 
   /**
@@ -1375,7 +1399,7 @@ export class ConnectorTools {
           )
             throw new ConnectorGrantRefused(
               caller.service,
-              "danger",
+              ["danger"],
               input.key,
               input.button,
               input.button === "stop" ? "Stop task" : "Drop task",
@@ -1569,7 +1593,7 @@ export class ConnectorTools {
           card: error.card,
           action: error.action,
           label: error.label,
-          kind: error.kind,
+          kind: error.lacks[0],
         });
       throw error;
     }

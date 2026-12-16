@@ -137,6 +137,29 @@ export function windowOnlyReason(action: Pick<CardAction, "effect">): WindowOnly
   return place === "typed" || place === "password" ? place : undefined;
 }
 
+/**
+ * The host operations that leave their work to a page the window opens
+ * (`HostOps.runHostOp`): a saved reset needs it only when Codex must sign in
+ * first, which is not known until the press runs.
+ */
+const OPENS_PAGE: ReadonlySet<string> = new Set<(typeof HOST_OPS)[number]>([
+  "restore-account",
+  "mint-setup-token",
+  "use-saved-reset",
+  "use-saved-resets",
+  "open-card-page",
+]);
+
+/**
+ * Whether a press does its work through a page Infinitary's window opens, so
+ * with no window there to open it the press would only close the card. A
+ * task's browser passes to the captain without the window, which only shows it.
+ */
+export function needsWindow(action: Pick<CardAction, "effect">): boolean {
+  if (action.effect?.kind === "open") return action.effect.target !== "browser";
+  return action.effect?.kind === "host" && OPENS_PAGE.has(action.effect.op);
+}
+
 // i18n-exempt: the refusal goes back to the connected program in English
 const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
   typed:
@@ -157,11 +180,18 @@ export class ConnectorWindowOnly extends Error {
   }
 }
 
+// The refusal is English whatever language the app speaks, so its lists are too.
+const any = (words: readonly string[]) =>
+  new Intl.ListFormat("en", { type: "disjunction" }).format(words);
+const all = (words: readonly string[]) =>
+  new Intl.ListFormat("en", { type: "conjunction" }).format(words);
+
 /** A press the service's grants do not cover: kept as its pick, never run. */
 export class ConnectorGrantRefused extends Error {
   constructor(
     readonly service: string,
-    readonly kind: ConsentKind,
+    /** Every consent the press asks for and the service lacks, at least one. */
+    readonly lacks: readonly [ConsentKind, ...ConsentKind[]],
     readonly card: string,
     readonly action: string,
     readonly label: string,
@@ -172,10 +202,10 @@ export class ConnectorGrantRefused extends Error {
       ? // i18n-exempt: the refusal goes back to the connected program in English
         `${service} is limited to one project there, and a limited program holds no consent.`
       : // i18n-exempt: the refusal goes back to the connected program in English
-        `To let ${service} press such a button itself, tick "${KIND_WORDS[kind]()}" for it there.`;
+        `To let ${service} press such a button itself, tick ${all(lacks.map((kind) => `"${KIND_WORDS[kind]()}"`))} for it there.`;
     // i18n-exempt: the refusal goes back to the connected program in English
     super(
-      `${service} holds no ${kind} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click. ${allow}`,
+      `${service} holds no ${any(lacks)} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click. ${allow}`,
     );
   }
 }

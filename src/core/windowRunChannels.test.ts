@@ -1,9 +1,10 @@
+import type { ShellEffect } from "@shared/cards";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { NoWindow, type ViewWindows } from "./viewWindows";
-import { resolveScreen, windowRunChannels } from "./windowRunChannels";
+import { openHere, resolveScreen, windowRunChannels } from "./windowRunChannels";
 
 /**
  * `window run --on` reaches the screen it names (the approved plan for
@@ -188,5 +189,48 @@ describe("running a command on a screen", () => {
     await expect(shut["inf:window:commands"]("mini")).rejects.toThrow(
       WINDOW_RUN_WORDS.notReached("mini"),
     );
+  });
+});
+
+/**
+ * The review of FORK-663: a connected program's press on a button that opens a page does what the
+ * captain's click does, in the window on the first mate's own computer.
+ */
+describe("opening what a connected program's press opens", () => {
+  const effect: ShellEffect = { kind: "open", target: "subscriptions", addAccount: "anthropic" };
+
+  it("hands it to this computer's window, and only to one whose build opens it", async () => {
+    const asked: unknown[][] = [];
+    const open = openHere({
+      ask: async (...words: unknown[]) => {
+        asked.push(words);
+        return { result: { ran: true, message: "ran" } };
+      },
+    } as unknown as ViewWindows);
+
+    expect(await open(null)).toMatchObject({ ran: true });
+    expect(await open(effect)).toMatchObject({ ran: true });
+
+    const here = expect.objectContaining({ deviceId: LOCAL_CLIENT });
+    const knows = { change: "connector-every-button" };
+    expect(asked).toEqual([
+      [here, "inf:window:open", [null], undefined, knows],
+      [here, "inf:window:open", [effect], undefined, knows],
+    ]);
+  });
+
+  it("answers in words, never a failure, when the window is closed or the ask breaks off", async () => {
+    const failing = (error: Error) =>
+      openHere({ ask: () => Promise.reject(error) } as unknown as ViewWindows);
+
+    expect(await failing(new NoWindow(WINDOW_ASK_WORDS.noWindow("this computer")))(null)).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("this computer"),
+    });
+    expect(await failing(new Error("The page was refused."))(effect)).toEqual({
+      ran: false,
+      message: "The page was refused.",
+    });
   });
 });

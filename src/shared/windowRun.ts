@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shellEffectSchema } from "./cards";
 import { type CommandId, commandEntry, isPanelCommandId, type PanelCommand } from "./keyboard";
 
 /**
@@ -22,6 +23,8 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
     dry: z.boolean().optional(),
   }),
   z.strictObject({ kind: z.literal("list"), screen: z.literal("browser").optional() }),
+  /** Do what a connected program's press opens, or with no effect say whether the window is there to. */
+  z.strictObject({ kind: z.literal("open"), effect: shellEffectSchema.optional() }),
 ]);
 export type WindowRunAsk = z.infer<typeof windowRunAskSchema>;
 

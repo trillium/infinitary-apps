@@ -10,6 +10,7 @@ import {
   type ConnectorServiceView,
   type ConnectorTick,
   type ConsentKind,
+  EVERY_BUTTON_KINDS,
 } from "@shared/connector";
 import { CONNECTOR_NAME } from "@shared/through";
 
@@ -116,7 +117,7 @@ type Service = {
   channels: Record<string, Channel>;
 };
 
-type KeptService = Service & { clientAbilities?: ConnectorAbility[] };
+type KeptService = Service & { clientAbilities?: ConnectorAbility[]; everyButtonPicks?: Pick[] };
 
 type Kept = { version: 1; services: KeptService[] };
 
@@ -126,10 +127,28 @@ type Kept = { version: 1; services: KeptService[] };
  * build reads those two, but a build from before the limit drops `project`,
  * so it would otherwise serve a client every project's cards
  * (docs/saved-data-compatibility.md, "A connected program's one-project limit").
+ * A press kept for one of `EVERY_BUTTON_KINDS` goes under `everyButtonPicks`:
+ * a build from before those consents has no words for them, and its Settings,
+ * Integrations fails on a press it cannot name.
  */
 function keptOf(service: Service): KeptService {
-  if (!service.project) return service;
-  return { ...service, abilities: [], grants: [], clientAbilities: service.abilities };
+  const newer = service.picks.filter((pick) => isEveryButton(pick.kind));
+  return {
+    ...service,
+    ...(service.project ? { abilities: [], grants: [], clientAbilities: service.abilities } : {}),
+    picks: service.picks.filter((pick) => !isEveryButton(pick.kind)),
+    ...(newer.length > 0 ? { everyButtonPicks: newer } : {}),
+  };
+}
+
+const isEveryButton = (kind: ConsentKind) =>
+  (EVERY_BUTTON_KINDS as readonly ConsentKind[]).includes(kind);
+
+/** The presses a file holds, without one for a consent this build has no words for. */
+function picksOf(value: unknown): Pick[] {
+  return Array.isArray(value)
+    ? (value as Pick[]).filter((one) => CONSENT_KINDS.includes(one?.kind))
+    : [];
 }
 
 function listOf<T extends string>(value: unknown, known: readonly T[]): T[] {
@@ -168,7 +187,9 @@ function serviceOf(raw: unknown): Service | undefined {
     ...(typeof one.connectedAt === "number" ? { connectedAt: one.connectedAt } : {}),
     ...(typeof one.lastUsedAt === "number" ? { lastUsedAt: one.lastUsedAt } : {}),
     ...(typeof one.card === "string" ? { card: one.card } : {}),
-    picks: Array.isArray(one.picks) ? (one.picks as Pick[]).slice(-PICKS_KEPT) : [],
+    picks: [...picksOf(one.picks), ...picksOf(one.everyButtonPicks)]
+      .sort((a, b) => a.at - b.at)
+      .slice(-PICKS_KEPT),
     channels:
       one.channels && typeof one.channels === "object"
         ? (one.channels as Record<string, Channel>)

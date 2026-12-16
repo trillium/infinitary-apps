@@ -205,7 +205,7 @@ it("heads the first prompt with the crew's instructions, and again only after th
   const session = await start();
   await session.prompt("first");
   await session.prompt("second");
-  session.serveInstructions({ text: "Never open a browser.", sha: "s2", revision: 2 });
+  session.serveInstructions({ text: "Never open a browser.", sha: "s2" });
   await session.prompt("third");
   const [first, second, third] = prompts(log());
   expect(first?.[0]).toContain("You are a crewmate. Report with report.");
@@ -238,7 +238,7 @@ it("lists each app tool with its fields (approved OpenCode plan)", async () => {
     label: "Report",
     description: "Report to the first mate.",
     parameters,
-    run: async () => ({ content: [{ type: "text", text: "ok" }], details: {} }),
+    run: async () => ({ content: [{ type: "text" as const, text: "ok" }], details: {} }),
   };
   const { start, log } = setUp({}, { tools: [tool] });
   await start();

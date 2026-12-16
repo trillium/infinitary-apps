@@ -125,8 +125,8 @@
 
 /*
  * Opening: each pill glides from where the pill was to its place, its
- * counts a beat after; closing plays it back. Zero durations (reduced
- * motion) make both a cut.
+ * counts a beat after; closing plays it back. Reduced motion makes both a
+ * cut.
  */
 [data-project-focus="open"] .fm-pf-slide {
   animation: fm-pf-in var(--dur-med) var(--ease-out) both;
@@ -136,6 +136,17 @@
 [data-project-focus="open"] .fm-pf-slide .fm-pf-n {
   animation: fm-pf-fade var(--dur-fast) var(--ease-drift) both;
   animation-delay: calc(var(--pf-delay, 0ms) + var(--dur-fast));
+}
+
+/*
+ * The duration tokens read zero here, but not the delays: a pill waiting for
+ * its turn would lie unseen over the pill it opens out of and take its taps.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-project-focus="open"] .fm-pf-slide,
+  [data-project-focus="open"] .fm-pf-slide .fm-pf-n {
+    animation: none;
+  }
 }
 
 [data-project-focus="closing"] .fm-pf-slide {

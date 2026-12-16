@@ -87,6 +87,22 @@ const inRow = () =>
     .map((pill) => pill.dataset.projectFocusOption)
     .slice(1);
 
+/**
+ * Resolves as the row opens, before the page draws a frame. Reduced motion
+ * makes opening a cut (the design skill's ProjectFocus page), so every pill is
+ * in its place by then: a pill still waiting for its glide lies unseen over
+ * All projects and takes its taps.
+ */
+function opensRow(): Promise<void> {
+  return new Promise((resolve) => {
+    new MutationObserver((_, watch) => {
+      if (phase() !== "open") return;
+      watch.disconnect();
+      resolve();
+    }).observe(one("[data-project-focus]"), { attributeFilter: ["data-project-focus"] });
+  });
+}
+
 async function openRow() {
   await press("[data-project-focus-pill]");
   await expect.poll(phase).toBe("open");
@@ -252,9 +268,10 @@ test("on a phone's page every control of the open project row can be tapped besi
   await page.viewport(PHONE.width, PHONE.height);
   await commands.emulateReducedMotion("reduce");
   await expect.poll(() => buttons().length).toBe(held + 2);
+  const open = opensRow();
   one("[data-project-focus-pill]").click();
-  await expect.poll(phase).toBe("open");
-  readsWhole("beside the reduced motion badge");
+  await open;
+  readsWhole("beside the reduced motion badge, the moment it opens");
   expect(buttons().filter(shown)).toEqual([]);
 
   expect([...new Set(bridge.unanswered)]).toEqual([]);

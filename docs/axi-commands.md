@@ -229,6 +229,46 @@ A request id or source is one word of letters, digits and `._:@/+-`, at most 128
 A script written for the old inbox may name the inbox's folder, `<data>/integrations/inbox`, in `INFINITARY_INBOX`; when `INFINITARY_DATA` names no data folder, the launcher takes the one above it.
 Each run of the old name keeps when it ran and from which working folder in the inbox's folder (`old-name.json`), and the Infinitary command box in Settings shows that one line, so the captain sees what still runs it before retiring it, and a recorded run raises a card, once per folder, that the next version removes the name (`docs/integrations.md`, "The inbox").
 
+## Infinitary over HTTP
+
+The door `infinitary-axi` enters through also answers plain JSON, so a program of the person's reaches every request the command's `api` reaches without a shell or the launcher (`src/core/axi/httpCommands.ts`).
+It is the same door, at the same address: TLS 1.3 on this computer's loopback, the door's own key pinned by `pin`, the key from `local-door/key` in the header `x-infinitary-local-key`, and no `Origin` ("Infinitary from your terminal" above; `docs/connection.md`, "The local door").
+A request is JSON when it is a GET, or a POST whose `content-type` is `application/json`; the launcher always posts form fields, so the two never meet.
+
+- `POST /command` takes one request as a view sends it on its socket, an `invoke` frame: `{"channel": "inf:tasks:detail", "args": ["FORK-1"]}`, with the frame's `t: "invoke"` and an `id` allowed, `args` left off for none.
+  It answers as the socket's `result` does, the `id` echoed: `{"ok": true, "value": ...}` with 200, or `{"ok": false, "error": "...", "code": "..."}`.
+- `GET /command` lists every request a POST reaches, as `api list` does: `{"ok": true, "actions": [{"channel", "effect", "args"}]}`, where `effect` is `read` or `change` and `args` how many arguments it takes.
+  `GET /command?channel=<channel>` names one request's arguments, as `api show` does: `{"ok": true, "action": {"channel", "effect", "required", "args": [{"position", "type", "rule"}]}}`.
+
+Nothing about who asks or what they reach is new: the door refuses a web page (403) and a wrong or old key (401) before it reads the body, tells the crew's programs from the person's and reads the command's switch as for the command ("The crew's programs" below), and hands the request to the same captain's tool, which counts and parses the arguments against the published contract and sends them as the captain, recorded `through: "command"` as `api` records it.
+So its reach is the command's: not a computer's work, not Secrets, not what only a window or the window's program asks, and only reads for the crew once the captain lets the crew run it.
+A window app's own door answers it the same way, with the requests that window reaches ("The window's own door" in `docs/connection.md`).
+
+| Status | `code` | When |
+| --- | --- | --- |
+| 200 | none | The answer. |
+| 400 | `VALIDATION_ERROR` | A body that is not JSON or not one request, or arguments the contract refuses, naming the argument. |
+| 401 | `NO_CHANNEL` | A wrong, missing or old key. |
+| 403 | `NO_CHANNEL` or `REFUSED` | A request with an `Origin`; the command's switch off; the crew while Let the crew run it is off. |
+| 405 | `NO_CHANNEL` | Any method but GET and POST. |
+| 413 | `VALIDATION_ERROR` | A body past 1 MiB. |
+| 422 | `REFUSED` | The app's own refusal, such as a request the command does not reach. |
+| 503 | `NO_CHANNEL` | A window app's door with no window open. |
+
+With `$D` the data folder (`~/Library/Application Support/infinitary` on a Mac), a shell of the person's sends one as the launcher does: `pin` is base64url, which curl reads as standard base64 with its padding, and the key goes in a header file so it rides no command line.
+
+```sh
+pin=$(tr '_-' '/+' <"$D/local-door/pin"); while [ $((${#pin} % 4)) -ne 0 ]; do pin="$pin="; done
+header=$(mktemp); printf 'x-infinitary-local-key: %s\n' "$(cat "$D/local-door/key")" >"$header"
+curl -q -s --noproxy '*' --insecure --pinnedpubkey "sha256//$pin" -H @"$header" \
+  -H 'content-type: application/json' -d '{"channel":"inf:tasks:detail","args":["FORK-1"]}' \
+  "https://$(cat "$D/local-door/address")/command"
+rm -f "$header"
+```
+
+Each start of the app is a new port and a new key, so a program reads the three files again after a 401 or a refused connection.
+Pushes are not served here; `infinitary-axi watch` reads them.
+
 ## The crew's programs
 
 `infinitary-axi` acts as the captain, so the door tells the crew's programs from the person's (INF-3901) and answers them only as far as the captain allows.
@@ -335,6 +375,7 @@ A bridged call, its answers and its refusals, a page notice drained into its ans
 `channel.test.ts` runs the real launcher with `sh` and the system's curl against the real channel and the bundled command process: only the browser the key names is reached, the key file is 0600 in a 0700 folder and never in the environment, a forged, missing or revoked key reaches nothing, a request naming another host or carrying an origin is refused even with the task's key, the keys' folder is emptied when a channel opens and closes, refusals and malformed asks keep their exit codes, help and `-v` need no task, and a command past its shell's limit, counted from when the shell started while it can still answer, answers `running`, the next command `BUSY`, and the next look the kept answer, the action sent once.
 A click that finishes after that start-counted deadline and before the receipt-counted one answers `running`, a finished kept answer is given even when the later command's deadline has passed, a request that arrives after the limit has run out counts from receipt, and a start after receipt does not extend the limit.
 A command whose app is held up from before the channel's deadline until after Pi's limit still answers `running` through Pi's own shell, not as a background job.
+`httpCommands.test.ts` holds the HTTP surface over a stand-in tool: an `invoke` frame sent and answered as a `result`, the listing, each malformed body refused with 400 before anything is sent, 400 and 422 for the two kinds of refusal, 413 past the limit, the door's refusals in JSON, and the launcher's form posts left to their text answers.
 `captainCommands.test.ts` runs `infinitary-axi` through the real launcher by `sh` with the system's curl, the local door's pinned TLS, the bundled command process and the whole core: the home view, cards, a task and the contract read as the captain, a card's button pressed by `card act`, a card snoozed by `card act <id> snooze` with its time named and refused when unknown, and by `api` and recorded `through: "command"` with the record's line saying so while a window click is not, a thread reply, a card's choice and a message from the command marked while the window's are not, a missing button exiting 2, a closed card closed again answering `already`, `say` reaching the first mate's last turn, `watch` printing a change after its cursor and answering an old one `reloaded`, a malformed ask exiting 2, `setup` writing and checking its skill, only the door's key admitted and a task's shell refused, a crewmate's shell refused at the door with its task's key cleared and nothing pressed while the person's own shell presses the same button, a program a crewmate's job shell left running with `&` or nohup refused after the shell ended until its task closes, the same from a shell started the way the Claude client starts one with the client's settings a Claude crewmate's session gives it, the switch turning it off, and the old name answering with its notice and keeping `note`.
 `windowDoor.integration.test.ts` runs the launcher against a controlling Mac's own door: a window verb answered with nothing relayed, each other verb relayed, a program under the work run, the app or a left-running crewmate shell refused, the switch off refusing every verb, and no window open.
 `shellGroups.test.ts` holds a shell's group as the crew's after the shell ended until its task closes, a group number reused after the shell ended as another group's, and a reused group number as its new shell's alone; for a Claude crewmate's shell, a group kept by its leader's birth stamp, still the crew's after the shell ended and not once another program took the number, the group of a shell that started the program as its child, and none kept for a program the app did not start or one that neither it nor its parent leads a group for.

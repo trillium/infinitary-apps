@@ -13,8 +13,9 @@ import {
   type Refusal,
   UNREAD,
 } from "@core/axi/commandDoor";
+import { answerHttpCommand } from "@core/axi/httpCommands";
 import type { CaptainOpInput, InboxOpInput } from "@core/axi/protocol";
-import { refusedCommand } from "@core/connection/commandAdmission";
+import { isJsonCommand, refusedCommand, writeJson } from "@core/connection/commandAdmission";
 import { type OpenLocalDoor, openLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
@@ -173,25 +174,32 @@ export class WindowDoor {
     const refusal = await this.refusal(request);
     if (refusal === "no-window") {
       request.resume();
+      if (isJsonCommand(request)) {
+        writeJson(response, 503, {
+          ok: false,
+          error: COMMAND_RELAY_WORDS.notOpen,
+          code: "NO_CHANNEL",
+        });
+        return;
+      }
       // i18n-exempt: a terminal answer to the command, which the first mate's own door words the same way
       response
         .writeHead(200, { "content-type": "text/plain; charset=utf-8" })
         .end(`1\nerror: ${COMMAND_RELAY_WORDS.notOpen}\ncode: NO_CHANNEL\n`);
       return;
     }
-    await this.options.channel.person(
-      request,
-      response,
-      refusal ?? {
-        captain: this.tool,
-        inbox: {
-          note: (input) => this.inbox("inbox.note", input),
-          receipts: (after) => this.inbox("inbox.receipts", { after }),
-          // The old name's last use is the first mate's record, which this door never writes.
-          oldNameRan: () => {},
-        },
+    const tools: Parameters<AxiChannel["person"]>[2] = refusal ?? {
+      captain: this.tool,
+      inbox: {
+        note: (input) => this.inbox("inbox.note", input),
+        receipts: (after) => this.inbox("inbox.receipts", { after }),
+        // The old name's last use is the first mate's record, which this door never writes.
+        oldNameRan: () => {},
       },
-    );
+    };
+    // A program's plain JSON (docs/axi-commands.md, "Infinitary over HTTP"): the same tools.
+    if (isJsonCommand(request)) await answerHttpCommand(request, response, tools);
+    else await this.options.channel.person(request, response, tools);
   }
 
   /**

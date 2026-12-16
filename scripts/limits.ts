@@ -367,6 +367,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "four of GitHub's issue bodies; refused in words: the body file is too long to read",
     ),
   },
+  "src/core/axi/httpCommands.ts": {
+    HTTP_COMMAND_MAX_BYTES: physical(
+      "answered 413 in words naming 1 MiB, the bound the launcher's arguments keep; send a smaller request",
+    ),
+  },
   "src/core/secrets/bringReaders.ts": {
     BRING_VALUE_MAX_BYTES: outside(
       "Automic Vault holds at most 1 MiB per secret; a larger value arrives unticked as too large and stays where it is",

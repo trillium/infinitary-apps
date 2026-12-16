@@ -97,6 +97,7 @@ const stuck = [
   "axi-version",
   "axi-snooze",
   "axi-let",
+  "axi-http",
 ] as const;
 
 beforeAll(async () => {
@@ -631,6 +632,117 @@ describe("infinitary-axi", () => {
     // Nothing only a window asks is listed, such as this computer's own window saying it is open.
     const names = new Set(listed.channels.map((row) => row.channel));
     expect([...VIEWER_CHANNELS].filter((channel) => names.has(channel))).toEqual([]);
+  });
+
+  it("answers a program's plain JSON with the command's reach, marks and refusals (Infinitary over HTTP)", async () => {
+    const door = readLocalDoor(core.paths.localDoorDir);
+    if (!door) throw new Error("no local door");
+    const [host, port] = door.address.split(":");
+    const http = (
+      method: "GET" | "POST",
+      path: string,
+      body?: unknown,
+      headers: Record<string, string> = {},
+    ) =>
+      new Promise<{ status: number; body: Record<string, unknown> }>((done, fail) => {
+        const request = httpsRequest(
+          {
+            host,
+            port: Number(port),
+            method,
+            path,
+            rejectUnauthorized: false,
+            headers: {
+              [LOCAL_DOOR_KEY_HEADER]: door.key,
+              ...(body === undefined ? {} : { "content-type": "application/json" }),
+              ...headers,
+            },
+          },
+          (response) => {
+            let text = "";
+            response.on("data", (chunk: Buffer) => {
+              text += chunk.toString("utf8");
+            });
+            response.on("end", () =>
+              done({ status: response.statusCode ?? 0, body: JSON.parse(text) }),
+            );
+          },
+        );
+        request.on("error", fail);
+        request.end(body === undefined ? undefined : JSON.stringify(body));
+      });
+
+    // GET lists exactly what `api list` lists, and names one request's arguments.
+    const fromTheCommand = answer((await run(["api", "list"])).stdout) as {
+      channels: { channel: string }[];
+    };
+    const listed = await http("GET", COMMAND_PATH);
+    expect(listed.status).toBe(200);
+    expect((listed.body.actions as { channel: string }[]).map((row) => row.channel)).toEqual(
+      fromTheCommand.channels.map((row) => row.channel),
+    );
+    const one = await http("GET", `${COMMAND_PATH}?channel=inf%3Atasks%3Adetail`);
+    expect(one.body).toMatchObject({
+      ok: true,
+      action: { channel: "inf:tasks:detail", effect: "read", required: 1 },
+    });
+
+    // A read as the socket's invoke frame names it, answered as its result is.
+    const key = core.services.tasks.get("axi-http")?.key;
+    if (!key) throw new Error("the stuck task has no key");
+    const read = await http("POST", COMMAND_PATH, {
+      t: "invoke",
+      id: 1,
+      channel: "inf:tasks:detail",
+      args: ["axi-http"],
+    });
+    expect(read).toMatchObject({
+      status: 200,
+      body: { id: 1, ok: true, value: { key, title: "Tidy axi-http" } },
+    });
+    const malformed = await http("POST", COMMAND_PATH, { channel: "inf:tasks:detail" });
+    expect(malformed.status).toBe(400);
+    expect(malformed.body.error).toContain("inf:tasks:detail takes 1 argument, 0 given");
+
+    // What the command does not reach, such as what only a window asks, is never sent on.
+    sent.length = 0;
+    const windowOnly = await http("POST", COMMAND_PATH, { channel: [...VIEWER_CHANNELS][0] });
+    expect(windowOnly).toMatchObject({ status: 422, body: { ok: false, code: "REFUSED" } });
+    expect(sent).toEqual([]);
+
+    // A change is the captain's, recorded as from the command, as `api` records it.
+    const cardId = "card-stall-axi-http";
+    const button = core.services.supervisor.cards.snapshot().find((card) => card.id === cardId)
+      ?.actions[0];
+    if (!button) throw new Error("the stall card has no button");
+    const pressed = await http("POST", COMMAND_PATH, {
+      channel: "inf:cards:act",
+      args: [cardId, button.id, "chrome"],
+    });
+    expect(pressed).toMatchObject({ status: 200, body: { ok: true } });
+    expect(
+      core.services.tasks
+        .timeline("axi-http")
+        .filter((event) => event.kind === "card_resolved")
+        .at(-1),
+    ).toMatchObject({ actor: "captain", data: { through: "command" } });
+
+    // The door's own refusals: a wrong key, a web page, and the crew while Let the crew run it is off.
+    sent.length = 0;
+    const wrong = await http("GET", COMMAND_PATH, undefined, {
+      [LOCAL_DOOR_KEY_HEADER]: "0".repeat(64),
+    });
+    expect(wrong).toMatchObject({ status: 401, body: { ok: false, code: "NO_CHANNEL" } });
+    const page = await http("GET", COMMAND_PATH, undefined, { origin: "https://example.com" });
+    expect(page.status).toBe(403);
+    const crew = await http(
+      "POST",
+      COMMAND_PATH,
+      { channel: "inf:tasks:detail", args: ["axi-http"] },
+      { [AXI_KEY_HEADER]: "a task's key" },
+    );
+    expect(crew).toMatchObject({ status: 403, body: { ok: false, error: CREW_REFUSED } });
+    expect(sent).toEqual([]);
   });
 
   it("refuses a crewmate's shell at the door, even with the task's key cleared", async () => {

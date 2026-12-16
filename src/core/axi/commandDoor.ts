@@ -11,6 +11,7 @@ import { cutText } from "@shared/textCut";
 import { zodRefusal } from "@shared/zodRefusal";
 import { z } from "zod";
 import { asTheCommand } from "../askedFromTheCommand";
+import { isJsonCommand } from "../connection/commandAdmission";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
 import type { Connector } from "../connector/connector";
 import { type CoreDispatch, VIEWER_CHANNELS } from "../dispatcher";
@@ -20,6 +21,7 @@ import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
 import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
 import type { CommandRelay } from "./commandRelay";
+import { answerHttpCommand } from "./httpCommands";
 import {
   AXI_CREW_HEADER,
   AXI_KEY_HEADER,
@@ -408,6 +410,9 @@ export class CommandDoor {
                       : INBOX_OFF_HELP,
                   }
                 : { captain: asker.crew ? this.crewTool : this.tool, inbox: inbox.door };
+        // A program's plain JSON (docs/axi-commands.md, "Infinitary over HTTP"):
+        // the same asker, switch and tools, answered without a command process.
+        if (isJsonCommand(request)) return answerHttpCommand(request, response, tools);
         return this.options.channel.person(request, response, tools);
       });
   };

@@ -189,7 +189,10 @@ describe("Infinitary over HTTP", () => {
 
   it("answers a body past its limit with 413", async () => {
     const port = await door({ captain: standIn([]) });
-    const long = JSON.stringify({ channel: "inf:cards", args: ["x".repeat(HTTP_COMMAND_MAX_BYTES)] });
+    const long = JSON.stringify({
+      channel: "inf:cards",
+      args: ["x".repeat(HTTP_COMMAND_MAX_BYTES)],
+    });
     const reply = await ask(port, { body: long });
     expect(reply).toMatchObject({ status: 413, body: { ok: false, code: "VALIDATION_ERROR" } });
   });
@@ -215,9 +218,10 @@ describe("Infinitary over HTTP", () => {
       body: { ok: false, code: "NO_CHANNEL" },
     });
     expect(await ask(port, { method: "GET", key: null })).toMatchObject({ status: 401 });
-    expect(
-      await ask(port, { body, headers: { origin: "https://example.com" } }),
-    ).toMatchObject({ status: 403, body: { ok: false, code: "NO_CHANNEL" } });
+    expect(await ask(port, { body, headers: { origin: "https://example.com" } })).toMatchObject({
+      status: 403,
+      body: { ok: false, code: "NO_CHANNEL" },
+    });
     expect(await ask(port, { method: "PUT", body })).toMatchObject({ status: 405 });
     expect(asked).toEqual([]);
   });

@@ -34,6 +34,7 @@ export function writeJson(
   status: number,
   body: Record<string, unknown>,
 ): void {
+  // i18n-exempt: a header, never a screen
   response
     .writeHead(status, { "content-type": "application/json; charset=utf-8" })
     .end(`${JSON.stringify(body)}\n`);
@@ -56,6 +57,7 @@ export function refusedCommand(
   if (!refusal) return false;
   request.resume();
   if (isJsonCommand(request)) {
+    // i18n-exempt: a header, never a screen
     response.setHeader("Connection", "close");
     writeJson(response, refusal[0], { ok: false, error: refusal[1], code: "NO_CHANNEL" });
     return true;

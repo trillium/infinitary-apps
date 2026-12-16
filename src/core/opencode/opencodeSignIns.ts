@@ -38,10 +38,14 @@ export async function clearSavedSignIns(input: {
   // the statements throw, and no session opens on it.
   const db = new DatabaseSync(input.folder.dbPath);
   try {
+    // i18n-exempt: SQL on the program's database, never shown
     db.exec("PRAGMA secure_delete = ON");
+    // i18n-exempt: SQL, never shown
     db.exec("DELETE FROM credential");
     // A `wellknown` sign-in also names a server to fetch settings from.
+    // i18n-exempt: SQL, never shown
     db.exec("DELETE FROM kv WHERE key = 'wellknown:sources'");
+    // i18n-exempt: SQL, never shown
     db.exec("PRAGMA wal_checkpoint(TRUNCATE)");
   } finally {
     db.close();

@@ -22,6 +22,7 @@ export type OpenCodeFreeModel = {
  * Read 2026-12-13 and checked again 2026-12-14 on OpenCode's models page.
  * MiMo stays: the privacy section names no training exception.
  */
+// i18n-exempt: model names and OpenCode's own privacy words, kept as read
 export const OPENCODE_FREE_MODELS: readonly OpenCodeFreeModel[] = [
   {
     id: "deepseek-v4.1-flash-free",

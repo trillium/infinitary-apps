@@ -411,6 +411,7 @@ export class OpenCodeSession implements ModelSession {
         ? { outcome: { outcome: "selected", optionId: pick.optionId } }
         : { outcome: { outcome: "cancelled" } };
     }
+    // i18n-exempt: an error answered to the program, never shown
     throw new AcpError(-32601, `Infinitary does not answer ${method}.`);
   }
 
@@ -497,7 +498,7 @@ export class OpenCodeSession implements ModelSession {
   }
 
   private endForOther(named: string): void {
-    const words = m.accountsOpenCodeOtherModel({ model: named || "another model" });
+    const words = m.accountsOpenCodeOtherModel({ model: named });
     if (this.turn.kind === "running") {
       this.turn.failure = words;
     }

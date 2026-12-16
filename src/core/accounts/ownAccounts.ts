@@ -14,7 +14,6 @@ import {
   type QuotaWindowView,
 } from "@shared/quota";
 import { AntigravityHome } from "../antigravity/antigravityHome";
-import { OpenCodeHome } from "../opencode/opencodeHome";
 import type { ClaudeAccess } from "../claude/claudeAccess";
 import { claudeCredentialStamp, clearKeychainLock, readClaudeStore } from "../claude/claudeQuota";
 import { type ClientProbe, readTokenLogin } from "../claude/claudeTokenLoginRead";
@@ -25,6 +24,7 @@ import {
   createAccountStore,
 } from "../models/accountStore";
 import { PlanWatch } from "../models/planWatch";
+import { OpenCodeHome } from "../opencode/opencodeHome";
 import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { type AllowanceReaderRun, runAllowanceReader } from "../quota/allowanceReader";

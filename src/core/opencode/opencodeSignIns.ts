@@ -24,7 +24,11 @@ export async function clearSavedSignIns(input: {
   try {
     await acp.request(
       "initialize",
-      { protocolVersion: 1, clientCapabilities: {}, clientInfo: { name: "infinitary", version: "0" } },
+      {
+        protocolVersion: 1,
+        clientCapabilities: {},
+        clientInfo: { name: "infinitary", version: "0" },
+      },
       input.waitMs,
     );
   } finally {

@@ -1,7 +1,6 @@
 import type { CutOff } from "@shared/authFailure";
 import { checkMissingLogin } from "../accounts/loginMissing";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
-import type { OpenCodeHome } from "../opencode/opencodeHome";
 import {
   accessFlagSettings,
   type ResolveClaudeSettings,
@@ -14,6 +13,7 @@ import { createClaudeSessionFactory } from "../claude/session";
 import { accountSessionToken } from "../claude/setupTokens";
 import type { JobManager } from "../jobs/jobManager";
 import type { AccountStore } from "../models/accountStore";
+import type { OpenCodeHome } from "../opencode/opencodeHome";
 import type { AppPaths } from "../paths";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { claudeStoreDirOf } from "../quota/homeQuota";

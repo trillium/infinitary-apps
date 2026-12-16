@@ -91,7 +91,11 @@ export function writeOpenCodeConfig(folder: OpenCodeFolder, modelId: string): vo
       { action: "websearch.use", resource: "*", effect: "deny" },
     ],
   };
-  writeFileSync(join(folder.configDir, OPENCODE_CONFIG_FILE), `${JSON.stringify(body, null, 2)}\n`, {
-    mode: 0o600,
-  });
+  writeFileSync(
+    join(folder.configDir, OPENCODE_CONFIG_FILE),
+    `${JSON.stringify(body, null, 2)}\n`,
+    {
+      mode: 0o600,
+    },
+  );
 }

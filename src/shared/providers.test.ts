@@ -109,7 +109,9 @@ describe("PROVIDER_CATALOG", () => {
 
   it("lets every offered provider run the Firstmate and crew, Claude (W1) and Antigravity (its first mate seat) included", () => {
     for (const entry of PROVIDER_CATALOG) {
-      expect(providerServesRole(entry.id, "firstmate")).toBe(entry.id !== OPENCODE_FREE_PROVIDER_ID);
+      expect(providerServesRole(entry.id, "firstmate")).toBe(
+        entry.id !== OPENCODE_FREE_PROVIDER_ID,
+      );
       expect(providerServesRole(entry.id, "crewmate")).toBe(true);
     }
     expect(providerServesRole(OPENCODE_FREE_PROVIDER_ID, "firstmate")).toBe(false);

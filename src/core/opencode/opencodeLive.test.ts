@@ -15,31 +15,28 @@ import { createOpenCodeSessionFactory } from "./session";
 const LIVE = process.env.INFINITARY_OPENCODE_LIVE === "1";
 const program = resolveOpencodeExecutable(process.env);
 
-it.skipIf(!LIVE || !program)(
-  "asks Hy4 flash Free to reply with the word ready",
-  async () => {
-    const home = mkdtempSync(join(tmpdir(), "infinitary-opencode-live-"));
-    const factory = createOpenCodeSessionFactory({ clientVersion: "live-test" });
-    const session = await factory.open(
-      codingSpec({
-        binding: { backend: "opencode", accountId: "live" },
-        cwd: home,
-        model: { provider: "opencode-free-models", id: "hy4-flash-free" },
-        thinking: "low",
-        instructions: "Reply with the word ready and nothing else.",
-        recordDir: join(home, "record"),
-      }),
-    );
-    const texts: string[] = [];
-    session.subscribe((event) => {
-      if (event.type === "assistant_delta") texts.push(event.text);
-    });
-    try {
-      await session.prompt("Reply with the word ready");
-    } finally {
-      session.dispose();
-      await session.closed();
-    }
-    expect(texts.join("").toLowerCase()).toContain("ready");
-  },
-);
+it.skipIf(!LIVE || !program)("asks Hy4 flash Free to reply with the word ready", async () => {
+  const home = mkdtempSync(join(tmpdir(), "infinitary-opencode-live-"));
+  const factory = createOpenCodeSessionFactory({ clientVersion: "live-test" });
+  const session = await factory.open(
+    codingSpec({
+      binding: { backend: "opencode", accountId: "live" },
+      cwd: home,
+      model: { provider: "opencode-free-models", id: "hy4-flash-free" },
+      thinking: "low",
+      instructions: "Reply with the word ready and nothing else.",
+      recordDir: join(home, "record"),
+    }),
+  );
+  const texts: string[] = [];
+  session.subscribe((event) => {
+    if (event.type === "assistant_delta") texts.push(event.text);
+  });
+  try {
+    await session.prompt("Reply with the word ready");
+  } finally {
+    session.dispose();
+    await session.closed();
+  }
+  expect(texts.join("").toLowerCase()).toContain("ready");
+});

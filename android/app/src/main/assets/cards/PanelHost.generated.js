@@ -19031,6 +19031,417 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use ${name} ${on}`;
   }
+  function accountsOpenCodeFreeLimit(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بلغ حد OpenCode المجاني لـ ${model} حتى يُعاد ضبطه.`;
+      case "de":
+        return `OpenCodes kostenloses Limit für ${model} ist aufgebraucht, bis es sich zurücksetzt.`;
+      case "es":
+        return `El límite gratuito de OpenCode para ${model} se agotó hasta que se restablezca.`;
+      case "fr":
+        return `La limite gratuite d’OpenCode pour ${model} est atteinte jusqu’à sa réinitialisation.`;
+      case "ja":
+        return `${model} の OpenCode の無料枠は、リセットされるまで使い切っています。`;
+      case "ko":
+        return `${model}의 OpenCode 무료 한도를 모두 썼어요. 초기화될 때까지 기다려 주세요.`;
+      case "pt-BR":
+        return `O limite gratuito do OpenCode para ${model} acabou até a redefinição.`;
+      case "ru":
+        return `Бесплатный предел OpenCode для ${model} исчерпан до сброса.`;
+      case "vi":
+        return `Hạn mức miễn phí của OpenCode cho ${model} đã hết cho đến khi được đặt lại.`;
+      case "zh-Hans":
+        return `${model} 的 OpenCode 免费额度已用完，要等到重置后才能再用。`;
+      case "zh-Hant":
+        return `${model} 的 OpenCode 免費額度已用完，要等到重設後才能再用。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé'š ƒŕéé ļîɱîţ ƒöŕ ${model} îš šþéñţ ûñţîļ îţ ŕéšéţš. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode's free limit for ‬${model}‮ is spent until it resets.‬`;
+    }
+    return `OpenCode's free limit for ${model} is spent until it resets.`;
+  }
+  function accountsOpenCodeInstallFirst() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ثبّت OpenCode أولًا`;
+      case "de":
+        return `zuerst OpenCode installieren`;
+      case "es":
+        return `instala OpenCode primero`;
+      case "fr":
+        return `installez OpenCode d’abord`;
+      case "ja":
+        return `先に OpenCode をインストール`;
+      case "ko":
+        return `먼저 OpenCode를 설치하세요`;
+      case "pt-BR":
+        return `instale o OpenCode primeiro`;
+      case "ru":
+        return `сначала установите OpenCode`;
+      case "vi":
+        return `hãy cài OpenCode trước`;
+      case "zh-Hans":
+        return `请先安装 OpenCode`;
+      case "zh-Hant":
+        return `請先安裝 OpenCode`;
+      case "en-XA":
+        return `[îñšţáļļ ÖþéñÇöðé ƒîŕšţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮install OpenCode first‬`;
+    }
+    return `install OpenCode first`;
+  }
+  function accountsOpenCodeInstallLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تثبيت OpenCode`;
+      case "de":
+        return `OpenCode installieren`;
+      case "es":
+        return `Instalar OpenCode`;
+      case "fr":
+        return `Installer OpenCode`;
+      case "ja":
+        return `OpenCode をインストール`;
+      case "ko":
+        return `OpenCode 설치`;
+      case "pt-BR":
+        return `Instalar o OpenCode`;
+      case "ru":
+        return `Установить OpenCode`;
+      case "vi":
+        return `Cài OpenCode`;
+      case "zh-Hans":
+        return `安装 OpenCode`;
+      case "zh-Hant":
+        return `安裝 OpenCode`;
+      case "en-XA":
+        return `[Îñšţáļļ ÖþéñÇöðé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Install OpenCode‬`;
+    }
+    return `Install OpenCode`;
+  }
+  function accountsOpenCodeMissing(input2) {
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `OpenCode غير مثبّت على ${here}. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.`;
+      case "de":
+        return `OpenCode ist auf ${here} nicht installiert. Installiere OpenCode 2.5.1 oder neuer, um kostenlose Modelle zu nutzen, die nicht zum Training verwendet werden.`;
+      case "es":
+        return `OpenCode no está instalado en ${here}. Instala OpenCode 2.5.1 o posterior para usar modelos gratuitos que no se usan para entrenar.`;
+      case "fr":
+        return `OpenCode n’est pas installé sur ${here}. Installez OpenCode 2.5.1 ou plus récent pour exécuter des modèles gratuits qui ne servent pas à l’entraînement.`;
+      case "ja":
+        return `${here} に OpenCode がインストールされていません。学習に使われない無料モデルを実行するには、OpenCode 2.5.1 以降をインストールしてください。`;
+      case "ko":
+        return `${here}에 OpenCode가 설치되어 있지 않아요. 학습에 쓰이지 않는 무료 모델을 실행하려면 OpenCode 2.5.1 이상을 설치하세요.`;
+      case "pt-BR":
+        return `O OpenCode não está instalado em ${here}. Instale o OpenCode 2.5.1 ou posterior para executar modelos gratuitos que não são usados para treinamento.`;
+      case "ru":
+        return `OpenCode не установлен на ${here}. Установите OpenCode 2.5.1 или новее, чтобы запускать бесплатные модели, которые не используются для обучения.`;
+      case "vi":
+        return `OpenCode chưa được cài trên ${here}. Hãy cài OpenCode 2.5.1 trở lên để chạy các mô hình miễn phí không được dùng để huấn luyện.`;
+      case "zh-Hans":
+        return `${here} 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。`;
+      case "zh-Hant":
+        return `${here} 上尚未安裝 OpenCode。請安裝 OpenCode 2.5.1 或更高版本，以執行不用於訓練的免費模型。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé îšñ'ţ îñšţáļļéð öñ ${here}. Îñšţáļļ ÖþéñÇöðé 2.5.1 öŕ ļáţéŕ ţö ŕûñ ƒŕéé ɱöðéļš ţĥáţ áŕé ñöţ ûšéð ƒöŕ ţŕáîñîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode isn't installed on ‬${here}‮. Install OpenCode 2.5.1 or later to run free models that are not used for training.‬`;
+    }
+    return `OpenCode isn't installed on ${here}. Install OpenCode 2.5.1 or later to run free models that are not used for training.`;
+  }
+  function accountsOpenCodeNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.`;
+      case "de":
+        return `OpenCode hat keines der kostenlosen Modelle angeboten, die Infinitary ausführt.`;
+      case "es":
+        return `OpenCode no ofreció ninguno de los modelos gratuitos que Infinitary ejecuta.`;
+      case "fr":
+        return `OpenCode n’a proposé aucun des modèles gratuits qu’Infinitary exécute.`;
+      case "ja":
+        return `OpenCode は、Infinitary が実行する無料モデルを一つも提供しませんでした。`;
+      case "ko":
+        return `OpenCode가 Infinitary가 실행하는 무료 모델을 하나도 제공하지 않았어요.`;
+      case "pt-BR":
+        return `O OpenCode não ofereceu nenhum dos modelos gratuitos que o Infinitary executa.`;
+      case "ru":
+        return `OpenCode не предложил ни одной бесплатной модели, которую запускает Infinitary.`;
+      case "vi":
+        return `OpenCode không cung cấp mô hình miễn phí nào mà Infinitary chạy.`;
+      case "zh-Hans":
+        return `OpenCode 没有提供 Infinitary 会运行的任何免费模型。`;
+      case "zh-Hant":
+        return `OpenCode 沒有提供 Infinitary 會執行的任何免費模型。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé öƒƒéŕéð ñöñé öƒ ţĥé ƒŕéé ɱöðéļš Îñƒîñîţáŕý ŕûñš. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode offered none of the free models Infinitary runs.‬`;
+    }
+    return `OpenCode offered none of the free models Infinitary runs.`;
+  }
+  function accountsOpenCodeNoReader() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.`;
+      case "de":
+        return `OpenCode kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht auf das Lesen beschränken lassen.`;
+      case "es":
+        return `OpenCode no puede ejecutar un tripulante que lee datos externos, porque sus herramientas no se pueden limitar a la lectura.`;
+      case "fr":
+        return `OpenCode ne peut pas exécuter un équipier qui lit des données extérieures, car ses outils ne peuvent pas être limités à la lecture.`;
+      case "ja":
+        return `OpenCode のツールは読み取りだけに制限できないため、外部データを読む乗組員を実行できません。`;
+      case "ko":
+        return `OpenCode의 도구는 읽기로만 제한할 수 없어서, 외부 데이터를 읽는 선원을 실행할 수 없어요.`;
+      case "pt-BR":
+        return `O OpenCode não pode executar um tripulante que lê dados externos, porque as ferramentas dele não podem ser limitadas à leitura.`;
+      case "ru":
+        return `OpenCode не может запустить члена экипажа, который читает внешние данные, потому что его инструменты нельзя ограничить чтением.`;
+      case "vi":
+        return `OpenCode không thể chạy một thủy thủ đọc dữ liệu bên ngoài, vì công cụ của nó không thể giới hạn ở việc đọc.`;
+      case "zh-Hans":
+        return `OpenCode 无法运行读取外部数据的船员，因为它的工具不能限制为只读。`;
+      case "zh-Hant":
+        return `OpenCode 無法執行讀取外部資料的船員，因為它的工具不能限制為唯讀。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé çáññöţ ŕûñ á çŕéŵɱáţé ţĥáţ ŕéáðš öûţšîðé ðáţá, ƀéçáûšé îţš ţööļš çáññöţ ƀé ļîɱîţéð ţö ŕéáðîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode cannot run a crewmate that reads outside data, because its tools cannot be limited to reading.‬`;
+    }
+    return `OpenCode cannot run a crewmate that reads outside data, because its tools cannot be limited to reading.`;
+  }
+  function accountsOpenCodeNotAllowed(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و${model} ليس منها.`;
+      case "de":
+        return `Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und ${model} gehört nicht dazu.`;
+      case "es":
+        return `Infinitary ejecuta OpenCode solo en modelos gratuitos que no se usan para entrenar, y ${model} no es uno de ellos.`;
+      case "fr":
+        return `Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et ${model} n’en fait pas partie.`;
+      case "ja":
+        return `Infinitary は学習に使われない無料モデルだけで OpenCode を実行します。${model} はその対象ではありません。`;
+      case "ko":
+        return `Infinitary는 학습에 쓰이지 않는 무료 모델에서만 OpenCode를 실행해요. ${model}은 그중 하나가 아니에요.`;
+      case "pt-BR":
+        return `O Infinitary executa o OpenCode apenas em modelos gratuitos que não são usados para treinamento, e ${model} não é um deles.`;
+      case "ru":
+        return `Infinitary запускает OpenCode только на бесплатных моделях, которые не используются для обучения, и ${model} к ним не относится.`;
+      case "vi":
+        return `Infinitary chỉ chạy OpenCode trên các mô hình miễn phí không được dùng để huấn luyện, và ${model} không thuộc nhóm đó.`;
+      case "zh-Hans":
+        return `Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 ${model} 不是其中之一。`;
+      case "zh-Hant":
+        return `Infinitary 只在不用於訓練的免費模型上執行 OpenCode，而 ${model} 不是其中之一。`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ŕûñš ÖþéñÇöðé öñ ƒŕéé ɱöðéļš ţĥáţ áŕé ñöţ ûšéð ƒöŕ ţŕáîñîñĝ, áñð ${model} îš ñöţ öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary runs OpenCode on free models that are not used for training, and ‬${model}‮ is not one.‬`;
+    }
+    return `Infinitary runs OpenCode on free models that are not used for training, and ${model} is not one.`;
+  }
+  function accountsOpenCodeNotOn(input2) {
+    const here = input2.here;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نماذج OpenCode المجانية غير مفعّلة على ${here}.`;
+      case "de":
+        return `Die kostenlosen OpenCode-Modelle sind auf ${here} nicht eingeschaltet.`;
+      case "es":
+        return `Los modelos gratuitos de OpenCode no están activados en ${here}.`;
+      case "fr":
+        return `Les modèles gratuits d’OpenCode ne sont pas activés sur ${here}.`;
+      case "ja":
+        return `${here} では OpenCode の無料モデルがオンになっていません。`;
+      case "ko":
+        return `${here}에서 OpenCode 무료 모델이 켜져 있지 않아요.`;
+      case "pt-BR":
+        return `Os modelos gratuitos do OpenCode não estão ativados em ${here}.`;
+      case "ru":
+        return `Бесплатные модели OpenCode не включены на ${here}.`;
+      case "vi":
+        return `Các mô hình miễn phí của OpenCode chưa được bật trên ${here}.`;
+      case "zh-Hans":
+        return `${here} 上尚未开启 OpenCode 免费模型。`;
+      case "zh-Hant":
+        return `${here} 上尚未開啟 OpenCode 免費模型。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ƒŕéé ɱöðéļš áŕé ñöţ ţûŕñéð öñ öñ ${here}. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode free models are not turned on on ‬${here}‮.‬`;
+    }
+    return `OpenCode free models are not turned on on ${here}.`;
+  }
+  function accountsOpenCodeOtherModel(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نقل OpenCode هذه الجولة إلى ${model}، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.`;
+      case "de":
+        return `OpenCode hat diesen Zug auf ${model} verschoben, das Infinitary nicht ausführt, deshalb wurde der Zug gestoppt.`;
+      case "es":
+        return `OpenCode movió este turno a ${model}, que Infinitary no ejecuta, así que el turno se detuvo.`;
+      case "fr":
+        return `OpenCode a déplacé ce tour vers ${model}, qu’Infinitary n’exécute pas, donc le tour s’est arrêté.`;
+      case "ja":
+        return `OpenCode はこのターンを ${model} に移しました。Infinitary はそれを実行しないため、ターンを停止しました。`;
+      case "ko":
+        return `OpenCode가 이 차례를 ${model}(으)로 옮겼어요. Infinitary는 그 모델을 실행하지 않아서 차례를 멈췄어요.`;
+      case "pt-BR":
+        return `O OpenCode moveu este turno para ${model}, que o Infinitary não executa, então o turno parou.`;
+      case "ru":
+        return `OpenCode перевёл этот ход на ${model}, которую Infinitary не запускает, поэтому ход остановлен.`;
+      case "vi":
+        return `OpenCode đã chuyển lượt này sang ${model}, mô hình Infinitary không chạy, nên lượt đã dừng.`;
+      case "zh-Hans":
+        return `OpenCode 把这一轮改到了 ${model}。Infinitary 不运行该模型，因此停止了这一轮。`;
+      case "zh-Hant":
+        return `OpenCode 把這一輪改到了 ${model}。Infinitary 不執行該模型，因此停止了這一輪。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ɱöṽéð ţĥîš ţûŕñ ţö ${model}, ŵĥîçĥ Îñƒîñîţáŕý ðöéš ñöţ ŕûñ, šö ţĥé ţûŕñ šţöþþéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode moved this turn to ‬${model}‮, which Infinitary does not run, so the turn stopped.‬`;
+    }
+    return `OpenCode moved this turn to ${model}, which Infinitary does not run, so the turn stopped.`;
+  }
+  function accountsOpenCodeStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف OpenCode.`;
+      case "de":
+        return `OpenCode wurde beendet.`;
+      case "es":
+        return `OpenCode se detuvo.`;
+      case "fr":
+        return `OpenCode s’est arrêté.`;
+      case "ja":
+        return `OpenCode が停止しました。`;
+      case "ko":
+        return `OpenCode가 멈췄어요.`;
+      case "pt-BR":
+        return `O OpenCode parou.`;
+      case "ru":
+        return `OpenCode остановился.`;
+      case "vi":
+        return `OpenCode đã dừng.`;
+      case "zh-Hans":
+        return `OpenCode 已停止。`;
+      case "zh-Hant":
+        return `OpenCode 已停止。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé šţöþþéð. ~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode stopped.‬`;
+    }
+    return `OpenCode stopped.`;
+  }
+  function accountsOpenCodeStoppedSaying(input2) {
+    const detail = input2.detail;
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف OpenCode: ${detail}`;
+      case "de":
+        return `OpenCode wurde beendet: ${detail}`;
+      case "es":
+        return `OpenCode se detuvo: ${detail}`;
+      case "fr":
+        return `OpenCode s’est arrêté : ${detail}`;
+      case "ja":
+        return `OpenCode が停止しました: ${detail}`;
+      case "ko":
+        return `OpenCode가 멈췄어요: ${detail}`;
+      case "pt-BR":
+        return `O OpenCode parou: ${detail}`;
+      case "ru":
+        return `OpenCode остановился: ${detail}`;
+      case "vi":
+        return `OpenCode đã dừng: ${detail}`;
+      case "zh-Hans":
+        return `OpenCode 已停止：${detail}`;
+      case "zh-Hant":
+        return `OpenCode 已停止：${detail}`;
+      case "en-XA":
+        return `[ÖþéñÇöðé šţöþþéð: ${detail} ~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode stopped: ‬${detail}`;
+    }
+    return `OpenCode stopped: ${detail}`;
+  }
+  function accountsOpenCodeTooOld(input2) {
+    const here = input2.here;
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إصدار OpenCode على ${here} قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار ${version2} أو أحدث.`;
+      case "de":
+        return `Das OpenCode auf ${here} ist zu alt, um mit Infinitary zu arbeiten. Aktualisiere es auf Version ${version2} oder neuer.`;
+      case "es":
+        return `El OpenCode de ${here} es demasiado antiguo para trabajar con Infinitary. Actualízalo a la versión ${version2} o posterior.`;
+      case "fr":
+        return `L’OpenCode sur ${here} est trop ancien pour fonctionner avec Infinitary. Mettez-le à jour vers la version ${version2} ou plus récente.`;
+      case "ja":
+        return `${here} の OpenCode は古すぎて Infinitary で使えません。バージョン ${version2} 以降に更新してください。`;
+      case "ko":
+        return `${here}의 OpenCode가 너무 오래되어 Infinitary와 함께 쓸 수 없어요. ${version2} 이상으로 업데이트하세요.`;
+      case "pt-BR":
+        return `O OpenCode em ${here} é antigo demais para funcionar com o Infinitary. Atualize para a versão ${version2} ou posterior.`;
+      case "ru":
+        return `OpenCode на ${here} слишком старый для работы с Infinitary. Обновите его до версии ${version2} или новее.`;
+      case "vi":
+        return `OpenCode trên ${here} quá cũ để làm việc với Infinitary. Hãy cập nhật lên phiên bản ${version2} trở lên.`;
+      case "zh-Hans":
+        return `${here} 上的 OpenCode 版本过旧，无法与 Infinitary 配合。请更新到 ${version2} 或更高版本。`;
+      case "zh-Hant":
+        return `${here} 上的 OpenCode 版本過舊，無法與 Infinitary 配合。請更新到 ${version2} 或更高版本。`;
+      case "en-XA":
+        return `[Ţĥé ÖþéñÇöðé öñ ${here} îš ţöö öļð ţö ŵöŕķ ŵîţĥ Îñƒîñîţáŕý. Ûþðáţé îţ ţö ṽéŕšîöñ ${version2} öŕ ļáţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The OpenCode on ‬${here}‮ is too old to work with Infinitary. Update it to version ‬${version2}‮ or later.‬`;
+    }
+    return `The OpenCode on ${here} is too old to work with Infinitary. Update it to version ${version2} or later.`;
+  }
+  function accountsOpenCodeUnconfirmed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.`;
+      case "de":
+        return `OpenCode hat das kostenlose Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.`;
+      case "es":
+        return `OpenCode no confirmó el modelo gratuito, así que Infinitary no le envió trabajo.`;
+      case "fr":
+        return `OpenCode n’a pas confirmé le modèle gratuit, donc Infinitary ne lui a envoyé aucun travail.`;
+      case "ja":
+        return `OpenCode が無料モデルを確認しなかったため、Infinitary は作業を送りませんでした。`;
+      case "ko":
+        return `OpenCode가 무료 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.`;
+      case "pt-BR":
+        return `O OpenCode não confirmou o modelo gratuito, então o Infinitary não enviou trabalho.`;
+      case "ru":
+        return `OpenCode не подтвердил бесплатную модель, поэтому Infinitary не отправил ему работу.`;
+      case "vi":
+        return `OpenCode không xác nhận mô hình miễn phí, nên Infinitary không gửi việc cho nó.`;
+      case "zh-Hans":
+        return `OpenCode 没有确认该免费模型，因此 Infinitary 没有向它发送工作。`;
+      case "zh-Hant":
+        return `OpenCode 沒有確認該免費模型，因此 Infinitary 沒有向它傳送工作。`;
+      case "en-XA":
+        return `[ÖþéñÇöðé ðîð ñöţ çöñƒîŕɱ ţĥé ƒŕéé ɱöðéļ, šö Îñƒîñîţáŕý šéñţ îţ ñö ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮OpenCode did not confirm the free model, so Infinitary sent it no work.‬`;
+    }
+    return `OpenCode did not confirm the free model, so Infinitary sent it no work.`;
+  }
   function accountsQuotaOpenCodeGoNoPlan() {
     switch (currentLanguage()) {
       case "ar":
@@ -209480,6 +209891,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsCustomApiUseProfileSizes,
     accountsCustomApiUseProfileSizesFor,
     accountsCustomApiUseTitle,
+    accountsOpenCodeFreeLimit,
+    accountsOpenCodeInstallFirst,
+    accountsOpenCodeInstallLink,
+    accountsOpenCodeMissing,
+    accountsOpenCodeNoModel,
+    accountsOpenCodeNoReader,
+    accountsOpenCodeNotAllowed,
+    accountsOpenCodeNotOn,
+    accountsOpenCodeOtherModel,
+    accountsOpenCodeStopped,
+    accountsOpenCodeStoppedSaying,
+    accountsOpenCodeTooOld,
+    accountsOpenCodeUnconfirmed,
     accountsQuotaOpenCodeGoNoPlan,
     accountsSavedResetBusy,
     accountsSavedResetCodexStopped,
@@ -215494,6 +215918,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsCustomApiUseProfileSizes": [],
     "accountsCustomApiUseProfileSizesFor": ["name"],
     "accountsCustomApiUseTitle": ["name", "on"],
+    "accountsOpenCodeFreeLimit": ["model"],
+    "accountsOpenCodeInstallFirst": [],
+    "accountsOpenCodeInstallLink": [],
+    "accountsOpenCodeMissing": ["here"],
+    "accountsOpenCodeNoModel": [],
+    "accountsOpenCodeNoReader": [],
+    "accountsOpenCodeNotAllowed": ["model"],
+    "accountsOpenCodeNotOn": ["here"],
+    "accountsOpenCodeOtherModel": ["model"],
+    "accountsOpenCodeStopped": [],
+    "accountsOpenCodeStoppedSaying": ["detail"],
+    "accountsOpenCodeTooOld": ["here", "version"],
+    "accountsOpenCodeUnconfirmed": [],
     "accountsQuotaOpenCodeGoNoPlan": [],
     "accountsSavedResetBusy": ["account"],
     "accountsSavedResetCodexStopped": [],
@@ -230787,7 +231224,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "opencode"]);
   const STATUS_PATTERNS = [
     // formatProviderError "<status>: <body>"; SDK messages leading with the status.
     /^\s*40[13]\b/,

@@ -10,6 +10,7 @@ import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import type { Reasoning } from "@shared/reasoning";
 import { ACP_AUTH_REQUIRED, AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import {
   contentText,
   type ModelChoice,
@@ -25,7 +26,6 @@ import {
   versionAtLeast,
   versionOf,
 } from "../acp/acpReading";
-import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import { AcpToolServer } from "../acp/acpToolServer";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";

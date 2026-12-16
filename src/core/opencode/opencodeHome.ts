@@ -4,11 +4,10 @@ import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import type { CatalogReader } from "../models/servedModels";
 import type { AppPaths } from "../paths";
 import type { SessionFactory } from "../session/session";
-import { readOffered } from "./opencodeAuth";
+import { OpenCodeAuthBackend, type OpenCodeAuthDeps, readOffered } from "./opencodeAuth";
 import { OpenCodeOffers, openCodeAvailableModels } from "./opencodeModels";
-import { OpenCodeAuthBackend, type OpenCodeAuthDeps } from "./opencodeAuth";
-import { createOpenCodeSessionFactory } from "./session";
 import type { OpenCodeProgram } from "./opencodeSession";
+import { createOpenCodeSessionFactory } from "./session";
 
 /**
  * This computer's OpenCode free-model account: no sign-in, the installed
@@ -30,7 +29,8 @@ export class OpenCodeHome {
   catalogReader(): CatalogReader {
     return async ({ accountId }) => {
       const live = this.offers.models(accountId);
-      const saved = live ?? readOffered(join(this.accountsDir, OPENCODE_FREE_PROVIDER_ID, accountId));
+      const saved =
+        live ?? readOffered(join(this.accountsDir, OPENCODE_FREE_PROVIDER_ID, accountId));
       return { status: "ok", models: saved ?? openCodeAvailableModels() };
     };
   }

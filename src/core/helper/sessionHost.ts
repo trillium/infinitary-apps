@@ -34,7 +34,6 @@ import {
   checkAntigravitySave,
   eventsForHome,
 } from "../antigravity/placedContract";
-import { OPENCODE_FREE_MODELS_CHANGE, checkOpenCodeSave } from "../opencode/placedContract";
 import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
@@ -56,6 +55,7 @@ import {
   keptWrites,
 } from "../integrations";
 import type { JobExit } from "../jobs/jobManager";
+import { checkOpenCodeSave, OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import {
   crewmateContractStamp,
   crewmateResume,

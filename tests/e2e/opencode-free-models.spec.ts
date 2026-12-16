@@ -1,9 +1,7 @@
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "../../src/shared/opencode";
-import { scratchDir } from "../helpers/scratchDirs";
+import { openCodeStandInOnPath } from "../helpers/opencodeOnPath";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -16,31 +14,15 @@ import { heroShot } from "./pictures";
  * sign-in and no network call.
  */
 
-const STAND_IN = join(import.meta.dirname, "../helpers/opencodeStandIn.ts");
-
-function standInOnPath(): { PATH: string } {
-  const home = scratchDir("infinitary-opencode-chip-");
-  const bin = join(home, "bin");
-  mkdirSync(bin);
-  const scenario = join(home, "scenario.json");
-  const log = join(home, "opencode-log.jsonl");
-  writeFileSync(scenario, JSON.stringify({ turns: [] }));
-  writeFileSync(log, "");
-  const program = join(bin, "opencode");
-  writeFileSync(
-    program,
-    `#!/bin/sh\nexec ${JSON.stringify(process.execPath)} ${JSON.stringify(STAND_IN)} ${JSON.stringify(scenario)} ${JSON.stringify(log)}\n`,
-  );
-  chmodSync(program, 0o755);
-  return { PATH: `${bin}:${process.env.PATH ?? ""}` };
-}
-
 test("a missing OpenCode program greys the chip and links the install page", async () => {
   test.setTimeout(90_000);
   const launched = await launchApp();
   try {
     const { app, page } = launched;
-    await expect(page.locator("[data-first-run-gate]")).toHaveAttribute("data-first-run-gate", "open");
+    await expect(page.locator("[data-first-run-gate]")).toHaveAttribute(
+      "data-first-run-gate",
+      "open",
+    );
     await chooseWhereFirstMateLives(page, "here");
     const chip = page.locator(`[data-connect-provider="${OPENCODE_FREE_PROVIDER_ID}"]`);
     await expect(chip).toBeVisible();
@@ -61,15 +43,20 @@ test("a missing OpenCode program greys the chip and links the install page", asy
 
 test("turning OpenCode free models on adds the account with no sign-in", async () => {
   test.setTimeout(90_000);
-  const launched = await launchApp({ env: standInOnPath() });
+  const launched = await launchApp({ env: openCodeStandInOnPath() });
   try {
     const { page } = launched;
-    await expect(page.locator("[data-first-run-gate]")).toHaveAttribute("data-first-run-gate", "open");
+    await expect(page.locator("[data-first-run-gate]")).toHaveAttribute(
+      "data-first-run-gate",
+      "open",
+    );
     await chooseWhereFirstMateLives(page, "here");
     const chip = page.locator(`[data-connect-provider="${OPENCODE_FREE_PROVIDER_ID}"]`);
     await expect(chip).toBeVisible();
     await expect(chip).not.toHaveAttribute("aria-disabled", "true");
-    await expect(page.locator(`[data-connect-install="${OPENCODE_FREE_PROVIDER_ID}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-connect-install="${OPENCODE_FREE_PROVIDER_ID}"]`)).toHaveCount(
+      0,
+    );
     await chip.click();
     await expect
       .poll(

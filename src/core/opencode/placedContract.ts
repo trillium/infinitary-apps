@@ -31,7 +31,10 @@ export function checkOpenCodeSave(
 ): void {
   for (const each of held) {
     if (each.removed) continue;
-    if ((each.backend === "opencode" && each.state.running) || pending(each).some(comesFromOpenCode)) {
+    if (
+      (each.backend === "opencode" && each.state.running) ||
+      pending(each).some(comesFromOpenCode)
+    ) {
       throw new Error(m.commandHomeUpdate());
     }
   }

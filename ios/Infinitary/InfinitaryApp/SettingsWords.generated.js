@@ -18761,6 +18761,7 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const OPENCODE_FREE_PROVIDER_ID = "opencode-free-models";
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -18835,7 +18836,7 @@ ${events}` : prompt;
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "opencode"]);
   const CLAUDE_PROVIDER_ID = "anthropic-claude";
   const BEDROCK_PROVIDER_ID = "amazon-bedrock";
   const OPENCODE_GO_PROVIDER_ID = "opencode-go";
@@ -18929,6 +18930,19 @@ ${events}` : prompt;
       // The program's own search tool (INF-10079).
       crewSearch: { tool: "search_web" }
       // i18n-exempt: a tool's own name
+    },
+    {
+      // The person's installed OpenCode, signed out, on free models whose
+      // providers do not train on prompts (docs/opencode-client.md). Crewmates
+      // only. No sign-in, no key, no first-mate seat, no allowance reading.
+      id: OPENCODE_FREE_PROVIDER_ID,
+      name: "OpenCode free models",
+      // i18n-exempt: a product's own name
+      tier: "subscription",
+      backend: "opencode",
+      roles: ["crewmate"],
+      accountMode: "one_active",
+      crewSearch: null
     },
     {
       id: "openrouter",

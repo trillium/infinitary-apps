@@ -35,7 +35,10 @@ export const APP_TOOL_COMMANDS_SWITCH: AppToolSwitch = {
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
 function runtimeOf(backend: string): AppToolRuntime | undefined {
-  return backend === "claude" || backend === "pi" || backend === "antigravity" || backend === "opencode"
+  return backend === "claude" ||
+    backend === "pi" ||
+    backend === "antigravity" ||
+    backend === "opencode"
     ? backend
     : undefined;
 }

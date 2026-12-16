@@ -12,7 +12,6 @@ import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { PlacedSpec } from "@shared/work";
 import { checkMissingLogin } from "../accounts/loginMissing";
 import { ANTIGRAVITY_CONTROL_PROFILE } from "../antigravity/session";
-import { OPENCODE_CONTROL_PROFILE } from "../opencode/session";
 import {
   accessFlagSettings,
   readClaudeAccess,
@@ -26,6 +25,7 @@ import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { JobManager } from "../jobs/jobManager";
+import { OPENCODE_CONTROL_PROFILE } from "../opencode/session";
 import { Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
@@ -113,9 +113,7 @@ export async function bindHere(
   }
   if (binding.backend === "opencode") {
     const on = ({ id, enabled }: { id: string; enabled: boolean }) =>
-      enabled &&
-      vault?.backendIdOf(id) === "opencode" &&
-      vault.connectedSync(id) !== false;
+      enabled && vault?.backendIdOf(id) === "opencode" && vault.connectedSync(id) !== false;
     const here = vault?.list(OPENCODE_FREE_PROVIDER_ID).filter(on) ?? [];
     const account = here.find(({ id }) => allowed(id));
     if (!account && here.length > 0) throw new UseOnLeftOut();

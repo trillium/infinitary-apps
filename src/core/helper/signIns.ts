@@ -1,9 +1,9 @@
 import type { AccountView } from "@shared/accounts";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { ClaudeTokenMint } from "@shared/claudeTokenFolder";
-import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import * as m from "@shared/i18n/messages.generated";
 import { MINT_PROBLEM_WORDS } from "@shared/mintProblemWords";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { type AuthPromptView, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import {
   type ComputerSignIns,
@@ -16,7 +16,6 @@ import {
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { primeClaudeExecutable } from "../claude/claudeCli";
 import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
-import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { SETUP_TOKENS } from "../claude/setupTokens";
 import type { SavedResetReach } from "../codex/savedReset";
 import {
@@ -29,6 +28,7 @@ import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { HostKeychain } from "../host";
 import { hostEnv } from "../hostEnv";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import {
   type ComputerAccounts,

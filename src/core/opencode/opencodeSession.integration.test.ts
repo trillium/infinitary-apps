@@ -1,8 +1,8 @@
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CutOff } from "@shared/authFailure";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import type { CutOff } from "@shared/authFailure";
 import * as m from "@shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { Type } from "typebox";
@@ -113,9 +113,7 @@ it("sets and confirms the allowed model on every open, and keeps the run out of 
   expect(env?.HOME).not.toBe(env?.OPENCODE_CONFIG_DIR);
   expect(env?.XDG_CONFIG_HOME).toBeDefined();
   expect("XDG_CONFIG_HOME" in (env ?? {})).toBe(true);
-  const config = JSON.parse(
-    readFileSync(join(recordDir, "opencode", "opencode.json"), "utf8"),
-  ) as {
+  const config = JSON.parse(readFileSync(join(recordDir, "opencode", "opencode.json"), "utf8")) as {
     share: string;
     policies: { action: string; effect: string; resource: string }[];
     model: string;
@@ -176,9 +174,7 @@ it("holds the spent model until the free-limit retry, not the whole account (app
   const session = await start();
   await session.prompt("again");
   const resetAt = Date.parse("2026-12-14T12:00:00Z") + 4_400_000;
-  expect(cutOffs).toEqual([
-    ["acct_oc", { class: "no_headroom", model: MODEL, resetsAt: resetAt }],
-  ]);
+  expect(cutOffs).toEqual([["acct_oc", { class: "no_headroom", model: MODEL, resetsAt: resetAt }]]);
   expect(events.find((event) => event.type === "turn_failed")).toMatchObject({
     cutOff: { class: "no_headroom", model: MODEL, resetsAt: resetAt },
   });
@@ -197,7 +193,11 @@ it("answers a permission question once, never always (approved OpenCode plan)", 
 function prompts(rows: ReturnType<ReturnType<typeof setUp>["log"]>): string[][] {
   return rows
     .filter((row) => row.in?.method === "session/prompt")
-    .map((row) => (row.in?.params as { prompt: { text: string }[] }).prompt.map((b) => b.text));
+    .map(
+      (row) =>
+        (row.in?.params as { prompt: { text: string }[] } | undefined)?.prompt.map((b) => b.text) ??
+        [],
+    );
 }
 
 it("heads the first prompt with the crew's instructions, and again only after they change (approved OpenCode plan)", async () => {
@@ -238,12 +238,13 @@ it("lists each app tool with its fields (approved OpenCode plan)", async () => {
     label: "Report",
     description: "Report to the first mate.",
     parameters,
-    run: async () => ({ content: [{ type: "text" as const, text: "ok" }], details: {} }),
+    run: async () => ({ text: "ok" }),
   };
   const { start, log } = setUp({}, { tools: [tool] });
   await start();
   const opened = log().find((row) => row.in?.method === "session/new");
-  const server = (opened?.in?.params as { mcpServers: AcpToolServerAddress[] }).mcpServers[0];
+  const server = (opened?.in?.params as { mcpServers: AcpToolServerAddress[] } | undefined)
+    ?.mcpServers[0];
   if (!server) throw new Error("No tool server was named.");
   const client = new Client({ name: "test", version: "1" });
   await client.connect(

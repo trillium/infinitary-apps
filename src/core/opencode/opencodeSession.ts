@@ -5,6 +5,7 @@ import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import {
   contentText,
   modelChoiceOf,
@@ -13,7 +14,6 @@ import {
   versionAtLeast,
   versionOf,
 } from "../acp/acpReading";
-import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import { AcpToolServer } from "../acp/acpToolServer";
 import { hostEnv } from "../hostEnv";
 import type { ServedInstructions } from "../orchestrator/seat";
@@ -31,13 +31,9 @@ import type { BoundTool } from "../session/tools";
 import { openOpencodeConnection } from "./acpWords";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
 import { freeLimitResetAt } from "./opencodeFreeLimit";
-import { clearSavedSignIns } from "./opencodeSignIns";
 import { openCodeFolder, opencodeLaunchEnv, writeOpenCodeConfig } from "./opencodeIsolation";
-import {
-  bareOpenCodeModelId,
-  isAllowedOpenCodeModel,
-  wireOpenCodeModelId,
-} from "./opencodeModels";
+import { bareOpenCodeModelId, isAllowedOpenCodeModel, wireOpenCodeModelId } from "./opencodeModels";
+import { clearSavedSignIns } from "./opencodeSignIns";
 
 /** The oldest OpenCode this backend runs. */
 export const OPENCODE_OLDEST = [2, 5, 1] as const;
@@ -197,10 +193,7 @@ export class OpenCodeSession implements ModelSession {
       const lead = this.instructionsHeld ? undefined : this.instructions();
       await acp.request("session/prompt", {
         sessionId,
-        prompt: [
-          ...(lead ? [{ type: "text", text: lead }] : []),
-          ...acpPromptBlocks(text, images),
-        ],
+        prompt: [...(lead ? [{ type: "text", text: lead }] : []), ...acpPromptBlocks(text, images)],
       });
       this.instructionsHeld = true;
       if (turn.failure) {

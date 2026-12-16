@@ -3,9 +3,9 @@ import { join } from "node:path";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  OPENCODE_FREE_PROVIDER_ID,
   opencodeInstallLink,
   opencodeMissingText,
-  OPENCODE_FREE_PROVIDER_ID,
 } from "@shared/opencode";
 import type { ProviderUnavailable } from "@shared/providers";
 import {
@@ -20,7 +20,7 @@ import type { CredentialHealth, RenewalOutcome } from "../accounts/credentialHea
 import { hostEnv } from "../hostEnv";
 import { resolveOpencodeExecutable } from "./opencodeExecutable";
 import { checkOpenCodeProgram } from "./opencodeProgramCheck";
-import { type OpenCodeProgram } from "./opencodeSession";
+import type { OpenCodeProgram } from "./opencodeSession";
 
 /** The allowed models the last program check offered this account. */
 export const OPENCODE_OFFERED_FILE = "offered.json";
@@ -119,9 +119,7 @@ export function readOffered(dir: string): { id: string; name: string }[] | undef
       if (!row || typeof row !== "object" || !("id" in row)) return [];
       const id = (row as { id: unknown }).id;
       const name = (row as { name?: unknown }).name;
-      return typeof id === "string"
-        ? [{ id, name: typeof name === "string" ? name : id }]
-        : [];
+      return typeof id === "string" ? [{ id, name: typeof name === "string" ? name : id }] : [];
     });
     return rows.length > 0 ? rows : undefined;
   } catch {

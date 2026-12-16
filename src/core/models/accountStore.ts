@@ -1,15 +1,14 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { settingFrom } from "@shared/envSettings";
 import { checksModelsFree, type ModelCheckOutcome } from "@shared/modelCheck";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import {
   type AntigravityOffers,
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
-import { openCodeAvailableModels } from "../opencode/opencodeModels";
-import type { CatalogReader } from "./servedModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
+import { openCodeAvailableModels } from "../opencode/opencodeModels";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";
 import { PI_CATALOG_WINDOW_MS } from "../pi/modelRuntime";
@@ -17,6 +16,7 @@ import { PiAccountBackend } from "../pi/piAccountBackend";
 import type { QuotaHttp } from "../quota/http";
 import { claudeListReader } from "./clientLists";
 import { codexListReader, grokListReader, railVerdict } from "./piAccountLists";
+import type { CatalogReader } from "./servedModels";
 import {
   type CatalogAccount,
   type CatalogReadSettled,

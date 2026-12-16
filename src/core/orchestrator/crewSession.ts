@@ -27,9 +27,9 @@ import { CREWMATE_RETRIES } from "../session/conversationRules";
 import type { OpenReads } from "../session/openReads";
 import {
   ANTIGRAVITY_TOKEN,
-  OPENCODE_TOKEN,
   type ContractStamp,
   LOCAL_MACHINE_ID,
+  OPENCODE_TOKEN,
   type SessionBackend,
   type SessionBinding,
   type SessionRenewal,

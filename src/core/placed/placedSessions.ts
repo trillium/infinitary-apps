@@ -16,7 +16,6 @@ import {
 } from "@shared/work";
 import type { CheckedOut, Unpushed } from "@shared/workCopies";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
-import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import type { WorkDeviceContact } from "../connection/connection";
 import {
   type ContractChangeName,
@@ -25,6 +24,7 @@ import {
 } from "../connection/contractChanges";
 import { frameRoom } from "../connection/orderFrame";
 import type { OutsideDue, PlacedOutsideVisit } from "../integrations";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
 import type { ServedPool } from "../routing/computerPool";

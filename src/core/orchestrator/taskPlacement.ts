@@ -1,5 +1,4 @@
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import type { CutOffClass } from "@shared/authFailure";
 import { isRepairAssessment } from "@shared/checkRepair";
 import { isCustomApiProvider } from "@shared/customApi";
@@ -20,6 +19,7 @@ import { forgeSignInCardId } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import { findNamedOffering, namesOffering, offeringKey, type Slot } from "@shared/modelSlots";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import {
   AUTOMATIC_COMPUTER,
   AUTOMATIC_WORD,

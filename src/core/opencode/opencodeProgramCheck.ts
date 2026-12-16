@@ -9,8 +9,8 @@ import { hostEnv } from "../hostEnv";
 import { openOpencodeConnection } from "./acpWords";
 import { openCodeFolder, opencodeLaunchEnv } from "./opencodeIsolation";
 import { allowedOffered } from "./opencodeModels";
-import { clearSavedSignIns } from "./opencodeSignIns";
 import { defaultOpenCodeProgram, OPENCODE_OLDEST, type OpenCodeProgram } from "./opencodeSession";
+import { clearSavedSignIns } from "./opencodeSignIns";
 
 /** A program check asks nothing and waits at most this long. */
 export const PROGRAM_CHECK_MS = 20_000;

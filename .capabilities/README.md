@@ -63,6 +63,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-out-of-reach.md) | kept | none |
 | [A Mac's copy folder is made with the Mac's own mktemp](mac-own-mktemp.md) | kept | none |
 | [A computer's Update it and Match from any view](phone-update-it.md) | kept | none |
+| [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 
 ## How it was checked
 

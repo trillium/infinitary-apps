@@ -1000,6 +1000,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/webView/webView.ts": {
     MAX_CLIENTS: physical("a ninth page is refused with a 503; close one and open it again"),
     MAX_FRAME_BYTES: physical("a larger frame closes that page's socket; send a smaller request"),
+    MAX_WAITING_BYTES: physical("a page that reads nothing is disconnected; it reloads by itself when it is back"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
   },
   "src/shared/webView.ts": {

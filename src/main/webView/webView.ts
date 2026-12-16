@@ -54,6 +54,15 @@ import { terminalCode } from "../linkCommand";
 const HELLO_MS = 10_000;
 const MAX_CLIENTS = 8;
 const MAX_FRAME_BYTES = 8 * 1024 * 1024;
+/**
+ * The most that may wait for one page, as for a device on the home's
+ * connection (`maxBufferedBytes`). A page that stopped reading, in a computer
+ * gone to sleep or a tab the browser froze, stays connected until its network
+ * gives up, and everything sent meanwhile waits in this process: each short
+ * frame keeps a whole 64 KiB allocation shared with other views' frames, so
+ * what waits weighs several times its own length.
+ */
+const MAX_WAITING_BYTES = 32 * 1024 * 1024;
 /** The lines the host keeps, across every page, for the read endpoint. */
 const KEPT_LOG_LINES = 500;
 /** What one page may report: this many lines in each window, then a count of the rest. */
@@ -608,6 +617,13 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
 
   function send(ws: WebSocket, frame: WebViewReplyFrame): void {
     if (ws.readyState !== WebSocket.OPEN) return;
+    if (ws.bufferedAmount > MAX_WAITING_BYTES) {
+      // i18n-exempt: a log line
+      log("web view: closed a page that stopped reading; it reloads when it is back");
+      // Not a close: its frame would wait behind everything the page is not reading.
+      ws.terminate();
+      return;
+    }
     try {
       ws.send(JSON.stringify(frame));
     } catch (caught) {

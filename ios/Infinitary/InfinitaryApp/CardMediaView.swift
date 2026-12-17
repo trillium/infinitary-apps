@@ -418,7 +418,7 @@ struct CardCanvasCover: View {
             .onAppear { canvas.onCanvasEscape = { close() } }
     }
     private func close() {
-        if let block = canvas.canvasBlock { Task { await host.showBlock(block) } }
+        // Diagnostic: hand-back disabled.
         dismiss()
     }
 }

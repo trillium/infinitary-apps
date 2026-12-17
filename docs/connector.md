@@ -109,6 +109,7 @@ The page is the client's own tools, drawn:
 - A card's body draws in a frame whose sandbox holds no script permission and whose own policy loads nothing but the page's pictures, as the client copy does (`docs/client-copy.md`).
   The body's fields and buttons are hidden in the frame; the page draws the card's typed questions and buttons (`askedOf` and the card's own buttons) beside it, and draws a button only the captain's window presses, or one whose effect asks for consent, disabled; a consent button the card alone does not show (an allows-marked yes, a validation request's or a step card's buttons) is drawn pressable and ends in the owner-only refusal.
   A card with no button draws no form.
+  Enter in a field or on an option sends nothing: a browser answers it by pressing the form's first button, so the form opens with a hidden one that submits to a dialog the page does not have.
   Every question the card asks is drawn by its name, with its options, a Something else field where the card has one, and the card's own field as words; one the client leaves alone is sent as the window sends it untouched.
 - A press answers its card's new page, `Sent: <button>`, or says why nothing was sent: the card changed since the client read it (409), the button needs the captain's own press (403), or anything else (422); no refusal's own words are shown.
   A form over 64 KiB, or of another kind than a urlencoded form, is refused (400).

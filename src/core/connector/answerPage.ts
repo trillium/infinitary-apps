@@ -190,6 +190,14 @@ function questionMarkup(question: QuestionReading): string {
 }
 
 /**
+ * The form's first button, the one a browser presses for Enter in a field or on
+ * an option. It submits to a dialog and the page has none, which sends nothing.
+ * Disabled instead, Chromium passes it over for Enter on an option and presses
+ * the card's first choice.
+ */
+const ENTER_SENDS_NOTHING = '<button type="submit" formmethod="dialog" hidden></button>';
+
+/**
  * One card: its body in the frame, then a form of its typed questions and
  * buttons. A button only the owner's window presses, or one whose effect asks
  * for consent, is drawn disabled. A consent button the page cannot tell from
@@ -221,7 +229,7 @@ export function cardPage(options: { card: Card; style: string; notice?: Notice }
     ? ""
     : !pressable
       ? `<div class="buttons">${buttons}</div>`
-      : `<form method="post" action=""><h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
+      : `<form method="post" action="">${ENTER_SENDS_NOTHING}<h2>${escapeHtml(m.clientAnswerYours())}</h2>` +
         `<input type="hidden" name="${FIELD.version}" value="${escapeHtml(version)}">` +
         `${askedOf(card.body).map(questionMarkup).join("")}` +
         `<label>${escapeHtml(m.clientAnswerWords())}<textarea name="${FIELD.words}" rows="3"></textarea></label>` +

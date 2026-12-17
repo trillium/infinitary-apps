@@ -224,7 +224,10 @@ type OpAnswer =
 export type AxiChannelOptions = {
   /** A stale browser command must refuse even if the rest of its shell still has a key. */
   browserDisabled?: (taskId: string) => boolean;
-  /** Starts the process that runs one command: a utility process in the app, a fork in tests. */
+  /**
+   * Starts the process that runs one command: in the app a utility process,
+   * or before Electron is ready the app's own program; a fork in tests.
+   */
   spawner: HostChildSpawner;
   /** The folder holding the launcher and its `infinitary-<tool>-axi` names (`resources/axi-bin`). */
   binDir: string;

@@ -386,8 +386,8 @@ describe("one computer's files", () => {
     ).rejects.toThrow("~/Documents/empty.txt is a file, not a folder: copy it with get.");
   });
 
-  // Before its fix, a copy from a Mac where nobody was logged in at its screen was refused with the
-  // utility process's own error, which named no computer and said nothing to do (docs/files.md).
+  // The crewmate reading the refusal may be on another computer: it names this one and says what to
+  // do, never the process's own error, such as Electron's before it is ready (docs/files.md).
   it("refuses a copy whose process did not start or ended before it answered, naming this computer and never the error", async () => {
     const endedBeforeAnswering = (): HostChildProcess => ({
       pid: undefined,

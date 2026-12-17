@@ -33,8 +33,10 @@ import { type StopsOp, stopsAxi } from "./stopCommands";
  * own, and never in the app's.
  *
  * The same file runs under Electron's `utilityProcess` in the app (reached
- * through `HostCapabilities.axiProcess`) and under a plain `fork` in tests,
- * so it speaks to whichever parent port it was given. It reaches its task
+ * through `HostCapabilities.axiProcess`), in the app's own program started
+ * for it before Electron is ready (src/main/host/helperProcess.ts) and under
+ * a plain `fork` in tests, so it speaks to whichever parent port it was
+ * given: a utility process's, or Node's own channel. It reaches its task
  * only through `call`, which the app answers for the task the key named.
  */
 

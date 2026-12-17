@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { app } from "electron";
 import { FileReach } from "../../src/core/files/fileReach";
-import type { HostChildProcess } from "../../src/core/host";
+import type { HostChildProcess, HostChildSpawner } from "../../src/core/host";
 import { createAxiProcessSpawner } from "../../src/main/host/axiProcess";
 import { createSetAsideProcessSpawner } from "../../src/main/host/setAsideProcess";
 import { runWorkChild } from "../../src/main/workChild";
@@ -16,12 +16,19 @@ import { WORK_CHILD, workCommand } from "../../src/main/workCommand";
  * (src/main/index.ts): `work child <entry>` runs one helper; any other start
  * is a work run's parent, which asks one helper, by `TEST_HELPER_ASK`, at
  * the top level, where Electron is not ready yet: Electron is ready only once
- * the main module has finished. It prints what it heard as one JSON line.
+ * the main module has finished. It prints what it heard, and each helper
+ * process it started, as one JSON line.
  */
 
 type Ask =
   | { kind: "copy"; home: string; stagingDir: string; paths: string[] }
   | { kind: "command"; tool: string; argv: string[]; cwd: string };
+
+/**
+ * How long a helper has to end once stopped. One that outlives it is ended
+ * for good, so a failing run leaves no copy of the app behind, and noted.
+ */
+const HELPER_END_MS = 10_000;
 
 const mainDir = dirname(fileURLToPath(import.meta.url));
 const work = workCommand(process.argv, Boolean(process.defaultApp));
@@ -41,17 +48,61 @@ if (work?.[0] === WORK_CHILD) {
   app.exit(0);
 }
 
+type Helper = { pid: number | undefined; ended: Promise<boolean> };
+
+/** The work run's spawner, noting each helper it starts and whether it ends. */
+function noting(spawner: HostChildSpawner): { spawner: HostChildSpawner; helpers: Helper[] } {
+  const helpers: Helper[] = [];
+  return {
+    helpers,
+    spawner: {
+      spawn: () => {
+        const child = spawner.spawn();
+        helpers.push({
+          pid: child.pid,
+          ended: new Promise((done) => child.onExit(() => done(true))),
+        });
+        return child;
+      },
+    },
+  };
+}
+
+/**
+ * Whether each helper ran in a process other than this one, and ended once
+ * its caller stopped it while this process lived on.
+ */
+async function helpersSeen(helpers: Helper[]) {
+  return Promise.all(
+    helpers.map(async ({ pid, ended }) => {
+      let timer: NodeJS.Timeout | undefined;
+      const endedOnKill = await Promise.race([
+        ended,
+        new Promise<boolean>((done) => {
+          timer = setTimeout(() => done(false), HELPER_END_MS);
+        }),
+      ]);
+      clearTimeout(timer);
+      if (!endedOnKill && pid) process.kill(pid, "SIGKILL");
+      return { otherProcess: typeof pid === "number" && pid !== process.pid, endedOnKill };
+    }),
+  );
+}
+
 /**
  * Sets every path aside at once through the work run's spawner, as the home
  * asks for files tasks want at the same time: each in a program of its own,
- * all sharing one folder for Chromium's files.
+ * all sharing one folder for Chromium's files, and each stopped once it answers.
  */
 async function copy(ask: Extract<Ask, { kind: "copy" }>) {
+  const { spawner, helpers } = noting(
+    createSetAsideProcessSpawner(join(mainDir, "setAsideProcess.js")),
+  );
   const reach = new FileReach({
     home: ask.home,
     protectedPlaces: [],
     stagingDir: ask.stagingDir,
-    setAsideProcess: createSetAsideProcessSpawner(join(mainDir, "setAsideProcess.js")),
+    setAsideProcess: spawner,
     computer: async () => "Studio",
   });
   const answers = await Promise.all(
@@ -70,13 +121,13 @@ async function copy(ask: Extract<Ask, { kind: "copy" }>) {
       }
     }),
   );
-  return { answers };
+  return { answers, helpers: await helpersSeen(helpers) };
 }
 
-/** Runs one task command through the work run's spawner, answering no call. */
+/** Runs one task command through the work run's spawner, answering no call, then stops it. */
 async function command(ask: Extract<Ask, { kind: "command" }>) {
-  const child: HostChildProcess = createAxiProcessSpawner(join(mainDir, "axiProcess.js")).spawn();
-  const pid = child.pid;
+  const { spawner, helpers } = noting(createAxiProcessSpawner(join(mainDir, "axiProcess.js")));
+  const child: HostChildProcess = spawner.spawn();
   const done = await new Promise<{ exitCode: number; stdout: string } | { ended: number | null }>(
     (resolve) => {
       child.onMessage((raw) => {
@@ -96,5 +147,5 @@ async function command(ask: Extract<Ask, { kind: "command" }>) {
     },
   );
   child.kill();
-  return { otherProcess: typeof pid === "number" && pid !== process.pid, ...done };
+  return { ...done, helpers: await helpersSeen(helpers) };
 }

@@ -17,14 +17,12 @@ const BUILD_MS = 60_000;
 const WALL_CAP_MS = 100_000;
 
 /**
- * A work run on a Mac where nobody was logged in at the screen never
- * saw Electron ready, so it could start no utility process: a file the home
- * asked for was refused with "utilityProcess cannot be created before app is
- * ready", and every task command there with "This computer could not start
- * the command right now". Started before Electron is ready - at the main
- * module's top level, as Electron makes every start wait for it - the work
- * run's spawners start each helper as the app's own program instead
- * (./helperProcess.ts, ../workChild.ts).
+ * A work run on a Mac where nobody is logged in at the screen never sees
+ * Electron ready, and Electron starts no utility process before then. Asked
+ * before Electron is ready - at the main module's top level, as Electron makes
+ * every start wait for it - the work run's spawners start each helper as the
+ * app's own program (./helperProcess.ts, ../workChild.ts): it answers as a
+ * utility process would, and ends when its caller stops it.
  */
 
 const root = resolve(__dirname, "../../..");
@@ -97,7 +95,7 @@ function runApp(ask: object): Record<string, unknown> {
 }
 
 describe("a work run's helpers before Electron is ready", () => {
-  it("sets files aside whole at once, each in the app's own program, and a refusal arrives in its own words", () => {
+  it("sets files aside whole at once, each in the app's own program that ends when stopped, and a refusal arrives in its own words", () => {
     const home = scratchDir("infinitary-helper-app-home-");
     const shells = Buffer.from(
       "# List of acceptable shells for chpass(1).\n/bin/bash\n/bin/csh\n/bin/dash\n/bin/ksh\n/bin/sh\n/bin/tcsh\n/bin/zsh\n",
@@ -128,16 +126,21 @@ describe("a work run's helpers before Electron is ready", () => {
         whole(hosts),
         { refused: "~/empty.txt is empty, so there is nothing to copy." },
       ],
+      helpers: Array(3).fill({ otherProcess: true, endedOnKill: true }),
     });
     expect(readdirSync(stagingDir)).toEqual([]);
   });
 
-  it("runs a task command in the app's own program, which answers it", () => {
+  it("runs a task command in the app's own program, which answers it and ends when stopped", () => {
     const cwd = scratchDir("infinitary-helper-app-shell-");
 
     const heard = runApp({ kind: "command", tool: "infinitary-stops-axi", argv: ["--help"], cwd });
 
-    expect(heard).toMatchObject({ readyWhenAsked: false, otherProcess: true, exitCode: 0 });
+    expect(heard).toMatchObject({
+      readyWhenAsked: false,
+      exitCode: 0,
+      helpers: [{ otherProcess: true, endedOnKill: true }],
+    });
     expect(heard.stdout).toContain("infinitary-stops-axi add --label");
   });
 });

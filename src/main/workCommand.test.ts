@@ -65,9 +65,8 @@ describe("the commands a Linux unit starts", () => {
   });
 });
 
-// A Mac where nobody was logged in at the screen never made Electron ready, so a work run there could
-// start no utility process: the process a file is set aside in starts as the app's own program
-// instead, started as the run was (./host/helperProcess.ts).
+// Before Electron is ready, which on a Mac where nobody is logged in at the screen is never, a work
+// run's helpers start as the app's own program, started as the run was (./host/helperProcess.ts).
 describe("starting one of a run's helpers as the app's own program", () => {
   it("carries the run's own switches, gives Chromium a folder of its own, and reads as work child", () => {
     const folder = "/home/kai/.config/Infinitary/work/chromium/child-processes";

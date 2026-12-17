@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "connector-admin-programs",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Let one connected program say what the others may do",
+      "body": "In Settings, Integrations, tick Allow or refuse other programs for a program connected through MCP and it becomes an admin. It lets other programs in with no card, sets what each may do, and can make another one an admin. You, or an agent you run, can do the same from a terminal with infinitary-axi program, or by editing connector/connector.json in Infinitary's data folder, and the change holds on the program's next call. Spending, accounts, installs and stopping a task now have ticks of their own. A program you answered Not now, or limited to one project, stays as you left it.",
+      "picture": {
+        "dark": "connector-admin-programs-dark.webp",
+        "light": "connector-admin-programs-light.webp",
+        "alt": "The connected program voice-desk in Settings, Integrations, with Merge, Allow or refuse other programs, and Decide what may be spent ticked, and fourteen other consents unticked"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

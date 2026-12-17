@@ -192,10 +192,12 @@ function questionMarkup(question: QuestionReading): string {
 /**
  * The form's first button, the one a browser presses for Enter in a field or on
  * an option. It submits to a dialog and the page has none, which sends nothing.
- * Disabled instead, Chromium passes it over for Enter on an option and presses
- * the card's first choice.
+ * Two simpler buttons would be passed over for the card's first choice: a
+ * disabled one, by Chromium for Enter on an option, and one that is not drawn
+ * (`hidden`), by Safari before 16.4. So this one is drawn, invisibly.
  */
-const ENTER_SENDS_NOTHING = '<button type="submit" formmethod="dialog" hidden></button>';
+const ENTER_SENDS_NOTHING =
+  '<button type="submit" formmethod="dialog" style="position:absolute;visibility:hidden"></button>';
 
 /**
  * One card: its body in the frame, then a form of its typed questions and

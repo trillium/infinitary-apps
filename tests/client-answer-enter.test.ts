@@ -7,10 +7,10 @@ import { clientCopyStyle } from "../src/main/host/clientCopyStyle";
 // FORK-689: on a client's answer page, Enter in a field sends nothing and only
 // a press of a button chooses that button. Each case presses Enter where the
 // client answered, then presses the card's second choice from the keyboard: the
-// one press that arrives is that choice, with the answer still in it. Enter
-// sent the first choice, Decline, in both engines. The listener, page and
-// style are the app's own; the client's tools are a table of one card and a
-// record of each call.
+// one press that arrives is that choice, with the answer still in it. Without
+// the form's guard button, a browser answers Enter with the first choice,
+// Decline. The listener, page and style are the app's own; the client's tools
+// are a table of one card and a record of each call.
 
 const KEY = "k".repeat(43);
 const CARD: Card = {

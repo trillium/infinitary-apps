@@ -4970,7 +4970,7 @@
     <string name="settingsConnectorCardTitle">Cho phép %1$s dùng Infinitary?</string>
     <string name="settingsConnectorClientOf">Máy khách của %1$s: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$s. Không bấm sự đồng ý nào.</string>
     <string name="settingsConnectorGrants">Có thể bấm: %1$s</string>
-    <string name="settingsConnectorIntro">Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.</string>
+    <string name="settingsConnectorIntro">Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.</string>
     <string name="settingsConnectorKindAccount">Đổi tài khoản hoặc đăng nhập lại</string>
     <string name="settingsConnectorKindAllows">Một lời đồng ý được giữ làm đã cho phép</string>
     <string name="settingsConnectorKindApp">Bấm các nút khác của ứng dụng, chẳng hạn chuyển một tác vụ hoặc mở một trang</string>

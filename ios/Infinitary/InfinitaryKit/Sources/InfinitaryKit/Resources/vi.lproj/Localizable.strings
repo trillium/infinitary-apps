@@ -4416,7 +4416,7 @@
 "settingsConnectorCardTitle" = "Cho phép %1$@ dùng Infinitary?";
 "settingsConnectorClientOf" = "Máy khách của %1$@: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$@. Không bấm sự đồng ý nào.";
 "settingsConnectorGrants" = "Có thể bấm: %1$@";
-"settingsConnectorIntro" = "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.";
+"settingsConnectorIntro" = "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.";
 "settingsConnectorKindAccount" = "Đổi tài khoản hoặc đăng nhập lại";
 "settingsConnectorKindAllows" = "Một lời đồng ý được giữ làm đã cho phép";
 "settingsConnectorKindApp" = "Bấm các nút khác của ứng dụng, chẳng hạn chuyển một tác vụ hoặc mở một trang";

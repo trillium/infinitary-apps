@@ -4416,7 +4416,7 @@
 "settingsConnectorCardTitle" = "允許 %1$@ 使用 Infinitary 嗎？";
 "settingsConnectorClientOf" = "%1$@ 的用戶端：可查看並按下該專案任務的每張未結卡片，立即生效，標示為來自 %2$@。不按任何同意。";
 "settingsConnectorGrants" = "可按下：%1$@";
-"settingsConnectorIntro" = "你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只能憑你指定的授權按下對應的同意。";
+"settingsConnectorIntro" = "你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只在同意被勾選時才能按下它。";
 "settingsConnectorKindAccount" = "切換帳號或重新登入";
 "settingsConnectorKindAllows" = "作為已允許保留的「是」";
 "settingsConnectorKindApp" = "按下 App 的其他按鈕，例如移動任務或開啟頁面";

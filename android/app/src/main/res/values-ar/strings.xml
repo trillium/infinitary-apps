@@ -5890,7 +5890,7 @@
     <string name="settingsConnectorCardTitle">هل تسمح لـ %1$s باستخدام Infinitary؟</string>
     <string name="settingsConnectorClientOf">عميل %1$s: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من %2$s. لا يضغط أي موافقة.</string>
     <string name="settingsConnectorGrants">يمكنه الضغط على: %1$s</string>
-    <string name="settingsConnectorIntro">برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.</string>
+    <string name="settingsConnectorIntro">برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط ما دامت محددة.</string>
     <string name="settingsConnectorKindAccount">تبديل حساب أو تسجيل الدخول إليه من جديد</string>
     <string name="settingsConnectorKindAllows">نعم محفوظة كإذن</string>
     <string name="settingsConnectorKindApp">الضغط على أزرار التطبيق الأخرى، مثل نقل مهمة أو فتح صفحة</string>

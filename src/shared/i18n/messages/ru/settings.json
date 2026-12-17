@@ -392,7 +392,7 @@
   "settingsConnectorCardTitle": "Разрешить программе {service} использовать Infinitary?",
   "settingsConnectorClientOf": "Клиент проекта {project}: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От {service}. Не нажимает согласий.",
   "settingsConnectorGrants": "Может нажимать: {kinds}",
-  "settingsConnectorIntro": "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.",
+  "settingsConnectorIntro": "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.",
   "settingsConnectorKindAccount": "Сменить аккаунт или войти в него заново",
   "settingsConnectorKindAllows": "«Да», сохранённое как разрешение",
   "settingsConnectorKindApp": "Нажимать другие кнопки приложения, например перенести задачу или открыть страницу",

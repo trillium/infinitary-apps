@@ -382,7 +382,7 @@
   "settingsConnectorCardTitle": "Allow {service} to use Infinitary?",
   "settingsConnectorClientOf": "Client of {project}: sees and presses every open card of that project's tasks at once, marked From {service}. Presses no consents.",
   "settingsConnectorGrants": "May press: {kinds}",
-  "settingsConnectorIntro": "Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.",
+  "settingsConnectorIntro": "Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.",
   "settingsConnectorKindAccount": "Switch an account or sign it in again",
   "settingsConnectorKindAllows": "A yes kept as allowed",
   "settingsConnectorKindApp": "Press the app's other buttons, such as moving a task or opening a page",

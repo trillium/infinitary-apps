@@ -377,7 +377,7 @@
   "settingsConnectorCardTitle": "{service} に Infinitary の使用を許可しますか？",
   "settingsConnectorClientOf": "{project} のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。{service} からと表示されます。同意は押しません。",
   "settingsConnectorGrants": "押せる同意: {kinds}",
-  "settingsConnectorIntro": "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。",
+  "settingsConnectorIntro": "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。",
   "settingsConnectorKindAccount": "アカウントを切り替える、またはサインインし直す",
   "settingsConnectorKindAllows": "許可として残る「はい」",
   "settingsConnectorKindApp": "タスクの移動やページを開くなど、アプリのその他のボタンを押す",

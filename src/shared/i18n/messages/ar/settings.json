@@ -402,7 +402,7 @@
   "settingsConnectorCardTitle": "هل تسمح لـ {service} باستخدام Infinitary؟",
   "settingsConnectorClientOf": "عميل {project}: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من {service}. لا يضغط أي موافقة.",
   "settingsConnectorGrants": "يمكنه الضغط على: {kinds}",
-  "settingsConnectorIntro": "برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.",
+  "settingsConnectorIntro": "برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط ما دامت محددة.",
   "settingsConnectorKindAccount": "تبديل حساب أو تسجيل الدخول إليه من جديد",
   "settingsConnectorKindAllows": "نعم محفوظة كإذن",
   "settingsConnectorKindApp": "الضغط على أزرار التطبيق الأخرى، مثل نقل مهمة أو فتح صفحة",

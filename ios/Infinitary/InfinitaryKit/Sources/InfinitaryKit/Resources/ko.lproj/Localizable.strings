@@ -4416,7 +4416,7 @@
 "settingsConnectorCardTitle" = "%1$@에 Infinitary 사용을 허용할까요?";
 "settingsConnectorClientOf" = "%1$@의 클라이언트: 그 프로젝트 작업의 열린 카드를 모두 보고 즉시 누릅니다. %2$@에서 보낸 것으로 표시됩니다. 동의는 누르지 않습니다.";
 "settingsConnectorGrants" = "누를 수 있는 동의: %1$@";
-"settingsConnectorIntro" = "MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.";
+"settingsConnectorIntro" = "MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 체크된 동안만 동의를 누를 수 있어요.";
 "settingsConnectorKindAccount" = "계정 전환 또는 다시 로그인";
 "settingsConnectorKindAllows" = "허용으로 남는 '예'";
 "settingsConnectorKindApp" = "작업 이동, 페이지 열기처럼 앱의 다른 버튼 누르기";

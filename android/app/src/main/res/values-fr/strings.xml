@@ -5338,7 +5338,7 @@
     <string name="settingsConnectorCardTitle">Autoriser %1$s à utiliser Infinitary ?</string>
     <string name="settingsConnectorClientOf">Client de %1$s : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$s. N\'appuie sur aucun consentement.</string>
     <string name="settingsConnectorGrants">Peut appuyer sur : %1$s</string>
-    <string name="settingsConnectorIntro">Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n\'appuie sur un consentement qu\'avec l\'autorisation que vous avez nommée.</string>
+    <string name="settingsConnectorIntro">Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n\'appuie sur un consentement que s\'il est coché.</string>
     <string name="settingsConnectorKindAccount">Changer de compte ou s\'y reconnecter</string>
     <string name="settingsConnectorKindAllows">Un oui gardé comme autorisé</string>
     <string name="settingsConnectorKindApp">Appuyer sur les autres boutons de l\'app, comme déplacer une tâche ou ouvrir une page</string>

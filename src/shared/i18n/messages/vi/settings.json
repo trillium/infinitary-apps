@@ -377,7 +377,7 @@
   "settingsConnectorCardTitle": "Cho phép {service} dùng Infinitary?",
   "settingsConnectorClientOf": "Máy khách của {project}: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ {service}. Không bấm sự đồng ý nào.",
   "settingsConnectorGrants": "Có thể bấm: {kinds}",
-  "settingsConnectorIntro": "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.",
+  "settingsConnectorIntro": "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.",
   "settingsConnectorKindAccount": "Đổi tài khoản hoặc đăng nhập lại",
   "settingsConnectorKindAllows": "Một lời đồng ý được giữ làm đã cho phép",
   "settingsConnectorKindApp": "Bấm các nút khác của ứng dụng, chẳng hạn chuyển một tác vụ hoặc mở một trang",

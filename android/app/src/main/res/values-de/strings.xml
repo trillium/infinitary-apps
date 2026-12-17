@@ -5154,7 +5154,7 @@
     <string name="settingsConnectorCardTitle">%1$s die Nutzung von Infinitary erlauben?</string>
     <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
-    <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.</string>
+    <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.</string>
     <string name="settingsConnectorKindAccount">Ein Konto wechseln oder erneut anmelden</string>
     <string name="settingsConnectorKindAllows">Ein Ja, das als erlaubt gilt</string>
     <string name="settingsConnectorKindApp">Die übrigen Schaltflächen der App drücken, etwa eine Aufgabe verschieben oder eine Seite öffnen</string>

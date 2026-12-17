@@ -4970,7 +4970,7 @@
     <string name="settingsConnectorCardTitle">允许 %1$s 使用 Infinitary 吗？</string>
     <string name="settingsConnectorClientOf">%1$s 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 %2$s。不按任何同意。</string>
     <string name="settingsConnectorGrants">可按下：%1$s</string>
-    <string name="settingsConnectorIntro">你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。</string>
+    <string name="settingsConnectorIntro">你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只在同意被勾选时才能按下它。</string>
     <string name="settingsConnectorKindAccount">切换账户或重新登录</string>
     <string name="settingsConnectorKindAllows">作为已允许保留的“是”</string>
     <string name="settingsConnectorKindApp">按下应用的其他按钮，例如移动任务或打开页面</string>

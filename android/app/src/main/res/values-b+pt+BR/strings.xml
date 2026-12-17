@@ -5338,7 +5338,7 @@
     <string name="settingsConnectorCardTitle">Permitir que %1$s use o Infinitary?</string>
     <string name="settingsConnectorClientOf">Cliente de %1$s: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De %2$s. Não pressiona consentimentos.</string>
     <string name="settingsConnectorGrants">Pode apertar: %1$s</string>
-    <string name="settingsConnectorIntro">Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.</string>
+    <string name="settingsConnectorIntro">Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.</string>
     <string name="settingsConnectorKindAccount">Trocar de conta ou entrar nela de novo</string>
     <string name="settingsConnectorKindAllows">Um sim guardado como permitido</string>
     <string name="settingsConnectorKindApp">Apertar os outros botões do app, como mover uma tarefa ou abrir uma página</string>

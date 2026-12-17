@@ -5522,7 +5522,7 @@
     <string name="settingsConnectorCardTitle">Разрешить программе %1$s использовать Infinitary?</string>
     <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
-    <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.</string>
+    <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.</string>
     <string name="settingsConnectorKindAccount">Сменить аккаунт или войти в него заново</string>
     <string name="settingsConnectorKindAllows">«Да», сохранённое как разрешение</string>
     <string name="settingsConnectorKindApp">Нажимать другие кнопки приложения, например перенести задачу или открыть страницу</string>

@@ -387,7 +387,7 @@
   "settingsConnectorCardTitle": "Permitir que {service} use o Infinitary?",
   "settingsConnectorClientOf": "Cliente de {project}: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De {service}. Não pressiona consentimentos.",
   "settingsConnectorGrants": "Pode apertar: {kinds}",
-  "settingsConnectorIntro": "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.",
+  "settingsConnectorIntro": "Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.",
   "settingsConnectorKindAccount": "Trocar de conta ou entrar nela de novo",
   "settingsConnectorKindAllows": "Um sim guardado como permitido",
   "settingsConnectorKindApp": "Apertar os outros botões do app, como mover uma tarefa ou abrir uma página",

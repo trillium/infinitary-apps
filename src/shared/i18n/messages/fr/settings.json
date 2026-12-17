@@ -387,7 +387,7 @@
   "settingsConnectorCardTitle": "Autoriser {service} à utiliser Infinitary ?",
   "settingsConnectorClientOf": "Client de {project} : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De {service}. N'appuie sur aucun consentement.",
   "settingsConnectorGrants": "Peut appuyer sur : {kinds}",
-  "settingsConnectorIntro": "Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement qu'avec l'autorisation que vous avez nommée.",
+  "settingsConnectorIntro": "Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement que s'il est coché.",
   "settingsConnectorKindAccount": "Changer de compte ou s'y reconnecter",
   "settingsConnectorKindAllows": "Un oui gardé comme autorisé",
   "settingsConnectorKindApp": "Appuyer sur les autres boutons de l'app, comme déplacer une tâche ou ouvrir une page",

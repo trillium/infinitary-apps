@@ -66,7 +66,8 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["Done"])
         XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
         picture("map-card-after-done")
-        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        let red = named("Red light", in: body)
+        reveal(red); waitForSteadyTarget(red)
         picture("locked-card-after")
 
         if UIDevice.current.userInterfaceIdiom == .pad { try await verifyCanvasKeys(pictureElement) }
@@ -104,6 +105,15 @@ extension PhoneJourney {
         try await type("0")
         picture("keys-after-zero")
         XCTAssertEqual(canvasPicture.frame.width, start.width, accuracy: 3, "0 did not return to reading size")
+        for _ in 0..<4 { try await type("+") }
+        let zoomed = canvasPicture.frame
+        for _ in 0..<3 { try await press(.leftArrow) }
+        picture("keys-after-left")
+        XCTAssertGreaterThan(canvasPicture.frame.minX, zoomed.minX + 20, "Left arrows did not move the view\n\(app.debugDescription)")
+        for _ in 0..<3 { try await press(.rightArrow) }
+        picture("keys-after-right")
+        XCTAssertEqual(canvasPicture.frame.minX, zoomed.minX, accuracy: 20, "Right arrows did not move back\n\(app.debugDescription)")
+        try await type("0")
         try await type("f")
         picture("keys-after-fit")
         XCTAssertNotEqual(canvasPicture.frame.width, start.width, "F did not fit the width")

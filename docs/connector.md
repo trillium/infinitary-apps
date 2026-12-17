@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 25 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows (`docs/screens.md`), and runs the window's own commands on any screen by id.
+Through 27 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -16,11 +16,12 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 ## Connecting
 
 A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
-It lists the seven abilities and the thirteen consents, each ticked as the service asked and ticked or cleared by the captain.
+It lists the seven abilities and the seventeen consents, each ticked as the service asked and ticked or cleared by the captain.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
+A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 25 tools
+## The 27 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -31,8 +32,9 @@ Until the captain answers, every call is refused naming the card.
 | notes | `note` |
 | screens | `screens`, `show_card` |
 | commands | `window_commands`, `window_run` |
+| the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 25 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -64,7 +66,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 
 ## Consents
 
-`consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of thirteen kinds that applies, all of which a service must hold.
+`consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of seventeen kinds that applies, all of which a service must hold.
 
 | Consent | The buttons it opens |
 | --- | --- |
@@ -73,17 +75,21 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 | `standing` | Yes, and make it standing, beside `request_write` |
 | `allows`, `validation`, `required_action` | a consent a card asks for, a validation approval, and a step only the captain does |
 | `browser` | taking over a task's browser |
-| `danger` | a button marked dangerous, and Stop task |
-| `app` | the app's own choices that spend, install, reach or stop, such as an account switch, a cost or a computer's update, a run card, and a button that opens a page in the window |
+| `danger` | a button marked dangerous |
+| `spend` | a choice of what may be spent: a cost, credits, a saved reset, or Stay on an account |
+| `account` | an account's sign-in, its setup token, or a switch to another |
+| `install` | adding a panel, and updating a computer |
+| `stop` | Stop task |
+| `app` | the app's other own choices, such as moving the first mate or a task and adding a project, a run card, and a button that opens a page in the window |
 | `secrets` | a Secrets approval |
-| `connector` | a connect card's Allow and Not now |
+| `connector` | a connect card's Allow and Not now, and the two admin tools |
 
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs and keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
-Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and nothing but the captain's tick adds one to a connected service.
+Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and only the captain, an admin program or an edit of the file adds one to a connected service.
 The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
-`HOST_OP_PLACE` in `grants.ts` sorts every host operation as ordinary, as one of `app`, `secrets` and `connector`, or as one that needs the person there, so a new one cannot ship unplaced; an operation this build does not know reads as `app`.
-A service holding `connector` sets what another program may do, every consent included, so its tick is worth all of them.
+`HOST_OP_PLACE` in `grants.ts` sorts every host operation as ordinary, as one of the consents that answer for what it does (`PLACE_CONSENTS`), or as one that needs the person there, so a new one cannot ship unplaced; an operation this build does not know reads as `app`.
+A service holding `connector` sets what any program may do, itself and every consent included, so its tick is worth all of them.
 A Secrets approval pressed on the `secrets` grant goes the way the captain's click does, so allowing a use still asks for the system confirmation on the first mate's computer (`docs/secrets.md`).
 A run card answers its rows through their own cards, where a refusal only leaves a row open, so its Send my picks asks for `app` and every consent any button of its rows asks for, and its Not now for `app` and what each row's own no asks for (`rowsOf` in `cardGate.ts`).
 Two kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, and the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed.
@@ -93,9 +99,61 @@ A button that opens a page, such as Add account, Make a setup token or Open the 
 Its answer names the page alone, never a card page's address or a token's account.
 A window showing another first mate (`docs/view.md`, "Several first mates") takes no such press, since what its page opens would act on that first mate: it answers that it is showing another, both before the press and to an effect that still reaches it.
 A service connected before `standing`, `app`, `secrets` and `connector` existed holds none of them until Settings ticks them; Settings offers those ticks only when the home lists the `connector-every-button` change, since an older home refuses them (`kindsToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without them (`withoutNewerServiceFields` in `cardCompatibility.ts`).
+A service connected before `spend`, `account`, `install` and `stop` existed holds none of them either, and the `connector-admin` change keeps them from older homes and views the same way.
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
-`task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
+`task_button` stop needs the `stop` or the `danger` grant and drop needs `danger`, and the host refuses them to a service without it (`lacksToEnd` in `grants.ts`).
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
+
+## An admin program
+
+A connected service holding `connector` is an admin: it lets other programs in and says what each may do, `connector` included, so an admin makes other admins.
+The captain makes the first one, with the Allow or refuse other programs tick on its connect card or in Settings, Integrations, with the command, or by an edit of the file.
+
+`programs` lists every service with its state, abilities and consents.
+`allow_program(program, add, remove)` gives a service abilities and consents by name and takes others away in one write, through the same `inf:connector:allowed` request Settings ticks through, and answers with the service as it now stands.
+A program that is not connected is connected by it with no connect card, before it ever calls; with no ability named it gets all seven, and it gets no consent that is not named.
+What an admin gives holds on the other program's next call, and no card asks the captain.
+
+`Connector.grant` is the one door for it, and checks who asks: a connected service without `connector` is refused there, whatever tool it came through.
+Two answers of the captain's stay theirs: a service they answered Not now, and a client of one project, whose limit leaves it no consent.
+An admin is refused both in words naming where the captain changes them; the captain's own command lets in a service answered Not now, and lifts no limit.
+
+From the captain's own shell the command does the same with the window's authority (`docs/axi-commands.md`):
+
+```sh
+infinitary-axi program                                    # each program, its abilities and consents
+infinitary-axi program allow scribe read answer merge     # let scribe in, or add to what it has
+infinitary-axi program allow scribe connector             # make scribe an admin
+infinitary-axi program clear scribe merge                 # take one away
+```
+
+A program Infinitary started, a crewmate's shell included, is refused the command as it is every other change.
+
+A grant belongs to a name, and nothing proves who uses one: every program that connects with the same `--as <name>`, such as all the clients behind one MCP gateway, holds what that name holds.
+Give each program a name of its own before giving one of them a consent the others should not have.
+
+## Writing a grant into the file
+
+The grants are in `connector/connector.json` in the data folder (`~/Library/Application Support/infinitary` on a Mac, `docs/axi-commands.md`, "Infinitary from your terminal"), and the captain or an agent of theirs may write one there, with the app open or closed.
+Each service is one entry of `services`:
+
+```json
+{ "name": "scribe", "state": "connected", "abilities": ["read", "answer"], "grants": ["merge"] }
+```
+
+1. Read the file, and find the entry by `name`, the name after `--as`; add an entry like the one above for a program that has not connected.
+2. Put the consent's name in `grants`, and an ability's name in `abilities`, from the two tables above; `"state": "connected"` lets in one that waits on its card or was answered Not now.
+3. Write the whole file back, best to a file beside it renamed over it, so nothing reads half of it.
+
+It holds on the program's next call, with no restart.
+`ConnectorStore` compares the file with the version it last read or wrote before every read and every change, and takes in what an edit says (`takeEdits`), so the app's own writes never replace an edit.
+It takes a service's `state`, `abilities`, `grants` and a new `project`, and a service it did not hold; everything else stays as the app has it, so an edit made from an older copy loses no message.
+A service the edit leaves out stays, since Settings' Remove or the command is how one goes, and a client of one project stays as the captain limited it.
+A name it does not know is skipped, and a file that does not read whole changes nothing until it does.
+At start there is nothing to fall back on, so an unreadable file is copied to `connector.json.unreadable` before the app writes its own.
+Settings already open shows an edit once something reads the list, such as the program's next call.
+
+The file is mode 0600, so any program of the captain's own account, a crewmate's shell included, can write it, and nothing records who did; `program` above goes through the app instead, and refuses a name it does not know.
 
 ## A client of one project
 
@@ -168,15 +226,17 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 ## What is kept
 
-`connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
+`connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
+`ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file").
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
-A refused press on `standing`, `app`, `secrets` or `connector` is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
+A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
+Its fourth shape, `{ add, remove }`, is `Connector.grant`'s, which also lets a program in; the window never sends it.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.
 
 ## A new feature
 
-A new tool goes in `connectorTools.ts` under one of the seven abilities and in the table above.
-A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-every-button` does, with its refused presses kept outside `picks`.
+A new tool goes in `connectorTools.ts` under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
+A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

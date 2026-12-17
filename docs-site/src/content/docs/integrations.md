@@ -341,8 +341,14 @@ You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click.
 Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
-**Allow or refuse another program** lets it choose what other programs may do, and a Secrets approval it allows still asks for the system confirmation on your computer.
+**Allow or refuse other programs, and set what each may do** makes a program an admin: it lets other programs in with no card, sets what each may do, and can make another one an admin.
+A program you answered **Not now**, or limited to one project, stays as you left it.
+A Secrets approval a program allows still asks for the system confirmation on your computer.
 A button that takes what you type or tick in Infinitary's own Secrets fields, or an administrator's password, stays yours whatever you tick.
+
+You, or an agent you run yourself, can do the same from a terminal: `infinitary-axi program` lists the programs, `infinitary-axi program allow <name> <ability or consent>` lets one in or gives it more, and `infinitary-axi program clear` takes some away.
+The ticks are kept in `connector/connector.json` in Infinitary's data folder, and a change written there holds on the program's next call.
+Programs that connect under the same name share its ticks, so give each program a name of its own.
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.

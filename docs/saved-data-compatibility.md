@@ -1075,11 +1075,20 @@ The format revision therefore stays at 1.
 
 ## A connected program's newer consents
 
-A connected program's service in `connector/connector.json` may hold four consents earlier builds do not know, `standing`, `app`, `secrets` and `connector` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
+A connected program's service in `connector/connector.json` may hold consents earlier builds do not know, `standing`, `app`, `secrets` and `connector`, and the later `spend`, `account`, `install` and `stop` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
 An earlier build drops a consent it does not know from `grants` as it reads the file, so the program holds only the older ones there.
 It reads every entry of `picks` as it stands and cannot draw Settings, Integrations with a press for a consent it has no words for, so such a press is kept under `everyButtonPicks`, a field it ignores.
-Once an earlier build writes the file, the four newer ticks and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+Once an earlier build writes the file, the ticks it does not know and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+A build that knows `app` but none of `spend`, `account`, `install` and `stop` opened those choices on `app`; this build opens each on its own consent, so a service ticked only for `app` there presses fewer buttons here until the person ticks the rest.
 This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
+## A grant written into the connector's file
+
+This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").
+An earlier build reads the file only as it starts, and its next write replaces an edit made while it ran, so there an edit lasts only when it is made with the app closed.
+An entry may leave out every field but `name` and `state`, as earlier builds read it too, and the file's shape does not change.
+A start that finds the file unreadable leaves a copy at `connector/connector.json.unreadable`, which no build reads.
 The format revision therefore stays at 1.
 
 ## Simple work only

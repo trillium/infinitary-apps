@@ -100,7 +100,8 @@ const CONSENT_OPS: Record<string, ConsentKind[]> = {
 /**
  * The buttons no grant opens, and the words of each refusal: a press carries
  * neither what Secrets reads from the window's own fields nor an
- * administrator's password (docs/connector.md, "Consents").
+ * administrator's password, and a step's Run in Terminal starts only from the
+ * captain's own press in the window (docs/connector.md, "Consents").
  */
 const IN_PERSON_OPS: Record<string, string> = {
   "secrets-keep": "types or ticks in the window's own fields",
@@ -108,6 +109,7 @@ const IN_PERSON_OPS: Record<string, string> = {
   "restart-fseventsd": "an administrator's password",
   "restart-fseventsd-automatic": "an administrator's password",
   "turn-off-fseventsd-automatic": "an administrator's password",
+  "run-terminal-step": "runs its command in a terminal",
 };
 
 /** What `card` marks on the button, read as the same service the press is made as. */

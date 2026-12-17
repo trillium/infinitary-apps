@@ -36,7 +36,6 @@ import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
 import { handoverLines } from "./handoverActions";
-import type { HatsSettings } from "./hats";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, type Said, type SaidPart, said } from "./i18n/said";
 import { integrationLines, integrationsBrief, projectSignInFacts } from "./integrationActions";
@@ -1299,33 +1298,6 @@ const actionLines = {
       key: (c as DictationSettings).key,
     }),
     done: (v) => `dictation ${v.enabled ? "on" : "off"}, ${v.key}`,
-  },
-  hats: {
-    area: "general",
-    tier: "asked",
-    change: "inf:settings:hats:set",
-    current: "inf:settings:hats:get",
-    value: z
-      .strictObject({ enabled: z.boolean().optional(), showOnStart: z.boolean().optional() })
-      .refine((v) => v.enabled !== undefined || v.showOnStart !== undefined, {
-        // i18n-exempt: served to the first mate, a model, never shown
-        message: "hats needs enabled or showOnStart",
-      }),
-    // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn Cursorless hats (Settings, Keyboard) on or off, or choose whether they show when it turns on. The colors, shapes, size and height rows stay in Settings.",
-    toRequest: (v, c) => [
-      {
-        ...(c as HatsSettings),
-        ...(v.enabled === undefined ? {} : { enabled: v.enabled as boolean }),
-        ...(v.showOnStart === undefined ? {} : { showOnStart: v.showOnStart as boolean }),
-      },
-    ],
-    readValue: (c) => ({
-      enabled: (c as HatsSettings).enabled,
-      showOnStart: (c as HatsSettings).showOnStart,
-    }),
-    // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
   },
   "firstmate-model": {
     area: "intelligence",

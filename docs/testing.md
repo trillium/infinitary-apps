@@ -136,7 +136,7 @@ Vitest blanks every `.css?raw` import unless the config sets `css: true`.
 
 The `browser` project (`vitest.config.ts`) draws the window's real React in a headless Chromium page, with no Electron, no build and no app launch.
 Each file under `tests/browser/` starts from a fresh page, as each journey was a fresh app, and opens the window with `openWindow` (`tests/browser/window.ts`), which runs the renderer's own entry.
-Each browser session runs its files one after another in one page of one origin, so the project's setup (`tests/browser/freshPageSetup.ts`) runs `freshPage()` (`tests/browser/freshPage.ts`) before each file: it clears local and session storage and cookies, and sets the motion setting back to the browser's own.
+Each browser session runs its files one after another in one page of one origin, so the project's setup (`tests/browser/freshPageSetup.ts`) runs `freshPage()` (`tests/browser/freshPage.ts`) before each file: it clears local and session storage and cookies, and sets the motion and color scheme settings back to the browser's own.
 It also collects the page's garbage, because each earlier file's window holds the browser's shared memory until a collection, and on Linux that memory is files in the temp folder that otherwise fill the disk.
 The page's pointer stays where the last file left it, so a test that reads a state the pointer changes, such as a hover, moves the pointer first.
 A test that changes the page in any other way, such as a device-metrics override through `cdp()`, puts it back before it ends.

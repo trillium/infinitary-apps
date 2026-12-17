@@ -1,7 +1,7 @@
 import { ownTaskCommand } from "./names";
 
 /**
- * The six task commands that bridge 23 crewmate app tools onto the task
+ * The six task commands that bridge 24 crewmate app tools onto the task
  * channel (INF-9584 part 1, `command-bridge`). The three unsafe-data-reader
  * tools (`web_read`, `integrations`, `use_integration`) are never bridged
  * because a reader has no shell.
@@ -23,6 +23,13 @@ export type AppToolVerbDef = {
   readonly tool: string;
   /** What the verb does, as a clause of its command's description when a seat holds only some verbs. */
   readonly does: string;
+  /** The field one positional argument fills, so `card export <card id>` reads as written. */
+  readonly positional?: string;
+  /**
+   * Fields that name a path in the shell's folder: the command sends each as an absolute
+   * path, since the host that runs the tool does not know where the shell stands.
+   */
+  readonly paths?: readonly string[];
 };
 
 export type AppToolCommandDef = {
@@ -50,12 +57,19 @@ export const APP_TOOL_COMMANDS = [
     command: CARD_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.",
+      "Show cards to the captain, close your own cards, gather cards onto one page, export one card as a page, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
       { verb: "emit", tool: "emit_card", does: "show cards to the captain" },
       { verb: "close", tool: "close_card", does: "close your own cards" },
       { verb: "gather", tool: "gather_cards", does: "gather cards onto one page" },
+      {
+        verb: "export",
+        tool: "export_card",
+        does: "export one card as a page",
+        positional: "card_id",
+        paths: ["out"],
+      },
       { verb: "reply", tool: "reply", does: "reply in card threads" },
       { verb: "revise-action", tool: "revise_required_action", does: "revise required actions" },
     ],

@@ -765,6 +765,11 @@
 "cardCrewmateSendFailed" = "Cette ligne n’a pas pu être envoyée pour l’instant.";
 "cardCrewmateSurface" = "Équipier";
 "cardDecline" = "Refuser";
+"cardExportAnswerInApp" = "Pour répondre, ouvrez cette carte dans Infinitary.";
+"cardExportDefault" = "Suggéré";
+"cardExportFromCrewmate" = "D’un équipier";
+"cardExportFromFirstmate" = "Du second";
+"cardExportFromHost" = "D’Infinitary";
 "cardFileInChange" = "dans la modification";
 "cardFileInFolder" = "enregistré dans le dossier %1$@";
 "cardFileLabel" = "Fichier";

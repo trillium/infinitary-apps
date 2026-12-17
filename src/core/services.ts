@@ -25,6 +25,7 @@ import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
 import { clientProbe } from "./claude/claudeTokenLoginClient";
 import { startHomeClaude } from "./claude/homeClaude";
+import { startHomeCardExport } from "./clientCopy/cardExport";
 import { clientCopyExport } from "./clientCopy/export";
 import { lateSavedResetCalls, type SavedResets, signOutCodexHome } from "./codex/savedResets";
 import { computerPortOf, homeCopiesOf, homeCopyKeeper } from "./computers/computers";
@@ -1117,6 +1118,7 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
+  startHomeCardExport({ cardStore, paths, host, supervisor });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({

@@ -810,6 +810,11 @@ public enum PhoneMessages {
     public static func `cardCrewmateSendFailed`() -> String { PhoneWords.format("cardCrewmateSendFailed", []) }
     public static func `cardCrewmateSurface`() -> String { PhoneWords.format("cardCrewmateSurface", []) }
     public static func `cardDecline`() -> String { PhoneWords.format("cardDecline", []) }
+    public static func `cardExportAnswerInApp`() -> String { PhoneWords.format("cardExportAnswerInApp", []) }
+    public static func `cardExportDefault`() -> String { PhoneWords.format("cardExportDefault", []) }
+    public static func `cardExportFromCrewmate`() -> String { PhoneWords.format("cardExportFromCrewmate", []) }
+    public static func `cardExportFromFirstmate`() -> String { PhoneWords.format("cardExportFromFirstmate", []) }
+    public static func `cardExportFromHost`() -> String { PhoneWords.format("cardExportFromHost", []) }
     public static func `cardFileInChange`() -> String { PhoneWords.format("cardFileInChange", []) }
     public static func `cardFileInFolder`(`folder`: String) -> String { PhoneWords.format("cardFileInFolder", [`folder`]) }
     public static func `cardFileLabel`() -> String { PhoneWords.format("cardFileLabel", []) }
@@ -8140,6 +8145,11 @@ extension PhoneWords {
         "cardCrewmateSendFailed": [],
         "cardCrewmateSurface": [],
         "cardDecline": [],
+        "cardExportAnswerInApp": [],
+        "cardExportDefault": [],
+        "cardExportFromCrewmate": [],
+        "cardExportFromFirstmate": [],
+        "cardExportFromHost": [],
         "cardFileInChange": [],
         "cardFileInFolder": ["folder"],
         "cardFileLabel": [],

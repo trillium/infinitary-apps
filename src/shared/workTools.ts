@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { exportCardInputSchema, exportedCardPageSchema } from "./cardExport";
 import { gatherCardsInputSchema } from "./cardPages";
 import {
   openChangeInputSchema,
@@ -90,6 +91,18 @@ export const WORK_TOOL_REQUESTS = {
     repeats: "safe",
     request: asked({ input: gatherCardsInputSchema }),
     response: toolTextSchema,
+  },
+  /**
+   * One card's page (`card-export.md`): the home draws it and the computer
+   * writes it in the crewmate's folder, so the file's path never leaves there.
+   */
+  "inf:work:export-card": {
+    tool: "export_card",
+    slot: "onExportCard",
+    carries: ["input"],
+    effect: "read",
+    request: asked({ input: exportCardInputSchema }),
+    response: exportedCardPageSchema,
   },
   "inf:work:followup": {
     tool: "file_followup",

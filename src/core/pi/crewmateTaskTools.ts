@@ -20,7 +20,12 @@ import {
 import { keepHandoverFiles } from "../tasks/handoverFiles";
 import { DELIVERED_ASK_LIMIT } from "../tasks/reportEntry";
 import { cardPictureRoot } from "./cardImages";
-import { closeCardToolFor, emitCardToolFor, gatherCardsToolFor } from "./cardTool";
+import {
+  closeCardToolFor,
+  emitCardToolFor,
+  exportCardToolFor,
+  gatherCardsToolFor,
+} from "./cardTool";
 import {
   CHECK_CHANGE_TOOL,
   downloadArtifactToolFor,
@@ -684,6 +689,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     emitCardToolFor(mode),
     closeCardToolFor(mode),
     gatherCardsToolFor(mode),
+    exportCardToolFor(mode),
     fileFollowupToolFor(mode),
     START_PROGRAM_TOOL,
     NOTE_PROGRESS_TOOL,

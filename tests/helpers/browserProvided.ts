@@ -19,6 +19,12 @@ export type SeedPicture = { path: string; alt: string; width: number; height: nu
  */
 export type ClientCopyCard = { title: string; body: string; pictures: SeedPicture[] };
 
+/**
+ * One card of the card export page's test: its words, its pictures, and the
+ * labels of its buttons, the second one the default (./cardExportPage.ts).
+ */
+export type CardExportSeed = ClientCopyCard & { closed: boolean; buttons: string[] };
+
 /** A Secrets use card's inputs, as the core's card builder takes them. */
 export type SecretUseCard = {
   use: SecretsView["uses"][number];
@@ -103,6 +109,7 @@ declare module "vitest" {
 declare module "vitest/browser" {
   interface BrowserCommands {
     emulateReducedMotion(reducedMotion: ReducedMotion): Promise<void>;
+    resetColorScheme(): Promise<void>;
     evaluateInFrame(
       frame: string | { title: string },
       source: string,
@@ -127,6 +134,7 @@ declare module "vitest/browser" {
     readerApprovalCardBody(asks: WriteAsk[], joined: string[]): Promise<string>;
     secretUseCardBody(card: SecretUseCard, offers?: "once" | "none"): Promise<string>;
     clientCopyPage(cards: ClientCopyCard[]): Promise<string>;
+    cardExportPage(card: CardExportSeed, scheme: "light" | "dark"): Promise<string>;
     homeUpdateInstall(
       options?: UpdateInstallOptions,
     ): Promise<{ update: HomeUpdate; windowAsked: Record<string, unknown>[] }>;

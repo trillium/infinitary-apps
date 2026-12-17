@@ -11,6 +11,7 @@ import { packagedFlavor, packagedUpdatesOff, readPackageJsonAt } from "../userDa
 import { appWindows, frontWindows } from "../windows";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
 import { createAxiProcessSpawner } from "./axiProcess";
+import { clientCopyFonts } from "./clientCopyFonts";
 import { clientCopyStyle } from "./clientCopyStyle";
 import { createDarwinSecretClipboard } from "./darwinSecretClipboard";
 import { diskDiscovery } from "./diskDiscovery";
@@ -248,6 +249,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         : shell.openExternal(url),
     temporaryDir: () => app.getPath("temp"),
     clientCopyStyle,
+    clientCopyFonts,
     processesGone: (hear) => {
       followProcessesGone(app, hear);
     },

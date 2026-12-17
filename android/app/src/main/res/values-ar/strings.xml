@@ -1087,6 +1087,11 @@
     <string name="cardCrewmateSendFailed">تعذّر إرسال هذا السطر الآن.</string>
     <string name="cardCrewmateSurface">فرد الطاقم</string>
     <string name="cardDecline">رفض</string>
+    <string name="cardExportAnswerInApp">للرد، افتح هذه البطاقة في Infinitary.</string>
+    <string name="cardExportDefault">مقترح</string>
+    <string name="cardExportFromCrewmate">من فرد من الطاقم</string>
+    <string name="cardExportFromFirstmate">من نائب القبطان</string>
+    <string name="cardExportFromHost">من Infinitary</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
     <string name="cardFileLabel">ملف</string>

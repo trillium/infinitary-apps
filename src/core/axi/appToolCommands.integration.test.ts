@@ -288,11 +288,11 @@ async function runCli(
 }
 
 describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
-  it("maps all 23 bridged crewmate tools across the 6 commands and excludes the 3 reader tools", () => {
-    expect(BRIDGED_SPECS).toHaveLength(23);
+  it("maps all 24 bridged crewmate tools across the 6 commands and excludes the 3 reader tools", () => {
+    expect(BRIDGED_SPECS).toHaveLength(24);
     expect(APP_TOOL_COMMANDS).toHaveLength(6);
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
-    expect(totalVerbs).toBe(23);
+    expect(totalVerbs).toBe(24);
     for (const reader of ["web_read", "integrations", "use_integration"]) {
       expect(isBridgedAppTool(reader)).toBe(false);
     }
@@ -355,7 +355,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
 
   /**
    * Formal verification (fixed-seed property test, Layer 1):
-   * Rule: Every valid parameter object for any of the 23 bridged crewmate
+   * Rule: Every valid parameter object for any of the 24 bridged crewmate
    * tools parses back to the identical parameter object, whether it is
    * written as flags (each boolean bare, as `--no-<flag>`, or with true or
    * false after a space or `=`), as one inline `--input` object, or split
@@ -365,7 +365,7 @@ describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
    * INF-9707's evaluation saw `--side-effect true` and inline `--input` JSON
    * refused.
    */
-  it("round-trips 230 fixed-seed schema-generated calls across all 23 tools as flags, inline --input and both, through bash and PowerShell quoting", () => {
+  it("round-trips 240 fixed-seed schema-generated calls across all 24 tools as flags, inline --input and both, through bash and PowerShell quoting", () => {
     const rng = mulberry32(0x9584_0001);
     const CASES_PER_TOOL = 10;
     let totalChecked = 0;

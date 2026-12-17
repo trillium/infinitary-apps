@@ -17,9 +17,9 @@ import type { ClientCopy, ClientState, ClientTask } from "./projection";
  * click opens anything (`PAGE_FRAME_STYLE`, `withLogLinesAsWords`).
  */
 
-const escapeText = (text: string): string =>
+export const escapeText = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g, "&quot;");
+export const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g, "&quot;");
 
 /**
  * Fixed text, so the page's policy can name its hash and nothing else may run.
@@ -35,7 +35,7 @@ const escapeAttribute = (text: string): string => escapeText(text).replace(/"/g,
  * an empty scrollbar and every picture draws that much narrower.
  */
 // i18n-exempt: page script, read by a browser
-const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
+export const SIZE_SCRIPT = `for (const frame of document.querySelectorAll("iframe.card-body")) {
   let watched = null;
   const fit = () => {
     const doc = frame.contentDocument;
@@ -106,9 +106,19 @@ const STEP_WORDS = {
   skipped: m.clientCopyStepSkipped,
 } as const;
 
-function frameDocument(body: string, style: string, language: string): string {
+/**
+ * One card body as the frame's whole document. `fonts` lets the style's
+ * typefaces load, as `data:` addresses only; a page that carries none leaves
+ * the frame's policy as it was.
+ */
+export function frameDocument(
+  body: string,
+  style: string,
+  language: string,
+  fonts = false,
+): string {
   const html = withLogLinesAsWords(cardBodyMarkup(body).html);
-  const policy = "default-src 'none'; img-src data:; style-src 'unsafe-inline'";
+  const policy = `default-src 'none'; img-src data:; ${fonts ? "font-src data:; " : ""}style-src 'unsafe-inline'`;
   return (
     `<!doctype html><html lang="${escapeAttribute(language)}" dir="${textDirection(language)}"><head>` +
     `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">` +

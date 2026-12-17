@@ -967,6 +967,11 @@
     <string name="cardCrewmateSendFailed">Cette ligne n’a pas pu être envoyée pour l’instant.</string>
     <string name="cardCrewmateSurface">Équipier</string>
     <string name="cardDecline">Refuser</string>
+    <string name="cardExportAnswerInApp">Pour répondre, ouvrez cette carte dans Infinitary.</string>
+    <string name="cardExportDefault">Suggéré</string>
+    <string name="cardExportFromCrewmate">D’un équipier</string>
+    <string name="cardExportFromFirstmate">Du second</string>
+    <string name="cardExportFromHost">D’Infinitary</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
     <string name="cardFileLabel">Fichier</string>

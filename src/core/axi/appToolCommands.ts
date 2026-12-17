@@ -8,7 +8,7 @@ import type { AxiArguments, AxiCommand, AxiFlagKind, TaskAxiCli } from "./cli";
 import type { ChannelReply } from "./protocol";
 
 /**
- * Schema-driven AXI bridge for the 23 crewmate app tools (INF-9584 part 1,
+ * Schema-driven AXI bridge for the 24 crewmate app tools (INF-9584 part 1,
  * `command-bridge`). Runs in the isolated command process (`axiProcess.ts`)
  * with zero imports from the core tool implementations: AxiChannel passes the
  * serializable `{ name, description, parameters }` specs of the task's bound
@@ -438,10 +438,12 @@ export function parseAppToolParams(
   cwd: string,
 ): Record<string, unknown> {
   const fields = buildFieldDescriptors(tool.parameters);
-  if (args.positional.length > 0) {
+  const verbDef = appToolCommandSpec(commandName)?.verbs.find((entry) => entry.verb === verb);
+  const positional = verbDef?.positional;
+  if (args.positional.length > (positional ? 1 : 0)) {
     // i18n-exempt: served to the crew in English
     invalid(
-      `${verb} takes flags rather than positional arguments: unexpected ${JSON.stringify(args.positional[0])}`,
+      `${verb} takes ${positional ? "one positional argument and then flags" : "flags rather than positional arguments"}: unexpected ${JSON.stringify(args.positional[positional ? 1 : 0])}`,
       [`Run \`${commandName} ${verb} --help\` for accepted flags`],
     );
   }
@@ -475,6 +477,16 @@ export function parseAppToolParams(
     for (const [k, v] of Object.entries(parsed)) {
       if (v !== undefined) params[k] = v;
     }
+  }
+
+  if (positional && args.positional[0] !== undefined) {
+    const named = fields.find((field) => field.name === positional);
+    if (named && Object.hasOwn(args.flags, named.flag))
+      // i18n-exempt: served to the crew in English
+      invalid(`Give ${named.name} once: as the argument or as ${named.flag}`, [
+        `Run \`${commandName} ${verb} --help\` for accepted flags`,
+      ]);
+    params[positional] = args.positional[0];
   }
 
   for (const field of fields) {
@@ -623,6 +635,11 @@ export function parseAppToolParams(
     }
   }
 
+  for (const name of verbDef?.paths ?? []) {
+    const value = params[name];
+    if (typeof value === "string" && cwd) params[name] = resolve(cwd, value);
+  }
+
   return { ...params };
 }
 
@@ -717,10 +734,15 @@ export function renderAppToolReply(
   }
 }
 
-function usageForVerb(verb: string, fields: readonly FieldDescriptor[]): string {
+function usageForVerb(
+  verb: string,
+  fields: readonly FieldDescriptor[],
+  positional?: string,
+): string {
   const parts = [verb];
+  if (positional) parts.push(`<${positional}>`);
   for (const field of fields) {
-    if (!field.required) continue;
+    if (!field.required || field.name === positional) continue;
     const token =
       field.kind === "boolean"
         ? field.flag
@@ -833,7 +855,11 @@ function buildVerbCommand(
   const answerHelp = [`Run \`${commandName} ${verb} --help\` for flags and rules`];
 
   return {
-    usage: usageForVerb(verb, fields),
+    usage: usageForVerb(
+      verb,
+      fields,
+      appToolCommandSpec(commandName)?.verbs.find((entry) => entry.verb === verb)?.positional,
+    ),
     description: tool.description,
     flags,
     flagHelp,

@@ -7,6 +7,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkInvokeChannel } from "@shared/ipc";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { PlacedSpec } from "@shared/work";
 import { checkMissingLogin } from "../accounts/loginMissing";
@@ -24,6 +25,7 @@ import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { JobManager } from "../jobs/jobManager";
+import { OPENCODE_CONTROL_PROFILE } from "../opencode/session";
 import { Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
@@ -108,6 +110,15 @@ export async function bindHere(
     if (!account && here.length > 0) throw new UseOnLeftOut();
     if (!account) throw new Error(m.accountsAntigravitySignedOut({ here: HERE.this }));
     return { backend: "antigravity", accountId: account.id };
+  }
+  if (binding.backend === "opencode") {
+    const on = ({ id, enabled }: { id: string; enabled: boolean }) =>
+      enabled && vault?.backendIdOf(id) === "opencode" && vault.connectedSync(id) !== false;
+    const here = vault?.list(OPENCODE_FREE_PROVIDER_ID).filter(on) ?? [];
+    const account = here.find(({ id }) => allowed(id));
+    if (!account && here.length > 0) throw new UseOnLeftOut();
+    if (!account) throw new Error(m.accountsOpenCodeNotOn({ here: HERE.this }));
+    return { backend: "opencode", accountId: account.id };
   }
   const provider =
     binding.backend === "claude"
@@ -411,6 +422,15 @@ export async function startConversations(options: {
         open: async (spec) => {
           const factory = (await options.accounts?.())?.antigravitySessions;
           if (!factory) throw new Error(noSignInHere(ANTIGRAVITY_PROVIDER_ID));
+          return factory.open(spec);
+        },
+      },
+      opencode: {
+        backend: "opencode",
+        controlProfile: OPENCODE_CONTROL_PROFILE,
+        open: async (spec) => {
+          const factory = (await options.accounts?.())?.opencodeSessions;
+          if (!factory) throw new Error(m.accountsOpenCodeNotOn({ here: HERE.this }));
           return factory.open(spec);
         },
       },

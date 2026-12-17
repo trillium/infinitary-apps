@@ -521,6 +521,8 @@ export class FirstmateSeat {
    */
   private recordedResume(backend: SeatBackend): SessionResume | undefined {
     const settings = this.options.settings;
+    // OpenCode serves crewmates only.
+    if (backend === "opencode") return undefined;
     if (backend === "antigravity") {
       const sessionId = settings.getFirstmateAntigravitySession();
       return sessionId ? { backend, sessionId } : undefined;

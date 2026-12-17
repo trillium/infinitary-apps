@@ -121,6 +121,12 @@
       "group": "Models and accounts"
     },
     {
+      "name": "opencode",
+      "path": "src/core/opencode",
+      "about": "Crewmates on OpenCode's no-training free models through the installed program",
+      "group": "Models and accounts"
+    },
+    {
       "name": "accounts",
       "path": "src/core/accounts",
       "about": "Whether each sign-in is healthy",
@@ -396,6 +402,10 @@
     {
       "name": "Antigravity program",
       "about": "The Antigravity the person installed"
+    },
+    {
+      "name": "OpenCode program",
+      "about": "The OpenCode the person installed, used signed out for free models"
     },
     {
       "name": "git",
@@ -2233,6 +2243,36 @@
       "from": "models",
       "to": "antigravity",
       "why": "serves the models the program offers"
+    },
+    {
+      "from": "opencode",
+      "to": "session",
+      "why": "opens crewmate sessions to the one session contract"
+    },
+    {
+      "from": "opencode",
+      "to": "OpenCode program",
+      "why": "runs crewmate conversations and asks what models it offers with no conversation"
+    },
+    {
+      "from": "helper",
+      "to": "opencode",
+      "why": "opens crewmate sessions on the program installed on that computer"
+    },
+    {
+      "from": "accounts",
+      "to": "opencode",
+      "why": "turns the installed program on with no sign-in"
+    },
+    {
+      "from": "models",
+      "to": "opencode",
+      "why": "serves the free models the program offered"
+    },
+    {
+      "from": "placed",
+      "to": "opencode",
+      "why": "opens a session only when both computers list the change"
     },
     {
       "from": "quota",

@@ -255,7 +255,7 @@ export async function createServices(
     },
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
-  const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity } = own;
+  const { vault, served, refreshCatalogs, checkAccount, readStale, antigravity, opencode } = own;
   const adoptTokenAccounts = async (): Promise<void> => {
     if (!tokenDir) return;
     try {
@@ -595,6 +595,7 @@ export async function createServices(
     vault,
     served,
     antigravity,
+    opencode,
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),
@@ -1382,7 +1383,8 @@ export async function createServices(
     ticker,
   });
   // Before boot recovery: its cut-off sweep reads accounts through it.
-  const providerViews = () => providerViewsOf(vault, auth, [claudeBackend, antigravity.backend]);
+  const providerViews = () =>
+    providerViewsOf(vault, auth, [claudeBackend, antigravity.backend, opencode.backend]);
   const computerPort = computerPortOf(
     {
       providers: providerViews,

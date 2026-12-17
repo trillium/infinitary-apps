@@ -24,6 +24,7 @@ import {
   createAccountStore,
 } from "../models/accountStore";
 import { PlanWatch } from "../models/planWatch";
+import { OpenCodeHome } from "../opencode/opencodeHome";
 import type { AppPaths } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
 import { type AllowanceReaderRun, runAllowanceReader } from "../quota/allowanceReader";
@@ -95,6 +96,7 @@ export type OwnClaude = {
 
 export type OwnAccounts = AccountStore & {
   antigravity: AntigravityHome;
+  opencode: OpenCodeHome;
   health: CredentialHealthService;
   allowance: OwnAllowance;
 };
@@ -182,10 +184,14 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   const antigravity = new AntigravityHome(options.antigravity, {
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
   });
+  const opencode = new OpenCodeHome(options.paths.accountsDir, {
+    ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
+  });
   const store = createAccountStore(options.paths, {
     ...options.store,
-    backends: [...(options.store.backends ?? []), antigravity.backend],
+    backends: [...(options.store.backends ?? []), antigravity.backend, opencode.backend],
     antigravityOffers: antigravity.offers,
+    opencodeOffers: opencode.catalogReader(),
     now,
   });
   const { vault } = store;
@@ -209,6 +215,7 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
   return {
     ...store,
     antigravity,
+    opencode,
     health,
     allowance: ownAllowance(
       store,

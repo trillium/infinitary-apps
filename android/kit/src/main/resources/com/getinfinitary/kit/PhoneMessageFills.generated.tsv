@@ -375,6 +375,21 @@ accountsCustomApiUseOn	on
 accountsCustomApiUseProfileSizes		
 accountsCustomApiUseProfileSizesFor	name	
 accountsCustomApiUseTitle	name,on	
+accountsOpenCodeFreeLimit	model	
+accountsOpenCodeHelperSession		
+accountsOpenCodeInstallFirst		
+accountsOpenCodeInstallLink		
+accountsOpenCodeMissing	here	
+accountsOpenCodeNoModel		
+accountsOpenCodeNoReader		
+accountsOpenCodeNotAllowed	model	
+accountsOpenCodeNotOn	here	
+accountsOpenCodeOtherModel	model	
+accountsOpenCodeStopped		
+accountsOpenCodeStoppedSaying	detail	
+accountsOpenCodeTooOld	here,version	
+accountsOpenCodeTurnEnded	reason	
+accountsOpenCodeUnconfirmed		
 accountsQuotaOpenCodeGoNoPlan		
 accountsSavedResetBusy	account	
 accountsSavedResetCodexStopped		
@@ -1053,6 +1068,7 @@ cardThreadSettingsCount	count	count
 cardThreadSettingsNote		
 cardThreadSettingsSent	time	
 cardThreadWaitModelCredits	provider,who	
+cardThreadWaitModelFreeLimit	provider,who	
 cardThreadWaitReworkAuthor	who	
 cardThreadWaitReworkChecks		
 cardThreadWhoCaptain		
@@ -1898,6 +1914,7 @@ feedHandedToFirstmate
 feedMerged		
 feedMergesOnItsOwn		
 feedModelCreditsRanOut		
+feedModelFreeLimitSpent		
 feedMoved	key	
 feedMovedOnTier	key,tier	
 feedNoChecksEnded	change,check,name	

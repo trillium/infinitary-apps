@@ -23,6 +23,7 @@ Settings writes the same `repos` row `app_change project-settings` writes (`inf:
 ## Standing product principle (captain, 2026-09-24)
 
 Supported subscriptions are only those that run through Pi; Claude and Antigravity are the two exceptions.
+OpenCode's free models need no subscription and run on the person's installed OpenCode program, since OpenCode serves them to no other program (`docs/opencode-client.md`).
 The captain granted the Antigravity exception on 2026-11-11 (INF-3776): it runs on the person's installed Antigravity program, on the sign-in that program holds (`docs/antigravity-client.md`).
 
 ## Principles (captain, 2026-09-23)

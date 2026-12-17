@@ -390,6 +390,21 @@
     <string name="accountsCustomApiUseProfileSizes">使用这些大小</string>
     <string name="accountsCustomApiUseProfileSizesFor">为 %1$s 使用这些大小</string>
     <string name="accountsCustomApiUseTitle">%2$s使用 %1$s</string>
+    <string name="accountsOpenCodeFreeLimit">%1$s 的 OpenCode 免费额度已用完，要等到重置后才能再用。</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode 启动了一个 Infinitary 无法核实模型的辅助会话，因此本轮已停止。</string>
+    <string name="accountsOpenCodeInstallFirst">请先安装 OpenCode</string>
+    <string name="accountsOpenCodeInstallLink">安装 OpenCode</string>
+    <string name="accountsOpenCodeMissing">%1$s 上未安装 OpenCode。请安装 OpenCode 2.5.1 或更高版本，以运行不用于训练的免费模型。</string>
+    <string name="accountsOpenCodeNoModel">OpenCode 没有提供 Infinitary 会运行的任何免费模型。</string>
+    <string name="accountsOpenCodeNoReader">OpenCode 无法运行读取外部数据的船员，因为它的工具不能限制为只读。</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary 只在不用于训练的免费模型上运行 OpenCode，而 %1$s 不是其中之一。</string>
+    <string name="accountsOpenCodeNotOn">%1$s 上尚未开启 OpenCode 免费模型。</string>
+    <string name="accountsOpenCodeOtherModel">OpenCode 把这一轮改到了 %1$s。Infinitary 不运行该模型，因此停止了这一轮。</string>
+    <string name="accountsOpenCodeStopped">OpenCode 已停止。</string>
+    <string name="accountsOpenCodeStoppedSaying">OpenCode 已停止：%1$s</string>
+    <string name="accountsOpenCodeTooOld">%1$s 上的 OpenCode 版本过旧，无法与 Infinitary 配合。请更新到 %2$s 或更高版本。</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode 提前结束了本轮（%1$s）。</string>
+    <string name="accountsOpenCodeUnconfirmed">OpenCode 没有确认该免费模型，因此 Infinitary 没有向它发送工作。</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go 没有找到这个密钥的有效 Go 套餐。</string>
     <string name="accountsSavedResetBusy">Infinitary 已在 %1$s 上使用已保存的重置。请等待它完成。</string>
     <string name="accountsSavedResetCodexStopped">Codex 在使用任何内容之前停止了响应，因此没有使用已保存的重置。请重试。</string>
@@ -1172,6 +1187,7 @@
     <string name="cardThreadSettingsNote">已作为背景信息发给作者。回复永远不等于批准开始构建。</string>
     <string name="cardThreadSettingsSent">设置已于 %1$s 随你的回复发送</string>
     <string name="cardThreadWaitModelCredits">已保存，尚未发送：这个任务的模型需要你 %1$s 套餐的额外用量，而它已用完。额外用量重新有余量或套餐重置后，它会自动发给 %2$s。</string>
+    <string name="cardThreadWaitModelFreeLimit">已保存，尚未发送：此任务的模型在 %1$s 的免费额度已用完。额度重置后会自动发给%2$s。</string>
     <string name="cardThreadWaitReworkAuthor">已回答。%1$s 仍在为新版本更新这张卡片，完成后它会回到你面前。</string>
     <string name="cardThreadWaitReworkChecks">已回答。新版本的检查正在运行，检查结束后这张卡片会回到你面前。</string>
     <string name="cardThreadWhoCaptain">你</string>
@@ -2037,6 +2053,7 @@
     <string name="feedMerged">已合并</string>
     <string name="feedMergesOnItsOwn">自动合并</string>
     <string name="feedModelCreditsRanOut">这个模型需要额外用量，而它已用完 - 额外用量重新有余量或套餐重置后会继续</string>
+    <string name="feedModelFreeLimitSpent">此模型的免费额度已用完 - 额度重置后会自动继续</string>
     <string name="feedMoved">已换用更强的模型：由 %1$s 继续</string>
     <string name="feedMovedOnTier">已换用更强的模型：%2$s；由 %1$s 继续</string>
     <string name="feedNoChecksEnded">项目 %3$s · 重新要求拉取请求检查：%2$s 在 %1$s 上运行了。</string>

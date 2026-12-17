@@ -370,6 +370,21 @@
 "accountsCustomApiUseProfileSizes" = "Diese Größen verwenden";
 "accountsCustomApiUseProfileSizesFor" = "Diese Größen für %1$@ verwenden";
 "accountsCustomApiUseTitle" = "%1$@ %2$@ verwenden";
+"accountsOpenCodeFreeLimit" = "OpenCodes kostenloses Limit für %1$@ ist aufgebraucht, bis es sich zurücksetzt.";
+"accountsOpenCodeHelperSession" = "OpenCode hat eine Hilfssitzung gestartet, deren Modell Infinitary nicht prüfen kann, daher wurde der Durchgang beendet.";
+"accountsOpenCodeInstallFirst" = "zuerst OpenCode installieren";
+"accountsOpenCodeInstallLink" = "OpenCode installieren";
+"accountsOpenCodeMissing" = "OpenCode ist auf %1$@ nicht installiert. Installiere OpenCode 2.5.1 oder neuer, um kostenlose Modelle zu nutzen, die nicht zum Training verwendet werden.";
+"accountsOpenCodeNoModel" = "OpenCode hat keines der kostenlosen Modelle angeboten, die Infinitary ausführt.";
+"accountsOpenCodeNoReader" = "OpenCode kann kein Crewmitglied ausführen, das Daten von außen liest, weil sich seine Werkzeuge nicht auf das Lesen beschränken lassen.";
+"accountsOpenCodeNotAllowed" = "Infinitary führt OpenCode nur auf kostenlosen Modellen aus, die nicht zum Training verwendet werden, und %1$@ gehört nicht dazu.";
+"accountsOpenCodeNotOn" = "Die kostenlosen OpenCode-Modelle sind auf %1$@ nicht eingeschaltet.";
+"accountsOpenCodeOtherModel" = "OpenCode hat diesen Zug auf %1$@ verschoben, das Infinitary nicht ausführt, deshalb wurde der Zug gestoppt.";
+"accountsOpenCodeStopped" = "OpenCode wurde beendet.";
+"accountsOpenCodeStoppedSaying" = "OpenCode wurde beendet: %1$@";
+"accountsOpenCodeTooOld" = "Das OpenCode auf %1$@ ist zu alt, um mit Infinitary zu arbeiten. Aktualisiere es auf Version %2$@ oder neuer.";
+"accountsOpenCodeTurnEnded" = "OpenCode hat den Durchgang vorzeitig beendet (%1$@).";
+"accountsOpenCodeUnconfirmed" = "OpenCode hat das kostenlose Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go hat für diesen Schlüssel kein aktives Go-Abo gefunden.";
 "accountsSavedResetBusy" = "Infinitary löst bereits einen gespeicherten Reset für %1$@ ein. Warte, bis es fertig ist.";
 "accountsSavedResetCodexStopped" = "Codex hat nicht mehr geantwortet, bevor etwas eingelöst wurde, daher wurde kein gespeicherter Reset eingelöst. Versuch es noch einmal.";
@@ -996,6 +1011,7 @@
 "cardThreadSettingsNote" = "Als Kontext an den Verfasser gesendet. Eine Antwort gibt nie das Bauen frei.";
 "cardThreadSettingsSent" = "Einstellungen um %1$@ mit deiner Antwort gesendet";
 "cardThreadWaitModelCredits" = "Gespeichert, noch nicht gesendet: Das Modell dieser Aufgabe braucht zusätzliche Nutzung in deinem %1$@-Tarif, und die ist aufgebraucht. Es geht von selbst an %2$@, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird.";
+"cardThreadWaitModelFreeLimit" = "Gespeichert, noch nicht gesendet: Das Modell dieser Aufgabe hat sein kostenloses Limit bei %1$@ aufgebraucht. Es geht von selbst an %2$@, sobald das Limit zurückgesetzt wird.";
 "cardThreadWaitReworkAuthor" = "Beantwortet. %1$@ aktualisiert diese Karte noch für die neue Version, und sie kommt zu dir zurück, sobald das erledigt ist.";
 "cardThreadWaitReworkChecks" = "Beantwortet. Die Überprüfungen laufen für die neue Version, und diese Karte kommt zu dir zurück, sobald sie fertig sind.";
 "cardThreadWhoCaptain" = "du";
@@ -1831,6 +1847,7 @@
 "feedMerged" = "Zusammengeführt";
 "feedMergesOnItsOwn" = "führt selbst zusammen";
 "feedModelCreditsRanOut" = "dieses Modell braucht zusätzliche Nutzung, und die ist aufgebraucht - es geht weiter, sobald die zusätzliche Nutzung wieder Raum hat oder der Tarif zurückgesetzt wird";
+"feedModelFreeLimitSpent" = "das kostenlose Limit dieses Modells ist aufgebraucht - es geht von selbst weiter, sobald das Limit zurückgesetzt wird";
 "feedMoved" = "Zu einem stärkeren Modell gewechselt: geht weiter als %1$@";
 "feedMovedOnTier" = "Zu einem stärkeren Modell gewechselt: %2$@; geht weiter als %1$@";
 "feedNoChecksEnded" = "Projekt %3$@ · verlangt wieder Überprüfungen für Pull Requests: %2$@ lief auf %1$@.";

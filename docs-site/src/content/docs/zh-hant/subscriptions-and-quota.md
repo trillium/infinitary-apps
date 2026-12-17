@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -60,7 +62,7 @@ description: 如何加入你的 AI 訂閱方案、查看方案額度還剩多少
 ## 加入訂閱方案 {#add-a-subscription}
 
 1. 打開設定，選擇 **智慧等級**。
-2. 在 **AI 訂閱方案** 底部的 **新增帳號** 底下，選擇你的供應商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter 或 Amazon Bedrock。
+2. 在 **AI 訂閱方案** 底部的 **新增帳號** 底下，選擇你的供應商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenCode free models、OpenRouter 或 Amazon Bedrock。
 3. 依照供應商的要求登入。
    有些會打開你的瀏覽器，有些會顯示一組要在它們網站上輸入的代碼，有些則要你貼上一組金鑰。
 4. 登入完成後，新的帳號會出現在清單裡。
@@ -144,6 +146,17 @@ Infinitary 會在啟動時、每隔幾小時以及你在設定中開啟 **智慧
 Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內。
 要在既有列上使用其他 Google 帳號，請在帳號選單中選擇 **使用其他 Google 帳號登入**；它會登入到該列自己的資料夾，不影響終端機中的 Antigravity。
 船員或大副使用中帳號工作時，它的額度每五分鐘讀取一次；其他 Antigravity 帳號只在你開啟 **智慧等級** 或按下 **重新整理** 時讀取，以及在使用中帳號用盡時讀取一次，以便切換卡片列出仍有餘量的帳號。
+
+## OpenCode 的免費模型 {#opencodes-free-models}
+
+OpenCode 的免費模型不需要登入。
+Infinitary 執行你安裝的 OpenCode 程式，版本 2.5.1 或更高，並且不附帶也不下載該程式。
+在 **新增帳號** 下選擇 **OpenCode free models**。
+你的船員隨後可以在提供方不用你的訊息訓練的免費模型上工作。
+這些模型從簡單開始。
+你的大副不坐在它們上面。
+沒有安裝 OpenCode 時，芯片是灰色的，旁邊的連結會開啟 [OpenCode 的安裝頁面](https://opencode.ai/download)。
+一台執行工作的電腦可以在兩台電腦都更新之後，使用安裝在那裡的 OpenCode 程式。
 
 ## 查看方案額度 {#read-your-plans-allowance}
 

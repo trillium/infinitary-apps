@@ -370,6 +370,21 @@
 "accountsCustomApiUseProfileSizes" = "使用這些大小";
 "accountsCustomApiUseProfileSizesFor" = "為 %1$@ 使用這些大小";
 "accountsCustomApiUseTitle" = "%2$@使用 %1$@";
+"accountsOpenCodeFreeLimit" = "%1$@ 的 OpenCode 免費額度已用完，要等到重設後才能再用。";
+"accountsOpenCodeHelperSession" = "OpenCode 啟動了一個 Infinitary 無法核實模型的輔助工作階段，因此本回合已停止。";
+"accountsOpenCodeInstallFirst" = "請先安裝 OpenCode";
+"accountsOpenCodeInstallLink" = "安裝 OpenCode";
+"accountsOpenCodeMissing" = "%1$@ 上尚未安裝 OpenCode。請安裝 OpenCode 2.5.1 或更高版本，以執行不用於訓練的免費模型。";
+"accountsOpenCodeNoModel" = "OpenCode 沒有提供 Infinitary 會執行的任何免費模型。";
+"accountsOpenCodeNoReader" = "OpenCode 無法執行讀取外部資料的船員，因為它的工具不能限制為唯讀。";
+"accountsOpenCodeNotAllowed" = "Infinitary 只在不用於訓練的免費模型上執行 OpenCode，而 %1$@ 不是其中之一。";
+"accountsOpenCodeNotOn" = "%1$@ 上尚未開啟 OpenCode 免費模型。";
+"accountsOpenCodeOtherModel" = "OpenCode 把這一輪改到了 %1$@。Infinitary 不執行該模型，因此停止了這一輪。";
+"accountsOpenCodeStopped" = "OpenCode 已停止。";
+"accountsOpenCodeStoppedSaying" = "OpenCode 已停止：%1$@";
+"accountsOpenCodeTooOld" = "%1$@ 上的 OpenCode 版本過舊，無法與 Infinitary 配合。請更新到 %2$@ 或更高版本。";
+"accountsOpenCodeTurnEnded" = "OpenCode 提前結束了本回合（%1$@）。";
+"accountsOpenCodeUnconfirmed" = "OpenCode 沒有確認該免費模型，因此 Infinitary 沒有向它傳送工作。";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go 找不到這個金鑰的有效 Go 方案。";
 "accountsSavedResetBusy" = "Infinitary 已在 %1$@ 上使用已儲存的重設。請等待它完成。";
 "accountsSavedResetCodexStopped" = "Codex 在使用任何內容之前停止了回應，因此沒有使用已儲存的重設。請再試一次。";
@@ -996,6 +1011,7 @@
 "cardThreadSettingsNote" = "已作為背景資訊送給作者。回覆絕不代表核准建置。";
 "cardThreadSettingsSent" = "設定已在 %1$@ 隨你的回覆送出";
 "cardThreadWaitModelCredits" = "已儲存，尚未傳送：這個任務的模型需要你 %1$@ 方案的額外用量，而它已用完。額外用量重新有餘裕或方案重置後，它會自動傳給 %2$@。";
+"cardThreadWaitModelFreeLimit" = "已儲存，尚未傳送：此任務的模型在 %1$@ 的免費額度已用完。額度重設後會自動傳給%2$@。";
 "cardThreadWaitReworkAuthor" = "已回答。%1$@ 仍在為新版本更新這張卡片，完成後它會回到你面前。";
 "cardThreadWaitReworkChecks" = "已回答。新版本的檢查執行中，檢查結束後這張卡片會回到你面前。";
 "cardThreadWhoCaptain" = "你";
@@ -1831,6 +1847,7 @@
 "feedMerged" = "已合併";
 "feedMergesOnItsOwn" = "自行合併";
 "feedModelCreditsRanOut" = "這個模型需要額外用量，而它已用完 - 額外用量重新有餘裕或方案重置後會繼續";
+"feedModelFreeLimitSpent" = "此模型的免費額度已用完 - 額度重設後會自動繼續";
 "feedMoved" = "已改用更強的模型：由 %1$@ 接續";
 "feedMovedOnTier" = "已改用更強的模型：%2$@；由 %1$@ 接續";
 "feedNoChecksEnded" = "專案 %3$@ · 重新要求 pull request 檢查：%2$@ 在 %1$@ 上執行了。";

@@ -63,6 +63,7 @@ const MODEL_LISTS_EVERY_MS = 24 * 60 * 60 * 1000;
 export type ComputerAccounts = {
   vault: AccountVault;
   antigravitySessions?: ReturnType<AntigravityHome["sessions"]>;
+  opencodeSessions?: ReturnType<import("../opencode/opencodeHome").OpenCodeHome["sessions"]>;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
   speedExpiresAt?: (accountId: string, id: string) => number | undefined;
   /** What this computer can sign in to, with why it cannot (Claude Code not installed). */
@@ -239,8 +240,10 @@ export async function startComputerAccounts(
     health,
     allowance: sensor,
     antigravity,
+    opencode,
   } = own;
-  const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
+  const providers = () =>
+    providerViewsOf(vault, base, [claude, antigravity.backend, opencode.backend]);
   const pushed = new PushedQuotaStore();
   const fetch = sensor.reading(
     sensor.sensor({
@@ -435,6 +438,7 @@ export async function startComputerAccounts(
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
+    opencodeSessions: opencode.sessions(options.clientVersion ?? "0.0.0", served),
     readModels: readAccount,
     setKeepGoingOnCredits: (accountId, on) =>
       sensor.setKeepGoingOnCredits(accountId, on, stamped()),

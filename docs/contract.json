@@ -26320,6 +26320,10 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "freeLimit": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -48379,6 +48383,10 @@
                   },
                   "resetsAt": {
                     "type": "number"
+                  },
+                  "freeLimit": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -48800,6 +48808,10 @@
                     },
                     "resetsAt": {
                       "type": "number"
+                    },
+                    "freeLimit": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -49213,6 +49225,10 @@
                     },
                     "resetsAt": {
                       "type": "number"
+                    },
+                    "freeLimit": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -83021,6 +83037,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "freeLimit": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "where": {
                           "type": "string"
                         }
@@ -85073,6 +85093,10 @@
                     "type": "string",
                     "minLength": 1
                   },
+                  "freeLimit": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "where": {
                     "type": "string"
                   }
@@ -87040,6 +87064,10 @@
                         "model": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "freeLimit": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "where": {
                           "type": "string"
@@ -94063,6 +94091,10 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "freeLimit": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "where": {
                       "type": "string"
                     }
@@ -96028,6 +96060,10 @@
                     "model": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "freeLimit": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "where": {
                       "type": "string"
@@ -153106,6 +153142,10 @@
                                     "model": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "freeLimit": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -154805,6 +154845,10 @@
                                           "type": "string",
                                           "minLength": 1
                                         },
+                                        "freeLimit": {
+                                          "type": "boolean",
+                                          "const": true
+                                        },
                                         "where": {
                                           "type": "string"
                                         }
@@ -155264,6 +155308,10 @@
                                     "model": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "freeLimit": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -155433,6 +155481,10 @@
                                         "model": {
                                           "type": "string",
                                           "minLength": 1
+                                        },
+                                        "freeLimit": {
+                                          "type": "boolean",
+                                          "const": true
                                         }
                                       },
                                       "required": [
@@ -155494,7 +155546,8 @@
                                       "enum": [
                                         "pi",
                                         "claude",
-                                        "antigravity"
+                                        "antigravity",
+                                        "opencode"
                                       ]
                                     },
                                     "controlProfile": {
@@ -156717,7 +156770,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156794,7 +156848,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -156891,7 +156946,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -157008,7 +157064,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -157114,7 +157171,8 @@
                                 "enum": [
                                   "pi",
                                   "claude",
-                                  "antigravity"
+                                  "antigravity",
+                                  "opencode"
                                 ]
                               },
                               "name": {
@@ -157891,6 +157949,10 @@
                           },
                           "resetsAt": {
                             "type": "number"
+                          },
+                          "freeLimit": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -160151,6 +160213,10 @@
                   "model": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "freeLimit": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -161828,6 +161894,10 @@
                       "model": {
                         "type": "string",
                         "minLength": 1
+                      },
+                      "freeLimit": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "where": {
                         "type": "string"
@@ -165281,6 +165351,10 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "freeLimit": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "where": {
                           "type": "string"
                         }
@@ -167295,6 +167369,10 @@
                         "model": {
                           "type": "string",
                           "minLength": 1
+                        },
+                        "freeLimit": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "where": {
                           "type": "string"
@@ -177435,6 +177513,10 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "freeLimit": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -179844,6 +179926,10 @@
                                 },
                                 "resetsAt": {
                                   "type": "number"
+                                },
+                                "freeLimit": {
+                                  "type": "boolean",
+                                  "const": true
                                 }
                               },
                               "required": [
@@ -181185,7 +181271,8 @@
                         "enum": [
                           "pi",
                           "claude",
-                          "antigravity"
+                          "antigravity",
+                          "opencode"
                         ]
                       },
                       "controlProfile": {
@@ -181603,7 +181690,8 @@
                           "enum": [
                             "pi",
                             "claude",
-                            "antigravity"
+                            "antigravity",
+                            "opencode"
                           ]
                         },
                         "accountId": {
@@ -181891,7 +181979,8 @@
                   "enum": [
                     "pi",
                     "claude",
-                    "antigravity"
+                    "antigravity",
+                    "opencode"
                   ]
                 },
                 "controlProfile": {
@@ -183015,7 +183104,8 @@
                   "enum": [
                     "pi",
                     "claude",
-                    "antigravity"
+                    "antigravity",
+                    "opencode"
                   ]
                 },
                 "controlProfile": {
@@ -185109,6 +185199,10 @@
                         },
                         "resetsAt": {
                           "type": "number"
+                        },
+                        "freeLimit": {
+                          "type": "boolean",
+                          "const": true
                         }
                       },
                       "required": [

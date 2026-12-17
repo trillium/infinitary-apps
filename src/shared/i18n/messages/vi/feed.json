@@ -103,6 +103,7 @@
   "feedMerged": "Đã gộp",
   "feedMergesOnItsOwn": "tự động gộp",
   "feedModelCreditsRanOut": "mô hình này cần mức dùng thêm nhưng đã dùng hết – tác vụ sẽ tiếp tục khi mức dùng thêm còn chỗ hoặc gói đặt lại",
+  "feedModelFreeLimitSpent": "hạn mức miễn phí của mô hình này đã hết - công việc tự tiếp tục khi hạn mức được đặt lại",
   "feedMoved": "Đã chuyển sang mô hình mạnh hơn: tiếp tục dưới tên {key}",
   "feedMovedOnTier": "Đã chuyển sang mô hình mạnh hơn: {tier}; tiếp tục dưới tên {key}",
   "feedNoChecksEnded": "Dự án {name} · lại yêu cầu các kiểm tra cho pull request: {check} đã chạy trên {change}.",

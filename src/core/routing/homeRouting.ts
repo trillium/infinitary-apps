@@ -25,6 +25,7 @@ import type { SettingsStore } from "../storage/settingsStore";
 import { AccountSelector, type AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
+import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
@@ -288,6 +289,7 @@ export function startHomeRouting(options: {
     slots,
     capabilityFor,
     withheldModels: () => vault.withheldModels(),
+    heldModels: () => vaultHeldModels(vault, ticker.now()),
     servesProject: (provider, taskId, modelId, placed) =>
       accounts.servesProject(provider, taskId, modelId, placed),
     modelRules,

@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "9a7984d01b26bcd3"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -60,7 +62,7 @@ description: كيف تضيف اشتراكاتك في الذكاء الاصطنا
 ## إضافة اشتراك {#add-a-subscription}
 
 1. افتح الإعدادات واختر **الذكاء**.
-2. في أسفل **اشتراكات الذكاء الاصطناعي**، تحت **إضافة حساب**، اختر مزوّدك: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenRouter أو Amazon Bedrock.
+2. في أسفل **اشتراكات الذكاء الاصطناعي**، تحت **إضافة حساب**، اختر مزوّدك: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenCode free models أو OpenRouter أو Amazon Bedrock.
 3. سجّل الدخول بالطريقة التي يطلبها المزوّد.
    بعضهم يفتح متصفحك، وبعضهم يعرض رمزًا تُدخله على موقعه، وبعضهم يأخذ مفتاحًا تلصقه.
 4. حين ينتهي تسجيل الدخول، يظهر الحساب الجديد في القائمة.
@@ -144,6 +146,17 @@ description: كيف تضيف اشتراكاتك في الذكاء الاصطنا
 تُستبعد نماذج Orchestrator الخاصة بـ Antigravity لأنها تعمل داخل Antigravity فقط.
 لاستخدام حساب Google آخر في صف موجود، اختر **تسجيل الدخول بحساب Google آخر** من قائمة الحساب؛ فيسجّل الدخول في مجلد ذلك الصف الخاص ويبقى Antigravity في الطرفية كما هو.
 يُقرأ رصيد الحساب النشط كل خمس دقائق ما دام طاقمك أو نائب القبطان يعمل عليه؛ ولا تُقرأ حسابات Antigravity الأخرى إلا عندما تفتح **الذكاء** أو تضغط **تحديث**، ومرة واحدة عند نفاد الحساب النشط لتتمكن بطاقة التبديل من اقتراح حساب فيه متسع.
+
+## نماذج OpenCode المجانية {#opencodes-free-models}
+
+نماذج OpenCode المجانية لا تحتاج إلى تسجيل دخول.
+تشغّل Infinitary برنامج OpenCode الذي ثبّته، الإصدار 2.5.1 أو أحدث، ولا ترفق البرنامج ولا تنزّله.
+تحت **إضافة حساب**، اختر **OpenCode free models**.
+يمكن لأفراد الطاقم بعد ذلك العمل على النماذج المجانية التي لا يدرّب مزوّدوها على رسائلك.
+تبدأ هذه النماذج من بسيطة.
+لا يجلس نائب القبطان عليها.
+بدون OpenCode مثبّت، تظهر الشريحة باللون الرمادي ويفتح الرابط بجانبها [صفحة تثبيت OpenCode](https://opencode.ai/download).
+يمكن لحاسوب ينفّذ العمل أن يستخدم برنامج OpenCode المثبّت هناك بعد تحديث الحاسوبين.
 
 ## قراءة رصيد باقتك {#read-your-plans-allowance}
 

@@ -402,6 +402,21 @@
     <string name="accountsCustomApiUseProfileSizes">Usar estos tamaños</string>
     <string name="accountsCustomApiUseProfileSizesFor">Usar estos tamaños para %1$s</string>
     <string name="accountsCustomApiUseTitle">Usar %1$s %2$s</string>
+    <string name="accountsOpenCodeFreeLimit">El límite gratuito de OpenCode para %1$s se agotó hasta que se restablezca.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode inició una sesión auxiliar cuyo modelo Infinitary no puede comprobar, así que el turno se detuvo.</string>
+    <string name="accountsOpenCodeInstallFirst">instala OpenCode primero</string>
+    <string name="accountsOpenCodeInstallLink">Instalar OpenCode</string>
+    <string name="accountsOpenCodeMissing">OpenCode no está instalado en %1$s. Instala OpenCode 2.5.1 o posterior para usar modelos gratuitos que no se usan para entrenar.</string>
+    <string name="accountsOpenCodeNoModel">OpenCode no ofreció ninguno de los modelos gratuitos que Infinitary ejecuta.</string>
+    <string name="accountsOpenCodeNoReader">OpenCode no puede ejecutar un tripulante que lee datos externos, porque sus herramientas no se pueden limitar a la lectura.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary ejecuta OpenCode solo en modelos gratuitos que no se usan para entrenar, y %1$s no es uno de ellos.</string>
+    <string name="accountsOpenCodeNotOn">Los modelos gratuitos de OpenCode no están activados en %1$s.</string>
+    <string name="accountsOpenCodeOtherModel">OpenCode movió este turno a %1$s, que Infinitary no ejecuta, así que el turno se detuvo.</string>
+    <string name="accountsOpenCodeStopped">OpenCode se detuvo.</string>
+    <string name="accountsOpenCodeStoppedSaying">OpenCode se detuvo: %1$s</string>
+    <string name="accountsOpenCodeTooOld">El OpenCode de %1$s es demasiado antiguo para trabajar con Infinitary. Actualízalo a la versión %2$s o posterior.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode terminó el turno antes de tiempo (%1$s).</string>
+    <string name="accountsOpenCodeUnconfirmed">OpenCode no confirmó el modelo gratuito, así que Infinitary no le envió trabajo.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go no encontró un plan Go activo para esta clave.</string>
     <string name="accountsSavedResetBusy">Infinitary ya está usando un restablecimiento guardado en %1$s. Espera a que termine.</string>
     <string name="accountsSavedResetCodexStopped">Codex dejó de responder antes de usar nada, así que no se usó ningún reinicio guardado. Inténtalo de nuevo.</string>
@@ -1288,6 +1303,7 @@
     <string name="cardThreadSettingsNote">Se enviaron al autor como contexto. Una respuesta nunca aprueba construir.</string>
     <string name="cardThreadSettingsSent">Ajustes enviados con tu respuesta a las %1$s</string>
     <string name="cardThreadWaitModelCredits">Guardado, aún sin enviar: el modelo de esta tarea necesita uso adicional en tu plan de %1$s, y está agotado. Le llega a %2$s por sí solo en cuanto el uso adicional vuelva a tener margen o el plan se restablezca.</string>
+    <string name="cardThreadWaitModelFreeLimit">Guardado, aún sin enviar: el modelo de esta tarea ha agotado su límite gratuito en %1$s. Le llega a %2$s por sí solo en cuanto el límite se restablezca.</string>
     <string name="cardThreadWaitReworkAuthor">Respondido. %1$s todavía está actualizando esta tarjeta para la nueva versión, y vuelve a ti cuando termine.</string>
     <string name="cardThreadWaitReworkChecks">Respondido. Las comprobaciones se están ejecutando en la nueva versión, y esta tarjeta vuelve a ti cuando terminen.</string>
     <string name="cardThreadWhoCaptain">tú</string>
@@ -2173,6 +2189,7 @@
     <string name="feedMerged">Fusionada</string>
     <string name="feedMergesOnItsOwn">fusiona por su cuenta</string>
     <string name="feedModelCreditsRanOut">este modelo necesita uso adicional, y está agotado - sigue en cuanto el uso adicional vuelva a tener margen o el plan se restablezca</string>
+    <string name="feedModelFreeLimitSpent">el límite gratuito de este modelo está agotado - sigue por sí solo en cuanto el límite se restablezca</string>
     <string name="feedMoved">Pasó a un modelo más potente: continúa como %1$s</string>
     <string name="feedMovedOnTier">Pasó a un modelo más potente: %2$s; continúa como %1$s</string>
     <string name="feedNoChecksEnded">Proyecto %3$s · vuelve a exigir comprobaciones: %2$s se ejecutó en %1$s.</string>

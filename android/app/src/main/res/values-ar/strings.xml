@@ -420,6 +420,21 @@
     <string name="accountsCustomApiUseProfileSizes">استخدام هذه الأحجام</string>
     <string name="accountsCustomApiUseProfileSizesFor">استخدام هذه الأحجام لـ %1$s</string>
     <string name="accountsCustomApiUseTitle">استخدام %1$s %2$s</string>
+    <string name="accountsOpenCodeFreeLimit">بلغ حد OpenCode المجاني لـ %1$s حتى يُعاد ضبطه.</string>
+    <string name="accountsOpenCodeHelperSession">بدأ OpenCode جلسة مساعدة لا يستطيع Infinitary التحقق من نموذجها، لذا توقفت الجولة.</string>
+    <string name="accountsOpenCodeInstallFirst">ثبّت OpenCode أولًا</string>
+    <string name="accountsOpenCodeInstallLink">تثبيت OpenCode</string>
+    <string name="accountsOpenCodeMissing">OpenCode غير مثبّت على %1$s. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.</string>
+    <string name="accountsOpenCodeNoModel">لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.</string>
+    <string name="accountsOpenCodeNoReader">لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.</string>
+    <string name="accountsOpenCodeNotAllowed">يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و%1$s ليس منها.</string>
+    <string name="accountsOpenCodeNotOn">نماذج OpenCode المجانية غير مفعّلة على %1$s.</string>
+    <string name="accountsOpenCodeOtherModel">نقل OpenCode هذه الجولة إلى %1$s، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.</string>
+    <string name="accountsOpenCodeStopped">توقف OpenCode.</string>
+    <string name="accountsOpenCodeStoppedSaying">توقف OpenCode: %1$s</string>
+    <string name="accountsOpenCodeTooOld">إصدار OpenCode على %1$s قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار %2$s أو أحدث.</string>
+    <string name="accountsOpenCodeTurnEnded">أنهى OpenCode الجولة مبكرًا (%1$s).</string>
+    <string name="accountsOpenCodeUnconfirmed">لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.</string>
     <string name="accountsSavedResetBusy">يستخدم Infinitary إعادة تعيين محفوظة على %1$s بالفعل. انتظر حتى ينتهي.</string>
     <string name="accountsSavedResetCodexStopped">توقف Codex عن الرد قبل أن يستخدم أي شيء، لذلك لم تُستخدم أي إعادة تعيين محفوظة. حاول مرة أخرى.</string>
@@ -1462,6 +1477,7 @@
     <string name="cardThreadSettingsNote">أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.</string>
     <string name="cardThreadSettingsSent">أُرسلت الإعدادات مع ردك في %1$s</string>
     <string name="cardThreadWaitModelCredits">تمّ الحفظ ولم يُرسَل بعد: يحتاج نموذج هذه المهمة إلى استخدام إضافي في باقة %1$s لديك، وقد نفد. يصل إلى %2$s تلقائيًا عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة.</string>
+    <string name="cardThreadWaitModelFreeLimit">تمّ الحفظ ولم يُرسَل بعد: استنفد نموذج هذه المهمة حدّه المجاني في %1$s. يصل إلى %2$s تلقائيًا عند إعادة ضبط الحد.</string>
     <string name="cardThreadWaitReworkAuthor">تمّ الرد. لا يزال %1$s يحدّث هذه البطاقة للنسخة الجديدة، وتعود إليك عندما ينتهي.</string>
     <string name="cardThreadWaitReworkChecks">تمّ الرد. الفحوصات قيد التشغيل على النسخة الجديدة، وتعود إليك هذه البطاقة عندما تنتهي.</string>
     <string name="cardThreadWhoCaptain">أنت</string>
@@ -2377,6 +2393,7 @@
     <string name="feedMerged">دُمجت</string>
     <string name="feedMergesOnItsOwn">يدمج تلقائيًا</string>
     <string name="feedModelCreditsRanOut">يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة</string>
+    <string name="feedModelFreeLimitSpent">نفد الحد المجاني لهذا النموذج - يستمر العمل تلقائيًا عند إعادة ضبط الحد</string>
     <string name="feedMoved">نُقلت إلى نموذج أقوى: تستمر باسم %1$s</string>
     <string name="feedMovedOnTier">نُقلت إلى نموذج أقوى: %2$s؛ تستمر باسم %1$s</string>
     <string name="feedNoChecksEnded">المشروع %3$s · يطلب فحوصات طلبات السحب من جديد: عمل %2$s على %1$s.</string>

@@ -19,6 +19,7 @@ import { forgeSignInCardId } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidLine } from "@shared/i18n/said";
 import { findNamedOffering, namesOffering, offeringKey, type Slot } from "@shared/modelSlots";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import {
   AUTOMATIC_COMPUTER,
   AUTOMATIC_WORD,
@@ -34,6 +35,7 @@ import { RUNS_ON_SOURCE_WORDS, type TaskRunsOn } from "@shared/taskPolicies";
 import type { TaskPlace } from "@shared/tasks";
 import { resolveWorkComputer, takesNoNewWorkWords } from "@shared/workComputer";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import type { PreparedRouteOptions, RouteOptions, RouteResult, Router } from "../routing/router";
 import type { PiModelRef } from "../routing/routingEngine";
 import { LOCAL_MACHINE_ID, type SessionBinding } from "../session/session";
@@ -291,14 +293,21 @@ export class TaskPlacement {
   ): Promise<SessionBinding> {
     if (!provider) return this.options.bind(undefined, undefined);
     const antigravity = backendForProvider(provider) === "antigravity";
+    const opencode = backendForProvider(provider) === "opencode";
     if (antigravity) {
       if (!this.options.machines?.listsChange?.(machine, ANTIGRAVITY_ON_COMPUTERS))
         throw new Error(m.accountsConnectUpdateThere());
       if (reattach)
         return { backend: "antigravity", accountId: selectedAccount ?? ANTIGRAVITY_PROVIDER_ID };
     }
+    if (opencode) {
+      if (!this.options.machines?.listsChange?.(machine, OPENCODE_FREE_MODELS_CHANGE))
+        throw new Error(m.accountsConnectUpdateThere());
+      if (reattach)
+        return { backend: "opencode", accountId: selectedAccount ?? OPENCODE_FREE_PROVIDER_ID };
+    }
     const pool =
-      selectedAccount && !antigravity
+      selectedAccount && !antigravity && !opencode
         ? undefined
         : await this.options.machines?.served(machine, false, taskId);
     const there =
@@ -320,6 +329,16 @@ export class TaskPlacement {
           }),
         );
       return { backend: "antigravity", accountId: own };
+    }
+    if (opencode) {
+      const own = pool?.accounts.get(provider);
+      if (!own)
+        throw new Error(
+          m.accountsOpenCodeNotOn({
+            here: this.options.machines?.nameOf?.(machine) ?? COMPUTER.one,
+          }),
+        );
+      return { backend: "opencode", accountId: own };
     }
     // Only the control-plane runtime is needed here. The provider's checked
     // connection belongs to that computer, and is resolved by bindHere there.

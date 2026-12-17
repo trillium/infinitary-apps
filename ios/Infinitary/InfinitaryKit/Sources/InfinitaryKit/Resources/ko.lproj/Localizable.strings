@@ -370,6 +370,21 @@
 "accountsCustomApiUseProfileSizes" = "이 크기 사용";
 "accountsCustomApiUseProfileSizesFor" = "%1$@에 이 크기 사용";
 "accountsCustomApiUseTitle" = "%2$@ %1$@ 사용";
+"accountsOpenCodeFreeLimit" = "%1$@의 OpenCode 무료 한도를 모두 썼어요. 초기화될 때까지 기다려 주세요.";
+"accountsOpenCodeHelperSession" = "OpenCode가 Infinitary에서 모델을 확인할 수 없는 보조 세션을 시작하여 턴이 중지되었습니다.";
+"accountsOpenCodeInstallFirst" = "먼저 OpenCode를 설치하세요";
+"accountsOpenCodeInstallLink" = "OpenCode 설치";
+"accountsOpenCodeMissing" = "%1$@에 OpenCode가 설치되어 있지 않아요. 학습에 쓰이지 않는 무료 모델을 실행하려면 OpenCode 2.5.1 이상을 설치하세요.";
+"accountsOpenCodeNoModel" = "OpenCode가 Infinitary가 실행하는 무료 모델을 하나도 제공하지 않았어요.";
+"accountsOpenCodeNoReader" = "OpenCode의 도구는 읽기로만 제한할 수 없어서, 외부 데이터를 읽는 선원을 실행할 수 없어요.";
+"accountsOpenCodeNotAllowed" = "Infinitary는 학습에 쓰이지 않는 무료 모델에서만 OpenCode를 실행해요. %1$@은 그중 하나가 아니에요.";
+"accountsOpenCodeNotOn" = "%1$@에서 OpenCode 무료 모델이 켜져 있지 않아요.";
+"accountsOpenCodeOtherModel" = "OpenCode가 이 차례를 %1$@(으)로 옮겼어요. Infinitary는 그 모델을 실행하지 않아서 차례를 멈췄어요.";
+"accountsOpenCodeStopped" = "OpenCode가 멈췄어요.";
+"accountsOpenCodeStoppedSaying" = "OpenCode가 멈췄어요: %1$@";
+"accountsOpenCodeTooOld" = "%1$@의 OpenCode가 너무 오래되어 Infinitary와 함께 쓸 수 없어요. %2$@ 이상으로 업데이트하세요.";
+"accountsOpenCodeTurnEnded" = "OpenCode가 턴을 일찍 끝냈습니다(%1$@).";
+"accountsOpenCodeUnconfirmed" = "OpenCode가 무료 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go에서 이 키에 활성 Go 요금제를 찾지 못했어요.";
 "accountsSavedResetBusy" = "Infinitary가 이미 %1$@에서 저장된 재설정을 사용하고 있어요. 끝날 때까지 기다리세요.";
 "accountsSavedResetCodexStopped" = "Codex가 무엇이든 사용하기 전에 응답을 멈춰서 저장된 재설정은 사용되지 않았습니다. 다시 시도하세요.";
@@ -996,6 +1011,7 @@
 "cardThreadSettingsNote" = "작성자에게 참고용으로 보냈어요. 답장은 만들기를 승인하지 않아요.";
 "cardThreadSettingsSent" = "%1$@에 답장과 함께 보낸 설정";
 "cardThreadWaitModelCredits" = "저장했어요. 아직 보내지 않았어요. 이 작업의 모델에는 %1$@ 요금제의 추가 사용량이 필요한데 모두 썼어요. 추가 사용량에 여유가 다시 생기거나 요금제가 초기화되면 %2$@에게 자동으로 전달돼요.";
+"cardThreadWaitModelFreeLimit" = "저장했어요. 아직 보내지 않았어요. 이 작업의 모델이 %1$@의 무료 한도를 모두 썼어요. 한도가 초기화되면 %2$@에게 자동으로 전달돼요.";
 "cardThreadWaitReworkAuthor" = "답변했어요. %1$@이(가) 새 버전에 맞춰 이 카드를 업데이트하고 있고, 끝나면 다시 돌아와요.";
 "cardThreadWaitReworkChecks" = "답변했어요. 새 버전의 검사가 실행 중이고, 끝나면 이 카드가 다시 돌아와요.";
 "cardThreadWhoCaptain" = "나";
@@ -1831,6 +1847,7 @@
 "feedMerged" = "병합됨";
 "feedMergesOnItsOwn" = "알아서 병합";
 "feedModelCreditsRanOut" = "이 모델에는 추가 사용량이 필요한데 모두 썼어요 - 추가 사용량에 여유가 다시 생기거나 요금제가 초기화되면 다시 진행돼요";
+"feedModelFreeLimitSpent" = "이 모델의 무료 한도를 모두 썼어요 - 한도가 초기화되면 자동으로 다시 진행돼요";
 "feedMoved" = "더 강력한 모델로 옮김: %1$@에서 이어서 진행";
 "feedMovedOnTier" = "더 강력한 모델로 옮김: %2$@. %1$@에서 이어서 진행";
 "feedNoChecksEnded" = "프로젝트 %3$@ · 끌어오기 요청 검사를 다시 요구해요: %1$@에서 %2$@가 실행됐어요.";

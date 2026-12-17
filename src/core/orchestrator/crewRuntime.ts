@@ -65,7 +65,7 @@ export type LaneHold =
   | { kind: "move-cancel" }
   | { kind: "hand-over" }
   | { kind: "model"; cause: ModelWaitCause }
-  | { kind: "account"; model?: string }
+  | { kind: "account"; model?: string; freeLimit?: true }
   | { kind: "update" }
   | { kind: "out-of-reach" };
 

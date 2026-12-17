@@ -139,8 +139,10 @@ export type FmModelUsage = NonNullable<FmUsage["models"]>[number];
 export const cutOffSchema = z.object({
   class: z.enum(CUT_OFF_CLASSES),
   resetsAt: z.number().optional(),
-  /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
+  /** The one model the refusal holds, where the account's other models serve (`docs/quota.md`, "A hold on one model"). */
   model: z.string().min(1).optional(),
+  /** `model` spent its free limit; absent, it needs usage credits. */
+  freeLimit: z.literal(true).optional(),
 });
 
 /**

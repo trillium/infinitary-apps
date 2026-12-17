@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import type { ContractStamp, SessionImage } from "../session/session";
 
 /**
- * The app's own record of an Antigravity conversation, written as it
+ * The app's own record of an Antigravity or OpenCode conversation, written as it
  * happens in the Pi session dialect (a `session` header, then `message`
  * entries), so every reader of a rolling session's record - a task's
  * Activity, the replay engine, Observe - reads an Antigravity-served turn
@@ -62,9 +62,7 @@ export class AntigravityRecord {
   /** The record of `sessionId` in `dir`: `<sessionId>.jsonl`. */
   static pathIn(dir: string, sessionId: string): string {
     if (!/^[A-Za-z0-9._-]+$/.test(sessionId) || sessionId.startsWith(".")) {
-      throw new Error(
-        `An Antigravity conversation id this app cannot name a file by: ${sessionId}`,
-      );
+      throw new Error(`A conversation id this app cannot name a file by: ${sessionId}`);
     }
     return join(dir, `${sessionId}.jsonl`);
   }

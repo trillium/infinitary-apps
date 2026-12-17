@@ -24,6 +24,7 @@ import {
 } from "../connection/contractChanges";
 import { frameRoom } from "../connection/orderFrame";
 import type { OutsideDue, PlacedOutsideVisit } from "../integrations";
+import { OPENCODE_FREE_MODELS_CHANGE } from "../opencode/placedContract";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
 import type { ServedPool } from "../routing/computerPool";
@@ -146,7 +147,12 @@ export type PlacedSessionsOptions = {
   /** The home's record of kept jobs, at `<userData>/kept` when absent (docs/leftover-programs.md). */
   keptJobs?: KeptJobs;
   /** Each backend's control plane on this Mac, which it presents from there. */
-  profiles: { pi: ControlProfile; claude?: ControlProfile; antigravity?: ControlProfile };
+  profiles: {
+    pi: ControlProfile;
+    claude?: ControlProfile;
+    antigravity?: ControlProfile;
+    opencode?: ControlProfile;
+  };
   /** A paired computer's name, as Devices lists it. */
   deviceName: (deviceId: string) => string | undefined;
   /** A paired computer as the list shows it (`ownNameOf`, `ownWordOf`, `takesNewWork`). */
@@ -381,10 +387,14 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     const antigravity = this.listsChange(machine, ANTIGRAVITY_ON_COMPUTERS)
       ? this.factory(machine, "antigravity")
       : undefined;
+    const opencode = this.listsChange(machine, OPENCODE_FREE_MODELS_CHANGE)
+      ? this.factory(machine, "opencode")
+      : undefined;
     return {
       pi: this.factory(machine, "pi") as SessionFactory,
       ...(claude ? { claude } : {}),
       ...(antigravity ? { antigravity } : {}),
+      ...(opencode ? { opencode } : {}),
     };
   }
 

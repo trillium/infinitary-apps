@@ -396,6 +396,21 @@
     <string name="accountsCustomApiUseProfileSizes">Use these sizes</string>
     <string name="accountsCustomApiUseProfileSizesFor">Use these sizes for %1$s</string>
     <string name="accountsCustomApiUseTitle">Use %1$s %2$s</string>
+    <string name="accountsOpenCodeFreeLimit">OpenCode\'s free limit for %1$s is spent until it resets.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode started a helper session whose model Infinitary cannot check, so the turn stopped.</string>
+    <string name="accountsOpenCodeInstallFirst">install OpenCode first</string>
+    <string name="accountsOpenCodeInstallLink">Install OpenCode</string>
+    <string name="accountsOpenCodeMissing">OpenCode isn\'t installed on %1$s. Install OpenCode 2.5.1 or later to run free models that are not used for training.</string>
+    <string name="accountsOpenCodeNoModel">OpenCode offered none of the free models Infinitary runs.</string>
+    <string name="accountsOpenCodeNoReader">OpenCode cannot run a crewmate that reads outside data, because its tools cannot be limited to reading.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary runs OpenCode on free models that are not used for training, and %1$s is not one.</string>
+    <string name="accountsOpenCodeNotOn">OpenCode free models are not turned on on %1$s.</string>
+    <string name="accountsOpenCodeOtherModel">OpenCode moved this turn to %1$s, which Infinitary does not run, so the turn stopped.</string>
+    <string name="accountsOpenCodeStopped">OpenCode stopped.</string>
+    <string name="accountsOpenCodeStoppedSaying">OpenCode stopped: %1$s</string>
+    <string name="accountsOpenCodeTooOld">The OpenCode on %1$s is too old to work with Infinitary. Update it to version %2$s or later.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode ended the turn early (%1$s).</string>
+    <string name="accountsOpenCodeUnconfirmed">OpenCode did not confirm the free model, so Infinitary sent it no work.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go found no active Go plan for this key.</string>
     <string name="accountsSavedResetBusy">Infinitary is already using a saved reset on %1$s. Wait for it to finish.</string>
     <string name="accountsSavedResetCodexStopped">Codex stopped answering before it used anything, so no saved reset was used. Try again.</string>
@@ -1230,6 +1245,7 @@
     <string name="cardThreadSettingsNote">Sent to the author as context. A reply never approves building.</string>
     <string name="cardThreadSettingsSent">Settings sent with your reply at %1$s</string>
     <string name="cardThreadWaitModelCredits">Saved, not sent yet: this task\'s model needs extra usage on your %1$s plan, and it is used up. It goes to %2$s on its own once extra usage has room again or the plan resets.</string>
+    <string name="cardThreadWaitModelFreeLimit">Saved, not sent yet: this task\'s model has spent its free limit on %1$s. It goes to %2$s on its own once the limit resets.</string>
     <string name="cardThreadWaitReworkAuthor">Answered. %1$s is still updating this card for the new version, and it comes back to you when that is done.</string>
     <string name="cardThreadWaitReworkChecks">Answered. Checks are running on the new version, and this card comes back to you when they finish.</string>
     <string name="cardThreadWhoCaptain">you</string>
@@ -2105,6 +2121,7 @@
     <string name="feedMerged">Merged</string>
     <string name="feedMergesOnItsOwn">merges on its own</string>
     <string name="feedModelCreditsRanOut">this model needs extra usage, and it is used up - it goes on once extra usage has room again or the plan resets</string>
+    <string name="feedModelFreeLimitSpent">this model\'s free limit is spent - it goes on by itself once the limit resets</string>
     <string name="feedMoved">Moved to a stronger model: continues as %1$s</string>
     <string name="feedMovedOnTier">Moved to a stronger model: %2$s; continues as %1$s</string>
     <string name="feedNoChecksEnded">Project %3$s · requires pull request checks again: %2$s ran on %1$s.</string>

@@ -370,6 +370,21 @@
 "accountsCustomApiUseProfileSizes" = "استخدام هذه الأحجام";
 "accountsCustomApiUseProfileSizesFor" = "استخدام هذه الأحجام لـ %1$@";
 "accountsCustomApiUseTitle" = "استخدام %1$@ %2$@";
+"accountsOpenCodeFreeLimit" = "بلغ حد OpenCode المجاني لـ %1$@ حتى يُعاد ضبطه.";
+"accountsOpenCodeHelperSession" = "بدأ OpenCode جلسة مساعدة لا يستطيع Infinitary التحقق من نموذجها، لذا توقفت الجولة.";
+"accountsOpenCodeInstallFirst" = "ثبّت OpenCode أولًا";
+"accountsOpenCodeInstallLink" = "تثبيت OpenCode";
+"accountsOpenCodeMissing" = "OpenCode غير مثبّت على %1$@. ثبّت OpenCode 2.5.1 أو أحدث لتشغيل النماذج المجانية التي لا تُستخدم للتدريب.";
+"accountsOpenCodeNoModel" = "لم يقدّم OpenCode أيًا من النماذج المجانية التي يشغّلها Infinitary.";
+"accountsOpenCodeNoReader" = "لا يستطيع OpenCode تشغيل فرد الطاقم الذي يقرأ بيانات خارجية، لأن أدواته لا يمكن حصرها في القراءة.";
+"accountsOpenCodeNotAllowed" = "يشغّل Infinitary ‏OpenCode على النماذج المجانية التي لا تُستخدم للتدريب فقط، و%1$@ ليس منها.";
+"accountsOpenCodeNotOn" = "نماذج OpenCode المجانية غير مفعّلة على %1$@.";
+"accountsOpenCodeOtherModel" = "نقل OpenCode هذه الجولة إلى %1$@، وهو نموذج لا يشغّله Infinitary، فتوقفت الجولة.";
+"accountsOpenCodeStopped" = "توقف OpenCode.";
+"accountsOpenCodeStoppedSaying" = "توقف OpenCode: %1$@";
+"accountsOpenCodeTooOld" = "إصدار OpenCode على %1$@ قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار %2$@ أو أحدث.";
+"accountsOpenCodeTurnEnded" = "أنهى OpenCode الجولة مبكرًا (%1$@).";
+"accountsOpenCodeUnconfirmed" = "لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.";
 "accountsQuotaOpenCodeGoNoPlan" = "لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.";
 "accountsSavedResetBusy" = "يستخدم Infinitary إعادة تعيين محفوظة على %1$@ بالفعل. انتظر حتى ينتهي.";
 "accountsSavedResetCodexStopped" = "توقف Codex عن الرد قبل أن يستخدم أي شيء، لذلك لم تُستخدم أي إعادة تعيين محفوظة. حاول مرة أخرى.";
@@ -996,6 +1011,7 @@
 "cardThreadSettingsNote" = "أُرسلت إلى الكاتب كسياق. الرد لا يوافق على البناء أبدًا.";
 "cardThreadSettingsSent" = "أُرسلت الإعدادات مع ردك في %1$@";
 "cardThreadWaitModelCredits" = "تمّ الحفظ ولم يُرسَل بعد: يحتاج نموذج هذه المهمة إلى استخدام إضافي في باقة %1$@ لديك، وقد نفد. يصل إلى %2$@ تلقائيًا عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة.";
+"cardThreadWaitModelFreeLimit" = "تمّ الحفظ ولم يُرسَل بعد: استنفد نموذج هذه المهمة حدّه المجاني في %1$@. يصل إلى %2$@ تلقائيًا عند إعادة ضبط الحد.";
 "cardThreadWaitReworkAuthor" = "تمّ الرد. لا يزال %1$@ يحدّث هذه البطاقة للنسخة الجديدة، وتعود إليك عندما ينتهي.";
 "cardThreadWaitReworkChecks" = "تمّ الرد. الفحوصات قيد التشغيل على النسخة الجديدة، وتعود إليك هذه البطاقة عندما تنتهي.";
 "cardThreadWhoCaptain" = "أنت";
@@ -1831,6 +1847,7 @@
 "feedMerged" = "دُمجت";
 "feedMergesOnItsOwn" = "يدمج تلقائيًا";
 "feedModelCreditsRanOut" = "يحتاج هذا النموذج إلى استخدام إضافي، وقد نفد - يستمر العمل عندما يتوفر الاستخدام الإضافي من جديد أو تتجدد الباقة";
+"feedModelFreeLimitSpent" = "نفد الحد المجاني لهذا النموذج - يستمر العمل تلقائيًا عند إعادة ضبط الحد";
 "feedMoved" = "نُقلت إلى نموذج أقوى: تستمر باسم %1$@";
 "feedMovedOnTier" = "نُقلت إلى نموذج أقوى: %2$@؛ تستمر باسم %1$@";
 "feedNoChecksEnded" = "المشروع %3$@ · يطلب فحوصات طلبات السحب من جديد: عمل %2$@ على %1$@.";

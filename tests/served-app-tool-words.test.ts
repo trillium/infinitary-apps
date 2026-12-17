@@ -71,7 +71,13 @@ const BARE_TOOL_RE = new RegExp(`\\b(${DISTINCTIVE_BRIDGED_APP_TOOLS.join("|")})
 const PLAIN_TOOL_MENTION_RE =
   /`(report|tasks|reply|knowledge)`|\bthe (report|tasks|reply|knowledge) (?:tool|query)\b|(?<!-axi )\b([Rr]eport)(?:'s\s+(?:waits_on|validation|responses|check_back|waiting_on_captain|needs_firstmate|finished)|\.(?:validation|responses|waits_on|check_back|waiting_on_captain|needs_firstmate)|\s+(?:to the first mate\s+)?(?:with\s+)?(?:finished(?!\s+work\b)|waiting_on_captain|needs_firstmate|check_back|waits_on))|(?<!-axi )\bwith (tasks|reply)\b/g;
 
-const RUNTIMES: (CrewmateBackend | undefined)[] = [undefined, "pi", "claude", "antigravity"];
+const RUNTIMES: (CrewmateBackend | undefined)[] = [
+  undefined,
+  "pi",
+  "claude",
+  "antigravity",
+  "opencode",
+];
 const KINDS: (CrewmateProcedureFacts | undefined)[] = [
   undefined,
   { delivery: "direct-pr", rigor: "standard" },

@@ -3,6 +3,7 @@ import type { CutOff } from "@shared/authFailure";
 import type { QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
 import { boundsNothing, classifyProviderWindows } from "@shared/quotaSignals";
 import type { HoldSeen } from "../pi/accountVault";
+import { allowanceRowProviderOf } from "./catalog";
 
 /**
  * What a provider's refusal of a spent allowance (xAI's 402, which names no
@@ -68,7 +69,8 @@ export function creditsLeft(windows: readonly QuotaWindowView[]): number {
  * What a credits-only model's refusal is judged against: the least percent
  * left among the account-wide windows (a model's own weekly bounds only that
  * model, so its 0% says nothing of the plan's room), and the credits left.
- * Only Claude names a refused model, so the windows are read as Claude's.
+ * The windows are read as Claude's: of the providers with a reading, only
+ * Claude names a refused model.
  */
 export type SensedRoom = { planLeft?: number; creditsLeft: number };
 
@@ -173,14 +175,18 @@ export function recordCutOff(
   cutOff: CutOff,
   now: number,
 ): void {
-  const spent = heldAgainst(cutOff, seams.providerOf(accountId), seams.latest(), accountId, now);
-  const held = spentAllowanceHold(
-    cutOff,
-    spent,
-    seams.sensedLeft(accountId),
-    seams.sensedRoom?.(accountId),
-  );
-  seams.hold(accountId, held.cutOff, held.seen);
+  const provider = seams.providerOf(accountId);
+  const spent = heldAgainst(cutOff, provider, seams.latest(), accountId, now);
+  // With no allowance ever read for the provider there is no plan-wide room to
+  // check, so a refusal naming one model holds that model alone.
+  const unread =
+    cutOff.model !== undefined &&
+    provider !== undefined &&
+    allowanceRowProviderOf(provider) === undefined;
+  const held = unread
+    ? { cutOff }
+    : spentAllowanceHold(cutOff, spent, seams.sensedLeft(accountId), seams.sensedRoom?.(accountId));
+  seams.hold(accountId, held.cutOff, "seen" in held ? held.seen : undefined);
   if (spent && seams.holding(accountId)) {
     seams.refuse(accountId, { windowId: spent.window.id, resetsAt: spent.resetsAt, at: now });
     seams.refresh();

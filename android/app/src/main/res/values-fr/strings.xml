@@ -402,6 +402,21 @@
     <string name="accountsCustomApiUseProfileSizes">Utiliser ces tailles</string>
     <string name="accountsCustomApiUseProfileSizesFor">Utiliser ces tailles pour %1$s</string>
     <string name="accountsCustomApiUseTitle">Utiliser %1$s %2$s</string>
+    <string name="accountsOpenCodeFreeLimit">La limite gratuite d’OpenCode pour %1$s est atteinte jusqu’à sa réinitialisation.</string>
+    <string name="accountsOpenCodeHelperSession">OpenCode a lancé une session auxiliaire dont Infinitary ne peut pas vérifier le modèle, le tour s’est donc arrêté.</string>
+    <string name="accountsOpenCodeInstallFirst">installez OpenCode d’abord</string>
+    <string name="accountsOpenCodeInstallLink">Installer OpenCode</string>
+    <string name="accountsOpenCodeMissing">OpenCode n’est pas installé sur %1$s. Installez OpenCode 2.5.1 ou plus récent pour exécuter des modèles gratuits qui ne servent pas à l’entraînement.</string>
+    <string name="accountsOpenCodeNoModel">OpenCode n’a proposé aucun des modèles gratuits qu’Infinitary exécute.</string>
+    <string name="accountsOpenCodeNoReader">OpenCode ne peut pas exécuter un équipier qui lit des données extérieures, car ses outils ne peuvent pas être limités à la lecture.</string>
+    <string name="accountsOpenCodeNotAllowed">Infinitary n’exécute OpenCode que sur des modèles gratuits qui ne servent pas à l’entraînement, et %1$s n’en fait pas partie.</string>
+    <string name="accountsOpenCodeNotOn">Les modèles gratuits d’OpenCode ne sont pas activés sur %1$s.</string>
+    <string name="accountsOpenCodeOtherModel">OpenCode a déplacé ce tour vers %1$s, qu’Infinitary n’exécute pas, donc le tour s’est arrêté.</string>
+    <string name="accountsOpenCodeStopped">OpenCode s’est arrêté.</string>
+    <string name="accountsOpenCodeStoppedSaying">OpenCode s’est arrêté : %1$s</string>
+    <string name="accountsOpenCodeTooOld">L’OpenCode sur %1$s est trop ancien pour fonctionner avec Infinitary. Mettez-le à jour vers la version %2$s ou plus récente.</string>
+    <string name="accountsOpenCodeTurnEnded">OpenCode a mis fin au tour avant la fin (%1$s).</string>
+    <string name="accountsOpenCodeUnconfirmed">OpenCode n’a pas confirmé le modèle gratuit, donc Infinitary ne lui a envoyé aucun travail.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go n’a trouvé aucun forfait Go actif pour cette clé.</string>
     <string name="accountsSavedResetBusy">Infinitary utilise déjà une réinitialisation enregistrée sur %1$s. Attendez qu’elle se termine.</string>
     <string name="accountsSavedResetCodexStopped">Codex a cessé de répondre avant d\'utiliser quoi que ce soit : aucune réinitialisation enregistrée n\'a été utilisée. Réessayez.</string>
@@ -1288,6 +1303,7 @@
     <string name="cardThreadSettingsNote">Envoyés à l’auteur comme contexte. Une réponse n’autorise jamais à construire.</string>
     <string name="cardThreadSettingsSent">Réglages envoyés avec votre réponse à %1$s</string>
     <string name="cardThreadWaitModelCredits">Enregistré, pas encore envoyé : le modèle de cette tâche a besoin d’utilisation supplémentaire sur votre forfait %1$s, et elle est épuisée. Le message part tout seul vers %2$s dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise.</string>
+    <string name="cardThreadWaitModelFreeLimit">Enregistré, pas encore envoyé : le modèle de cette tâche a épuisé sa limite gratuite sur %1$s. Le message part tout seul vers %2$s dès que la limite se réinitialise.</string>
     <string name="cardThreadWaitReworkAuthor">Réponse donnée. %1$s met encore cette carte à jour pour la nouvelle version, et elle vous revient quand c’est fait.</string>
     <string name="cardThreadWaitReworkChecks">Réponse donnée. Les vérifications sont en cours sur la nouvelle version, et cette carte vous revient quand elles se terminent.</string>
     <string name="cardThreadWhoCaptain">vous</string>
@@ -2173,6 +2189,7 @@
     <string name="feedMerged">Fusionnée</string>
     <string name="feedMergesOnItsOwn">fusionne seul</string>
     <string name="feedModelCreditsRanOut">ce modèle a besoin d’utilisation supplémentaire, et elle est épuisée - le travail reprend dès que l’utilisation supplémentaire a de nouveau de la marge ou que le forfait se réinitialise</string>
+    <string name="feedModelFreeLimitSpent">la limite gratuite de ce modèle est épuisée - le travail reprend tout seul dès que la limite se réinitialise</string>
     <string name="feedMoved">Passée à un modèle plus puissant : se poursuit en %1$s</string>
     <string name="feedMovedOnTier">Passée à un modèle plus puissant : %2$s ; se poursuit en %1$s</string>
     <string name="feedNoChecksEnded">Projet %3$s · exige de nouveau les vérifications : %2$s s’est exécutée sur %1$s.</string>

@@ -9,8 +9,8 @@ import { HERE } from "@shared/deviceNames";
 import type { FmUsage } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import type { Reasoning } from "@shared/reasoning";
-import { servedTextBlocks } from "@shared/servedFrame";
 import { ACP_AUTH_REQUIRED, AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import { acpCrewInstructions, acpPromptBlocks } from "../acp/acpPrompt";
 import {
   contentText,
   type ModelChoice,
@@ -22,6 +22,7 @@ import {
   toolArgsOf,
   toolNameOf,
   toolResultText,
+  updatedModelChoice,
   usageOf,
   versionAtLeast,
   versionOf,
@@ -32,12 +33,6 @@ import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { hostPlatform } from "../platform";
 import { stageRunbookSkills } from "../runbooks/runbooks";
 import { modelTurnsErrorMessage, outputCapErrorMessage } from "../session/bounds";
-import {
-  PERSONAL_RESOURCE_RULES,
-  personalInstructionsText,
-  personalResources,
-} from "../session/personalResources";
-import { projectInstructions, projectSkillFolders } from "../session/projectResources";
 import type {
   ControlProfile,
   ModelSession,
@@ -1374,7 +1369,7 @@ export class AntigravitySession implements ModelSession {
     const blocks: Record<string, unknown>[] = [];
     const lead = this.instructionsHeld ? undefined : this.instructionsText();
     if (lead) blocks.push({ type: "text", text: lead });
-    blocks.push(...promptBlocks(text, images));
+    blocks.push(...acpPromptBlocks(text, images));
     this.emit({ type: "request_started" });
     this.sayModel();
     turn.live = live;
@@ -1390,7 +1385,7 @@ export class AntigravitySession implements ModelSession {
 
   private sendSteer(turn: Running, live: Live, text: string, images?: SessionImage[]): void {
     this.record?.user(text, images);
-    void this.send(turn, live, promptBlocks(text, images), {
+    void this.send(turn, live, acpPromptBlocks(text, images), {
       steer: { text, read: false },
       answered: false,
     });
@@ -1592,51 +1587,17 @@ export class AntigravitySession implements ModelSession {
         ? `<instructions>\n${parts.join("\n\n")}\n</instructions>`
         : undefined;
     }
-    const parts = [this.spec.instructions.base];
-    if (this.instructions?.text) parts.push(this.instructions.text);
-    if (this.fieldGuide) parts.push(this.fieldGuide);
-    if ((this.deps.platform ?? hostPlatform()) === "win32") {
-      parts.push(ANTIGRAVITY_WINDOWS_SHELL);
-    }
-    const project = projectInstructions(this.spec.cwd);
-    if (project) {
-      parts.push(
-        // i18n-exempt: served to the crewmate's model, never shown
-        `The working copy's own instructions, from ${project.path}:\n<project_instructions>\n${project.content}\n</project_instructions>`,
-      );
-    }
-    const projectSkills = projectSkillFolders(this.spec);
-    const personal = this.spec.personalResources
-      ? personalResources(
-          this.spec.personalRoot ?? this.deps.home,
-          new Set(projectSkills.map((skill) => skill.name)),
-          // The program is given no plugin's files, so its skills stay out
-          // under the policy as they always have here.
-          this.spec.noClaudePluginSkills ? { none: true } : undefined,
-        )
-      : undefined;
-    if (personal) {
-      parts.push(
-        personal.instructions
-          ? personalInstructionsText(personal.instructions)
-          : PERSONAL_RESOURCE_RULES,
-      );
-    }
-    const taken = new Set<string>();
-    const lines: string[] = [];
-    for (const skill of [...projectSkills, ...(personal?.skills ?? []), ...this.runbookSkills]) {
-      if (taken.has(skill.name)) continue;
-      taken.add(skill.name);
-      lines.push(skillLine(skill));
-    }
-    if (lines.length > 0) {
-      parts.push(
-        // i18n-exempt: served to the crewmate's model, never shown
-        `Your skills: when your work matches a skill's description, read its SKILL.md with your file tool before you go on, and follow it.\n${lines.join("\n")}`,
-      );
-    }
-    // i18n-exempt: served to the crewmate's model, never shown
-    return `Infinitary's instructions for this conversation follow. They hold for every turn until new ones arrive.\n<instructions>\n${parts.join("\n\n")}\n</instructions>`;
+    const windows = (this.deps.platform ?? hostPlatform()) === "win32";
+    return acpCrewInstructions({
+      spec: this.spec,
+      served: this.instructions?.text,
+      notes: [
+        ...(this.fieldGuide ? [this.fieldGuide] : []),
+        ...(windows ? [ANTIGRAVITY_WINDOWS_SHELL] : []),
+      ],
+      home: this.deps.home,
+      runbookSkills: this.runbookSkills,
+    });
   }
 
   /**
@@ -1716,32 +1677,6 @@ export class AntigravitySession implements ModelSession {
   }
 }
 
-/** A skill as its model reads it: its name, where its SKILL.md is, and its description. */
-function skillLine(skill: { name: string; dir: string }): string {
-  const file = join(skill.dir, "SKILL.md");
-  let head = "";
-  try {
-    head = readFileSync(file, "utf8");
-  } catch {
-    // Unreadable: listed by its name and file alone.
-  }
-  const description = /^description:\s*(.+)$/m.exec(head)?.[1]?.trim();
-  return `- ${skill.name} (${file})${description ? `: ${description}` : ""}`;
-}
-
-/** A prompt's blocks: its words, then its images. */
-function promptBlocks(text: string, images?: SessionImage[]): Record<string, unknown>[] {
-  return [
-    // A person's typed words go as a text block of their own (`servedTextBlocks`).
-    ...servedTextBlocks(text).map((block) => ({ type: "text", text: block })),
-    ...(images ?? []).map((image) => ({
-      type: "image",
-      data: image.data,
-      mimeType: image.mimeType,
-    })),
-  ];
-}
-
 /** A block as the seat may receive it (`withoutKeptWords`). */
 function seatBlock(
   block: Record<string, unknown>,
@@ -1775,19 +1710,6 @@ function commandNames(list: unknown): string[] {
 
 function cutOf(turn: Running): string | undefined {
   return (turn as { cancel?: { cut?: string } }).cancel?.cut;
-}
-
-/** The model choice a session update carries, when it is a model update. */
-function updatedModelChoice(update: Record<string, unknown>): ModelChoice | undefined {
-  if (update.sessionUpdate === "current_model_update") {
-    return modelChoiceOf({
-      models: { currentModelId: update.currentModelId, availableModels: [] },
-    });
-  }
-  if (update.sessionUpdate === "config_option_update") {
-    return modelChoiceOf({ configOptions: update.configOptions });
-  }
-  return undefined;
 }
 
 function currentModelOf(update: Record<string, unknown>): string | undefined {

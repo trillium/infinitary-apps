@@ -2226,6 +2226,7 @@
     <string name="hatsColorUserColor3">Màu riêng 3</string>
     <string name="hatsColorUserColor4">Màu riêng 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">Không sao chép được từ này</string>
     <string name="hatsModeLine">Chế độ mũ: %1$s. Gõ ký tự dưới một chiếc mũ. Với mũ có màu hoặc hình dạng, giữ ⇧ và gõ trước chữ cái của màu hoặc hình dạng đó. Escape để thoát.</string>
     <string name="hatsNoHat">Không có mũ nào tên %1$s</string>
     <string name="hatsNoTextBox">Không có ô văn bản để đưa từ vào</string>
@@ -2241,6 +2242,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Từ đó đã di chuyển; hãy bắt đầu lại chế độ mũ</string>
     <string name="integrationsAheadAllow">Cho phép</string>
     <string name="integrationsAheadExact">Cùng loại yêu cầu tới %1$s</string>
     <string name="integrationsAheadExample">Yêu cầu mẫu</string>
@@ -4329,6 +4331,7 @@
     <string name="refuseFirstMateCannotControl">Máy tính này không thể điều khiển nó</string>
     <string name="refuseFirstMateShownNow">Thuyền phó này đang được hiện</string>
     <string name="refuseHatsAreHidden">Các mũ đang bị ẩn</string>
+    <string name="refuseHatsInBrowserPage">Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào</string>
     <string name="refuseNoCardIsNew">Không có thẻ mới nào</string>
     <string name="refuseNoCardIsShown">Không có thẻ nào đang hiển thị</string>

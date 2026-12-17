@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "لا يمكن لهذا الكمبيوتر التحكم فيه",
   "refuseFirstMateShownNow": "إنه معروض الآن",
   "refuseHatsAreHidden": "القبعات مخفية",
+  "refuseHatsInBrowserPage": "لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة",
   "refuseNoCardIsNew": "لا توجد بطاقة جديدة",
   "refuseNoCardIsShown": "لا توجد بطاقة معروضة",

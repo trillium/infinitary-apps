@@ -2008,6 +2008,7 @@
 "hatsColorUserColor3" = "ユーザー色 3";
 "hatsColorUserColor4" = "ユーザー色 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "単語をコピーできませんでした";
 "hatsModeLine" = "帽子モード: %1$@。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。";
 "hatsNoHat" = "%1$@ という名前の帽子はありません";
 "hatsNoTextBox" = "単語を持ってくるテキストボックスがありません";
@@ -2023,6 +2024,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "単語が動きました。帽子モードをもう一度始めてください";
 "integrationsAheadAllow" = "許可";
 "integrationsAheadExact" = "%1$@ への同じ種類のリクエスト";
 "integrationsAheadExample" = "例のリクエスト";
@@ -3826,6 +3828,7 @@
 "refuseFirstMateCannotControl" = "このコンピュータからは操作できません";
 "refuseFirstMateShownNow" = "すでに表示中です";
 "refuseHatsAreHidden" = "帽子は非表示です";
+"refuseHatsInBrowserPage" = "ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary はこのコピーのインストール方法を確認できませんでした";
 "refuseNoCardIsNew" = "新着カードはありません";
 "refuseNoCardIsShown" = "カードが表示されていません";

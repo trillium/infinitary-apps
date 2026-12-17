@@ -33,6 +33,7 @@ import {
 import { hatsView } from "../hats/hatsState";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
+import { isWebViewPage } from "../webView/webViewPage";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { mainMessageRefusal } from "./composer";
@@ -329,6 +330,7 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
 
 /** Hats answer only while Settings → Keyboard has Cursorless on. */
 function hatsRefusal(): string | null {
+  if (isWebViewPage()) return m.refuseHatsInBrowserPage();
   return hatsView().settings.enabled ? null : m.refuseCursorlessIsOff();
 }
 
@@ -470,6 +472,7 @@ const REFUSALS: Readonly<
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();
+    if (isWebViewPage()) return m.refuseHatsInBrowserPage();
     if (!view.settings.enabled) return m.refuseCursorlessIsOff();
     return view.showing ? null : m.refuseHatsAreHidden();
   },

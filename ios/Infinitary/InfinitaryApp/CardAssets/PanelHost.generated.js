@@ -72238,6 +72238,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `yellow`;
   }
+  function hatsCopyFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر نسخ الكلمة`;
+      case "de":
+        return `Das Wort konnte nicht kopiert werden`;
+      case "es":
+        return `No se pudo copiar la palabra`;
+      case "fr":
+        return `Le mot n'a pas pu être copié`;
+      case "ja":
+        return `単語をコピーできませんでした`;
+      case "ko":
+        return `단어를 복사하지 못했습니다`;
+      case "pt-BR":
+        return `Não foi possível copiar a palavra`;
+      case "ru":
+        return `Не удалось скопировать слово`;
+      case "vi":
+        return `Không sao chép được từ này`;
+      case "zh-Hans":
+        return `无法复制这个词`;
+      case "zh-Hant":
+        return `無法複製這個詞`;
+      case "en-XA":
+        return `[Ţĥé ŵöŕð çöûļð ñöţ ƀé çöþîéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The word could not be copied‬`;
+    }
+    return `The word could not be copied`;
+  }
   function hatsModeLine(input2) {
     const action = input2.action;
     switch (currentLanguage()) {
@@ -72704,6 +72735,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮wing‬`;
     }
     return `wing`;
+  }
+  function hatsWordMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحركت الكلمة؛ ابدأ وضع القبعات من جديد`;
+      case "de":
+        return `Das Wort hat sich bewegt; starte den Hutmodus neu`;
+      case "es":
+        return `Esa palabra se movió; vuelve a iniciar el modo sombrero`;
+      case "fr":
+        return `Ce mot a bougé ; relance le mode chapeau`;
+      case "ja":
+        return `単語が動きました。帽子モードをもう一度始めてください`;
+      case "ko":
+        return `단어가 움직였습니다. 모자 모드를 다시 시작하세요`;
+      case "pt-BR":
+        return `Essa palavra se moveu; inicie o modo chapéu de novo`;
+      case "ru":
+        return `Слово сдвинулось; запусти режим шляп заново`;
+      case "vi":
+        return `Từ đó đã di chuyển; hãy bắt đầu lại chế độ mũ`;
+      case "zh-Hans":
+        return `这个词已移动，请重新开始帽子模式`;
+      case "zh-Hant":
+        return `這個詞已移動，請重新開始帽子模式`;
+      case "en-XA":
+        return `[Ţĥáţ ŵöŕð ɱöṽéð; šţáŕţ ĥáţ ɱöðé áĝáîñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That word moved; start hat mode again‬`;
+    }
+    return `That word moved; start hat mode again`;
   }
   function integrationsAheadAllow() {
     switch (currentLanguage()) {
@@ -99481,6 +99543,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Hats are hidden‬`;
     }
     return `Hats are hidden`;
+  }
+  function refuseHatsInBrowserPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها`;
+      case "de":
+        return `Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen`;
+      case "es":
+        return `Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero`;
+      case "fr":
+        return `Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues`;
+      case "ja":
+        return `ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません`;
+      case "ko":
+        return `브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다`;
+      case "pt-BR":
+        return `Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam`;
+      case "ru":
+        return `Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят`;
+      case "vi":
+        return `Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được`;
+      case "zh-Hans":
+        return `浏览器页面里收不到帽子模式的按键，所以不绘制帽子`;
+      case "zh-Hant":
+        return `瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子`;
+      case "en-XA":
+        return `[Ĥáţš áŕé ñöţ ðŕáŵñ îñ á ƀŕöŵšéŕ þáĝé, ŵĥéŕé ĥáţ ɱöðé'š ķéýš áŕé ñöţ ĥéáŕð ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hats are not drawn in a browser page, where hat mode's keys are not heard‬`;
+    }
+    return `Hats are not drawn in a browser page, where hat mode's keys are not heard`;
   }
   function refuseInfinitaryCouldNotConfirmHowThisCopy() {
     switch (currentLanguage()) {
@@ -214688,6 +214781,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsColorUserColor3,
     hatsColorUserColor4,
     hatsColorYellow,
+    hatsCopyFailed,
     hatsModeLine,
     hatsNoHat,
     hatsNoTextBox,
@@ -214703,6 +214797,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsShapeHole,
     hatsShapePlay,
     hatsShapeWing,
+    hatsWordMoved,
     integrationsAheadAllow,
     integrationsAheadExact,
     integrationsAheadExample,
@@ -215457,6 +215552,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
+    refuseHatsInBrowserPage,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCardIsNew,
     refuseNoCardIsShown,
@@ -220819,6 +220915,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsColorUserColor3": [],
     "hatsColorUserColor4": [],
     "hatsColorYellow": [],
+    "hatsCopyFailed": [],
     "hatsModeLine": ["action"],
     "hatsNoHat": ["keys"],
     "hatsNoTextBox": [],
@@ -220834,6 +220931,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsShapeHole": [],
     "hatsShapePlay": [],
     "hatsShapeWing": [],
+    "hatsWordMoved": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
     "integrationsAheadExample": [],
@@ -221588,6 +221686,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],
+    "refuseHatsInBrowserPage": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCardIsNew": [],
     "refuseNoCardIsShown": [],

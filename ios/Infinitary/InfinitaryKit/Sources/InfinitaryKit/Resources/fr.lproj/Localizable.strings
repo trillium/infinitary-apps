@@ -2008,6 +2008,7 @@
 "hatsColorUserColor3" = "Couleur perso 3";
 "hatsColorUserColor4" = "Couleur perso 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "Le mot n'a pas pu être copié";
 "hatsModeLine" = "Mode chapeau : %1$@. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.";
 "hatsNoHat" = "Aucun chapeau ne s’appelle %1$@";
 "hatsNoTextBox" = "Aucun champ de texte n’est disponible pour y amener le mot";
@@ -2023,6 +2024,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "Ce mot a bougé ; relance le mode chapeau";
 "integrationsAheadAllow" = "Autoriser";
 "integrationsAheadExact" = "Le même type de requête à %1$@";
 "integrationsAheadExample" = "La requête d’exemple";
@@ -3826,6 +3828,7 @@
 "refuseFirstMateCannotControl" = "Cet ordinateur ne peut pas le contrôler";
 "refuseFirstMateShownNow" = "Il est déjà affiché";
 "refuseHatsAreHidden" = "Les chapeaux sont masqués";
+"refuseHatsInBrowserPage" = "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary n’a pas pu confirmer comment cette copie a été installée";
 "refuseNoCardIsNew" = "Aucune carte n’est nouvelle";
 "refuseNoCardIsShown" = "Aucune carte n’est affichée";

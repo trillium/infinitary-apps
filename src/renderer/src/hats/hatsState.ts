@@ -1,5 +1,6 @@
 import { DEFAULT_HATS, type HatAction, type HatsSettings } from "@shared/hats";
 import { useSyncExternalStore } from "react";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * The Cursorless switch and its rows as the core last pushed them, whether
@@ -52,8 +53,12 @@ export function toggleHats(show?: boolean): void {
   publish({ ...current, showing, taking: showing ? current.taking : null });
 }
 
+/**
+ * No hat is drawn in a browser's web-view page: its keys are not recorded
+ * there, so no hat could be named and Escape could not leave hat mode.
+ */
 export function hatsActive(view: HatsView = current): boolean {
-  return view.settings.enabled && view.showing;
+  return view.settings.enabled && view.showing && !isWebViewPage();
 }
 
 /** The text box that had focus when hat mode began: where `bring` writes. */

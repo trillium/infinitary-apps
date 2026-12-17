@@ -167,10 +167,15 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
     });
 
     await test.step("a grey hat is named by its character alone", async () => {
-      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
-      await expect(
-        page.locator('[data-hats-overlay] [data-hat^="default-"]').first(),
-      ).toBeVisible();
+      await promptInput(page).fill("qj zx");
+      await runCommand(app, page, ...TAKE);
+      await expect(page.locator("[data-hats-status]")).toBeVisible();
+      const hat = await untilHat(page, "qj", "message");
+      expect(hat.style).toBe("default");
+      await pressWindowKey(app, hat.char);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect.poll(() => selected(page)).toBe("qj");
+      await promptInput(page).fill("alpha beta gamma");
     });
 
     await test.step("three words of two rare letters wear the hats Cursorless's documented rules give them", async () => {
@@ -257,6 +262,11 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       await pressWindowKey(app, "g", ["control"]);
       await pressHat(app, change);
       await expect(promptInput(page)).toHaveValue("beta ");
+      const caret = await promptInput(page).evaluate((field) => {
+        const input = field as HTMLTextAreaElement;
+        return [input.selectionStart, input.selectionEnd];
+      });
+      expect(caret).toEqual([5, 5]);
     });
 
     await test.step("chuck refuses in words on text that is not a message box", async () => {
@@ -325,7 +335,13 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       await expect(page.locator("[data-hats-status]")).toBeHidden();
       await expect
         .poll(() =>
-          page.evaluate(() => (window as unknown as { hatClicks: string[] }).hatClicks.length),
+          page.evaluate(
+            (name) =>
+              (window as unknown as { hatClicks: string[] }).hatClicks.filter((text) =>
+                text.includes(name),
+              ).length,
+            word,
+          ),
         )
         .toBeGreaterThan(0);
     });
@@ -335,6 +351,11 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       await pressWindowKey(app, "Escape");
       await expect(page.locator("[data-hats-status]")).toBeHidden();
+      // A window command's key runs again once recording has ended; while hat mode recorded it, the key went to hat mode.
+      await pressWindowKey(app, "k", ["meta"]);
+      await expect(commandSearch(page).dialog).toBeVisible();
+      await pressWindowKey(app, "Escape");
+      await expect(commandSearch(page).dialog).toHaveCount(0);
     });
   } finally {
     await close();

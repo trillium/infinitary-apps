@@ -2008,6 +2008,7 @@
 "hatsColorUserColor3" = "User color 3";
 "hatsColorUserColor4" = "User color 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "The word could not be copied";
 "hatsModeLine" = "Hat mode: %1$@. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.";
 "hatsNoHat" = "No hat is named %1$@";
 "hatsNoTextBox" = "There is no text box to bring the word into";
@@ -2023,6 +2024,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "That word moved; start hat mode again";
 "integrationsAheadAllow" = "Allow";
 "integrationsAheadExact" = "The same kind of request to %1$@";
 "integrationsAheadExample" = "The example request";
@@ -3826,6 +3828,7 @@
 "refuseFirstMateCannotControl" = "This computer cannot control it";
 "refuseFirstMateShownNow" = "It is shown now";
 "refuseHatsAreHidden" = "Hats are hidden";
+"refuseHatsInBrowserPage" = "Hats are not drawn in a browser page, where hat mode's keys are not heard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary could not confirm how this copy was installed";
 "refuseNoCardIsNew" = "No card is new";
 "refuseNoCardIsShown" = "No card is shown";

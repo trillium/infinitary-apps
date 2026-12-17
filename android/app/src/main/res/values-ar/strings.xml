@@ -2586,6 +2586,7 @@
     <string name="hatsColorUserColor3">لون مخصص 3</string>
     <string name="hatsColorUserColor4">لون مخصص 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">تعذّر نسخ الكلمة</string>
     <string name="hatsModeLine">وضع القبعات: %1$s. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.</string>
     <string name="hatsNoHat">لا توجد قبعة اسمها %1$s</string>
     <string name="hatsNoTextBox">لا يوجد مربع نص لإحضار الكلمة إليه</string>
@@ -2601,6 +2602,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">تحركت الكلمة؛ ابدأ وضع القبعات من جديد</string>
     <string name="integrationsAheadAllow">سماح</string>
     <string name="integrationsAheadExact">النوع نفسه من الطلبات إلى %1$s</string>
     <string name="integrationsAheadExample">الطلب المثال</string>
@@ -5164,6 +5166,7 @@
     <string name="refuseFirstMateCannotControl">لا يمكن لهذا الكمبيوتر التحكم فيه</string>
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseHatsAreHidden">القبعات مخفية</string>
+    <string name="refuseHatsInBrowserPage">لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة</string>
     <string name="refuseNoCardIsNew">لا توجد بطاقة جديدة</string>
     <string name="refuseNoCardIsShown">لا توجد بطاقة معروضة</string>

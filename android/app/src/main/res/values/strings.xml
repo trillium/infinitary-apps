@@ -2298,6 +2298,7 @@
     <string name="hatsColorUserColor3">User color 3</string>
     <string name="hatsColorUserColor4">User color 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">The word could not be copied</string>
     <string name="hatsModeLine">Hat mode: %1$s. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color\'s or shape\'s letter first. Escape leaves.</string>
     <string name="hatsNoHat">No hat is named %1$s</string>
     <string name="hatsNoTextBox">There is no text box to bring the word into</string>
@@ -2313,6 +2314,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">That word moved; start hat mode again</string>
     <string name="integrationsAheadAllow">Allow</string>
     <string name="integrationsAheadExact">The same kind of request to %1$s</string>
     <string name="integrationsAheadExample">The example request</string>
@@ -4496,6 +4498,7 @@
     <string name="refuseFirstMateCannotControl">This computer cannot control it</string>
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseHatsAreHidden">Hats are hidden</string>
+    <string name="refuseHatsInBrowserPage">Hats are not drawn in a browser page, where hat mode\'s keys are not heard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary could not confirm how this copy was installed</string>
     <string name="refuseNoCardIsNew">No card is new</string>
     <string name="refuseNoCardIsShown">No card is shown</string>

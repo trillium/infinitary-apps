@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "This computer cannot control it",
   "refuseFirstMateShownNow": "It is shown now",
   "refuseHatsAreHidden": "Hats are hidden",
+  "refuseHatsInBrowserPage": "Hats are not drawn in a browser page, where hat mode's keys are not heard",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary could not confirm how this copy was installed",
   "refuseNoCardIsNew": "No card is new",
   "refuseNoCardIsShown": "No card is shown",

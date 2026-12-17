@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Este computador não pode controlá-lo",
   "refuseFirstMateShownNow": "Ele já está sendo exibido",
   "refuseHatsAreHidden": "Os chapéus estão ocultos",
+  "refuseHatsInBrowserPage": "Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "O Infinitary não conseguiu confirmar como esta cópia foi instalada",
   "refuseNoCardIsNew": "Nenhum cartão é novo",
   "refuseNoCardIsShown": "Nenhum cartão está sendo mostrado",

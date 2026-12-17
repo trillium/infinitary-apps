@@ -15,6 +15,7 @@
   "hatsColorUserColor3": "Cor própria 3",
   "hatsColorUserColor4": "Cor própria 4",
   "hatsColorYellow": "yellow",
+  "hatsCopyFailed": "Não foi possível copiar a palavra",
   "hatsModeLine": "Modo chapéu: {action}. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.",
   "hatsNoHat": "Nenhum chapéu se chama {keys}",
   "hatsNoTextBox": "Não há caixa de texto para trazer a palavra",
@@ -29,5 +30,6 @@
   "hatsShapeFrame": "frame",
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
-  "hatsShapeWing": "wing"
+  "hatsShapeWing": "wing",
+  "hatsWordMoved": "Essa palavra se moveu; inicie o modo chapéu de novo"
 }

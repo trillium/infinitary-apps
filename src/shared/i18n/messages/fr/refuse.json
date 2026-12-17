@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Cet ordinateur ne peut pas le contrôler",
   "refuseFirstMateShownNow": "Il est déjà affiché",
   "refuseHatsAreHidden": "Les chapeaux sont masqués",
+  "refuseHatsInBrowserPage": "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary n’a pas pu confirmer comment cette copie a été installée",
   "refuseNoCardIsNew": "Aucune carte n’est nouvelle",
   "refuseNoCardIsShown": "Aucune carte n’est affichée",

@@ -160,7 +160,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/hats.ts": {
     HAT_SCAN_LIMIT: physical(
-      "a window showing more words than this leaves the later ones bare; scroll or open a smaller view",
+      "a window showing more lines of text than this leaves the later lines bare; scroll or open a smaller view",
     ),
   },
   "src/shared/zodRefusal.ts": {

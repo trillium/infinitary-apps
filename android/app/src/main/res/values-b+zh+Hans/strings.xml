@@ -2226,6 +2226,7 @@
     <string name="hatsColorUserColor3">自定义颜色 3</string>
     <string name="hatsColorUserColor4">自定义颜色 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">无法复制这个词</string>
     <string name="hatsModeLine">帽子模式：%1$s。输入帽子下方的字符。带颜色或形状的帽子，先按住 ⇧ 输入其颜色或形状的字母。按 Escape 退出。</string>
     <string name="hatsNoHat">没有名为 %1$s 的帽子</string>
     <string name="hatsNoTextBox">没有可放入该单词的文本框</string>
@@ -2241,6 +2242,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">这个词已移动，请重新开始帽子模式</string>
     <string name="integrationsAheadAllow">允许</string>
     <string name="integrationsAheadExact">对 %1$s 的同类请求</string>
     <string name="integrationsAheadExample">示例请求</string>
@@ -4329,6 +4331,7 @@
     <string name="refuseFirstMateCannotControl">这台电脑无法控制它</string>
     <string name="refuseFirstMateShownNow">已在显示</string>
     <string name="refuseHatsAreHidden">帽子已隐藏</string>
+    <string name="refuseHatsInBrowserPage">浏览器页面里收不到帽子模式的按键，所以不绘制帽子</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 无法确认这份副本的安装方式</string>
     <string name="refuseNoCardIsNew">没有新卡片</string>
     <string name="refuseNoCardIsShown">没有显示任何卡片</string>

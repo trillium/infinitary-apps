@@ -2442,6 +2442,7 @@
     <string name="hatsColorUserColor3">Свой цвет 3</string>
     <string name="hatsColorUserColor4">Свой цвет 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">Не удалось скопировать слово</string>
     <string name="hatsModeLine">Режим шляп: %1$s. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.</string>
     <string name="hatsNoHat">Нет шляпы с именем %1$s</string>
     <string name="hatsNoTextBox">Нет текстового поля, куда можно перенести слово</string>
@@ -2457,6 +2458,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Слово сдвинулось; запусти режим шляп заново</string>
     <string name="integrationsAheadAllow">Разрешить</string>
     <string name="integrationsAheadExact">Такой же запрос по адресу %1$s</string>
     <string name="integrationsAheadExample">Пример запроса</string>
@@ -4830,6 +4832,7 @@
     <string name="refuseFirstMateCannotControl">Этот компьютер не может им управлять</string>
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseHatsAreHidden">Шляпы скрыты</string>
+    <string name="refuseHatsInBrowserPage">Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCardIsNew">Новых карточек нет</string>
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>

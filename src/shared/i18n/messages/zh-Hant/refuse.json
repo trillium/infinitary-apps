@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "這台電腦無法控制它",
   "refuseFirstMateShownNow": "已在顯示",
   "refuseHatsAreHidden": "帽子已隱藏",
+  "refuseHatsInBrowserPage": "瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary 無法確認這份程式的安裝方式",
   "refuseNoCardIsNew": "沒有新卡片",
   "refuseNoCardIsShown": "目前沒有顯示卡片",

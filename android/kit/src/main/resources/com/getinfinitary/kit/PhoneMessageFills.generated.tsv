@@ -2079,6 +2079,7 @@ hatsColorUserColor2
 hatsColorUserColor3		
 hatsColorUserColor4		
 hatsColorYellow		
+hatsCopyFailed		
 hatsModeLine	action	
 hatsNoHat	keys	
 hatsNoTextBox		
@@ -2094,6 +2095,7 @@ hatsShapeFrame
 hatsShapeHole		
 hatsShapePlay		
 hatsShapeWing		
+hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -3992,6 +3994,7 @@ refuseEveryProjectIsShown
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHatsAreHidden		
+refuseHatsInBrowserPage		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCardIsNew		
 refuseNoCardIsShown		

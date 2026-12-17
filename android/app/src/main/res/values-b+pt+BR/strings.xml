@@ -2370,6 +2370,7 @@
     <string name="hatsColorUserColor3">Cor própria 3</string>
     <string name="hatsColorUserColor4">Cor própria 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">Não foi possível copiar a palavra</string>
     <string name="hatsModeLine">Modo chapéu: %1$s. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.</string>
     <string name="hatsNoHat">Nenhum chapéu se chama %1$s</string>
     <string name="hatsNoTextBox">Não há caixa de texto para trazer a palavra</string>
@@ -2385,6 +2386,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Essa palavra se moveu; inicie o modo chapéu de novo</string>
     <string name="integrationsAheadAllow">Permitir</string>
     <string name="integrationsAheadExact">O mesmo tipo de solicitação a %1$s</string>
     <string name="integrationsAheadExample">A solicitação de exemplo</string>
@@ -4663,6 +4665,7 @@
     <string name="refuseFirstMateCannotControl">Este computador não pode controlá-lo</string>
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseHatsAreHidden">Os chapéus estão ocultos</string>
+    <string name="refuseHatsInBrowserPage">Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
     <string name="refuseNoCardIsNew">Nenhum cartão é novo</string>
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>

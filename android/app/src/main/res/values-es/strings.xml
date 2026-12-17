@@ -2370,6 +2370,7 @@
     <string name="hatsColorUserColor3">Color propio 3</string>
     <string name="hatsColorUserColor4">Color propio 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">No se pudo copiar la palabra</string>
     <string name="hatsModeLine">Modo sombrero: %1$s. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.</string>
     <string name="hatsNoHat">Ningún sombrero se llama %1$s</string>
     <string name="hatsNoTextBox">No hay un cuadro de texto donde traer la palabra</string>
@@ -2385,6 +2386,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Esa palabra se movió; vuelve a iniciar el modo sombrero</string>
     <string name="integrationsAheadAllow">Permitir</string>
     <string name="integrationsAheadExact">El mismo tipo de solicitud a %1$s</string>
     <string name="integrationsAheadExample">La solicitud de ejemplo</string>
@@ -4663,6 +4665,7 @@
     <string name="refuseFirstMateCannotControl">Este ordenador no puede controlarlo</string>
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseHatsAreHidden">Los sombreros están ocultos</string>
+    <string name="refuseHatsInBrowserPage">Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
     <string name="refuseNoCardIsNew">No hay ninguna tarjeta nueva</string>
     <string name="refuseNoCardIsShown">No se muestra ninguna tarjeta</string>

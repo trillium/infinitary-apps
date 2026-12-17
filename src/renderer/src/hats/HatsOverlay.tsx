@@ -9,6 +9,7 @@ import {
   type HatAction,
   type HatColor,
   type HatShape,
+  hatKeyOf,
   hatLift,
   hatSize,
   parseHatStyle,
@@ -161,15 +162,16 @@ export function HatsOverlay() {
         setTaking({ ...now, typed: [...now.typed].slice(0, -1).join("") });
         return;
       }
-      if (press.meta || press.alt || press.key.length !== 1) return;
-      if (press.ctrl) {
+      const key = hatKeyOf(press);
+      if (!key) return;
+      if (key.kind === "action") {
         const action = HAT_ACTIONS.find(
-          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === press.key.toLowerCase(),
+          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === key.letter,
         );
         if (action && now.typed === "") setTaking({ action, typed: "" });
         return;
       }
-      const typed = now.typed + press.key;
+      const typed = now.typed + key.char;
       const found = resolveHatKeys(typed, hatsRef.current);
       if (found.kind === "more") {
         setTaking({ ...now, typed });
@@ -183,6 +185,7 @@ export function HatsOverlay() {
       setTaking(null);
       const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
+      else outcome.copying?.catch(() => setNotice(m.hatsCopyFailed()));
     });
     const leave = () => setTaking(null);
     window.addEventListener("blur", leave);

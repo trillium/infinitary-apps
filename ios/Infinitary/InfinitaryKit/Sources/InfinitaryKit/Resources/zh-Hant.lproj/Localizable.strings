@@ -2008,6 +2008,7 @@
 "hatsColorUserColor3" = "自訂顏色 3";
 "hatsColorUserColor4" = "自訂顏色 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "無法複製這個詞";
 "hatsModeLine" = "帽子模式：%1$@。輸入帽子下方的字元。有顏色或形狀的帽子，先按住 ⇧ 輸入其顏色或形狀的字母。按 Escape 離開。";
 "hatsNoHat" = "沒有名為 %1$@ 的帽子";
 "hatsNoTextBox" = "沒有可放入該單字的文字方塊";
@@ -2023,6 +2024,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "這個詞已移動，請重新開始帽子模式";
 "integrationsAheadAllow" = "允許";
 "integrationsAheadExact" = "對 %1$@ 的同類請求";
 "integrationsAheadExample" = "範例請求";
@@ -3826,6 +3828,7 @@
 "refuseFirstMateCannotControl" = "這台電腦無法控制它";
 "refuseFirstMateShownNow" = "已在顯示";
 "refuseHatsAreHidden" = "帽子已隱藏";
+"refuseHatsInBrowserPage" = "瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary 無法確認這份程式的安裝方式";
 "refuseNoCardIsNew" = "沒有新卡片";
 "refuseNoCardIsShown" = "目前沒有顯示卡片";

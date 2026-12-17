@@ -2863,6 +2863,7 @@
 "panelChangeFirstmateAccount" = "Tài khoản của thuyền phó";
 "panelChangeFirstmateModel" = "Mô hình của thuyền phó";
 "panelChangeFont" = "Phông chữ";
+"panelChangeHats" = "Cài đặt mũ Cursorless";
 "panelChangeHomeMoveCancel" = "Hủy việc chuyển hồ sơ";
 "panelChangeHomeOnly" = "%1$@ thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.";
 "panelChangeInboxLink" = "Liên kết hộp thư đến";

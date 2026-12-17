@@ -88639,6 +88639,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Fonts`;
   }
+  function panelChangeHats() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعدادات قبعات Cursorless`;
+      case "de":
+        return `Einstellungen der Cursorless-Hüte`;
+      case "es":
+        return `Ajustes de los sombreros de Cursorless`;
+      case "fr":
+        return `Réglages des chapeaux Cursorless`;
+      case "ja":
+        return `Cursorless のハットの設定`;
+      case "ko":
+        return `Cursorless 모자 설정`;
+      case "pt-BR":
+        return `Configurações dos chapéus do Cursorless`;
+      case "ru":
+        return `Настройки шляп Cursorless`;
+      case "vi":
+        return `Cài đặt mũ Cursorless`;
+      case "zh-Hans":
+        return `Cursorless 帽子设置`;
+      case "zh-Hant":
+        return `Cursorless 帽子設定`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš šéţţîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats settings‬`;
+    }
+    return `Cursorless hats settings`;
+  }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -224236,6 +224267,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
+    panelChangeHats,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -230644,6 +230676,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
+    "panelChangeHats": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],

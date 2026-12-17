@@ -36,6 +36,7 @@
   "panelChangeFirstmateAccount": "Konto des Ersten Offiziers",
   "panelChangeFirstmateModel": "Modell des Ersten Offiziers",
   "panelChangeFont": "Schriften",
+  "panelChangeHats": "Einstellungen der Cursorless-Hüte",
   "panelChangeHomeMoveCancel": "Umzug der Aufzeichnung abbrechen",
   "panelChangeHomeOnly": "{setting} gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.",
   "panelChangeInboxLink": "Postfach verknüpfen",

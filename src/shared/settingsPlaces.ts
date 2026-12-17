@@ -255,6 +255,16 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsKeyboardPrefix,
     drawnOn: "tmux",
   },
+  { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
+  {
+    section: "keyboard",
+    item: "cursorless-show-on-start",
+    title: m.settingsKeyboardCursorlessShowOnStart,
+  },
+  { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
+  { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
+  { section: "keyboard", item: "cursorless-size", title: m.settingsKeyboardCursorlessSize },
+  { section: "keyboard", item: "cursorless-height", title: m.settingsKeyboardCursorlessHeight },
   { section: "keyboard", item: "keyboard-reminders", title: m.settingsKeyboardReminders },
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.

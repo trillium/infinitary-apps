@@ -2576,7 +2576,7 @@
     <string name="hatsCopyFailed">Не удалось скопировать слово</string>
     <string name="hatsModeLine">Режим шляп: %1$s. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.</string>
     <string name="hatsNoHat">Нет шляпы с именем %1$s</string>
-    <string name="hatsNoTextBox">Нет текстового поля, куда можно перенести слово</string>
+    <string name="hatsNoTextBox">Нет поля сообщения, куда можно перенести слово</string>
     <string name="hatsNotEditable">Chuck и change работают только в полях сообщений</string>
     <string name="hatsNothingToFollow">Это слово не ссылка и не кнопка</string>
     <string name="hatsShapeBolt">bolt</string>
@@ -2589,7 +2589,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
-    <string name="hatsWordMoved">Слово сдвинулось; запусти режим шляп заново</string>
+    <string name="hatsWordMoved">Слово сдвинулось; запустите режим шляп заново</string>
     <string name="integrationsAheadAllow">Разрешить</string>
     <string name="integrationsAheadExact">Такой же запрос по адресу %1$s</string>
     <string name="integrationsAheadExample">Пример запроса</string>

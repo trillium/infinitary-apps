@@ -2736,7 +2736,7 @@
     <string name="hatsCopyFailed">تعذّر نسخ الكلمة</string>
     <string name="hatsModeLine">وضع القبعات: %1$s. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.</string>
     <string name="hatsNoHat">لا توجد قبعة اسمها %1$s</string>
-    <string name="hatsNoTextBox">لا يوجد مربع نص لإحضار الكلمة إليه</string>
+    <string name="hatsNoTextBox">لا يوجد مربع رسالة لإحضار الكلمة إليه</string>
     <string name="hatsNotEditable">يعمل chuck وchange في مربعات الرسائل فقط</string>
     <string name="hatsNothingToFollow">هذه الكلمة ليست رابطًا ولا زرًا</string>
     <string name="hatsShapeBolt">bolt</string>

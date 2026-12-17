@@ -15,10 +15,10 @@
   "hatsColorUserColor3": "Couleur perso 3",
   "hatsColorUserColor4": "Couleur perso 4",
   "hatsColorYellow": "yellow",
-  "hatsCopyFailed": "Le mot n'a pas pu être copié",
+  "hatsCopyFailed": "Le mot n’a pas pu être copié",
   "hatsModeLine": "Mode chapeau : {action}. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.",
   "hatsNoHat": "Aucun chapeau ne s’appelle {keys}",
-  "hatsNoTextBox": "Aucun champ de texte n’est disponible pour y amener le mot",
+  "hatsNoTextBox": "Aucune zone de message n’est disponible pour y amener le mot",
   "hatsNotEditable": "Chuck et change ne fonctionnent que dans les zones de message",
   "hatsNothingToFollow": "Ce mot n’est ni un lien ni un bouton",
   "hatsShapeBolt": "bolt",
@@ -31,5 +31,5 @@
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
   "hatsShapeWing": "wing",
-  "hatsWordMoved": "Ce mot a bougé ; relance le mode chapeau"
+  "hatsWordMoved": "Ce mot a bougé ; relancez le mode chapeau"
 }

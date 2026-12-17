@@ -120,8 +120,23 @@ describe("hats while the text above them is edited", () => {
     expect(first).toEqual(["0:default", "1:blue", "2:green"]);
     owner.data = "aa\n\naa\naa";
     expect(hatsOf("aa", 60)).toEqual(["0:default", "2:blue", "3:green"]);
+
     owner.data = "aa\naa\naa";
     expect(hatsOf("aa", 60)).toEqual(first);
+  });
+
+  it("holds the next line's hat when Enter opens a blank line before it, though a better hat has come free", () => {
+    forgetHats();
+    const gone = { data: "aa" };
+    const text = { data: "aa\naa\naa" };
+    const hatsOf = (owners: { data: string }[], skip: number) =>
+      allocateOver(owners.flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .filter((hat) => hat.token.range.start.line >= skip)
+        .map((hat) => `${hat.token.range.start.line - skip}:${hat.hatStyle}`)
+        .sort();
+    expect(hatsOf([gone, text], 1)).toEqual(["0:blue", "1:green", "2:red"]);
+    text.data = "aa\n\naa\naa";
+    expect(hatsOf([text], 0)).toEqual(["0:blue", "2:green", "3:red"]);
   });
 });
 

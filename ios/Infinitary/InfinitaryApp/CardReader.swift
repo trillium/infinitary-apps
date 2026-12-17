@@ -120,8 +120,8 @@ import SwiftUI
     }
 }
 
-/// What speaks one line at a time: the phone's own voices, or, in the phone check, a clock. The voice a person picks to
-/// swap in later goes behind this, as another conformer; the reading rules above never change for it.
+/// What speaks one line at a time: the phone's own voices, the downloaded tiny-voca voice (`CardSpeechRouter` picks) or,
+/// in the phone check, a clock. The reading rules above never change for the voice.
 protocol CardSpeech: AnyObject, Sendable {
     /// Speaks `line`, replacing anything now speaking, and calls `done` once, off the main thread, when it has been
     /// spoken whole. A line stopped or replaced never calls it.
@@ -134,7 +134,7 @@ enum CardSpeechFactory {
     /// The phone check's simulators run on machines with no sound device, where the speech engine waits on the system's
     /// sound service; there `INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) stands in with a clock, as `INFINITARY_TEST_SOUND_CLOCK` does for a clip.
     static func make() -> CardSpeech {
-        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"].flatMap(Double.init).map { ClockSpeech(lineSeconds: $0) } ?? PhoneSpeech()
+        ProcessInfo.processInfo.environment["INFINITARY_TEST_SPEECH_CLOCK"].flatMap(Double.init).map { ClockSpeech(lineSeconds: $0) } ?? CardSpeechRouter(phone: PhoneSpeech())
     }
 }
 

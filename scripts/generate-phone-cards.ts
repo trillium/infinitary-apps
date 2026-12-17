@@ -38,6 +38,8 @@ async function bundle(entry: string, name: string, file: string, target = "safar
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js");
 // Reading a card aloud: the script the phone injects in a content world of its own into the body's frame.
 await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
+// The tiny-voca voice's phonemizer, run in the app's script engine (docs/ios.md, "The tiny-voca voice").
+await bundle("tinyVoca/phonemizer.js", "TinyVocaPhonemizer", "TinyVocaPhonemizer.generated.js", "safari18", join(REPO_ROOT, "ios/Infinitary/InfinitaryApp/TinyVoca"));
 // INF-3830 piece 2: the parent page of each of the captain's panels, built from the desktop's frame controller.
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);

@@ -54,6 +54,7 @@ import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { askFirstmate } from "./lastTurn";
 import { builtAppDir, type LaunchedApp, launchApp } from "./launch";
+import { readInMain } from "./mainProcess";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import {
   closeModelPanel,
@@ -251,18 +252,28 @@ function savedPasswords(allows: boolean, holds: (service: string) => boolean = (
   return { keychain, queries };
 }
 
-function recordOpens(launched: LaunchedApp) {
-  return launched.app.evaluate(({ shell }) => {
-    const recorded: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = recorded;
-    shell.openExternal = async (url: string) => {
-      recorded.push(url);
-    };
-  });
+/**
+ * A busy main process can lose this evaluation's answer to a garbage
+ * collection (`readInMain`); installing again keeps the record the first
+ * install made, so asking again leaves one record either way.
+ */
+function recordOpens(launched: LaunchedApp): Promise<void> {
+  return readInMain(() =>
+    launched.app.evaluate(({ shell }) => {
+      const marks = globalThis as { __fmOpened?: string[] };
+      marks.__fmOpened ??= [];
+      const recorded = marks.__fmOpened;
+      shell.openExternal = async (url: string) => {
+        recorded.push(url);
+      };
+    }),
+  );
 }
 
 function opened(launched: LaunchedApp): Promise<string[]> {
-  return launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
+  return readInMain(() =>
+    launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []),
+  );
 }
 
 /** The address a browser ends on once the provider approves `code` for a sign-in `link`. */
@@ -1594,12 +1605,16 @@ test("a connection from the connection file here is used on a computer, and a ne
   try {
     writeFileSync(path, reading(api.baseUrl));
     // The picker is the system's own sheet, answered in the main process.
-    await app.app.evaluate(({ dialog }, answer) => {
-      dialog.showOpenDialog = (async () => ({
-        canceled: false,
-        filePaths: [answer],
-      })) as unknown as typeof dialog.showOpenDialog;
-    }, path);
+    // Installing the same answer twice changes nothing, so `readInMain` may ask
+    // again when a busy main process loses the first reply.
+    await readInMain(() =>
+      app.app.evaluate(({ dialog }, answer) => {
+        dialog.showOpenDialog = (async () => ({
+          canceled: false,
+          filePaths: [answer],
+        })) as unknown as typeof dialog.showOpenDialog;
+      }, path),
+    );
     await openIntelligence(page);
     const file = customApiFile(page);
     await file.choose.click();

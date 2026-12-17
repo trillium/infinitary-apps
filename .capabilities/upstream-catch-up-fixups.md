@@ -2,7 +2,7 @@
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba`
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts` `src/core/pi/roomCutTurn.ts`
 
@@ -13,10 +13,13 @@ The rest are fix-ups the catch-ups needed: the IPC contract's type is named by i
 
 The fork also takes upstream's 9194a0b66 ahead of the merge that will bring it: the journey that signs in again to a GitHub Enterprise Copilot account reads its allowance from the stand-in in tests/e2e/copilotAllowance.ts, and a Copilot read of a journey that names no stand-in goes to a closed local port.
 
+It takes upstream's 7062dd69e ahead of that merge too: in Google Chrome 159, a task browser page whose own markup holds a frame that tries to open another app comes back from the blank page under a policy that keeps the frame from asking again, so the page still takes clicks and typing.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
 GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
+Chrome 158 refused that frame's second ask by itself; Chrome 159 shows a new question that takes the page's input, and the engine's own test of it failed on the fork's main.
 
 ## Where it lives
 
@@ -24,10 +27,13 @@ src/shared/ipc.ts, src/core/services.ts, src/core/claude/homeClaude.ts, src/rend
 
 tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quota-live-sensor.spec.ts, tests/e2e/launch.ts (`INFINITARY_COPILOT_USAGE_URL`), tests/e2e-launch.test.ts, release-notes/changes/copilot-journey-allowance-stand-in.json
 
+src/main/host/chrome/chromePage.ts (`RETURN_POLICY`, `underPolicy`), src/main/host/chrome/chromeEngine.integration.test.ts, docs/task-browser.md ("A move to another app"), release-notes/changes/chrome-app-frame-page-keeps-input.json
+
 ## Checked against upstream
 
 Upstream's 5722a7047 split services.ts along its owners. Its replacement for the placed-session answers is src/core/placed/homePlacedCrew.ts (startHomePlacedCrew); the fork already has that file identical to upstream's, and no servePlacedSessions remains in src. (src/core/placed/homePlacedSessions.ts predates the sync point and is a different file.) The Claude backend start has no upstream counterpart. The task card button reader moved into upstream's taskCardClicks.ts (9c0f2a891, in both refs).
 9194a0b66 is in upstream main beb5aad65 and in no release; the fork's copy changes the same lines.
+7062dd69e is in upstream main d89de8d2b and release v0.8.19 ac237236f; the fork's copy changes the same lines.
 
 ## For the merge
 
@@ -39,4 +45,4 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 
 c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
 
-Take upstream's version of the lines 9194a0b66 changes: the fork's copy adds nothing to them.
+Take upstream's version of the lines 9194a0b66 and 7062dd69e change: the fork's copies add nothing to them.

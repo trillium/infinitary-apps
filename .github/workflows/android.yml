@@ -206,6 +206,7 @@ jobs:
           api-level: 36
           target: google_apis
           arch: x86_64
+          profile: pixel_6
           disable-animations: true
           working-directory: android
           script: ./gradlew --stacktrace :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=$CLASSES"; s=$?; adb pull /sdcard/canvas-shots app/build/canvas-shots || true; exit $s

@@ -220,12 +220,15 @@ class CanvasProofJourney {
         SystemClock.sleep(800)
     }
 
+    /** The radios drawn whole enough to read: a node scrolled out keeps a flat rectangle and still says it is visible. */
+    private fun radios() = nodes().filter { it.className == "android.widget.RadioButton" && it.isVisibleToUser && bounds(it).height() > 10 }
+
     /**
      * Whether each radio shows its dot, read from its centre's own pixel: this emulator's WebView reports no radio as
      * checkable. In the light canvas a locked checked dot is about 207 bright and an empty circle about 244.
      */
     private fun checks(): List<Boolean> {
-        val radios = nodes().filter { it.className == "android.widget.RadioButton" && it.isVisibleToUser }
+        val radios = radios()
         SystemClock.sleep(700)
         val screen = automation.takeScreenshot()
         return radios.map {
@@ -297,9 +300,15 @@ class CanvasProofJourney {
             SystemClock.sleep(100)
         }
         tap("Done")
-        label("Keep this chart")
-        SystemClock.sleep(1000)
+        await("Done did not close the canvas") { find("Done") == null }
+        SystemClock.sleep(1500)
+        // Done leaves the card where the canvas rested: drag it back until all four options show.
+        for (turn in 1..12) {
+            if (radios().size == 4) break
+            swipe(width * 0.5f, height * 0.4f, width * 0.5f, height * 0.7f)
+        }
         shot("android-locked-card-after")
+        assertEquals("The card keeps the pick and leaves the skipped question unpicked\n${dump()}", listOf(true, false, false, false), checks())
     }
 
     private fun handsBack(name: String, close: () -> Unit) = run { width, height ->

@@ -31,7 +31,6 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { hatsView } from "../hats/hatsState";
-import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { isWebViewPage } from "../webView/webViewPage";
 import { searchableCard } from "./cardSearchRows";

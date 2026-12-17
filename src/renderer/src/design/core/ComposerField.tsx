@@ -620,7 +620,6 @@ export function ComposerField({
   return (
     <textarea
       {...rest}
-      data-message-field={messageField}
       data-composer-field=""
       ref={setField}
       rows={1}

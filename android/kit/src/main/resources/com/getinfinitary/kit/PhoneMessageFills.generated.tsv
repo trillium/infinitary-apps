@@ -1293,6 +1293,10 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsTake		
+commandHatsTakeWords		
+commandHatsToggle		
+commandHatsToggleWords		
 commandHomeUpdate		
 commandHomeUpdateWords		
 commandMessageDeleteToLineEnd		
@@ -2150,6 +2154,37 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+hatsActionBring		
+hatsActionChange		
+hatsActionChuck		
+hatsActionCopy		
+hatsActionFollow		
+hatsActionPoint		
+hatsActionTake		
+hatsColorBlue		
+hatsColorGreen		
+hatsColorPink		
+hatsColorRed		
+hatsColorUserColor1		
+hatsColorUserColor2		
+hatsColorUserColor3		
+hatsColorUserColor4		
+hatsColorYellow		
+hatsModeLine	action	
+hatsNoHat	keys	
+hatsNoTextBox		
+hatsNotEditable		
+hatsNothingToFollow		
+hatsShapeBolt		
+hatsShapeCrosshairs		
+hatsShapeCurve		
+hatsShapeEx		
+hatsShapeEye		
+hatsShapeFox		
+hatsShapeFrame		
+hatsShapeHole		
+hatsShapePlay		
+hatsShapeWing		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -4152,11 +4187,13 @@ refuseBrowserTabCannotBeFound
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
+refuseCursorlessIsOff		
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
+refuseHatsAreHidden		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
@@ -5588,6 +5625,18 @@ settingsKeyboardCardOverlayTaken	key,system
 settingsKeyboardChanged		
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
+settingsKeyboardCursorless		
+settingsKeyboardCursorlessColors		
+settingsKeyboardCursorlessColorsDescription		
+settingsKeyboardCursorlessDescription	take,toggle	
+settingsKeyboardCursorlessHeight		
+settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessShapes		
+settingsKeyboardCursorlessShapesDescription		
+settingsKeyboardCursorlessShowOnStart		
+settingsKeyboardCursorlessShowOnStartDescription		
+settingsKeyboardCursorlessSize		
+settingsKeyboardCursorlessSizeDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobSwitchesWorkspaces		

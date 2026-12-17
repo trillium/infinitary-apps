@@ -241156,6 +241156,32 @@ ${FRAME_KEYBOARD_SCRIPT}
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const HATS_TOGGLE = {
+    get label() {
+      return commandHatsToggle();
+    },
+    get searchWords() {
+      return searchWords(commandHatsToggleWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "h", ctrl: true, alt: true }]
+  };
+  const HATS_TAKE = {
+    get label() {
+      return commandHatsTake();
+    },
+    get searchWords() {
+      return searchWords(commandHatsTakeWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "h", ctrl: true, meta: true }]
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -241809,35 +241835,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       risk: "navigate",
       keys: []
     },
-    // Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's
-    // `cursorless.toggleDecorations`, which hides the hats and leaves Cursorless on.
-    "hats.toggle": {
-      get label() {
-        return commandHatsToggle();
-      },
-      get searchWords() {
-        return searchWords(commandHatsToggleWords());
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "view",
-      keys: [{ key: "h", ctrl: true, alt: true }]
-    },
-    // Hat mode: the next keys name a hat. Its writing actions edit the text boxes, so `window run` refuses it.
-    "hats.take": {
-      get label() {
-        return commandHatsTake();
-      },
-      get searchWords() {
-        return searchWords(commandHatsTakeWords());
-      },
-      scope: "window",
-      runs: "shell",
-      repeat: false,
-      risk: "edit",
-      keys: [{ key: "h", ctrl: true, meta: true }]
-    },
+    "hats.toggle": HATS_TOGGLE,
+    "hats.take": HATS_TAKE,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {

@@ -521,7 +521,7 @@ With no update offered, Return opens the privacy policy with nothing ringed; Tab
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
 On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets do: Back is the chevron alone, still speaking where it goes, and the sheet closes with the system's X (`Button(role: .close)`), since each choice saves as it is made; iOS 18 keeps the chevron with the place's name and the word Done.
 Each row has its name, one current-state line and a chevron, with no icon, and opens its page inside the same sheet on iPhone and iPad alike.
-General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide, Read cards aloud ("Reading a card aloud" below) and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
+General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide, Read cards aloud ("Reading a card aloud" below) with its Voice row while the switch is on ("The tiny-voca voice" below) and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
@@ -1096,9 +1096,30 @@ While it is off there is no speaker button, no ⌥⌘S, no speaker button beside
   A late end callback of a line already left is let go by a turn token.
   There is no background audio mode, and no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
-- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
-  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
+- **The voice** is the phone's own by default: `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`).
+  More voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says; a Voice row under the switch can swap in tiny-voca for English ("The tiny-voca voice" below).
+  Every voice stands behind `CardSpeech`, so the reading rules never change for it; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
+## The tiny-voca voice
+
+FORK-718's answer and the captain's words "Phone default with optional model swap in": a Voice row under Read cards aloud offers the phone's own voice (the default), tiny-voca female (F2) and tiny-voca male (M2). tiny-voca (Apache-2.0, n4ze3m/tiny-voca) is a 4.5 million parameter English-only model that runs wholly on the phone; no card words leave it.
+The choice is this device's own (`@AppStorage("phone.readVoice")`, `CardVoiceChoice`) and the row shows only while Read cards aloud is on.
+
+- **What speaks a line** (`CardVoiceChoice.engine`, `CardSpeechRouter`): tiny-voca when a tiny-voca voice is chosen, its models are prepared and the line's language is English; the phone's own voice in every other case, including a line whose language the recognizer cannot tell.
+  A line tiny-voca fails to make is spoken by the phone's own voice instead (`TinyVocaSpeech`), so a reading never stalls; a stop or a newer line lets an old one go by a turn token.
+  The strip's pause, stop, line jumps and four speeds are `CardReading`'s and unchanged; the speed goes to the model as its speaking rate.
+- **The file** is one download, `tiny-voca-voice-1.bin`, about 28 MB, a release file of the project whose size and SHA-256 are in `TinyVocaStore.release`.
+  `scripts/tiny-voca-package.mjs` builds it from tiny-voca-ane's export (`python -m tiny_voca_ane.export`, which makes the three Core ML packages) and tiny-voca's `tiny-voca-js.gguf` (the phonemizer's tables, 2.5 MB of its 8 MB); its header says the file's two small formats.
+  The app checks size and checksum before it unpacks anything, refuses a path that leaves the folder, and keeps the files under Application Support, left out of backups.
+  A download that fails, does not match or cannot be prepared leaves nothing on the phone.
+  Settings shows Download with its size, the progress with Cancel, Getting the voice ready, and Delete download, which also puts the choice back on the phone's own voice.
+- **Preparing** follows the download at once: Core ML compiles the three packages (tens of seconds to minutes on a phone, once) and loads every function, and the phone's own voice speaks until it is done and whenever a launch has not yet loaded the voice (`TinyVocaStore.warm`).
+- **Words to sounds** is tiny-voca's plain JavaScript phonemizer (`ios/Infinitary/CardRuntime/tinyVoca`, bundled by `generate-phone-cards.ts` into `TinyVocaPhonemizer.generated.js`) run in JavaScriptCore with a native unzip and text decoder; it never fetches script, and only the phonemes' tables come from the download.
+  The whole model in JavaScriptCore is far too slow, so sounds come from Core ML (`TinyVoca`, tiny-voca-ane's Swift files, vendored).
+  Before it speaks, `CardSpokenText.forTinyVoca` says a Greek letter by its name and spells read-aloud so it is said in the present tense, which the phonemizer otherwise reads as "red aloud".
+- The sources and licenses ship as `Notices/tiny-voca-LICENSE.txt` and `tiny-voca-NOTICE.txt`; `NOTICE` names them.
+- `TinyVocaVoiceTests` (InfinitaryKit), `TinyVocaSpeechTests` and `TinyVocaStoreTests` (the app's tests) hold the rules above with stand-ins for the model and the speaker; a real phone is the only place the voice is heard and its speed and memory are measured.
 
 ## Google in Settings
 

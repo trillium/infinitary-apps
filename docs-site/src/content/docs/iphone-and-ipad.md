@@ -155,6 +155,10 @@ It starts off, and while it is off none of this appears.
 
 For more voices, add them in iOS under Settings > Accessibility > Spoken Content > Voices.
 
+To read English with tiny-voca instead, pick it under **Voice**, below **Read cards aloud**.
+It downloads once, about 28 MB, and runs on your phone, so no words leave it.
+Other languages, and any line it cannot read, keep your phone's own voice. **Delete download** brings the phone's own voice back.
+
 Reading stops when you press Stop, reach the end, answer or close the card, open another card, play a sound clip, or the card is revised.
 A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
 Reading never marks a card as seen.

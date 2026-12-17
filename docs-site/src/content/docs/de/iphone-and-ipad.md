@@ -27,7 +27,7 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "da0da3bfa5c59a39"
   "#shortcuts-and-siri":
     "31142f48722d4659"
   "#settings-on-the-phone":
@@ -193,6 +193,10 @@ Der Schalter ist zuerst aus, und solange er aus ist, erscheint nichts davon.
 - Sag zu Siri „Lies meine Infinitary-Karte vor“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
 
 Weitere Stimmen lädst du in iOS unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.
+
+Um Englisch stattdessen mit tiny-voca zu lesen, wähle es unter **Stimme**, unterhalb von **Karten vorlesen**.
+Es wird einmal geladen, etwa 28 MB, und läuft auf deinem Telefon, sodass keine Wörter es verlassen.
+Andere Sprachen und jede Zeile, die es nicht lesen kann, behalten die Stimme deines Telefons. **Download löschen** bringt die Stimme des Telefons zurück.
 Das Vorlesen endet, wenn du Stopp drückst, das Ende erreichst, die Karte beantwortest oder schließt, eine andere Karte öffnest, einen Tonclip abspielst oder die Karte überarbeitet wird.
 Ein Anruf, abgezogene Kopfhörer, das Sperren des Telefons oder das Verlassen von Infinitary hält es an.
 Das Vorlesen markiert eine Karte nie als gesehen.

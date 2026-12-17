@@ -27,7 +27,7 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "da0da3bfa5c59a39"
   "#shortcuts-and-siri":
     "31142f48722d4659"
   "#settings-on-the-phone":
@@ -193,6 +193,10 @@ Ele começa desligado e, enquanto estiver desligado, nada disto aparece.
 - Diga à Siri “Leia meu cartão do Infinitary” para ler o primeiro cartão em espera. O celular pede que você o desbloqueie antes.
 
 Você pode adicionar mais vozes em Ajustes > Acessibilidade > Conteúdo Falado > Vozes, no iOS.
+
+Para ler inglês com o tiny-voca, escolha-o em **Voz**, abaixo de **Ler cartões em voz alta**.
+Ele é baixado uma vez, cerca de 28 MB, e roda no seu celular, então nenhuma palavra sai dele.
+Os outros idiomas, e qualquer linha que ele não consiga ler, mantêm a voz própria do celular. **Excluir download** traz de volta a voz do celular.
 A leitura para quando você toca em Parar, chega ao fim, responde ou fecha o cartão, abre outro cartão, toca um clipe de som ou o cartão é revisado.
 Uma chamada, fones desconectados, bloquear o celular ou sair do Infinitary a pausam.
 A leitura nunca marca um cartão como visto.

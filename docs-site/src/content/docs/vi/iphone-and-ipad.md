@@ -27,7 +27,7 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "da0da3bfa5c59a39"
   "#shortcuts-and-siri":
     "31142f48722d4659"
   "#settings-on-the-phone":
@@ -193,6 +193,10 @@ Công tắc này ban đầu tắt, và khi nó tắt thì không có gì trong s
 - Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
 
 Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
+
+Để đọc tiếng Anh bằng tiny-voca, hãy chọn nó trong **Giọng đọc**, bên dưới **Đọc to thẻ**.
+Nó chỉ tải xuống một lần, khoảng 28 MB, và chạy ngay trên điện thoại, nên không có từ nào rời khỏi máy.
+Các ngôn ngữ khác, và mọi dòng nó không đọc được, vẫn dùng giọng đọc riêng của điện thoại. **Xóa bản tải xuống** đưa giọng đọc của điện thoại trở lại.
 Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
 Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
 Việc đọc không bao giờ đánh dấu một thẻ là đã xem.

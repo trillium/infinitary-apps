@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "tiny-voca-read-aloud-voice",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Pick tiny-voca as the voice that reads cards aloud on iPhone",
+      "body": "With Read cards aloud on, a new Voice row in Settings lets you download tiny-voca, a small voice that runs on your phone and reads English. Your phone's own voice stays the default and reads every other language, and whatever tiny-voca cannot read. Delete download takes the voice off your phone.",
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "noPicture": "The Voice row is in Settings on a phone build, and this change was built on a Mac with no iPhone simulator to photograph it; the read-aloud note carries the picture of reading a card.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

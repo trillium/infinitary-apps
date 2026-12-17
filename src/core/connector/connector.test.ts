@@ -9,7 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { CardsListOptions } from "@shared/cards";
+import type { CardsListOptions } from "@shared/cardSearch";
 import { CONNECTOR_ABILITIES, type ConnectorTick } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";

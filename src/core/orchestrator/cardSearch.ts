@@ -4,8 +4,9 @@ import {
   type CardSearchAnswer,
   type CardSearchRequest,
   type CardSearchRow,
+  type CardsListOptions,
 } from "@shared/cardSearch";
-import type { Card, CardsListOptions } from "@shared/cards";
+import type { Card } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { z } from "zod";
 import type { RecordReader } from "../recordReads/recordReader";

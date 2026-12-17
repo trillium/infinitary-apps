@@ -27,6 +27,10 @@ export const CARD_SEARCH_STATUSES = ["open", "closed", "all"] as const;
 export const CARD_SEARCH_PAGE = 40;
 export const CARD_SEARCH_LIMIT_MAX = 80;
 
+/** `listed` also reads the open cards an automation's run card lists in their place, which the stack leaves out. */
+export const cardsListOptionsSchema = z.strictObject({ listed: z.boolean().optional() });
+export type CardsListOptions = z.infer<typeof cardsListOptionsSchema>;
+
 export const cardSearchRequestSchema = z.strictObject({
   filter: z.unknown().optional(),
   limit: z.number().int().min(1).max(CARD_SEARCH_LIMIT_MAX).optional(),

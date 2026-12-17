@@ -1,10 +1,5 @@
-import {
-  type Card,
-  type CardsListOptions,
-  compareStack,
-  onStage,
-  withoutMergeClosesLine,
-} from "@shared/cards";
+import type { CardsListOptions } from "@shared/cardSearch";
+import { type Card, compareStack, onStage, withoutMergeClosesLine } from "@shared/cards";
 import { ENDED_CLOSE, ENDED_CORNER, endedLineWords } from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import type { CardStore } from "../storage/cardStore";

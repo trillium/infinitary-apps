@@ -5,8 +5,9 @@ import {
   CARD_SEARCH_LIMIT_MAX,
   type CardSearchAnswer,
   type CardSearchRequest,
+  type CardsListOptions,
 } from "@shared/cardSearch";
-import type { CardAction, CardsListOptions, PastCard, ShellEffect } from "@shared/cards";
+import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
   ALLOWED_NAMES,

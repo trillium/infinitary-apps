@@ -17,13 +17,16 @@ import {
   CARD_MEDIA_TYPES,
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
-import { cardSearchAnswerSchema, cardSearchRequestSchema } from "../cardSearch";
+import {
+  cardSearchAnswerSchema,
+  cardSearchRequestSchema,
+  cardsListOptionsSchema,
+} from "../cardSearch";
 import {
   CARD_REPLY_MAX_CHARS,
   cardActionSourceSchema,
   cardAnswersSchema,
   cardSchema,
-  cardsListOptionsSchema,
   cardsSnapshotSchema,
   cardThreadSchema,
   pastCardSchema,

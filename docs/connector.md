@@ -68,7 +68,7 @@ A service keeps 32 chat channels; opening one more drops the one read least rece
 ## Searching cards
 
 `cards` takes a `filter`, a JSON object of conditions that must all match, and answers one page of cards, newest first: an ended card by when it ended, an open one by when it was raised.
-With no argument, or with `task` alone, `cards` answers what it answered before it took a filter.
+With no argument, `cards` lists the open cards as the stack draws them; with `task` alone, it lists every card of that task, the ones a run card lists among them.
 
 | Field | Takes | Matches |
 | --- | --- | --- |

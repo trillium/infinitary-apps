@@ -173,6 +173,24 @@ test("hats are off until Settings turns Cursorless on, then name words by real k
       ).toBeVisible();
     });
 
+    await test.step("three words of two rare letters wear the hats Cursorless's documented rules give them", async () => {
+      // Written from cursorless.org's "Hat assignment" page: the gray dot over the second letter, then the gray dot over
+      // the first, then the first colored dot over the second letter. Which word wears which depends on the cursor.
+      await promptInput(page).fill("qj qj qj");
+      await expect
+        .poll(async () =>
+          (
+            await page.evaluate(() =>
+              [...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")]
+                .filter((hat) => hat.dataset.hatWord === "qj")
+                .map((hat) => hat.dataset.hat ?? ""),
+            )
+          ).sort(),
+        )
+        .toEqual(["blue-j", "default-j", "default-q"]);
+      await promptInput(page).fill("alpha beta gamma");
+    });
+
     await test.step("hat mode takes a word of the main message by its hat's keys", async () => {
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();

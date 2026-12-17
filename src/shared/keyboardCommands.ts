@@ -1,4 +1,8 @@
+export { searchWords } from "./searchWords";
+
+import { HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
+import { searchWords } from "./searchWords";
 
 /**
  * A key and the modifiers held with it. `key` is a lowercase Latin letter,
@@ -92,17 +96,6 @@ export type KeyboardCommand = {
   | { scope: "window"; runs: WindowCommandRunner }
   | { scope: "message-field" | "main-message"; runs?: never }
 );
-
-/**
- * A command's other search words, from its catalog message: one string of
- * words separated by commas, so a translation keeps them as one message.
- */
-export function searchWords(words: string): readonly string[] {
-  return words
-    .split(/[,、，]/)
-    .map((word) => word.trim())
-    .filter(Boolean);
-}
 
 /**
  * Every command a key runs. An id is stable: it is how a changed key is
@@ -763,35 +756,8 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
-  // Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's
-  // `cursorless.toggleDecorations`, which hides the hats and leaves Cursorless on.
-  "hats.toggle": {
-    get label() {
-      return m.commandHatsToggle();
-    },
-    get searchWords() {
-      return searchWords(m.commandHatsToggleWords());
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "view",
-    keys: [{ key: "h", ctrl: true, alt: true }],
-  },
-  // Hat mode: the next keys name a hat. Its writing actions edit the text boxes, so `window run` refuses it.
-  "hats.take": {
-    get label() {
-      return m.commandHatsTake();
-    },
-    get searchWords() {
-      return searchWords(m.commandHatsTakeWords());
-    },
-    scope: "window",
-    runs: "shell",
-    repeat: false,
-    risk: "edit",
-    keys: [{ key: "h", ctrl: true, meta: true }],
-  },
+  "hats.toggle": HATS_TOGGLE,
+  "hats.take": HATS_TAKE,
   // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   "cards.cursor": {
     get label() {

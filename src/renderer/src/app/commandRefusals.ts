@@ -30,8 +30,8 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
-import { pluginHost } from "../plugins/host";
 import { hatsView } from "../hats/hatsState";
+import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
@@ -28,6 +29,7 @@ import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
  * (primitives/app-actions.md).
  */
 export const appearanceLines = {
+  ...hatsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

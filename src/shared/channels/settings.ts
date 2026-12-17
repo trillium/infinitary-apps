@@ -10,8 +10,8 @@ import {
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { dictationSettingsSchema } from "../dictation";
-import { managedPolicySchema } from "../managedPolicy";
 import { hatsSettingsSchema } from "../hats";
+import { managedPolicySchema } from "../managedPolicy";
 import { workedOwnThemeSchema } from "../ownColorThemes";
 import {
   ownListChangeSchema,

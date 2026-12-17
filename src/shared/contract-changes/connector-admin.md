@@ -1,7 +1,7 @@
 # Let an admin program set what other programs may do
 
 A tick of `inf:connector:allowed` takes one more shape, `{ add, remove }`, which gives a program abilities and consents by name and takes others away in one write, and lets in a program that is not connected yet with no connect card of its own.
-The captain's command and window may send it, and so may a connected program that holds the `connector` consent, through its `allow_program` tool; a program without it is refused.
+The captain's command sends it, and so does a connected program that holds the `connector` consent, through its `allow_program` tool; a program without it is refused.
 A home that does not list this change refuses that shape; the window never sends it, and the command and the tools are always the home's own build.
 A connected service's `grants` and kept `picks`, and the grant a tick names, take four more consents, which split the app's own choices by what each does: `spend`, `account`, `install` and `stop`; `app` keeps the rest.
 Each starts unticked, and a service connected before the change holds none of them.

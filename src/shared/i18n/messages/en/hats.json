@@ -18,7 +18,7 @@
   "hatsCopyFailed": "The word could not be copied",
   "hatsModeLine": "Hat mode: {action}. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.",
   "hatsNoHat": "No hat is named {keys}",
-  "hatsNoTextBox": "There is no text box to bring the word into",
+  "hatsNoTextBox": "There is no message box to bring the word into",
   "hatsNotEditable": "Chuck and change work only in the message boxes",
   "hatsNothingToFollow": "That word is not a link or a button",
   "hatsShapeBolt": "bolt",

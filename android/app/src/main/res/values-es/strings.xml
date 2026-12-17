@@ -2373,7 +2373,7 @@
     <string name="hatsCopyFailed">No se pudo copiar la palabra</string>
     <string name="hatsModeLine">Modo sombrero: %1$s. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.</string>
     <string name="hatsNoHat">Ningún sombrero se llama %1$s</string>
-    <string name="hatsNoTextBox">No hay un cuadro de texto donde traer la palabra</string>
+    <string name="hatsNoTextBox">No hay un cuadro de mensaje donde traer la palabra</string>
     <string name="hatsNotEditable">Chuck y change solo funcionan en los cuadros de mensaje</string>
     <string name="hatsNothingToFollow">Esa palabra no es un enlace ni un botón</string>
     <string name="hatsShapeBolt">bolt</string>

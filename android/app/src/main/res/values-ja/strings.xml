@@ -2229,7 +2229,7 @@
     <string name="hatsCopyFailed">単語をコピーできませんでした</string>
     <string name="hatsModeLine">帽子モード: %1$s。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。</string>
     <string name="hatsNoHat">%1$s という名前の帽子はありません</string>
-    <string name="hatsNoTextBox">単語を持ってくるテキストボックスがありません</string>
+    <string name="hatsNoTextBox">単語を持ってくるメッセージ欄がありません</string>
     <string name="hatsNotEditable">chuck と change はメッセージ欄でのみ使えます</string>
     <string name="hatsNothingToFollow">その単語はリンクでもボタンでもありません</string>
     <string name="hatsShapeBolt">bolt</string>

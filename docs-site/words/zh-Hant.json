@@ -16,7 +16,7 @@
   "keyboard.overlay.heading": "在全螢幕遊戲上方顯示卡片",
   "keyboard.overlay": "在 Mac 或 Windows 電腦上，**設定** 的 **鍵盤** 下的 **在其他 App 上方顯示卡片** 會給你一個在任何 App 中都能用的按鍵，即使是全螢幕遊戲。\n它預設為關閉。打開它，然後按下 <kbd>⌃⇧O</kbd>（在 Windows 上是 <kbd>Ctrl+Shift+O</kbd>） 或你選擇的按鍵，就能在螢幕邊緣回答等待中的卡片，不用離開遊戲。\n再按一次該按鍵或按 Esc 返回。做出選擇後卡片仍會顯示，最後一張卡片關閉時你就會返回。\n卡片下方的訊息框可以傳訊息給大副；沒有等待中的卡片時，按鍵只會打開這個訊息框。它會帶著你留在 Infinitary 視窗裡的文字打開，沒有送出的文字會回到視窗。\n設定會拒絕 macOS 自身快速鍵使用的按鍵，例如截圖按鍵。也請選擇其他 App 都沒有使用的按鍵：兩個 App 使用同一個按鍵時，只有最後設定它的 App 能收到。\n在 Windows 上，設定會拒絕 Windows 自身使用的按鍵（例如 Alt+Tab）或其他 App 已經使用的按鍵。在獨佔全螢幕的遊戲上方，按鍵不會打開任何內容：請把遊戲設為無邊框或視窗模式。",
   "keyboard.hats.heading": "Cursorless 帽子",
-  "keyboard.hats": "在 **設定** 的 **鍵盤** 下，**Cursorless** 群組預設關閉。\n開啟後，視窗中每個單字的一個字母上會戴一頂帽子。\n**透過帽子選取單字** 進入帽子模式：輸入灰色帽子下的字元即可指定它的單字，或先按住 <kbd>⇧</kbd> (<kbd>Shift</kbd>) 加顏色的字母，例如藍色用 <kbd>⇧B</kbd>。\n按住 <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) 加 <kbd>C</kbd> 複製，加 <kbd>B</kbd> 把單字帶到你剛才所在的文字框，加 <kbd>O</kbd> 開啟連結或按鈕，加 <kbd>X</kbd> 丟棄，加 <kbd>G</kbd> 更改。\nBackspace 收回一個按鍵，Escape 離開。\n**顯示或隱藏帽子** 只隱藏帽子，不關閉 Cursorless。",
+  "keyboard.hats": "在 **設定** 的 **鍵盤** 下，**Cursorless** 群組預設關閉。\n開啟後，視窗中每個單字的一個字母上會戴一頂帽子。\n**透過帽子選取單字** 進入帽子模式：輸入灰色帽子下的字元即可指定它的單字，或先按住 <kbd>⇧</kbd> (<kbd>Shift</kbd>) 加顏色的字母，例如藍色用 <kbd>⇧B</kbd>。\n按住 <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) 加 <kbd>C</kbd> 複製，加 <kbd>B</kbd> 把單字帶到你剛才所在的訊息方塊，加 <kbd>O</kbd> 開啟連結或按鈕，加 <kbd>X</kbd> 丟棄，加 <kbd>G</kbd> 更改。\nBackspace 收回一個按鍵，Escape 離開。\n**顯示或隱藏帽子** 只隱藏帽子，不關閉 Cursorless。",
   "keyboard.every.heading": "每個指令和它的按鍵",
   "keyboard.every": "破折號表示這個指令還沒有按鍵：從指令搜尋執行它，或自己幫它設一個按鍵。\n中間有空格的兩個按鍵，要一個接著一個按。",
   "keyboard.column.command": "指令",

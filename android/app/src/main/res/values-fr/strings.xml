@@ -2370,10 +2370,10 @@
     <string name="hatsColorUserColor3">Couleur perso 3</string>
     <string name="hatsColorUserColor4">Couleur perso 4</string>
     <string name="hatsColorYellow">yellow</string>
-    <string name="hatsCopyFailed">Le mot n\'a pas pu être copié</string>
+    <string name="hatsCopyFailed">Le mot n’a pas pu être copié</string>
     <string name="hatsModeLine">Mode chapeau : %1$s. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.</string>
     <string name="hatsNoHat">Aucun chapeau ne s’appelle %1$s</string>
-    <string name="hatsNoTextBox">Aucun champ de texte n’est disponible pour y amener le mot</string>
+    <string name="hatsNoTextBox">Aucune zone de message n’est disponible pour y amener le mot</string>
     <string name="hatsNotEditable">Chuck et change ne fonctionnent que dans les zones de message</string>
     <string name="hatsNothingToFollow">Ce mot n’est ni un lien ni un bouton</string>
     <string name="hatsShapeBolt">bolt</string>
@@ -2386,7 +2386,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
-    <string name="hatsWordMoved">Ce mot a bougé ; relance le mode chapeau</string>
+    <string name="hatsWordMoved">Ce mot a bougé ; relancez le mode chapeau</string>
     <string name="integrationsAheadAllow">Autoriser</string>
     <string name="integrationsAheadExact">Le même type de requête à %1$s</string>
     <string name="integrationsAheadExample">La requête d’exemple</string>

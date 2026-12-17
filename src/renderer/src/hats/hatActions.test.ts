@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as m from "@shared/i18n/messages.generated";
 import { runHatAction } from "./hatActions";
 import type { PlacedHat } from "./hatAllocator";
 
@@ -112,5 +113,37 @@ describe("hat actions that write", () => {
     expect(runHatAction("bring", source, other as unknown as HTMLInputElement)).toHaveProperty(
       "refused",
     );
+  });
+});
+
+/** Intent: FORK-25's plan card: copy puts the word on the clipboard, and says so when the clipboard refuses it. */
+describe("the copy hat action", () => {
+  beforeEach(() => {
+    vi.stubGlobal("HTMLTextAreaElement", FakeTextArea);
+    vi.stubGlobal("HTMLInputElement", FakeInput);
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("writes the hat's word to the clipboard and has no notice", async () => {
+    const written: string[] = [];
+    vi.stubGlobal("navigator", {
+      clipboard: { writeText: async (text: string) => void written.push(text) },
+    });
+    const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
+    const outcome = runHatAction("copy", hatOver(box, "beta"), null);
+    expect(outcome).toMatchObject({ done: true });
+    if (!("copying" in outcome)) throw new Error("copy gave no write to wait for");
+    await expect(outcome.copying).resolves.toBeNull();
+    expect(written).toEqual(["beta"]);
+  });
+
+  it("gives the could-not-be-copied notice when the clipboard rejects the write", async () => {
+    vi.stubGlobal("navigator", {
+      clipboard: { writeText: async () => Promise.reject(new Error("denied")) },
+    });
+    const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
+    const outcome = runHatAction("copy", hatOver(box, "beta"), null);
+    if (!("copying" in outcome)) throw new Error("copy gave no write to wait for");
+    await expect(outcome.copying).resolves.toBe(m.hatsCopyFailed());
   });
 });

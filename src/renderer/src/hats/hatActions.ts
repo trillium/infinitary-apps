@@ -6,9 +6,10 @@ import type { PlacedHat } from "./hatAllocator";
 
 /**
  * What a hat action did: a refusal in words, or the mode ends. A copy
- * settles later, so its outcome carries the write to learn from.
+ * settles later, so its outcome carries a promise of the notice to show:
+ * the words when the clipboard refused the write, otherwise nothing.
  */
-export type HatOutcome = { refused: string } | { done: true; copying?: Promise<void> };
+export type HatOutcome = { refused: string } | { done: true; copying?: Promise<string | null> };
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
@@ -65,7 +66,11 @@ export function runHatAction(
       return { done: true };
     case "copy":
       takeWord(hat);
-      return { done: true, copying: copyText(hat.word) };
+      return { done: true, copying: copyText(hat.word).then(
+          () => null,
+          () => m.hatsCopyFailed(),
+        ),
+      };
     case "bring": {
       if (!returnTo?.isConnected || !isMessageBox(returnTo)) return { refused: m.hatsNoTextBox() };
       return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };

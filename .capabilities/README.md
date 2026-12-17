@@ -70,6 +70,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
+| [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 
 ## How it was checked
 
@@ -81,6 +82,10 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 [upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
 
-When the fork changes a feature, add or edit its entry in the same change. Until the change lands, the entry's Commits line reads `none yet (named once it lands on the fork's main)`. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+When the fork changes a feature, add or edit its entry in the same change. A new entry's Commits line reads `none yet (named once it lands on the fork's main)`. A change that edits one existing entry leaves that line alone; one that edits several writes the same words after the names in the one entry it belongs to. When an upstream merge replaces an entry, set its status and name the upstream commit; when it is dropped, delete its file and its row.
 
-To name a landed commit, do not edit the entry by hand: run `git fetch origin main` (a bare `git fetch` on a task branch may update only that branch's own remote), then `node .capabilities/name-commit.mjs <commit> <entry>` on a task branch (`--main <ref>` if the fork's main is not `origin/main`, fetching that ref instead). It writes the name over the placeholder, touches no other entry and adds the release-notes exclusion; commit both files, under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know. Its tests: `node --test .capabilities/test/*.test.mjs`.
+Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
+
+When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
+
+The scripts' tests: `node --test .capabilities/test/*.test.mjs`.

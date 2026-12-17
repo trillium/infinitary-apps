@@ -1,0 +1,80 @@
+name: fork-ledger
+
+# Keeps the fork's ledger naming its own landed commits (.capabilities/README.md,
+# "Keeping it current"). Fork only: upstream has no ledger, and neither job
+# runs in another repository.
+#
+# A push to main names each landed commit the ledger lacks, in the entry that
+# commit edited, and pushes the naming commits straight to main. A commit it
+# cannot place fails the run, which names the commit and what to run.
+# GitHub starts no workflow for a push made with a job's own token, so a
+# naming commit starts neither this again nor main's check.
+# A pull request fails while its change edits no entry that job could use.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The naming job alone writes, and it runs only what main already holds.
+permissions:
+  contents: read
+
+# Runs on main wait their turn. GitHub drops an older waiting run for a newer
+# one, which loses nothing: each run names every landed commit still unnamed.
+concurrency:
+  group: fork-ledger-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  name-landed:
+    if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'push' }}
+    name: Main push · Name landed commits in the fork's ledger
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # The whole history without its file contents, about five seconds.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            .capabilities
+            release-notes/changes
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      # Tells a merged upstream commit from the fork's own, as verify.sh does.
+      - name: Fetch upstream's main
+        run: git fetch --quiet --no-tags --filter=blob:none https://github.com/infinitary-labs/infinitary-apps.git +refs/heads/main:refs/remotes/upstream/main
+      - name: Name the landed commits and push
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: node .capabilities/name-landed.mjs --push origin "$GITHUB_REF_NAME"
+
+  entry:
+    if: ${{ github.repository == 'trillium/infinitary-apps' && github.event_name == 'pull_request' }}
+    name: Pull request · Fork ledger entry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The merge commit and its two parents.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: The change edits its ledger entry
+        run: node .capabilities/name-landed.mjs --check HEAD^1
+      # The naming job pushes to main, so its scripts prove themselves first.
+      - name: The ledger scripts' own tests
+        if: ${{ !cancelled() }}
+        run: node --test .capabilities/test/*.test.mjs

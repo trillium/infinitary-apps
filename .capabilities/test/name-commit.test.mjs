@@ -3,31 +3,19 @@
 // never touches another entry", and passes .capabilities/verify.sh. The placeholder wordings are
 // copied from this ledger's history.
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { existsSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { entry, env, ledgerRepo } from "./fixture.mjs";
 
-const LEDGER = join(dirname(fileURLToPath(import.meta.url)), "..");
-const env = { ...process.env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@t", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@t" };
 let repo;
+let git;
+let read;
+let land;
 let landed;
 
-const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", env }).trim();
-const put = (path, text) => {
-  mkdirSync(dirname(join(repo, path)), { recursive: true });
-  writeFileSync(join(repo, path), text);
-};
-const read = (path) => readFileSync(join(repo, path), "utf8");
-const commit = (path, subject) => {
-  put(path, `${subject}\n`);
-  git("add", path);
-  git("commit", "-qm", subject);
-  return git("rev-parse", "HEAD").slice(0, 9);
-};
-const entry = (commits) => `# Feature\n\n- Status: kept (compared)\n- Commits: ${commits}\n- Upstream change: none\n\n## What\n\nnone yet\n`;
+const commit = (path, subject) => land(subject, { [path]: `${subject}\n` });
 const run = (...args) =>
   spawnSync(process.execPath, [join(repo, ".capabilities/name-commit.mjs"), ...args, "--main", "main"], {
     cwd: repo,
@@ -37,29 +25,12 @@ const run = (...args) =>
 const status = () => git("status", "--porcelain", "--untracked-files=all");
 
 beforeEach(() => {
-  repo = mkdtempSync(join(tmpdir(), "name-commit-"));
-  git("init", "-q", "-b", "main");
-  // verify.sh matches nine-character names, which a repository this small would shorten to seven.
-  git("config", "core.abbrev", "9");
-  const base = commit("upstream.txt", "root");
-  const full = git("rev-parse", "HEAD");
-  mkdirSync(join(repo, ".capabilities"));
-  cpSync(join(LEDGER, "name-commit.mjs"), join(repo, ".capabilities/name-commit.mjs"));
-  put(".capabilities/verify.sh", readFileSync(join(LEDGER, "verify.sh"), "utf8").replace(/^BASE=\S+/m, `BASE=${base}`));
-  put(".capabilities/upstream-sync.md", `Upstream commit: \`${full}\`\n`);
-  put(".capabilities/README.md", "# Ledger\n");
-  put("release-notes/changes/.keep", "");
-  git("add", "-A");
-  git("commit", "-qm", "ledger");
+  ({ repo, git, read, land } = ledgerRepo());
   landed = commit("src/a.ts", "feat(a): add a (#7)");
 });
 afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
-const ledger = (files) => {
-  for (const [name, commits] of Object.entries(files)) put(`.capabilities/${name}.md`, entry(commits));
-  git("add", "-A");
-  git("commit", "-qm", "entries");
-};
+const ledger = (entries) => land("entries", {}, entries);
 
 test("names the commit over a placeholder, leaves other entries alone and satisfies verify.sh", () => {
   ledger({ a: "none yet (named once it lands on the fork's main)", b: "none yet; the squash commit is named here once it lands" });

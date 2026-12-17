@@ -1,4 +1,5 @@
 import CoreImage
+import UIKit
 import XCTest
 
 /// The cards-media part (scripts/phone-test-plan.ts): its test and the steps only it takes.
@@ -9,7 +10,111 @@ extension PhoneJourney {
         // The check's simulators have no sound device, so a clip keeps its time on the app's stand-in clock.
         app.launchEnvironment["INFINITARY_TEST_SOUND_CLOCK"] = "1"
         try await launchJoined()
-        try await verifyCardMediaAndBody()
+        try await verifyCanvasProof()
+    }
+
+    /// Throwaway live proof of the canvas: locked answers, the overview map, and on the iPad its keys.
+    private func verifyCanvasProof() async throws {
+        let fixture = try await home("cards-fixture")
+        let chart = try XCTUnwrap(fixture["conversation"] as? String)
+        showCard(chart)
+        let body = app.webViews.matching(identifier: "card-body").firstMatch
+        let pictureElement = app.webViews.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(pictureElement.waitForPresence(timeout: 15), app.debugDescription)
+        func named(_ label: String, in root: XCUIElement) -> XCUIElement {
+            root.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+        }
+        let north = named("North Basin", in: body)
+        XCTAssertTrue(north.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(north); waitForSteadyTarget(north); tapOnPhone(north)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        picture("locked-card")
+        let pictureY = pictureElement.frame.minY
+        tapOnPhone(pictureElement)
+        let canvas = app.webViews["card-canvas"]
+        XCTAssertTrue(canvas.waitForPresence(timeout: 10), app.debugDescription)
+        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(canvasPicture.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(app.buttons["Done"])
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("locked-canvas")
+        func state() -> [String] {
+            ["North Basin", "South Basin", "Green light", "Red light"].map { label in
+                let found = canvas.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label))
+                return label + " " + found.allElementsBoundByIndex.map { "\($0.elementType.rawValue):\(String(describing: $0.value)):\($0.isSelected)" }.joined(separator: ",")
+            }
+        }
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = "locked-canvas-tree"; tree.lifetime = .keepAlways; add(tree)
+        let before = state()
+        let south = named("South Basin", in: canvas)
+        XCTAssertTrue(south.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(south)
+        tapOnPhone(named("Red light", in: canvas))
+        try await Task.sleep(nanoseconds: 1_000_000_000)
+        picture("locked-canvas-after-taps")
+        XCTAssertEqual(state(), before, "A tap in the canvas changed a control")
+
+        // The overview map stands in the view's bottom corner: a tap low on it jumps down the page.
+        picture("map-before")
+        let topBefore = canvasPicture.frame.minY
+        canvas.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 1)).withOffset(CGVector(dx: -24, dy: -16)).tap()
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        picture("map-after")
+        XCTAssertLessThan(canvasPicture.frame.minY, topBefore - 40, "The map tap moved the view nowhere\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["Done"])
+        XCTAssertTrue(canvas.waitForAbsence(timeout: 10), app.debugDescription)
+        picture("map-card-after-done")
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        picture("locked-card-after")
+
+        if UIDevice.current.userInterfaceIdiom == .pad { try await verifyCanvasKeys(pictureElement) }
+    }
+
+    private func verifyCanvasKeys(_ pictureElement: XCUIElement) async throws {
+        reveal(pictureElement); waitForSteadyTarget(pictureElement)
+        let pictureY = pictureElement.frame.minY
+        tapOnPhone(pictureElement)
+        let canvas = app.webViews["card-canvas"]
+        XCTAssertTrue(canvas.waitForPresence(timeout: 10), app.debugDescription)
+        let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
+        XCTAssertTrue(canvasPicture.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(app.buttons["Done"])
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+        func settle() async throws { try await Task.sleep(nanoseconds: 1_200_000_000) }
+        func press(_ key: XCUIKeyboardKey) async throws { app.typeKey(key, modifierFlags: []); try await settle() }
+        func type(_ key: String) async throws { app.typeKey(key, modifierFlags: []); try await settle() }
+        let start = canvasPicture.frame
+        picture("keys-opened")
+        for _ in 0..<3 { try await press(.downArrow) }
+        picture("keys-after-down")
+        XCTAssertLessThan(canvasPicture.frame.minY, start.minY - 40, "Down arrows did not move the view\n\(app.debugDescription)")
+        for _ in 0..<3 { try await press(.upArrow) }
+        picture("keys-after-up")
+        XCTAssertEqual(canvasPicture.frame.minY, start.minY, accuracy: 30, "Up arrows did not move back")
+        try await press(.rightArrow); try await press(.leftArrow)
+        try await type("+")
+        picture("keys-after-plus")
+        XCTAssertGreaterThan(canvasPicture.frame.width, start.width * 1.1, "+ did not zoom in")
+        try await type("-")
+        try await type("-")
+        picture("keys-after-minus")
+        XCTAssertLessThan(canvasPicture.frame.width, start.width * 0.95, "- did not zoom out")
+        try await type("0")
+        picture("keys-after-zero")
+        XCTAssertEqual(canvasPicture.frame.width, start.width, accuracy: 3, "0 did not return to reading size")
+        try await type("f")
+        picture("keys-after-fit")
+        XCTAssertNotEqual(canvasPicture.frame.width, start.width, "F did not fit the width")
+        try await type("0")
+        for _ in 0..<6 { try await press(.downArrow) }
+        picture("keys-before-escape")
+        try await pressKeyThroughHome("escape")
+        XCTAssertTrue(canvas.waitForAbsence(timeout: 10), "Escape did not close the canvas\n\(app.debugDescription)")
+        try await settle()
+        picture("keys-card-after-escape")
+        XCTAssertLessThan(pictureElement.frame.minY, pictureY - 1, "Escape left the card where it was\n\(app.debugDescription)")
     }
 
     /// The captain's plan for sound in cards ("Sound clips", docs/card-authoring.md): a clip's Listen button in the body plays

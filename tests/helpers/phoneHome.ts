@@ -1545,6 +1545,13 @@ export async function startPhoneHome(
             title: "Read the harbour chart",
             holdsPlace: true,
             body: `<p>The survey is ready for your reply.</p><img src="app-frame://images/${picture}" alt="Blue harbour survey">
+            <fieldset data-inf-options-only><legend>Which basin?</legend>
+            <label><input type="radio" required name="basin" value="north"> North Basin</label>
+            <label><input type="radio" required name="basin" value="south"> South Basin</label></fieldset>
+            <fieldset data-inf-options-only><legend>Which light? (optional)</legend>
+            <label><input type="radio" name="light" value="green" data-inf-recommended> Green light</label>
+            <label><input type="radio" name="light" value="red"> Red light</label></fieldset>
+            ${Array.from({ length: 30 }, (_, line) => `<p>Harbour log line ${line + 1}. The tide held and the north entrance stayed clear.</p>`).join("")}
             <figure><svg viewBox="0 0 750 120" width="100%" role="img" aria-label="Harbour approach in three legs"><rect x="20" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="120" y="66" text-anchor="middle" fill="var(--fg-1)">Outer buoy</text><rect x="275" y="30" width="200" height="60" rx="8" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="375" y="66" text-anchor="middle" fill="var(--fg-1)">North entrance</text><rect x="530" y="30" width="200" height="60" rx="8" fill="var(--accent-dim)" stroke="var(--accent)"/><text x="630" y="66" text-anchor="middle" fill="var(--fg-1)">Inner quay</text></svg><figcaption>The approach in three legs</figcaption></figure>
             <figure data-inf-demo="app-frame://media/${recording}" data-inf-duration="5000"><img src="app-frame://images/${picture}" alt="The moving harbour marker"><figcaption>Move the harbour marker.</figcaption></figure>
             <figure data-inf-sound="app-frame://media/${clip}" data-inf-sound-duration="20000"><figcaption>The harbour bell at the north entrance.</figcaption></figure>

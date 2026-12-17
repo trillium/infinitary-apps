@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both, except 64f3a0a2e on the limit-wait row, which is only in upstream main 736d425cd and release v0.8.18 3941e74d6; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both, except 64f3a0a2e on the limit-wait row, which is only in upstream main 736d425cd and release v0.8.18 3941e74d6, and 9194a0b66 on the catch-up row, which is only in upstream main beb5aad65; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -29,6 +29,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
+| [A client's private answer page](connector-answer-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
@@ -49,7 +50,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [A local model that repeats the check's tool call passes the connection check](custom-api-check-repeated-call.md) | kept | none |
-| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
+| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
@@ -69,6 +70,7 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
+| [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 
 ## How it was checked
 
@@ -80,6 +82,10 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 [upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
 
-When the fork changes a feature, add or edit its entry in the same change. Until the change lands, the entry's Commits line reads `none yet (named once it lands on the fork's main)`. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+When the fork changes a feature, add or edit its entry in the same change. A new entry's Commits line reads `none yet (named once it lands on the fork's main)`. A change that edits one existing entry leaves that line alone; one that edits several writes the same words after the names in the one entry it belongs to. When an upstream merge replaces an entry, set its status and name the upstream commit; when it is dropped, delete its file and its row.
 
-To name a landed commit, do not edit the entry by hand: run `git fetch origin main` (a bare `git fetch` on a task branch may update only that branch's own remote), then `node .capabilities/name-commit.mjs <commit> <entry>` on a task branch (`--main <ref>` if the fork's main is not `origin/main`, fetching that ref instead). It writes the name over the placeholder, touches no other entry and adds the release-notes exclusion; commit both files, under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know. Its tests: `node --test .capabilities/test/*.test.mjs`.
+Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
+
+When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
+
+The scripts' tests: `node --test .capabilities/test/*.test.mjs`.

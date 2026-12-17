@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "687c5a549bd60a3f"
+    "2afa310838591ed0"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -382,6 +382,10 @@ Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Au
 Wähle im Feld **Auf ein Projekt beschränken** ein Projekt, damit das Programm zum Client dieses Projekts wird.
 Es sieht und beantwortet dann jede offene Karte der Aufgaben dieses Projekts sofort und mit **Von** seinem Namen gekennzeichnet, und sonst nichts; seine Häkchen für Fähigkeiten und Zustimmungen weichen einer Notiz mit dem Projektnamen, und für es wird nie eine Zustimmung gedrückt.
 Wähle **Keine Beschränkung**, um das aufzuheben.
+
+Drücke in der Zeile **Antwortseite** eines Clients **Link erstellen**, um seine Seite online zu stellen und ihre Adresse zu kopieren; gib vorher eine öffentliche Adresse ein, wenn ein Proxy vor diesem Computer steht.
+Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken, jeweils mit **Von** dem Namen des Clients gekennzeichnet; eine Schaltfläche, die eine deiner Zustimmungen braucht, bleibt deinem Druck vorbehalten.
+**Link kopieren** kopiert dieselbe Adresse erneut, **Neuer Link** ersetzt sie und beendet den alten, und **Link beenden** schließt die Seite.
 
 ## Private Websites {#private-sites}
 

@@ -1109,6 +1109,7 @@ export async function createServices(
     consent: supervisor.hostOps,
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
+    style: () => host.clientCopyStyle?.() ?? "",
   });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,

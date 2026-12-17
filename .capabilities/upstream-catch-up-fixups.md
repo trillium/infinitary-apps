@@ -1,8 +1,8 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `f9f4ca49b` `08eba8334` `99d59d0e3` `cc37152d5` `b7e6e14e8` `bd813b27b` `e4a45959f` `f0ff05393` `264020da1` `9dabefc1d` `314d80a44` `7abeaeb15` `01dfb7307` `5da4c6e2f` `0b505169d` `ce2474407` `ee927471a` `31fe021c5`
-- Upstream change: `5722a7047` `9c0f2a891`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `f9f4ca49b` `08eba8334` `99d59d0e3` `cc37152d5` `b7e6e14e8` `bd813b27b` `e4a45959f` `f0ff05393` `264020da1` `9dabefc1d` `314d80a44` `7abeaeb15` `01dfb7307` `5da4c6e2f` `0b505169d` `ce2474407` `ee927471a` `31fe021c5` `7a1ae7dba`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 
@@ -11,17 +11,23 @@
 a80307f93 is not a small fix-up: it is the fork's squashed catch-up of upstream's changes since the last merge, 2,597 files, and it already carries about 160 of upstream's changes since the sync point (5722a7047, 2481e9c4c, 045341690, cf92de2a1, 4d28adedc, 39ee5548d and 9a9ad14e5 among them). Git still reports 5eb7f2a92 as the merge base, but the fork's content stands well past it, so read "since the sync point" in the other entries with that in mind.
 The rest are fix-ups the catch-ups needed: the IPC contract's type is named by its groups so it stays declarable (b48d541c4), imports are sorted (d5fe97407), one release-notes exclusion covers the catch-up (a399eaf52), and three moves of unchanged code keep files under the size warning line: the Claude backend start into src/core/claude/homeClaude.ts and the placed-session answers out of services.ts (bcf640bd9), the connectors section out of the Integrations tab (3d776394a), and the task card button reader out of the task service into taskCardOp.ts (5c40db02c). The last was also replaced: upstream 9c0f2a891 split taskService.ts and put that reader in taskCardClicks.ts, and a80307f93 deleted taskCardOp.ts and took upstream's file.
 
+The fork also takes upstream's 9194a0b66 ahead of the merge that will bring it: the journey that signs in again to a GitHub Enterprise Copilot account reads its allowance from the stand-in in tests/e2e/copilotAllowance.ts, and a Copilot read of a journey that names no stand-in goes to a closed local port.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
+GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
 
 ## Where it lives
 
 src/shared/ipc.ts, src/core/services.ts, src/core/claude/homeClaude.ts, src/renderer/src/settings/ConnectorsSection.tsx, src/core/tasks/taskCardClicks.ts, release-notes/changes/fork-upstream-catch-up.json
 
+tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quota-live-sensor.spec.ts, tests/e2e/launch.ts (`INFINITARY_COPILOT_USAGE_URL`), tests/e2e-launch.test.ts, release-notes/changes/copilot-journey-allowance-stand-in.json
+
 ## Checked against upstream
 
 Upstream's 5722a7047 split services.ts along its owners. Its replacement for the placed-session answers is src/core/placed/homePlacedCrew.ts (startHomePlacedCrew); the fork already has that file identical to upstream's, and no servePlacedSessions remains in src. (src/core/placed/homePlacedSessions.ts predates the sync point and is a different file.) The Claude backend start has no upstream counterpart. The task card button reader moved into upstream's taskCardClicks.ts (9c0f2a891, in both refs).
+9194a0b66 is in upstream main beb5aad65 and in no release; the fork's copy changes the same lines.
 
 ## For the merge
 
@@ -40,3 +46,5 @@ Upstream v0.8.18 brings src/shared/work.ts to 1,798 lines and src/shared/actions
 Bringing fork main's later commits onto upstream v0.8.18 adapts three of them to upstream's shape. The routing fix's router.levels.test.ts (263613ee9) drops the crew approval mode upstream removed, so its pinned-model case keeps the Codex model off the task's ladder (placed at low) instead of out by the mode. The setup-token mint's end (cc3557aef) reaches `attachSignIns` from src/core/accounts/homeAccountUpkeep.ts, where upstream's split of services.ts moved that call. Upstream's new src/core/antigravity/antigravityPrompts.ts reads `modelChoiceOf` from src/core/acp/acpReading.ts, the shared ACP client's place (660edac1e). Behavior is unchanged. Where Snooze's migration sits is in card-snooze.md.
 
 Bringing fork main's model rules, window commands, card pages and HTTP answers at the local command door onto upstream v0.8.18 needed four fix-ups. Upstream lets `inf:tasks:detail` take an optional panel read after the task id, so 5da4c6e2f re-types the door's arity refusal in src/core/axi/captainCommands.test.ts to "takes 1 to 2 arguments", as its command-line case already reads. Upstream pads a picture group's caption with `padding-inline-end`, so 0b505169d makes the phone canvas rule in src/renderer/src/cards/prototypeSrcdoc.ts reset `padding-inline-end` instead of `padding-right`, which also clears it on a right-to-left card, and 31fe021c5 regenerates the phone card hosts from it. The model rule check's delegate took src/core/orchestrator/taskMoves.ts to 1,805 lines, so ce2474407 makes TaskMoves' `reroutes` a public field, as its `eligibility` is, and src/core/orchestrator/crewTurns.ts asks `moves.reroutes.modelRuleStops` itself, leaving taskMoves.ts at 1,800 lines. The card pages hello change took ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift to 1,805 lines, so ee927471a moves `helloChanges` into ReadOnlySession+Hello.swift, which scripts/phone-part-owners.ts names, leaving ReadOnlySession.swift at 1,792 lines. Apart from the caption's padding on a right-to-left phone canvas, behavior is unchanged. At the next upstream merge, have the fork's callers ask `moves.reroutes` rather than adding delegates to taskMoves.ts, and add the fork's hello changes in ReadOnlySession+Hello.swift.
+
+Take upstream's version of the lines 9194a0b66 changes: the fork's copy adds nothing to them.

@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "687c5a549bd60a3f"
+    "2afa310838591ed0"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -382,6 +382,10 @@ Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh
 Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
 Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.
 Chọn **Không giới hạn** để bỏ giới hạn.
+
+Trong hàng **Trang trả lời** của một client, bấm **Tạo liên kết** để đưa trang lên mạng và sao chép địa chỉ; hãy nhập địa chỉ công khai trước nếu có proxy đứng trước máy tính này.
+Ai có liên kết sẽ thấy các thẻ đang mở của dự án đó và bấm được nút của chúng, mỗi lần bấm được đánh dấu **Từ** tên của client; nút cần một trong các sự đồng ý của bạn vẫn chỉ bạn bấm được.
+**Sao chép liên kết** sao chép lại cùng địa chỉ, **Liên kết mới** thay thế và kết thúc liên kết cũ, còn **Kết thúc liên kết** đóng trang.
 
 ## Trang riêng tư {#private-sites}
 

@@ -1169,6 +1169,18 @@ public enum PhoneMessages {
     public static func `cardWhyOnlyYou`(`reason`: String) -> String { PhoneWords.format("cardWhyOnlyYou", [`reason`]) }
     public static func `cardWordingAfter`() -> String { PhoneWords.format("cardWordingAfter", []) }
     public static func `cardWordingBefore`() -> String { PhoneWords.format("cardWordingBefore", []) }
+    public static func `clientAnswerAll`() -> String { PhoneWords.format("clientAnswerAll", []) }
+    public static func `clientAnswerChanged`() -> String { PhoneWords.format("clientAnswerChanged", []) }
+    public static func `clientAnswerEmpty`() -> String { PhoneWords.format("clientAnswerEmpty", []) }
+    public static func `clientAnswerFailed`() -> String { PhoneWords.format("clientAnswerFailed", []) }
+    public static func `clientAnswerNotFound`() -> String { PhoneWords.format("clientAnswerNotFound", []) }
+    public static func `clientAnswerOwnerOnly`() -> String { PhoneWords.format("clientAnswerOwnerOnly", []) }
+    public static func `clientAnswerRequired`() -> String { PhoneWords.format("clientAnswerRequired", []) }
+    public static func `clientAnswerSent`(`choice`: String) -> String { PhoneWords.format("clientAnswerSent", [`choice`]) }
+    public static func `clientAnswerSomethingElse`() -> String { PhoneWords.format("clientAnswerSomethingElse", []) }
+    public static func `clientAnswerTitle`() -> String { PhoneWords.format("clientAnswerTitle", []) }
+    public static func `clientAnswerWords`() -> String { PhoneWords.format("clientAnswerWords", []) }
+    public static func `clientAnswerYours`() -> String { PhoneWords.format("clientAnswerYours", []) }
     public static func `clientCopyAnswers`(`answers`: String) -> String { PhoneWords.format("clientCopyAnswers", [`answers`]) }
     public static func `clientCopyChange`(`number`: String) -> String { PhoneWords.format("clientCopyChange", [`number`]) }
     public static func `clientCopyChanges`() -> String { PhoneWords.format("clientCopyChanges", []) }
@@ -4814,6 +4826,15 @@ public enum PhoneMessages {
     public static func `settingsConnectorAbilityRun`() -> String { PhoneWords.format("settingsConnectorAbilityRun", []) }
     public static func `settingsConnectorAbilityScreens`() -> String { PhoneWords.format("settingsConnectorAbilityScreens", []) }
     public static func `settingsConnectorAbilityTalk`() -> String { PhoneWords.format("settingsConnectorAbilityTalk", []) }
+    public static func `settingsConnectorAnswerBase`() -> String { PhoneWords.format("settingsConnectorAnswerBase", []) }
+    public static func `settingsConnectorAnswerCopied`() -> String { PhoneWords.format("settingsConnectorAnswerCopied", []) }
+    public static func `settingsConnectorAnswerCopy`() -> String { PhoneWords.format("settingsConnectorAnswerCopy", []) }
+    public static func `settingsConnectorAnswerEnd`() -> String { PhoneWords.format("settingsConnectorAnswerEnd", []) }
+    public static func `settingsConnectorAnswerFailed`() -> String { PhoneWords.format("settingsConnectorAnswerFailed", []) }
+    public static func `settingsConnectorAnswerMake`() -> String { PhoneWords.format("settingsConnectorAnswerMake", []) }
+    public static func `settingsConnectorAnswerNew`() -> String { PhoneWords.format("settingsConnectorAnswerNew", []) }
+    public static func `settingsConnectorAnswerNote`() -> String { PhoneWords.format("settingsConnectorAnswerNote", []) }
+    public static func `settingsConnectorAnswerPage`() -> String { PhoneWords.format("settingsConnectorAnswerPage", []) }
     public static func `settingsConnectorCardAllow`() -> String { PhoneWords.format("settingsConnectorCardAllow", []) }
     public static func `settingsConnectorCardFrom`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardFrom", [`service`]) }
     public static func `settingsConnectorCardIntro`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntro", [`service`]) }
@@ -8885,6 +8906,18 @@ extension PhoneWords {
         "cardWhyOnlyYou": ["reason"],
         "cardWordingAfter": [],
         "cardWordingBefore": [],
+        "clientAnswerAll": [],
+        "clientAnswerChanged": [],
+        "clientAnswerEmpty": [],
+        "clientAnswerFailed": [],
+        "clientAnswerNotFound": [],
+        "clientAnswerOwnerOnly": [],
+        "clientAnswerRequired": [],
+        "clientAnswerSent": ["choice"],
+        "clientAnswerSomethingElse": [],
+        "clientAnswerTitle": [],
+        "clientAnswerWords": [],
+        "clientAnswerYours": [],
         "clientCopyAnswers": ["answers"],
         "clientCopyChange": ["number"],
         "clientCopyChanges": [],
@@ -12530,6 +12563,15 @@ extension PhoneWords {
         "settingsConnectorAbilityRun": [],
         "settingsConnectorAbilityScreens": [],
         "settingsConnectorAbilityTalk": [],
+        "settingsConnectorAnswerBase": [],
+        "settingsConnectorAnswerCopied": [],
+        "settingsConnectorAnswerCopy": [],
+        "settingsConnectorAnswerEnd": [],
+        "settingsConnectorAnswerFailed": [],
+        "settingsConnectorAnswerMake": [],
+        "settingsConnectorAnswerNew": [],
+        "settingsConnectorAnswerNote": [],
+        "settingsConnectorAnswerPage": [],
         "settingsConnectorCardAllow": [],
         "settingsConnectorCardFrom": ["service"],
         "settingsConnectorCardIntro": ["service"],

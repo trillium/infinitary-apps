@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "687c5a549bd60a3f"
+    "2afa310838591ed0"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -382,6 +382,10 @@ Um comando que pressiona um botão de um cartão, como uma escolha numerada, só
 Escolha um projeto na linha **Limitar a um projeto** para tornar o programa cliente desse projeto.
 Ele passa a ver e responder na hora cada cartão aberto das tarefas desse projeto, marcado **De** seu nome, e nada além disso; as caixas de capacidades e consentimentos dão lugar a uma nota com o nome do projeto, e nenhum consentimento é pressionado por ele.
 Escolha **Sem limite** para remover a restrição.
+
+Na linha **Página de respostas** de um cliente, aperte **Criar link** para colocar a página no ar e copiar o endereço; digite antes um endereço público se um proxy ficar na frente deste computador.
+Quem tiver o link vê os cartões abertos desse projeto e pode apertar os botões deles, cada um marcado **De** com o nome do cliente; um botão que precisa de um dos seus consentimentos continua só seu.
+**Copiar link** copia o mesmo endereço de novo, **Novo link** o substitui e encerra o anterior, e **Encerrar link** fecha a página.
 
 ## Sites privados {#private-sites}
 

@@ -350,6 +350,10 @@ Pick a project in the **Limit to a project** row to make a program a client of t
 It then sees and answers every open card of that project's tasks, at once and marked **From** its name, and nothing else; its ability and consent ticks give way to a note naming the project, and no consent is ever pressed for it.
 Choose **No limit** to lift it.
 
+In the **Answer page** row of a client, press **Make link** to put its page online and copy its address; type a public address first if a proxy fronts this computer.
+Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
+**Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
+
 ## Private sites
 
 The **Private sites** box lists sites on your office, home or VPN network that task browsers may open.

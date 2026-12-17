@@ -571,6 +571,19 @@ export const signInChannels = {
     request: z.tuple([connectorNameSchema]),
     response: integrationsViewSchema,
   },
+  // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
+  // address for Copy link, or end it. The address is the only place the key travels.
+  "inf:connector:answer-link": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      connectorNameSchema,
+      z.enum(["make", "copy", "remove"]),
+      z.string().max(200).optional(),
+    ]),
+    response: z.strictObject({ address: z.string().max(2048).nullable() }),
+  },
   "inf:integrations:configure": {
     effect: "change",
     surface: "core",

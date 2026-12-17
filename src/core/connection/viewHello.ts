@@ -8,6 +8,8 @@ import {
   AMBIENT_PAUSE,
   AMBIENT_STYLE,
   ANDROID_SYSTEM,
+  ANSWER_PAGE_CHANGE,
+  ANSWER_PAGE_UNREAD,
   CARD_VIEW,
   CLIENT_PROJECT_CHANGE,
   CLIENT_PROJECT_UNREAD,
@@ -168,6 +170,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, COMMANDS_CHANGE) ? [] : [COMMANDS_ABILITY_UNREAD]),
     // A service's project limit, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
+    // A client's answer page, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ANSWER_PAGE_CHANGE) ? [] : [ANSWER_PAGE_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

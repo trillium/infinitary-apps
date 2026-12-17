@@ -172,6 +172,12 @@ export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
 /** What `unreadLook` names for a view that cannot read a service's `project`. */
 export const CLIENT_PROJECT_UNREAD = "clientProject";
 
+/** A client's answer page (`connector-answer-page.md`). */
+export const ANSWER_PAGE_CHANGE = contractChange("connector-answer-page");
+
+/** What `unreadLook` names for a view that cannot read a service's `answerLink`. */
+export const ANSWER_PAGE_UNREAD = "answerPage";
+
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
 
@@ -425,7 +431,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         ? (without(rows, ["connectors"]) as Listed)
         : unread.includes(SCREENS_ABILITY_UNREAD) ||
             unread.includes(COMMANDS_ABILITY_UNREAD) ||
-            unread.includes(CLIENT_PROJECT_UNREAD)
+            unread.includes(CLIENT_PROJECT_UNREAD) ||
+            unread.includes(ANSWER_PAGE_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       return unread.includes("signInAttempt") && listed.signingIn
@@ -509,14 +516,16 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("connectors") ||
       unread.includes(SCREENS_ABILITY_UNREAD) ||
       unread.includes(COMMANDS_ABILITY_UNREAD) ||
-      unread.includes(CLIENT_PROJECT_UNREAD))
+      unread.includes(CLIENT_PROJECT_UNREAD) ||
+      unread.includes(ANSWER_PAGE_UNREAD))
   );
 }
 
 /**
  * The connected services as a view before `screens.md`, `window-run-screens.md`
  * or `connector-client-project.md` reads them: with no `screens` or `commands`
- * ability and no `project`, which its strict list does not hold.
+ * ability and no `project`, and before `connector-answer-page.md` with no
+ * `answerLink`, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   listed: T,
@@ -526,9 +535,11 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   return {
     ...listed,
     connectors: listed.connectors.map((row) => {
-      const kept = unread.includes(CLIENT_PROJECT_UNREAD)
-        ? (without(row, ["project"]) as object)
-        : row;
+      const dropped = [
+        ...(unread.includes(CLIENT_PROJECT_UNREAD) ? ["project"] : []),
+        ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
+      ];
+      const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
       const { abilities } = kept as { abilities?: unknown };
       const unreadAbilities = [
         ...(unread.includes(SCREENS_ABILITY_UNREAD) ? ["screens"] : []),

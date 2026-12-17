@@ -222,6 +222,8 @@ export type QuestionOption = {
  */
 export type QuestionReading = {
   name: string;
+  /** The card's own words for it: a radio or checkbox group's fieldset legend; a lone field's own label, else its fieldset's legend; else empty. */
+  prompt: string;
   kind: string;
   required: boolean;
   writeIn: boolean;
@@ -235,11 +237,21 @@ export function questionReadings(body: string): QuestionReading[] {
   const document = parseDocument(body, { decodeEntities: true });
   const labelFor = new Map<string, string>();
   const words = (node: DomNode) => textOf(node).replace(/\s+/g, " ").trim();
+  // A label that wraps a select or textarea would otherwise carry every option or the prefilled text.
+  const labelWords = (node: DomNode): string => {
+    const own = (inner: DomNode): string => {
+      if (!ELEMENT_TYPES.has(inner.type)) return textOf(inner);
+      const tag = inner.name?.toLowerCase() ?? "";
+      if (NON_COPY.has(tag) || tag === "select" || tag === "textarea") return "";
+      return (inner.children ?? []).map(own).join(" ");
+    };
+    return own(node).replace(/\s+/g, " ").trim();
+  };
   const collectLabels = (nodes: DomNode[]): void => {
     for (const node of nodes as ControlNode[]) {
       if (!ELEMENT_TYPES.has(node.type)) continue;
       if (node.name?.toLowerCase() === "label" && node.attribs?.for)
-        labelFor.set(node.attribs.for, words(node));
+        labelFor.set(node.attribs.for, labelWords(node));
       collectLabels(node.children ?? []);
     }
   };
@@ -249,15 +261,28 @@ export function questionReadings(body: string): QuestionReading[] {
     const bound = id ? labelFor.get(id) : undefined;
     if (bound) return bound;
     for (let up = control.parent; up; up = up.parent)
-      if (up.name?.toLowerCase() === "label") return words(up);
+      if (up.name?.toLowerCase() === "label") return labelWords(up);
+    return "";
+  };
+  const legendOf = (control: ControlNode): string => {
+    for (let up = control.parent; up; up = up.parent) {
+      if (up.name?.toLowerCase() !== "fieldset") continue;
+      const legend = (up.children ?? []).find(
+        (child) =>
+          ELEMENT_TYPES.has(child.type) && (child as ControlNode).name?.toLowerCase() === "legend",
+      );
+      return legend ? words(legend) : "";
+    }
     return "";
   };
   const questions = new Map<string, QuestionReading>();
-  const question = (name: string, kind: string): QuestionReading => {
+  const question = (name: string, kind: string, control: ControlNode): QuestionReading => {
     const known = questions.get(name);
     if (known) return known;
+    const grouped = kind === "radio" || kind === "checkbox";
     const fresh: QuestionReading = {
       name,
+      prompt: grouped ? legendOf(control) : labelOf(control) || legendOf(control),
       kind,
       required: false,
       writeIn: false,
@@ -280,7 +305,7 @@ export function questionReadings(body: string): QuestionReading[] {
         if (attrs.disabled !== undefined) continue;
         const type = tag === "input" ? (attrs.type ?? "text").toLowerCase() : tag;
         if (["submit", "button", "reset", "image", "file"].includes(type)) continue;
-        const entry = question(name, type);
+        const entry = question(name, type, node);
         if (attrs.required !== undefined) entry.required = true;
         if (type === "checkbox" || (type === "select" && attrs.multiple !== undefined))
           entry.multiple = true;

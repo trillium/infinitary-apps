@@ -121,3 +121,43 @@ describe("a client of one project", () => {
     expect(html(SERVICE, null)).not.toContain("data-connector-project");
   });
 });
+
+/** FORK-425, piece 2: a client's answer page row, on a home that keeps one. */
+describe("a client's answer page", () => {
+  const CLIENT: ConnectorServiceView = {
+    ...SERVICE,
+    abilities: ["read", "answer"],
+    grants: [],
+    project: "p-acme",
+  };
+  const html = (service: ConnectorServiceView, answerPage: boolean) =>
+    renderToStaticMarkup(
+      <ConnectorsSectionView
+        services={[service]}
+        onView={() => {}}
+        homeTakesTicks
+        abilities={abilitiesToTick(HOME)}
+        projects={[{ id: "p-acme", name: "Acme site" }]}
+        answerPage={answerPage}
+      />,
+    );
+
+  it("offers Make link alone until the client has a link, then Copy link, New link and End link", () => {
+    const none = html(CLIENT, true);
+    expect(none).toContain("data-connector-answer");
+    expect(none).toContain(m.settingsConnectorAnswerMake());
+    expect(none).not.toContain(m.settingsConnectorAnswerCopy());
+    const made = html({ ...CLIENT, answerLink: true }, true);
+    for (const words of [
+      m.settingsConnectorAnswerCopy(),
+      m.settingsConnectorAnswerNew(),
+      m.settingsConnectorAnswerEnd(),
+    ])
+      expect(made).toContain(words);
+  });
+
+  it("draws no row for a service with no limit or on a home that lacks the change", () => {
+    expect(html(SERVICE, true)).not.toContain("data-connector-answer");
+    expect(html(CLIENT, false)).not.toContain("data-connector-answer");
+  });
+});

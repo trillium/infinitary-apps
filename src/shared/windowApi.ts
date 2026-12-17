@@ -1567,6 +1567,12 @@ export type FirstmateApi = {
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
+    /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
+    connectorAnswerLink: (
+      name: string,
+      how: "make" | "copy" | "remove",
+      base?: string,
+    ) => Promise<{ address: string | null }>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

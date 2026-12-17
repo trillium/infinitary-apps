@@ -205,6 +205,7 @@ A disconnected account, a row with no key saved, is seeded in the vault's own la
 
 The `browser` project draws in Chromium alone.
 A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
+What Enter does on a client's answer page, which its holder opens in any browser, is held in both engines the same way (`tests/client-answer-enter.test.ts`).
 
 ## The required typecheck
 
@@ -855,7 +856,8 @@ Only its `find` job, for the moments GitHub takes to start an alpha and put it i
 An alpha run that holds no group, such as one started before the groups, is still waited for by polling in the `ended` job.
 A failed cut ends the wait too, so it never holds main's fixes; an alpha run that never started holds nothing after ten minutes, and that polling ends before GitHub's six-hour job limit.
 Its scripts ask GitHub again after a server error, the answer GitHub gives a request that takes it more than ten seconds, so one slow answer does not fail main's check.
-While it waits, merges keep queueing in the one waiting run; when main moved meanwhile, the run cancels itself, so the waiting run checks every merge at once.
+While it waits, merges keep queueing in the one waiting run; when main moved meanwhile and a newer run waits, the run cancels itself, so the waiting run checks every merge at once.
+A push that starts no run, such as a docs-only one or one made with a workflow's own token, leaves the run to go on.
 While the captain has paused the rolling pipeline, a run a push started cancels itself in that first job, and the next merge after Resume starts the run that covers the pause (`docs/alpha.md`, "Pausing the rolling pipeline").
 A push that merged an outside contributor's pull request is left to the next batch (INF-6982, the captain: "make outside PRs not trigger this at all, and simply ride my next alpha cut from my batches").
 The `sort` job reads it as outside when the merged pull request's head is in another copy of the project, or in one since deleted, and main's newest push run at the commit before it ended `success` or `failure`, or was itself left to the next batch (`scripts/batch.mjs`).

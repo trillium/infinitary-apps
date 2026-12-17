@@ -13,6 +13,7 @@ import { SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button } from "../design";
 
 /** The line under a service's name; null when the ticks say it all. */
@@ -65,6 +66,7 @@ export function ConnectorsSection(props: {
       {...props}
       homeTakesTicks={homeChanges.includes("connector-allowed")}
       projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
+      answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
     />
   );
@@ -72,6 +74,9 @@ export function ConnectorsSection(props: {
 
 /** The contract change a home lists once it takes a project limit as a tick (`connector-client-project.md`). */
 const CLIENT_PROJECT_CHANGE = "connector-client-project";
+
+/** The contract change a home lists once it keeps a client's answer page (`connector-answer-page.md`). */
+const ANSWER_PAGE_CHANGE = "connector-answer-page";
 
 /**
  * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
@@ -94,6 +99,7 @@ export function ConnectorsSectionView({
   homeTakesTicks,
   abilities,
   projects,
+  answerPage = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -101,6 +107,8 @@ export function ConnectorsSectionView({
   abilities: readonly ConnectorAbility[];
   /** The projects a service can be limited to; absent when the home takes no project limit. */
   projects?: readonly Pick<ProjectView, "id" | "name">[];
+  /** The home keeps an answer page for a client. */
+  answerPage?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -164,6 +172,9 @@ export function ConnectorsSectionView({
                 service: service.name,
               })}
             </p>
+          )}
+          {service.state === "connected" && answerPage && service.project !== undefined && (
+            <AnswerPageRow service={service} onView={onView} />
           )}
           {service.state === "connected" && homeTakesTicks && service.project === undefined && (
             <>
@@ -236,6 +247,77 @@ export function ConnectorsSectionView({
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * A client's answer page (docs/connector.md, "A client's answer page"): make
+ * its link, copy it again or end it. The address goes straight to the
+ * clipboard, so the key is never drawn.
+ */
+function AnswerPageRow({
+  service,
+  onView,
+}: {
+  service: ConnectorServiceView;
+  onView: (view: IntegrationsView) => void;
+}) {
+  const [base, setBase] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  const copyAddress = (how: "make" | "copy") =>
+    void window.infinitary.integrations
+      .connectorAnswerLink(
+        service.name,
+        how,
+        how === "make" && base.trim() ? base.trim() : undefined,
+      )
+      .then(async ({ address }) => {
+        if (address === null) return setStatus(m.settingsConnectorAnswerFailed());
+        await copyText(address);
+        setStatus(m.settingsConnectorAnswerCopied());
+      })
+      .catch(() => setStatus(m.settingsConnectorAnswerFailed()))
+      .then(() => window.infinitary.integrations.list())
+      .then(onView)
+      .catch(() => {});
+  const end = () =>
+    void window.infinitary.integrations
+      .connectorAnswerLink(service.name, "remove")
+      .then(() => setStatus(null))
+      .then(() => window.infinitary.integrations.list())
+      .then(onView)
+      .catch(() => setStatus(m.settingsConnectorAnswerFailed()));
+  return (
+    <div className="fm-connector-answer" data-connector-answer={service.name}>
+      <div className="fm-integrations-door-line">
+        <span>{m.settingsConnectorAnswerPage()}</span>
+        <span className="fm-integrations-door-buttons">
+          {service.answerLink && (
+            <Button variant="secondary" size="sm" onClick={() => copyAddress("copy")}>
+              {m.settingsConnectorAnswerCopy()}
+            </Button>
+          )}
+          <Button variant="secondary" size="sm" onClick={() => copyAddress("make")}>
+            {service.answerLink ? m.settingsConnectorAnswerNew() : m.settingsConnectorAnswerMake()}
+          </Button>
+          {service.answerLink && (
+            <Button variant="secondary" size="sm" onClick={end}>
+              {m.settingsConnectorAnswerEnd()}
+            </Button>
+          )}
+        </span>
+      </div>
+      <label className="fm-connector-tick">
+        <span>{m.settingsConnectorAnswerBase()}</span>
+        <input type="url" value={base} onChange={(event) => setBase(event.target.value)} />
+      </label>
+      <p className="fm-integrations-door-note">{m.settingsConnectorAnswerNote()}</p>
+      {status && (
+        <p className="fm-integrations-door-note" role="status">
+          {status}
+        </p>
+      )}
     </div>
   );
 }

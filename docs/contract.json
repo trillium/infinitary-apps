@@ -55593,6 +55593,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -56352,6 +56355,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -57187,6 +57193,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -57944,6 +57953,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -58011,6 +58023,53 @@
         "required": [
           "integrations",
           "addable"
+        ]
+      }
+    },
+    "inf:connector:answer-link": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "pattern": "^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "make",
+              "copy",
+              "remove"
+            ]
+          },
+          {
+            "type": "string",
+            "maxLength": 200
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 3
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "address"
         ]
       }
     },
@@ -58754,6 +58813,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -59523,6 +59585,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -60628,6 +60693,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -61384,6 +61452,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -62158,6 +62229,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -62928,6 +63002,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -63746,6 +63823,9 @@
                       "type": "string",
                       "maxLength": 128
                     },
+                    "answerLink": {
+                      "type": "boolean"
+                    },
                     "lastUsedAt": {
                       "type": "integer",
                       "minimum": 0,
@@ -64508,6 +64588,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -65274,6 +65357,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -66060,6 +66146,9 @@
                     "project": {
                       "type": "string",
                       "maxLength": 128
+                    },
+                    "answerLink": {
+                      "type": "boolean"
                     },
                     "lastUsedAt": {
                       "type": "integer",
@@ -66883,6 +66972,9 @@
                   "type": "string",
                   "maxLength": 128
                 },
+                "answerLink": {
+                  "type": "boolean"
+                },
                 "lastUsedAt": {
                   "type": "integer",
                   "minimum": 0,
@@ -67632,6 +67724,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",
@@ -182637,6 +182732,9 @@
                 "project": {
                   "type": "string",
                   "maxLength": 128
+                },
+                "answerLink": {
+                  "type": "boolean"
                 },
                 "lastUsedAt": {
                   "type": "integer",

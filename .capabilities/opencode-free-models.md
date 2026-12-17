@@ -1,7 +1,7 @@
 # Crewmates run on OpenCode's no-training free models
 
 - Status: kept (compared with upstream main; this provider is not in upstream)
-- Commits: this change
+- Commits: `5c7add009`
 - Upstream change: none
 
 ## What

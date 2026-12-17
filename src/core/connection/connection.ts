@@ -1033,6 +1033,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           openWrapped: false,
           updateComputer: false,
           cardPages: false,
+          pageThrough: false,
         },
         streamed: "none",
         readings: "none",

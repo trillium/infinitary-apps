@@ -1,13 +1,23 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server } from "node:http";
-import { type AddressInfo, BlockList, isIP } from "node:net";
+import { type AddressInfo, isIP } from "node:net";
 import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import type { Duplex } from "node:stream";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { LOOPBACK_ADDRESS, listenAddresses } from "@core/connection/addresses";
+import {
+  hostAndPort,
+  hostIsOurs,
+  onTailnet,
+  originIsOurs,
+  peerIsLoopback,
+  peerIsOurs,
+  tailnetInterfaceAddresses,
+  tokenMatches,
+} from "@core/connection/webDoor";
 import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
@@ -51,6 +61,8 @@ import { terminalCode } from "../linkCommand";
  * alone) unless the run asks for the captain's full reach.
  */
 
+export { hostIsOurs, onTailnet, peerIsOurs, tailnetInterfaceAddresses, tokenMatches };
+
 const HELLO_MS = 10_000;
 const MAX_CLIENTS = 8;
 const MAX_FRAME_BYTES = 8 * 1024 * 1024;
@@ -83,19 +95,6 @@ const TYPES: Record<string, string> = {
   ".wasm": "application/wasm",
   ".map": "application/json",
 };
-
-/**
- * The addresses Tailscale gives a device: its shared IPv4 range and its own
- * IPv6 prefix. The home and office ranges, link-local and every public
- * address are outside it.
- */
-const TAILNET = new BlockList();
-TAILNET.addSubnet("100.64.0.0", 10, "ipv4");
-TAILNET.addSubnet("fd7a:115c:a1e0::", 48, "ipv6");
-
-const LOOPBACK = new BlockList();
-LOOPBACK.addSubnet("127.0.0.0", 8, "ipv4");
-LOOPBACK.addAddress("::1", "ipv6");
 
 /** What a request that only this computer's own window can answer is told. */
 const NOT_IN_A_BROWSER =
@@ -210,48 +209,6 @@ export function webViewAddress(setting: string): string | undefined {
 }
 
 /**
- * Every Tailscale address this Mac's interfaces carry, IPv4 first: the ones
- * a name on the tailnet resolves to, so a page opened by its short name finds
- * a listener whichever family the browser tries.
- */
-export function tailnetInterfaceAddresses(
-  interfaces: NodeJS.Dict<NetworkInterfaceInfo[]> = networkInterfaces(),
-): string[] {
-  const found = new Set<string>();
-  for (const entry of Object.values(interfaces).flat()) {
-    if (entry && !entry.internal && onTailnet(entry.address))
-      found.add(entry.address.toLowerCase());
-  }
-  return [...found].sort((a, b) => Number(isIP(a) === 6) - Number(isIP(b) === 6));
-}
-
-/**
- * Whether an address is one Tailscale gives a device. The only address
- * besides loopback the web view listens on or answers a peer from.
- */
-export function onTailnet(address: string): boolean {
-  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
-  const family = isIP(plain);
-  return family !== 0 && TAILNET.check(plain, family === 4 ? "ipv4" : "ipv6");
-}
-
-/** Whether a peer's address is loopback or on the tailnet: the only peers the web view answers. */
-export function peerIsOurs(address: string | undefined): boolean {
-  if (!address) return false;
-  const plain = address.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
-  const family = isIP(plain);
-  if (family === 0) return false;
-  return LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6") || onTailnet(plain);
-}
-
-/** Whether a peer's address is this Mac's loopback. */
-function peerIsLoopback(address: string | undefined): boolean {
-  const plain = (address ?? "").toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
-  const family = isIP(plain);
-  return family !== 0 && LOOPBACK.check(plain, family === 4 ? "ipv4" : "ipv6");
-}
-
-/**
  * The address a setting names when it is this Mac's Tailscale address, or
  * an error naming what passes. Loopback (`undefined`) always passes; a home
  * or office address, a LAN or public one, or a wildcard never does.
@@ -282,36 +239,6 @@ export function webViewAsked(setting: string | undefined): setting is string {
 }
 
 /**
- * Whether a `Host` header names a place a person could have typed for this
- * Mac: an address, `localhost`, a one-label name on the private network, or a
- * `.ts.net` name. Any other name is a page trying to reach this port through
- * a name of its own (DNS rebinding).
- */
-export function hostIsOurs(header: string | undefined): boolean {
-  if (!header) return false;
-  let host: string;
-  try {
-    host = new URL(`http://${header}`).hostname.toLowerCase();
-  } catch {
-    return false;
-  }
-  if (host.startsWith("[") && host.endsWith("]")) host = host.slice(1, -1);
-  if (isIP(host) !== 0) return true;
-  if (host === "localhost") return true;
-  if (!host.includes(".")) return true;
-  return host.endsWith(".ts.net");
-}
-
-function digest(value: string): Buffer {
-  return createHash("sha256").update(value).digest();
-}
-
-/** Whether a presented token is the run's, in time that does not depend on how much of it matched. */
-export function tokenMatches(presented: string, expected: string): boolean {
-  return timingSafeEqual(digest(presented), digest(expected));
-}
-
-/**
  * What the link door answers when asked for a code: the links, then a
  * terminal QR code of the tailnet link a phone opens, or a line saying none
  * listens on the tailnet.
@@ -326,14 +253,6 @@ export function linkAnswerWithCode(links: readonly string[], tailnet: string | u
         ["No tailnet address is listening, so there is no code for a phone."]),
   ];
   return `${lines.join("\n")}\n`;
-}
-
-/**
- * How a URL names one listening address and port. An IPv6 address goes in
- * brackets: bare, its colons run into the port's and no browser opens it.
- */
-function hostAndPort(address: string, port: number): string {
-  return isIP(address) === 6 ? `[${address}]:${port}` : `${address}:${port}`;
 }
 
 /** The link a person opens to one listening address, the run's token in its fragment. */
@@ -539,11 +458,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   }
 
   /** Whether a request carries no Origin, or the Origin of a page this door served at the address it was reached by. */
-  function originIsOurs(request: IncomingMessage): boolean {
-    const origin = request.headers.origin;
-    return origin === undefined || origin === `http://${request.headers.host}`;
-  }
-
   /**
    * The read endpoint: the lines pages reported, as JSON, for whoever holds
    * the run's token as a bearer. `?limit=` bounds the lines and `?refresh=1`

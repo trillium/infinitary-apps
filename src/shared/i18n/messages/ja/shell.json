@@ -85,6 +85,7 @@
   "shellGateWhere": "私はどこに住めばよいですか？できるだけ電源が入ったままのコンピューターを選んでください。",
   "shellKeyReminderHint": "一度押すとこの表示は出なくなります",
   "shellKeyReminderNotTyping": "入力中以外",
+  "shellLastTurnFromCardPage": "カードページから",
   "shellLastTurnFromCommand": "{command} から",
   "shellLastTurnPictureOnly": "画像",
   "shellLastTurnRevert": "最後のメッセージを取り消す",

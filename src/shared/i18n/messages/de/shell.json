@@ -86,6 +86,7 @@
   "shellGateWhere": "Wo soll ich wohnen? Wähl einen Computer, der möglichst immer eingeschaltet bleibt.",
   "shellKeyReminderHint": "einmal drücken, dann endet dieser Hinweis",
   "shellKeyReminderNotTyping": "außer beim Tippen",
+  "shellLastTurnFromCardPage": "Von der Kartenseite",
   "shellLastTurnFromCommand": "Von {command}",
   "shellLastTurnPictureOnly": "Ein Bild",
   "shellLastTurnRevert": "Deine letzte Nachricht zurücknehmen",

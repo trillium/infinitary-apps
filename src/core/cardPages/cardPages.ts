@@ -2,11 +2,13 @@ import { randomBytes } from "node:crypto";
 import {
   CARD_PAGE_FIRSTMATE_ASKER,
   CARD_PAGE_LIFETIME_MS,
+  CARD_PAGE_MAX_LIVE,
   cardPageNoteId,
   type GatherCardsInput,
 } from "@shared/cardPages";
 import type { Card } from "@shared/cards";
 import { appTool } from "../axi/appToolWords";
+import { tokenMatches } from "../connection/webDoor";
 import { cardPageNote } from "./cardPageNote";
 import type { CardPage, CardPageStore } from "./cardPageStore";
 
@@ -18,7 +20,11 @@ export type CardLook = { title: string; closed: boolean };
  * the address that carries a page's key, for the captain's own window or phone.
  * Absent until a listener is wired, and the note then offers no Open the page.
  */
-export type CardPageServer = { address(pageId: string, key: string): string | undefined };
+export type CardPageServer = {
+  address(pageId: string, key: string): string | undefined;
+  /** Told how many pages are up, so it listens only while one is. */
+  sync?(live: number): void;
+};
 
 export type CardPagesOptions = {
   store: CardPageStore;
@@ -54,7 +60,15 @@ export class CardPages {
   /** The page part's listener, once it is serving; the notes already up are drawn again with or without Open the page. */
   serveWith(server: CardPageServer | undefined): void {
     this.server = server;
+    server?.sync?.(this.options.store.live().length);
     for (const page of this.options.store.live()) this.draw(page);
+  }
+
+  /** The live page a request names, only when its key is the page's own. */
+  held(pageId: string, key: string): CardPage | undefined {
+    const expected = this.options.store.addressKey(pageId);
+    if (!expected || !tokenMatches(key, expected)) return undefined;
+    return this.options.store.get(pageId);
   }
 
   /** Runs `next`, then the sweep: the stack's change hook for the pages, which a failed write must never fail. */
@@ -110,6 +124,13 @@ export class CardPages {
       this.options.store.revise(same.id, { title: input.title, why });
       page = this.options.store.get(same.id) ?? same;
     } else {
+      if (this.options.store.live().length >= CARD_PAGE_MAX_LIVE) {
+        // i18n-exempt: served to the model, never shown to a person
+        return {
+          ok: false,
+          text: `No page made: ${CARD_PAGE_MAX_LIVE} card pages are already up, the most at once. One ends when the captain presses End the page on its note, when every card on it is closed, or after 7 days. Show these cards with ${appTool("emit_card")} for now.`,
+        };
+      }
       page = this.options.store.create({
         id: `pg-${randomId()}`,
         title: input.title,
@@ -119,6 +140,7 @@ export class CardPages {
         madeAt: this.options.now(),
       });
     }
+    this.server?.sync?.(this.options.store.live().length);
     this.draw(page);
     return {
       ok: true,
@@ -127,6 +149,11 @@ export class CardPages {
       kept,
       refused,
     };
+  }
+
+  /** A card's title in the store, for a page that cannot draw it now. */
+  title(cardId: string): string | undefined {
+    return this.options.look(cardId)?.title;
   }
 
   /** The press of Open the page: the address for the pressing view, or nothing. */
@@ -147,6 +174,8 @@ export class CardPages {
 
   /** Ends each page that has run out, and redraws the note of one whose cards closed. */
   sweep(): void {
+    // Told on every sweep, so a tailnet address that appears later is listened on.
+    this.server?.sync?.(this.options.store.live().length);
     const now = this.options.now();
     for (const page of this.options.store.live()) {
       const closed = page.cardIds.filter((id) => this.options.look(id)?.closed !== false);
@@ -166,6 +195,7 @@ export class CardPages {
     if (!this.options.store.end(pageId, this.options.now())) return;
     this.drawn.delete(pageId);
     this.options.withdraw(cardPageNoteId(pageId), reason);
+    this.server?.sync?.(this.options.store.live().length);
   }
 
   private draw(page: CardPage): void {

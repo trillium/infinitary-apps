@@ -85,6 +85,7 @@
   "shellGateWhere": "제가 어디에 살면 될까요? 되도록 계속 켜져 있는 컴퓨터를 고르세요.",
   "shellKeyReminderHint": "한 번 누르면 더 이상 보이지 않아요",
   "shellKeyReminderNotTyping": "입력 중이 아닐 때",
+  "shellLastTurnFromCardPage": "카드 페이지에서",
   "shellLastTurnFromCommand": "{command}에서",
   "shellLastTurnPictureOnly": "사진",
   "shellLastTurnRevert": "마지막 메시지 되돌리기",

@@ -18,7 +18,7 @@ import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { hasNotTypingKeys } from "@shared/keyboard";
 import { questionSendKeyLabel } from "@shared/questionSend";
-import { throughName } from "@shared/through";
+import { THROUGH_THE_PAGE, throughName } from "@shared/through";
 import {
   type CSSProperties,
   type MouseEvent,
@@ -1316,7 +1316,9 @@ function Message({ message }: { message: CardMessage }) {
         ) : null}
         {message.who === "captain" && message.through ? (
           <span data-thread-through="" style={{ fontSize: "var(--text-xs)", color: "var(--fg-3)" }}>
-            {m.cardThreadFromCommand({ command: throughName(message.through) })}
+            {message.through === THROUGH_THE_PAGE
+              ? m.cardThreadFromCardPage()
+              : m.cardThreadFromCommand({ command: throughName(message.through) })}
           </span>
         ) : null}
         {message.notes?.map((note, at) => (

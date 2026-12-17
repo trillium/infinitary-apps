@@ -90,6 +90,7 @@
   "shellGateWhere": "أين أسكن؟ اختر حاسوبًا يبقى قيد التشغيل قدر الإمكان.",
   "shellKeyReminderHint": "اضغطه مرة واحدة ولن يظهر هذا بعدها",
   "shellKeyReminderNotTyping": "في غير أثناء الكتابة",
+  "shellLastTurnFromCardPage": "من صفحة البطاقات",
   "shellLastTurnFromCommand": "من {command}",
   "shellLastTurnPictureOnly": "صورة",
   "shellLastTurnRevert": "التراجع عن آخر رسالة لك",

@@ -25,6 +25,8 @@ const RUN_CARD = contractChange("run-card");
 const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
 /** A curated card page's note and the press that opens it (`card-pages.md`). */
 const CARD_PAGES = contractChange("card-pages");
+/** The mark of a press or reply made on a card page (`card-page-through.md`). */
+const CARD_PAGE_THROUGH = contractChange("card-page-through");
 
 /** The move-back offer's Stay button (`move-back-stay.md`). */
 const MOVE_BACK_STAY = contractChange("move-back-stay");
@@ -226,6 +228,8 @@ export interface ActionReads {
   updateComputer?: boolean;
   /** A card page's Open the page and End the page (`readsCardPages`); absent reads as true. */
   cardPages?: boolean;
+  /** A card page's `through` mark (`card-page-through.md`); absent reads as true. */
+  pageThrough?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -251,6 +255,7 @@ export function actionReadsFor(hello: {
     setupTokenMint: readsSetupTokenMint(hello.changes),
     updateComputer: readsUpdateComputer(hello.changes, hello.system),
     cardPages: readsCardPages(hello.changes),
+    pageThrough: listsChange(hello.changes, CARD_PAGE_THROUGH),
   };
 }
 
@@ -269,6 +274,7 @@ const OFFER_ANSWERS_MARK = '"op":"decline-offer"';
 const CONNECTOR_ALLOW_MARK = '"op":"connector-allow"';
 const CONNECTOR_DECLINE_MARK = '"op":"connector-decline"';
 const CONNECTOR_THROUGH_MARK = '"through":"connector:';
+const PAGE_THROUGH_MARK = '"through":"page"';
 const SETUP_TOKEN_MARK = '"op":"use-setup-token"';
 const SETUP_TOKEN_MINT_MARK = '"op":"mint-setup-token"';
 const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
@@ -435,18 +441,25 @@ export function frameWithoutTaskAllow(text: string): string {
   return frameWithoutUnreadActions(text, { taskAllow: false, keepGoing: true });
 }
 
+/** Whether a view does not read this `through` mark: a service's or a card page's. */
+function unreadMark(mark: unknown, reads: ActionReads): boolean {
+  if (typeof mark !== "string") return false;
+  if (mark.startsWith("connector:")) return reads.connector === false;
+  return mark === "page" && reads.pageThrough === false;
+}
+
 /**
- * A value on any channel without a connected service's mark, for a view that
- * does not read it: its `through` key is dropped, so a service's line is
- * shown as the window's own, with no mark and no name.
+ * A value on any channel without a mark its view does not read: the `through`
+ * key is dropped, so a service's or a card page's line is shown as the
+ * window's own, with no mark and no name.
  */
 export function withoutConnectorMarks(value: unknown, reads: ActionReads): unknown {
-  if (reads.connector !== false) return value;
+  if (reads.connector !== false && reads.pageThrough !== false) return value;
   if (Array.isArray(value)) return value.map((entry) => withoutConnectorMarks(entry, reads));
   if (!value || typeof value !== "object") return value;
   return Object.fromEntries(
     Object.entries(value).flatMap(([key, entry]) =>
-      key === "through" && typeof entry === "string" && entry.startsWith("connector:")
+      key === "through" && unreadMark(entry, reads)
         ? []
         : [[key, withoutConnectorMarks(entry, reads)]],
     ),
@@ -454,7 +467,8 @@ export function withoutConnectorMarks(value: unknown, reads: ActionReads): unkno
 }
 
 export function frameWithoutConnectorMarks(text: string, reads: ActionReads): string {
-  return reads.connector === false && text.includes(CONNECTOR_THROUGH_MARK)
-    ? JSON.stringify(withoutConnectorMarks(JSON.parse(text), reads))
-    : text;
+  const carries =
+    (reads.connector === false && text.includes(CONNECTOR_THROUGH_MARK)) ||
+    (reads.pageThrough === false && text.includes(PAGE_THROUGH_MARK));
+  return carries ? JSON.stringify(withoutConnectorMarks(JSON.parse(text), reads)) : text;
 }

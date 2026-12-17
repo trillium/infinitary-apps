@@ -12,6 +12,7 @@ import { appWindows, frontWindows } from "../windows";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
 import { createAxiProcessSpawner } from "./axiProcess";
 import { clientCopyStyle } from "./clientCopyStyle";
+import { readWebViewLink } from "./webViewLink";
 import { createDarwinSecretClipboard } from "./darwinSecretClipboard";
 import { diskDiscovery } from "./diskDiscovery";
 import { createDesktopKeychain } from "./electronKeychain";
@@ -248,6 +249,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         : shell.openExternal(url),
     temporaryDir: () => app.getPath("temp"),
     clientCopyStyle,
+    webViewLink: () => readWebViewLink(),
     processesGone: (hear) => {
       followProcessesGone(app, hear);
     },

@@ -17,6 +17,15 @@ export const CARD_PAGE_WHY_MAX = 200;
 export const CARD_PAGE_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 /** The key's size in bytes: 192 bits. */
 export const CARD_PAGE_KEY_BYTES = 24;
+/** Most pages that are up at once. */
+export const CARD_PAGE_MAX_LIVE = 8;
+/** The port the pages listen on; another free one when it is taken. */
+export const CARD_PAGE_PORT = 47627;
+/** A page's path on its server, and the fragment that carries its key. */
+export const CARD_PAGE_PATH = "/c/";
+export const CARD_PAGE_KEY_FRAGMENT = "key";
+/** The request header the page sends its key in. */
+export const CARD_PAGE_KEY_HEADER = "x-infinitary-page-key";
 
 /** The host operations of a page's note; the key never rides either argument. */
 export const OPEN_CARD_PAGE_OP = "open-card-page" as const;

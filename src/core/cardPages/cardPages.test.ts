@@ -69,6 +69,24 @@ describe("gather", () => {
     expect(gatherAnswerText(answer)).toContain("card-nope");
   });
 
+  // FORK-496: at most 8 pages are up at once, and the answer says how one ends.
+  it("refuses a ninth page while eight are up, and still revises one of them", () => {
+    const { pages, store } = make();
+    for (let at = 0; at < 8; at++) {
+      cards.set(`card-${at}`, { title: `Card ${at}`, closed: false });
+      expect(pages.gather("task-1", { cardIds: [`card-${at}`], title: "Review" }).ok).toBe(true);
+    }
+    const ninth = pages.gather("task-1", { cardIds: ["card-a"], title: "Review" });
+    expect(ninth).toMatchObject({ ok: false });
+    expect(ninth.ok ? "" : ninth.text).toContain("8 card pages are already up");
+    expect(pages.gather("task-1", { cardIds: ["card-0"], title: "Again" })).toMatchObject({
+      ok: true,
+      revised: true,
+    });
+    pages.end(store.live()[0]?.id as string);
+    expect(pages.gather("task-1", { cardIds: ["card-a"], title: "Review" }).ok).toBe(true);
+  });
+
   it("refuses unknown ids by name and makes no page when none is known", () => {
     const { pages, store } = make();
     const answer = pages.gather("task-1", { cardIds: ["card-x", "card-y"], title: "Review" });

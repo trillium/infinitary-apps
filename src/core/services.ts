@@ -17,7 +17,7 @@ import { CommandRelay } from "./axi/commandRelay";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
-import { startHomeCardPages } from "./cardPages/homeCardPages";
+import { homeCardPageServer, startHomeCardPages } from "./cardPages/homeCardPages";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
@@ -1130,6 +1130,13 @@ export async function createServices(
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
     style: () => host.clientCopyStyle?.() ?? "",
   });
+  const cardPageServer = homeCardPageServer({
+    pages: cardPages,
+    screens,
+    approvingDevices: () => secrets.approvingDevices(),
+    webViewLink: () => host.webViewLink?.(),
+    style: () => host.clientCopyStyle?.() ?? "",
+  });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
     runbooks,
@@ -1736,6 +1743,8 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    cardPages,
+    cardPageServer,
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

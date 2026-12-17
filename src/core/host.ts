@@ -681,6 +681,8 @@ export type HostCapabilities = {
    * hands it over; absent, a client copy draws unstyled.
    */
   clientCopyStyle?: () => string;
+  /** A link into the web view while it is on (docs/web-view.md), which a card page offers. */
+  webViewLink?: () => string | undefined;
   /**
    * Opens a sign-in's already-vetted page whose provider sends the browser
    * back to this computer's loopback address, at the port `to` names

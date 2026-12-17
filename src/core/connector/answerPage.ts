@@ -84,12 +84,18 @@ const PICTURE_PREFIX = `${APP_FRAME_SCHEME}://${CARD_PICTURE_HOST}/`;
  * The frame is a document of the page, so `../p/` is the page's `p/`.
  */
 export function withPagePictures(body: string, cardId: string): string {
+  return mapPictures(
+    body,
+    (name) => `../p/${encodeURIComponent(cardId)}/${encodeURIComponent(name)}`,
+  );
+}
+
+/** The body with each picture it names at `addressOf` it, and every other address of the app's frame scheme emptied. */
+export function mapPictures(body: string, addressOf: (name: string) => string): string {
   return body.replace(FRAME_ADDRESS, (address) => {
     if (!address.startsWith(PICTURE_PREFIX)) return "";
     const name = address.slice(PICTURE_PREFIX.length);
-    return parseCardPictureFileName(name)
-      ? `../p/${encodeURIComponent(cardId)}/${encodeURIComponent(name)}`
-      : "";
+    return parseCardPictureFileName(name) ? addressOf(name) : "";
   });
 }
 
@@ -151,16 +157,22 @@ export function indexPage(cards: readonly Card[], style: string): string {
   return shell({ title, style, main: `<h1>${escapeHtml(title)}</h1>${list}` });
 }
 
-function frameDocument(card: Card, style: string): string {
-  const html = cardBodyMarkup(withPagePictures(card.body, card.id)).html;
+/**
+ * A card body as the document of its frame, also drawn by the card pages
+ * (docs/card-pages.md). `body` already points its pictures at addresses
+ * `pictures` allows: the page's own (`'self'`) or inline (`data:`).
+ */
+export function frameDocument(body: string, style: string, pictures: "'self'" | "data:"): string {
+  const html = cardBodyMarkup(body).html;
+  const csp = BODY_CSP.replace("img-src 'self'", `img-src ${pictures}`);
   return (
     `<!doctype html><html lang="${escapeHtml(currentLanguage())}" dir="${textDirection(currentLanguage())}"><head>` +
-    `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${BODY_CSP}">` +
+    `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}">` +
     `<base target="_blank"><style>${style}\n${BODY_STYLE}</style></head><body>${html}</body></html>`
   );
 }
 
-function questionMarkup(question: QuestionReading): string {
+export function questionMarkup(question: QuestionReading): string {
   const name = escapeHtml(`${FIELD.answer}${question.name}`);
   const required = question.required
     ? ` <span class="muted">${escapeHtml(m.clientAnswerRequired())}</span>`
@@ -231,7 +243,7 @@ export function cardPage(options: { card: Card; style: string; notice?: Notice }
     `${notice ? `<p class="notice" role="alert">${escapeHtml(NOTICE_WORDS[notice]())}</p>` : ""}` +
     `<div class="card"><iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
     // i18n-exempt: markup, not words
-    `title="${escapeHtml(card.title)}" srcdoc="${escapeHtml(frameDocument(card, style))}"></iframe></div>${form}`;
+    `title="${escapeHtml(card.title)}" srcdoc="${escapeHtml(frameDocument(withPagePictures(card.body, card.id), style, "'self'"))}"></iframe></div>${form}`;
   return shell({ title: card.title, style, main, script: true });
 }
 

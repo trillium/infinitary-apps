@@ -865,6 +865,11 @@ A key Windows Hello lost, as after Windows Hello was reset, counts as none, so t
 Copy value stays a Mac's, under Touch ID, and a move carries only a Mac's approval key ("Approving devices in a move").
 Linux windows do not approve: the Secret Service hands a key to any program running as the person.
 
+## A private card page
+
+A card page (`docs/card-pages.md`) never presses an approval, a keep or a bring, since a plain web page holds no approval device's key.
+Its Send to your phone brings the card to the front of a phone enrolled to approve, whose own press and confirmation decide; Not now presses on the page as anywhere.
+
 ## History
 
 History is the journal read as metadata: what was asked, which secrets, the bound program, the requester's reason shown as theirs, how it was approved and how it ended.

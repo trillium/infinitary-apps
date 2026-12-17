@@ -85,6 +85,7 @@
   "shellGateWhere": "我应该住在哪里？请选一台尽量保持开机的电脑。",
   "shellKeyReminderHint": "按一次后不再显示",
   "shellKeyReminderNotTyping": "不在打字时",
+  "shellLastTurnFromCardPage": "来自卡片页面",
   "shellLastTurnFromCommand": "来自 {command}",
   "shellLastTurnPictureOnly": "一张图片",
   "shellLastTurnRevert": "撤回你的上一条消息",

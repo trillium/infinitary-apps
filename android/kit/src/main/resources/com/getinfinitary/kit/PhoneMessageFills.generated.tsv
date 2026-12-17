@@ -886,13 +886,34 @@ cardNoteUnavailable
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardPageChanged		
+cardPageClosedChose	label	
+cardPageClosedOther		
+cardPageDone	choice	
+cardPageDoneWhen	criterion	
 cardPageEnd		
+cardPageFailed		
+cardPageMessages		
+cardPageMissing	questions	
 cardPageNoteClosedMark		
 cardPageNoteLead		
 cardPageNoteMeta		
 cardPageNoteTitle	title	
 cardPageOpen		
 cardPageOpenRefused		
+cardPageOpensScreen	screen	
+cardPagePhoneNone		
+cardPagePhoneSend		
+cardPagePhoneSent	phone	
+cardPagePhoneWhy		
+cardPageRefused	reason	
+cardPageReplySend		
+cardPageRisk		
+cardPageScreenBrowser		
+cardPageScreenSubscriptions		
+cardPageSteps		
+cardPageWaiting		
+cardPageWebView		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1034,6 +1055,7 @@ cardThreadCollapse
 cardThreadCount	count	
 cardThreadCue	count	
 cardThreadCueWorking		
+cardThreadFromCardPage		
 cardThreadFromCommand	command	
 cardThreadJumpLatest		
 cardThreadJumpNew	count	count
@@ -6787,6 +6809,7 @@ shellGateTitle
 shellGateWhere		
 shellKeyReminderHint		
 shellKeyReminderNotTyping		
+shellLastTurnFromCardPage		
 shellLastTurnFromCommand	command	
 shellLastTurnPictureOnly		
 shellLastTurnRevert		

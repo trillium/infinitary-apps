@@ -404,6 +404,11 @@ export class SecretsSettings {
     );
   }
 
+  /** The names of the devices enrolled to approve a use; none before Secrets has opened. */
+  approvingDevices(): string[] {
+    return this.owner ? secretApprovers(this.owner.protected) : [];
+  }
+
   async ready(initialize = false): Promise<Owner | undefined> {
     if (!this.options.open) return undefined;
     if (this.opening) await this.opening;

@@ -31,8 +31,26 @@ Open the page asks the home for the address at the press.
 `inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window or phone hands it to that device's browser.
 Both phone apps list the change in their hello, which Android's `PhoneSessionTest` and the iPhone's `PhoneCardPagesTests` read, and press both buttons as any card button; one that cannot hand the address on says so in the catalog's words, never with the address.
 Both operations are the window's alone for a connected program (`src/core/connector/grants.ts`).
-Until the page's own listener is serving (`CardPages.serveWith`), `gather_cards` is refused with a plain answer, so no note promises a page that cannot open; `serveWith` redraws every live note.
+Until the page's listener is given to `CardPages.serveWith`, as the core does once it has bound its requests, `gather_cards` is refused with a plain answer, so no note promises a page that cannot open.
+At most 8 pages are up at once; a ninth is refused with how a page ends.
 A view that does not list the `card-pages` contract change gets the note with no buttons (`src/shared/contract-changes/card-pages.md`).
+
+## The page
+
+`CardPageServer` listens on loopback and this computer's tailnet addresses, port 47627 or a free one when that is taken, and only while a page is up.
+It shares no listener with a client's answer page, and uses the web view's checks on the peer, `Host` and `Origin` (`src/core/connection/webDoor.ts`).
+The address is `http://<tailnet address>:<port>/c/<page id>#key=<key>`; a browser never sends the fragment, the page keeps the key in its tab's session storage and sends it in a header with each request.
+A wrong key, an ended page and a card outside the page all answer the same 404.
+
+Each card draws whole in the frame a client's answer page uses (`docs/connector.md`), with its pictures inline, and below it what a client never sees: risk, the steps only the captain can do, files, the thread and a Reply field.
+The merge strip is part of the card's body, so it draws as the window draws it.
+Recordings and sounds do not play; their poster stands in.
+A press sends what the window's footer sends (`windowAnswers.ts`) through `inf:cards:act` with the card's offer and lifecycle, recorded `through` `page` and read From the card page, so every check the window's click meets still runs.
+The default button waits for the required questions, as in the window.
+A card that changed refuses the press and offers Reload, and a closed card shows how it ended.
+A button that opens a screen of the app records the press, names the screen and links into the web view while it is on (`docs/web-view.md`); that link carries the web view's token.
+
+A secret is never approved, kept or brought in from the page: those buttons become Send to your phone, which brings the card to the front of a phone enrolled to approve (`docs/secrets.md`), and Not now presses as usual.
 
 ## When a page ends
 

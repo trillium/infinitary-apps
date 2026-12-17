@@ -10,7 +10,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { isAllowedOpenExternalUrl, isCardPageAddress } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
@@ -408,6 +408,8 @@ export function registerIpc(options: IpcOptions): void {
         `[infinitary] link ${logHost(url)}: not opened, the system could not open it:`,
         caught instanceof Error ? caught.name : caught,
       );
+      // Electron logs a handler's error, whose message can hold a card page's key.
+      if (isCardPageAddress(url)) return { ok: false as const, refused: true as const };
       throw caught;
     }
     // The What's new note's star ask links here: once the person opened the

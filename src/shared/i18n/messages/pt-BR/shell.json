@@ -87,6 +87,7 @@
   "shellGateWhere": "Onde devo morar? Escolha um computador que fique ligado o máximo possível.",
   "shellKeyReminderHint": "pressione uma vez e isto para",
   "shellKeyReminderNotTyping": "quando não estiver digitando",
+  "shellLastTurnFromCardPage": "Da página de cartões",
   "shellLastTurnFromCommand": "De {command}",
   "shellLastTurnPictureOnly": "Uma imagem",
   "shellLastTurnRevert": "Reverter sua última mensagem",

@@ -892,13 +892,34 @@ public enum PhoneMessages {
     public static func `cardOverlayHide`() -> String { PhoneWords.format("cardOverlayHide", []) }
     public static func `cardOverlayNothing`() -> String { PhoneWords.format("cardOverlayNothing", []) }
     public static func `cardOverlayOpensWindow`() -> String { PhoneWords.format("cardOverlayOpensWindow", []) }
+    public static func `cardPageChanged`() -> String { PhoneWords.format("cardPageChanged", []) }
+    public static func `cardPageClosedChose`(`label`: String) -> String { PhoneWords.format("cardPageClosedChose", [`label`]) }
+    public static func `cardPageClosedOther`() -> String { PhoneWords.format("cardPageClosedOther", []) }
+    public static func `cardPageDone`(`choice`: String) -> String { PhoneWords.format("cardPageDone", [`choice`]) }
+    public static func `cardPageDoneWhen`(`criterion`: String) -> String { PhoneWords.format("cardPageDoneWhen", [`criterion`]) }
     public static func `cardPageEnd`() -> String { PhoneWords.format("cardPageEnd", []) }
+    public static func `cardPageFailed`() -> String { PhoneWords.format("cardPageFailed", []) }
+    public static func `cardPageMessages`() -> String { PhoneWords.format("cardPageMessages", []) }
+    public static func `cardPageMissing`(`questions`: String) -> String { PhoneWords.format("cardPageMissing", [`questions`]) }
     public static func `cardPageNoteClosedMark`() -> String { PhoneWords.format("cardPageNoteClosedMark", []) }
     public static func `cardPageNoteLead`() -> String { PhoneWords.format("cardPageNoteLead", []) }
     public static func `cardPageNoteMeta`() -> String { PhoneWords.format("cardPageNoteMeta", []) }
     public static func `cardPageNoteTitle`(`title`: String) -> String { PhoneWords.format("cardPageNoteTitle", [`title`]) }
     public static func `cardPageOpen`() -> String { PhoneWords.format("cardPageOpen", []) }
     public static func `cardPageOpenRefused`() -> String { PhoneWords.format("cardPageOpenRefused", []) }
+    public static func `cardPageOpensScreen`(`screen`: String) -> String { PhoneWords.format("cardPageOpensScreen", [`screen`]) }
+    public static func `cardPagePhoneNone`() -> String { PhoneWords.format("cardPagePhoneNone", []) }
+    public static func `cardPagePhoneSend`() -> String { PhoneWords.format("cardPagePhoneSend", []) }
+    public static func `cardPagePhoneSent`(`phone`: String) -> String { PhoneWords.format("cardPagePhoneSent", [`phone`]) }
+    public static func `cardPagePhoneWhy`() -> String { PhoneWords.format("cardPagePhoneWhy", []) }
+    public static func `cardPageRefused`(`reason`: String) -> String { PhoneWords.format("cardPageRefused", [`reason`]) }
+    public static func `cardPageReplySend`() -> String { PhoneWords.format("cardPageReplySend", []) }
+    public static func `cardPageRisk`() -> String { PhoneWords.format("cardPageRisk", []) }
+    public static func `cardPageScreenBrowser`() -> String { PhoneWords.format("cardPageScreenBrowser", []) }
+    public static func `cardPageScreenSubscriptions`() -> String { PhoneWords.format("cardPageScreenSubscriptions", []) }
+    public static func `cardPageSteps`() -> String { PhoneWords.format("cardPageSteps", []) }
+    public static func `cardPageWaiting`() -> String { PhoneWords.format("cardPageWaiting", []) }
+    public static func `cardPageWebView`() -> String { PhoneWords.format("cardPageWebView", []) }
     public static func `cardPastMark`() -> String { PhoneWords.format("cardPastMark", []) }
     public static func `cardPastMeta`() -> String { PhoneWords.format("cardPastMeta", []) }
     public static func `cardPastPictures`(`count`: Int, `names`: String) -> String { PhoneWords.format("cardPastPictures", [`count`, `names`]) }
@@ -1040,6 +1061,7 @@ public enum PhoneMessages {
     public static func `cardThreadCount`(`count`: String) -> String { PhoneWords.format("cardThreadCount", [`count`]) }
     public static func `cardThreadCue`(`count`: String) -> String { PhoneWords.format("cardThreadCue", [`count`]) }
     public static func `cardThreadCueWorking`() -> String { PhoneWords.format("cardThreadCueWorking", []) }
+    public static func `cardThreadFromCardPage`() -> String { PhoneWords.format("cardThreadFromCardPage", []) }
     public static func `cardThreadFromCommand`(`command`: String) -> String { PhoneWords.format("cardThreadFromCommand", [`command`]) }
     public static func `cardThreadJumpLatest`() -> String { PhoneWords.format("cardThreadJumpLatest", []) }
     public static func `cardThreadJumpNew`(`count`: Int) -> String { PhoneWords.format("cardThreadJumpNew", [`count`]) }
@@ -6793,6 +6815,7 @@ public enum PhoneMessages {
     public static func `shellGateWhere`() -> String { PhoneWords.format("shellGateWhere", []) }
     public static func `shellKeyReminderHint`() -> String { PhoneWords.format("shellKeyReminderHint", []) }
     public static func `shellKeyReminderNotTyping`() -> String { PhoneWords.format("shellKeyReminderNotTyping", []) }
+    public static func `shellLastTurnFromCardPage`() -> String { PhoneWords.format("shellLastTurnFromCardPage", []) }
     public static func `shellLastTurnFromCommand`(`command`: String) -> String { PhoneWords.format("shellLastTurnFromCommand", [`command`]) }
     public static func `shellLastTurnPictureOnly`() -> String { PhoneWords.format("shellLastTurnPictureOnly", []) }
     public static func `shellLastTurnRevert`() -> String { PhoneWords.format("shellLastTurnRevert", []) }
@@ -8197,13 +8220,34 @@ extension PhoneWords {
         "cardOverlayHide": [],
         "cardOverlayNothing": [],
         "cardOverlayOpensWindow": [],
+        "cardPageChanged": [],
+        "cardPageClosedChose": ["label"],
+        "cardPageClosedOther": [],
+        "cardPageDone": ["choice"],
+        "cardPageDoneWhen": ["criterion"],
         "cardPageEnd": [],
+        "cardPageFailed": [],
+        "cardPageMessages": [],
+        "cardPageMissing": ["questions"],
         "cardPageNoteClosedMark": [],
         "cardPageNoteLead": [],
         "cardPageNoteMeta": [],
         "cardPageNoteTitle": ["title"],
         "cardPageOpen": [],
         "cardPageOpenRefused": [],
+        "cardPageOpensScreen": ["screen"],
+        "cardPagePhoneNone": [],
+        "cardPagePhoneSend": [],
+        "cardPagePhoneSent": ["phone"],
+        "cardPagePhoneWhy": [],
+        "cardPageRefused": ["reason"],
+        "cardPageReplySend": [],
+        "cardPageRisk": [],
+        "cardPageScreenBrowser": [],
+        "cardPageScreenSubscriptions": [],
+        "cardPageSteps": [],
+        "cardPageWaiting": [],
+        "cardPageWebView": [],
         "cardPastMark": [],
         "cardPastMeta": [],
         "cardPastPictures": ["count", "names"],
@@ -8345,6 +8389,7 @@ extension PhoneWords {
         "cardThreadCount": ["count"],
         "cardThreadCue": ["count"],
         "cardThreadCueWorking": [],
+        "cardThreadFromCardPage": [],
         "cardThreadFromCommand": ["command"],
         "cardThreadJumpLatest": [],
         "cardThreadJumpNew": ["count"],
@@ -14098,6 +14143,7 @@ extension PhoneWords {
         "shellGateWhere": [],
         "shellKeyReminderHint": [],
         "shellKeyReminderNotTyping": [],
+        "shellLastTurnFromCardPage": [],
         "shellLastTurnFromCommand": ["command"],
         "shellLastTurnPictureOnly": [],
         "shellLastTurnRevert": [],

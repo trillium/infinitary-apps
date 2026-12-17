@@ -87,6 +87,7 @@
   "shellGateWhere": "¿Dónde debo vivir? Elige una computadora que esté encendida el mayor tiempo posible.",
   "shellKeyReminderHint": "presiónala una vez y esto deja de salir",
   "shellKeyReminderNotTyping": "cuando no escribes",
+  "shellLastTurnFromCardPage": "Desde la página de tarjetas",
   "shellLastTurnFromCommand": "Desde {command}",
   "shellLastTurnPictureOnly": "Una imagen",
   "shellLastTurnRevert": "Revertir tu último mensaje",

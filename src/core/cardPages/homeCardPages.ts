@@ -1,6 +1,8 @@
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { CardStore } from "../storage/cardStore";
+import type { Screens } from "../devices/screens";
+import { CardPageServer, type CardPageServerOptions } from "./cardPageServer";
 import { CardPageStore } from "./cardPageStore";
 import { CardPages } from "./cardPages";
 
@@ -33,6 +35,21 @@ export function startHomeCardPages(options: {
   pages.sweep();
   options.ticker.register("card-pages", TICK_PERIOD_MS, () => pages.sweep());
   return pages;
+}
+
+/**
+ * The listener the pages are served on. It serves nothing until the core's
+ * requests are bound and `CardPages.serveWith` hears of it, which is what
+ * lifts the hold on `gather_cards`.
+ */
+export function homeCardPageServer(options: {
+  pages: CardPages;
+  screens: Screens;
+  approvingDevices: CardPageServerOptions["approvingDevices"];
+  webViewLink: CardPageServerOptions["webViewLink"];
+  style: CardPageServerOptions["style"];
+}): CardPageServer {
+  return new CardPageServer(options);
 }
 
 export function gatherAnswerText(answer: ReturnType<CardPages["gather"]>): string {

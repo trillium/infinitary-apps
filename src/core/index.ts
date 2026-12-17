@@ -2,6 +2,7 @@ import { customHomeDefinition } from "@shared/customApiFile";
 import { askedFromAView, askingViewHas } from "./askedFromAView";
 import type { CoreServices } from "./coreServices";
 import { ownComputerName } from "./devices/computerName";
+import type { CoreInvokeChannel } from "@shared/ipc";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
@@ -207,6 +208,11 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       tally: true,
     })) as CoreDispatch;
   services.firstmate.bindAppDispatch(dispatch);
+  // The card pages ask as the captain, as the page's presses are.
+  services.cardPageServer.bind((channel, args) =>
+    dispatch(channel as CoreInvokeChannel, args as never, { kind: "captain" }),
+  );
+  if (!paused) services.cardPages.serveWith(services.cardPageServer);
   const stopAppPanels = watchAppPanels({
     subscribe: (sink) => events.subscribe(sink),
     keptJobs: (listener) => services.keptRunning.onChange(listener),
@@ -292,6 +298,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.nearbyMacs.dispose();
       services.homeAnnouncement.dispose();
       services.phoneDoor?.close();
+      void services.cardPageServer.close();
       services.privacyWatch?.dispose();
       services.freezeRecorder?.stop();
       // A clean quit is not a crash, however early it comes (Step 5).

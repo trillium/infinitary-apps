@@ -1,1 +1,1 @@
-export { isAllowedOpenExternalUrl } from "@shared/openExternal";
+export { isAllowedOpenExternalUrl, isCardPageAddress } from "@shared/openExternal";

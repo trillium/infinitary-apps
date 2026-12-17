@@ -7,10 +7,12 @@ import { DiagramRefusedError, type DrawnDiagrams, drawCardDiagrams } from "@shar
 import type { CardFile } from "@shared/cardFiles";
 import {
   CARD_PAGE_MAX_CARDS,
+  CARD_PAGE_MAX_LIVE,
+  gatherCardsInputSchema,
   CARD_PAGE_TITLE_MAX,
-  CARD_PAGE_WHY_MAX,
   type GatherCardsInput,
 } from "@shared/cardPages";
+import { z } from "zod";
 import { cardSizeRefusal } from "@shared/cardSize";
 import {
   type AgentEffect,
@@ -1500,14 +1502,18 @@ export function closeCardToolFor(mode?: AppToolWordsMode) {
 
 export const GATHER_CARDS_TOOL_NAME = "gather_cards";
 
+/** The limits of each field, read from the schema the work request is checked with, so they have one source. */
+const GATHER_LIMITS = z.toJSONSchema(gatherCardsInputSchema).properties ?? {};
+
 export function gatherCardsToolDescription(mode?: AppToolWordsMode): string {
   // i18n-exempt: served to the model, never shown to a person
   return [
     `Gather 1 to ${CARD_PAGE_MAX_CARDS} cards into one private page where the captain reviews and decides them together, in place of a long stack.`,
     `Name each card by its id, as ${appTool("emit_card", mode)} returned it or ${appTool("tasks", mode)} lists it, with a title of at most ${CARD_PAGE_TITLE_MAX} characters and, if it helps, a one-line why.`,
     "The home checks every id: an unknown id is refused by name, and a closed card stays on the page, read-only.",
-    `The captain gets a note listing the cards, with Open the page and End the page; until the page is being served the call is refused and you show the cards with ${appTool("emit_card", mode)} instead. Your answer holds the page's id and the kept and refused ids, never the page's address.`,
+    `The captain gets a note listing the cards, with Open the page and End the page, and decides them on that page as they would in the window. Your answer holds the page's id and the kept and refused ids, never the page's address.`,
     "Naming the same ids again from the same task revises that note.",
+    `At most ${CARD_PAGE_MAX_LIVE} pages are up at once; another is refused until one ends.`,
     "The page ends when every card on it is closed, after 7 days, or when the captain ends it. Gathering decides nothing: every choice on a card stays the captain's.",
   ].join(" ");
 }
@@ -1520,12 +1526,9 @@ export function gatherCardsToolFor(mode?: AppToolWordsMode) {
     label: "Gather cards",
     description: gatherCardsToolDescription(mode),
     parameters: Type.Object({
-      card_ids: Type.Array(Type.String({ minLength: 1 }), {
-        minItems: 1,
-        maxItems: CARD_PAGE_MAX_CARDS,
-      }),
-      title: Type.String({ minLength: 1, maxLength: CARD_PAGE_TITLE_MAX }),
-      why: Type.Optional(Type.String({ maxLength: CARD_PAGE_WHY_MAX })),
+      card_ids: Type.Unsafe<string[]>(GATHER_LIMITS.cardIds as object),
+      title: Type.Unsafe<string>(GATHER_LIMITS.title as object),
+      why: Type.Optional(Type.Unsafe<string>(GATHER_LIMITS.why as object)),
     }),
     bind: ({ onGatherCards }) =>
       onGatherCards &&

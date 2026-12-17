@@ -1,3 +1,5 @@
+import type { CardPageServer } from "./cardPages/cardPageServer";
+import type { CardPages } from "./cardPages/cardPages";
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
@@ -278,6 +280,9 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
+  /** The curated card pages and the listener they are served on (docs/card-pages.md). */
+  cardPages: CardPages;
+  cardPageServer: CardPageServer;
   /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */

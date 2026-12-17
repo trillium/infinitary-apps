@@ -1,5 +1,10 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { connectorThrough, THROUGH_THE_COMMAND, type Through } from "@shared/through";
+import {
+  connectorThrough,
+  THROUGH_THE_COMMAND,
+  THROUGH_THE_PAGE,
+  type Through,
+} from "@shared/through";
 
 /**
  * Work the captain's own command, `infinitary-axi`, or a service the captain
@@ -11,6 +16,7 @@ import { connectorThrough, THROUGH_THE_COMMAND, type Through } from "@shared/thr
  */
 export type Asking =
   | { kind: "command" }
+  | { kind: "page" }
   | {
       kind: "connector";
       service: string;
@@ -27,6 +33,11 @@ export { THROUGH_THE_COMMAND };
 
 export function asTheCommand<T>(work: () => T): T {
   return asking.run({ kind: "command" }, work);
+}
+
+/** Work a press or reply on a private card page asked for (docs/card-pages.md). */
+export function asFromThePage<T>(work: () => T): T {
+  return asking.run({ kind: "page" }, work);
 }
 
 /** Work a connected service asked for: recorded From the service, and pressing a consent only on its grant. */
@@ -61,5 +72,6 @@ export function connectorNow():
 export function throughNow(): Through | undefined {
   const now = asking.getStore();
   if (!now) return undefined;
+  if (now.kind === "page") return THROUGH_THE_PAGE;
   return now.kind === "connector" ? connectorThrough(now.service) : THROUGH_THE_COMMAND;
 }

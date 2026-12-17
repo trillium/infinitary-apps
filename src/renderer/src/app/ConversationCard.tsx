@@ -9,7 +9,7 @@ import { newerRound, sentAsMessage } from "@shared/conversation";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LastTurn } from "@shared/lastTurn";
-import { type Through, throughName } from "@shared/through";
+import { THROUGH_THE_PAGE, type Through, throughName } from "@shared/through";
 import {
   type KeyboardEvent,
   useCallback,
@@ -197,7 +197,9 @@ function You({
       <div className="conversation-you">
         {through && (
           <span className="conversation-through">
-            {m.shellLastTurnFromCommand({ command: throughName(through) })}
+            {through === THROUGH_THE_PAGE
+              ? m.shellLastTurnFromCardPage()
+              : m.shellLastTurnFromCommand({ command: throughName(through) })}
           </span>
         )}
         {takenBack && (

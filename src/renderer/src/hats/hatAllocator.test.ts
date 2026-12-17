@@ -107,6 +107,22 @@ describe("hats while the text above them is edited", () => {
     const edited = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 40 }));
     expect(edited).toEqual(first);
   });
+
+  it("keeps the next line's hats when Enter opens a blank line before it, and when a blank line goes", () => {
+    forgetHats();
+    const owner = { data: "aa\naa\naa" };
+    const hatsOf = (word: string) =>
+      allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 })
+        .filter((hat) => hat.token.text === word)
+        .map((hat) => `${hat.token.range.start.line}:${hat.hatStyle}`)
+        .sort();
+    const first = hatsOf("aa");
+    expect(first).toEqual(["0:default", "1:blue", "2:green"]);
+    owner.data = "aa\n\naa\naa";
+    expect(hatsOf("aa")).toEqual(["0:default", "2:blue", "3:green"]);
+    owner.data = "aa\naa\naa";
+    expect(hatsOf("aa")).toEqual(first);
+  });
 });
 
 /** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */

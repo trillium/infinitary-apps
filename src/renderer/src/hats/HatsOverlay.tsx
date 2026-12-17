@@ -185,7 +185,7 @@ export function HatsOverlay() {
       setTaking(null);
       const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
-      else outcome.copying?.catch(() => setNotice(m.hatsCopyFailed()));
+      else outcome.copying?.then((failed) => failed && setNotice(failed));
     });
     const leave = () => setTaking(null);
     window.addEventListener("blur", leave);

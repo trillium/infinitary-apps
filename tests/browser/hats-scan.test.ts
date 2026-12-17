@@ -71,18 +71,31 @@ test("message words behind another layer wear no hat", () => {
   expect(covered.lines.filter((l) => l.field)).toEqual([]);
 });
 
-test("a window of thousands of lines is scanned in a fraction of a second", () => {
+/** Intent: re-hatting stays smooth on a busy stage (FORK-25 plan): the work counts, never the clock, so a long thread costs what shows. */
+test("a window of thousands of lines measures only the lines that show", () => {
   const rows = Array.from(
     { length: 6000 },
     (_, n) => `<p style="margin:0;height:20px">line${n} river${n} stone${n}</p>`,
   );
   mount(`<div style="font:14px monospace">${rows.join("")}</div>`);
-  const started = performance.now();
-  const scan = scanHatLines();
-  const took = performance.now() - started;
-  const kept = scan.lines.length;
-  scan.release();
-  console.info(`hat scan of 6000 lines, ${kept} in view: ${took.toFixed(1)} ms`);
+  let measured = 0;
+  const count = (original: () => DOMRect) =>
+    function counted(this: unknown) {
+      measured += 1;
+      return original.call(this);
+    };
+  const range = Range.prototype.getBoundingClientRect;
+  Range.prototype.getBoundingClientRect = count(range);
+  let kept = 0;
+  try {
+    const scan = scanHatLines();
+    kept = scan.lines.length;
+    scan.release();
+  } finally {
+    Range.prototype.getBoundingClientRect = range;
+  }
+  expect(kept).toBeGreaterThan(0);
   expect(kept).toBeLessThan(80);
-  expect(took).toBeLessThan(400);
+  // Text beyond the window is skipped by one box per element, so only text in view is measured by range.
+  expect(measured).toBeLessThan(kept * 8 + 100);
 });

@@ -8,7 +8,7 @@
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
 #        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force]
-#        scripts/app-switch.sh rollback [--detach]       the same switch, back to the bundle it replaced
+#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>]   the same switch, back to the bundle it replaced
 #        scripts/app-switch.sh status                    the last switch's result
 #
 # options: [--app-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
@@ -25,9 +25,9 @@
 # dir). `install` writes only a new name there.
 # `switch` quits the window, stops the run and work agents, waits until nothing
 # runs from v1, renames v1 to its own versioned name and v2 to Infinitary.app,
-# starts the agents and reopens the window if it was open, then waits for v2 to
-# answer (default two minutes). If it does not, it runs the same switch the
-# other way once. It refuses to run inside the app's own process tree: from a
+# starts the agents, waits for v2 to answer (default two minutes) and only then
+# reopens the window if it was open. If v2 does not answer, it runs the same
+# switch the other way once. It refuses to run inside the app's own process tree: from a
 # crewmate's shell, use --detach, which starts it as its own one-shot launchd
 # job that writes switch.log and result.json under <app-dir>/.switch/<time>/.
 # `switch` and `rollback` always run as that job unless this shell is already
@@ -35,7 +35,7 @@
 # job and follow its log until its result file appears.
 # `switch` bounces the app for 20-100 seconds, so run it once per batch of work, not once per
 # build: `install` (and `verify`) can run as often as needed, since they never touch what runs.
-# `switch` refuses while an infinitary-load-supervisor or load-run process runs from the live bundle
+# `switch` and `rollback` refuse while an infinitary-load-supervisor or load-run process runs from the live bundle
 # (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
 # also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`

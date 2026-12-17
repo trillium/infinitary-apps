@@ -78,13 +78,14 @@ The kept bundles live in a side folder, `app-side` beside the app folder, never 
 scripts/app-switch.sh install <bundle.app>
 scripts/app-switch.sh verify <bundle.app>
 scripts/app-switch.sh facts <bundle.app>
-scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run]
-scripts/app-switch.sh rollback [--detach]
+scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--min-gap <duration>] [--force]
+scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>]
 scripts/app-switch.sh status
 ```
 
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` name the folder holding `Infinitary.app`, the folder holding every other bundle, the data folder and the checkout whose scripts verify a bundle; they default to this Mac's real ones.
 The other options (`--run-label`, `--work-label`, `--launchctl`, `--open`, `--codesign`, `--verify-codesign`, `--facts`, `--probe` and the timeouts) exist for a rehearsal on stand-ins, which is how `tests/app-switch.test.ts` runs it, under a scratch home with stand-in agent labels.
+Every switch stops the running app, so `switch` is for one batch of work at a time, not every build: `install` and `verify` touch nothing that runs and can run as often as needed, while `switch` is refused during a load run ("Switch", step 3) and within `--min-gap` of the last switch ("The gap between switches").
 
 ### Install
 
@@ -118,21 +119,28 @@ The verdict is one of:
 
 `switch <bundle>` runs, in order:
 
-1. It verifies the bundle, prints the saved-data sentence and the plan (`--dry-run` stops here).
-2. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`, and refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
+1. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`.
+   A `switch` within `--min-gap` of the last finished one is refused next, before anything is verified, so a `--dry-run` there is refused too; `--force` skips that check ("The gap between switches" below).
+   Then it verifies the bundle and prints the saved-data sentence and the plan (`--dry-run` stops here).
+2. It refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
    Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
    Run by hand, the command follows the job's log until `result.json` appears under `<app-dir>/.switch/<time>-<pid>/`, prints the rest of the log and the path of the result file, and exits with the result's status: 0 `switched`, 3 `rolled-back`, 2 `refused`, 1 `failed`.
-   A refusal before the job starts exits 1 for a bundle that fails verification, a `refuses` or `unknown` saved-data verdict or an agent running from outside `Infinitary.app`, and 2 for a wrong target, a shell inside the app or a bad option.
-   From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns.
+   A refusal before the job starts exits 1 for an agent running from outside `Infinitary.app`, a bundle that fails verification or a `refuses` or `unknown` saved-data verdict, and 2 for a wrong target, a switch within `--min-gap`, a shell inside the app or a bad option, such as a `--min-gap` that is not a duration.
+   From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns with status 0, so a refusal inside the job reaches that shell only through `result.json`.
    The job writes its result for a refusal too, and unloads itself as its last act.
-3. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
-   A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and starts the agents back.
-4. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and starts the agents back.
+3. Before it stops anything, the job refuses while a load run lives in the running bundle: an `infinitary-load-run` or `infinitary-load-supervisor` process started from `Infinitary.app`, as every declared heavy run is (`docs/heavy-runs.md`).
+   A load run outlives the agents' stop, so a switch during one would only time out at the next step.
+   It stops nothing and ends `refused`, exit status 2, with a reason that names their pids and `--wait-idle`.
+   With `--wait-idle <seconds>` it first waits up to that long for them to end, and is refused the same way if one still runs.
+4. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
+   A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and puts back what it stopped in the order below: the agents first, then, once v1 answers, the window if it had quit.
+5. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and puts back what it stopped the same way.
    `result.json` names the copy in `dataBackup`; restoring it is the person's step, and the script never writes to the data folder.
    It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
-5. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and reopens the window if it was open.
-6. It waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
-7. If v2 does not answer, it runs the same switch the other way, once, and reports `rolled-back` with exit status 3.
+6. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
+7. Only once v2 answers does it reopen the window, and only if the window was open: a window opened while the run agent still starts takes over the home and leaves the run agent unloaded.
+8. If an agent does not start from v2, or v2 does not answer, it runs the same switch the other way, once, in the same order (v1's agents, v1's answer, then the window), and reports `rolled-back` with exit status 3.
+   When v1 does not answer either, the window stays closed and the result's note says v1 did not answer.
    The reverse never reverses.
    When the reverse itself cannot stop v2 or rename, the state is `failed` and says v2 is still `Infinitary.app`.
 
@@ -140,10 +148,19 @@ The result file records `state` (`switched`, `rolled-back`, `failed` or `refused
 A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
 `status` prints the last result; `rollback` reads `.switch/last-switched`, which only a `switched` result moves, so a refused or failed run in between never hides what it undoes.
 
+### The gap between switches
+
+`switch` refuses within `--min-gap` of the last finished switch, with exit status 2 and a message naming the gap and `--force`.
+The gap is two hours unless `--min-gap` names another: a number of seconds, or a number followed by `s`, `m` or `h` (`90s`, `30m`, `2h`); `0` turns it off.
+It counts from `.switch/last-finished` in the app folder, which every switch or rollback job touches when it ends `switched`, `rolled-back` or `failed`; a `refused` one, which stopped nothing, leaves it alone.
+`--force` skips the gap, for a hotfix.
+`rollback` is never held back by the gap, but `switch Infinitary-<older version>.app` is (below).
+
 ### Rolling back by hand
 
 The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you.
-Both go through the same verification and saved-data check, so a rollback after v2 changed the format is refused with the reason, not started.
+Both go through the same verification, saved-data check and load-run check, so a rollback after v2 changed the format is refused with the reason, not started.
+Only `rollback` skips the gap: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`.
 
 ### Restoring the copy
 
@@ -155,4 +172,5 @@ A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite
 ### What a crewmate does
 
 A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
+Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one is refused at once, before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.

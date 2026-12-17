@@ -11,7 +11,7 @@ import { cutText } from "@shared/textCut";
  */
 
 /** A filter or cursor the search refuses; its words name what was wrong and what passes. */
-export class CardSearchRefused extends Error {}
+export class CardSearchError extends Error {}
 
 /** Groups inside groups, and conditions in all, that one filter may hold: each ended card is tested against every one. */
 export const CARD_FILTER_DEPTH_MAX = 8;
@@ -63,10 +63,6 @@ export function readCardFilter(raw: unknown): CardCondition {
   return readGroup(raw, "filter", 0, { conditions: 0 });
 }
 
-function refuse(at: string, words: string): never {
-  throw new CardSearchRefused(`${at}${words}`);
-}
-
 const listed = (names: readonly string[], join = "and") =>
   names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${join} ${names.at(-1)}`;
 const shown = (raw: unknown) => cutText(JSON.stringify(raw) ?? String(raw), 80);
@@ -77,15 +73,18 @@ const unknownNames = (raw: object, known: readonly string[]) =>
 
 function readGroup(raw: unknown, at: string, depth: number, read: Read): CardCondition {
   if (!isObject(raw))
-    refuse(at, ` takes an object of conditions, such as {"status": "closed"}, not ${shown(raw)}`);
+    throw new CardSearchError(
+      `${at} takes an object of conditions, such as {"status": "closed"}, not ${shown(raw)}`,
+    );
   const unknown = unknownNames(raw, [...CARD_SEARCH_FIELDS, ...CARD_SEARCH_GROUPS]);
   if (unknown.length > 0)
-    refuse(
-      at,
-      `: no field ${listed(unknown.map(shown))}; the fields are ${listed(CARD_SEARCH_FIELDS)}, and the groups are ${listed(CARD_SEARCH_GROUPS)}`,
+    throw new CardSearchError(
+      `${at}: no field ${listed(unknown.map(shown))}; the fields are ${listed(CARD_SEARCH_FIELDS)}, and the groups are ${listed(CARD_SEARCH_GROUPS)}`,
     );
   if (depth > CARD_FILTER_DEPTH_MAX)
-    refuse(at, ` is past ${CARD_FILTER_DEPTH_MAX} groups inside groups; write it with fewer`);
+    throw new CardSearchError(
+      `${at} is past ${CARD_FILTER_DEPTH_MAX} groups inside groups; write it with fewer`,
+    );
   const each: CardCondition[] = [];
   for (const field of CARD_SEARCH_FIELDS)
     if (Object.hasOwn(raw, field)) each.push(readField(field, raw[field], `${at}.${field}`, read));
@@ -94,9 +93,8 @@ function readGroup(raw: unknown, at: string, depth: number, read: Read): CardCon
     const list = raw[group];
     const inside = `${at}.${group}`;
     if (!Array.isArray(list) || list.length === 0)
-      refuse(
-        inside,
-        ` takes a list of filters, such as [{"status": "closed"}, {"from": "host"}], not ${shown(list)}`,
+      throw new CardSearchError(
+        `${inside} takes a list of filters, such as [{"status": "closed"}, {"from": "host"}], not ${shown(list)}`,
       );
     each.push({
       on: group,
@@ -108,7 +106,9 @@ function readGroup(raw: unknown, at: string, depth: number, read: Read): CardCon
   if (Object.hasOwn(raw, "not"))
     each.push({ on: "not", one: readGroup(raw.not, `${at}.not`, depth + 1, read) });
   if (each.length === 0 && depth > 0)
-    refuse(at, ` names no condition; give it a field, such as {"status": "closed"}`);
+    throw new CardSearchError(
+      `${at} names no condition; give it a field, such as {"status": "closed"}`,
+    );
   const [only] = each;
   return each.length === 1 && only ? only : { on: "and", each: cheapFirst(each) };
 }
@@ -121,7 +121,9 @@ function readField(
 ): CardCondition {
   read.conditions += 1;
   if (read.conditions > CARD_FILTER_CONDITIONS_MAX)
-    refuse(at, ` is past ${CARD_FILTER_CONDITIONS_MAX} conditions in one filter; search in parts`);
+    throw new CardSearchError(
+      `${at} is past ${CARD_FILTER_CONDITIONS_MAX} conditions in one filter; search in parts`,
+    );
   switch (field) {
     case "status":
       return { on: field, status: oneOf(raw, CARD_SEARCH_STATUSES, at) };
@@ -131,9 +133,9 @@ function readField(
     case "body":
       return { on: field, contains: readContains(raw, at) };
     case "task":
-      return { on: field, task: readName(raw, at, "a task's key") };
+      return { on: field, task: readName(raw, at, field) };
     case "project":
-      return { on: field, project: readName(raw, at, "a project's key or name") };
+      return { on: field, project: readName(raw, at, field) };
     case "created":
     case "updated":
     case "closed":
@@ -143,12 +145,16 @@ function readField(
 
 function oneOf<Value extends string>(raw: unknown, values: readonly Value[], at: string): Value {
   const value = values.find((one) => one === raw);
-  if (value === undefined) refuse(at, ` is ${listed(values, "or")}, not ${shown(raw)}`);
+  if (value === undefined)
+    throw new CardSearchError(`${at} is ${listed(values, "or")}, not ${shown(raw)}`);
   return value;
 }
 
-function readName(raw: unknown, at: string, what: string): string {
-  if (typeof raw !== "string" || !raw.trim()) refuse(at, ` takes ${what}, not ${shown(raw)}`);
+function readName(raw: unknown, at: string, of: "task" | "project"): string {
+  if (typeof raw !== "string" || !raw.trim())
+    throw new CardSearchError(
+      `${at} takes ${of === "task" ? "a task's key" : "a project's key or name"}, not ${shown(raw)}`,
+    );
   return raw.trim();
 }
 
@@ -160,26 +166,27 @@ function knownOperators(
 ): void {
   const unknown = unknownNames(raw, known);
   if (unknown.length > 0)
-    refuse(
-      at,
-      `: no operator ${listed(unknown.map(shown))}; it takes ${listed(known)}, such as ${example}`,
+    throw new CardSearchError(
+      `${at}: no operator ${listed(unknown.map(shown))}; it takes ${listed(known)}, such as ${example}`,
     );
 }
 
 function readContains(raw: unknown, at: string): string {
   const example = `{"contains": "words"}`;
-  if (!isObject(raw)) refuse(at, ` takes ${example}, not ${shown(raw)}`);
+  if (!isObject(raw)) throw new CardSearchError(`${at} takes ${example}, not ${shown(raw)}`);
   knownOperators(raw, ["contains"], at, example);
   const words = raw.contains;
   if (typeof words !== "string" || !searchable(words))
-    refuse(`${at}.contains`, ` takes words, not ${shown(words)}`);
+    throw new CardSearchError(`${at}.contains takes words, not ${shown(words)}`);
   return searchable(words);
 }
 
 function readDates(raw: unknown, at: string): { since?: number; until?: number } {
   const example = `{"after": "2026-12-01"}`;
   if (!isObject(raw) || Object.keys(raw).length === 0)
-    refuse(at, ` takes after, before or both, such as ${example}, not ${shown(raw)}`);
+    throw new CardSearchError(
+      `${at} takes after, before or both, such as ${example}, not ${shown(raw)}`,
+    );
   knownOperators(raw, ["after", "before"], at, example);
   return {
     ...(Object.hasOwn(raw, "after") ? { since: readDate(raw.after, `${at}.after`).end } : {}),
@@ -202,9 +209,8 @@ function readDate(raw: unknown, at: string): { start: number; end: number } {
   const moment = MOMENT.exec(written);
   const start = moment && daySpan(moment[1] ?? "") ? Date.parse(written) : Number.NaN;
   if (Number.isNaN(start))
-    refuse(
-      at,
-      ` takes a day, such as "2026-12-01", or a time with its zone, such as "2026-12-01T09:30:00Z", not ${shown(raw)}`,
+    throw new CardSearchError(
+      `${at} takes a day, such as "2026-12-01", or a time with its zone, such as "2026-12-01T09:30:00Z", not ${shown(raw)}`,
     );
   return { start, end: start + 1 };
 }

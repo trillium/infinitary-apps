@@ -71,6 +71,7 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
   const cards: EndedCard[] = [];
   let next = read.after ?? { at: Number.MAX_SAFE_INTEGER, id: "" };
   for (;;) {
+    // i18n-exempt: SQL, never shown to a person
     const rows = prepared(
       db,
       `SELECT id, task_id, title, created_at, resolved_at FROM cards
@@ -125,6 +126,7 @@ function writtenOf(
   db: AppDatabase,
   id: string,
 ): Pick<EndedCard, "from" | "offerId" | "lifecycleId"> {
+  // i18n-exempt: SQL, never shown to a person
   const row = prepared(db, "SELECT author, offer_id, lifecycle_id FROM cards WHERE id = ?").get(
     id,
   ) as { author: CardAuthor; offer_id: string | null; lifecycle_id: string | null };
@@ -136,6 +138,7 @@ function writtenOf(
 }
 
 function projectOfTask(db: AppDatabase, taskId: string): string | undefined {
+  // i18n-exempt: SQL, never shown to a person
   const row = prepared(db, "SELECT project_id FROM tasks WHERE id = ?").get(taskId) as
     | { project_id: string | null }
     | undefined;
@@ -143,6 +146,7 @@ function projectOfTask(db: AppDatabase, taskId: string): string | undefined {
 }
 
 function endedWords(db: AppDatabase, id: string): string {
+  // i18n-exempt: SQL, never shown to a person
   const row = prepared(db, "SELECT body FROM cards WHERE id = ?").get(id) as
     | { body: string }
     | undefined;
@@ -155,10 +159,12 @@ function endedWords(db: AppDatabase, id: string): string {
  * the sightings are left out.
  */
 export function cardUpdatedAt(db: AppDatabase, id: string, floor: number): number {
+  // i18n-exempt: SQL, never shown to a person
   const observed = prepared(
     db,
     "SELECT MAX(recorded_at) AS at FROM card_observations WHERE card_id = ? AND kind IN ('offer', 'action', 'exit')",
   ).get(id) as { at: number | null };
+  // i18n-exempt: SQL, never shown to a person
   const said = prepared(db, "SELECT MAX(at) AS at FROM card_messages WHERE card_id = ?").get(
     id,
   ) as { at: number | null };
@@ -167,6 +173,7 @@ export function cardUpdatedAt(db: AppDatabase, id: string, floor: number): numbe
 
 /** The cards a task's timeline names, raised or resolved: the first mate's card about it is filed under no task. */
 export function cardsNamedByTask(db: AppDatabase, taskId: string): string[] {
+  // i18n-exempt: SQL, never shown to a person
   return (
     prepared(
       db,

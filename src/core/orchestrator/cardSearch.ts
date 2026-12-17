@@ -12,7 +12,7 @@ import type { RecordReader } from "../recordReads/recordReader";
 import {
   type CardCondition,
   type CardFacts,
-  CardSearchRefused,
+  CardSearchError,
   couldMatch,
   meets,
   namesField,
@@ -179,7 +179,7 @@ export class CardSearch {
   private task(written: string, within: Within | undefined): { task: string; cards?: string[] } {
     const task = this.options.tasks.resolve(written);
     if (!task || (within && task.projectId !== within.project))
-      throw new CardSearchRefused(
+      throw new CardSearchError(
         `No task ${written}; tasks searches every task by its key or words`,
       );
     return {
@@ -192,7 +192,7 @@ export class CardSearch {
     const { projects } = this.options.tasks;
     const project = projects.byKeyOrName(written) ?? projects.get(written);
     if (!project)
-      throw new CardSearchRefused(
+      throw new CardSearchError(
         `No project ${written}; give a project's key, the letters its tasks' keys start with, or its name`,
       );
     return project.id;
@@ -203,7 +203,7 @@ export class CardSearch {
 function refuseCrewFields(filter: CardCondition): void {
   for (const field of ["from", "project"] as const)
     if (namesField(filter, field))
-      throw new CardSearchRefused(
+      throw new CardSearchError(
         `filter: ${field} is not a field a program limited to one project may search by; every card it finds is its project's`,
       );
 }
@@ -231,12 +231,12 @@ function readCursor(cursor: string, filter: string): CardPosition {
   }
   const read = cursorSchema.safeParse(raw);
   if (!read.success)
-    throw new CardSearchRefused(
+    throw new CardSearchError(
       "cursor is not one this search gave; send the one its last page answered, or none to start again",
     );
   const [at, id, of] = read.data;
   if (of !== filter)
-    throw new CardSearchRefused(
+    throw new CardSearchError(
       "cursor belongs to another filter; send it with the filter of the page it came from, or leave it out to start again",
     );
   return { at, id };

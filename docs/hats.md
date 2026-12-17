@@ -65,7 +65,7 @@ It records the window's keys (`window.infinitary.keyboard.record`), so no key re
    On a layout without Latin letters a letter is the physical key's, as for every key (`docs/keyboard.md`), and a symbol typed with Option or AltGr names the hat over that symbol (`hatKeyOf`).
    For a coloured hat, first hold ⇧ with the colour's letter (`HAT_COLOR_KEYS`), then for a shaped hat ⇧ with the shape's letter (`HAT_SHAPE_KEYS`), then the character.
    The two letter sets never share a letter, and the legend under the status line names each colour and shape that is on.
-2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the text box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
+2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the message box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
 3. Backspace takes back a key and Escape leaves.
 
 Chuck, change and bring write, so they work only in a message box (`data-composer-field`) that can be edited, and refuse in words in any other field, in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).

@@ -2094,7 +2094,7 @@
 "hatsCopyFailed" = "単語をコピーできませんでした";
 "hatsModeLine" = "帽子モード: %1$@。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。";
 "hatsNoHat" = "%1$@ という名前の帽子はありません";
-"hatsNoTextBox" = "単語を持ってくるテキストボックスがありません";
+"hatsNoTextBox" = "単語を持ってくるメッセージ欄がありません";
 "hatsNotEditable" = "chuck と change はメッセージ欄でのみ使えます";
 "hatsNothingToFollow" = "その単語はリンクでもボタンでもありません";
 "hatsShapeBolt" = "bolt";

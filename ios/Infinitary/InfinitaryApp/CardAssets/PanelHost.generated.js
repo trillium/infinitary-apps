@@ -75068,7 +75068,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `No se pudo copiar la palabra`;
       case "fr":
-        return `Le mot n'a pas pu être copié`;
+        return `Le mot n’a pas pu être copié`;
       case "ja":
         return `単語をコピーできませんでした`;
       case "ko":
@@ -75157,33 +75157,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function hatsNoTextBox() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد مربع نص لإحضار الكلمة إليه`;
+        return `لا يوجد مربع رسالة لإحضار الكلمة إليه`;
       case "de":
-        return `Es gibt kein Textfeld, in das das Wort kommen könnte`;
+        return `Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte`;
       case "es":
-        return `No hay un cuadro de texto donde traer la palabra`;
+        return `No hay un cuadro de mensaje donde traer la palabra`;
       case "fr":
-        return `Aucun champ de texte n’est disponible pour y amener le mot`;
+        return `Aucune zone de message n’est disponible pour y amener le mot`;
       case "ja":
-        return `単語を持ってくるテキストボックスがありません`;
+        return `単語を持ってくるメッセージ欄がありません`;
       case "ko":
-        return `단어를 가져올 텍스트 상자가 없습니다`;
+        return `단어를 가져올 메시지 입력란이 없습니다`;
       case "pt-BR":
-        return `Não há caixa de texto para trazer a palavra`;
+        return `Não há caixa de mensagem para trazer a palavra`;
       case "ru":
-        return `Нет текстового поля, куда можно перенести слово`;
+        return `Нет поля сообщения, куда можно перенести слово`;
       case "vi":
-        return `Không có ô văn bản để đưa từ vào`;
+        return `Không có ô tin nhắn để đưa từ vào`;
       case "zh-Hans":
-        return `没有可放入该单词的文本框`;
+        return `没有可放入该单词的消息框`;
       case "zh-Hant":
-        return `沒有可放入該單字的文字方塊`;
+        return `沒有可放入該單字的訊息方塊`;
       case "en-XA":
-        return `[Ţĥéŕé îš ñö ţéẋţ ƀöẋ ţö ƀŕîñĝ ţĥé ŵöŕð îñţö ~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéŕé îš ñö ɱéššáĝé ƀöẋ ţö ƀŕîñĝ ţĥé ŵöŕð îñţö ~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮There is no text box to bring the word into‬`;
+        return `‮There is no message box to bring the word into‬`;
     }
-    return `There is no text box to bring the word into`;
+    return `There is no message box to bring the word into`;
   }
   function hatsNotEditable() {
     switch (currentLanguage()) {
@@ -75566,7 +75566,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "es":
         return `Esa palabra se movió; vuelve a iniciar el modo sombrero`;
       case "fr":
-        return `Ce mot a bougé ; relance le mode chapeau`;
+        return `Ce mot a bougé ; relancez le mode chapeau`;
       case "ja":
         return `単語が動きました。帽子モードをもう一度始めてください`;
       case "ko":
@@ -75574,7 +75574,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "pt-BR":
         return `Essa palavra se moveu; inicie o modo chapéu de novo`;
       case "ru":
-        return `Слово сдвинулось; запусти режим шляп заново`;
+        return `Слово сдвинулось; запустите режим шляп заново`;
       case "vi":
         return `Từ đó đã di chuyển; hãy bắt đầu lại chế độ mũ`;
       case "zh-Hans":

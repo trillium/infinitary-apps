@@ -2094,7 +2094,7 @@
 "hatsCopyFailed" = "Не удалось скопировать слово";
 "hatsModeLine" = "Режим шляп: %1$@. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.";
 "hatsNoHat" = "Нет шляпы с именем %1$@";
-"hatsNoTextBox" = "Нет текстового поля, куда можно перенести слово";
+"hatsNoTextBox" = "Нет поля сообщения, куда можно перенести слово";
 "hatsNotEditable" = "Chuck и change работают только в полях сообщений";
 "hatsNothingToFollow" = "Это слово не ссылка и не кнопка";
 "hatsShapeBolt" = "bolt";
@@ -2107,7 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
-"hatsWordMoved" = "Слово сдвинулось; запусти режим шляп заново";
+"hatsWordMoved" = "Слово сдвинулось; запустите режим шляп заново";
 "integrationsAheadAllow" = "Разрешить";
 "integrationsAheadExact" = "Такой же запрос по адресу %1$@";
 "integrationsAheadExample" = "Пример запроса";

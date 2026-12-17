@@ -18,7 +18,7 @@
   "hatsCopyFailed": "Das Wort konnte nicht kopiert werden",
   "hatsModeLine": "Hutmodus: {action}. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.",
   "hatsNoHat": "Kein Hut heißt {keys}",
-  "hatsNoTextBox": "Es gibt kein Textfeld, in das das Wort kommen könnte",
+  "hatsNoTextBox": "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte",
   "hatsNotEditable": "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern",
   "hatsNothingToFollow": "Dieses Wort ist kein Link und keine Schaltfläche",
   "hatsShapeBolt": "bolt",

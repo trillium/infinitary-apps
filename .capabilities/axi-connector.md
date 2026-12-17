@@ -24,6 +24,8 @@ The grants live in `connector/connector.json` in the data folder, and an edit wr
 
 A program finds any task by its key, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the newest matches of its words, the board's and then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reads a past card of its project at any age, and is refused another project's task in the same words as an unknown key.
 
+`cards` takes a JSON `filter`, one search over open and ended cards: status, words in the title or body, task, project, author, dates raised, changed and ended, and and, or and not groups, newest first, a page and a cursor at a time. With no filter it lists open cards as before. The core reads the filter and refuses a field or operator it does not know by name. A client of one project finds only its project's cards and may not search by author or project.
+
 ## Why
 
 Other agent tools on the computer can use the crew's commands through MCP.
@@ -35,6 +37,8 @@ Before the card answers, `choose` sent the answers as the program gave them rath
 Before the admin programs, only a tick in Settings or a connect card said what a program may do, so the captain could not have one program authorize another, nor have an agent write a grant: the running app wrote over an edit of the file. The app's own choices also shared one consent, so allowing a program to stop a task allowed it to spend and to switch accounts.
 
 Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
+
+Before the card search, a program reached a past card only by its id or through its task, so it could not ask which cards ended last week or which ones name a word.
 
 ## Where it lives
 
@@ -48,6 +52,8 @@ The admin programs change `Connector.grant` and `withdrawCard`'s reason in src/c
 
 The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
 
+The card search adds src/shared/cardSearch.ts, src/core/storage/cardFilter.ts and cardSelection.ts, src/core/orchestrator/cardSearch.ts, src/core/connector/cardSearchTool.ts and src/shared/contract-changes/card-search.md, and the `inf:cards:search` channel in upstream's src/shared/channels/cards.ts and src/core/dispatcher.ts. It adds the `cards` read to upstream's src/core/recordReads, the `cards_ended_order` index to upstream's src/core/storage/queryIndexes.ts, `cardSearch` to upstream's services.ts and coreServices.ts, and its two limits files to scripts/limits.ts. Its tests are beside those files and in src/core/axi/connectorLauncher.test.ts.
+
 ## Checked against upstream
 
 No upstream file serves infinitary-axi as a connector. Upstream's MCP work since the sync point (b79ba621e, f2b8220bc) is about the crew signing in to web MCP servers and limiting loopback MCP addresses, the other direction.
@@ -59,6 +65,8 @@ The card answers, the marks and the consents for every button were compared with
 The admin programs were compared with upstream main e217a3e23 and v0.8.18: neither has a `program` command, a consent or a saved grant, so nothing there overlaps.
 
 The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
+
+The card search was compared with upstream main d89de8d2b: its cardSearchRows.ts finds open cards by their words in the window's command search, which the fork carries too, and nothing there searches ended cards, reads a filter or answers a program outside the window.
 
 ## For the merge
 

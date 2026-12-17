@@ -546,3 +546,197 @@ describe("a connected program's reach into closed and past work", () => {
     }
   }, 120_000);
 });
+
+// Intent (FORK-697): the request's own list of given/expect, asked by a
+// connected program over the real launcher of a record its writers made.
+describe("a connected program's one search over open and ended cards", () => {
+  const dayAgo = (days: number) => {
+    const at = new Date(Date.now() - days * DAY_MS);
+    const two = (part: number) => String(part).padStart(2, "0");
+    return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
+  };
+  type Row = Record<string, string>;
+  type Page = { cards: Row[]; next_cursor?: string; note?: string };
+  const ids = (page: Page) => page.cards.map((one) => one.id);
+
+  it("answers each given with what the request expects, and card opens every row", async () => {
+    const { tasks, supervisor } = core.services;
+    const { cards } = supervisor;
+    const old = daysAgo(20, () => mergedWithCard("find-old", "Fix the Grants export"));
+    const older = daysAgo(30, () => mergedWithCard("find-older", "Draft the grants page"));
+    seedTask(tasks, { id: "find-live", title: "Publish the GRANTS list", status: "running" });
+    const live = (title: string) =>
+      cards.emitCrewmateCard(
+        "find-live",
+        { title, body: "<p>Ready to read.</p>", actions: [] },
+        "route",
+      );
+    const ended = live("Grants list, first draft");
+    cards.close(ended, { kind: "crewmate", taskId: "find-live" });
+    const open = live("GRANTS list is ready");
+    cards.closeOut({ kind: "crewmate", taskId: "find-live" }, "report");
+    const plain = cards.addFirstmateCard({
+      title: "A question about the harbour",
+      body: "<p>Which quay?</p>",
+      actions: [],
+    });
+    const merge = "card-find-merge";
+    cards.hostCards.raiseHostCard({
+      id: merge,
+      title: "Merge the harbour notes",
+      meta: "the app",
+      body: "<p>Go ahead?</p>",
+      actions: [{ id: "ok", label: "OK" } as never],
+    });
+    const firstmates = cards.addFirstmateCard({
+      title: "Answered: the harbour",
+      body: "<p>It is the north quay.</p>",
+      actions: [],
+    });
+    cards.close(firstmates, { kind: "firstmate" });
+    const key = tasks.get("find-live")?.key ?? "";
+
+    const { mcp, use, read } = await reader("find-chat");
+    const find = (filter: unknown, more: Record<string, unknown> = {}): Promise<Page> =>
+      read("cards", { filter, ...more });
+    try {
+      // 1. No filter: the open cards, as `cards` listed them before it took one.
+      const stack = core.services.supervisor.cards.ended.stack();
+      const before = await read("cards", {});
+      expect(ids(before)).toEqual(stack.map((one) => one.id));
+      expect(before.cards[0]).not.toHaveProperty("status");
+      const openIds = stack.filter((one) => !one.ended).map((one) => one.id);
+      expect(openIds).toEqual(expect.arrayContaining([open, plain, merge]));
+      expect(ids(await find({})).sort()).toEqual([...openIds].sort());
+
+      // 2 and 9. Ended cards only, newest first, a page and a cursor at a time.
+      const past: Row[] = [];
+      let page = await find({ status: "closed" }, { limit: 3 });
+      for (;;) {
+        past.push(...page.cards);
+        if (!page.next_cursor) break;
+        expect(page.cards).toHaveLength(3);
+        page = await find({ status: "closed" }, { limit: 3, cursor: page.next_cursor });
+      }
+      expect(past.every((one) => one.status === "closed" && one.ended)).toBe(true);
+      expect(past.map((one) => one.ended)).toEqual(
+        past
+          .map((one) => one.ended)
+          .sort()
+          .reverse(),
+      );
+      expect(new Set(past.map((one) => one.id)).size).toBe(past.length);
+      const seeded = [firstmates, ended, old, older];
+      expect(past.map((one) => one.id).filter((id) => seeded.includes(id ?? ""))).toEqual(seeded);
+
+      // 3. Open and ended titles that hold "grants", in any case.
+      const named = { title: { contains: "grants" } };
+      expect(ids(await find({ status: "all", ...named }))).toEqual([open, ended, old, older]);
+
+      // 4. Ended cards changed after a day only.
+      const since = await find({ status: "closed", updated: { after: dayAgo(25) }, ...named });
+      expect(ids(since)).toEqual([ended, old]);
+
+      // 5. Every card of one task, open or ended, with no status named.
+      const ofTask = await find({ task: key });
+      expect(ids(ofTask)).toEqual([open, ended]);
+      expect(ofTask).not.toHaveProperty("note");
+
+      // 6. Cards matching either branch, open ones since no status is named.
+      const either = await find({ or: [{ from: "firstmate" }, { title: { contains: "merge" } }] });
+      expect(ids(either)).toEqual(expect.arrayContaining([plain, merge]));
+      expect(ids(either)).not.toContain(open);
+      expect(ids(either)).not.toContain(firstmates);
+      expect(either.note).toContain("Only open cards were read");
+
+      // 7. Ended cards that are not a crewmate's.
+      const others = await find({ and: [{ status: "closed" }, { not: { from: "crewmate" } }] });
+      expect(ids(others)).toContain(firstmates);
+      expect(others.cards.every((one) => one.status === "closed" && one.from !== "crewmate")).toBe(
+        true,
+      );
+
+      // 8. An unknown field or operator is refused by name, with no results.
+      const field = await use("cards", { filter: { owner: "me" } });
+      expect(field.refused).toBe(true);
+      expect(field.text).toContain('no field "owner"; the fields are status, title, body');
+      const operator = await use("cards", { filter: { title: { matches: "grants" } } });
+      expect(operator.refused).toBe(true);
+      expect(operator.text).toContain('filter.title: no operator "matches"');
+
+      // 10. Every row carries what names its card, and card opens each one.
+      const all = await find({ status: "all", ...named });
+      expect(all.cards[1]).toEqual({
+        id: ended,
+        title: "Grants list, first draft",
+        status: "closed",
+        task: key,
+        from: "crewmate",
+        created: expect.stringMatching(/Z$/),
+        ended: expect.stringMatching(/Z$/),
+        updated: expect.stringMatching(/Z$/),
+        version: expect.stringMatching(/^[^/]+\/[^/]+$/),
+      });
+      for (const one of [...all.cards, ...either.cards, ...others.cards]) {
+        const opened = await read("card", { card: one.id });
+        if (one.status === "open")
+          expect(opened).toMatchObject({ id: one.id, version: one.version });
+        else expect(opened).toMatchObject({ past: true, card: { id: one.id } });
+      }
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+
+  it("holds a program limited to one project to that project's cards, whatever its filter asks", async () => {
+    const { tasks, supervisor } = core.services;
+    const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    tasks.projects.ensureForRepo({ id: "repo-quay", name: "quay" });
+    const ended = (side: string) =>
+      daysAgo(10, () =>
+        mergedWithCard(`search-${side}`, `Dredge the channel by the ${side}`, `repo-${side}`),
+      );
+    const open = (side: string) => {
+      const id = `search-open-${side}`;
+      const title = `Dredge again by the ${side}`;
+      seedTask(tasks, { id, title, status: "running", repoId: `repo-${side}` });
+      const card = supervisor.cards.emitCrewmateCard(
+        id,
+        { title, body: "<p>Ready to read.</p>", actions: [] },
+        "route",
+      );
+      supervisor.cards.closeOut({ kind: "crewmate", taskId: id }, "report");
+      return card;
+    };
+    const mine = [open("harbour"), ended("harbour")];
+    const others = [open("quay"), ended("quay")];
+    const keyOf = (id: string) => tasks.get(id)?.key ?? id;
+
+    const { mcp, use, read } = await reader("harbour-search");
+    try {
+      expect(core.services.connector.tick("harbour-search", { project: harbour.id })).toBe(true);
+      const title = { contains: "dredge" };
+      const found = (await read("cards", { filter: { status: "all", title } })) as Page;
+      expect(ids(found)).toEqual(mine);
+      for (const row of found.cards) {
+        expect(row).not.toHaveProperty("from");
+        expect(row).not.toHaveProperty("task");
+      }
+      const everything = { status: "all", or: [{ title }, { not: { title } }] };
+      const every = (await read("cards", { filter: everything, limit: 80 })) as Page;
+      expect(ids(every)).toEqual(expect.arrayContaining(mine));
+      for (const id of others) expect(ids(every)).not.toContain(id);
+      for (const id of ids(every))
+        expect((await use("card", { card: id })).refused, `card ${id}`).toBe(false);
+
+      const otherTask = await use("cards", { filter: { task: keyOf("search-quay") } });
+      const noTask = await use("cards", { filter: { task: "NOPE-404" } });
+      expect(otherTask.refused).toBe(true);
+      expect(otherTask.text).toBe(noTask.text.replace("NOPE-404", keyOf("search-quay")));
+      for (const filter of [{ from: "firstmate" }, { not: { project: "quay" } }])
+        expect((await use("cards", { filter })).refused).toBe(true);
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+});

@@ -236,6 +236,8 @@ export type CoreServices = {
   /** The `sql` read's engine: the query process over the published views. */
   sql: SqlService;
   recordReader: import("./recordReads/recordReader").RecordReader;
+  /** One search over open and ended cards (docs/connector.md, "Searching cards"). */
+  cardSearch: import("./orchestrator/cardSearch").CardSearch;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
   /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */

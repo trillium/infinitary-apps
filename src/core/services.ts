@@ -59,6 +59,7 @@ import { startHomeKnowledge } from "./knowledge/homeKnowledge";
 import { CATALOG_REFRESH_EVERY_MS, SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
+import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { Flagship } from "./orchestrator/flagship";
@@ -1716,6 +1717,7 @@ export async function createServices(
     pluginFetch: createMediatedFetch(),
     sql,
     recordReader,
+    cardSearch: homeCardSearch(db, tasks, supervisor.cards, recordReader),
     personal,
     removePanel,
     panelMounts,

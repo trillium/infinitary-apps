@@ -59,10 +59,56 @@ Answers on a reply need the answer ability, because giving a card's questions an
 After it come the newest tasks whose key, title or goal holds the words: the board's matches, then the closed work the board leaves out (`inf:tasks:search`, its newest 50), up to 80 rows; older matches drop out, and narrower words reach them.
 Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
 `cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
+With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_commands` and `window_run` drive any screen by command id (`docs/keyboard.md`, "From outside the window"): `screen` is `here`, a computer's name, `iphone`, `phone:<name>` or `browser`, and `target` names where a go-to command goes.
 `window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
+
+## Searching cards
+
+`cards` takes a `filter`, a JSON object of conditions that must all match, and answers one page of cards, newest first: an ended card by when it ended, an open one by when it was raised.
+With no argument, or with `task` alone, `cards` answers what it answered before it took a filter.
+
+| Field | Takes | Matches |
+| --- | --- | --- |
+| `status` | `open`, `closed` or `all` | open cards, ended ones, or both |
+| `title`, `body` | `{"contains": "grants"}` | words anywhere in the title or in the body's text, in any case |
+| `task` | a task's key | the cards of that task, and the ones its timeline names |
+| `project` | a project's key or name | the cards of that project's tasks |
+| `from` | `host`, `firstmate` or `crewmate` | who wrote the card |
+| `created`, `updated`, `closed` | `{"after": …}`, `{"before": …}` or both | when it was raised, last changed or ended |
+| `and`, `or` | a list of filters | every one of them, or any one |
+| `not` | a filter | cards that do not match it |
+
+| Given | Expect |
+| --- | --- |
+| no argument | the open cards, in the stack's order |
+| `{"status": "closed"}` | ended cards only, newest first, a page at a time |
+| `{"status": "all", "title": {"contains": "grants"}}` | open and ended cards whose title holds "grants" |
+| `{"status": "closed", "updated": {"after": "2026-12-01"}}` | ended cards changed after December 1 |
+| `{"task": "FORK-696"}` | every card of that task, open or ended |
+| `{"or": [{"from": "firstmate"}, {"title": {"contains": "merge"}}]}` | open cards that match either |
+| `{"and": [{"status": "closed"}, {"not": {"from": "crewmate"}}]}` | ended cards a crewmate did not write |
+| `{"owner": "me"}` or `{"title": {"matches": "x"}}` | a refusal naming the field or operator, and no cards |
+
+- **Open only unless asked.**
+  A filter that names no `status` reads open cards only and its answer's `note` says so, except one that must match a task or a `closed` date, which reads both.
+- **Dates.**
+  A day such as `2026-12-01` is the whole day on the home's own clock, and `after` and `before` both leave it out; a time carries its zone, such as `2026-12-01T09:30:00Z`.
+- **Last changed** is the newest of the card's raising, its revisions, presses and end, and the lines of its thread; someone seeing it changes nothing.
+- **Pages.**
+  `limit` is 40 unless set and at most 80.
+  When more cards match, `next_cursor` sent back as `cursor` with the same filter reads the next page; a cursor sent with another filter is refused.
+  The next page holds cards older than the last one read, so no page repeats a card, and a card that ends between two pages moves to the front, where only a new search finds it.
+- **A row** carries `id`, `title`, `status`, `task`, `from`, `created`, `ended`, `updated` and `version`, the version a press on an open card names, and `card` opens it by its `id`.
+- **Refusals.**
+  The core reads the filter (`readCardFilter`, `src/core/storage/cardFilter.ts`) and refuses the first thing it does not know with its place, such as `filter.or[1].title: no operator "matches"`, and what passes there.
+  `filter`, `limit` and `cursor` do not go with `past` or with `task` beside the filter.
+
+`inf:cards:search` is the request (`CardSearch`, `src/core/orchestrator/cardSearch.ts`).
+It tests open cards as the stack draws them, and walks ended ones in the read-only record process (`selectEndedCards`, `src/core/storage/cardSelection.ts`) over the `cards_ended_order` index, reading a card's body, thread or task only when a condition needs it.
+That process also answers task starts, so a walk over a long history stops after a tenth of a second and goes on in another read.
 
 ## Consents
 
@@ -167,6 +213,7 @@ The host enforces the limit, never the program's own care:
   Its `holds` answers false for every consent kind, so it is never given a grant.
 - An open card is read through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board; a past card is read through `pastOf`, which reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
   `cards` with a task lists only a task of the project and, of its cards, only the open ones `cards(service)` keeps and the past ones `pastOf` keeps; another project's task is refused in the same words as a key no task has.
+  `cards` with a filter searches the same two sets, and every row it answers is one `card` opens; `from` and `project` are refused in a client's filter, its rows leave out `from` and `task`, and another project's task is refused as a key no task has.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
 - A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.

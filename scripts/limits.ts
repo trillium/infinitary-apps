@@ -74,6 +74,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     TRAIL_MESSAGE_MAX: physical("a longer message is cut at 500 characters, its start kept"),
     TRAIL_STACK_MAX: physical("a longer stack is cut at 4,000 characters, its innermost frames kept"),
   },
+  // The connected programs' card search (docs/connector.md, "Searching cards").
+  "src/shared/cardSearch.ts": {
+    CARD_SEARCH_LIMIT_MAX: physical("a page holds 80 cards; next_cursor reads the next page"),
+  },
+  "src/core/storage/cardFilter.ts": {
+    CARD_FILTER_DEPTH_MAX: physical("refused in words naming the group that is too deep; write it with fewer groups"),
+    CARD_FILTER_CONDITIONS_MAX: physical("refused in words naming the number; split the filter into more than one search"),
+  },
   // The captain's ask for gather_cards (docs/card-pages.md): 1 to 12 cards, a title of at most 64 characters, a one-line why.
   "src/shared/cardPages.ts": {
     CARD_PAGE_MAX_CARDS: record("gather the cards in more than one page, one per call"),

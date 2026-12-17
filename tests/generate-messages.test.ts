@@ -289,27 +289,24 @@ describe("the phone's own messages", () => {
 // only the fork has may be missing from any translation, which then shows its
 // English, and every other message keeps the rule that each language has it.
 describe("the fork's English-only messages", () => {
-  const listed = [...forkOnly.entries];
-  const plain = listed.find(
-    (id) => typeof catalog[id] === "string" && !String(catalog[id]).includes("{"),
-  );
-  if (!plain) throw new Error(`${ENGLISH_ONLY_MESSAGES} names no plain message`);
+  // A plain message upstream has too, named here as only the fork's, so the
+  // cases hold whatever the real list names.
+  const listedHere = "fileDropHere";
+  const listed = new Set([...forkOnly.entries, listedHere]);
 
   it("lets a translation leave out every listed message, and still refuses one it does not list", () => {
     const withoutForkWords = german((messages) => {
       for (const id of listed) delete messages[id];
     });
     expect(
-      compileCatalogs({ en: english, de: withoutForkWords }, undefined, undefined, forkOnly.entries)
-        .problems,
+      compileCatalogs({ en: english, de: withoutForkWords }, undefined, undefined, listed).problems,
     ).toEqual([]);
     const withoutFileAdd = german((messages) => {
       for (const id of listed) delete messages[id];
       delete messages.fileAdd;
     });
     expect(
-      compileCatalogs({ en: english, de: withoutFileAdd }, undefined, undefined, forkOnly.entries)
-        .problems,
+      compileCatalogs({ en: english, de: withoutFileAdd }, undefined, undefined, listed).problems,
     ).toEqual([
       expect.stringContaining(
         `de/file.json: fileAdd is missing; translate it in the change that wrote the English, or name it in ${ENGLISH_ONLY_MESSAGES}`,
@@ -331,22 +328,20 @@ describe("the fork's English-only messages", () => {
 
   it("words a listed message a translation leaves out in English in both phones' string files", () => {
     const { phone } = compileCatalogs(
-      { en: english, de: german((messages) => delete messages[plain]) },
+      { en: english, de: german((messages) => delete messages[listedHere]) },
       undefined,
       undefined,
-      forkOnly.entries,
+      listed,
     );
     const line = (file: string, id: string) =>
       (phone[file] ?? "").split("\n").find((text) => text.includes(id));
     const ios = (tag: string) =>
       `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/${tag}.lproj/Localizable.strings`;
-    expect(line(ios("en"), `"${plain}" = `)).toBeDefined();
-    expect(line(ios("de"), `"${plain}" = `)).toBe(line(ios("en"), `"${plain}" = `));
+    expect(line(ios("de"), '"fileDropHere" = ')).toBe('"fileDropHere" = "Drop files to add them";');
     expect(line(ios("de"), '"fileAdd" = ')).toBe('"fileAdd" = "Dateien hinzufügen";');
     const android = (dir: string) => `android/app/src/main/res/${dir}/strings.xml`;
-    expect(line(android("values"), `<string name="${plain}">`)).toBeDefined();
-    expect(line(android("values-de"), `<string name="${plain}">`)).toBe(
-      line(android("values"), `<string name="${plain}">`),
+    expect(line(android("values-de"), '<string name="fileDropHere">')).toBe(
+      '    <string name="fileDropHere">Drop files to add them</string>',
     );
     expect(line(android("values-de"), '<string name="fileAdd">')).toBe(
       '    <string name="fileAdd">Dateien hinzufügen</string>',

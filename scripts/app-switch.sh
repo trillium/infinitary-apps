@@ -141,7 +141,12 @@ DOMAIN="gui/$UID_NUM"
 
 # --- small readers ----------------------------------------------------------
 
-plist_get() { plutil -extract "$2" raw -o - "$1" 2>/dev/null || true; }
+# Prints a value only when plutil found the key: macOS 15 writes the missing-key error to standard
+# output, where it would read as the value.
+plist_get() {
+  local v
+  if v="$(plutil -extract "$2" raw -o - "$1" 2>/dev/null)"; then printf '%s\n' "$v"; fi
+}
 
 abs() { # an existing directory's physical path, without a trailing slash
   [[ -d "$1" ]] || return 1

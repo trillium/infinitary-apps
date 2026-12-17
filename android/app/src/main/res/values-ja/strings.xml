@@ -888,6 +888,11 @@
     <string name="cardCrewmateSendFailed">この行は今は送信できませんでした。</string>
     <string name="cardCrewmateSurface">乗組員</string>
     <string name="cardDecline">お断り</string>
+    <string name="cardExportAnswerInApp">回答するには、Infinitary でこのカードを開いてください。</string>
+    <string name="cardExportDefault">おすすめ</string>
+    <string name="cardExportFromCrewmate">乗組員から</string>
+    <string name="cardExportFromFirstmate">一等航海士から</string>
+    <string name="cardExportFromHost">Infinitary から</string>
     <string name="cardFileInChange">変更に含まれる</string>
     <string name="cardFileInFolder">フォルダ %1$s に保存しました</string>
     <string name="cardFileLabel">ファイル</string>

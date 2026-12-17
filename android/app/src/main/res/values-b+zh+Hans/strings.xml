@@ -888,6 +888,11 @@
     <string name="cardCrewmateSendFailed">这条消息暂时无法发送。</string>
     <string name="cardCrewmateSurface">船员</string>
     <string name="cardDecline">拒绝</string>
+    <string name="cardExportAnswerInApp">如需回答，请在 Infinitary 中打开这张卡片。</string>
+    <string name="cardExportDefault">建议</string>
+    <string name="cardExportFromCrewmate">来自船员</string>
+    <string name="cardExportFromFirstmate">来自大副</string>
+    <string name="cardExportFromHost">来自 Infinitary</string>
     <string name="cardFileInChange">在这次更改中</string>
     <string name="cardFileInFolder">已保存到文件夹 %1$s</string>
     <string name="cardFileLabel">文件</string>

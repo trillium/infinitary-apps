@@ -51,6 +51,10 @@ export function crewmateToolDelegate(): Required<
     },
     onCloseCard: answer("onCloseCard", "closed"),
     onGatherCards: answer("onGatherCards", "gathered"),
+    onExportCard: async (input) => {
+      calls.push({ callback: "onExportCard", input });
+      return { html: "<!doctype html><title>card</title>" };
+    },
     onFollowup: answer("onFollowup", "filed"),
     onStartProgram: answer("onStartProgram", "started"),
     onProgress: answer("onProgress", "noted"),

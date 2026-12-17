@@ -766,6 +766,11 @@
 "cardCrewmateSendFailed" = "Không thể gửi dòng này ngay lúc này.";
 "cardCrewmateSurface" = "Thủy thủ";
 "cardDecline" = "Từ chối";
+"cardExportAnswerInApp" = "Để trả lời, hãy mở thẻ này trong Infinitary.";
+"cardExportDefault" = "Đề xuất";
+"cardExportFromCrewmate" = "Từ một thủy thủ";
+"cardExportFromFirstmate" = "Từ thuyền phó";
+"cardExportFromHost" = "Từ Infinitary";
 "cardFileInChange" = "trong thay đổi";
 "cardFileInFolder" = "đã lưu trong thư mục %1$@";
 "cardFileLabel" = "Tệp";

@@ -9,8 +9,15 @@ import type { BrowserCommand, TestProject } from "vitest/node";
 import type { readerApprovalCard as ReaderApprovalCard } from "../../src/core/orchestrator/forgeApprovalCard";
 import type * as SecretApprovalCard from "../../src/core/secrets/approvalCard";
 import type { HomeRead, HomeSeed, holdLine, readHome } from "./browserFreshHome";
-import type { ClientCopyCard, LoadReading, ReducedMotion, SecretUseCard } from "./browserProvided";
+import type {
+  CardExportSeed,
+  ClientCopyCard,
+  LoadReading,
+  ReducedMotion,
+  SecretUseCard,
+} from "./browserProvided";
 import { GRADES_BUDGETS } from "./budgets";
+import type * as CardExportPage from "./cardExportPage";
 import type * as ClientCopyPage from "./clientCopyPage";
 import type { WindowAsk, wiredHomeUpdates as WiredHomeUpdates } from "./homeUpdateWired";
 import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
@@ -30,6 +37,14 @@ import type * as UbuntuNowTrace from "./ubuntuNowTrace";
  */
 const emulateReducedMotion: BrowserCommand<[ReducedMotion]> = async (context, reducedMotion) => {
   await context.page.emulateMedia({ reducedMotion });
+};
+
+/**
+ * Puts the display's light or dark setting back to the browser's own, which a
+ * file that drew a page in each scheme (`cardExportPage`) leaves emulated.
+ */
+const resetColorScheme: BrowserCommand<[]> = async (context) => {
+  await context.page.emulateMedia({ colorScheme: null });
 };
 
 /**
@@ -338,6 +353,23 @@ const readerApprovalCardBody: BrowserCommand<[asks: WriteAsk[], joined: string[]
 };
 
 /**
+ * One card's export page drawn by the host's own export in this process
+ * (./cardExportPage.ts), with the display set to the scheme asked for, as a
+ * person's Mac sets it; the page follows it with no script.
+ */
+const cardExportPage: BrowserCommand<[card: CardExportSeed, scheme: "light" | "dark"]> = async (
+  context,
+  card,
+  scheme,
+) => {
+  await context.page.emulateMedia({ colorScheme: scheme });
+  const made = await context.project.import<typeof CardExportPage>(
+    join(context.project.config.root, "tests/helpers/cardExportPage.ts"),
+  );
+  return made.cardExportPage(card);
+};
+
+/**
  * A client copy page drawn by the host's own export in this process
  * (./clientCopyPage.ts): the page pins its script by a hash Node computes, and
  * the export reads real stores and verified picture files.
@@ -459,6 +491,7 @@ const ubuntuNowTrace: BrowserCommand<[op: string, ...args: unknown[]]> = async (
 
 export const browserCommands = {
   emulateReducedMotion,
+  resetColorScheme,
   evaluateInFrame,
   holdTouchInFrame,
   dragAcrossWordsInFrame,
@@ -474,6 +507,7 @@ export const browserCommands = {
   readerApprovalCardBody,
   secretUseCardBody,
   clientCopyPage,
+  cardExportPage,
   homeUpdateInstall,
   letGoCardTrace,
   ubuntuNowTrace,

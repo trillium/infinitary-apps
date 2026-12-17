@@ -29308,6 +29308,161 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Decline`;
   }
+  function cardExportAnswerInApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للرد، افتح هذه البطاقة في Infinitary.`;
+      case "de":
+        return `Zum Antworten öffne diese Karte in Infinitary.`;
+      case "es":
+        return `Para responder, abre esta tarjeta en Infinitary.`;
+      case "fr":
+        return `Pour répondre, ouvrez cette carte dans Infinitary.`;
+      case "ja":
+        return `回答するには、Infinitary でこのカードを開いてください。`;
+      case "ko":
+        return `답하려면 Infinitary에서 이 카드를 여세요.`;
+      case "pt-BR":
+        return `Para responder, abra este cartão no Infinitary.`;
+      case "ru":
+        return `Чтобы ответить, откройте эту карточку в Infinitary.`;
+      case "vi":
+        return `Để trả lời, hãy mở thẻ này trong Infinitary.`;
+      case "zh-Hans":
+        return `如需回答，请在 Infinitary 中打开这张卡片。`;
+      case "zh-Hant":
+        return `如需回答，請在 Infinitary 中開啟這張卡片。`;
+      case "en-XA":
+        return `[Ţö áñšŵéŕ, öþéñ ţĥîš çáŕð îñ Îñƒîñîţáŕý. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To answer, open this card in Infinitary.‬`;
+    }
+    return `To answer, open this card in Infinitary.`;
+  }
+  function cardExportDefault() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقترح`;
+      case "de":
+        return `Vorgeschlagen`;
+      case "es":
+        return `Sugerido`;
+      case "fr":
+        return `Suggéré`;
+      case "ja":
+        return `おすすめ`;
+      case "ko":
+        return `추천`;
+      case "pt-BR":
+        return `Sugerido`;
+      case "ru":
+        return `Предложено`;
+      case "vi":
+        return `Đề xuất`;
+      case "zh-Hans":
+        return `建议`;
+      case "zh-Hant":
+        return `建議`;
+      case "en-XA":
+        return `[Šûĝĝéšţéð ~~~]`;
+      case "ar-XB":
+        return `‮Suggested‬`;
+    }
+    return `Suggested`;
+  }
+  function cardExportFromCrewmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من فرد من الطاقم`;
+      case "de":
+        return `Von einem Crewmitglied`;
+      case "es":
+        return `De un tripulante`;
+      case "fr":
+        return `D’un équipier`;
+      case "ja":
+        return `乗組員から`;
+      case "ko":
+        return `선원이 보냄`;
+      case "pt-BR":
+        return `De um tripulante`;
+      case "ru":
+        return `От члена экипажа`;
+      case "vi":
+        return `Từ một thủy thủ`;
+      case "zh-Hans":
+        return `来自船员`;
+      case "zh-Hant":
+        return `來自船員`;
+      case "en-XA":
+        return `[Ƒŕöɱ á çŕéŵɱáţé ~~~~~]`;
+      case "ar-XB":
+        return `‮From a crewmate‬`;
+    }
+    return `From a crewmate`;
+  }
+  function cardExportFromFirstmate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من نائب القبطان`;
+      case "de":
+        return `Vom ersten Offizier`;
+      case "es":
+        return `Del primer oficial`;
+      case "fr":
+        return `Du second`;
+      case "ja":
+        return `一等航海士から`;
+      case "ko":
+        return `일등항해사가 보냄`;
+      case "pt-BR":
+        return `Do imediato`;
+      case "ru":
+        return `От старпома`;
+      case "vi":
+        return `Từ thuyền phó`;
+      case "zh-Hans":
+        return `来自大副`;
+      case "zh-Hant":
+        return `來自大副`;
+      case "en-XA":
+        return `[Ƒŕöɱ ţĥé ƒîŕšţ ɱáţé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮From the first mate‬`;
+    }
+    return `From the first mate`;
+  }
+  function cardExportFromHost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من Infinitary`;
+      case "de":
+        return `Von Infinitary`;
+      case "es":
+        return `De Infinitary`;
+      case "fr":
+        return `D’Infinitary`;
+      case "ja":
+        return `Infinitary から`;
+      case "ko":
+        return `Infinitary가 보냄`;
+      case "pt-BR":
+        return `Do Infinitary`;
+      case "ru":
+        return `От Infinitary`;
+      case "vi":
+        return `Từ Infinitary`;
+      case "zh-Hans":
+        return `来自 Infinitary`;
+      case "zh-Hant":
+        return `來自 Infinitary`;
+      case "en-XA":
+        return `[Ƒŕöɱ Îñƒîñîţáŕý ~~~~~]`;
+      case "ar-XB":
+        return `‮From Infinitary‬`;
+    }
+    return `From Infinitary`;
+  }
   function cardFileInChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -214104,6 +214259,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardCrewmateSendFailed,
     cardCrewmateSurface,
     cardDecline,
+    cardExportAnswerInApp,
+    cardExportDefault,
+    cardExportFromCrewmate,
+    cardExportFromFirstmate,
+    cardExportFromHost,
     cardFileInChange,
     cardFileInFolder,
     cardFileLabel,
@@ -220278,6 +220438,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardCrewmateSendFailed": [],
     "cardCrewmateSurface": [],
     "cardDecline": [],
+    "cardExportAnswerInApp": [],
+    "cardExportDefault": [],
+    "cardExportFromCrewmate": [],
+    "cardExportFromFirstmate": [],
+    "cardExportFromHost": [],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
     "cardFileLabel": [],

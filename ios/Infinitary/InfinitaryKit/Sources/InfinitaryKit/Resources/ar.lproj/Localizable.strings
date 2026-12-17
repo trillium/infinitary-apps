@@ -766,6 +766,11 @@
 "cardCrewmateSendFailed" = "تعذّر إرسال هذا السطر الآن.";
 "cardCrewmateSurface" = "فرد الطاقم";
 "cardDecline" = "رفض";
+"cardExportAnswerInApp" = "للرد، افتح هذه البطاقة في Infinitary.";
+"cardExportDefault" = "مقترح";
+"cardExportFromCrewmate" = "من فرد من الطاقم";
+"cardExportFromFirstmate" = "من نائب القبطان";
+"cardExportFromHost" = "من Infinitary";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
 "cardFileLabel" = "ملف";

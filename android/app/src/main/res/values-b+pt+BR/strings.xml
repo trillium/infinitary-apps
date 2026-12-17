@@ -968,6 +968,11 @@
     <string name="cardCrewmateSendFailed">Não foi possível enviar esta linha agora.</string>
     <string name="cardCrewmateSurface">Tripulante</string>
     <string name="cardDecline">Recusar</string>
+    <string name="cardExportAnswerInApp">Para responder, abra este cartão no Infinitary.</string>
+    <string name="cardExportDefault">Sugerido</string>
+    <string name="cardExportFromCrewmate">De um tripulante</string>
+    <string name="cardExportFromFirstmate">Do imediato</string>
+    <string name="cardExportFromHost">Do Infinitary</string>
     <string name="cardFileInChange">na mudança</string>
     <string name="cardFileInFolder">salvo na pasta %1$s</string>
     <string name="cardFileLabel">Arquivo</string>

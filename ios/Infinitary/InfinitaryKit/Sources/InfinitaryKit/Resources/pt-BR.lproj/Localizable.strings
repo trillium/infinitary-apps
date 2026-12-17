@@ -766,6 +766,11 @@
 "cardCrewmateSendFailed" = "Não foi possível enviar esta linha agora.";
 "cardCrewmateSurface" = "Tripulante";
 "cardDecline" = "Recusar";
+"cardExportAnswerInApp" = "Para responder, abra este cartão no Infinitary.";
+"cardExportDefault" = "Sugerido";
+"cardExportFromCrewmate" = "De um tripulante";
+"cardExportFromFirstmate" = "Do imediato";
+"cardExportFromHost" = "Do Infinitary";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
 "cardFileLabel" = "Arquivo";

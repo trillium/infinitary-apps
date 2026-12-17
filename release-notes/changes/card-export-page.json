@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-export-page",
+      "reason": "A crew command and tool that write one card as a file when the crew or the first mate is asked to; no screen changes, and its docs page is docs/card-export.md."
+    }
+  ]
+}

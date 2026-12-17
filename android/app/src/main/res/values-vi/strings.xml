@@ -888,6 +888,11 @@
     <string name="cardCrewmateSendFailed">Không thể gửi dòng này ngay lúc này.</string>
     <string name="cardCrewmateSurface">Thủy thủ</string>
     <string name="cardDecline">Từ chối</string>
+    <string name="cardExportAnswerInApp">Để trả lời, hãy mở thẻ này trong Infinitary.</string>
+    <string name="cardExportDefault">Đề xuất</string>
+    <string name="cardExportFromCrewmate">Từ một thủy thủ</string>
+    <string name="cardExportFromFirstmate">Từ thuyền phó</string>
+    <string name="cardExportFromHost">Từ Infinitary</string>
     <string name="cardFileInChange">trong thay đổi</string>
     <string name="cardFileInFolder">đã lưu trong thư mục %1$s</string>
     <string name="cardFileLabel">Tệp</string>

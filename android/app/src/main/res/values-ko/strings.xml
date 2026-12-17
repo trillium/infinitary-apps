@@ -888,6 +888,11 @@
     <string name="cardCrewmateSendFailed">지금은 이 줄을 보낼 수 없어요.</string>
     <string name="cardCrewmateSurface">선원</string>
     <string name="cardDecline">거절</string>
+    <string name="cardExportAnswerInApp">답하려면 Infinitary에서 이 카드를 여세요.</string>
+    <string name="cardExportDefault">추천</string>
+    <string name="cardExportFromCrewmate">선원이 보냄</string>
+    <string name="cardExportFromFirstmate">일등항해사가 보냄</string>
+    <string name="cardExportFromHost">Infinitary가 보냄</string>
     <string name="cardFileInChange">변경에 포함됨</string>
     <string name="cardFileInFolder">%1$s 폴더에 저장됨</string>
     <string name="cardFileLabel">파일</string>

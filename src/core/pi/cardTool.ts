@@ -4,6 +4,7 @@ import {
   readerSheetItem,
 } from "@shared/allowanceReader";
 import { DiagramRefusedError, type DrawnDiagrams, drawCardDiagrams } from "@shared/cardDiagram";
+import type { ExportedCardPage } from "@shared/cardExport";
 import type { CardFile } from "@shared/cardFiles";
 import {
   CARD_PAGE_MAX_CARDS,
@@ -44,6 +45,7 @@ import { type Static, type TSchema, Type } from "typebox";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
 import { withoutBrowserActions } from "../browser/browserPolicy";
 import { browserCommand } from "../browser/commandWords";
+import { exportCardTo } from "../clientCopy/cardExport";
 import { cardMutationText } from "../orchestrator/cardMutationText";
 import {
   CARD_PARAMS,
@@ -1549,6 +1551,58 @@ export const GATHER_CARDS_TOOL = gatherCardsToolFor("tools");
 
 export function createGatherCardsTool(onGather: (input: GatherCardsInput) => string) {
   return bindTool(GATHER_CARDS_TOOL, { onGatherCards: onGather });
+}
+
+export const EXPORT_CARD_TOOL_NAME = "export_card";
+
+export function exportCardToolDescription(mode?: AppToolWordsMode): string {
+  // i18n-exempt: served to the model, never shown to a person
+  return [
+    "Write one card, open or closed, as one self-contained .html page inside your working folder: its title and sender, its body drawn as it was in the app in a frame that runs nothing, its pictures inlined, its stored diagrams as drawn, and its buttons as labels with the default marked beside a line that says to answer in Infinitary.",
+    `Name the card by its id, as ${appTool("emit_card", mode)} returned it or ${appTool("tasks", mode)} lists it, and the file with out.`,
+    "The page loads nothing and follows the viewer's light or dark scheme. It never holds the card's thread, the captain's typed answers, a path, a model or an account.",
+    "Exporting decides nothing: every choice stays the captain's, in Infinitary.",
+  ].join(" ");
+}
+
+/** export_card, shared by the Firstmate and every crewmate on both runtimes. */
+export function exportCardToolFor(mode?: AppToolWordsMode) {
+  return crewmateTool({
+    name: EXPORT_CARD_TOOL_NAME,
+    // i18n-exempt: the tool's name, served to the model
+    label: "Export card",
+    description: exportCardToolDescription(mode),
+    parameters: Type.Object({
+      card_id: Type.String({ minLength: 1 }),
+      out: Type.String({
+        minLength: 1,
+        // i18n-exempt: served to the model, never shown to a person
+        description: "The .html file to write, inside your working folder",
+      }),
+    }),
+    bind: ({ onExportCard, cwd }) =>
+      onExportCard &&
+      (async (params, signal) => {
+        // i18n-exempt: served to the model, never shown to a person
+        if (!cwd) throw new Error("This conversation has no working folder to write the page in.");
+        return {
+          text: await exportCardTo(
+            (input) => callWithSignal(onExportCard, [input], signal),
+            { cardId: params.card_id, out: params.out },
+            cwd,
+          ),
+        };
+      }),
+  });
+}
+
+export const EXPORT_CARD_TOOL = exportCardToolFor("tools");
+
+export function createExportCardTool(
+  onExport: (input: { cardId: string }) => ExportedCardPage,
+  cwd: string,
+) {
+  return bindTool(EXPORT_CARD_TOOL, { onExportCard: onExport, cwd });
 }
 
 export const CLOSE_CARD_TOOL = closeCardToolFor("tools");

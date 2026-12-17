@@ -1336,7 +1336,7 @@ describe("the Secrets command's disposable operation proof", () => {
     expect(macChannel.grant("mac-task", {}).env[AXI_BASH_ENV]).toBeUndefined();
   });
 
-  it("runs all 23 bridged app-tool verbs through the real launchers, blocks forged keys, enforces exit codes, and parks slow verbs", async () => {
+  it("runs all 24 bridged app-tool verbs through the real launchers, blocks forged keys, enforces exit codes, and parks slow verbs", async () => {
     // Intent: INF-9584 part 1 (command-bridge) — every verb through the real launcher,
     // forged key reaches nothing, refusals exit 1, malformed calls exit 2, slow verbs park.
     const channel = await openChannel();
@@ -1439,6 +1439,14 @@ describe("the Secrets command's disposable operation proof", () => {
         tool: "gather_cards",
         argv: ["--card-ids", "card-1", "--card-ids", "card-2", "--title", "Two to decide"],
         expected: { card_ids: ["card-1", "card-2"], title: "Two to decide" },
+      },
+      {
+        command: "infinitary-card-axi",
+        verb: "export",
+        tool: "export_card",
+        argv: ["card-1", "--out", "page.html"],
+        // The shell's own folder is where a relative path starts, which the host cannot know.
+        expected: { card_id: "card-1", out: join(process.cwd(), "page.html") },
       },
       {
         command: "infinitary-card-axi",
@@ -1632,7 +1640,7 @@ describe("the Secrets command's disposable operation proof", () => {
       },
     ];
 
-    expect(cases).toHaveLength(23);
+    expect(cases).toHaveLength(24);
 
     for (const c of cases) {
       calls.length = 0;

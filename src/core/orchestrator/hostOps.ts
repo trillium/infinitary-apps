@@ -1,4 +1,5 @@
 import { type GatherCardsInput, OPEN_CARD_PAGE_OP } from "@shared/cardPages";
+import type { ExportCardInput, ExportedCardPage } from "@shared/cardExport";
 import type {
   CardAnswer,
   DropTaskReview,
@@ -249,6 +250,10 @@ export class HostOps {
   private connectorConsent: ConnectorConsentHandler | null = null;
   private cardPages: CardPageHandler | null = null;
   private logPage: LogPageHandler | null = null;
+  private cardExport: {
+    page: (input: ExportCardInput) => ExportedCardPage;
+    folder: string;
+  } | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -275,6 +280,33 @@ export class HostOps {
   /** Refuses a press of Open the log before it closes its card: while the web view serves no page, or by words typed on a phone. */
   checkLogPress(effect: { op: string; arg?: string }): void {
     if (effect.op === OPEN_CARD_PAGE_OP && effect.arg === LOG_PAGE_CARD_ARG) this.logPage?.check();
+  }
+
+  /**
+   * The page of one card for `export_card` (docs/card-export.md), and the
+   * first mate's own folder, which is where its pages are written.
+   */
+  setCardExport(handler: {
+    page: (input: ExportCardInput) => ExportedCardPage;
+    folder: string;
+  }): void {
+    this.cardExport = handler;
+  }
+
+  /** The page of one card, for a task's crewmate or the first mate. */
+  exportCard(input: ExportCardInput): ExportedCardPage {
+    // i18n-exempt: served to the model, never shown to a person
+    return (
+      this.cardExport?.page(input) ?? {
+        text: "Card export is not available here.",
+        refused: "refused",
+      }
+    );
+  }
+
+  /** The folder the first mate's own exported pages are written in; empty where there is none. */
+  firstmateFolder(): string {
+    return this.cardExport?.folder ?? "";
   }
 
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */

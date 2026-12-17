@@ -1052,6 +1052,7 @@ async function program(args: AxiArguments, connection: CaptainConnection): Promi
     (view.connectors ?? []).map(rowOf);
   if (verb === "list") {
     const rows = programsIn(await read(connection, "program", "inf:integrations:list"));
+    // i18n-exempt: the command answers in English, as its usage line does
     return printed(
       args,
       listed(
@@ -1069,7 +1070,9 @@ async function program(args: AxiArguments, connection: CaptainConnection): Promi
   if (!name) invalid(`${verb} takes a program's name`, [`Usage: ${C} ${PROGRAM_USAGE}`]);
   const rowIn = (view: { connectors?: ConnectorServiceView[] }) => {
     const found = programsIn(view).find((one) => one.name === name);
+    // i18n-exempt: the command answers in English, as its usage line does
     if (!found) throw new AxiError(`No program ${name}`, "REFUSED", [`${C} program list`]);
+    // i18n-exempt: the command answers in English, as its usage line does
     return printed(args, found, [
       verb === "clear"
         ? `${C} program allow ${name} <ability or consent>`
@@ -1079,8 +1082,8 @@ async function program(args: AxiArguments, connection: CaptainConnection): Promi
   if (verb === "show") return rowIn(await read(connection, "program", "inf:integrations:list"));
   const unknown = names.filter((one) => !(ALLOWED_NAMES as readonly string[]).includes(one));
   if (unknown.length > 0 || (verb === "clear" && names.length === 0))
+    // i18n-exempt: the command answers in English, as its usage line does
     invalid(
-      // i18n-exempt: the command answers in English, as its usage line does
       unknown.length > 0
         ? `No ability or consent is called ${unknown.join(" or ")}, so nothing changed`
         : "clear takes the abilities and consents to take away",

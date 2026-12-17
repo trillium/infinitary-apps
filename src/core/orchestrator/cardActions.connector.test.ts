@@ -246,7 +246,7 @@ describe("a connected service pressing a consent", () => {
       const refused = asTheConnector("granting-service", holding("merge", "discard", "app"), () =>
         h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
       );
-      expect(refused).toContain("stop");
+      expect(refused).toContain("holds no stop grant");
       expect(h.tasks.get(taskId)?.status).toBe("active");
 
       const allowed = asTheConnector("granting-service", holding(grant), () =>

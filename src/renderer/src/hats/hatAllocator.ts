@@ -65,9 +65,18 @@ function carried(before: Kept, text: string): Map<number, number> {
   )
     suffix += 1;
   const moved = new Map<number, number>();
+  const shift = text.length - old.length;
+  // Lines after the edit come first: a line that starts where the edit ends, as after Enter
+  // at the end of a line, goes on to its new start, never stays on the blank line before it.
   for (const [base, slot] of before.slots) {
+    const at = base + shift;
+    if (base >= old.length - suffix && (at === 0 || text[at - 1] === "\n")) moved.set(at, slot);
+  }
+  const taken = new Set(moved.values());
+  for (const [base, slot] of before.slots) {
+    if (taken.has(slot)) continue;
     if (base <= prefix) moved.set(base, slot);
-    else if (base > old.length - suffix) moved.set(base + text.length - old.length, slot);
+    else if (base > old.length - suffix) moved.set(base + shift, slot);
   }
   return moved;
 }

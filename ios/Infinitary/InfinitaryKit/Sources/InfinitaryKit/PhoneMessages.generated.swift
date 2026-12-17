@@ -3139,6 +3139,18 @@ public enum PhoneMessages {
     public static func `phoneReadSettingHint`() -> String { PhoneWords.format("phoneReadSettingHint", []) }
     public static func `phoneReadSpeed`(`rate`: String) -> String { PhoneWords.format("phoneReadSpeed", [`rate`]) }
     public static func `phoneReadStop`() -> String { PhoneWords.format("phoneReadStop", []) }
+    public static func `phoneReadVoice`() -> String { PhoneWords.format("phoneReadVoice", []) }
+    public static func `phoneReadVoiceCancel`() -> String { PhoneWords.format("phoneReadVoiceCancel", []) }
+    public static func `phoneReadVoiceDelete`() -> String { PhoneWords.format("phoneReadVoiceDelete", []) }
+    public static func `phoneReadVoiceDownload`(`size`: String) -> String { PhoneWords.format("phoneReadVoiceDownload", [`size`]) }
+    public static func `phoneReadVoiceDownloading`(`percent`: String) -> String { PhoneWords.format("phoneReadVoiceDownloading", [`percent`]) }
+    public static func `phoneReadVoiceFailedDownload`() -> String { PhoneWords.format("phoneReadVoiceFailedDownload", []) }
+    public static func `phoneReadVoiceFailedSetup`() -> String { PhoneWords.format("phoneReadVoiceFailedSetup", []) }
+    public static func `phoneReadVoiceFemale`() -> String { PhoneWords.format("phoneReadVoiceFemale", []) }
+    public static func `phoneReadVoiceHint`() -> String { PhoneWords.format("phoneReadVoiceHint", []) }
+    public static func `phoneReadVoiceMale`() -> String { PhoneWords.format("phoneReadVoiceMale", []) }
+    public static func `phoneReadVoicePhone`() -> String { PhoneWords.format("phoneReadVoicePhone", []) }
+    public static func `phoneReadVoicePreparing`() -> String { PhoneWords.format("phoneReadVoicePreparing", []) }
     public static func `phoneReadWord`() -> String { PhoneWords.format("phoneReadWord", []) }
     public static func `phoneRecordAttentionBlockedGuidance`() -> String { PhoneWords.format("phoneRecordAttentionBlockedGuidance", []) }
     public static func `phoneRecordAttentionDependencyDropped`() -> String { PhoneWords.format("phoneRecordAttentionDependencyDropped", []) }
@@ -10331,6 +10343,18 @@ extension PhoneWords {
         "phoneReadSettingHint": [],
         "phoneReadSpeed": ["rate"],
         "phoneReadStop": [],
+        "phoneReadVoice": [],
+        "phoneReadVoiceCancel": [],
+        "phoneReadVoiceDelete": [],
+        "phoneReadVoiceDownload": ["size"],
+        "phoneReadVoiceDownloading": ["percent"],
+        "phoneReadVoiceFailedDownload": [],
+        "phoneReadVoiceFailedSetup": [],
+        "phoneReadVoiceFemale": [],
+        "phoneReadVoiceHint": [],
+        "phoneReadVoiceMale": [],
+        "phoneReadVoicePhone": [],
+        "phoneReadVoicePreparing": [],
         "phoneReadWord": [],
         "phoneRecordAttentionBlockedGuidance": [],
         "phoneRecordAttentionDependencyDropped": [],

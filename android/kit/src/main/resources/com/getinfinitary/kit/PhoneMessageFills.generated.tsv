@@ -3133,6 +3133,18 @@ phoneReadSetting
 phoneReadSettingHint		
 phoneReadSpeed	rate	
 phoneReadStop		
+phoneReadVoice		
+phoneReadVoiceCancel		
+phoneReadVoiceDelete		
+phoneReadVoiceDownload	size	
+phoneReadVoiceDownloading	percent	
+phoneReadVoiceFailedDownload		
+phoneReadVoiceFailedSetup		
+phoneReadVoiceFemale		
+phoneReadVoiceHint		
+phoneReadVoiceMale		
+phoneReadVoicePhone		
+phoneReadVoicePreparing		
 phoneReadWord		
 phoneRecordAttentionBlockedGuidance		
 phoneRecordAttentionDependencyDropped		

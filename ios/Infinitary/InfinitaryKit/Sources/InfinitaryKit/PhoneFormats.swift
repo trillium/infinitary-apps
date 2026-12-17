@@ -24,6 +24,11 @@ public enum PhoneFormats {
         number.formatted(.number.locale(locale).grouping(.never).precision(.fractionLength(0...2)))
     }
 
+    /// A fraction of one as a whole percent, in the phone's own way of writing it: `40%`, `40 %` on a German phone.
+    public static func percent(_ fraction: Double, locale: Locale = locale) -> String {
+        fraction.formatted(.percent.locale(locale).precision(.fractionLength(0)))
+    }
+
     /// A short age beside a fact, as the feed writes it: `now`, `5m`, `2h`, `3d` (`feedRelativeAge`, src/shared/relativeAge.ts).
     public static func relativeAge(_ at: Double, now: Double, locale: Locale = locale) -> String {
         let seconds = Int((max(0, now - at) / 1000).rounded(.down))

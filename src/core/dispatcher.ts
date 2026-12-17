@@ -1383,6 +1383,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.remove(name);
       return services.integrations.changed();
     },
+    "inf:connector:answer-link": async (name, how, base) => ({
+      address: await services.connector.answers.link(name, how, base),
+    }),
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 

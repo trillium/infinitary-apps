@@ -39213,6 +39213,379 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why only you: ${reason}`;
   }
+  function clientAnswerAll() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل القرارات`;
+      case "de":
+        return `Alle Entscheidungen`;
+      case "es":
+        return `Todas las decisiones`;
+      case "fr":
+        return `Toutes les décisions`;
+      case "ja":
+        return `すべての判断`;
+      case "ko":
+        return `모든 결정`;
+      case "pt-BR":
+        return `Todas as decisões`;
+      case "ru":
+        return `Все решения`;
+      case "vi":
+        return `Tất cả quyết định`;
+      case "zh-Hans":
+        return `所有决定`;
+      case "zh-Hant":
+        return `所有決定`;
+      case "en-XA":
+        return `[Åļļ ðéçîšîöñš ~~~~~]`;
+      case "ar-XB":
+        return `‮All decisions‬`;
+    }
+    return `All decisions`;
+  }
+  function clientAnswerChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّر هذا القرار قبل وصول إجابتك، لذلك لم يُرسل شيء. اقرأه مرة أخرى وأجب مرة أخرى.`;
+      case "de":
+        return `Diese Entscheidung hat sich geändert, bevor deine Antwort ankam, daher wurde nichts gesendet. Lies sie noch einmal und antworte erneut.`;
+      case "es":
+        return `Esta decisión cambió antes de que llegara tu respuesta, así que no se envió nada. Léela de nuevo y responde otra vez.`;
+      case "fr":
+        return `Cette décision a changé avant l'arrivée de votre réponse, rien n'a donc été envoyé. Relisez-la et répondez à nouveau.`;
+      case "ja":
+        return `回答が届く前にこの判断が変わったため、何も送信されていません。もう一度読んで、回答し直してください。`;
+      case "ko":
+        return `답변이 도착하기 전에 이 결정이 바뀌어 아무것도 전송되지 않았습니다. 다시 읽고 한 번 더 답해 주세요.`;
+      case "pt-BR":
+        return `Esta decisão mudou antes de sua resposta chegar, então nada foi enviado. Leia de novo e responda mais uma vez.`;
+      case "ru":
+        return `Это решение изменилось до того, как пришёл ваш ответ, поэтому ничего не отправлено. Прочитайте его снова и ответьте ещё раз.`;
+      case "vi":
+        return `Quyết định này đã thay đổi trước khi câu trả lời của bạn đến nơi, nên chưa có gì được gửi. Hãy đọc lại và trả lời một lần nữa.`;
+      case "zh-Hans":
+        return `在你的回答送达之前，这个决定已经变化，所以没有发送任何内容。请重新阅读后再回答一次。`;
+      case "zh-Hant":
+        return `在你的回答送達之前，這個決定已經變更，所以沒有傳送任何內容。請重新閱讀後再回答一次。`;
+      case "en-XA":
+        return `[Ţĥîš ðéçîšîöñ çĥáñĝéð ƀéƒöŕé ýöûŕ áñšŵéŕ áŕŕîṽéð, šö ñöţĥîñĝ ŵáš šéñţ. Ŕéáð îţ áĝáîñ áñð áñšŵéŕ öñçé ɱöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This decision changed before your answer arrived, so nothing was sent. Read it again and answer once more.‬`;
+    }
+    return `This decision changed before your answer arrived, so nothing was sent. Read it again and answer once more.`;
+  }
+  function clientAnswerEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء ينتظرك الآن.`;
+      case "de":
+        return `Im Moment wartet nichts auf dich.`;
+      case "es":
+        return `Ahora mismo no hay nada esperándote.`;
+      case "fr":
+        return `Rien ne vous attend pour le moment.`;
+      case "ja":
+        return `現在、お待ちしている判断はありません。`;
+      case "ko":
+        return `지금은 기다리는 결정이 없습니다.`;
+      case "pt-BR":
+        return `Nada está esperando por você agora.`;
+      case "ru":
+        return `Сейчас вас ничего не ждёт.`;
+      case "vi":
+        return `Hiện chưa có gì đang chờ bạn.`;
+      case "zh-Hans":
+        return `目前没有等你处理的事项。`;
+      case "zh-Hant":
+        return `目前沒有等你處理的事項。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ îš ŵáîţîñĝ ƒöŕ ýöû ŕîĝĥţ ñöŵ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing is waiting for you right now.‬`;
+    }
+    return `Nothing is waiting for you right now.`;
+  }
+  function clientAnswerFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يتم الإرسال ولم يُرسل شيء. راجع إجاباتك وحاول مرة أخرى.`;
+      case "de":
+        return `Das hat nicht geklappt, und es wurde nichts gesendet. Prüfe deine Antworten und versuche es erneut.`;
+      case "es":
+        return `No se pudo enviar y no se envió nada. Revisa tus respuestas e inténtalo de nuevo.`;
+      case "fr":
+        return `Cela n'a pas abouti et rien n'a été envoyé. Vérifiez vos réponses et réessayez.`;
+      case "ja":
+        return `送信できず、何も送られていません。回答を確認して、もう一度お試しください。`;
+      case "ko":
+        return `전송되지 않았고 아무것도 보내지 않았습니다. 답변을 확인하고 다시 시도해 주세요.`;
+      case "pt-BR":
+        return `Não deu certo e nada foi enviado. Confira suas respostas e tente de novo.`;
+      case "ru":
+        return `Не получилось, и ничего не отправлено. Проверьте ответы и попробуйте снова.`;
+      case "vi":
+        return `Không gửi được và chưa có gì được gửi đi. Hãy kiểm tra câu trả lời rồi thử lại.`;
+      case "zh-Hans":
+        return `没有成功，也没有发送任何内容。请检查你的回答后重试。`;
+      case "zh-Hant":
+        return `沒有成功，也沒有傳送任何內容。請檢查你的回答後重試。`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ ĝö ţĥŕöûĝĥ, áñð ñöţĥîñĝ ŵáš šéñţ. Çĥéçķ ýöûŕ áñšŵéŕš áñð ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not go through, and nothing was sent. Check your answers and try again.‬`;
+    }
+    return `That did not go through, and nothing was sent. Check your answers and try again.`;
+  }
+  function clientAnswerNotFound() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير موجود`;
+      case "de":
+        return `Nicht gefunden`;
+      case "es":
+        return `No encontrado`;
+      case "fr":
+        return `Introuvable`;
+      case "ja":
+        return `見つかりません`;
+      case "ko":
+        return `찾을 수 없음`;
+      case "pt-BR":
+        return `Não encontrado`;
+      case "ru":
+        return `Не найдено`;
+      case "vi":
+        return `Không tìm thấy`;
+      case "zh-Hans":
+        return `未找到`;
+      case "zh-Hant":
+        return `找不到`;
+      case "en-XA":
+        return `[Ñöţ ƒöûñð ~~~]`;
+      case "ar-XB":
+        return `‮Not found‬`;
+    }
+    return `Not found`;
+  }
+  function clientAnswerOwnerOnly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن لأحد غير الشخص الذي شارك هذه الصفحة أن يضغط هذا الزر.`;
+      case "de":
+        return `Nur die Person, die diese Seite geteilt hat, kann diese Schaltfläche drücken.`;
+      case "es":
+        return `Solo la persona que compartió esta página puede pulsar este botón.`;
+      case "fr":
+        return `Seule la personne qui a partagé cette page peut appuyer sur ce bouton.`;
+      case "ja":
+        return `このボタンを押せるのは、このページを共有した本人だけです。`;
+      case "ko":
+        return `이 페이지를 공유한 사람만 이 버튼을 누를 수 있습니다.`;
+      case "pt-BR":
+        return `Só quem compartilhou esta página pode apertar este botão.`;
+      case "ru":
+        return `Эту кнопку может нажать только тот, кто поделился этой страницей.`;
+      case "vi":
+        return `Chỉ người đã chia sẻ trang này mới bấm được nút này.`;
+      case "zh-Hans":
+        return `只有分享此页面的人才能按这个按钮。`;
+      case "zh-Hant":
+        return `只有分享此頁面的人才能按這個按鈕。`;
+      case "en-XA":
+        return `[Öñļý ţĥé þéŕšöñ ŵĥö šĥáŕéð ţĥîš þáĝé çáñ þŕéšš ţĥîš ƀûţţöñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only the person who shared this page can press this button.‬`;
+    }
+    return `Only the person who shared this page can press this button.`;
+  }
+  function clientAnswerRequired() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مطلوب`;
+      case "de":
+        return `erforderlich`;
+      case "es":
+        return `obligatorio`;
+      case "fr":
+        return `obligatoire`;
+      case "ja":
+        return `必須`;
+      case "ko":
+        return `필수`;
+      case "pt-BR":
+        return `obrigatório`;
+      case "ru":
+        return `обязательно`;
+      case "vi":
+        return `bắt buộc`;
+      case "zh-Hans":
+        return `必填`;
+      case "zh-Hant":
+        return `必填`;
+      case "en-XA":
+        return `[ŕéǫûîŕéð ~~~]`;
+      case "ar-XB":
+        return `‮required‬`;
+    }
+    return `required`;
+  }
+  function clientAnswerSent(input2) {
+    const choice = input2.choice;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم الإرسال: ${choice}.`;
+      case "de":
+        return `Gesendet: ${choice}.`;
+      case "es":
+        return `Enviado: ${choice}.`;
+      case "fr":
+        return `Envoyé : ${choice}.`;
+      case "ja":
+        return `送信しました: ${choice}`;
+      case "ko":
+        return `전송됨: ${choice}`;
+      case "pt-BR":
+        return `Enviado: ${choice}.`;
+      case "ru":
+        return `Отправлено: ${choice}.`;
+      case "vi":
+        return `Đã gửi: ${choice}.`;
+      case "zh-Hans":
+        return `已发送：${choice}`;
+      case "zh-Hant":
+        return `已傳送：${choice}`;
+      case "en-XA":
+        return `[Šéñţ: ${choice}. ~~~]`;
+      case "ar-XB":
+        return `‮Sent: ‬${choice}‮.‬`;
+    }
+    return `Sent: ${choice}.`;
+  }
+  function clientAnswerSomethingElse() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `شيء آخر`;
+      case "de":
+        return `Etwas anderes`;
+      case "es":
+        return `Otra cosa`;
+      case "fr":
+        return `Autre chose`;
+      case "ja":
+        return `その他`;
+      case "ko":
+        return `기타`;
+      case "pt-BR":
+        return `Outra coisa`;
+      case "ru":
+        return `Другое`;
+      case "vi":
+        return `Khác`;
+      case "zh-Hans":
+        return `其他`;
+      case "zh-Hant":
+        return `其他`;
+      case "en-XA":
+        return `[Šöɱéţĥîñĝ éļšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Something else‬`;
+    }
+    return `Something else`;
+  }
+  function clientAnswerTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قرارات تنتظرك`;
+      case "de":
+        return `Entscheidungen, die auf dich warten`;
+      case "es":
+        return `Decisiones que te esperan`;
+      case "fr":
+        return `Décisions qui vous attendent`;
+      case "ja":
+        return `お待ちしている判断`;
+      case "ko":
+        return `기다리는 결정`;
+      case "pt-BR":
+        return `Decisões esperando por você`;
+      case "ru":
+        return `Решения, которые вас ждут`;
+      case "vi":
+        return `Các quyết định đang chờ bạn`;
+      case "zh-Hans":
+        return `等你处理的决定`;
+      case "zh-Hant":
+        return `等你處理的決定`;
+      case "en-XA":
+        return `[Ðéçîšîöñš ŵáîţîñĝ ƒöŕ ýöû ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Decisions waiting for you‬`;
+    }
+    return `Decisions waiting for you`;
+  }
+  function clientAnswerWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كلماتك، إن أردت إضافة شيء`;
+      case "de":
+        return `Deine Worte, falls du etwas hinzufügen möchtest`;
+      case "es":
+        return `Tus palabras, si quieres añadir alguna`;
+      case "fr":
+        return `Vos mots, si vous souhaitez en ajouter`;
+      case "ja":
+        return `補足があればご記入ください`;
+      case "ko":
+        return `덧붙일 말이 있다면 적어 주세요`;
+      case "pt-BR":
+        return `Suas palavras, se quiser acrescentar algo`;
+      case "ru":
+        return `Ваши слова, если хотите что-то добавить`;
+      case "vi":
+        return `Lời của bạn, nếu muốn thêm`;
+      case "zh-Hans":
+        return `如需补充，请写下你的话`;
+      case "zh-Hant":
+        return `如需補充，請寫下你的話`;
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕðš, îƒ ýöû ŵáñţ ţö áðð áñý ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your words, if you want to add any‬`;
+    }
+    return `Your words, if you want to add any`;
+  }
+  function clientAnswerYours() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجابتك`;
+      case "de":
+        return `Deine Antwort`;
+      case "es":
+        return `Tu respuesta`;
+      case "fr":
+        return `Votre réponse`;
+      case "ja":
+        return `あなたの回答`;
+      case "ko":
+        return `내 답변`;
+      case "pt-BR":
+        return `Sua resposta`;
+      case "ru":
+        return `Ваш ответ`;
+      case "vi":
+        return `Câu trả lời của bạn`;
+      case "zh-Hans":
+        return `你的回答`;
+      case "zh-Hant":
+        return `你的回答`;
+      case "en-XA":
+        return `[Ýöûŕ áñšŵéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮Your answer‬`;
+    }
+    return `Your answer`;
+  }
   function clientCopyAnswers(input2) {
     const answers = input2.answers;
     switch (currentLanguage()) {
@@ -118213,6 +118586,285 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Talk to your first mate and your crew‬`;
     }
     return `Talk to your first mate and your crew`;
+  }
+  function settingsConnectorAnswerBase() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد`;
+      case "de":
+        return `Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden`;
+      case "es":
+        return `Dirección pública que llega a este ordenador, si tienes una`;
+      case "fr":
+        return `Adresse publique qui atteint cet ordinateur, si vous en avez une`;
+      case "ja":
+        return `このコンピューターに届く公開アドレス（ある場合）`;
+      case "ko":
+        return `이 컴퓨터에 닿는 공개 주소(있는 경우)`;
+      case "pt-BR":
+        return `Endereço público que chega a este computador, se houver`;
+      case "ru":
+        return `Публичный адрес, который ведёт на этот компьютер, если он есть`;
+      case "vi":
+        return `Địa chỉ công khai dẫn tới máy tính này, nếu có`;
+      case "zh-Hans":
+        return `能访问这台电脑的公开地址（如有）`;
+      case "zh-Hant":
+        return `能連到這台電腦的公開位址（如有）`;
+      case "en-XA":
+        return `[Þûƀļîç áððŕéšš ţĥáţ ŕéáçĥéš ţĥîš çöɱþûţéŕ, îƒ ýöû ĥáṽé öñé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Public address that reaches this computer, if you have one‬`;
+    }
+    return `Public address that reaches this computer, if you have one`;
+  }
+  function settingsConnectorAnswerCopied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم نسخ الرابط`;
+      case "de":
+        return `Link kopiert`;
+      case "es":
+        return `Enlace copiado`;
+      case "fr":
+        return `Lien copié`;
+      case "ja":
+        return `リンクをコピーしました`;
+      case "ko":
+        return `링크를 복사했습니다`;
+      case "pt-BR":
+        return `Link copiado`;
+      case "ru":
+        return `Ссылка скопирована`;
+      case "vi":
+        return `Đã sao chép liên kết`;
+      case "zh-Hans":
+        return `已复制链接`;
+      case "zh-Hant":
+        return `已複製連結`;
+      case "en-XA":
+        return `[Ļîñķ çöþîéð ~~~~]`;
+      case "ar-XB":
+        return `‮Link copied‬`;
+    }
+    return `Link copied`;
+  }
+  function settingsConnectorAnswerCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ الرابط`;
+      case "de":
+        return `Link kopieren`;
+      case "es":
+        return `Copiar enlace`;
+      case "fr":
+        return `Copier le lien`;
+      case "ja":
+        return `リンクをコピー`;
+      case "ko":
+        return `링크 복사`;
+      case "pt-BR":
+        return `Copiar link`;
+      case "ru":
+        return `Копировать ссылку`;
+      case "vi":
+        return `Sao chép liên kết`;
+      case "zh-Hans":
+        return `复制链接`;
+      case "zh-Hant":
+        return `複製連結`;
+      case "en-XA":
+        return `[Çöþý ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Copy link‬`;
+    }
+    return `Copy link`;
+  }
+  function settingsConnectorAnswerEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء الرابط`;
+      case "de":
+        return `Link beenden`;
+      case "es":
+        return `Terminar enlace`;
+      case "fr":
+        return `Terminer le lien`;
+      case "ja":
+        return `リンクを終了`;
+      case "ko":
+        return `링크 종료`;
+      case "pt-BR":
+        return `Encerrar link`;
+      case "ru":
+        return `Закрыть ссылку`;
+      case "vi":
+        return `Kết thúc liên kết`;
+      case "zh-Hans":
+        return `结束链接`;
+      case "zh-Hant":
+        return `結束連結`;
+      case "en-XA":
+        return `[Éñð ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮End link‬`;
+    }
+    return `End link`;
+  }
+  function settingsConnectorAnswerFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إنشاء الرابط أو نسخه.`;
+      case "de":
+        return `Der Link konnte nicht erstellt oder kopiert werden.`;
+      case "es":
+        return `No se pudo crear ni copiar el enlace.`;
+      case "fr":
+        return `Impossible de créer ou de copier le lien.`;
+      case "ja":
+        return `リンクを作成またはコピーできませんでした。`;
+      case "ko":
+        return `링크를 만들거나 복사하지 못했습니다.`;
+      case "pt-BR":
+        return `Não foi possível criar ou copiar o link.`;
+      case "ru":
+        return `Не удалось создать или скопировать ссылку.`;
+      case "vi":
+        return `Không thể tạo hoặc sao chép liên kết.`;
+      case "zh-Hans":
+        return `无法生成或复制链接。`;
+      case "zh-Hant":
+        return `無法產生或複製連結。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ɱáķé öŕ çöþý ţĥé ļîñķ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not make or copy the link.‬`;
+    }
+    return `Could not make or copy the link.`;
+  }
+  function settingsConnectorAnswerMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء رابط`;
+      case "de":
+        return `Link erstellen`;
+      case "es":
+        return `Crear enlace`;
+      case "fr":
+        return `Créer un lien`;
+      case "ja":
+        return `リンクを作成`;
+      case "ko":
+        return `링크 만들기`;
+      case "pt-BR":
+        return `Criar link`;
+      case "ru":
+        return `Создать ссылку`;
+      case "vi":
+        return `Tạo liên kết`;
+      case "zh-Hans":
+        return `生成链接`;
+      case "zh-Hant":
+        return `產生連結`;
+      case "en-XA":
+        return `[Ṁáķé ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮Make link‬`;
+    }
+    return `Make link`;
+  }
+  function settingsConnectorAnswerNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رابط جديد`;
+      case "de":
+        return `Neuer Link`;
+      case "es":
+        return `Enlace nuevo`;
+      case "fr":
+        return `Nouveau lien`;
+      case "ja":
+        return `新しいリンク`;
+      case "ko":
+        return `새 링크`;
+      case "pt-BR":
+        return `Novo link`;
+      case "ru":
+        return `Новая ссылка`;
+      case "vi":
+        return `Liên kết mới`;
+      case "zh-Hans":
+        return `新链接`;
+      case "zh-Hant":
+        return `新連結`;
+      case "en-XA":
+        return `[Ñéŵ ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮New link‬`;
+    }
+    return `New link`;
+  }
+  function settingsConnectorAnswerNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل من لديه الرابط يرى بطاقات هذا المشروع المفتوحة ويمكنه الضغط على أزرارها. الرابط الجديد ينهي القديم.`;
+      case "de":
+        return `Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.`;
+      case "es":
+        return `Quien tenga el enlace ve las tarjetas abiertas de este proyecto y puede pulsar sus botones. Un enlace nuevo termina el anterior.`;
+      case "fr":
+        return `Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuyer sur leurs boutons. Un nouveau lien termine l'ancien.`;
+      case "ja":
+        return `リンクを知っている人は、このプロジェクトの未処理カードを見て、そのボタンを押せます。新しいリンクを作ると古いリンクは無効になります。`;
+      case "ko":
+        return `링크가 있는 사람은 이 프로젝트의 열린 카드를 보고 버튼을 누를 수 있습니다. 새 링크를 만들면 이전 링크는 끝납니다.`;
+      case "pt-BR":
+        return `Quem tiver o link vê os cartões abertos deste projeto e pode apertar os botões deles. Um novo link encerra o anterior.`;
+      case "ru":
+        return `Каждый, у кого есть ссылка, видит открытые карточки этого проекта и может нажимать их кнопки. Новая ссылка закрывает прежнюю.`;
+      case "vi":
+        return `Ai có liên kết sẽ thấy các thẻ đang mở của dự án này và bấm được nút của chúng. Liên kết mới sẽ kết thúc liên kết cũ.`;
+      case "zh-Hans":
+        return `拿到链接的人可以看到此项目的待处理卡片，并按下其中的按钮。新链接会让旧链接失效。`;
+      case "zh-Hant":
+        return `拿到連結的人可以看到此專案的待處理卡片，並按下其中的按鈕。新連結會讓舊連結失效。`;
+      case "en-XA":
+        return `[Åñýöñé ŵîţĥ ţĥé ļîñķ šééš ţĥîš þŕöĵéçţ'š öþéñ çáŕðš áñð çáñ þŕéšš ţĥéîŕ ƀûţţöñš. Å ñéŵ ļîñķ éñðš ţĥé öļð öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Anyone with the link sees this project's open cards and can press their buttons. A new link ends the old one.‬`;
+    }
+    return `Anyone with the link sees this project's open cards and can press their buttons. A new link ends the old one.`;
+  }
+  function settingsConnectorAnswerPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صفحة الإجابات`;
+      case "de":
+        return `Antwortseite`;
+      case "es":
+        return `Página de respuestas`;
+      case "fr":
+        return `Page de réponses`;
+      case "ja":
+        return `回答ページ`;
+      case "ko":
+        return `답변 페이지`;
+      case "pt-BR":
+        return `Página de respostas`;
+      case "ru":
+        return `Страница ответов`;
+      case "vi":
+        return `Trang trả lời`;
+      case "zh-Hans":
+        return `回答页面`;
+      case "zh-Hant":
+        return `回答頁面`;
+      case "en-XA":
+        return `[Åñšŵéŕ þáĝé ~~~~]`;
+      case "ar-XB":
+        return `‮Answer page‬`;
+    }
+    return `Answer page`;
   }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
@@ -209376,6 +210028,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardUseSavedReset,
     cardUseSavedResets,
     cardWhyOnlyYou,
+    clientAnswerAll,
+    clientAnswerChanged,
+    clientAnswerEmpty,
+    clientAnswerFailed,
+    clientAnswerNotFound,
+    clientAnswerOwnerOnly,
+    clientAnswerRequired,
+    clientAnswerSent,
+    clientAnswerSomethingElse,
+    clientAnswerTitle,
+    clientAnswerWords,
+    clientAnswerYours,
     clientCopyAnswers,
     clientCopyChange,
     clientCopyChanges,
@@ -211713,6 +212377,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAbilityRun,
     settingsConnectorAbilityScreens,
     settingsConnectorAbilityTalk,
+    settingsConnectorAnswerBase,
+    settingsConnectorAnswerCopied,
+    settingsConnectorAnswerCopy,
+    settingsConnectorAnswerEnd,
+    settingsConnectorAnswerFailed,
+    settingsConnectorAnswerMake,
+    settingsConnectorAnswerNew,
+    settingsConnectorAnswerNote,
+    settingsConnectorAnswerPage,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -215369,6 +216042,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardUseSavedReset": [],
     "cardUseSavedResets": [],
     "cardWhyOnlyYou": ["reason"],
+    "clientAnswerAll": [],
+    "clientAnswerChanged": [],
+    "clientAnswerEmpty": [],
+    "clientAnswerFailed": [],
+    "clientAnswerNotFound": [],
+    "clientAnswerOwnerOnly": [],
+    "clientAnswerRequired": [],
+    "clientAnswerSent": ["choice"],
+    "clientAnswerSomethingElse": [],
+    "clientAnswerTitle": [],
+    "clientAnswerWords": [],
+    "clientAnswerYours": [],
     "clientCopyAnswers": ["answers"],
     "clientCopyChange": ["number"],
     "clientCopyChanges": [],
@@ -217706,6 +218391,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAbilityRun": [],
     "settingsConnectorAbilityScreens": [],
     "settingsConnectorAbilityTalk": [],
+    "settingsConnectorAnswerBase": [],
+    "settingsConnectorAnswerCopied": [],
+    "settingsConnectorAnswerCopy": [],
+    "settingsConnectorAnswerEnd": [],
+    "settingsConnectorAnswerFailed": [],
+    "settingsConnectorAnswerMake": [],
+    "settingsConnectorAnswerNew": [],
+    "settingsConnectorAnswerNote": [],
+    "settingsConnectorAnswerPage": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],

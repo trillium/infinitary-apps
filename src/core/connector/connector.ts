@@ -15,6 +15,7 @@ import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
 import { type ConnectorHost, ConnectorTools, ToolConflict, ToolRefused } from "./connectorTools";
 import { ConnectorGrantRefused } from "./grants";
+import { ConnectorAnswers } from "./homeAnswers";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
 
 /**
@@ -46,6 +47,8 @@ function reply(
 
 export type ConnectorOptions = ConnectorStoreOptions & {
   host: Omit<ConnectorHost, "dispatch">;
+  /** The app's own look, which a client's answer page is drawn in. */
+  style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
   raiseCard: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
   withdrawCard: (id: string) => void;
@@ -54,6 +57,8 @@ export type ConnectorOptions = ConnectorStoreOptions & {
 export class Connector {
   readonly store: ConnectorStore;
   readonly tools: ConnectorTools;
+  /** A client's private answer page (docs/connector.md, "A client's answer page"). */
+  readonly answers: ConnectorAnswers;
 
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
@@ -63,6 +68,10 @@ export class Connector {
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
       dispatch: (channel, args) => this.dispatcher(channel, args),
+    });
+    this.answers = new ConnectorAnswers(this.store, {
+      tools: this.tools,
+      style: options.style ?? (() => ""),
     });
   }
 

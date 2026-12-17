@@ -507,7 +507,17 @@
   font: inherit;
   font-size: var(--text-xs);
 }
-.fm-connector-tick select:focus-visible {
+.fm-connector-tick input[type="url"] {
+  color: var(--fg-1);
+  background: var(--surface-input);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  padding: 4px 10px;
+  font: inherit;
+  font-size: var(--text-xs);
+  min-inline-size: 16rem;
+}
+.fm-connector-tick :is(select, input[type="url"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }

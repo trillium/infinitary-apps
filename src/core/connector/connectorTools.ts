@@ -63,7 +63,7 @@ export class ToolConflict extends ToolRefused {
   }
 }
 
-type Card = {
+export type Card = {
   id: string;
   title: string;
   body: string;
@@ -178,7 +178,7 @@ function pastForClient(past: PastCard): Record<string, unknown> {
   };
 }
 
-function versionOf(card: Card): string {
+export function versionOf(card: Card): string {
   return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
 }
 
@@ -376,6 +376,15 @@ export class ConnectorTools {
             note: "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
           }),
     };
+  }
+
+  /**
+   * The open cards a client's answer page draws, through the same filter every
+   * client read goes through; undefined for a service that is not a client, so
+   * a page never draws a card for a service with no limit.
+   */
+  async answerCards(service: string): Promise<Card[] | undefined> {
+    return this.projectOf(service) === undefined ? undefined : this.cards(service);
   }
 
   /** The project a client is limited to, or undefined for a service with no limit. */

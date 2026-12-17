@@ -91,6 +91,35 @@ The host enforces the limit, never the program's own care:
 
 Removing the project from the service lifts the limit but leaves its abilities as the client had them, so the captain ticks the rest again.
 
+## A client's answer page
+
+A client the captain limited to one project can answer from a private web page instead of through a program (`src/core/connector/answerServer.ts`, `answerPage.ts`, `homeAnswers.ts`).
+In Settings, Integrations, a client's **Answer page** row makes a link (`inf:connector:answer-link`, with `make`, `copy` or `remove`), and **Make link** or **New link** puts the address on the clipboard at once, so the key is never drawn.
+A client has one key at most: a new link ends the old one, and lifting the project, removing the client or End link ends it.
+The key is 32 random bytes kept in `connector.json`, and a client's view says only whether it has one (`answerLink`).
+
+The page is the client's own tools, drawn:
+
+- The listener (`AnswerServer`) listens on loopback only, at port 47626 or a port the system picks, and only while some client holds a key.
+  It answers `/a/<key>/` and the paths under it: `c/<card id>` for a card (GET draws it, POST presses a button) and `p/<card id>/<picture>` for a picture the card's body names.
+- Every other request answers the same 404 whether the key was never made, replaced, ended or malformed, the client is paused or no longer limited, or the card or picture lies outside what the client reads.
+  A key is matched by its digest in constant time against every kept key, and nothing logs a request.
+- It holds no rule of its own about what a client reads or presses: it lists and finds cards through `ConnectorTools.answerCards`, which is the client's own filtered read, serves a picture through `card_media`, and presses through `choose`, so `connectorCardGate` and the version check apply as for a program.
+  A press acts at once and is marked From the client's name like any service's.
+- A card's body draws in a frame whose sandbox holds no script permission and whose own policy loads nothing but the page's pictures, as the client copy does (`docs/client-copy.md`).
+  The body's fields and buttons are hidden in the frame; the page draws the card's typed questions and buttons (`askedOf` and the card's own buttons) beside it, and draws a button only the captain's window presses, or one whose effect asks for consent, disabled; a consent button the card alone does not show (an allows-marked yes, a validation request's or a step card's buttons) is drawn pressable and ends in the owner-only refusal.
+  A card with no button draws no form.
+  Every question the card asks is drawn by its name, with its options, a Something else field where the card has one, and the card's own field as words; one the client leaves alone is sent as the window sends it untouched.
+- A press answers its card's new page, `Sent: <button>`, or says why nothing was sent: the card changed since the client read it (409), the button needs the captain's own press (403), or anything else (422); no refusal's own words are shown.
+  A form over 64 KiB, or of another kind than a urlencoded form, is refused (400).
+- A card whose questions exist only in its script has no typed question to draw: the client sees its words and buttons and the page sends no answers, so a default button that waits on a required question is held, as the window holds it.
+
+A client's address is the listener's own address on this computer unless the key was made with a public address, such as a TLS proxy's, which is kept with the key (`https`, or `http` on this computer's own address, with no credentials, query or fragment).
+A public address names the listener's own port, so a key that keeps one gets a link only while the listener is on that port: when it is taken and the listener runs on another, there is no link, and Settings says so.
+A new link with no address typed keeps the address already kept, a typed address the check rejects makes no link, and End link clears it.
+A key also ends when its client is moved to another project.
+Reaching the listener from outside is a step in front of it that this page does not take: a proxy on a server the captain runs, carried to this computer by their own relay, each hop keyed.
+
 ## Whose change it is
 
 `asTheConnector(service, holds, work)` (`askedFromTheCommand.ts`) runs a tool; `throughNow()` then marks what it records `connector:<service>` (`Through`, `src/shared/through.ts`), and the window draws From that name.

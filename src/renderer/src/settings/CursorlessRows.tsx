@@ -94,19 +94,15 @@ function Checks<K extends string>({
   );
 }
 
-function PercentRow({
-  id,
+function PercentField({
   title,
-  description,
   value,
   min,
   max,
   disabled,
   onSave,
 }: {
-  id: string;
   title: string;
-  description: string;
   value: number;
   min: number;
   max: number;
@@ -120,26 +116,19 @@ function PercentRow({
     if (Number.isFinite(parsed)) onSave(Math.min(max, Math.max(min, parsed)));
   };
   return (
-    <SettingRow
-      id={id}
-      title={title}
-      description={description}
-      control={
-        <input
-          type="number"
-          style={{ width: "calc(var(--space-6) * 3)" }}
-          aria-label={title}
-          min={min}
-          max={max}
-          disabled={disabled}
-          value={draft ?? String(value)}
-          onChange={(event) => setDraft(event.target.value)}
-          onBlur={commit}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") commit();
-          }}
-        />
-      }
+    <input
+      type="number"
+      style={{ width: "calc(var(--space-6) * 3)" }}
+      aria-label={title}
+      min={min}
+      max={max}
+      disabled={disabled}
+      value={draft ?? String(value)}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={commit}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") commit();
+      }}
     />
   );
 }
@@ -217,25 +206,35 @@ export function CursorlessRows() {
           />
         }
       />
-      <PercentRow
+      <SettingRow
         id="cursorless-size"
         title={m.settingsKeyboardCursorlessSize()}
         description={m.settingsKeyboardCursorlessSizeDescription()}
-        value={settings.sizeAdjustment}
-        min={-90}
-        max={300}
-        disabled={off}
-        onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
+        control={
+          <PercentField
+            title={m.settingsKeyboardCursorlessSize()}
+            value={settings.sizeAdjustment}
+            min={-90}
+            max={300}
+            disabled={off}
+            onSave={(sizeAdjustment) => write({ ...settings, sizeAdjustment })}
+          />
+        }
       />
-      <PercentRow
+      <SettingRow
         id="cursorless-height"
         title={m.settingsKeyboardCursorlessHeight()}
         description={m.settingsKeyboardCursorlessHeightDescription()}
-        value={settings.verticalOffset}
-        min={-100}
-        max={100}
-        disabled={off}
-        onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
+        control={
+          <PercentField
+            title={m.settingsKeyboardCursorlessHeight()}
+            value={settings.verticalOffset}
+            min={-100}
+            max={100}
+            disabled={off}
+            onSave={(verticalOffset) => write({ ...settings, verticalOffset })}
+          />
+        }
       />
     </div>
   );

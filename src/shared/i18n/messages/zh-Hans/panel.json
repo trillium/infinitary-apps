@@ -36,6 +36,7 @@
   "panelChangeFirstmateAccount": "大副的账号",
   "panelChangeFirstmateModel": "大副的模型",
   "panelChangeFont": "字体",
+  "panelChangeHats": "Cursorless 帽子设置",
   "panelChangeHomeMoveCancel": "取消记录的迁移",
   "panelChangeHomeOnly": "{setting}属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。",
   "panelChangeInboxLink": "关联收件箱",

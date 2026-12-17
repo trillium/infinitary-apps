@@ -188,6 +188,7 @@ A disconnected account, a row with no key saved, is seeded in the vault's own la
 
 The `browser` project draws in Chromium alone.
 A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
+What Enter does on a client's answer page, which its holder opens in any browser, is held in both engines the same way (`tests/client-answer-enter.test.ts`).
 
 ## The required typecheck
 

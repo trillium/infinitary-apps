@@ -776,7 +776,8 @@
         "!tests/phone-since-pass-git.test.ts",
         "!tests/intake-scripts.test.ts",
         "!tests/intake-replay-set.test.ts",
-        "!tests/tall-diagram-frames.test.ts"
+        "!tests/tall-diagram-frames.test.ts",
+        "!tests/client-answer-enter.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

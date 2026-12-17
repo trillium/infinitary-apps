@@ -713,7 +713,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["inf:accounts:custom:recheck"](accountId, deviceId),
 
-    "inf:cards:list": () => services.supervisor.cards.ended.stack().map(withoutDisabledBrowser),
+    "inf:cards:list": (options) =>
+      services.supervisor.cards.ended.stack(options).map(withoutDisabledBrowser),
 
     // INF-2553: a captain's choice or close goes out to every view before its
     // result does, so a view settling its prediction on the next snapshot

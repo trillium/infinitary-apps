@@ -23,6 +23,7 @@ import {
   cardActionSourceSchema,
   cardAnswersSchema,
   cardSchema,
+  cardsListOptionsSchema,
   cardsSnapshotSchema,
   cardThreadSchema,
   pastCardSchema,
@@ -39,7 +40,7 @@ export const cardChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([]),
+    request: z.tuple([cardsListOptionsSchema.optional()]),
     response: cardsSnapshotSchema,
   },
   // The last argument of act, close and reply is the shell's submission

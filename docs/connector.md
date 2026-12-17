@@ -94,9 +94,13 @@ With no argument, or with `task` alone, `cards` answers what it answered before 
 
 - **Open only unless asked.**
   A filter that names no `status` reads open cards only and its answer's `note` says so, except one that must match a task or a `closed` date, which reads both.
+- **A decision a run card lists.**
+  A filter also finds an open card an automation's run card lists in its place (`docs/automation.md`, "A run's card"), which `cards` with no filter leaves out, as the stack does.
+  `card` opens it by its `id`, and its own buttons answer it as its row on the run card does.
 - **Dates.**
   A day such as `2026-12-01` is the whole day on the home's own clock, and `after` and `before` both leave it out; a time carries its zone, such as `2026-12-01T09:30:00Z`.
 - **Last changed** is the newest of the card's raising, its revisions, presses and end, and the lines of its thread; someone seeing it changes nothing.
+- **An ended card's words** are the ones last written, so one revised unseen and then withdrawn is found by words that `card`, which shows the version last seen, may not show.
 - **Pages.**
   `limit` is 40 unless set and at most 80.
   When more cards match, `next_cursor` sent back as `cursor` with the same filter reads the next page; a cursor sent with another filter is refused.
@@ -107,7 +111,7 @@ With no argument, or with `task` alone, `cards` answers what it answered before 
   `filter`, `limit` and `cursor` do not go with `past` or with `task` beside the filter.
 
 `inf:cards:search` is the request (`CardSearch`, `src/core/orchestrator/cardSearch.ts`).
-It tests open cards as the stack draws them, and walks ended ones in the read-only record process (`selectEndedCards`, `src/core/storage/cardSelection.ts`) over the `cards_ended_order` index, reading a card's body, thread or task only when a condition needs it.
+It tests open cards as the stack draws them, with the ones a run card lists (`EndedCards.stack`), and walks ended ones in the read-only record process (`selectEndedCards`, `src/core/storage/cardSelection.ts`) over the `cards_ended_order` index, reading a card's body, thread or task only when a condition needs it.
 That process also answers task starts, so a walk over a long history stops after a tenth of a second and goes on in another read.
 
 ## Consents
@@ -211,9 +215,10 @@ The host enforces the limit, never the program's own care:
 - `ConnectorStore.tick` keeps a client's abilities at `CLIENT_ABILITIES` (`read`, `answer`) and its grants empty, and refuses ticks of any other ability or consent; a file edited to say otherwise is read back the same way.
 - `Connector` lists and `ConnectorTools.call` serves only `CLIENT_TOOLS`: `card`, `cards`, `card_media`, `choose` and `done`.
   Its `holds` answers false for every consent kind, so it is never given a grant.
-- An open card is read through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board; a past card is read through `pastOf`, which reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
+- An open card is read through `ConnectorTools.cards(service)`, which keeps the open cards whose `taskId` is a task of the project on the board, and by its id also one a run card lists in its place; a past card is read through `pastOf`, which reads a past card's task from the key index by the card's own task key, at any age, and keeps the card only when that task's id is the card's and its project is the client's.
   `cards` with a task lists only a task of the project and, of its cards, only the open ones `cards(service)` keeps and the past ones `pastOf` keeps; another project's task is refused in the same words as a key no task has.
   `cards` with a filter searches the same two sets, and every row it answers is one `card` opens; `from` and `project` are refused in a client's filter, its rows leave out `from` and `task`, and another project's task is refused as a key no task has.
+  Its rows carry `created`, `ended` and `updated`, and its `updated`, in a row as in a filter, is the newest of the card's raising, revisions, presses and end: it leaves out the lines of the thread, so a client never learns when someone wrote there.
   `card_media` reads a picture or demo only under the card in the project that lists it, named as `card`.
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
 - A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.

@@ -163,6 +163,29 @@ describe("what the card search reads of a card", () => {
     expect(cards).toEqual([expect.objectContaining({ id: "spoken", updated: late })]);
   });
 
+  // docs/connector.md, "A client of one project": such a program's card reads leave out the thread.
+  it("tells a program limited to one project nothing of when someone wrote in a thread", async () => {
+    tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    const project = tasks.projects.byKeyOrName("harbour")?.id ?? "";
+    seedTask(tasks, { id: "paint", title: "Paint", status: "running", repoId: "repo-harbour" });
+    raise("paint-open", 3, undefined, { taskId: "paint" });
+    raise("paint-ended", 1, 2, { taskId: "paint" });
+    for (const cardId of ["paint-open", "paint-ended"])
+      store.appendMessage({ cardId, who: "captain", text: "Thanks", at: NOON + 60 * MINUTE });
+    const within = { project, open: ["paint-open"] };
+    const { cards } = await search().search({ filter: { status: "all" }, within });
+    expect(cards.map((one) => [one.id, one.updated])).toEqual([
+      ["paint-open", NOON + 3 * MINUTE],
+      ["paint-ended", NOON + 2 * MINUTE],
+    ]);
+    const late = {
+      status: "all",
+      updated: { after: new Date(NOON + 30 * MINUTE).toISOString() },
+    };
+    expect(await pages({ filter: late, within })).toEqual([[]]);
+    expect(await pages({ filter: late })).toEqual([["paint-open", "paint-ended"]]);
+  });
+
   it("finds a project's cards by its key or name, open and ended, and refuses a project or task it does not know", async () => {
     tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
     const key = tasks.projects.byKeyOrName("harbour")?.key;

@@ -10,6 +10,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startConnection } from "../connection/connection";
 import { type Core, startCore } from "../index";
 import { INBOX_ID } from "../integrations/providers/inbox";
+import { runCardIdOf } from "../orchestrator/runCards";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { seedTask } from "../tasks/seedTask";
@@ -688,6 +689,58 @@ describe("a connected program's one search over open and ended cards", () => {
     }
   }, 120_000);
 
+  it("finds a task's decision an automation's run card lists in its place, and card opens it", async () => {
+    const { tasks, supervisor } = core.services;
+    const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    const id = "search-listed";
+    seedTask(tasks, {
+      id,
+      title: "Send the tide notice",
+      status: "running",
+      repoId: "repo-harbour",
+      shape: { kind: "implement", internal_step: true },
+    });
+    const run = { kind: "automation", ruleId: "r-tides", name: "Tide notices", run: 41 } as const;
+    tasks.capture.saveOrigin(id, run);
+    const asked = supervisor.cards.emitCrewmateCard(
+      id,
+      {
+        title: "Which tide notice goes out?",
+        body: "<p>Two are drafted.</p>",
+        asking: true,
+        actions: [
+          { id: "short", label: "Send the short one", default: true },
+          { id: "long", label: "Send the long one" },
+        ],
+      },
+      "route",
+    );
+    supervisor.cards.closeOut({ kind: "crewmate", taskId: id }, "report");
+    const key = tasks.get(id)?.key ?? "";
+
+    const { mcp, read } = await reader("tide-chat");
+    const opens = async () => {
+      for (const filter of [{ task: key }, { title: { contains: "TIDE NOTICE GOES" } }]) {
+        const found = (await read("cards", { filter })) as Page;
+        expect(found.cards.map((one) => [one.id, one.status])).toEqual([[asked, "open"]]);
+        const opened = await read("card", { card: asked });
+        expect(opened).toMatchObject({ id: asked, version: found.cards[0]?.version });
+      }
+      const ofTask = await read("cards", { task: key });
+      expect(ofTask.cards).toEqual([expect.objectContaining({ id: asked, state: "open" })]);
+    };
+    try {
+      const stack = (await read("cards", {})) as Page;
+      expect(ids(stack)).toContain(runCardIdOf(run.ruleId));
+      expect(ids(stack)).not.toContain(asked);
+      await opens();
+      expect(core.services.connector.tick("tide-chat", { project: harbour.id })).toBe(true);
+      await opens();
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+
   it("holds a program limited to one project to that project's cards, whatever its filter asks", async () => {
     const { tasks, supervisor } = core.services;
     const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
@@ -735,6 +788,15 @@ describe("a connected program's one search over open and ended cards", () => {
       expect(otherTask.text).toBe(noTask.text.replace("NOPE-404", keyOf("search-quay")));
       for (const filter of [{ from: "firstmate" }, { not: { project: "quay" } }])
         expect((await use("cards", { filter })).refused).toBe(true);
+      const tools = (await mcp.call("tools/list")).result?.tools as {
+        name: string;
+        inputSchema: { properties: { filter: { properties: object } } };
+      }[];
+      const offered = tools.find((one) => one.name === "cards")?.inputSchema.properties.filter;
+      expect(Object.keys(offered?.properties ?? {})).toEqual([
+        ...["status", "title", "body", "task", "created", "updated", "closed"],
+        ...["and", "or", "not"],
+      ]);
     } finally {
       mcp.close();
     }

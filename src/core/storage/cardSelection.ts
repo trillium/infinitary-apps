@@ -10,7 +10,7 @@ export type CardPosition = { at: number; id: string };
 
 export type EndedCardRead = {
   condition: CardCondition;
-  /** Cards of this project's tasks alone. */
+  /** For a program limited to this project: its tasks' cards alone, and no sign of their threads. */
   projectId?: string;
   /** Only cards after this place, older than it. */
   after?: CardPosition;
@@ -74,8 +74,8 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
     // i18n-exempt: SQL, never shown to a person
     const rows = prepared(
       db,
-      `SELECT id, task_id, title, created_at, resolved_at FROM cards
-       WHERE resolved_at IS NOT NULL AND (resolved_at, id) < (?, ?)
+      `SELECT id, task_id, title, created_at, resolved_at
+       FROM cards WHERE resolved_at IS NOT NULL AND (resolved_at, id) < (?, ?)
        ORDER BY resolved_at DESC, id DESC LIMIT ?`,
     ).all(next.at, next.id, ROWS_AT_A_TIME) as EndedRow[];
     for (const row of rows) {
@@ -83,7 +83,7 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
       const floor = Math.max(row.created_at, row.resolved_at);
       let changed: number | undefined;
       const updated = () => {
-        changed ??= cardUpdatedAt(db, row.id, floor);
+        changed ??= cardUpdatedAt(db, row.id, floor, read.projectId === undefined);
         return changed;
       };
       const facts: CardFacts = {
@@ -155,20 +155,23 @@ function endedWords(db: AppDatabase, id: string): string {
 
 /**
  * When a card last changed: its newest version, press or end on the record,
- * or the newest line of its thread. Someone seeing it changes nothing, so
- * the sightings are left out.
+ * and with `thread` the newest line of its thread, which a program limited
+ * to one project never reads, so not even when one was written. Someone
+ * seeing it changes nothing, so the sightings are left out.
  */
-export function cardUpdatedAt(db: AppDatabase, id: string, floor: number): number {
+export function cardUpdatedAt(db: AppDatabase, id: string, floor: number, thread: boolean): number {
   // i18n-exempt: SQL, never shown to a person
   const observed = prepared(
     db,
     "SELECT MAX(recorded_at) AS at FROM card_observations WHERE card_id = ? AND kind IN ('offer', 'action', 'exit')",
   ).get(id) as { at: number | null };
+  const changed = Math.max(floor, observed.at ?? 0);
+  if (!thread) return changed;
   // i18n-exempt: SQL, never shown to a person
   const said = prepared(db, "SELECT MAX(at) AS at FROM card_messages WHERE card_id = ?").get(
     id,
   ) as { at: number | null };
-  return Math.max(floor, observed.at ?? 0, said.at ?? 0);
+  return Math.max(changed, said.at ?? 0);
 }
 
 /** The cards a task's timeline names, raised or resolved: the first mate's card about it is filed under no task. */

@@ -5,7 +5,7 @@ import {
   type CardSearchRequest,
   type CardSearchRow,
 } from "@shared/cardSearch";
-import type { Card } from "@shared/cards";
+import type { Card, CardsListOptions } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { z } from "zod";
 import type { RecordReader } from "../recordReads/recordReader";
@@ -52,8 +52,8 @@ export class CardSearch {
     private readonly options: {
       db: AppDatabase;
       tasks: Pick<TaskService, "get" | "resolve" | "projects">;
-      /** The stack the views draw; an ended card it still shows is read as ended. */
-      stack: () => readonly Card[];
+      /** The stack the views draw (`EndedCards.stack`); an ended card it still shows is read as ended. */
+      stack: (options: CardsListOptions) => readonly Card[];
       /** Walks ended cards off the main thread; absent, they are walked here. */
       reader?: Pick<RecordReader, "cards"> | undefined;
     },
@@ -76,7 +76,11 @@ export class CardSearch {
     });
     // One past the page says whether another page follows.
     const wanted = limit + 1;
-    const open = couldMatch(condition, true) ? this.open(condition, within, after) : [];
+    // With no filter the search pages through what `cards` lists.
+    const listed = request.filter !== undefined;
+    const open = couldMatch(condition, true)
+      ? this.open(this.options.stack({ listed }), condition, within, after)
+      : [];
     const ended = couldMatch(condition, false)
       ? await this.ended(condition, within, after, wanted)
       : [];
@@ -100,18 +104,19 @@ export class CardSearch {
   }
 
   private open(
+    stack: readonly Card[],
     condition: CardCondition,
     within: Within | undefined,
     after: CardPosition | undefined,
   ): Found[] {
     const readable = within && new Set(within.open);
-    return this.options.stack().flatMap((card): Found[] => {
+    return stack.flatMap((card): Found[] => {
       const place = { at: card.createdAt, id: card.id };
       if (card.ended || (readable && !readable.has(card.id))) return [];
       if (after && newestFirst(after, place) >= 0) return [];
       let changed: number | undefined;
       const updated = () => {
-        changed ??= cardUpdatedAt(this.options.db, card.id, card.createdAt);
+        changed ??= cardUpdatedAt(this.options.db, card.id, card.createdAt, !within);
         return changed;
       };
       const facts: CardFacts = {
@@ -217,7 +222,7 @@ export function homeCardSearch(
   return new CardSearch({
     db,
     tasks,
-    stack: () => cards.ended.stack(),
+    stack: (options) => cards.ended.stack(options),
     reader: reader.available ? reader : undefined,
   });
 }

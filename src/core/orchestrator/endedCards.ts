@@ -1,4 +1,10 @@
-import { type Card, compareStack, onStage, withoutMergeClosesLine } from "@shared/cards";
+import {
+  type Card,
+  type CardsListOptions,
+  compareStack,
+  onStage,
+  withoutMergeClosesLine,
+} from "@shared/cards";
 import { ENDED_CLOSE, ENDED_CORNER, endedLineWords } from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import type { CardStore } from "../storage/cardStore";
@@ -84,12 +90,13 @@ export class EndedCards {
   /**
    * The stack the views draw, and only they: the stage's snapshot, which
    * every reader in the crew reads, less the cards a run card lists, and
-   * the ended cards in their places.
+   * the ended cards in their places. `listed` keeps the cards a run card
+   * lists, for a reader that finds a card by its id or its words.
    */
-  stack(): Card[] {
+  stack({ listed = false }: CardsListOptions = {}): Card[] {
     const rows = this.open.runCardRows?.();
     const snapshot = this.open.snapshot();
-    const open = rows?.size ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+    const open = rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
     if (this.cards.size === 0) return open;
     const all = [...open, ...[...this.cards.values()].map(endedView)];
     return this.order ? this.order.sort(all) : all.sort(compareStack);

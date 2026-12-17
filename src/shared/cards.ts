@@ -830,6 +830,10 @@ export type CardProject = NonNullable<Card["projects"]>[number];
 
 export const cardsSnapshotSchema = z.array(cardSchema);
 
+/** `listed` also reads the open cards an automation's run card lists in their place, which the stack leaves out. */
+export const cardsListOptionsSchema = z.strictObject({ listed: z.boolean().optional() });
+export type CardsListOptions = z.infer<typeof cardsListOptionsSchema>;
+
 /**
  * How a card reads, derived from what it is: a card with actions is a
  * decision, one the host authored an attention, one without actions a

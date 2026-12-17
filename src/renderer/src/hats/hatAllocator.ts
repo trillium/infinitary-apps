@@ -75,8 +75,7 @@ function carried(before: Kept, text: string): Map<number, number> {
   const taken = new Set(moved.values());
   for (const [base, slot] of before.slots) {
     if (taken.has(slot)) continue;
-    if (base <= prefix) moved.set(base, slot);
-    else if (base > old.length - suffix) moved.set(base + shift, slot);
+    if (base <= prefix && !moved.has(base)) moved.set(base, slot);
   }
   return moved;
 }

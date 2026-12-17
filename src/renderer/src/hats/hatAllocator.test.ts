@@ -87,3 +87,40 @@ describe("the letters a hat can sit over", () => {
     expect(allocate(["ạơư"])).toEqual(["ạơư: default [unk]"]);
   });
 });
+
+/**
+ * Intent: hats match VS Code (FORK-25 plan; the task's `hats-match-vscode` proof). Each expected list is written down from
+ * Cursorless's hat-assignment page (cursorless.org, "Hat assignment") and its penalty table, never read back from the allocator:
+ * a gray dot costs 0, a colored dot 1, the nearest token picks first, and a token avoids its first letter unless that costs a
+ * cheaper hat. Words of two letters make each choice forced.
+ */
+describe("hats written down from Cursorless's documented rules", () => {
+  it("puts a lone word's gray hat over its second letter, not its first", () => {
+    expect(allocate(["ab"])).toEqual(["ab: default b"]);
+  });
+
+  it("takes the free gray hat over the first letter before paying for a colored hat", () => {
+    expect(allocate(["ab ab"])).toEqual(["ab: default b", "ab: default a"]);
+  });
+
+  it("then hands out colored dots in VS Code's color order, each over the second letter", () => {
+    expect(allocate(["ab ab ab ab ab ab ab"])).toEqual([
+      "ab: default b",
+      "ab: default a",
+      "ab: blue b",
+      "ab: green b",
+      "ab: red b",
+      "ab: pink b",
+      "ab: yellow b",
+    ]);
+  });
+
+  it("gives the best hat to the word nearest the cursor, which is the nearer line", () => {
+    forgetHats();
+    const hats = allocateOver(linesOf(["ab", "ab"]), DEFAULT_HATS, { x: 0, y: 20 });
+    const byLine = Object.fromEntries(
+      hats.map((hat) => [hat.token.range.start.line, `${hat.hatStyle} ${hat.grapheme}`]),
+    );
+    expect(byLine).toEqual({ 0: "default a", 1: "default b" });
+  });
+});

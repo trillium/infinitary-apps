@@ -220,7 +220,20 @@ class CanvasProofJourney {
         SystemClock.sleep(800)
     }
 
-    private fun checks() = nodes().filter { it.isCheckable && it.isVisibleToUser }.map { it.isChecked }
+    /**
+     * Whether each radio shows its dot, read from its centre's own pixel: this emulator's WebView reports no radio as
+     * checkable. In the light canvas a locked checked dot is about 207 bright and an empty circle about 244.
+     */
+    private fun checks(): List<Boolean> {
+        val radios = nodes().filter { it.className == "android.widget.RadioButton" && it.isVisibleToUser }
+        SystemClock.sleep(700)
+        val screen = automation.takeScreenshot()
+        return radios.map {
+            val at = bounds(it)
+            val pixel = screen.getPixel(at.centerX(), at.centerY())
+            (android.graphics.Color.red(pixel) + android.graphics.Color.green(pixel) + android.graphics.Color.blue(pixel)) / 3 < 225
+        }
+    }
 
     private fun run(steps: (Float, Float) -> Unit) {
         shell("mkdir -p /sdcard/canvas-shots")

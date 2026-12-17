@@ -1,8 +1,8 @@
 import { customHomeDefinition } from "@shared/customApiFile";
+import type { CoreInvokeChannel } from "@shared/ipc";
 import { askedFromAView, askingViewHas } from "./askedFromAView";
 import type { CoreServices } from "./coreServices";
 import { ownComputerName } from "./devices/computerName";
-import type { CoreInvokeChannel } from "@shared/ipc";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";

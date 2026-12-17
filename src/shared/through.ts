@@ -23,10 +23,7 @@ const CONNECTOR_PREFIX = "connector:";
  * record saved before the mark; `page` is a private card page
  * (docs/card-pages.md), which acts as the captain.
  */
-export type Through =
-  | typeof THROUGH_THE_COMMAND
-  | typeof THROUGH_THE_PAGE
-  | `connector:${string}`;
+export type Through = typeof THROUGH_THE_COMMAND | typeof THROUGH_THE_PAGE | `connector:${string}`;
 
 export const throughSchema = z.union([
   z.literal(THROUGH_THE_COMMAND),

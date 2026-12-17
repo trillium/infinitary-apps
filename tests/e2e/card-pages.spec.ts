@@ -168,9 +168,9 @@ test("a gathered page replies and merges as the captain, and refuses a card outs
 
     const merge = view.locator(`[data-card="card-${taskId}-1"]`);
     await merge.getByRole("button", { name: "Merge the branch" }).click();
-    await expect(
-      merge.getByText(m.cardPageClosedChose({ label: "Merge the branch" })),
-    ).toBeVisible({ timeout: 30_000 });
+    await expect(merge.getByText(m.cardPageClosedChose({ label: "Merge the branch" }))).toBeVisible(
+      { timeout: 30_000 },
+    );
     await expect
       .poll(() => page.evaluate((id) => window.infinitary.tasks.detail(id), taskId), {
         timeout: 30_000,

@@ -93,6 +93,7 @@ import {
 } from "./host/nativeSecrets";
 import { openWindowStandIn } from "./host/openWindowStandIn";
 import { sessionScreen } from "./host/sessionScreen";
+import { offerWebViewLink } from "./host/webViewLink";
 import { broadcast, registerIpc } from "./ipc";
 import { ownTrailSelf } from "./ipc/trailSelf";
 import { KeyReminderStore } from "./keyReminders";
@@ -142,7 +143,6 @@ import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { webViewControlFor } from "./webView/start";
-import { offerWebViewLink } from "./host/webViewLink";
 import { WindowDoor } from "./windowDoor";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";

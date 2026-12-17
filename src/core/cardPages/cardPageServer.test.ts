@@ -47,8 +47,17 @@ beforeEach(async () => {
   open = [
     card("card-merge", [{ id: "merge", label: "Merge", default: true }], QUESTION),
     card("card-secret", [
-      { id: "deny:1", label: "Not now", declines: true, effect: { kind: "host", op: "secrets-decision", arg: "d" } },
-      { id: "allow-once:1", label: "Only this time", effect: { kind: "host", op: "secrets-decision", arg: "a" } },
+      {
+        id: "deny:1",
+        label: "Not now",
+        declines: true,
+        effect: { kind: "host", op: "secrets-decision", arg: "d" },
+      },
+      {
+        id: "allow-once:1",
+        label: "Only this time",
+        effect: { kind: "host", op: "secrets-decision", arg: "a" },
+      },
     ]),
     card("card-outside", [{ id: "go", label: "Go" }]),
   ];

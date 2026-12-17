@@ -480,8 +480,7 @@ export class CardPageServer {
     const phone = this.options.screens
       .list()
       .find((screen) => screen.kind === "phone" && approving.has(screen.on));
-    if (!phone)
-      return this.html(response, await this.section(cardId, { kind: "phone-none" }));
+    if (!phone) return this.html(response, await this.section(cardId, { kind: "phone-none" }));
     this.options.screens.front(phone.screen, cardId);
     this.html(response, await this.section(cardId, { kind: "phone-sent", phone: phone.on }));
   }
@@ -493,7 +492,8 @@ export class CardPageServer {
   ): Promise<void> {
     const form = await readForm(request);
     const card = await this.openCard(cardId);
-    if (!card?.noteDone || form?.get("version") !== versionOfCard(card)) return this.stale(response);
+    if (!card?.noteDone || form?.get("version") !== versionOfCard(card))
+      return this.stale(response);
     await asFromThePage(() => this.ask("inf:cards:note-done", [cardId, submissionOf(card)]));
     this.html(response, await this.section(cardId));
   }

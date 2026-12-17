@@ -12,7 +12,6 @@ import { appWindows, frontWindows } from "../windows";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
 import { createAxiProcessSpawner } from "./axiProcess";
 import { clientCopyStyle } from "./clientCopyStyle";
-import { readWebViewLink } from "./webViewLink";
 import { createDarwinSecretClipboard } from "./darwinSecretClipboard";
 import { diskDiscovery } from "./diskDiscovery";
 import { createDesktopKeychain } from "./electronKeychain";
@@ -34,6 +33,7 @@ import { createSecretRecoveryDialogs } from "./secretRecoveryDialogs";
 import { createSetAsideProcessSpawner } from "./setAsideProcess";
 import { createSqlProcessSpawner } from "./sqlProcess";
 import { createTaskBrowserHost } from "./taskBrowser";
+import { readWebViewLink } from "./webViewLink";
 import { createWindowsSecretClipboard } from "./windowsSecretClipboard";
 
 const defaultOpenExternal = shell.openExternal;

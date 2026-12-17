@@ -1,8 +1,8 @@
+import type { Screens } from "../devices/screens";
+import type { HostCapabilities } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { CardStore } from "../storage/cardStore";
-import type { Screens } from "../devices/screens";
-import type { HostCapabilities } from "../host";
 import { CardPageServer } from "./cardPageServer";
 import { CardPageStore } from "./cardPageStore";
 import { CardPages } from "./cardPages";

@@ -25,7 +25,6 @@ import {
   FETCH_SOURCE_PATH,
   invokeArgs,
   listedChanges,
-  PAIR_BODY_MAX_BYTES,
   PAIR_PATH,
   REMOVAL_NOTICE,
   REPLACED_PUSH_CHANNEL,

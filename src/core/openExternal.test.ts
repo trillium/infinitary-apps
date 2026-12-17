@@ -34,13 +34,17 @@ describe("isAllowedOpenExternalUrl", () => {
     expect(isAllowedOpenExternalUrl(`http://100.101.102.103:47627/c/pg-0123456789ab${key}`)).toBe(
       true,
     );
-    expect(isAllowedOpenExternalUrl(`http://[fd7a:115c:a1e0::5]:47627/c/pg-0123456789ab${key}`)).toBe(
-      true,
-    );
+    expect(
+      isAllowedOpenExternalUrl(`http://[fd7a:115c:a1e0::5]:47627/c/pg-0123456789ab${key}`),
+    ).toBe(true);
     expect(isAllowedOpenExternalUrl("http://100.101.102.103:47627/")).toBe(false);
     expect(isAllowedOpenExternalUrl("http://100.101.102.103:47627/c/pg-0123456789ab")).toBe(false);
-    expect(isAllowedOpenExternalUrl(`http://100.128.0.1:47627/c/pg-0123456789ab${key}`)).toBe(false);
-    expect(isAllowedOpenExternalUrl(`http://192.168.1.4:47627/c/pg-0123456789ab${key}`)).toBe(false);
+    expect(isAllowedOpenExternalUrl(`http://100.128.0.1:47627/c/pg-0123456789ab${key}`)).toBe(
+      false,
+    );
+    expect(isAllowedOpenExternalUrl(`http://192.168.1.4:47627/c/pg-0123456789ab${key}`)).toBe(
+      false,
+    );
     expect(isAllowedOpenExternalUrl(`http://100.101.example.com/c/pg-0123456789ab${key}`)).toBe(
       false,
     );

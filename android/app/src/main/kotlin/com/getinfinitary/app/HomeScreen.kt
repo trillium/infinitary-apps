@@ -1620,7 +1620,9 @@ internal fun CardPage(
     }
     presentation?.let { CardPresentation(it, session) { presentation = null } }
     canvasPicture?.let { picture ->
-        CardCanvasCover(card, picture, session) { block ->
+        // The answers as they stand: a past card's as sent, an open card's as its body last read them.
+        val answers = if (card.isPast) JsonArray(card.value["answers"].list) else drafts.fill(card.id)
+        CardCanvasCover(card, picture, answers, session) { block ->
             canvasPicture = null
             block?.let { drawnBody.get()?.showBlock(it) }
         }

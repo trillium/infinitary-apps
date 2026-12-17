@@ -460,7 +460,9 @@ class CardBody(
             // words on screen; each is rebuilt once as the body first reports drawn (docs/android.md, "Home").
             "rebuildsAccessibility" to JsonPrimitive(true),
         )
-        if (canvasAt != null) fields["canvas"] = PhoneJson.obj("at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)))
+        if (canvasAt != null) fields["canvas"] = PhoneJson.obj(
+            "at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)), "past" to JsonPrimitive(card.isPast),
+        )
         else if (covering == null) fields["canvasable"] = JsonPrimitive(true)
         if (covering == null && canvasAt == null && !strip) {
             val facts = mutableMapOf<String, JsonElement>("actions" to JsonArray(card.actions))

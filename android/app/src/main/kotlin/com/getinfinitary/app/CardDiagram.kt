@@ -69,7 +69,6 @@ internal fun CardPartCover(
 ) {
     val palette = LocalPalette.current
     val dark = LocalDark.current
-    val colorTheme = LocalColorTheme.current
     val scope = rememberCoroutineScope()
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window

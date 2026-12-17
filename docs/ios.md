@@ -1108,13 +1108,13 @@ The choice is this device's own (`@AppStorage("phone.readVoice")`, `CardVoiceCho
 
 - **What speaks a line** (`CardVoiceChoice.engine`, `CardSpeechRouter`): tiny-voca when a tiny-voca voice is chosen, its models are prepared and the line's language is English; the phone's own voice in every other case, including a line whose language the recognizer cannot tell.
   A line tiny-voca fails to make is spoken by the phone's own voice instead (`TinyVocaSpeech`), so a reading never stalls, and so is a line the phone cannot play; one turn, kept in `TinyVocaSpeech` for both voices, lets a stop or a newer line end an older one, and is checked in the same step that hands a line to the sound.
-  Sound plays through `AVAudioPlayer` (`TinyVocaPlayer`), which the system carries across a change of headphones, and a line replaced by the next keeps the sound session, as the phone's own voice does; only a real stop gives it back.
+  Sound plays through `AVAudioPlayer` (`TinyVocaPlayer`), which the system carries across a change of headphones, and a line replaced by the next keeps the sound session, as the phone's own voice does; a real stop gives it back, as do a change from the phone's voice to tiny-voca and a jump during a line the phone's voice spoke instead.
   The strip's pause, stop, line jumps and four speeds are `CardReading`'s and unchanged; the speed goes to the model as its speaking rate.
 - **The file** is one download, `tiny-voca-voice-1.bin`, about 28 MB, a release file of the project whose size and SHA-256 are in `TinyVocaStore.release`.
   `scripts/tiny-voca-package.mjs` builds it from tiny-voca-ane's export (`python -m tiny_voca_ane.export`, which makes the three Core ML packages) and tiny-voca's `tiny-voca-js.gguf` (the phonemizer's tables, 2.5 MB of its 8 MB); its header says the file's two small formats.
   The app checks size and checksum before it unpacks anything, refuses a path that leaves the folder, and keeps the files under Application Support, left out of backups.
   A download that fails, is cancelled, does not match or cannot be prepared leaves nothing on the phone; Cancel and Delete also put the choice back on the phone's own voice, so the row does not start the download again.
-  A voice checked and unpacked but not yet prepared when the app closes is prepared again at the next launch, and files with no such mark are removed.
+  A voice checked and unpacked but not yet prepared when the app closes is prepared again the next time a card is read aloud or the Voice row opens, and files with no such mark are removed.
   Settings shows Download with its size, the progress with Cancel, Getting the voice ready, and Delete download.
   The Voice picker and its buttons are Tab stops: the arrows step the choice, and Return or Space presses a button.
 - **Preparing** follows the download at once: Core ML compiles the three packages (tens of seconds to minutes on a phone, once) and loads every function, and the phone's own voice speaks until it is done and whenever a launch has not yet loaded the voice (`TinyVocaStore.warm`).

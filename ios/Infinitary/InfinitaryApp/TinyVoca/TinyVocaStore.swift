@@ -52,8 +52,8 @@ import os
         }
     }
 
-    /// Written once the file is checked and unpacked, so a voice whose preparing was cut short is prepared again at the
-    /// next launch, not downloaded again.
+    /// Written once the file is checked and unpacked, so a voice whose preparing was cut short is prepared again the next time
+    /// a card is read aloud or the Voice row opens, not downloaded again.
     nonisolated static let unpacked = "unpacked"
     /// Written once Core ML has prepared the models.
     static let marker = "ready"
@@ -83,6 +83,8 @@ import os
         guard isInstalled, Self.engine == nil, task == nil else { return }
         run += 1
         let mine = run
+        // Without the ready mark Core ML has not yet compiled the models, which takes minutes: say so, as the first time does.
+        if !FileManager.default.fileExists(atPath: folder.appending(path: Self.marker).path) { state = .preparing }
         task = Task {
             await self.load(mine, failingTo: .prepare)
             if self.run == mine { self.task = nil }

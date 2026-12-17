@@ -55,7 +55,8 @@ final class TinyVocaSpeech: @unchecked Sendable {
         }
     }
 
-    /// Ends this voice's own line, and the fallback's if it speaks one, with the sound session given back when asked.
+    /// Ends this voice's own sound and forgets a fallback line; the router's `halt` ends the fallback's own line. The sound
+    /// session is given back when asked.
     func halt(releasingSession: Bool) {
         lock.withLock { turn += 1; fallbackSpeaking = false }
         sound.stop(releasingSession: releasingSession)

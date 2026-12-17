@@ -156,6 +156,22 @@ import XCTest
         XCTAssertEqual(TinyVocaStore(folder: folder, release: release(for: archive()), script: nil).state, .ready)
     }
 
+    func testAVoiceNotYetPreparedShowsGettingReadyNotInstalledWhileItLoads() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: TinyVocaStore.unpacked).path, contents: Data("ok".utf8))
+        let store = TinyVocaStore(folder: folder, release: release(for: archive()), script: nil)
+        store.warm()
+        XCTAssertEqual(store.state, .preparing)
+    }
+
+    func testAPreparedVoiceStaysInstalledWhileItLoadsAgain() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: TinyVocaStore.marker).path, contents: Data("ok".utf8))
+        let store = TinyVocaStore(folder: folder, release: release(for: archive()), script: nil)
+        store.warm()
+        XCTAssertEqual(store.state, .ready)
+    }
+
     func testFilesOfAnUnfinishedDownloadAreRemovedAtTheNextLaunch() throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         FileManager.default.createFile(atPath: folder.appending(path: "phonemizer.bin").path, contents: Data("x".utf8))

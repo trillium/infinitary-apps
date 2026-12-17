@@ -7,6 +7,8 @@ import SwiftUI
 struct ReadVoiceRow: View {
     @AppStorage(CardVoiceChoice.key) private var saved = CardVoiceChoice.phone.rawValue
     private let store = TinyVocaStore.shared
+    private enum Focus: Hashable { case picker, action }
+    @FocusState private var focus: Focus?
 
     private var choice: Binding<CardVoiceChoice> {
         Binding(get: { CardVoiceChoice(rawValue: saved) ?? .phone }, set: { saved = $0.rawValue })
@@ -22,6 +24,13 @@ struct ReadVoiceRow: View {
                 }
                 .pickerStyle(.menu).tint(PhoneTheme.accent)
                 .accessibilityIdentifier("phone-read-voice")
+                // Tab reaches it and the arrows step the choice, as they do the pill rows around it.
+                .focusable().focused($focus, equals: .picker)
+                .onKeyPress(.upArrow) { step(-1) }
+                .onKeyPress(.leftArrow) { step(-1) }
+                .onKeyPress(.downArrow) { step(1) }
+                .onKeyPress(.rightArrow) { step(1) }
+                .overlay { if focus == .picker { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                 .onChange(of: saved) { _, _ in chose() }
             }
             .padding(.top, PhoneTheme.space3)
@@ -65,10 +74,21 @@ struct ReadVoiceRow: View {
         }
     }
 
+    private func step(_ by: Int) -> KeyPress.Result {
+        let all = CardVoiceChoice.allCases, at = all.firstIndex(of: choice.wrappedValue) ?? 0
+        saved = all[min(max(at + by, 0), all.count - 1)].rawValue
+        return .handled
+    }
+
+    /// Tab reaches the button and Return or Space presses it.
     private func action(_ title: String, _ id: String, _ run: @escaping () -> Void) -> some View {
         Button(title, action: run)
             .font(PhoneFont.callout).tint(PhoneTheme.accent)
             .frame(minHeight: 44, alignment: .leading)
+            .focusable().focused($focus, equals: .action)
+            .onKeyPress(.return) { run(); return .handled }
+            .onKeyPress(.space) { run(); return .handled }
+            .overlay { if focus == .action { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
             .accessibilityIdentifier(id)
     }
 

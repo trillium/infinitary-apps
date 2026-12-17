@@ -1,6 +1,6 @@
 // Builds the one file the phone downloads for the tiny-voca voice (docs/ios.md, "The tiny-voca voice"): the three Core
 // ML models tiny-voca-ane exports plus the phonemizer's tables, in the app's own plain archive, and prints its size
-// and SHA-256 for `TinyVocaPackage.current` in ios/Infinitary/InfinitaryApp/TinyVoca/TinyVocaPackage.swift.
+// and SHA-256 for `TinyVocaStore.release` in ios/Infinitary/InfinitaryApp/TinyVoca/TinyVocaStore.swift.
 //
 //   node scripts/tiny-voca-package.mjs <tiny-voca checkout> <tiny-voca-js.gguf> <models folder> <output file>
 //

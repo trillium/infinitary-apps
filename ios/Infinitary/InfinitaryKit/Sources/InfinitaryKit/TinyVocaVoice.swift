@@ -1,6 +1,5 @@
 import CryptoKit
 import Foundation
-import NaturalLanguage
 
 /// The voice a card is read in (docs/ios.md, "The tiny-voca voice"): the phone's own, or a downloaded tiny-voca voice.
 /// This device's own choice, the phone's own at first.
@@ -127,4 +126,18 @@ public enum TinyVocaPackage {
     }
 
     private struct Entry: Decodable { let path: String; let size: Int }
+}
+
+/// A line's samples as a 16-bit mono WAV file, which `AVAudioPlayer` plays.
+public enum TinyVocaWave {
+    public static func data(_ samples: [Float], sampleRate: Int) -> Data {
+        var out = Data()
+        func put<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { out.append(contentsOf: $0) } }
+        let bytes = samples.count * 2
+        out.append(Data("RIFF".utf8)); put(UInt32(36 + bytes)); out.append(Data("WAVEfmt ".utf8))
+        put(UInt32(16)); put(UInt16(1)); put(UInt16(1)); put(UInt32(sampleRate)); put(UInt32(sampleRate * 2)); put(UInt16(2)); put(UInt16(16))
+        out.append(Data("data".utf8)); put(UInt32(bytes))
+        for sample in samples { put(Int16((max(-1, min(1, sample)) * 32767).rounded())) }
+        return out
+    }
 }

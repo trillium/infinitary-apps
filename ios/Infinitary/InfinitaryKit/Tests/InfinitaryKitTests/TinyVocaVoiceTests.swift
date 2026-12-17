@@ -119,4 +119,15 @@ struct TinyVocaVoiceTests {
             try TinyVocaPackage.verify(file, against: .init(url: url, bytes: Int64(bytes.count), sha256: String(repeating: "0", count: 64)))
         }
     }
+
+    // MARK: The sound AVAudioPlayer plays
+
+    @Test func aLinesSamplesAreA16BitMonoWaveFileAtTheModelsRate() {
+        let wave = TinyVocaWave.data([0, 1, -1, 2], sampleRate: 24_000)
+        #expect(String(decoding: wave.prefix(4), as: UTF8.self) == "RIFF")
+        #expect(wave.count == 44 + 8)
+        let samples = wave.dropFirst(44).withUnsafeBytes { Array($0.bindMemory(to: Int16.self)) }
+        #expect(samples == [0, 32767, -32767, 32767], "full scale, and anything past it clipped")
+        #expect(wave.withUnsafeBytes { $0.loadUnaligned(fromByteOffset: 24, as: UInt32.self) } == 24_000)
+    }
 }

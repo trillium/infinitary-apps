@@ -1,58 +1,74 @@
-@preconcurrency import AVFoundation
 import Foundation
 import InfinitaryKit
-import os
 
-/// Plays samples. Stopping one that plays never calls its `done`.
+/// Plays samples. A line stopped or replaced never calls its `done`.
 protocol TinyVocaSound: AnyObject, Sendable {
-    func play(_ samples: [Float], sampleRate: Double, done: @escaping @Sendable () -> Void)
-    func stop()
+    /// Plays the samples and calls `done(true)` when they have played whole; `done(false)` when they could not be played.
+    func play(_ samples: [Float], sampleRate: Double, done: @escaping @Sendable (Bool) -> Void)
+    /// Ends what plays. `releasingSession` also gives the sound session back, which only a real stop does: a line
+    /// replaced by the next keeps it, so music the reading interrupted is not told to resume between lines.
+    func stop(releasingSession: Bool)
 }
 
-/// The tiny-voca voice behind `CardSpeech` (docs/ios.md, "The tiny-voca voice"). A line that cannot be made, for any
-/// reason, is spoken by `fallback` instead, so a reading never stalls on this voice. `halt` ends only this voice's own
-/// line; the router halts the fallback with it.
-final class TinyVocaSpeech: CardSpeech, @unchecked Sendable {
+/// The tiny-voca voice for `CardSpeechRouter` (docs/ios.md, "The tiny-voca voice"). A line that cannot be made or played,
+/// for any reason, is spoken by `fallback` instead, so a reading never stalls on this voice. One turn for both speakers
+/// and every engine: a new line or a stop lets any older line go, and the turn is checked in the same step that hands a
+/// line to the sound or the fallback, so a stop cannot land between the check and the hand-off.
+final class TinyVocaSpeech: @unchecked Sendable {
     static let sampleRate = 24_000.0
 
-    private let synthesizer: TinyVocaSynthesizing
     private let sound: TinyVocaSound
     private let fallback: CardSpeech
-    private let speaker: Int
     /// The work queue: phonemes and Core ML take a moment, and the screen keeps answering meanwhile.
     /// One for both speakers: the phonemizer's script engine takes one caller at a time.
     private static let queue = DispatchQueue(label: "infinitary.tiny-voca", qos: .userInitiated)
-    private var queue: DispatchQueue { Self.queue }
-    /// A new one for each line spoken or stop, so a line made or played late after either is let go. Written on the
-    /// caller's thread, so a stop takes effect while the queue is still busy making the line it ends.
-    private let turn = OSAllocatedUnfairLock(initialState: 0)
+    /// Recursive because the fallback may call `done` on the caller's own thread, and `done` speaks the next line.
+    private let lock = NSRecursiveLock()
+    private var turn = 0
+    private var fallbackSpeaking = false
 
-    init(speaker: Int, synthesizer: TinyVocaSynthesizing, sound: TinyVocaSound, fallback: CardSpeech) {
-        self.speaker = speaker; self.synthesizer = synthesizer; self.sound = sound; self.fallback = fallback
+    init(sound: TinyVocaSound, fallback: CardSpeech) {
+        self.sound = sound; self.fallback = fallback
     }
 
-    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
-        let mine = turn.withLock { $0 += 1; return $0 }
-        sound.stop()
-        queue.async { [self] in
-            let turn = self.turn
-            let current: @Sendable () -> Bool = { turn.withLock { $0 } == mine }
-            guard current() else { return }
+    func speak(_ line: String, speaker: Int, synthesizer: TinyVocaSynthesizing, language: String?, speed: Double,
+               done: @escaping @Sendable () -> Void) {
+        let (mine, fellBack) = lock.withLock { turn += 1; let was = fallbackSpeaking; fallbackSpeaking = false; return (turn, was) }
+        if fellBack { fallback.halt() }
+        sound.stop(releasingSession: false)
+        Self.queue.async { [self] in
+            guard lock.withLock({ turn == mine }) else { return }
             let samples: [Float]
             do {
                 samples = try synthesizer.samples(for: CardSpokenText.forTinyVoca(line), speaker: speaker, speed: Float(speed))
                 guard !samples.isEmpty else { throw TinyVocaFailure.silence }
             } catch {
-                if current() { fallback.speak(line, language: language, speed: speed, done: done) }
+                speakByFallback(line, language, speed, mine, done)
                 return
             }
-            guard current() else { return }
-            sound.play(samples, sampleRate: Self.sampleRate) { if current() { done() } }
+            lock.withLock {
+                guard turn == mine else { return }
+                sound.play(samples, sampleRate: Self.sampleRate) { [self] played in
+                    if played { if lock.withLock({ turn == mine }) { done() } } else { speakByFallback(line, language, speed, mine, done) }
+                }
+            }
         }
     }
 
-    func halt() {
-        turn.withLock { $0 += 1 }
-        sound.stop()
+    /// Ends this voice's own line, and the fallback's if it speaks one, with the sound session given back when asked.
+    func halt(releasingSession: Bool) {
+        lock.withLock { turn += 1; fallbackSpeaking = false }
+        sound.stop(releasingSession: releasingSession)
+    }
+
+    private func speakByFallback(_ line: String, _ language: String?, _ speed: Double, _ mine: Int, _ done: @escaping @Sendable () -> Void) {
+        lock.withLock {
+            guard turn == mine else { return }
+            fallbackSpeaking = true
+            fallback.speak(line, language: language, speed: speed) { [self] in
+                lock.withLock { if turn == mine { fallbackSpeaking = false } }
+                done()
+            }
+        }
     }
 }

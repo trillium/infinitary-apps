@@ -106,4 +106,60 @@ import XCTest
         XCTAssertEqual(TinyVocaStore(folder: folder, release: release(for: archive()), script: nil).state, .ready)
         XCTAssertEqual(TinyVocaStore(folder: folder.appending(path: "none"), release: release(for: archive()), script: nil).state, .absent)
     }
+
+    func testCancelEndsTheDownloadWithTheChoiceBackOnThePhonesOwnVoiceSoItDoesNotStartAgain() async {
+        let gate = AsyncStream<Void>.makeStream()
+        let store = TinyVocaStore(folder: folder, release: release(for: archive()), script: nil, fetch: { _, progress in
+            progress(0.2)
+            for await _ in gate.stream { break }
+            throw URLError(.cancelled)
+        })
+        UserDefaults.standard.set(CardVoiceChoice.tinyVocaF2.rawValue, forKey: CardVoiceChoice.key)
+        store.download()
+        await settle(store) { $0 == .downloading(0.2) }
+        store.cancel()
+        gate.continuation.yield()
+        await settle(store) { $0 == .absent }
+        XCTAssertEqual(store.state, .absent)
+        XCTAssertEqual(CardVoiceChoice.saved(), .phone)
+    }
+
+    func testAFailedLoadLeavesDownloadWorkingAgain() async throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: TinyVocaStore.marker).path, contents: Data("ok".utf8))
+        let good = archive()
+        let store = TinyVocaStore(folder: folder, release: release(for: good), script: nil, fetch: { _, _ in
+            let file = FileManager.default.temporaryDirectory.appending(path: "download-\(UUID().uuidString).bin")
+            try good.write(to: file)
+            return file
+        })
+        store.warm()
+        await settle(store) { if case .failed = $0 { true } else { false } }
+        XCTAssertEqual(store.state, .failed(.prepare))
+        store.download()
+        XCTAssertEqual(store.state, .downloading(0), "Download starts after a failed load")
+    }
+
+    func testDeleteWhileTheVoiceLoadsLeavesItDeletedNotFailed() async throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: TinyVocaStore.marker).path, contents: Data("ok".utf8))
+        let store = TinyVocaStore(folder: folder, release: release(for: archive()), script: nil)
+        store.warm()
+        store.delete()
+        try await Task.sleep(for: .milliseconds(200))
+        XCTAssertEqual(store.state, .absent)
+    }
+
+    func testAVoiceUnpackedButNotYetPreparedIsKeptToPrepareAtTheNextLaunch() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: TinyVocaStore.unpacked).path, contents: Data("ok".utf8))
+        XCTAssertEqual(TinyVocaStore(folder: folder, release: release(for: archive()), script: nil).state, .ready)
+    }
+
+    func testFilesOfAnUnfinishedDownloadAreRemovedAtTheNextLaunch() throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        FileManager.default.createFile(atPath: folder.appending(path: "phonemizer.bin").path, contents: Data("x".utf8))
+        XCTAssertEqual(TinyVocaStore(folder: folder, release: release(for: archive()), script: nil).state, .absent)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: folder.path))
+    }
 }

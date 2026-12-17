@@ -234,7 +234,6 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/CardRuntime/tinyVoca/dizione/symbols.js",
     "ios/Infinitary/CardRuntime/tinyVoca/dizione/tables.js",
     "ios/Infinitary/InfinitaryApp/TinyVoca/Arrays.swift",
-    "ios/Infinitary/InfinitaryApp/TinyVoca/ComputePlan.swift",
     "ios/Infinitary/InfinitaryApp/TinyVoca/Host.swift",
     "ios/Infinitary/InfinitaryApp/TinyVoca/TinyVoca.swift",
     "ios/Infinitary/InfinitaryApp/TinyVoca/TinyVocaEngine.swift",

@@ -5,7 +5,7 @@ JavaScript (ios/Infinitary/CardRuntime/tinyVoca, with one change: lexicon.js rea
 engine has no DecompressionStream) are licensed under the Apache License 2.0 (tiny-voca-LICENSE.txt).
 
 tiny-voca-ane (https://github.com/razorback16/tiny-voca-ane, commit 426d644), a Core ML port of tiny-voca, whose Swift
-files are in ios/Infinitary/InfinitaryApp/TinyVoca (Arrays, ComputePlan, Host and TinyVoca), changed only by
+files are in ios/Infinitary/InfinitaryApp/TinyVoca (Arrays, Host and TinyVoca), changed only by
 comments that mark their error text as never shown, and whose
 export converts the weights into the voice file the app downloads. Licensed under the Apache License 2.0.
 

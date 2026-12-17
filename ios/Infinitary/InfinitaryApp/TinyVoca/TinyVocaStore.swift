@@ -26,6 +26,8 @@ import os
 
     private(set) var state: State
     @ObservationIgnored private var task: Task<Void, Never>?
+    /// A new one for each download, load or delete, so a run that ends after a delete or a newer run publishes nothing.
+    @ObservationIgnored private var run = 0
     /// The prepared engine, read from the reading's queues as well as the screen.
     private nonisolated static let prepared = OSAllocatedUnfairLock<TinyVocaEngine?>(initialState: nil)
     private let folder: URL
@@ -40,9 +42,20 @@ import os
          script: URL? = Bundle.main.url(forResource: "TinyVocaPhonemizer.generated", withExtension: "js"),
          fetch: @escaping @Sendable (URL, @escaping @Sendable (Double) -> Void) async throws -> URL = TinyVocaDownload.fetch) {
         self.folder = folder; self.release = release; self.script = script; self.fetch = fetch
-        state = FileManager.default.fileExists(atPath: folder.appending(path: Self.marker).path) ? .ready : .absent
+        let has = { (name: String) in FileManager.default.fileExists(atPath: folder.appending(path: name).path) }
+        if has(Self.marker) || has(Self.unpacked) {
+            state = .ready
+        } else {
+            // Files with neither mark are an unfinished download: nothing of it stays on the phone.
+            try? FileManager.default.removeItem(at: folder)
+            state = .absent
+        }
     }
 
+    /// Written once the file is checked and unpacked, so a voice whose preparing was cut short is prepared again at the
+    /// next launch, not downloaded again.
+    nonisolated static let unpacked = "unpacked"
+    /// Written once Core ML has prepared the models.
     static let marker = "ready"
     static var defaultFolder: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "TinyVoca", directoryHint: .isDirectory)
@@ -55,7 +68,9 @@ import os
     func download() {
         guard task == nil, state == .absent || { if case .failed = state { true } else { false } }() else { return }
         state = .downloading(0)
-        task = Task { await run() }
+        run += 1
+        let mine = run
+        task = Task { await self.fetchAndPrepare(mine) }
     }
 
     func cancel() {
@@ -66,51 +81,73 @@ import os
     /// line is not made to wait for Core ML. The phone's own voice speaks until it is done.
     func warm() {
         guard isInstalled, Self.engine == nil, task == nil else { return }
-        task = Task { await load(failingTo: .prepare) }
+        run += 1
+        let mine = run
+        task = Task {
+            await self.load(mine, failingTo: .prepare)
+            if self.run == mine { self.task = nil }
+        }
     }
 
     func delete() {
         task?.cancel(); task = nil
+        run += 1
         Self.prepared.withLock { $0 = nil }
         try? FileManager.default.removeItem(at: folder)
         state = .absent
+        returnToPhone()
+    }
+
+    private func returnToPhone() {
         if CardVoiceChoice.saved() != .phone { UserDefaults.standard.set(CardVoiceChoice.phone.rawValue, forKey: CardVoiceChoice.key) }
     }
 
-    private func run() async {
-        defer { task = nil }
+    private func fetchAndPrepare(_ mine: Int) async {
+        defer { if run == mine { task = nil } }
+        var downloaded: URL?
         do {
-            let downloaded = try await fetch(release.url) { fraction in Task { @MainActor in self.progress(fraction) } }
+            downloaded = try await fetch(release.url) { fraction in Task { @MainActor in self.progress(fraction, mine) } }
             try Task.checkCancellation()
             state = .preparing
-            let place = folder, expected = release
+            let place = folder, expected = release, file = downloaded!
             try await Task.detached {
-                defer { try? FileManager.default.removeItem(at: downloaded) }
-                try TinyVocaPackage.verify(downloaded, against: expected)
+                try TinyVocaPackage.verify(file, against: expected)
                 try? FileManager.default.removeItem(at: place)
-                try TinyVocaPackage.extract(downloaded, to: place)
+                try TinyVocaPackage.extract(file, to: place)
+                try Data("ok".utf8).write(to: place.appending(path: Self.unpacked))
             }.value
-            await load(failingTo: .prepare)
-        } catch is CancellationError {
-            state = .absent
-        } catch let error as TinyVocaPackage.Failure {
-            clear()
-            state = .failed(error == .wrongChecksum || error == .wrongSize ? .checksum : .storage)
+            downloaded.map { try? FileManager.default.removeItem(at: $0) }
+            try Task.checkCancellation()
+            await load(mine, failingTo: .prepare)
         } catch {
-            clear()
-            state = .failed(.network)
+            downloaded.map { try? FileManager.default.removeItem(at: $0) }
+            guard run == mine else { return }
+            // A cancelled transfer arrives as the system's own cancelled error, not Swift's.
+            if error is CancellationError || (error as? URLError)?.code == .cancelled {
+                clear()
+                state = .absent
+                returnToPhone()
+            } else if let error = error as? TinyVocaPackage.Failure {
+                clear()
+                state = .failed(error == .wrongChecksum || error == .wrongSize ? .checksum : .storage)
+            } else {
+                clear()
+                state = .failed(.network)
+            }
         }
     }
 
-    private func progress(_ fraction: Double) {
-        if case .downloading = state { state = .downloading(min(max(fraction, 0), 1)) }
+    private func progress(_ fraction: Double, _ mine: Int) {
+        if run == mine, case .downloading = state { state = .downloading(min(max(fraction, 0), 1)) }
     }
 
-    private func load(failingTo why: Why) async {
-        guard let script else { fail(why); return }
+    private func load(_ mine: Int, failingTo why: Why) async {
+        guard let script else { fail(why, mine); return }
         if case .ready = state {} else { state = .preparing }
         do {
             let made = try await TinyVocaEngine.prepare(folder: folder, script: script)
+            // Deleted or replaced while loading: the folder is gone or not this run's, so nothing is published.
+            guard run == mine, !Task.isCancelled else { return }
             Self.prepared.withLock { $0 = made }
             try? "ok".write(to: folder.appending(path: Self.marker), atomically: true, encoding: .utf8)
             var keep = folder
@@ -118,11 +155,12 @@ import os
             try? keep.setResourceValues(values)
             state = .ready
         } catch {
-            fail(why)
+            fail(why, mine)
         }
     }
 
-    private func fail(_ why: Why) {
+    private func fail(_ why: Why, _ mine: Int) {
+        guard run == mine else { return }
         clear()
         state = .failed(why)
     }
@@ -189,12 +227,14 @@ enum TinyVocaDownload {
 /// voice is ready.
 final class CardSpeechRouter: CardSpeech, @unchecked Sendable {
     private let phone: CardSpeech
-    private var tiny: [Int: TinyVocaSpeech] = [:]
-    private var tinyEngine: ObjectIdentifier?
+    private let tiny: TinyVocaSpeech
     private let lock = NSLock()
-    private let player = TinyVocaPlayer()
+    private var phoneSpoke = false
 
-    init(phone: CardSpeech) { self.phone = phone }
+    init(phone: CardSpeech) {
+        self.phone = phone
+        tiny = TinyVocaSpeech(sound: TinyVocaPlayer(), fallback: phone)
+    }
 
     func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
         let choice = CardVoiceChoice.saved()
@@ -202,31 +242,19 @@ final class CardSpeechRouter: CardSpeech, @unchecked Sendable {
         if choice != .phone, engine == nil { Task { @MainActor in TinyVocaStore.shared.warm() } }
         switch choice.engine(language: language, ready: engine != nil) {
         case .phone:
-            haltTiny()
+            lock.withLock { phoneSpoke = true }
+            // The sound session stays with the reading between lines: only the line's own sound ends.
+            tiny.halt(releasingSession: false)
             phone.speak(line, language: language, speed: speed, done: done)
         case .tinyVoca(let speaker):
-            phone.halt()
-            voice(speaker, engine!).speak(line, language: language, speed: speed, done: done)
+            if lock.withLock({ let was = phoneSpoke; phoneSpoke = false; return was }) { phone.halt() }
+            tiny.speak(line, speaker: speaker, synthesizer: engine!, language: language, speed: speed, done: done)
         }
     }
 
     func halt() {
-        haltTiny()
+        lock.withLock { phoneSpoke = false }
+        tiny.halt(releasingSession: true)
         phone.halt()
-    }
-
-    private func haltTiny() {
-        lock.withLock { Array(tiny.values) }.forEach { $0.halt() }
-    }
-
-    private func voice(_ speaker: Int, _ engine: TinyVocaEngine) -> TinyVocaSpeech {
-        lock.withLock {
-            // A deleted and downloaded voice is a new engine, and its lines are not the old voice's.
-            if tinyEngine != ObjectIdentifier(engine) { tiny = [:]; tinyEngine = ObjectIdentifier(engine) }
-            if let known = tiny[speaker] { return known }
-            let made = TinyVocaSpeech(speaker: speaker, synthesizer: engine, sound: player, fallback: phone)
-            tiny[speaker] = made
-            return made
-        }
     }
 }

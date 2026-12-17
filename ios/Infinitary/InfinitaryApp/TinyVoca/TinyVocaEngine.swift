@@ -35,7 +35,7 @@ final class TinyVocaEngine: TinyVocaSynthesizing, @unchecked Sendable {
         """)
         let utf8: @convention(block) (JSValue) -> String = { String(decoding: Self.bytes($0), as: UTF8.self) }
         context.setObject(utf8, forKeyedSubscript: "__utf8" as NSString)
-        // Raw deflate inside a gzip frame whose header is the plain ten bytes `scripts/tiny-voca-package.mjs` writes.
+        // The tables are gzip frames with a plain ten-byte header and an eight-byte trailer; the raw deflate between them is inflated here.
         let gunzip: @convention(block) (JSValue) -> JSValue = { value in
             let packed = Self.bytes(value)
             let raw = (try? (packed.dropFirst(10).dropLast(8) as Data as NSData).decompressed(using: .zlib) as Data) ?? Data()
@@ -59,8 +59,7 @@ final class TinyVocaEngine: TinyVocaSynthesizing, @unchecked Sendable {
             audio += try model.synthesize(tokens: utterance.ids, stress: utterance.stress, voice: speaker, speed: speed, seed: UInt64(n))
         }
         // The model's sound can peak above full scale.
-        let peak = audio.reduce(0) { max($0, abs($1)) }
-        return peak > 0.99 ? audio.map { $0 * 0.99 / peak } : audio
+        return Host.limitPeak(audio)
     }
 
     private struct Utterance: Decodable { let ids: [Int]; let stress: [Int] }

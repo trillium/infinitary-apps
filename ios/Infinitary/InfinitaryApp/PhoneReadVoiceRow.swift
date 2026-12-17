@@ -24,7 +24,7 @@ struct ReadVoiceRow: View {
                 }
                 .pickerStyle(.menu).tint(PhoneTheme.accent)
                 .accessibilityIdentifier("phone-read-voice")
-                // Tab reaches it and the arrows step the choice, as they do the tiles and switches around it.
+                // Tab reaches it and the arrows step the choice, as they do the theme tiles.
                 .focusable().focused($focus, equals: .picker)
                 .onKeyPress(.upArrow) { step(-1) }
                 .onKeyPress(.leftArrow) { step(-1) }

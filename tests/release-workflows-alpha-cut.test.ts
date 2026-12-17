@@ -776,19 +776,22 @@ describe("the next main check waits for the alpha cut", () => {
    * concurrency group in the repository is in progress" (GitHub's workflow
    * syntax, `concurrency`). `alpha(minutes)` is the alpha run as GitHub lists
    * it that many minutes after the previous main check ended, `head(minutes)`
-   * main's newest commit then, and `others(minutes)` the other rolling alpha
-   * runs GitHub lists then. `minutes` is when main's checks start, and
-   * `machine` the minutes the wait held a machine.
+   * main's newest commit then, `newer` the main runs a newer push started, and
+   * `others(minutes)` the other rolling alpha runs GitHub lists then. `minutes`
+   * is when main's checks start, and `machine` the minutes the wait held a
+   * machine.
    */
   const runWait = async (options: {
     mains: Run[];
     alpha: (minutes: number) => Run | undefined;
     head: (minutes: number) => string;
+    newer?: Run[];
     others?: (minutes: number) => Run[];
   }) => {
     const ended = Date.parse("2026-11-03T17:35:00Z");
     let now = ended + 5_000;
     let machine = 0;
+    let finding = true;
     const clock = { now: () => now, parse: (text: string) => Date.parse(text) };
     const elapsed = () => (now - ended) / minute;
     const older: Run = {
@@ -823,7 +826,7 @@ describe("the next main check waits for the alpha cut", () => {
       rest: {
         actions: {
           getWorkflowRun: async ({ run_id }: { run_id: number }) => ({
-            data: { id: run_id, run_number: 75 },
+            data: { id: run_id, run_number: context.runNumber },
           }),
           listWorkflowRuns: async ({ workflow_id, ...filters }: Record<string, unknown>) => {
             // GitHub answers at most a page of runs, newest first, and no
@@ -831,9 +834,19 @@ describe("the next main check waits for the alpha cut", () => {
             const page = (runs: Run[]) => runs.slice(0, Number(filters.per_page ?? 30));
             expect(filters.exclude_pull_requests).toBe(true);
             if (workflow_id === "main.yml") {
-              expect(filters).toMatchObject({ branch: "main", status: "completed" });
+              expect(filters.branch).toBe("main");
+              expect(filters.status).toBe(finding ? "completed" : undefined);
               expect(filters.event).toBeUndefined();
-              return { data: { workflow_runs: page(options.mains) } };
+              const own: Run = {
+                id: context.runId,
+                run_number: context.runNumber,
+                status: "in_progress",
+                conclusion: null,
+              };
+              const runs = [...(options.newer ?? []), own, ...options.mains].filter(
+                (run) => filters.status === undefined || run.status === filters.status,
+              );
+              return { data: { workflow_runs: page(runs) } };
             }
             // Every release starts by dispatch (INF-3738), so rolling alphas
             // are found by name among every release run.
@@ -859,6 +872,7 @@ describe("the next main check waits for the alpha cut", () => {
     const context = {
       repo: { owner: "example", repo: "project" },
       runId: 41690000001,
+      runNumber: 75,
       sha: "9d6f4a248f3b1c1e1c2b8c4a6f1d0e2a3b4c5d6e",
     };
     const fakeTimeout = (done: () => void, ms: number) => {
@@ -879,6 +893,7 @@ describe("the next main check waits for the alpha cut", () => {
       machine += now - start;
     };
     await onMachine(findStep?.with?.script);
+    finding = false;
     const needs: Record<string, { result: string; outputs?: Record<string, string> }> = {
       find: { result: "success", outputs },
       wait: { result: "skipped" },
@@ -929,6 +944,14 @@ describe("the next main check waits for the alpha cut", () => {
     main: 73,
     grouped,
   });
+  /** The run a newer merge started, which main's concurrency group keeps waiting. */
+  const waitingRun: Run = {
+    event: "push",
+    id: 41690000002,
+    run_number: 76,
+    status: "pending",
+    conclusion: null,
+  };
   /** The alpha the main check dispatched, listed six seconds after the check ended, cut for `minutes`. */
   const cut =
     (minutes: number, conclusion = "success") =>
@@ -944,6 +967,7 @@ describe("the next main check waits for the alpha cut", () => {
       mains: [previous("cancelled", 74), previous("success")],
       alpha: cut(120),
       head: () => "b2c0ffee00000000000000000000000000000000",
+      newer: [waitingRun],
     });
     expect(result.legs).toEqual([alphaGroup(73)]);
     // Main's checks start when the cut ends, as the minute's poll let them before.
@@ -952,6 +976,18 @@ describe("the next main check waits for the alpha cut", () => {
     expect(result.machine).toBeLessThan(1);
     expect(result.cancelled).toEqual([result.runId]);
     expect(result.summary).toContain("ended success");
+  });
+
+  // The fork's ledger naming (.capabilities/README.md, "Keeping it current") pushes to main with its
+  // job's token, which starts no run: the merge it names keeps its own check, since nothing else covers it.
+  it("starts the check after the cut when main moved by a push that started no run", async () => {
+    const result = await runWait({
+      mains: [previous("cancelled", 74), previous("success")],
+      alpha: cut(30),
+      head: () => "b2c0ffee00000000000000000000000000000000",
+    });
+    expect(result.minutes).toBeGreaterThanOrEqual(30);
+    expect(result.cancelled).toEqual([]);
   });
 
   it("starts the check after the cut when no merge arrived meanwhile, and when the cut failed", async () => {
@@ -1030,6 +1066,7 @@ describe("the next main check waits for the alpha cut", () => {
       alpha: () => undefined,
       others: (at) => [at < 20 ? older("queued") : older("completed", "failure")],
       head: () => "b2c0ffee00000000000000000000000000000000",
+      newer: [waitingRun],
     });
     expect(first.minutes).toBeGreaterThanOrEqual(20);
     expect(first.machine).toBeLessThan(1);

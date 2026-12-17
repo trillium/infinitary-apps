@@ -762,9 +762,9 @@ cmd_switch() {
 
   v1_version="$(bundle_version "$LIVE")"
   say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until nothing runs from Infinitary.app ($v1_version)"
-  say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents$([[ -n "$(window_pids "$LIVE")" ]] && echo ', reopen the window')"
+  say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents, wait for v2 to answer$([[ -n "$(window_pids "$LIVE")" ]] && echo ', then reopen the window')"
   if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any rename, with everything stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
-  say "      if it does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
+  say "      if v2 does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
   if [[ "$DRY_RUN" -eq 1 ]]; then say "dry run: nothing was changed"; return 0; fi
 
   if [[ "$FOREGROUND" -eq 1 ]]; then

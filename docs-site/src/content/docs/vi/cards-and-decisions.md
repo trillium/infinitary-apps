@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "72ab0e59f724a6b8"
+    "d2be2454d499e2ba"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,6 +263,7 @@ Trong chế độ xem lớn, các phím mũi tên hoặc các mũi tên ở hai 
 Một bản ghi minh họa có nút phát.
 Trên iPhone, iPad hoặc điện thoại Android, chạm vào một ảnh trong thẻ sẽ mở canvas của thẻ: chữ và ảnh của thẻ được bố trí như trên máy tính, mỗi ảnh ở kích thước gốc, bạn kéo và chụm hai ngón để di chuyển.
 Một bản đồ nhỏ ở góc nhảy tới một chỗ, và **Xong** đưa thẻ về đúng chỗ bạn dừng.
+Canvas hiển thị các câu trả lời bạn đã chọn ở dạng khóa; bạn thay đổi chúng trên thẻ.
 Sơ đồ, bản ghi và ảnh bạn đã gửi vẫn mở toàn màn hình.
 
 **Hình vẽ rủi ro.**

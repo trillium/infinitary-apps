@@ -237,7 +237,9 @@ class CardBody(
             "width" to (card.value["width"]?.takeUnless { it is JsonNull } ?: JsonPrimitive("wide")),
             "keys" to JsonArray(emptyList()),
         )
-        if (canvasAt != null) fields["canvas"] = PhoneJson.obj("at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)))
+        if (canvasAt != null) fields["canvas"] = PhoneJson.obj(
+            "at" to PhoneJson.obj("picture" to JsonPrimitive(canvasAt)), "past" to JsonPrimitive(card.isPast),
+        )
         else if (covering == null) fields["canvasable"] = JsonPrimitive(true)
         if (covering == null && canvasAt == null) {
             val facts = mutableMapOf<String, JsonElement>("actions" to JsonArray(card.actions))

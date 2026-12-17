@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "72ab0e59f724a6b8"
+    "d2be2454d499e2ba"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,6 +263,7 @@ In der großen Ansicht gehen die Pfeiltasten oder die Pfeile an ihren Seiten dur
 Eine Demo-Aufnahme hat eine Wiedergabetaste.
 Auf einem iPhone, iPad oder Android-Telefon öffnet ein Tipp auf ein Bild in einer Karte stattdessen den Canvas der Karte: die Worte und Bilder der Karte so angeordnet wie auf dem Computer, jedes Bild in seiner eigenen Größe, die du mit Ziehen und Zusammenziehen der Finger durchstöberst.
 Eine kleine Übersicht in der Ecke springt zu einer Stelle, und **Fertig** bringt die Karte dorthin zurück, wo du aufgehört hast.
+Der Canvas zeigt deine gegebenen Antworten gesperrt; ändern kannst du sie auf der Karte.
 Ein Diagramm, eine Aufnahme und ein von dir gesendetes Bild öffnen sich weiter im Vollbild.
 
 **Die Risikozeichnung.**

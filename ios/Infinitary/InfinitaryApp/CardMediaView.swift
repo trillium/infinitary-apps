@@ -401,7 +401,7 @@ struct CardDiagramCover: View {
 
 /// FORK-468: a picture of a card's body opened on the card canvas: the same body laid out at the card's Mac width, with its
 /// words at the phone's width and its pictures at their own size, which this view's own scrolling and pinch pan, from the
-/// whole width of the page to four times. An overview map in its corner jumps to a place. Done, or an Escape from an iPad's
+/// whole width of the page to four times. An overview map in its corner jumps to a place. It is locked and shows the card's answers. Done, or an Escape from an iPad's
 /// keys, hands back the block the view rested on, and the card's own scroller goes to the same place.
 struct CardCanvasCover: View {
     let host: CardWebHost
@@ -409,7 +409,9 @@ struct CardCanvasCover: View {
     @Environment(\.dismiss) private var dismiss
     init(host: CardWebHost, at: PhoneJSON, session: ReadOnlySession) {
         self.host = host
-        _canvas = State(initialValue: CardWebHost(card: host.card, session: session, fill: .array([]), part: .canvas, canvasAt: at))
+        // The answers as they stand: a past card's as sent, an open card's as its body last read them.
+        let answers = host.card.isPast ? host.card.value["answers"] : host.reading["answers"]
+        _canvas = State(initialValue: CardWebHost(card: host.card, session: session, fill: answers, part: .canvas, canvasAt: at))
     }
     var body: some View {
         CardPartCover(part: canvas, title: PhoneMessages.phoneMediaTitleCanvas()) { close() }

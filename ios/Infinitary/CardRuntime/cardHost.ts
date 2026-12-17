@@ -1,3 +1,4 @@
+import { lockedCopyAnswers } from "../../../src/shared/cardAnswers";
 import { type Card, cardAnswersSchema, cardQuestionsSchema, isPlayableBody, splitSettleFacts, takesTaskFacts } from "../../../src/shared/cards";
 import { canvasOpening, cardDataName, cardDataNames, demoSources, isReadableLogSource, logSources, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
 import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
@@ -56,9 +57,10 @@ type Input = {
   /**
    * FORK-468: this page is the card canvas, a copy of the body laid out at the card's Mac width for the phone's own scroll
    * view to pan and pinch (`hosted`), opened at the nth picture of the body or its nth block. The frame is as big as the
-   * canvas, and the phone tells it what is in view (`canvasVisible`) and takes its requests to move.
+   * canvas, and the phone tells it what is in view (`canvasVisible`) and takes its requests to move. The canvas is
+   * locked and shows `fill`, the card's answers as they stand: the card is where the captain answers.
    */
-  canvas?: { at: { picture: number } | { block: number } };
+  canvas?: { at: { picture: number } | { block: number }; past: boolean };
   /** Whether a press on one of the body's pictures may open the card canvas: the shown card's body, never a fact strip or a cover. */
   canvasable?: boolean;
   /** The device's Text Size as a factor of the Mac's sizes (docs/ios.md, "Text size"); 1 draws them as the Mac does. */
@@ -145,7 +147,8 @@ window.addEventListener("message", (event: MessageEvent) => {
     reuseReads = message.reuseReads === true;
     // INF-1338: the body can answer a ping from here on, so the native watchdog starts counting its own answers.
     void native({ type: "ready" }).catch(() => {});
-    send({ type: "form", fill: cardAnswersSchema.parse(input.fill ?? []), readOnly: input.readOnly });
+    const fill = cardAnswersSchema.parse(input.fill ?? []);
+    send({ type: "form", fill: input.canvas ? lockedCopyAnswers(fill, input.canvas.past) : fill, readOnly: input.readOnly });
     // INF-3881: a part such as the map opens live in a cover of its own (`inf.expand`); inside the cover the same call
     // only tells the phone where the part now stands.
     // A card that may still be answered plays its sound clips in the strip under its body, so the bridge draws their
@@ -334,7 +337,7 @@ window.phoneCard = {
     const app = appBodyOf(given.body);
     const worded = app === undefined ? wordSaidBody(given.body) : { body: app, at: () => 0 };
     const value = worded.body === given.body ? given : { ...given, body: worded.body, ...(given.marks ? { marks: given.marks.map(worded.at) } : {}) };
-    input = value;
+    input = value.canvas ? { ...value, readOnly: true } : value;
     scale = textScale(value.textScale);
     subscriptions.drop();
     declaration = declared(value);

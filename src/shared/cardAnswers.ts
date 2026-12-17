@@ -102,6 +102,15 @@ export type CardAnswer = z.infer<typeof cardAnswerSchema>;
 export const cardAnswersSchema = z.array(cardAnswerSchema).max(CARD_MAX_ANSWERS);
 
 /**
+ * The answers a locked copy of a body draws, such as the phones' card canvas. A
+ * locked form draws a skipped question's Default as picked, which only a past
+ * card's was sent as, so an open card's skipped entries are left out.
+ */
+export function lockedCopyAnswers(answers: readonly CardAnswer[], past: boolean): CardAnswer[] {
+  return past ? [...answers] : answers.filter((answer) => !answer.skipped);
+}
+
+/**
  * The answers with the card's field's words joined as one more answer, the
  * captain's own and so changed; words of only whitespace add nothing. A
  * body control of the same name gives way to the field.

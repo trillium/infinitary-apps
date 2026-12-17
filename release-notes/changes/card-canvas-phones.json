@@ -4,7 +4,7 @@
       "id": "card-canvas-phones",
       "kind": "feature",
       "title": "Tap a picture in a card to pan around it on iPhone, iPad and Android",
-      "body": "A tap on a picture in a card now opens the card as a canvas: its words and pictures laid out as on the computer, each picture at its own size. Drag to move around, pinch to zoom out to the whole width or in to four times, and use the small map in the corner to jump to a place. Done returns the card to where you stopped. Diagrams, recordings and sent pictures still open full screen.",
+      "body": "A tap on a picture in a card now opens the card as a canvas: its words and pictures laid out as on the computer, each picture at its own size. Drag to move around, pinch to zoom out to the whole width or in to four times, and use the small map in the corner to jump to a place. The canvas shows your answers, locked, so you still answer on the card. Done returns the card to where you stopped. Diagrams, recordings and sent pictures still open full screen.",
       "area": "cards",
       "noPicture": "The change shows only on the phone apps; a release review takes a picture pair from the phone check's canvas pictures if this becomes a highlight.",
       "docsSite": ["cards-and-decisions"],

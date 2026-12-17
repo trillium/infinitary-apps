@@ -425,6 +425,7 @@ Inside, a drag moves the map, a pinch zooms, a tap chooses a box, a tap on the c
 The cover's map tells its host each place it reaches, and Done hands the last one back to the card's map, which goes there.
 A tap on a picture of the card's body opens the card canvas instead of the picture viewer (FORK-468; the captain's phones-only approval is recorded in `docs/principles.md`).
 `CardCanvasCover` is a third host of the same body (`CardWebHost.Part.canvas`), titled Card canvas, whose frame is stamped as a canvas (`docs/card-authoring.md`, "A card as a canvas"): the card's Mac width, words at the phone's width, pictures at their own size, the overview map on, opened at reading size on the pressed picture.
+The canvas is locked and shows the card's answers as they stand, so the card stays the one place to answer.
 The web view's own scroll view pans it and pinches it from the page's whole width to four times, the parent page setting the viewport's minimum from the page's width; the host tells the frame what is in view as the view moves (`canvas-visible`) and moves the view where the frame asks (`canvas-scroll`), holding a request until the page has grown to hold it and dropping it once a finger takes over.
 The typing watch that keeps a card body's own scroll view at its top stays off in the canvas.
 An iPad's keys reach it, since the frame holds focus from the start: the arrows pan, + and - zoom, 0 and F size it, and Escape closes it.

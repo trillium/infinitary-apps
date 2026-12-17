@@ -508,7 +508,7 @@ import SwiftUI
             input = .object(fields)
         }
         if let canvasAt, case .object(var fields) = input {
-            fields["canvas"] = .object(["at": canvasAt])
+            fields["canvas"] = .object(["at": canvasAt, "past": .bool(card.isPast)])
             input = .object(fields)
         }
         if part == .body, case .object(var fields) = input {

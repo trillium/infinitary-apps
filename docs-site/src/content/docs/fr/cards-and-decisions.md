@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "72ab0e59f724a6b8"
+    "d2be2454d499e2ba"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,6 +263,7 @@ Dans la grande vue, les touches fléchées ou les flèches sur ses côtés parco
 Un enregistrement de démo a un bouton de lecture.
 Sur un iPhone, un iPad ou un téléphone Android, un appui sur une image d’une carte ouvre à la place le canevas de la carte : les mots et les images de la carte disposés comme sur l’ordinateur, chaque image à sa taille réelle, que vous parcourez en faisant glisser et en pinçant.
 Une petite carte dans le coin saute à un endroit, et **OK** ramène la carte là où vous vous étiez arrêté.
+Le canevas affiche vos réponses, verrouillées ; vous les modifiez sur la carte.
 Un schéma, un enregistrement et une image que vous avez envoyée s’ouvrent toujours en plein écran.
 
 **Le dessin du risque.**

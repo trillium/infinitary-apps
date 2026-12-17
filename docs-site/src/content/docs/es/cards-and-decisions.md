@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "258c94a7e72b5fe8"
   "#merge-cards":
-    "72ab0e59f724a6b8"
+    "d2be2454d499e2ba"
   "#things-only-you-can-do":
     "3394ebb4aa65ec32"
   "#past-cards":
@@ -263,6 +263,7 @@ En la vista grande, las teclas de flecha o las flechas a sus lados recorren toda
 Una grabación de demo tiene un botón de reproducir.
 En un iPhone, un iPad o un teléfono Android, tocar una imagen de una tarjeta abre en su lugar el lienzo de la tarjeta: las palabras y las imágenes de la tarjeta dispuestas como en el ordenador, cada imagen en su propio tamaño, que recorres arrastrando y pellizcando.
 Un pequeño mapa en la esquina salta a un lugar, y **Listo** devuelve la tarjeta al punto donde te quedaste.
+El lienzo muestra bloqueadas las respuestas que has dado; las cambias en la tarjeta.
 Un diagrama, una grabación y una imagen que enviaste se siguen abriendo en pantalla completa.
 
 **El dibujo del riesgo.**

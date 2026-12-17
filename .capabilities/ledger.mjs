@@ -35,25 +35,28 @@ const changed = (from, to, ...only) =>
 export const needsEntry = (from, to) =>
   changed(from, to).some((path) => !path.startsWith(`${DIR}/`) && !path.startsWith("release-notes/"));
 
-const marked = (text) => commitsLines(text).some((line) => /\bnone yet\b/.test(line));
+/** Whether the entry's Commits line reads none yet at that version. */
+const marked = (version, file) => {
+  const blob = `${version}:${DIR}/${file}`;
+  return succeeds("cat-file", "-e", blob) && commitsLines(git("show", blob)).some((line) => /\bnone yet\b/.test(line));
+};
 
 /**
  * The one entry the step between two versions belongs to: the only one it edits, or among several
- * the only one whose Commits line still reads none yet. Throws saying what to write otherwise.
+ * the only one it marked none yet. Throws saying what is wrong otherwise.
  */
 export function entryOf(from, to) {
   const edited = changed(from, to, "--diff-filter=d")
     .filter((path) => path.startsWith(`${DIR}/`))
     .map((path) => path.slice(DIR.length + 1))
     .filter(isEntry);
-  let waiting = edited.filter((file) => marked(git("show", `${to}:${DIR}/${file}`)));
-  // Two changes that landed together can share an edited entry, which the older one's name has filled by now.
-  if (waiting.length > 1) waiting = waiting.filter((file) => marked(readFileSync(join(DIR, file), "utf8")));
+  // Words that were there before belong to an earlier change still waiting for its own name.
+  const waiting = edited.filter((file) => marked(to, file) && !marked(from, file));
   const [only] = waiting.length ? waiting : edited;
   if (!only) throw new Error(`it edits no entry in ${DIR}`);
-  if (waiting.length > 1) throw new Error(`it edits ${waiting.length} entries that read none yet: ${waiting.join(", ")}`);
+  if (waiting.length > 1) throw new Error(`it marks ${waiting.length} entries none yet: ${waiting.join(", ")}`);
   if (!waiting.length && edited.length > 1)
-    throw new Error(`it edits ${edited.length} entries and none reads none yet: ${edited.join(", ")}`);
+    throw new Error(`it edits ${edited.length} entries and marks none of them none yet: ${edited.join(", ")}`);
   return only;
 }
 

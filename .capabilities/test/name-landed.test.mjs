@@ -122,6 +122,22 @@ test("fails over a landed change it cannot place, and still names the one beside
   assert.equal(landedEntry("a"), entry(`\`${landed}\``));
 });
 
+test("leaves a change that edits two entries for a person, though an earlier change marked one of them", () => {
+  const first = land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
+  const second = land(
+    "fix(c): mend c",
+    { "src/c.ts": "c\n", ".capabilities/a.md": `${entry(NONE_YET)}See c.\n` },
+    { c: "`ccccccccc`" },
+  );
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, new RegExp(`${second} landed and is not named: it edits 2 entries and marks none`));
+  assert.equal(landedEntry("a"), `${entry(`\`${first}\``)}See c.\n`);
+});
+
 test("says so when main refuses the push and did not move", () => {
   land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
   toMain();
@@ -168,8 +184,8 @@ test("passes a change to the ledger or the release notes alone", () => {
 
 for (const [change, entries, reason] of [
   ["edits no entry", {}, /it edits no entry/],
-  ["edits two entries and marks neither", { a: "`aaaaaaaaa`", b: "`bbbbbbbbb`" }, /edits 2 entries and none reads none yet: a\.md, b\.md/],
-  ["marks two entries", { a: NONE_YET, b: NONE_YET }, /edits 2 entries that read none yet: a\.md, b\.md/],
+  ["edits two entries and marks neither", { a: "`aaaaaaaaa`", b: "`bbbbbbbbb`" }, /edits 2 entries and marks none of them none yet: a\.md, b\.md/],
+  ["marks two entries", { a: NONE_YET, b: NONE_YET }, /marks 2 entries none yet: a\.md, b\.md/],
   ["waits by a title, which the landed commit may not carry", { a: "the commit titled feat(a): add a" }, /a\.md waits for its commit by a title/],
   ["ends its Commits line in words the script does not know", { a: "soon" }, /a\.md has wording this script does not know/],
 ]) {

@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "Свой цвет 3";
 "hatsColorUserColor4" = "Свой цвет 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "Не удалось скопировать слово";
 "hatsModeLine" = "Режим шляп: %1$@. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.";
 "hatsNoHat" = "Нет шляпы с именем %1$@";
 "hatsNoTextBox" = "Нет текстового поля, куда можно перенести слово";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "Слово сдвинулось; запусти режим шляп заново";
 "integrationsAheadAllow" = "Разрешить";
 "integrationsAheadExact" = "Такой же запрос по адресу %1$@";
 "integrationsAheadExample" = "Пример запроса";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "Этот компьютер не может им управлять";
 "refuseFirstMateShownNow" = "Он показан сейчас";
 "refuseHatsAreHidden" = "Шляпы скрыты";
+"refuseHatsInBrowserPage" = "Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary не удалось определить, как была установлена эта копия";
 "refuseNoCardIsShown" = "Ни одна карточка не показана";
 "refuseNoCardIsShownOrPutAside" = "Нет показанных или убранных в сторону карточек";

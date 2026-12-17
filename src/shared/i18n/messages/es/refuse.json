@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Este ordenador no puede controlarlo",
   "refuseFirstMateShownNow": "Ya se muestra",
   "refuseHatsAreHidden": "Los sombreros están ocultos",
+  "refuseHatsInBrowserPage": "Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary no pudo confirmar cómo se instaló esta copia",
   "refuseNoCardIsShown": "No se muestra ninguna tarjeta",
   "refuseNoCardIsShownOrPutAside": "No se muestra ni está apartada ninguna tarjeta",

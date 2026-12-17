@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "Benutzerfarbe 3";
 "hatsColorUserColor4" = "Benutzerfarbe 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "Das Wort konnte nicht kopiert werden";
 "hatsModeLine" = "Hutmodus: %1$@. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.";
 "hatsNoHat" = "Kein Hut heißt %1$@";
 "hatsNoTextBox" = "Es gibt kein Textfeld, in das das Wort kommen könnte";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "Das Wort hat sich bewegt; starte den Hutmodus neu";
 "integrationsAheadAllow" = "Erlauben";
 "integrationsAheadExact" = "Dieselbe Art von Anfrage an %1$@";
 "integrationsAheadExample" = "Die Beispielanfrage";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "Dieser Computer kann ihn nicht steuern";
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseHatsAreHidden" = "Die Hüte sind verborgen";
+"refuseHatsInBrowserPage" = "Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde";
 "refuseNoCardIsShown" = "Es wird keine Karte angezeigt";
 "refuseNoCardIsShownOrPutAside" = "Keine Karte wird angezeigt oder liegt beiseite";

@@ -2176,6 +2176,7 @@ public enum PhoneMessages {
     public static func `hatsColorUserColor3`() -> String { PhoneWords.format("hatsColorUserColor3", []) }
     public static func `hatsColorUserColor4`() -> String { PhoneWords.format("hatsColorUserColor4", []) }
     public static func `hatsColorYellow`() -> String { PhoneWords.format("hatsColorYellow", []) }
+    public static func `hatsCopyFailed`() -> String { PhoneWords.format("hatsCopyFailed", []) }
     public static func `hatsModeLine`(`action`: String) -> String { PhoneWords.format("hatsModeLine", [`action`]) }
     public static func `hatsNoHat`(`keys`: String) -> String { PhoneWords.format("hatsNoHat", [`keys`]) }
     public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
@@ -2191,6 +2192,7 @@ public enum PhoneMessages {
     public static func `hatsShapeHole`() -> String { PhoneWords.format("hatsShapeHole", []) }
     public static func `hatsShapePlay`() -> String { PhoneWords.format("hatsShapePlay", []) }
     public static func `hatsShapeWing`() -> String { PhoneWords.format("hatsShapeWing", []) }
+    public static func `hatsWordMoved`() -> String { PhoneWords.format("hatsWordMoved", []) }
     public static func `integrationsAheadAllow`() -> String { PhoneWords.format("integrationsAheadAllow", []) }
     public static func `integrationsAheadExact`(`path`: String) -> String { PhoneWords.format("integrationsAheadExact", [`path`]) }
     public static func `integrationsAheadExample`() -> String { PhoneWords.format("integrationsAheadExample", []) }
@@ -4200,6 +4202,7 @@ public enum PhoneMessages {
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseHatsAreHidden`() -> String { PhoneWords.format("refuseHatsAreHidden", []) }
+    public static func `refuseHatsInBrowserPage`() -> String { PhoneWords.format("refuseHatsInBrowserPage", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
@@ -9896,6 +9899,7 @@ extension PhoneWords {
         "hatsColorUserColor3": [],
         "hatsColorUserColor4": [],
         "hatsColorYellow": [],
+        "hatsCopyFailed": [],
         "hatsModeLine": ["action"],
         "hatsNoHat": ["keys"],
         "hatsNoTextBox": [],
@@ -9911,6 +9915,7 @@ extension PhoneWords {
         "hatsShapeHole": [],
         "hatsShapePlay": [],
         "hatsShapeWing": [],
+        "hatsWordMoved": [],
         "integrationsAheadAllow": [],
         "integrationsAheadExact": ["path"],
         "integrationsAheadExample": [],
@@ -11920,6 +11925,7 @@ extension PhoneWords {
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseHatsAreHidden": [],
+        "refuseHatsInBrowserPage": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],

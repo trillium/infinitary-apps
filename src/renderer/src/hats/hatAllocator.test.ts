@@ -79,6 +79,33 @@ describe("the hat allocator, through the window adapter", () => {
   });
 });
 
+/** Intent: hats match what a person sees in VS Code (FORK-25 plan card; review of the hat engine): a word keeps its hat when text above it is edited. */
+describe("hats while the text above them is edited", () => {
+  /** One text node holding `text`, as the scan reads it: a line for each of its lines. */
+  function nodeLines(owner: { data: string }): HatLine[] {
+    let base = 0;
+    return owner.data.split("\n").map((text, at) => {
+      const line = linesOf([text], [owner])[0] as HatLine;
+      line.base = base;
+      line.top = at * 20;
+      base += text.length + 1;
+      return line;
+    });
+  }
+
+  it("leaves the hats of the lines after an edited line where they were", () => {
+    forgetHats();
+    const owner = { data: "alpha beta\ngamma delta\nomega sigma" };
+    const first = allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 });
+    owner.data = "alpha beta extra words here\ngamma delta\nomega sigma";
+    const edited = allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 });
+    const hatOf = (hats: readonly TokenHat[], word: string) =>
+      describeHats(hats).find((hat) => hat.startsWith(`${word}:`));
+    for (const word of ["gamma", "delta", "omega", "sigma"])
+      expect(hatOf(edited, word), word).toBe(hatOf(first, word));
+  });
+});
+
 /** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */
 describe("the letters a hat can sit over", () => {
   it("folds accented Latin letters to their base and leaves Vietnamese dotted and horned letters unknown", () => {

@@ -35,14 +35,22 @@ It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command sea
 
 `src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text: each visible text node, and each text box's value, which a hidden mirror lays out as the box does.
 A line that is partly scrolled out of view keeps only its visible span.
+Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
 Text in a card's or panel's frame is another page, so it wears no hat yet.
-A scan keeps at most `HAT_SCAN_LIMIT` lines inside the window and runs again, a moment after the page changes, scrolls or resizes.
+A text node whose element is out of view is skipped before any line of it is measured.
+A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
 A change the overlay itself makes (its hats, its mirror) never starts a scan.
+
+## Where hats are left out
+
+A browser's web-view page draws no hats and refuses `hats.toggle` and `hats.take` in words: the web view answers the key recording with a bare answer and never sends the keys back, so no hat could be named and Escape could not leave hat mode (`docs/web-view.md`).
+The Cursorless group still shows in that page's Settings, since the row is saved for the whole home.
+The Cursorless engine loads only once the switch is on: the overlay is a lazy chunk the window fetches when the saved row reads on.
 
 ## Allocation
 
 The allocator is Cursorless's own, vendored from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/hats/engine/` (`README.md` there names what was kept and changed).
-`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling or a line above changing length keeps every hat.
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node or box changes the slots of the lines after the edit follow their lines (`carried`), so editing an earlier line keeps the hats of the later lines; the words after the edit on the edited line itself may take new hats.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
@@ -54,13 +62,15 @@ The allocation is frozen while hat mode is on, so a hat does not move under the 
 It records the window's keys (`window.infinitary.keyboard.record`), so no key reaches the control under it and focus does not move, and it stops recording when the mode ends.
 
 1. Type the character a grey hat sits over.
+   On a layout without Latin letters a letter is the physical key's, as for every key (`docs/keyboard.md`), and a symbol typed with Option or AltGr names the hat over that symbol (`hatKeyOf`).
    For a coloured hat, first hold ⇧ with the colour's letter (`HAT_COLOR_KEYS`), then for a shaped hat ⇧ with the shape's letter (`HAT_SHAPE_KEYS`), then the character.
    The two letter sets never share a letter, and the legend under the status line names each colour and shape that is on.
 2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the text box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
 3. Backspace takes back a key and Escape leaves.
 
-Chuck and change write, so they work only in the message box (`data-composer-field`), and refuse in words in any other field or in read-only text (`runHatAction`).
-The writes go through the browser's own editing, so undo and the field's draft see them as typing.
+Chuck, change and bring write, so they work only in a message box (`data-composer-field`) that can be edited, and refuse in words in any other field, in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).
+The writes go through the message box's own edit (`editMessageBox`), so undo and the field's draft see them as typing.
+Copy uses the clipboard helper and says so in the status line when the write is refused.
 A hat with no match, or an action that cannot run, says so in the status line and keeps nothing selected.
 Take and point both select the word, so they read alike.
 
@@ -73,6 +83,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/shared/hats.test.ts` holds the model and the key resolution.
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
-`src/renderer/src/hats/hatActions.test.ts` holds which fields chuck and change may write.
+`src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write.
+`tests/browser/hats-scan.test.ts` scans a real layout: clipped and scrolled text, a covered message box and the time a busy window takes.
 `tests/e2e/cursorless-hats.spec.ts` turns Cursorless on in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

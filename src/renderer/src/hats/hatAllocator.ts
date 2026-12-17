@@ -32,38 +32,69 @@ const ide = { configuration: { getOwnConfiguration: () => ["_"] } };
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
 
-export function forgetHats(): void {
-  previous = [];
-  slotOf = new WeakMap();
-  slots = 0;
-}
-
 /**
  * Each line's offsets start at a slot that belongs to the line itself, the
  * text node or text box it came from plus where in it the line starts, never
  * to its place among the lines in view. The engine recognises a word's old hat
- * by the word's offsets, so scrolling or a line above changing length must not
- * move them. A text box is keyed by the box, since its measuring mirror is new
- * on every scan.
+ * by the word's offsets, so scrolling, or text above changing, must not move
+ * them. A text box is keyed by the box, since its measuring mirror is new on
+ * every scan, and when its text changes the slots of the lines after the edit
+ * follow their lines to their new starts (`carried`).
  */
 const SLOT_SPAN = 2 ** 24;
-let slotOf = new WeakMap<object, Map<number, number>>();
+type Kept = { text: string; slots: Map<number, number> };
+let kept = new WeakMap<object, Kept>();
 let slots = 0;
 
-function slotFor(line: HatLine): number {
+export function forgetHats(): void {
+  previous = [];
+  kept = new WeakMap();
+  slots = 0;
+}
+
+/** The slots of an earlier text, moved to where their lines start in the new one. */
+function carried(before: Kept, text: string): Map<number, number> {
+  const old = before.text;
+  let prefix = 0;
+  while (prefix < old.length && prefix < text.length && old[prefix] === text[prefix]) prefix += 1;
+  let suffix = 0;
+  while (
+    suffix < old.length - prefix &&
+    suffix < text.length - prefix &&
+    old[old.length - 1 - suffix] === text[text.length - 1 - suffix]
+  )
+    suffix += 1;
+  const moved = new Map<number, number>();
+  for (const [base, slot] of before.slots) {
+    if (base <= prefix) moved.set(base, slot);
+    else if (base > old.length - suffix) moved.set(base + text.length - old.length, slot);
+  }
+  return moved;
+}
+
+function slotFor(line: HatLine, round: Set<object>): number {
   const owner = line.field ?? line.node;
-  const bases = slotOf.get(owner) ?? new Map<number, number>();
-  slotOf.set(owner, bases);
-  const known = bases.get(line.base);
+  const text = line.field ? line.field.value : line.node.data;
+  let held = kept.get(owner);
+  if (!held) {
+    held = { text, slots: new Map() };
+    kept.set(owner, held);
+  } else if (!round.has(owner) && held.text !== text) {
+    held = { text, slots: carried(held, text) };
+    kept.set(owner, held);
+  }
+  round.add(owner);
+  const known = held.slots.get(line.base);
   if (known !== undefined) return known;
   const slot = slots++;
-  bases.set(line.base, slot);
+  held.slots.set(line.base, slot);
   return slot;
 }
 
 /** The window's lines as the one text editor Cursorless's allocator ranks tokens in. */
 function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): TextEditor {
-  const starts = lines.map((line) => slotFor(line) * SLOT_SPAN);
+  const round = new Set<object>();
+  const starts = lines.map((line) => slotFor(line, round) * SLOT_SPAN);
   const offsetAt = (position: Position) => (starts[position.line] ?? 0) + position.character;
   const lineAt = (offset: number) => {
     const found = starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);

@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "사용자 색 3";
 "hatsColorUserColor4" = "사용자 색 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "단어를 복사하지 못했습니다";
 "hatsModeLine" = "모자 모드: %1$@. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.";
 "hatsNoHat" = "%1$@라는 모자가 없습니다";
 "hatsNoTextBox" = "단어를 가져올 텍스트 상자가 없습니다";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "단어가 움직였습니다. 모자 모드를 다시 시작하세요";
 "integrationsAheadAllow" = "허용";
 "integrationsAheadExact" = "%1$@에 대한 같은 종류의 요청";
 "integrationsAheadExample" = "예시 요청";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "이 컴퓨터에서는 제어할 수 없어요";
 "refuseFirstMateShownNow" = "지금 표시 중이에요";
 "refuseHatsAreHidden" = "모자가 숨겨져 있습니다";
+"refuseHatsInBrowserPage" = "브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary가 이 사본의 설치 방식을 확인하지 못했어요";
 "refuseNoCardIsShown" = "표시된 카드가 없어요";
 "refuseNoCardIsShownOrPutAside" = "표시된 카드도 치워 둔 카드도 없어요";

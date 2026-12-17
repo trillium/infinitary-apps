@@ -9,6 +9,9 @@ class FakeField {
   attributes: Set<string>;
   selectionStart = 0;
   selectionEnd = 0;
+  isConnected = true;
+  disabled = false;
+  readOnly = false;
   constructor(value: string, attributes: string[]) {
     this.value = value;
     this.attributes = new Set(attributes);
@@ -17,6 +20,9 @@ class FakeField {
     return this.attributes.has(name);
   }
   focus() {}
+  dispatchEvent() {
+    return true;
+  }
   setSelectionRange(from: number, to: number) {
     this.selectionStart = from;
     this.selectionEnd = to;
@@ -64,10 +70,47 @@ describe("hat actions that write", () => {
     ["a text area that is not a message box", () => new FakeTextArea("alpha beta", [])],
     ["a one-line input", () => new FakeInput("alpha beta", ["data-composer-field"])],
     ["read-only text", () => null],
+    [
+      "a read-only message box",
+      () =>
+        Object.assign(new FakeTextArea("alpha beta", ["data-composer-field"]), { readOnly: true }),
+    ],
+    [
+      "a disabled message box",
+      () =>
+        Object.assign(new FakeTextArea("alpha beta", ["data-composer-field"]), { disabled: true }),
+    ],
   ])("refuses in words on %s and leaves it as it was", (_name, make) => {
     const field = make();
-    const outcome = runHatAction("chuck", hatOver(field, "alpha"), null);
-    expect(outcome).toHaveProperty("refused");
+    for (const action of ["chuck", "change"] as const) {
+      const outcome = runHatAction(action, hatOver(field, "alpha"), null);
+      expect(outcome).toHaveProperty("refused");
+    }
     expect(field?.value ?? "alpha beta").toBe("alpha beta");
+  });
+
+  it("refuses in words when the word is no longer where its hat was drawn", () => {
+    const box = new FakeTextArea("alpha beta", ["data-composer-field"]);
+    const hat = hatOver(box, "beta");
+    box.value = "alpha";
+    expect(runHatAction("chuck", hat, null)).toHaveProperty("refused");
+    expect(box.value).toBe("alpha");
+  });
+
+  it("brings a word into the message box that had focus, and refuses a box that cannot take it", () => {
+    const target = new FakeTextArea("", ["data-composer-field"]);
+    const source = hatOver(null, "word");
+    expect(runHatAction("bring", source, target as unknown as HTMLTextAreaElement)).toEqual({
+      done: true,
+    });
+    expect(target.value).toBe("word");
+    target.readOnly = true;
+    expect(runHatAction("bring", source, target as unknown as HTMLTextAreaElement)).toHaveProperty(
+      "refused",
+    );
+    const other = new FakeInput("", []);
+    expect(runHatAction("bring", source, other as unknown as HTMLInputElement)).toHaveProperty(
+      "refused",
+    );
   });
 });

@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Máy tính này không thể điều khiển nó",
   "refuseFirstMateShownNow": "Thuyền phó này đang được hiện",
   "refuseHatsAreHidden": "Các mũ đang bị ẩn",
+  "refuseHatsInBrowserPage": "Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary không thể xác nhận bản sao này đã được cài đặt theo cách nào",
   "refuseNoCardIsShown": "Không có thẻ nào đang hiển thị",
   "refuseNoCardIsShownOrPutAside": "Không có thẻ nào đang hiển thị hoặc được gác lại",

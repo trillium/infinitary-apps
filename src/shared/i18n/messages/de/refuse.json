@@ -13,6 +13,7 @@
   "refuseFirstMateCannotControl": "Dieser Computer kann ihn nicht steuern",
   "refuseFirstMateShownNow": "Er wird gerade gezeigt",
   "refuseHatsAreHidden": "Die Hüte sind verborgen",
+  "refuseHatsInBrowserPage": "Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde",
   "refuseNoCardIsShown": "Es wird keine Karte angezeigt",
   "refuseNoCardIsShownOrPutAside": "Keine Karte wird angezeigt oder liegt beiseite",

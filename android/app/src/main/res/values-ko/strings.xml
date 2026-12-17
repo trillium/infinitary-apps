@@ -2333,6 +2333,7 @@
     <string name="hatsColorUserColor3">사용자 색 3</string>
     <string name="hatsColorUserColor4">사용자 색 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">단어를 복사하지 못했습니다</string>
     <string name="hatsModeLine">모자 모드: %1$s. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.</string>
     <string name="hatsNoHat">%1$s라는 모자가 없습니다</string>
     <string name="hatsNoTextBox">단어를 가져올 텍스트 상자가 없습니다</string>
@@ -2348,6 +2349,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">단어가 움직였습니다. 모자 모드를 다시 시작하세요</string>
     <string name="integrationsAheadAllow">허용</string>
     <string name="integrationsAheadExact">%1$s에 대한 같은 종류의 요청</string>
     <string name="integrationsAheadExample">예시 요청</string>
@@ -4547,6 +4549,7 @@
     <string name="refuseFirstMateCannotControl">이 컴퓨터에서는 제어할 수 없어요</string>
     <string name="refuseFirstMateShownNow">지금 표시 중이에요</string>
     <string name="refuseHatsAreHidden">모자가 숨겨져 있습니다</string>
+    <string name="refuseHatsInBrowserPage">브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary가 이 사본의 설치 방식을 확인하지 못했어요</string>
     <string name="refuseNoCardIsShown">표시된 카드가 없어요</string>
     <string name="refuseNoCardIsShownOrPutAside">표시된 카드도 치워 둔 카드도 없어요</string>

@@ -2413,6 +2413,7 @@
     <string name="hatsColorUserColor3">Benutzerfarbe 3</string>
     <string name="hatsColorUserColor4">Benutzerfarbe 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">Das Wort konnte nicht kopiert werden</string>
     <string name="hatsModeLine">Hutmodus: %1$s. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.</string>
     <string name="hatsNoHat">Kein Hut heißt %1$s</string>
     <string name="hatsNoTextBox">Es gibt kein Textfeld, in das das Wort kommen könnte</string>
@@ -2428,6 +2429,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Das Wort hat sich bewegt; starte den Hutmodus neu</string>
     <string name="integrationsAheadAllow">Erlauben</string>
     <string name="integrationsAheadExact">Dieselbe Art von Anfrage an %1$s</string>
     <string name="integrationsAheadExample">Die Beispielanfrage</string>
@@ -4722,6 +4724,7 @@
     <string name="refuseFirstMateCannotControl">Dieser Computer kann ihn nicht steuern</string>
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseHatsAreHidden">Die Hüte sind verborgen</string>
+    <string name="refuseHatsInBrowserPage">Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
     <string name="refuseNoCardIsShown">Es wird keine Karte angezeigt</string>
     <string name="refuseNoCardIsShownOrPutAside">Keine Karte wird angezeigt oder liegt beiseite</string>

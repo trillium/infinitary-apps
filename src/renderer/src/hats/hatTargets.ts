@@ -63,6 +63,36 @@ function seen(element: Element, memo: Map<Element, boolean>): boolean {
   return answer;
 }
 
+/**
+ * The box that clips this element's text: the intersection of every ancestor
+ * that hides or scrolls its overflow, which is also what `text-overflow:
+ * ellipsis` needs. Null when nothing clips it.
+ */
+function clipOf(element: Element, memo: Map<Element, DOMRect | null>): DOMRect | null {
+  const known = memo.get(element);
+  if (known !== undefined) return known;
+  const parent = element.parentElement;
+  const above = parent ? clipOf(parent, memo) : null;
+  const style = getComputedStyle(element);
+  let clip = above;
+  if (style.overflowX !== "visible" || style.overflowY !== "visible") {
+    const box = element.getBoundingClientRect();
+    if (!above) clip = box;
+    else {
+      const left = Math.max(above.left, box.left);
+      const top = Math.max(above.top, box.top);
+      clip = new DOMRect(
+        left,
+        top,
+        Math.max(0, Math.min(above.right, box.right) - left),
+        Math.max(0, Math.min(above.bottom, box.bottom) - top),
+      );
+    }
+  }
+  memo.set(element, clip);
+  return clip;
+}
+
 function hitsWord(element: Element, x: number, y: number): boolean {
   const hit = document.elementFromPoint(x, y);
   return hit !== null && (element.contains(hit) || hit.contains(element));
@@ -108,7 +138,11 @@ function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement
   mirror.style.position = "fixed";
   mirror.style.left = `${rect.left}px`;
   mirror.style.top = `${rect.top}px`;
-  mirror.style.width = `${rect.width}px`;
+  // The box's text area: a scrollbar takes width from it, and the mirror has none.
+  const borders =
+    Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
+  mirror.style.boxSizing = "border-box";
+  mirror.style.width = `${field.clientWidth + (Number.isFinite(borders) ? borders : 0)}px`;
   mirror.style.visibility = "hidden";
   mirror.style.pointerEvents = "none";
   mirror.style.whiteSpace = field instanceof HTMLTextAreaElement ? "pre-wrap" : "pre";
@@ -141,7 +175,7 @@ function shownSpan(
     range.setEnd(node, base + at + 1);
     const rect = range.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) continue;
-    if (!pointFits(rect.left + rect.width / 2, rect.top, clip, yShift)) continue;
+    if (!pointFits(rect.left + rect.width / 2, rect.top + rect.height / 2, clip, yShift)) continue;
     if (from < 0) from = at;
     to = at + 1;
   }
@@ -172,7 +206,7 @@ function addLines(
   text: string,
   field: HatLine["field"],
   element: Element,
-  fontPx: number,
+  fontPx: () => number,
   clip: DOMRect | null,
   yShift: number,
 ): void {
@@ -185,7 +219,10 @@ function addLines(
     range.setEnd(node, start + lineText.length);
     const rect = range.getBoundingClientRect();
     if (!visibleBox(new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height))) continue;
-    const whole = !field && wholeInView(rect, clip);
+    const whole = wholeInView(
+      new DOMRect(rect.left, rect.top + yShift, rect.width, rect.height),
+      clip,
+    );
     const shown = whole
       ? { from: 0, to: lineText.length }
       : shownSpan(range, node, start, lineText.length, clip, yShift);
@@ -193,7 +230,7 @@ function addLines(
     range.setStart(node, start + shown.from);
     range.setEnd(node, start + shown.from + 1);
     const first = range.getBoundingClientRect();
-    if (!field && !hitsWord(element, first.left + first.width / 2, first.top + first.height / 2))
+    if (!hitsWord(element, first.left + first.width / 2, first.top + yShift + first.height / 2))
       continue;
     out.push({
       text: lineText,
@@ -201,7 +238,7 @@ function addLines(
       node,
       field,
       element,
-      fontPx,
+      fontPx: fontPx(),
       shown,
       top: first.top + yShift,
       left: first.left,
@@ -231,6 +268,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
   });
   const range = document.createRange();
   const shown = new Map<Element, boolean>();
+  const clips = new Map<Element, DOMRect | null>();
   for (
     let node = walker.nextNode();
     node && out.length < HAT_SCAN_LIMIT;
@@ -251,7 +289,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
         node.value,
         node,
         node,
-        Number.parseFloat(getComputedStyle(node).fontSize) || 14,
+        () => Number.parseFloat(getComputedStyle(node).fontSize) || 14,
         node.getBoundingClientRect(),
         -node.scrollTop,
       );
@@ -259,7 +297,10 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     }
     if (!(node instanceof Text) || !node.data.trim()) continue;
     const parent = node.parentElement;
-    if (!parent || SKIPPED.has(parent.tagName.toUpperCase()) || !seen(parent, shown)) continue;
+    if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
+    // A text node whose element is out of view adds no line, so the long thread
+    // above the screen costs one box per element, not a measure per line.
+    if (!visibleBox(parent.getBoundingClientRect()) || !seen(parent, shown)) continue;
     addLines(
       out,
       range,
@@ -267,8 +308,8 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       node.data,
       null,
       parent,
-      Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
-      null,
+      () => Number.parseFloat(getComputedStyle(parent).fontSize) || 14,
+      clipOf(parent, clips),
       0,
     );
   }

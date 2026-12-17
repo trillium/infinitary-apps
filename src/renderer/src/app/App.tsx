@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { guardStrayFileDrops } from "../attachments/strayDrops";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { markShellPainted } from "../design/reveals";
 import { CommandStoppedNotice } from "../devices/CommandStopped";
 import { ViewPill } from "../devices/RemoteControl";
-import { HatsOverlay } from "../hats/HatsOverlay";
+import { useHats } from "../hats/hatsState";
 import { PanelDrafts } from "../personal/PanelDrafts";
 import { closePanelFile, PanelFileViewer } from "../personal/PanelFileViewer";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
@@ -52,6 +52,11 @@ import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
 
+// The hat engine loads only once Cursorless is switched on (docs/hats.md).
+const HatsOverlay = lazy(() =>
+  import("../hats/HatsOverlay").then((module) => ({ default: module.HatsOverlay })),
+);
+
 export function App() {
   useEffect(() => guardStrayFileDrops(), []);
   useEffect(() => {
@@ -69,6 +74,7 @@ export function App() {
   useEffect(() => followNotTypingKeys(), []);
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
+  const hatsOn = useHats().settings.enabled;
   const setView = useShellStore((s) => s.setView);
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.
@@ -320,7 +326,11 @@ export function App() {
       {/* The key a mouse click's command has, home or Settings, under the next keys. */}
       <KeyReminder />
       {/* Cursorless hats over the words the window shows, only while Settings turns them on. */}
-      <HatsOverlay />
+      {hatsOn && (
+        <Suspense fallback={null}>
+          <HatsOverlay />
+        </Suspense>
+      )}
       {/* The keys that may finish a two-key shortcut, home or Settings, under search. */}
       <NextKeysHint />
       {/* A file a panel's server kept, over the window on the captain's press in that panel. */}

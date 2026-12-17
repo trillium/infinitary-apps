@@ -15,6 +15,7 @@
   "hatsColorUserColor3": "لون مخصص 3",
   "hatsColorUserColor4": "لون مخصص 4",
   "hatsColorYellow": "yellow",
+  "hatsCopyFailed": "تعذّر نسخ الكلمة",
   "hatsModeLine": "وضع القبعات: {action}. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.",
   "hatsNoHat": "لا توجد قبعة اسمها {keys}",
   "hatsNoTextBox": "لا يوجد مربع نص لإحضار الكلمة إليه",
@@ -29,5 +30,6 @@
   "hatsShapeFrame": "frame",
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
-  "hatsShapeWing": "wing"
+  "hatsShapeWing": "wing",
+  "hatsWordMoved": "تحركت الكلمة؛ ابدأ وضع القبعات من جديد"
 }

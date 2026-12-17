@@ -1,5 +1,6 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { markWebViewPage } from "../webView/webViewPage";
 import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
 
 /** Intent: FORK-25's plan card: the switch is off by default, and hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
@@ -7,7 +8,14 @@ const recording: boolean[] = [];
 
 describe("the hats state", () => {
   beforeEach(() => {
-    vi.stubGlobal("document", { activeElement: null });
+    const root = new Set<string>();
+    vi.stubGlobal("document", {
+      activeElement: null,
+      documentElement: {
+        hasAttribute: (name: string) => root.has(name),
+        setAttribute: (name: string) => root.add(name),
+      },
+    });
     vi.stubGlobal("HTMLTextAreaElement", class {});
     vi.stubGlobal("HTMLInputElement", class {});
     recording.length = 0;
@@ -24,6 +32,14 @@ describe("the hats state", () => {
     applyHats(DEFAULT_HATS);
     toggleHats(true);
     expect(hatsActive(hatsView())).toBe(false);
+  });
+
+  it("draws nothing and starts no hat mode in a browser's web-view page, where no hat key is heard", () => {
+    markWebViewPage();
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(hatsActive(hatsView())).toBe(false);
+    startTaking();
+    expect(hatsView().taking).toBeNull();
   });
 
   it("shows hats as soon as Cursorless turns on when show at start is on", () => {

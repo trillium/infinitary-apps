@@ -77,7 +77,7 @@ import type { WebSocket } from "ws";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { offeredAddresses } from "../connection/addresses";
 import { contractChange, listsChange } from "../connection/contractChanges";
-import { computerName } from "../devices/computerName";
+import { computerName, ownComputerName } from "../devices/computerName";
 import { dialHome } from "../devices/dial";
 import { ownFirewallLook } from "../devices/firewall";
 import { HomeLink, type HomeLinkOptions, type HomeLinkState } from "../devices/homeLink";
@@ -655,6 +655,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       workDir: dataDir,
     }),
     stagingDir: join(dataDir, "file-reach"),
+    // The name it joined by, which the command answers to beside the one the person chose.
+    computer: () => ownComputerName({ packaged, env: process.env }),
     ...(options.setAsideProcess ? { setAsideProcess: options.setAsideProcess } : {}),
   });
   let name = joined.name;

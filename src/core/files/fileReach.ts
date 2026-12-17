@@ -155,6 +155,11 @@ export type FileReachOptions = {
   /** Whether names compare without case, as a Mac's own disk does. */
   caseInsensitive?: boolean;
   /**
+   * A name the files command knows this computer by, for words a crewmate
+   * on another computer reads.
+   */
+  computer?: () => Promise<string | undefined>;
+  /**
    * Starts the process each file is set aside in (./setAsideProcess.ts).
    * Absent, a file is set aside in this process, whose closing of its handle
    * drops every lock this process holds on that file - SQLite's on a
@@ -267,7 +272,8 @@ export class FileReach {
     }).catch(async (error: unknown) => {
       await rm(staged, { force: true });
       if (error instanceof FileRefusal) throw error;
-      throw new FileRefusal(`${path} could not be copied: ${reasonOf(error)}.`);
+      console.warn(`[files] the process that copies a file failed: ${reasonOf(error)}`);
+      throw await this.notCopied(path);
     });
     const size = (await stat(staged)).size;
     const sha256 = await sha256OfFile(staged);
@@ -277,6 +283,19 @@ export class FileReach {
 
   private setAside(order: SetAsideOrder): Promise<SetAsideAnswer> {
     return setAsideThrough(this.options.setAsideProcess, order);
+  }
+
+  /**
+   * A copy whose process did not start, or ended before it answered. The
+   * crewmate reading this may be on another computer, so it names this one, and
+   * never carries the process's own error.
+   */
+  private async notCopied(path: string): Promise<FileRefusal> {
+    const computer =
+      (await this.options.computer?.().catch(() => undefined)) ?? "the computer it is on";
+    return new FileRefusal(
+      `${path} could not be copied: the process that copies it on ${computer} did not start or stopped before it finished. Ask for it again; if it is refused the same way, Infinitary on ${computer} needs a restart.`,
+    );
   }
 
   /** Where a set-aside copy is on this computer, for the home's own copies. */

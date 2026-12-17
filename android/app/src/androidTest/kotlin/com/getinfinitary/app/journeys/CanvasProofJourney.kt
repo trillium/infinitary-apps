@@ -221,7 +221,13 @@ class CanvasProofJourney {
     }
 
     /** The radios drawn whole enough to read: a node scrolled out keeps a flat rectangle and still says it is visible. */
-    private fun radios() = nodes().filter { it.className == "android.widget.RadioButton" && it.isVisibleToUser && bounds(it).height() > 10 }
+    private fun radios(): List<AccessibilityNodeInfo> {
+        val height = instrumentation.targetContext.resources.displayMetrics.heightPixels
+        return nodes().filter {
+            it.className == "android.widget.RadioButton" && it.isVisibleToUser && bounds(it).height() > 10 &&
+                bounds(it).top > height * 0.15 && bounds(it).bottom < height * 0.9
+        }
+    }
 
     /**
      * Whether each radio shows its dot, read from its centre's own pixel: this emulator's WebView reports no radio as

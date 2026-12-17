@@ -4397,13 +4397,17 @@
 "settingsConnectorGrants" = "押せる同意: %1$@";
 "settingsConnectorIntro" = "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。";
 "settingsConnectorKindAllows" = "許可として残る「はい」";
+"settingsConnectorKindApp" = "アカウントの切り替え、費用の許可、ページを開くなど、アプリ自体のボタンを押す";
 "settingsConnectorKindBrowser" = "タスクのブラウザを引き渡す";
+"settingsConnectorKindConnector" = "別のプログラムを許可または拒否する";
 "settingsConnectorKindDanger" = "タスクの削除など、元に戻せないボタンを押す";
 "settingsConnectorKindDiscard" = "タスクを破棄";
 "settingsConnectorKindIntegration" = "連携の呼び出しを承認する";
 "settingsConnectorKindMerge" = "マージ";
 "settingsConnectorKindRequestWrite" = "クルーが求めた書き込みを送る";
 "settingsConnectorKindRequiredAction" = "必要な操作を確認する";
+"settingsConnectorKindSecrets" = "シークレットの承認に答える";
+"settingsConnectorKindStanding" = "「はい」と答え、今後の書き込みにも許可する";
 "settingsConnectorKindValidation" = "検証リクエストを承認する";
 "settingsConnectorLastUsed" = "最終使用 %1$@";
 "settingsConnectorNeverUsed" = "未使用";

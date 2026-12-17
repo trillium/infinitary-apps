@@ -105,3 +105,39 @@ describe("which button a dry window run says it would press", () => {
     });
   });
 });
+
+/**
+ * The review of FORK-663: a connected program's press on a button that opens a page is the
+ * captain's own click, done by this window when the core hands it what the press opens.
+ */
+describe("opening what a connected program's press opens", () => {
+  it("lands where the captain's own click does, and opens nothing when only asked if it is there", async () => {
+    expect(await answerWindowRun({ kind: "open" })).toMatchObject({ ran: true });
+    expect(useShellStore.getState().view).toBe("home");
+
+    const effect = { kind: "open", target: "projects", signIn: "forge.example" } as const;
+    expect(await answerWindowRun({ kind: "open", effect })).toMatchObject({ ran: true });
+    expect(useShellStore.getState()).toMatchObject({
+      view: "settings",
+      settingsSection: "integrations",
+      pendingForgeSignIn: "forge.example",
+    });
+  });
+
+  it("opens a card page in the browser, and fails without its address when that is refused", async () => {
+    const address = "https://studio.example.ts.net/c/private-key";
+    const openExternal = vi.fn(async () => ({ ok: true }));
+    vi.stubGlobal("window", {
+      infinitary: { trail: { kept: false }, app: { openExternal } },
+    });
+    const effect = { kind: "open", target: "card-page", cardPage: { address } } as const;
+
+    expect(await answerWindowRun({ kind: "open", effect })).toMatchObject({ ran: true });
+    expect(openExternal).toHaveBeenCalledWith(address);
+
+    openExternal.mockRejectedValue(new Error(`no app opens ${address}`));
+    const refused = await answerWindowRun({ kind: "open", effect }).catch((error: Error) => error);
+    expect(refused).toBeInstanceOf(Error);
+    expect((refused as Error).message).not.toContain(address);
+  });
+});

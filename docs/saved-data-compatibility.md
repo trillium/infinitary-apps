@@ -1068,6 +1068,15 @@ This build reads a file that build wrote, with no `clientAbilities`, as a client
 Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
 The format revision therefore stays at 1.
 
+## A connected program's newer consents
+
+A connected program's service in `connector/connector.json` may hold four consents earlier builds do not know, `standing`, `app`, `secrets` and `connector` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
+An earlier build drops a consent it does not know from `grants` as it reads the file, so the program holds only the older ones there.
+It reads every entry of `picks` as it stands and cannot draw Settings, Integrations with a press for a consent it has no words for, so such a press is kept under `everyButtonPicks`, a field it ignores.
+Once an earlier build writes the file, the four newer ticks and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
 ## Simple work only
 
 A model kept to simple work (`docs/routing.md`, "Slots") is saved in an optional `simpleOnly` list of provider/id keys beside `assignments` in the `model-slots` settings row, which every earlier build reads with a schema that drops fields it does not know.

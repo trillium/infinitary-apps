@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { shellEffectSchema } from "@shared/cards";
 import { commandEntry, isPanelCommandId } from "@shared/keyboard";
 import {
   WINDOW_RUN_WAIT_MS,
@@ -19,15 +20,26 @@ function watchersMayRun(id: string): boolean {
   return risk === undefined ? isPanelCommandId(id) : risk === "navigate" || risk === "view";
 }
 
+/** The window asks the shell page answers: a command's run, the list of them, and what a program's press opens. */
+export type PageAsk = "inf:window:run" | "inf:window:commands" | "inf:window:open";
+
+export function isPageAsk(asked: string): asked is PageAsk {
+  return (
+    asked === "inf:window:run" || asked === "inf:window:commands" || asked === "inf:window:open"
+  );
+}
+
 /**
  * The ask the shell page or the web view's page hears for a window ask's
  * words: the command, whether to front it, the screen (`here` or `browser`)
- * and the target a go-to command goes to (`window-run-screens.md`).
+ * and the target a go-to command goes to (`window-run-screens.md`), or the
+ * effect of a program's press (`connector-every-button.md`).
  */
-export function askOf(
-  asked: "inf:window:run" | "inf:window:commands",
-  args: readonly unknown[],
-): WindowRunAsk {
+export function askOf(asked: PageAsk, args: readonly unknown[]): WindowRunAsk {
+  if (asked === "inf:window:open")
+    return args[0] === null
+      ? { kind: "open" }
+      : { kind: "open", effect: shellEffectSchema.parse(args[0]) };
   const screen =
     args[asked === "inf:window:run" ? 2 : 0] === "browser" ? ({ screen: "browser" } as const) : {};
   if (asked === "inf:window:commands") return { kind: "list", ...screen };
@@ -76,10 +88,10 @@ export class WindowRuns {
   ) {}
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
-    const browser = ask.screen === "browser" ? this.options.browser?.() : undefined;
+    const onBrowser = ask.kind !== "open" && ask.screen === "browser";
+    const browser = onBrowser ? this.options.browser?.() : undefined;
     // The core reads these words as a closed screen and answers in its own (`notReached`).
-    if (ask.screen === "browser" && !browser)
-      return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));
+    if (onBrowser && !browser) return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));
     // A page that only watches takes what moves or shows; a press follows its reach.
     if (browser?.reach === "watch" && ask.kind === "run" && !watchersMayRun(ask.command))
       return Promise.resolve({ ran: false, message: WINDOW_RUN_WORDS.watchOnly(ask.command) });

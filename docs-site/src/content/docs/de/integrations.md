@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "2afa310838591ed0"
+    "3e0e3ad5c2615f3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -368,11 +368,14 @@ Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** häl
 
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
 Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
-Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die nur dein Fenster drückt.
+Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die dich selbst braucht.
 Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
-Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
+Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
+Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
+Mit **Ein anderes Programm erlauben oder ablehnen** entscheidet es, was andere Programme dürfen, und eine Freigabe für Geheimnisse, die es erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.
+Eine Schaltfläche, die übernimmt, was du in Infinitarys eigenen Feldern für Geheimnisse eingibst oder ankreuzt, oder die ein Administratorpasswort braucht, bleibt deine, was du auch ankreuzt.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.

@@ -119213,6 +119213,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `A yes kept as allowed`;
   }
+  function settingsConnectorKindApp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الضغط على أزرار التطبيق نفسه، مثل تبديل حساب أو السماح بتكلفة أو فتح صفحة`;
+      case "de":
+        return `Die eigenen Schaltflächen der App drücken, etwa ein Konto wechseln, Kosten erlauben oder eine Seite öffnen`;
+      case "es":
+        return `Pulsar los botones propios de la app, como cambiar de cuenta, permitir un coste o abrir una página`;
+      case "fr":
+        return `Appuyer sur les boutons de l'app elle-même, comme changer de compte, autoriser un coût ou ouvrir une page`;
+      case "ja":
+        return `アカウントの切り替え、費用の許可、ページを開くなど、アプリ自体のボタンを押す`;
+      case "ko":
+        return `계정 전환, 비용 허용, 페이지 열기처럼 앱 자체의 버튼 누르기`;
+      case "pt-BR":
+        return `Apertar os botões do próprio app, como trocar de conta, permitir um custo ou abrir uma página`;
+      case "ru":
+        return `Нажимать кнопки самого приложения, например сменить аккаунт, разрешить расход или открыть страницу`;
+      case "vi":
+        return `Bấm các nút của chính ứng dụng, chẳng hạn đổi tài khoản, cho phép một khoản chi phí hoặc mở một trang`;
+      case "zh-Hans":
+        return `按下应用自身的按钮，例如切换账户、允许一笔费用或打开页面`;
+      case "zh-Hant":
+        return `按下 App 本身的按鈕，例如切換帳號、允許一筆費用或開啟頁面`;
+      case "en-XA":
+        return `[Þŕéšš ţĥé áþþ'š öŵñ ƀûţţöñš, šûçĥ áš šŵîţçĥîñĝ áñ áççöûñţ, áļļöŵîñĝ á çöšţ öŕ öþéñîñĝ á þáĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Press the app's own buttons, such as switching an account, allowing a cost or opening a page‬`;
+    }
+    return `Press the app's own buttons, such as switching an account, allowing a cost or opening a page`;
+  }
   function settingsConnectorKindBrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -119243,6 +119274,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Hand over a task's browser‬`;
     }
     return `Hand over a task's browser`;
+  }
+  function settingsConnectorKindConnector() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح لبرنامج آخر أو رفضه`;
+      case "de":
+        return `Ein anderes Programm erlauben oder ablehnen`;
+      case "es":
+        return `Permitir o rechazar otro programa`;
+      case "fr":
+        return `Autoriser ou refuser un autre programme`;
+      case "ja":
+        return `別のプログラムを許可または拒否する`;
+      case "ko":
+        return `다른 프로그램 허용 또는 거부`;
+      case "pt-BR":
+        return `Permitir ou recusar outro programa`;
+      case "ru":
+        return `Разрешать или отклонять другую программу`;
+      case "vi":
+        return `Cho phép hoặc từ chối một chương trình khác`;
+      case "zh-Hans":
+        return `允许或拒绝另一个程序`;
+      case "zh-Hant":
+        return `允許或拒絕另一個程式`;
+      case "en-XA":
+        return `[Åļļöŵ öŕ ŕéƒûšé áñöţĥéŕ þŕöĝŕáɱ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow or refuse another program‬`;
+    }
+    return `Allow or refuse another program`;
   }
   function settingsConnectorKindDanger() {
     switch (currentLanguage()) {
@@ -119429,6 +119491,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Confirm a required action‬`;
     }
     return `Confirm a required action`;
+  }
+  function settingsConnectorKindSecrets() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرد على طلب موافقة في الأسرار`;
+      case "de":
+        return `Eine Freigabe für Geheimnisse beantworten`;
+      case "es":
+        return `Responder a una aprobación de Secretos`;
+      case "fr":
+        return `Répondre à une approbation de Secrets`;
+      case "ja":
+        return `シークレットの承認に答える`;
+      case "ko":
+        return `비밀 정보 승인에 답하기`;
+      case "pt-BR":
+        return `Responder a uma aprovação de Segredos`;
+      case "ru":
+        return `Отвечать на запрос одобрения в Секретах`;
+      case "vi":
+        return `Trả lời một yêu cầu phê duyệt của Bí mật`;
+      case "zh-Hans":
+        return `答复机密的批准请求`;
+      case "zh-Hant":
+        return `答覆機密的核准請求`;
+      case "en-XA":
+        return `[Åñšŵéŕ á Šéçŕéţš áþþŕöṽáļ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer a Secrets approval‬`;
+    }
+    return `Answer a Secrets approval`;
+  }
+  function settingsConnectorKindStanding() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قول نعم وجعلها دائمة للكتابات اللاحقة`;
+      case "de":
+        return `Ja sagen und es für spätere Schreibvorgänge dauerhaft erlauben`;
+      case "es":
+        return `Decir que sí y que sea permanente para escrituras posteriores`;
+      case "fr":
+        return `Dire oui de façon permanente, pour les écritures suivantes aussi`;
+      case "ja":
+        return `「はい」と答え、今後の書き込みにも許可する`;
+      case "ko":
+        return `'예'라고 답하고 이후 쓰기에도 허용`;
+      case "pt-BR":
+        return `Dizer sim e tornar permanente para gravações futuras`;
+      case "ru":
+        return `Говорить «да» и делать его постоянным для последующих записей`;
+      case "vi":
+        return `Đồng ý và đặt làm chỉ dẫn cố định cho những thao tác ghi sau này`;
+      case "zh-Hans":
+        return `同意，并对之后的写入长期有效`;
+      case "zh-Hant":
+        return `同意，並對之後的寫入長期有效`;
+      case "en-XA":
+        return `[Šáý ýéš áñð ɱáķé îţ šţáñðîñĝ ƒöŕ ļáţéŕ ŵŕîţéš ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say yes and make it standing for later writes‬`;
+    }
+    return `Say yes and make it standing for later writes`;
   }
   function settingsConnectorKindValidation() {
     switch (currentLanguage()) {
@@ -212397,13 +212521,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorGrants,
     settingsConnectorIntro,
     settingsConnectorKindAllows,
+    settingsConnectorKindApp,
     settingsConnectorKindBrowser,
+    settingsConnectorKindConnector,
     settingsConnectorKindDanger,
     settingsConnectorKindDiscard,
     settingsConnectorKindIntegration,
     settingsConnectorKindMerge,
     settingsConnectorKindRequestWrite,
     settingsConnectorKindRequiredAction,
+    settingsConnectorKindSecrets,
+    settingsConnectorKindStanding,
     settingsConnectorKindValidation,
     settingsConnectorLastUsed,
     settingsConnectorNeverUsed,
@@ -218411,13 +218539,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
     "settingsConnectorKindAllows": [],
+    "settingsConnectorKindApp": [],
     "settingsConnectorKindBrowser": [],
+    "settingsConnectorKindConnector": [],
     "settingsConnectorKindDanger": [],
     "settingsConnectorKindDiscard": [],
     "settingsConnectorKindIntegration": [],
     "settingsConnectorKindMerge": [],
     "settingsConnectorKindRequestWrite": [],
     "settingsConnectorKindRequiredAction": [],
+    "settingsConnectorKindSecrets": [],
+    "settingsConnectorKindStanding": [],
     "settingsConnectorKindValidation": [],
     "settingsConnectorLastUsed": ["when"],
     "settingsConnectorNeverUsed": [],

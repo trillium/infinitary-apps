@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "2afa310838591ed0"
+    "3e0e3ad5c2615f3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -368,11 +368,14 @@ Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ c
 
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
 Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
-Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút chỉ cửa sổ của bạn mới bấm.
+Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút cần chính bạn có mặt.
 Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
-Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm, và các phê duyệt Bí mật vẫn ở trong cửa sổ dù bạn đánh dấu gì.
+Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
+Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
+**Cho phép hoặc từ chối một chương trình khác** để nó chọn các chương trình khác được làm gì, và một phê duyệt Bí mật mà nó cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
+Một nút lấy những gì bạn nhập hoặc đánh dấu trong các ô Bí mật của chính Infinitary, hoặc mật khẩu quản trị viên, vẫn là của bạn dù bạn đánh dấu gì.
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.

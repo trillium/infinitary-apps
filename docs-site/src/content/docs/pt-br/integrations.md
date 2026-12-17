@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "2afa310838591ed0"
+    "3e0e3ad5c2615f3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -368,11 +368,14 @@ Até você responder, toda chamada dele é recusada, e **Agora não** o mantém 
 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
 Um programa com permissão para responder cartões pressiona os botões de um cartão e responde às perguntas dele como o seu clique na janela faria: o botão padrão espera cada resposta obrigatória, e um cartão que mudou desde que o programa o leu é recusado, com o cartão como está agora.
-Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que só a sua janela pressiona.
+Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que precisa de você em pessoa.
 Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
-Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique, e as aprovações de Secrets ficam na janela, não importa o que você marque.
+Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
+Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
+**Permitir ou recusar outro programa** deixa que ele escolha o que outros programas podem fazer, e uma aprovação de Segredos que ele permita ainda pede a confirmação do sistema no seu computador.
+Um botão que leva o que você digita ou marca nos campos de Segredos do Infinitary, ou uma senha de administrador, continua sendo seu, não importa o que você marque.
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.

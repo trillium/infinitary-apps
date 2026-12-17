@@ -1,7 +1,7 @@
 # Snooze a card until a time
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `45b4e654f` `4ca5797f0` `3cba04bef` `015b479bf`
+- Commits: `45b4e654f` `015b479bf`
 - Upstream change: none
 - Present in the tree: `src/shared/cardSnooze.ts` `tests/e2e/card-snooze.spec.ts`
 

@@ -1,7 +1,7 @@
 # A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp
 
 - Status: kept (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
-- Commits: `851e85da6` `c20354b11` `0401e0f46` `49871dd35`
+- Commits: `851e85da6` `c20354b11`
 - Upstream change: none
 - Present in the tree: `src/core/devices/macDownloadOwnStat.test.ts`
 

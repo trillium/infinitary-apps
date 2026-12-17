@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `f9f4ca49b` `08eba8334` `99d59d0e3` `cc37152d5` `b7e6e14e8` `bd813b27b` `e4a45959f` `f0ff05393` `264020da1` `9dabefc1d` `314d80a44` `7abeaeb15` `01dfb7307` `5da4c6e2f` `0b505169d` `ce2474407` `ee927471a` `31fe021c5` `7a1ae7dba`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` none yet (named once it lands on the fork's main)
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`

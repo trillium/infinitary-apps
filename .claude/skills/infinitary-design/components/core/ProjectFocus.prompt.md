@@ -13,7 +13,9 @@ After that, a quiet mono `--text-xs` `--fg-3` tail, "2 waiting elsewhere", count
 A radio group, "Focus on a project": All projects, then one pill per project in the task board's order, 6px apart, each with its counts.
 The checked pill has the focused pill's accent; a project with nothing waiting, working or idle has its name in `--fg-3`.
 The row is centred on the bar, the same line as the folded pill, and held 12px inside the room between the bar's two groups when it is wider.
-A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`); the focused project always keeps its pill in the row.
+A row too wide for that room ends in a +N pill with the hidden projects' waiting count, which opens a menu of the rest (`--bg-2`, a `--line-2` hairline, `--radius-m`), held 12px inside the bar and 12px above the page's end, where a longer list scrolls.
+Where even All projects, the focused project and +N are too wide, as on a phone's page, the pills drop their counts, then the focused project goes behind +N, which wears the focused pill's accent, and last the row takes the whole bar: both its groups fade out over `--dur-fast` while the row is open.
+No control of the row is ever drawn under a button or past the bar.
 The row ends in a 26px icon button, the same chevron turned back to point left, Close the project row, with the key Esc.
 
 **Motion.**
@@ -25,7 +27,7 @@ Reduced motion makes both a cut.
 The arrows, Home and End move along the row; Enter or Space picks and folds it.
 Esc closes the menu first, then folds the row, wherever focus is: a row the pointer opened folds on an Esc from the message box too.
 A press outside, the window changing size or losing focus folds it too.
-Focus on a project (⇧⌘P) opens the row with focus on the checked pill, and folding returns focus to the pill.
+Focus on a project (⇧⌘P) opens the row with focus on the checked pill, or on +N when it holds the checked project, and folding returns focus to the pill.
 
 **Light.**
 A pointer or the keyboard resting on a pill in the row lights that project's crew on the stage before anything is picked: every other project's crewmates keep a quarter of their light (`components/mate/Crewmate`).

@@ -111,17 +111,17 @@ describe("hats while the text above them is edited", () => {
   it("keeps the next line's hats when Enter opens a blank line before it, and when a blank line goes", () => {
     forgetHats();
     const owner = { data: "aa\naa\naa" };
-    const hatsOf = (word: string) =>
-      allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 })
+    const hatsOf = (word: string, y = 0) =>
+      allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y })
         .filter((hat) => hat.token.text === word)
         .map((hat) => `${hat.token.range.start.line}:${hat.hatStyle}`)
         .sort();
     const first = hatsOf("aa");
     expect(first).toEqual(["0:default", "1:blue", "2:green"]);
     owner.data = "aa\n\naa\naa";
-    expect(hatsOf("aa")).toEqual(["0:default", "2:blue", "3:green"]);
+    expect(hatsOf("aa", 60)).toEqual(["0:default", "2:blue", "3:green"]);
     owner.data = "aa\naa\naa";
-    expect(hatsOf("aa")).toEqual(first);
+    expect(hatsOf("aa", 60)).toEqual(first);
   });
 });
 

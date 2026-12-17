@@ -24,6 +24,7 @@ export const ANDROID_PARTS = [
   // The scene's renderer keeps drawing on its own thread through a stalled main thread: the device's Choreographer and
   // EGL are what it proves.
   { name: "scene-thread", test: "com.getinfinitary.app.scene.SceneRendererThreadTest", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/scene/"] },
+  { name: "canvas-proof", test: "com.getinfinitary.app.journeys.CanvasProofJourney" },
 ] as const satisfies readonly AndroidPartRow[];
 
 export type AndroidPart = (typeof ANDROID_PARTS)[number]["name"];

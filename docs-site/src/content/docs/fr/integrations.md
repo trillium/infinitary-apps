@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "2afa310838591ed0"
+    "3e0e3ad5c2615f3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":

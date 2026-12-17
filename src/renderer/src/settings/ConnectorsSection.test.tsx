@@ -175,6 +175,7 @@ describe("a client's answer page", () => {
         onView={() => {}}
         homeTakesTicks
         abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
         projects={[{ id: "p-acme", name: "Acme site" }]}
         answerPage={answerPage}
       />,

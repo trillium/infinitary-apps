@@ -251,31 +251,29 @@ export class ConnectorStore {
   private load(): void {
     if (!existsSync(this.file)) return;
     this.seen = versionOfFile(this.file);
-    const kept = this.readFile();
-    if (kept) {
-      this.services = kept;
-      this.settleCards();
-      return;
-    }
-    // Nothing is connected until the file reads again, and the next write
-    // replaces it, so a copy stays beside it for whoever made the edit.
-    try {
-      copyFileSync(this.file, `${this.file}.unreadable`);
-    } catch {
-      // A file that cannot even be copied must not keep the app from starting.
-    }
+    // With no earlier list to fall back on, nothing is connected until the file reads again.
+    this.services = this.readFile() ?? [];
+    this.settleCards();
   }
 
-  /** The services the file holds, or undefined when it cannot be read whole, as while an edit is being written. */
+  /**
+   * The services the file holds, or undefined when it cannot be read whole, as
+   * while an edit is being written. The app's next write replaces such a file,
+   * so a copy stays beside it for whoever made the edit.
+   */
   private readFile(): Service[] | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
-      return Array.isArray(kept.services)
-        ? kept.services.flatMap((raw) => serviceOf(raw) ?? [])
-        : undefined;
+      if (Array.isArray(kept.services)) return kept.services.flatMap((raw) => serviceOf(raw) ?? []);
     } catch {
-      return undefined;
+      // Not JSON, which is kept like a file that holds no list of services.
     }
+    try {
+      copyFileSync(this.file, `${this.file}.unreadable`);
+    } catch {
+      // A file that cannot even be copied must not stop the app's start or a program's call.
+    }
+    return undefined;
   }
 
   /** The version of the file this store last read or wrote. */

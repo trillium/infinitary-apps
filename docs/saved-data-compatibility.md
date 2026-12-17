@@ -1088,7 +1088,7 @@ The format revision therefore stays at 1.
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").
 An earlier build reads the file only as it starts, and its next write replaces an edit made while it ran, so there an edit lasts only when it is made with the app closed.
 An entry may leave out every field but `name` and `state`, as earlier builds read it too, and the file's shape does not change.
-A start that finds the file unreadable leaves a copy at `connector/connector.json.unreadable`, which no build reads.
+Whenever this build finds the file unreadable, at start or while it runs, it leaves a copy at `connector/connector.json.unreadable`, which no build reads; an earlier build leaves none.
 The format revision therefore stays at 1.
 
 ## Simple work only

@@ -1527,6 +1527,20 @@ describe("a grant written into the file", () => {
     expect(scribe).toMatchObject({ name: "scribe", grants: ["merge"] });
   });
 
+  it("keeps a copy of an edit it cannot read while it runs, since a program's next call replaces it", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    const typo =
+      '{"version":1,"services":[{"name":"kiosk","state":"connected","grants":["merge"],}]}';
+    writeFileSync(file(), typo);
+
+    await call(connector, "kiosk", "cards", {});
+
+    const written = JSON.parse(readFileSync(file(), "utf8")).services;
+    expect(rowOf(written, "kiosk").grants).toEqual([]);
+    expect(readFileSync(`${file()}.unreadable`, "utf8")).toBe(typo);
+  });
+
   it("keeps a copy of a file it cannot read at start, since the next write replaces it", async () => {
     mkdirSync(join(dir, "connector"));
     writeFileSync(file(), '{"version":1,"services":[{"name":"kiosk",}]}');

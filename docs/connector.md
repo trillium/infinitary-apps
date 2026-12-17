@@ -146,11 +146,12 @@ Each service is one entry of `services`:
 3. Write the whole file back, best to a file beside it renamed over it, so nothing reads half of it.
 
 It holds on the program's next call, with no restart.
-`ConnectorStore` compares the file with the version it last read or wrote before every read and every change, and takes in what an edit says (`takeEdits`), so the app's own writes never replace an edit.
+`ConnectorStore` compares the file with the version it last read or wrote before every read and every change, and takes in what an edit says (`takeEdits`), so the app's own writes never replace an edit it could read.
 It takes a service's `state`, `abilities`, `grants` and a new `project`, and a service it did not hold; everything else stays as the app has it, so an edit made from an older copy loses no message.
 A service the edit leaves out stays, since Settings' Remove or the command is how one goes, and a client of one project stays as the captain limited it.
-A name it does not know is skipped, and a file that does not read whole changes nothing until it does.
-At start there is nothing to fall back on, so an unreadable file is copied to `connector.json.unreadable` before the app writes its own.
+A name it does not know is skipped, and a file that does not read whole, such as one that is not valid JSON, changes nothing until it does.
+The app's next write replaces such a file, so the app first copies it to `connector.json.unreadable` beside it, where the edit can be mended and written again; the copy holds the last file the app could not read.
+At start there is nothing to fall back on, so no program is connected until the file reads again.
 Settings already open shows an edit once something reads the list, such as the program's next call.
 
 The file is mode 0600, so any program of the captain's own account, a crewmate's shell included, can write it, and nothing records who did; `program` above goes through the app instead, and refuses a name it does not know.

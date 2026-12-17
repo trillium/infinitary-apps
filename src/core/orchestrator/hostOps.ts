@@ -38,7 +38,7 @@ import {
 } from "@shared/taskQueue";
 import { type CrewStop, isUnstartedWork } from "@shared/tasks";
 import { connectorNow } from "../askedFromTheCommand";
-import { ConnectorGrantRefused } from "../connector/grants";
+import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
@@ -104,16 +104,17 @@ export function backlogLeftLine(actor: "captain" | "firstmate", basis?: BacklogS
 }
 
 /**
- * A drop ends work and keeps only a copy, so a connected service presses it
- * only on its danger grant, whichever way it reaches the host (stop and drop
- * both end here; docs/connector.md, "Consents").
+ * A drop ends work and keeps only a copy, so a connected service stops or
+ * drops a task only on its grant, whichever way it reaches the host
+ * (docs/connector.md, "Consents").
  */
-function connectorDropRefusal(taskId: string): string | undefined {
+function connectorDropRefusal(taskId: string, what: "stop" | "drop"): string | undefined {
   const service = connectorNow();
-  if (!service || service.holds("danger")) return undefined;
+  const lacks = service && lacksToEnd(what, service.holds);
+  if (!lacks) return undefined;
   // i18n-exempt: the refusal goes back to the connected program in English
-  return new ConnectorGrantRefused(service.service, ["danger"], taskId, "drop", "Drop task")
-    .message;
+  const label = what === "stop" ? "Stop task" : "Drop task";
+  return new ConnectorGrantRefused(service.service, [lacks], taskId, what, label).message;
 }
 
 /**
@@ -666,7 +667,7 @@ export class HostOps {
     via: typeof TASK_CARD_VIA | "shell",
     panel?: string,
   ): string | undefined {
-    const held = connectorDropRefusal(taskId);
+    const held = connectorDropRefusal(taskId, "stop");
     if (held) return held;
     const input = {
       actor: "captain" as const,
@@ -696,7 +697,7 @@ export class HostOps {
     review: DropTaskReview | undefined,
     panel?: string,
   ): string | undefined {
-    const held = connectorDropRefusal(taskId);
+    const held = connectorDropRefusal(taskId, "drop");
     if (held) return held;
     const record = this.core.options.tasks.get(taskId);
     const key = record?.key || taskId;

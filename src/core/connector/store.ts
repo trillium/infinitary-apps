@@ -1,5 +1,14 @@
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import {
   type ChatTagKind,
@@ -7,20 +16,24 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorGrantChange,
   type ConnectorServiceView,
   type ConnectorTick,
   type ConsentKind,
   EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
 } from "@shared/connector";
 import { CONNECTOR_NAME } from "@shared/through";
 
 /**
  * What the app keeps of the services the captain connected (docs/connector.md,
- * "What is kept"): `connector/connector.json` in the data folder, 0600,
- * written only here. A service is pending until the captain answers its
- * connect card; its grants are what the captain ticked; each chat channel it
- * relays through keeps its tags and its list of things waiting, so a restart
- * drops nothing unread.
+ * "What is kept"): `connector/connector.json` in the data folder, 0600. The
+ * captain, or an agent of theirs, may also write a service's state, abilities
+ * and grants into that file while the app runs ("Writing a grant into the
+ * file" there); the rest of it is written only here. A service is pending
+ * until the captain answers its connect card; its grants are what the captain
+ * or an admin program gave it; each chat channel it relays through keeps its
+ * tags and its list of things waiting, so a restart drops nothing unread.
  */
 
 /** How many chat items a channel keeps once read. Unread items are kept up to UNREAD_ITEMS_KEPT. */
@@ -127,22 +140,23 @@ type Kept = { version: 1; services: KeptService[] };
  * build reads those two, but a build from before the limit drops `project`,
  * so it would otherwise serve a client every project's cards
  * (docs/saved-data-compatibility.md, "A connected program's one-project limit").
- * A press kept for one of `EVERY_BUTTON_KINDS` goes under `everyButtonPicks`:
- * a build from before those consents has no words for them, and its Settings,
+ * A press kept for one of `NEWER_KINDS` goes under `everyButtonPicks`: a build
+ * from before those consents has no words for them, and its Settings,
  * Integrations fails on a press it cannot name.
  */
 function keptOf(service: Service): KeptService {
-  const newer = service.picks.filter((pick) => isEveryButton(pick.kind));
+  const newer = service.picks.filter((pick) => isNewer(pick.kind));
   return {
     ...service,
     ...(service.project ? { abilities: [], grants: [], clientAbilities: service.abilities } : {}),
-    picks: service.picks.filter((pick) => !isEveryButton(pick.kind)),
+    picks: service.picks.filter((pick) => !isNewer(pick.kind)),
     ...(newer.length > 0 ? { everyButtonPicks: newer } : {}),
   };
 }
 
-const isEveryButton = (kind: ConsentKind) =>
-  (EVERY_BUTTON_KINDS as readonly ConsentKind[]).includes(kind);
+/** Every consent added since a build that reads `picks` with no check of its kinds. */
+const NEWER_KINDS: readonly ConsentKind[] = [...EVERY_BUTTON_KINDS, ...OWN_CHOICE_KINDS];
+const isNewer = (kind: ConsentKind) => NEWER_KINDS.includes(kind);
 
 /** The presses a file holds, without one for a consent this build has no words for. */
 function picksOf(value: unknown): Pick[] {
@@ -203,7 +217,19 @@ export type ConnectorStoreOptions = {
   now?: () => number;
   /** The list changed: Settings reads it again. */
   onChange?: () => void;
+  /** A service an edit of the file answered for: its connect card has nothing left to ask. */
+  onAnswered?: (name: string) => void;
 };
+
+/** One version of the file as the system tells it, so a read costs one look while nothing changed it. */
+function versionOfFile(file: string): string | undefined {
+  try {
+    const { ino, size, mtimeNs } = statSync(file, { bigint: true });
+    return `${ino}/${size}/${mtimeNs}`;
+  } catch {
+    return undefined;
+  }
+}
 
 export class ConnectorStore {
   private readonly file: string;
@@ -224,12 +250,71 @@ export class ConnectorStore {
 
   private load(): void {
     if (!existsSync(this.file)) return;
+    this.seen = versionOfFile(this.file);
+    const kept = this.readFile();
+    if (kept) {
+      this.services = kept;
+      this.settleCards();
+      return;
+    }
+    // Nothing is connected until the file reads again, and the next write
+    // replaces it, so a copy stays beside it for whoever made the edit.
+    try {
+      copyFileSync(this.file, `${this.file}.unreadable`);
+    } catch {
+      // A file that cannot even be copied must not keep the app from starting.
+    }
+  }
+
+  /** The services the file holds, or undefined when it cannot be read whole, as while an edit is being written. */
+  private readFile(): Service[] | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
-      this.services = (kept.services ?? []).flatMap((raw) => serviceOf(raw) ?? []);
+      return Array.isArray(kept.services)
+        ? kept.services.flatMap((raw) => serviceOf(raw) ?? [])
+        : undefined;
     } catch {
-      // An unreadable file is kept as it is until the next write replaces it: nothing is connected.
-      this.services = [];
+      return undefined;
+    }
+  }
+
+  /** The version of the file this store last read or wrote. */
+  private seen: string | undefined;
+
+  /**
+   * Takes what the captain or their agent wrote into the file since: a
+   * service's state, abilities, grants and a new limit, and a service it did
+   * not hold.
+   * Everything else stays as it is here, so an edit made from an older copy
+   * loses no message or tag, a service the copy lacks is kept, and a client
+   * keeps its limit. Every reader and every change of the list goes through
+   * this first, so no write of the app's replaces an edit it has not read.
+   */
+  private takeEdits(): void {
+    const version = versionOfFile(this.file);
+    if (version === undefined || version === this.seen) return;
+    this.seen = version;
+    for (const edited of this.readFile() ?? []) {
+      const held = this.services.find((one) => one.name === edited.name);
+      if (held?.project) continue;
+      if (!held) this.services.push(edited);
+      else {
+        held.state = edited.state;
+        held.abilities = edited.abilities;
+        held.grants = edited.grants;
+        if (edited.project) held.project = edited.project;
+      }
+    }
+    this.settleCards();
+    this.changed();
+  }
+
+  /** Takes down each connect card an edit answered, since every other answer forgets its card as it lands. */
+  private settleCards(): void {
+    for (const service of this.services) {
+      if (service.state === "pending" || service.card === undefined) continue;
+      delete service.card;
+      this.options.onAnswered?.(service.name);
     }
   }
 
@@ -266,15 +351,19 @@ export class ConnectorStore {
       },
     );
     chmodSync(temp, 0o600);
+    // Read before the rename, which keeps it: an edit landing right after would otherwise pass for this write.
+    this.seen = versionOfFile(temp);
     renameSync(temp, this.file);
     this.changed();
   }
 
   get(name: string): Service | undefined {
+    this.takeEdits();
     return this.services.find((one) => one.name === name);
   }
 
   names(): string[] {
+    this.takeEdits();
     return this.services.map((one) => one.name);
   }
 
@@ -316,14 +405,14 @@ export class ConnectorStore {
     this.save();
   }
 
-  /** The captain's Allow, with the abilities and grants they left ticked. */
+  /** Connected from now on, with exactly these: the captain's Allow with what they left ticked, or an admin's grant. */
   allow(name: string, abilities: ConnectorAbility[], grants: ConsentKind[]): void {
     const service = this.get(name);
     if (!service) return;
     service.state = "connected";
     service.abilities = abilities;
     service.grants = grants;
-    service.connectedAt = this.now();
+    service.connectedAt ??= this.now();
     delete service.card;
     this.save();
   }
@@ -351,7 +440,7 @@ export class ConnectorStore {
    * pending one is answered on its card, and a refused one is removed and
    * connected again.
    */
-  tick(name: string, tick: ConnectorTick): boolean {
+  tick(name: string, tick: Exclude<ConnectorTick, ConnectorGrantChange>): boolean {
     const service = this.get(name);
     if (!service || service.state !== "connected") return false;
     if ("project" in tick) {
@@ -437,6 +526,7 @@ export class ConnectorStore {
   }
 
   remove(name: string): boolean {
+    this.takeEdits();
     const before = this.services.length;
     this.services = this.services.filter((one) => one.name !== name);
     if (this.services.length === before) return false;
@@ -466,6 +556,7 @@ export class ConnectorStore {
   }
 
   views(): ConnectorServiceView[] {
+    this.takeEdits();
     return this.services.map((service) => ({
       name: service.name,
       state: service.state,

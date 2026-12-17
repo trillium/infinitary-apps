@@ -1,4 +1,5 @@
 import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -282,6 +283,59 @@ describe("infinitary-axi mcp --as <name>", () => {
     } finally {
       mcp.close();
       other.close();
+    }
+  });
+
+  // Source: the captain's ask that an admin make other admins, and that their agent write a grant
+  // into the store (FORK-696).
+  it("lets an admin let in another program over its line, and reads a grant written into the file on the next call", async () => {
+    const steward = client("steward");
+    const scribe = client("scribe");
+    try {
+      await steward.call("tools/list");
+      allowOnCard("steward", ["connector"]);
+      const gave = await steward.call("tools/call", {
+        name: "allow_program",
+        arguments: { program: "scribe", add: ["read", "answer", "connector"] },
+      });
+      expect(gave.result?.isError, reading(gave)).toBeUndefined();
+
+      const names = async () =>
+        (await scribe.call("tools/list")).result?.tools?.map((one) => one.name) ?? [];
+      expect(await names()).toEqual(expect.arrayContaining(["card", "choose", "allow_program"]));
+      expect(
+        core.services.supervisor.cards.snapshot().some((one) => one.id === "card-connector-scribe"),
+      ).toBe(false);
+
+      probeCard("card-probe-edit", {
+        id: "merge",
+        label: "Merge",
+        effect: { kind: "merge", after: "close" },
+      });
+      const marks = async () =>
+        JSON.parse(
+          reading(
+            await scribe.call("tools/call", {
+              name: "card",
+              arguments: { card: "card-probe-edit" },
+            }),
+          ),
+        ).actions[0].needs_grant;
+      expect(await marks()).toEqual(["merge"]);
+
+      const file = join(userDataDir, "connector", "connector.json");
+      const kept = JSON.parse(readFileSync(file, "utf8")) as {
+        services: { name: string; grants: string[] }[];
+      };
+      for (const one of kept.services) if (one.name === "scribe") one.grants = ["merge"];
+      writeFileSync(file, JSON.stringify(kept, null, 2));
+
+      expect(await marks()).toBeUndefined();
+      expect(await names()).not.toContain("allow_program");
+    } finally {
+      steward.close();
+      scribe.close();
+      for (const one of ["steward", "scribe"]) core.services.connector.remove(one);
     }
   });
 

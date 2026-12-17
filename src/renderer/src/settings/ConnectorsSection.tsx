@@ -1,5 +1,6 @@
 import {
   CONNECTOR_ABILITIES,
+  CONNECTOR_ADMIN,
   CONNECTOR_EVERY_BUTTON,
   CONSENT_KINDS,
   type ConnectorAbility,
@@ -7,6 +8,7 @@ import {
   type ConnectorTick,
   type ConsentKind,
   EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
@@ -97,10 +99,13 @@ export function abilitiesToTick(homeChanges: readonly string[]): readonly Connec
   });
 }
 
-/** The consents a home takes a tick of: one from before `connector-every-button` refuses the kinds that came with it. */
+/** The consents a home takes a tick of: one from before a contract change refuses the kinds that came with it. */
 export function kindsToTick(homeChanges: readonly string[]): readonly ConsentKind[] {
-  if (homeChanges.includes(CONNECTOR_EVERY_BUTTON)) return CONSENT_KINDS;
-  return CONSENT_KINDS.filter((one) => !(EVERY_BUTTON_KINDS as readonly string[]).includes(one));
+  const unknown: readonly ConsentKind[] = [
+    ...(homeChanges.includes(CONNECTOR_EVERY_BUTTON) ? [] : EVERY_BUTTON_KINDS),
+    ...(homeChanges.includes(CONNECTOR_ADMIN) ? [] : OWN_CHOICE_KINDS),
+  ];
+  return CONSENT_KINDS.filter((one) => !unknown.includes(one));
 }
 
 export function ConnectorsSectionView({

@@ -1,4 +1,5 @@
 import {
+  CONNECTOR_ADMIN,
   CONNECTOR_EVERY_BUTTON,
   CONSENT_KINDS,
   type ConnectorServiceView,
@@ -25,7 +26,13 @@ const SERVICE: ConnectorServiceView = {
   picks: [],
 };
 
-const HOME = ["connector-allowed", "screens", WINDOW_RUN_SCREENS_CHANGE, CONNECTOR_EVERY_BUTTON];
+const HOME = [
+  "connector-allowed",
+  "screens",
+  WINDOW_RUN_SCREENS_CHANGE,
+  CONNECTOR_EVERY_BUTTON,
+  CONNECTOR_ADMIN,
+];
 
 const render = (service: ConnectorServiceView, homeTakesTicks = true, homeChanges = HOME) =>
   renderToStaticMarkup(
@@ -98,15 +105,14 @@ describe("a connected service's ticks", () => {
     expect(ticked).toEqual(["merge"]);
   });
 
-  // connector-every-button.md: a home built before it refuses the newer ticks, so the window offers none there.
+  // connector-every-button.md and connector-admin.md: a home built before either refuses the ticks
+  // that came with it, so the window offers none there.
   it("offers the newer consents only on a home that knows them", () => {
-    const older = render(
-      SERVICE,
-      true,
-      HOME.filter((one) => one !== CONNECTOR_EVERY_BUTTON),
-    );
-    const offered = CONSENT_KINDS.filter((kind) => tickOf(older, "data-connector-grant", kind));
-    expect(offered).toEqual([
+    const offered = (homeChanges: string[]) => {
+      const html = render(SERVICE, true, homeChanges);
+      return CONSENT_KINDS.filter((kind) => tickOf(html, "data-connector-grant", kind));
+    };
+    const first = [
       "merge",
       "discard",
       "request_write",
@@ -116,7 +122,10 @@ describe("a connected service's ticks", () => {
       "browser",
       "integration",
       "danger",
-    ]);
+    ];
+    const beforeAdmins = HOME.filter((one) => one !== CONNECTOR_ADMIN);
+    expect(offered(beforeAdmins)).toEqual([...first, "standing", "app", "secrets", "connector"]);
+    expect(offered(beforeAdmins.filter((one) => one !== CONNECTOR_EVERY_BUTTON))).toEqual(first);
   });
 });
 

@@ -422,6 +422,46 @@ describe("infinitary-axi", () => {
     expect(core.services.tasks.capture.lastTurn()?.you).toBe("What is waiting on me?");
   });
 
+  it("lets a program in with what you name, makes it an admin and takes a consent back, with no card asked", async () => {
+    // FORK-696: the captain's ask that their agent insert a grant from a shell.
+    const programs = () =>
+      core.services.connector.store
+        .views()
+        .map(({ name, state, abilities, grants }) => ({ name, state, abilities, grants }));
+    const none = await run(["program"]);
+    expect(none.exitCode).toBe(0);
+    expect(none.stdout).toContain("0 programs have connected");
+
+    const letIn = await run(["program", "allow", "scribe", "read", "answer", "merge"]);
+    expect(letIn.exitCode).toBe(0);
+    expect(answer(letIn.stdout)).toMatchObject({
+      name: "scribe",
+      state: "connected",
+      abilities: "read, answer",
+      consents: "merge",
+    });
+    expect((await run(["program", "allow", "scribe", "connector"])).exitCode).toBe(0);
+    expect((await run(["program", "clear", "scribe", "merge"])).exitCode).toBe(0);
+    const after = [
+      { name: "scribe", state: "connected", abilities: ["read", "answer"], grants: ["connector"] },
+    ];
+    expect(programs()).toEqual(after);
+    expect(answer((await run(["program", "show", "scribe"])).stdout)).toMatchObject({
+      consents: "connector",
+    });
+    expect(
+      core.services.supervisor.cards.snapshot().filter((one) => one.id.includes("connector")),
+    ).toEqual([]);
+
+    // A name it does not know changes nothing and lists the names it does.
+    const wrong = await run(["program", "allow", "scribe", "danger", "mrege"]);
+    expect(wrong.exitCode).toBe(2);
+    expect(wrong.stdout).toContain("No ability or consent is called mrege");
+    expect(wrong.stdout).toContain("Consents: merge, discard");
+    expect(programs()).toEqual(after);
+    expect(core.services.connector.remove("scribe")).toBe(true);
+  });
+
   it("marks your words, thread replies and choices from the command, and never the window's (INF-3898 piece 2)", async () => {
     // The first mate reads three records besides a task's timeline; each keeps the mark.
     const cardId = "card-stall-axi-mark";
@@ -881,6 +921,7 @@ describe("infinitary-axi", () => {
         ["say 'From a crew program'", "inf:converse"],
         ["window run settings.integrations", "inf:window:run"],
         [`api inf:cards:act ${cardId} ${button.id} chrome`, "inf:cards:act"],
+        ["program allow crew-probe connector", "inf:connector:allowed"],
       ];
       for (const [line, channel] of changes) {
         const asked = await inTheCrewsShell(`${INFINITARY_COMMAND} ${line}`);

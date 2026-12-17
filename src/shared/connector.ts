@@ -29,10 +29,12 @@ export type ConnectorAbility = (typeof CONNECTOR_ABILITIES)[number];
  * The consents a service presses only on its named grant: each is a row on
  * the connect card, ticked as the service asked and ticked or cleared by the
  * captain. A press of a button of one kind needs that kind's grant, never
- * another's. `standing` is a yes that also stands for later writes, `app` the
- * app's own choices that spend, install or reach and its buttons that open a
- * page, `secrets` a Secrets approval, and `connector` a connect card's Allow
- * and Not now (`consentKindsOf` in `core/connector/grants.ts`).
+ * another's. `standing` is a yes that also stands for later writes, `spend`,
+ * `account`, `install` and `stop` the app's own choices of each sort, `app`
+ * the rest of them and its buttons that open a page, and `secrets` a Secrets
+ * approval (`consentKindsOf` in `core/connector/grants.ts`). `connector` makes
+ * its holder an admin: it answers connect cards, and lets other programs in
+ * and sets what each may do, this consent included (`Connector.grant`).
  */
 export const CONSENT_KINDS = [
   "merge",
@@ -48,6 +50,10 @@ export const CONSENT_KINDS = [
   "app",
   "secrets",
   "connector",
+  "spend",
+  "account",
+  "install",
+  "stop",
 ] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
 
@@ -60,6 +66,17 @@ export const EVERY_BUTTON_KINDS = [
   "app",
   "secrets",
   "connector",
+] as const satisfies readonly ConsentKind[];
+
+/** The contract change that added `OWN_CHOICE_KINDS` and the grant tick (`contract-changes/connector-admin.md`). */
+export const CONNECTOR_ADMIN = "connector-admin";
+
+/** The consents that split the app's own choices by what each does, which a window or a home from before that change refuses to read. */
+export const OWN_CHOICE_KINDS = [
+  "spend",
+  "account",
+  "install",
+  "stop",
 ] as const satisfies readonly ConsentKind[];
 
 /**
@@ -98,6 +115,16 @@ export const connectorServiceViewSchema = z.strictObject({
     )
     .max(20),
 });
+/** What a program may be given by name: an ability or a consent, whose names never meet. */
+export const ALLOWED_NAMES = [...CONNECTOR_ABILITIES, ...CONSENT_KINDS] as const;
+export type AllowedName = (typeof ALLOWED_NAMES)[number];
+
+const allowedNames = z.array(z.enum(ALLOWED_NAMES)).max(ALLOWED_NAMES.length);
+
+/** Several at once, which also lets in a program that is not connected yet (`Connector.grant`). */
+const connectorGrantChangeSchema = z.strictObject({ add: allowedNames, remove: allowedNames });
+export type ConnectorGrantChange = z.infer<typeof connectorGrantChangeSchema>;
+
 /**
  * One tick or clear of a connected service's ability or consent in Settings.
  * It names the change, not the whole list, so two presses made before the
@@ -108,6 +135,7 @@ export const connectorTickSchema = z.union([
   z.strictObject({ grant: z.enum(CONSENT_KINDS), on: z.boolean() }),
   /** Limits the service to one project's cards, or with null lifts the limit. */
   z.strictObject({ project: z.string().min(1).max(128).nullable() }),
+  connectorGrantChangeSchema,
 ]);
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 

@@ -26,4 +26,8 @@ export const KIND_WORDS: Record<ConsentKind, () => string> = {
   app: () => m.settingsConnectorKindApp(),
   secrets: () => m.settingsConnectorKindSecrets(),
   connector: () => m.settingsConnectorKindConnector(),
+  spend: () => m.settingsConnectorKindSpend(),
+  account: () => m.settingsConnectorKindAccount(),
+  install: () => m.settingsConnectorKindInstall(),
+  stop: () => m.settingsConnectorKindStop(),
 };

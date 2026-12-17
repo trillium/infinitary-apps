@@ -6,6 +6,7 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorGrantChange,
   type ConnectorTick,
   type ConsentKind,
 } from "@shared/connector";
@@ -13,7 +14,14 @@ import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
-import { type ConnectorHost, ConnectorTools, ToolConflict, ToolRefused } from "./connectorTools";
+import { connectorNow } from "../askedFromTheCommand";
+import {
+  type ConnectorHost,
+  ConnectorTools,
+  served,
+  ToolConflict,
+  ToolRefused,
+} from "./connectorTools";
 import { ConnectorGrantRefused } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
@@ -51,7 +59,7 @@ export type ConnectorOptions = ConnectorStoreOptions & {
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
   raiseCard: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
-  withdrawCard: (id: string) => void;
+  withdrawCard: (id: string, why: string) => void;
 };
 
 export class Connector {
@@ -70,7 +78,12 @@ export class Connector {
   });
 
   constructor(private readonly options: ConnectorOptions) {
-    this.store = new ConnectorStore(options);
+    this.store = new ConnectorStore({
+      ...options,
+      // i18n-exempt: the reason is kept on the record for the crew, in English
+      onAnswered: (name) =>
+        options.withdrawCard(`${CONNECT_CARD_PREFIX}${name}`, "answered without its card"),
+    });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
       dispatch: (channel, args) => this.dispatcher(channel, args),
@@ -133,7 +146,7 @@ export class Connector {
     this.store.setCard(service, id);
   }
 
-  /** The captain's Allow: what stayed ticked, or what the service asked when the card sent no ticks. */
+  /** The connect card's Allow: what stayed ticked, or what the service asked when the card sent no ticks. */
   allow(service: string, answers?: readonly CardAnswer[]): void {
     const found = this.store.get(service);
     if (!found) return;
@@ -161,12 +174,72 @@ export class Connector {
 
   /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
   tick(service: string, tick: ConnectorTick): boolean {
+    if ("add" in tick) {
+      this.grant(service, tick);
+      return true;
+    }
     return this.store.tick(service, tick);
+  }
+
+  /**
+   * Gives a program abilities and consents and takes others away, in one
+   * write, for the captain's own command or for a program holding
+   * `connector`, an admin (docs/connector.md, "An admin program"). One that is
+   * not connected is let in with no connect card; with no ability named it
+   * gets every one, as its card would offer. Not now and a one-project limit
+   * are the captain's own answers about that program, so no program undoes
+   * them.
+   */
+  private grant(name: string, { add, remove }: ConnectorGrantChange): void {
+    const admin = connectorNow();
+    if (admin && !admin.holds("connector"))
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program in English
+        `${admin.service} holds no connector grant, so nothing changed for ${name}. Only the captain, or a program they made an admin, says what a program may do.`,
+      );
+    const found = this.store.get(name);
+    if (found?.project !== undefined)
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program or the terminal in English
+        `${name} is limited to one project, and a limited program holds only read and answer, so nothing changed. The captain lifts the limit in Settings, Integrations.`,
+      );
+    if (admin && found?.state === "refused")
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program in English
+        `The captain answered Not now for ${name}, so nothing changed. Only the captain lets it in: they remove it in Settings, Integrations, or run infinitary-axi program allow ${name}.`,
+      );
+    const connected = found?.state === "connected";
+    const asking = found?.state === "pending";
+    if (!connected && add.length === 0 && remove.length > 0)
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program or the terminal in English
+        `${name} is not connected, so it holds nothing to take away.`,
+      );
+    const after = <T extends string>(known: readonly T[], held: readonly T[]) =>
+      known.filter(
+        (one) =>
+          (held.includes(one) || (add as readonly string[]).includes(one)) &&
+          !(remove as readonly string[]).includes(one),
+      );
+    const named = CONNECTOR_ABILITIES.some((one) => add.includes(one));
+    const abilities = after(
+      CONNECTOR_ABILITIES,
+      connected ? found.abilities : named ? [] : CONNECTOR_ABILITIES,
+    );
+    const grants = after(CONSENT_KINDS, connected ? found.grants : []);
+    this.store.batch(() => {
+      this.store.ensure(name, this.asked());
+      this.store.allow(name, abilities, grants);
+    });
+    // i18n-exempt: the reason is kept on the record for the crew, in English
+    if (asking)
+      this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${name}`, "answered without its card");
   }
 
   remove(service: string): boolean {
     const had = this.store.remove(service);
-    if (had) this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`);
+    // i18n-exempt: the reason is kept on the record for the crew, in English
+    if (had) this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`, "service removed");
     return had;
   }
 
@@ -211,7 +284,7 @@ export class Connector {
               tools: this.tools.tools
                 .filter(
                   (tool) =>
-                    allowed.abilities.includes(tool.ability) &&
+                    served(tool, allowed) &&
                     (kept?.project === undefined ||
                       (CLIENT_TOOLS as readonly string[]).includes(tool.name)),
                 )

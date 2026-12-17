@@ -13,7 +13,15 @@ describe("which consent a button asks for", () => {
     [{ effect: { kind: "open", target: "browser" } }, none, "browser"],
     [{ effect: { kind: "open", target: "settings" } }, none, "app"],
     // The move-back card's Stay decides what the app spends.
-    [{ effect: { kind: "host", op: "decline-move-back" } }, none, "app"],
+    [{ effect: { kind: "host", op: "decline-move-back" } }, none, "spend"],
+    // The captain's ask that each of these be a consent of its own (FORK-696).
+    [{ effect: { kind: "host", op: "allow-cost", arg: "t1" } }, none, "spend"],
+    [{ effect: { kind: "host", op: "use-saved-reset", arg: "a1" } }, none, "spend"],
+    [{ effect: { kind: "host", op: "switch-claude-account", arg: "a1" } }, none, "account"],
+    [{ effect: { kind: "host", op: "use-setup-token", arg: "a1" } }, none, "account"],
+    [{ effect: { kind: "host", op: "add-plugin", arg: "p1" } }, none, "install"],
+    [{ effect: { kind: "host", op: "update-computer", arg: "c1" } }, none, "install"],
+    [{ effect: { kind: "host", op: "stop-task", arg: "t1" } }, none, "stop"],
     [
       { effect: { kind: "host", op: "confirm-required-action", arg: "t:1" } },
       none,

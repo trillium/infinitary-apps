@@ -5,7 +5,8 @@
  * connect card, and could press the Secrets and spending buttons. The captain
  * then asked that a program press every button on the grants they choose
  * (FORK-663), so each such button opens on a consent of its own and stays
- * refused without it.
+ * refused without it, and that what the app spends, signs in, installs or
+ * stops each have their own (FORK-696).
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -94,7 +95,20 @@ const CONSENT_OPS: Record<string, ConsentKind[]> = {
   "secrets-decision": ["secrets"],
   "connector-allow": ["connector"],
   "connector-decline": ["connector"],
-  "stop-task": ["app", "danger"],
+  "stop-task": ["stop"],
+  "keep-going-on-credits": ["spend"],
+  "use-saved-reset": ["spend"],
+  "use-saved-resets": ["spend"],
+  "decline-move-back": ["spend"],
+  "spent-start-answer": ["spend"],
+  "allow-cost": ["spend"],
+  "lift-cost-limit": ["spend"],
+  "restore-account": ["account"],
+  "use-setup-token": ["account"],
+  "mint-setup-token": ["account"],
+  "switch-claude-account": ["account"],
+  "add-plugin": ["install"],
+  "update-computer": ["install"],
 };
 
 /**
@@ -218,24 +232,44 @@ describe("a connected service pressing a consent", () => {
     expect(h.supervisor.cards.get("card-danger")?.status).not.toBe("ready");
   });
 
-  it("ends started work only on the danger grant, however the stop reaches the host", async () => {
+  // `danger` stopped a task before `stop` was a consent of its own (FORK-696), so it still does.
+  it.each(["stop", "danger"] as const)(
+    "ends started work only on the stop or the danger grant, however the stop reaches the host: %s",
+    async (grant) => {
+      const h = setup(fakeCrewmate());
+      const { taskId } = await h.supervisor.intake.commission({
+        title: "Stop it",
+        intent: intentOf("stop it"),
+      });
+      await tick();
+
+      const refused = asTheConnector("granting-service", holding("merge", "discard", "app"), () =>
+        h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
+      );
+      expect(refused).toContain("stop");
+      expect(h.tasks.get(taskId)?.status).toBe("active");
+
+      const allowed = asTheConnector("granting-service", holding(grant), () =>
+        h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
+      );
+      expect(allowed).toBeUndefined();
+    },
+  );
+
+  it("never drops a task on the stop grant", async () => {
     const h = setup(fakeCrewmate());
     const { taskId } = await h.supervisor.intake.commission({
-      title: "Stop it",
-      intent: intentOf("stop it"),
+      title: "Keep it",
+      intent: intentOf("keep it"),
     });
     await tick();
 
-    const refused = asTheConnector("granting-service", holding("merge", "discard"), () =>
-      h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
+    const refused = asTheConnector("granting-service", holding("stop"), () =>
+      h.supervisor.hostOps.runTaskOp(taskId, "drop-task"),
     );
+
     expect(refused).toContain("danger");
     expect(h.tasks.get(taskId)?.status).toBe("active");
-
-    const allowed = asTheConnector("granting-service", holding("danger"), () =>
-      h.supervisor.hostOps.runTaskOp(taskId, "stop-task"),
-    );
-    expect(allowed).toBeUndefined();
   });
 
   it("refuses a validation approval to a service holding no validation grant, read from the task's open request", async () => {
@@ -349,6 +383,11 @@ describe("the connector's tools over the real card gate", () => {
           // Admitted as the core's dispatch admits it, so the channel's own schema reads the reply.
           const [card, payload, submission] = parseInvokeRequest("inf:cards:reply", args);
           return h.supervisor.cardActions.replyFromView(card, payload, submission, null);
+        }
+        case "inf:connector:allowed": {
+          const [service, change] = parseInvokeRequest("inf:connector:allowed", args);
+          connector.tick(service, change);
+          return {};
         }
         default:
           throw new Error(`unstood channel ${channel}`);
@@ -512,7 +551,7 @@ describe("the connector's tools over the real card gate", () => {
       ),
     ).toEqual({
       settings: ["app"],
-      spend: ["app"],
+      spend: ["spend"],
       secret: ["secrets"],
       program: ["connector"],
       rule: ["standing"],
@@ -537,11 +576,13 @@ describe("the connector's tools over the real card gate", () => {
         name: "Add account",
         effect: { kind: "open", target: "subscriptions", addAccount: "anthropic" },
         opened: { kind: "open", target: "subscriptions", addAccount: "anthropic" },
+        grant: "app",
       },
       {
         name: "Restore an account",
         effect: { kind: "host", op: "restore-account", arg: "acct_codex" },
         opened: { kind: "open", target: "subscriptions", restoreAccountId: "acct_codex" },
+        grant: "account",
       },
       {
         name: "Make a setup token",
@@ -551,21 +592,25 @@ describe("the connector's tools over the real card gate", () => {
           target: "subscriptions",
           mintToken: { name: "private-login", computer: "mini" },
         },
+        grant: "account",
       },
       {
         name: "Use a saved reset",
         effect: { kind: "host", op: "use-saved-reset", arg: "acct_codex" },
         opened: { kind: "open", target: "subscriptions", useSavedReset: "acct_codex" },
+        grant: "spend",
       },
       {
         name: "Use saved resets from now on",
         effect: { kind: "host", op: "use-saved-resets", arg: "acct_codex" },
         opened: { kind: "open", target: "subscriptions", useSavedResets: "acct_codex" },
+        grant: "spend",
       },
       {
         name: "Open the page",
         effect: { kind: "host", op: "open-card-page", arg: "page-1" },
         opened: { kind: "open", target: "card-page", cardPage: { address: ADDRESS } },
+        grant: "app",
       },
     ] as const;
 
@@ -586,7 +631,7 @@ describe("the connector's tools over the real card gate", () => {
       async (one) => {
         const { h, choose } = offer(one);
         const handed: (ShellEffect | null)[] = [];
-        const call = await connect(h, ["app"], async (effect) => {
+        const call = await connect(h, [one.grant], async (effect) => {
           handed.push(effect);
           return { ran: true, message: "ran" };
         });
@@ -606,7 +651,7 @@ describe("the connector's tools over the real card gate", () => {
     it.each(opening)("leaves $name on its card when no window can open it", async (one) => {
       const { h, choose } = offer(one);
       const handed: (ShellEffect | null)[] = [];
-      const call = await connect(h, ["app"], async (effect) => {
+      const call = await connect(h, [one.grant], async (effect) => {
         handed.push(effect);
         return { ran: false, why: "closed", message: "Infinitary is not open on this computer." };
       });
@@ -648,6 +693,37 @@ describe("the connector's tools over the real card gate", () => {
       expect(pressed.content[0]?.text).toContain("did not say it opened");
       expect(pressed.content[0]?.text).toContain("This page could not be opened.");
     });
+  });
+
+  // Source: the captain's ask that an authorized program authorize other programs (FORK-696).
+  it("lets a program press Merge once an admin gives it the consent, and not before", async () => {
+    const h = setup(fakeCrewmate());
+    seedTask(h.tasks, { id: "ship", title: "Ship it", status: "idle", worktreeDir: "/ship" });
+    vi.spyOn(h.supervisor.facts, "taskDelivery").mockReturnValue("local-only");
+    const id = h.supervisor.addFirstmateCard({
+      requiredActions: [],
+      taskId: "ship",
+      title: "Settle",
+      body: "<p>Pick the course to take.</p>",
+      actions: [{ id: "go", label: "Merge", default: true, effect: SETTLE_MERGE }],
+    });
+    const { connector } = await connect(h, ["connector"]);
+    const as = async (service: string, name: string, args: unknown) =>
+      JSON.parse(await connector.handle(service, rpc(name, args))).result as {
+        isError?: boolean;
+        content: { text: string }[];
+      };
+    const choose = () =>
+      as("scribe", "choose", { card: id, version: versionOf(h, id), button: "go" });
+
+    await as("svc", "allow_program", { program: "scribe", add: ["read", "answer"] });
+    expect((await choose()).content[0]?.text).toContain("merge grant");
+    expect(h.tasks.get("ship")?.status).toBe("active");
+
+    await as("svc", "allow_program", { program: "scribe", add: ["merge"] });
+    const pressed = await choose();
+    expect(pressed.isError, pressed.content[0]?.text).toBeUndefined();
+    await vi.waitFor(() => expect(h.tasks.get("ship")?.status).toBe("done"));
   });
 
   it("refuses a step card's Decline without the required-action grant", async () => {

@@ -53232,7 +53232,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -53281,7 +53285,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -54003,7 +54011,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -54052,7 +54064,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -54143,7 +54159,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   },
                   "on": {
@@ -54174,6 +54194,82 @@
                 },
                 "required": [
                   "project"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "add": {
+                    "maxItems": 24,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "read",
+                        "notes",
+                        "talk",
+                        "answer",
+                        "run",
+                        "screens",
+                        "commands",
+                        "merge",
+                        "discard",
+                        "request_write",
+                        "allows",
+                        "validation",
+                        "required_action",
+                        "browser",
+                        "integration",
+                        "danger",
+                        "standing",
+                        "app",
+                        "secrets",
+                        "connector",
+                        "spend",
+                        "account",
+                        "install",
+                        "stop"
+                      ]
+                    }
+                  },
+                  "remove": {
+                    "maxItems": 24,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "read",
+                        "notes",
+                        "talk",
+                        "answer",
+                        "run",
+                        "screens",
+                        "commands",
+                        "merge",
+                        "discard",
+                        "request_write",
+                        "allows",
+                        "validation",
+                        "required_action",
+                        "browser",
+                        "integration",
+                        "danger",
+                        "standing",
+                        "app",
+                        "secrets",
+                        "connector",
+                        "spend",
+                        "account",
+                        "install",
+                        "stop"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "add",
+                  "remove"
                 ],
                 "additionalProperties": false
               }
@@ -54852,7 +54948,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -54901,7 +55001,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -55620,7 +55724,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -55669,7 +55777,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -56489,7 +56601,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -56538,7 +56654,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -57269,7 +57389,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -57318,7 +57442,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -58384,7 +58512,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -58433,7 +58565,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -59152,7 +59288,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -59201,7 +59341,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -59936,7 +60080,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -59985,7 +60133,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -60718,7 +60870,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -60767,7 +60923,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -61546,7 +61706,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       }
                     },
@@ -61595,7 +61759,11 @@
                               "standing",
                               "app",
                               "secrets",
-                              "connector"
+                              "connector",
+                              "spend",
+                              "account",
+                              "install",
+                              "stop"
                             ]
                           },
                           "at": {
@@ -62320,7 +62488,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -62369,7 +62541,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -63097,7 +63273,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -63146,7 +63326,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -63894,7 +64078,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       }
                     },
@@ -63943,7 +64131,11 @@
                               "standing",
                               "app",
                               "secrets",
-                              "connector"
+                              "connector",
+                              "spend",
+                              "account",
+                              "install",
+                              "stop"
                             ]
                           },
                           "at": {
@@ -64727,7 +64919,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -64776,7 +64972,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -65488,7 +65688,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -65537,7 +65741,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {
@@ -174560,7 +174768,11 @@
                       "standing",
                       "app",
                       "secrets",
-                      "connector"
+                      "connector",
+                      "spend",
+                      "account",
+                      "install",
+                      "stop"
                     ]
                   }
                 },
@@ -174609,7 +174821,11 @@
                           "standing",
                           "app",
                           "secrets",
-                          "connector"
+                          "connector",
+                          "spend",
+                          "account",
+                          "install",
+                          "stop"
                         ]
                       },
                       "at": {

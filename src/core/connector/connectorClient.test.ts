@@ -204,7 +204,13 @@ describe("what a client is served", () => {
     kept.services[0].clientAbilities = ["read", "answer", "talk", "run"];
     kept.services[0].grants = ["merge"];
     writeFileSync(file, JSON.stringify(kept));
-    expect(start().store.views()[0]).toMatchObject({ abilities: ["read", "answer"], grants: [] });
+    // Read by the running app, and by the next one to start.
+    for (const one of [connector, start()])
+      expect(one.store.views()[0]).toMatchObject({
+        abilities: ["read", "answer"],
+        grants: [],
+        project: "p-acme",
+      });
   });
 });
 
@@ -297,7 +303,8 @@ describe("a press kept for a consent an earlier build has no words for", () => {
       });
     const store = keep();
     store.ensure("kiosk", { abilities: ["read"], grants: [] });
-    for (const kind of ["merge", "secrets", "danger", "app", "standing", "connector"] as const)
+    const kinds = ["merge", "secrets", "danger", "app", "standing", "connector", "spend"] as const;
+    for (const kind of [...kinds, "account", "install", "stop"] as const)
       store.pick("kiosk", { card: `card-${kind}`, action: "go", label: "Go", kind });
 
     const kept = JSON.parse(readFileSync(file(), "utf8")).services[0];
@@ -306,7 +313,7 @@ describe("a press kept for a consent an earlier build has no words for", () => {
       keep()
         .views()[0]
         ?.picks.map((one) => one.kind),
-    ).toEqual(["merge", "secrets", "danger", "app", "standing", "connector"]);
+    ).toEqual([...kinds, "account", "install", "stop"]);
   });
 });
 

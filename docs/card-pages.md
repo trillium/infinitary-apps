@@ -48,9 +48,14 @@ Recordings and sounds do not play; their poster stands in.
 A press sends what the window's footer sends (`windowAnswers.ts`) through `inf:cards:act` with the card's offer and lifecycle, recorded `through` `page` and read From the card page, so every check the window's click meets still runs.
 The default button waits for the required questions, as in the window.
 A card that changed refuses the press and offers Reload, and a closed card shows how it ended.
-A button that opens a screen of the app records the press, names the screen and links into the web view while it is on (`docs/web-view.md`); that link carries the web view's token.
+Choices are plain buttons in the window's order and send only when pressed, so Enter in a field decides nothing; what was picked or typed stays through a redraw of the same version of a card, and a press the app refuses by throwing shows its reason.
+A button that opens a screen of the app records the press, tells the captain to open that screen in Infinitary, and links into the web view while it is on (`docs/web-view.md`); that link carries the web view's token.
 
-A secret is never approved, kept or brought in from the page: those buttons become Send to your phone, which brings the card to the front of a phone enrolled to approve (`docs/secrets.md`), and Not now presses as usual.
+A secret is never approved, kept or brought in from the page: those buttons become Send to your phone, which brings the card to the front of a phone enrolled to approve (`docs/secrets.md`), and a card that enrolls a phone for approvals is sent to the phone as well, so its Not now is pressed in the window or on the phone.
+The phone is found by the paired device the approval key was enrolled for, so renaming it changes nothing.
+
+When this computer has no tailnet address, only loopback listens, and Open the page pressed from a phone or another computer is refused with words that the page opens only on the computer the app runs on.
+A press or reply from another device's browser is recorded with no place for the captain; one from this computer counts as the captain being here (`docs/devices.md`, "Where the captain is").
 
 ## When a page ends
 

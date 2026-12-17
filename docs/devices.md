@@ -2006,6 +2006,7 @@ A crewmate hears it in three places, and only while another computer or phone is
 The host names the places and decides one thing from them: input from a paired phone or iPad counts as the captain having left their computers, so the first mate tells each window's program (`inf:window:captain-on-phone`) and the phone hears the cards that come meanwhile (`docs/phone-push.md`, "When the computer sends").
 Whether a card needs the captain somewhere, and whether a wait can start, are the crewmate's (`docs/principles.md`, "Build the agent's reach, never its verdicts").
 A click from a script in a card's frame names no window.
+A press or reply on a private card page (`docs/card-pages.md`) from a browser on another device names no place either, since its address cannot name a paired device; one from this computer counts as here.
 
 ## Settings -> Devices
 

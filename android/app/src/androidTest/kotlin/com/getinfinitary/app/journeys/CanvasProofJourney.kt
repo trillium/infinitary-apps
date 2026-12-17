@@ -184,7 +184,7 @@ class CanvasProofJourney {
         SystemClock.sleep(600)
     }
 
-    private fun tap(label: String) = bounds(label(label)).let { tap(it.exactCenterX(), it.exactCenterY()) }
+    private fun tap(label: String): Unit = bounds(label(label)).let { tap(it.exactCenterX(), it.exactCenterY()) }
 
     private fun swipe(fromX: Float, fromY: Float, toX: Float, toY: Float) {
         val down = SystemClock.uptimeMillis()

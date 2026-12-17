@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-answer-page-7502903c4",
+      "reason": "Names a landed commit in the fork's .capabilities/connector-answer-page.md; it changes no code a person runs."
+    }
+  ]
+}

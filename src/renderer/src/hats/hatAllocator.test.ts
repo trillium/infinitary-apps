@@ -93,16 +93,19 @@ describe("hats while the text above them is edited", () => {
     });
   }
 
-  it("leaves the hats of the lines after an edited line where they were", () => {
+  it("leaves the hats of the lines after an edited line where they were, even when the cursor has since moved nearer another word", () => {
     forgetHats();
-    const owner = { data: "alpha beta\ngamma delta\nomega sigma" };
-    const first = allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 });
-    owner.data = "alpha beta extra words here\ngamma delta\nomega sigma";
-    const edited = allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 });
-    const hatOf = (hats: readonly TokenHat[], word: string) =>
-      describeHats(hats).find((hat) => hat.startsWith(`${word}:`));
-    for (const word of ["gamma", "delta", "omega", "sigma"])
-      expect(hatOf(edited, word), word).toBe(hatOf(first, word));
+    const owner = { data: "aa\naa\naa" };
+    const byLine = (hats: readonly TokenHat[]) =>
+      hats
+        .filter((hat) => hat.token.text === "aa")
+        .map((hat) => `${hat.token.range.start.line}: ${hat.hatStyle}`)
+        .sort();
+    const first = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 }));
+    expect(first).toEqual(["0: default", "1: blue", "2: green"]);
+    owner.data = "aa xx\naa\naa";
+    const edited = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 40 }));
+    expect(edited).toEqual(first);
   });
 });
 

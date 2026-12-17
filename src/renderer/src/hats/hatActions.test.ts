@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as m from "@shared/i18n/messages.generated";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { runHatAction } from "./hatActions";
 import type { PlacedHat } from "./hatAllocator";
 

@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "لون مخصص 3";
 "hatsColorUserColor4" = "لون مخصص 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "تعذّر نسخ الكلمة";
 "hatsModeLine" = "وضع القبعات: %1$@. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.";
 "hatsNoHat" = "لا توجد قبعة اسمها %1$@";
 "hatsNoTextBox" = "لا يوجد مربع نص لإحضار الكلمة إليه";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "تحركت الكلمة؛ ابدأ وضع القبعات من جديد";
 "integrationsAheadAllow" = "سماح";
 "integrationsAheadExact" = "النوع نفسه من الطلبات إلى %1$@";
 "integrationsAheadExample" = "الطلب المثال";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "لا يمكن لهذا الكمبيوتر التحكم فيه";
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseHatsAreHidden" = "القبعات مخفية";
+"refuseHatsInBrowserPage" = "لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
 "refuseNoCardIsShown" = "لا توجد بطاقة معروضة";
 "refuseNoCardIsShownOrPutAside" = "لا توجد بطاقة معروضة أو موضوعة جانبًا";

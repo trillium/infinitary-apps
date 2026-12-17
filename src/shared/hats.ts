@@ -276,7 +276,7 @@ export function resolveHatKeys<Hat extends NamedHat>(
 
 /** A hat's drawn size in pixels for a word of this font size, as the size row asks. */
 export function hatSize(fontSizePx: number, sizeAdjustment: number): number {
-  return Math.max(6, Math.round((fontSizePx * (100 + sizeAdjustment)) / 100));
+  return Math.max(2, Math.round((fontSizePx * (100 + sizeAdjustment)) / 100));
 }
 
 /** How far above its word a hat sits, as the height row asks (positive is up). */
@@ -284,5 +284,41 @@ export function hatLift(fontSizePx: number, verticalOffset: number): number {
   return Math.round((fontSizePx * verticalOffset) / 100);
 }
 
-/** The most lines of text one window scan measures, so a long thread never stalls a frame. */
+/**
+ * The most lines of text that show in the window which one scan keeps. A line
+ * out of view is skipped before it is measured, so a long thread costs its
+ * text nodes' boxes only; a window showing more lines than this leaves the
+ * later ones bare.
+ */
 export const HAT_SCAN_LIMIT = 4000;
+
+/** What a press means in hat mode (docs/hats.md, "Hat mode"). */
+export type HatKey = { kind: "action"; letter: string } | { kind: "char"; char: string };
+
+/**
+ * The key a press is in hat mode, on any layout: ⌃ with a letter names an
+ * action, anything else typed names a hat's character. A letter that is not
+ * Latin falls back to the physical key's, as `letterOf` in `keyboard.ts` does,
+ * and a symbol typed with Option or AltGr is the character the press typed.
+ */
+export function hatKeyOf(press: {
+  key: string;
+  code: string;
+  meta: boolean;
+  ctrl: boolean;
+  alt: boolean;
+  shift: boolean;
+}): HatKey | null {
+  if (press.meta) return null;
+  const latin = /^[A-Za-z]$/.test(press.key);
+  const physical = /^Key([A-Z])$/.exec(press.code)?.[1]?.toLowerCase();
+  const letter = latin ? press.key.toLowerCase() : physical;
+  if (press.ctrl && !press.alt) return letter ? { kind: "action", letter } : null;
+  if ([...press.key].length !== 1) return null;
+  if (latin) return press.alt ? null : { kind: "char", char: press.key };
+  if (/\p{L}/u.test(press.key) && !press.alt)
+    return physical
+      ? { kind: "char", char: press.shift ? physical.toUpperCase() : physical }
+      : null;
+  return { kind: "char", char: press.key };
+}

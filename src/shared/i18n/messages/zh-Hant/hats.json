@@ -15,6 +15,7 @@
   "hatsColorUserColor3": "自訂顏色 3",
   "hatsColorUserColor4": "自訂顏色 4",
   "hatsColorYellow": "yellow",
+  "hatsCopyFailed": "無法複製這個詞",
   "hatsModeLine": "帽子模式：{action}。輸入帽子下方的字元。有顏色或形狀的帽子，先按住 ⇧ 輸入其顏色或形狀的字母。按 Escape 離開。",
   "hatsNoHat": "沒有名為 {keys} 的帽子",
   "hatsNoTextBox": "沒有可放入該單字的文字方塊",
@@ -29,5 +30,6 @@
   "hatsShapeFrame": "frame",
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
-  "hatsShapeWing": "wing"
+  "hatsShapeWing": "wing",
+  "hatsWordMoved": "這個詞已移動，請重新開始帽子模式"
 }

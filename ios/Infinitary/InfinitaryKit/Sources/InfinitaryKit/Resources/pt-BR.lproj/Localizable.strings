@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "Cor própria 3";
 "hatsColorUserColor4" = "Cor própria 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "Não foi possível copiar a palavra";
 "hatsModeLine" = "Modo chapéu: %1$@. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.";
 "hatsNoHat" = "Nenhum chapéu se chama %1$@";
 "hatsNoTextBox" = "Não há caixa de texto para trazer a palavra";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "Essa palavra se moveu; inicie o modo chapéu de novo";
 "integrationsAheadAllow" = "Permitir";
 "integrationsAheadExact" = "O mesmo tipo de solicitação a %1$@";
 "integrationsAheadExample" = "A solicitação de exemplo";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "Este computador não pode controlá-lo";
 "refuseFirstMateShownNow" = "Ele já está sendo exibido";
 "refuseHatsAreHidden" = "Os chapéus estão ocultos";
+"refuseHatsInBrowserPage" = "Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "O Infinitary não conseguiu confirmar como esta cópia foi instalada";
 "refuseNoCardIsShown" = "Nenhum cartão está sendo mostrado";
 "refuseNoCardIsShownOrPutAside" = "Nenhum cartão está sendo mostrado nem foi deixado de lado";

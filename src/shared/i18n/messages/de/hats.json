@@ -15,6 +15,7 @@
   "hatsColorUserColor3": "Benutzerfarbe 3",
   "hatsColorUserColor4": "Benutzerfarbe 4",
   "hatsColorYellow": "yellow",
+  "hatsCopyFailed": "Das Wort konnte nicht kopiert werden",
   "hatsModeLine": "Hutmodus: {action}. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.",
   "hatsNoHat": "Kein Hut heißt {keys}",
   "hatsNoTextBox": "Es gibt kein Textfeld, in das das Wort kommen könnte",
@@ -29,5 +30,6 @@
   "hatsShapeFrame": "frame",
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
-  "hatsShapeWing": "wing"
+  "hatsShapeWing": "wing",
+  "hatsWordMoved": "Das Wort hat sich bewegt; starte den Hutmodus neu"
 }

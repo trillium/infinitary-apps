@@ -15,6 +15,7 @@
   "hatsColorUserColor3": "ユーザー色 3",
   "hatsColorUserColor4": "ユーザー色 4",
   "hatsColorYellow": "yellow",
+  "hatsCopyFailed": "単語をコピーできませんでした",
   "hatsModeLine": "帽子モード: {action}。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。",
   "hatsNoHat": "{keys} という名前の帽子はありません",
   "hatsNoTextBox": "単語を持ってくるテキストボックスがありません",
@@ -29,5 +30,6 @@
   "hatsShapeFrame": "frame",
   "hatsShapeHole": "hole",
   "hatsShapePlay": "play",
-  "hatsShapeWing": "wing"
+  "hatsShapeWing": "wing",
+  "hatsWordMoved": "単語が動きました。帽子モードをもう一度始めてください"
 }

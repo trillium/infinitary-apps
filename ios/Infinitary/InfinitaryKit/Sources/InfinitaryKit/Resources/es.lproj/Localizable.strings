@@ -2091,6 +2091,7 @@
 "hatsColorUserColor3" = "Color propio 3";
 "hatsColorUserColor4" = "Color propio 4";
 "hatsColorYellow" = "yellow";
+"hatsCopyFailed" = "No se pudo copiar la palabra";
 "hatsModeLine" = "Modo sombrero: %1$@. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.";
 "hatsNoHat" = "Ningún sombrero se llama %1$@";
 "hatsNoTextBox" = "No hay un cuadro de texto donde traer la palabra";
@@ -2106,6 +2107,7 @@
 "hatsShapeHole" = "hole";
 "hatsShapePlay" = "play";
 "hatsShapeWing" = "wing";
+"hatsWordMoved" = "Esa palabra se movió; vuelve a iniciar el modo sombrero";
 "integrationsAheadAllow" = "Permitir";
 "integrationsAheadExact" = "El mismo tipo de solicitud a %1$@";
 "integrationsAheadExample" = "La solicitud de ejemplo";
@@ -4020,6 +4022,7 @@
 "refuseFirstMateCannotControl" = "Este ordenador no puede controlarlo";
 "refuseFirstMateShownNow" = "Ya se muestra";
 "refuseHatsAreHidden" = "Los sombreros están ocultos";
+"refuseHatsInBrowserPage" = "Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary no pudo confirmar cómo se instaló esta copia";
 "refuseNoCardIsShown" = "No se muestra ninguna tarjeta";
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";

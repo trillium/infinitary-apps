@@ -2493,6 +2493,7 @@
     <string name="hatsColorUserColor3">Couleur perso 3</string>
     <string name="hatsColorUserColor4">Couleur perso 4</string>
     <string name="hatsColorYellow">yellow</string>
+    <string name="hatsCopyFailed">Le mot n\'a pas pu être copié</string>
     <string name="hatsModeLine">Mode chapeau : %1$s. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.</string>
     <string name="hatsNoHat">Aucun chapeau ne s’appelle %1$s</string>
     <string name="hatsNoTextBox">Aucun champ de texte n’est disponible pour y amener le mot</string>
@@ -2508,6 +2509,7 @@
     <string name="hatsShapeHole">hole</string>
     <string name="hatsShapePlay">play</string>
     <string name="hatsShapeWing">wing</string>
+    <string name="hatsWordMoved">Ce mot a bougé ; relance le mode chapeau</string>
     <string name="integrationsAheadAllow">Autoriser</string>
     <string name="integrationsAheadExact">Le même type de requête à %1$s</string>
     <string name="integrationsAheadExample">La requête d’exemple</string>
@@ -4897,6 +4899,7 @@
     <string name="refuseFirstMateCannotControl">Cet ordinateur ne peut pas le contrôler</string>
     <string name="refuseFirstMateShownNow">Il est déjà affiché</string>
     <string name="refuseHatsAreHidden">Les chapeaux sont masqués</string>
+    <string name="refuseHatsInBrowserPage">Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary n’a pas pu confirmer comment cette copie a été installée</string>
     <string name="refuseNoCardIsShown">Aucune carte n’est affichée</string>
     <string name="refuseNoCardIsShownOrPutAside">Aucune carte n’est affichée ni mise de côté</string>

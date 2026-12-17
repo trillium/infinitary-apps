@@ -66,7 +66,9 @@ export function runHatAction(
       return { done: true };
     case "copy":
       takeWord(hat);
-      return { done: true, copying: copyText(hat.word).then(
+      return {
+        done: true,
+        copying: copyText(hat.word).then(
           () => null,
           () => m.hatsCopyFailed(),
         ),

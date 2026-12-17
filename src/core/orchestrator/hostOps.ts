@@ -1,5 +1,6 @@
 import type { GatherCardsInput } from "@shared/cardPages";
 import type {
+  Card,
   CardAnswer,
   DropTaskReview,
   HostEffect,
@@ -261,10 +262,22 @@ export class HostOps {
     this.cardPages = handler;
   }
 
-  /** Refuses Open the page before the click takes effect, so the note stays up with the reason. */
-  checkCardPage(): void {
-    if (this.cardPages?.unreachable())
-      throw new CardChoiceUnavailableError("card-page-unreachable");
+  /** Refuses a choice whose host op cannot run, before the click takes effect. */
+  checkClick(card: Card, source: string, effect: { op: string; arg?: string }): void {
+    const restart = effect.op === FSEVENTSD_RESTART_OP;
+    const automatic = effect.op === FSEVENTSD_AUTO_RESTART_OP;
+    const off = effect.op === FSEVENTSD_AUTO_OFF_OP;
+    if (restart || automatic || off) {
+      if (source !== "chrome" || card.author !== "host" || effect.arg !== card.id)
+        throw new CardChoiceUnavailableError("undeclared");
+      if (off) this.checkFseventsdOff(card.id);
+      else this.checkFseventsd(card.id, automatic);
+    }
+    if (effect.op === "open-card-page" && this.cardPages?.unreachable()) {
+      const refused = new CardChoiceUnavailableError();
+      refused.message = m.cardPageUnreachable();
+      throw refused;
+    }
   }
 
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */

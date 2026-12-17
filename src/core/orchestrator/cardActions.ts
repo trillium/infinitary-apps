@@ -24,11 +24,6 @@ import {
 import { readyPresentation } from "@shared/changePresentation";
 import { isFeedbackRequest } from "@shared/feedback";
 import { choiceWords } from "@shared/holds";
-import {
-  FSEVENTSD_AUTO_OFF_OP,
-  FSEVENTSD_AUTO_RESTART_OP,
-  FSEVENTSD_RESTART_OP,
-} from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { notAllowedAsks, unreadableRowAnswers } from "@shared/integrations";
 import type { InvokeRequest } from "@shared/ipc";
@@ -100,26 +95,23 @@ export class CardChoiceUnavailableError extends Error {
       | "action-changed"
       | "merge-behind"
       | "merge-redrawn"
-      | "card-page-unreachable"
       | "nothing-ticked" = "not-ready",
     behind?: MergeBehind,
   ) {
     super(
-      reason === "card-page-unreachable"
-        ? m.cardPageUnreachable()
-        : reason === "merge-behind"
-          ? mergeBehindRefusal(behind)
-          : reason === "merge-redrawn"
-            ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
-            : reason === "nothing-ticked"
-              ? "Tick at least one check to accept it, or choose another option."
-              : reason === "action-changed"
-                ? "This action changed or still waits for other work. Read its current card before confirming."
-                : reason === "undeclared"
-                  ? "This choice is not offered on this card. Choose one of its available options."
-                  : reason === "task-closed"
-                    ? "This choice is not available. Its task is no longer open."
-                    : "This choice is not ready. Wait for the card to return.",
+      reason === "merge-behind"
+        ? mergeBehindRefusal(behind)
+        : reason === "merge-redrawn"
+          ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
+          : reason === "nothing-ticked"
+            ? "Tick at least one check to accept it, or choose another option."
+            : reason === "action-changed"
+              ? "This action changed or still waits for other work. Read its current card before confirming."
+              : reason === "undeclared"
+                ? "This choice is not offered on this card. Choose one of its available options."
+                : reason === "task-closed"
+                  ? "This choice is not available. Its task is no longer open."
+                  : "This choice is not ready. Wait for the card to return.",
     );
   }
 }
@@ -534,21 +526,7 @@ export class CardActions {
       !(chosen.effect.section === "secrets" && askingViewLists(SECRETS_FROM_A_VIEW))
     )
       throw new Error(m.viewFromHomeOnlyThere());
-    if (
-      chosen.effect?.kind === "host" &&
-      (chosen.effect.op === FSEVENTSD_RESTART_OP || chosen.effect.op === FSEVENTSD_AUTO_RESTART_OP)
-    ) {
-      if (source !== "chrome" || card.author !== "host" || chosen.effect.arg !== card.id)
-        throw new CardChoiceUnavailableError("undeclared");
-      this.core.hostOps.checkFseventsd(card.id, chosen.effect.op === FSEVENTSD_AUTO_RESTART_OP);
-    }
-    if (chosen.effect?.kind === "host" && chosen.effect.op === FSEVENTSD_AUTO_OFF_OP) {
-      if (source !== "chrome" || card.author !== "host" || chosen.effect.arg !== card.id)
-        throw new CardChoiceUnavailableError("undeclared");
-      this.core.hostOps.checkFseventsdOff(card.id);
-    }
-    if (chosen.effect?.kind === "host" && chosen.effect.op === "open-card-page")
-      this.core.hostOps.checkCardPage();
+    if (chosen.effect?.kind === "host") this.core.hostOps.checkClick(card, source, chosen.effect);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;

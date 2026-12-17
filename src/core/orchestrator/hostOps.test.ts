@@ -10,6 +10,7 @@
  */
 
 import type { CardAction, HostEffect } from "@shared/cards";
+import * as m from "@shared/i18n/messages.generated";
 import { DROP_REVIEW_STALE, dropMissingRefusal } from "@shared/recordDrop";
 import { queueMissingRefusal, queueStartedBacklogRefusal } from "@shared/taskQueue";
 import { describe, expect, it, vi } from "vitest";
@@ -254,6 +255,29 @@ describe("the host's own operations, as HostOps runs them", () => {
       queueMissingRefusal("t-gone"),
     );
     expect(h.events.filter((event) => event.type === "open_card_shown")).toEqual([]);
+  });
+
+  // FORK-496: loopback alone is no address for a phone or another computer.
+  it("leaves the note up with the reason when Open the page has no address for the asking device", () => {
+    const h = setup(fakeCrewmate());
+    const open = vi.fn(() => "http://127.0.0.1:1/c/pg-0#key=k");
+    let unreachable = true;
+    h.supervisor.hostOps.setCardPages({
+      open,
+      end: vi.fn(),
+      unreachable: () => unreachable,
+      gather: vi.fn(),
+    });
+    const click = () =>
+      h.supervisor.cardActions.act(
+        hostCard(h, "c-page", { kind: "host", op: "open-card-page", arg: "pg-0" }),
+        "go",
+        "chrome",
+      );
+    expect(() => click()).toThrow(m.cardPageUnreachable());
+    expect(open).not.toHaveBeenCalled();
+    unreachable = false;
+    expect(click()).toMatchObject({ effect: { kind: "open", target: "card-page" } });
   });
 
   it("shows a task's open card on Show card, bringing it forward", () => {

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ENGLISH_ONLY_MESSAGES, readEnglishOnly } from "../scripts/english-only";
 import {
   CATALOG_DIR,
   catalogLayout,
@@ -20,6 +21,8 @@ import * as knowledgeWords from "../src/panels/knowledge/messages.generated";
 // whose placeholders differ from English.
 const english = readCatalogs().en ?? "";
 const catalog = JSON.parse(english) as Record<string, unknown>;
+// The messages only the fork has, which `--check` lets a translation leave out (scripts/english-only.ts).
+const forkOnly = readEnglishOnly(ENGLISH_ONLY_MESSAGES);
 
 /** A German catalog translated from the real English one, then changed by `edit`. */
 function german(edit: (messages: Record<string, unknown>) => void): string {
@@ -35,8 +38,14 @@ function german(edit: (messages: Record<string, unknown>) => void): string {
 
 describe("the message compiler", () => {
   it("compiles the project's own catalogs with no problem", () => {
+    expect(forkOnly.problems).toEqual([]);
     expect(
-      compileCatalogs(readCatalogs(), readFileSync(PHONE_INFO_PLIST, "utf8")).problems,
+      compileCatalogs(
+        readCatalogs(),
+        readFileSync(PHONE_INFO_PLIST, "utf8"),
+        undefined,
+        forkOnly.entries,
+      ).problems,
     ).toEqual([]);
   });
 
@@ -246,7 +255,7 @@ describe("the phone's own messages", () => {
 
   it("word each permission prompt in InfoPlist.strings, and refuse an Info.plist that drifted from the catalog", () => {
     const catalogs = readCatalogs();
-    const { phone, problems } = compileCatalogs(catalogs, infoPlist);
+    const { phone, problems } = compileCatalogs(catalogs, infoPlist, undefined, forkOnly.entries);
     expect(problems).toEqual([]);
     expect(phone["ios/Infinitary/InfinitaryApp/en.lproj/InfoPlist.strings"]).toContain(
       `"NSCameraUsageDescription" = ${JSON.stringify(catalog.phonePromptCamera)};`,
@@ -255,7 +264,7 @@ describe("the phone's own messages", () => {
       String(catalog.phonePromptFaceId),
       "Infinitary uses Face ID.",
     );
-    expect(compileCatalogs(catalogs, drifted).problems).toEqual([
+    expect(compileCatalogs(catalogs, drifted, undefined, forkOnly.entries).problems).toEqual([
       expect.stringContaining("NSFaceIDUsageDescription must read as"),
     ]);
   });
@@ -269,8 +278,78 @@ describe("the phone's own messages", () => {
       expect(phone[`ios/Infinitary/InfinitaryApp/${tag}.lproj/InfoPlist.strings`]).toBeDefined();
     }
     const missing = infoPlist.replace("<string>ja</string>", "");
-    expect(compileCatalogs(catalogs, missing).problems).toEqual([
+    expect(compileCatalogs(catalogs, missing, undefined, forkOnly.entries).problems).toEqual([
       expect.stringContaining("CFBundleLocalizations must list"),
     ]);
+  });
+});
+
+// The captain's words for the fork: "for our fork's features - we do not care
+// about other languages other than english, impl a pass for them". A message
+// only the fork has may be missing from any translation, which then shows its
+// English, and every other message keeps the rule that each language has it.
+describe("the fork's English-only messages", () => {
+  const listed = [...forkOnly.entries];
+  const plain = listed.find(
+    (id) => typeof catalog[id] === "string" && !String(catalog[id]).includes("{"),
+  );
+  if (!plain) throw new Error(`${ENGLISH_ONLY_MESSAGES} names no plain message`);
+
+  it("lets a translation leave out every listed message, and still refuses one it does not list", () => {
+    const withoutForkWords = german((messages) => {
+      for (const id of listed) delete messages[id];
+    });
+    expect(
+      compileCatalogs({ en: english, de: withoutForkWords }, undefined, undefined, forkOnly.entries)
+        .problems,
+    ).toEqual([]);
+    const withoutFileAdd = german((messages) => {
+      for (const id of listed) delete messages[id];
+      delete messages.fileAdd;
+    });
+    expect(
+      compileCatalogs({ en: english, de: withoutFileAdd }, undefined, undefined, forkOnly.entries)
+        .problems,
+    ).toEqual([
+      expect.stringContaining(
+        `de/file.json: fileAdd is missing; translate it in the change that wrote the English, or name it in ${ENGLISH_ONLY_MESSAGES}`,
+      ),
+    ]);
+  });
+
+  it("refuses a listed message the English catalog no longer has", () => {
+    const { problems } = compileCatalogs(
+      { en: english },
+      undefined,
+      undefined,
+      new Set([...listed, "forkWordsRemoved"]),
+    );
+    expect(problems).toEqual([
+      `${ENGLISH_ONLY_MESSAGES}: forkWordsRemoved is not in the English catalog; remove it`,
+    ]);
+  });
+
+  it("words a listed message a translation leaves out in English in both phones' string files", () => {
+    const { phone } = compileCatalogs(
+      { en: english, de: german((messages) => delete messages[plain]) },
+      undefined,
+      undefined,
+      forkOnly.entries,
+    );
+    const line = (file: string, id: string) =>
+      (phone[file] ?? "").split("\n").find((text) => text.includes(id));
+    const ios = (tag: string) =>
+      `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/${tag}.lproj/Localizable.strings`;
+    expect(line(ios("en"), `"${plain}" = `)).toBeDefined();
+    expect(line(ios("de"), `"${plain}" = `)).toBe(line(ios("en"), `"${plain}" = `));
+    expect(line(ios("de"), '"fileAdd" = ')).toBe('"fileAdd" = "Dateien hinzufügen";');
+    const android = (dir: string) => `android/app/src/main/res/${dir}/strings.xml`;
+    expect(line(android("values"), `<string name="${plain}">`)).toBeDefined();
+    expect(line(android("values-de"), `<string name="${plain}">`)).toBe(
+      line(android("values"), `<string name="${plain}">`),
+    );
+    expect(line(android("values-de"), '<string name="fileAdd">')).toBe(
+      '    <string name="fileAdd">Dateien hinzufügen</string>',
+    );
   });
 });

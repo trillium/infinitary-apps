@@ -7,11 +7,16 @@ import {
   siteWords,
 } from "../docs-site/languages.ts";
 import {
+  englishFor,
   GENERATED_PAGES,
+  headingsOf,
   languageProblems,
+  listedSections,
   readSiteLanguages,
   type SiteLanguages,
+  stamped,
 } from "../scripts/docs-site-languages.ts";
+import { ENGLISH_ONLY_DOCS } from "../scripts/english-only.ts";
 
 /**
  * The docs site's languages check (docs/docs-site.md, "Languages"): INF-5272's
@@ -249,6 +254,97 @@ describe("the docs site's words", () => {
     expect(problems).toEqual([
       'words/ar.json has "sidebar.nowhere", a word the site does not use',
       "words/xx.json is for xx, which is not a catalog language",
+    ]);
+  });
+});
+
+/**
+ * The captain's words for the fork: "for our fork's features - we do not care
+ * about other languages other than english, impl a pass for them". A docs page
+ * or section only the fork has, named in its English-only list, may be left
+ * out of a language; everything else is held as the check above holds it.
+ */
+describe("the fork's English-only docs", () => {
+  const listed = site.englishOnly?.entries ?? new Set<string>();
+  const entry = [...listed].find(
+    (named) => named.includes("#") && language?.pages.has(named.split("#")[0] ?? ""),
+  );
+  if (!entry) throw new Error(`${ENGLISH_ONLY_DOCS} names no section of a translated page`);
+  const [name = "", id = ""] = entry.split("#");
+  const english = site.english.get(name) ?? "";
+  const translated = language?.pages.get(name) ?? "";
+
+  /** A translated page less one section, from its heading to the next heading of its level or higher, as a translator would cut it. */
+  function leaveOut(text: string, heading: string): string {
+    const lines = text.split("\n");
+    const levelOf = (line: string) => /^(#{1,6}) /.exec(line)?.[1]?.length ?? 0;
+    const start = lines.findIndex((line) => levelOf(line) > 0 && line.endsWith(`{#${heading}}`));
+    if (start === -1) throw new Error(`${name} has no heading {#${heading}}`);
+    const next = lines.findIndex(
+      (line, at) => at > start && levelOf(line) > 0 && levelOf(line) <= levelOf(lines[start] ?? ""),
+    );
+    return [...lines.slice(0, start), ...lines.slice(next === -1 ? lines.length : next)].join("\n");
+  }
+  /** The page as --stamp records it once its translator has re-read it. */
+  const restamped = (text: string) =>
+    stamped(text, englishFor(english, text, listedSections(listed, name)));
+
+  it("lets a translated page leave out a listed section, stamped without it", () => {
+    const without = restamped(leaveOut(translated, id));
+    expect(without).not.toContain(`"#${id}":`);
+    expect(
+      problemsOf(
+        withPage(name, () => without),
+        name,
+      ),
+    ).toEqual([]);
+  });
+
+  it("holds a listed section a translated page keeps to the English page", () => {
+    const at = headingsOf(english).find((heading) => heading.id === id)?.line ?? -1;
+    const lines = english.split("\n");
+    lines.splice(at + 1, 0, "", "A sentence the fork added.");
+    const changed = { ...site, english: new Map(site.english).set(name, lines.join("\n")) };
+    expect(problemsOf(changed, name).join("\n")).toContain(
+      `written from an earlier ${name} (#${id})`,
+    );
+  });
+
+  it("still refuses a page that leaves out a section the list does not name", () => {
+    const other = headingsOf(english).find(
+      (heading) => !listed.has(`${name}#${heading.id}`) && translated.includes(`{#${heading.id}}`),
+    );
+    if (!other) throw new Error(`${name} has no unlisted translated section`);
+    const without = restamped(leaveOut(translated, other.id));
+    expect(
+      problemsOf(
+        withPage(name, () => without),
+        name,
+      ).join("\n"),
+    ).toContain("its headings");
+  });
+
+  it("lets a language lack a listed page, and refuses one the list does not name", () => {
+    const page = pageWith(/./);
+    const lacking = withPages((pages) => pages.delete(page));
+    const naming = {
+      ...lacking,
+      englishOnly: { entries: new Set([...listed, page]), problems: [] },
+    };
+    expect(problemsOf(naming, page)).toEqual([]);
+    expect(problemsOf(lacking, page).join("\n")).toContain(
+      `${page} is missing: English has ${page}; translate it, or name it in ${ENGLISH_ONLY_DOCS}`,
+    );
+  });
+
+  it("refuses an entry that names no English page or no heading of its page", () => {
+    const stale = {
+      ...site,
+      englishOnly: { entries: new Set([...listed, "gone.md", `${name}#gone`]), problems: [] },
+    };
+    expect(languageProblems(stale)).toEqual([
+      `${ENGLISH_ONLY_DOCS}: gone.md names no English page; remove it`,
+      `${ENGLISH_ONLY_DOCS}: ${name}#gone names no heading of ${name}; remove it`,
     ]);
   });
 });

@@ -6,7 +6,7 @@
 
 ## What
 
-The fork's own messages are written in Russian, its docs-site sections are brought into Russian and Vietnamese, and the phone's card and settings bundles are regenerated for them; one test keeps the app's plural forms when the running Node names others.
+The fork's own messages are written in Russian, its docs-site sections are brought into Russian and Vietnamese, and the phone's card and settings bundles are regenerated for them; one test keeps the app's plural forms when the running Node names others. Fork phrases are now English only ([english-only-fork-words.md](english-only-fork-words.md)): these translations stay as written, and a later fork phrase needs none.
 
 ## Why
 
@@ -22,4 +22,4 @@ Upstream already had Russian and Vietnamese before the sync point and keeps addi
 
 ## For the merge
 
-Keep the words for kept features; delete the words of any feature that is later dropped.
+Keep the words for kept features; delete the words of any feature that is later dropped. A language that lacks a fork phrase, such as upstream's Polish, needs none written, since the phrase is on the English-only list.

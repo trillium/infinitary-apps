@@ -457,7 +457,6 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     }
   }
 
-  /** Whether a request carries no Origin, or the Origin of a page this door served at the address it was reached by. */
   /**
    * The read endpoint: the lines pages reported, as JSON, for whoever holds
    * the run's token as a bearer. `?limit=` bounds the lines and `?refresh=1`

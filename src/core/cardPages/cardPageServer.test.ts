@@ -2,8 +2,9 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Card } from "@shared/cards";
+import type { Card, PastCard } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { asAView } from "../askedFromAView";
 import { throughNow } from "../askedFromTheCommand";
 import { CardPageServer } from "./cardPageServer";
 import { CARD_PAGES_FILE, CardPageStore } from "./cardPageStore";
@@ -32,8 +33,11 @@ let dir: string;
 let open: Card[];
 let acts: { args: unknown[]; through: string | undefined }[];
 let fronted: [string, string][];
-let approving: string[];
+let approving: { label: string; paired?: string }[];
 let server: CardPageServer;
+let past: Map<string, PastCard>;
+/** What the core does with a press; a test names its own. */
+let act: (cardId: string) => unknown;
 let pages: CardPages;
 let base: string;
 let pageId: string;
@@ -42,8 +46,10 @@ let key: string;
 beforeEach(async () => {
   dir = mkdtempSync(join(tmpdir(), "card-page-server-"));
   acts = [];
+  past = new Map();
+  act = () => ({ ok: true });
   fronted = [];
-  approving = ["Ana's iPhone"];
+  approving = [{ label: "Ana's iPhone" }];
   open = [
     card("card-merge", [{ id: "merge", label: "Merge", default: true }], QUESTION),
     card("card-secret", [
@@ -77,19 +83,21 @@ beforeEach(async () => {
         { screen: "phone", on: "Ana's iPhone", kind: "phone", card: null, visible: true, since: 1 },
       ],
       front: (screen, id) => fronted.push([screen, id]),
+      deviceOf: (screen) => (screen === "phone" ? "device-1" : undefined),
     },
     approvingDevices: () => approving,
-    webViewLink: () => undefined,
+    webViewLink: () => "http://web.invalid/view",
     style: () => "",
     port: 0,
     interfaces: () => ({}),
   });
   server.bind(async (channel, args) => {
     if (channel === "inf:cards:list") return open;
-    if (channel === "inf:cards:past") return null;
+    if (channel === "inf:cards:past") return past.get(args[0] as string) ?? null;
     if (channel === "inf:cards:thread") return { cardId: args[0], messages: [] };
-    if (channel === "inf:cards:act") acts.push({ args, through: throughNow() });
-    return { ok: true };
+    if (channel !== "inf:cards:act") return { ok: true };
+    acts.push({ args, through: throughNow() });
+    return act(args[0] as string);
   });
   pages.serveWith(server);
   const answer = pages.gather("task-1", {
@@ -171,7 +179,7 @@ describe("an address that will not bind", () => {
     const warned: string[] = [];
     const elsewhere = new CardPageServer({
       pages,
-      screens: { list: () => [], front: () => {} },
+      screens: { list: () => [], front: () => {}, deviceOf: () => undefined },
       approvingDevices: () => [],
       webViewLink: () => undefined,
       style: () => "",
@@ -241,5 +249,68 @@ describe("a press", () => {
     const none = await call("/c/card-secret/phone", { method: "POST" });
     expect(await none.text()).toContain("Open Infinitary on your approving phone");
     expect(fronted).toHaveLength(1);
+  });
+});
+
+// FORK-496: the page says what the window would, to the end of its last card.
+describe("what a press answers", () => {
+  const version = "offer-1/life-1";
+  const close = (id: string, label: string) => {
+    const closing = open.find((one) => one.id === id);
+    open = open.filter((one) => one.id !== id);
+    past.set(id, { ...closing, ending: { label }, messages: [] } as unknown as PastCard);
+  };
+
+  it("shows how the last open card of the only page ended, though that ends the page", async () => {
+    close("card-secret", "Not now");
+    // The stack's change reaches the pages before the act returns, as in the app.
+    act = (id) => {
+      close(id, "Merge");
+      pages.sweep();
+      return { ok: true };
+    };
+    const done = await press("card-merge", { version, button: "merge", "q:pick": "a" });
+    expect(await done.text()).toContain("Closed. Chosen: Merge");
+    await server.settled();
+    expect(server.addresses()).toEqual([]);
+  });
+
+  it("gives the reason the app refused a press by throwing", async () => {
+    act = () => {
+      throw new Error("The card does not offer that answer.");
+    };
+    const refused = await press("card-merge", { version, button: "merge", "q:pick": "a" });
+    expect(refused.status).toBe(200);
+    expect(await refused.text()).toContain(
+      "Nothing happened. The card does not offer that answer.",
+    );
+  });
+
+  it("tells the captain to open the screen an open button names, with the web view's link", async () => {
+    act = () => ({ effect: { kind: "open", target: "subscriptions" } });
+    const done = await (
+      await press("card-merge", { version, button: "merge", "q:pick": "a" })
+    ).text();
+    expect(done).toContain("Open Subscriptions in Infinitary to finish this.");
+    expect(done).toContain('href="http://web.invalid/view"');
+  });
+});
+
+describe("the approving phone", () => {
+  const send = async () => (await call("/c/card-secret/phone", { method: "POST" })).text();
+
+  it("is found by its paired device after a rename, and never by a name another device has", async () => {
+    approving = [{ label: "The old name", paired: "device-1" }];
+    expect(await send()).toContain("Sent to Ana&#39;s iPhone");
+    approving = [{ label: "Ana's iPhone", paired: "device-2" }];
+    expect(await send()).toContain("Open Infinitary on your approving phone");
+    expect(fronted).toHaveLength(1);
+  });
+});
+
+describe("a home with loopback alone", () => {
+  it("gives its address to this computer's window and to no other device", () => {
+    expect(pages.unreachable()).toBe(false);
+    expect(asAView(() => pages.unreachable(), { view: "device-1" })).toBe(true);
   });
 });

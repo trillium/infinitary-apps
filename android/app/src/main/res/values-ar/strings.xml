@@ -1233,7 +1233,7 @@
     <string name="cardPageNoteTitle">بطاقات للبتّ فيها: %1$s</string>
     <string name="cardPageOpen">افتح الصفحة</string>
     <string name="cardPageOpenRefused">لا يستطيع هذا الجهاز فتح عنوان الصفحة.</string>
-    <string name="cardPageOpensScreen">يفتح التطبيق %1$s لهذا.</string>
+    <string name="cardPageOpensScreen">افتح %1$s في Infinitary لإتمام ذلك.</string>
     <string name="cardPagePhoneNone">افتح Infinitary على هاتف الموافقة، ثم اضغط «أرسل إلى هاتفك» مرة أخرى.</string>
     <string name="cardPagePhoneSend">أرسل إلى هاتفك</string>
     <string name="cardPagePhoneSent">أُرسلت إلى %1$s. وافق عليها هناك.</string>
@@ -1244,6 +1244,7 @@
     <string name="cardPageScreenBrowser">متصفح المهمة</string>
     <string name="cardPageScreenSubscriptions">الاشتراكات</string>
     <string name="cardPageSteps">أنت وحدك من يمكنه القيام بهذا</string>
+    <string name="cardPageUnreachable">لا يستطيع هذا الجهاز الوصول إلى الصفحة. تُفتح فقط على الكمبيوتر الذي يعمل عليه التطبيق.</string>
     <string name="cardPageWaiting">هذه البطاقة مؤجلة أو غير معروضة الآن، لذلك لا يوجد ما تقرره بعد.</string>
     <string name="cardPageWebView">افتح عرض الويب</string>
     <string name="cardPastMark">سابقة</string>

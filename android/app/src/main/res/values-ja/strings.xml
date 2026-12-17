@@ -998,7 +998,7 @@
     <string name="cardPageNoteTitle">決めるカード: %1$s</string>
     <string name="cardPageOpen">ページを開く</string>
     <string name="cardPageOpenRefused">このデバイスではページのアドレスを開けません。</string>
-    <string name="cardPageOpensScreen">これはアプリの%1$sで開きます。</string>
+    <string name="cardPageOpensScreen">完了するには、Infinitaryで%1$sを開いてください。</string>
     <string name="cardPagePhoneNone">承認用のスマートフォンで Infinitary を開き、もう一度「スマートフォンに送る」を押してください。</string>
     <string name="cardPagePhoneSend">スマートフォンに送る</string>
     <string name="cardPagePhoneSent">%1$s に送りました。そこで承認してください。</string>
@@ -1009,6 +1009,7 @@
     <string name="cardPageScreenBrowser">タスクのブラウザー</string>
     <string name="cardPageScreenSubscriptions">サブスクリプション</string>
     <string name="cardPageSteps">あなただけができること</string>
+    <string name="cardPageUnreachable">このデバイスはページにアクセスできません。ページはアプリが動いているコンピュータでのみ開きます。</string>
     <string name="cardPageWaiting">このカードは保留中か今は表示されていないため、まだ決めることはありません。</string>
     <string name="cardPageWebView">ウェブビューを開く</string>
     <string name="cardPastMark">過去</string>

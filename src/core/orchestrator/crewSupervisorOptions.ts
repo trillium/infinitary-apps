@@ -121,6 +121,8 @@ export type CardPageHandler = {
   /** The address that opens the page, only for the view that pressed Open the page. */
   open: (pageId: string) => string | undefined;
   end: (pageId: string) => void;
+  /** Whether the view asking now could not open a page's address. */
+  unreachable: () => boolean;
   /** `gather_cards`'s answer for the asking task, or the first mate when none. */
   gather: (asker: string | undefined, input: GatherCardsInput) => string;
 };

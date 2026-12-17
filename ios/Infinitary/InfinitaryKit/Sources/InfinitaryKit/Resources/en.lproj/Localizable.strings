@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Cards to decide: %1$@";
 "cardPageOpen" = "Open the page";
 "cardPageOpenRefused" = "This device cannot open the page’s address.";
-"cardPageOpensScreen" = "The app opens %1$@ for this.";
+"cardPageOpensScreen" = "Open %1$@ in Infinitary to finish this.";
 "cardPagePhoneNone" = "Open Infinitary on your approving phone, then press Send to your phone again.";
 "cardPagePhoneSend" = "Send to your phone";
 "cardPagePhoneSent" = "Sent to %1$@. Approve it there.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "the task’s browser";
 "cardPageScreenSubscriptions" = "Subscriptions";
 "cardPageSteps" = "Only you can do these";
+"cardPageUnreachable" = "This device cannot reach the page. It opens only on the computer the app runs on.";
 "cardPageWaiting" = "This card is put off or not up right now, so there is nothing to decide yet.";
 "cardPageWebView" = "Open the web view";
 "cardPastMark" = "Past";

@@ -1092,7 +1092,7 @@
     <string name="cardPageNoteTitle">Tarjetas por decidir: %1$s</string>
     <string name="cardPageOpen">Abrir la página</string>
     <string name="cardPageOpenRefused">Este dispositivo no puede abrir la dirección de la página.</string>
-    <string name="cardPageOpensScreen">La app abre %1$s para esto.</string>
+    <string name="cardPageOpensScreen">Abre %1$s en Infinitary para terminar esto.</string>
     <string name="cardPagePhoneNone">Abre Infinitary en tu teléfono de aprobación y vuelve a pulsar Enviar a tu teléfono.</string>
     <string name="cardPagePhoneSend">Enviar a tu teléfono</string>
     <string name="cardPagePhoneSent">Enviado a %1$s. Apruébalo allí.</string>
@@ -1103,6 +1103,7 @@
     <string name="cardPageScreenBrowser">el navegador de la tarea</string>
     <string name="cardPageScreenSubscriptions">Suscripciones</string>
     <string name="cardPageSteps">Solo tú puedes hacer esto</string>
+    <string name="cardPageUnreachable">Este dispositivo no puede llegar a la página. Solo se abre en el ordenador donde se ejecuta la app.</string>
     <string name="cardPageWaiting">Esta tarjeta está aplazada o no está visible ahora, así que todavía no hay nada que decidir.</string>
     <string name="cardPageWebView">Abrir la vista web</string>
     <string name="cardPastMark">Anterior</string>

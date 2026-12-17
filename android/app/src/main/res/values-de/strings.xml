@@ -1045,7 +1045,7 @@
     <string name="cardPageNoteTitle">Karten zum Entscheiden: %1$s</string>
     <string name="cardPageOpen">Seite öffnen</string>
     <string name="cardPageOpenRefused">Dieses Gerät kann die Adresse der Seite nicht öffnen.</string>
-    <string name="cardPageOpensScreen">Die App öffnet dafür %1$s.</string>
+    <string name="cardPageOpensScreen">Öffne %1$s in Infinitary, um das abzuschließen.</string>
     <string name="cardPagePhoneNone">Öffne Infinitary auf deinem Genehmigungstelefon und drücke dann erneut An dein Telefon senden.</string>
     <string name="cardPagePhoneSend">An dein Telefon senden</string>
     <string name="cardPagePhoneSent">An %1$s gesendet. Genehmige es dort.</string>
@@ -1056,6 +1056,7 @@
     <string name="cardPageScreenBrowser">den Browser der Aufgabe</string>
     <string name="cardPageScreenSubscriptions">Abonnements</string>
     <string name="cardPageSteps">Das kannst nur du tun</string>
+    <string name="cardPageUnreachable">Dieses Gerät erreicht die Seite nicht. Sie öffnet sich nur auf dem Computer, auf dem die App läuft.</string>
     <string name="cardPageWaiting">Diese Karte ist zurückgestellt oder gerade nicht sichtbar, daher ist noch nichts zu entscheiden.</string>
     <string name="cardPageWebView">Webansicht öffnen</string>
     <string name="cardPastMark">Früher</string>

@@ -33131,33 +33131,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const screen = input2.screen;
     switch (currentLanguage()) {
       case "ar":
-        return `يفتح التطبيق ${screen} لهذا.`;
+        return `افتح ${screen} في Infinitary لإتمام ذلك.`;
       case "de":
-        return `Die App öffnet dafür ${screen}.`;
+        return `Öffne ${screen} in Infinitary, um das abzuschließen.`;
       case "es":
-        return `La app abre ${screen} para esto.`;
+        return `Abre ${screen} en Infinitary para terminar esto.`;
       case "fr":
-        return `L’application ouvre ${screen} pour cela.`;
+        return `Ouvrez ${screen} dans Infinitary pour terminer.`;
       case "ja":
-        return `これはアプリの${screen}で開きます。`;
+        return `完了するには、Infinitaryで${screen}を開いてください。`;
       case "ko":
-        return `앱에서 ${screen}(을)를 엽니다.`;
+        return `이 작업을 마치려면 Infinitary에서 ${screen}(을)를 여세요.`;
       case "pt-BR":
-        return `O app abre ${screen} para isso.`;
+        return `Abra ${screen} no Infinitary para concluir.`;
       case "ru":
-        return `Приложение откроет для этого ${screen}.`;
+        return `Чтобы закончить, откройте ${screen} в Infinitary.`;
       case "vi":
-        return `Ứng dụng sẽ mở ${screen} cho việc này.`;
+        return `Mở ${screen} trong Infinitary để hoàn tất.`;
       case "zh-Hans":
-        return `应用会为此打开${screen}。`;
+        return `请在 Infinitary 中打开${screen}以完成此操作。`;
       case "zh-Hant":
-        return `應用程式會為此開啟${screen}。`;
+        return `請在 Infinitary 中開啟${screen}以完成此操作。`;
       case "en-XA":
-        return `[Ţĥé áþþ öþéñš ${screen} ƒöŕ ţĥîš. ~~~~~~~~]`;
+        return `[Öþéñ ${screen} îñ Îñƒîñîţáŕý ţö ƒîñîšĥ ţĥîš. ~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮The app opens ‬${screen}‮ for this.‬`;
+        return `‮Open ‬${screen}‮ in Infinitary to finish this.‬`;
     }
-    return `The app opens ${screen} for this.`;
+    return `Open ${screen} in Infinitary to finish this.`;
   }
   function cardPagePhoneNone() {
     switch (currentLanguage()) {
@@ -33470,6 +33470,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only you can do these‬`;
     }
     return `Only you can do these`;
+  }
+  function cardPageUnreachable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع هذا الجهاز الوصول إلى الصفحة. تُفتح فقط على الكمبيوتر الذي يعمل عليه التطبيق.`;
+      case "de":
+        return `Dieses Gerät erreicht die Seite nicht. Sie öffnet sich nur auf dem Computer, auf dem die App läuft.`;
+      case "es":
+        return `Este dispositivo no puede llegar a la página. Solo se abre en el ordenador donde se ejecuta la app.`;
+      case "fr":
+        return `Cet appareil ne peut pas atteindre la page. Elle ne s’ouvre que sur l’ordinateur où tourne l’application.`;
+      case "ja":
+        return `このデバイスはページにアクセスできません。ページはアプリが動いているコンピュータでのみ開きます。`;
+      case "ko":
+        return `이 기기에서는 페이지에 접속할 수 없습니다. 앱이 실행 중인 컴퓨터에서만 열립니다.`;
+      case "pt-BR":
+        return `Este dispositivo não alcança a página. Ela só abre no computador em que o app está rodando.`;
+      case "ru":
+        return `Это устройство не может открыть страницу. Она открывается только на компьютере, где работает приложение.`;
+      case "vi":
+        return `Thiết bị này không truy cập được trang. Trang chỉ mở trên máy tính đang chạy ứng dụng.`;
+      case "zh-Hans":
+        return `此设备无法访问该页面。页面只能在运行应用的电脑上打开。`;
+      case "zh-Hant":
+        return `此裝置無法連到該頁面。頁面只能在執行應用程式的電腦上開啟。`;
+      case "en-XA":
+        return `[Ţĥîš ðéṽîçé çáññöţ ŕéáçĥ ţĥé þáĝé. Îţ öþéñš öñļý öñ ţĥé çöɱþûţéŕ ţĥé áþþ ŕûñš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This device cannot reach the page. It opens only on the computer the app runs on.‬`;
+    }
+    return `This device cannot reach the page. It opens only on the computer the app runs on.`;
   }
   function cardPageWaiting() {
     switch (currentLanguage()) {
@@ -210593,6 +210624,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPageScreenBrowser,
     cardPageScreenSubscriptions,
     cardPageSteps,
+    cardPageUnreachable,
     cardPageWaiting,
     cardPageWebView,
     cardPastMark,
@@ -216630,6 +216662,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPageScreenBrowser": [],
     "cardPageScreenSubscriptions": [],
     "cardPageSteps": [],
+    "cardPageUnreachable": [],
     "cardPageWaiting": [],
     "cardPageWebView": [],
     "cardPastMark": [],

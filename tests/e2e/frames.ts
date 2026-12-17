@@ -73,6 +73,15 @@ export function railFrame(scope: Page, selector: string): FrameLocator {
   return scope.frameLocator(`${selector}${DRAWN}, ${RAILS_FOLDED} ${selector}`);
 }
 
+/**
+ * A card's body on a private card page (docs/card-pages.md), in a browser tab
+ * the window never marks: a read of it must retry until the picture or words
+ * it expects are there.
+ */
+export function cardPageBody(section: Locator): FrameLocator {
+  return section.frameLocator("iframe.card-body");
+}
+
 /** The iframe element matching `selector`, drawn or not: for a journey about the frame's own states. */
 export function frameElement(scope: Scope, selector: string): Locator {
   return scope.locator(selector);

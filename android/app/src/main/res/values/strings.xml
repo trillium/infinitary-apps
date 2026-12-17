@@ -1045,7 +1045,7 @@
     <string name="cardPageNoteTitle">Cards to decide: %1$s</string>
     <string name="cardPageOpen">Open the page</string>
     <string name="cardPageOpenRefused">This device cannot open the page’s address.</string>
-    <string name="cardPageOpensScreen">The app opens %1$s for this.</string>
+    <string name="cardPageOpensScreen">Open %1$s in Infinitary to finish this.</string>
     <string name="cardPagePhoneNone">Open Infinitary on your approving phone, then press Send to your phone again.</string>
     <string name="cardPagePhoneSend">Send to your phone</string>
     <string name="cardPagePhoneSent">Sent to %1$s. Approve it there.</string>
@@ -1056,6 +1056,7 @@
     <string name="cardPageScreenBrowser">the task’s browser</string>
     <string name="cardPageScreenSubscriptions">Subscriptions</string>
     <string name="cardPageSteps">Only you can do these</string>
+    <string name="cardPageUnreachable">This device cannot reach the page. It opens only on the computer the app runs on.</string>
     <string name="cardPageWaiting">This card is put off or not up right now, so there is nothing to decide yet.</string>
     <string name="cardPageWebView">Open the web view</string>
     <string name="cardPastMark">Past</string>

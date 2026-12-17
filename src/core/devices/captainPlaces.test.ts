@@ -8,6 +8,7 @@
 
 import { describe, expect, it } from "vitest";
 import { asAView } from "../askedFromAView";
+import { asFromThePage } from "../askedFromTheCommand";
 import { CaptainPlaces } from "./captainPlaces";
 
 const STUDIO = { id: "device-studio", name: "Studio", system: "macos" as const };
@@ -22,6 +23,19 @@ describe("CaptainPlaces.place and latestComputer", () => {
     });
     expect(places.during(() => places.place())).toBeUndefined();
     expect(places.latestComputer()).toBeUndefined();
+  });
+
+  // FORK-496: a card page is pressed from any device on the tailnet.
+  it("records no place for a card page's press on another device, and the home for one here", () => {
+    const places = new CaptainPlaces({
+      devices: () => [STUDIO],
+      homeName: () => "Sam's MacBook Pro",
+      now: () => 1_000,
+    });
+    const press = (here: boolean) => asFromThePage(() => places.during(() => places.place()), here);
+    expect(press(false)).toBeUndefined();
+    expect(places.latestComputer()).toBeUndefined();
+    expect(press(true)).toEqual({ kind: "home", name: "Sam's MacBook Pro" });
   });
 
   it("names this computer, a controlling computer, and a phone with the last computer used", () => {

@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "決めるカード: %1$@";
 "cardPageOpen" = "ページを開く";
 "cardPageOpenRefused" = "このデバイスではページのアドレスを開けません。";
-"cardPageOpensScreen" = "これはアプリの%1$@で開きます。";
+"cardPageOpensScreen" = "完了するには、Infinitaryで%1$@を開いてください。";
 "cardPagePhoneNone" = "承認用のスマートフォンで Infinitary を開き、もう一度「スマートフォンに送る」を押してください。";
 "cardPagePhoneSend" = "スマートフォンに送る";
 "cardPagePhoneSent" = "%1$@ に送りました。そこで承認してください。";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "タスクのブラウザー";
 "cardPageScreenSubscriptions" = "サブスクリプション";
 "cardPageSteps" = "あなただけができること";
+"cardPageUnreachable" = "このデバイスはページにアクセスできません。ページはアプリが動いているコンピュータでのみ開きます。";
 "cardPageWaiting" = "このカードは保留中か今は表示されていないため、まだ決めることはありません。";
 "cardPageWebView" = "ウェブビューを開く";
 "cardPastMark" = "過去";

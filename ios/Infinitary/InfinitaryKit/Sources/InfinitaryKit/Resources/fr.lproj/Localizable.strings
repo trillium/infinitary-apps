@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Cartes à trancher : %1$@";
 "cardPageOpen" = "Ouvrir la page";
 "cardPageOpenRefused" = "Cet appareil ne peut pas ouvrir l’adresse de la page.";
-"cardPageOpensScreen" = "L’application ouvre %1$@ pour cela.";
+"cardPageOpensScreen" = "Ouvrez %1$@ dans Infinitary pour terminer.";
 "cardPagePhoneNone" = "Ouvrez Infinitary sur votre téléphone d’approbation, puis appuyez de nouveau sur Envoyer à votre téléphone.";
 "cardPagePhoneSend" = "Envoyer à votre téléphone";
 "cardPagePhoneSent" = "Envoyé à %1$@. Approuvez-le là-bas.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "le navigateur de la tâche";
 "cardPageScreenSubscriptions" = "Abonnements";
 "cardPageSteps" = "Vous seul pouvez faire cela";
+"cardPageUnreachable" = "Cet appareil ne peut pas atteindre la page. Elle ne s’ouvre que sur l’ordinateur où tourne l’application.";
 "cardPageWaiting" = "Cette carte est reportée ou n’est pas affichée pour le moment, il n’y a donc encore rien à décider.";
 "cardPageWebView" = "Ouvrir la vue web";
 "cardPastMark" = "Passée";

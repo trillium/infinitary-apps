@@ -11,12 +11,12 @@ import {
  * connected asked for (docs/axi-commands.md, "Infinitary from your
  * terminal"; docs/connector.md; INF-1895): each acts as the captain, and what
  * it changes is recorded as the captain's from the command or the service, so
- * the record and the first mate can tell it from a click in the window. Only
- * the command's door enters either.
+ * the record and the first mate can tell it from a click in the window. A
+ * press on a private card page is marked the same way, by the page's own door.
  */
 export type Asking =
   | { kind: "command" }
-  | { kind: "page" }
+  | { kind: "page"; here: boolean }
   | {
       kind: "connector";
       service: string;
@@ -36,8 +36,14 @@ export function asTheCommand<T>(work: () => T): T {
 }
 
 /** Work a press or reply on a private card page asked for (docs/card-pages.md). */
-export function asFromThePage<T>(work: () => T): T {
-  return asking.run({ kind: "page" }, work);
+export function asFromThePage<T>(work: () => T, here: boolean): T {
+  return asking.run({ kind: "page", here }, work);
+}
+
+/** Whether a card page's press on another device asks now, one the app cannot name. */
+export function askedFromAPageElsewhere(): boolean {
+  const now = asking.getStore();
+  return now?.kind === "page" && !now.here;
 }
 
 /** Work a connected service asked for: recorded From the service, and pressing a consent only on its grant. */
@@ -66,8 +72,8 @@ export function connectorNow():
 
 /**
  * The mark a record the captain writes now carries: `command` while a
- * request of the captain's command runs, `connector:<service>` for a
- * connected service's, else none (the window).
+ * request of the captain's command runs, `page` for a card page's press,
+ * `connector:<service>` for a connected service's, else none (the window).
  */
 export function throughNow(): Through | undefined {
   const now = asking.getStore();

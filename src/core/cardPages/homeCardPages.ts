@@ -2,6 +2,7 @@ import type { Screens } from "../devices/screens";
 import type { HostCapabilities } from "../host";
 import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
+import type { ApprovingDevice } from "../secrets/approvalCard";
 import type { CardStore } from "../storage/cardStore";
 import { CardPageServer } from "./cardPageServer";
 import { CardPageStore } from "./cardPageStore";
@@ -18,7 +19,7 @@ export function startHomeCardPages(options: {
   supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
   ticker: Pick<Ticker, "now" | "register">;
   screens: Screens;
-  secrets: () => { approvingDevices(): string[] };
+  secrets: () => { approvingDevices(): ApprovingDevice[] };
   host: Pick<HostCapabilities, "webViewLink" | "clientCopyStyle">;
 }): { cardPages: CardPages; cardPageServer: CardPageServer } {
   const { supervisor } = options;
@@ -34,6 +35,7 @@ export function startHomeCardPages(options: {
   supervisor.hostOps.setCardPages({
     open: (pageId) => pages.open(pageId),
     end: (pageId) => pages.end(pageId),
+    unreachable: () => pages.unreachable(),
     gather: (asker, input) => gatherAnswerText(pages.gather(asker, input)),
   });
   pages.sweep();

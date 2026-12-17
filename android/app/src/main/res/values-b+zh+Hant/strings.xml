@@ -998,7 +998,7 @@
     <string name="cardPageNoteTitle">待決定的卡片：%1$s</string>
     <string name="cardPageOpen">開啟頁面</string>
     <string name="cardPageOpenRefused">此裝置無法開啟該頁面的位址。</string>
-    <string name="cardPageOpensScreen">應用程式會為此開啟%1$s。</string>
+    <string name="cardPageOpensScreen">請在 Infinitary 中開啟%1$s以完成此操作。</string>
     <string name="cardPagePhoneNone">請在用於核准的手機上開啟 Infinitary，然後再次按「傳送到手機」。</string>
     <string name="cardPagePhoneSend">傳送到手機</string>
     <string name="cardPagePhoneSent">已傳送到 %1$s。請在那裡核准。</string>
@@ -1009,6 +1009,7 @@
     <string name="cardPageScreenBrowser">任務的瀏覽器</string>
     <string name="cardPageScreenSubscriptions">訂閱</string>
     <string name="cardPageSteps">只有你能完成的事項</string>
+    <string name="cardPageUnreachable">此裝置無法連到該頁面。頁面只能在執行應用程式的電腦上開啟。</string>
     <string name="cardPageWaiting">此卡片已延後或目前未顯示，暫時無需決定。</string>
     <string name="cardPageWebView">開啟網頁檢視</string>
     <string name="cardPastMark">過去</string>

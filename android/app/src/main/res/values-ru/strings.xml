@@ -1139,7 +1139,7 @@
     <string name="cardPageNoteTitle">Карточки для решения: %1$s</string>
     <string name="cardPageOpen">Открыть страницу</string>
     <string name="cardPageOpenRefused">Это устройство не может открыть адрес страницы.</string>
-    <string name="cardPageOpensScreen">Приложение откроет для этого %1$s.</string>
+    <string name="cardPageOpensScreen">Чтобы закончить, откройте %1$s в Infinitary.</string>
     <string name="cardPagePhoneNone">Откройте Infinitary на телефоне для подтверждений и снова нажмите «Отправить на телефон».</string>
     <string name="cardPagePhoneSend">Отправить на телефон</string>
     <string name="cardPagePhoneSent">Отправлено на %1$s. Подтвердите там.</string>
@@ -1150,6 +1150,7 @@
     <string name="cardPageScreenBrowser">браузер задачи</string>
     <string name="cardPageScreenSubscriptions">Подписки</string>
     <string name="cardPageSteps">Только вы можете это сделать</string>
+    <string name="cardPageUnreachable">Это устройство не может открыть страницу. Она открывается только на компьютере, где работает приложение.</string>
     <string name="cardPageWaiting">Эта карточка отложена или сейчас не показана, так что решать пока нечего.</string>
     <string name="cardPageWebView">Открыть веб-версию</string>
     <string name="cardPastMark">Прошлая</string>

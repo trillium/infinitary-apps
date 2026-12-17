@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { escapeHtml } from "@shared/cardBodyMarkup";
+import { footerGroups } from "@shared/cardFooter";
 import { CARD_PAGE_KEY_FRAGMENT, CARD_PAGE_KEY_HEADER } from "@shared/cardPages";
 import {
   type Card,
@@ -64,14 +65,35 @@ function show(section, name) {
   const line = section.querySelector('[data-line="' + name + '"]');
   if (line) line.hidden = false;
 }
-function swap(section, html) {
+// What was picked and typed outlives a redraw of the same version of the card.
+function carry(from, to, sent) {
+  if (from.dataset.version !== to.dataset.version) return;
+  for (const form of from.querySelectorAll("form[data-send]")) {
+    if (form.dataset.send === sent) continue;
+    const next = to.querySelector('form[data-send="' + form.dataset.send + '"]');
+    if (!next) continue;
+    for (const field of form.elements) {
+      if (!field.name || field.type === "hidden" || field.type === "button" || field.type === "submit") continue;
+      const picks = field.type === "radio" || field.type === "checkbox";
+      const twin = [...next.elements].find((one) => one.name === field.name && (!picks || one.value === field.value));
+      if (!twin) continue;
+      if (picks) twin.checked = field.checked;
+      else twin.value = field.value;
+    }
+  }
+}
+function swap(section, html, path) {
   const holder = document.createElement("template");
   holder.innerHTML = html;
   const next = holder.content.firstElementChild;
+  // A reply that went leaves its box empty; a refused one keeps the words.
+  carry(section, next, path === "/reply" && !next.querySelector("[data-refused]") ? "reply" : "");
   section.replaceWith(next);
   fit(next);
 }
+let sending = 0;
 async function send(section, path, init) {
+  sending += 1;
   for (const line of section.querySelectorAll("[data-line]")) line.hidden = true;
   for (const button of section.querySelectorAll("button")) button.disabled = true;
   try {
@@ -79,22 +101,28 @@ async function send(section, path, init) {
     if (answer.status === 404) return gone();
     if (answer.status === 409) return show(section, "changed");
     if (!answer.ok) return show(section, "failed");
-    swap(section, await answer.text());
+    swap(section, await answer.text(), path);
   } catch {
     show(section, "failed");
   } finally {
+    sending -= 1;
     for (const button of section.querySelectorAll("button")) button.disabled = false;
   }
 }
 root.addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.target;
-  send(sectionOf(form), "/" + form.dataset.send, {
-    method: "POST",
-    body: new URLSearchParams(new FormData(form, event.submitter)),
-  });
+  // Only a pressed button decides a card: Enter in a field never does.
+  if (form.dataset.send !== "press") post(form);
 });
+function post(form, button) {
+  const body = new URLSearchParams(new FormData(form));
+  if (button) body.set(button.name, button.value);
+  send(sectionOf(form), "/" + form.dataset.send, { method: "POST", body });
+}
 root.addEventListener("click", async (event) => {
+  const choice = event.target.closest("button[name]");
+  if (choice) return post(choice.form, choice);
   const button = event.target.closest("[data-act]");
   if (!button) return;
   const section = sectionOf(button);
@@ -110,11 +138,14 @@ root.addEventListener("click", async (event) => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 });
+let timer;
 async function watch() {
-  if (document.visibilityState !== "visible") return;
+  if (sending || document.visibilityState !== "visible") return;
+  // With every card closed the page has ended; what it shows stays up.
+  if (!root.querySelector('[data-card]:not([data-stamp="closed"])')) return clearInterval(timer);
   const answer = await call("/state").catch(() => null);
   if (!answer) return;
-  if (answer.status === 404) return gone();
+  if (answer.status === 404) return sending ? undefined : gone();
   if (!answer.ok) return;
   const stamps = await answer.json();
   for (const section of root.querySelectorAll("[data-card]")) {
@@ -130,7 +161,7 @@ async function load() {
     if (!answer.ok) return gone();
     root.innerHTML = await answer.text();
     fit(root);
-    setInterval(watch, 5000);
+    timer = setInterval(watch, 5000);
   } catch {
     root.replaceChildren(text("failed"));
   }
@@ -317,7 +348,8 @@ function noticeMarkup(notice: SectionNotice | undefined): string {
         ? ` <a href="${attr(webView)}" target="_blank" rel="noreferrer">${escapeHtml(m.cardPageWebView())}</a>`
         : "");
   }
-  return `<p class="notice" role="alert">${escapeHtml(words)}${opens}</p>`;
+  const refused = notice.kind === "refused" || notice.kind === "missing" ? " data-refused" : "";
+  return `<p class="notice" role="alert"${refused}>${escapeHtml(words)}${opens}</p>`;
 }
 
 function sectionShell(
@@ -355,7 +387,8 @@ export function openSection(input: {
   const { card, body, style, stamp, version, messages, notice } = input;
   const actions = card.actions ?? [];
   const pressable = actions.filter((action) => !approvedElsewhere(action));
-  const buttons = pressable
+  const buttons = footerGroups(pressable)
+    .flatMap((group) => group.actions)
     .map((action) => {
       const classes = [
         action.default ? "default" : "",
@@ -363,7 +396,7 @@ export function openSection(input: {
       ]
         .filter(Boolean)
         .join(" ");
-      return `<button type="submit" name="${FIELD.button}" value="${attr(action.id)}" class="${classes}">${escapeHtml(action.label)}</button>`;
+      return `<button type="button" name="${FIELD.button}" value="${attr(action.id)}" class="${classes}">${escapeHtml(action.label)}</button>`;
     })
     .join("");
   const phone =

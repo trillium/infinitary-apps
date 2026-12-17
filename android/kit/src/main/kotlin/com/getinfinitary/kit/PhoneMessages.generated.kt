@@ -918,6 +918,7 @@ object PhoneMessages {
     fun `cardPageScreenBrowser`(): String = PhoneWords.format("cardPageScreenBrowser", listOf())
     fun `cardPageScreenSubscriptions`(): String = PhoneWords.format("cardPageScreenSubscriptions", listOf())
     fun `cardPageSteps`(): String = PhoneWords.format("cardPageSteps", listOf())
+    fun `cardPageUnreachable`(): String = PhoneWords.format("cardPageUnreachable", listOf())
     fun `cardPageWaiting`(): String = PhoneWords.format("cardPageWaiting", listOf())
     fun `cardPageWebView`(): String = PhoneWords.format("cardPageWebView", listOf())
     fun `cardPastMark`(): String = PhoneWords.format("cardPastMark", listOf())

@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Tarjetas por decidir: %1$@";
 "cardPageOpen" = "Abrir la página";
 "cardPageOpenRefused" = "Este dispositivo no puede abrir la dirección de la página.";
-"cardPageOpensScreen" = "La app abre %1$@ para esto.";
+"cardPageOpensScreen" = "Abre %1$@ en Infinitary para terminar esto.";
 "cardPagePhoneNone" = "Abre Infinitary en tu teléfono de aprobación y vuelve a pulsar Enviar a tu teléfono.";
 "cardPagePhoneSend" = "Enviar a tu teléfono";
 "cardPagePhoneSent" = "Enviado a %1$@. Apruébalo allí.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "el navegador de la tarea";
 "cardPageScreenSubscriptions" = "Suscripciones";
 "cardPageSteps" = "Solo tú puedes hacer esto";
+"cardPageUnreachable" = "Este dispositivo no puede llegar a la página. Solo se abre en el ordenador donde se ejecuta la app.";
 "cardPageWaiting" = "Esta tarjeta está aplazada o no está visible ahora, así que todavía no hay nada que decidir.";
 "cardPageWebView" = "Abrir la vista web";
 "cardPastMark" = "Anterior";

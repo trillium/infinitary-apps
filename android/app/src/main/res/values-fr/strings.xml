@@ -1092,7 +1092,7 @@
     <string name="cardPageNoteTitle">Cartes à trancher : %1$s</string>
     <string name="cardPageOpen">Ouvrir la page</string>
     <string name="cardPageOpenRefused">Cet appareil ne peut pas ouvrir l’adresse de la page.</string>
-    <string name="cardPageOpensScreen">L’application ouvre %1$s pour cela.</string>
+    <string name="cardPageOpensScreen">Ouvrez %1$s dans Infinitary pour terminer.</string>
     <string name="cardPagePhoneNone">Ouvrez Infinitary sur votre téléphone d’approbation, puis appuyez de nouveau sur Envoyer à votre téléphone.</string>
     <string name="cardPagePhoneSend">Envoyer à votre téléphone</string>
     <string name="cardPagePhoneSent">Envoyé à %1$s. Approuvez-le là-bas.</string>
@@ -1103,6 +1103,7 @@
     <string name="cardPageScreenBrowser">le navigateur de la tâche</string>
     <string name="cardPageScreenSubscriptions">Abonnements</string>
     <string name="cardPageSteps">Vous seul pouvez faire cela</string>
+    <string name="cardPageUnreachable">Cet appareil ne peut pas atteindre la page. Elle ne s’ouvre que sur l’ordinateur où tourne l’application.</string>
     <string name="cardPageWaiting">Cette carte est reportée ou n’est pas affichée pour le moment, il n’y a donc encore rien à décider.</string>
     <string name="cardPageWebView">Ouvrir la vue web</string>
     <string name="cardPastMark">Passée</string>

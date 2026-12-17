@@ -7,6 +7,7 @@ import {
   type GatherCardsInput,
 } from "@shared/cardPages";
 import type { Card } from "@shared/cards";
+import { askingView } from "../askedFromAView";
 import { appTool } from "../axi/appToolWords";
 import { tokenMatches } from "../connection/webDoor";
 import { cardPageNote } from "./cardPageNote";
@@ -24,6 +25,8 @@ export type CardPageServer = {
   address(pageId: string, key: string): string | undefined;
   /** Told how many pages are up, so it listens only while one is. */
   sync?(live: number): void;
+  /** Whether it listens anywhere another device can reach. */
+  reachesOtherDevices?(): boolean;
 };
 
 export type CardPagesOptions = {
@@ -154,6 +157,14 @@ export class CardPages {
   /** A card's title in the store, for a page that cannot draw it now. */
   title(cardId: string): string | undefined {
     return this.options.look(cardId)?.title;
+  }
+
+  /**
+   * Whether the view asking now could not open an address: with loopback alone
+   * listening, only this computer's own window can.
+   */
+  unreachable(): boolean {
+    return askingView() !== undefined && this.server?.reachesOtherDevices?.() === false;
   }
 
   /** The press of Open the page: the address for the pressing view, or nothing. */

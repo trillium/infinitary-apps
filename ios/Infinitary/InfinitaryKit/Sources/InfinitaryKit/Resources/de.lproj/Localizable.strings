@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Karten zum Entscheiden: %1$@";
 "cardPageOpen" = "Seite öffnen";
 "cardPageOpenRefused" = "Dieses Gerät kann die Adresse der Seite nicht öffnen.";
-"cardPageOpensScreen" = "Die App öffnet dafür %1$@.";
+"cardPageOpensScreen" = "Öffne %1$@ in Infinitary, um das abzuschließen.";
 "cardPagePhoneNone" = "Öffne Infinitary auf deinem Genehmigungstelefon und drücke dann erneut An dein Telefon senden.";
 "cardPagePhoneSend" = "An dein Telefon senden";
 "cardPagePhoneSent" = "An %1$@ gesendet. Genehmige es dort.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "den Browser der Aufgabe";
 "cardPageScreenSubscriptions" = "Abonnements";
 "cardPageSteps" = "Das kannst nur du tun";
+"cardPageUnreachable" = "Dieses Gerät erreicht die Seite nicht. Sie öffnet sich nur auf dem Computer, auf dem die App läuft.";
 "cardPageWaiting" = "Diese Karte ist zurückgestellt oder gerade nicht sichtbar, daher ist noch nichts zu entscheiden.";
 "cardPageWebView" = "Webansicht öffnen";
 "cardPastMark" = "Früher";

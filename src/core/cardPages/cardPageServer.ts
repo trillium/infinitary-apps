@@ -30,6 +30,7 @@ import {
 import { FIELD, mapPictures, pictureNamesOf } from "../connector/answerPage";
 import { askedOf, type GivenAnswer, windowAnswers } from "../connector/windowAnswers";
 import type { Screens } from "../devices/screens";
+import type { ApprovingDevice } from "../secrets/approvalCard";
 import {
   approvedElsewhere,
   CARD_PAGE_CSP,
@@ -48,9 +49,9 @@ export type CardPageDispatch = (channel: string, args: unknown[]) => Promise<unk
 
 export type CardPageServerOptions = {
   pages: Pick<CardPages, "held" | "title">;
-  screens: Pick<Screens, "list" | "front">;
-  /** The names of the devices enrolled to approve a secret. */
-  approvingDevices: () => readonly string[];
+  screens: Pick<Screens, "list" | "front" | "deviceOf">;
+  /** The devices enrolled to approve a secret. */
+  approvingDevices: () => readonly ApprovingDevice[];
   /** A link into the web view while it is on. */
   webViewLink: () => string | undefined;
   /** The app's own look, which the page is drawn in. */
@@ -62,6 +63,8 @@ export type CardPageServerOptions = {
 };
 
 const FORM_BYTES = 64 * 1024;
+/** How long a request in flight has to finish once the listener stops. */
+const STOP_GRACE_MS = 30_000;
 const PAGE_ID = /^pg-[0-9a-f]{12}$/;
 
 type Route = {
@@ -90,6 +93,11 @@ export class CardPageServer {
 
   bind(dispatch: CardPageDispatch): void {
     this.dispatcher = dispatch;
+  }
+
+  /** Whether another device can reach it: loopback alone is this computer's own. */
+  reachesOtherDevices(): boolean {
+    return this.listening.some((one) => !peerIsLoopback(one));
   }
 
   /** Where it listens now, as `host:port`. */
@@ -140,7 +148,7 @@ export class CardPageServer {
     if (wanted.join() === this.asked) return;
     // The port is kept across a rebind, so an address already given still answers.
     const kept = this.port;
-    await this.stop();
+    this.stop();
     this.asked = wanted.join();
     if (wanted.length === 0) return;
     try {
@@ -173,7 +181,7 @@ export class CardPageServer {
         this.listening.push(address);
       } catch (caught) {
         if (taken === "move" && (caught as NodeJS.ErrnoException).code === "EADDRINUSE") {
-          await this.stop();
+          this.stop();
           return false;
         }
         if (address === LOOPBACK_ADDRESS) throw caught;
@@ -201,21 +209,19 @@ export class CardPageServer {
     });
   }
 
-  private async stop(): Promise<void> {
+  private stop(): void {
     const servers = this.servers;
     this.servers = [];
     this.listening = [];
     this.port = 0;
     this.asked = "";
-    await Promise.all(
-      servers.map(
-        (server) =>
-          new Promise<void>((resolve) => {
-            server.close(() => resolve());
-            server.closeAllConnections();
-          }),
-      ),
-    );
+    for (const server of servers) {
+      // Not closeAllConnections: the press that decided the last card is still
+      // being answered. close() frees the port at once, so nothing waits here.
+      server.close();
+      server.closeIdleConnections();
+      setTimeout(() => server.closeAllConnections(), STOP_GRACE_MS).unref();
+    }
   }
 
   private send(
@@ -267,10 +273,13 @@ export class CardPageServer {
     const [action, name] = rest;
     if (get && action === undefined) return this.html(response, await this.section(cardId));
     if (get && action === "files" && name) return this.file(response, cardId, name);
-    if (post && action === "press") return this.press(request, response, cardId);
-    if (post && action === "reply") return this.reply(request, response, cardId);
+    if (post && action === "press")
+      return this.orRefused(response, cardId, () => this.press(request, response, cardId));
+    if (post && action === "reply")
+      return this.orRefused(response, cardId, () => this.reply(request, response, cardId));
     if (post && action === "phone") return this.phone(response, cardId);
-    if (post && action === "note-done") return this.noteDone(request, response, cardId);
+    if (post && action === "note-done")
+      return this.orRefused(response, cardId, () => this.noteDone(request, response, cardId));
     return this.notFound(response);
   }
 
@@ -302,9 +311,22 @@ export class CardPageServer {
     return this.dispatcher(channel, args);
   }
 
-  private async openCard(cardId: string): Promise<Card | undefined> {
-    const cards = (await this.ask("inf:cards:list", [])) as Card[];
-    return cards.find((card) => card.id === cardId);
+  private async stack(): Promise<Card[]> {
+    return (await this.ask("inf:cards:list", [])) as Card[];
+  }
+
+  /**
+   * Asks as a press on the page. This computer reaches the page on loopback or
+   * on an address listened on, so any other peer is another device.
+   */
+  private asThePage(request: IncomingMessage, channel: string, args: unknown[]): Promise<unknown> {
+    const peer = request.socket.remoteAddress ?? "";
+    const here = peerIsLoopback(peer) || this.listening.includes(peer);
+    return asFromThePage(() => this.ask(channel, args), here);
+  }
+
+  private async openCard(cardId: string, cards?: readonly Card[]): Promise<Card | undefined> {
+    return (cards ?? (await this.stack())).find((card) => card.id === cardId);
   }
 
   private async past(cardId: string): Promise<PastCard | undefined> {
@@ -337,7 +359,11 @@ export class CardPageServer {
     return mapPictures(body, (name) => data.get(name) ?? "");
   }
 
-  private async section(cardId: string, notice?: SectionNotice): Promise<string> {
+  private async section(
+    cardId: string,
+    notice?: SectionNotice,
+    cards?: readonly Card[],
+  ): Promise<string> {
     const past = await this.past(cardId);
     const style = this.options.style();
     if (past)
@@ -347,7 +373,7 @@ export class CardPageServer {
         style,
         ...(notice ? { notice } : {}),
       });
-    const card = await this.openCard(cardId);
+    const card = await this.openCard(cardId, cards);
     if (!card) return waitingSection(cardId, this.options.pages.title(cardId) ?? cardId);
     const messages = await this.messages(cardId);
     // Drawing it here is the captain seeing this version, as the window records it.
@@ -365,16 +391,18 @@ export class CardPageServer {
 
   private async whole(response: ServerResponse, page: CardPage): Promise<void> {
     const sections: string[] = [];
-    for (const id of page.cardIds) sections.push(await this.section(id));
+    const cards = await this.stack();
+    for (const id of page.cardIds) sections.push(await this.section(id, undefined, cards));
     this.html(response, headingMarkup(page.title, page.why) + sections.join(""));
   }
 
   private async state(response: ServerResponse, page: CardPage): Promise<void> {
     const stamps: Record<string, string> = {};
+    const cards = await this.stack();
     for (const id of page.cardIds) {
       if (await this.past(id)) stamps[id] = "closed";
       else {
-        const card = await this.openCard(id);
+        const card = await this.openCard(id, cards);
         stamps[id] = card ? this.stampOf(card, await this.messages(id)) : "waiting";
       }
     }
@@ -383,6 +411,21 @@ export class CardPageServer {
 
   private stale(response: ServerResponse): void {
     this.send(response, 409, "text/plain", "");
+  }
+
+  /** A request the app refuses by throwing is drawn with its reason, as the window shows it. */
+  private async orRefused(
+    response: ServerResponse,
+    cardId: string,
+    run: () => Promise<void>,
+  ): Promise<void> {
+    try {
+      await run();
+    } catch (caught) {
+      this.warn(caught);
+      const reason = caught instanceof Error ? caught.message : String(caught);
+      this.html(response, await this.section(cardId, { kind: "refused", reason }));
+    }
   }
 
   private async press(
@@ -419,15 +462,13 @@ export class CardPageServer {
         response,
         await this.section(cardId, { kind: "missing", questions: read.missing.join(", ") }),
       );
-    const result = (await asFromThePage(() =>
-      this.ask("inf:cards:act", [
-        card.id,
-        button.id,
-        "chrome",
-        read.answers.length > 0 ? { answers: read.answers } : null,
-        submissionOf(card),
-      ]),
-    )) as { refusal?: string; effect?: ShellEffect };
+    const result = (await this.asThePage(request, "inf:cards:act", [
+      card.id,
+      button.id,
+      "chrome",
+      read.answers.length > 0 ? { answers: read.answers } : null,
+      submissionOf(card),
+    ])) as { refusal?: string; effect?: ShellEffect };
     if (result.refusal)
       return this.html(
         response,
@@ -468,18 +509,25 @@ export class CardPageServer {
   ): Promise<void> {
     const words = (await readForm(request))?.get(FIELD.words)?.trim();
     if (!words) return this.send(response, 400, "text/plain", "");
-    await asFromThePage(() =>
-      this.ask("inf:cards:reply", [cardId, { text: words }, { id: `page-${randomUUID()}` }]),
-    );
+    await this.asThePage(request, "inf:cards:reply", [
+      cardId,
+      { text: words },
+      { id: `page-${randomUUID()}` },
+    ]);
     this.html(response, await this.section(cardId));
   }
 
   /** Puts the card in front on an approving phone, where its approval is a device's own. */
   private async phone(response: ServerResponse, cardId: string): Promise<void> {
-    const approving = new Set(this.options.approvingDevices());
-    const phone = this.options.screens
-      .list()
-      .find((screen) => screen.kind === "phone" && approving.has(screen.on));
+    const approving = this.options.approvingDevices();
+    const phone = this.options.screens.list().find(
+      (screen) =>
+        screen.kind === "phone" &&
+        // A key with no paired device keeps only the name it was enrolled with.
+        approving.some(({ paired, label }) =>
+          paired ? paired === this.options.screens.deviceOf(screen.screen) : label === screen.on,
+        ),
+    );
     if (!phone) return this.html(response, await this.section(cardId, { kind: "phone-none" }));
     this.options.screens.front(phone.screen, cardId);
     this.html(response, await this.section(cardId, { kind: "phone-sent", phone: phone.on }));
@@ -494,7 +542,7 @@ export class CardPageServer {
     const card = await this.openCard(cardId);
     if (!card?.noteDone || form?.get("version") !== versionOfCard(card))
       return this.stale(response);
-    await asFromThePage(() => this.ask("inf:cards:note-done", [cardId, submissionOf(card)]));
+    await this.asThePage(request, "inf:cards:note-done", [cardId, submissionOf(card)]);
     this.html(response, await this.section(cardId));
   }
 

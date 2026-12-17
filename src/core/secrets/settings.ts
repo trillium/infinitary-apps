@@ -45,6 +45,7 @@ import { hostPlatform } from "../platform";
 import { answersForRows } from "./answersForRows";
 import { answersForUse, withoutKept } from "./answersForUse";
 import {
+  type ApprovingDevice,
   checkedFacts,
   type SecretAsk,
   secretAllowsWhere,
@@ -404,9 +405,9 @@ export class SecretsSettings {
     );
   }
 
-  /** The names of the devices enrolled to approve a use; none before Secrets has opened. */
-  approvingDevices(): string[] {
-    return this.owner ? secretApprovers(this.owner.protected) : [];
+  /** The devices enrolled to approve a use; none before Secrets has opened. */
+  approvingDevices(): ApprovingDevice[] {
+    return this.owner?.protected.approvers() ?? [];
   }
 
   async ready(initialize = false): Promise<Owner | undefined> {

@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Карточки для решения: %1$@";
 "cardPageOpen" = "Открыть страницу";
 "cardPageOpenRefused" = "Это устройство не может открыть адрес страницы.";
-"cardPageOpensScreen" = "Приложение откроет для этого %1$@.";
+"cardPageOpensScreen" = "Чтобы закончить, откройте %1$@ в Infinitary.";
 "cardPagePhoneNone" = "Откройте Infinitary на телефоне для подтверждений и снова нажмите «Отправить на телефон».";
 "cardPagePhoneSend" = "Отправить на телефон";
 "cardPagePhoneSent" = "Отправлено на %1$@. Подтвердите там.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "браузер задачи";
 "cardPageScreenSubscriptions" = "Подписки";
 "cardPageSteps" = "Только вы можете это сделать";
+"cardPageUnreachable" = "Это устройство не может открыть страницу. Она открывается только на компьютере, где работает приложение.";
 "cardPageWaiting" = "Эта карточка отложена или сейчас не показана, так что решать пока нечего.";
 "cardPageWebView" = "Открыть веб-версию";
 "cardPastMark" = "Прошлая";

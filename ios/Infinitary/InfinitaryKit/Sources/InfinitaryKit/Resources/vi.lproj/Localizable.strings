@@ -855,7 +855,7 @@
 "cardPageNoteTitle" = "Thẻ cần quyết định: %1$@";
 "cardPageOpen" = "Mở trang";
 "cardPageOpenRefused" = "Thiết bị này không mở được địa chỉ của trang.";
-"cardPageOpensScreen" = "Ứng dụng sẽ mở %1$@ cho việc này.";
+"cardPageOpensScreen" = "Mở %1$@ trong Infinitary để hoàn tất.";
 "cardPagePhoneNone" = "Mở Infinitary trên điện thoại phê duyệt rồi bấm lại Gửi đến điện thoại.";
 "cardPagePhoneSend" = "Gửi đến điện thoại";
 "cardPagePhoneSent" = "Đã gửi đến %1$@. Hãy phê duyệt ở đó.";
@@ -866,6 +866,7 @@
 "cardPageScreenBrowser" = "trình duyệt của tác vụ";
 "cardPageScreenSubscriptions" = "Gói đăng ký";
 "cardPageSteps" = "Chỉ bạn làm được những việc này";
+"cardPageUnreachable" = "Thiết bị này không truy cập được trang. Trang chỉ mở trên máy tính đang chạy ứng dụng.";
 "cardPageWaiting" = "Thẻ này đang được hoãn hoặc chưa hiển thị nên chưa có gì để quyết định.";
 "cardPageWebView" = "Mở chế độ xem web";
 "cardPastMark" = "Đã qua";

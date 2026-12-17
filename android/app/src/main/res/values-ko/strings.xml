@@ -998,7 +998,7 @@
     <string name="cardPageNoteTitle">결정할 카드: %1$s</string>
     <string name="cardPageOpen">페이지 열기</string>
     <string name="cardPageOpenRefused">이 기기에서는 페이지 주소를 열 수 없습니다.</string>
-    <string name="cardPageOpensScreen">앱에서 %1$s(을)를 엽니다.</string>
+    <string name="cardPageOpensScreen">이 작업을 마치려면 Infinitary에서 %1$s(을)를 여세요.</string>
     <string name="cardPagePhoneNone">승인용 휴대전화에서 Infinitary를 연 다음 휴대전화로 보내기를 다시 누르세요.</string>
     <string name="cardPagePhoneSend">휴대전화로 보내기</string>
     <string name="cardPagePhoneSent">%1$s(으)로 보냈습니다. 거기에서 승인하세요.</string>
@@ -1009,6 +1009,7 @@
     <string name="cardPageScreenBrowser">작업의 브라우저</string>
     <string name="cardPageScreenSubscriptions">구독</string>
     <string name="cardPageSteps">직접 해야만 하는 일</string>
+    <string name="cardPageUnreachable">이 기기에서는 페이지에 접속할 수 없습니다. 앱이 실행 중인 컴퓨터에서만 열립니다.</string>
     <string name="cardPageWaiting">이 카드는 미뤄졌거나 지금 표시되지 않아 아직 결정할 것이 없습니다.</string>
     <string name="cardPageWebView">웹 보기 열기</string>
     <string name="cardPastMark">지난 카드</string>

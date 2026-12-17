@@ -133,6 +133,11 @@ export class Screens {
     return views.sort((a, b) => Number(b.visible) - Number(a.visible) || b.since - a.since);
   }
 
+  /** The paired device a screen is on; undefined for this computer's own window. */
+  deviceOf(screen: string): string | undefined {
+    return this.entries.get(screen)?.device;
+  }
+
   /** Counts each change to what the screens show; a program names it to wait for the next. */
   revision(): number {
     return this.revisionNow;

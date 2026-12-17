@@ -261,6 +261,12 @@ export class HostOps {
     this.cardPages = handler;
   }
 
+  /** Refuses Open the page before the click takes effect, so the note stays up with the reason. */
+  checkCardPage(): void {
+    if (this.cardPages?.unreachable())
+      throw new CardChoiceUnavailableError("card-page-unreachable");
+  }
+
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */
   gatherCards(asker: string | undefined, input: GatherCardsInput): string {
     // i18n-exempt: served to the model, never shown to a person

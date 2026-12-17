@@ -77,6 +77,9 @@ export function secretApprovers(owner: Pick<ProtectedSecrets, "approvers">): str
   return owner.approvers().map((device) => device.label);
 }
 
+/** A device enrolled to approve: its name then, and the paired device it is, when it is one. */
+export type ApprovingDevice = { label: string; paired?: string };
+
 export type SecretIdentities = readonly { ref: string; label: string; environment: string }[];
 
 /**

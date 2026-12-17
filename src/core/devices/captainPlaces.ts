@@ -4,6 +4,7 @@ import { HOME } from "@shared/deviceNames";
 import { type DeviceView, isPhone } from "@shared/devices";
 import type { CoreInvokeChannel } from "@shared/ipc";
 import { askingView } from "../askedFromAView";
+import { askedFromAPageElsewhere } from "../askedFromTheCommand";
 import type { FileReferenceComputer } from "../attachments";
 import { LOCAL_MACHINE_ID } from "../session/session";
 
@@ -179,6 +180,9 @@ export class CaptainPlaces implements CaptainPlaceReads {
   private resolveCurrent(now: number): ActivePlace & { phone: boolean } {
     const devices = this.options.devices();
     const view = askingView();
+    // Saying nothing beats saying the home: the captain is not known to be there.
+    if (view === undefined && askedFromAPageElsewhere())
+      return { words: undefined, place: undefined, phone: false };
     if (view === undefined) {
       const homeName = this.options.homeName?.();
       this.lastComputer = { kind: "home", ...(homeName ? { name: homeName } : {}), at: now };

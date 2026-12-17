@@ -998,7 +998,7 @@
     <string name="cardPageNoteTitle">Thẻ cần quyết định: %1$s</string>
     <string name="cardPageOpen">Mở trang</string>
     <string name="cardPageOpenRefused">Thiết bị này không mở được địa chỉ của trang.</string>
-    <string name="cardPageOpensScreen">Ứng dụng sẽ mở %1$s cho việc này.</string>
+    <string name="cardPageOpensScreen">Mở %1$s trong Infinitary để hoàn tất.</string>
     <string name="cardPagePhoneNone">Mở Infinitary trên điện thoại phê duyệt rồi bấm lại Gửi đến điện thoại.</string>
     <string name="cardPagePhoneSend">Gửi đến điện thoại</string>
     <string name="cardPagePhoneSent">Đã gửi đến %1$s. Hãy phê duyệt ở đó.</string>
@@ -1009,6 +1009,7 @@
     <string name="cardPageScreenBrowser">trình duyệt của tác vụ</string>
     <string name="cardPageScreenSubscriptions">Gói đăng ký</string>
     <string name="cardPageSteps">Chỉ bạn làm được những việc này</string>
+    <string name="cardPageUnreachable">Thiết bị này không truy cập được trang. Trang chỉ mở trên máy tính đang chạy ứng dụng.</string>
     <string name="cardPageWaiting">Thẻ này đang được hoãn hoặc chưa hiển thị nên chưa có gì để quyết định.</string>
     <string name="cardPageWebView">Mở chế độ xem web</string>
     <string name="cardPastMark">Đã qua</string>

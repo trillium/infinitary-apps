@@ -100,23 +100,26 @@ export class CardChoiceUnavailableError extends Error {
       | "action-changed"
       | "merge-behind"
       | "merge-redrawn"
+      | "card-page-unreachable"
       | "nothing-ticked" = "not-ready",
     behind?: MergeBehind,
   ) {
     super(
-      reason === "merge-behind"
-        ? mergeBehindRefusal(behind)
-        : reason === "merge-redrawn"
-          ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
-          : reason === "nothing-ticked"
-            ? "Tick at least one check to accept it, or choose another option."
-            : reason === "action-changed"
-              ? "This action changed or still waits for other work. Read its current card before confirming."
-              : reason === "undeclared"
-                ? "This choice is not offered on this card. Choose one of its available options."
-                : reason === "task-closed"
-                  ? "This choice is not available. Its task is no longer open."
-                  : "This choice is not ready. Wait for the card to return.",
+      reason === "card-page-unreachable"
+        ? m.cardPageUnreachable()
+        : reason === "merge-behind"
+          ? mergeBehindRefusal(behind)
+          : reason === "merge-redrawn"
+            ? "This card changed while you were reading it, so I did not merge. Read it again before you choose."
+            : reason === "nothing-ticked"
+              ? "Tick at least one check to accept it, or choose another option."
+              : reason === "action-changed"
+                ? "This action changed or still waits for other work. Read its current card before confirming."
+                : reason === "undeclared"
+                  ? "This choice is not offered on this card. Choose one of its available options."
+                  : reason === "task-closed"
+                    ? "This choice is not available. Its task is no longer open."
+                    : "This choice is not ready. Wait for the card to return.",
     );
   }
 }
@@ -544,6 +547,8 @@ export class CardActions {
         throw new CardChoiceUnavailableError("undeclared");
       this.core.hostOps.checkFseventsdOff(card.id);
     }
+    if (chosen.effect?.kind === "host" && chosen.effect.op === "open-card-page")
+      this.core.hostOps.checkCardPage();
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;

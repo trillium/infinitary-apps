@@ -711,7 +711,7 @@ A computer that needs Remote Login, a command, a package line or an install ther
 The op's answer is an open effect on Devices naming the computer (`item`), so a Mac window's click still lands on that row, where the update shows; a phone has no such page and ignores it.
 Not now is unchanged.
 A Mac view whose hello does not list the contract change `update-computer` gets the same buttons as the open effect that updates on arrival (`readsUpdateComputer`, `src/core/connection/taskAllow.ts`); a phone reads a host op it does not hold as a plain choice, so it gets the op whichever build it runs.
-The op belongs to the captain's own window (`HOST_OP_PLACE`): a connected service's grant never presses it.
+A connected service presses the op only on its `app` consent (`HOST_OP_PLACE`; `docs/connector.md`, "Consents").
 
 ### Updating the app open there
 

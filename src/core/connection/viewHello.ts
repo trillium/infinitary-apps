@@ -22,6 +22,8 @@ import {
   CREW_GROUPING,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
+  EVERY_BUTTON_CHANGE,
+  EVERY_BUTTON_UNREAD,
   FORGE_COMMIT_IDENTITY,
   HOME_ADDED_ADDRESSES,
   HOME_MOVE_WORK,
@@ -168,6 +170,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, SCREENS_CHANGE) ? [] : [SCREENS_ABILITY_UNREAD]),
     // A service's commands ability, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, COMMANDS_CHANGE) ? [] : [COMMANDS_ABILITY_UNREAD]),
+    // A service's newer consents, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, EVERY_BUTTON_CHANGE) ? [] : [EVERY_BUTTON_UNREAD]),
     // A service's project limit, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // A client's answer page, which an older view's strict integrations view cannot read.

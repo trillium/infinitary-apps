@@ -2,10 +2,12 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { Card } from "@shared/cards";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { throughNow } from "../askedFromTheCommand";
 import type { TaskRecord } from "../storage/taskRecords";
-import { connectorCardGate } from "./cardGate";
+import { cardHolds, connectorCardGate } from "./cardGate";
 import { Connector } from "./connector";
 import { ConnectorAnswers } from "./homeAnswers";
 
@@ -32,6 +34,7 @@ const card = (id: string, taskId: string | undefined, body = "<p>Words.</p>") =>
     { id: "go", label: "Go", default: true },
     { id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } },
     { id: "set", label: "Set up", effect: { kind: "host", op: "connector-allow", arg: "x" } },
+    { id: "keep", label: "Save", effect: { kind: "host", op: "secrets-keep", arg: "x" } },
   ],
 });
 
@@ -41,6 +44,10 @@ const board = {
     { id: "t-out", key: "OTHER-1", projectId: "p-other", title: "Out", status: "active" },
   ],
 };
+const record = cardTableRecord(
+  () => open,
+  (id) => board.tasks.find((one) => one.id === id) as Partial<TaskRecord> | undefined,
+);
 const rpc = (id: number, method: string, params: unknown = {}) =>
   JSON.stringify({ jsonrpc: "2.0", id, method, params });
 
@@ -71,7 +78,7 @@ beforeEach(async () => {
   ];
   connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}) },
+    host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: () => {},
     withdrawCard: () => {},
   });
@@ -85,18 +92,17 @@ beforeEach(async () => {
         // The window's own gate runs inside the real act; the same gate runs here.
         const shown = open.find((one) => one.id === args[0]);
         connectorCardGate(
+          record,
           {
             id: args[0] as string,
             ...(shown?.taskId ? { taskId: shown.taskId } : {}),
             author: "crewmate",
-          },
+          } as Card,
           shown?.actions.find((one) => one.id === args[1]) as never,
-          args[1] as string,
           "chrome",
           {
             projectId: board.tasks.find((one) => one.id === shown?.taskId)?.projectId,
           } as TaskRecord,
-          { allowanceOffer: () => undefined },
         );
         acts.push({
           card: args[0] as string,
@@ -232,7 +238,8 @@ describe("what the page shows", () => {
     expect(html).toContain(
       '<button type="submit" name="button" value="go" class="default">Go</button>',
     );
-    // A button only the owner's window presses, or that asks a consent a client never holds, is drawn and cannot be pressed.
+    // A button that needs a person at the computer, or that asks a consent a client never holds, is drawn and cannot be pressed.
+    expect(html).toMatch(/value="keep"[^>]*disabled/);
     expect(html).toMatch(/value="set"[^>]*disabled/);
     expect(html).toMatch(/value="merge"[^>]*disabled/);
     expect(html).not.toMatch(/value="go"[^>]*disabled/);

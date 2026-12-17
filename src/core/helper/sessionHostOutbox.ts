@@ -34,6 +34,7 @@ type OutboxHost = {
   live: () => boolean;
   updateHolding: () => boolean;
   homeTakesAntigravity: () => boolean;
+  homeTakesOpenCode: () => boolean;
 };
 
 export class SessionHostOutbox {
@@ -109,7 +110,11 @@ export class SessionHostOutbox {
       return;
     // On disk before it is sent: what the home has not kept survives a quit,
     // and a start after a power loss never numbers an event the home holds.
-    const batch = eventsForHome(held, this.host.homeTakesAntigravity());
+    const batch = eventsForHome(
+      held,
+      this.host.homeTakesAntigravity(),
+      this.host.homeTakesOpenCode(),
+    );
     if (batch.length === 0) {
       this.settleFlushes(held);
       return;

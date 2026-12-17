@@ -255,7 +255,7 @@ export class WorkPostures {
    * The typed cut-off on the account the hold witness reads
    * (`IdleLadder.cutOffHolds`), as a card thread's waiting line names it:
    * its class, the provider, a spent allowance's reset, and the model a
-   * hold for usage credits stands on.
+   * hold on one model stands on.
    */
   private holdOf(record: TaskRecord): AccountHold | undefined {
     const held = this.host.heldBy(record);
@@ -272,6 +272,7 @@ export class WorkPostures {
         ? { resetsAt: cutOff.resetsAt }
         : {}),
       ...(cutOff.model ? { model: cutOff.model } : {}),
+      ...(cutOff.freeLimit ? { freeLimit: true } : {}),
       ...(place ? { where: place.where } : {}),
     };
   }

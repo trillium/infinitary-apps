@@ -14,7 +14,7 @@ import type { AppToolWordsMode } from "./appToolWords";
  */
 
 /** The runtimes a crewmate runs on, each with its own switch. */
-export type AppToolRuntime = "claude" | "pi" | "antigravity";
+export type AppToolRuntime = "claude" | "pi" | "antigravity" | "opencode";
 
 export type AppToolSwitch = Readonly<
   Record<AppToolRuntime, { readonly alpha: boolean; readonly release: boolean }>
@@ -24,6 +24,7 @@ export const APP_TOOL_COMMANDS_SWITCH: AppToolSwitch = {
   claude: { alpha: false, release: false },
   pi: { alpha: false, release: false },
   antigravity: { alpha: false, release: false },
+  opencode: { alpha: false, release: false },
 };
 
 /**
@@ -34,7 +35,10 @@ export const APP_TOOL_COMMANDS_SWITCH: AppToolSwitch = {
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
 function runtimeOf(backend: string): AppToolRuntime | undefined {
-  return backend === "claude" || backend === "pi" || backend === "antigravity"
+  return backend === "claude" ||
+    backend === "pi" ||
+    backend === "antigravity" ||
+    backend === "opencode"
     ? backend
     : undefined;
 }

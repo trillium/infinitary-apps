@@ -10,6 +10,7 @@ import type {
   CardMessage,
   CardPressInput,
   CardSubmission,
+  ShellEffect,
   TurnImage,
 } from "@shared/cards";
 import {
@@ -150,6 +151,12 @@ export type CardSlice = {
     mounted?: CardMount,
     input?: CardPressInput,
   ) => Promise<void>;
+  /**
+   * Does here what a press's effect asks of a window: this window's own
+   * press, or one a connected program made, which the core hands on
+   * (docs/connector.md, "Consents"). Rejects in words when it could not.
+   */
+  openEffect: (effect: ShellEffect) => Promise<void>;
   /** A card body's frame read its form again (the bridge's `answers`). */
   setCardAnswers: (cardId: string, answers: FrameAnswers) => void;
   /** The close control; `mounted` is the card it was clicked on. */
@@ -578,81 +585,18 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           );
         }
         // The shell applies the effect the core returns and reads no action
-        // id (cards/tasks/agents P1): open Settings, on the named section,
-        // with the account whose sign-in the Subscriptions tab re-runs, the
-        // host whose sign-in the Integrations tab starts (git integration PR
-        // 1.2), here or on another computer (`forgeSignInOn`), or what the
-        // Devices tab does on arrival. A request card's open-browser
-        // action opens its task's browser view instead, with the captain in
-        // control (docs/task-browser.md, "Asking for help").
-        if (effect?.kind === "open" && effect.target === "browser") {
-          const browser = effect.browser;
-          // Any window shows the task's page, wherever the first mate lives (docs/view.md).
-          if (browser) {
-            get().openBrowserView(browser.taskId, {
-              cardId: browser.cardId,
-              session: browser.session,
-              generation: browser.generation,
-            });
-            if (opensBrowser)
-              set({
-                browserPageFocus: {
-                  taskId: browser.taskId,
-                  session: browser.session,
-                  generation: browser.generation,
-                  presses: pressedAt,
-                },
-              });
-          }
-        } else if (effect?.kind === "open" && effect.target === "card-page") {
-          // Open the page: this device's browser takes the address the home answered the press with
-          // (docs/card-pages.md). It rides no state, and the address is never kept or logged here.
-          if (effect.cardPage) {
-            // A failed open's own message could name the address, so it is never shown.
-            const opened = await window.infinitary.app
-              .openExternal(effect.cardPage.address)
-              .catch(() => ({ ok: false as const }));
-            if (!opened.ok) throw new Error(m.cardPageOpenRefused());
-          }
-        } else if (effect?.kind === "open" && effect.target === "wrapped") {
-          // Open Wrapped: Usage's Wrapped view in this window (docs/usage.md, "The December door").
-          askWrapped();
-          set({ view: "settings", settingsSection: "usage" });
-        } else if (effect?.kind === "open" && !folderButton) {
-          // A crewmate's reader opens its sheet filled in for review; nothing saves it but Save.
-          const readerAccount =
-            effect.target === "subscriptions" ? readerSheetAccount(effect.item) : undefined;
-          if (readerAccount) openReaderSheet(readerAccount, effect.readerCommand);
+        // id (cards/tasks/agents P1).
+        const opening = effect && !folderButton ? get().openEffect(effect) : undefined;
+        if (opensBrowser && effect.browser)
           set({
-            view: "settings",
-            ...(effect.target !== "settings" ? { settingsSection: openedSection(effect) } : {}),
-            ...(arrivalOf(effect) ? { accountArrival: arrivalOf(effect) } : {}),
-            ...(effect.useSavedReset ? { pendingUseSavedReset: effect.useSavedReset } : {}),
-            ...(effect.mintToken ? { pendingMintToken: effect.mintToken } : {}),
-            ...(effect.useSavedResets ? { pendingUseSavedResets: effect.useSavedResets } : {}),
-            ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
-            ...(effect.target === "devices" ? deviceArrival(effect) : {}),
-            ...(effect.target === "settings" && effect.privateSite
-              ? { settingsSection: "integrations", pendingPrivateSite: effect.privateSite }
-              : {}),
-            ...(effect.target === "projects" && effect.forgeSignInOn
-              ? { pendingDeviceForgeSignIn: effect.forgeSignInOn }
-              : {}),
-            // The exact place a host card names: its section, and what that
-            // section shows on arrival, as a panel's point.openSettings names it.
-            ...(effect.section ? { settingsSection: effect.section } : {}),
-            ...(effect.item
-              ? {
-                  settingsItem: {
-                    section: effect.section ?? openedSection(effect),
-                    item: effect.item,
-                  },
-                }
-              : {}),
-            // A row the shared list names is landed on: in view, ringed and marked.
-            ...landingOf(effect.section ?? openedSection(effect), effect.item),
+            browserPageFocus: {
+              taskId: effect.browser.taskId,
+              session: effect.browser.session,
+              generation: effect.browser.generation,
+              presses: pressedAt,
+            },
           });
-        }
+        await opening;
       } catch (caught) {
         if (held && !sentHeld) restoreHeld(cardId, held);
         if (source === "frame") throw caught;
@@ -666,6 +610,75 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           set((s) => ({ pendingCardActions: withoutKey(s.pendingCardActions, cardId) }));
         }
       }
+    },
+    openEffect: async (effect) => {
+      // Open Settings, on the named section, with the account whose sign-in
+      // the Subscriptions tab re-runs, the host whose sign-in the Integrations
+      // tab starts (git integration PR 1.2), here or on another computer
+      // (`forgeSignInOn`), or what the Devices tab does on arrival. A request
+      // card's open-browser action opens its task's browser view instead, with
+      // the captain in control (docs/task-browser.md, "Asking for help").
+      if (effect.target === "browser") {
+        const browser = effect.browser;
+        // Any window shows the task's page, wherever the first mate lives (docs/view.md).
+        if (browser)
+          get().openBrowserView(browser.taskId, {
+            cardId: browser.cardId,
+            session: browser.session,
+            generation: browser.generation,
+          });
+        return;
+      }
+      if (effect.target === "card-page") {
+        // Open the page: this device's browser takes the address the home answered the press with
+        // (docs/card-pages.md). It rides no state, and the address is never kept or logged here.
+        if (!effect.cardPage) return;
+        // A failed open's own message could name the address, so it is never shown.
+        const opened = await window.infinitary.app
+          .openExternal(effect.cardPage.address)
+          .catch(() => ({ ok: false as const }));
+        if (!opened.ok) throw new Error(m.cardPageOpenRefused());
+        return;
+      }
+      if (effect.target === "wrapped") {
+        // Open Wrapped: Usage's Wrapped view in this window (docs/usage.md, "The December door").
+        askWrapped();
+        set({ view: "settings", settingsSection: "usage" });
+        return;
+      }
+      // A crewmate's reader opens its sheet filled in for review; nothing saves it but Save.
+      const readerAccount =
+        effect.target === "subscriptions" ? readerSheetAccount(effect.item) : undefined;
+      if (readerAccount) openReaderSheet(readerAccount, effect.readerCommand);
+      set({
+        view: "settings",
+        ...(effect.target !== "settings" ? { settingsSection: openedSection(effect) } : {}),
+        ...(arrivalOf(effect) ? { accountArrival: arrivalOf(effect) } : {}),
+        ...(effect.useSavedReset ? { pendingUseSavedReset: effect.useSavedReset } : {}),
+        ...(effect.mintToken ? { pendingMintToken: effect.mintToken } : {}),
+        ...(effect.useSavedResets ? { pendingUseSavedResets: effect.useSavedResets } : {}),
+        ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
+        ...(effect.target === "devices" ? deviceArrival(effect) : {}),
+        ...(effect.target === "settings" && effect.privateSite
+          ? { settingsSection: "integrations", pendingPrivateSite: effect.privateSite }
+          : {}),
+        ...(effect.target === "projects" && effect.forgeSignInOn
+          ? { pendingDeviceForgeSignIn: effect.forgeSignInOn }
+          : {}),
+        // The exact place a host card names: its section, and what that
+        // section shows on arrival, as a panel's point.openSettings names it.
+        ...(effect.section ? { settingsSection: effect.section } : {}),
+        ...(effect.item
+          ? {
+              settingsItem: {
+                section: effect.section ?? openedSection(effect),
+                item: effect.item,
+              },
+            }
+          : {}),
+        // A row the shared list names is landed on: in view, ringed and marked.
+        ...landingOf(effect.section ?? openedSection(effect), effect.item),
+      });
     },
     setCardAnswers: (cardId, answers) =>
       set((s) => ({ cardAnswers: { ...s.cardAnswers, [cardId]: answers } })),

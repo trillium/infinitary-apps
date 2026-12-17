@@ -872,6 +872,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   ],
   "inf:keyboard:letter-ran": ["window", "The window confirms it ran a single-letter shortcut"],
   "inf:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
+  "inf:window:open": [
+    "window",
+    "Does in the window what a connected program's press opens, as the captain's own click would; only that press asks it",
+  ],
   "inf:window:control": ["window", "The window's own minimize, maximize and close buttons"],
   "inf:window:browser-menu": [
     "window",

@@ -1,4 +1,4 @@
-import { CONNECTOR_ABILITIES } from "@shared/connector";
+import { CONNECTOR_ABILITIES, CONNECTOR_EVERY_BUTTON } from "@shared/connector";
 import { SCREENS, type ScreenShow } from "@shared/screens";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { expect, it } from "vitest";
@@ -191,6 +191,54 @@ it("leaves a service's answer link off a view that cannot read it", async () => 
   });
   const { answerLink: _answerLink, ...bare } = view.connectors[0] as (typeof view.connectors)[0];
   expect(await older.invoke("inf:integrations:list", [])).toEqual({ ...view, connectors: [bare] });
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  for (const one of [older, current]) await one.close();
+});
+
+// connector-every-button.md: the newer consents are values an older desktop view's strict list of
+// grants refuses, so the home leaves them, and a pick kept for one, off what it sends such a view.
+it("leaves a service's newer consents and their picks off a view that cannot read them", async () => {
+  const pick = (card: string, kind: string) => ({
+    card,
+    action: "go",
+    label: "Go",
+    kind,
+    at: 1_797_000_000_000,
+  });
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "kiosk",
+        state: "connected",
+        paused: false,
+        abilities: ["read", "answer"],
+        grants: ["merge", "standing", "app", "secrets", "connector"],
+        picks: [pick("card-ship", "discard"), pick("card-account", "app")],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:integrations:list" || channel === "inf:connector:allowed") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const older = await connectClient(await at.join(), { changes: ["connector-services"] });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", CONNECTOR_EVERY_BUTTON],
+  });
+  const olderReads = {
+    ...view,
+    connectors: [
+      { ...view.connectors[0], grants: ["merge"], picks: [pick("card-ship", "discard")] },
+    ],
+  };
+  expect(await older.invoke("inf:integrations:list", [])).toEqual(olderReads);
+  expect(
+    await older.invoke("inf:connector:allowed", ["kiosk", { grant: "merge", on: true }]),
+  ).toEqual(olderReads);
   expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
   for (const one of [older, current]) await one.close();
 });

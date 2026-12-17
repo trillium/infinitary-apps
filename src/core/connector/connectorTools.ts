@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
-import type { CardAction, PastCard } from "@shared/cards";
+import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
   type ChatTagKind,
@@ -10,6 +10,7 @@ import {
   type ConnectorAbility,
   type ConsentKind,
 } from "@shared/connector";
+import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
@@ -23,7 +24,8 @@ import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
-import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
+import type { CardHolds, Hold } from "./cardGate";
+import { ConnectorGrantRefused, needsWindow } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
@@ -37,10 +39,17 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 export type ConnectorHost = {
   /** One request of the published contract, as the captain's command asks it. Bound once the core is up. */
   dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
+  /** The buttons of an open card the asking service cannot press, read by the press's own gate (`cardHolds`). */
+  holds: (card: string) => CardHolds;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
+  /**
+   * Hands what a press opens to Infinitary's window on this computer, or with
+   * null asks whether one is there (`openHere` in `../windowRunChannels.ts`).
+   */
+  opens: (effect: ShellEffect | null) => Promise<WindowRunResult>;
   /** Waits `ms` milliseconds; a press waits `PRESS_SHOWN_MS` this way while the screens draw it. */
   wait?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -80,12 +89,17 @@ export type Card = {
     default?: boolean;
     danger?: boolean;
     until?: unknown;
-    effect?: { kind: string };
+    effect?: CardAction["effect"];
   }[];
 };
 
 /** What the program the tools list is for may do, as the captain allowed it. */
-type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly ConsentKind[] };
+type Allowed = {
+  abilities: readonly ConnectorAbility[];
+  grants: readonly ConsentKind[];
+  /** A program limited to one project holds no consent until the limit is lifted. */
+  limited: boolean;
+};
 
 /** A task as the board, the key index and the closed history answer it. */
 type TaskRow = Pick<
@@ -212,7 +226,12 @@ function mediaNamesOf(body: string): { pictures: string[]; recordings: string[] 
   };
 }
 
-function cardDetail(card: Card, full: boolean, client = false): Record<string, unknown> {
+function cardDetail(
+  card: Card,
+  holds: CardHolds,
+  full: boolean,
+  client = false,
+): Record<string, unknown> {
   const words = plainWords(card.body);
   const media = mediaNamesOf(card.body);
   return {
@@ -223,13 +242,19 @@ function cardDetail(card: Card, full: boolean, client = false): Record<string, u
     ...(card.files?.length
       ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
       : {}),
-    actions: buttonsOf(card),
+    actions: buttonsOf(card, holds),
     questions: questionsAskedOf(card),
   };
 }
 
+/** Why the asking program cannot press a button now, as a read marks it. */
+function heldMark(hold: Hold | undefined): Record<string, unknown> {
+  if (hold?.windowOnly) return { window_only: true };
+  return hold?.lacks ? { needs_grant: hold.lacks } : {};
+}
+
 /** A card's buttons as `choose` names them, wherever a service reads the card. */
-function buttonsOf(card: Card): Record<string, unknown>[] {
+function buttonsOf(card: Card, holds: CardHolds): Record<string, unknown>[] {
   return (card.actions ?? []).map((one) => ({
     id: one.id,
     label: one.label,
@@ -237,7 +262,7 @@ function buttonsOf(card: Card): Record<string, unknown>[] {
     ...(one.danger ? { danger: true } : {}),
     ...(one.until ? { not_until: one.until } : {}),
     ...(one.effect ? { effect: one.effect.kind } : {}),
-    ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
+    ...heldMark(holds.get(one.id)),
   }));
 }
 
@@ -282,6 +307,11 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
   browser: "browser (taking over a task's browser)",
   integration: "integration (an integration's held call)",
   danger: "danger (a button marked dangerous)",
+  standing: "standing (a yes that also stands for later writes)",
+  app: "app (the app's own buttons: a choice that spends, installs or reaches, such as an account switch, a cost or stopping a task, and one that opens a page in Infinitary's window)",
+  secrets:
+    "secrets (a Secrets approval; allowing one still asks the person to confirm on that computer)",
+  connector: "connector (allowing or refusing another program)",
 };
 
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
@@ -296,13 +326,16 @@ const NOT_ANSWERING_IN_REPLY =
 function heldBack(allowed: Allowed): string {
   const held = CONSENT_KINDS.filter((kind) => allowed.grants.includes(kind));
   const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
+  const refused = allowed.limited
+    ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
+    : "is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program";
   return [
-    "Held back from every program, for the captain's own click in Infinitary's window: a button card marks window_only. These are the connect card's own buttons, which set what a program may do; the app's own choices that spend, install, reach or keep a secret, such as a Secrets approval, an account switch or stopping a task; a standing yes; and a button that opens a window screen other than the browser.",
-    `A button that needs a consent is pressed only on its grant: this program holds ${held.length > 0 ? held.join(", ") : "none"}${
+    `A button that needs a consent is pressed only on its grant, and card and cards mark it needs_grant with each grant this program lacks for it. This program holds ${held.length > 0 ? held.join(", ") : "none"}${
       lacked.length > 0
-        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} is refused, nothing runs, and the pick waits in Settings, Integrations for the captain's own click`
+        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} ${refused}`
         : ""
     }.`,
+    "A button marked window_only needs the person at a computer, so no grant opens it: one that goes to Secrets with what is typed or ticked in the window's own fields, one that asks for an administrator's password there, or a step's Run in Terminal, which runs its command in a terminal there.",
   ].join(" ");
 }
 
@@ -364,7 +397,7 @@ export class ConnectorTools {
                 id: card.id,
                 title: card.title,
                 version: versionOf(card),
-                actions: buttonsOf(card),
+                actions: buttonsOf(card, this.host.holds(card.id)),
                 questions: questionsAskedOf(card),
               }
             : one.card,
@@ -385,6 +418,21 @@ export class ConnectorTools {
    */
   async answerCards(service: string): Promise<Card[] | undefined> {
     return this.projectOf(service) === undefined ? undefined : this.cards(service);
+  }
+
+  /** One open card as a list shows it, naming each button the asking service cannot press as `card` marks it. */
+  private rowOf(card: Card, client = false): Record<string, unknown> {
+    const holds = [...this.host.holds(card.id)];
+    return {
+      ...cardSummary(card, client),
+      ...(holds.length > 0
+        ? { held_back: Object.fromEntries(holds.map(([id, hold]) => [id, heldMark(hold)])) }
+        : {}),
+    };
+  }
+
+  private detailOf(card: Card, service: string, full = false): Record<string, unknown> {
+    return cardDetail(card, this.host.holds(card.id), full, this.projectOf(service) !== undefined);
   }
 
   /** The project a client is limited to, or undefined for a service with no limit. */
@@ -442,8 +490,7 @@ export class ConnectorTools {
   /** The card as it stands now: open with its version, or closed with how it ended. */
   private async stateOf(id: string, service: string): Promise<Record<string, unknown>> {
     const open = (await this.cards(service)).find((one) => one.id === id);
-    if (open)
-      return { state: "open", ...cardDetail(open, false, this.projectOf(service) !== undefined) };
+    if (open) return { state: "open", ...this.detailOf(open, service) };
     return (await this.endedOf(id, service)) ?? { state: "closed" };
   }
 
@@ -468,7 +515,7 @@ export class ConnectorTools {
       throw new ToolConflict(
         `Card ${open.id} was redrawn since you read it, so nothing was pressed; read the card as it is now and choose again with its version`,
         version,
-        { state: "open", ...cardDetail(open, false, this.projectOf(service) !== undefined) },
+        { state: "open", ...this.detailOf(open, service) },
       );
     return open;
   }
@@ -606,13 +653,22 @@ export class ConnectorTools {
       ...(input.files?.length ? { files: input.files } : {}),
       ...(input.images?.length ? { images: input.images } : {}),
     };
+    // Asked only of a press the gate will let through, so a program that lacks a
+    // consent hears of that first, and its pick is kept.
+    if (needsWindow(button) && !this.host.holds(open.id).has(button.id)) {
+      const there = await this.host.opens(null);
+      if (!there.ran)
+        throw new ToolRefused(
+          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Press it again once that window is open and shows this first mate.`,
+        );
+    }
     // Every screen that shows the card draws the press first, so the captain
     // sees which button the service pressed before the card leaves
     // (docs/screens.md, "A program's press").
     const screens = this.host.screens;
     const drawn = screens?.press(open.id, button.id) ?? "none";
     if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
-    let result: { refusal?: string; effect?: { target?: string } };
+    let result: InvokeResponse<"inf:cards:act">;
     try {
       result = (await this.host.dispatch("inf:cards:act", [
         open.id,
@@ -620,24 +676,33 @@ export class ConnectorTools {
         "chrome",
         answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
         { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-      ])) as { refusal?: string; effect?: { target?: string } };
+      ])) as InvokeResponse<"inf:cards:act">;
     } finally {
       // After the act's own card push, so a card the press closed is gone
       // before its button would be drawn unpressed.
       if (drawn !== "none") screens?.release(open.id, button.id);
     }
     if (result.refusal) throw new ToolRefused(result.refusal);
+    const opened = result.effect ? await this.openedWords(result.effect) : undefined;
     const now = await this.stateOf(open.id, caller.service);
     return {
       card: open.id,
       pressed: button.label,
-      ...(result.effect?.target
-        ? {
-            window: `This button opens ${result.effect.target} in Infinitary's window; open it there.`,
-          }
-        : {}),
+      ...(opened ? { window: opened } : {}),
       now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
     };
+  }
+
+  /**
+   * Hands what a press opens to the window and says what came of it. The page
+   * is named by its target alone: the effect can carry a card page's private
+   * address or the name of a token's account, which are the window's to use.
+   */
+  private async openedWords(effect: ShellEffect): Promise<string> {
+    const { ran, message } = await this.host.opens(effect);
+    return ran
+      ? `This button opened ${effect.target} in Infinitary's window on the first mate's computer.`
+      : `This button also opens ${effect.target} in Infinitary's window on the first mate's computer, and the window did not say it opened: ${message} Open it there if it has not.`;
   }
 
   /**
@@ -893,7 +958,7 @@ export class ConnectorTools {
           };
           return {
             open_cards: cards.length,
-            cards: cards.slice(0, ROWS).map((one) => cardSummary(one)),
+            cards: cards.slice(0, ROWS).map((one) => this.rowOf(one)),
             tasks: board.tasks
               .filter((one) => one.status === "active" || one.status === "open")
               .slice(0, ROWS)
@@ -905,7 +970,7 @@ export class ConnectorTools {
         name: "cards",
         ability: "read",
         description:
-          "Open cards with their version. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
+          "Open cards with their version and buttons; held_back names each button this program cannot press now, with the grants it lacks. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
         input: z.strictObject({ past: z.boolean().optional(), task: task.optional() }),
         run: async (input: { past?: boolean; task?: string }, caller) => {
           if (input.task)
@@ -919,7 +984,7 @@ export class ConnectorTools {
             };
           const cards = await this.cards(caller.service);
           const client = this.projectOf(caller.service) !== undefined;
-          return { cards: cards.slice(0, ROWS * 2).map((one) => cardSummary(one, client)) };
+          return { cards: cards.slice(0, ROWS * 2).map((one) => this.rowOf(one, client)) };
         },
       }),
       t({
@@ -927,7 +992,7 @@ export class ConnectorTools {
         ability: "read",
         description: (allowed) =>
           allowed.abilities.includes("answer")
-            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options; a button marked window_only is the captain's to press in Infinitary's window."
+            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose would refuse until the captain ticks them for it in Settings, Integrations; one marked window_only needs the person at a computer."
             : `One card: its words, buttons, questions and version. ${NOT_ANSWERING}${
                 allowed.abilities.includes("talk")
                   ? " Of the talk tools, reply writes in a card's thread and talk_to_first_mate tells the first mate; neither presses a button."
@@ -953,7 +1018,7 @@ export class ConnectorTools {
             };
           }
           return {
-            ...cardDetail(open, input.full === true, client),
+            ...this.detailOf(open, caller.service, input.full === true),
             ...(input.thread && !client
               ? { thread: await this.host.dispatch("inf:cards:thread", [open.id]) }
               : {}),
@@ -1201,7 +1266,7 @@ export class ConnectorTools {
             ...(messageId ? { message: messageId } : {}),
             reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
             ...(reply?.problem ? { problem: true } : {}),
-            cards: shown.map((one) => cardSummary(one)),
+            cards: shown.map((one) => this.rowOf(one)),
           };
         },
       }),
@@ -1334,7 +1399,7 @@ export class ConnectorTools {
           )
             throw new ConnectorGrantRefused(
               caller.service,
-              "danger",
+              ["danger"],
               input.key,
               input.button,
               input.button === "stop" ? "Stop task" : "Drop task",
@@ -1528,7 +1593,7 @@ export class ConnectorTools {
           card: error.card,
           action: error.action,
           label: error.label,
-          kind: error.kind,
+          kind: error.lacks[0],
         });
       throw error;
     }

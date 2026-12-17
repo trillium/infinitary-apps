@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "mcp-press-every-button",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Tick what a program connected through MCP presses, up to every button",
+      "body": "In Settings, Integrations, a connected program has four more ticks: saying yes for later writes too, pressing the app's own buttons, answering a Secrets approval, and allowing another program. With the ticks for merging, discarding and the rest, a program can press the buttons you press, and none of the new ones is ticked until you tick it. A program also reads which buttons it cannot press, and the tick each one needs, before it presses. Buttons that take what you type in Infinitary's Secrets fields, or an administrator's password, stay yours.",
+      "picture": {
+        "dark": "mcp-press-every-button-dark.webp",
+        "light": "mcp-press-every-button-light.webp",
+        "alt": "The connected program voice-desk in Settings, Integrations, with Merge, Discard a task, Press a destructive button and Press the app's own buttons ticked and nine other consents unticked"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

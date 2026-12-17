@@ -1133,6 +1133,15 @@ This build reads a file that build wrote, with no `clientAbilities`, as a client
 Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
 The format revision therefore stays at 1.
 
+## A connected program's newer consents
+
+A connected program's service in `connector/connector.json` may hold four consents earlier builds do not know, `standing`, `app`, `secrets` and `connector` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
+An earlier build drops a consent it does not know from `grants` as it reads the file, so the program holds only the older ones there.
+It reads every entry of `picks` as it stands and cannot draw Settings, Integrations with a press for a consent it has no words for, so such a press is kept under `everyButtonPicks`, a field it ignores.
+Once an earlier build writes the file, the four newer ticks and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
 ## Simple work only
 
 A model kept to simple work (`docs/routing.md`, "Slots") is saved in an optional `simpleOnly` list of provider/id keys beside `assignments` in the `model-slots` settings row, which every earlier build reads with a schema that drops fields it does not know.
@@ -1140,3 +1149,16 @@ The same write also narrows what an earlier build reads: a placed model's `assig
 Once an earlier build next writes the record, `simpleOnly` is gone and the model stays at Simple until the person places it elsewhere.
 This build reads a record with no `simpleOnly` as no model kept to simple work, and one an earlier build wrote as models at the levels they hold.
 The format revision stays at 1 and no database migration runs, so the build that was running before this one still opens the data after this one has run.
+
+## OpenCode's free models
+
+Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+No secret is stored, and the registry stays version 1.
+A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
+A model held on a spent free limit adds an optional `freeLimit` to the row's model hold and to the failed turn's `cutOff`.
+An older build holds the model until the same reset and calls it spent usage credits.
+A placed conversation's backend may be `opencode` only when both sides list the change `opencode-free-models`; an older side never receives that value.
+An older build that opens the registry keeps the row as written, since its reader takes any provider id.
+It reads an id it does not know as a Pi provider, and lists no model for it, so no turn routes onto the account.
+A task's saved conversation there starts with `opencode:`, which an older build resumes on no backend, so the task starts a new conversation on the model it is then given.
+The format revision therefore stays at 1.

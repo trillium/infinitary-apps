@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -62,7 +64,7 @@ description: كيف تضيف اشتراكاتك في الذكاء الاصطنا
 ## إضافة اشتراك {#add-a-subscription}
 
 1. افتح الإعدادات واختر **الذكاء**.
-2. في أسفل **اشتراكات الذكاء الاصطناعي**، تحت **إضافة حساب**، اختر مزوّدك: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenRouter أو Amazon Bedrock.
+2. في أسفل **اشتراكات الذكاء الاصطناعي**، تحت **إضافة حساب**، اختر مزوّدك: Codex أو Grok أو Claude أو Kimi Code أو Copilot أو OpenCode Go أو OpenCode free models أو OpenRouter أو Amazon Bedrock.
 3. سجّل الدخول بالطريقة التي يطلبها المزوّد.
    بعضهم يفتح متصفحك، وبعضهم يعرض رمزًا تُدخله على موقعه، وبعضهم يأخذ مفتاحًا تلصقه.
 4. حين ينتهي تسجيل الدخول، يظهر الحساب الجديد في القائمة.
@@ -140,6 +142,17 @@ description: كيف تضيف اشتراكاتك في الذكاء الاصطنا
 يسأل Infinitary ‏Antigravity عن نماذج Gemini التي تقدمها خطتك عند بدء تشغيله، وكل بضع ساعات، وعند فتح **الذكاء** في الإعدادات، دون إرسال أي رسالة، لذا يظهر النموذج الذي تضيفه Google إلى خطتك تلقائيًا.
 تُستبعد نماذج Orchestrator الخاصة بـ Antigravity لأنها تعمل داخل Antigravity فقط.
 تُقرأ حصته كل خمس دقائق أثناء عمل طاقمك عليه، وعند فتح **الذكاء** أو الضغط على **تحديث**.
+
+## نماذج OpenCode المجانية {#opencodes-free-models}
+
+نماذج OpenCode المجانية لا تحتاج إلى تسجيل دخول.
+تشغّل Infinitary برنامج OpenCode الذي ثبّته، الإصدار 2.5.1 أو أحدث، ولا ترفق البرنامج ولا تنزّله.
+تحت **إضافة حساب**، اختر **OpenCode free models**.
+يمكن لأفراد الطاقم بعد ذلك العمل على النماذج المجانية التي لا يدرّب مزوّدوها على رسائلك.
+تبدأ هذه النماذج من بسيطة.
+لا يجلس نائب القبطان عليها.
+بدون OpenCode مثبّت، تظهر الشريحة باللون الرمادي ويفتح الرابط بجانبها [صفحة تثبيت OpenCode](https://opencode.ai/download).
+يمكن لحاسوب ينفّذ العمل أن يستخدم برنامج OpenCode المثبّت هناك بعد تحديث الحاسوبين.
 
 ## قراءة رصيد باقتك {#read-your-plans-allowance}
 

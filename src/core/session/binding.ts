@@ -36,6 +36,7 @@ export class SessionBinder {
     if (backend === "claude") return { backend: "claude", accountId };
     // The installed Antigravity's own sign-in, which only the program reads.
     if (backend === "antigravity") return { backend: "antigravity", accountId };
+    if (backend === "opencode") return { backend: "opencode", accountId };
     return { backend: "pi", accountId, runtime: await this.options.runtimeFor(accountId) };
   }
 

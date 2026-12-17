@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -62,7 +64,7 @@ Bạn quản lý chúng trong Cài đặt, ở mục **Trí tuệ**, trong danh 
 ## Thêm một gói đăng ký {#add-a-subscription}
 
 1. Mở Cài đặt và chọn **Trí tuệ**.
-2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter hoặc Amazon Bedrock.
+2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter hoặc Amazon Bedrock.
 3. Đăng nhập theo cách nhà cung cấp yêu cầu.
    Một số nhà cung cấp mở trình duyệt của bạn, một số hiển thị một mã để nhập trên trang của họ, và một số nhận một khóa bạn dán vào.
 4. Khi đăng nhập xong, tài khoản mới xuất hiện trong danh sách.
@@ -140,6 +142,17 @@ Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên m
 Infinitary hỏi Antigravity xem gói của bạn cung cấp những mô hình Gemini nào khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
 Các mô hình Orchestrator của Antigravity không được đưa vào vì chúng chỉ hoạt động bên trong Antigravity.
 Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
+
+## Các mô hình miễn phí của OpenCode {#opencodes-free-models}
+
+Các mô hình miễn phí của OpenCode không cần đăng nhập.
+Infinitary chạy chương trình OpenCode bạn đã cài, phiên bản 2.5.1 trở lên, và không kèm theo cũng không tải chương trình đó.
+Trong **Thêm tài khoản**, chọn **OpenCode free models**.
+Thủy thủ có thể làm việc trên các mô hình miễn phí mà nhà cung cấp không dùng lời nhắn của bạn để huấn luyện.
+Các mô hình đó bắt đầu ở Đơn giản.
+Thuyền phó không ngồi trên chúng.
+Khi chưa cài OpenCode, chip bị làm mờ và liên kết bên cạnh mở [trang cài đặt của OpenCode](https://opencode.ai/download).
+Máy tính chạy công việc có thể dùng chương trình OpenCode được cài ở đó, sau khi cả hai máy được cập nhật.
 
 ## Xem hạn mức gói của bạn {#read-your-plans-allowance}
 

@@ -4,8 +4,10 @@ import { join } from "node:path";
 import type { ConnectorAbility } from "@shared/connector";
 import { PRESS_SHOWN_MS, type ScreenShow } from "@shared/screens";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import type { BrowserViewer } from "../browser/browserViews";
 import { Screens } from "../devices/screens";
+import { cardHolds } from "./cardGate";
 import { Connector } from "./connector";
 import { ConnectorGrantRefused } from "./grants";
 
@@ -39,6 +41,8 @@ let phoneFollows: boolean;
 const viewer = (): BrowserViewer => ({ show: () => {}, onGone: () => {} });
 const phone = viewer();
 
+const record = cardTableRecord(() => [CARD, OTHER]);
+
 function open(): Connector {
   screens = new Screens({
     devices: () => [{ id: "dev-phone", name: "Field iPhone", system: "ios" }],
@@ -57,6 +61,7 @@ function open(): Connector {
     dataDir: dir,
     host: {
       note: () => ({}),
+      holds: (card) => cardHolds(record, card),
       screens,
       wait: async (ms) => {
         log.push(`wait ${ms}`);
@@ -71,7 +76,7 @@ function open(): Connector {
       const [card, action] = args as [string, string];
       // CardActions refuses a merge to a service holding no merge grant.
       if (action === "merge")
-        throw new ConnectorGrantRefused("kiosk", "merge", card, action, "Merge");
+        throw new ConnectorGrantRefused("kiosk", ["merge"], card, action, "Merge");
       log.push(`act ${card} ${action}`);
       return {};
     }
@@ -148,7 +153,7 @@ describe("which programs may see and move the screens", () => {
       version: "o1/l1",
       actions: [
         { id: "morning", label: "Tomorrow morning", default: true },
-        { id: "merge", label: "Merge", effect: "merge" },
+        { id: "merge", label: "Merge", effect: "merge", needs_grant: ["merge"] },
       ],
       questions: [
         { name: "region", kind: "radio", options: ["us", "eu"], writeIn: false, required: false },

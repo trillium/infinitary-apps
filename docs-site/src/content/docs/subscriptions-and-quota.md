@@ -9,7 +9,7 @@ You manage them in Settings, under **Intelligence**, in the **AI subscriptions**
 ## Add a subscription
 
 1. Open Settings and choose **Intelligence**.
-2. At the foot of **AI subscriptions**, under **Add account**, choose your provider: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter or Amazon Bedrock.
+2. At the foot of **AI subscriptions**, under **Add account**, choose your provider: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter or Amazon Bedrock.
 3. Sign in the way the provider asks.
    Some open your browser, some show a code to enter on their site, and some take a key you paste.
 4. When the sign-in finishes, the new account appears in the list.
@@ -87,6 +87,17 @@ If you had connected more than one Antigravity account on a computer, Infinitary
 Infinitary asks Antigravity which Gemini models your plan offers when it starts, every few hours and when you open **Intelligence** in Settings, without sending a message, so a model Google adds to your plan shows up on its own.
 Antigravity's Orchestrator models are left out because they work only inside Antigravity.
 Its allowance is read every five minutes while your crew works on it, and when you open **Intelligence** or press **Refresh**.
+
+## OpenCode's free models
+
+OpenCode's free models need no sign-in.
+Infinitary runs the OpenCode program you installed, version 2.5.1 or later, and it ships and downloads none.
+Under **Add account**, choose **OpenCode free models**.
+Your crewmates can then work on the free models whose providers do not train on your prompts.
+Those models start at Simple.
+Your first mate does not sit on them.
+Without OpenCode installed, the chip is greyed out and the link beside it opens [OpenCode's install page](https://opencode.ai/download).
+A computer that runs work can use the OpenCode program installed there, after both computers are updated.
 
 ## Read your plan's allowance
 

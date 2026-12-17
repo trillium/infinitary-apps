@@ -173,6 +173,7 @@ export class Shell {
       preferences: this.preferences,
       now: this.now,
       firstMates: this.firstMates,
+      showsAnother: () => this.showsAnother(),
       ownPush: (channel, payload) => this.ownPush(channel, payload),
       readAgainHere: () => this.readAgainHere(),
       linkBackHere: () => this.linkBackHere(),

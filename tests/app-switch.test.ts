@@ -51,7 +51,8 @@ const FAKE_LAUNCHCTL = `#!/bin/bash
 # A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
 S="$(dirname "$0")/state"
 mkdir -p "$S"
-get() { plutil -extract "$2" raw -o - "$1" 2>/dev/null || true; }
+# macOS 15 writes plutil's missing-key error to standard output, which would never end the loop below.
+get() { local v; if v="$(plutil -extract "$2" raw -o - "$1" 2>/dev/null)"; then printf '%s\\n' "$v"; fi; }
 case "$1" in
   print)
     label="\${2##*/}"
@@ -219,15 +220,28 @@ function plistFor(w: World, label: string, args: string[]) {
 
 const launchctl = (w: World) => join(w.root, "bin/launchctl");
 
+/**
+ * Vitest's own limit cannot interrupt a synchronous child: without one here, a stuck script holds
+ * this worker, and every file queued behind it, until the whole job's limit.
+ */
+function run(command: string, args: string[], env?: NodeJS.ProcessEnv) {
+  const r = spawnSync(command, args, {
+    encoding: "utf8",
+    env,
+    timeout: 45_000,
+    killSignal: "SIGKILL",
+  });
+  if (r.error) throw r.error;
+  return r;
+}
+
 /** v1 running as it does on the home: the run and work agents loaded, the window open. */
 function startV1(w: World, options: { window?: boolean } = {}) {
   for (const [label, args] of [
     [RUN, ["run"]],
     [WORK, ["work", "run"]],
   ] as const) {
-    const r = spawnSync(launchctl(w), ["bootstrap", "gui/501", plistFor(w, label, [...args])], {
-      encoding: "utf8",
-    });
+    const r = run(launchctl(w), ["bootstrap", "gui/501", plistFor(w, label, [...args])]);
     expect(r.status, r.stderr).toBe(0);
   }
   if (options.window !== false)
@@ -314,10 +328,7 @@ const factsFile = (verdict: string, sentence: string) => {
 };
 
 function sh(w: World, args: string[], env: NodeJS.ProcessEnv = {}) {
-  return spawnSync("bash", [script, ...args], {
-    encoding: "utf8",
-    env: { ...process.env, HOME: w.home, ...env },
-  });
+  return run("bash", [script, ...args], { ...process.env, HOME: w.home, ...env });
 }
 
 /** Content hash of a tree, so "never written into" is read, not assumed. */
@@ -451,6 +462,23 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
       expect(r.stdout).toContain(`helper ${helper} 0.8.17`);
     expect(r.stdout).toContain("Electron Framework 43.8.13");
   });
+
+  // Intent (FORK-656): on macOS 15 plutil writes a missing key's error to standard output, and the
+  // script took that text for the helper's version. The stand-in gives any macOS that behavior.
+  it("verify falls back to a helper's build when plutil prints a missing key's error as output", () => {
+    const w = world();
+    const b = join(w.side, "Infinitary-0.8.17.app");
+    makeBundle(b, "0.8.17");
+    const bin = join(w.root, "plutil-bin");
+    mkdirSync(bin);
+    writeFileSync(join(bin, "plutil"), '#!/bin/bash\nexec /usr/bin/plutil "$@" 2>&1\n');
+    chmodSync(join(bin, "plutil"), 0o755);
+
+    const r = sh(w, ["verify", b, ...options(w)], { PATH: `${bin}:${process.env.PATH}` });
+
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain("helper Infinitary Helper.app 0.8.17\n");
+  });
 });
 
 describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
@@ -557,7 +585,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
     // The job unloads itself once the result is written.
     const label = /launchd job (\S+)/.exec(r.stdout)?.[1] ?? "";
-    await until(() => spawnSync(launchctl(w), ["print", `gui/501/${label}`]).status === 113);
+    await until(() => run(launchctl(w), ["print", `gui/501/${label}`]).status === 113);
     const status = sh(w, ["status", ...options(w)]);
     expect(status.stdout).toContain('"state": "switched"');
   });
@@ -917,7 +945,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
       plist,
       `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${RUN}</string><key>RunAtLoad</key><true/><key>ProgramArguments</key><array><string>${other}</string></array></dict></plist>`,
     );
-    expect(spawnSync(launchctl(w), ["bootstrap", "gui/501", plist]).status).toBe(0);
+    expect(run(launchctl(w), ["bootstrap", "gui/501", plist]).status).toBe(0);
 
     const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
 

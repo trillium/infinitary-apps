@@ -1,10 +1,14 @@
-import type { ConnectorServiceView } from "@shared/connector";
+import {
+  CONNECTOR_EVERY_BUTTON,
+  CONSENT_KINDS,
+  type ConnectorServiceView,
+} from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { abilitiesToTick, ConnectorsSectionView } from "./ConnectorsSection";
+import { abilitiesToTick, ConnectorsSectionView, kindsToTick } from "./ConnectorsSection";
 
 /**
  * docs/connector.md, "What is kept": Settings lists a connected service with
@@ -21,7 +25,7 @@ const SERVICE: ConnectorServiceView = {
   picks: [],
 };
 
-const HOME = ["connector-allowed", "screens", WINDOW_RUN_SCREENS_CHANGE];
+const HOME = ["connector-allowed", "screens", WINDOW_RUN_SCREENS_CHANGE, CONNECTOR_EVERY_BUTTON];
 
 const render = (service: ConnectorServiceView, homeTakesTicks = true, homeChanges = HOME) =>
   renderToStaticMarkup(
@@ -30,6 +34,7 @@ const render = (service: ConnectorServiceView, homeTakesTicks = true, homeChange
       onView={() => {}}
       homeTakesTicks={homeTakesTicks}
       abilities={abilitiesToTick(homeChanges)}
+      kinds={kindsToTick(homeChanges)}
     />,
   );
 
@@ -81,6 +86,38 @@ describe("a connected service's ticks", () => {
     expect(tickOf(older, "data-connector-ability", "commands")).toBeUndefined();
     expect(tickOf(older, "data-connector-ability", "screens")).toBeDefined();
   });
+
+  // The captain's ask that a program press every button on the grants they choose (FORK-663):
+  // each consent has its tick, and none of the newer ones is ticked on a service connected before them.
+  it("offers a tick for every consent, the newer ones unticked on a service that holds none", () => {
+    const html = render(SERVICE);
+    const ticked = CONSENT_KINDS.filter((kind) =>
+      tickOf(html, "data-connector-grant", kind)?.includes('checked=""'),
+    );
+    expect(CONSENT_KINDS.filter((kind) => !tickOf(html, "data-connector-grant", kind))).toEqual([]);
+    expect(ticked).toEqual(["merge"]);
+  });
+
+  // connector-every-button.md: a home built before it refuses the newer ticks, so the window offers none there.
+  it("offers the newer consents only on a home that knows them", () => {
+    const older = render(
+      SERVICE,
+      true,
+      HOME.filter((one) => one !== CONNECTOR_EVERY_BUTTON),
+    );
+    const offered = CONSENT_KINDS.filter((kind) => tickOf(older, "data-connector-grant", kind));
+    expect(offered).toEqual([
+      "merge",
+      "discard",
+      "request_write",
+      "allows",
+      "validation",
+      "required_action",
+      "browser",
+      "integration",
+      "danger",
+    ]);
+  });
 });
 
 /** docs/connector.md, "A client of one project": Settings shows each client's project and no consent ticks. */
@@ -96,6 +133,7 @@ describe("a client of one project", () => {
         onView={() => {}}
         homeTakesTicks
         abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
         projects={projects ?? undefined}
       />,
     );
@@ -137,6 +175,7 @@ describe("a client's answer page", () => {
         onView={() => {}}
         homeTakesTicks
         abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
         projects={[{ id: "p-acme", name: "Acme site" }]}
         answerPage={answerPage}
       />,

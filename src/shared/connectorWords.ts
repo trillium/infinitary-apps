@@ -22,4 +22,8 @@ export const KIND_WORDS: Record<ConsentKind, () => string> = {
   browser: () => m.settingsConnectorKindBrowser(),
   integration: () => m.settingsConnectorKindIntegration(),
   danger: () => m.settingsConnectorKindDanger(),
+  standing: () => m.settingsConnectorKindStanding(),
+  app: () => m.settingsConnectorKindApp(),
+  secrets: () => m.settingsConnectorKindSecrets(),
+  connector: () => m.settingsConnectorKindConnector(),
 };

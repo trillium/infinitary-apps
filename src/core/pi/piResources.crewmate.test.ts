@@ -695,7 +695,7 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
   it("carries no backend's mechanics in the core; each placement appends its own note", () => {
     const core = buildCrewmateSystemPrompt();
     expect(core).not.toContain("3 seconds");
-    for (const backend of ["pi", "claude"] as const) {
+    for (const backend of ["pi", "claude", "opencode"] as const) {
       const note = crewmateBackendNote(backend);
       expect(buildCrewmateSystemPrompt(backend)).toBe(`${core}\n\n${note}`);
     }

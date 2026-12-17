@@ -1,8 +1,8 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` none yet (named once it lands on the fork's main)
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` none yet (named once it lands on the fork's main)
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 
@@ -13,10 +13,16 @@ The rest are fix-ups the catch-ups needed: the IPC contract's type is named by i
 
 The fork also takes upstream's 9194a0b66 ahead of the merge that will bring it: the journey that signs in again to a GitHub Enterprise Copilot account reads its allowance from the stand-in in tests/e2e/copilotAllowance.ts, and a Copilot read of a journey that names no stand-in goes to a closed local port.
 
+It takes upstream's 7062dd69e ahead of that merge too: in Google Chrome 159, a task browser page whose own markup holds a frame that tries to open another app comes back from the blank page under a policy that keeps the frame from asking again, so the page still takes clicks and typing.
+
+It takes upstream's 0819078be ahead of that merge as well: the journey that signs a computer in to its subscriptions asks the app again when a busy main process loses the answer to its link recorder to a garbage collection. The fork wraps that journey file's file-picker stand-in in the same retry, which upstream's copy does not.
+
 ## Why
 
 Each was needed to bring upstream into the fork and keep its checks green.
 GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
+Chrome 158 refused that frame's second ask by itself; Chrome 159 shows a new question that takes the page's input, and the engine's own test of it failed on the fork's main.
+The lost answer failed the sign-in journey, and with it the checks of changes that never touched it.
 
 ## Where it lives
 
@@ -24,10 +30,16 @@ src/shared/ipc.ts, src/core/services.ts, src/core/claude/homeClaude.ts, src/rend
 
 tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quota-live-sensor.spec.ts, tests/e2e/launch.ts (`INFINITARY_COPILOT_USAGE_URL`), tests/e2e-launch.test.ts, release-notes/changes/copilot-journey-allowance-stand-in.json
 
+src/main/host/chrome/chromePage.ts (`RETURN_POLICY`, `underPolicy`), src/main/host/chrome/chromeEngine.integration.test.ts, docs/task-browser.md ("A move to another app"), release-notes/changes/chrome-app-frame-page-keeps-input.json
+
+tests/e2e/device-sign-ins.spec.ts (`recordOpens`, `opened`, the `showOpenDialog` stand-in), release-notes/changes/device-sign-ins-lost-open-record.json
+
 ## Checked against upstream
 
 Upstream's 5722a7047 split services.ts along its owners. Its replacement for the placed-session answers is src/core/placed/homePlacedCrew.ts (startHomePlacedCrew); the fork already has that file identical to upstream's, and no servePlacedSessions remains in src. (src/core/placed/homePlacedSessions.ts predates the sync point and is a different file.) The Claude backend start has no upstream counterpart. The task card button reader moved into upstream's taskCardClicks.ts (9c0f2a891, in both refs).
 9194a0b66 is in upstream main beb5aad65 and in no release; the fork's copy changes the same lines.
+7062dd69e is in upstream main d89de8d2b and release v0.8.19 ac237236f; the fork's copy changes the same lines.
+0819078be is in upstream main d89de8d2b and release v0.8.18 3941e74d6; the fork's copy changes the same lines. Upstream's c19ac7460, in main and v0.8.19, then patched Playwright so no main-process answer is lost; the fork does not carry it yet.
 
 ## For the merge
 
@@ -47,4 +59,4 @@ Bringing fork main's later commits onto upstream v0.8.18 adapts three of them to
 
 Bringing fork main's model rules, window commands, card pages and HTTP answers at the local command door onto upstream v0.8.18 needed four fix-ups. Upstream lets `inf:tasks:detail` take an optional panel read after the task id, so 5da4c6e2f re-types the door's arity refusal in src/core/axi/captainCommands.test.ts to "takes 1 to 2 arguments", as its command-line case already reads. Upstream pads a picture group's caption with `padding-inline-end`, so 0b505169d makes the phone canvas rule in src/renderer/src/cards/prototypeSrcdoc.ts reset `padding-inline-end` instead of `padding-right`, which also clears it on a right-to-left card, and 31fe021c5 regenerates the phone card hosts from it. The model rule check's delegate took src/core/orchestrator/taskMoves.ts to 1,805 lines, so ce2474407 makes TaskMoves' `reroutes` a public field, as its `eligibility` is, and src/core/orchestrator/crewTurns.ts asks `moves.reroutes.modelRuleStops` itself, leaving taskMoves.ts at 1,800 lines. The card pages hello change took ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession.swift to 1,805 lines, so ee927471a moves `helloChanges` into ReadOnlySession+Hello.swift, which scripts/phone-part-owners.ts names, leaving ReadOnlySession.swift at 1,792 lines. Apart from the caption's padding on a right-to-left phone canvas, behavior is unchanged. At the next upstream merge, have the fork's callers ask `moves.reroutes` rather than adding delegates to taskMoves.ts, and add the fork's hello changes in ReadOnlySession+Hello.swift.
 
-Take upstream's version of the lines 9194a0b66 changes: the fork's copy adds nothing to them.
+Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change: the fork's copies add nothing to them. Once the fork carries c19ac7460, drop the retry around the `showOpenDialog` stand-in, which upstream's copy lacks.

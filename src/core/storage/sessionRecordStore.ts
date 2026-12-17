@@ -75,7 +75,8 @@ export type SessionMirrorOutcome =
   | { kind: "diverged" };
 
 /** A session id is a file name here, so only the client's own id shape is accepted. */
-const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
+// `_` for OpenCode's ids (`ses_...`); none of these can leave the folder.
+const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
 /** How much of the copy's tail a mirror pass compares before it extends it. */
 const PREFIX_CHECK_BYTES = 4096;

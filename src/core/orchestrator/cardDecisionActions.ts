@@ -11,7 +11,7 @@ import type { CardInteractionEvidence } from "./cardEvidence";
 import { forCrewmate } from "./cardSubmissionValue";
 import type { CrewCore } from "./crewCore";
 import { SUPERVISOR_STEER } from "./crewRuntime";
-import { reviewedTaskOf } from "./reviewCard";
+import { associatedTaskOf } from "./reviewCard";
 
 export class CardDecisionActions {
   constructor(
@@ -48,8 +48,7 @@ export class CardDecisionActions {
     if (!record) return undefined;
     // A reviewer's finding asks about the reviewed task, so that task's own
     // setting decides it, its override included.
-    const reviewed = reviewedTaskOf(card, tasks);
-    const setting = tasks.decisionCardsOf((reviewed && tasks.get(reviewed)) || record);
+    const setting = tasks.decisionCardsOf(associatedTaskOf(card, tasks).associated ?? record);
     return {
       setting,
       task: {

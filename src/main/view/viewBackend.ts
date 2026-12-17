@@ -99,7 +99,7 @@ import {
 } from "@shared/workSetup";
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
-import { askOf } from "../windowRuns";
+import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
@@ -712,7 +712,7 @@ export class ViewBackend {
                       options.dialTailscale ? pinnedReachThrough(options.dialTailscale) : null,
                       options.remoteAccessSignal,
                     )
-                  : asked === "inf:window:run" || asked === "inf:window:commands"
+                  : isPageAsk(asked)
                     ? options.windowRuns
                       ? options.windowRuns(askOf(asked, args))
                       : Promise.reject(new Error(WINDOW_RUN_WORDS.noPage))

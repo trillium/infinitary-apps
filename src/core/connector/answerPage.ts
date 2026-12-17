@@ -8,7 +8,7 @@ import { currentLanguage } from "@shared/i18n/current";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { type Card, versionOf } from "./connectorTools";
-import { consentKindsOf, isWindowOnlyButton } from "./grants";
+import { consentKindsOf, windowOnlyReason } from "./grants";
 import { askedOf } from "./windowAnswers";
 
 /**
@@ -201,7 +201,7 @@ const ENTER_SENDS_NOTHING =
 
 /**
  * One card: its body in the frame, then a form of its typed questions and
- * buttons. A button only the owner's window presses, or one whose effect asks
+ * buttons. A button that needs a person at the computer, or one whose effect asks
  * for consent, is drawn disabled. A consent button the page cannot tell from
  * the card alone (an allows-marked yes, a validation request's or a step
  * card's buttons) is drawn pressable and ends in the owner-only refusal.
@@ -214,10 +214,10 @@ export function cardPage(options: { card: Card; style: string; notice?: Notice }
   let pressable = false;
   const buttons = (card.actions ?? [])
     .map((action) => {
-      // A client holds no consent, so a button that asks for one is drawn like a window-only one.
+      // A client holds no consent, so a button that asks for one is drawn like one that needs a person at the computer.
       const asked = action as Pick<CardAction, "effect" | "danger" | "variant">;
       const disabled =
-        isWindowOnlyButton(asked) ||
+        windowOnlyReason(asked) !== undefined ||
         consentKindsOf(asked, { allowsMarked: false, validationRow: false, stepCard: false })
           .length > 0
           ? " disabled"

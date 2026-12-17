@@ -66,6 +66,7 @@ export type ComputerAccounts = {
   antigravitySessions?: ReturnType<AntigravityHome["sessions"]>;
   /** What this start's move onto one Antigravity account did (`AntigravityHome.moved`). */
   antigravityMoved?: () => AntigravityMoved | undefined;
+  opencodeSessions?: ReturnType<import("../opencode/opencodeHome").OpenCodeHome["sessions"]>;
   speedCapabilities?: (accountId: string, id: string) => readonly CrewSpeed[] | undefined;
   speedExpiresAt?: (accountId: string, id: string) => number | undefined;
   /** What this computer can sign in to, with why it cannot (Claude Code not installed). */
@@ -252,8 +253,10 @@ export async function startComputerAccounts(
     health,
     allowance: sensor,
     antigravity,
+    opencode,
   } = own;
-  const providers = () => providerViewsOf(vault, base, [claude, antigravity.backend]);
+  const providers = () =>
+    providerViewsOf(vault, base, [claude, antigravity.backend, opencode.backend]);
   const pushed = new PushedQuotaStore();
   // What sessions here said of each account's windows, laid over every
   // reading here as the home lays its own (`OwnAllowance.pushedWords`), so
@@ -465,6 +468,7 @@ export async function startComputerAccounts(
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
     antigravityMoved: () => antigravity.moved(),
+    opencodeSessions: opencode.sessions(options.clientVersion ?? "0.0.0", served),
     readModels: readAccount,
     setKeepGoingOnCredits: (accountId, on) =>
       sensor.setKeepGoingOnCredits(accountId, on, stamped()),

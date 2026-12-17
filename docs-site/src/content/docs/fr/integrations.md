@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "2afa310838591ed0"
+    "3e0e3ad5c2615f3f"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -368,11 +368,14 @@ Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas mainte
 
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
 Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
-Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton que seule ta fenêtre presse.
+Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton qui demande ta présence.
 Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
-Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
+Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
+Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
+**Autoriser ou refuser un autre programme** lui laisse choisir ce que les autres programmes peuvent faire, et une approbation de Secrets qu'il autorise demande toujours la confirmation du système sur ton ordinateur.
+Un bouton qui prend ce que tu saisis ou coches dans les champs Secrets d'Infinitary, ou un mot de passe d'administrateur, reste à toi quoi que tu coches.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.

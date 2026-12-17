@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -62,7 +64,7 @@ description: 如何添加你的 AI 订阅、查看你的套餐额度还剩多少
 ## 添加订阅 {#add-a-subscription}
 
 1. 打开“设置”并选择 **智能**。
-2. 在 **AI 订阅** 底部的 **添加账户** 下，选择你的服务商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter 或 Amazon Bedrock。
+2. 在 **AI 订阅** 底部的 **添加账户** 下，选择你的服务商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenCode free models、OpenRouter 或 Amazon Bedrock。
 3. 按服务商要求的方式登录。
    有些会打开你的浏览器，有些会显示一个代码让你在它们的网站上输入，有些则需要你粘贴一个密钥。
 4. 登录完成后，新账户会出现在列表中。
@@ -140,6 +142,17 @@ Infinitary 在每台电脑上使用 Antigravity CLI 已登录的 Google 账户�
 Infinitary 会在启动时、每隔几小时以及你在设置中打开 **智能** 时询问 Antigravity 你的套餐提供哪些 Gemini 模型，不发送任何消息，因此 Google 添加到你套餐中的模型会自动出现。
 Antigravity 的 Orchestrator 模型只能在 Antigravity 内使用，因此不包含在内。
 它的额度在你的船员使用它时每五分钟读取一次，你打开 **智能** 或按 **刷新** 时也会读取。
+
+## OpenCode 的免费模型 {#opencodes-free-models}
+
+OpenCode 的免费模型不需要登录。
+Infinitary 运行你安装的 OpenCode 程序，版本 2.5.1 或更高，并且不附带也不下载该程序。
+在 **添加账户** 下选择 **OpenCode free models**。
+你的船员随后可以在提供方不用你的消息训练的免费模型上工作。
+这些模型从简单开始。
+你的大副不坐在它们上面。
+没有安装 OpenCode 时，芯片是灰色的，旁边的链接会打开 [OpenCode 的安装页面](https://opencode.ai/download)。
+一台运行工作的电脑可以在两台电脑都更新之后，使用安装在那里的 OpenCode 程序。
 
 ## 查看你的套餐额度 {#read-your-plans-allowance}
 

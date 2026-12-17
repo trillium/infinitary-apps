@@ -20078,6 +20078,7 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const OPENCODE_FREE_PROVIDER_ID = "opencode-free-models";
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -20160,7 +20161,7 @@ ${events}` : prompt;
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "opencode"]);
   const CLAUDE_PROVIDER_ID = "anthropic-claude";
   const BEDROCK_PROVIDER_ID = "amazon-bedrock";
   const OPENCODE_GO_PROVIDER_ID = "opencode-go";
@@ -20256,6 +20257,19 @@ ${events}` : prompt;
       // The program's own search tool (INF-10079).
       crewSearch: { tool: "search_web" }
       // i18n-exempt: a tool's own name
+    },
+    {
+      // The person's installed OpenCode, signed out, on free models whose
+      // providers do not train on prompts (docs/opencode-client.md). Crewmates
+      // only. No sign-in, no key, no first-mate seat, no allowance reading.
+      id: OPENCODE_FREE_PROVIDER_ID,
+      name: "OpenCode free models",
+      // i18n-exempt: a product's own name
+      tier: "subscription",
+      backend: "opencode",
+      roles: ["crewmate"],
+      accountMode: "one_active",
+      crewSearch: null
     },
     {
       id: "openrouter",
@@ -23543,14 +23557,21 @@ ${events}` : prompt;
       credits: literal(true).optional()
     }).optional(),
     /**
-     * The models of this account held on a spent usage-credits allowance
-     * while it serves its others (docs/quota.md, "A hold on one model"):
+     * The models of this account held on spent usage credits or a spent free
+     * limit (`freeLimit`) while it serves its others (docs/quota.md, "A hold on one model"):
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
      * Absent when none stands.
      */
-    modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
+    modelHolds: array(
+      object({
+        model: string(),
+        since: number(),
+        resetsAt: number(),
+        freeLimit: literal(true).optional()
+      })
+    ).optional()
   });
   function asksOwnFolderSignIn(account) {
     return asksOwnFolderSignInOn({
@@ -25319,8 +25340,10 @@ ${events}` : prompt;
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
     resetsAt: number().optional(),
-    /** The model held for usage credits while the plan has room (`docs/quota.md`, "A hold on one model"). */
+    /** The one model held while the account's others serve (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional(),
     /**
      * Where the account is, for a task on a computer that runs work, which
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
@@ -25463,8 +25486,10 @@ ${events}` : prompt;
   const cutOffSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
-    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
-    model: string().min(1).optional()
+    /** The one model the refusal holds, where the account's other models serve (`docs/quota.md`, "A hold on one model"). */
+    model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional()
   });
   const taskStatusSchema = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { shellEffectSchema } from "../cards";
 import { COMMAND_RELAY_OPS, commandRelayAnswerSchema } from "../commandRelay";
 import { savedKeymapSchema } from "../keymap";
 import {
@@ -102,6 +103,20 @@ export const ownWindowChannels = {
     reach: "home",
     request: z.tuple([windowScreenSchema.optional()]),
     response: windowCommandsSchema,
+  },
+  /**
+   * What a connected program's press opens, for the window on the first
+   * mate's own computer to do as it does for the captain's click, or null to
+   * ask whether a window is there to do it (docs/connector.md, "Consents").
+   * Only the core asks it, by `inf:view:ask`, of a window whose hello lists
+   * `connector-every-button`. The effect can carry a card page's private
+   * address, so no answer repeats it.
+   */
+  "inf:window:open": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([shellEffectSchema.nullable()]),
+    response: windowRunResultSchema,
   },
   /** The window came to the front: a stale reading of the plan's allowance is read again. */
   "inf:own-window:focused": {

@@ -76,7 +76,7 @@ import { standingAuthorization } from "./mergeAuthorization";
 import { MergeCardActions } from "./mergeCardActions";
 import { PlanCritiques } from "./planCritiques";
 import type { ProjectFilter } from "./projectFilter";
-import { reviewedTaskOf } from "./reviewCard";
+import { associatedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
 import { holdsMerge, type MergeBehind } from "./settleCardFacts";
@@ -478,14 +478,8 @@ export class CardActions {
     const card = this.core.cards.shown(cardId);
     if (!card) return {};
     // A reviewer's question is the builder's to answer once its review closed.
-    const asked = reviewedTaskOf(card, this.core.options.tasks) ?? card.taskId;
-    const associated = asked
-      ? this.core.options.tasks.get(asked)
-      : (this.core.options.tasks.capture.openCardTaskFor(card.id) ??
-        this.core.options.tasks.capture.taskForCard(card.id));
-    const taskUnavailable = Boolean(
-      (asked && !associated) || (associated && TaskService.isClosed(associated)),
-    );
+    const { associated, gone } = associatedTaskOf(card, this.core.options.tasks);
+    const taskUnavailable = gone || Boolean(associated && TaskService.isClosed(associated));
     if (!onStage(card) || card.status !== "ready" || taskUnavailable) {
       throw new CardChoiceUnavailableError(taskUnavailable ? "task-closed" : "not-ready");
     }
@@ -507,7 +501,7 @@ export class CardActions {
       }
       throw new CardChoiceUnavailableError("undeclared");
     }
-    connectorCardGate(card, chosen, actionId, source, associated, this.core.options.tasks.delivery);
+    connectorCardGate(this.core, card, chosen, source, associated);
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");

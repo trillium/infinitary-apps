@@ -43,7 +43,7 @@ export function startHomeComputerPort({
   placedCopies,
   saidPolicies,
 }: {
-  own: Pick<OwnAccounts, "vault" | "served" | "antigravity" | "allowance">;
+  own: Pick<OwnAccounts, "vault" | "served" | "antigravity" | "opencode" | "allowance">;
   auth: PiAuthService;
   claudeBackend: ClaudeAuthBackend;
   forgeSignIns: ForgeSignIns;
@@ -62,9 +62,10 @@ export function startHomeComputerPort({
   placedCopies: PlacedSessions["copies"];
   saidPolicies: SaidPolicies;
 }) {
-  const { vault, served, antigravity } = own;
+  const { vault, served, antigravity, opencode } = own;
   const { quota } = homeQuota;
-  const providerViews = () => providerViewsOf(vault, auth, [claudeBackend, antigravity.backend]);
+  const providerViews = () =>
+    providerViewsOf(vault, auth, [claudeBackend, antigravity.backend, opencode.backend]);
   const computerPort = computerPortOf(
     {
       providers: providerViews,

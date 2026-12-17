@@ -1069,6 +1069,11 @@ function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
  * while a message field has the caret.
  */
 export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
+  // What a connected program's press opens, done as the captain's own click does it.
+  if (ask.kind === "open") {
+    if (ask.effect) await useShellStore.getState().openEffect(ask.effect);
+    return { ran: true, message: WINDOW_RUN_WORDS.ran };
+  }
   const { panels, bindings } = installedKeymap();
   const s = useShellStore.getState();
   const sections = { devices: s.devicesShown, secrets: s.secretsShown };

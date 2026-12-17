@@ -16,7 +16,7 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 ## Connecting
 
 A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
-It lists the seven abilities and the nine consents, each ticked as the service asked and ticked or cleared by the captain.
+It lists the seven abilities and the thirteen consents, each ticked as the service asked and ticked or cleared by the captain.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
 
@@ -41,7 +41,11 @@ Every screen that shows the card draws a `choose` press before it is sent, whate
 It sends what the window's footer click sends (`windowAnswers.ts`): every question the card asks, a question it leaves out as the window sends it untouched (a skippable one as its Default, marked skipped), and each option's label.
 It refuses an option the question does not offer, words on a question with no Something else row or past the 500 characters that row holds, and more than one value on a question that takes one; blank words are no answer, and it holds the default button until every required question has an answer, as the window does.
 A Not until is a button of the card like any other; its answer says when the card comes back.
-`card` names each question's options, recommended and prefilled answers and whether it takes several values (`questionReadings` in `src/shared/cardQuestions.ts`), and marks `window_only` a button only the captain's window presses.
+`card` names each question's options, recommended and prefilled answers and whether it takes several values (`questionReadings` in `src/shared/cardQuestions.ts`).
+It marks each button the program cannot press now: `needs_grant` with every consent the press asks for and the program lacks, or `window_only` on one that needs the person there.
+`cards`, `home` and `talk_to_first_mate` list a card's button ids, and name the same marks under `held_back` when a button has one; a version conflict and a screen's front card carry them as `card` does.
+A chat's card line is kept words with numbered buttons, so it carries no mark, and a refused press there names the ticks as `choose` does.
+The marks are the press's own check: `cardHolds` and `connectorCardGate` (`cardGate.ts`) read one answer (`holdOn`) with the same grants, so a button a read leaves unmarked is never refused for a consent when its card and the grants stand as they were read.
 A chat numbers the same options, so every number it offers is one a press accepts.
 The tool descriptions follow the program's own abilities and grants: a program without answer reads that it may not press a card's buttons and why, and `choose` names the consents it holds and lacks.
 `talk_to_first_mate` with a card presses nothing there: the first mate reads the words beside the card.
@@ -54,21 +58,41 @@ After it come the newest tasks whose key, title or goal holds the words: the boa
 Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrupt_task`, `task_button` and the task a message is about) finds it through the key index at any age, and an unknown key is refused in words naming `tasks`.
 `cards` with a task's key lists every card that task showed, open and past, newest first, with how each past one ended (`inf:tasks:detail`); `card` reads a past one by its id.
 `window_commands` and `window_run` drive any screen by command id (`docs/keyboard.md`, "From outside the window"): `screen` is `here`, a computer's name, `iphone`, `phone:<name>` or `browser`, and `target` names where a go-to command goes.
-`window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and a button only the window presses is refused; every other command runs on the screen as its key would.
+`window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 ## Consents
 
-`consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of nine kinds that applies, all of which a service must hold: `merge`, `discard`, `request_write`, `allows`, `validation`, `required_action`, `browser`, `integration`, `danger`.
-`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal keeps the pick in Settings for the captain's own click.
+`consentKindsOf` (`grants.ts`) reads a button's typed effect and flags, never its words, and names every one of thirteen kinds that applies, all of which a service must hold.
+
+| Consent | The buttons it opens |
+| --- | --- |
+| `merge`, `discard` | a Merge, and dropping a change unmerged |
+| `request_write`, `integration` | one held write where the project lives, and an integration's held call |
+| `standing` | Yes, and make it standing, beside `request_write` |
+| `allows`, `validation`, `required_action` | a consent a card asks for, a validation approval, and a step only the captain does |
+| `browser` | taking over a task's browser |
+| `danger` | a button marked dangerous, and Stop task |
+| `app` | the app's own choices that spend, install, reach or stop, such as an account switch, a cost or a computer's update, a run card, and a button that opens a page in the window |
+| `secrets` | a Secrets approval |
+| `connector` | a connect card's Allow and Not now |
+
+`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs and keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
+Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and nothing but the captain's tick adds one to a connected service.
 The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
-The connect card's own buttons (`connector-allow`, `connector-decline`) set the grants, so no grant covers them: `CardActions.act` refuses them to every service (`ConnectorWindowOnly`) and only the captain's desktop window presses them.
-The connector never presses a Secrets approval, and no grant opens it: a secret is only ever allowed by the captain's own click in the window.
-`secrets-decision`, `secrets-keep` and `secrets-bring` are window-only, like the other host operations that spend, install or reach (`HOST_OP_PLACE` in `grants.ts` sorts every host operation, so a new one cannot ship unplaced).
-Also window-only: `stop-task` and `spent-start-answer`, a standing write (Yes, and make it standing) and every button that opens a window screen except the browser's.
-The refusal tells the program the reason for that kind of button (`windowOnlyReason` in `grants.ts`): the connect card's buttons and the window-only host operations set what a service may do, spend or keep secret; a standing write makes the captain's yes standing for later writes; and an open button opens a window screen only the captain opens, so a program's press would close the card with nothing opened.
+`HOST_OP_PLACE` in `grants.ts` sorts every host operation as ordinary, as one of `app`, `secrets` and `connector`, or as one that needs the person there, so a new one cannot ship unplaced; an operation this build does not know reads as `app`.
+A service holding `connector` sets what another program may do, every consent included, so its tick is worth all of them.
+A Secrets approval pressed on the `secrets` grant goes the way the captain's click does, so allowing a use still asks for the system confirmation on the first mate's computer (`docs/secrets.md`).
+A run card answers its rows through their own cards, where a refusal only leaves a row open, so its Send my picks asks for `app` and every consent any button of its rows asks for, and its Not now for `app` and what each row's own no asks for (`rowsOf` in `cardGate.ts`).
+Three kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed, and a step's Run in Terminal runs its command in a terminal that only the captain's own press in the window starts (`checkTerminalStep`, `docs/required-actions.md`).
+Their refusal (`ConnectorWindowOnly`) tells the program which of the three it is.
+A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
+`choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
+Its answer names the page alone, never a card page's address or a token's account.
+A window showing another first mate (`docs/view.md`, "Several first mates") takes no such press, since what its page opens would act on that first mate: it answers that it is showing another, both before the press and to an effect that still reaches it.
+A service connected before `standing`, `app`, `secrets` and `connector` existed holds none of them until Settings ticks them; Settings offers those ticks only when the home lists the `connector-every-button` change, since an older home refuses them (`kindsToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without them (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop and drop need the `danger` grant, and the host refuses them to a service without it.
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
@@ -107,7 +131,7 @@ The page is the client's own tools, drawn:
 - It holds no rule of its own about what a client reads or presses: it lists and finds cards through `ConnectorTools.answerCards`, which is the client's own filtered read, serves a picture through `card_media`, and presses through `choose`, so `connectorCardGate` and the version check apply as for a program.
   A press acts at once and is marked From the client's name like any service's.
 - A card's body draws in a frame whose sandbox holds no script permission and whose own policy loads nothing but the page's pictures, as the client copy does (`docs/client-copy.md`).
-  The body's fields and buttons are hidden in the frame; the page draws the card's typed questions and buttons (`askedOf` and the card's own buttons) beside it, and draws a button only the captain's window presses, or one whose effect asks for consent, disabled; a consent button the card alone does not show (an allows-marked yes, a validation request's or a step card's buttons) is drawn pressable and ends in the owner-only refusal.
+  The body's fields and buttons are hidden in the frame; the page draws the card's typed questions and buttons (`askedOf` and the card's own buttons) beside it, and draws a button that needs the captain at a computer, or one whose effect asks for consent, disabled; a consent button the card alone does not show (an allows-marked yes, a validation request's or a step card's buttons) is drawn pressable and ends in the owner-only refusal.
   A card with no button draws no form.
   Enter in a field or on an option sends nothing: a browser answers it by pressing the form's first button, so the form opens with an invisible one that submits to a dialog the page does not have.
   Every question the card asks is drawn by its name, with its options, a Something else field where the card has one, and the card's own field as words; one the client leaves alone is sent as the window sends it untouched.
@@ -146,6 +170,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600, written only by `ConnectorStore`: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
+A refused press on `standing`, `app`, `secrets` or `connector` is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.
@@ -153,4 +178,5 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the seven abilities and in the table above.
-A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page.
+A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-every-button` does, with its refused presses kept outside `picks`.
+A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

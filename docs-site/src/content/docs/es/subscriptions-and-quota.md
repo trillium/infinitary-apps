@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -62,7 +64,7 @@ Las gestionas en Configuración, en **Inteligencia**, en la lista **Suscripcione
 ## Agregar una suscripción {#add-a-subscription}
 
 1. Abre Configuración y elige **Inteligencia**.
-2. Al pie de **Suscripciones de IA**, en **Agregar cuenta**, elige tu proveedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter o Amazon Bedrock.
+2. Al pie de **Suscripciones de IA**, en **Agregar cuenta**, elige tu proveedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter o Amazon Bedrock.
 3. Inicia sesión como te lo pida el proveedor.
    Algunos abren tu navegador, algunos muestran un código para escribir en su sitio, y algunos reciben una clave que pegas.
 4. Cuando termina el inicio de sesión, la nueva cuenta aparece en la lista.
@@ -140,6 +142,17 @@ Si habías conectado más de una cuenta de Antigravity en un ordenador, Infinita
 Infinitary pregunta a Antigravity qué modelos Gemini ofrece tu plan al iniciarse, cada pocas horas y cuando abres **Inteligencia** en Ajustes, sin enviar ningún mensaje, así que un modelo que Google añada a tu plan aparece por sí solo.
 Los modelos Orchestrator de Antigravity se omiten porque solo funcionan dentro de Antigravity.
 Su cuota se lee cada cinco minutos mientras tu tripulación trabaja con ella, y cuando abres **Inteligencia** o pulsas **Actualizar**.
+
+## Los modelos gratuitos de OpenCode {#opencodes-free-models}
+
+Los modelos gratuitos de OpenCode no necesitan inicio de sesión.
+Infinitary ejecuta el programa OpenCode que instalaste, versión 2.5.1 o posterior, y no lo incluye ni lo descarga.
+En **Agregar cuenta**, elige **OpenCode free models**.
+Tus tripulantes pueden entonces trabajar con los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
+Esos modelos empiezan en Simple.
+Tu primer oficial no se sienta en ellos.
+Sin OpenCode instalado, el chip aparece en gris y el enlace junto a él abre [la página de instalación de OpenCode](https://opencode.ai/download).
+Una computadora que hace trabajo puede usar el programa OpenCode instalado allí, después de actualizar ambas computadoras.
 
 ## Leer la asignación de tu plan {#read-your-plans-allowance}
 

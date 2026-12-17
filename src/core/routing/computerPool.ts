@@ -8,6 +8,7 @@ import { withheldModelsOf } from "../computers/accountChoice";
 import { readingNow } from "../computers/accountFacts";
 import type { QuotaCatalogModel } from "../quota/auth";
 import { allowanceRowProviderOf, buildModelsCatalog } from "../quota/catalog";
+import { heldModelRows } from "./heldModels";
 import type { RoutingPool } from "./router";
 
 /**
@@ -242,6 +243,7 @@ export function computerPool(
   return {
     available: offered.map((model) => ({ provider: model.provider, id: model.id })),
     catalog,
+    heldModels: heldModelRows(serving, nowMs),
     ...(quota ? { readings } : {}),
     accounts,
     place: who,

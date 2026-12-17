@@ -259,7 +259,7 @@ export async function createServices(
     },
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
-  const { vault, served, checkAccount, readStale, antigravity } = own;
+  const { vault, served, checkAccount, readStale, antigravity, opencode } = own;
   const adoptTokenAccounts = async (): Promise<void> => {
     if (!tokenDir) return;
     try {
@@ -571,6 +571,7 @@ export async function createServices(
     vault,
     served,
     antigravity,
+    opencode,
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),
@@ -1102,6 +1103,7 @@ export async function createServices(
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
+    record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     // i18n-exempt: the reason is kept on the record for the crew, in English
     withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),

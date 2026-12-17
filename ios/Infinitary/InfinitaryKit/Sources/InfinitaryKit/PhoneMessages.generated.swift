@@ -383,6 +383,21 @@ public enum PhoneMessages {
     public static func `accountsCustomApiUseProfileSizes`() -> String { PhoneWords.format("accountsCustomApiUseProfileSizes", []) }
     public static func `accountsCustomApiUseProfileSizesFor`(`name`: String) -> String { PhoneWords.format("accountsCustomApiUseProfileSizesFor", [`name`]) }
     public static func `accountsCustomApiUseTitle`(`name`: String, `on`: String) -> String { PhoneWords.format("accountsCustomApiUseTitle", [`name`, `on`]) }
+    public static func `accountsOpenCodeFreeLimit`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeFreeLimit", [`model`]) }
+    public static func `accountsOpenCodeHelperSession`() -> String { PhoneWords.format("accountsOpenCodeHelperSession", []) }
+    public static func `accountsOpenCodeInstallFirst`() -> String { PhoneWords.format("accountsOpenCodeInstallFirst", []) }
+    public static func `accountsOpenCodeInstallLink`() -> String { PhoneWords.format("accountsOpenCodeInstallLink", []) }
+    public static func `accountsOpenCodeMissing`(`here`: String) -> String { PhoneWords.format("accountsOpenCodeMissing", [`here`]) }
+    public static func `accountsOpenCodeNoModel`() -> String { PhoneWords.format("accountsOpenCodeNoModel", []) }
+    public static func `accountsOpenCodeNoReader`() -> String { PhoneWords.format("accountsOpenCodeNoReader", []) }
+    public static func `accountsOpenCodeNotAllowed`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeNotAllowed", [`model`]) }
+    public static func `accountsOpenCodeNotOn`(`here`: String) -> String { PhoneWords.format("accountsOpenCodeNotOn", [`here`]) }
+    public static func `accountsOpenCodeOtherModel`(`model`: String) -> String { PhoneWords.format("accountsOpenCodeOtherModel", [`model`]) }
+    public static func `accountsOpenCodeStopped`() -> String { PhoneWords.format("accountsOpenCodeStopped", []) }
+    public static func `accountsOpenCodeStoppedSaying`(`detail`: String) -> String { PhoneWords.format("accountsOpenCodeStoppedSaying", [`detail`]) }
+    public static func `accountsOpenCodeTooOld`(`here`: String, `version`: String) -> String { PhoneWords.format("accountsOpenCodeTooOld", [`here`, `version`]) }
+    public static func `accountsOpenCodeTurnEnded`(`reason`: String) -> String { PhoneWords.format("accountsOpenCodeTurnEnded", [`reason`]) }
+    public static func `accountsOpenCodeUnconfirmed`() -> String { PhoneWords.format("accountsOpenCodeUnconfirmed", []) }
     public static func `accountsPanelPlace`(`number`: String) -> String { PhoneWords.format("accountsPanelPlace", [`number`]) }
     public static func `accountsQuotaOpenCodeGoNoPlan`() -> String { PhoneWords.format("accountsQuotaOpenCodeGoNoPlan", []) }
     public static func `accountsSavedResetBusy`(`account`: String) -> String { PhoneWords.format("accountsSavedResetBusy", [`account`]) }
@@ -1153,6 +1168,7 @@ public enum PhoneMessages {
     public static func `cardThreadSettingsNote`() -> String { PhoneWords.format("cardThreadSettingsNote", []) }
     public static func `cardThreadSettingsSent`(`time`: String) -> String { PhoneWords.format("cardThreadSettingsSent", [`time`]) }
     public static func `cardThreadWaitModelCredits`(`provider`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitModelCredits", [`provider`, `who`]) }
+    public static func `cardThreadWaitModelFreeLimit`(`provider`: String, `who`: String) -> String { PhoneWords.format("cardThreadWaitModelFreeLimit", [`provider`, `who`]) }
     public static func `cardThreadWaitReworkAuthor`(`who`: String) -> String { PhoneWords.format("cardThreadWaitReworkAuthor", [`who`]) }
     public static func `cardThreadWaitReworkChecks`() -> String { PhoneWords.format("cardThreadWaitReworkChecks", []) }
     public static func `cardThreadWhoCaptain`() -> String { PhoneWords.format("cardThreadWhoCaptain", []) }
@@ -2040,6 +2056,7 @@ public enum PhoneMessages {
     public static func `feedMerged`() -> String { PhoneWords.format("feedMerged", []) }
     public static func `feedMergesOnItsOwn`() -> String { PhoneWords.format("feedMergesOnItsOwn", []) }
     public static func `feedModelCreditsRanOut`() -> String { PhoneWords.format("feedModelCreditsRanOut", []) }
+    public static func `feedModelFreeLimitSpent`() -> String { PhoneWords.format("feedModelFreeLimitSpent", []) }
     public static func `feedMoved`(`key`: String) -> String { PhoneWords.format("feedMoved", [`key`]) }
     public static func `feedMovedOnTier`(`key`: String, `tier`: String) -> String { PhoneWords.format("feedMovedOnTier", [`key`, `tier`]) }
     public static func `feedNoChecksEnded`(`change`: String, `check`: String, `name`: String) -> String { PhoneWords.format("feedNoChecksEnded", [`change`, `check`, `name`]) }
@@ -4846,13 +4863,17 @@ public enum PhoneMessages {
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
     public static func `settingsConnectorKindAllows`() -> String { PhoneWords.format("settingsConnectorKindAllows", []) }
+    public static func `settingsConnectorKindApp`() -> String { PhoneWords.format("settingsConnectorKindApp", []) }
     public static func `settingsConnectorKindBrowser`() -> String { PhoneWords.format("settingsConnectorKindBrowser", []) }
+    public static func `settingsConnectorKindConnector`() -> String { PhoneWords.format("settingsConnectorKindConnector", []) }
     public static func `settingsConnectorKindDanger`() -> String { PhoneWords.format("settingsConnectorKindDanger", []) }
     public static func `settingsConnectorKindDiscard`() -> String { PhoneWords.format("settingsConnectorKindDiscard", []) }
     public static func `settingsConnectorKindIntegration`() -> String { PhoneWords.format("settingsConnectorKindIntegration", []) }
     public static func `settingsConnectorKindMerge`() -> String { PhoneWords.format("settingsConnectorKindMerge", []) }
     public static func `settingsConnectorKindRequestWrite`() -> String { PhoneWords.format("settingsConnectorKindRequestWrite", []) }
     public static func `settingsConnectorKindRequiredAction`() -> String { PhoneWords.format("settingsConnectorKindRequiredAction", []) }
+    public static func `settingsConnectorKindSecrets`() -> String { PhoneWords.format("settingsConnectorKindSecrets", []) }
+    public static func `settingsConnectorKindStanding`() -> String { PhoneWords.format("settingsConnectorKindStanding", []) }
     public static func `settingsConnectorKindValidation`() -> String { PhoneWords.format("settingsConnectorKindValidation", []) }
     public static func `settingsConnectorLastUsed`(`when`: String) -> String { PhoneWords.format("settingsConnectorLastUsed", [`when`]) }
     public static func `settingsConnectorNeverUsed`() -> String { PhoneWords.format("settingsConnectorNeverUsed", []) }
@@ -8120,6 +8141,21 @@ extension PhoneWords {
         "accountsCustomApiUseProfileSizes": [],
         "accountsCustomApiUseProfileSizesFor": ["name"],
         "accountsCustomApiUseTitle": ["name", "on"],
+        "accountsOpenCodeFreeLimit": ["model"],
+        "accountsOpenCodeHelperSession": [],
+        "accountsOpenCodeInstallFirst": [],
+        "accountsOpenCodeInstallLink": [],
+        "accountsOpenCodeMissing": ["here"],
+        "accountsOpenCodeNoModel": [],
+        "accountsOpenCodeNoReader": [],
+        "accountsOpenCodeNotAllowed": ["model"],
+        "accountsOpenCodeNotOn": ["here"],
+        "accountsOpenCodeOtherModel": ["model"],
+        "accountsOpenCodeStopped": [],
+        "accountsOpenCodeStoppedSaying": ["detail"],
+        "accountsOpenCodeTooOld": ["here", "version"],
+        "accountsOpenCodeTurnEnded": ["reason"],
+        "accountsOpenCodeUnconfirmed": [],
         "accountsPanelPlace": ["number"],
         "accountsQuotaOpenCodeGoNoPlan": [],
         "accountsSavedResetBusy": ["account"],
@@ -8890,6 +8926,7 @@ extension PhoneWords {
         "cardThreadSettingsNote": [],
         "cardThreadSettingsSent": ["time"],
         "cardThreadWaitModelCredits": ["provider", "who"],
+        "cardThreadWaitModelFreeLimit": ["provider", "who"],
         "cardThreadWaitReworkAuthor": ["who"],
         "cardThreadWaitReworkChecks": [],
         "cardThreadWhoCaptain": [],
@@ -9777,6 +9814,7 @@ extension PhoneWords {
         "feedMerged": [],
         "feedMergesOnItsOwn": [],
         "feedModelCreditsRanOut": [],
+        "feedModelFreeLimitSpent": [],
         "feedMoved": ["key"],
         "feedMovedOnTier": ["key", "tier"],
         "feedNoChecksEnded": ["change", "check", "name"],
@@ -12583,13 +12621,17 @@ extension PhoneWords {
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
         "settingsConnectorKindAllows": [],
+        "settingsConnectorKindApp": [],
         "settingsConnectorKindBrowser": [],
+        "settingsConnectorKindConnector": [],
         "settingsConnectorKindDanger": [],
         "settingsConnectorKindDiscard": [],
         "settingsConnectorKindIntegration": [],
         "settingsConnectorKindMerge": [],
         "settingsConnectorKindRequestWrite": [],
         "settingsConnectorKindRequiredAction": [],
+        "settingsConnectorKindSecrets": [],
+        "settingsConnectorKindStanding": [],
         "settingsConnectorKindValidation": [],
         "settingsConnectorLastUsed": ["when"],
         "settingsConnectorNeverUsed": [],

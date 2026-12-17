@@ -1,7 +1,7 @@
 # Fork versions and builds that take no upstream updates
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833`
+- Commits: `84cfc881d` `8c330ad11` `a95e6a372` `86c2f4525` `1e4dfc412` `ad561c5df` `329504838` `5cb593bda` `b648b8c8d` `34fe4f833` `e82e24107`
 - Upstream change: none
 
 ## What
@@ -14,7 +14,9 @@ The fork's builds must not be replaced by upstream's updater, no computer a fork
 
 ## Where it lives
 
-electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, src/core/devices/publishedBuilds.ts (publishedBuildsFor) and its use in src/core/devices/homeDevices.ts, .github/workflows/release.yml, docs/rebuild.md
+electron-builder.fork.yml, scripts/verify-fork-release.mjs, scripts/rebuild.sh, scripts/app-switch.sh, scripts/saved-data-facts.mjs, src/core/update, src/core/devices/publishedBuilds.ts (publishedBuildsFor) and its use in src/core/devices/homeDevices.ts, .github/workflows/release.yml, docs/rebuild.md, tests/app-switch.test.ts
+
+a02c8153b also carries a formatting change to tests/app-switch.test.ts; it is named in axi-http-commands.md, since a commit is named in one entry only.
 
 ## Checked against upstream
 

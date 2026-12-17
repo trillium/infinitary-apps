@@ -17,7 +17,7 @@ import { CommandRelay } from "./axi/commandRelay";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
-import { homeCardPageServer, startHomeCardPages } from "./cardPages/homeCardPages";
+import { startHomeCardPages } from "./cardPages/homeCardPages";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
@@ -1115,7 +1115,6 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({
@@ -1130,13 +1129,9 @@ export async function createServices(
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
     style: () => host.clientCopyStyle?.() ?? "",
   });
-  const cardPageServer = homeCardPageServer({
-    pages: cardPages,
-    screens,
-    approvingDevices: () => secrets.approvingDevices(),
-    webViewLink: () => host.webViewLink?.(),
-    style: () => host.clientCopyStyle?.() ?? "",
-  });
+  const cardHome = { dataDir: paths.userData, cardStore, supervisor, ticker, screens, host };
+  const cardPaging = startHomeCardPages({ ...cardHome, secrets: () => secrets });
+  const { cardPages } = cardPaging;
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
     runbooks,
@@ -1743,8 +1738,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
-    cardPages,
-    cardPageServer,
+    ...cardPaging,
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

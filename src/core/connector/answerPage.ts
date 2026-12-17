@@ -164,6 +164,7 @@ export function indexPage(cards: readonly Card[], style: string): string {
  */
 export function frameDocument(body: string, style: string, pictures: "'self'" | "data:"): string {
   const html = cardBodyMarkup(body).html;
+  // i18n-exempt: a content security policy
   const csp = BODY_CSP.replace("img-src 'self'", `img-src ${pictures}`);
   return (
     `<!doctype html><html lang="${escapeHtml(currentLanguage())}" dir="${textDirection(currentLanguage())}"><head>` +

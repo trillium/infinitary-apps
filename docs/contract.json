@@ -1486,6 +1486,10 @@
                   },
                   {
                     "type": "string",
+                    "const": "page"
+                  },
+                  {
+                    "type": "string",
                     "format": "starts_with",
                     "pattern": "^connector:.*"
                   }
@@ -1578,6 +1582,10 @@
                           {
                             "type": "string",
                             "const": "command"
+                          },
+                          {
+                            "type": "string",
+                            "const": "page"
                           },
                           {
                             "type": "string",
@@ -1755,6 +1763,10 @@
                         {
                           "type": "string",
                           "const": "command"
+                        },
+                        {
+                          "type": "string",
+                          "const": "page"
                         },
                         {
                           "type": "string",
@@ -36209,6 +36221,10 @@
                         },
                         {
                           "type": "string",
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
                           "format": "starts_with",
                           "pattern": "^connector:.*"
                         }
@@ -36971,6 +36987,10 @@
                     {
                       "type": "string",
                       "const": "command"
+                    },
+                    {
+                      "type": "string",
+                      "const": "page"
                     },
                     {
                       "type": "string",
@@ -39869,6 +39889,10 @@
                         },
                         {
                           "type": "string",
+                          "const": "page"
+                        },
+                        {
+                          "type": "string",
                           "format": "starts_with",
                           "pattern": "^connector:.*"
                         }
@@ -41560,6 +41584,10 @@
                     },
                     {
                       "type": "string",
+                      "const": "page"
+                    },
+                    {
+                      "type": "string",
                       "format": "starts_with",
                       "pattern": "^connector:.*"
                     }
@@ -42624,6 +42652,10 @@
                     {
                       "type": "string",
                       "const": "command"
+                    },
+                    {
+                      "type": "string",
+                      "const": "page"
                     },
                     {
                       "type": "string",
@@ -128881,6 +128913,10 @@
                           },
                           {
                             "type": "string",
+                            "const": "page"
+                          },
+                          {
+                            "type": "string",
                             "format": "starts_with",
                             "pattern": "^connector:.*"
                           }
@@ -154459,6 +154495,10 @@
                                     },
                                     {
                                       "type": "string",
+                                      "const": "page"
+                                    },
+                                    {
+                                      "type": "string",
                                       "format": "starts_with",
                                       "pattern": "^connector:.*"
                                     }
@@ -161483,6 +161523,10 @@
                   },
                   {
                     "type": "string",
+                    "const": "page"
+                  },
+                  {
+                    "type": "string",
                     "format": "starts_with",
                     "pattern": "^connector:.*"
                   }
@@ -163883,6 +163927,10 @@
                     {
                       "type": "string",
                       "const": "command"
+                    },
+                    {
+                      "type": "string",
+                      "const": "page"
                     },
                     {
                       "type": "string",

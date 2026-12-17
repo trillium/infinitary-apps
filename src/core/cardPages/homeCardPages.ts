@@ -2,7 +2,8 @@ import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import type { CardStore } from "../storage/cardStore";
 import type { Screens } from "../devices/screens";
-import { CardPageServer, type CardPageServerOptions } from "./cardPageServer";
+import type { HostCapabilities } from "../host";
+import { CardPageServer } from "./cardPageServer";
 import { CardPageStore } from "./cardPageStore";
 import { CardPages } from "./cardPages";
 
@@ -16,7 +17,10 @@ export function startHomeCardPages(options: {
   cardStore: CardStore;
   supervisor: Pick<CrewSupervisor, "cards" | "hostOps">;
   ticker: Pick<Ticker, "now" | "register">;
-}): CardPages {
+  screens: Screens;
+  secrets: () => { approvingDevices(): string[] };
+  host: Pick<HostCapabilities, "webViewLink" | "clientCopyStyle">;
+}): { cardPages: CardPages; cardPageServer: CardPageServer } {
   const { supervisor } = options;
   const pages = new CardPages({
     store: new CardPageStore(options.dataDir),
@@ -34,22 +38,16 @@ export function startHomeCardPages(options: {
   });
   pages.sweep();
   options.ticker.register("card-pages", TICK_PERIOD_MS, () => pages.sweep());
-  return pages;
-}
-
-/**
- * The listener the pages are served on. It serves nothing until the core's
- * requests are bound and `CardPages.serveWith` hears of it, which is what
- * lifts the hold on `gather_cards`.
- */
-export function homeCardPageServer(options: {
-  pages: CardPages;
-  screens: Screens;
-  approvingDevices: CardPageServerOptions["approvingDevices"];
-  webViewLink: CardPageServerOptions["webViewLink"];
-  style: CardPageServerOptions["style"];
-}): CardPageServer {
-  return new CardPageServer(options);
+  // It serves nothing until the core binds its requests and hands it to
+  // `serveWith`, which is what lifts the hold on `gather_cards`.
+  const cardPageServer = new CardPageServer({
+    pages,
+    screens: options.screens,
+    approvingDevices: () => options.secrets().approvingDevices(),
+    webViewLink: () => options.host.webViewLink?.(),
+    style: () => options.host.clientCopyStyle?.() ?? "",
+  });
+  return { cardPages: pages, cardPageServer };
 }
 
 export function gatherAnswerText(answer: ReturnType<CardPages["gather"]>): string {

@@ -23500,10 +23500,12 @@ ${events}` : prompt;
     return length > EMOTE_WORDS_MAX ? { kind: "too-long", length } : { kind: "words", text };
   }
   const THROUGH_THE_COMMAND = "command";
+  const THROUGH_THE_PAGE = "page";
   const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
   const CONNECTOR_PREFIX = "connector:";
   const throughSchema = union([
     literal(THROUGH_THE_COMMAND),
+    literal(THROUGH_THE_PAGE),
     string().startsWith(CONNECTOR_PREFIX).refine((value) => CONNECTOR_NAME.test(value.slice(CONNECTOR_PREFIX.length)))
   ]);
   const lastTurnEligibilitySchema = _enum(["completed", "queued"]);

@@ -509,6 +509,7 @@ export class CardPageServer {
         response.writeHead(200, {
           "content-type": "application/octet-stream",
           "content-length": piece.bytes,
+          // i18n-exempt: an HTTP header value
           "content-disposition": `attachment; filename*=UTF-8''${encodeURIComponent(piece.name)}`,
           "cache-control": "no-store",
           "x-content-type-options": "nosniff",

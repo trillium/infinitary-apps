@@ -409,6 +409,7 @@ export function closedSection(input: {
     "closed",
     "",
     past.title,
+    // i18n-exempt: markup, its words come from the catalog
     `${noticeMarkup(notice)}<p class="notice">${escapeHtml(how)}</p>${statusLines()}` +
       `<details><summary>${escapeHtml(past.title)}</summary>${frameMarkup(past.title, body, style)}</details>` +
       `${riskMarkup(past.risk)}${filesMarkup(past.files)}${messagesMarkup(past.messages)}`,

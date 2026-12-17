@@ -32657,6 +32657,164 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This choice opens Infinitary’s window, so make it there.`;
   }
+  function cardPageChanged() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيّرت هذه البطاقة، لذلك لم يُرسَل شيء.`;
+      case "de":
+        return `Diese Karte hat sich geändert, daher wurde nichts gesendet.`;
+      case "es":
+        return `Esta tarjeta cambió, así que no se envió nada.`;
+      case "fr":
+        return `Cette carte a changé, rien n’a donc été envoyé.`;
+      case "ja":
+        return `このカードは変更されたため、何も送信されませんでした。`;
+      case "ko":
+        return `카드가 변경되어 아무것도 보내지 않았습니다.`;
+      case "pt-BR":
+        return `Este cartão mudou, então nada foi enviado.`;
+      case "ru":
+        return `Эта карточка изменилась, поэтому ничего не отправлено.`;
+      case "vi":
+        return `Thẻ này đã thay đổi nên không có gì được gửi đi.`;
+      case "zh-Hans":
+        return `此卡片已更改，因此未发送任何内容。`;
+      case "zh-Hant":
+        return `此卡片已變更，因此未傳送任何內容。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð çĥáñĝéð, šö ñöţĥîñĝ ŵáš šéñţ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card changed, so nothing was sent.‬`;
+    }
+    return `This card changed, so nothing was sent.`;
+  }
+  function cardPageClosedChose(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت. الاختيار: ${label}`;
+      case "de":
+        return `Geschlossen. Gewählt: ${label}`;
+      case "es":
+        return `Cerrada. Elegido: ${label}`;
+      case "fr":
+        return `Fermée. Choix : ${label}`;
+      case "ja":
+        return `終了しました。選択: ${label}`;
+      case "ko":
+        return `닫힘. 선택: ${label}`;
+      case "pt-BR":
+        return `Fechado. Escolhido: ${label}`;
+      case "ru":
+        return `Закрыта. Выбрано: ${label}`;
+      case "vi":
+        return `Đã đóng. Đã chọn: ${label}`;
+      case "zh-Hans":
+        return `已关闭。所选：${label}`;
+      case "zh-Hant":
+        return `已關閉。所選：${label}`;
+      case "en-XA":
+        return `[Çļöšéð. Çĥöšéñ: ${label} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Closed. Chosen: ‬${label}`;
+    }
+    return `Closed. Chosen: ${label}`;
+  }
+  function cardPageClosedOther() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُغلقت دون اختيار.`;
+      case "de":
+        return `Ohne Wahl geschlossen.`;
+      case "es":
+        return `Cerrada sin elegir.`;
+      case "fr":
+        return `Fermée sans choix.`;
+      case "ja":
+        return `選択せずに終了しました。`;
+      case "ko":
+        return `선택 없이 닫혔습니다.`;
+      case "pt-BR":
+        return `Fechado sem escolha.`;
+      case "ru":
+        return `Закрыта без выбора.`;
+      case "vi":
+        return `Đã đóng mà không chọn.`;
+      case "zh-Hans":
+        return `未作选择即已关闭。`;
+      case "zh-Hant":
+        return `未做選擇即已關閉。`;
+      case "en-XA":
+        return `[Çļöšéð ŵîţĥöûţ á çĥöîçé. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Closed without a choice.‬`;
+    }
+    return `Closed without a choice.`;
+  }
+  function cardPageDone(input2) {
+    const choice = input2.choice;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم: ${choice}.`;
+      case "de":
+        return `Erledigt: ${choice}.`;
+      case "es":
+        return `Hecho: ${choice}.`;
+      case "fr":
+        return `Fait : ${choice}.`;
+      case "ja":
+        return `完了: ${choice}。`;
+      case "ko":
+        return `완료: ${choice}.`;
+      case "pt-BR":
+        return `Feito: ${choice}.`;
+      case "ru":
+        return `Готово: ${choice}.`;
+      case "vi":
+        return `Đã xong: ${choice}.`;
+      case "zh-Hans":
+        return `已完成：${choice}。`;
+      case "zh-Hant":
+        return `已完成：${choice}。`;
+      case "en-XA":
+        return `[Ðöñé: ${choice}. ~~~]`;
+      case "ar-XB":
+        return `‮Done: ‬${choice}‮.‬`;
+    }
+    return `Done: ${choice}.`;
+  }
+  function cardPageDoneWhen(input2) {
+    const criterion = input2.criterion;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يكتمل عندما: ${criterion}`;
+      case "de":
+        return `Erledigt, wenn: ${criterion}`;
+      case "es":
+        return `Listo cuando: ${criterion}`;
+      case "fr":
+        return `Terminé quand : ${criterion}`;
+      case "ja":
+        return `完了条件: ${criterion}`;
+      case "ko":
+        return `완료 조건: ${criterion}`;
+      case "pt-BR":
+        return `Concluído quando: ${criterion}`;
+      case "ru":
+        return `Готово, когда: ${criterion}`;
+      case "vi":
+        return `Hoàn tất khi: ${criterion}`;
+      case "zh-Hans":
+        return `完成标准：${criterion}`;
+      case "zh-Hant":
+        return `完成條件：${criterion}`;
+      case "en-XA":
+        return `[Ðöñé ŵĥéñ: ${criterion} ~~~~]`;
+      case "ar-XB":
+        return `‮Done when: ‬${criterion}`;
+    }
+    return `Done when: ${criterion}`;
+  }
   function cardPageEnd() {
     switch (currentLanguage()) {
       case "ar":
@@ -32687,6 +32845,100 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮End the page‬`;
     }
     return `End the page`;
+  }
+  function cardPageFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يصل ذلك إلى التطبيق. حاول مرة أخرى.`;
+      case "de":
+        return `Das hat die App nicht erreicht. Versuche es erneut.`;
+      case "es":
+        return `No llegó a la app. Inténtalo de nuevo.`;
+      case "fr":
+        return `Cela n’a pas atteint l’application. Réessayez.`;
+      case "ja":
+        return `アプリに届きませんでした。もう一度お試しください。`;
+      case "ko":
+        return `앱에 전달되지 않았습니다. 다시 시도하세요.`;
+      case "pt-BR":
+        return `Isso não chegou ao app. Tente novamente.`;
+      case "ru":
+        return `Это не дошло до приложения. Повторите попытку.`;
+      case "vi":
+        return `Không đến được ứng dụng. Hãy thử lại.`;
+      case "zh-Hans":
+        return `未能送达应用。请重试。`;
+      case "zh-Hant":
+        return `未能送達應用程式。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥáţ ðîð ñöţ ŕéáçĥ ţĥé áþþ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That did not reach the app. Try again.‬`;
+    }
+    return `That did not reach the app. Try again.`;
+  }
+  function cardPageMessages() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسائل`;
+      case "de":
+        return `Nachrichten`;
+      case "es":
+        return `Mensajes`;
+      case "fr":
+        return `Messages`;
+      case "ja":
+        return `メッセージ`;
+      case "ko":
+        return `메시지`;
+      case "pt-BR":
+        return `Mensagens`;
+      case "ru":
+        return `Сообщения`;
+      case "vi":
+        return `Tin nhắn`;
+      case "zh-Hans":
+        return `消息`;
+      case "zh-Hant":
+        return `訊息`;
+      case "en-XA":
+        return `[Ṁéššáĝéš ~~~]`;
+      case "ar-XB":
+        return `‮Messages‬`;
+    }
+    return `Messages`;
+  }
+  function cardPageMissing(input2) {
+    const questions = input2.questions;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أجب أولًا عن الأسئلة المطلوبة: ${questions}`;
+      case "de":
+        return `Beantworte zuerst die Pflichtfragen: ${questions}`;
+      case "es":
+        return `Responde primero las preguntas obligatorias: ${questions}`;
+      case "fr":
+        return `Répondez d’abord aux questions obligatoires : ${questions}`;
+      case "ja":
+        return `先に必須の質問に回答してください: ${questions}`;
+      case "ko":
+        return `먼저 필수 질문에 답하세요: ${questions}`;
+      case "pt-BR":
+        return `Responda primeiro às perguntas obrigatórias: ${questions}`;
+      case "ru":
+        return `Сначала ответьте на обязательные вопросы: ${questions}`;
+      case "vi":
+        return `Hãy trả lời các câu hỏi bắt buộc trước: ${questions}`;
+      case "zh-Hans":
+        return `请先回答必答问题：${questions}`;
+      case "zh-Hant":
+        return `請先回答必答問題：${questions}`;
+      case "en-XA":
+        return `[Åñšŵéŕ ţĥé ŕéǫûîŕéð ǫûéšţîöñš ƒîŕšţ: ${questions} ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Answer the required questions first: ‬${questions}`;
+    }
+    return `Answer the required questions first: ${questions}`;
   }
   function cardPageNoteClosedMark() {
     switch (currentLanguage()) {
@@ -32874,6 +33126,412 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This device cannot open the page’s address.‬`;
     }
     return `This device cannot open the page’s address.`;
+  }
+  function cardPageOpensScreen(input2) {
+    const screen = input2.screen;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يفتح التطبيق ${screen} لهذا.`;
+      case "de":
+        return `Die App öffnet dafür ${screen}.`;
+      case "es":
+        return `La app abre ${screen} para esto.`;
+      case "fr":
+        return `L’application ouvre ${screen} pour cela.`;
+      case "ja":
+        return `これはアプリの${screen}で開きます。`;
+      case "ko":
+        return `앱에서 ${screen}(을)를 엽니다.`;
+      case "pt-BR":
+        return `O app abre ${screen} para isso.`;
+      case "ru":
+        return `Приложение откроет для этого ${screen}.`;
+      case "vi":
+        return `Ứng dụng sẽ mở ${screen} cho việc này.`;
+      case "zh-Hans":
+        return `应用会为此打开${screen}。`;
+      case "zh-Hant":
+        return `應用程式會為此開啟${screen}。`;
+      case "en-XA":
+        return `[Ţĥé áþþ öþéñš ${screen} ƒöŕ ţĥîš. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The app opens ‬${screen}‮ for this.‬`;
+    }
+    return `The app opens ${screen} for this.`;
+  }
+  function cardPagePhoneNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح Infinitary على هاتف الموافقة، ثم اضغط «أرسل إلى هاتفك» مرة أخرى.`;
+      case "de":
+        return `Öffne Infinitary auf deinem Genehmigungstelefon und drücke dann erneut An dein Telefon senden.`;
+      case "es":
+        return `Abre Infinitary en tu teléfono de aprobación y vuelve a pulsar Enviar a tu teléfono.`;
+      case "fr":
+        return `Ouvrez Infinitary sur votre téléphone d’approbation, puis appuyez de nouveau sur Envoyer à votre téléphone.`;
+      case "ja":
+        return `承認用のスマートフォンで Infinitary を開き、もう一度「スマートフォンに送る」を押してください。`;
+      case "ko":
+        return `승인용 휴대전화에서 Infinitary를 연 다음 휴대전화로 보내기를 다시 누르세요.`;
+      case "pt-BR":
+        return `Abra o Infinitary no telefone de aprovação e pressione Enviar ao seu telefone novamente.`;
+      case "ru":
+        return `Откройте Infinitary на телефоне для подтверждений и снова нажмите «Отправить на телефон».`;
+      case "vi":
+        return `Mở Infinitary trên điện thoại phê duyệt rồi bấm lại Gửi đến điện thoại.`;
+      case "zh-Hans":
+        return `请在用于批准的手机上打开 Infinitary，然后再次按“发送到手机”。`;
+      case "zh-Hant":
+        return `請在用於核准的手機上開啟 Infinitary，然後再次按「傳送到手機」。`;
+      case "en-XA":
+        return `[Öþéñ Îñƒîñîţáŕý öñ ýöûŕ áþþŕöṽîñĝ þĥöñé, ţĥéñ þŕéšš Šéñð ţö ýöûŕ þĥöñé áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Infinitary on your approving phone, then press Send to your phone again.‬`;
+    }
+    return `Open Infinitary on your approving phone, then press Send to your phone again.`;
+  }
+  function cardPagePhoneSend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل إلى هاتفك`;
+      case "de":
+        return `An dein Telefon senden`;
+      case "es":
+        return `Enviar a tu teléfono`;
+      case "fr":
+        return `Envoyer à votre téléphone`;
+      case "ja":
+        return `スマートフォンに送る`;
+      case "ko":
+        return `휴대전화로 보내기`;
+      case "pt-BR":
+        return `Enviar ao seu telefone`;
+      case "ru":
+        return `Отправить на телефон`;
+      case "vi":
+        return `Gửi đến điện thoại`;
+      case "zh-Hans":
+        return `发送到手机`;
+      case "zh-Hant":
+        return `傳送到手機`;
+      case "en-XA":
+        return `[Šéñð ţö ýöûŕ þĥöñé ~~~~~~]`;
+      case "ar-XB":
+        return `‮Send to your phone‬`;
+    }
+    return `Send to your phone`;
+  }
+  function cardPagePhoneSent(input2) {
+    const phone = input2.phone;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُرسلت إلى ${phone}. وافق عليها هناك.`;
+      case "de":
+        return `An ${phone} gesendet. Genehmige es dort.`;
+      case "es":
+        return `Enviado a ${phone}. Apruébalo allí.`;
+      case "fr":
+        return `Envoyé à ${phone}. Approuvez-le là-bas.`;
+      case "ja":
+        return `${phone} に送りました。そこで承認してください。`;
+      case "ko":
+        return `${phone}(으)로 보냈습니다. 거기에서 승인하세요.`;
+      case "pt-BR":
+        return `Enviado para ${phone}. Aprove lá.`;
+      case "ru":
+        return `Отправлено на ${phone}. Подтвердите там.`;
+      case "vi":
+        return `Đã gửi đến ${phone}. Hãy phê duyệt ở đó.`;
+      case "zh-Hans":
+        return `已发送到 ${phone}。请在那里批准。`;
+      case "zh-Hant":
+        return `已傳送到 ${phone}。請在那裡核准。`;
+      case "en-XA":
+        return `[Šéñţ ţö ${phone}. Åþþŕöṽé îţ ţĥéŕé. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sent to ‬${phone}‮. Approve it there.‬`;
+    }
+    return `Sent to ${phone}. Approve it there.`;
+  }
+  function cardPagePhoneWhy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتم الموافقة على الأسرار من هاتفك لا من هذه الصفحة.`;
+      case "de":
+        return `Geheimnisse werden auf deinem Telefon genehmigt, nicht auf dieser Seite.`;
+      case "es":
+        return `Los secretos se aprueban en tu teléfono, no en esta página.`;
+      case "fr":
+        return `Les secrets s’approuvent sur votre téléphone, pas sur cette page.`;
+      case "ja":
+        return `シークレットはこのページではなくスマートフォンで承認します。`;
+      case "ko":
+        return `비밀은 이 페이지가 아니라 휴대전화에서 승인합니다.`;
+      case "pt-BR":
+        return `Segredos são aprovados no seu telefone, não nesta página.`;
+      case "ru":
+        return `Секреты подтверждаются на телефоне, а не на этой странице.`;
+      case "vi":
+        return `Bí mật được phê duyệt trên điện thoại của bạn, không phải trên trang này.`;
+      case "zh-Hans":
+        return `密钥在手机上批准，而不是在此页面上。`;
+      case "zh-Hant":
+        return `密鑰在手機上核准，而不是在此頁面上。`;
+      case "en-XA":
+        return `[Šéçŕéţš áŕé áþþŕöṽéð öñ ýöûŕ þĥöñé, ñöţ öñ ţĥîš þáĝé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Secrets are approved on your phone, not on this page.‬`;
+    }
+    return `Secrets are approved on your phone, not on this page.`;
+  }
+  function cardPageRefused(input2) {
+    const reason = input2.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يحدث شيء. ${reason}`;
+      case "de":
+        return `Nichts ist passiert. ${reason}`;
+      case "es":
+        return `No ocurrió nada. ${reason}`;
+      case "fr":
+        return `Rien ne s’est passé. ${reason}`;
+      case "ja":
+        return `何も起こりませんでした。${reason}`;
+      case "ko":
+        return `아무 일도 일어나지 않았습니다. ${reason}`;
+      case "pt-BR":
+        return `Nada aconteceu. ${reason}`;
+      case "ru":
+        return `Ничего не произошло. ${reason}`;
+      case "vi":
+        return `Không có gì xảy ra. ${reason}`;
+      case "zh-Hans":
+        return `什么都没有发生。${reason}`;
+      case "zh-Hant":
+        return `什麼都沒有發生。${reason}`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ĥáþþéñéð. ${reason} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing happened. ‬${reason}`;
+    }
+    return `Nothing happened. ${reason}`;
+  }
+  function cardPageReplySend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أرسل الرد`;
+      case "de":
+        return `Antwort senden`;
+      case "es":
+        return `Enviar respuesta`;
+      case "fr":
+        return `Envoyer la réponse`;
+      case "ja":
+        return `返信を送る`;
+      case "ko":
+        return `답장 보내기`;
+      case "pt-BR":
+        return `Enviar resposta`;
+      case "ru":
+        return `Отправить ответ`;
+      case "vi":
+        return `Gửi trả lời`;
+      case "zh-Hans":
+        return `发送回复`;
+      case "zh-Hant":
+        return `傳送回覆`;
+      case "en-XA":
+        return `[Šéñð ŕéþļý ~~~~]`;
+      case "ar-XB":
+        return `‮Send reply‬`;
+    }
+    return `Send reply`;
+  }
+  function cardPageRisk() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المخاطر`;
+      case "de":
+        return `Risiko`;
+      case "es":
+        return `Riesgo`;
+      case "fr":
+        return `Risque`;
+      case "ja":
+        return `リスク`;
+      case "ko":
+        return `위험`;
+      case "pt-BR":
+        return `Risco`;
+      case "ru":
+        return `Риск`;
+      case "vi":
+        return `Rủi ro`;
+      case "zh-Hans":
+        return `风险`;
+      case "zh-Hant":
+        return `風險`;
+      case "en-XA":
+        return `[Ŕîšķ ~~]`;
+      case "ar-XB":
+        return `‮Risk‬`;
+    }
+    return `Risk`;
+  }
+  function cardPageScreenBrowser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصفح المهمة`;
+      case "de":
+        return `den Browser der Aufgabe`;
+      case "es":
+        return `el navegador de la tarea`;
+      case "fr":
+        return `le navigateur de la tâche`;
+      case "ja":
+        return `タスクのブラウザー`;
+      case "ko":
+        return `작업의 브라우저`;
+      case "pt-BR":
+        return `o navegador da tarefa`;
+      case "ru":
+        return `браузер задачи`;
+      case "vi":
+        return `trình duyệt của tác vụ`;
+      case "zh-Hans":
+        return `任务的浏览器`;
+      case "zh-Hant":
+        return `任務的瀏覽器`;
+      case "en-XA":
+        return `[ţĥé ţášķ’š ƀŕöŵšéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮the task’s browser‬`;
+    }
+    return `the task’s browser`;
+  }
+  function cardPageScreenSubscriptions() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاشتراكات`;
+      case "de":
+        return `Abonnements`;
+      case "es":
+        return `Suscripciones`;
+      case "fr":
+        return `Abonnements`;
+      case "ja":
+        return `サブスクリプション`;
+      case "ko":
+        return `구독`;
+      case "pt-BR":
+        return `Assinaturas`;
+      case "ru":
+        return `Подписки`;
+      case "vi":
+        return `Gói đăng ký`;
+      case "zh-Hans":
+        return `订阅`;
+      case "zh-Hant":
+        return `訂閱`;
+      case "en-XA":
+        return `[Šûƀšçŕîþţîöñš ~~~~~]`;
+      case "ar-XB":
+        return `‮Subscriptions‬`;
+    }
+    return `Subscriptions`;
+  }
+  function cardPageSteps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت وحدك من يمكنه القيام بهذا`;
+      case "de":
+        return `Das kannst nur du tun`;
+      case "es":
+        return `Solo tú puedes hacer esto`;
+      case "fr":
+        return `Vous seul pouvez faire cela`;
+      case "ja":
+        return `あなただけができること`;
+      case "ko":
+        return `직접 해야만 하는 일`;
+      case "pt-BR":
+        return `Só você pode fazer isto`;
+      case "ru":
+        return `Только вы можете это сделать`;
+      case "vi":
+        return `Chỉ bạn làm được những việc này`;
+      case "zh-Hans":
+        return `只有你能完成的事项`;
+      case "zh-Hant":
+        return `只有你能完成的事項`;
+      case "en-XA":
+        return `[Öñļý ýöû çáñ ðö ţĥéšé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Only you can do these‬`;
+    }
+    return `Only you can do these`;
+  }
+  function cardPageWaiting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه البطاقة مؤجلة أو غير معروضة الآن، لذلك لا يوجد ما تقرره بعد.`;
+      case "de":
+        return `Diese Karte ist zurückgestellt oder gerade nicht sichtbar, daher ist noch nichts zu entscheiden.`;
+      case "es":
+        return `Esta tarjeta está aplazada o no está visible ahora, así que todavía no hay nada que decidir.`;
+      case "fr":
+        return `Cette carte est reportée ou n’est pas affichée pour le moment, il n’y a donc encore rien à décider.`;
+      case "ja":
+        return `このカードは保留中か今は表示されていないため、まだ決めることはありません。`;
+      case "ko":
+        return `이 카드는 미뤄졌거나 지금 표시되지 않아 아직 결정할 것이 없습니다.`;
+      case "pt-BR":
+        return `Este cartão foi adiado ou não está em exibição agora, então ainda não há nada a decidir.`;
+      case "ru":
+        return `Эта карточка отложена или сейчас не показана, так что решать пока нечего.`;
+      case "vi":
+        return `Thẻ này đang được hoãn hoặc chưa hiển thị nên chưa có gì để quyết định.`;
+      case "zh-Hans":
+        return `此卡片已推迟或当前未显示，暂时无需决定。`;
+      case "zh-Hant":
+        return `此卡片已延後或目前未顯示，暫時無需決定。`;
+      case "en-XA":
+        return `[Ţĥîš çáŕð îš þûţ öƒƒ öŕ ñöţ ûþ ŕîĝĥţ ñöŵ, šö ţĥéŕé îš ñöţĥîñĝ ţö ðéçîðé ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card is put off or not up right now, so there is nothing to decide yet.‬`;
+    }
+    return `This card is put off or not up right now, so there is nothing to decide yet.`;
+  }
+  function cardPageWebView() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `افتح عرض الويب`;
+      case "de":
+        return `Webansicht öffnen`;
+      case "es":
+        return `Abrir la vista web`;
+      case "fr":
+        return `Ouvrir la vue web`;
+      case "ja":
+        return `ウェブビューを開く`;
+      case "ko":
+        return `웹 보기 열기`;
+      case "pt-BR":
+        return `Abrir a visualização web`;
+      case "ru":
+        return `Открыть веб-версию`;
+      case "vi":
+        return `Mở chế độ xem web`;
+      case "zh-Hans":
+        return `打开网页视图`;
+      case "zh-Hant":
+        return `開啟網頁檢視`;
+      case "en-XA":
+        return `[Öþéñ ţĥé ŵéƀ ṽîéŵ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the web view‬`;
+    }
+    return `Open the web view`;
   }
   function cardPastMark() {
     switch (currentLanguage()) {
@@ -37940,6 +38598,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show thread, author working‬`;
     }
     return `Show thread, author working`;
+  }
+  function cardThreadFromCardPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من صفحة البطاقات`;
+      case "de":
+        return `Von der Kartenseite`;
+      case "es":
+        return `Desde la página de tarjetas`;
+      case "fr":
+        return `Depuis la page de cartes`;
+      case "ja":
+        return `カードページから`;
+      case "ko":
+        return `카드 페이지에서`;
+      case "pt-BR":
+        return `Da página de cartões`;
+      case "ru":
+        return `Со страницы карточек`;
+      case "vi":
+        return `Từ trang thẻ`;
+      case "zh-Hans":
+        return `来自卡片页面`;
+      case "zh-Hant":
+        return `來自卡片頁面`;
+      case "en-XA":
+        return `[Ƒŕöɱ ţĥé çáŕð þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮From the card page‬`;
+    }
+    return `From the card page`;
   }
   function cardThreadFromCommand(input2) {
     const command = input2.command;
@@ -191934,6 +192623,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `when not typing`;
   }
+  function shellLastTurnFromCardPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من صفحة البطاقات`;
+      case "de":
+        return `Von der Kartenseite`;
+      case "es":
+        return `Desde la página de tarjetas`;
+      case "fr":
+        return `Depuis la page de cartes`;
+      case "ja":
+        return `カードページから`;
+      case "ko":
+        return `카드 페이지에서`;
+      case "pt-BR":
+        return `Da página de cartões`;
+      case "ru":
+        return `Со страницы карточек`;
+      case "vi":
+        return `Từ trang thẻ`;
+      case "zh-Hans":
+        return `来自卡片页面`;
+      case "zh-Hant":
+        return `來自卡片頁面`;
+      case "en-XA":
+        return `[Ƒŕöɱ ţĥé çáŕð þáĝé ~~~~~~]`;
+      case "ar-XB":
+        return `‮From the card page‬`;
+    }
+    return `From the card page`;
+  }
   function shellLastTurnFromCommand(input2) {
     const command = input2.command;
     switch (currentLanguage()) {
@@ -209847,13 +210567,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardOverlayHide,
     cardOverlayNothing,
     cardOverlayOpensWindow,
+    cardPageChanged,
+    cardPageClosedChose,
+    cardPageClosedOther,
+    cardPageDone,
+    cardPageDoneWhen,
     cardPageEnd,
+    cardPageFailed,
+    cardPageMessages,
+    cardPageMissing,
     cardPageNoteClosedMark,
     cardPageNoteLead,
     cardPageNoteMeta,
     cardPageNoteTitle,
     cardPageOpen,
     cardPageOpenRefused,
+    cardPageOpensScreen,
+    cardPagePhoneNone,
+    cardPagePhoneSend,
+    cardPagePhoneSent,
+    cardPagePhoneWhy,
+    cardPageRefused,
+    cardPageReplySend,
+    cardPageRisk,
+    cardPageScreenBrowser,
+    cardPageScreenSubscriptions,
+    cardPageSteps,
+    cardPageWaiting,
+    cardPageWebView,
     cardPastMark,
     cardPastMeta,
     cardPastPictures,
@@ -209995,6 +210736,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardThreadCount,
     cardThreadCue,
     cardThreadCueWorking,
+    cardThreadFromCardPage,
     cardThreadFromCommand,
     cardThreadJumpLatest,
     cardThreadJumpNew,
@@ -214604,6 +215346,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellGateWhere,
     shellKeyReminderHint,
     shellKeyReminderNotTyping,
+    shellLastTurnFromCardPage,
     shellLastTurnFromCommand,
     shellLastTurnPictureOnly,
     shellLastTurnRevert,
@@ -215861,13 +216604,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardOverlayHide": [],
     "cardOverlayNothing": [],
     "cardOverlayOpensWindow": [],
+    "cardPageChanged": [],
+    "cardPageClosedChose": ["label"],
+    "cardPageClosedOther": [],
+    "cardPageDone": ["choice"],
+    "cardPageDoneWhen": ["criterion"],
     "cardPageEnd": [],
+    "cardPageFailed": [],
+    "cardPageMessages": [],
+    "cardPageMissing": ["questions"],
     "cardPageNoteClosedMark": [],
     "cardPageNoteLead": [],
     "cardPageNoteMeta": [],
     "cardPageNoteTitle": ["title"],
     "cardPageOpen": [],
     "cardPageOpenRefused": [],
+    "cardPageOpensScreen": ["screen"],
+    "cardPagePhoneNone": [],
+    "cardPagePhoneSend": [],
+    "cardPagePhoneSent": ["phone"],
+    "cardPagePhoneWhy": [],
+    "cardPageRefused": ["reason"],
+    "cardPageReplySend": [],
+    "cardPageRisk": [],
+    "cardPageScreenBrowser": [],
+    "cardPageScreenSubscriptions": [],
+    "cardPageSteps": [],
+    "cardPageWaiting": [],
+    "cardPageWebView": [],
     "cardPastMark": [],
     "cardPastMeta": [],
     "cardPastPictures": ["count", "names"],
@@ -216009,6 +216773,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardThreadCount": ["count"],
     "cardThreadCue": ["count"],
     "cardThreadCueWorking": [],
+    "cardThreadFromCardPage": [],
     "cardThreadFromCommand": ["command"],
     "cardThreadJumpLatest": [],
     "cardThreadJumpNew": ["count"],
@@ -220618,6 +221383,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellGateWhere": [],
     "shellKeyReminderHint": [],
     "shellKeyReminderNotTyping": [],
+    "shellLastTurnFromCardPage": [],
     "shellLastTurnFromCommand": ["command"],
     "shellLastTurnPictureOnly": [],
     "shellLastTurnRevert": [],
@@ -224238,10 +225004,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const SPELLINGS = ["fm", "inf"];
   const OWN_SPELLING = "inf";
   const THROUGH_THE_COMMAND = "command";
+  const THROUGH_THE_PAGE = "page";
   const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
   const CONNECTOR_PREFIX = "connector:";
   const throughSchema = union([
     literal(THROUGH_THE_COMMAND),
+    literal(THROUGH_THE_PAGE),
     string().startsWith(CONNECTOR_PREFIX).refine((value) => CONNECTOR_NAME.test(value.slice(CONNECTOR_PREFIX.length)))
   ]);
   function isReadyDecision(card) {

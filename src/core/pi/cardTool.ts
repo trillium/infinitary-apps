@@ -1502,8 +1502,8 @@ export function closeCardToolFor(mode?: AppToolWordsMode) {
 
 export const GATHER_CARDS_TOOL_NAME = "gather_cards";
 
-/** The limits of each field, read from the schema the work request is checked with, so they have one source. */
-const GATHER_LIMITS = z.toJSONSchema(gatherCardsInputSchema).properties ?? {};
+/** Each field as the work request's own schema has it, so its bounds have one source. */
+const GATHER_SCHEMA = z.toJSONSchema(gatherCardsInputSchema).properties ?? {};
 
 export function gatherCardsToolDescription(mode?: AppToolWordsMode): string {
   // i18n-exempt: served to the model, never shown to a person
@@ -1526,9 +1526,9 @@ export function gatherCardsToolFor(mode?: AppToolWordsMode) {
     label: "Gather cards",
     description: gatherCardsToolDescription(mode),
     parameters: Type.Object({
-      card_ids: Type.Unsafe<string[]>(GATHER_LIMITS.cardIds as object),
-      title: Type.Unsafe<string>(GATHER_LIMITS.title as object),
-      why: Type.Optional(Type.Unsafe<string>(GATHER_LIMITS.why as object)),
+      card_ids: Type.Unsafe<string[]>(GATHER_SCHEMA.cardIds as object),
+      title: Type.Unsafe<string>(GATHER_SCHEMA.title as object),
+      why: Type.Optional(Type.Unsafe<string>(GATHER_SCHEMA.why as object)),
     }),
     bind: ({ onGatherCards }) =>
       onGatherCards &&

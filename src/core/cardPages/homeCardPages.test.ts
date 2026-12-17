@@ -7,6 +7,7 @@ import { cardPageNoteId } from "@shared/cardPages";
 import { describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { Screens } from "../devices/screens";
 import { startHomeCardPages } from "./homeCardPages";
 
 fakeCrewTimersEachTest();
@@ -28,7 +29,10 @@ function started() {
     cardStore: h.cardStore,
     supervisor: h.supervisor,
     ticker: { now: () => 5_000, register: () => () => {} },
-  });
+    screens: new Screens({ devices: () => [], now: () => 5_000, send: () => {} }),
+    secrets: () => ({ approvingDevices: () => [] }),
+    host: {},
+  }).cardPages;
   pages.serveWith({ address: (id, key) => `http://127.0.0.1:9/p/${id}#${key}` });
   return { h, pages };
 }

@@ -79,6 +79,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     CARD_PAGE_MAX_CARDS: record("gather the cards in more than one page, one per call"),
     CARD_PAGE_TITLE_MAX: record("the refusal names the length; give a shorter title"),
     CARD_PAGE_WHY_MAX: record("the refusal names the length; say it in one shorter line"),
+    CARD_PAGE_MAX_LIVE: record(
+      "a ninth page is refused with words to end one by deciding its cards or to wait for one to expire",
+    ),
   },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(

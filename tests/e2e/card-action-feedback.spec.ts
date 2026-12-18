@@ -10,6 +10,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { keptRefFor } from "../../src/core/workspace/workspaceService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
+import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { pastePictures } from "./prompt";
 import { feedLineOf, taskKey } from "./rails";
@@ -686,6 +687,28 @@ test("a choice moves to the next card at once, and a choice not taken comes back
         before,
       );
       expect(await listed()).toContain("closed-launch-choice");
+    });
+
+    // The captain's fork direction: a feature they ask for ships behind a setting, on by default.
+    await test.step("turned off in Appearance, a choice waits on its card until its answer", async () => {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      const leaves = page.locator('[data-setting="choice-leaves-at-once"]').getByRole("switch");
+      await expect(leaves).toHaveAttribute("aria-checked", "true");
+      await leaves.click();
+      await expect(leaves).toHaveAttribute("aria-checked", "false");
+      await leaveSettings(page);
+      await showCard(page, NOTES_TITLE);
+      await holdChoice(app);
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
+      await expect.poll(() => heldCalls(app)).toBe(1);
+      await expect(shownCard(page, NOTES_TITLE)).toBeVisible();
+      await expect(page.getByRole("button", { name: "Working...", exact: true })).toBeDisabled();
+      await stagePrepared(page);
+      await page.screenshot({ path: test.info().outputPath("choice-waits-switch-off.png") });
+      await answerChoice(app, false);
+      await expect.poll(listed).not.toContain("release-notes");
+      await expectNoCard(page, NOTES_TITLE);
     });
   } finally {
     await launched.close();

@@ -1137,6 +1137,41 @@ describe("card action receipts", () => {
         note: "The first mate's computer is out of reach.",
       });
     });
+
+    // The captain's fork direction: each feature they ask for ships behind a setting, on by
+    // default. Appearance's switch turned off keeps every press on its card until its answer.
+    it("keeps a choice and a note's press on their card until the answer while Appearance's switch is off", async () => {
+      useShellStore.setState({ choiceLeavesAtOnce: false });
+      const ipc = twoCards();
+      const sent = useShellStore
+        .getState()
+        .actOnCard("choice", "go", "chrome", undefined, async () => undefined);
+      await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+      expect(shownId()).toBe("choice");
+      expect(useShellStore.getState().pendingCardActions).toEqual({ choice: { actionId: "go" } });
+      ipc.resolve();
+      await sent;
+      expect(drawnIds()).toEqual(["next"]);
+
+      const note = card({ id: "note", status: "ready", body: "The release went out." });
+      let done: () => void = () => {};
+      const noteDone = vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            done = resolve;
+          }),
+      );
+      vi.stubGlobal("window", { infinitary: { cards: { noteDone } } });
+      useShellStore.getState().applyCards([note, next]);
+      useShellStore.getState().focusCard("note");
+      const pressed = useShellStore.getState().pressNote("note");
+      await vi.waitFor(() => expect(noteDone).toHaveBeenCalledTimes(1));
+      expect(shownId()).toBe("note");
+      expect(useShellStore.getState().pendingCardActions.note).toBeDefined();
+      done();
+      await pressed;
+      expect(useShellStore.getState().pendingCardActions).toEqual({});
+    });
   });
 });
 

@@ -56,6 +56,8 @@
   "settingsAppearanceCardSizeDescription": "Choose how cards open. You can still resize each card.",
   "settingsAppearanceCardUsual": "Usual",
   "settingsAppearanceCardWide": "Wide",
+  "settingsAppearanceChoiceLeavesAtOnce": "Move to the next card as soon as you choose",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.",
   "settingsAppearanceCrewGroupedByComputer": "Crew animation grouped by computer",
   "settingsAppearanceCrewGroupedByProject": "Crew animation grouped by project",
   "settingsAppearanceCrewGrouping": "Group crew animation by project",

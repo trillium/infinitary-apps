@@ -16,6 +16,7 @@
   "panelChangeAutomationPauseAll": "暫停所有自動化",
   "panelChangeAutomationState": "暫停或恢復自動化",
   "panelChangeCardSize": "卡片大小",
+  "panelChangeChoiceLeavesAtOnce": "選擇後立即前往下一張卡片",
   "panelChangeCopyStop": "停止在另一台電腦上保留副本",
   "panelChangeCostLimit": "任務何時在多花之前詢問",
   "panelChangeCrewGrouping": "按專案分組船員動畫",

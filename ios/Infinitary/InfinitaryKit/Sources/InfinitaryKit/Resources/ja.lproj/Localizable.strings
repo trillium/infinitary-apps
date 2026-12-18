@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
 "panelChangeCardSize" = "カードのサイズ";
+"panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
 "panelChangeCostLimit" = "タスクが追加の支出前に確認するタイミング";
 "panelChangeCrewGrouping" = "クルーのアニメーションをプロジェクトごとにまとめる";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。";
 "settingsAppearanceCardUsual" = "通常";
 "settingsAppearanceCardWide" = "ワイド";
+"settingsAppearanceChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。";
 "settingsAppearanceCrewGroupedByComputer" = "乗組員のアニメーションをコンピューターごとにまとめました";
 "settingsAppearanceCrewGroupedByProject" = "乗組員のアニメーションをプロジェクトごとにまとめました";
 "settingsAppearanceCrewGrouping" = "乗組員のアニメーションをプロジェクトごとにまとめる";

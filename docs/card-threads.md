@@ -518,6 +518,7 @@ Cancellation and terminal session failure retire the task's open cards through `
 ## A choice leaves at once
 
 The captain asked that a choice move them to the next card at once and run in the background, and that a choice which fails come back.
+Appearance's "Move to the next card as soon as you choose" switch (`choiceLeavesAtOnce`, on unless its own `choice-leaves-at-once` row keeps it off: `docs/saved-data-compatibility.md`, "A choice leaving at once") turns it on; off, every footer choice and a note's own button wait on their card for the answer, reading Working..., as a choice that opens something does, and the first mate can read and turn it.
 A footer choice leaves the stack as it is sent, and the next card comes up by the stack's own rule (`leaveForChoice` in `src/renderer/src/app/stackActions.ts`).
 The checks the window runs before it sends, such as a required question still unanswered, keep the card in place as before, so only the answer is left when it goes.
 The window keeps the choice as a `choose` intent of the shared intent table (`src/shared/intents.ts`), which folds the card out of every owner list that still names it; an accepted choice stays gone until the owner's next list drops the card.
@@ -529,7 +530,7 @@ Open the page on a card page's note hands its address to the device's own browse
 The card overlay keeps its panel until the last card's choice is accepted (`stackEmptied` in `src/renderer/src/app/stack.ts`), so a refusal there still has a card to come back to.
 The phone predicts a choice the same way (`docs/ios.md`, "Changes show at the tap").
 The window's draft of the card stays while its choice is on its way (`src/renderer/src/app/cardDrafts.ts`), so words not yet sent to the first mate's computer come back with it.
-`cardActions.test.ts` owns the leave, the kick-back and the choices that wait, `cardDrafts.test.ts` the kept draft, `stackEmptied.test.ts` the overlay's empty stack, and `card-action-feedback.spec.ts` drives the leave and the kick-back through the real core, a real refusal included.
+`cardActions.test.ts` owns the leave, the kick-back, the choices that wait and the switch turned off, `cardDrafts.test.ts` the kept draft, `stackEmptied.test.ts` the overlay's empty stack, and `card-action-feedback.spec.ts` drives the leave and the kick-back through the real core, a real refusal included.
 
 ## Tests
 

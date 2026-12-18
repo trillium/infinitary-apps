@@ -482,10 +482,15 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       let held = source === "chrome" && collect ? heldIn(cardId) : undefined;
       if (held && !heldCanGo(cardId, held)) return;
       // A footer choice that opens nothing here leaves as it is sent, its
-      // answer coming while the next card is up. A body's own button waits:
-      // its script reads the answer (docs/card-threads.md, "A choice leaves
-      // at once").
-      const leavesAtOnce = source === "chrome" && chosen !== undefined && !waitsForAnswer(chosen);
+      // answer coming while the next card is up, unless Appearance's switch
+      // keeps every card up until its answer. A body's own button waits: its
+      // script reads the answer (docs/card-threads.md, "A choice leaves at
+      // once").
+      const leavesAtOnce =
+        get().choiceLeavesAtOnce &&
+        source === "chrome" &&
+        chosen !== undefined &&
+        !waitsForAnswer(chosen);
       let leaving: ChoiceIntent | undefined;
       const request = { actionId };
       const submission = submissionFor(mounted, input);
@@ -755,7 +760,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         const carried = held && marked ? await carriedOf(marked, held) : undefined;
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
         // The note leaves as its press goes, as a choice does.
-        leaving = get().leaveForChoice(cardId, "close");
+        if (get().choiceLeavesAtOnce) leaving = get().leaveForChoice(cardId, "close");
         await window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words);
         if (leaving) get().settleChoice(leaving, true);
         if (held) forgetMarked(cardId, []);

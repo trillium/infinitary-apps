@@ -16,6 +16,7 @@
   "panelChangeAutomationPauseAll": "Pausar todas las automatizaciones",
   "panelChangeAutomationState": "Pausar o reanudar una automatización",
   "panelChangeCardSize": "Tamaño de las tarjetas",
+  "panelChangeChoiceLeavesAtOnce": "Pasar a la siguiente tarjeta en cuanto eliges",
   "panelChangeCopyStop": "Dejar de guardar una copia en otra computadora",
   "panelChangeCostLimit": "Cuándo una tarea pregunta antes de gastar más",
   "panelChangeCrewGrouping": "Agrupar la animación de la tripulación por proyecto",

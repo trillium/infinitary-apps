@@ -54,6 +54,8 @@
   "settingsAppearanceCardSizeDescription": "选择卡片打开时的大小。你仍可以单独调整每张卡片的大小。",
   "settingsAppearanceCardUsual": "常规",
   "settingsAppearanceCardWide": "宽",
+  "settingsAppearanceChoiceLeavesAtOnce": "选择后立即转到下一张卡片",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。",
   "settingsAppearanceCrewGroupedByComputer": "船员动画已按电脑分组",
   "settingsAppearanceCrewGroupedByProject": "船员动画已按项目分组",
   "settingsAppearanceCrewGrouping": "按项目分组船员动画",

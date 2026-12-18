@@ -3467,6 +3467,7 @@
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
+    <string name="panelChangeChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>
     <string name="panelChangeCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>
@@ -5555,6 +5556,8 @@
     <string name="settingsAppearanceCardSizeDescription">اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.</string>
     <string name="settingsAppearanceCardUsual">عادي</string>
     <string name="settingsAppearanceCardWide">عريض</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">جُمّعت رسوم الطاقم المتحركة حسب الحاسوب</string>
     <string name="settingsAppearanceCrewGroupedByProject">جُمّعت رسوم الطاقم المتحركة حسب المشروع</string>
     <string name="settingsAppearanceCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>

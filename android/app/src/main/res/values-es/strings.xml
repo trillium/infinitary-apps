@@ -3158,6 +3158,7 @@
     <string name="panelChangeAutomationPauseAll">Pausar todas las automatizaciones</string>
     <string name="panelChangeAutomationState">Pausar o reanudar una automatización</string>
     <string name="panelChangeCardSize">Tamaño de las tarjetas</string>
+    <string name="panelChangeChoiceLeavesAtOnce">Pasar a la siguiente tarjeta en cuanto eliges</string>
     <string name="panelChangeCopyStop">Dejar de guardar una copia en otra computadora</string>
     <string name="panelChangeCostLimit">Cuándo una tarea pregunta antes de gastar más</string>
     <string name="panelChangeCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>
@@ -5012,6 +5013,8 @@
     <string name="settingsAppearanceCardSizeDescription">Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.</string>
     <string name="settingsAppearanceCardUsual">Habitual</string>
     <string name="settingsAppearanceCardWide">Ancha</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">Pasar a la siguiente tarjeta en cuanto eliges</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animación de la tripulación agrupada por computadora</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animación de la tripulación agrupada por proyecto</string>
     <string name="settingsAppearanceCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>

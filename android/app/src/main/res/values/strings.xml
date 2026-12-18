@@ -3055,6 +3055,7 @@
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
     <string name="panelChangeCardSize">Card size</string>
+    <string name="panelChangeChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
     <string name="panelChangeCostLimit">When a task asks before it spends more</string>
     <string name="panelChangeCrewGrouping">Group the crew animation by project</string>
@@ -4831,6 +4832,8 @@
     <string name="settingsAppearanceCardSizeDescription">Choose how cards open. You can still resize each card.</string>
     <string name="settingsAppearanceCardUsual">Usual</string>
     <string name="settingsAppearanceCardWide">Wide</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew animation grouped by computer</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew animation grouped by project</string>
     <string name="settingsAppearanceCrewGrouping">Group crew animation by project</string>

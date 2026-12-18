@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "Alle Automatisierungen pausieren";
 "panelChangeAutomationState" = "Automatisierung pausieren oder fortsetzen";
 "panelChangeCardSize" = "Kartengröße";
+"panelChangeChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
 "panelChangeCostLimit" = "Wann eine Aufgabe fragt, bevor sie mehr ausgibt";
 "panelChangeCrewGrouping" = "Crew-Animation nach Projekt gruppieren";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "Wähle, wie Karten sich öffnen. Du kannst die Größe jeder Karte trotzdem ändern.";
 "settingsAppearanceCardUsual" = "Normal";
 "settingsAppearanceCardWide" = "Breit";
+"settingsAppearanceChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.";
 "settingsAppearanceCrewGroupedByComputer" = "Crew-Animation nach Computer gruppiert";
 "settingsAppearanceCrewGroupedByProject" = "Crew-Animation nach Projekt gruppiert";
 "settingsAppearanceCrewGrouping" = "Crew-Animation nach Projekt gruppieren";

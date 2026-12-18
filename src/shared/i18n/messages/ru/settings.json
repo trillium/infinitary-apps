@@ -60,6 +60,8 @@
   "settingsAppearanceCardSizeDescription": "Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.",
   "settingsAppearanceCardUsual": "Обычный",
   "settingsAppearanceCardWide": "Широкий",
+  "settingsAppearanceChoiceLeavesAtOnce": "Сразу переходить к следующей карточке после выбора",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.",
   "settingsAppearanceCrewGroupedByComputer": "Анимация экипажа сгруппирована по компьютерам",
   "settingsAppearanceCrewGroupedByProject": "Анимация экипажа сгруппирована по проектам",
   "settingsAppearanceCrewGrouping": "Группировать анимацию экипажа по проектам",

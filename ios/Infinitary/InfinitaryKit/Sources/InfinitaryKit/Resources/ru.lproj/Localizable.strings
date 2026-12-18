@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
 "panelChangeCardSize" = "Размер карточек";
+"panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
 "panelChangeCostLimit" = "Когда задача спрашивает, прежде чем потратить больше";
 "panelChangeCrewGrouping" = "Группировать анимацию экипажа по проектам";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.";
 "settingsAppearanceCardUsual" = "Обычный";
 "settingsAppearanceCardWide" = "Широкий";
+"settingsAppearanceChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.";
 "settingsAppearanceCrewGroupedByComputer" = "Анимация экипажа сгруппирована по компьютерам";
 "settingsAppearanceCrewGroupedByProject" = "Анимация экипажа сгруппирована по проектам";
 "settingsAppearanceCrewGrouping" = "Группировать анимацию экипажа по проектам";

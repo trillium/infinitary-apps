@@ -14,6 +14,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { openDevices, selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { leaveConversation } from "./lastTurn";
 import type { Scenario } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { DEVICE_SETUP_FACTS_ASK, deviceSetupFacts } from "./scenarios/deviceSetupFacts";
@@ -142,6 +143,7 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
   const input = promptInput(page);
   await typeInto(input, DEVICE_SETUP_FACTS_ASK);
   await pressKey(input, "Enter");
+  await leaveConversation(page);
   await expect.poll(() => read).toBeDefined();
   const facts = JSON.parse(read ?? "[]");
   expect(

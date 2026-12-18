@@ -6,7 +6,7 @@ import { panelSlot } from "@shared/panelArrangement";
 import { PERSONAL_WORKSPACE_NAME } from "../../src/core/paths";
 import { OLD_PANEL_INSTRUCTIONS_PATH } from "../../src/core/personal/panelInstructions";
 import { OPEN_KNOWLEDGE, row, tab } from "./knowledgeBrowser";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -76,7 +76,9 @@ test("switch to light flips the theme with one feed line and no card", async () 
   );
   const applied = operations.filter((t) => t.title === ACTIONS.theme.done({ theme: "light" }));
   expect(applied).toHaveLength(1);
-  // No card: the line is the whole answer (captain decision Q5).
+  // No card: the line is the whole answer (captain decision Q5). The message
+  // brought the conversation up; closed, nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
 });
 
@@ -93,13 +95,20 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
     feedLine(page, ACTIONS.panel.done({ surface: "Tasks", description: "hidden" })),
   ).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-side-panel="now"]')).toHaveCount(0);
+  // The messages brought the conversation up; closed, nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   // The record is the core's, and it says exactly that.
   const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
   expect(layout.hiddenPanels).toEqual({ now: true });
   await page.screenshot({ path: test.info().outputPath("panel-hidden.png") });
 
-  await say(page, PERSONALIZE_SHOW_PROMPT_MARKER);
+  // Through the window's bridge, which opens no conversation: the crewmate's
+  // note lands on its own clock, before this message or after it.
+  await page.evaluate(
+    (sent) => window.infinitary.conversation.send(sent),
+    PERSONALIZE_SHOW_PROMPT_MARKER,
+  );
   await expect(
     feedLine(page, ACTIONS.panel.done({ surface: "Tasks", description: "shown" })),
   ).toBeVisible({ timeout: 30_000 });
@@ -173,6 +182,8 @@ test("move Activity to the right changes its rail without changing collapse or o
       activity: { x: "right", y: "top" },
     });
   await expect(page.locator('[data-rail="right"] [data-side-panel="activity"]')).toBeVisible();
+  // The message brought the conversation up; closed, nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("panel-moved.png") });
 });
@@ -234,6 +245,8 @@ test("a panel instruction is a standing direction for the personal workspace", a
   expect(saved).toMatchObject({ scopeName: PERSONAL_WORKSPACE_NAME, authority: "instruction" });
   expect(existsSync(join(workspace, OLD_PANEL_INSTRUCTIONS_PATH))).toBe(false);
   expect(savePointCount(workspace)).toBe(before);
+  // The message brought the conversation up; closed, nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await runFromSearch(app, page, OPEN_KNOWLEDGE);
   await pressKey(tab(page, "directions"), "Enter");

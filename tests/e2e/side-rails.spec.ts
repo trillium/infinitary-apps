@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -63,6 +64,8 @@ async function commissionFirstTask(page: Page): Promise<string> {
     { timeout: 20_000 },
   );
   await expect(nowFrame(page).locator("[data-now-group]").first()).toBeVisible({ timeout: 20_000 });
+  // The message brought the conversation up; closed, the stage is empty again.
+  await leaveConversation(page);
   return key;
 }
 

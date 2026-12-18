@@ -6,6 +6,7 @@ import { MERGE_NOT_NOW_WORDS, MERGE_WORDS, RIGOR_WORDS } from "../../src/shared/
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { AUTONOMY_ASK_MARKER, MERGE_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
@@ -17,7 +18,7 @@ import {
   autonomy,
   MOCK_AUTONOMY_CARD_TITLE,
 } from "./scenarios/autonomy";
-import { factsStrip, shownCard } from "./stack";
+import { factsStrip, noteDone, shownCard } from "./stack";
 
 /**
  * Autonomy as a repository default with a per-task ask, and the hold the
@@ -147,6 +148,7 @@ test("the host holds a Firstmate merge where autonomy is off, and the captain's 
   // the decision it hands back is the button already on screen.
   await send(`${MERGE_PROMPT_MARKER}${HELD_TITLE}`);
   await expect(feedLine(page, new RegExp(MERGE_PROMPT_MARKER))).toBeVisible({ timeout: 30_000 });
+  await leaveConversation(page);
 
   await expect
     .poll(
@@ -209,6 +211,9 @@ test("a task the captain said to merge on green merges from its own merge card, 
     )?.actions,
   ).toEqual([]);
   await page.screenshot({ path: test.info().outputPath("autonomy-on-card.png") });
+  // The next journeys send from an empty stage, where the card they wait for takes it.
+  await noteDone(page).click();
+  await expect(card).toHaveCount(0);
 });
 
 // INF-2744: a crewmate whose standing direction leaves the merge to the

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { READING_MS } from "../../src/renderer/src/app/lastTurnFade";
-import { askFirstmate, mateBubble, olderRound } from "./lastTurn";
+import { askFirstmate, leaveConversation, mateBubble, olderRound } from "./lastTurn";
 import { launchApp } from "./launch";
 import { pausePageClock } from "./pageClock";
 import { promptInput } from "./prompt";
@@ -27,6 +27,9 @@ test("the second-to-last round fades during newer work, but not while its reply 
     const input = promptInput(page);
     await input.fill(QUIET_WORK_MARKER);
     await input.press("Enter");
+    // The message brings the conversation up over the strip; closed, the
+    // strip shows both rounds while the newer one works.
+    await leaveConversation(page);
     await expect(olderRound(page)).toBeVisible();
     await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
     await page.mouse.move(10, 10);

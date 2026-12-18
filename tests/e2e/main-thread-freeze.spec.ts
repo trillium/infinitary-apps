@@ -11,6 +11,7 @@ import { readFreezes, readPasses } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedCaptainSizedRecord } from "./captainSizedRecord";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp, SHORT_TICK } from "./launch";
 import { REACT_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
@@ -288,6 +289,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // every task and held the main thread 491 ms.
     const gauge = `${GAUGE_PROJECT} ${FREEZE_MERGE_MARKER}`;
     await say(page, `${SPAWN_PROMPT_MARKER} ${gauge}`);
+    await leaveConversation(page);
     const gaugeKey = await taskKey(page, gauge);
     // The burst's own cards stack ahead of the merge card, so the walk
     // pages to it once it has joined the stack.

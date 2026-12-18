@@ -3,6 +3,7 @@ import { ANSWER_NOTICE_TITLE } from "../../src/core/orchestrator/answerDelivery"
 import { ANSWER_MISSING_OPENING } from "../../src/core/orchestrator/captainWakes";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import {
   ANSWER_PROMPT_MARKER,
@@ -102,6 +103,7 @@ test("a retry that shows nothing raises one notice quoting only the captain's wo
 
     const served = retriesServed(app);
     await barrier(page, "hello again");
+    await leaveConversation(page);
     expect((await notices(page)).map((card) => card.id)).toEqual([first?.id]);
     expect(retriesServed(app)).toBe(served);
 

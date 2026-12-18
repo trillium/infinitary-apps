@@ -18,10 +18,11 @@ import {
 import { isPreparing, MAIN_FILES_KEY, whenPrepared } from "../attachments/intake";
 import type { ImageAttachment } from "../design";
 import { changesOff, isView, messagesWhileReading } from "../devices/viewWords";
+import { isCardOverlayPage } from "../overlay/overlayPage";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
-import { isHeldEntry, shownEntry } from "./stack";
+import { isHeldEntry, shownEntry, stackOf } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 import { markedTakenBack, revertible } from "./takeBack";
 
@@ -488,6 +489,7 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
         const replaces = wordsOnly ? undefined : (get().replacing ?? undefined);
         const sent = { text: draft, pastes, attachedFiles, attachments };
         const roundsBefore = get().lastTurnSeq;
+        const emptyStage = stackOf(get()).length === 0;
         set((s) => ({
           inputText: "",
           attachments: [],
@@ -537,6 +539,11 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             if (replaces || get().lastTurnSeq === roundsBefore) await get().loadLastTurn();
             const askId = get().lastTurn?.askId;
             if (get().lastSent === sent && askId) set({ lastSent: { ...sent, askId } });
+            // Talking to the first mate brings the conversation up, the
+            // message at its foot (docs/composer.md, "The conversation").
+            // Only a message the core took: one refused opens nothing. The
+            // card overlay always shows the stack (docs/card-overlay.md).
+            if (!isCardOverlayPage()) get().showSentMessage(get().lastTurn?.sentAt, emptyStage);
           },
           (caught: unknown) => {
             // A turn the core never took. An empty composer gets it back; a

@@ -18,7 +18,15 @@ import {
   visibleStack,
 } from "./stack";
 import { useShellStore } from "./store";
-import { card, DECIDE, gesture, picture, resetShell, viewOfOlderHome } from "./storeTestKit";
+import {
+  card,
+  DECIDE,
+  gesture,
+  picture,
+  resetShell,
+  settle,
+  viewOfOlderHome,
+} from "./storeTestKit";
 
 /**
  * The window's project focus, as the stack reads it: the focused project and
@@ -1707,6 +1715,9 @@ describe("a panel's cards on the card stack (docs/ui-plugins.md, \"A panel's car
       taskId: "t2",
       pastCardId: undefined,
     });
+    // Each message sent brought the conversation up over the board; closing it shows the board again.
+    await settle();
+    shell().closeConversation();
     shell().nextCard();
     shell().setInputText("and the card?");
     shell().submit();

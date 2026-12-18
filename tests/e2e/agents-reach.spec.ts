@@ -20,7 +20,7 @@ import { CHECK_WORDS, MERGE_WORDS } from "../../src/shared/vocabulary";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { askFirstmate, bubbleWords, mateBubble } from "./lastTurn";
+import { askFirstmate, bubbleWords, leaveConversation, mateBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp, SHORT_TICK } from "./launch";
 import { resizeWindow } from "./layout";
 import { REVIEWED_TIER_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -153,6 +153,7 @@ async function builderReads(taskId: string, head: string, ci: "green" | "red"): 
   await expect
     .poll(read.outcome, { timeout: 30_000 })
     .toEqual(expect.objectContaining({ state: "closed" }));
+  await leaveConversation(launched.page);
   await expect.poll(() => stored(taskId), { timeout: 30_000 }).toMatchObject({ ci, headSha: head });
   if (ci === "green")
     await expect
@@ -341,6 +342,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     await expect
       .poll(stop.outcome, { timeout: 30_000 })
       .toEqual(expect.objectContaining({ state: "closed" }));
+    await leaveConversation(page);
     expect(stored(builder.id)?.override).toMatchObject({
       words: REACH_STOP_WORDS,
       holds: REACH_STOP_HOLDS,
@@ -452,6 +454,7 @@ test("the captain's words pass a soft hold once on the record, a fixed limit ref
     // The captain's words: his merge (asking first, a soft hold) and
     // skipping GitHub's required review (a fixed limit).
     await askFirstmate(page, REACH_RULE_WORDS);
+    await leaveConversation(page);
     await expect(bubbleWords(mateBubble(page))).toHaveText(REACH_RULE_REPLY);
     // His words passed the soft hold they name, for this version, on the record...
     expect(stored(task.id)?.override).toMatchObject({

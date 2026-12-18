@@ -7,6 +7,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import type { Card } from "../../src/shared/cards";
 import { scratchDir } from "../helpers/scratchDirs";
 import { drawnFrameIn, panelBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 
@@ -410,6 +411,7 @@ test("a card's script cannot take focus back from a panel's field right after th
     const prompt = promptInput(page);
     await prompt.fill(`${ADD_PANEL_PROMPT_MARKER}${source}`);
     await prompt.press("Enter");
+    await leaveConversation(page);
     await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
     await showCard(page, panelConsentTitle(FOCUS_TAKER, FOCUS_TAKER));
     await page.getByRole("button", { name: "Add it", exact: true }).click();

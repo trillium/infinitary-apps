@@ -443,11 +443,12 @@ export type ScenarioRequest = {
  * on working, or `threadHeld`, calls the stand-in keeps back until the spec
  * lets them go (`releaseThreadAnswer`). `afterMs` holds the answer back that
  * long, the way a real model takes its time over a turn's last line; with a
- * text's `lead`, that lead streams at once and only the rest waits.
+ * text's `lead`, that lead streams at once and only the rest waits, or with
+ * `restHeld` waits until the spec lets it go (`releaseThreadAnswer`).
  */
 export type ScenarioAnswer = (
   | { calls: ScriptedCall[] }
-  | { text: string; lead?: string }
+  | { text: string; lead?: string; restHeld?: true }
   | {
       refusal: {
         status: number;
@@ -532,11 +533,12 @@ export type MockProviderServer = {
   /** Answer every held Firstmate step with another look at the crew. */
   releaseHeldFirstmate: () => void;
   /**
-   * Crewmate steps held as `threadHeld`: the thread crewmate's after an
-   * acknowledgement (THREAD_ACK_REPLY), or a journey scenario's.
+   * Steps held as `threadHeld`: the thread crewmate's after an
+   * acknowledgement (THREAD_ACK_REPLY), or a journey scenario's, and the
+   * rest of a scenario's `restHeld` words.
    */
   heldThreadAnswers: () => number;
-  /** Let the held steps go on, oldest first (every one, or `count`), their calls sent as scripted. */
+  /** Let the held steps go on, oldest first (every one, or `count`), their calls or words sent as scripted. */
   releaseThreadAnswer: (count?: number) => void;
   /**
    * Script the Firstmate's answer to one input the spec knows ahead: when a
@@ -762,11 +764,12 @@ export async function startMockProvider(
         // `lead` streams at once and the rest of `text` after `restMs`, as a
         // model's answer streams its first words and takes its time over the
         // rest; the client reads the lead as the request runs.
-        const streamText = (text: string, lead = "", restMs = 0) => {
+        const streamText = (text: string, lead = "", restMs = 0, restHeld = false) => {
           const rest = lead && text.startsWith(lead) ? text.slice(lead.length) : text;
           const first = rest === text ? "" : lead;
           const later = (write: () => void) => {
-            if (restMs > 0) setTimeout(write, restMs);
+            if (restHeld) heldThreadAnswers.push(write);
+            else if (restMs > 0) setTimeout(write, restMs);
             else write();
           };
           if (responsesDialect) {
@@ -916,7 +919,8 @@ export async function startMockProvider(
                 answer.refusal.headers,
               );
           };
-          if ("text" in answer && answer.lead) streamText(answer.text, answer.lead, answer.afterMs);
+          if ("text" in answer && answer.lead)
+            streamText(answer.text, answer.lead, answer.afterMs, answer.restHeld);
           else if ("afterMs" in answer && answer.afterMs) setTimeout(now, answer.afterMs);
           else now();
         };

@@ -13,6 +13,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
 import { launchApp } from "./launch";
+import { leaveConversation } from "./lastTurn";
 import {
   MERGE_PROMPT_MARKER,
   type Scenario,
@@ -322,6 +323,7 @@ test("a finishing card shown for one pull request merges that one once another i
     // Another current change (R1): steered, the crewmate checks the task's
     // own pull request, the current change from then on, while the card stays up.
     await send(page, `${STEER_PROMPT_MARKER}${TASK_TITLE}: ${STALE_STEER}`);
+    await leaveConversation(page);
     await expect
       .poll(async () => (await detail(page, taskId))?.delivery?.prNumber, { timeout: 30_000 })
       .toBe(OWN_PULL);

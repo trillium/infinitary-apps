@@ -47,7 +47,13 @@ export type PanelCardEntry = {
  * shows on a home whose rounds carry no id (`at`) - which of its views it
  * shows, and the entry covering it (`opened`), whose Esc or leaving brings
  * the conversation back. `listOpen` is the list's own state when that entry
- * opened, given back with the conversation.
+ * opened, given back with the conversation. `answering` is the `sentAt` of
+ * the newest message the main message box sent while it stood, or that
+ * opened it: once that message's round holds its reply, a card its turn
+ * acted on comes in front of it, once (`answerCard`). `sent` marks a
+ * conversation a message the main message box sent brought up or joined: a
+ * card arriving on an empty stage takes the stage from it, where one the
+ * captain opened keeps the card waiting as new (`reconcileStack`).
  */
 export type ConversationView = "everything" | "cards";
 export type ConversationEntry = {
@@ -56,6 +62,8 @@ export type ConversationEntry = {
   view?: ConversationView;
   opened?: string;
   listOpen?: boolean;
+  answering?: number;
+  sent?: true;
 };
 
 /**
@@ -801,6 +809,14 @@ export function reconcileStack(
   // in the conversation's message box is not typing in the stage entry.
   const forwards = forward >= 0 && !(typing && stays >= 0 && !conversationShown(prev));
   if (forwards) cardIndex = forward;
+  // A card arriving on an empty stage shows itself, as with no conversation
+  // up, when a sent message brought the conversation up, which then closes
+  // (docs/composer.md, "The conversation").
+  const givesWay =
+    conversationShown(prev) &&
+    conversation?.sent === true &&
+    prevShownIds.length === 0 &&
+    shown.some((card) => arrived.includes(card.id));
   const activeCard = shown[cardIndex];
   const activeId = activeCard?.id;
   const listOpen = listOpenAfter(
@@ -811,7 +827,7 @@ export function reconcileStack(
   );
   // Side by side the conversation keeps its own column.
   const nextConversation =
-    forwards && !sideBySide(prev) ? null : (returned?.conversation ?? conversation);
+    (forwards && !sideBySide(prev)) || givesWay ? null : (returned?.conversation ?? conversation);
   // Neither a lit row of the resting list nor the stack's entry behind the
   // conversation is shown: it stays new (`listRests`).
   const resting =

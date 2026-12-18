@@ -7,7 +7,7 @@ source:
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "8d77845519ca49ed"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "fb91b4ea095a405d"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -47,10 +47,11 @@ Consulta [Tareas y tripulantes](/es/tasks-and-crewmates/).
 ## Hablar con tu primer oficial {#talking-to-your-first-mate}
 
 Escribe en el cuadro de mensaje de la parte inferior de la ventana y envíalo.
-Tus dos últimos mensajes y las respuestas cortas de tu primer oficial se quedan justo encima del cuadro.
+La conversación se abre con tu mensaje al pie, y ahí le sigue la respuesta de tu primer oficial.
+Cuando la cierras, tus dos últimos mensajes y las respuestas cortas de tu primer oficial se quedan justo encima del cuadro.
 Una respuesta que diste en una tarjeta también aparece ahí, junto a una pequeña marca de tarjeta y el título de la tarjeta.
 El más antiguo de los dos se desvanece después de unos segundos.
-Presiona esas líneas para leer [toda la conversación](#the-whole-conversation).
+Presiona esas líneas para leer [toda la conversación](#the-whole-conversation) de nuevo.
 
 Algunas cosas ayudan:
 
@@ -100,8 +101,8 @@ Consulta [Tarjetas y decisiones](/es/cards-and-decisions/).
 
 ### Toda la conversación {#the-whole-conversation}
 
-Presiona las líneas que están encima del cuadro de mensaje para abrir la vista **Conversación**, junto a la lista y la pila de tarjetas.
-**Conversación** en el selector a la izquierda de los números de tarjeta, o **Abrir la conversación** en la búsqueda de comandos, también la abre.
+Enviar un mensaje abre la vista **Conversación**, junto a la lista y la pila de tarjetas.
+Presionar las líneas que están encima del cuadro de mensaje, **Conversación** en el selector a la izquierda de los números de tarjeta, o **Abrir la conversación** en la búsqueda de comandos también la abre.
 
 Se lee como un chat, con lo más antiguo arriba y una línea para cada día:
 
@@ -115,7 +116,8 @@ Muestra **Todo** o **Tarjetas**.
 Presiona la miniatura de una tarjeta, o ve a ella con ↑ y ↓ y presiona Enter, para abrir esa tarjeta.
 Cuando la respondes, la apartas o presionas Esc, la conversación vuelve a donde estabas leyendo.
 
-Un mensaje que envías mientras la conversación está abierta se suma a ella, y la respuesta llega después.
+Un mensaje que envías se suma al pie de la conversación, y la respuesta llega después.
+Cuando la respuesta trae una tarjeta, esa tarjeta aparece delante de la conversación, y Esc en la tarjeta trae de vuelta la conversación.
 Escape cierra la conversación y vuelve a mostrar tus tarjetas.
 Abrirla y leerla no le dice nada a tu primer oficial.
 

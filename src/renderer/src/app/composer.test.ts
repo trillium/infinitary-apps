@@ -1,3 +1,4 @@
+import { CARD_OVERLAY_ATTRIBUTE } from "@shared/cardOverlay";
 import { CONVERSE_TEXT_MAX_CHARS, TURN_IMAGES_MAX } from "@shared/cards";
 import { FRAME_REFUSAL } from "@shared/connection";
 import type { LastTurn } from "@shared/lastTurn";
@@ -8,8 +9,9 @@ import { voiceController } from "../voice/voiceController";
 import { mainInputHeld } from "./composer";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
+import { centerView } from "./stack";
 import { useShellStore } from "./store";
-import { card, picture, resetShell, viewOfOlderHome } from "./storeTestKit";
+import { card, picture, resetShell, settle, viewOfOlderHome } from "./storeTestKit";
 
 vi.mock("../plugins/reads/appExecutor", () =>
   import("./projectFocusTestKit").then((kit) => kit.appExecutorStandIn()),
@@ -807,5 +809,74 @@ describe("replacing the last message", () => {
     await state().takeBackLast();
     expect(late.takeBack).not.toHaveBeenCalled();
     expect(state().lastTurn?.takenBack).toBeUndefined();
+  });
+});
+
+// The captain's ask: "the default interaction when I talk to you in the UI is to be that we bring
+// up the conversation view with you because this small box doesn't do it for me". Only a message
+// the core took brings it up, at its foot, awaiting that message's answer; the card overlay
+// always shows the stack (docs/card-overlay.md).
+describe("a message sent brings the conversation up", () => {
+  const sentAt = Date.UTC(2026, 11, 17, 23, 30);
+  const state = () => useShellStore.getState();
+  const conversation = (send: () => Promise<unknown>) => ({
+    send: vi.fn(send),
+    lastTurn: vi.fn(
+      async (): Promise<LastTurn | null> => ({
+        askId: "ask-7",
+        sentAt,
+        you: "how is the alpha coming along?",
+        reply: null,
+        previous: null,
+      }),
+    ),
+  });
+  beforeEach(() => {
+    useShellStore.setState({
+      cards: [card({ id: "card-quota", status: "ready", title: "Quota" })],
+      records: [],
+      cardIndex: 0,
+    });
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    resetShell();
+  });
+
+  it("opens over the shown card once the core takes the message, awaiting its answer", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    expect(c.send).toHaveBeenCalledWith(expect.objectContaining({ visibleCardId: "card-quota" }));
+    await vi.waitFor(() => expect(state().conversation).toEqual({ sent: true, answering: sentAt }));
+    expect(centerView(state())).toBe("conversation");
+  });
+
+  it("opens nothing for a message the core refused or the window kept", async () => {
+    const c = conversation(async () => Promise.reject(new Error("the core refused it")));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().composerNotice).toBe("not-sent"));
+    expect(state().conversation).toBeNull();
+
+    state().setInputText("x".repeat(CONVERSE_TEXT_MAX_CHARS + 1));
+    state().submit();
+    expect(state().composerNotice).toBe("too-long");
+    await settle();
+    expect(state().conversation).toBeNull();
+  });
+
+  it("opens nothing from the card overlay's message box", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    vi.stubGlobal("document", {
+      documentElement: { hasAttribute: (name: string) => name === CARD_OVERLAY_ATTRIBUTE },
+    });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
+    expect(state().conversation).toBeNull();
   });
 });

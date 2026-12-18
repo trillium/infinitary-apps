@@ -23,7 +23,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { conversationReplies } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { CLASSIFY_CHORE_MARKER } from "./mockProvider";
@@ -99,7 +99,8 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     expect(aws.calls.filter((call) => call.check)).toHaveLength(checks);
     await input.fill("Reply to this test message.");
     await pressKey(input, "Enter");
-    const reply = bubbleWords(mateBubble(page));
+    // The message brings the conversation up, where the reply shows.
+    const reply = conversationReplies(page).last();
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     expect(
@@ -461,7 +462,8 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     aws.requireProfileRotation(launched.homeDir);
     await input.fill("Answer after the AWS sign-in renews.");
     await pressKey(input, "Enter");
-    const reply = bubbleWords(mateBubble(page));
+    // The message brings the conversation up, where the reply shows.
+    const reply = conversationReplies(page).last();
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     // The first request after the rotation meets the ended sign-in and its

@@ -11,6 +11,7 @@ import {
   crewSummary,
 } from "./crew";
 import { crewRoster } from "./crewRoster";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { CANCEL_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -202,6 +203,8 @@ test("names switched off stay off while the crew grows past eight and back", asy
     await expect(crewModelNames(page)).toHaveCount(0);
     // One more crewmate than names show for, then back.
     await send(`${SPAWN_PROMPT_MARKER} ${title}`);
+    // The message brought the conversation up over the stage; closed, the stage shows again.
+    await leaveConversation(app.page);
     await expect.poll(onStage, { timeout: 30_000 }).toBe(count + 1);
     await send(`${CANCEL_PROMPT_MARKER}${title}`);
     // The closing note hides the stage (INF-547), so its painted crew

@@ -18,6 +18,7 @@ import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { openProject, projectLine } from "./projects";
@@ -127,6 +128,7 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  await leaveConversation(app.page);
   return answer.outcome().results;
 }
 

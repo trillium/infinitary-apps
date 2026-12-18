@@ -18,6 +18,7 @@ import { CHECK_WORDS, MERGE_WORDS, RIGOR_WORDS } from "../../src/shared/vocabula
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { REVIEWED_TIER_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -129,6 +130,7 @@ async function builderReads(taskId: string, head: string): Promise<void> {
   await expect
     .poll(read.outcome, { timeout: 30_000 })
     .toEqual(expect.objectContaining({ state: "closed" }));
+  await leaveConversation(launched.page);
   const stored = () =>
     readSavedData(userDataDir, (db) => new TaskStore(db).get(taskId)?.delivery ?? null);
   await expect

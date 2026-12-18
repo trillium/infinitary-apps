@@ -249,22 +249,18 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBeUndefined();
   });
 
-  // The fork's standing direction: a feature is built behind a setting that is on by default, and
-  // its off is kept in a row of its own, which an older build's stricter look never meets.
-  it("keeps card export off only in its own row, and reads on without one", () => {
+  // The fork's standing direction: a feature ships behind a setting that is on by default.
+  it("reads card export on until it is turned off, and keeps only the off", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
-    const readRow = (key: string) =>
-      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
-    expect(settings.getAppearance().cardExport).toBeUndefined();
-    settings.setAppearance({ theme: "dark", cardExport: false });
-    expect(readRow("card-export")).toBeDefined();
-    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("cardExport");
-    settings.setAppearance({ theme: "light", washStrength: 30 });
-    expect(new SettingsStore(db).getAppearance().cardExport).toBe(false);
-    settings.setAppearance({ theme: "light", cardExport: true });
-    expect(readRow("card-export")).toBeUndefined();
-    expect(new SettingsStore(db).getAppearance().cardExport).toBeUndefined();
+    const rows = () => db.prepare("SELECT key FROM settings WHERE key = 'card-export'").all();
+    expect(settings.getCardExportEnabled()).toBe(true);
+    settings.setCardExportEnabled(false);
+    expect(new SettingsStore(db).getCardExportEnabled()).toBe(false);
+    expect(rows()).toHaveLength(1);
+    settings.setCardExportEnabled(true);
+    expect(new SettingsStore(db).getCardExportEnabled()).toBe(true);
+    expect(rows()).toHaveLength(0);
   });
 
   // FORK-89's approved plan: Task keys is off by default, and its on is kept

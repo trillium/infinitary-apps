@@ -62,7 +62,6 @@ export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?
 export const sendOpensConversationValue = (c: unknown) => ({
   on: look(c).sendOpensConversation ?? true,
 });
-export const cardExportValue = (c: unknown) => ({ on: look(c).cardExport ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

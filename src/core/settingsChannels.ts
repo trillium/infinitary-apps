@@ -57,6 +57,11 @@ export function plainSettingsChannels(
       services.runbooks.copy(id, copyId, name),
     "inf:settings:runbooks:set": (id: string, enabled: boolean) =>
       services.runbooks.set(id, enabled),
+    "inf:settings:card-export:get": () => services.settings.getCardExportEnabled(),
+    "inf:settings:card-export:set": (enabled: boolean) => {
+      services.settings.setCardExportEnabled(enabled);
+      return services.settings.getCardExportEnabled();
+    },
     "inf:settings:personal-resources:get": () =>
       !personalOff() && services.settings.getPersonalResourcesEnabled(),
     "inf:settings:personal-resources:set": (enabled: boolean) => {

@@ -5,17 +5,18 @@ It shares the client copy's renderer (`docs/client-copy.md`) and its refusals; i
 
 ## The command
 
-`infinitary-card-axi export <card id> --out <file>.html` writes the page and answers `Wrote card <id> as one page to <path>.` The first mate has the same thing as the `export_card` tool, writing inside its own folder; that file stays there until a crewmate is handed its path, since the first mate cannot open, attach or move it.
+`infinitary-card-axi export <card id> --out <file>.html` writes the page and answers `Wrote card <id> as one page to <path>.` The first mate has the same thing as the `export_card` tool, whose form has no `folder` and writes only inside its own folder; that file stays there until a crewmate is handed its path, since the first mate cannot open, attach or move it.
 Every crewmate except an unsafe data reader has it, on this Mac and on a computer that runs work ("On a computer that runs work" below); a reader reads no card and writes no file (`docs/agents-reach.md`).
-The command resolves a relative `--out` against the folder its shell is in and sends that folder with it (the tool's optional `folder`, set by the command, which the registry names as the verb's `shellFolder`), so the file is bounded by the shell's folder, as the client copy's is, and the host never has to learn it.
-The tool form, which has no shell, bounds the file by the agent's working folder.
+The command resolves a relative `--out` against the folder its shell is in and sends that folder with it (a crewmate's tool form has an optional `folder`, set by the command, which the registry names as the verb's `shellFolder`), so the file is bounded by the shell's folder, as the client copy's is, and the host never has to learn it.
+A crewmate's tool form with no `folder` bounds the file by its working folder; the first mate's form takes none, so a page it writes never leaves its own folder.
 `export_card`'s description is the one home of the rules the agent reads, and names no display product or setup.
 
 ## The setting
 
-Settings, Appearance has a switch, Let agents export a card as a page, on by default in every home, computer and window (`appearance.cardExport`, `src/shared/preferences.ts`).
-While it is off the home refuses every export, naming Settings, and the first mate can change it with `app_change` (`card-export`, `src/shared/appearanceActions.ts`).
-It is kept in a row of its own, `card-export`, written only while off, so an older build never meets it; a view whose hello lacks the contract change `card-export-setting` is not sent the field (`docs/saved-data-compatibility.md`).
+Settings, General has a switch, Let agents export a card as a page, on by default (`CardExportRow`, `src/renderer/src/settings/CardExportRow.tsx`).
+The home keeps it (`inf:settings:card-export:get` and `:set`), so every window of every computer, and the first mate's `app_change` line (`card-export`, `src/shared/cardExportActions.ts`), read and change the one switch; the home reads no look of a computer that controls it.
+While it is off the home refuses every export, naming Settings, General.
+It is kept in a row of its own, `card-export`, written only while off, so an unset home reads on.
 
 ## What the page holds
 
@@ -38,7 +39,7 @@ The page carries the app's font faces as `data:` addresses (`HostCapabilities.cl
 
 The file lands inside the folder the shell was in, with the client copy's refusals (`targetOf`, `src/core/clientCopy/export.ts`): a name that is not `.html`, a path out of the folder or through a link out of it, a missing folder, and a target that is not a plain file.
 These are checked before the home is asked and again when the page is written, through the client copy's own write (`writeClientCopyFile`), since the ask can be a long wait for a remote home.
-The refusal says the folder the shell is in for the command, and the working folder for the tool.
+The refusal says the folder the shell is in for the command, and the working folder for a tool call with no `folder` (`targetOf`'s `where`).
 An unknown card id is refused by id, and a page over `CLIENT_COPY_PAGE_MAX_CHARS` (`src/shared/work.ts`) is refused at the home.
 
 ## On a computer that runs work
@@ -49,7 +50,7 @@ Any card id the home holds, except a host card, can be exported by a task that h
 
 ## Tests
 
-- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards with a path, an account label, a file path and a step seeded in real fields, the strict schema, sender words, the refusal of a host card, a stored diagram, pictures, the page's policy, the refusals, a link swapped in during the ask, the tool's two bounds, and what the work request carries.
+- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards with a path, an account label, a file path and a step seeded in real fields, the strict schema, sender words, the refusal of a host card, a stored diagram, pictures, the page's policy, the refusals, a link swapped in during the ask, the tool's two bounds, the first mate's own-folder bound, the home setting turned off and on through its channel, and what the work request carries.
 - `src/main/host/cardExportScheme.test.ts`: the scheme rewrite on the app's real look.
 - `src/main/host/fontFacesAsData.test.ts`: every face of the design system's stylesheet comes out as a `data:` address.
 - `src/core/axi/appToolPositional.test.ts`: the export verb's argument, the file resolved against the shell's folder, and that folder sent as the bound.

@@ -161,7 +161,6 @@ export function AppearanceTab() {
   const washStrength = useShellStore((s) => s.washStrength);
   const setWashStrength = useShellStore((s) => s.setWashStrength);
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
-  const cardExport = useShellStore((s) => s.cardExport);
   const taskKeyNames = useShellStore((s) => s.taskKeyNames);
   const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
@@ -171,7 +170,6 @@ export function AppearanceTab() {
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
-  const setCardExport = useShellStore((s) => s.setCardExport);
   const showCrewModelNames = useShellStore((s) => s.showCrewModelNames);
   const setShowCrewModelNames = useShellStore((s) => s.setShowCrewModelNames);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
@@ -323,19 +321,6 @@ export function AppearanceTab() {
               checked={sideBySideViews}
               aria-label={m.settingsAppearanceSideBySide()}
               onChange={setSideBySideViews}
-            />
-          }
-        />
-        <SettingRow
-          id="card-export"
-          error={errorFor("cardExport")}
-          title={m.settingsAppearanceCardExport()}
-          description={m.settingsAppearanceCardExportDescription()}
-          control={
-            <Switch
-              checked={cardExport}
-              aria-label={m.settingsAppearanceCardExport()}
-              onChange={setCardExport}
             />
           }
         />

@@ -55,4 +55,5 @@ Any card id the home holds, except a host card, can be exported by a task that h
 - `src/main/host/fontFacesAsData.test.ts`: every face of the design system's stylesheet comes out as a `data:` address.
 - `src/core/axi/appToolPositional.test.ts`: the export verb's argument, the file resolved against the shell's folder, and that folder sent as the bound.
 - `src/core/orchestrator/crewToolHooks.test.ts`: a crewmate has the tool and an unsafe data reader does not.
+- `tests/browser/card-export-row.test.tsx` and `card-export-row-older-home.test.tsx`: Settings → General's row shows the home's value and turns it off, and is left out for a home that refuses the read.
 - `tests/browser/card-export-page.test.ts`: the page drawn 1436 px wide in light and in dark, with its typefaces loaded, its default marked, and the policies of the page and of its frame refusing a remote picture and a remote typeface.

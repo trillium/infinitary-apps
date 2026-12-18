@@ -86,9 +86,9 @@ export function pictureReader(paths: AppPaths) {
 }
 
 /**
- * The file a copy is written to: a `.html` path inside the folder the
- * crewmate's shell was in, never through a link out of it, replacing at most
- * a regular file.
+ * The file a copy is written to: a `.html` path inside the bound folder (the
+ * crewmate's shell's, or an agent's own working folder), never through a link
+ * out of it, replacing at most a regular file.
  */
 export function targetOf(
   out: string,
@@ -124,9 +124,9 @@ export function targetOf(
 }
 
 /**
- * The file a copy is written to, checked and written where the crewmate's
- * shell is: the home for a task on this Mac, the computer that runs work for
- * a task there.
+ * The file a copy is written to, checked and written where the bound folder
+ * is: the home for a task on this Mac, the computer that runs work for a task
+ * there.
  */
 export function writeClientCopyFile(
   input: { out: string; cwd: string; where?: string },

@@ -165,7 +165,7 @@ export function withPlaces<T extends Record<string, ActionLine>>(lines: T): T {
           cardId: `app-${name}`,
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           title: place.title,
-          paragraphs: missing ? [place.paragraph, missing] : [place.paragraph],
+          paragraphs: [place.paragraph],
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           label: missing ? "Open Settings" : place.label,
           ...(missing ? { note: missing } : {}),

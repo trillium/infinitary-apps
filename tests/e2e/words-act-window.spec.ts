@@ -84,20 +84,6 @@ test("words typed in a controlling window open the joining link there alone, and
       .toMatch(/from the window on Studio/);
   });
 
-  await test.step("the General row for the switch loads in the window and turns off there", async () => {
-    await studio.page.getByRole("button", { name: "Settings", exact: true }).click();
-    await studio.page.getByRole("tab", { name: "General", exact: true }).click();
-    const row = settingRow(studio.page, "words-act-like-clicks");
-    await expect(row).toBeVisible({ timeout: 30_000 });
-    const toggle = row.getByRole("switch");
-    await expect(toggle).toHaveAttribute("aria-checked", "true");
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-checked", "false");
-    await expect
-      .poll(() => home.page.evaluate(() => window.infinitary.settings.getWordsAct()))
-      .toBe(false);
-  });
-
   await test.step("a decision model's key box opens focused in the window the words came from", async () => {
     await studio.page.keyboard.press("Escape");
     await say(studio, "let me enter the key for the jev model", {
@@ -110,6 +96,23 @@ test("words typed in a controlling window open the joining link there alone, and
     await expect(key).toBeVisible({ timeout: 30_000 });
     await expect(key).toBeFocused();
     await studio.page.keyboard.press("Escape");
+  });
+
+  await test.step("the General row for the switch loads in the window and turns off there", async () => {
+    const general = studio.page.getByRole("tab", { name: "General", exact: true });
+    // The key-box step may have left Settings open.
+    if (!(await general.isVisible()))
+      await studio.page.getByRole("button", { name: "Settings", exact: true }).click();
+    await general.click();
+    const row = settingRow(studio.page, "words-act-like-clicks");
+    await expect(row).toBeVisible({ timeout: 30_000 });
+    const toggle = row.getByRole("switch");
+    await expect(toggle).toHaveAttribute("aria-checked", "true");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-checked", "false");
+    await expect
+      .poll(() => home.page.evaluate(() => window.infinitary.settings.getWordsAct()))
+      .toBe(false);
   });
 
   await test.step("with the switch off the same words change nothing", async () => {

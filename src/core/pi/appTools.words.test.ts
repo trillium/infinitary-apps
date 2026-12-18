@@ -264,7 +264,7 @@ describe("app_change on the captain's words", () => {
     const card = offers.at(-1);
     expect(card?.title).toBe("Add or sign in to an account");
     expect(card?.label).toBe("Open Settings");
-    expect(card?.paragraphs.join(" ")).toContain("No sign-in started");
+    expect(card?.paragraphs.join(" ")).not.toContain("Ask the captain");
     expect(answer).toContain("Ask the captain which provider to add");
   });
 

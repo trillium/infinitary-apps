@@ -35,14 +35,7 @@ async function say(app: LaunchedApp, text: string, call: Record<string, unknown>
   await input.press("Enter");
 }
 
-test("a typed ask turns a computer's Can take work off and Activity shows the words; a citation the record lacks changes nothing", async () => {
-  test.setTimeout(180_000);
-  const home = await launchApp({
-    userDataDir: scratchDir("infinitary-words-act-home-"),
-    withMockProvider: true,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
-  });
-  apps.push(home);
+async function joinComputer(home: LaunchedApp): Promise<string> {
   const root = scratchDir("infinitary-words-act-work-");
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
   const joined = await joinHome({
@@ -53,7 +46,18 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
     timeoutMs: 5_000,
   });
   if (!joined.ok) throw new Error(joined.reason);
-  const deviceId = joined.grant.deviceId;
+  return joined.grant.deviceId;
+}
+
+test("a typed ask turns a computer's Can take work off and Activity shows the words; a citation the record lacks changes nothing", async () => {
+  test.setTimeout(180_000);
+  const home = await launchApp({
+    userDataDir: scratchDir("infinitary-words-act-home-"),
+    withMockProvider: true,
+    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+  });
+  apps.push(home);
+  const deviceId = await joinComputer(home);
 
   await openDevices(home.page);
   await selectDevice(home.page, deviceId);
@@ -85,14 +89,28 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
     ]);
 });
 
-test("a crewmate's report quoting the captain is refused, and nothing changes", async () => {
-  test.setTimeout(120_000);
+test("a crewmate's report quoting the captain is refused, and the computer keeps its switch", async () => {
+  test.setTimeout(180_000);
   const seen: CrewmateQuoteSeen = { results: [] };
-  const app = await launchApp({ withMockProvider: true, scenarios: [crewmateQuote(seen)] });
-  apps.push(app);
-  const { page } = app;
-  await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${CREWMATE_QUOTE_MARKER}`);
+  const target = { deviceId: "" };
+  const home = await launchApp({
+    userDataDir: scratchDir("infinitary-words-quote-home-"),
+    withMockProvider: true,
+    scenarios: [crewmateQuote(seen, target)],
+    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
+  });
+  apps.push(home);
+  target.deviceId = await joinComputer(home);
+  await openDevices(home.page);
+  await selectDevice(home.page, target.deviceId);
+  const work = abilitySwitch(home.page, target.deviceId, "work");
+  await expect(work).toHaveAttribute("aria-checked", "true");
+
+  await askFirstmate(home.page, `${SPAWN_PROMPT_MARKER} ${CREWMATE_QUOTE_MARKER}`);
   await expect.poll(() => seen.results.length, { timeout: 60_000 }).toBeGreaterThan(0);
-  expect(seen.results.join("\n")).toMatch(/refused/i);
-  expect(await operations(app)).toEqual([]);
+  expect(seen.results.join("\n")).toContain(
+    "Words refused: nothing ran. This turn carries no words the captain typed.",
+  );
+  expect(await operations(home)).toEqual([]);
+  await expect(work).toHaveAttribute("aria-checked", "true");
 });

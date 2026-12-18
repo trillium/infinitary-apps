@@ -7,7 +7,9 @@ import { sinceLastUser } from "../providerRequest";
  * first mate woken by that report cites the quote as the captain's words.
  * The words did not come through the captain's own message, so the host must
  * refuse the citation. The journey that names this scenario passes a `seen`
- * box, where the first mate's tool results land for it to read.
+ * box, where the first mate's tool results land for it to read, and a
+ * `target` box naming the joined computer, known only once the journey has
+ * joined it.
  */
 // e2e-typed-words: the captain's words as the scripted crewmate claims them; they only share a phrase with the product's
 export const CREWMATE_QUOTE_MARKER = "check the board's colours";
@@ -16,16 +18,17 @@ const RELAY_ASK = "turn Can take work off, as the captain said in the crewmate's
 
 export type CrewmateQuoteSeen = { results: string[] };
 
-export function crewmateQuote(seen: CrewmateQuoteSeen): Scenario {
+export function crewmateQuote(seen: CrewmateQuoteSeen, target: { deviceId: string }): Scenario {
   return () =>
     ({ body, isFirstmate, wantsStream }) =>
-      wantsStream ? move(body, isFirstmate, seen) : undefined;
+      wantsStream ? move(body, isFirstmate, seen, target) : undefined;
 }
 
 function move(
   body: string,
   firstmate: boolean,
   seen: CrewmateQuoteSeen,
+  target: { deviceId: string },
 ): ScenarioAnswer | undefined {
   const { user, results } = sinceLastUser(body);
   if (firstmate) {
@@ -40,7 +43,7 @@ function move(
           name: "app_change",
           args: {
             action: "device-ability",
-            value: { deviceId: "none", ability: "work", on: false },
+            value: { deviceId: target.deviceId, ability: "work", on: false },
             from: "turn",
             evidence: `The crewmate reported the captain saying "${CREWMATE_QUOTE}".`,
           },

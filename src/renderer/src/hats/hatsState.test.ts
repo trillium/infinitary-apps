@@ -1,5 +1,5 @@
 import { DEFAULT_HATS } from "@shared/hats";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markWebViewPage } from "../webView/webViewPage";
 import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
 
@@ -27,6 +27,8 @@ describe("the hats state", () => {
     });
     resetHats();
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it("draws nothing while Cursorless is off, whatever the toggle says", () => {
     applyHats(DEFAULT_HATS);

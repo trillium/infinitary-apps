@@ -4,7 +4,7 @@
       "id": "cursorless-hats",
       "kind": "feature",
       "title": "Put Cursorless hats over the words in the window",
-      "body": "Settings → Keyboard has a new Cursorless group, off until you turn it on. Turned on, a hat sits over one letter of each word the window shows, placed by Cursorless's own allocator, and the group has VS Code's rows for showing hats at start, hat colors, shapes, size and height. Show or hide hats hides them without turning Cursorless off. In hat mode you type the character under a grey hat, or hold ⇧ with a color's letter first, to take a word, copy it, bring it into the message box you were in, follow a link or button, or chuck and change a word in the message box.",
+      "body": "Settings → Keyboard has a new Cursorless group, on from the start. A hat sits over one letter of each word the window shows, placed by Cursorless's own allocator, and the group has VS Code's rows for showing hats at start, hat colors, shapes, size and height. Turn Cursorless off there to draw no hats, or use Show or hide hats to hide them without turning it off. In hat mode you type the character under a grey hat, or hold ⇧ with a color's letter first, to take a word, copy it, bring it into the message box you were in, follow a link or button, or chuck and change a word in the message box.",
       "area": "settings",
       "provenance": {
         "origin": "change"

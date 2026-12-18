@@ -824,11 +824,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const unreadIndex = heldIndex ?? index;
   const unread = unreadAround(shown, unreadIndex, unreadCardIds);
   const unreadEntry = shown[unreadIndex];
-  const newAt = newCountFrom(
-    conversationOn ? "conversation" : listing ? "list" : "stack",
-    newOpensCards,
-    unreadIndex,
-  );
+  const newAt = newCountFrom(center ?? "stack", newOpensCards, unreadIndex);
   const newLeft = newCardIndex(shown, newAt, unreadCardIds, newPass) >= 0;
   const leaving = stage.revealed || departed ? (stage.outgoing?.key ?? null) : null;
   // Capture readiness when the departure starts; becoming ready later must

@@ -3326,6 +3326,8 @@
   {"said":{"m":"settingsAddRepositoryNew"},"words":"New repository"},
   {"said":{"m":"settingsAddRepositoryNext","a":{"key":"‹key›","project":"‹project›"}},"words":"A repository added here joins ‹project›, and its tasks take the task key ‹key›."},
   {"said":{"m":"settingsAddRepositoryTitle"},"words":"Add a repository"},
+  {"said":{"m":"settingsAppearanceCardExport"},"words":"Let agents export a card as a page"},
+  {"said":{"m":"settingsAppearanceCardExportDescription"},"words":"The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse."},
   {"said":{"m":"settingsAppearanceCardFull"},"words":"Full"},
   {"said":{"m":"settingsAppearanceCardMaximized"},"words":"Maximized"},
   {"said":{"m":"settingsAppearanceCardSize"},"words":"Default card size"},

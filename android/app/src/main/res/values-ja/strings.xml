@@ -4648,6 +4648,8 @@
     <string name="settingsAddRepositoryNew">新しいリポジトリ</string>
     <string name="settingsAddRepositoryNext">ここで追加したリポジトリは %2$s に加わり、そのタスクはタスクキー %1$s を使います。</string>
     <string name="settingsAddRepositoryTitle">リポジトリを追加</string>
+    <string name="settingsAppearanceCardExport">エージェントによるカードのページ書き出しを許可</string>
+    <string name="settingsAppearanceCardExportDescription">ファーストメイトとクルーは、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。</string>
     <string name="settingsAppearanceCardFull">フル</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">カードの標準サイズ</string>

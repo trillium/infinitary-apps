@@ -4103,6 +4103,8 @@
 "settingsAddRepositoryNew" = "Neues Repository";
 "settingsAddRepositoryNext" = "Ein hier hinzugefügtes Repository gehört zu %2$@, und seine Aufgaben tragen das Aufgabenkürzel %1$@.";
 "settingsAddRepositoryTitle" = "Ein Repository hinzufügen";
+"settingsAppearanceCardExport" = "Agenten dürfen eine Karte als Seite exportieren";
+"settingsAppearanceCardExportDescription" = "Der Erste Maat und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.";
 "settingsAppearanceCardFull" = "Voll";
 "settingsAppearanceCardMaximized" = "Maximiert";
 "settingsAppearanceCardSize" = "Standardgröße der Karten";

@@ -48,6 +48,8 @@
   "settingsAddRepositoryNew": "新しいリポジトリ",
   "settingsAddRepositoryNext": "ここで追加したリポジトリは {project} に加わり、そのタスクはタスクキー {key} を使います。",
   "settingsAddRepositoryTitle": "リポジトリを追加",
+  "settingsAppearanceCardExport": "エージェントによるカードのページ書き出しを許可",
+  "settingsAppearanceCardExportDescription": "ファーストメイトとクルーは、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。",
   "settingsAppearanceCardFull": "フル",
   "settingsAppearanceCardMaximized": "最大化",
   "settingsAppearanceCardSize": "カードの標準サイズ",

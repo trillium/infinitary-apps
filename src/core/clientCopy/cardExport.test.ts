@@ -269,6 +269,28 @@ describe("the work request for a computer that runs work", () => {
   });
 });
 
+describe("the Settings switch", () => {
+  it("lets a card export while on, and refuses every card while off", () => {
+    const db = openInMemoryDatabase();
+    const cards = new CardStore(db);
+    put(cards, "c1");
+    let on = true;
+    const page = cardExport({
+      cards,
+      paths: { crewmatesDir: "/none" } as never,
+      style: () => STYLE,
+      fonts: () => FONT,
+      enabled: () => on,
+    });
+    expect(page.page({ cardId: "c1" }).html).toContain("<h1>");
+    on = false;
+    const refused = page.page({ cardId: "c1" });
+    expect(refused.html).toBeUndefined();
+    expect(refused.refused).toBe("refused");
+    expect(refused.text).toContain("turned off in Settings");
+  });
+});
+
 describe("the folder the tool writes inside", () => {
   const run = async (params: Record<string, string>, cwd: string) => {
     const tool = piToolOf(

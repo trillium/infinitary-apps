@@ -5553,6 +5553,8 @@
     <string name="settingsAddRepositoryNew">مستودع جديد</string>
     <string name="settingsAddRepositoryNext">ينضم المستودع الذي تضيفه هنا إلى %2$s، وتأخذ مهامه رمز المهام %1$s.</string>
     <string name="settingsAddRepositoryTitle">إضافة مستودع</string>
+    <string name="settingsAppearanceCardExport">السماح للوكلاء بتصدير بطاقة كصفحة</string>
+    <string name="settingsAppearanceCardExportDescription">يمكن للقبطان الأول والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.</string>
     <string name="settingsAppearanceCardFull">كامل</string>
     <string name="settingsAppearanceCardMaximized">مكبّر</string>
     <string name="settingsAppearanceCardSize">حجم البطاقة الافتراضي</string>

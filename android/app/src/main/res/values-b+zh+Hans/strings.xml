@@ -4648,6 +4648,8 @@
     <string name="settingsAddRepositoryNew">新建仓库</string>
     <string name="settingsAddRepositoryNext">在这里添加的仓库会加入 %2$s，它的任务使用任务编号前缀 %1$s。</string>
     <string name="settingsAddRepositoryTitle">添加仓库</string>
+    <string name="settingsAppearanceCardExport">允许代理将卡片导出为页面</string>
+    <string name="settingsAppearanceCardExportDescription">大副和船员可以把一张卡片写成单个网页,用于发送或保存。关闭后所有导出都会被拒绝。</string>
     <string name="settingsAppearanceCardFull">全宽</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">默认卡片大小</string>

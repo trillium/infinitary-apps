@@ -155,9 +155,8 @@ describe("the core, driven with no Electron in the process", () => {
         enabled: (await core.dispatch("inf:shell:preferences", [])).panels.enabled,
       },
     });
-    // Every readable line at once is exactly its panel value: none of what sits
-    // beside it in the answer it was read from (a hidden panel's id, the
-    // language, the cost limit's recent tasks) reaches a panel.
+    // Every readable line at once is exactly its panel value, with none of what sits beside
+    // it in the answer it was read from (a hidden panel's id, the language, recent tasks).
     const notifications = await core.dispatch("inf:settings:notifications:get", []);
     const resources = await core.dispatch("inf:settings:personal-resources:get", []);
     const limit = await core.dispatch("inf:settings:cost-limit:get", []);
@@ -185,6 +184,7 @@ describe("the core, driven with no Electron in the process", () => {
       "window-size": { size: 110 },
       "crew-model-names": { visible: false },
       "task-key-names": { on: true },
+      "card-export": { on: true },
       "ambient-music": { on: true, paused: false, style: "quiet-cove", volume: 25 },
       notifications: { enabled: false },
       "cost-limit": { limit: { usd: 75 } },

@@ -69,6 +69,7 @@ export type AppearanceSlice = {
    * "The center views").
    */
   newOpensCards: boolean;
+  cardExport: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -120,6 +121,7 @@ export type AppearanceSlice = {
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
+  setCardExport: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -153,6 +155,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
+    cardExport: appearance.cardExport ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -247,6 +250,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
+        cardExport: s.cardExport,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -279,6 +283,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     cardView: "stack",
     sideBySideViews: true,
     newOpensCards: true,
+    cardExport: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -370,6 +375,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setTaskKeyNames: (taskKeyNames) => {
       set({ taskKeyNames });
       saveAppearance("taskKeyNames", { taskKeyNames });
+    },
+    setCardExport: (cardExport) => {
+      set({ cardExport });
+      saveAppearance("cardExport", { cardExport });
     },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });

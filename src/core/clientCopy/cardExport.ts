@@ -18,6 +18,8 @@ export type CardExportDeps = {
   /** The app's own look and typefaces as stylesheets; the renderer's files are the host's to read, not the core's. */
   style: () => string;
   fonts: () => string;
+  /** Whether the Settings switch lets agents export a card; on unless the person turned it off. */
+  enabled?: () => boolean;
 };
 
 /**
@@ -27,6 +29,12 @@ export type CardExportDeps = {
 export function cardExport(deps: CardExportDeps): CardPageOfHome {
   return {
     page({ cardId }) {
+      if (deps.enabled && !deps.enabled())
+        return {
+          // i18n-exempt: this tool's answers are read by an agent, in English
+          text: "Card export is turned off in Settings, under Appearance. Ask the captain to turn it on.",
+          refused: "refused",
+        };
       // A closed card is drawn as the captain last saw it, as the client copy draws one.
       const card = deps.cards.past(cardId) ?? deps.cards.get(cardId);
       if (!card)
@@ -88,6 +96,8 @@ export async function exportCardTo(
 export function startHomeCardExport(options: {
   cardStore: CardExportDeps["cards"];
   paths: AppPaths;
+  /** The look on disk: the Settings switch for card export, on unless turned off. */
+  settings: { getAppearance(): { cardExport?: boolean | undefined } };
   host: { clientCopyStyle?: () => string; clientCopyFonts?: () => string };
   supervisor: {
     hostOps: { setCardExport(wired: CardPageOfHome & { folder: string }): void };
@@ -96,6 +106,7 @@ export function startHomeCardExport(options: {
   mkdirSync(options.paths.firstmateHomeDir, { recursive: true });
   options.supervisor.hostOps.setCardExport({
     ...cardExport({
+      enabled: () => options.settings.getAppearance().cardExport !== false,
       cards: options.cardStore,
       paths: options.paths,
       style: () => options.host.clientCopyStyle?.() ?? "",

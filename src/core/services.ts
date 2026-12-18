@@ -1118,7 +1118,7 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
-  startHomeCardExport({ cardStore, paths, host, supervisor });
+  startHomeCardExport({ cardStore, paths, host, supervisor, settings });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({

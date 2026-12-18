@@ -58,6 +58,8 @@
   "settingsAddRepositoryNew": "مستودع جديد",
   "settingsAddRepositoryNext": "ينضم المستودع الذي تضيفه هنا إلى {project}، وتأخذ مهامه رمز المهام {key}.",
   "settingsAddRepositoryTitle": "إضافة مستودع",
+  "settingsAppearanceCardExport": "السماح للوكلاء بتصدير بطاقة كصفحة",
+  "settingsAppearanceCardExportDescription": "يمكن للقبطان الأول والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.",
   "settingsAppearanceCardFull": "كامل",
   "settingsAppearanceCardMaximized": "مكبّر",
   "settingsAppearanceCardSize": "حجم البطاقة الافتراضي",

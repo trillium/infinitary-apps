@@ -630,6 +630,7 @@ export class SettingsStore {
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
+      ...(this.get("card-export") === false ? { cardExport: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -703,6 +704,7 @@ export class SettingsStore {
       cardView,
       sideBySideViews,
       newOpensCards,
+      cardExport,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -734,6 +736,8 @@ export class SettingsStore {
     else this.remove("side-by-side-views");
     if (newOpensCards === false) this.set("new-opens-cards", false);
     else this.remove("new-opens-cards");
+    if (cardExport === false) this.set("card-export", false);
+    else this.remove("card-export");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

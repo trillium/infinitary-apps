@@ -4103,6 +4103,8 @@
 "settingsAddRepositoryNew" = "New repository";
 "settingsAddRepositoryNext" = "A repository added here joins %2$@, and its tasks take the task key %1$@.";
 "settingsAddRepositoryTitle" = "Add a repository";
+"settingsAppearanceCardExport" = "Let agents export a card as a page";
+"settingsAppearanceCardExportDescription" = "The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse.";
 "settingsAppearanceCardFull" = "Full";
 "settingsAppearanceCardMaximized" = "Maximized";
 "settingsAppearanceCardSize" = "Default card size";

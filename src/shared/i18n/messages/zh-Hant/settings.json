@@ -48,6 +48,8 @@
   "settingsAddRepositoryNew": "新增存放庫",
   "settingsAddRepositoryNext": "在這裡加入的存放庫會成為 {project} 的一部分，它的任務使用任務編號前綴 {key}。",
   "settingsAddRepositoryTitle": "加入存放庫",
+  "settingsAppearanceCardExport": "允許代理將卡片匯出為頁面",
+  "settingsAppearanceCardExportDescription": "大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。",
   "settingsAppearanceCardFull": "全寬",
   "settingsAppearanceCardMaximized": "最大化",
   "settingsAppearanceCardSize": "預設卡片大小",

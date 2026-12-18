@@ -4103,6 +4103,8 @@
 "settingsAddRepositoryNew" = "مستودع جديد";
 "settingsAddRepositoryNext" = "ينضم المستودع الذي تضيفه هنا إلى %2$@، وتأخذ مهامه رمز المهام %1$@.";
 "settingsAddRepositoryTitle" = "إضافة مستودع";
+"settingsAppearanceCardExport" = "السماح للوكلاء بتصدير بطاقة كصفحة";
+"settingsAppearanceCardExportDescription" = "يمكن للقبطان الأول والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.";
 "settingsAppearanceCardFull" = "كامل";
 "settingsAppearanceCardMaximized" = "مكبّر";
 "settingsAppearanceCardSize" = "حجم البطاقة الافتراضي";

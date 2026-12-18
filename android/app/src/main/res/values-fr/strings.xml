@@ -5010,6 +5010,8 @@
     <string name="settingsAddRepositoryNew">Nouveau dépôt</string>
     <string name="settingsAddRepositoryNext">Un dépôt ajouté ici rejoint %2$s, et ses tâches prennent la clé des tâches %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ajouter un dépôt</string>
+    <string name="settingsAppearanceCardExport">Laisser les agents exporter une carte en page</string>
+    <string name="settingsAppearanceCardExportDescription">Le second et l\'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.</string>
     <string name="settingsAppearanceCardFull">Pleine</string>
     <string name="settingsAppearanceCardMaximized">Agrandie</string>
     <string name="settingsAppearanceCardSize">Taille des cartes par défaut</string>

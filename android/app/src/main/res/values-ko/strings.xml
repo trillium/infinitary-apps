@@ -4648,6 +4648,8 @@
     <string name="settingsAddRepositoryNew">새 저장소</string>
     <string name="settingsAddRepositoryNext">여기서 추가한 저장소는 %2$s에 들어가고, 그 작업은 작업 키 %1$s를 써요.</string>
     <string name="settingsAddRepositoryTitle">저장소 추가</string>
+    <string name="settingsAppearanceCardExport">에이전트가 카드를 페이지로 내보내도록 허용</string>
+    <string name="settingsAppearanceCardExportDescription">퍼스트 메이트와 크루가 카드 한 장을 보내거나 보관할 수 있는 웹 페이지 하나로 저장할 수 있습니다. 끄면 모든 내보내기가 거부됩니다.</string>
     <string name="settingsAppearanceCardFull">전체</string>
     <string name="settingsAppearanceCardMaximized">최대화</string>
     <string name="settingsAppearanceCardSize">기본 카드 크기</string>

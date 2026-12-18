@@ -1,6 +1,7 @@
 import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import type { Card } from "@shared/cards";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import * as m from "@shared/i18n/messages.generated";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -335,6 +336,36 @@ describe("infinitary-axi mcp --as <name>", () => {
       warden.close();
       walkIn.close();
       await core.dispatch("inf:connector:admins:set", [true]);
+    }
+  });
+
+  // Source: docs/card-threads.md, "Snooze": a revision never brings a snoozed card back (FORK-775's review).
+  it("leaves a snoozed connect card aside until its time when the captain turns the switch", async () => {
+    const napper = client("napper");
+    const shown = async () => {
+      const cards = (await core.dispatch("inf:cards:list", [])) as Card[];
+      return cards.find((one) => one.id === "card-connector-napper");
+    };
+    try {
+      await napper.call("tools/list");
+      expect((await shown())?.body).toContain('value="connector"');
+      const at = Date.now() + 24 * 60 * 60_000;
+      await core.dispatch("inf:cards:snooze", ["card-connector-napper", { at }]);
+      expect(await shown()).toMatchObject({ minimized: true, snoozedUntil: at });
+
+      await core.dispatch("inf:connector:admins:set", [false]);
+      const off = await shown();
+      expect(off?.body).not.toContain('value="connector"');
+      expect(off).toMatchObject({ minimized: true, snoozedUntil: at });
+
+      await core.dispatch("inf:connector:admins:set", [true]);
+      const on = await shown();
+      expect(on?.body).toContain('value="connector"');
+      expect(on).toMatchObject({ minimized: true, snoozedUntil: at });
+    } finally {
+      napper.close();
+      await core.dispatch("inf:connector:admins:set", [true]);
+      core.services.connector.remove("napper");
     }
   });
 

@@ -61,6 +61,8 @@ export type ConnectorOptions = ConnectorStoreOptions & {
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
   raiseCard: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
+  /** Rewrites an open connect card's body where it is, so one put aside or snoozed stays so (docs/card-threads.md, "Snooze"). */
+  reviseCard: (id: string, body: string) => void;
   withdrawCard: (id: string, why: string) => void;
 };
 
@@ -113,11 +115,14 @@ export class Connector {
     return this.options.admins?.on() ?? true;
   }
 
-  /** The captain's switch in Settings. A connect card still waiting is drawn again, so it offers the admin tick only while it counts. */
+  /** The captain's switch in Settings. A connect card still waiting is revised, so it offers the admin tick only while it counts. */
   turnAdmins(on: boolean): void {
     this.options.admins?.turn(on);
-    for (const name of this.store.names())
-      if (this.store.get(name)?.card !== undefined) this.cardOf(name);
+    for (const name of this.store.names()) {
+      const found = this.store.get(name);
+      if (found?.card !== undefined)
+        this.options.reviseCard(found.card, this.cardBody(name, found.asked));
+    }
   }
 
   /** The consents the captain can give now: every one, but `connector` only while admins are on. */
@@ -130,24 +135,29 @@ export class Connector {
     return { abilities: [...CONNECTOR_ABILITIES], grants: [] };
   }
 
+  /** What a connect card says: each ability and consent the captain can give now, ticked as the service asked. */
+  private cardBody(service: string, asked: ReturnType<Connector["asked"]>): string {
+    const row = (name: string, value: string, label: string, on: boolean) =>
+      `<label><input type="checkbox" name="${name}" value="${value}"${on ? " checked" : ""}> ${escapeHtml(label)}</label>`;
+    return [
+      `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
+      `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), asked.abilities.includes(one))).join("")}</fieldset>`,
+      `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${this.givable()
+        .map((one) => row("grants", one, KIND_WORDS[one](), asked.grants.includes(one)))
+        .join("")}</fieldset>`,
+      `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
+    ].join("\n");
+  }
+
   private cardOf(service: string): void {
     const found = this.store.get(service);
     if (!found) return;
     const id = `${CONNECT_CARD_PREFIX}${service}`;
-    const row = (name: string, value: string, label: string, on: boolean) =>
-      `<label><input type="checkbox" name="${name}" value="${value}"${on ? " checked" : ""}> ${escapeHtml(label)}</label>`;
     this.options.raiseCard({
       id,
       title: m.settingsConnectorCardTitle({ service }),
       meta: FIRSTMATE_CARD_META,
-      body: [
-        `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
-        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), found.asked.abilities.includes(one))).join("")}</fieldset>`,
-        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${this.givable()
-          .map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one)))
-          .join("")}</fieldset>`,
-        `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
-      ].join("\n"),
+      body: this.cardBody(service, found.asked),
       actions: [
         {
           id: "allow",

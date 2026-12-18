@@ -196,6 +196,7 @@ While it is off, the `connector` consent counts for no program:
 - The consent cannot be given: the connect card leaves its tick out, the tick in Settings is marked off with the reason on rest, and `program allow <name> connector` is refused.
 
 Each refusal a program or a terminal reads names the switch (`adminsOffWords` in `grants.ts`).
+Turning it revises each connect card still waiting where it is, so one put aside or snoozed stays so (`docs/card-threads.md`, "Snooze").
 A program that holds the consent keeps it without effect, and the captain can still clear it; an edit of the file that adds it is kept the same way.
 What admins gave other programs before stays, and the captain's own ticks, command and connect cards work as before.
 Turned on again, it counts on each program's next call, with no new tick, and the two tools appear once the program lists its tools again.

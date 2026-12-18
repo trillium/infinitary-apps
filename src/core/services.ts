@@ -1125,6 +1125,7 @@ export async function createServices(
     note: (text, source) => integrationInbox.door.note({ text, source }),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
+    reviseCard: (id, body) => supervisor.cards.reviseBody(id, body),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
     integrations,
     consent: supervisor.hostOps,

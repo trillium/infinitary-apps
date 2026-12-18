@@ -18,6 +18,7 @@ export function startHomeConnector(options: {
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
   record: GateRecord;
   raiseCard: ConnectorOptions["raiseCard"];
+  reviseCard: ConnectorOptions["reviseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
@@ -36,6 +37,7 @@ export function startHomeConnector(options: {
     dataDir: options.dataDir,
     host: { note: options.note, holds: (card) => cardHolds(options.record, card), screens },
     raiseCard: options.raiseCard,
+    reviseCard: options.reviseCard,
     withdrawCard: options.withdrawCard,
     admins: {
       on: () => options.settings.getAdminProgramsOn(),

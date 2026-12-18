@@ -24,6 +24,7 @@ export async function arriveOnWords(
   | { opened: false; message: string; unknown?: true }
 > {
   const place = facts.words.place;
+  // i18n-exempt: names this computer in a line served to the first mate and Activity
   const own = { deviceId: LOCAL_CLIENT, name: "this computer" };
   const device = place?.deviceId ? { deviceId: place.deviceId, name: place.name } : own;
   const result = await host.openWindow?.(device, { kind: "open", target, ...offer.arrival });
@@ -38,6 +39,7 @@ export async function arriveOnWords(
   const line = onWordsLine({
     words: facts.words.words,
     screen,
+    // i18n-exempt: activity trail words beside its sibling lines
     done: `opened ${offer.title} on ${device.name}`,
   });
   host.tasks.capture.fileOperation({

@@ -63,6 +63,7 @@ export function changedPart(
 }
 
 /** The two switches on a computer's row, by the words Settings gives them. */
+// i18n-exempt: activity trail words beside its sibling lines; fork-only words stay English
 const FIELD_LABELS: Record<string, string> = {
   work: "can take work",
   control: "can control your first mate",

@@ -86,6 +86,8 @@ const gitIn = (cwd: string, env: NodeJS.ProcessEnv, args: string[]) =>
     { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
   );
 
+const ENGLISH_ONLY_DIR = ".capabilities/english-only";
+
 const git = (cwd: string, ...args: string[]) => gitIn(cwd, process.env, args);
 
 /**
@@ -184,6 +186,8 @@ function project({ phoneCards = false } = {}): string {
     if (/^[a-z]+\.ts$/.test(name)) copyFileSync(join(REPO, i18n, name), join(root, i18n, name));
   cpSync(join(REPO, CATALOG_DIR), join(root, CATALOG_DIR), { recursive: true });
   cpSync(join(REPO, GLOSSARY_DIR), join(root, GLOSSARY_DIR), { recursive: true });
+  // The fork's English-only lists: with them absent the check holds every translation to every message.
+  cpSync(join(REPO, ENGLISH_ONLY_DIR), join(root, ENGLISH_ONLY_DIR), { recursive: true });
   symlinkSync(join(REPO, "node_modules"), join(root, "node_modules"));
   write(root, "package.json", '{ "type": "module" }\n');
   write(

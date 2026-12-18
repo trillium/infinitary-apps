@@ -297,6 +297,17 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: () => INBOX_WORDS.deleteTitle,
     drawnOn: "state",
   },
+  // The fork's rows, drawn in the tabs that hold them (AppearanceTab, SubscriptionsTab, GeneralTab).
+  { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
+  { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
+  {
+    section: "appearance",
+    item: "choice-leaves-at-once",
+    title: m.settingsAppearanceChoiceLeavesAtOnce,
+  },
+  { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
+  { section: "general", item: "web-view", title: m.settingsGeneralWebView },
 ];
 
 /** The place a section and row name, if the list holds it. */

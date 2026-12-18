@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { hostPlatform } from "../platform";
-import { TaskService } from "../tasks/taskService";
+import type { TaskService } from "../tasks/taskService";
 import { descendsFrom, type ProcessReading, readProcesses } from "./processResources";
 import { type WindowsJobs, windowsJobs } from "./windowsProcesses";
 
@@ -85,10 +85,15 @@ export class ShellGroups {
  * The home's shell groups, each the crew's while its task is open and
  * forgotten once it closes or is removed.
  */
-export function shellGroupsOf(tasks: Pick<TaskService, "get" | "onChange">): ShellGroups {
+// The window's main process loads this module at its start, so it takes the closed rule from its
+// caller instead of importing the task service (window-loads-no-core).
+export function shellGroupsOf(
+  tasks: Pick<TaskService, "get" | "onChange">,
+  isClosed: (record: Parameters<typeof TaskService.isClosed>[0]) => boolean,
+): ShellGroups {
   const groups = new ShellGroups((owner) => {
     const record = tasks.get(owner);
-    return record !== undefined && !TaskService.isClosed(record);
+    return record !== undefined && !isClosed(record);
   });
   tasks.onChange(({ taskIds, removed }) => groups.forgetClosed([...taskIds, ...removed]));
   return groups;

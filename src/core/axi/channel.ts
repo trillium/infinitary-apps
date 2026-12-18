@@ -25,14 +25,13 @@ import type { ClientCopyAnswer, TaskClientCopy } from "../clientCopy/export";
 import type { FeedbackAnswer, TaskFeedback } from "../feedback/feedbackCommand";
 import type { TaskFiles } from "../files/taskFiles";
 import type { HostChildProcess, HostChildSpawner } from "../host";
+import type { InboxDoor, TaskIntegrations } from "../integrations";
 import {
   INBOX_COMMAND,
   INFINITARY_COMMAND,
   INTEGRATIONS_COMMAND,
-  type InboxDoor,
-  isIntegrationAnswer,
-  type TaskIntegrations,
-} from "../integrations";
+} from "../integrations/commandWords";
+import { isIntegrationAnswer } from "../integrations/serviceTypes";
 import { JOB_ID } from "../jobs/jobManager";
 import { windowsBash } from "../pi/windowsBash";
 import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";

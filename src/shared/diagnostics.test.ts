@@ -122,6 +122,7 @@ describe("the allowlist", () => {
           "github_copilot",
           "opencode_go",
           "google_antigravity",
+          "opencode_free_models",
           "openrouter",
           "amazon_bedrock",
           "custom",

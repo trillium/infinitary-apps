@@ -339,6 +339,21 @@ const isolatedUnit = [
   "tests/phone-caret-outcome.test.ts",
   // It loads the Claude SDK through the first mate's harness.
   "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
+  // Each of these mocks a module the shared unit worker may already hold
+  // (utilityQos, node:fs, node:timers), so the guard in pureProject.ts refuses it there.
+  "src/core/integrations/providers/mcp/serverPolicy.test.ts",
+  "src/core/integrations/providers/mcp/x.test.ts",
+  "src/core/integrations/providers/mcp/xEvents.test.ts",
+  "src/core/orchestrator/firstmateAgent.actionAuthority.test.ts",
+  "src/core/orchestrator/firstmateAgent.gotItReplyWaiting.test.ts",
+  "src/core/orchestrator/firstmateAgent.timedWaits.test.ts",
+  "src/core/orchestrator/outsideActionMoment.test.ts",
+  "src/core/orchestrator/taskMoves.computerCarryOn.test.ts",
+  "src/core/orchestrator/taskShortTitles.test.ts",
+  "src/core/orchestrator/turnAuthority.bounded.test.ts",
+  "src/core/personal/personalExtensions.lostEvent.test.ts",
+  "src/core/placed/diskVolumes.test.ts",
+  "tests/note-place-eval.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

@@ -474,7 +474,7 @@ export async function createServices(
     now: ticker.now,
     log: (line) => console.warn(`[jobs] ${line}`),
   });
-  const shellGroups = shellGroupsOf(tasks);
+  const shellGroups = shellGroupsOf(tasks, TaskService.isClosed);
   const jobs = new JobManager({
     rows: jobRows,
     onExit: (exit) => jobEnds.exited(exit),

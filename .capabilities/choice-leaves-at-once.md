@@ -1,7 +1,7 @@
 # A choice moves to the next card at once and comes back when refused
 
 - Status: kept (compared with upstream main 736d425cd)
-- Commits: none yet; the commit that lands this change is named here once it lands
+- Commits: `40e09f240`
 - Upstream change: none
 - Present in the tree: `src/shared/cardShellClicks.ts` `src/renderer/src/app/stackActions.ts` `docs/card-threads.md` `src/shared/contract-changes/choice-leaves-at-once.md`
 

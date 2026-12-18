@@ -689,7 +689,7 @@ describe("a connected program's one search over open and ended cards", () => {
     }
   }, 120_000);
 
-  it("finds a task's decision an automation's run card lists in its place, and card opens it", async () => {
+  it("finds a task's decision an automation's run card lists in its place, and card and choose open and answer it", async () => {
     const { tasks, supervisor } = core.services;
     const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
     const id = "search-listed";
@@ -710,7 +710,7 @@ describe("a connected program's one search over open and ended cards", () => {
         asking: true,
         actions: [
           { id: "short", label: "Send the short one", default: true },
-          { id: "long", label: "Send the long one" },
+          { id: "recall", label: "Recall every notice", danger: true },
         ],
       },
       "route",
@@ -718,7 +718,7 @@ describe("a connected program's one search over open and ended cards", () => {
     supervisor.cards.closeOut({ kind: "crewmate", taskId: id }, "report");
     const key = tasks.get(id)?.key ?? "";
 
-    const { mcp, read } = await reader("tide-chat");
+    const { mcp, use, read } = await reader("tide-chat");
     const opens = async () => {
       for (const filter of [{ task: key }, { title: { contains: "TIDE NOTICE GOES" } }]) {
         const found = (await read("cards", { filter })) as Page;
@@ -736,6 +736,19 @@ describe("a connected program's one search over open and ended cards", () => {
       await opens();
       expect(core.services.connector.tick("tide-chat", { project: harbour.id })).toBe(true);
       await opens();
+
+      // Its own buttons answer it, each behind the consent that button asks for.
+      const { version, actions } = await read("card", { card: asked });
+      const marked = (id: string) =>
+        actions.find((one: { id: string }) => one.id === id) as { needs_grant?: string[] };
+      expect(marked("short")).not.toHaveProperty("needs_grant");
+      expect(marked("recall").needs_grant).toEqual(["danger"]);
+      const held = await use("choose", { card: asked, version, button: "recall" });
+      expect(held.refused).toBe(true);
+      expect(supervisor.cards.shown(asked)).toBeDefined();
+      const pressed = await read("choose", { card: asked, version, button: "short" });
+      expect(pressed).toMatchObject({ pressed: "Send the short one", now: { state: "closed" } });
+      expect(supervisor.cards.shown(asked)).toBeUndefined();
     } finally {
       mcp.close();
     }

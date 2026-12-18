@@ -128,19 +128,3 @@ export function cardHolds(core: GateRecord, cardId: string): CardHolds {
 
 /** A press card's id, which a refused press raises and a later one draws again (docs/connector.md, "Asking when a press is refused"). */
 export const isPressCard = (id: string) => id.startsWith(PRESS_CARD_PREFIX);
-
-/**
- * A press card's button whose ask a newer refusal replaced or an answer ended.
- * A click on it, from a window or a phone alike, answers nothing and the card
- * stays up as it is now. A button the card no longer offers is refused the same
- * way by its id, which carries the ask.
- */
-export function answersOlderAsk(chosen: CardAction, fresh: (arg: string) => boolean): boolean {
-  const { effect } = chosen;
-  return (
-    effect?.kind === "host" &&
-    (effect.op === "connector-allow" || effect.op === "connector-decline") &&
-    effect.arg !== undefined &&
-    !fresh(effect.arg)
-  );
-}

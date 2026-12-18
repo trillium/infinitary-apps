@@ -51,7 +51,6 @@ async function connect(h: Harness, grants: ConsentKind[], dataDir?: string) {
   h.supervisor.hostOps.setConnectorConsent({
     allow: (arg, answers) => connector.allow(arg, answers),
     decline: (arg) => connector.decline(arg),
-    fresh: (arg) => connector.fresh(arg),
   });
   connector.bind(async (channel, args) => {
     switch (channel) {

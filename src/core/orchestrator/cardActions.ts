@@ -45,7 +45,7 @@ import { throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import { answersOlderAsk, connectorCardGate, isPressCard } from "../connector/cardGate";
+import { connectorCardGate, isPressCard } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -504,10 +504,6 @@ export class CardActions {
       throw new CardChoiceUnavailableError("undeclared");
     }
     connectorCardGate(this.core, card, chosen, source, associated);
-    if (answersOlderAsk(chosen, (arg) => this.core.hostOps.connectorFresh(arg))) {
-      this.core.cards.showOpenCard(card.id);
-      throw new CardChoiceUnavailableError("action-changed");
-    }
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");

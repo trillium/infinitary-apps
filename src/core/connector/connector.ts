@@ -199,19 +199,6 @@ export class Connector {
     } else this.allowTicked(arg, answers);
   }
 
-  /**
-   * Whether a click on a press card still answers the ask it was drawn for.
-   * The card's own buttons carry it; any other argument is the connect card's.
-   */
-  fresh(arg: string): boolean {
-    for (const prefix of [PRESS_ARG, EVERYTHING_ARG]) {
-      if (!arg.startsWith(prefix)) continue;
-      const { service, ask } = askOf(arg.slice(prefix.length));
-      return ask === undefined || this.store.pressIs(service, ask);
-    }
-    return true;
-  }
-
   private allowTicked(service: string, answers?: readonly CardAnswer[]): void {
     const found = this.store.get(service);
     if (!found) return;

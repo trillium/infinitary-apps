@@ -114,8 +114,6 @@ export type ProjectSetupHandler = {
 export type ConnectorConsentHandler = {
   allow: (service: string, answers?: readonly CardAnswer[]) => void;
   decline: (service: string) => void;
-  /** Whether the argument still names the ask its card was drawn for; a connect card's always does. */
-  fresh: (service: string) => boolean;
 };
 
 /** A card page's note's two host ops (docs/card-pages.md): the page is the argument. */

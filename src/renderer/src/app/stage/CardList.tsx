@@ -2,7 +2,7 @@ import { CARD_LEAVE } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatNumber, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { splitTaskKey } from "@shared/taskKeys";
+import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
 import {
   type KeyboardEvent,
   useId,
@@ -11,7 +11,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { useCardTask } from "../../cards/cardTask";
+import { cardTaskOf, useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
@@ -168,6 +168,7 @@ export function CardList({
   onDone,
   onBringBack,
 }: CardListProps) {
+  const { labels } = useTaskKeyNames();
   const twoLines = usePhoneWidth() || column;
   const touchOnly = useTouchOnly();
   // A row's task can reach the board after the list drew; its key then widens the column.
@@ -263,7 +264,20 @@ export function CardList({
       aria-hidden={resting || column ? undefined : true}
       // The stage's depth wrapper moves the list (`CardLayer`); this only
       // keeps the keyboard and readers off it while an entry is open.
-      style={{ width, maxWidth: "100%" }}
+      style={
+        {
+          width,
+          maxWidth: "100%",
+          "--card-list-key": listKeyWidth(
+            [...entries, ...aside].map((entry) => ({
+              ...entry,
+              // A row draws its task's key, which a card names by task rather than by key.
+              taskKey: isHeldEntry(entry) ? heldHeading(entry).key : cardTaskOf(entry)?.key,
+            })),
+            labels,
+          ),
+        } as React.CSSProperties
+      }
     >
       <div
         data-card-list-surface=""
@@ -497,6 +511,41 @@ function projectsLead(projects: readonly string[]): string {
 const CHIP_WIDTH = 104;
 
 /**
+ * The key column's width for these cards: wide enough for the longest first
+ * mate row's projects and First mate, so First mate is never cut off, and
+ * shared by every row, so their titles still line up. The width lands in the
+ * row's grid, so `ch` is measured in the row's UI font, wider than the key's
+ * small mono: that extra room is what keeps a wide CJK word for First mate whole.
+ * A fixed track, not a max-content one: a narrow column would shrink a max-content
+ * key and cut it.
+ */
+export function listKeyWidth(
+  cards: readonly { projects?: Card["projects"]; taskKey?: string | undefined }[],
+  labels: ReadonlyMap<string, string> = new Map(),
+): string {
+  // The longest key these cards draw, a task's key with its project's name included, up to the dense-row cap (design skill, TaskKey, "Long names").
+  const named = Math.min(
+    KEY_NAME_MAX,
+    Math.max(
+      0,
+      ...cards.map((card) => (card.taskKey ? displayTaskKey(card.taskKey, labels).length : 0)),
+    ),
+  );
+  const longest = Math.max(
+    named,
+    ...cards.flatMap((card) =>
+      card.projects
+        ? [
+            `${projectsLead(card.projects.map((project) => labels.get(project.key) ?? project.key))} · ${m.crewmateFirstmate()}`
+              .length,
+          ]
+        : [],
+    ),
+  );
+  return longest === 0 ? `${KEY_WIDTH}px` : `max(${KEY_WIDTH}px, ${longest}ch)`;
+}
+
+/**
  * The surface's columns, which every row takes as a subgrid: the key column
  * is as wide as the widest key of the rows drawn, measured in whatever font
  * and script draws it, so a first mate row's projects and First mate stay
@@ -510,7 +559,7 @@ const LIST_COLUMNS = [
   "calc(var(--space-4) - var(--space-3))",
   "6px",
   `${CHIP_WIDTH}px`,
-  `minmax(calc(${KEY_WIDTH}px + var(--card-list-mark, 0px)), max-content)`,
+  `calc(var(--card-list-key, ${KEY_WIDTH}px) + var(--card-list-mark, 0px))`,
   "minmax(0, 1fr)",
   `${QUICK_WIDTH}px`,
   "0px",
@@ -649,17 +698,23 @@ function ListGroupRows({
 }) {
   return (
     // biome-ignore lint/a11y/useSemanticElements: a listbox's group of options, not a form's
-    <div role="group" aria-label={name} data-card-list-group={group.projectId ?? ""}>
+    <div
+      role="group"
+      aria-label={name}
+      data-card-list-group={group.projectId ?? ""}
+      // The group takes the surface's columns as a subgrid, so its rows and heading share them.
+      style={ROWS_OF_COLUMNS}
+    >
       <div
         aria-hidden="true"
         data-card-list-group-head=""
         style={{
+          // The heading starts on the kind chips' column, the rows' first column after the dot.
+          gridColumn: "3 / -1",
           display: "flex",
           alignItems: "baseline",
           gap: "var(--space-2)",
-          // The row's start padding, its dot and the gap after it, so the
-          // heading starts where the rows' kind chips do.
-          padding: `${first ? "var(--space-2)" : "var(--space-4)"} var(--space-3) var(--space-1) calc(var(--space-4) + 6px + var(--space-3))`,
+          padding: `${first ? "var(--space-2)" : "var(--space-4)"} var(--space-3) var(--space-1) 0`,
           fontSize: "var(--text-xs)",
           color: "var(--fg-3)",
         }}

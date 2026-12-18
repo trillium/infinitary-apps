@@ -58,7 +58,7 @@ export const APP_TOOL_COMMANDS = [
     command: TASK_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
+      "Report finished work, note progress, file follow-ups, start programs, and query tasks.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
@@ -114,7 +114,7 @@ export const APP_TOOL_COMMANDS = [
     command: CHANGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Prepare change stories, open pull or merge requests, check CI status, and show merge cards.",
+      "Prepare change stories, open pull or merge requests, check CI, and show merge cards.",
     // i18n-exempt: served to the crew in English
     verbs: [
       { verb: "prepare", tool: "prepare_change", does: "prepare change stories" },
@@ -141,7 +141,7 @@ export const APP_TOOL_COMMANDS = [
     command: FORGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Read and write where your project lives, inspect CI workflow runs and logs, and download CI artifacts.",
+      "Read and write where your project lives, read CI runs and logs, and download artifacts.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {

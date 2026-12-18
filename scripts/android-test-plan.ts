@@ -185,6 +185,17 @@ export const ANDROID_PARTS = [
   { name: "sample", test: "com.getinfinitary.app.journeys.SampleJourney", iphone: "sample", devices: ["tablet"], why: "the sample's line under the bar and its Settings show in the tablet's wide layout too" },
 ] as const satisfies readonly AndroidPartRow[];
 
+/**
+ * iPhone parts with no Android check, each with the reason docs/android.md gives. A part listed here is left out of
+ * the parity test's counterpart rule; nothing else is exempt.
+ */
+export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string }[] = [
+  {
+    part: "screens",
+    why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet",
+  },
+];
+
 /** The rows with every optional field in view, for code that reads a field only some rows carry. */
 export const ANDROID_PART_ROWS: readonly AndroidPartRow[] = ANDROID_PARTS;
 

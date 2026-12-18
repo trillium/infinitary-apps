@@ -22,6 +22,8 @@ import { scratchDir } from "./helpers/scratchDirs";
  * every edited unit file's three total rounds local, outside this setting. Each case runs the real command a person types,
  * with a scratch home whose git settings stand in for the person's own.
  */
+/** Biome's verbose list of every file is larger than Node's 1 MiB default. */
+const MAX_BUFFER = 64 * 1024 * 1024;
 const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
 
 function computer(setting?: string) {
@@ -152,14 +154,19 @@ describe("where the heavy checks run", () => {
   // changes: one tracked file of each kind in each top folder.
   it("hands Biome every changed file the full lint would check", () => {
     const sample = new Map<string, string>();
-    for (const file of execFileSync("git", ["ls-files"], { encoding: "utf8" }).split("\n")) {
+    // The repository's file list outgrows Node's 1 MiB default buffer, which the branch check's Linux run hit (ENOBUFS).
+    const tracked = execFileSync("git", ["ls-files"], { encoding: "utf8", maxBuffer: MAX_BUFFER });
+    for (const file of tracked.split("\n")) {
       const kind = `${file.includes("/") ? file.split("/")[0] : "."} ${extname(file)}`;
       if (file && !sample.has(kind)) sample.set(kind, file);
     }
     const files = [...sample.values()];
     // Biome names the files it checked when asked to be verbose.
     const checked = (command: string, args: string[]) => {
-      const result = spawnSync(command, [...args, "--verbose"], { encoding: "utf8" });
+      const result = spawnSync(command, [...args, "--verbose"], {
+        encoding: "utf8",
+        maxBuffer: MAX_BUFFER,
+      });
       const listed = (result.stdout + result.stderr).split("Files processed:")[1] ?? "";
       const names = (listed.split("Files fixed:")[0] ?? "").matchAll(/^\s*- (.+)$/gm);
       return [...names].map(([, file]) => file ?? "").sort();

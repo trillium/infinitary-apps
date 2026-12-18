@@ -855,8 +855,8 @@ describe("a message sent brings the conversation up", () => {
     expect(centerView(state())).toBe("conversation");
   });
 
-  // Before a message brought the conversation up, a follow-up sent with the card or record still
-  // shown named it, which the first mate's capture and its "about" line read (review of this change).
+  // A message names the card or record the captain is reading, which the first mate's capture and
+  // its "about" line read; a conversation a message brought up over it leaves the follow-up that hint.
   it.each([
     ["card", {}, { visibleCardId: "card-quota" }],
     ["record", { records: [{ taskId: "task-1" }] }, { taskId: "task-1" }],
@@ -873,6 +873,39 @@ describe("a message sent brings the conversation up", () => {
       state().submit();
       expect(c.send).toHaveBeenLastCalledWith(
         expect.objectContaining({ text: "and after that?", ...hint }),
+      );
+    },
+  );
+
+  // The turn's answer card comes in front, and Esc or that card leaving brings the conversation back.
+  it.each([
+    ["Esc on the answer card", () => useShellStore.getState().returnToConversation(), "card-plan"],
+    [
+      "the answer card leaving",
+      () =>
+        useShellStore
+          .getState()
+          .applyCards([card({ id: "card-quota", status: "ready", title: "Quota" })]),
+      "card-quota",
+    ],
+  ])(
+    "points a follow-up after %s at the card the conversation stands over",
+    async (_, back, named) => {
+      const c = conversation(async () => ({ ok: true as const }));
+      vi.stubGlobal("window", { infinitary: { conversation: c } });
+      const plan = card({ id: "card-plan", status: "ready", title: "Plan" });
+      useShellStore.setState((s) => ({ cards: [...s.cards, plan] }));
+      state().setInputText("can a panel track my backlog?");
+      state().submit();
+      await vi.waitFor(() => expect(centerView(state())).toBe("conversation"));
+      state().openCardFromConversation("card-plan", false);
+      expect(shownEntry(state())?.id).toBe("card-plan");
+      back();
+      expect(centerView(state())).toBe("conversation");
+      state().setInputText("and after that?");
+      state().submit();
+      expect(c.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "and after that?", visibleCardId: named }),
       );
     },
   );

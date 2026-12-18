@@ -50,6 +50,7 @@ import {
   reconcileStack,
   returnedConversation,
   type StackEntry,
+  sentMarks,
   shownEntry,
   sideBySide,
   stackEntry,
@@ -791,6 +792,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // The list's own state stays with the conversation, given back on return.
       const opening = (opened: string): ConversationEntry => ({
         ...(from.view ? { view: from.view } : {}),
+        ...sentMarks(from),
         opened,
         listOpen: s.listOpen,
       });

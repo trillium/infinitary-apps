@@ -303,7 +303,7 @@ The conversation (INF-6337, `docs/composer.md` "The conversation") is the center
 `ConversationCard.tsx` draws it through `ResponseCard` with no kind chip, actions or reply row, 720 px wide until dragged (`CONVERSATION_WIDTH`).
 `openConversation` opens it from a press on a round above the message box, its segment of the switch and the `firstmate.reply` command, and `showSentMessage` from a message the main message box sent while Appearance's `sendOpensConversation` is on, whose answer card `followAnswerCards` (`answerCard.ts`) brings in front of it by `openCardFromConversation` once its turn ends; Hide or Esc closes it through `closeConversation`, and showing the list or another card leaves it; it supplies no turn hint, though one a message brought up leaves the hint with the entry it stands over, and nothing about it is stored or sent.
 `opened` names the entry covering the conversation: a card opened from a tile, or a shell-held view brought to the front.
-Esc or Hide (`returnToConversation`, `closeHeld`), or a live card leaving the stage by an answer (`reconcileStack`), brings the conversation back at the view it kept, over the list as it stood.
+Esc or Hide (`returnToConversation`, `closeHeld`), or a live card leaving the stage by an answer (`reconcileStack`), brings the conversation back at the view it kept, over the list as it stood, with what a sent message made of it (`sent`, `brought`; `sentMarks`).
 Coming back, it shows the rounds read and the reading place of its visit (`conversationVisit.ts`), until it closes or opens afresh.
 
 Both effect-token homes paint `--bg-2`, no blur, `--line-1` and the previous shadow; peeks also drop their old element opacity, which would otherwise make even opaque paint translucent.

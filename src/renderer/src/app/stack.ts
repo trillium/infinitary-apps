@@ -648,6 +648,18 @@ function sameIds(prev: string[], next: string[]): string[] {
 }
 
 /**
+ * What a sent message made of the conversation (`sent`, `brought`), kept
+ * through an entry opened in front of it and back, which returns the same
+ * conversation.
+ */
+export function sentMarks(entry: ConversationEntry): Pick<ConversationEntry, "sent" | "brought"> {
+  return {
+    ...(entry.sent ? { sent: entry.sent } : {}),
+    ...(entry.brought ? { brought: entry.brought } : {}),
+  };
+}
+
+/**
  * The conversation resumes its reading visit and restores the list as it
  * stood before the covering entry opened.
  */
@@ -655,7 +667,11 @@ export function returnedConversation(
   entry: ConversationEntry,
 ): Pick<StackState, "conversation"> & Partial<Pick<StackState, "listOpen">> {
   return {
-    conversation: { ...(entry.view ? { view: entry.view } : {}), opened: undefined },
+    conversation: {
+      ...(entry.view ? { view: entry.view } : {}),
+      ...sentMarks(entry),
+      opened: undefined,
+    },
     ...(entry.listOpen !== undefined ? { listOpen: entry.listOpen } : {}),
   };
 }

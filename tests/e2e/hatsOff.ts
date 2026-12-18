@@ -1,0 +1,44 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Database from "better-sqlite3";
+import { DATABASE_VERSION, openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
+import { DEFAULT_HATS } from "../../src/shared/hats";
+
+/**
+ * Cursorless hats ship on, and a hat drawn over a journey's words moves its
+ * pixels, so a launch saves the row off before the app starts. Writing it into
+ * the home's settings files no task: the app's own settings request records
+ * the captain's change as a finished task, and journeys count the board's rows.
+ *
+ * - "seeded": the row is saved off.
+ * - "kept": the home already holds a hats row, which the journey chose.
+ * - "ask": the home was seeded at another schema, which opening would migrate;
+ *   the launch turns the row off through the app instead.
+ */
+export function seedHatsOff(userDataDir: string): "seeded" | "kept" | "ask" {
+  const file = join(userDataDir, "firstmate.db");
+  if (existsSync(file)) {
+    const peek = new Database(file, { readonly: true });
+    let current: boolean;
+    try {
+      const done = peek.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get() as {
+        n: number;
+      };
+      current = done.n === DATABASE_VERSION;
+    } catch {
+      current = false;
+    } finally {
+      peek.close();
+    }
+    if (!current) return "ask";
+  }
+  const db = openDatabase(userDataDir);
+  try {
+    if (db.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined) return "kept";
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    return "seeded";
+  } finally {
+    db.close();
+  }
+}

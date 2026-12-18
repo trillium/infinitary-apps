@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CLAUDE_USAGE_URL } from "../src/core/quota/providers/claude";
 import { copilotUsageUrl } from "../src/core/quota/providers/copilot";
 import { readStandIns } from "../src/core/standIns";
@@ -122,6 +122,17 @@ describe("the launcher's hats-off seed", () => {
     } finally {
       again.close();
     }
+  });
+
+  it("reads a saved row without opening the folder for writing, as a running first mate holds it", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    db.close();
+    const opened = vi.fn(openDatabase);
+
+    expect(seedHatsOff(home, opened)).toBe("kept");
+    expect(opened).not.toHaveBeenCalled();
   });
 
   it("leaves a home seeded at an older schema unopened", () => {

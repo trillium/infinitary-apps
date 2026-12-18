@@ -5,6 +5,7 @@ import { HOST_CARD_PRIORITY } from "../../src/core/orchestrator/hostCards";
 import { appPathsFor } from "../../src/core/paths";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { START_HERE_ARG } from "../../src/main/besideRun";
 import {
   RUN_LAST_STOP,
@@ -15,6 +16,7 @@ import {
   WINDOW_PROFILE_FOLDER,
 } from "../../src/main/runCommand";
 import { LocalWindow } from "../../src/main/view/localWindow";
+import { DEFAULT_HATS } from "../../src/shared/hats";
 import { COMMAND_NOTICE_WORDS, type CommandNotice } from "../../src/shared/commandNotice";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
@@ -60,6 +62,7 @@ function seededDataDir(provider: MockProviderServer): string {
       status: "ready",
       createdAt: Date.now(),
     });
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
   } finally {
     db.close();
   }

@@ -7778,6 +7778,7 @@
     <string name="viewFromHomeOnly">Mục này chỉ có trong Cài đặt trên %1$s. Hãy chọn trên thẻ này ở máy đó.</string>
     <string name="viewFromHomeOnlyThere">Mục này chỉ có trong Cài đặt trên máy tính của thuyền phó. Hãy chọn trên thẻ này ở máy đó.</string>
     <string name="viewGoogleUpdateThere">Cập nhật Infinitary trên %1$s để đăng nhập Google từ đây.</string>
+    <string name="viewHatsUpdateThere">Cập nhật Infinitary trên %1$s để đọc và đổi mũ Cursorless của nó từ đây.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s đã yêu cầu bản cập nhật này.</string>
     <string name="viewHomeUpdateAsksPassword">Bản cập nhật này yêu cầu mật khẩu, nên cần được cài đặt trực tiếp trên máy tính đó.</string>
     <string name="viewHomeUpdateAtComputer">Bản sao này được cập nhật trực tiếp trên máy tính đó, không phải từ xa.</string>

@@ -7291,6 +7291,7 @@ viewDevicesAddAbilitiesUpdateThere	mac
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
+viewHatsUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	
 viewHomeUpdateAsksPassword		
 viewHomeUpdateAtComputer		

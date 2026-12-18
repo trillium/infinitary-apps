@@ -8988,6 +8988,7 @@
     <string name="viewFromHomeOnly">هذا موجود في الإعدادات على %1$s فقط. اختره من هذه البطاقة هناك.</string>
     <string name="viewFromHomeOnlyThere">هذا موجود في الإعدادات على حاسوب نائب القبطان فقط. اختره من هذه البطاقة هناك.</string>
     <string name="viewGoogleUpdateThere">حدّث Infinitary على %1$s لتسجيل الدخول إلى Google من هنا.</string>
+    <string name="viewHatsUpdateThere">حدّث Infinitary على %1$s لقراءة قبعات Cursorless فيه وتغييرها من هنا.</string>
     <string name="viewHomeUpdateAskedFrom">طلب %1$s هذا التحديث.</string>
     <string name="viewHomeUpdateAsksPassword">يطلب هذا التحديث كلمة مرور، لذا يُثبَّت على الحاسوب نفسه.</string>
     <string name="viewHomeUpdateAtComputer">تُحدَّث هذه النسخة على الحاسوب نفسه، لا عن بُعد.</string>

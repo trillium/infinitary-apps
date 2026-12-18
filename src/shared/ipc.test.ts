@@ -803,6 +803,8 @@ describe("ipc contract", () => {
       "inf:settings:firstmate-account:set",
       "inf:settings:firstmate-model:get",
       "inf:settings:firstmate-model:set",
+      "inf:settings:hats:get",
+      "inf:settings:hats:set",
       "inf:settings:layout:get",
       "inf:settings:local-orchestrator:get",
       "inf:settings:local-orchestrator:set",

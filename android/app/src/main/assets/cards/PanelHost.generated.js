@@ -208764,6 +208764,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to sign in to Google from here.`;
   }
+  function viewHatsUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لقراءة قبعات Cursorless فيه وتغييرها من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um die Cursorless-Hüte von dort von hier aus zu lesen und zu ändern.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para leer y cambiar desde aquí sus sombreros de Cursorless.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour lire et modifier d’ici ses chapeaux Cursorless.`;
+      case "ja":
+        return `ここから Cursorless の帽子を読み取って変更するには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 Cursorless 모자를 읽고 바꾸려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para ler e alterar daqui os chapéus do Cursorless dele.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы читать и менять его шляпы Cursorless отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để đọc và đổi mũ Cursorless của nó từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里读取和更改它的 Cursorless 帽子。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡讀取和更改它的 Cursorless 帽子。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ĥáţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless hats from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless hats from here.`;
+  }
   function viewHomeUpdateAskedFrom(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -218880,6 +218912,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
     viewGoogleUpdateThere,
+    viewHatsUpdateThere,
     viewHomeUpdateAskedFrom,
     viewHomeUpdateAsksPassword,
     viewHomeUpdateAtComputer,
@@ -225015,6 +225048,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
     "viewGoogleUpdateThere": ["mac"],
+    "viewHatsUpdateThere": ["mac"],
     "viewHomeUpdateAskedFrom": ["name"],
     "viewHomeUpdateAsksPassword": [],
     "viewHomeUpdateAtComputer": [],

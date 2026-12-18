@@ -8020,6 +8020,7 @@
     <string name="viewFromHomeOnly">This is in Settings on %1$s only. Choose it on this card there.</string>
     <string name="viewFromHomeOnlyThere">This is in Settings on your first mate\'s computer only. Choose it on this card there.</string>
     <string name="viewGoogleUpdateThere">Update Infinitary on %1$s to sign in to Google from here.</string>
+    <string name="viewHatsUpdateThere">Update Infinitary on %1$s to read and change its Cursorless hats from here.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s asked for this update.</string>
     <string name="viewHomeUpdateAsksPassword">This update asks for a password, so it is installed at the computer itself.</string>
     <string name="viewHomeUpdateAtComputer">This copy is updated at the computer itself, not from afar.</string>

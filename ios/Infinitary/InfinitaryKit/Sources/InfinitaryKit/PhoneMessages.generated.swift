@@ -7297,6 +7297,7 @@ public enum PhoneMessages {
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
     public static func `viewFromHomeOnlyThere`() -> String { PhoneWords.format("viewFromHomeOnlyThere", []) }
     public static func `viewGoogleUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewGoogleUpdateThere", [`mac`]) }
+    public static func `viewHatsUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewHatsUpdateThere", [`mac`]) }
     public static func `viewHomeUpdateAskedFrom`(`name`: String) -> String { PhoneWords.format("viewHomeUpdateAskedFrom", [`name`]) }
     public static func `viewHomeUpdateAsksPassword`() -> String { PhoneWords.format("viewHomeUpdateAsksPassword", []) }
     public static func `viewHomeUpdateAtComputer`() -> String { PhoneWords.format("viewHomeUpdateAtComputer", []) }
@@ -14723,6 +14724,7 @@ extension PhoneWords {
         "viewFromHomeOnly": ["mac"],
         "viewFromHomeOnlyThere": [],
         "viewGoogleUpdateThere": ["mac"],
+        "viewHatsUpdateThere": ["mac"],
         "viewHomeUpdateAskedFrom": ["name"],
         "viewHomeUpdateAsksPassword": [],
         "viewHomeUpdateAtComputer": [],

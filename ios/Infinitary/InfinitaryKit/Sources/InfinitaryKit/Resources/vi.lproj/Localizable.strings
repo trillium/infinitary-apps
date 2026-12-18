@@ -7050,6 +7050,7 @@
 "viewFromHomeOnly" = "Mục này chỉ có trong Cài đặt trên %1$@. Hãy chọn trên thẻ này ở máy đó.";
 "viewFromHomeOnlyThere" = "Mục này chỉ có trong Cài đặt trên máy tính của thuyền phó. Hãy chọn trên thẻ này ở máy đó.";
 "viewGoogleUpdateThere" = "Cập nhật Infinitary trên %1$@ để đăng nhập Google từ đây.";
+"viewHatsUpdateThere" = "Cập nhật Infinitary trên %1$@ để đọc và đổi mũ Cursorless của nó từ đây.";
 "viewHomeUpdateAskedFrom" = "%1$@ đã yêu cầu bản cập nhật này.";
 "viewHomeUpdateAsksPassword" = "Bản cập nhật này yêu cầu mật khẩu, nên cần được cài đặt trực tiếp trên máy tính đó.";
 "viewHomeUpdateAtComputer" = "Bản sao này được cập nhật trực tiếp trên máy tính đó, không phải từ xa.";

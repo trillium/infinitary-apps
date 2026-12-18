@@ -7050,6 +7050,7 @@
 "viewFromHomeOnly" = "Esto solo está en Configuración en %1$@. Elígelo allí en esta tarjeta.";
 "viewFromHomeOnlyThere" = "Esto solo está en Configuración en la computadora de tu primer oficial. Elígelo allí en esta tarjeta.";
 "viewGoogleUpdateThere" = "Actualiza Infinitary en %1$@ para iniciar sesión en Google desde aquí.";
+"viewHatsUpdateThere" = "Actualiza Infinitary en %1$@ para leer y cambiar desde aquí sus sombreros de Cursorless.";
 "viewHomeUpdateAskedFrom" = "%1$@ pidió esta actualización.";
 "viewHomeUpdateAsksPassword" = "Esta actualización pide una contraseña, así que se instala en la propia computadora.";
 "viewHomeUpdateAtComputer" = "Esta copia se actualiza en la propia computadora, no a distancia.";

@@ -8262,6 +8262,7 @@
     <string name="viewFromHomeOnly">Isso só está nos Ajustes de %1$s. Escolha lá, neste cartão.</string>
     <string name="viewFromHomeOnlyThere">Isso só está nos Ajustes do computador do seu imediato. Escolha lá, neste cartão.</string>
     <string name="viewGoogleUpdateThere">Atualize o Infinitary em %1$s para fazer login no Google daqui.</string>
+    <string name="viewHatsUpdateThere">Atualize o Infinitary em %1$s para ler e alterar daqui os chapéus do Cursorless dele.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s pediu esta atualização.</string>
     <string name="viewHomeUpdateAsksPassword">Esta atualização pede uma senha, então é instalada no próprio computador.</string>
     <string name="viewHomeUpdateAtComputer">Esta cópia é atualizada no próprio computador, não a distância.</string>

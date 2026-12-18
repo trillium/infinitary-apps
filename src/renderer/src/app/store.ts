@@ -18,6 +18,7 @@ import {
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { rereadHats } from "../hats/hatsState";
 import {
   beginPointing,
   offersSettingsSection,
@@ -39,7 +40,6 @@ import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { startScreenReport } from "./screenReport";
 import { shownEntry, withoutKey } from "./stack";
-import { rereadHats } from "../hats/hatsState";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { STRIP_ROUNDS } from "./strip";
 import { type VoiceSlice, voiceSlice } from "./voice";

@@ -15,7 +15,7 @@ import type { ImageAttachment } from "../design";
 import { railStore } from "../plugins/railStore";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
-import { shownEntry } from "./stack";
+import { conversationShown, shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, gesture, resetShell, viewOfOlderHome } from "./storeTestKit";
 
@@ -1135,6 +1135,86 @@ describe("card action receipts", () => {
       expect(shownId()).toBe("note");
       expect(useShellStore.getState().cardActionErrors).toEqual({
         note: "The first mate's computer is out of reach.",
+      });
+    });
+
+    // FORK-796: a page's note whose address this device's browser refuses says why
+    // (docs/card-pages.md). The press closes the note, and the home's push that raises it
+    // again comes up to 60 ms after the answer, so a fast refusal finds no note listed.
+    describe("Open the page on a card page's note", () => {
+      const page = (offerId: string) =>
+        card({
+          id: "note",
+          status: "ready",
+          lifecycleId: `life-${offerId}`,
+          offerId,
+          actions: [
+            {
+              id: "open",
+              label: "Open the page",
+              default: true,
+              effect: { kind: "host", op: "open-card-page", arg: "pg-0123456789ab" },
+            },
+          ],
+        });
+      const address = "http://127.0.0.1:47627/c/pg-0123456789ab#key=private";
+      const effect = { kind: "open", target: "card-page", cardPage: { address } } as const;
+      /** The press, with the home's answer and its pushes in the order the core sends them. */
+      async function press(
+        openExternal: () => Promise<unknown>,
+        { leavesAtOnce = true, backFirst = false, during = () => {} } = {},
+      ) {
+        useShellStore.setState({ choiceLeavesAtOnce: leavesAtOnce });
+        const ipc = twoCards(page("first"));
+        const raised = [page("second"), next];
+        const { applyCards, actOnCard } = useShellStore.getState();
+        vi.stubGlobal("window", {
+          infinitary: {
+            cards: { act: ipc.act, list: vi.fn(async () => raised) },
+            app: { openExternal },
+          },
+        });
+        const sent = actOnCard("note", "open");
+        await vi.waitFor(() => expect(ipc.act).toHaveBeenCalledTimes(1));
+        applyCards([next]);
+        if (backFirst) applyCards(raised);
+        during();
+        ipc.resolve({ effect });
+        await sent;
+        applyCards(raised);
+      }
+
+      it.each([
+        ["before the note is listed again", {}],
+        ["after the note is listed again", { backFirst: true }],
+        ["with Appearance's switch off", { leavesAtOnce: false }],
+      ])(
+        "brings the note to the front with the reason when the browser refuses %s",
+        async (_when, how) => {
+          await press(async () => Promise.reject(new Error(`no app opens ${address}`)), how);
+          expect(shownId()).toBe("note");
+          expect(useShellStore.getState()).toMatchObject({
+            cardActionErrors: { note: "This device cannot open the page’s address." },
+            pendingCardActions: {},
+          });
+        },
+      );
+
+      it("keeps the reason on the note behind an open conversation", async () => {
+        await press(async () => ({ ok: false, refused: true }), {
+          during: () => useShellStore.getState().openConversation(),
+        });
+        expect(conversationShown(useShellStore.getState())).toBe(true);
+        expect(useShellStore.getState().cardActionErrors).toEqual({
+          note: "This device cannot open the page’s address.",
+        });
+      });
+
+      it("leaves the next card up and gives no reason once the browser takes the page", async () => {
+        await press(async () => ({ ok: true }));
+        expect(shownId()).toBe("next");
+        expect(drawnIds()).toContain("note");
+        expect(useShellStore.getState().cardActionErrors).toEqual({});
       });
     });
 

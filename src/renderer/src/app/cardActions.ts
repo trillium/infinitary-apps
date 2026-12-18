@@ -316,8 +316,24 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
    */
   const kickBack = (intent: ChoiceIntent, pressedAt: number) => {
     get().settleChoice(intent, false);
+    toFront(intent.card, pressedAt);
+  };
+  const toFront = (cardId: string, pressedAt: number) => {
     if (typingInShownCard() || conversationShown(get())) return;
-    get().focusCard(intent.card, pressedAt);
+    get().focusCard(cardId, pressedAt);
+  };
+  /**
+   * The home took the press, and this window then could not do what it asked: the browser
+   * refused a card page's address (docs/card-pages.md). The press took the note down, and the
+   * home's push that raises it again trails the answer, so the cards are read first: a reason
+   * set on a card not listed goes with the next list.
+   */
+  const sayOnReturn = async (cardId: string, reason: string, pressedAt: number) => {
+    const back = () => get().cards.some((card) => card.id === cardId);
+    if (!back()) await readCardsAgain(get).catch(() => {});
+    if (!back()) return;
+    set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: reason } }));
+    toFront(cardId, pressedAt);
   };
   /**
    * A marked picture weighs what it is drawn to, known only once drawn, and the home may have
@@ -502,6 +518,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
       let sentHeld = false;
+      let taken = false;
       try {
         // A Choose folder button (docs/fleet.md, "A folder that is not
         // there"): on the first mate's own computer the pick is added before
@@ -570,6 +587,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           submission,
         );
         if (refusal) throw new Error(refusal);
+        taken = true;
         if (leaving) get().settleChoice(leaving, true);
         if (held) {
           sentHeld = true;
@@ -622,8 +640,9 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       } catch (caught) {
         if (held && !sentHeld) restoreHeld(cardId, held);
         if (source === "frame") throw caught;
+        const message = caught instanceof Error ? caught.message : String(caught);
+        if (taken) return await sayOnReturn(cardId, message, pressedAt);
         if (get().pendingCardActions[cardId] === request) {
-          const message = caught instanceof Error ? caught.message : String(caught);
           set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: message } }));
         }
         if (leaving) kickBack(leaving, pressedAt);

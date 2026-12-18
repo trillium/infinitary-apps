@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "say-why-a-card-page-did-not-open",
+      "reason": "Held: the window now says on a card page's note why this device's browser could not open the page, but no note offers Open the page until the page is served, so nobody can meet it yet; the change that serves the page carries the note people read."
+    }
+  ]
+}

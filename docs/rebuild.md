@@ -169,7 +169,8 @@ The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and
 Both go through the same verification, saved-data check and load-run check, so a rollback after v2 changed the format is refused with the reason, not started.
 Only `rollback` skips the gap: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`.
 The command a `failed` switch prints for going back, and the one a refused `rollback` prints, already carry it.
-When a switch ends `failed` with v2 still live, first end every process still running from `Infinitary.app` (that run's `switch.log` lists those that did not stop): `switch` and `rollback` wait for the same processes, and end `failed` with nothing renamed while any is left.
+When a switch ends `failed` with v2 still live, first end by process id what still runs from `Infinitary.app` (that run's `switch.log` lists what did not stop); otherwise `switch` and `rollback` wait for the same processes again and end `failed` with nothing renamed.
+Leave the run and work agents loaded: launchd restarts an agent whose process is ended, both commands stop the loaded agents themselves, and neither starts an agent it did not find loaded, so after a `launchctl bootout` by hand the older build never answers.
 
 ### Restoring the copy
 

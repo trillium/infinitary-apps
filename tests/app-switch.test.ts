@@ -909,9 +909,11 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
 
     // Run while these are left, the command would stop at them again, so the message names them first.
+    // It never starts an agent it did not find loaded, so the message keeps the reader from unloading one.
     expect(String(result.reason)).toContain(
-      "first end every process still running from Infinitary.app",
+      "first end by process id what still runs from Infinitary.app",
     );
+    expect(String(result.reason)).toContain("leave the run and work agents loaded");
     killFrom(join(w.apps, "Infinitary.app"));
     const printed = /scripts\/app-switch\.sh switch '[^']+'.*$/.exec(String(result.reason))?.[0];
     const back = run(

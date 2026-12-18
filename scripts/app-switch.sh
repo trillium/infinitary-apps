@@ -619,7 +619,7 @@ engine() { # the switch, in this process
   switch_once "$target" "$aside" || rc=$?
   if [[ "$rc" -eq 2 ]]; then
     RESULT_NOTE="The new bundle may still be running."
-    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; look at its logs, or switch back by hand from outside the app: first end every process still running from Infinitary.app (this run's log lists those that did not stop), then run: scripts/app-switch.sh switch '$aside' --force"
+    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; look at its logs, or switch back by hand from outside the app: first end by process id what still runs from Infinitary.app (this run's log lists what did not stop), but leave the run and work agents loaded, since launchd restarts them and the command stops them itself; then run: scripts/app-switch.sh switch '$aside' --force"
   fi
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."

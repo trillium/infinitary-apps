@@ -8,6 +8,7 @@ import {
   type HOST_OPS,
 } from "@shared/hostOps";
 import { SERVED_LOCALE } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
 
 /**
  * Which consents a card's button asks for (docs/connector.md, "Consents"):
@@ -209,6 +210,14 @@ const any = (words: readonly string[]) =>
 const all = (words: readonly string[]) =>
   new Intl.ListFormat(SERVED_LOCALE, { type: "conjunction" }).format(words);
 
+/**
+ * Why no program is an admin now, for a program or a terminal: the captain's
+ * switch is off, named as Settings shows it so they find it there.
+ */
+export const adminsOffWords = () =>
+  // i18n-exempt: answered to the connected program or the terminal in English
+  `"${m.settingsConnectorAdmins()}" is off in Settings, Integrations`;
+
 /** A press the service's grants do not cover: kept as its pick, never run. */
 export class ConnectorGrantRefused extends Error {
   constructor(
@@ -218,17 +227,34 @@ export class ConnectorGrantRefused extends Error {
     readonly card: string,
     readonly action: string,
     readonly label: string,
-    /** A service limited to one project holds no consent until the limit is lifted. */
-    limited = false,
+    {
+      limited = false,
+      adminsOff = false,
+    }: {
+      /** A service limited to one project holds no consent until the limit is lifted. */
+      limited?: boolean;
+      /** The `connector` consent counts for no service while the captain's switch is off. */
+      adminsOff?: boolean;
+    } = {},
   ) {
+    const switchOff = adminsOff && lacks.includes("connector");
+    const named = all(lacks.map((kind) => `"${KIND_WORDS[kind]()}"`));
     const allow = limited
       ? // i18n-exempt: the refusal goes back to the connected program in English
         `${service} is limited to one project there, and a limited program holds no consent.`
+      : switchOff
+        ? // i18n-exempt: the refusal goes back to the connected program in English
+          `To let ${service} press such a button itself, the captain turns that on there, with ${named} ticked for it.`
+        : // i18n-exempt: the refusal goes back to the connected program in English
+          `To let ${service} press such a button itself, tick ${named} for it there.`;
+    const why = switchOff
+      ? // i18n-exempt: the refusal goes back to the connected program in English
+        `${adminsOffWords()} and no program allows or refuses another`
       : // i18n-exempt: the refusal goes back to the connected program in English
-        `To let ${service} press such a button itself, tick ${all(lacks.map((kind) => `"${KIND_WORDS[kind]()}"`))} for it there.`;
+        `${service} holds no ${any(lacks)} grant`;
     // i18n-exempt: the refusal goes back to the connected program in English
     super(
-      `${service} holds no ${any(lacks)} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click. ${allow}`,
+      `${why}, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click. ${allow}`,
     );
   }
 }

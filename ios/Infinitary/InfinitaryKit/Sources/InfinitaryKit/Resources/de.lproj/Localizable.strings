@@ -4398,6 +4398,9 @@
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
 "settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen";
 "settingsConnectorAbilityTalk" = "Mit deinem ersten Offizier und deiner Crew sprechen";
+"settingsConnectorAdmins" = "Programme andere Programme erlauben lassen";
+"settingsConnectorAdminsNote" = "Ein Programm, das zum Erlauben oder Ablehnen anderer angehakt ist, kann sie dann zulassen und festlegen, was jedes darf. Solange das aus ist, kannst nur du das, und dieses Häkchen hat keine Wirkung.";
+"settingsConnectorAdminsTickOff" = "Keine Wirkung, solange „%1$@“ aus ist";
 "settingsConnectorAnswerBase" = "Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden";
 "settingsConnectorAnswerCopied" = "Link kopiert";
 "settingsConnectorAnswerCopy" = "Link kopieren";

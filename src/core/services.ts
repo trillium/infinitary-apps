@@ -1128,6 +1128,7 @@ export async function createServices(
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
     integrations,
     consent: supervisor.hostOps,
+    settings,
     emit,
     screens: { devices: () => devices.list(), homeName, now: ticker.now },
     style: () => host.clientCopyStyle?.() ?? "",

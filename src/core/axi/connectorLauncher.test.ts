@@ -2,6 +2,7 @@ import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:chil
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
+import * as m from "@shared/i18n/messages.generated";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { fakeHost, quotaFixture, waitFor } from "../../../tests/helpers/bootedCore";
@@ -284,6 +285,56 @@ describe("infinitary-axi mcp --as <name>", () => {
     } finally {
       mcp.close();
       other.close();
+    }
+  });
+
+  // Source: the captain's standing ask that each feature ship behind a setting, on by default, that
+  // they can switch off (FORK-770).
+  it("stops an admin's press on a connect card while the captain's switch is off, and takes it once it is on", async () => {
+    const warden = client("warden");
+    const walkIn = client("walk-in");
+    const card = "card-connector-walk-in";
+    const use = (name: string, args: object) =>
+      warden.call("tools/call", { name, arguments: args });
+    const read = async () => JSON.parse(reading(await use("card", { card })));
+    const allow = async () =>
+      use("choose", {
+        card,
+        version: (await read()).version,
+        button: "allow",
+        answers: [
+          { name: "abilities", values: ["read"] },
+          { name: "grants", values: [] },
+        ],
+      });
+    try {
+      await warden.call("tools/list");
+      allowOnCard("warden", ["connector"]);
+      await walkIn.call("tools/list");
+      expect(await core.dispatch("inf:connector:admins:get", [])).toEqual({ on: true });
+
+      expect(await core.dispatch("inf:connector:admins:set", [false])).toEqual({ on: false });
+      const marks = (await read()).actions as { id: string; needs_grant?: string[] }[];
+      expect(marks.find((one) => one.id === "allow")?.needs_grant).toEqual(["connector"]);
+      const refused = await allow();
+      expect(refused.result?.isError).toBe(true);
+      expect(reading(refused)).toContain(
+        `"${m.settingsConnectorAdmins()}" is off in Settings, Integrations`,
+      );
+      expect((await walkIn.call("tools/list")).error?.message).toContain(
+        "waiting for you to allow it",
+      );
+
+      expect(await core.dispatch("inf:connector:admins:set", [true])).toEqual({ on: true });
+      const taken = await allow();
+      expect(taken.result?.isError, reading(taken)).toBeUndefined();
+      expect((await walkIn.call("tools/list")).result?.tools?.map((one) => one.name)).toContain(
+        "card",
+      );
+    } finally {
+      warden.close();
+      walkIn.close();
+      await core.dispatch("inf:connector:admins:set", [true]);
     }
   });
 

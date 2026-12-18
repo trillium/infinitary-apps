@@ -5136,6 +5136,9 @@
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
     <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
+    <string name="settingsConnectorAdmins">Programme andere Programme erlauben lassen</string>
+    <string name="settingsConnectorAdminsNote">Ein Programm, das zum Erlauben oder Ablehnen anderer angehakt ist, kann sie dann zulassen und festlegen, was jedes darf. Solange das aus ist, kannst nur du das, und dieses Häkchen hat keine Wirkung.</string>
+    <string name="settingsConnectorAdminsTickOff">Keine Wirkung, solange „%1$s“ aus ist</string>
     <string name="settingsConnectorAnswerBase">Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden</string>
     <string name="settingsConnectorAnswerCopied">Link kopiert</string>
     <string name="settingsConnectorAnswerCopy">Link kopieren</string>

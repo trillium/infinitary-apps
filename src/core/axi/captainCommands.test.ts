@@ -11,6 +11,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { secretsChannels } from "@shared/channels/secrets";
 import { COMMAND_PATH, LOCAL_DOOR_KEY_HEADER } from "@shared/connection";
+import * as m from "@shared/i18n/messages.generated";
 import {
   CORE_INVOKE_CHANNELS,
   type CoreInvokeChannel,
@@ -460,6 +461,24 @@ describe("infinitary-axi", () => {
     expect(wrong.stdout).toContain("Consents: merge, discard");
     expect(programs()).toEqual(after);
     expect(core.services.connector.remove("scribe")).toBe(true);
+  });
+
+  it("makes no program an admin while Let programs allow other programs is off, and still gives the rest", async () => {
+    // The captain's standing ask that each feature ship behind a setting they can switch off (FORK-770).
+    await core.dispatch("inf:connector:admins:set", [false], { kind: "captain" });
+    try {
+      const refused = await run(["program", "allow", "scribe", "read", "connector"]);
+      expect(refused.exitCode).toBe(1);
+      expect(refused.stdout).toContain(m.settingsConnectorAdmins());
+      expect(core.services.connector.store.views()).toEqual([]);
+
+      const letIn = await run(["program", "allow", "scribe", "read", "merge"]);
+      expect(letIn.exitCode).toBe(0);
+      expect(answer(letIn.stdout)).toMatchObject({ abilities: "read", consents: "merge" });
+    } finally {
+      core.services.connector.remove("scribe");
+      await core.dispatch("inf:connector:admins:set", [true], { kind: "captain" });
+    }
   });
 
   it("marks your words, thread replies and choices from the command, and never the window's (INF-3898 piece 2)", async () => {

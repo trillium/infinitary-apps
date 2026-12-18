@@ -2,6 +2,7 @@ import type { ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
+import type { SettingsStore } from "../storage/settingsStore";
 import { cardHolds, type GateRecord } from "./cardGate";
 import { Connector, type ConnectorOptions } from "./connector";
 
@@ -20,6 +21,8 @@ export function startHomeConnector(options: {
   withdrawCard: ConnectorOptions["withdrawCard"];
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
+  /** Where the captain's switch for admin programs is kept. */
+  settings: Pick<SettingsStore, "getAdminProgramsOn" | "setAdminProgramsOn">;
   emit: CoreEventSink;
   screens: Omit<ScreensOptions, "send">;
   /** The app's own look, which a client's answer page is drawn in. */
@@ -34,6 +37,10 @@ export function startHomeConnector(options: {
     host: { note: options.note, holds: (card) => cardHolds(options.record, card), screens },
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
+    admins: {
+      on: () => options.settings.getAdminProgramsOn(),
+      turn: (on) => options.settings.setAdminProgramsOn(on),
+    },
     style: options.style,
   });
   options.integrations.connectorsThrough(() => connector.store.views());

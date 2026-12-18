@@ -1065,6 +1065,8 @@ export function createApi(
       setCommandCrew: (on) => invoke("inf:integrations:command-crew:set", on),
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
+      adminPrograms: () => invoke("inf:connector:admins:get"),
+      setAdminPrograms: (on) => invoke("inf:connector:admins:set", on),
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorAnswerLink: (name, how, base) =>
         base === undefined

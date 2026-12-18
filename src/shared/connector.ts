@@ -141,6 +141,13 @@ export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 
 export type ConnectorServiceView = z.infer<typeof connectorServiceViewSchema>;
 
+/**
+ * Let programs allow other programs (docs/connector.md, "Turning admin
+ * programs off"): while off, no service's `connector` consent has any effect.
+ */
+export const adminProgramsSchema = z.strictObject({ on: z.boolean() });
+export type AdminPrograms = z.infer<typeof adminProgramsSchema>;
+
 /** The tags a chat message carries: C a card, F a first mate reply, T a task's report. */
 export const CHAT_TAG_KINDS = ["C", "F", "T"] as const;
 export type ChatTagKind = (typeof CHAT_TAG_KINDS)[number];

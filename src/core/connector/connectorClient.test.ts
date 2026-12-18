@@ -433,7 +433,7 @@ describe("the card gate for a client", () => {
           "chrome",
           associated,
         ),
-      project,
+      { project },
     );
 
   it("passes an ordinary choice on a card of its project", () => {

@@ -1218,6 +1218,18 @@ export class SettingsStore {
     this.set("tag-auto-since", at);
   }
 
+  /**
+   * Let programs allow other programs (docs/connector.md, "Turning admin
+   * programs off"): on until the captain turns it off.
+   */
+  getAdminProgramsOn(): boolean {
+    return this.get("admin-programs") !== false;
+  }
+
+  setAdminProgramsOn(on: boolean): void {
+    this.set("admin-programs", on);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

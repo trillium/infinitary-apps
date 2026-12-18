@@ -4398,6 +4398,9 @@
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
 "settingsConnectorAbilityScreens" = "See which card each screen shows and bring one to the front";
 "settingsConnectorAbilityTalk" = "Talk to your first mate and your crew";
+"settingsConnectorAdmins" = "Let programs allow other programs";
+"settingsConnectorAdminsNote" = "A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.";
+"settingsConnectorAdminsTickOff" = "No effect while “%1$@” is off";
 "settingsConnectorAnswerBase" = "Public address that reaches this computer, if you have one";
 "settingsConnectorAnswerCopied" = "Link copied";
 "settingsConnectorAnswerCopy" = "Copy link";

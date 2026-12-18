@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "connector-admins-switch",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Turn off letting programs allow other programs",
+      "body": "In Settings, Integrations, Let programs allow other programs sits above your connected services and is on until you turn it off. Turn it off and no program lets another in or sets what it may do, whatever you ticked for it; only you do, in Settings, on its card or with infinitary-axi program. A program that was an admin keeps its tick without effect, and is an admin again once you turn this back on.",
+      "picture": {
+        "dark": "connector-admins-switch-dark.webp",
+        "light": "connector-admins-switch-light.webp",
+        "alt": "Connected services in Settings, Integrations, with Let programs allow other programs switched on above the connected program voice-desk and the abilities ticked for it"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -83064,7 +83064,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "fr":
         return `Réglages des chapeaux Cursorless`;
       case "ja":
-        return `Cursorless のハットの設定`;
+        return `Cursorless の帽子の設定`;
       case "ko":
         return `Cursorless 모자 설정`;
       case "pt-BR":

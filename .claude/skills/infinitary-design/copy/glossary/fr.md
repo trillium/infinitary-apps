@@ -88,6 +88,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | fork | fork | Masculine, as GitHub's French docs say it. |
 | Full access | Accès complet | a Crew actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
+| Hat (a Cursorless hat) | chapeau | The Cursorless mark over a word; plural chapeaux. |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |
 | hold (on a task) | retenue | "elle est retenue", "à la fin de sa retenue"; as in "la retient" for a merge. |

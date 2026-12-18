@@ -88,6 +88,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Full access | Acesso total | a Crew actions mode |
 | gate | crivo | What work passes before it merges: "passar por um crivo"; never "verificações", which are the checks. |
 | Got it / Done | Entendi / Concluído | |
+| Hat (a Cursorless hat) | chapéu | The Cursorless mark over a word; plural chapéus. |
 | header (a request's) | cabeçalho | |
 | held (a batch that stopped) | retido | "Lote retido", "Retido desde as {since}"; the same verb as "a retém" on a merge a rule holds. |
 | hold (on a task) | retenção | "está retida", "quando a retenção acabar"; as in "a retém" for a merge. |

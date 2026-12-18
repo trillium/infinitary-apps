@@ -107,6 +107,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Full access | Полный доступ | a Crew actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
+| Hat (a Cursorless hat) | шляпа | The Cursorless mark over a word; plural шляпы. |
 | header (a request header) | заголовок | Only in the custom API form and the usage reporting form. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
 | hold (on a task) | задерживать, задержка | "как только её перестанут задерживать". |

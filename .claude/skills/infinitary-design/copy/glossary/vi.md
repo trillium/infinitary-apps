@@ -96,6 +96,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | fork | bản fork | Giữ nguyên “fork”, như tài liệu tiếng Việt của GitHub. |
 | Full access | Toàn quyền | a Crew actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
+| Hat (a Cursorless hat) | mũ | The Cursorless mark over a word. |
 | header (a request's) | tiêu đề (header) | |
 | held (a batch that stopped) | đang tạm giữ | "Lô đang tạm giữ", "Tạm giữ từ {since}". |
 | hold (on a task) | tạm giữ | "đang tạm giữ", "khi hết tạm giữ". |

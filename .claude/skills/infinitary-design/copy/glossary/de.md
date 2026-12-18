@@ -96,6 +96,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | fork | Fork | Masculine, as GitHub's German docs say it: „der Fork“. |
 | Full access | Voller Zugriff | a Crew actions mode |
 | gate (what work passes before it merges) | Kontrolle | Kept apart from "Überprüfungen" and "Review". |
+| Hat (a Cursorless hat) | Hut | Plural Hüte; the Cursorless mark over a word. |
 | header (a request header) | Header | Masculine, plural "Header"; only in the custom API form and the usage reporting form. |
 | held (a batch that stopped) | angehalten | "Bündel angehalten", "Seit {since} angehalten"; "pausiert" stays for what a person pauses. |
 | hold (on a task) | zurückhalten | "sobald sie nicht mehr zurückgehalten wird" instead of a noun |

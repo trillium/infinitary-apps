@@ -16,8 +16,8 @@ import {
   WINDOW_PROFILE_FOLDER,
 } from "../../src/main/runCommand";
 import { LocalWindow } from "../../src/main/view/localWindow";
-import { DEFAULT_HATS } from "../../src/shared/hats";
 import { COMMAND_NOTICE_WORDS, type CommandNotice } from "../../src/shared/commandNotice";
+import { DEFAULT_HATS } from "../../src/shared/hats";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";

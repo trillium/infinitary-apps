@@ -1,0 +1,214 @@
+@import "../design/tokens/fonts.css";
+@import "../design/tokens/colors.css";
+@import "../design/tokens/typography.css";
+@import "../design/tokens/spacing.css";
+@import "../design/tokens/effects.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-0);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+}
+
+.log-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-3);
+}
+
+.log-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.log-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.log-live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-xs);
+}
+
+.log-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--idle);
+}
+
+.log-live[data-state="on"] i {
+  background: var(--ok);
+}
+
+.log-live[data-state="error"] i {
+  background: var(--danger);
+}
+
+.log-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.log-tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.log-tab {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  background: var(--bg-1);
+  color: var(--fg-2);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  font: inherit;
+  cursor: pointer;
+}
+
+.log-tab[aria-selected="true"] {
+  color: var(--fg-1);
+  background: var(--bg-2);
+  border-color: var(--accent);
+}
+
+.log-tab:focus-visible,
+.log-filter:focus-visible,
+.log-older:focus-visible,
+.log-scroll:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.log-filter {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  background: var(--bg-1);
+  color: var(--fg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  font: inherit;
+}
+
+.log-timing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--fg-2);
+  font-size: var(--text-xs);
+}
+
+.log-message {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  color: var(--fg-2);
+}
+
+.log-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-1);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+}
+
+.log-older {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  background: transparent;
+  color: var(--fg-2);
+  border: 0;
+  border-bottom: 1px solid var(--line-1);
+  font: inherit;
+  cursor: pointer;
+}
+
+.log-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 5.5rem 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.log-row time,
+.log-row .log-kind {
+  color: var(--fg-3);
+}
+
+.log-row[data-kind="error"] .log-kind,
+.log-row[data-error="1"] .log-kind {
+  color: var(--danger);
+}
+
+.log-row[data-kind="user"] .log-kind {
+  color: var(--accent);
+}
+
+.log-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  color: var(--fg-1);
+}
+
+.log-row[data-host="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.log-keys {
+  color: var(--fg-3);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 640px) {
+  .log-page {
+    padding: var(--space-2);
+  }
+
+  .log-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .log-keys {
+    display: none;
+  }
+}

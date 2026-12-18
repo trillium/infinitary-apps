@@ -924,6 +924,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MAX_FRAME_BYTES: physical("a larger frame closes that page's socket; send a smaller request"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
   },
+  "src/shared/logLinks.ts": {
+    LOG_LINK_NAME_MAX: physical("a longer device name is refused; use a shorter one"),
+    LOG_CONVERSATION_LIMIT_MAX: physical("a larger limit is cut to this many entries; page back with the cursor"),
+    LOG_CONVERSATION_LIMIT_DEFAULT: physical("the page asks for more entries, or pages back with the cursor"),
+    LOG_HOST_LINES_MAX: physical("a larger count is cut to this many lines; read the file itself for more"),
+    LOG_HOST_LINE_MAX: physical("a longer line is cut at this length; the file keeps it whole"),
+  },
   "src/shared/webView.ts": {
     WEB_VIEW_LOG_TEXT_MAX: physical("a longer logged line is cut at this length"),
   },

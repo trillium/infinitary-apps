@@ -28,6 +28,8 @@ source:
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
+  "#log-links":
+    "e6f56d64528e4c54"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -395,6 +397,14 @@ Elige **Sin límite** para quitarlo.
 En la fila **Página de respuestas** de un cliente, pulsa **Crear enlace** para poner su página en línea y copiar su dirección; escribe antes una dirección pública si un proxy da acceso a este ordenador.
 Quien tenga el enlace ve las tarjetas abiertas de ese proyecto y puede pulsar sus botones, cada uno marcado **De** con el nombre del cliente; un botón que necesita uno de tus consentimientos sigue siendo solo tuyo.
 **Copiar enlace** vuelve a copiar la misma dirección, **Enlace nuevo** la reemplaza y termina la anterior, y **Terminar enlace** cierra la página.
+
+## Enlaces de registro {#log-links}
+
+Los **Enlaces de registro**, en la misma lista, permiten que otro dispositivo lea el registro de Firstmate en un navegador.
+Pulsa **Nuevo enlace de registro**, ponle nombre al dispositivo y el enlace se copia una sola vez: ábrelo en ese dispositivo, dentro de tu tailnet, con la vista web activada.
+La página muestra la conversación del primer oficial y el registro del anfitrión, lo más reciente abajo, con un filtro; `1` o `2` cambian de pestaña, `/` filtra y `End` salta a la línea más reciente.
+**Terminar enlace** detiene ese dispositivo al instante, y a un dispositivo cuyo enlace terminó ya no se le responde nada.
+Las credenciales se ocultan, pero tus propias palabras, tarjetas y rutas se muestran, así que crea un enlace solo para un dispositivo de confianza.
 
 ## Sitios privados {#private-sites}
 

@@ -28,6 +28,8 @@ source:
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
+  "#log-links":
+    "e6f56d64528e4c54"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -395,6 +397,14 @@ Escolha **Sem limite** para remover a restrição.
 Na linha **Página de respostas** de um cliente, aperte **Criar link** para colocar a página no ar e copiar o endereço; digite antes um endereço público se um proxy ficar na frente deste computador.
 Quem tiver o link vê os cartões abertos desse projeto e pode apertar os botões deles, cada um marcado **De** com o nome do cliente; um botão que precisa de um dos seus consentimentos continua só seu.
 **Copiar link** copia o mesmo endereço de novo, **Novo link** o substitui e encerra o anterior, e **Encerrar link** fecha a página.
+
+## Links de registro {#log-links}
+
+Os **Links de registro**, na mesma lista, deixam outro dispositivo ler o registro do Firstmate em um navegador.
+Pressione **Novo link de registro**, dê um nome ao dispositivo e o link é copiado uma única vez: abra-o nesse dispositivo, dentro do seu tailnet, com a visualização web ligada.
+A página mostra a conversa do primeiro oficial e o registro do host, o mais recente embaixo, com um filtro; `1` ou `2` troca de aba, `/` filtra e `End` vai para a linha mais recente.
+**Encerrar link** para esse dispositivo na hora, e um dispositivo cujo link foi encerrado não recebe mais nada.
+As credenciais ficam ocultas, mas suas próprias palavras, cartões e caminhos aparecem; crie um link só para um dispositivo em que você confia.
 
 ## Sites privados {#private-sites}
 

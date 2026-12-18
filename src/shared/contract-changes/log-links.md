@@ -1,0 +1,2 @@
+Log links, the devices that may read the first mate's conversation and host log on the web view's log page, come through two more requests: `inf:log-links:list`, which answers each link's id, device name, time made and time last read, and `inf:log-links:change`, which makes a link for a named device (answering the page's path with its key in the fragment, once, to the window that pressed) or ends one by id.
+A view that does not list this change cannot ask either request, so it shows no Log links section in Settings, Integrations.

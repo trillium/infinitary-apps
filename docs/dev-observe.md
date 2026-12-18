@@ -38,6 +38,8 @@ The renderer asks main `inf:observe:enabled` and only then paints the tab.
 Main handlers for list/detail/live throw if the gate is off.
 The preload still exposes the methods (the frozen API is one shape); the gate is the handler.
 
+A fork build (`X.Y.Z-fork.N`, `isForkVersion`) opens the gate too, so Settings, Observe and the web view's log page (`docs/web-view.md`, "The log page") read that build's own conversation; a notarized upstream stable still does not.
+
 ## Implementation (phase 1 of the UI plugin system)
 
 Observe is the app's first Tier-2 contribution (`docs/ui-plugins.md`): a template in a sandboxed frame the shell serves, not a React tab.

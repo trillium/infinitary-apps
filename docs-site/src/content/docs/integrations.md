@@ -363,6 +363,14 @@ In the **Answer page** row of a client, press **Make link** to put its page onli
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
 
+## Log links
+
+**Log links**, in the same list, let another device read Firstmate's log in a browser.
+Press **New log link**, name the device, and the link is copied once: open it on that device, on your tailnet, with the web view turned on.
+The page shows the first mate's conversation and the host log, newest at the bottom, with a filter; press `1` or `2` to switch, `/` to filter and `End` to jump to the newest line.
+**End link** stops that device at once, and a device whose link has ended is asked for nothing more.
+Credentials are hidden, but your own words, cards and paths are shown, so make a link only for a device you trust.
+
 ## Private sites
 
 The **Private sites** box lists sites on your office, home or VPN network that task browsers may open.

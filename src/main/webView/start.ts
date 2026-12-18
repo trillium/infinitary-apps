@@ -1,5 +1,10 @@
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { asAWebPage } from "@core/askedFromAView";
+import { runLogFile } from "@core/helper/runAgent";
+import { readConversation } from "@core/logLinks/conversation";
+import { readHostLog } from "@core/logLinks/hostLog";
+import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
 import type { CardOverlayHost } from "../cardOverlayWindow";
@@ -7,11 +12,13 @@ import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
 import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
+import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
 import {
   startWebView,
   type WebView,
   type WebViewLocalAnswer,
+  type WebViewLogPage,
   webViewAsked,
   webViewReach,
 } from "./webView";
@@ -69,11 +76,31 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
       return { ok: true };
     },
   };
+  const logPage: WebViewLogPage = {
+    open: (key) => shell.core()?.services.logLinks.open(key) ?? null,
+    conversation: async (query) => {
+      const observe = shell.core()?.services.observe;
+      return observe?.enabled ? readConversation(observe, query) : null;
+    },
+    host: (query) =>
+      readHostLog({
+        file: runLogFile({
+          homeDir: homedir(),
+          dataDir: options.dataDir,
+          label: runLabelOf(ownRunFlavor()),
+        }),
+        // i18n-exempt: a note on the page for whoever holds a log link
+        noFileNote:
+          "This run writes no log file. Its output goes to the terminal that started it or to the system's service log.",
+        ...query,
+      }),
+  };
   const port = Number(settingFrom(process.env, "WEB_VIEW_PORT")) || WEB_VIEW_DEFAULT_PORT;
   const web = await startWebView({
     dispatch: (channel, args, viewer) => asAWebPage(() => shell.dispatch(channel, args, viewer)),
     onPush,
     local,
+    logPage,
     // Saves which panels are open on this Mac: a change a watching page may not make.
     localChanges: new Set(["inf:keyboard:panels"]),
     rendererDir: join(options.mainDir, "../renderer"),

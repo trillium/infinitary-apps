@@ -18,6 +18,7 @@ import {
   type WorkInvokeChannel,
 } from "@shared/ipc";
 import { KNOWLEDGE_OFF } from "@shared/knowledge";
+import { LOG_LINK_KEY_PARAM, LOG_PAGE_PATH } from "@shared/logLinks";
 import { OWN_WINDOW_WORDS } from "@shared/ownWindow";
 import { panelSettingsNow } from "@shared/panelSettings";
 import { type AuthPromptView, providerServesRole } from "@shared/providers";
@@ -1388,6 +1389,19 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),
+
+    "inf:log-links:list": () => services.logLinks.view(),
+    "inf:log-links:change": (change) => {
+      if ("end" in change) {
+        services.logLinks.end(change.end.id);
+        return { view: services.logLinks.view(), path: null };
+      }
+      const { key } = services.logLinks.make(change.make.name);
+      return {
+        view: services.logLinks.view(),
+        path: `${LOG_PAGE_PATH}#${LOG_LINK_KEY_PARAM}=${key}`,
+      };
+    },
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 

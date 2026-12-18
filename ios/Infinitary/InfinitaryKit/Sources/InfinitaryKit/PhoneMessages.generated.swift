@@ -5453,6 +5453,40 @@ public enum PhoneMessages {
     public static func `settingsLocalSeatModelLabel`() -> String { PhoneWords.format("settingsLocalSeatModelLabel", []) }
     public static func `settingsLocalSeatRun`() -> String { PhoneWords.format("settingsLocalSeatRun", []) }
     public static func `settingsLocalSeatSaveFailed`() -> String { PhoneWords.format("settingsLocalSeatSaveFailed", []) }
+    public static func `settingsLogLinksCancel`() -> String { PhoneWords.format("settingsLogLinksCancel", []) }
+    public static func `settingsLogLinksCopied`() -> String { PhoneWords.format("settingsLogLinksCopied", []) }
+    public static func `settingsLogLinksEnd`() -> String { PhoneWords.format("settingsLogLinksEnd", []) }
+    public static func `settingsLogLinksEndFor`(`name`: String) -> String { PhoneWords.format("settingsLogLinksEndFor", [`name`]) }
+    public static func `settingsLogLinksFailed`() -> String { PhoneWords.format("settingsLogLinksFailed", []) }
+    public static func `settingsLogLinksIntro`() -> String { PhoneWords.format("settingsLogLinksIntro", []) }
+    public static func `settingsLogLinksMade`(`when`: String) -> String { PhoneWords.format("settingsLogLinksMade", [`when`]) }
+    public static func `settingsLogLinksMake`() -> String { PhoneWords.format("settingsLogLinksMake", []) }
+    public static func `settingsLogLinksName`() -> String { PhoneWords.format("settingsLogLinksName", []) }
+    public static func `settingsLogLinksNeverRead`() -> String { PhoneWords.format("settingsLogLinksNeverRead", []) }
+    public static func `settingsLogLinksNew`() -> String { PhoneWords.format("settingsLogLinksNew", []) }
+    public static func `settingsLogLinksNone`() -> String { PhoneWords.format("settingsLogLinksNone", []) }
+    public static func `settingsLogLinksRead`(`when`: String) -> String { PhoneWords.format("settingsLogLinksRead", [`when`]) }
+    public static func `settingsLogLinksTitle`() -> String { PhoneWords.format("settingsLogLinksTitle", []) }
+    public static func `settingsLogLinksWebViewOff`() -> String { PhoneWords.format("settingsLogLinksWebViewOff", []) }
+    public static func `settingsLogPageEmpty`() -> String { PhoneWords.format("settingsLogPageEmpty", []) }
+    public static func `settingsLogPageFilter`() -> String { PhoneWords.format("settingsLogPageFilter", []) }
+    public static func `settingsLogPageKeys`() -> String { PhoneWords.format("settingsLogPageKeys", []) }
+    public static func `settingsLogPageKindAssistant`() -> String { PhoneWords.format("settingsLogPageKindAssistant", []) }
+    public static func `settingsLogPageKindCompaction`() -> String { PhoneWords.format("settingsLogPageKindCompaction", []) }
+    public static func `settingsLogPageKindContext`() -> String { PhoneWords.format("settingsLogPageKindContext", []) }
+    public static func `settingsLogPageKindError`() -> String { PhoneWords.format("settingsLogPageKindError", []) }
+    public static func `settingsLogPageKindOp`() -> String { PhoneWords.format("settingsLogPageKindOp", []) }
+    public static func `settingsLogPageKindTool`() -> String { PhoneWords.format("settingsLogPageKindTool", []) }
+    public static func `settingsLogPageKindUser`() -> String { PhoneWords.format("settingsLogPageKindUser", []) }
+    public static func `settingsLogPageLive`() -> String { PhoneWords.format("settingsLogPageLive", []) }
+    public static func `settingsLogPageNeedsLink`() -> String { PhoneWords.format("settingsLogPageNeedsLink", []) }
+    public static func `settingsLogPageNoConversation`() -> String { PhoneWords.format("settingsLogPageNoConversation", []) }
+    public static func `settingsLogPageOffline`() -> String { PhoneWords.format("settingsLogPageOffline", []) }
+    public static func `settingsLogPageOlder`() -> String { PhoneWords.format("settingsLogPageOlder", []) }
+    public static func `settingsLogPageTabConversation`() -> String { PhoneWords.format("settingsLogPageTabConversation", []) }
+    public static func `settingsLogPageTabHost`() -> String { PhoneWords.format("settingsLogPageTabHost", []) }
+    public static func `settingsLogPageTiming`() -> String { PhoneWords.format("settingsLogPageTiming", []) }
+    public static func `settingsLogPageTitle`() -> String { PhoneWords.format("settingsLogPageTitle", []) }
     public static func `settingsMenuPaused`() -> String { PhoneWords.format("settingsMenuPaused", []) }
     public static func `settingsModelsAutomaticChoice`() -> String { PhoneWords.format("settingsModelsAutomaticChoice", []) }
     public static func `settingsModelsDormantPins`() -> String { PhoneWords.format("settingsModelsDormantPins", []) }
@@ -12787,6 +12821,40 @@ extension PhoneWords {
         "settingsLocalSeatModelLabel": [],
         "settingsLocalSeatRun": [],
         "settingsLocalSeatSaveFailed": [],
+        "settingsLogLinksCancel": [],
+        "settingsLogLinksCopied": [],
+        "settingsLogLinksEnd": [],
+        "settingsLogLinksEndFor": ["name"],
+        "settingsLogLinksFailed": [],
+        "settingsLogLinksIntro": [],
+        "settingsLogLinksMade": ["when"],
+        "settingsLogLinksMake": [],
+        "settingsLogLinksName": [],
+        "settingsLogLinksNeverRead": [],
+        "settingsLogLinksNew": [],
+        "settingsLogLinksNone": [],
+        "settingsLogLinksRead": ["when"],
+        "settingsLogLinksTitle": [],
+        "settingsLogLinksWebViewOff": [],
+        "settingsLogPageEmpty": [],
+        "settingsLogPageFilter": [],
+        "settingsLogPageKeys": [],
+        "settingsLogPageKindAssistant": [],
+        "settingsLogPageKindCompaction": [],
+        "settingsLogPageKindContext": [],
+        "settingsLogPageKindError": [],
+        "settingsLogPageKindOp": [],
+        "settingsLogPageKindTool": [],
+        "settingsLogPageKindUser": [],
+        "settingsLogPageLive": [],
+        "settingsLogPageNeedsLink": [],
+        "settingsLogPageNoConversation": [],
+        "settingsLogPageOffline": [],
+        "settingsLogPageOlder": [],
+        "settingsLogPageTabConversation": [],
+        "settingsLogPageTabHost": [],
+        "settingsLogPageTiming": [],
+        "settingsLogPageTitle": [],
         "settingsMenuPaused": [],
         "settingsModelsAutomaticChoice": [],
         "settingsModelsDormantPins": [],

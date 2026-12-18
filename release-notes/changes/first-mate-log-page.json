@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-log-page",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Read Firstmate's log in a browser on another device",
+      "body": "Settings → Integrations → Log links makes a link for each device you name. Open it on your tailnet and a page shows Firstmate's conversation and the host log, newest at the bottom, with a filter. End a link and that device stops reading.",
+      "noPicture": "A web page on the tailnet and a Settings list that this change adds; its pictures are kept with the change, not as a hero pair.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

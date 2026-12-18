@@ -151,6 +151,21 @@ function macAgentKept(file: string): { settings?: string; log?: string } {
   };
 }
 
+/**
+ * The file a run's output goes to, for the log page: the log the login
+ * agent names (`StandardOutPath`), else the session agent's, else the data
+ * folder's `run.log`, the first that exists. Null where no file holds it,
+ * as under a Linux service that writes to the journal.
+ */
+export function runLogFile(
+  context: Pick<RunAgentContext, "homeDir" | "label" | "dataDir">,
+): string | null {
+  const named = [loginAgentFile(context), sessionAgentFile(context)]
+    .map((file) => macAgentKept(file).log)
+    .filter((log): log is string => log !== undefined);
+  return [...named, join(context.dataDir, RUN_AGENT_LOG)].find((file) => existsSync(file)) ?? null;
+}
+
 /** This user's launchd or systemd, as the run's agent asks it (./serviceLifecycle.ts). */
 function launchdOf(context: RunAgentContext) {
   return launchdLifecycle(launchctlOf(context), context.uid);

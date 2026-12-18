@@ -6536,6 +6536,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crew-grouping": true,
     "side-by-side-views": true,
     "new-opens-cards": true,
+    "choice-leaves-at-once": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -81251,6 +81252,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card size`;
   }
+  function panelChangeChoiceLeavesAtOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى البطاقة التالية فور الاختيار`;
+      case "de":
+        return `Nach einer Wahl sofort zur nächsten Karte`;
+      case "es":
+        return `Pasar a la siguiente tarjeta en cuanto eliges`;
+      case "fr":
+        return `Passer à la carte suivante dès le choix`;
+      case "ja":
+        return `選んだらすぐ次のカードへ進む`;
+      case "ko":
+        return `선택하면 바로 다음 카드로 이동`;
+      case "pt-BR":
+        return `Ir para o próximo cartão assim que você escolher`;
+      case "ru":
+        return `Сразу переходить к следующей карточке после выбора`;
+      case "vi":
+        return `Chuyển sang thẻ tiếp theo ngay khi bạn chọn`;
+      case "zh-Hans":
+        return `选择后立即转到下一张卡片`;
+      case "zh-Hant":
+        return `選擇後立即前往下一張卡片`;
+      case "en-XA":
+        return `[Ṁöṽé ţö ţĥé ñéẋţ çáŕð áš šööñ áš ýöû çĥööšé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move to the next card as soon as you choose‬`;
+    }
+    return `Move to the next card as soon as you choose`;
+  }
   function panelChangeCopyStop() {
     switch (currentLanguage()) {
       case "ar":
@@ -109763,6 +109795,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wide‬`;
     }
     return `Wide`;
+  }
+  function settingsAppearanceChoiceLeavesAtOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى البطاقة التالية فور الاختيار`;
+      case "de":
+        return `Nach einer Wahl sofort zur nächsten Karte`;
+      case "es":
+        return `Pasar a la siguiente tarjeta en cuanto eliges`;
+      case "fr":
+        return `Passer à la carte suivante dès le choix`;
+      case "ja":
+        return `選んだらすぐ次のカードへ進む`;
+      case "ko":
+        return `선택하면 바로 다음 카드로 이동`;
+      case "pt-BR":
+        return `Ir para o próximo cartão assim que você escolher`;
+      case "ru":
+        return `Сразу переходить к следующей карточке после выбора`;
+      case "vi":
+        return `Chuyển sang thẻ tiếp theo ngay khi bạn chọn`;
+      case "zh-Hans":
+        return `选择后立即转到下一张卡片`;
+      case "zh-Hant":
+        return `選擇後立即前往下一張卡片`;
+      case "en-XA":
+        return `[Ṁöṽé ţö ţĥé ñéẋţ çáŕð áš šööñ áš ýöû çĥööšé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move to the next card as soon as you choose‬`;
+    }
+    return `Move to the next card as soon as you choose`;
+  }
+  function settingsAppearanceChoiceLeavesAtOnceDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.`;
+      case "de":
+        return `Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.`;
+      case "es":
+        return `Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.`;
+      case "fr":
+        return `Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.`;
+      case "ja":
+        return `カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。`;
+      case "ko":
+        return `카드에서 선택지를 누르면 보내는 동안 다음 카드가 나타나요. 실패한 선택은 이유와 함께 돌아와요.`;
+      case "pt-BR":
+        return `Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto ela é enviada. Uma escolha que falha volta com o motivo.`;
+      case "ru":
+        return `Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.`;
+      case "vi":
+        return `Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.`;
+      case "zh-Hans":
+        return `在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。`;
+      case "zh-Hant":
+        return `在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。`;
+      case "en-XA":
+        return `[Åƒţéŕ ýöû þŕéšš á çĥöîçé öñ á çáŕð, ţĥé ñéẋţ çáŕð çöɱéš ûþ ŵĥîļé îţ îš šéñţ. Å çĥöîçé ţĥáţ ƒáîļš çöɱéš ƀáçķ ŵîţĥ ţĥé ŕéášöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.‬`;
+    }
+    return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
   }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
@@ -212228,6 +212322,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeCardSize,
+    panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
     panelChangeCostLimit,
     panelChangeCrewGrouping,
@@ -213013,6 +213108,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardSizeDescription,
     settingsAppearanceCardUsual,
     settingsAppearanceCardWide,
+    settingsAppearanceChoiceLeavesAtOnce,
+    settingsAppearanceChoiceLeavesAtOnceDescription,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -218271,6 +218368,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeCardSize": [],
+    "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
     "panelChangeCrewGrouping": [],
@@ -219056,6 +219154,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardSizeDescription": [],
     "settingsAppearanceCardUsual": [],
     "settingsAppearanceCardWide": [],
+    "settingsAppearanceChoiceLeavesAtOnce": [],
+    "settingsAppearanceChoiceLeavesAtOnceDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],

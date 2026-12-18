@@ -24,30 +24,24 @@
  *   node scripts/limits.ts --counts   counts by what each limit rests on
  *   node scripts/limits.ts --list     every named limit, where it is and its entry
  */
-import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { limitProblems, type NamedLimit, namedLimits } from "./limits-reader.ts";
+
+export {
+  LIMIT_ROOTS,
+  LIMIT_WORDS,
+  limitProblems,
+  type NamedLimit,
+  namedLimits,
+  namedLimitsIn,
+  readsFile,
+} from "./limits-reader.ts";
 
 /** What a classified limit rests on: the hold registry's words, less a made-up number. */
 export type LimitRests = "record" | "outside fact" | "consent" | "physical limit";
 
 export type LimitEntry = { rests: LimitRests; way: string };
-
-/** The code the ledger reads: the host's, never the window's drawing or a test, and the phone check's command
- * deadlines (INF-5387's plan, piece 1), each of which rests on recorded times, and the size check's two lines
- * on AGENTS.md, the captain's picks. */
-export const LIMIT_ROOTS = [
-  "src/core",
-  "src/shared",
-  "src/main",
-  "src/preload",
-  "scripts/phone-deadlines.ts",
-  "scripts/agent-memory.ts",
-] as const;
-
-/** A name is a limit's when one of its words, split at `_`, is one of these. */
-export const LIMIT_WORDS = ["MAX", "MIN", "CAP", "LIMIT", "LIMITS", "BUDGET", "CEILING", "FLOOR"];
 
 const record = (way: string): LimitEntry => ({ rests: "record", way });
 const outside = (way: string): LimitEntry => ({ rests: "outside fact", way });
@@ -88,6 +82,56 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     CARD_PAGE_TITLE_MAX: record("the refusal names the length; give a shorter title"),
     CARD_PAGE_WHY_MAX: record("the refusal names the length; say it in one shorter line"),
   },
+  // A person's hooks cross the connection with each prompt and their kept
+  // copies travel in the personal set (docs/hooks.md); the list and each
+  // copy stay inside one message and one set.
+  "src/shared/hooks.ts": {
+    // The approved personal hooks plan caps a hook's time limit at 10 minutes.
+    HOOK_TIMEOUT_MAX_SECONDS: {
+      rests: "consent",
+      way: "a hook naming more than 10 minutes is listed as Not run, since every call it covers would wait that long; the person shortens it or splits its work",
+    },
+    HOOKS_MAX: physical(
+      "hooks past the 64th are listed as Not run; the person removes hooks they no longer use",
+    ),
+    HOOK_FILE_MAX_BYTES: physical(
+      "a hook whose command names a file over 1 MiB is listed as Not run; the person points the command at a smaller script",
+    ),
+    HOOK_COMMAND_MAX: physical(
+      "a longer command is listed as Not run, shown cut; the person moves it into a script the command names",
+    ),
+  },
+  // One read or search answer is one tool result in the first mate's context
+  // (docs/axi-commands.md, "The first mate's reads"); each answer says where it
+  // stopped and how to narrow or read on.
+  "src/core/workspace/projectReads.ts": {
+    READ_MAX_LINES: physical(
+      "the read stops there and its answer names the next line; the first mate reads on with from and to, or hands a long file to a crewmate",
+    ),
+    READ_MAX_CHARS: physical(
+      "the read stops at the last whole line under 60,000 characters and names the next one; the first mate reads on with from",
+    ),
+    READ_LINE_MAX_CHARS: physical(
+      "a longer line shows its first 2,000 characters and its whole length; a crewmate reads the whole line",
+    ),
+    SEARCH_MAX_ENTRIES: physical(
+      "the search stops after 20,000 entries and says so; the first mate gives under or a names pattern to search less",
+    ),
+    SEARCH_MAX_RESULTS: physical(
+      "the search lists the first 100 results and says more matched; the first mate narrows with under, names or a stricter expression",
+    ),
+    SEARCH_FILE_MAX_BYTES: physical(
+      "a file over 1 MB is counted as skipped in the answer; the first mate reads it with the read verb or hands it to a crewmate",
+    ),
+    SEARCH_LINE_MAX_CHARS: physical(
+      "a matching line shows its first 200 characters; the first mate reads the file for the whole line",
+    ),
+  },
+  "src/core/hooks/hookRunner.ts": {
+    OUTPUT_MAX: physical(
+      "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
+    ),
+  },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
       "shorten the part's goal to 2,000 characters or fewer, named in emit_card's parts description and its refusal",
@@ -111,6 +155,15 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     POLICY_LIST_ITEMS_MAX: physical(
       "a source's list over 256 items is unreadable rather than cut, which fails closed; a block list that needs more splits across drop-in files, whose lists add up",
+    ),
+    POLICY_HOOKS_MAX: physical(
+      "a source's hooks over 256 hooks or matcher groups is unreadable rather than cut, which fails closed; more split across drop-in files, whose hooks join",
+    ),
+    POLICY_HOOK_EVENT_MAX: physical(
+      "an event name over 64 characters makes its source unreadable rather than cut, which fails closed; Claude Code's event names are under 30",
+    ),
+    POLICY_HOOK_MATCHER_MAX: physical(
+      "a matcher over 1,024 characters makes its source unreadable rather than cut, which fails closed; it is the person's hooks' own matcher limit",
     ),
     POLICY_LIST_ITEM_LENGTH_MAX: physical(
       "a list item over 2,048 characters, the longest address browsers keep, makes its source unreadable rather than cut, which fails closed",
@@ -136,10 +189,43 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the effective policy still counts every address; Settings lists the first 16, and an administrator who names more serves them from one",
     ),
   },
+  // Each address filter read once (docs/managed-policy.md, "The crew's browser").
+  "src/shared/urlFilters.ts": {
+    PARSED_MAX: physical(
+      "past 4,096 distinct entries the cache starts again empty and entries are read again as asked; nothing is refused",
+    ),
+  },
   // A policy is a few kilobytes; the cap keeps a wrong address from filling the core's memory.
+  // The yes at a computer (docs/managed-policy.md, "A yes on this computer"):
+  // its asks wait in its own process and its file, and its door reads one
+  // small request at a time from this computer's own window and commands.
+  "src/shared/localYes.ts": {
+    LOCAL_YES_ASKS_MAX: physical(
+      "an order past 32 waiting asks is refused as Not now, not asked; the person answers or ends what waits, and a task refused that way waits in the backlog for the captain's Start, as after Not now",
+    ),
+  },
+  "src/core/policy/localYesDoor.ts": {
+    BODY_MAX: physical(
+      "a request over 4 KiB is refused unread; every request the window and work commands send is a few hundred bytes",
+    ),
+  },
   "src/core/policy/policyAddress.ts": {
     POLICY_ANSWER_BYTES_MAX: physical(
       "an answer over 1 MiB is refused and the address is named unreadable, which fails closed; a longer block list splits across drop-in files on the computer",
+    ),
+  },
+  "src/shared/actionGate.ts": {
+    GATE_HOOK_NAME_MAX: physical(
+      "a longer hook name is cut on the computer, saying so, and the gate still records and holds the stop",
+    ),
+    GATE_HOOK_WORDS_MAX: physical(
+      "a hook's longer words are cut on the computer, saying so; the crewmate reads the hook's whole words there",
+    ),
+    GATE_INPUT_MAX: physical(
+      "100,000 characters fits beside the rest of the review question in a 64,000-token window, the smallest among the default decision models; a longer call is marked cut, the reviewer is not asked and it runs only on the captain's yes",
+    ),
+    GATE_CALL_MAX: physical(
+      "the window's card frame (524,288 characters): a consent card draws the input whole, so a longer one could never open, and a stop that keeps it leaves a task's record far within one 64 MiB connection frame; a longer call is stopped, a card naming it is refused with words saying why, and a card that would still not open with the call drawn is refused as every oversized card is",
     ),
   },
   "src/shared/approvalMode.ts": {
@@ -156,6 +242,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     USE_WHEN_MAX_AGENTS: physical(
       "an agent cap above 20 is refused, never cut; the cap is a count of agents on one subscription, which its provider's own limits keep far below this",
+    ),
+  },
+  "src/shared/preferences.ts": {
+    PANEL_PROJECTS_MAX: record(
+      "a longer list is refused in words naming the bound; All projects covers every project",
     ),
   },
   "src/shared/zodRefusal.ts": {
@@ -201,6 +292,29 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the pages the answer cited come first; the crewmate searches again with other words for more",
     },
   },
+  // INF-12002's approved plan: xAI's answer is read through "the bounded quota transport with a picture-sized reply limit".
+  "src/core/image/grokImage.ts": {
+    MAX_REPLY_BYTES: {
+      rests: "consent",
+      way: "an answer past 16 MB is read as a failed request, which the crewmate reads in fixed words and may ask again",
+    },
+  },
+  // A live voice model list or session token from Google is a few kilobytes; the bound keeps a broken answer out of memory.
+  "src/core/call/liveVoiceKeys.ts": {
+    MAX_REPLY_BYTES: physical(
+      "an answer past 2 MiB is read as a failed request, which Settings shows as Google not answering; the person checks again later",
+    ),
+  },
+  // INF-11689's approved plan, part 1: a picture follows "up to 5 named reference pictures".
+  "src/core/image/pictureFiles.ts": {
+    MAX_REFERENCES: {
+      rests: "consent",
+      way: "refused before anything is sent, naming 5; the crewmate picks the references that matter most",
+    },
+    MAX_REFERENCE_MB: outside(
+      "refused before anything is sent, naming 50 MB, OpenAI's bound on one request's input; the crewmate names fewer or smaller pictures",
+    ),
+  },
   // The captain's bound for a report's asks, "like 4000 chars", on INF-8592's audit card.
   "src/core/tasks/reportEntry.ts": {
     DELIVERED_ASK_LIMIT: {
@@ -221,6 +335,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     PHONE_PART_BUDGET_FLOOR_MS: record(
       "a part past twice its recorded time fails naming itself; a part that grew records its new time in scripts/phone-part-times.json",
+    ),
+    PHONE_WRAP_UP_BUDGET_MS: record(
+      "a part's xcodebuild still running a minute after its tests ended is ended and kept as hung-*.txt; the part fails naming it, retries nothing, and its failed job is requested again",
     ),
   },
   "src/core/placed/diskBrakeWindow.ts": {
@@ -295,9 +412,48 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "summarizes passing steps by state and always lists every non-success step; full steps remain on the direct read_workflow tool",
     ),
   },
+  "src/core/axi/appToolCommands.ts": {
+    // The 64 characters are the approved plan's (INF-13677, part commands-words-less-output).
+    TEMPLATE_PLACEHOLDER_MAX: record(
+      "a longer description, or a longer list of allowed values, shows the field's name in the call template; <command> <verb> --help --full reads the description and the values whole",
+    ),
+    // The approved plan's "small object field" (INF-9709, part command-templates); check_back, the
+    // object the alpha day's refusals named, has two fields.
+    FLAT_OBJECT_MAX_FIELDS: record(
+      "a bigger object takes its JSON, inline, from @file or --<flag>-file, as every object does",
+    ),
+    // The approved plan's templates (INF-9709, part command-templates): a shape past it is help's.
+    TEMPLATE_SHAPE_MAX: record(
+      "a longer shape shows as <json|@file> in the call template; <command> <verb> --help gives it whole",
+    ),
+  },
+  "src/core/axi/cli.ts": {
+    // axi.md's truncation principle, in the plan the captain approved and docs/axi-commands.md records.
+    REFUSAL_QUOTE_MAX_CHARACTERS: record(
+      "only shortens what a refusal echoes back; the caller already holds its whole argument, and the refusal names its length",
+    ),
+  },
   "src/core/axi/commandDoor.ts": {
     WATCH_WAIT_CEILING_MS: physical(
       "watch answers what it has with its cursor; the next watch --after reads on",
+    ),
+  },
+  // The app's git endpoint (docs/forge.md, "Crew git through the app")
+  // holds what it must read whole in memory, and git's own packet size.
+  "src/core/forge/gitEndpoint/gitEndpoint.ts": {
+    READ_WHOLE_MAX: physical(
+      "a host's advertisement or Git LFS reply over 64 MiB is refused with a 502 git shows, and its health line; the person reaches that repository over SSH",
+    ),
+    PUSH_OPENING_MAX: physical(
+      "a push naming more than 8 MiB of ref commands is refused in git's own words; the crewmate pushes its refs in smaller pushes",
+    ),
+    REPORT_COPY_MAX: physical(
+      "a push whose reply passes 4 MiB still goes through, but the branches it created are not recorded as the task's; the crewmate opens its change from that branch through the app, which declares it",
+    ),
+  },
+  "src/core/forge/gitEndpoint/pktLine.ts": {
+    PKT_MAX: outside(
+      "git's protocol caps a packet line at 65520 bytes; a longer one is git's or the host's fault and is refused in words",
     ),
   },
   "src/core/axi/channel.ts": {
@@ -325,6 +481,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the source is stopped and nothing is kept; the crewmate asks again for fewer secrets at a time",
     ),
   },
+  "src/core/browser/browserLimit.ts": {
+    TASK_BROWSERS_FLOOR: record("every computer runs one task browser, however little memory it reads"),
+    TASK_BROWSERS_CEILING: record(
+      "the most one computer runs at once; the next open is refused in words, and its crewmate is woken once one closes",
+    ),
+  },
   "src/core/browser/crewmateCommands.ts": {
     DID_NAME_MAX: physical("clipped with an ellipsis on the line; the action itself is unchanged"),
   },
@@ -337,9 +499,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/core/browser/pageNotices.ts": {
     NOTICE_MAX: physical("clipped with an ellipsis; the rest of the notice is not kept"),
-  },
-  "src/core/browser/taskBrowsers.ts": {
-    TASK_BROWSERS_MAX: physical("refused in words; stop one, or try again once one closes"),
   },
   "src/core/browser/window.ts": {
     FOLD_MIN: physical("a repeat folds to a pointer naming the line of its first copy"),
@@ -366,6 +525,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     RENEWAL_LINES_MAX: physical(
       "a renewal keeps the client's newest refresh lines; the earlier ones of that run drop",
+    ),
+  },
+  "src/core/update/macUpdateFailures.ts": {
+    UPDATE_FAILURE_RECORD_MAX: physical(
+      "the oldest failed update tries drop so the local file stays small; the newest 200 are kept",
     ),
   },
   "src/core/claude/claudeSessionOptions.ts": {
@@ -404,6 +568,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer credential order is refused before it is written, and the update says it could not update",
     ),
   },
+  "src/core/claude/claudeActionGate.ts": {
+    KEPT_VERDICTS_MAX: physical(
+      "the oldest call's verdict drops; if the client still asks about that call, the gate decides it again",
+    ),
+  },
+  "src/core/decisions/actionReview.ts": {
+    ACTION_REVIEW_LIMITS: physical(
+      "each fact is cut to fit one decision question, the transcript from its oldest end; the reviewer reads what is left",
+    ),
+  },
   "src/core/decisions/correctionSources.ts": {
     // The captain chose today's sizes on INF-4527: "at most about 1,800 words, up to 600 of them from the card".
     CORRECTION_EXCERPT_BYTE_LIMIT: {
@@ -414,6 +588,14 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       rests: "consent",
       way: "the card excerpt says content was left out; the reply itself is always sent whole",
     },
+  },
+  "src/core/decisions/gemini/geminiClient.ts": {
+    MAX_OPTIONS: outside(
+      "Google's Decisions API refuses more than 255 options; reason too-many-options recorded and the adapter answers",
+    ),
+    MAX_OPTION_CHARS: outside(
+      "Google's Decisions API refuses an option id past 128 characters; reason invalid-question recorded and the adapter answers",
+    ),
   },
   "src/core/decisions/jev/jevClient.ts": {
     JEV_MAX_OPTIONS: outside("the question answers its abstention, reason too-many-options recorded"),
@@ -546,6 +728,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the address is refused in words naming 1024 to 65535; serve it on a higher port, or the administrator lifts restrictLoopbackMcp",
     },
     MCP_LOOPBACK_PORT_MAX: physical("no port is higher; the refusal names 1024 to 65535"),
+  },
+  "src/core/integrations/providers/mcp/store.ts": {
+    SCOPE_MAX: outside(
+      "an older build rejects a sign-ins file holding a longer scope; a longer granted scope is left out of the saved record, and the sign-in is kept and works",
+    ),
   },
   "src/core/integrations/insideJob.ts": {
     JOB_REASON_MAX: physical("a yes with a longer reason is never screened against, so its call raises the ordinary card"),
@@ -711,6 +898,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest lines drop so the file on disk stays small; the newest half is kept",
     ),
   },
+  "src/core/placed/loadEnded.ts": {
+    ENDED_KEPT_MAX: physical(
+      "the oldest unkept runs drop so the saved file stays small while no home answers; their stretch reads Nothing recorded",
+    ),
+  },
   "src/core/placed/placedCopies.ts": {
     HAVE_MAX: physical("extra haves drop; the bundle then carries more history"),
   },
@@ -835,6 +1027,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FOLLOWED_MAX: physical("the least recently read is let go and rebuilt at its next read"),
     LIVE_TEXT_MAX: physical("keeps the newest text; the session has it all after the next call"),
   },
+  "src/core/tasks/crewTurnSpans.ts": {
+    SPANS_KEPT_MAX: physical("the least recently read file's turns are let go and worked out again at its next read"),
+  },
   "src/core/tasks/taskProtocol.ts": {
     SEARCH_LIMIT: physical("older matches drop out unnamed; type more words to narrow"),
   },
@@ -909,6 +1104,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/workspace/projectLocator.ts": {
     MAX_RESULTS: physical("the rest drop unnamed; a fuller name narrows the search"),
   },
+  "src/core/workspace/savedWorkRefs.ts": {
+    MAX_REFUSED: physical(
+      "a project whose folder git cannot write, such as on a full disk, is tried again at the next launch",
+    ),
+  },
   "src/core/workspace/taskBranches.ts": {
     // The captain's approved branch-naming plan chose 48 for a title's slug.
     SLUG_MAX: {
@@ -953,6 +1153,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/main/host/chrome/chromeEngine.ts": {
     MIN_CHROME_MAJOR: outside("an older Chrome opens the task browser in the built-in engine, logged as too-old"),
+    MIN_MAC_CHROME_MAJOR: outside(
+      "an older Chrome or Edge on a Mac opens the task browser in the next installed browser or the built-in engine, logged as too-old",
+    ),
   },
   "src/main/host/pageProtocol.ts": {
     FULL_PAGE_MAX_HEIGHT: physical("cut at 8,000 px without saying so; scroll and photograph the rest"),
@@ -970,9 +1173,25 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     CHOSEN_FILES_MAX: physical("files past twenty are silently not read; choose them again"),
   },
+  "src/shared/linkify.ts": {
+    FRAME_LINK_HREF_MAX: physical(
+      "2,048 characters, the longest address browsers keep, bounds a frame's link message; a card body keeps a longer address as words to select and copy",
+    ),
+    OPEN_EXTERNAL_HREF_MAX: physical(
+      "bounds the open-external request a window may send; a thread keeps a longer address as words to select and copy",
+    ),
+  },
   "src/shared/cardNotes.ts": {
     NOTE_LINE_POINTS_MAX: physical("a longer line is thinned evenly as it is drawn; its start and end are kept"),
     NOTE_PLACE_LINES_MAX: physical("refused as an invalid note; the window writes one line to a note"),
+  },
+  "src/shared/cardNoteWhere.ts": {
+    NOTE_WHERE_PHRASE_MAX: record(
+      "the approved plan bounds each place phrase near 120 characters; a longer one is cut with an ellipsis, around the picked words for a line",
+    ),
+    EXCERPT_MAX: physical(
+      "the frame keeps only a pick's first 240 characters as its excerpt, so only those are compared",
+    ),
   },
   "src/shared/cardAnswers.ts": {
     CARD_MAX_ANSWERS: physical("none yet: the reading is dropped; a click sends an older one or none"),
@@ -1071,6 +1290,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the approved plan gives a box a title and up to six lines; put the rest in the card's own words or split the box, as the refusal says",
     ),
   },
+  // A computer that runs work, older or newer than its home, checks the awake order against this schema.
+  "src/shared/awake.ts": {
+    AWAKE_DIRECTION_MAX: record(
+      "the home cuts a longer direction to it with an ellipsis before it names the direction on a row; the whole direction stays in Knowledge",
+    ),
+  },
   "src/shared/devices.ts": {
     PAIRING_LINK_ALSO_MAX: outside("installed readers refuse more; a link carries the first, the welcome all"),
   },
@@ -1110,6 +1335,19 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/homeMove.ts": {
     HOME_MOVE_TEXT_MAX: record(
       "the home cuts a longer line to it with an ellipsis (`homeMoveText`), the firewall's command before the addresses so a cut loses addresses",
+    ),
+    // An older or newer destination checks `inf:home:programs` against this schema (`home-move-programs`).
+    HOME_PROGRAMS_MAX: record(
+      "the Ready list asks about the first local servers only and names no missing program for the rest; each still shows in Settings, Integrations",
+    ),
+  },
+  // Bounds on the home's update status, which every window that controls it checks against this schema.
+  "src/shared/homeUpdate.ts": {
+    HOME_FOLLOWERS_MAX: physical(
+      "the home names the first 64 computers that follow it; Settings → Devices lists every one",
+    ),
+    HOME_STOPS_MAX: physical(
+      "the home names whose jobs stop for the first 200 tasks; the count beside the list still says them all",
     ),
   },
   "src/shared/emotes.ts": {
@@ -1176,6 +1414,21 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "none needed: a near-floor allowance still serves, after every one above it",
     },
   },
+  "src/shared/cardLinks.ts": {
+    HIDDEN_WORDS_MAX: physical("bounds the words each preview hides across the whole card; a word hides everywhere it appears, so hide the shared part once"),
+    HIDDEN_WORD_MAX: physical("bounds each word each preview searches the whole card for; the field stops there, so hide the part that names it"),
+    SHARE_STYLE_MAX: outside("the shared card's own bound on its stylesheet, which the share service carries; the window's card stylesheet is far below it"),
+  },
+  "src/shared/share/sharedCard.ts": {
+    SHARED_CARD_MAX_BYTES: outside("the share service refuses a larger sealed card; share a card with smaller pictures"),
+    SHARED_NOTE_MAX: outside("a longer note would pass the share service's sealed note bound; the box stops there, so reply to go on"),
+    SHARED_NAME_MAX: outside("a longer name would pass the share service's sealed note bound beside a whole note; the box stops there"),
+  },
+  "src/shared/plugins/frameVoteScript.ts": {
+    VOTE_QUESTIONS_MAX: outside("the share service keeps votes on this many questions; later ones show no vote line"),
+    VOTE_OPTIONS_MAX: physical("bounds what a stranger's card makes the page digest; later options show no vote line"),
+    VOTE_WORD_MAX: physical("bounds what a stranger's card makes the page digest; a longer name or value shows no vote line"),
+  },
   "src/shared/plugins/bridge.ts": {
     ACTION_VALUE_MAX_BYTES: physical("refused with value_too_large naming the bound; send less"),
     FRAME_MAX_SUBSCRIPTIONS: physical("refused naming the bound; unsubscribe one first"),
@@ -1232,6 +1485,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     SIGN_IN_ANSWER_MAX_CHARS: physical("none yet: the IPC refuses it and the window drops the error silently"),
     SERVED_MODELS_MAX: physical("past 2,000 the board's listed models go first, the rest drop"),
     ACCOUNT_LIST_ID_MAX: physical("a longer id is left out; the rest of the list still reads"),
+    LIMIT_REFUSALS_MAX: physical("past 64 only the newest refusals are sent; the older accounts list with none"),
   },
   "src/shared/sql.ts": {
     SQL_LIMITS: physical("cut at a whole row, marked truncated; a narrower query reads more"),
@@ -1242,6 +1496,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/taskBrowser.ts": {
     TASK_BROWSER_PAGE_MIN: physical("the view's room is clamped up to it; the page lays out there"),
     TASK_BROWSER_PAGE_MAX: physical("the view's room is clamped down to it; the page lays out there"),
+    TASK_BROWSER_DIALOG_TEXT_MAX: physical("the view shows a message's first 4,000 characters, and its answer field takes no more"),
     TASK_BROWSER_PASTE_MAX: physical("a longer paste carries no words; the page pastes from its own clipboard"),
     TASK_BROWSER_PLACES_MAX: physical("later things are left out of the read; a mark there still names its box"),
   },
@@ -1253,6 +1508,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   },
   "src/shared/taskTitle.ts": {
     TASK_TITLE_MAX: physical("an author is refused naming 64 and its length; a host title ends on a whole word"),
+    // The captain asked for "a short max-3-word desc of the task" and approved
+    // INF-13224's plan, which sets the room at three words and 24 characters.
+    SHORT_TITLE_MAX: {
+      rests: "consent",
+      way: "an author is refused naming the room and its length and says it shorter; a task with none reads its title's first three words",
+    },
   },
   "src/shared/usage.ts": {
     USAGE_TASKS_MAX: physical("none yet: Show more stops at 5,000; older tasks are not listed"),
@@ -1282,6 +1543,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "past it the home names staged skills only for sessions that computer still holds",
     ),
   },
+  "src/shared/workCopyOrders.ts": {
+    CHECKED_FILES_MAX_PER_ORDER: physical("batched: the rest go in the next order"),
+  },
   "src/shared/workCopies.ts": {
     RENAMED_FROM_LIMIT: physical(
       "names past the 32 oldest are left out of the reading; the task's own branch, its first name, stays in it",
@@ -1295,14 +1559,40 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     PACKAGE_ORDER_PASSWORD_MAX: physical(
       "the update's password field takes no longer one; a longer password is refused by the order's schema",
     ),
-    // The captain picked 30 minutes, and letting the update go at it, on the plan that bounded the save.
+    // The captain picked 2 minutes, and cutting what still runs at it, for every update.
     UPDATE_SAVE_LIMIT_MS: record(
-      "the update is let go as Update later lets it go; Update now updates at once, and the carry-on row resumes each cut turn",
+      "the update cuts what still runs and goes on; the carry-on row resumes each cut turn",
     ),
   },
   "src/shared/writeAsk.ts": {
     WRITE_ASK_CAP: physical(
       "answered asks drop first; a waiting one that drops is refused at once; ask again",
+    ),
+  },  // The word comparison's table grows with both sides' lengths multiplied, and its
+  // 16-bit cells hold a common run of at most 65,535 pieces.
+  "src/shared/wordingMarks.ts": {
+    WORDING_MARKS_MAX_PIECES: physical(
+      "both wordings show whole and unmarked side by side; the captain reads them as written",
+    ),
+  },  // On Linux every task program shares one memory ceiling below the computer's
+  // memory (docs/helper.md, "Task programs in groups of their own").
+  "src/core/crewGroups.ts": {
+    // The approved plan for #480 keeps at least 1.5 GiB back for the app and the desktop.
+    RESERVE_FLOOR_BYTES: record(
+      "task programs past the ceiling are slowed, and stopped one at a time only if slowing fails; their crewmate is told and runs less at once",
+    ),
+    MAX_LAUNCHED: physical(
+      "the oldest program's name is forgotten; a hold or stop in its task is still told, as one of its programs",
+    ),
+  },
+  "src/core/placed/crewMemory.ts": {
+    CREW_EVENTS_MAX: physical(
+      "the oldest events leave the reading; each was already told to its crewmate once",
+    ),
+  },
+  "src/core/placed/windowsProcesses.ts": {
+    PORT_READS_MAX: physical(
+      "messages past it wait on the crew job's port for the next look, five seconds later",
     ),
   },
 };
@@ -1325,6 +1615,17 @@ export const BASELINE: Record<string, Record<string, string>> = {
   },
   "src/core/accounts/credentialHealth.ts": {
     CREDENTIAL_RENEW_MAX_ATTEMPTS: "proactive renewal stops; a vendor rejection or a remedy still renews",
+  },
+  // A key's shape on a signed-in page (docs/task-browser.md, "A signed-in page"): lengths chosen on made-up
+  // keys and ordinary words, since a shape alone tells no key from an id; an agent cannot judge what it never reads.
+  "src/core/browser/keyShapes.ts": {
+    SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
+    LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
+  },
+  // Half is a judgment: enough that a growing app never takes the crew's ceiling to nothing, so the
+  // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").
+  "src/core/crewGroups.ts": {
+    APP_RESERVE_MAX_SHARE: "an app past half of memory still leaves the crew half; if memory then runs out, the kernel stops a task program first, at its higher score",
   },
   "src/core/forge/projects.ts": {
     MAX_LISTED: "first 8 shown, hidden matches uncounted; a fuller name narrows it",
@@ -1439,87 +1740,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
     TASK_BROWSER_PAGES_MAX: "refused and named; close a page, or open its address yourself",
     TASK_BROWSER_REQUEST_MAX: "the card is refused in words naming 200; resend it shorter",
   },
+  "src/shared/wordingMarks.ts": {
+    WORDING_MARKS_MIN_SHARED: "both wordings show whole and unmarked side by side; the captain reads them as written",
+  },
 };
-
-export type NamedLimit = { path: string; line: number; name: string };
-
-/** Every named limit `text` declares, in order; a `const` a comment quotes declares none. */
-export function namedLimitsIn(path: string, text: string): NamedLimit[] {
-  const limits: NamedLimit[] = [];
-  for (const match of text.matchAll(/^[ \t]*(?:export[ \t]+)?const[ \t]+([A-Z][A-Z0-9_]*)[ \t]*[:=]/gm)) {
-    const name = match[1] ?? "";
-    if (!name.split("_").some((word) => LIMIT_WORDS.includes(word))) continue;
-    limits.push({ path, line: text.slice(0, match.index).split("\n").length, name });
-  }
-  return limits;
-}
-
-export function readsFile(path: string): boolean {
-  return (
-    LIMIT_ROOTS.some((root) => path === root || path.startsWith(`${root}/`)) &&
-    /\.tsx?$/.test(path) &&
-    !/\.test\.tsx?$/.test(path)
-  );
-}
-
-export function limitProblems(
-  limits: readonly NamedLimit[],
-  ledger: Record<string, Record<string, LimitEntry>>,
-  baseline: Record<string, Record<string, string>>,
-): string[] {
-  const problems: string[] = [];
-  const found = new Set(limits.map((limit) => `${limit.path} ${limit.name}`));
-  const reported = new Set<string>();
-  for (const limit of limits) {
-    const key = `${limit.path} ${limit.name}`;
-    if (reported.has(key)) continue;
-    reported.add(key);
-    const classified = ledger[limit.path]?.[limit.name];
-    const made = baseline[limit.path]?.[limit.name];
-    if (classified && made !== undefined)
-      problems.push(
-        `${limit.path}:${limit.line}: ${limit.name} is in both LIMITS and BASELINE; keep the one entry that says what it rests on`,
-      );
-    else if (!classified && made === undefined)
-      problems.push(
-        `${limit.path}:${limit.line}: ${limit.name} is a named limit the ledger does not hold; add it to LIMITS in scripts/limits.ts with what it rests on and its way out, or, if it rests on a number the app made up, give that judgment to the agent instead (docs/agents-reach.md)`,
-      );
-    else if (classified && !classified.way.trim())
-      problems.push(`${limit.path}:${limit.line}: ${limit.name} names no way out; say what work does when it meets the limit`);
-    else if (made !== undefined && !made.trim())
-      problems.push(`${limit.path}:${limit.line}: ${limit.name} names no way out; say what passes it, or "none yet"`);
-  }
-  for (const [part, entries] of [
-    ["LIMITS", ledger],
-    ["BASELINE", baseline],
-  ] as const)
-    for (const [path, names] of Object.entries(entries))
-      for (const name of Object.keys(names))
-        if (!found.has(`${path} ${name}`))
-          problems.push(
-            `scripts/limits.ts: ${part} holds ${name} in ${path}, which the code no longer declares; remove the entry${part === "BASELINE" ? ", and the baseline shrinks" : ""}`,
-          );
-  return problems;
-}
-
-/** Every named limit at `root`, in its tracked files and in new ones git does not ignore. */
-export function namedLimits(root: string): NamedLimit[] {
-  const paths = execFileSync(
-    "git",
-    ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", ...LIMIT_ROOTS],
-    { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
-  )
-    .split("\0")
-    .filter(readsFile);
-  return paths.flatMap((path) => {
-    try {
-      return namedLimitsIn(path, readFileSync(resolve(root, path), "utf8"));
-    } catch {
-      // A tracked file deleted in the working copy.
-      return [];
-    }
-  });
-}
 
 function main(argv: string[]): number {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");

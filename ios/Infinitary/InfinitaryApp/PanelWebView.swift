@@ -40,6 +40,8 @@ import SwiftUI
     /// stops and its copy goes with this page.
     let files = PhoneCardFileOpening()
     private let session: ReadOnlySession
+    /// The name of the computer the panel's page runs on, which a file still on its way names.
+    var computer: String { session.mac.name }
     private let library: (String) async throws(PhonePanelFailure) -> PhonePanelLibrary
     /// One of the app's own panels' files by id and version, kept on the device (`PhonePanelsModel.appFiles`).
     private let appFiles: (String, String) async throws(PhonePanelFailure) -> PhonePanelFiles
@@ -65,6 +67,9 @@ import SwiftUI
     /// This page was mounted again on its own after a stop: a second stop shows Retry (the desktop's FrameMount, INF-936).
     /// It clears on Retry and once the page has answered as many pings in a row as a stop misses (INF-3798).
     private var reloaded = false
+    /// The granted settings its page was mounted with (`PhonePanel.grantedChanges`): a page holds them in its frame's
+    /// config, so a change of grant mounts it again; nil before its first load.
+    private var granted: [String]?
 
     init(panel: PhonePanel, card: PhonePanelCardEntry? = nil, session: ReadOnlySession, collapsed: Bool,
          appFiles: @escaping (String, String) async throws(PhonePanelFailure) -> PhonePanelFiles,
@@ -87,7 +92,13 @@ import SwiftUI
         configuration.setURLSchemeHandler(assets, forURLScheme: "app-frame")
         // Through a weak proxy: WebKit keeps its handler, so the host itself would keep its own page alive after the column lets it go.
         configuration.userContentController.addScriptMessageHandler(PanelHostHandler(self), contentWorld: .page, name: "panelHost")
-        let view = PanelPageView(frame: .zero, configuration: configuration)
+        if card != nil {
+            // INF-6926: a card's text box is revealed in the card's own scroller, with a margin under the whole box.
+            configuration.userContentController.addUserScript(CardFocus.script)
+            configuration.userContentController.add(CardFocusReader(), contentWorld: CardFocus.world, name: CardFocus.handler)
+        }
+        let view = PhoneTypingWebView(frame: .zero, configuration: configuration)
+        view.revealsTyping = card != nil
         view.onTyping = { [weak self] typing in self?.typing = typing }
         view.allowsLinkPreview = false
         view.navigationDelegate = self; view.uiDelegate = self
@@ -111,6 +122,8 @@ import SwiftUI
         stand = .loading
         let panel = panel
         let card = card
+        let granted = panel.grantedChanges(on: session.panelChangesOn)
+        self.granted = granted
         loading = Task { [weak self] in
             guard let self else { return }
             do throws(PhonePanelFailure) {
@@ -135,6 +148,7 @@ import SwiftUI
                         "size": .string(panel.size), "reads": .array(panel.reads.map(PhoneJSON.string)),
                         "sql": .array(panel.sql.map(PhoneJSON.string)), "moves": .bool(panel.moves),
                         "server": .bool(panel.server != nil), "decides": .bool(panel.ownPresence),
+                        "settings": .array(granted.map(PhoneJSON.string)),
                     ]),
                     "lib": .object(library.files.mapValues { .string($0.integrity) }),
                     "files": .object(files.files.mapValues { .string($0.integrity) }),
@@ -184,14 +198,22 @@ import SwiftUI
 
     /// The panel changed on the computer (a new version, a stop): a new version draws from its own files.
     func update(_ next: PhonePanel) {
-        let reload = next.frame != panel.frame
+        let reload = next.frame != panel.frame || (granted.map { $0 != next.grantedChanges(on: session.panelChangesOn) } ?? false)
         panel = next
         if reload { remount() }
+    }
+
+    /// The computer's welcome gave or took away a panel's setting changes: a page whose grant that changes mounts again.
+    func regrant() {
+        if let granted, granted != panel.grantedChanges(on: session.panelChangesOn) { remount() }
     }
 
     func close() {
         loading?.cancel(); loading = nil
         view?.configuration.userContentController.removeScriptMessageHandler(forName: "panelHost", contentWorld: .page)
+        if card != nil {
+            view?.configuration.userContentController.removeScriptMessageHandler(forName: CardFocus.handler, contentWorld: CardFocus.world)
+        }
         assets?.cancel(); assets = nil
         view?.stopLoading(); view?.navigationDelegate = nil; view?.uiDelegate = nil; view = nil
         // What a self-deciding panel said stays through a remount, as the desktop keeps it until the panel leaves.
@@ -359,11 +381,14 @@ import SwiftUI
         }
     }
 
-    /// An ask that names a panel names this one: its own background work, integrations and store.
+    /// An ask that names a panel names this one: its own background work, integrations, store and setting change. A
+    /// setting change goes only from a page handed a grant, and a task move or pin only from a panel that moves tasks.
     private func owns(_ channel: PhonePanelRequest, _ args: [PhoneJSON]) -> Bool {
         switch channel {
         case .pluginsInvoke, .pluginsIntegrations: args.first?.text == panel.id
         case .pluginsDb: args.first?["extensionId"].text == panel.id
+        case .pluginsSettingsChange: args.first?.text == panel.id && granted?.isEmpty == false
+        case .taskRun, .taskPin: panel.moves
         default: true
         }
     }
@@ -460,33 +485,6 @@ import SwiftUI
         case "woff2": "font/woff2"
         default: "application/octet-stream"
         }
-    }
-}
-
-/// A panel's page that says when a field in it holds the software keyboard, read as the keyboard comes and goes, as a
-/// card's body does (`CardBodyView`).
-final class PanelPageView: WKWebView {
-    var onTyping: ((Bool) -> Void)?
-    private var typing = false
-    private var keyboardWatch: [NSObjectProtocol] = []
-    override func didMoveToWindow() {
-        super.didMoveToWindow()
-        keyboardWatch.forEach(NotificationCenter.default.removeObserver)
-        keyboardWatch = []
-        guard window != nil else { readTyping(hides: true); return }
-        for name in [UIResponder.keyboardWillShowNotification, UIResponder.keyboardWillChangeFrameNotification,
-                     UIResponder.keyboardWillHideNotification] {
-            let hides = name == UIResponder.keyboardWillHideNotification
-            keyboardWatch.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.readTyping(hides: hides) }
-            })
-        }
-    }
-    private func readTyping(hides: Bool) {
-        let now = !hides && window != nil && phoneFirstResponder() != nil
-        guard now != typing else { return }
-        typing = now
-        onTyping?(now)
     }
 }
 

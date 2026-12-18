@@ -99,6 +99,12 @@ export type NoteDone = z.infer<typeof noteDoneSchema>;
 export const NOTE_GOT_IT_LABEL = "Got it";
 /** The id the note's button is recorded under, so its past card reads the label. */
 export const NOTE_DONE_ACTION_ID = "note-done";
+/**
+ * The action a saved answer's Done records on its task's `card_resolved`
+ * line. The note's own resolution is `close` for Done and Got it alike, so
+ * this line is what tells them apart before the task's close is recorded.
+ */
+export const ANSWER_DONE_ACTION_ID = "answer-done";
 
 export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDone {
   if (closesTask && key)
@@ -120,6 +126,28 @@ export function noteDoneOf(key: string | undefined, closesTask: boolean): NoteDo
  */
 export const DECLINE_ACTION_ID = "app-decline";
 export const DECLINE_LABEL = m.cardDecline();
+
+/**
+ * How a card ended, carried beside the action it records (INF-1898). An
+ * author may declare any id, including one spelled like an ending the app
+ * records (`closed`, `answer-done`, `signed-off`, `settled-by-reply`), so
+ * every reader tells an ending apart by `how`, never by the action's
+ * spelling. `action` stays the string saved before this field existed, so
+ * records written earlier and readers of `action` alone still read it.
+ */
+export type CardResolutionHow =
+  | "chose"
+  | "answer-done"
+  | "signed-off"
+  | "settled"
+  | "author-withdrawal"
+  | "duplicate";
+export type CardResolved = { how: CardResolutionHow; action: string };
+
+/** Endings that take the ask back rather than answer it; `how` may be read from a saved event. */
+export function withdrawsAsk(how: string): boolean {
+  return how === "author-withdrawal" || how === "duplicate";
+}
 
 /** A recorded wait age is information, never a deadline. */
 export function answerWaitWords(since: number, now: number): string {

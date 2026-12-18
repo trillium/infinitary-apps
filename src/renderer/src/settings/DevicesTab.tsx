@@ -10,17 +10,23 @@ import {
   type DeviceAddresses,
   type DeviceRemoveWhen,
   type DeviceView,
-  deviceLabel,
   deviceRunsWork,
   isPhone,
-  type OwnComputerNames,
   ownNameOf,
+  wordedDeviceLabel,
 } from "@shared/devices";
 import { type MoveLeave, moveCandidates, runFixedFor } from "@shared/firstMateRoles";
 import { switches } from "@shared/firstMates";
 import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { NEARBY_OFF, NEARBY_RENEW_MS, type NearbyMacsView } from "@shared/nearbyMacs";
+import type { ComputerDirected } from "@shared/placement";
+import {
+  allowedRemoteKinds,
+  type RemoteKind,
+  remoteLimited,
+  someRemoteAllowed,
+} from "@shared/remoteAccess";
 import {
   addressParts,
   parseRemoteLoginAddress,
@@ -35,9 +41,9 @@ import type { DeviceSignIns } from "@shared/signIns";
 import type { DeviceTailscale, TailscaleStatus } from "@shared/tailscale";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { copyText } from "../clipboard";
+import { addOpen, RemoteAllowsNotice } from "./remoteAllows";
 import "../accounts/connectChips.css";
 import { useShellStore } from "../app/store";
-import { RowMenu } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useHereAs } from "../devices/useFirstMatePlace";
 import { isView, updateThereWords } from "../devices/viewWords";
@@ -87,7 +93,10 @@ import {
   useSetups,
 } from "./devicesState";
 import type { DevicePanelMake } from "./devicesWords";
+import { OwnComputerRow } from "./OwnComputerRow";
+import { useOwnComputerNames } from "./ownComputerNames";
 import { SECTION_GAP, SectionLabel, SettingError } from "./settingRows";
+import { useManagedPolicyRead } from "./useManagedPolicy";
 
 /**
  * Settings -> Devices (design skill components/devices/DevicesTab and
@@ -159,16 +168,30 @@ const SCROLL_KEYS = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home
  * to a view says so in their place.
  */
 export function DevicesTab() {
+  const { policy, failed } = useManagedPolicyRead();
+  const remoteOff = policy != null && !someRemoteAllowed(policy.effective);
+  // The kinds a list leaves open, named above the devices; none while nothing limits them.
+  const remoteAllows =
+    policy && remoteLimited(policy.effective) ? allowedRemoteKinds(policy.effective) : undefined;
   const thisMac = useShellStore((s) => s.thisMac);
   // Several first mates kept: Your first mates leads, with Leave on the shown row.
   const several = useShellStore((s) => switches(s.firstMates));
-  if (!isView(thisMac))
+  if (remoteOff) return <HomeDevicesTab remoteOff />;
+  if (!isView(thisMac)) {
     return (
       <>
-        <FirstMatesSection />
-        <HomeDevicesTab />
+        {/* Another first mate is reached as its window, a kind the list may leave out. */}
+        {policy && (!remoteAllows || remoteAllows.includes("computer-windows")) && (
+          <FirstMatesSection />
+        )}
+        <HomeDevicesTab
+          policyPending={!policy}
+          policyFailed={failed}
+          {...(remoteAllows ? { remoteAllows } : {})}
+        />
       </>
     );
+  }
   return (
     <>
       {several && <FirstMatesSection />}
@@ -209,7 +232,17 @@ function canEditAddress(device: DeviceView): boolean {
   return Boolean(device.remoteLogin || device.heldOnLocalNetwork);
 }
 
-function HomeDevicesTab() {
+function HomeDevicesTab({
+  remoteOff = false,
+  policyPending = false,
+  policyFailed = false,
+  remoteAllows,
+}: {
+  remoteOff?: boolean;
+  policyPending?: boolean;
+  policyFailed?: boolean;
+  remoteAllows?: readonly RemoteKind[];
+}) {
   const thisMac = useShellStore((s) => s.thisMac);
   const fromView = isView(thisMac);
   const [joinedUbuntuUpdate, setJoinedUbuntuUpdate] = useState(false);
@@ -305,6 +338,11 @@ function HomeDevicesTab() {
   /** The "could not reach" refusal in `problem`, with what it was about: that line goes when the computer answers again. */
   const [problemAbout, setProblemAbout] = useState<ReachRefusal | null>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [directions, setDirections] = useState<ComputerDirected[]>([]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each tick reads again, so a line that held only for a quarter hour goes.
+  useEffect(() => {
+    void window.infinitary.devices.directions().then(setDirections, () => undefined);
+  }, [now]);
   const { panel, show, clear } = usePanel();
   // The joined note says "no sign-ins yet" until that Mac has one, even if the
   // sign-in event was missed while this tab was closed.
@@ -855,7 +893,7 @@ function HomeDevicesTab() {
         setProblem(
           caught instanceof Error
             ? caught.message
-            : m.devicesRestartFailed({ device: device ? deviceLabel(device) : deviceId }),
+            : m.devicesRestartFailed({ device: device ? wordedDeviceLabel(device) : deviceId }),
         );
       } finally {
         refresh();
@@ -944,7 +982,7 @@ function HomeDevicesTab() {
   // The click was the captain's own; this only carries it out - but a
   // computer out of reach asks how first.
   useEffect(() => {
-    if (!arrival || packageUpdate || packageUpdateOwner.current) return;
+    if (policyPending || !arrival || packageUpdate || packageUpdateOwner.current) return;
     let active = true;
     // Consume only this arrival, and only when its action can run.
     const takeArrival = () => {
@@ -954,6 +992,10 @@ function HomeDevicesTab() {
       shell.clearPendingDeviceArrival();
       return true;
     };
+    if (remoteOff) {
+      if (takeArrival()) setProblem(m.settingsPolicyRemoteOff());
+      return;
+    }
     if ("tailscale" in arrival) {
       if (takeArrival()) {
         const pushes = tailscalePushes.current;
@@ -1043,6 +1085,8 @@ function HomeDevicesTab() {
     };
   }, [
     arrival,
+    remoteOff,
+    policyPending,
     make,
     phoneStep,
     remove,
@@ -1081,9 +1125,14 @@ function HomeDevicesTab() {
 
   return (
     <DevicesTabView
+      remoteOff={remoteOff || policyPending}
+      {...(remoteAllows ? { remoteAllows } : {})}
+      policyPending={policyPending}
+      policyFailed={policyFailed}
       selection={selected}
       onSelect={setSelected}
       devices={devices}
+      directions={directions}
       signIns={signIns}
       addresses={addresses}
       panel={shown}
@@ -1262,51 +1311,13 @@ function HomeDevicesTab() {
   );
 }
 
-/**
- * This computer's own name and the one chosen for it (docs/devices.md, "A
- * name the person chooses"), read again whenever the list changes and after
- * a rename here, which leaves the list as it was when it renames this
- * computer. Null until it answers, and on a home too old to answer, which
- * cannot rename: no row offers Rename then.
- */
-function useOwnComputerNames(
-  devices: readonly DeviceView[],
-): [OwnComputerNames | null, () => void] {
-  const [names, setNames] = useState<OwnComputerNames | null>(null);
-  const [asked, setAsked] = useState(0);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new list, or a rename here, is the sign to read again.
-  useEffect(() => {
-    let live = true;
-    window.infinitary.devices.ownName().then(
-      (read) => {
-        if (live) setNames(read);
-      },
-      () => {
-        if (live) setNames(null);
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, [devices, asked]);
-  return [names, () => setAsked((count) => count + 1)];
-}
-
-/**
- * This computer's mono line (design skill `components/devices/DevicesTab`,
- * "Rename"): where the first mate lives and, once renamed, the name other
- * places show and its own name. A computer that controls it already draws the
- * chosen name as the row's name, so there it adds only the own name.
- */
-function thisFacts(fromAView: boolean, names: OwnComputerNames | null): string {
-  const lives = fromAView ? m.settingsDevicesLivesThere() : m.settingsDevicesLivesHere();
-  if (!names?.chosen) return lives;
-  const shownAs = fromAView ? [] : [m.settingsDevicesShownAsPart({ name: names.chosen })];
-  return [lives, ...shownAs, m.settingsDevicesOwnNamePart({ name: names.name })].join(" · ");
-}
-
 export function DevicesTabView(
   given: DevicesTabViewProps & {
+    remoteOff?: boolean;
+    /** The kinds the organization's list leaves open, when it limits them (docs/managed-policy.md). */
+    remoteAllows?: readonly RemoteKind[];
+    policyPending?: boolean;
+    policyFailed?: boolean;
     selection?: string | null;
     onSelect?: (id: string | null) => void;
   },
@@ -1328,7 +1339,8 @@ export function DevicesTabView(
     ),
     homePlace: fromAView ? here(HERE.this) : m.placeThisComputer(),
   };
-  const { devices, addresses, busy, problem } = props;
+  const { addresses, busy, problem } = props;
+  const devices = props.devices;
   const firewall = homeFirewallOf(addresses);
   const homeMove = useHomeMove(devices);
   const reveal = usePanelReveal(props);
@@ -1421,7 +1433,8 @@ export function DevicesTabView(
   const moveTo = (deviceId: string, leave: MoveLeave) =>
     ask((id: string | null) => homeMove.ask(id, leave))(deviceId);
   const firstMateOf = (device: DeviceView): FirstMateSwitches | undefined => {
-    if (fromAView) return undefined;
+    // A work service whose work could not join the first mate beside it is on that same computer.
+    if (fromAView || device.joinFailed) return undefined;
     const standby = standbys.get(device.id);
     const fixed = standby ? undefined : runFixedFor(device);
     return {
@@ -1434,6 +1447,58 @@ export function DevicesTabView(
       onReady: () => ask(setStandbyAsking)(device.id),
     };
   };
+  const ownRow = (
+    <OwnComputerRow
+      renaming={renaming === THIS_ROW}
+      names={ownNames}
+      home={home}
+      fromAView={fromAView}
+      directions={props.directions}
+      onRename={() => ask(setRenaming)(THIS_ROW)}
+      onClose={(saved) => {
+        if (saved) readOwnNames();
+        setRenaming(null);
+      }}
+    />
+  );
+  if (given.remoteOff)
+    return (
+      <div data-devices="" ref={reveal.tab}>
+        <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
+        {(!given.policyPending || given.policyFailed) && (
+          <div className="fm-devices-say" data-devices-remote-policy="" role="status">
+            {given.policyFailed
+              ? m.settingsPolicyUnreadable()
+              : `${m.settingsPolicyHeading()} · ${m.settingsPolicyRemote()}: ${m.settingsPolicyRemoteOff()}`}
+          </div>
+        )}
+        {problem && <SettingError error={here(problem)} surface="devices" />}
+        {standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} localOnly />}
+        <div className="fm-devices-box" data-devices-list="">
+          {ownRow}
+          {devices.map((device) => (
+            <div className="fm-devices-row" data-device-row={device.id} key={device.id}>
+              <span className="fm-devices-dot" />
+              <span className="fm-devices-text">
+                <span className="fm-devices-name">{wordedDeviceLabel(device)}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+        {homeMove.progress?.startHere &&
+          devices
+            .filter((device) => device.id === homeMove.progress?.deviceId)
+            .map((device) => (
+              <HomeMoveQuestion
+                key={device.id}
+                device={device}
+                progress={homeMove.progress}
+                onClose={() => homeMove.ask(null)}
+              />
+            ))}
+      </div>
+    );
+
   const homeFirstMate: FirstMateSwitches | undefined = fromAView
     ? undefined
     : {
@@ -1453,6 +1518,7 @@ export function DevicesTabView(
       )}
       {!fromAView && standbyViews.twoHomes && <KeepHomeQuestion other={standbyViews.twoHomes} />}
       <SectionLabel>{m.settingsDevicesLabel()}</SectionLabel>
+      {props.remoteAllows && <RemoteAllowsNotice allows={props.remoteAllows} />}
       <div className="fm-devices-say" data-devices-intro="">
         {here(devicesIntro(fromAView))}
       </div>
@@ -1520,38 +1586,7 @@ export function DevicesTabView(
         >
           {!selectedPeer && (
             <>
-              {renaming === THIS_ROW && ownNames ? (
-                <RenameQuestion
-                  row={THIS_ROW}
-                  ownName={ownNames.name}
-                  shown={ownNames.chosen ?? ownNames.name}
-                  onClose={(saved) => {
-                    if (saved) readOwnNames();
-                    setRenaming(null);
-                  }}
-                />
-              ) : (
-                <div className="fm-devices-row" data-device-row={THIS_ROW}>
-                  <span className="fm-devices-dot" data-tone="ok" />
-                  <span className="fm-devices-text">
-                    <span className="fm-devices-name">{home}</span>
-                    <span className="fm-devices-detail">{thisFacts(fromAView, ownNames)}</span>
-                  </span>
-                  {ownNames && (
-                    <RowMenu
-                      className="fm-devices-more"
-                      label={m.settingsDevicesRowActions({ device: home })}
-                      items={[
-                        {
-                          id: "rename",
-                          label: m.settingsDevicesRename(),
-                          onSelect: () => ask(setRenaming)(THIS_ROW),
-                        },
-                      ]}
-                    />
-                  )}
-                </div>
-              )}
+              {ownRow}
               {renaming !== THIS_ROW && (
                 <DeviceAbilities
                   abilities={HOME_ABILITIES}
@@ -1581,8 +1616,12 @@ export function DevicesTabView(
               ) : renaming === device.id ? (
                 <RenameQuestion
                   row={device.id}
-                  ownName={deviceLabel({ ...device, name: ownNameOf(device), ownName: undefined })}
-                  shown={deviceLabel(device)}
+                  ownName={wordedDeviceLabel({
+                    ...device,
+                    name: ownNameOf(device),
+                    ownName: undefined,
+                  })}
+                  shown={wordedDeviceLabel(device)}
                   onClose={() => setRenaming(null)}
                 />
               ) : (
@@ -1676,47 +1715,53 @@ export function DevicesTabView(
               key={device.id}
               onClick={() => select(device.id)}
             >
-              {deviceLabel(device)} · {m.settingsDevicesShowProgress()}
+              {wordedDeviceLabel(device)} · {m.settingsDevicesShowProgress()}
             </button>
           ))}
         {props.adding
-          .filter((mac) => !devices.some((device) => device.id === mac.deviceId))
+          .filter((mac) => !props.devices.some((device) => device.id === mac.deviceId))
           .map((mac) => (
             <AddingRow key={mac.address} mac={mac} />
           ))}
         <div className="fm-devices-foot">
           <span className="fm-devices-foot-label">{m.settingsDevicesAdd()}</span>
-          <button
-            type="button"
-            className="fm-connect-chip"
-            data-device-add="mac"
-            aria-expanded={props.askingAddress && !props.packageUpdate}
-            disabled={busy === "link" || !!packageOwner}
-            onClick={props.onAddMac}
-          >
-            {plusIcon}
-            <span>{m.settingsDevicesAddComputer()}</span>
-          </button>
-          <button
-            type="button"
-            className="fm-connect-chip"
-            data-device-add="phone"
-            disabled={busy === "link" || !!packageOwner}
-            onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
-          >
-            {plusIcon}
-            <span>{m.settingsDevicesAddPhone()}</span>
-          </button>
-          <button
-            type="button"
-            className="fm-connect-chip"
-            data-device-add="user"
-            disabled={busy === "link" || !!packageOwner}
-            onClick={() => reveal.onMake("user-command")}
-          >
-            {plusIcon}
-            <span>{m.settingsDevicesAddUser()}</span>
-          </button>
+          {addOpen(props.remoteAllows, "mac") && (
+            <button
+              type="button"
+              className="fm-connect-chip"
+              data-device-add="mac"
+              aria-expanded={props.askingAddress && !props.packageUpdate}
+              disabled={busy === "link" || !!packageOwner}
+              onClick={props.onAddMac}
+            >
+              {plusIcon}
+              <span>{m.settingsDevicesAddComputer()}</span>
+            </button>
+          )}
+          {addOpen(props.remoteAllows, "phone") && (
+            <button
+              type="button"
+              className="fm-connect-chip"
+              data-device-add="phone"
+              disabled={busy === "link" || !!packageOwner}
+              onClick={() => reveal.onPhoneStep(props.devices.some(isPhone) ? "join" : "app")}
+            >
+              {plusIcon}
+              <span>{m.settingsDevicesAddPhone()}</span>
+            </button>
+          )}
+          {addOpen(props.remoteAllows, "user") && (
+            <button
+              type="button"
+              className="fm-connect-chip"
+              data-device-add="user"
+              disabled={busy === "link" || !!packageOwner}
+              onClick={() => reveal.onMake("user-command")}
+            >
+              {plusIcon}
+              <span>{m.settingsDevicesAddUser()}</span>
+            </button>
+          )}
         </div>
         {props.askingAddress && !props.packageUpdate && (
           <AddressQuestion {...props} onMake={reveal.onMake} />

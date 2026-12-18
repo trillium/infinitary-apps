@@ -1,46 +1,57 @@
-import type { ObserveCardThread } from "@shared/observe";
 import type { EventSeam } from "../eventSeam";
 import type { HostCapabilities } from "../host";
+import type { CrewSupervisor } from "../orchestrator/crewSupervisor";
+import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
+import type { AppDatabase } from "../storage/db";
+import type { SettingsStore } from "../storage/settingsStore";
+import type { TaskService } from "../tasks/taskService";
+import type { RepoRegistry } from "../workspace/repoRegistry";
 import { isObserveEnabled } from "./gate";
-import {
-  type ObserveLiveStatus,
-  ObserveService,
-  type ObserveServiceOptions,
-} from "./observeService";
+import { ObserveService } from "./observeService";
 
 /**
- * Observe as the app's core starts it (docs/dev-observe.md): on only where
- * `isObserveEnabled` says, reading the first mate's live state and each
- * session's open card threads, and fed every broadcast event through the seam.
+ * Transcripts and decision observation in development builds, attached to the
+ * core event seam.
  */
-export function startHomeObserve(
-  options: Pick<
-    ObserveServiceOptions,
-    "db" | "tasks" | "settings" | "repos" | "crewmateTranscript"
-  > & {
-    host: Pick<HostCapabilities, "app">;
-    firstmate: {
-      isBusy: () => ObserveLiveStatus["firstmateBusy"];
-      modelRef: () => ObserveLiveStatus["firstmateModel"];
-      sessionFile: () => ObserveLiveStatus["firstmateSessionFile"];
-    };
-    supervisor: { cards: { observeThreads: (sessionId: string) => ObserveCardThread[] } };
-    eventSeam: Pick<EventSeam, "attachObserve">;
-  },
-): ObserveService {
-  const { host, firstmate, supervisor, eventSeam, ...stores } = options;
+export function startHomeObserve({
+  host,
+  db,
+  tasks,
+  settings,
+  repos,
+  firstmate,
+  crewmateTranscript,
+  supervisor,
+  eventSeam,
+}: {
+  host: Pick<HostCapabilities, "app">;
+  db: AppDatabase;
+  tasks: TaskService;
+  settings: SettingsStore;
+  repos: RepoRegistry;
+  firstmate: Pick<FirstmateAgent, "isBusy" | "modelRef" | "sessionFile">;
+  crewmateTranscript: NonNullable<
+    ConstructorParameters<typeof ObserveService>[0]["crewmateTranscript"]
+  >;
+  supervisor: Pick<CrewSupervisor, "cards">;
+  eventSeam: Pick<EventSeam, "attachObserve">;
+}): ObserveService {
   const observe = new ObserveService({
     enabled: isObserveEnabled({
       packaged: host.app.packaged,
       version: host.app.version,
       env: process.env,
     }),
-    ...stores,
+    db,
+    tasks,
+    settings,
+    repos,
     liveStatus: () => ({
       firstmateBusy: firstmate.isBusy(),
       firstmateModel: firstmate.modelRef(),
       firstmateSessionFile: firstmate.sessionFile(),
     }),
+    crewmateTranscript,
     cardThreads: (sessionId) => supervisor.cards.observeThreads(sessionId),
   });
   eventSeam.attachObserve((event) => observe.onEvent(event));

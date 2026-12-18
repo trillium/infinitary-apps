@@ -8,7 +8,7 @@ Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it. Since that merge, upstream's action gate (64f3a0a2e, in v0.8.18) removes the Crew actions limit from routing, so the Crew actions part of the limit-wait entry (limit-holds-say-their-wait.md) is to be dropped at the next merge.
+No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it. Since that merge, upstream's action gate (64f3a0a2e, in v0.8.18) removes the Crew actions limit from routing, and 202e491df removes Update now; at the 7fdd090c2 merge the captain chose to keep both fork features against those removals (limit-holds-say-their-wait.md, phone-presses-update-it.md).
 
 ## Statuses
 
@@ -64,7 +64,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | kept | none |
-| [A task a Use when, Use on or Crew actions limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
+| [A task a Use when, Use on or Crew actions limit holds waits and says why](limit-holds-say-their-wait.md) | kept | `64f3a0a2e` |
 | [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
 | [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |

@@ -6,6 +6,7 @@ import {
   type DeviceView,
   deviceLabel,
   deviceRunsWork,
+  wordedDeviceLabel,
 } from "@shared/devices";
 import {
   appUpdateCard,
@@ -88,11 +89,14 @@ export type DeviceUpdateNudgeOptions = {
    * Update, as the captain's click asks it (`Computers.update`): it answers
    * the computer on the list once it is back, a question asked there (a
    * password, a changed host to confirm, an update address), or rejects
-   * with what refused it.
+   * with what refused it. `byItself` marks the update the app runs by
+   * itself, which its save's limit lets go rather than cut, so its card
+   * offers Update now (docs/devices.md, "Saving work before an update").
    */
   update: (
     deviceId: string,
     options?: Pick<RemoteLoginUpdateOptions, "now" | "packageFallback" | "connection">,
+    how?: { byItself?: boolean },
   ) => Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -148,14 +152,17 @@ export class DeviceUpdateNudge {
         !version?.app ||
         !follow ||
         !appBehind(device, version) ||
-        (follow.step !== "cannot" && follow.step !== "failed")
+        (follow.step !== "cannot" && follow.step !== "failed") ||
+        // It follows by itself once this computer takes its own update, which
+        // this computer's Version row already offers; its row says so.
+        (follow.step === "cannot" && follow.reason === "home-first")
       )
         continue;
       seen.add(device.id);
       const id = appUpdateCardId(device.id);
       const facts = {
         deviceId: device.id,
-        device: deviceLabel(device),
+        device: wordedDeviceLabel(device),
         app: version.app,
         home,
         follow,
@@ -303,7 +310,7 @@ export class DeviceUpdateNudge {
     const allowed = this.options.sourceAllowed?.(deviceId) === true;
     const facts = {
       deviceId,
-      device: deviceLabel(device),
+      device: wordedDeviceLabel(device),
       commit,
       refusal: this.refusals.get(deviceId)?.map((line) => line.text),
       allowed,
@@ -430,7 +437,7 @@ export class DeviceUpdateNudge {
         : undefined;
       this.refresh(deviceId, refusal !== undefined || asked || letGo !== undefined);
     };
-    this.options.update(deviceId, options).then(
+    this.options.update(deviceId, options, clicked ? {} : { byItself: true }).then(
       (answer) => settled(undefined, clicked && "asks" in answer),
       (error: unknown) =>
         settled(

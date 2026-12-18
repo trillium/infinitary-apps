@@ -348,6 +348,7 @@ export async function stageChangePresentation(
       ...(part ? { whatChangedPart: part.body } : {}),
       ...(files.length ? { files } : {}),
       ...(sections.length ? { sections } : {}),
+      squash: story.squash ?? { subject: story.title, body: story.whatChanged.join("\n\n") },
       projectText: story.projectText ?? "",
       views,
       assets,

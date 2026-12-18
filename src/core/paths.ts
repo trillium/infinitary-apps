@@ -76,6 +76,8 @@ export type AppPaths = {
   panelLogPath: string;
   /** Each Claude sign-in renewal on this computer, newest last (`claudeRenewalRecord.ts`); never sent. */
   claudeRenewalRecordPath: string;
+  /** Each failed try at a direct Mac copy's update on this computer, newest last (`macUpdateFailures.ts`); never sent. */
+  updateFailureRecordPath: string;
   /**
    * The interaction trail of this computer's window and app
    * (docs/interaction-trail.md): one JSON record per line, appended only by
@@ -93,6 +95,13 @@ export type AppPaths = {
    * opens and closes the channel, written only by `AxiChannel`.
    */
   taskChannelDir: string;
+  /**
+   * The app's git endpoint (docs/forge.md, "Crew git through the app"):
+   * 0700, its keys in `keys/` (one 0600 file per task, emptied at each
+   * open) and `created.json`, the branches each open task created through
+   * it, written only by `GitEndpoint`.
+   */
+  gitEndpointDir: string;
   /**
    * The phone's door (docs/devices.md, "A phone that joins by its address"):
    * 0700, its loopback address and key in two 0600 files, emptied each time
@@ -216,7 +225,9 @@ export function appPathsFor(userData: string): AppPaths {
     claudeRenewalRecordPath: join(userData, "logs", "claude-renewals.jsonl"),
     trailLogPath: join(userData, "logs", "trail.jsonl"),
     homeTrailLogPath: join(userData, "logs", "home-trail.jsonl"),
+    updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
     taskChannelDir: join(userData, "task-channel"),
+    gitEndpointDir: join(userData, "git-endpoint"),
     phoneDoorDir: join(userData, PHONE_DOOR_FOLDER),
     localDoorDir: join(userData, LOCAL_DOOR_FOLDER),
     piAgentDir: join(userData, "pi-agent"),

@@ -1,11 +1,9 @@
-import { statSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { armWatchdog, isFreezeRecorderEnabled } from "../core/freeze/watchdog";
 import { hostPlatform } from "../core/platform";
 import { trustComputerRootsInBackground } from "../core/trustedRoots";
 import { appExecutable } from "./appExecutable";
-import { compileCacheBuild, startCompileCache } from "./compileCache";
 import { keepFaultSignalsFatal } from "./faultSignals";
 import { preferHybridKeyExchange } from "./hybridKeyExchange";
 import { linkCommand, runLinkCommand } from "./linkCommand";
@@ -102,10 +100,9 @@ async function commandDataChoice() {
 
 /**
  * Finishes a reset the person asked before the app quit (./reset/atStart.ts,
- * docs/reset.md), before anything of this start opens the data folder - the
- * compile cache below writes into it. False when this start goes no further:
- * another start is finishing it, or another program holds the folder, which
- * one box then says. Never awaits readiness, which waits for this module.
+ * docs/reset.md), before anything of this start opens the data folder. False
+ * when this start goes no further: another start is finishing it, or another
+ * program holds the folder, which one box then says. Never awaits readiness, which waits for this module.
  */
 async function finishAskedReset(windowless = false): Promise<boolean> {
   try {
@@ -143,21 +140,6 @@ async function armFreezeRecorder(): Promise<void> {
   if (isFreezeRecorderEnabled(build)) armWatchdog();
 }
 
-/**
- * Turns on the compile cache in the data folder the app opens, before its
- * code loads (./compileCache.ts). Returns the step to take once it has
- * loaded. A cache that cannot start never stops the app from starting.
- */
-async function cacheCompiledCode(): Promise<(() => void) | null> {
-  try {
-    const { app } = await import("electron");
-    const build = compileCacheBuild(app.getVersion(), statSync(fileURLToPath(import.meta.url)));
-    return startCompileCache(await commandDataDir(), build);
-  } catch {
-    return null;
-  }
-}
-
 if (word) {
   const { showPersonWord } = await import("./personWord");
   void showPersonWord(word);
@@ -186,8 +168,23 @@ if (word) {
 } else if (link) {
   // Asked and answered before readiness, which waits for this module: no
   // screen, Dock icon, lock or core. The running app's door makes the link.
-  if (hostPlatform() === "darwin") (await import("electron")).app.setActivationPolicy("prohibited");
-  const result = await runLinkCommand(link, await commandDataDir());
+  const { app } = await import("electron");
+  if (hostPlatform() === "darwin") app.setActivationPolicy("prohibited");
+  const { readManagedPolicy } = await import("../core/policy/managedPolicy");
+  const { POLICY_ADDRESS_FOLDER, policyUserAgent } = await import("../core/policy/policyAddress");
+  const { readStandIns } = await import("../core/standIns");
+  const dataDir = await commandDataDir();
+  const result = await runLinkCommand(link, dataDir, undefined, async () => {
+    const policy = await readManagedPolicy({
+      standIns: readStandIns(app.isPackaged, process.env),
+      address: {
+        folder: join(dataDir, POLICY_ADDRESS_FOLDER),
+        userAgent: policyUserAgent(app.getVersion()),
+        loadOnly: true,
+      },
+    });
+    return policy.effective;
+  });
   if (result.out) await new Promise((done) => process.stdout.write(result.out, done));
   if (result.error) await new Promise((done) => process.stderr.write(result.error, done));
   process.exit(result.code);
@@ -224,9 +221,7 @@ if (word) {
   askLoginShellEarly(run);
   if (await finishAskedReset(true)) {
     await armFreezeRecorder();
-    const loaded = await cacheCompiledCode();
     const { startApp } = await import("./app");
-    loaded?.();
     await startApp(dirname(fileURLToPath(import.meta.url)), { args: run, agentMark });
   }
 } else if (hasNoScreen(hostPlatform(), process.env, process.argv)) {
@@ -235,8 +230,6 @@ if (word) {
   process.exit(1);
 } else if (await finishAskedReset()) {
   await armFreezeRecorder();
-  const loaded = await cacheCompiledCode();
   const { startApp } = await import("./app");
-  loaded?.();
   await startApp(dirname(fileURLToPath(import.meta.url)));
 }

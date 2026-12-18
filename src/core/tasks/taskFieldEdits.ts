@@ -8,7 +8,7 @@ import {
   POLICY_MERGING_WORDS,
   POLICY_SOURCE_WORDS,
 } from "@shared/taskPolicies";
-import { taskTitleRefusal } from "@shared/taskTitle";
+import { savedShortTitle, shortTitleRefusal, taskTitleRefusal } from "@shared/taskTitle";
 import { cutText } from "@shared/textCut";
 import { RIGOR_WORDS } from "@shared/vocabulary";
 import { amendBriefGoal } from "../orchestrator/intentBrief";
@@ -19,7 +19,15 @@ import type { TaskEventActor } from "../storage/taskEventStore";
 import type { TaskRecord, TaskStore } from "../storage/taskRecords";
 import type { TaskReferenceKind } from "../storage/taskReferenceStore";
 import { refuseApartFromParent } from "./projectMove";
+import { eventStartWait, waitingStep } from "./queueWait";
 import { repositoryName } from "./repositoryMove";
+import {
+  isSideEffectWait,
+  MOMENT_TAG_WITHOUT_TAG,
+  MOMENT_WITHOUT_SIDE_EFFECT,
+  momentMissingRefusal,
+  UPDATE_MOMENT_FIELDS,
+} from "./sideEffectMoment";
 import { TaskGraphRefusal } from "./taskGraph";
 import { MERGE_FROM_BESIDE_BRANCH_FROM, referenceRefusal } from "./taskRelationships";
 import type { TaskService, UpdateTaskPatch } from "./taskService";
@@ -68,20 +76,6 @@ export const MERGE_FROM_START_AT_APPROVAL =
   "A task that combines others starts only once each has closed, so it takes no start_at_approval: clear one or the other.";
 
 /**
- * The refusal when a moment is named on work that is not a side-effect task
- * (docs/task-graph.md, "A side-effect task"): filing and editing refuse it
- * in the same words.
- */
-// i18n-exempt: served to the first mate, never shown to a person
-export const MOMENT_WITHOUT_SIDE_EFFECT =
-  "moment applies only to a side-effect task: set side_effect too, or leave moment out.";
-
-/** Why moment_tag was refused on a task whose moment is not a tag. */
-// i18n-exempt: served to the first mate, never shown to a person
-export const MOMENT_TAG_WITHOUT_TAG =
-  "moment_tag applies only to a side-effect task whose moment is tag: set moment tag too, or leave moment_tag out.";
-
-/**
  * The refusal when needs_merge names a task that is not one of the task's
  * own blocked_by, or the one its start_at_approval names: filing and
  * editing refuse it in the same words.
@@ -126,6 +120,8 @@ export function updateTaskFields(
   // A new title is its author's words: past the room it is refused whole, never cut.
   const titleRefused = patch.title !== undefined ? taskTitleRefusal(patch.title) : undefined;
   if (titleRefused) throw new TaskGraphRefusal(titleRefused);
+  const shortRefused = patch.shortTitle ? shortTitleRefusal(patch.shortTitle) : undefined;
+  if (shortRefused) throw new TaskGraphRefusal(shortRefused);
   const at = writer.now();
   const run = writer.write((): string[] => {
     let record = writer.mustGet(id);
@@ -251,13 +247,21 @@ export function updateTaskFields(
       // i18n-exempt: a tool answer served to the first mate, not shown to a person
       throw new TaskGraphRefusal("needs_merge can only change on open work that has not started.");
     }
-    if (patch.sideEffect !== undefined && !unstarted) {
+    // A step for the captain is an outside action waiting on work, so it
+    // takes the side-effect task's tag wait while its card waits
+    // (docs/required-actions.md, "A step's waits").
+    const stepWaiting = waitingStep(record);
+    if (patch.sideEffect !== undefined && !unstarted && !stepWaiting) {
       // i18n-exempt: served to the first mate's tool, never shown to a person
-      throw new TaskGraphRefusal("side_effect can only change on open work that has not started.");
+      throw new TaskGraphRefusal(
+        "side_effect can only change on open work that has not started, or on a step for the captain still waiting.",
+      );
     }
-    if (patch.moment !== undefined && !unstarted) {
+    if (patch.moment !== undefined && !unstarted && !stepWaiting) {
       // i18n-exempt: served to the first mate's tool, never shown to a person
-      throw new TaskGraphRefusal("moment can only change on open work that has not started.");
+      throw new TaskGraphRefusal(
+        "moment can only change on open work that has not started, or on a step for the captain still waiting.",
+      );
     }
 
     if (
@@ -413,7 +417,8 @@ export function updateTaskFields(
     if (patch.moment !== undefined) {
       const current = update.shape ?? record.shape;
       if (!current?.side_effect) throw new TaskGraphRefusal(MOMENT_WITHOUT_SIDE_EFFECT);
-      if (patch.moment !== (current.side_effect_moment ?? "merge")) {
+      // An explicit merge is saved too, so a reader tells it from a moment never named.
+      if (patch.moment !== current.side_effect_moment) {
         update.shape = withShapeKey(current, "side_effect_moment", patch.moment);
         // i18n-exempt: served to the first mate's tool, never shown to a person
         changes.push(`starts at the ${patch.moment}`);
@@ -431,6 +436,25 @@ export function updateTaskFields(
         // i18n-exempt: served to the first mate's tool, never shown to a person
         changes.push(expression ? `waits for a tag matching ${expression}` : "moment_tag cleared");
       }
+    }
+    // Marking work a side-effect task declares an outside action, so it names its moment too.
+    if (patch.sideEffect === true && !record.shape?.side_effect) {
+      const unsaid = momentMissingRefusal(
+        // i18n-exempt: served to the first mate's tool, never shown to a person
+        "This side-effect task",
+        {
+          moment: (update.shape ?? record.shape)?.side_effect_moment,
+          event:
+            eventStartWait(record) !== undefined ||
+            record.delivery?.captainAction?.requirements.some((entry) => entry.action.waits_for) ===
+              true,
+        },
+        writer.links
+          .listTo(id, "blocks")
+          .some((link) => isSideEffectWait(writer.resolve(link.fromId))),
+        UPDATE_MOMENT_FIELDS,
+      );
+      if (unsaid) throw new TaskGraphRefusal(unsaid);
     }
     // An expression belongs to the tag moment, so leaving that moment clears it.
     if (
@@ -454,7 +478,7 @@ export function updateTaskFields(
         changes.push(`needs_merge ${keys.length ? keys.join(", ") : "[]"}`);
       }
     }
-    const branch = patch.branch?.trim() || undefined;
+    const branch = patch.branch || undefined;
     if (patch.branch !== undefined && branch !== record.shape?.branch) {
       update.shape = withShapeKey(update.shape ?? record.shape, "branch", branch);
       changes.push(branch ? `branch ${branch}` : "branch name cleared");
@@ -602,6 +626,17 @@ export function updateTaskFields(
       update.title = patch.title;
       changes.push(`title "${patch.title}"`);
     }
+    const shortTitle =
+      patch.shortTitle !== undefined
+        ? (savedShortTitle(patch.shortTitle) ?? null)
+        : "title" in update
+          ? null
+          : (record.shortTitle ?? null);
+    if (shortTitle !== (record.shortTitle ?? null)) {
+      update.shortTitle = shortTitle;
+      // i18n-exempt: the update's answer to the first mate's tool, never shown to a person
+      changes.push(shortTitle ? `short title "${shortTitle}"` : "short title cleared");
+    }
     if (
       patch.goal !== undefined &&
       (patch.goal !== record.goal ||
@@ -639,6 +674,20 @@ export function updateTaskFields(
       }
     }
     if (changes.length === 0) return changes;
+    // A step whose card now waits for a tag leaves Not now's deferral, so the
+    // sweep brings its card back once a tag holds the work
+    // (docs/required-actions.md, "A step's waits").
+    const action = record.delivery?.captainAction;
+    if (
+      stepWaiting &&
+      action &&
+      action.state !== "blocked" &&
+      update.shape?.side_effect &&
+      update.shape.side_effect_moment === "tag"
+    )
+      update.delivery = writer.mergeDelivery(record, {
+        captainAction: { ...action, state: "blocked" },
+      });
     // A reference is read with the shape, so a task gains one before its first.
     if (referenceEdits.some(([, ref]) => ref) && !update.shape && !record.shape)
       update.shape = { kind: "unclear" };

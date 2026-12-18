@@ -1,6 +1,8 @@
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
 # A change that adds a message only this fork has adds its id here.
+accountsAntigravityNoGemini
+accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
 accountsClaudeSetupTokenAllowance
 accountsClaudeSetupTokenCard
@@ -11,6 +13,21 @@ accountsClaudeSetupTokenRefused
 accountsClaudeSetupTokenRefusedLine
 accountsClaudeSetupTokenRenew
 accountsCustomApiFilePickerWebView
+accountsOpenCodeFreeLimit
+accountsOpenCodeHelperSession
+accountsOpenCodeInstallFirst
+accountsOpenCodeInstallLink
+accountsOpenCodeMissing
+accountsOpenCodeNoModel
+accountsOpenCodeNoReader
+accountsOpenCodeNotAllowed
+accountsOpenCodeNotOn
+accountsOpenCodeOtherModel
+accountsOpenCodeStopped
+accountsOpenCodeStoppedSaying
+accountsOpenCodeTooOld
+accountsOpenCodeTurnEnded
+accountsOpenCodeUnconfirmed
 accountsSetupTokenClient
 accountsSetupTokenMissing
 accountsSetupTokenRow
@@ -37,6 +54,7 @@ cardPageOpenRefused
 cardRecordUnreadable
 cardThreadRemoveNamed
 cardThreadRemovePicture
+cardThreadWaitModelFreeLimit
 clientAnswerAll
 clientAnswerChanged
 clientAnswerEmpty
@@ -117,6 +135,7 @@ dialogTrailSaved
 dialogTrailSavedDetail
 dialogTrailSavedWithoutFirstMate
 feedCrewActionsAskFirst
+feedModelFreeLimitSpent
 feedProviderRefusedSignIn
 integrationsMcpOwnAppOtherSite
 keptCap
@@ -125,6 +144,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeCrewSimpleOnly
 panelChangeModelUseWhen
+panelChangeNewOpensCards
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
 phoneSettingsDevices
@@ -143,6 +163,7 @@ placeUseWhenWaitModelsDays
 placeUseWhenWaitModelsLater
 placeUseWhenWaitModelsOpen
 placeUseWhenWaitOpen
+refuseNoCardIsNew
 refuseNoKeyForCommand
 refuseNoMessageFieldFocused
 refuseNoPanelsToGoTo
@@ -157,6 +178,8 @@ secretsAskUnreadableHow
 secretsAskUnreadableTitle
 settingsAppearanceCrewModelNames
 settingsAppearanceCrewModelNamesDescription
+settingsAppearanceNewOpensCards
+settingsAppearanceNewOpensCardsDescription
 settingsAppearanceTaskKeyNames
 settingsAppearanceTaskKeyNamesDescription
 settingsAutomationFilterReleaseRepository
@@ -230,14 +253,22 @@ settingsConnectorCardTitle
 settingsConnectorClientOf
 settingsConnectorGrants
 settingsConnectorIntro
+settingsConnectorKindAccount
 settingsConnectorKindAllows
+settingsConnectorKindApp
 settingsConnectorKindBrowser
+settingsConnectorKindConnector
 settingsConnectorKindDanger
 settingsConnectorKindDiscard
+settingsConnectorKindInstall
 settingsConnectorKindIntegration
 settingsConnectorKindMerge
 settingsConnectorKindRequestWrite
 settingsConnectorKindRequiredAction
+settingsConnectorKindSecrets
+settingsConnectorKindSpend
+settingsConnectorKindStanding
+settingsConnectorKindStop
 settingsConnectorKindValidation
 settingsConnectorLastUsed
 settingsConnectorNeverUsed
@@ -427,5 +458,6 @@ updateLetGoLimitUnnamed
 updateNow
 updateOffByBuild
 viewHomeUpdateConfirmTasksNow
+viewHomeUpdateWaitingFor
 viewTrailUpdateThere
 viewUpdateThere

@@ -40,9 +40,9 @@ import styles from "./panel.css";
  * newest line is brought into the host's view too.
  *
  * Collapsed, its header shows the newest line in the title's place - its
- * dot, its key and its words - with the age ticking each minute at the
- * right (`rail.summarize`, a line part); before the first line it reads
- * the title and `quiet`.
+ * dot, its key and its words - with its age at the right, which the app
+ * keeps current (`rail.summarize`, a line part and an age part); before
+ * the first line it reads the title and `quiet`.
  *
  * While the window is focused on a project (`view.focusedProjectId`,
  * docs/project-focus.md), lines about other projects' tasks leave the list
@@ -258,9 +258,9 @@ export default function ActivityPanel({ reads, asks, rail, point, view }: PanelP
         tone: newest.kind,
         feed: newest,
       },
-      { text: feedRelativeAge(newest.at, now) },
+      { since: newest.at },
     ]);
-  }, [rail, lines, newest, now, taskOf.labels]);
+  }, [rail, lines, newest, taskOf.labels]);
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 60_000);
     return () => window.clearInterval(timer);

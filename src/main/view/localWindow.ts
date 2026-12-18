@@ -1,5 +1,5 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
-import { LOCAL_CLIENT } from "@core/connection/connection";
+import { LOCAL_CLIENT } from "@core/connection/connectionTypes";
 import { dialLocalDoor } from "@core/connection/localDoor";
 import {
   HomeLink,
@@ -12,6 +12,7 @@ import type { CoreInvokeChannel, InvokeResponse, PushChannel } from "@shared/ipc
 import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@shared/windowAnswer";
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
+import { CallsOverLink } from "../callsHere";
 import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { WindowScreens } from "./windowScreens";
@@ -99,6 +100,7 @@ export class LocalWindow {
   private readonly link: Link;
   private readonly browsers: BrowserWatches;
   private readonly screens: WindowScreens;
+  private readonly calls: CallsOverLink;
   private welcomed: Promise<void>;
   private welcome: () => void = () => {};
   private closed = false;
@@ -112,6 +114,7 @@ export class LocalWindow {
     });
     this.browsers = new BrowserWatches((channel, args) => this.link.invoke(channel, args));
     this.screens = new WindowScreens((channel, args) => this.link.invoke(channel, args));
+    this.calls = new CallsOverLink((live) => options.broadcast("inf:call:live", live, false));
     const open = options.link ?? ((linkOptions) => new HomeLink(linkOptions));
     this.link = open({
       grant: DOOR_GRANT,
@@ -125,6 +128,8 @@ export class LocalWindow {
         options.broadcast(channel as PushChannel, payload, replayed),
       onLive: (channel, payload) => {
         if (channel === "inf:browser:frame") this.browsers.show(payload);
+        // A call's state and speech: the window that started it plays it, by its call's id.
+        if (channel === "inf:call:live") this.calls.heard(payload);
         // The key reminder the first mate asked to switch: the rest of this
         // computer's look the first mate changes itself.
         if (channel === WINDOW_ASK_LIVE)
@@ -168,6 +173,7 @@ export class LocalWindow {
         this.welcome();
         options.onWelcome?.();
       },
+      onDropped: () => this.calls.dropped(),
       // The first mate moved to another computer (docs/devices.md, "Moving the first mate").
       onMoved: () => {
         if (!this.closed) options.onMoved?.();
@@ -229,6 +235,7 @@ export class LocalWindow {
     if (this.closed) return;
     this.closed = true;
     this.browsers.clear();
+    this.calls.dropped();
     this.link.close();
   }
 }

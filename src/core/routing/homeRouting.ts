@@ -6,10 +6,11 @@ import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
-import { AccountSelectors, SelectionMarks } from "../computers/accountChoice";
+import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
+import { ownAccountFacts } from "../computers/accountFacts";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
 import type { ServedModels } from "../models/servedModels";
-import { createServedStarters } from "../models/servedStarters";
+import type { ServedStartersReader } from "../models/servedStarters";
 import type { Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import { createModelCapabilityLookup } from "../pi/modelCapability";
@@ -19,12 +20,11 @@ import { accountKeyOn } from "../placed/placedAccounts";
 import type { QuotaService } from "../quota/quotaService";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { SomeoneHere } from "../someoneHere";
-import type { StandIns } from "../standIns";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
-import { AccountSelector, type AccountSelectorOptions } from "./accountRouter";
+import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
-import { computerBoardModels } from "./computerPool";
+import { computerBoardModels, computerServedSpeed } from "./computerPool";
 import { vaultHeldModels } from "./heldModels";
 import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
@@ -46,6 +46,8 @@ export type HomeRouting = {
   slots: ModelSlots;
   /** The routing boundary: the sign-in gate, then the slot record. */
   routableModels: () => ReturnType<ModelSlots["routable"]>["models"];
+  /** The routing boundary over the providers that can answer the first mate. */
+  firstmateRoutableModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** The decision-model pool (W1 S10). */
   decisionServedModels: () => ReturnType<ModelSlots["routable"]>["models"];
   /** What a named decision offering may bind. */
@@ -65,7 +67,8 @@ export type HomeRouting = {
 };
 
 export function startHomeRouting(options: {
-  standIns: Pick<StandIns, "startersUrl">;
+  /** The account owner's served starter list reader (`createOwnAccounts`). */
+  servedStarters: ServedStartersReader;
   settings: SettingsStore;
   vault: AccountVault;
   served: ServedModels;
@@ -93,7 +96,8 @@ export function startHomeRouting(options: {
   /** The crew's approval mode on a computer (`Router` option `crewMode`). */
   crewMode?: (machineId: string) => ApprovalMode;
 }): HomeRouting {
-  const { standIns, settings, vault, served, auth, quota, placedWork, ledger, ticker } = options;
+  const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
+    options;
   // The routing pool: account-served models plus base-runtime custom
   // providers (models.json). Provider credentials live only in the vault.
   const availableModels = () => {
@@ -173,6 +177,11 @@ export function startHomeRouting(options: {
         return here || there.length ? [...new Set([...(here ?? []), ...there])] : undefined;
       };
     },
+    servedSpeed: (accountId, ref) => {
+      const here = served.servedSpeed(accountId, ref.id);
+      const there = computerServedSpeed(computerSignIns.view?.() ?? [], ref);
+      return there && there.at > (here?.at ?? -1) ? there : here;
+    },
     reasoningCapabilities: (ref) => {
       if (ref.provider === CLAUDE_PROVIDER_ID) return claudeReasoningCapabilities(ref.id);
       if (ref.provider === ANTIGRAVITY_PROVIDER_ID) return antigravityReasoningCapabilities();
@@ -212,13 +221,7 @@ export function startHomeRouting(options: {
   });
   // The served starter list moves the starting levels with no release
   // (docs/model-lists.md, "The served starter list"): asked at start, then
-  // once a day. A development or end-to-end run may name its own file; a
-  // packaged app never reads that setting.
-  const servedStarters = createServedStarters({
-    settings,
-    ...(standIns.startersUrl ? { url: standIns.startersUrl } : {}),
-    now: ticker.now,
-  });
+  // once a day.
   void servedStarters.refresh();
   ticker.register("served-starters", 60 * 60 * 1000, () => servedStarters.refresh());
   /**
@@ -228,6 +231,7 @@ export function startHomeRouting(options: {
    * gate, and a picker reads its listed part (`slots.listedOf`).
    */
   const routableModels = () => slots.routable(availableModels()).models;
+  const firstmateRoutableModels = () => slots.firstmateRoutable(availableModels()).models;
   /**
    * The decision-model pool (W1 S10): every routable model a classifier
    * session can be created on - Pi-served in process, Claude-served on the
@@ -256,29 +260,27 @@ export function startHomeRouting(options: {
     setting: () => settings.recommendationTool(),
     now: ticker.now,
   });
-  const accounts = new AccountSelector({
-    useWhen,
-    recommendation,
-    pool: vault,
-    placedWork,
-    quota,
-    flagshipAccountId: () => settings.getFirstmateAccount(),
-    decisions: ledger,
-    accountModels: () => vault.availableModelsByAccount(),
-    projectOf,
-    ...(options.readFacts ? { readFacts: options.readFacts } : {}),
+  // The home's own account facts, built by the one function every computer
+  // builds its own with, read now and never asked for.
+  const homeFacts = ownAccountFacts({
+    rows: () => vault.viewsNow(),
+    vault,
+    allowance: () => quota.latest() ?? null,
   });
   const selectors = new AccountSelectors({
-    home: accounts,
+    home: () => homeFacts,
     said: (deviceId) => computerSignIns.lastSaid?.(deviceId) ?? null,
     projectOf,
     decisions: ledger,
-    marks: new SelectionMarks(ticker.now),
+    marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
+    placedWork,
+    flagshipAccountId: () => settings.getFirstmateAccount(),
     useWhen,
     recommendation,
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
+  const accounts = selectors.at(null);
   const router = new Router({
     quota,
     placedWork,
@@ -288,17 +290,18 @@ export function startHomeRouting(options: {
     poolRead: () => vault.poolRead(),
     slots,
     capabilityFor,
-    withheldModels: () => vault.withheldModels(),
+    withheldModels: () =>
+      withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
     heldModels: () => vaultHeldModels(vault, ticker.now()),
-    servesProject: (provider, taskId, modelId, placed) =>
-      accounts.servesProject(provider, taskId, modelId, placed),
+    servesProject: (provider, taskId, modelId, evaluation) =>
+      accounts.servesProject(provider, taskId, modelId, evaluation),
     modelRules,
-    servesRules: (provider, taskId, modelId, placed) =>
-      accounts.servesRules(provider, taskId, modelId, placed),
+    servesRules: (provider, taskId, modelId, evaluation) =>
+      accounts.servesRules(provider, taskId, modelId, evaluation),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
     askTools: (taskId, deviceId) => selectors.at(deviceId ?? null).askConditioned(taskId),
-    crewAccount: (provider, model, placed, taskId) =>
-      accounts.crewAccount(provider, model, placed, taskId),
+    crewAccount: (provider, model, evaluation, taskId) =>
+      accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
     ...(options.crewMode ? { crewMode: options.crewMode } : {}),
@@ -318,6 +321,7 @@ export function startHomeRouting(options: {
     capabilityFor,
     slots,
     routableModels,
+    firstmateRoutableModels,
     decisionServedModels,
     decisionNamedModels,
     accounts,

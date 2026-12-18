@@ -109,8 +109,8 @@ extension View {
     }
 }
 
-/// Whether what holds the keyboard's focus in one of the app's windows takes text, as a field or a card's body does;
-/// iOS brings a keyboard for nothing else, so the view that only takes the open Duo's panel keys brings none.
+/// Whether what holds the keyboard's focus in one of the app's windows takes text, as a field does, in the app or in a
+/// card's body; iOS brings a keyboard for nothing else, so the view that only takes the open Duo's panel keys brings none.
 @MainActor func phoneFocusTakesText() -> Bool {
     UIApplication.shared.connectedScenes.contains { scene in
         (scene as? UIWindowScene)?.windows.contains { $0.phoneFocusTakesText } ?? false
@@ -118,7 +118,19 @@ extension View {
 }
 
 extension UIView {
-    var phoneFocusTakesText: Bool { phoneFirstResponder() is UIKeyInput }
+    var phoneFocusTakesText: Bool { phoneFirstResponder()?.phoneTakesText ?? false }
+}
+
+extension UIResponder {
+    /// Whether this responder takes text while it holds the keyboard's focus. A tap anywhere on a web page gives the focus
+    /// to WebKit's own view, a text input whether or not a field in the page holds the page's focus, and it answers which
+    /// through `isEditable`. INF-10207: TestFlight run 48521035203's fold journey tapped a card's words, and the Duo's side
+    /// turn then carried the book's keyboard into the turned window for that view; read as a field, it kept Done up with no
+    /// keyboard. A text input that does not answer `isEditable` takes text.
+    var phoneTakesText: Bool {
+        if let input = self as? UITextInput { return input.isEditable ?? true }
+        return self is UIKeyInput
+    }
 }
 
 /// INF-3468, the captain: "have a little margin between the focused textbox and the bottom edge of the card".
@@ -147,19 +159,24 @@ extension TextFieldStyle where Self == PhoneFieldStyle {
 /// elsewhere it is the app's field fill and hairline.
 private struct PhoneInputSurface: ViewModifier {
     let floating: Bool
+    /// The accent edge of a box with a call on.
+    let lit: Bool
     private let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
     @ViewBuilder func body(content: Content) -> some View {
         if #available(iOS 26, *) {
-            if floating { content.glassEffect(.regular, in: ConcentricRectangle(corners: .concentric(minimum: 22), isUniform: true)) } else { plain(content) }
+            if floating {
+                let glass = ConcentricRectangle(corners: .concentric(minimum: 22), isUniform: true)
+                content.glassEffect(.regular, in: glass).overlay { if lit { glass.stroke(PhoneTheme.accent.opacity(0.5)) } }
+            } else { plain(content) }
         } else { plain(content) }
     }
     private func plain(_ content: Content) -> some View {
-        content.background(PhoneTheme.panel, in: shape).overlay { shape.strokeBorder(PhoneTheme.line) }
+        content.background(PhoneTheme.panel, in: shape).overlay { shape.strokeBorder(lit ? PhoneTheme.accent.opacity(0.5) : PhoneTheme.line) }
     }
 }
 
 extension View {
-    func phoneInput(floating: Bool = false) -> some View { modifier(PhoneInputSurface(floating: floating)) }
+    func phoneInput(floating: Bool = false, lit: Bool = false) -> some View { modifier(PhoneInputSurface(floating: floating, lit: lit)) }
 }
 
 extension SensoryFeedback {

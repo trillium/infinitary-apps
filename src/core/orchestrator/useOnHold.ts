@@ -2,12 +2,13 @@ import type { CrewApproval } from "@shared/approvalMode";
 import type { FmEvent } from "@shared/events";
 import { said } from "@shared/i18n/said";
 import {
-  PLACEMENT_MODEL_WAIT,
+  MODEL_WAIT,
   type PlacementWait,
   placementCrewActionsWait,
   placementUseOnWait,
   placementUseWhenWait,
 } from "@shared/placement";
+import { parseAccountKey } from "../placed/placedAccounts";
 import type { RouteResult } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
@@ -84,9 +85,9 @@ export function heldForUseOn(
 ): boolean {
   const wait = limitWaitFor(core, before, routed, core.now());
   if (!wait) return false;
-  core.options.tasks.placement.waitForPlacement(before.id, ignoreAsk, wait.words, wait.said);
+  core.options.tasks.placement.waitForPlacement(before.id, ignoreAsk, wait);
   if (before.shape?.placement_wait?.words === wait.words)
-    core.options.tasks.placement.setPlacementWait(before.id, before.shape.placement_wait);
+    core.options.tasks.placement.setPlacementWait(before.id, wait);
   else core.placement.sayAutomaticWait(before, wait);
   core.facts.broadcastCrewCounts();
   return true;
@@ -99,7 +100,7 @@ export function heldForUseOn(
  * at its next turn and its next reopen, never only at its next start.
  */
 export function boundLeftOut(
-  core: Pick<CrewCore, "options" | "ladder">,
+  core: Pick<CrewCore, "options" | "ladder" | "facts">,
   taskId: string,
   accountId: string | undefined,
 ): boolean {
@@ -109,12 +110,14 @@ export function boundLeftOut(
 /**
  * Whether the crew's approval where the task runs no longer fits its open
  * conversation (docs/managed-policy.md, "Approval modes"): outside Full
- * access only Claude's client takes a crewmate, and a Claude conversation
- * started under another mode or other review rules keeps them in its
- * instructions and its client until it opens again. Either way the change
- * takes hold at the conversation's next turn: it is let go, and its reopen
- * starts under the approval as it is now, or routes again among the models
- * the mode leaves (`Router.holdsAtALevel`), or waits.
+ * access only Claude's client takes a crewmate, and a conversation started
+ * under another mode or other review rules keeps them in its instructions,
+ * and a Claude conversation in its client's mode too, until it opens again.
+ * The action gate reads the approval at each call (docs/action-gate.md), so
+ * the change takes hold at once there and in the instructions at the
+ * conversation's next turn: it is let go, and its reopen starts under the
+ * approval as it is now, or routes again among the models the mode leaves
+ * (`Router.holdsAtALevel`), or waits.
  */
 export function approvalLeftOut(
   core: Pick<CrewCore, "options" | "facts">,
@@ -144,20 +147,24 @@ export function openUnderApproval(
 
 /**
  * Whether `accountId`, as `allowsTask` reads it - this Mac's by its id, a
- * computer's by its key - leaves the task's project out of its Use on. An
- * id a computer gave its own account names none of this Mac's, so it is
- * checked where that computer binds it (`bindHere`).
+ * computer's by its key - leaves the task's project out of its Use on. A
+ * plain id on a task a computer runs is one that computer gave its own
+ * account (an older computer names no key), which names none of this Mac's
+ * and would read as unlisted, so it is checked where that computer binds it
+ * (`bindHere`).
  */
 export function accountLeftOut(
-  core: Pick<CrewCore, "options">,
+  core: Pick<CrewCore, "options" | "facts">,
   taskId: string,
   accountId: string | undefined,
 ): boolean {
+  if (accountId === undefined) return false;
+  if (!parseAccountKey(accountId) && core.facts.machineOf(taskId) !== LOCAL_MACHINE_ID)
+    return false;
   return (
-    accountId !== undefined &&
-    (core.options.accounts?.allowsTask?.(accountId, taskId) === false ||
-      // Use when holds a running conversation as Use on does: it lets go at its next turn.
-      core.options.accounts?.rulesAllowTask?.(accountId, taskId) === false)
+    core.options.accounts?.allowsTask?.(accountId, taskId) === false ||
+    // Use when holds a running conversation as Use on does: it lets go at its next turn.
+    core.options.accounts?.rulesAllowTask?.(accountId, taskId) === false
   );
 }
 
@@ -173,7 +180,7 @@ export function boundLeftOutWait(
   );
   if (held) return placementUseWhenWait(held.until, core.now());
   const project = projectName(core, record);
-  return project ? placementUseOnWait(project) : { kind: "model", words: PLACEMENT_MODEL_WAIT };
+  return project ? placementUseOnWait(project) : MODEL_WAIT;
 }
 
 /** The feed line a conversation that lets go for `boundLeftOut` says once, naming its wait. */

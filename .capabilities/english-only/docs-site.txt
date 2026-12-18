@@ -5,4 +5,5 @@ cards-and-decisions.md#snoozing-a-card
 get-help.md#show-what-a-press-did
 integrations.md#connect-a-program-as-a-service
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
+subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#use-when-on-a-model

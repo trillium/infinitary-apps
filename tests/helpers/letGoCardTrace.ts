@@ -249,7 +249,7 @@ async function source(crew: Crew) {
     homeApp: () => undefined,
     sourceAllowed: (id) => computers.sourceAllowed(id),
     failedHere: (id) => computers.failedHere(id),
-    update: (id, options) => computers.update(id, options),
+    update: (id, options, how) => computers.update(id, options, how),
     allowSource: (id) => computers.allowSource(id),
     cards: crewCards(crew),
     broadcastEvent: () => undefined,

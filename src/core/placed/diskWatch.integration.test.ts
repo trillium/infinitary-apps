@@ -194,12 +194,22 @@ it("reads known volumes again on one thread every reader shares, starting none",
   const started = () => {
     threads += 1;
   };
-  // The first reading of a known volume may start the kept thread, unless an earlier test did;
-  // a busy runner may answer a round late.
+  // The first reading of a known volume may start the kept thread, unless an earlier test did.
+  // A busy runner can start that thread past the round's budget: the reader hands its late answer
+  // to the next round, which completes without reading, and ends the late thread. So the thread is
+  // kept only once a round completes right after another complete round, which leaves it no late
+  // answer to take.
   expect((await reader.read(roots)).incomplete).toBe(false);
+  let completeInARow = 1;
   await expect
-    .poll(async () => (await reader.read(roots)).incomplete, { timeout: 10_000 })
-    .toBe(false);
+    .poll(
+      async () => {
+        completeInARow = (await reader.read(roots)).incomplete ? 0 : completeInARow + 1;
+        return completeInARow;
+      },
+      { timeout: 10_000 },
+    )
+    .toBeGreaterThanOrEqual(2);
   expect((await other.read(roots)).incomplete).toBe(false);
   subscribe("worker_threads", started);
   try {
@@ -233,6 +243,25 @@ it("delivers a steady-low warning after the only work root disappears", async ()
   ]);
   watch.acknowledge({ epoch: "d46b67d1-a5e2-41a2-aec4-4373fbc33d9e", through: 2, volumes: [1] });
   expect(watch.observe(absent, [], 32_000, 3, processes).volumes).toEqual([]);
+});
+
+it("reads a journey's stand-in free space on a real volume, never this computer's own", async () => {
+  // A nearly full Mac's Disk low line split a journey's counted download lines (devices.spec.ts).
+  const root = scratchDir("infinitary-disk-stand-in-");
+  const roots = [{ path: root, location: { kind: "app-data" as const } }];
+  const watch = new DiskWatch({
+    roots,
+    tasks: () => [],
+    discovery: await realMounts([root]),
+    freeBytes: 214_748_364_800,
+  });
+  const space = await watch.space([]);
+  expect(space.volumes).toHaveLength(1);
+  expect(space.volumes[0]?.freeBytes).toBe(214_748_364_800);
+  const processes = { processes: [], owners: new Map<number, string>() };
+  const [volume] = watch.observe(space, [], 0, 1, processes).volumes;
+  expect(volume?.freeBytes).toBe(214_748_364_800);
+  expect(volume?.state).not.toBe("low");
 });
 
 it("retains five minutes of rates and its cleanup selector across two roots on one filesystem", async () => {

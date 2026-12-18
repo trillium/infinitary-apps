@@ -28,6 +28,7 @@ import {
 } from "@shared/tasks";
 import { type Through, throughName, throughOf } from "@shared/through";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
+import { keptLoadRunInEvent } from "./keptLoadRuns";
 import { savedSaid } from "./taskFeed";
 
 /**
@@ -75,6 +76,16 @@ export const ACTIVITY_PLACES: Record<TaskEventKind, ActivityPlace> = {
   cap_reset: "row",
   replied: "row",
 };
+
+/**
+ * One event's place: its kind's, except that a heavy run kept on its task
+ * (`keptLoadRuns.ts`), a note, is evidence the Timeline tab reads.
+ */
+export function activityPlaceOf(
+  event: Pick<TaskEventView, "kind" | "data" | "ref">,
+): ActivityPlace {
+  return keptLoadRunInEvent(event) ? "evidence" : ACTIVITY_PLACES[event.kind];
+}
 
 /**
  * An event another task wrote that concerns this one (docs/task-record.md,
@@ -172,7 +183,7 @@ export function condenseActivity(
     for (let action = actions[next]; action && action.at <= event.at; action = actions[++next]) {
       done.push(action);
     }
-    if (ACTIVITY_PLACES[event.kind] === "evidence") continue;
+    if (activityPlaceOf(event) === "evidence") continue;
     const data = event.data ?? {};
     if ("from" in event) {
       const text = concernedWords(event, keyOf);

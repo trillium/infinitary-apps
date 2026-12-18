@@ -220,7 +220,12 @@ async function compare(
     selectors: () =>
       computerSelectors(() => signIns, {
         now: () => NOW,
-        home,
+        // This Mac's own account facts, as every computer builds them (`ownAccountFacts`).
+        home: () => ({
+          accounts: setup.home.map(account),
+          quota: { generatedAt: new Date(NOW).toISOString(), fetchedAt: NOW, providers: [] },
+          served: setup.home.map((seat) => ({ accountId: seat.id, models: modelsOf(seat) })),
+        }),
         decisions,
         projectOf: () => PROJECT,
         useWhen,

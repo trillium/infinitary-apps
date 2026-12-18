@@ -33,20 +33,18 @@ import {
   isIntegrationAnswer,
   type TaskIntegrations,
 } from "../integrations";
+import { JOB_ID } from "../jobs/jobManager";
 import { windowsBash } from "../pi/windowsBash";
-import {
-  type LoadClaim,
-  type LoadReceipt,
-  loadLargeWords,
-  loadWaitWords,
-  type TaskLoad,
-} from "../placed/loadLine";
+import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
+import { loadLargeWords, loadWaitWords } from "../placed/loadWords";
 import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
 import { hostPlatform } from "../platform";
 import type { SecretAskInput } from "../secrets/asks";
 import type { SecretBringRequest } from "../secrets/bring";
 import {
   checkWords,
+  receiptWords,
+  refusedWords,
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
   SECRETS_CHECK_WORDS,
@@ -54,6 +52,7 @@ import {
   SECRETS_STATUS_WORDS,
 } from "../secrets/commandWords";
 import {
+  type InjectAnswer,
   type Injection,
   SECRETS_COMMAND,
   type SecretsCatalog,
@@ -401,6 +400,12 @@ function stoppedOutcome(command: { tool: string; argv: string[] }): Outcome {
 }
 
 /** One error line the launcher prints as it is, and its exit code. */
+/** A use's receipt, and where its files go or went beside it. */
+function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
+  const help = receiptWords(receipt);
+  return { receipt, ...(help ? { help } : {}) };
+}
+
 function failed(message: string, code: string, exitCode = 1): Outcome {
   return { exitCode, stdout: `error: ${message}\ncode: ${code}\n` };
 }
@@ -919,7 +924,12 @@ export class AxiChannel {
       const settled = await within(parked.work, deadline);
       if (settled === TIMEOUT) return { kind: "busy", command: parked.command };
       if (grant.parked.get(parkedKey) === parked) grant.parked.delete(parkedKey);
-      return { kind: "earlier", command: parked.command, answer: settled };
+      // A browser command refused only because the captain held the browser
+      // did nothing, and its words go stale once he returns control: this
+      // command runs in its place and reads who holds the browser now.
+      if (!(tool === BROWSER_COMMAND && "held" in settled && settled.held)) {
+        return { kind: "earlier", command: parked.command, answer: settled };
+      }
     }
     // Every answer and refusal speaks in the words the task's conversation names the app's tools in.
     const work: Promise<OpAnswer> = withAppToolWords(grant.appToolWords, () =>
@@ -982,6 +992,16 @@ export class AxiChannel {
         if (typeof hold !== "string" || !hold)
           // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
           return { text: "Name the run to cancel by its id.", refused: "invalid" };
+        if (load.stopJob && JOB_ID.test(hold)) {
+          const stop = await load.stopJob(hold);
+          if (!stop)
+            // i18n-exempt: a refusal the crewmate's command reads, served to a model in English
+            return {
+              text: `This task has no running background job ${hold}; nothing was stopped.`,
+              refused: "refused",
+            };
+          return { data: { job: stop } };
+        }
         return { data: await load.cancel(hold) };
       }
       if (message.op === "load.peak") {
@@ -1374,18 +1394,19 @@ export class AxiChannel {
             ...(message.input as Injection),
             ...(cwd ? { cwd } : {}),
           });
-          if (receipt.state !== "unavailable") return { receipt };
+          if (receipt.state !== "unavailable") return receiptAnswer(receipt);
           const storage = await secrets.storage?.();
           if (storage && storage.state !== "open") return { receipt, ...storedAnswer(storage) };
-          // A request that failed a check raised no card; the pre-check names
-          // which, unless no allow could be carried out where Secrets is kept.
-          return {
-            receipt,
-            help:
-              receipt.reason === "confirmation"
-                ? SECRETS_CHECK_WORDS.cannotConfirm
-                : SECRETS_CHECK_WORDS.refused,
-          };
+          if (receipt.reason === "confirmation")
+            return { receipt, help: SECRETS_CHECK_WORDS.cannotConfirm };
+          // A request that failed a check raised no card. The same run's check,
+          // from the same folder, names which one, so the asker is not sent to
+          // guess at check's arguments (#791).
+          const { argv, env } = message.input as Injection;
+          const check = await secrets.check({ argv, env, ...(cwd ? { cwd } : {}) });
+          return "problem" in check
+            ? { receipt, check, help: refusedWords(check.problem) }
+            : { receipt, help: SECRETS_CHECK_WORDS.passesNow };
         }
         case "secrets.bring": {
           if (!secrets.bring) return { unavailable: true, help: SECRET_BRING_WORDS.notHere };
@@ -1408,7 +1429,7 @@ export class AxiChannel {
           const bring = await secrets.bringStatus?.(id);
           if (bring) return { bring };
           const receipt = await secrets.status(id);
-          if (receipt) return { receipt };
+          if (receipt) return receiptAnswer(receipt);
           // An ask answers by the id it was asked with: waiting, or how it ended, never a value.
           const ask = await secrets.askStatus?.(id);
           if (ask)

@@ -2,6 +2,7 @@ import type { CutOffClass } from "@shared/authFailure";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
+import { seatCommandsNote } from "../axi/seatCommands";
 import type { AppPaths } from "../paths";
 import {
   buildFirstmateSystemPrompt,
@@ -10,6 +11,7 @@ import {
   toolFingerprints,
   toolsFingerprint,
 } from "../pi/piResources";
+import { FIRSTMATE_SUMMARY_INSTRUCTIONS } from "../prompts/firstmateSummary";
 import { requestTimeoutErrorMessage, turnTimeoutErrorMessage } from "../session/bounds";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
@@ -282,12 +284,15 @@ export type ServedState = {
 export function firstmateContractStamp(
   tools: readonly BoundTool[],
   backend: SeatBackend = "pi",
+  commands?: readonly BoundTool[],
 ): ContractStamp {
+  // A command's help is its tool's own words, so the tools behind the commands are stamped too.
+  const contract = [...tools, ...(commands ?? [])];
   return {
     version: FIRSTMATE_CONTRACT_VERSION,
-    promptSha: firstmatePromptSha(backend),
-    toolsSha: toolsFingerprint(tools),
-    tools: toolFingerprints(tools),
+    promptSha: firstmatePromptSha(backend, commands && seatCommandsNote(commands)),
+    toolsSha: toolsFingerprint(contract),
+    tools: toolFingerprints(contract),
   };
 }
 
@@ -303,6 +308,8 @@ export type SeatSessionInput = {
    * own tools from them.
    */
   tools: readonly BoundTool[];
+  /** The typed tools `tools`' command tool runs (`SeatServing`); absent serves no commands. */
+  commands?: readonly BoundTool[];
   /** The captain-owned instructions served after the prompt (docs/sequences.md); absent serves none. */
   instructions?: ServedInstructions;
   resume?: SessionResume;
@@ -317,15 +324,13 @@ export type SeatSessionInput = {
  * byte-stable Firstmate prompt with the captain's text served after it, at
  * the operational thinking level that each captain turn raises for that
  * turn only (WI-13). Its record is the binding backend's own: Pi's rolling
- * file under `firstmate/sessions`, the app's copy of the Claude client's
- * transcript under `firstmate/claude`, or the app's Pi-dialect record of an
- * Antigravity conversation, whose program keeps its own beside it under
- * `firstmate/antigravity` (the one reader tells them apart by a file's
- * first line, never its path). Its turns are steered, never
+ * file under `firstmate/sessions`, or the app's copy of the Claude client's
+ * transcript under `firstmate/claude` (the one reader tells them apart by a
+ * file's first line, never its path). Its turns are steered, never
  * queued, so it needs a backend that steers natively.
  */
 export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
-  const { paths, binding, tools } = input;
+  const { paths, binding, tools, commands } = input;
   return {
     machine: LOCAL_MACHINE_ID,
     owner: FIRSTMATE_SESSION_ID,
@@ -334,7 +339,7 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
     model: input.model,
     thinking: { level: FIRSTMATE_OPERATIONAL_THINKING_LEVEL, perTurn: true },
     instructions: {
-      base: buildFirstmateSystemPrompt(binding.backend),
+      base: buildFirstmateSystemPrompt(binding.backend, commands && seatCommandsNote(commands)),
       ...(input.instructions ? { served: input.instructions } : {}),
     },
     builtins: "none",
@@ -344,7 +349,7 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
       record: {
         dir: binding.backend === "claude" ? paths.firstmateClaudeDir : paths.firstmateSessionsDir,
         ...(input.resume ? { resume: input.resume } : {}),
-        stamp: firstmateContractStamp(tools, binding.backend),
+        stamp: firstmateContractStamp(tools, binding.backend, commands),
       },
     },
     bounds: {
@@ -359,6 +364,7 @@ export function seatSessionSpec(input: SeatSessionInput): SessionSpec {
       },
     },
     compaction: input.compaction ?? SESSION_COMPACTION,
+    summaryInstructions: FIRSTMATE_SUMMARY_INSTRUCTIONS,
     needs: { steer: "native" },
   };
 }

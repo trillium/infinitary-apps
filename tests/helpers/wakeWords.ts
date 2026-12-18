@@ -45,12 +45,14 @@ export type FirstmateWakeKind =
   | "freeze-recorded"
   | "panel-update-asked"
   | "move-space-asked"
+  | "computer-move-unfinished"
   | "panel-reads-failing"
   | "panel-reads-asked"
   | "team-queue-left"
   | "automation-looks-failing"
   | "project-files-faulty"
   | "validation-question-stale"
+  | "validation-gaps-decided"
   | "idle-stall"
   | "backlog-news"
   | "next-move"
@@ -92,7 +94,10 @@ export type FirstmateWakeKind =
   | "ready-start"
   | "firstmate-task-handed"
   | "event-watch-gone"
+  | "steps-moment-unsaid"
+  | "moments-unsaid"
   | "dead-gate"
+  | "captain-hold-ended"
   | "nothing-merged"
   | "plan-unfiled"
   | "plan-parts-wait"
@@ -103,6 +108,7 @@ export type FirstmateWakeKind =
   | "project-setup"
   | "forge-sign-in"
   | "device-add"
+  | "terminal-step"
   | "project-change"
   | "scheduled"
   | "welcome"
@@ -111,7 +117,8 @@ export type FirstmateWakeKind =
   | "model-unasked"
   | "seat-moved"
   | "taken-back"
-  | "directions-to-confirm";
+  | "directions-to-confirm"
+  | "direction-until-unmet";
 
 /**
  * The first mate's kinds each wake family words, read from the family's own

@@ -84,6 +84,8 @@ Pick an answer for each, then press a button to send them all together.
 Clicking inside the card never sends anything on its own.
 To send your answers without choosing, press ⌘Enter (Ctrl+Enter on Linux and Windows) in a question: they go as a reply, with anything typed in the reply field, and the card stays.
 
+- A question shows its options in the open, each saying what choosing it gets and what it gives up.
+  A long list of like names, such as your projects, comes as a dropdown.
 - Nothing is picked for you.
   The option its author recommends carries a **Recommended** tag.
 - A question you may skip tags that option **Default** instead.
@@ -92,6 +94,13 @@ To send your answers without choosing, press ⌘Enter (Ctrl+Enter on Linux and W
   When the buttons would not fit on one row, the count and **Decline** sit beside the reply field.
 - Each question with options ends with **Something else**.
   Pick it and write your own answer in the field that opens.
+
+## Old and new wording
+
+When a card asks you to confirm new wording for something already in force, such as a direction, an automation's prompt, a runbook or a project's instructions file, it shows the current wording beside the proposed wording.
+Words the new wording removes are struck through, and words it adds are highlighted.
+On a narrow card the proposed wording sits under the current wording.
+Wording that is very long, or shares almost nothing with the current wording, shows whole without marks.
 
 ## The reply field and the thread
 
@@ -110,6 +119,10 @@ To fold the thread back into the card, press ⌘\ (Ctrl+\ on Linux and Windows).
 
 The card stays in its place while its author works on your reply.
 A crewmate redraws its card once, when it has finished.
+
+When your words in a thread decide what a decision card asks, its author can mark its answer as settling the card.
+The card's choices go, and it stays in front of you marked "Settled by your reply" with what was decided and one **Close**.
+Your words are kept as the card's answer, so the same question is not asked again.
 
 ## Pointing at part of a card
 
@@ -135,7 +148,9 @@ A strip at the bottom of the window lists the active keys for each mode.
 Each note waits in the thread, marked **Not sent**, with **Edit** and **Remove**.
 **Point at** turns off after each note, so press it again for the next part.
 With two notes waiting, **Chat** reads **Send 2 notes**, and sends them together as one reply.
-The card's author reads each note with the part it points at.
+The card's author reads each note with the part it points at, and with where it sits in words: the option or line holding the words you picked, the question or heading above them, and on an automation's card the task whose row they sit in.
+So a note on a word the card says many times still reaches the one question you meant.
+Your first mate passes a note only to the task or item that place names; when the place could mean several, it asks you in the card's thread which one you meant before it passes the note on.
 
 ### Pointing at a picture
 
@@ -212,6 +227,7 @@ A web address in a card opens in your default browser when you click it, tap it 
 That includes an address a crewmate wrote as plain words, such as a step that says to open a sign-in page, on your computer and on your iPhone or iPad.
 It takes addresses that start with https://, and http:// addresses on your own computer.
 A long address wraps inside the card.
+An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
 
 ## Merge cards
@@ -245,26 +261,51 @@ When the project's host still needs a person's review, the button reads **Merge 
 When a project's merges need a review, its pull request opens as a draft, and the button reads **Send for review**: your click marks it ready for the reviewers the card names, or says who may approve where the host asks no one, and the change merges once approved.
 See [Your first task](/your-first-task/) for what each button does while the checks run or after they fail.
 
+## Critique a plan
+
+A plan card that is ready to approve has a **Critique** button left of its main button.
+Press it to have an independent reviewer read the plan before you approve it: it reads the card, your words and the planner's report, never the planner's conversation, and looks at whether the plan's direction and shape are right.
+Nothing is approved or closed, and the card stays up with a Critique line that says which model is reading it.
+When the critique is done, the line counts its findings by how serious they are, and the planner revises the same card: it changes the plan where it agrees, asks you where only your choice settles it, and folds the findings into the card.
+After the plan changes, the button reads **Critique again**.
+Decide automatically and swiping never press it.
+
 ## Things only you can do
 
 Sometimes a change needs something after it merges that only you can do, such as updating an app on another computer.
 The merge card then lists it after its account of the change, under "After merging, you need to…", with what happens if you wait.
 A plan can need such a step too, such as a purchase or a request in your name.
 Its card lists it under "Steps only you can do", and once you approve the plan, the parts that need the step wait for it.
-A plan split into parts shows "When each part and step starts" as a chart after its own words and questions, with these steps right after it; any other plan lists its steps at the top.
+A plan split into parts shows "When each part and step starts" as a chart after its own words and questions, with these steps right after it; any other plan lists its steps after its own words and questions, each saying when it asks you, with a step's command under “The command it runs”.
 In the chart, each part and step is a bar where it starts, such as when you approve the plan or once an earlier part merges, with a dashed line from each thing it waits for.
 Every bar is the same length: the app knows the order parts start in, not how long each takes.
 A key under the chart names each mark it draws, and a part that ships a change has its careful review tick in its row; a part that only finds an answer says it changes nothing and has no tick.
 When every part and step starts as soon as you approve the plan, the card lists them without the chart, each with its start, its condition and its careful review tick.
 A step's card comes only once the crew has finished the work the step needs.
+Every step that waits on the crew's work says when it can be done: once that work merges, once one of your project's tags holds it, or once an outside event comes, such as a deploy.
+The merge card names that wait under the step, and if you tell your first mate which you want, such as the first stable release, it follows your word.
+A step can also wait for a release: its card comes back once one of your project's tags holds that work, and names the tag.
+A plan can say this on its card, for a step or for a part that should start only once a release holds the work it needs, and the chart names that wait in its row.
 
+The crew lists only what it cannot do itself.
+Work it can do, such as setting something up on a website once you sign in there, starts as a task after the merge, and work another task already does is left to that task.
 The offer and the step’s own card explain why the crew cannot do the step for you.
 After you merge the change or approve the plan, each of these comes back as a card of its own.
 Do what it says, then press its button to confirm.
 If it did not work, paste what you saw into its field and choose **It failed**, and your first mate arranges a fix.
 A step done on a website can also offer **Do it in the crew's browser**: your first mate starts a task that does the step in the crew's browser, and you only sign in, enter a code, pay or choose there.
-**Not now** leaves it under Waiting on you in Tasks.
+On such a step it is the main button, and the step's own button stays beside it for when you already did the step yourself.
+**Not now** leaves it under Waiting on you in Tasks, where its row says what brings its card back, or that nothing is set to; **Show the card** on its task puts it up again.
+When you put a step off until something happens, such as a release, your first mate records that wait, and the same card comes back then.
 **Decline** says you will not do it: the card closes, the step is dropped, and your first mate hears your no with anything you typed.
+
+A step that needs an administrator, such as rebuilding a Mac's system, shows its exact command whole, with **Copy**.
+In Infinitary's window on a computer the step names, **Run in Terminal** opens the command in your own terminal there.
+Your terminal shows the command again and runs it only when you press Return; closing the window runs nothing.
+How it ended comes back to the card's thread with the end of its output, and a step that is done when its command succeeds completes on its own.
+In a window on another computer, or on your phone, the card says where to press **Run in Terminal**.
+If you ran the command yourself, choose **I ran it myself** on the card, in any window or on your phone, and the step completes on your word.
+When a crewmate needs such a step before anything is approved, such as a disk report only an administrator can run, the step's own card comes up at once, and the crewmate's card says it is up now.
 
 ## Past cards
 

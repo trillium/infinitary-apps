@@ -30,6 +30,14 @@
   padding: 0;
 }
 
+.fm-integrations-runs {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3) calc(var(--space-4) + 20px);
+  font-size: var(--text-xs);
+  color: var(--fg-3);
+  overflow-wrap: anywhere;
+}
+
 .fm-integrations-actions {
   list-style: none;
   margin: 0;
@@ -50,6 +58,13 @@
 .fm-integrations-action-label {
   font-size: var(--text-sm);
   color: var(--fg-1);
+}
+
+/* A tool the administrator's policy denies: its switch stays, and a call is refused. */
+.fm-integrations-action-blocked {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--danger);
 }
 
 /* A place an action always runs in (Always allow here), under its action, with its Remove. */
@@ -102,6 +117,13 @@
   font-size: var(--text-sm);
   color: var(--fg-2);
   overflow-wrap: anywhere;
+}
+
+/* A direction line: where, how many, and its Show in Knowledge. */
+.fm-integrations-task-yeses li.fm-integrations-direction-yes {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
 }
 
 /* An open row's keys: each slot, whether it is kept, and a write-only field. */

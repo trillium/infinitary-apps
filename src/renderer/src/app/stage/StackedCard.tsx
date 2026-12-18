@@ -8,6 +8,7 @@ import {
   type CardPressInput,
   type CardWidth,
   cardMetaWords,
+  cardModelWords,
   cardTakesReplies,
   firstmateOwnCard,
   MERGE_CLOSES_MARK,
@@ -45,7 +46,13 @@ import { CardSound } from "../../cards/CardSound";
 import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThread";
 import { useCardReadingPlace } from "../../cards/cardReadingPlace";
 import { useCardTask } from "../../cards/cardTask";
-import { choiceOrder, footerGroups, footerVariant } from "../../cards/footerGroups";
+import {
+  choiceOrder,
+  FOOTER_GROUP_ROW,
+  footerGroups,
+  footerVariant,
+  withFooterEnd,
+} from "../../cards/footerGroups";
 import { CARD_BUTTONS, useFooterLift, useWholeWordGroups } from "../../cards/footerLift";
 import {
   CardFactsFrame,
@@ -71,6 +78,7 @@ import { useConnectionNoticeCovers } from "../../devices/RemoteControl";
 import { changesOff, changesOffWords, doneThereWords, isView } from "../../devices/viewWords";
 import type { CardKindContribution } from "../../plugins/contributions";
 import { startFirstmateMove } from "../../settings/firstmateMove";
+import { settingsPlaceWords } from "../../settings/placeWords";
 import type { CardMount } from "../cardActions";
 import { mainMessageRefusal } from "../composer";
 import { useCommandKeys } from "../keyHints";
@@ -393,6 +401,7 @@ export function StackedCard({
   // of the tasks it acts on or names (#311). Every task key in the card's
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
+  const meta = cardMetaWords(card.meta);
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
@@ -418,23 +427,39 @@ export function StackedCard({
     ) : reply !== undefined || choicesIn ? (
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
-  // Under the thread's narrow field the buttons wrap as one row, and the
-  // default and Chat never part: they share the last line at its trailing edge.
-  const withChat = (lastGroup: boolean, buttons: React.ReactNode[]): React.ReactNode[] => {
-    if (!chat || !lastGroup) return buttons;
-    const last = buttons.at(-1);
-    if (!choicesIn || last === undefined) return [...buttons, chat];
-    return [
-      ...buttons.slice(0, -1),
-      <span
-        key="default-and-chat"
-        data-card-default-and-chat=""
-        style={{ display: "flex", gap: "var(--space-2)", maxWidth: "100%" }}
-      >
-        {last}
-        {chat}
-      </span>,
-    ];
+  // The last choices move down together (design skill ResponseCard footer
+  // rule): the default keeps its left-hand neighbour on its row, and Chat
+  // follows them, dropping to the next row first when the three do not fit.
+  const pairLast = (nodes: React.ReactNode[], count: number): React.ReactNode[] =>
+    nodes.length < 2
+      ? nodes
+      : [
+          ...nodes.slice(0, -count),
+          <span
+            key="footer-pair"
+            data-card-footer-pair=""
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "flex-end",
+              gap: "var(--space-2)",
+              maxWidth: "100%",
+            }}
+          >
+            {nodes.slice(-count)}
+          </span>,
+        ];
+  // Under the thread's narrow field the default keeps Chat beside it on the
+  // last line (withFooterEnd). On the card's own row, a group that wraps
+  // whole buttons (`useWholeWordGroups`) keeps its last choices together.
+  const withChat = (
+    lastGroup: boolean,
+    whole: boolean,
+    buttons: React.ReactNode[],
+  ): React.ReactNode[] => {
+    if (choicesIn) return lastGroup ? withFooterEnd(buttons, chat) : buttons;
+    const withChatButton = lastGroup && chat ? [...buttons, chat] : buttons;
+    return whole ? pairLast(withChatButton, lastGroup && chat ? 3 : 2) : withChatButton;
   };
   // The footer's queue group: the stepper, or the answers' count.
   const queueNode =
@@ -482,172 +507,146 @@ export function StackedCard({
   ) => {
     // A group whose labels would break inside a word on one row wraps
     // whole buttons instead (`useWholeWordGroups`); the others keep one
-    // row, as the #627 card's footer does.
+    // row, their labels wrapping at spaces, as the #627 card's footer does.
     const whole = !choicesIn && wholeWords.has(group.key);
-    // The last two choices move down together, so the default keeps its
-    // left-hand neighbour and never stands alone with only Chat (design
-    // skill ResponseCard footer rule). Chat follows the pair.
-    const pairLast = (nodes: React.ReactNode[]): React.ReactNode[] =>
-      !whole || nodes.length < 2
-        ? nodes
-        : [
-            ...nodes.slice(0, -2),
-            <span
-              key="footer-pair"
-              data-card-footer-pair=""
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "flex-end",
-                gap: "var(--space-2)",
-                maxWidth: "100%",
-              }}
-            >
-              {nodes.slice(-2)}
-            </span>,
-          ];
     return (
-      // Under an open thread's field the column is too narrow to hold a
-      // group's own row, so the groups give their buttons to the slot's one
-      // wrapping row (`withChat`), and no label breaks.
+      // A narrow card moves the choices down together, never the default
+      // alone. Under an open thread's field the column is too narrow for
+      // groups, so they give their buttons to the slot's one wrapping row
+      // (`withChat`).
       <div
         key={group.key}
         data-card-footer-group={group.key}
         style={{
+          ...FOOTER_GROUP_ROW,
           display: choicesIn ? "contents" : "flex",
-          gap: "var(--space-2)",
           flexWrap: choicesIn || whole ? "wrap" : "nowrap",
-          justifyContent: "flex-end",
-          minWidth: 0,
-          maxWidth: "100%",
         }}
       >
-        {withChat(
-          index === all.length - 1,
-          pairLast([
-            ...group.actions.map((action) => {
-              const at = choiceIndex.get(action.id);
-              const choiceKey = at === undefined ? undefined : choiceKeys[at];
-              const answering =
-                action.effect?.kind === "host" &&
-                action.effect.op === "confirm-required-action" &&
-                card.awaiting === "answer";
-              const actionOff = answering ? m.shellCardMateAnswering() : offWords;
-              return (
-                <Button
-                  key={action.id}
-                  // Where Go to the card's buttons lands (docs/keyboard.md).
-                  data-card-action-default={action.default ? "" : undefined}
-                  // `cards.decline` presses the decision's way to say no (INF-3108).
-                  data-card-declines={action.declines ? "" : undefined}
-                  // The id a connected program presses it by (`window run` for a press).
-                  data-card-action-id={action.id}
-                  data-card-choice={at !== undefined && at < choiceKeys.length ? at : undefined}
-                  aria-keyshortcuts={choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined}
-                  data-key-command={choiceKey?.["data-key-command"]}
-                  // The key sits inside the button at the size its label gives it.
-                  keys={choiceKey?.keys}
-                  variant={footerVariant(action)}
-                  style={{
-                    minWidth: choicesIn ? undefined : 0,
-                    maxWidth: "100%",
-                    flexShrink: whole ? 0 : 1,
-                    whiteSpace: "normal",
-                    // A whole button wraps at spaces and breaks inside a word
-                    // only when one word alone is wider than the card.
-                    overflowWrap: choicesIn || whole ? "break-word" : "anywhere",
-                    ...(unanswered && action.default
-                      ? {
-                          background: "var(--bg-2)",
-                          color: "var(--fg-3)",
-                          borderColor: "var(--line-1)",
-                        }
-                      : {}),
-                  }}
-                  pending={pending?.actionId === action.id}
-                  // The program's button stays lit while the others wait for its press.
-                  data-program-press={programPress === action.id ? "" : undefined}
-                  disabled={
-                    Boolean(pending) || (programPress !== undefined && programPress !== action.id)
+        {withChat(index === all.length - 1, whole, [
+          ...group.actions.map((action) => {
+            const at = choiceIndex.get(action.id);
+            const choiceKey = at === undefined ? undefined : choiceKeys[at];
+            const answering =
+              action.effect?.kind === "host" &&
+              action.effect.op === "confirm-required-action" &&
+              card.awaiting === "answer";
+            const actionOff = answering ? m.shellCardMateAnswering() : offWords;
+            return (
+              <Button
+                key={action.id}
+                // Where Go to the card's buttons lands (docs/keyboard.md).
+                data-card-action-default={action.default ? "" : undefined}
+                // `cards.decline` presses the decision's way to say no (INF-3108).
+                data-card-declines={action.declines ? "" : undefined}
+                // The id a connected program presses it by (`window run` for a press).
+                data-card-action-id={action.id}
+                data-card-choice={at !== undefined && at < choiceKeys.length ? at : undefined}
+                aria-keyshortcuts={choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined}
+                data-key-command={choiceKey?.["data-key-command"]}
+                // The key sits inside the button at the size its label gives it.
+                keys={choiceKey?.keys}
+                variant={footerVariant(action)}
+                style={{
+                  minWidth: choicesIn ? undefined : 0,
+                  maxWidth: "100%",
+                  flexShrink: whole ? 0 : 1,
+                  whiteSpace: "normal",
+                  // A whole button wraps at spaces and breaks inside a word
+                  // only when one word alone is wider than the card.
+                  overflowWrap: choicesIn || whole ? "break-word" : "anywhere",
+                  ...(unanswered && action.default
+                    ? {
+                        background: "var(--bg-2)",
+                        color: "var(--fg-3)",
+                        borderColor: "var(--line-1)",
+                      }
+                    : {}),
+                }}
+                pending={pending?.actionId === action.id}
+                // The program's button stays lit while the others wait for its press.
+                data-program-press={programPress === action.id ? "" : undefined}
+                disabled={
+                  Boolean(pending) || (programPress !== undefined && programPress !== action.id)
+                }
+                off={actionOff !== null || filesFirst}
+                note={
+                  noticeCovers
+                    ? undefined
+                    : (actionOff ??
+                      (filesFirst ? pendingReplyWords : thereWords(action)) ??
+                      // Where in Settings it opens, named before the press.
+                      settingsPlaceWords(action))
+                }
+                // The notice shows the reason in place of the label; a
+                // screen reader on the button still hears it.
+                aria-description={actionOff ?? undefined}
+                aria-disabled={unanswered && action.default ? true : undefined}
+                // The offer this footer belongs to rides the click, read now.
+                onClick={(event) => {
+                  // A program's press on this card is under way.
+                  if (programPress !== undefined) return;
+                  if (unanswered && action.default) {
+                    void collect(true);
+                    return;
                   }
-                  off={actionOff !== null || filesFirst}
+                  // A press that closed an open note's editor only queued it (INF-3786).
+                  if (pressQueuedNote()) return;
+                  // What pressed it rides the click, read now (./pressInput).
+                  const input = pressInputOf(event.nativeEvent, event.currentTarget);
+                  void onAction(action.id, "chrome", undefined, collect, card, input);
+                }}
+              >
+                {wordedCardText(action.label, card.body)}
+              </Button>
+            );
+          }),
+          ...(noteDone
+            ? [
+                <Button
+                  key="note-done"
+                  variant="primary"
+                  data-card-action-default=""
+                  data-card-choice={0}
+                  // `cards.done` presses it, whichever word it carries.
+                  data-answer-done-control=""
+                  data-note-done={noteDone.closesTask ? "done" : "got-it"}
+                  aria-keyshortcuts={
+                    choiceKeys[0]?.keys ? choiceKeys[0]["aria-keyshortcuts"] : undefined
+                  }
+                  keys={choiceKeys[0]?.keys}
+                  data-key-command={choiceKeys[0]?.["data-key-command"]}
+                  pending={pending?.actionId === NOTE_DONE_ACTION_ID}
+                  disabled={Boolean(pending)}
+                  // The button stays pressable so a press that queues an open note lands
+                  // (INF-3786); against an older home a file, picture or queued note goes as a
+                  // reply first, and the press is held.
+                  off={offWords !== null}
                   note={
                     noticeCovers
                       ? undefined
-                      : (actionOff ??
-                        (filesFirst ? pendingReplyWords : thereWords(action)) ??
-                        undefined)
+                      : (offWords ?? (filesFirst ? pendingReplyWords : noteDone.restWords))
                   }
-                  // The notice shows the reason in place of the label; a
-                  // screen reader on the button still hears it.
-                  aria-description={actionOff ?? undefined}
-                  aria-disabled={unanswered && action.default ? true : undefined}
-                  // The offer this footer belongs to rides the click, read now.
+                  aria-description={offWords ?? undefined}
                   onClick={(event) => {
-                    // A program's press on this card is under way.
-                    if (programPress !== undefined) return;
-                    if (unanswered && action.default) {
-                      void collect(true);
-                      return;
-                    }
-                    // A press that closed an open note's editor only queued it (INF-3786).
                     if (pressQueuedNote()) return;
-                    // What pressed it rides the click, read now (./pressInput).
-                    const input = pressInputOf(event.nativeEvent, event.currentTarget);
-                    void onAction(action.id, "chrome", undefined, collect, card, input);
+                    if (
+                      !carries &&
+                      (useShellStore.getState().replyNotes[card.id]?.length || filesFirst)
+                    )
+                      return;
+                    void pressNote(
+                      card.id,
+                      card,
+                      pressInputOf(event.nativeEvent, event.currentTarget),
+                    );
                   }}
                 >
-                  {wordedCardText(action.label, card.body)}
-                </Button>
-              );
-            }),
-            ...(noteDone
-              ? [
-                  <Button
-                    key="note-done"
-                    variant="primary"
-                    data-card-action-default=""
-                    data-card-choice={0}
-                    // `cards.done` presses it, whichever word it carries.
-                    data-answer-done-control=""
-                    data-note-done={noteDone.closesTask ? "done" : "got-it"}
-                    aria-keyshortcuts={
-                      choiceKeys[0]?.keys ? choiceKeys[0]["aria-keyshortcuts"] : undefined
-                    }
-                    keys={choiceKeys[0]?.keys}
-                    data-key-command={choiceKeys[0]?.["data-key-command"]}
-                    pending={pending?.actionId === NOTE_DONE_ACTION_ID}
-                    disabled={Boolean(pending)}
-                    // The button stays pressable so a press that queues an open note lands
-                    // (INF-3786); against an older home a file, picture or queued note goes as a
-                    // reply first, and the press is held.
-                    off={offWords !== null}
-                    note={
-                      noticeCovers
-                        ? undefined
-                        : (offWords ?? (filesFirst ? pendingReplyWords : noteDone.restWords))
-                    }
-                    aria-description={offWords ?? undefined}
-                    onClick={(event) => {
-                      if (pressQueuedNote()) return;
-                      if (
-                        !carries &&
-                        (useShellStore.getState().replyNotes[card.id]?.length || filesFirst)
-                      )
-                        return;
-                      void pressNote(
-                        card.id,
-                        card,
-                        pressInputOf(event.nativeEvent, event.currentTarget),
-                      );
-                    }}
-                  >
-                    {noteDone.label}
-                  </Button>,
-                ]
-              : []),
-          ]),
-        )}
+                  {noteDone.label}
+                </Button>,
+              ]
+            : []),
+        ])}
       </div>
     );
   };
@@ -751,11 +750,11 @@ export function StackedCard({
             <CardProjectParts projects={card.projects} cardId={card.id} />
           ) : undefined
         }
-        meta={cardMetaWords(card.meta)}
+        meta={firstmate && card.model ? { author: meta } : meta}
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
         place={card.place}
-        model={card.model}
+        model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}
         asked={
           card.asked ? (
@@ -806,7 +805,8 @@ export function StackedCard({
         }
         attachment={
           !bare &&
-          (refusedLink !== null ||
+          (error ||
+            refusedLink !== null ||
             (card.answerDone && !card.noteDone) ||
             card.attachment ||
             card.files?.length ||
@@ -814,6 +814,7 @@ export function StackedCard({
             secretAsk ||
             secretBring) ? (
             <>
+              {error && <ActionError text={error} />}
               {refusedLink !== null && (
                 <CardRefusedLink href={refusedLink} onDismiss={clearRefusedLink} />
               )}
@@ -864,11 +865,7 @@ export function StackedCard({
         }
         style={style}
       >
-        {error && (
-          <p role="alert" style={{ color: "var(--danger)", fontSize: "var(--text-sm)" }}>
-            <KeyedText text={error} />
-          </p>
-        )}
+        {bare && error && <ActionError text={error} />}
         {folderSaid && (
           <p
             role="status"
@@ -993,6 +990,23 @@ async function draftPickedFirstmateFolder(cardId: string): Promise<void> {
       cardActionErrors: { ...s.cardActionErrors, [cardId]: outcome.text },
     }));
   }
+}
+
+/**
+ * Why the card's press was refused, in the strip above the action row: it
+ * stays in view however far the body is scrolled, where the top of the body
+ * may not be (#1135).
+ */
+function ActionError({ text }: { text: string }) {
+  return (
+    <p
+      role="alert"
+      data-card-action-error=""
+      style={{ margin: 0, color: "var(--danger)", fontSize: "var(--text-sm)" }}
+    >
+      <KeyedText text={text} />
+    </p>
+  );
 }
 
 function AnswerDone({ done }: { done: NonNullable<Card["answerDone"]> }) {

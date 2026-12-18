@@ -11,6 +11,38 @@ import type { IntegrationActionSpec, IntegrationAnswer, IntegrationEventSpec } f
 import { slackChannelScope, slackEffect, slackScoped } from "./slack";
 import { SLACK_EVENTS } from "./slackEvents";
 import type { McpSavedResource, McpSavedServer, McpSavedTool } from "./store";
+import { xEffect, xOffers, xSendScope } from "./x";
+import { X_EVENTS } from "./xEvents";
+
+/**
+ * A service the binding knows by its server's address, whose tools it
+ * reads from a table of its own (docs/integrations.md, "Slack" and "X").
+ */
+export type McpKnownService = "slack" | "x";
+
+/**
+ * The tools a server's row offers: every tool it lists, except at X's
+ * address, where only the tools X's table names (`./x.ts`).
+ */
+export function offeredTools(
+  server: Pick<McpSavedServer, "tools">,
+  service: McpKnownService | undefined,
+): McpSavedTool[] {
+  return service === "x" ? server.tools.filter((tool) => xOffers(tool.tool)) : server.tools;
+}
+
+function effectOf(tool: McpSavedTool, service: McpKnownService | undefined) {
+  if (service === "slack") return slackEffect(tool.tool);
+  if (service === "x") return xEffect(tool.tool);
+  return tool.readOnly ? "reads" : "changes";
+}
+
+function scopeOf(tool: McpSavedTool, service: McpKnownService | undefined) {
+  if (service === "slack" && slackScoped(tool.tool)) return { scope: slackChannelScope };
+  if (service === "x" && xEffect(tool.tool) === "sends")
+    return { scope: (input: unknown) => xSendScope(tool.tool, input) };
+  return {};
+}
 
 /** What an MCP server's lists, tools and resources become as an integration's actions, events and answers. */
 
@@ -126,19 +158,23 @@ export const looseInput = z.record(z.string(), z.unknown());
 
 /**
  * The server's tools as actions: each reads when the server marks it
- * read-only and changes otherwise, except at Slack's address, where the
- * binding's own table says what each does and a send's yes covers one
- * conversation (`./slack.ts`).
+ * read-only and changes otherwise, except at Slack's and X's addresses,
+ * where the binding's own table says what each does and what a send's yes
+ * covers (`./slack.ts`, `./x.ts`).
  */
-export function actionsOf(server: McpSavedServer, slack: boolean): IntegrationActionSpec[] {
-  const actions: IntegrationActionSpec[] = server.tools.map((tool) => ({
+export function actionsOf(
+  server: McpSavedServer,
+  service: McpKnownService | undefined,
+): IntegrationActionSpec[] {
+  const actions: IntegrationActionSpec[] = offeredTools(server, service).map((tool) => ({
     name: tool.action,
     label: clip(tool.title ?? tool.tool, 64),
-    effect: slack ? slackEffect(tool.tool) : tool.readOnly ? "reads" : "changes",
+    effect: effectOf(tool, service),
     description: tool.description ?? `The server's ${tool.tool} tool.`,
     input: looseInput,
     schema: tool.schema,
-    ...(slack && slackScoped(tool.tool) ? { scope: slackChannelScope } : {}),
+    mcpTool: tool.tool,
+    ...scopeOf(tool, service),
   }));
   if (server.resources.length > 0 || server.noResources) {
     const named = server.resources
@@ -170,9 +206,9 @@ export function actionsOf(server: McpSavedServer, slack: boolean): IntegrationAc
 
 export function eventsOf(
   server: McpSavedServer,
-  slack: boolean,
+  service: McpKnownService | undefined,
 ): { events?: IntegrationEventSpec[] } {
-  const events = [...(slack ? SLACK_EVENTS : [])];
+  const events = [...(service === "slack" ? SLACK_EVENTS : service === "x" ? X_EVENTS : [])];
   if (server.subscribe && server.resources.length > 0)
     events.push({
       name: MCP_RESOURCE_EVENT,

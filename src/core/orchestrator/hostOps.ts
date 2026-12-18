@@ -1,5 +1,6 @@
 import type { GatherCardsInput } from "@shared/cardPages";
 import type {
+  CardAction,
   CardAnswer,
   DropTaskReview,
   HostEffect,
@@ -37,13 +38,16 @@ import {
   queueStartedRefusal,
 } from "@shared/taskQueue";
 import { type CrewStop, isUnstartedWork } from "@shared/tasks";
+import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { connectorNow } from "../askedFromTheCommand";
+import { seatTool, seatWords } from "../axi/appToolWords";
 import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
 import { TaskService } from "../tasks/taskService";
 import { QUEUED_GO_LINE } from "../tasks/taskStarts";
+import type { TerminalStepRefusal, TerminalSteps } from "../terminalStep/terminalSteps";
 import { CardChoiceUnavailableError } from "./cardActions";
 import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
@@ -56,6 +60,8 @@ import type {
 } from "./crewSupervisorOptions";
 import { stallCardId } from "./idleLadder";
 import { awaitsGo } from "./readyGo";
+import { crewRefusedOf } from "./refusedAccounts";
+import { REQUIRED_ACTION_TERMINAL } from "./requiredActionCard";
 import { describeStatus } from "./settleService";
 import { planUnfiledWake } from "./startWakes";
 
@@ -74,12 +80,12 @@ function startWaitRefusal(
   const plural = (list: TaskRecord[]) => (list.length === 1 ? "" : "s");
   const dead = blockers.filter((blocker) => blocker.status === "dropped");
   if (dead.length === 0) {
-    return `${waits} It starts when that work closes, or on batched pull requests when the work it builds on is approved to merge, unless its needs_merge names that work. When only part of that work gives what it needs, split that part into its own task or fold this task into it; remove a wait with link_tasks remove only when it names the wrong task. Dropping a blocker never clears its wait. ${softHoldWords("start-waits", "firstmate")}`;
+    return `${waits} It starts when that work closes, or on batched pull requests when the work it builds on is approved to merge, unless its needs_merge names that work. When only part of that work gives what it needs, split that part into its own task or fold this task into it; remove a wait with ${seatTool("link_tasks")} remove only when it names the wrong task. Dropping a blocker never clears its wait. ${seatWords(softHoldWords("start-waits", "firstmate"))}`;
   }
   const key = record.key || record.id;
   const edges = dead.map((blocker) => `blocks ${blocker.key || blocker.id} -> ${key}`).join(", ");
   const rest = dead.length < blockers.length ? "; it can start once the rest is done" : "";
-  return `${waits} Dropped work never clears a wait: remove the dead edge${plural(dead)} ${edges} with link_tasks remove${rest}.`;
+  return `${waits} Dropped work never clears a wait: remove the dead edge${plural(dead)} ${edges} with ${seatTool("link_tasks")} remove${rest}.`;
 }
 
 /**
@@ -222,6 +228,23 @@ export class HostOps {
     this.fseventsd.check(id, automatic);
   }
 
+  /**
+   * An fseventsd card's button reads the computer again before its press goes on, and only the
+   * host card's own footer may press it, naming that card.
+   */
+  checkFseventsdPress(
+    card: { id: string; author: string },
+    effect: HostEffect,
+    source: "chrome" | "frame",
+  ): void {
+    const restart = effect.op === FSEVENTSD_RESTART_OP || effect.op === FSEVENTSD_AUTO_RESTART_OP;
+    if (!restart && effect.op !== FSEVENTSD_AUTO_OFF_OP) return;
+    if (source !== "chrome" || card.author !== "host" || effect.arg !== card.id)
+      throw new CardChoiceUnavailableError("undeclared");
+    if (restart) this.checkFseventsd(card.id, effect.op === FSEVENTSD_AUTO_RESTART_OP);
+    else this.checkFseventsdOff(card.id);
+  }
+
   private fseventsdOff:
     | { check: (id: string | undefined) => void; start: (id: string | undefined) => void }
     | undefined;
@@ -240,6 +263,34 @@ export class HostOps {
   /** The computers' update card answers its Update it, Update now and Match here (docs/devices.md, "From any view"). */
   setUpdateComputer(run: (deviceId: string, now: boolean) => boolean): void {
     this.updateComputer = run;
+  }
+
+  private terminalSteps: Pick<TerminalSteps, "check" | "start"> | undefined;
+
+  /** Run in Terminal on a step's card (docs/required-actions.md, "A step that runs in your terminal"). */
+  setTerminalSteps(handler: Pick<TerminalSteps, "check" | "start">): void {
+    this.terminalSteps = handler;
+  }
+
+  /**
+   * Refuses a press of Run in Terminal before its card closes, and passes
+   * every other choice: it opens only from the step's own button, in a window
+   * in front of a computer the step names (docs/required-actions.md, "A step
+   * that runs in your terminal"); elsewhere the card stays up and says where.
+   */
+  checkTerminalStep(
+    chosen: CardAction,
+    source: "chrome" | "frame",
+    cardTaskId: string | undefined,
+  ): void {
+    if (chosen.effect?.kind !== "host" || chosen.effect.op !== TERMINAL_STEP_OP) return;
+    if (source !== "chrome" || chosen.id !== REQUIRED_ACTION_TERMINAL)
+      throw new CardChoiceUnavailableError("undeclared");
+    const refusal: TerminalStepRefusal | undefined = this.terminalSteps
+      ? this.terminalSteps.check(chosen.effect.arg, cardTaskId)
+      : { refused: "changed" };
+    if (refusal?.refused === "changed") throw new CardChoiceUnavailableError("action-changed");
+    if (refusal) throw new Error(refusal.words);
   }
 
   private projectSetup: ProjectSetupHandler | null = null;
@@ -333,6 +384,9 @@ export class HostOps {
       case "defer-required-action":
         if (effect.arg) this.core.options.tasks.delivery.deferCaptainAction(effect.arg);
         return {};
+      case TERMINAL_STEP_OP:
+        void this.terminalSteps?.start(effect.arg);
+        return {};
       case "retry-firstmate":
         this.core.hooks().retryConverse();
         return {};
@@ -345,9 +399,15 @@ export class HostOps {
       case "decline-offer":
         this.declineOffer?.(effect.arg);
         return {};
-      case "try-again":
-        if (effect.arg) this.core.hooks().tryAgain?.(effect.arg);
+      case "try-again": {
+        if (!effect.arg) return {};
+        // A crew hold's Resume ends the refusal it records; the seat's own
+        // refusal and spent allowance keep the seat's way back.
+        const held = crewRefusedOf(effect.arg);
+        if (held !== undefined) void this.core.turns.resumeRefused(held);
+        else this.core.hooks().tryAgain?.(effect.arg);
         return {};
+      }
       case "keep-going-on-credits":
         if (effect.arg) this.core.hooks().keepGoingOnCredits?.(effect.arg);
         return {};
@@ -815,7 +875,7 @@ export class HostOps {
     this.core.intake.graphChanged();
     return {
       ok: true,
-      text: `Moved ${handle} back to the backlog: its turn stops and its work stays. Nothing wakes it until update_task start_now or the captain's Start.`,
+      text: `Moved ${handle} back to the backlog: its turn stops and its work stays. Nothing wakes it until ${seatTool("update_task")} start_now or the captain's Start.`,
     };
   }
 
@@ -891,6 +951,9 @@ export class HostOps {
       ...(basis ? { basis } : {}),
     });
     if (!left) return `${handle} is not in the backlog.`;
+    // Words its computer refused after Not now go with this Start, which asks the person there again,
+    // once that Not now has ended (`CrewFacts.waitForYes`).
+    this.core.facts.startedAfterYesWait(record.id);
     this.core.steer.announceReach(record.id);
     const line = this.core.options.inbox.enqueue(record.id, backlogLeftLine(actor, basis));
     this.core.facts.admit(record.id, line);
@@ -939,9 +1002,9 @@ export class HostOps {
       return audience === "captain"
         ? m.taskStartWithFirstmate({ task: handle })
         : // i18n-exempt: served to the first mate's start tools, never shown to a person
-          `${handle} is assigned to you and was handed to you already; no crewmate starts on it. ${FIRSTMATE_TASK_CLOSE_WORDS}`;
+          `${handle} is assigned to you and was handed to you already; no crewmate starts on it. ${seatWords(FIRSTMATE_TASK_CLOSE_WORDS)}`;
     if (record.status !== "open" || record.kind !== "work") {
-      return `Cannot start ${handle} now: it is ${describeStatus(record)}, not queued work.${record.status === "dropped" ? (audience === "tool" ? " On the captain’s request, use update_task start_again to create a replacement." : " Use Start again on its record to create a replacement.") : ""}`;
+      return `Cannot start ${handle} now: it is ${describeStatus(record)}, not queued work.${record.status === "dropped" ? (audience === "tool" ? ` On the captain’s request, use ${seatTool("update_task")} start_again to create a replacement.` : " Use Start again on its record to create a replacement.") : ""}`;
     }
     // The Firstmate finishes a pending Start; nobody else starts it twice.
     const awaitsFirstmate = audience === "tool" && this.pendingStarts.has(record.id);
@@ -957,6 +1020,10 @@ export class HostOps {
     if (!this.core.options.tasks.graph.tagStartable(record))
       return tagWaitRefusal(handle, audience);
     return undefined;
+  }
+
+  private automaticReadsHours(): { automaticReadsHours?: true } {
+    return this.core.options.automaticReadsHours?.() ? { automaticReadsHours: true } : {};
   }
 
   private tellFirstmate(
@@ -983,6 +1050,7 @@ export class HostOps {
             : {}),
           ...(from ? { from } : {}),
           ...(panel ? { panel } : {}),
+          ...this.automaticReadsHours(),
         },
       },
       "agent",
@@ -1029,6 +1097,7 @@ export class HostOps {
           task: { id: record.id, key: record.key || record.id, title: record.title },
           at: this.core.now(),
           waits,
+          ...this.automaticReadsHours(),
         },
       },
       "agent",

@@ -21,9 +21,11 @@ import {
   workingLightOf,
   workingRestOf,
 } from "@shared/nowPanel";
+import type { QuotaProviderView, QuotaSnapshotView, QuotaWindowView } from "@shared/quota";
+import { classifyProviderWindows } from "@shared/quotaSignals";
 import { dropReviewKeys } from "@shared/recordDrop";
 import { foldForSearch } from "@shared/searchText";
-import type { DropEffects } from "@shared/tasks";
+import { closedPastWeek, type DropEffects } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import { WINDOW_RUN_WORDS, type WindowCommands, type WindowRunResult } from "@shared/windowRun";
 import { encode } from "@toon-format/toon";
@@ -35,6 +37,9 @@ import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 export { plainWords, questionsOf };
 
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
+import { SKILL_TEXT } from "./skillText";
+
+export { SKILL_TEXT };
 
 /**
  * `infinitary-axi`, Infinitary from your terminal (docs/axi-commands.md,
@@ -203,6 +208,7 @@ type TaskRow = Parameters<typeof nowGroupOf>[0] & {
   goal: string | null;
   status: string;
   activity: string | null;
+  closedAt?: number | null;
   outcomeSummary?: string;
   blockedBy?: string[];
 };
@@ -232,9 +238,18 @@ async function taskIdOf(connection: CaptainConnection, key: string): Promise<str
 type Lane = "waiting" | "working" | "queued" | "backlog" | "done";
 const LANES: readonly Lane[] = ["waiting", "working", "queued", "backlog", "done"];
 
-function laneOf(task: TaskRow): Lane | null {
+/**
+ * A board row's lane, `at` being when the board was read: work closed before
+ * the week, such as a plan the board holds as the parent of open parts, is
+ * not done this week (`closedPastWeek`).
+ */
+function laneOf(task: TaskRow, at?: number): Lane | null {
   const group: NowGroup | null = nowGroupOf(task);
-  return group === "landed" ? "done" : group;
+  if (group !== "landed") return group;
+  return at !== undefined &&
+    closedPastWeek({ status: task.status, closedAt: task.closedAt ?? null }, at)
+    ? null
+    : "done";
 }
 
 function cardKind(card: CardRow): string {
@@ -254,14 +269,39 @@ function keysOf(board: Board): Map<string, string> {
   return new Map(board.tasks.map((task) => [task.id, task.key]));
 }
 
-type Window = { label: string; percentRemaining?: number; pace?: string; resetText?: string };
-type Snapshot = {
-  providers: { label: string; status: string; measuredAt?: number; windows: Window[] }[];
-} | null;
+type Snapshot = Pick<QuotaSnapshotView, "providers"> | null;
+
+/**
+ * The window an allowance row reads: of the windows that bound the whole
+ * account, the one with the least left, and once the plan is spent, the spent
+ * one that resets last, when the account answers again (as `limitingResetOf`
+ * reads it). A window that bounds nothing, such as Claude's extra usage, never
+ * stands for the plan: Claude's windows arrive sorted by id, so extra usage
+ * would otherwise come first. A provider with no account-wide window reads its
+ * narrower ones the same way.
+ */
+function planWindowOf(provider: QuotaProviderView): QuotaWindowView | undefined {
+  const { bounding, scoped } = classifyProviderWindows(provider.provider, provider.windows);
+  const plan = bounding.length > 0 ? bounding : [...scoped.values()].flat();
+  let pick: QuotaWindowView | undefined;
+  for (const window of plan) {
+    const left = window.percentRemaining;
+    if (left === undefined) continue;
+    const least = pick?.percentRemaining;
+    if (
+      least === undefined ||
+      left < least ||
+      (left <= 0 && least <= 0 && (window.resetsAtMs ?? 0) > (pick?.resetsAtMs ?? 0))
+    ) {
+      pick = window;
+    }
+  }
+  return pick ?? plan[0];
+}
 
 function allowanceRows(snapshot: Snapshot): Record<string, unknown>[] {
   return (snapshot?.providers ?? []).map((provider) => {
-    const window = provider.windows[0];
+    const window = planWindowOf(provider);
     return {
       provider: provider.label,
       left:
@@ -479,7 +519,7 @@ async function task(args: AxiArguments, connection: CaptainConnection): Promise<
     if (typeof projectKey === "string" && !project)
       throw new AxiError(`No project ${projectKey}`, "REFUSED", [`${C} project list`]);
     const rows = board.tasks
-      .map((one) => ({ task: one, lane: laneOf(one) }))
+      .map((one) => ({ task: one, lane: laneOf(one, board.at) }))
       .filter(
         (row) =>
           row.lane !== null &&
@@ -1358,14 +1398,6 @@ async function api(
   }
 }
 
-/** The skill `setup` writes: a pointer at the command, nothing more (the captain's pick). */
-export const SKILL_TEXT = `---
-name: ${C}
-description: Use Infinitary from the terminal as the person - what waits on them, their cards, tasks, crew, allowance, projects, automation and knowledge; their words to their first mate, a card's buttons and a task's own buttons; and notes. Use when asked about Infinitary, its tasks or its cards.
----
-Run \`${C}\` first: it shows what waits on the person and the next commands. \`${C} --help\` lists every command, and \`${C} <command> --help\` explains one.
-`;
-
 const SETUP_USAGE = "setup [skill] [--check] [--dir <skills folder>]";
 
 async function setup(
@@ -1454,7 +1486,7 @@ async function home(connection: CaptainConnection): Promise<Record<string, unkno
   const keys = keysOf(board);
   const lanes = new Map<Lane, TaskRow[]>(LANES.map((lane) => [lane, []]));
   for (const one of board.tasks) {
-    const lane = laneOf(one);
+    const lane = laneOf(one, board.at);
     if (lane) lanes.get(lane)?.push(one);
   }
   const count = (lane: Lane) => lanes.get(lane)?.length ?? 0;

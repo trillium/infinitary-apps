@@ -32,7 +32,8 @@ export function seedHatsOff(
         n: number;
       };
       current = done.n === DATABASE_VERSION;
-      saved = current && peek.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined;
+      saved =
+        current && peek.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined;
     } catch {
       current = false;
     } finally {

@@ -62213,6 +62213,201 @@
         ]
       }
     },
+    "inf:log-links:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "made": {
+                  "type": "number"
+                },
+                "lastRead": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "made",
+                "lastRead"
+              ]
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "links",
+          "page"
+        ]
+      }
+    },
+    "inf:log-links:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "make": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "make"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "end": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "object",
+            "properties": {
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "made": {
+                      "type": "number"
+                    },
+                    "lastRead": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "made",
+                    "lastRead"
+                  ]
+                }
+              },
+              "page": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "links",
+              "page"
+            ]
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "view",
+          "link"
+        ]
+      }
+    },
     "inf:integrations:configure": {
       "effect": "change",
       "reach": "views",
@@ -115512,6 +115707,9 @@
           "newOpensCards": {
             "type": "boolean"
           },
+          "choiceLeavesAtOnce": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -128378,6 +128576,9 @@
               "newOpensCards": {
                 "type": "boolean"
               },
+              "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -130380,6 +130581,9 @@
             "type": "boolean"
           },
           "newOpensCards": {
+            "type": "boolean"
+          },
+          "choiceLeavesAtOnce": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -133040,6 +133244,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -154530,6 +154737,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -155223,6 +155431,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -156156,6 +156365,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -189577,6 +189787,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -190270,6 +190481,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -191063,6 +191275,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -191447,6 +191660,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
               "taskKeyNames": {

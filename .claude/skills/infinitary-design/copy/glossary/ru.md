@@ -156,6 +156,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | live voice / live voice model | живой голос / модель живого голоса | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | лог | "Журнал" already names the task's record. |
 | loopback (a computer's own network address) | петлевой интерфейс (loopback) | The computer's own network address. |
+| log link | ссылка на лог | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
 | managed settings (Claude Code's) | управляемые настройки | "файл управляемых настроек". |

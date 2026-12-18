@@ -57,6 +57,9 @@ export const crewGroupingValue = (c: unknown) => ({
 });
 export const sideBySideValue = (c: unknown) => ({ on: look(c).sideBySideViews ?? true });
 export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?? true });
+export const choiceLeavesAtOnceValue = (c: unknown) => ({
+  on: look(c).choiceLeavesAtOnce ?? true,
+});
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

@@ -71,7 +71,7 @@ There is no glass, dimmer, sound or badge; the card moves in once from the edge,
 
 The page is marked as the overlay's by a preload argument (`--inf-card-overlay`), which sets `html[data-card-overlay]` before its first paint.
 It starts only the stack's reads (`startOverlayStore`): the cards, their threads and drafts, and the project focus, and what the message box needs - the first-launch gate, the last turn, and the events that draw the newest round - never the board, crew, voice or a notification's card.
-It draws `CardLayer` itself, so every card's peeks, pager, replies, fields, thread and host choices work as in the window, and so does card admission: a choice runs once through the same action path, and a refusal stays on the card.
+It draws `CardLayer` itself, so every card's peeks, pager, replies, fields, thread and host choices work as in the window, and so does card admission: a choice runs once through the same action path, leaves at once, and a refusal brings its card back (`docs/card-threads.md`, "A choice leaves at once").
 
 Only the stack's place differs from the window's (`overlay.css`).
 The pager hangs 10 points under the card and moves with it, card, pager and message box centred together in the panel's height, instead of under the window's fixed lane, which in the panel is nearly its whole height.
@@ -109,7 +109,7 @@ Each way out sends the panel away without answering, keeping what was typed:
 - the key again;
 - Escape, which first closes card search, then shrinks a card made large, then leaves a control inside the card for the card, and only then leaves; in the message box it first drops a replacing mark, then leaves with the words kept;
 - the hide button just above the card, or above the message box alone;
-- a stack left with no cards, such as after the choice on the last card, while the message box holds nothing unsent; with words in it the panel stays as the box alone;
+- a stack left with no cards, such as once the last card's choice is accepted, while the message box holds nothing unsent; with words in it the panel stays as the box alone;
 - a click on the game, another app, another Space (the panel loses the keys);
 - the screen locking, the computer sleeping, or a display going away.
 

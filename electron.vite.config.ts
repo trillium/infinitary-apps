@@ -169,7 +169,11 @@ export default defineConfig({
       // only a built window shows this.
       assetsInlineLimit: 0,
       rollupOptions: {
-        input: resolve(__dirname, "src/renderer/index.html"),
+        // The log page is a page of its own (docs/web-view.md, "The log page"), served at /log by the web view.
+        input: {
+          index: resolve(__dirname, "src/renderer/index.html"),
+          log: resolve(__dirname, "src/renderer/log.html"),
+        },
       },
     },
     resolve: {

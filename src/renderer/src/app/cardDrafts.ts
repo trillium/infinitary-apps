@@ -40,6 +40,13 @@ function typingReply(cardId: string): boolean {
   return active?.closest?.(`[data-card-reply="${CSS.escape(cardId)}"]`) != null;
 }
 
+/** The cards whose drafts this window keeps: those on the stack and those whose choice is on its way. */
+const heldCardIds = (state: ShellState): Set<string> =>
+  new Set([
+    ...state.cards.map((card) => card.id),
+    ...state.choiceIntents.map((intent) => intent.card),
+  ]);
+
 const localOf = (state: ShellState, cardId: string): DraftLocal => ({
   answers: state.cardAnswers[cardId]?.answers ?? null,
   words: state.replyDrafts[cardId] ?? null,
@@ -199,17 +206,20 @@ export function startCardDrafts(
         continue;
       sync.changed(cardId, localOf(previous, cardId), localOf(state, cardId));
     }
-    if (state.cards !== previous.cards) {
+    if (state.cards !== previous.cards || state.choiceIntents !== previous.choiceIntents) {
       // A card that left lets its draft here go; one opened anew under the
       // same id, now or before this window started, also drops the picks,
       // words and notes this window held for its earlier opening, before
-      // its body draws.
-      const present = new Set(state.cards.map((card) => card.id));
-      for (const card of previous.cards)
-        if (!present.has(card.id)) {
-          sync.forget(card.id);
-          waitingWords.delete(card.id);
-          forgetTaken(card.id);
+      // its body draws. A card off the stack only while its choice is on its
+      // way has not left: a refusal brings it back with its words unsent
+      // here still waiting to go (docs/card-threads.md, "A choice leaves at
+      // once").
+      const present = heldCardIds(state);
+      for (const cardId of heldCardIds(previous))
+        if (!present.has(cardId)) {
+          sync.forget(cardId);
+          waitingWords.delete(cardId);
+          forgetTaken(cardId);
         }
       const anew: string[] = [];
       const before = new Map(previous.cards.map((card) => [card.id, card.lifecycleId ?? null]));

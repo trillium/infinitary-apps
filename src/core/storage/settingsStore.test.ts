@@ -200,6 +200,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
   });
 
+  // The captain's FORK-593 ask under the fork's rule that a feature asked for ships on in every
+  // instance: a choice leaves its card at once unless turned off, and the off is kept in its own
+  // row an older build never meets.
+  it("keeps a choice waiting on its card only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().choiceLeavesAtOnce).toBeUndefined();
+    settings.setAppearance({ theme: "dark", choiceLeavesAtOnce: false });
+    expect(readRow("choice-leaves-at-once")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "choiceLeavesAtOnce",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBe(false);
+    settings.setAppearance({ theme: "light", choiceLeavesAtOnce: true });
+    expect(readRow("choice-leaves-at-once")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

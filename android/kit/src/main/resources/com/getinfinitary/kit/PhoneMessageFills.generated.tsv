@@ -3254,6 +3254,7 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeCardSize		
+panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewGrouping		
@@ -4963,6 +4964,8 @@ settingsAppearanceCardSize
 settingsAppearanceCardSizeDescription		
 settingsAppearanceCardUsual		
 settingsAppearanceCardWide		
+settingsAppearanceChoiceLeavesAtOnce		
+settingsAppearanceChoiceLeavesAtOnceDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
@@ -6391,6 +6394,42 @@ settingsLocalSeatModelDescription	model
 settingsLocalSeatModelLabel		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
+settingsLogLinksCancel		
+settingsLogLinksCopied		
+settingsLogLinksEnd		
+settingsLogLinksEndFor	name	
+settingsLogLinksFailed		
+settingsLogLinksIntro		
+settingsLogLinksMade	when	
+settingsLogLinksMake		
+settingsLogLinksName		
+settingsLogLinksNeverRead		
+settingsLogLinksNew		
+settingsLogLinksNone		
+settingsLogLinksRead	when	
+settingsLogLinksTitle		
+settingsLogLinksWebViewOff		
+settingsLogPageEmpty		
+settingsLogPageFilter		
+settingsLogPageKeys		
+settingsLogPageKindAssistant		
+settingsLogPageKindCompaction		
+settingsLogPageKindContext		
+settingsLogPageKindError		
+settingsLogPageKindOp		
+settingsLogPageKindTool		
+settingsLogPageKindUser		
+settingsLogPageLive		
+settingsLogPageNeedsLink		
+settingsLogPageNoConversation		
+settingsLogPageNoFile		
+settingsLogPageOffline		
+settingsLogPageOlder		
+settingsLogPageTabConversation		
+settingsLogPageTabHost		
+settingsLogPageTiming		
+settingsLogPageTitle		
+settingsLogPageUnreadable		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		

@@ -744,6 +744,8 @@ describe("ipc contract", () => {
       "inf:knowledge:uses",
       "inf:live-voice:key:remove",
       "inf:live-voice:key:set",
+      "inf:log-links:change",
+      "inf:log-links:list",
       "inf:models:available",
       "inf:models:check",
       "inf:models:reasoning:set",

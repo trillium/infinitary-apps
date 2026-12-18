@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "516c2132356dc86c"
+    "cca9cb43e633d10c"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -131,6 +131,9 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Abrir las tarjetas nuevas desde el número de nuevas** está activado de forma predeterminada.
   Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.
   Si lo desactivas, «3 nuevas» solo es un número allí.
+- **Pasar a la siguiente tarjeta en cuanto eliges** está activado de forma predeterminada.
+  Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía tu elección, y una elección que falla vuelve al frente con el motivo.
+  Si lo desactivas, la tarjeta sigue a la vista hasta que se responde a su elección.
 - **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
   Viene desactivado y aparece mientras tengas dos proyectos o más.
   También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.

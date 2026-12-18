@@ -137,6 +137,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | live voice / live voice model | 실시간 음성 / 실시간 음성 모델 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | 로그 | Plain loanword, distinct from the record, 기록. |
 | loopback (a computer's own network address) | 루프백 | The computer's own network address. |
+| log link | 로그 링크 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine | (not used) | 컴퓨터 instead |
 | maintainers (of another project, who review a contribution) | 메인테이너 | |
 | managed settings (Claude Code's) | 관리 설정 | The file an administrator places for Claude Code. |

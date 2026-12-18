@@ -1135,6 +1135,8 @@ export function createApi(
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)
           : invoke("inf:connector:answer-link", name, how, base),
+      logLinks: () => invoke("inf:log-links:list"),
+      changeLogLinks: (change) => invoke("inf:log-links:change", change),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

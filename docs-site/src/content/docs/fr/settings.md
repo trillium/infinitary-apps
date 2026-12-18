@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "516c2132356dc86c"
+    "cca9cb43e633d10c"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -131,6 +131,9 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Ouvrir les nouvelles cartes depuis leur nombre** est activé par défaut.
   Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.
   Une fois désactivé, « 3 nouvelles » n’y est plus qu’un nombre.
+- **Passer à la carte suivante dès le choix** est activé par défaut.
+  Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant l’envoi du choix, et un choix qui échoue revient au premier plan avec sa raison.
+  Désactivé, la carte reste affichée jusqu’à la réponse à son choix.
 - **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
   Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
   La recherche de commandes et votre second peuvent aussi le basculer.

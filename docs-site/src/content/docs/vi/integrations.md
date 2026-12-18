@@ -32,6 +32,8 @@ source:
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -455,6 +457,14 @@ Chọn **Không giới hạn** để bỏ giới hạn.
 Trong hàng **Trang trả lời** của một client, bấm **Tạo liên kết** để đưa trang lên mạng và sao chép địa chỉ; hãy nhập địa chỉ công khai trước nếu có proxy đứng trước máy tính này.
 Ai có liên kết sẽ thấy các thẻ đang mở của dự án đó và bấm được nút của chúng, mỗi lần bấm được đánh dấu **Từ** tên của client; nút cần một trong các sự đồng ý của bạn vẫn chỉ bạn bấm được.
 **Sao chép liên kết** sao chép lại cùng địa chỉ, **Liên kết mới** thay thế và kết thúc liên kết cũ, còn **Kết thúc liên kết** đóng trang.
+
+## Liên kết nhật ký {#log-links}
+
+**Liên kết nhật ký**, trong cùng danh sách, cho phép một thiết bị khác đọc nhật ký của thuyền phó của bạn trong trình duyệt.
+Nhấn **Liên kết nhật ký mới**, đặt tên cho thiết bị, và liên kết được sao chép đúng một lần: mở nó trên thiết bị đó, trong tailnet của bạn, khi chế độ xem web đang bật.
+Trang hiển thị cuộc trò chuyện của thuyền phó và nhật ký máy chủ, mới nhất ở dưới, kèm bộ lọc; `1` hoặc `2` để chuyển tab, `/` để lọc và `End` để nhảy tới dòng mới nhất.
+**Kết thúc liên kết** dừng thiết bị đó ngay lập tức, và thiết bị có liên kết đã kết thúc sẽ không nhận được gì nữa.
+Thông tin xác thực được ẩn, nhưng lời của chính bạn, thẻ và đường dẫn vẫn hiển thị, nên chỉ tạo liên kết cho thiết bị bạn tin cậy.
 
 ## Trang riêng tư {#private-sites}
 

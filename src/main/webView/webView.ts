@@ -15,6 +15,13 @@ import {
   PROGRAM_ONLY_CHANNELS,
   type PushChannel,
 } from "@shared/ipc";
+import {
+  LOG_CONVERSATION_PATH,
+  LOG_HOST_PATH,
+  LOG_PAGE_PATH,
+  type LogConversationAnswer,
+  type LogHostAnswer,
+} from "@shared/logLinks";
 import { phoneCodeModules } from "@shared/phoneCode";
 import {
   redactLogText,
@@ -118,7 +125,25 @@ export type WebViewLocalAnswer = (
   client: WebViewClient,
 ) => unknown | Promise<unknown>;
 
+/**
+ * What the log page reads (docs/web-view.md, "The log page"). The door asks
+ * `open` first and answers every refusal alike, so no reader sees a request
+ * a key did not open.
+ */
+export type WebViewLogPage = {
+  /** The link a presented key opens, noting that it read now; null for any other key. */
+  open: (key: string) => { id: string } | null;
+  /** The conversation's newest entries, or older ones before a cursor; null while its gate is closed. */
+  conversation: (query: {
+    before?: string;
+    limit?: number;
+  }) => Promise<LogConversationAnswer | null>;
+  host: (query: { lines?: number; timing: boolean; token: string }) => Promise<LogHostAnswer>;
+};
+
 export type WebViewOptions = {
+  /** Serves `/log` and its two reads, for the one who holds a log link. Without it they are not served. */
+  logPage?: WebViewLogPage;
   /** The shell's dispatch: validates the request against the contract and answers it. */
   dispatch: (
     channel: CoreInvokeChannel,
@@ -476,6 +501,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       return void response.end();
     }
     if (pathname === WEB_VIEW_LOGS_PATH) return void (await readLogs(request, response, plain));
+    if (options.logPage && isLogPath(pathname))
+      return void (await serveLogPage(options.logPage, pathname, request, response, plain));
     const wanted = pathname === "/" ? "/index.html" : pathname;
     const file = normalize(join(root, wanted));
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
@@ -542,6 +569,86 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   function originIsOurs(request: IncomingMessage): boolean {
     const origin = request.headers.origin;
     return origin === undefined || origin === `http://${request.headers.host}`;
+  }
+
+  function isLogPath(pathname: string): boolean {
+    return (
+      pathname === LOG_PAGE_PATH || pathname === LOG_CONVERSATION_PATH || pathname === LOG_HOST_PATH
+    );
+  }
+
+  /**
+   * The log page and its two reads. The page is the one file of the built
+   * renderer and asks nothing of its reader; each read needs a log link's key
+   * as a bearer and answers every refusal the same way: one 401 that says
+   * nothing of what was wrong. No CORS header is set, so a page of another
+   * site cannot read an answer, and nothing is cached.
+   */
+  async function serveLogPage(
+    page: WebViewLogPage,
+    pathname: string,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ): Promise<void> {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "GET") return plain(405, "GET only.");
+    if (pathname === LOG_PAGE_PATH) {
+      const file = join(root, "log.html");
+      try {
+        const info = await stat(file);
+        response.writeHead(200, {
+          // i18n-exempt: a content type, not shown
+          "content-type": "text/html; charset=utf-8",
+          "content-length": info.size,
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+        });
+        createReadStream(file)
+          .on("error", () => response.destroy())
+          .pipe(response);
+      } catch {
+        // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+        plain(404, "Not found.");
+      }
+      return;
+    }
+    const presented = /^Bearer (\S+)$/.exec(request.headers.authorization ?? "")?.[1];
+    const opened = presented ? page.open(presented) : null;
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (!opened) return plain(401, "A log link's key is needed.");
+    const query = new URL(request.url ?? "/", "http://web-view.invalid").searchParams;
+    const number = (name: string): number | undefined => {
+      const value = query.get(name);
+      return value !== null && /^\d{1,9}$/.test(value) ? Number(value) : undefined;
+    };
+    try {
+      const answer =
+        pathname === LOG_CONVERSATION_PATH
+          ? await page.conversation({
+              ...(query.get("before") === null ? {} : { before: query.get("before") as string }),
+              ...(number("limit") === undefined ? {} : { limit: number("limit") }),
+            })
+          : await page.host({
+              ...(number("lines") === undefined ? {} : { lines: number("lines") }),
+              timing: query.get("timing") === "1",
+              token,
+            });
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      if (answer === null) return plain(404, "The conversation is not offered by this build.");
+      response.writeHead(200, {
+        // i18n-exempt: a content type, not shown
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+      });
+      response.end(JSON.stringify(answer));
+    } catch {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      plain(500, "Could not read.");
+    }
   }
 
   /**

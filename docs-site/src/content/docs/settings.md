@@ -112,6 +112,9 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.
   It is set on this computer only, so your other computers and phones keep their own choice.
   It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.
+- **Move to the next card as soon as you choose** is on by default.
+  After you press a choice on a card, the next card comes up while the choice is sent, and a choice that fails comes back to the front with the reason.
+  Turned off, the card stays up until its choice is answered.
 
 ### Fonts
 

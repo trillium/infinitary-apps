@@ -4,7 +4,7 @@ import type { ActionLine } from "./actions";
 /**
  * The built-in Settings sections by id, with the name the window shows each
  * (`src/renderer/src/plugins/builtin`), for the first mate's words. Observe
- * is a development and alpha build's own. What opens is decided where it
+ * is a development, alpha or fork build's own. What opens is decided where it
  * opens: a section the window offers now, the same check a panel's
  * `point.openSettings` meets, which opens nothing for one it does not offer.
  */

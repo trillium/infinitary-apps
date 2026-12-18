@@ -137,6 +137,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | live voice / live voice model | voix en direct / modèle de voix en direct | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | le journal | Distinct from the task's record, "la fiche". |
 | loopback (a computer's own network address) | boucle locale | The computer's own network address. |
+| log link | lien de journal | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine (never said) | ordinateur | "Il fonctionne sur cet ordinateur" in the voice consent line. |
 | main message | message principal | |
 | maintainers (of another project, who review a contribution) | mainteneurs | |

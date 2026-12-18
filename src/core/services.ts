@@ -63,7 +63,8 @@ import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { lateIntegrationKeys } from "./integrations/lateIntegrationKeys";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
-import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
+import { LogLinkStore } from "./logLinks/store";
+import { CATALOG_REFRESH_EVERY_MS, SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
 import { homeCardSearch } from "./orchestrator/cardSearch";
@@ -158,15 +159,13 @@ import { adoptBundledGit } from "./workspace/bundledGit";
 import { sshHostName } from "./workspace/sshHostName";
 
 /**
- * The core composition root (daemon study D1,
- * data/fm3000-daemon-process-study-s1 section 4.5).
+ * The core composition root (daemon study D1, data/fm3000-daemon-process-study-s1 section 4.5).
  *
- * Everything the app actually IS - the Firstmate agent, the supervisor and
- * the supervision session, the model sessions, the durable inbox, jobs, the
- * scheduler, quota, the account vault, routing, workspaces, the stores - is
- * built here, in plain Node. The only way out to the desktop shell is
- * `host` (src/core/host.ts); the only way back to a client is `emit`. That
- * is the whole reason src/core/ is import-fenced against Electron.
+ * Everything the app actually IS - the Firstmate agent, the supervisor and the supervision
+ * session, the model sessions, the durable inbox, jobs, the scheduler, quota, the account vault,
+ * routing, workspaces, the stores - is built here, in plain Node. The only way out to the desktop
+ * shell is `host` (src/core/host.ts); the only way back to a client is `emit`. That is the whole
+ * reason src/core/ is import-fenced against Electron.
  */
 export async function createServices(
   host: HostCapabilities,
@@ -1722,6 +1721,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    logLinks: new LogLinkStore(paths.userData),
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

@@ -58,6 +58,7 @@ import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./Go
 import { InboxCrewRow } from "./InboxCrewRow";
 import { ActionPlaceKept, ActionPlaces, DirectionYeses, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
+import { LogLinksSection } from "./LogLinksSection";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
@@ -1089,6 +1090,7 @@ export function IntegrationsTab() {
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
       <ConnectorsSection services={view.connectors} onView={setView} />
+      <LogLinksSection />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (

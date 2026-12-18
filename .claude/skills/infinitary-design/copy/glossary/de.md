@@ -143,6 +143,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | live voice / live voice model | Live-Sprache / Live-Sprachmodell | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | das Log | "Protokoll" already names the task's record. |
 | loopback (a computer's own network address) | Loopback | Neuter ("das Loopback"); the computer's own network address. |
+| log link | Log-Link | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | main message | Hauptnachricht | |
 | maintainers (of another project, who review a contribution) | Maintainer | |
 | managed settings (Claude Code's) | verwaltete Einstellungen | Plural; "die Datei mit den verwalteten Einstellungen" for managed-settings.json. |

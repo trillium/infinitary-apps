@@ -132,7 +132,7 @@ Use: your own, craftsmanship, made with care, a record of every task, and studio
 Never use: factory, autopilot, replace, 10x, "AI Studio" as a name, or words that make the crew sound small or limited.
 
 **Where the table does not apply.**
-Observe (a developer surface in development and alpha builds only), the record pane's evidence rows and the fact strip's identifiers, what the first mate and crew write (their cards, replies and reports), the corpus and the exporters, and everything under `docs/`.
+Observe (a developer surface in development, alpha and fork builds only), the record pane's evidence rows and the fact strip's identifiers, what the first mate and crew write (their cards, replies and reports), the corpus and the exporters, and everything under `docs/`.
 Code comments and the AGENTS file keep their technical names; they are not the app.
 Text only the models read may say "repository" and "remote".
 

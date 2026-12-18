@@ -246,6 +246,14 @@ export const appearanceSchema = z.strictObject({
    */
   newOpensCards: z.boolean().optional(),
   /**
+   * Whether a choice pressed on a card leaves at once, the next card coming
+   * up while it is sent and a refused one coming back (docs/card-threads.md,
+   * "A choice leaves at once"). Missing means on, on a fresh install and an
+   * older one. The core keeps it in a row of its own, written only while
+   * off, so an older build never meets it.
+   */
+  choiceLeavesAtOnce: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

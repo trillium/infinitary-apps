@@ -143,6 +143,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | live voice / live voice model | giọng nói trực tiếp / mô hình giọng nói trực tiếp | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | nhật ký | Distinct from the task's record, "hồ sơ". |
 | loopback (a computer's own network address) | loopback | The computer's own network address. |
+| log link | liên kết nhật ký | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine (never said) | máy tính | "Chạy trên máy tính này" in the voice consent line. |
 | main message | tin nhắn chính | |
 | maintainers (of another project, who review a contribution) | người bảo trì | |

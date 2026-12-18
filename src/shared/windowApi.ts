@@ -141,6 +141,7 @@ import type { LastTurn } from "./lastTurn";
 import type { CallLive, CallStarted, LiveVoiceSet, LiveVoiceView } from "./liveVoice";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
+import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
@@ -1633,6 +1634,10 @@ export type FirstmateApi = {
       how: "make" | "copy" | "remove",
       base?: string,
     ) => Promise<{ address: string | null }>;
+    /** The devices that hold a log link: names and times, never a key. */
+    logLinks: () => Promise<LogLinksView>;
+    /** Makes a device's log link (answering its path with the key, once) or ends one. */
+    changeLogLinks: (change: LogLinkChange) => Promise<LogLinkChangeResult>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

@@ -30,6 +30,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
+| [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
@@ -75,6 +76,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
+| [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 
 ## How it was checked
 

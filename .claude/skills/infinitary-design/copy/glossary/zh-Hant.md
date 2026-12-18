@@ -138,6 +138,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | local merge | 本機合併 | Taiwan writes 本機, not 本地. |
 | log (a check's kept output) | 日誌 | Distinct from the record, 紀錄. |
 | loopback (a computer's own network address) | 回送介面 | Windows' own Taiwan word; the computer's own network address. |
+| log link | 日誌連結 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | maintainers (of another project, who review a contribution) | 維護者 | |
 | managed settings (Claude Code's) | 受管理設定 | The file an administrator gives Claude Code; kept apart from 原則 (Infinitary's own policy). |
 | mark (a place marked on a picture or a page) | 標記 | 「標記 {mark}」, 「帶標記的圖片」. |

@@ -181,6 +181,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "crew-grouping": { unreadable: "later" },
   "side-by-side-views": { unreadable: "later" },
   "new-opens-cards": { unreadable: "later" },
+  "choice-leaves-at-once": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },
   language: { unreadable: "later" },

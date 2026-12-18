@@ -135,6 +135,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | live voice / live voice model | voz en vivo / modelo de voz en vivo | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | el log | "Registro" already names the task's record. |
 | loopback (a computer's own network address) | interfaz de loopback | The computer's own network address. |
+| log link | enlace de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine, server, host (never said) | computadora, por su nombre | "this machine" in the voice consent reads "esta computadora". |
 | main message | mensaje principal | |
 | maintainers (of another project, who review a contribution) | mantenedores | |

@@ -228,7 +228,7 @@ export const readCatalog = {
     toRequest: () => [],
     invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2_000 },
     description:
-      "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md).",
+      "Every agent session Observe lists (development, alpha and fork builds; docs/dev-observe.md).",
   }),
   "observe.session": entry({
     channel: "inf:observe:detail",

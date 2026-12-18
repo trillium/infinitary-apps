@@ -72,6 +72,8 @@ export type ElectronHostOptions = {
   resetForController?: HostCapabilities["resetForController"];
   /** The window's installed keys (`HostCapabilities.installedKeys`); null or absent with no window open. */
   installedKeys?: HostCapabilities["installedKeys"];
+  /** Where the web view serves the log page (`HostCapabilities.webViewPage`). */
+  webViewPage?: HostCapabilities["webViewPage"];
   /** Explicit protected capability, also the isolated launcher's injection seam; absent means off. */
   secrets?: HostCapabilities["secrets"];
   /**
@@ -279,6 +281,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),
     ...(options.installedKeys ? { installedKeys: options.installedKeys } : {}),
+    ...(options.webViewPage ? { webViewPage: options.webViewPage } : {}),
     // An isolated run is started from outside, which starts it again; only a
     // person's app starts itself again.
     relaunch:

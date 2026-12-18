@@ -163,6 +163,24 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(on.lines).toEqual(["new count opens new cards"]);
   });
 
+  // The captain's FORK-593 ask behind the fork's rule that a feature asked for ships behind a
+  // setting on by default: the first mate reads and turns the switch for a choice leaving at once.
+  it("reads a choice leaving its card at once on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "choice-leaves-at-once",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("choice-leaves-at-once", { on: false });
+    expect(await appearance()).toEqual({ ...was, choiceLeavesAtOnce: false });
+    expect(off.lines).toEqual(["choices wait on their card"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("choice-leaves-at-once", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["choices move to the next card at once"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.

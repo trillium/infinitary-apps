@@ -1184,6 +1184,7 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   While the captain types in one of the preview's own text fields, a live setting waits like a typed question, and any words typed there after it arrived drop it, even where the preview stages them only later.
   A preview that staged a setting with no `apply`, or whose `apply` refuses or fails on it, keeps what it shows and sends (`src/shared/plugins/frameFormScript.ts`).
   Another window's words wait the same way while this window's field holds focus in a focused window, and whatever waits goes when the card leaves the window.
+  A card off the stack only while its choice is on its way has not left: its draft here stays, so a refused choice brings it back with what was not yet sent still to go (`docs/card-threads.md`, "A choice leaves at once").
 - A window whose home lacks the `card-drafts` change keeps its picks and words to itself, as before.
 - The phone follows the same rules, keeping what it changed out of reach in memory only (`docs/ios.md`, "Unsent picks on the phone").
 

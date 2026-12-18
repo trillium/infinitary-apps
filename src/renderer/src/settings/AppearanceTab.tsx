@@ -170,6 +170,8 @@ export function AppearanceTab() {
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
   const crewLabels = useShellStore((s) => s.crewLabels);
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
+  const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
+  const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -352,6 +354,19 @@ export function AppearanceTab() {
               checked={newOpensCards}
               aria-label={m.settingsAppearanceNewOpensCards()}
               onChange={setNewOpensCards}
+            />
+          }
+        />
+        <SettingRow
+          id="choice-leaves-at-once"
+          error={errorFor("choiceLeavesAtOnce")}
+          title={m.settingsAppearanceChoiceLeavesAtOnce()}
+          description={m.settingsAppearanceChoiceLeavesAtOnceDescription()}
+          control={
+            <Switch
+              checked={choiceLeavesAtOnce}
+              aria-label={m.settingsAppearanceChoiceLeavesAtOnce()}
+              onChange={setChoiceLeavesAtOnce}
             />
           }
         />

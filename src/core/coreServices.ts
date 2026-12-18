@@ -63,6 +63,7 @@ import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
+import type { LogLinkStore } from "./logLinks/store";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
@@ -217,6 +218,8 @@ export type CoreServices = {
   /** The dev-only local seat (roadmap 1.7): boot, Settings reads and writes; refused packaged. */
   localOrchestrator: LocalOrchestratorService;
   observe: ObserveService;
+  /** The devices that hold a log link to the first mate's conversation and host log (docs/web-view.md, "The log page"). */
+  logLinks: LogLinkStore;
   /** What each crewmate is writing in its running turn, for its Crewmate tab. */
   crewLive: CrewLiveText;
   /** Settings → Usage (docs/usage.md): the ledger summed by period, work, day, model and place, and its recent tasks. */

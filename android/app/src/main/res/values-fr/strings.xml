@@ -967,6 +967,10 @@
     <string name="cardCrewmateSendFailed">Cette ligne n’a pas pu être envoyée pour l’instant.</string>
     <string name="cardCrewmateSurface">Équipier</string>
     <string name="cardDecline">Refuser</string>
+    <string name="cardExportAnswerInApp">Pour répondre, ouvrez cette carte dans Infinitary.</string>
+    <string name="cardExportDefault">Suggéré</string>
+    <string name="cardExportFromCrewmate">D’un équipier</string>
+    <string name="cardExportFromFirstmate">Du second</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
     <string name="cardFileLabel">Fichier</string>
@@ -3157,6 +3161,7 @@
     <string name="panelChangeAutomationEdit">Écrire ou modifier une automatisation</string>
     <string name="panelChangeAutomationPauseAll">Mettre en pause toutes les automatisations</string>
     <string name="panelChangeAutomationState">Mettre en pause ou reprendre une automatisation</string>
+    <string name="panelChangeCardExport">Laisser les agents exporter une carte en page</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
     <string name="panelChangeCostLimit">Quand une tâche demande avant de dépenser plus</string>
@@ -5254,6 +5259,8 @@
     <string name="settingsBudgetTitle">Budget de dépenses pour %1$s</string>
     <string name="settingsBudgetWeek">Semaine</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <string name="settingsCardExport">Laisser les agents exporter une carte en page</string>
+    <string name="settingsCardExportDescription">Le second et l\'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.</string>
     <string name="settingsClaudePolicyAutoMode">Mode automatique</string>
     <string name="settingsClaudePolicyCrew">Équipiers Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Ils travaillent dans le mode automatique de Claude Code, car la politique désactive le contournement des autorisations. Le propre vérificateur de Claude Code contrôle chaque action, et une action qu’il retient en attente d’un oui ne s’exécute pas.</string>

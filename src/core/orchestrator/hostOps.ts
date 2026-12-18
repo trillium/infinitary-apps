@@ -1,3 +1,4 @@
+import type { ExportCardInput, ExportedCardPage } from "@shared/cardExport";
 import type { GatherCardsInput } from "@shared/cardPages";
 import type {
   CardAnswer,
@@ -244,6 +245,10 @@ export class HostOps {
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
   private cardPages: CardPageHandler | null = null;
+  private cardExport: {
+    page: (input: ExportCardInput) => ExportedCardPage;
+    folder: string;
+  } | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -260,6 +265,33 @@ export class HostOps {
   /** The curated pages answer their note's two host ops (docs/card-pages.md). */
   setCardPages(handler: CardPageHandler): void {
     this.cardPages = handler;
+  }
+
+  /**
+   * The page of one card for `export_card` (docs/card-export.md), and the
+   * first mate's own folder, which is where its pages are written.
+   */
+  setCardExport(handler: {
+    page: (input: ExportCardInput) => ExportedCardPage;
+    folder: string;
+  }): void {
+    this.cardExport = handler;
+  }
+
+  /** The page of one card, for a task's crewmate or the first mate. */
+  exportCard(input: ExportCardInput): ExportedCardPage {
+    // i18n-exempt: served to the model, never shown to a person
+    return (
+      this.cardExport?.page(input) ?? {
+        text: "Card export is not available here.",
+        refused: "refused",
+      }
+    );
+  }
+
+  /** The folder the first mate's own exported pages are written in; empty where there is none. */
+  firstmateFolder(): string {
+    return this.cardExport?.folder ?? "";
   }
 
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */

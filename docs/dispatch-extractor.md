@@ -166,7 +166,7 @@ The schema under test is the real one; only the rows are fixtures.
 Its classification cases hold the action catalog: `app_change` is operate, `app_state` alone a read, and a `configure_repo` recorded before the catalog replaced it is still operate.
 They hold the captain's labels and a panel from elsewhere too: `flag_missed_escalation`, `flag_duplicate` and `install_plugin` are each operate.
 `record_knowledge` is operate as well, `knowledge` alone a read, and every tool the first mate holds today has a class, so none of its turns exports as `other`.
-`gather_cards` is card hygiene beside `close_card`: it decides no class inside a turn and is operate on its own.
+`gather_cards` and `export_card` are card hygiene beside `close_card`: each decides no class inside a turn and is operate on its own.
 A new first mate tool joins one of the class sets in `scripts/dispatch-corpus/dispatchTurns.ts` in the change that adds it, or its turns export as `other`; that test reads `FIRSTMATE_TOOLS` and fails on a tool with no class.
 The replay engine keeps its own tool sets, which the same change updates (`docs/replay-harness.md`, "What it replays").
 

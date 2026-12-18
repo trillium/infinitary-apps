@@ -293,6 +293,8 @@
   "settingsBudgetTitle": "Ngân sách chi tiêu cho {account}",
   "settingsBudgetWeek": "Tuần",
   "settingsBudgetWindow": "Ngân sách",
+  "settingsCardExport": "Cho phép tác tử xuất một thẻ thành trang",
+  "settingsCardExportDescription": "Thuyền phó và thủy thủ đoàn có thể ghi một thẻ thành một trang web duy nhất để gửi hoặc lưu. Tắt để mọi lần xuất đều bị từ chối.",
   "settingsClaudePolicyAutoMode": "Chế độ tự động",
   "settingsClaudePolicyCrew": "Thủy thủ Claude",
   "settingsClaudePolicyCrewAuto": "Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.",

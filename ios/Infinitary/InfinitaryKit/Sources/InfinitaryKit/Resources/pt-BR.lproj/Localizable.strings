@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "Não foi possível enviar esta linha agora.";
 "cardCrewmateSurface" = "Tripulante";
 "cardDecline" = "Recusar";
+"cardExportAnswerInApp" = "Para responder, abra este cartão no Infinitary.";
+"cardExportDefault" = "Sugerido";
+"cardExportFromCrewmate" = "De um tripulante";
+"cardExportFromFirstmate" = "Do imediato";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
 "cardFileLabel" = "Arquivo";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Escrever ou alterar uma automação";
 "panelChangeAutomationPauseAll" = "Pausar todas as automações";
 "panelChangeAutomationState" = "Pausar ou retomar uma automação";
+"panelChangeCardExport" = "Permitir que agentes exportem um cartão como página";
 "panelChangeCardSize" = "Tamanho dos cartões";
 "panelChangeCopyStop" = "Parar de manter uma cópia em outro computador";
 "panelChangeCostLimit" = "Quando uma tarefa pergunta antes de gastar mais";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "Orçamento de gastos de %1$@";
 "settingsBudgetWeek" = "Semana";
 "settingsBudgetWindow" = "Orçamento";
+"settingsCardExport" = "Permitir que agentes exportem um cartão como página";
+"settingsCardExportDescription" = "O imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.";
 "settingsClaudePolicyAutoMode" = "Modo automático";
 "settingsClaudePolicyCrew" = "Tripulantes no Claude";
 "settingsClaudePolicyCrewAuto" = "Eles trabalham no modo automático do Claude Code, porque a política desativa o bypass de permissões. O próprio revisor do Claude Code verifica cada ação, e uma ação que ele retém à espera de um sim não é executada.";

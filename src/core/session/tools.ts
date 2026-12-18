@@ -1,4 +1,5 @@
 import type { AfterMergeShown } from "@shared/afterMerge";
+import type { ExportCardInput, ExportedCardPage } from "@shared/cardExport";
 import type { CardFile } from "@shared/cardFiles";
 import type { GatherCardsInput } from "@shared/cardPages";
 import type { CardEffect, CardMutation, CardPicture, LiveAttachment } from "@shared/cards";
@@ -453,6 +454,11 @@ export type CrewmateToolDelegate = {
   ) => Awaitable<string>;
   /** Gather cards onto one private page for the captain (docs/card-pages.md). Returns the tool text. */
   onGatherCards?: (input: GatherCardsInput, signal?: AbortSignal) => Awaitable<string>;
+  /**
+   * The home's page for one card (docs/card-export.md); the tool checks the
+   * target and writes the page where its folder is.
+   */
+  onExportCard?: (input: ExportCardInput, signal?: AbortSignal) => Awaitable<ExportedCardPage>;
   /** File a follow-up under this crewmate's task (P2). Returns the tool text. */
   onFollowup?: (input: FollowupInput, signal?: AbortSignal) => Awaitable<string>;
   /**
@@ -897,6 +903,7 @@ export const FIRSTMATE_TOOLS: readonly { name: string; module: string }[] = [
   { name: "emit_card", module: "src/core/pi/cardTool.ts" },
   { name: "close_card", module: "src/core/pi/cardTool.ts" },
   { name: "gather_cards", module: "src/core/pi/cardTool.ts" },
+  { name: "export_card", module: "src/core/pi/cardTool.ts" },
   { name: "spawn_crewmate", module: "src/core/pi/crewTools.ts" },
   { name: "steer_crewmate", module: "src/core/pi/crewTools.ts" },
   { name: "interrupt_crewmate", module: "src/core/pi/crewTools.ts" },

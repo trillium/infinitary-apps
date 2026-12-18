@@ -804,6 +804,10 @@ cardCrewmateLog
 cardCrewmateSendFailed		
 cardCrewmateSurface		
 cardDecline		
+cardExportAnswerInApp		
+cardExportDefault		
+cardExportFromCrewmate		
+cardExportFromFirstmate		
 cardFileInChange		
 cardFileInFolder	folder	
 cardFileLabel		
@@ -2742,6 +2746,7 @@ panelChangeAmbientOwnStyle
 panelChangeAutomationEdit		
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
+panelChangeCardExport		
 panelChangeCardSize		
 panelChangeCopyStop		
 panelChangeCostLimit		
@@ -4515,6 +4520,8 @@ settingsBudgetSpentWeek	amount,spent
 settingsBudgetTitle	account	
 settingsBudgetWeek		
 settingsBudgetWindow		
+settingsCardExport		
+settingsCardExportDescription		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
 settingsClaudePolicyCrewAuto		

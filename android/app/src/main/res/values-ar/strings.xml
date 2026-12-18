@@ -1087,6 +1087,10 @@
     <string name="cardCrewmateSendFailed">تعذّر إرسال هذا السطر الآن.</string>
     <string name="cardCrewmateSurface">فرد الطاقم</string>
     <string name="cardDecline">رفض</string>
+    <string name="cardExportAnswerInApp">للرد، افتح هذه البطاقة في Infinitary.</string>
+    <string name="cardExportDefault">مقترح</string>
+    <string name="cardExportFromCrewmate">من فرد من الطاقم</string>
+    <string name="cardExportFromFirstmate">من نائب القبطان</string>
     <string name="cardFileInChange">ضمن التغيير</string>
     <string name="cardFileInFolder">حُفظ في المجلد %1$s</string>
     <string name="cardFileLabel">ملف</string>
@@ -3466,6 +3470,7 @@
     <string name="panelChangeAutomationEdit">كتابة أتمتة أو تغييرها</string>
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
+    <string name="panelChangeCardExport">السماح للوكلاء بتصدير بطاقة كصفحة</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>
@@ -5806,6 +5811,8 @@
     <string name="settingsBudgetTitle">ميزانية الإنفاق لحساب %1$s</string>
     <string name="settingsBudgetWeek">أسبوع</string>
     <string name="settingsBudgetWindow">الميزانية</string>
+    <string name="settingsCardExport">السماح للوكلاء بتصدير بطاقة كصفحة</string>
+    <string name="settingsCardExportDescription">يمكن لنائب القبطان والطاقم كتابة بطاقة واحدة كصفحة ويب واحدة للإرسال أو الحفظ. أوقف التشغيل لرفض كل تصدير.</string>
     <string name="settingsClaudePolicyAutoMode">الوضع التلقائي</string>
     <string name="settingsClaudePolicyCrew">أفراد الطاقم على Claude</string>
     <string name="settingsClaudePolicyCrewAuto">يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء، ولا يُنفَّذ الإجراء الذي يوقفه بانتظار الموافقة.</string>

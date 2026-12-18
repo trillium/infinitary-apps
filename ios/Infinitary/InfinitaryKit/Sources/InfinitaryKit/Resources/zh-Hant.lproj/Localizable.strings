@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "這一行現在無法送出。";
 "cardCrewmateSurface" = "船員";
 "cardDecline" = "拒絕";
+"cardExportAnswerInApp" = "如需回答，請在 Infinitary 中開啟這張卡片。";
+"cardExportDefault" = "建議";
+"cardExportFromCrewmate" = "來自船員";
+"cardExportFromFirstmate" = "來自大副";
 "cardFileInChange" = "在這次變更中";
 "cardFileInFolder" = "已儲存到檔案夾 %1$@";
 "cardFileLabel" = "檔案";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "撰寫或修改自動化";
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
+"panelChangeCardExport" = "允許代理將卡片匯出為頁面";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
 "panelChangeCostLimit" = "任務何時在多花之前詢問";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "%1$@ 的支出預算";
 "settingsBudgetWeek" = "每週";
 "settingsBudgetWindow" = "預算";
+"settingsCardExport" = "允許代理將卡片匯出為頁面";
+"settingsCardExportDescription" = "大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。";
 "settingsClaudePolicyAutoMode" = "自動模式";
 "settingsClaudePolicyCrew" = "Claude 船員";
 "settingsClaudePolicyCrewAuto" = "由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。";

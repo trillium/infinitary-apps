@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "No se pudo enviar esta línea en este momento.";
 "cardCrewmateSurface" = "Tripulante";
 "cardDecline" = "Rechazar";
+"cardExportAnswerInApp" = "Para responder, abre esta tarjeta en Infinitary.";
+"cardExportDefault" = "Sugerido";
+"cardExportFromCrewmate" = "De un tripulante";
+"cardExportFromFirstmate" = "Del primer oficial";
 "cardFileInChange" = "en el cambio";
 "cardFileInFolder" = "guardado en la carpeta %1$@";
 "cardFileLabel" = "Archivo";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Escribir o cambiar una automatización";
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
+"panelChangeCardExport" = "Permitir que los agentes exporten una tarjeta como página";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
 "panelChangeCostLimit" = "Cuándo una tarea pregunta antes de gastar más";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "Presupuesto de gasto de %1$@";
 "settingsBudgetWeek" = "Semana";
 "settingsBudgetWindow" = "Presupuesto";
+"settingsCardExport" = "Permitir que los agentes exporten una tarjeta como página";
+"settingsCardExportDescription" = "El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.";
 "settingsClaudePolicyAutoMode" = "Modo automático";
 "settingsClaudePolicyCrew" = "Tripulantes de Claude";
 "settingsClaudePolicyCrewAuto" = "Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción, y una acción que retiene a la espera de un sí no se ejecuta.";

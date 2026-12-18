@@ -934,6 +934,16 @@ export class SettingsStore {
     this.set("runbooks", runbookStateSchema.parse(states));
   }
 
+  /** Whether agents may export a card as a page: on unless the person turned it off (docs/card-export.md). */
+  getCardExportEnabled(): boolean {
+    return this.get("card-export") !== false;
+  }
+
+  setCardExportEnabled(enabled: boolean): void {
+    if (enabled) this.remove("card-export");
+    else this.set("card-export", false);
+  }
+
   /** Global instructions and skills for new crewmate sessions, off by default. */
   getPersonalResourcesEnabled(): boolean {
     return this.get("personal-resources") === true;

@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "21247d4f1b41865d"
   "#appearance":
     "714c042280d2e32f"
   "#fonts":
@@ -58,6 +58,9 @@ Voir [Vos autres ordinateurs](/fr/your-other-computers/).
   Désactivée, elle laisse la touche et le micro aux autres apps.
   Voir [Le second](/fr/the-first-mate/#talk-instead-of-typing).
 - **Vos panneaux** retire chaque panneau que votre second a construit pour vous, et ceux que vous avez ajoutés, jusqu’à ce que vous le réactiviez.
+- **Laisser les agents exporter une carte en page** est activé par défaut.
+  Votre second et l’équipage peuvent alors écrire une carte, ouverte ou close, en une seule page web à envoyer ou à garder, avec ses mots, ses images et ses boutons en étiquettes, et rien de vos réponses.
+  Désactivé, tout export est refusé.
 - **Garder les fichiers de travail d’une tâche close** choisit combien de temps les preuves, le dossier temporaire et les brouillons d’un équipier restent après la clôture de sa tâche : **Une semaine**, **30 jours**, **90 jours**, **Un an** ou **Jusqu’à ce que je les retire**.
   Une durée plus longue les déplace dans un dossier de fichiers de travail gardés, à part de la fiche de la tâche, et les supprime quand la durée se termine.
   **Ouvrir le dossier** les montre, et **Retirer** les supprime tous après une question ; une durée plus courte dit de combien de tâches elle supprime les fichiers et demande d’abord.

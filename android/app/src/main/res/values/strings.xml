@@ -927,6 +927,10 @@
     <string name="cardCrewmateSendFailed">This line could not be sent right now.</string>
     <string name="cardCrewmateSurface">Crewmate</string>
     <string name="cardDecline">Decline</string>
+    <string name="cardExportAnswerInApp">To answer, open this card in Infinitary.</string>
+    <string name="cardExportDefault">Suggested</string>
+    <string name="cardExportFromCrewmate">From a crewmate</string>
+    <string name="cardExportFromFirstmate">From the first mate</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
     <string name="cardFileLabel">File</string>
@@ -3054,6 +3058,7 @@
     <string name="panelChangeAutomationEdit">Write or change an automation</string>
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
+    <string name="panelChangeCardExport">Let agents export a card as a page</string>
     <string name="panelChangeCardSize">Card size</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
     <string name="panelChangeCostLimit">When a task asks before it spends more</string>
@@ -5070,6 +5075,8 @@
     <string name="settingsBudgetTitle">Spending budget for %1$s</string>
     <string name="settingsBudgetWeek">Week</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <string name="settingsCardExport">Let agents export a card as a page</string>
+    <string name="settingsCardExportDescription">The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse.</string>
     <string name="settingsClaudePolicyAutoMode">Auto mode</string>
     <string name="settingsClaudePolicyCrew">Claude crewmates</string>
     <string name="settingsClaudePolicyCrewAuto">They work in Claude Code\'s auto mode, because the policy turns off permission bypass. Claude Code\'s own reviewer checks each action, and an action it holds for a yes does not run.</string>

@@ -186,6 +186,20 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
   });
 
+  // The fork's standing direction: a feature ships behind a setting that is on by default.
+  it("reads card export on until it is turned off, and keeps only the off", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const rows = () => db.prepare("SELECT key FROM settings WHERE key = 'card-export'").all();
+    expect(settings.getCardExportEnabled()).toBe(true);
+    settings.setCardExportEnabled(false);
+    expect(new SettingsStore(db).getCardExportEnabled()).toBe(false);
+    expect(rows()).toHaveLength(1);
+    settings.setCardExportEnabled(true);
+    expect(new SettingsStore(db).getCardExportEnabled()).toBe(true);
+    expect(rows()).toHaveLength(0);
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

@@ -74,12 +74,29 @@ function findProject(
   return { project: found[0] as ProjectRecord };
 }
 
+/** A card picture's bytes from the card pictures folder of its task, or nothing when the file is gone. */
+export function pictureReader(paths: AppPaths) {
+  return (taskId: string, fileName: string): Buffer | undefined => {
+    try {
+      return readFileSync(join(crewmateCardPicturesDir(paths, taskId), fileName));
+    } catch {
+      return undefined;
+    }
+  };
+}
+
 /**
- * The file a copy is written to: a `.html` path inside the folder the
- * crewmate's shell was in, never through a link out of it, replacing at most
- * a regular file.
+ * The file a copy is written to: a `.html` path inside the bound folder (the
+ * crewmate's shell's, or an agent's own working folder), never through a link
+ * out of it, replacing at most a regular file.
  */
-export function targetOf(out: string, cwd: string): string | ClientCopyAnswer {
+export function targetOf(
+  out: string,
+  cwd: string,
+  /** What the refusal calls the bound: the command's shell, or a tool's working folder. */
+  // i18n-exempt: this command's answers are read by a crewmate, in English
+  where = "the folder your shell is in",
+): string | ClientCopyAnswer {
   if (extname(out).toLowerCase() !== ".html")
     // i18n-exempt: this command's answers are read by a crewmate, in English
     return refuse("Name an .html file with --out.", "invalid");
@@ -89,7 +106,7 @@ export function targetOf(out: string, cwd: string): string | ClientCopyAnswer {
     const inside = relative(realpathSync(cwd), folder);
     if (inside.startsWith("..") || isAbsolute(inside))
       // i18n-exempt: this command's answers are read by a crewmate, in English
-      return refuse("Write the copy inside the folder your shell is in.", "refused");
+      return refuse(`Write the copy inside ${where}.`, "refused");
     let existing: ReturnType<typeof lstatSync> | undefined;
     try {
       existing = lstatSync(target);
@@ -107,15 +124,15 @@ export function targetOf(out: string, cwd: string): string | ClientCopyAnswer {
 }
 
 /**
- * The file a copy is written to, checked and written where the crewmate's
- * shell is: the home for a task on this Mac, the computer that runs work for
- * a task there.
+ * The file a copy is written to, checked and written where the bound folder
+ * is: the home for a task on this Mac, the computer that runs work for a task
+ * there.
  */
 export function writeClientCopyFile(
-  input: { out: string; cwd: string },
+  input: { out: string; cwd: string; where?: string },
   html: string,
 ): ClientCopyAnswer | string {
-  const target = targetOf(input.out, input.cwd);
+  const target = targetOf(input.out, input.cwd, input.where);
   if (typeof target !== "string") return target;
   writeFileSync(target, html);
   return target;
@@ -156,13 +173,7 @@ export function clientCopyExport(deps: ClientCopyDeps): TaskClientCopy & ClientC
       closedCards: (taskId) =>
         deps.cards.closedIdsForTask(taskId).flatMap((id) => deps.cards.past(id) ?? []),
       hasOpenCard: (taskId) => waiting.has(taskId),
-      picture: (taskId, fileName) => {
-        try {
-          return readFileSync(join(crewmateCardPicturesDir(deps.paths, taskId), fileName));
-        } catch {
-          return undefined;
-        }
-      },
+      picture: pictureReader(deps.paths),
     });
     const html = renderClientCopy(copy, { title, style: deps.style() });
     if (html.length > CLIENT_COPY_PAGE_MAX_CHARS)

@@ -414,6 +414,21 @@ export const settingsChannels = {
     request: z.tuple([searchServiceSchema]),
     response: webSearchViewSchema,
   },
+  // Whether agents may export a card as a page; the home's, so every window reads and changes the same switch (docs/card-export.md).
+  "inf:settings:card-export:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:card-export:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   "inf:settings:personal-resources:get": {
     effect: "read",
     surface: "core",

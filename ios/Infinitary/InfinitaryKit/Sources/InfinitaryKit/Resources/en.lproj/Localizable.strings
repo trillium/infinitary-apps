@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "This line could not be sent right now.";
 "cardCrewmateSurface" = "Crewmate";
 "cardDecline" = "Decline";
+"cardExportAnswerInApp" = "To answer, open this card in Infinitary.";
+"cardExportDefault" = "Suggested";
+"cardExportFromCrewmate" = "From a crewmate";
+"cardExportFromFirstmate" = "From the first mate";
 "cardFileInChange" = "in the change";
 "cardFileInFolder" = "saved in the folder %1$@";
 "cardFileLabel" = "File";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Write or change an automation";
 "panelChangeAutomationPauseAll" = "Pause every automation";
 "panelChangeAutomationState" = "Pause or resume an automation";
+"panelChangeCardExport" = "Let agents export a card as a page";
 "panelChangeCardSize" = "Card size";
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
 "panelChangeCostLimit" = "When a task asks before it spends more";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "Spending budget for %1$@";
 "settingsBudgetWeek" = "Week";
 "settingsBudgetWindow" = "Budget";
+"settingsCardExport" = "Let agents export a card as a page";
+"settingsCardExportDescription" = "The first mate and the crew can write one card as a single web page to send or keep. Turn off to make every export refuse.";
 "settingsClaudePolicyAutoMode" = "Auto mode";
 "settingsClaudePolicyCrew" = "Claude crewmates";
 "settingsClaudePolicyCrewAuto" = "They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action, and an action it holds for a yes does not run.";

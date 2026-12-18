@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "この行は今は送信できませんでした。";
 "cardCrewmateSurface" = "乗組員";
 "cardDecline" = "お断り";
+"cardExportAnswerInApp" = "回答するには、Infinitary でこのカードを開いてください。";
+"cardExportDefault" = "おすすめ";
+"cardExportFromCrewmate" = "乗組員から";
+"cardExportFromFirstmate" = "一等航海士から";
 "cardFileInChange" = "変更に含まれる";
 "cardFileInFolder" = "フォルダ %1$@ に保存しました";
 "cardFileLabel" = "ファイル";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "自動化を作成・変更";
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
+"panelChangeCardExport" = "エージェントによるカードのページ書き出しを許可";
 "panelChangeCardSize" = "カードのサイズ";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
 "panelChangeCostLimit" = "タスクが追加の支出前に確認するタイミング";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "%1$@ の支出予算";
 "settingsBudgetWeek" = "週";
 "settingsBudgetWindow" = "予算";
+"settingsCardExport" = "エージェントによるカードのページ書き出しを許可";
+"settingsCardExportDescription" = "一等航海士と乗組員は、1枚のカードを送信や保存用の1つのウェブページとして書き出せます。オフにするとすべての書き出しが拒否されます。";
 "settingsClaudePolicyAutoMode" = "自動モード";
 "settingsClaudePolicyCrew" = "Claude の乗組員";
 "settingsClaudePolicyCrewAuto" = "ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Claude Code 自身のレビュアーが各操作を確認し、承認待ちで保留された操作は実行されません。";

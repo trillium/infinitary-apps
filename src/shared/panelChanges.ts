@@ -149,6 +149,7 @@ export const PANEL_CHANGES = {
   notifications: true,
   runbook: true,
   "runbook-copy": true,
+  "card-export": true,
   "personal-resources": true,
   "window-wash": true,
   "window-size": true,

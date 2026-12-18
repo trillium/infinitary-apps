@@ -765,6 +765,10 @@
 "cardCrewmateSendFailed" = "Diese Zeile konnte gerade nicht gesendet werden.";
 "cardCrewmateSurface" = "Crewmitglied";
 "cardDecline" = "Ablehnen";
+"cardExportAnswerInApp" = "Zum Antworten öffne diese Karte in Infinitary.";
+"cardExportDefault" = "Vorgeschlagen";
+"cardExportFromCrewmate" = "Von einem Crewmitglied";
+"cardExportFromFirstmate" = "Vom ersten Offizier";
 "cardFileInChange" = "in der Änderung";
 "cardFileInFolder" = "im Ordner %1$@ gesichert";
 "cardFileLabel" = "Datei";
@@ -2640,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Automatisierung schreiben oder ändern";
 "panelChangeAutomationPauseAll" = "Alle Automatisierungen pausieren";
 "panelChangeAutomationState" = "Automatisierung pausieren oder fortsetzen";
+"panelChangeCardExport" = "Agenten dürfen eine Karte als Seite exportieren";
 "panelChangeCardSize" = "Kartengröße";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
 "panelChangeCostLimit" = "Wann eine Aufgabe fragt, bevor sie mehr ausgibt";
@@ -4332,6 +4337,8 @@
 "settingsBudgetTitle" = "Ausgabenbudget für %1$@";
 "settingsBudgetWeek" = "Woche";
 "settingsBudgetWindow" = "Budget";
+"settingsCardExport" = "Agenten dürfen eine Karte als Seite exportieren";
+"settingsCardExportDescription" = "Der erste Offizier und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.";
 "settingsClaudePolicyAutoMode" = "Automatischer Modus";
 "settingsClaudePolicyCrew" = "Claude-Crewmitglieder";
 "settingsClaudePolicyCrewAuto" = "Sie arbeiten im automatischen Modus von Claude Code, weil die Richtlinie das Umgehen von Berechtigungen ausschaltet. Der eigene Prüfer von Claude Code prüft jede Aktion, und eine Aktion, die er für ein Ja zurückhält, wird nicht ausgeführt.";

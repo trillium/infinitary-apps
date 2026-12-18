@@ -72,6 +72,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
+| [Agents export one card as a self-contained page](card-export.md) | kept | none |
 
 ## How it was checked
 

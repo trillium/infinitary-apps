@@ -1007,6 +1007,10 @@
     <string name="cardCrewmateSendFailed">Эту строку сейчас не удалось отправить.</string>
     <string name="cardCrewmateSurface">Член экипажа</string>
     <string name="cardDecline">Отклонить</string>
+    <string name="cardExportAnswerInApp">Чтобы ответить, откройте эту карточку в Infinitary.</string>
+    <string name="cardExportDefault">Предложено</string>
+    <string name="cardExportFromCrewmate">От члена экипажа</string>
+    <string name="cardExportFromFirstmate">От старпома</string>
     <string name="cardFileInChange">в изменении</string>
     <string name="cardFileInFolder">сохранён в папке %1$s</string>
     <string name="cardFileLabel">Файл</string>
@@ -3260,6 +3264,7 @@
     <string name="panelChangeAutomationEdit">Написать или изменить автоматизацию</string>
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
+    <string name="panelChangeCardExport">Разрешить агентам экспортировать карточку как страницу</string>
     <string name="panelChangeCardSize">Размер карточек</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
     <string name="panelChangeCostLimit">Когда задача спрашивает, прежде чем потратить больше</string>
@@ -5438,6 +5443,8 @@
     <string name="settingsBudgetTitle">Бюджет расходов для аккаунта %1$s</string>
     <string name="settingsBudgetWeek">Неделя</string>
     <string name="settingsBudgetWindow">Бюджет</string>
+    <string name="settingsCardExport">Разрешить агентам экспортировать карточку как страницу</string>
+    <string name="settingsCardExportDescription">Старпом и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.</string>
     <string name="settingsClaudePolicyAutoMode">Автоматический режим</string>
     <string name="settingsClaudePolicyCrew">Члены экипажа на Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Они работают в автоматическом режиме Claude Code, потому что политика отключает обход разрешений. Собственный проверяющий Claude Code оценивает каждое действие, а действие, которое он задерживает до согласия, не выполняется.</string>

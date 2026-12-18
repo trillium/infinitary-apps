@@ -682,6 +682,12 @@ export type HostCapabilities = {
    */
   clientCopyStyle?: () => string;
   /**
+   * The app's typefaces as font faces whose files are `data:` addresses, which
+   * an exported card page carries (docs/card-export.md). Absent, the page
+   * draws in the viewer's own typefaces.
+   */
+  clientCopyFonts?: () => string;
+  /**
    * Opens a sign-in's already-vetted page whose provider sends the browser
    * back to this computer's loopback address, at the port `to` names
    * (docs/view.md, "A sign-in that returns to the first mate's computer").

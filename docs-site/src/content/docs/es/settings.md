@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "21247d4f1b41865d"
   "#appearance":
     "714c042280d2e32f"
   "#fonts":
@@ -58,6 +58,9 @@ Consulta [Tus otras computadoras](/es/your-other-computers/).
   Desactivado deja la tecla y el micrófono a otras apps.
   Consulta [El primer oficial](/es/the-first-mate/#talk-instead-of-typing).
 - **Tus paneles** retira todos los paneles que tu primer oficial construyó para ti, y los que agregaste, hasta que lo vuelvas a activar.
+- **Permitir que los agentes exporten una tarjeta como página** viene activado.
+  Deja que tu primer oficial y la tripulación escriban una tarjeta, abierta o cerrada, como una sola página web para enviar o guardar, con sus palabras, imágenes y botones como etiquetas, y nada de tus respuestas.
+  Desactivado, se rechaza toda exportación.
 - **Conservar los archivos de trabajo de una tarea cerrada** elige cuánto tiempo se conservan las pruebas, la carpeta temporal y los borradores de un tripulante después de que su tarea se cierra: **Una semana**, **30 días**, **90 días**, **Un año** o **Hasta que los elimine**.
   Un tiempo más largo los mueve a una carpeta de archivos de trabajo conservados, aparte del registro de la tarea, y los elimina cuando termina el tiempo.
   **Abrir carpeta** los muestra, y **Eliminar** los elimina todos tras una pregunta; un tiempo más corto dice de cuántas tareas elimina archivos y pregunta antes.

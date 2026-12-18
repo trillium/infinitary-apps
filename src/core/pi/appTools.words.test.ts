@@ -31,7 +31,8 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
-    if (channel === "inf:devices:list") return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
+    if (channel === "inf:devices:list")
+      return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
     if (channel === "inf:devices:set-ability") {
       workOn = (args as [string, string, boolean])[2];
       return [device()];

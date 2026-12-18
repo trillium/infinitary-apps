@@ -300,7 +300,7 @@ export function startHomeFirstmate({
     installPlugin: (request) => pluginInstaller.install(request),
     wordsActOn: () => settings.getWordsActLikeClicks(),
     connectorHolds,
-      proposeProject: (value) => projectSetups.propose(value),
+    proposeProject: (value) => projectSetups.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });

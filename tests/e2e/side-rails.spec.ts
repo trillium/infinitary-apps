@@ -55,6 +55,8 @@ async function commissionFirstTask(page: Page): Promise<string> {
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
+  // The message brought the conversation up; closed, the rails show the work.
+  await leaveConversation(page);
   const key = await taskKey(page, TITLE);
   await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
   // The now panel has content - the crewmate stays in the working group
@@ -64,8 +66,6 @@ async function commissionFirstTask(page: Page): Promise<string> {
     { timeout: 20_000 },
   );
   await expect(nowFrame(page).locator("[data-now-group]").first()).toBeVisible({ timeout: 20_000 });
-  // The message brought the conversation up; closed, the stage is empty again.
-  await leaveConversation(page);
   return key;
 }
 

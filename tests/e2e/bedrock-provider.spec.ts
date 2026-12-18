@@ -23,7 +23,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
-import { conversationReplies } from "./lastTurn";
+import { conversationReplies, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { CLASSIFY_CHORE_MARKER } from "./mockProvider";
@@ -208,6 +208,9 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
           { timeout: 5_000 + retrying },
         )
         .toContain(error);
+      // The message brought the conversation up, in front of the failure card
+      // the stack already holds; closed, the stack shows the card.
+      await leaveConversation(page);
       await showCard(page, FIRSTMATE_FAILURE_TITLE);
       await expect(
         cardBody(page, FIRSTMATE_FAILURE_TITLE).getByText(error, { exact: false }).first(),
@@ -235,6 +238,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     const beforeCrew = aws.calls.length;
     await input.fill(BEDROCK_CREW_WORDS);
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect(startedLine(page, await taskKey(page, BEDROCK_CREW_TITLE))).toBeVisible();
     await expect
       .poll(() =>
@@ -282,6 +286,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     aws.refuse("ExpiredTokenException");
     await input.fill("Try the lapsed AWS sign-in.");
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect
       .poll(() =>
         page.evaluate(async () => {
@@ -301,6 +306,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await closeOpenCards(page);
     await input.fill("Keep this follow-up until I sign in again.");
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toBeVisible();
     await waitForFirstmateIdle(page);
     expect(aws.calls).toHaveLength(afterRefusal);

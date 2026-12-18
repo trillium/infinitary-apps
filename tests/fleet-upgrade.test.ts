@@ -477,7 +477,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       "studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11",
       expect.stringMatching(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched/),
       expect.stringMatching(
-        /^mini0: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.5: refused: app-switch refused: .*under two hours ago.*\(.*mini0\.log\)$/,
+        /^mini0: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.5: refused: switch refused: .*under two hours ago.*\(.*mini0\.log\)$/,
       ),
       expect.stringMatching(
         new RegExp(

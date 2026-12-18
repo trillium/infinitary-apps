@@ -264,7 +264,7 @@ worker_main() {
       case "$rc" in
         0) result switched "installed as $(basename "$dest") and switched; the old bundle is kept" ;;
         3) result rolled-back "v2 did not answer, switched back: ${why}" ; exit 1 ;;
-        2) result refused "app-switch refused: ${why}"; exit 1 ;;
+        2) result refused "${why}"; exit 1 ;;
         *) result failed "app-switch failed: ${why}"; exit 1 ;;
       esac
       ;;

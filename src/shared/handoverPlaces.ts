@@ -125,19 +125,21 @@ function keyArrival(
 ): { arrival: HandoverOffer["arrival"]; named: boolean } {
   if (name === "decision-key") {
     if (typeof value.model !== "string") return { arrival: {}, named: false };
-    if (!DECISION_MODEL_CATALOG.some((row) => row.id === value.model))
+    if (!DECISION_MODEL_CATALOG.some((row) => row.id === value.model)) {
       // i18n-exempt: served to the first mate, a model, never shown
       throw new Error(
         `${value.model} is not a decision model: ${DECISION_MODEL_CATALOG.map((row) => row.id).join(", ")}.`,
       );
+    }
     return { arrival: { item: `decision-key:${value.model}` }, named: true };
   }
   if (typeof value.id !== "string") return { arrival: { section: "integrations" }, named: false };
   const known = ((current as { integrations?: { id: string; secrets?: unknown[] }[] } | null)
     ?.integrations ?? []) as { id: string; secrets?: unknown[] }[];
-  if (!known.some((row) => row.id === value.id && row.secrets))
+  if (!known.some((row) => row.id === value.id && row.secrets)) {
     // i18n-exempt: served to the first mate, a model, never shown
     throw new Error(`${value.id} is not an integration with a key to enter.`);
+  }
   return { arrival: { section: "integrations", item: `key:${value.id}` }, named: true };
 }
 
@@ -164,6 +166,7 @@ export function withPlaces<T extends Record<string, ActionLine>>(lines: T): T {
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           title: place.title,
           paragraphs: missing ? [place.paragraph, missing] : [place.paragraph],
+          // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           label: missing ? "Open Settings" : place.label,
           ...(missing ? { note: missing } : {}),
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")

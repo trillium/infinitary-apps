@@ -849,8 +849,46 @@ describe("a message sent brings the conversation up", () => {
     state().setInputText("how is the alpha coming along?");
     state().submit();
     expect(c.send).toHaveBeenCalledWith(expect.objectContaining({ visibleCardId: "card-quota" }));
-    await vi.waitFor(() => expect(state().conversation).toEqual({ sent: true, answering: sentAt }));
+    await vi.waitFor(() =>
+      expect(state().conversation).toEqual({ sent: true, brought: true, answering: sentAt }),
+    );
     expect(centerView(state())).toBe("conversation");
+  });
+
+  // Before a message brought the conversation up, a follow-up sent with the card or record still
+  // shown named it, which the first mate's capture and its "about" line read (review of this change).
+  it.each([
+    ["card", {}, { visibleCardId: "card-quota" }],
+    ["record", { records: [{ taskId: "task-1" }] }, { taskId: "task-1" }],
+  ])(
+    "points a follow-up at the %s the conversation it brought up stands over",
+    async (_, behind, hint) => {
+      const c = conversation(async () => ({ ok: true as const }));
+      vi.stubGlobal("window", { infinitary: { conversation: c } });
+      useShellStore.setState(behind);
+      state().setInputText("how is the alpha coming along?");
+      state().submit();
+      await vi.waitFor(() => expect(centerView(state())).toBe("conversation"));
+      state().setInputText("and after that?");
+      state().submit();
+      expect(c.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "and after that?", ...hint }),
+      );
+    },
+  );
+
+  it("names nothing for messages sent into a conversation opened by hand", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    state().openConversation();
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    expect(c.send).toHaveBeenLastCalledWith("how is the alpha coming along?");
+    // The message joined the conversation; the next one still names nothing.
+    await vi.waitFor(() => expect(state().conversation?.answering).toBe(sentAt));
+    state().setInputText("and after that?");
+    state().submit();
+    expect(c.send).toHaveBeenLastCalledWith("and after that?");
   });
 
   it("opens nothing for a message the core refused or the window kept", async () => {

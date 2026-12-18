@@ -139,7 +139,7 @@ describe("a sent message's answer card in the window", () => {
       ),
     });
     expect(shownEntry(state())?.id).toBe(CONVERSATION_ENTRY_ID);
-    expect(state().conversation).toEqual({ sent: true });
+    expect(state().conversation).toEqual({ sent: true, brought: true });
     state().closeConversation();
     expect(shownEntry(state())?.id).toBe("card-quota");
   });
@@ -195,7 +195,7 @@ describe("a sent message's answer card in the window", () => {
     expect(columns()).toEqual(["list", "stack"]);
     state().showSentMessage(SENT_AT);
     expect(columns()).toEqual(["stack", "conversation"]);
-    expect(state().conversation).toEqual({ sent: true, answering: SENT_AT });
+    expect(state().conversation).toEqual({ sent: true, brought: true, answering: SENT_AT });
 
     // Three columns: the conversation already stands; its entry starts at the newest round.
     useShellStore.setState({ viewBand: 3, conversation: { view: "cards" } });

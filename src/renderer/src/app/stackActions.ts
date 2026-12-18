@@ -760,14 +760,24 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // On screen, on the stage or in its own column, the message joins its
       // foot: the entry is a new open at the newest round, never the round
       // a strip press landed on, showing every round, since the cards view
-      // lists no message; nothing slides.
+      // lists no message; nothing slides. Joining never makes it one a
+      // message brought up (`brought`).
       if (conversationOnScreen(s)) {
-        const listOpen = s.conversation?.listOpen;
-        set({ conversation: { ...(listOpen !== undefined ? { listOpen } : {}), ...sent } });
+        const { listOpen, brought } = s.conversation ?? {};
+        set({
+          conversation: {
+            ...(listOpen !== undefined ? { listOpen } : {}),
+            ...(brought ? { brought } : {}),
+            ...sent,
+          },
+        });
         return;
       }
       forgetConversationVisit();
-      set((now) => ({ conversation: sent, viewMove: moveTo(now, "conversation", "slide") }));
+      set((now) => ({
+        conversation: { ...sent, brought: true },
+        viewMove: moveTo(now, "conversation", "slide"),
+      }));
     },
     setConversationView: (view) =>
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),

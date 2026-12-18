@@ -22,7 +22,7 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
 import { voiceController } from "../voice/voiceController";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { messageProjectFilter } from "./projectFocus";
-import { isHeldEntry, shownEntry, stackOf } from "./stack";
+import { isHeldEntry, shownEntry, stackEntry, stackOf } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 import { markedTakenBack, revertible } from "./takeBack";
 
@@ -469,8 +469,10 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
           set({ inputText: draft, composerNotice: "away" });
           return undefined;
         }
-        // Only the shown entry rides the turn as a hint.
-        const entry = shownEntry(get());
+        // Only the shown entry rides the turn as a hint. A conversation a
+        // message brought up stands over the entry the captain was reading,
+        // which the next message still points at.
+        const entry = get().conversation?.brought ? stackEntry(get()) : shownEntry(get());
         const held = isHeldEntry(entry);
         const visibleCardId = held ? undefined : entry?.id;
         // A task's browser view points the turn at its task, as its record

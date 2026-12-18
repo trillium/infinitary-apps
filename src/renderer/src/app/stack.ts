@@ -54,6 +54,9 @@ export type PanelCardEntry = {
  * conversation a message the main message box sent brought up or joined: a
  * card arriving on an empty stage takes the stage from it, where one the
  * captain opened keeps the card waiting as new (`reconcileStack`).
+ * `brought` marks one a message brought up, never one it joined: the next
+ * message still names the card or record it stands over as the turn's hint
+ * (`composer.ts`), as a conversation the captain opened names none.
  */
 export type ConversationView = "everything" | "cards";
 export type ConversationEntry = {
@@ -64,6 +67,7 @@ export type ConversationEntry = {
   listOpen?: boolean;
   answering?: number;
   sent?: true;
+  brought?: true;
 };
 
 /**

@@ -77,6 +77,7 @@ export function answerCame(before: ConversationEntry, after: ConversationEntry):
     before.view === after.view &&
     before.opened === after.opened &&
     before.listOpen === after.listOpen &&
-    before.sent === after.sent
+    before.sent === after.sent &&
+    before.brought === after.brought
   );
 }

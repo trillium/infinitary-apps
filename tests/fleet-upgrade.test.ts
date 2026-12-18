@@ -243,6 +243,12 @@ function fleet(w: World, args: string[], env: NodeJS.ProcessEnv = {}) {
   return r;
 }
 
+function at(w: World, name: string): Machine {
+  const m = w.machines.find((machine) => machine.name === name);
+  if (!m) throw new Error(`no machine ${name}`);
+  return m;
+}
+
 const lines = (text: string) => text.split("\n").filter(Boolean);
 const sshCommands = (w: World) =>
   existsSync(join(w.tools, "ssh.log")) ? lines(readFileSync(join(w.tools, "ssh.log"), "utf8")) : [];
@@ -286,7 +292,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(out[1]).toContain(w.commitC.slice(0, 12));
     // Only probes crossed ssh; nothing was built, installed, fetched or switched.
     expect(sshCommands(w).every((l) => l.split(" :: ")[1].startsWith("probe "))).toBe(true);
-    const mac = w.machines[1];
+    const mac = at(w, "macbook");
     expect(liveVersion(mac)).toBe("0.8.18-fork.5");
     expect(existsSync(join(mac.home, "infinitary-builds"))).toBe(false);
     expect(existsSync(join(mac.home, "app-switch.log"))).toBe(false);
@@ -304,7 +310,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
         /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched \(installed as Infinitary-0\.8\.18-fork\.11\.app and switched; the old bundle is kept\)$/,
       ),
     ]);
-    const mac = w.machines[1];
+    const mac = at(w, "macbook");
     expect(liveVersion(mac)).toBe("0.8.18-fork.11");
     // The old bundle stays in the side folder: nothing was deleted.
     expect(readdirSync(sideFolder(mac)).sort()).toEqual(["Infinitary-0.8.18-fork.5.app"]);
@@ -346,9 +352,9 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       macbook({ live: { version: "0.8.18-fork.11", commit: "" } }),
       { name: "mini0", ip: "100.0.0.3", peer: true, live: { version: "0.8.17-fork.30", commit: "" } },
     ]);
-    selfMap(join(appFolder(w.machines[0]), "Infinitary.app"), "0.8.18-fork.5", w.commitA);
-    selfMap(join(appFolder(w.machines[1]), "Infinitary.app"), "0.8.18-fork.11", w.commitC);
-    selfMap(join(appFolder(w.machines[2]), "Infinitary.app"), "0.8.17-fork.30", w.commitA);
+    selfMap(join(appFolder(at(w, "studio")), "Infinitary.app"), "0.8.18-fork.5", w.commitA);
+    selfMap(join(appFolder(at(w, "macbook")), "Infinitary.app"), "0.8.18-fork.11", w.commitC);
+    selfMap(join(appFolder(at(w, "mini0")), "Infinitary.app"), "0.8.17-fork.30", w.commitA);
     const r = fleet(w, ["--all", "--dry-run"]);
     expect(r.status, r.stderr).toBe(0);
     expect(r.stdout).toContain("studio: 0.8.18-fork.5 -> 0.8.18-fork.11: dry run");
@@ -392,8 +398,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       { name: "sleepy", ip: "100.0.0.8", peer: true, online: false },
     ]);
     // mini0's own switch refuses; mini1's checkout cannot get the commit (the remote lacks it).
-    writeFileSync(join(w.machines[2].home, "refuse-switch"), "switch refused: the last switch was under two hours ago (--force)");
-    execFileSync("git", ["-C", w.machines[3].home + "/infinitary-apps", "remote", "set-url", "origin", join(w.root, "no-such-remote")]);
+    writeFileSync(join(at(w, "mini0").home, "refuse-switch"), "switch refused: the last switch was under two hours ago (--force)");
+    execFileSync("git", ["-C", at(w, "mini1").home + "/infinitary-apps", "remote", "set-url", "origin", join(w.root, "no-such-remote")]);
     const r = fleet(w, ["--all"]);
     expect(r.status).toBe(1);
     const out = lines(r.stdout);
@@ -412,8 +418,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       "sleepy: - -> -: unreachable, skipped (offline in tailscale)",
     ]);
     // The ones that could be upgraded were: macbook is on fork.11, mini0 stayed.
-    expect(liveVersion(w.machines[1])).toBe("0.8.18-fork.11");
-    expect(liveVersion(w.machines[2])).toBe("0.8.18-fork.5");
+    expect(liveVersion(at(w, "macbook"))).toBe("0.8.18-fork.11");
+    expect(liveVersion(at(w, "mini0"))).toBe("0.8.18-fork.5");
     expect(r.stdout).not.toContain("guest");
     expect(r.stdout).not.toContain("lnx");
     expect(sshCommands(w).some((l) => l.startsWith("100.0.0.6 ") || l.startsWith("100.0.0.7 "))).toBe(false);
@@ -425,7 +431,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
 
   it("switches to the copy a refused run already installed, without building again", () => {
     const w = usual();
-    const mac = w.machines[1];
+    const mac = at(w, "macbook");
     writeFileSync(join(mac.home, "refuse-switch"), "switch refused: within the gap");
     const first = fleet(w, ["macbook"]);
     expect(first.status).toBe(1);
@@ -444,7 +450,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
 
   it("gives a Mac without Go a Tailscale helper built where Go is, matched by its source hash", () => {
     const w = usual([], { go: false });
-    const studioMac = w.machines[0];
+    const studioMac = at(w, "studio");
     const vendor = join(studioMac.home, "infinitary-apps/vendor/tailscale");
     for (const arch of ["darwin-arm64", "darwin-x64"]) {
       mkdirSync(join(vendor, arch), { recursive: true });
@@ -455,7 +461,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     const r = fleet(w, ["macbook"]);
     expect(r.status, r.stdout + r.stderr).toBe(0);
     expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched/);
-    const tree = join(w.machines[1].home, "infinitary-builds/0.8.18-fork.11/src");
+    const tree = join(at(w, "macbook").home, "infinitary-builds/0.8.18-fork.11/src");
     expect(read(join(tree, "vendor/tailscale/darwin-arm64/infinitary-tailscale"))).toBe("helper");
     expect(read(join(tree, "vendor/tailscale/darwin-x64/.infinitary-source")).trim()).toBe("stampS");
     expect(r.stderr).toContain("no Go here, copying the Tailscale helper built on studio");
@@ -466,8 +472,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     const r = fleet(w, ["macbook"]);
     expect(r.status).toBe(1);
     expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.5: no Go toolchain here and no machine holds a built Tailscale helper/);
-    expect(liveVersion(w.machines[1])).toBe("0.8.18-fork.5");
-    expect(existsSync(join(w.machines[1].home, "build.log"))).toBe(false);
+    expect(liveVersion(at(w, "macbook"))).toBe("0.8.18-fork.5");
+    expect(existsSync(join(at(w, "macbook").home, "build.log"))).toBe(false);
   });
 
   it("sends the worker over ssh with no terminal and no prompt", () => {

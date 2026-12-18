@@ -3683,6 +3683,8 @@
     <string name="phoneSettingsBackTo">返回 %1$s</string>
     <string name="phoneSettingsCapabilityFull">在你的电脑上回答卡片、发送消息并控制任务。</string>
     <string name="phoneSettingsCapabilityRead">读取卡片、动态和任务。%1$s</string>
+    <string name="phoneSettingsCardsRoom">给卡片更多空间</string>
+    <string name="phoneSettingsCardsRoomScope">在 iPhone 上，向下滚动卡片时，顶部栏、箭头和消息框会隐藏，直到你再向上滚动；滑动决定不会在卡片上方显示其他卡片的边缘。仅在这台 %1$s 上设置。</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">对话保留在你的电脑上。</string>
     <string name="phoneSettingsCrewGrouping">按项目分组船员动画</string>

@@ -4318,6 +4318,8 @@
     <string name="phoneSettingsBackTo">العودة إلى %1$s</string>
     <string name="phoneSettingsCapabilityFull">يجيب عن البطاقات ويرسل الرسائل ويتحكم في المهام على حاسوبك.</string>
     <string name="phoneSettingsCapabilityRead">يقرأ البطاقات والنشاط والمهام. %1$s</string>
+    <string name="phoneSettingsCardsRoom">مساحة أكبر للبطاقات</string>
+    <string name="phoneSettingsCardsRoomScope">على iPhone، يؤدي تمرير البطاقة إلى الأسفل إلى إخفاء الشريط العلوي والأسهم ومربع الرسالة حتى تمرّر إلى الأعلى مجددًا، ولا يعرض «السحب لاتخاذ القرار» حواف بطاقات فوق البطاقة. مضبوط على جهاز %1$s هذا فقط.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">تبقى المحادثة على حاسوبك.</string>
     <string name="phoneSettingsCrewGrouping">تجميع رسوم الطاقم المتحركة حسب المشروع</string>

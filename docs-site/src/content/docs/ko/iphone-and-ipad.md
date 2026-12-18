@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b05587058ed0bc04"
+    "067337ed2a43ee44"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -104,6 +104,7 @@ iPhone과 iPad용 Infinitary는 [App Store](https://apps.apple.com/app/infinitar
 패널이 켜져 있으면 네 번째 탭인 **패널**에서 패널을 하나씩 아래로 이어서 보여 줘요.
 iPhone에서 카드를 아래로 스크롤하면 위쪽 막대, 카드 아래 화살표, 메시지 상자가 숨겨져 카드가 화면을 가득 채워요.
 조금 위로 스크롤하거나 카드 맨 위에서 아래로 당기면 다시 나타나요.
+계속 보이게 하려면 설정 → **모양**에서 **카드 공간 넓히기**를 꺼요.
 
 ## 스와이프로 결정 {#swipe-to-decide}
 

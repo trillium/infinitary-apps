@@ -29,6 +29,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var swipeFocused: Bool
     @FocusState private var foldFocused: Bool
     @FocusState private var pencilFocused: Bool
+    @FocusState private var roomFocused: Bool
     @FocusState private var groupingFocused: Bool
     /// Which General link the keyboard rings; none until Tab is pressed.
     @State private var generalRing: String?
@@ -513,6 +514,7 @@ struct PhoneSettingsSheet: View {
             swipeToDecide(appearance)
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
+            cardsRoom(appearance)
             if groupingShown { crewGrouping }
         }
     }
@@ -587,8 +589,8 @@ struct PhoneSettingsSheet: View {
                     .onKeyPress(.space) { appearance.splitAtFold.toggle(); return .handled }
                     .onKeyPress(.upArrow) { swipeFocused = true; return .handled }
                     .onKeyPress(.downArrow) {
-                        guard appearance.pencilSeen else { return .ignored }
-                        pencilFocused = true; return .handled
+                        if appearance.pencilSeen { pencilFocused = true } else { roomFocused = true }
+                        return .handled
                     }
                     .overlay { if foldFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-fold-split")
@@ -618,12 +620,43 @@ struct PhoneSettingsSheet: View {
                         if appearance.foldSeen { foldFocused = true } else { swipeFocused = true }
                         return .handled
                     }
+                    .onKeyPress(.downArrow) { roomFocused = true; return .handled }
                     .overlay { if pencilFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-pencil-top")
             }
             .padding(.top, PhoneTheme.space3)
             Text(PhoneMessages.phoneSettingsPencilTopScope())
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// FORK-734: More room for cards is this device's own switch (`PhoneCardsRoom`), on by default under the fork's rule
+    /// that a feature the captain asks for ships switched on, saved beside Theme and never sent to the computer. It sits
+    /// last among Appearance's own switches, so the down arrows the switches above it already take keep their stops. Tab,
+    /// or the down arrow from the row above, reaches it; Return or Space flips it, and the up arrow goes back to that row.
+    private func cardsRoom(_ appearance: PhoneAppearance) -> some View {
+        @Bindable var appearance = appearance
+        return VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(PhoneMessages.phoneSettingsCardsRoom()).font(PhoneFont.headline)
+                Spacer(minLength: 0)
+                Toggle(PhoneMessages.phoneSettingsCardsRoom(), isOn: $appearance.cardsRoom)
+                    .labelsHidden().tint(PhoneTheme.accent)
+                    .focusable().focused($roomFocused)
+                    .onKeyPress(.return) { appearance.cardsRoom.toggle(); return .handled }
+                    .onKeyPress(.space) { appearance.cardsRoom.toggle(); return .handled }
+                    .onKeyPress(.upArrow) {
+                        if appearance.pencilSeen { pencilFocused = true } else if appearance.foldSeen { foldFocused = true }
+                        else { swipeFocused = true }
+                        return .handled
+                    }
+                    .overlay { if roomFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+                    .accessibilityIdentifier("phone-cards-room")
+            }
+            .padding(.top, PhoneTheme.space3)
+            Text(PhoneMessages.phoneSettingsCardsRoomScope(device: label))
+                .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("phone-cards-room-scope")
         }
     }
 
@@ -669,9 +702,9 @@ struct PhoneSettingsSheet: View {
                     .onKeyPress(.space) { appearance.swipeToDecide.toggle(); return .handled }
                     .onKeyPress(.upArrow) { languageFocused = true; return .handled }
                     .onKeyPress(.downArrow) {
-                        if appearance.foldSeen { foldFocused = true; return .handled }
-                        guard appearance.pencilSeen else { return .ignored }
-                        pencilFocused = true; return .handled
+                        if appearance.foldSeen { foldFocused = true } else if appearance.pencilSeen { pencilFocused = true }
+                        else { roomFocused = true }
+                        return .handled
                     }
                     .overlay { if swipeFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-swipe-to-decide")

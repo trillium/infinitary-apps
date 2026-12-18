@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b05587058ed0bc04"
+    "067337ed2a43ee44"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -104,6 +104,7 @@ Com dois projetos ou mais, **Filtro** à direita da barra superior foca o celula
 Quando seus painéis estão ativados, uma quarta aba, **Painéis**, mostra todos eles, um embaixo do outro.
 No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
 Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
+Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 

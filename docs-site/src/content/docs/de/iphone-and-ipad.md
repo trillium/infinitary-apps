@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b05587058ed0bc04"
+    "067337ed2a43ee44"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -104,6 +104,7 @@ Ab zwei Projekten konzentriert **Filter** rechts in der oberen Leiste das Telefo
 Wenn deine Panels eingeschaltet sind, zeigt ein vierter Tab, **Panels**, sie untereinander.
 Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile unter der Karte und das Nachrichtenfeld aus, sodass die Karte den Bildschirm füllt.
 Scrolle ein Stück zurück nach oben oder zieh am Anfang der Karte nach unten, um sie zurückzuholen.
+Damit sie stehen bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
 

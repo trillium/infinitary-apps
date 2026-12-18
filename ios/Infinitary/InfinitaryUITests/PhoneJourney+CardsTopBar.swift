@@ -79,8 +79,10 @@ extension PhoneJourney {
     /// we scroll down" and the left/right options too.
     /// On the long card at its top, with a draft in the message box: a drag reading further down takes Settings, the
     /// tab strip, the count and the message box away while the card grows into their room and keeps its own bar; a short
-    /// drag back up brings each back, pressable, with the draft; Command-2 shows Tasks with its bar and Command-1 Home
-    /// with its bars; and Shift-Command-] or a swipe to the short neighbour shows it with the bars.
+    /// drag back up brings each back, pressable, with the draft, and so does a pull past the top of the thread, which fits
+    /// whole, after reading down again; Command-2 shows Tasks with its bar and Command-1 Home
+    /// with its bars; Shift-Command-] or a swipe to the short neighbour shows it with the bars; and with More room for
+    /// cards turned off, reading down keeps them.
     private func recedingBarsProblems(shortTitle: String) async throws -> [String] {
         var problems: [String] = []
         let say = { (words: String) in problems.append("6 receding bars: \(words)") }
@@ -93,15 +95,21 @@ extension PhoneJourney {
             ("Settings", app.buttons["phone-settings"]), ("the Home tab", app.buttons["tab-home"]),
             ("the count", app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch),
             ("the message box", field)]
-        func barsShow(_ when: String) {
+        // Each look starts from the state the one before it found, so the step ends at the first look that finds the
+        // bars in the wrong place, before every later wait runs out in turn.
+        func barsShow(_ when: String) -> Bool {
+            let found = problems.count
             if !receded.waitForAbsence(timeout: 10) { say("the bars stayed away \(when)") }
             for bar in bars where !(bar.element.waitForPresence(timeout: 10) && waitForPhonePress(bar.element)) {
                 say("\(bar.name) cannot be pressed \(when)")
             }
+            return problems.count == found
         }
-        func barsGone(_ when: String) {
+        func barsGone(_ when: String) -> Bool {
+            let found = problems.count
             if !receded.waitForPresence(timeout: 10) { say("the message box stayed in view \(when)") }
             for bar in bars where bar.element.exists && bar.element.isHittable { say("\(bar.name) still shows \(when)") }
+            return problems.count == found
         }
 
         let draft = "Check the harbour lights first"
@@ -109,11 +117,11 @@ extension PhoneJourney {
         tapOnPhone(app.buttons["dismiss-phone-keyboard"])
         XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10), app.debugDescription)
         settleCardScroll(scroll, body: body, up: false)
-        barsShow("at rest")
+        guard barsShow("at rest") else { return problems }
         let restHeight = cardFrame.frame.height
 
         dragPhoneCard(scroll, by: -160, in: app)
-        barsGone("after reading further down")
+        guard barsGone("after reading further down") else { return problems }
         let grown = cardFrame.frame.height - restHeight
         // The top bar alone is 44 points or more, the message box with its last turn more again.
         if grown < 88 { say(String(format: "the card grew %.1f pt into the room the bars left", grown)) }
@@ -121,39 +129,72 @@ extension PhoneJourney {
         picture("top-bar 6 bars receded")
         // The release note's hero pair: the card under the status bar with the bars away, in both appearances.
         try await appearances("bars-receded-hero", showing: app.buttons["put-aside-card"])
-        barsGone("after the appearances changed")
+        guard barsGone("after the appearances changed") else { return problems }
 
         dragPhoneCard(scroll, by: 60, in: app)
-        barsShow("after a short drag back up")
+        guard barsShow("after a short drag back up") else { return problems }
         if field.value as? String != draft { say("the message box came back holding \(String(describing: field.value))") }
         picture("top-bar 6 bars back")
 
+        // The thread fits whole, so no scroll of its own can bring the bars back: while they are away it bounces, and a
+        // pull past its top brings them back.
         dragPhoneCard(scroll, by: -160, in: app)
-        barsGone("before Command-2")
+        guard barsGone("before turning to the thread") else { return problems }
+        try await pressPhoneKey("\\", modifiers: .command, in: app)
+        let thread = app.scrollViews["card-thread"].firstMatch
+        guard thread.waitForPresence(timeout: 10) else { say("Command-\\ never turned to the thread"); return problems }
+        guard barsGone("on the thread") else { return problems }
+        dragPhoneCard(thread, by: 60, in: app)
+        guard barsShow("after a pull past the thread's top") else { return problems }
+        try await pressPhoneKey("\\", modifiers: .command, in: app)
+        XCTAssertTrue(thread.waitForAbsence(timeout: 10), app.debugDescription)
+
+        dragPhoneCard(scroll, by: -160, in: app)
+        guard barsGone("before Command-2") else { return problems }
         try await pressPhoneKey("2", modifiers: .command, in: app)
         let tasksTab = app.buttons["tab-tasks"]
         if waitForPhonePredicate(NSPredicate(format: "selected == true"), object: tasksTab, timeout: 10) != .completed {
             say("Command-2 left Tasks unshown or its tab strip away")
         }
         try await pressPhoneKey("1", modifiers: .command, in: app)
-        barsShow("back on Home after Command-1")
+        guard barsShow("back on Home after Command-1") else { return problems }
 
         // The chevrons' keys still turn the page while the chevrons stand back, and the card they bring shows the bars.
         let longTitle = app.staticTexts["card-title"].label
         dragPhoneCard(scroll, by: -160, in: app)
-        barsGone("before Shift-Command-]")
+        guard barsGone("before Shift-Command-]") else { return problems }
         try await pressPhoneKey("]", modifiers: [.command, .shift], in: app)
         if !cardHeading(shortTitle).waitForPresence(timeout: 10) { say("Shift-Command-] never showed the short neighbour") }
-        barsShow("after Shift-Command-] to the neighbour")
+        guard barsShow("after Shift-Command-] to the neighbour") else { return problems }
         try await pressPhoneKey("[", modifiers: [.command, .shift], in: app)
         XCTAssertTrue(cardHeading(longTitle).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()
 
         dragPhoneCard(scroll, by: -160, in: app)
-        barsGone("before the swipe to the neighbour")
+        guard barsGone("before the swipe to the neighbour") else { return problems }
         swipeRowLeft(from: scroll)
         if !cardHeading(shortTitle).waitForPresence(timeout: 10) { say("the swipe never showed the short neighbour") }
-        barsShow("on the short neighbour")
+        guard barsShow("on the short neighbour") else { return problems }
+
+        // The fork's rule puts the feature behind More room for cards, which ships on: turned off, reading the long card
+        // down keeps every bar where it stood.
+        tapOnPhone(app.buttons["phone-settings"])
+        let appearanceRow = app.buttons["phone-settings-appearance"]
+        XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(appearanceRow)
+        let room = app.switches["phone-cards-room"].firstMatch
+        XCTAssertTrue(room.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(room)
+        if waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: room, timeout: 10) != .completed {
+            say("More room for cards did not turn off")
+        }
+        closeComputerDetails()
+        cardHeading(shortTitle).swipeRight()
+        if !cardHeading(longTitle).waitForPresence(timeout: 10) { cardHeading(shortTitle).swipeLeft() }
+        XCTAssertTrue(cardHeading(longTitle).waitForPresence(timeout: 10), app.debugDescription)
+        waitForShownBodyRevealed()
+        dragPhoneCard(scroll, by: -160, in: app)
+        _ = barsShow("after reading down with More room for cards off")
         return problems
     }
 

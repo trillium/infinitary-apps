@@ -622,6 +622,8 @@
   "phoneSettingsBackTo": "Back to {place}",
   "phoneSettingsCapabilityFull": "Answers cards, sends messages and controls tasks on your computer.",
   "phoneSettingsCapabilityRead": "Reads cards, Activity and tasks. {update}",
+  "phoneSettingsCardsRoom": "More room for cards",
+  "phoneSettingsCardsRoomScope": "On an iPhone, scrolling a card down hides the top bar, the arrows and the message box until you scroll back up, and Swipe to decide shows no card edges above the card. Set on this {device} only.",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "Conversation stays on your computer.",
   "phoneSettingsCrewGrouping": "Group crew animation by project",

@@ -3683,6 +3683,8 @@
     <string name="phoneSettingsBackTo">%1$s に戻る</string>
     <string name="phoneSettingsCapabilityFull">コンピューター上のカードに答え、メッセージを送信し、タスクを操作します。</string>
     <string name="phoneSettingsCapabilityRead">カード、アクティビティ、タスクを読み込みます。%1$s</string>
+    <string name="phoneSettingsCardsRoom">カードの表示領域を広げる</string>
+    <string name="phoneSettingsCardsRoomScope">iPhone では、カードを下にスクロールすると、上にスクロールし直すまで上部のバー、矢印、メッセージ欄が隠れます。スワイプで決定では、カードの上に他のカードの縁が表示されません。この %1$s でのみ設定されます。</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">会話はコンピューターに残ります。</string>
     <string name="phoneSettingsCrewGrouping">乗組員のアニメーションをプロジェクトごとにまとめる</string>

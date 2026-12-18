@@ -3300,6 +3300,8 @@
 "phoneSettingsBackTo" = "Zurück zu %1$@";
 "phoneSettingsCapabilityFull" = "Beantwortet Karten, sendet Nachrichten und steuert Aufgaben auf deinem Computer.";
 "phoneSettingsCapabilityRead" = "Liest Karten, Aktivität und Aufgaben. %1$@";
+"phoneSettingsCardsRoom" = "Mehr Platz für Karten";
+"phoneSettingsCardsRoomScope" = "Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile und das Nachrichtenfeld aus, bis du wieder nach oben scrollst, und Wischen zum Entscheiden zeigt keine Kartenkanten über der Karte. Nur auf diesem %1$@ eingestellt.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Die Unterhaltung bleibt auf deinem Computer.";
 "phoneSettingsCrewGrouping" = "Crew-Animation nach Projekt gruppieren";

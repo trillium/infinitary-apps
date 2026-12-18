@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "b05587058ed0bc04"
+    "067337ed2a43ee44"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -104,6 +104,7 @@ La barre du haut comporte **Accueil**, **Tâches** et **Activité**.
 Quand vos panneaux sont activés, un quatrième onglet, **Panneaux**, les affiche les uns sous les autres.
 Sur un iPhone, faire défiler une carte vers le bas masque la barre du haut, les flèches sous la carte et la zone de message, pour que la carte occupe l’écran.
 Faites défiler un peu vers le haut, ou tirez vers le bas en haut de la carte, pour les faire revenir.
+Pour les garder en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
 
 ## Balayer pour décider {#swipe-to-decide}
 

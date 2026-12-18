@@ -28,6 +28,8 @@ import UIKit
     private(set) var pencilSeen: Bool
     /// INF-9611: Swipe to decide (`PhoneSwipeToDecide`), off by default, saved on this device only.
     var swipeToDecide: Bool { didSet { PhoneSwipeToDecide.save(swipeToDecide) } }
+    /// FORK-734: More room for cards (`PhoneCardsRoom`), on until the person turns it off, saved on this device only.
+    var cardsRoom: Bool { didSet { PhoneCardsRoom.save(cardsRoom) } }
 
     init() {
         look = PhoneLook.saved()
@@ -41,6 +43,7 @@ import UIKit
         pencilTop = PhonePencilTop.saved()
         pencilSeen = PhonePencilTop.pencilSeen()
         swipeToDecide = PhoneSwipeToDecide.saved()
+        cardsRoom = PhoneCardsRoom.saved()
         duoPanelsShown = UserDefaults.standard.bool(forKey: Self.duoPanelsKey)
     }
 

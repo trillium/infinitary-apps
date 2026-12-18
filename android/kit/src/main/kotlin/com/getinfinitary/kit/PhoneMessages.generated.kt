@@ -3432,6 +3432,8 @@ object PhoneMessages {
     fun `phoneSettingsBackTo`(`place`: String): String = PhoneWords.format("phoneSettingsBackTo", listOf(`place`))
     fun `phoneSettingsCapabilityFull`(): String = PhoneWords.format("phoneSettingsCapabilityFull", listOf())
     fun `phoneSettingsCapabilityRead`(`update`: String): String = PhoneWords.format("phoneSettingsCapabilityRead", listOf(`update`))
+    fun `phoneSettingsCardsRoom`(): String = PhoneWords.format("phoneSettingsCardsRoom", listOf())
+    fun `phoneSettingsCardsRoomScope`(`device`: String): String = PhoneWords.format("phoneSettingsCardsRoomScope", listOf(`device`))
     fun `phoneSettingsComputerSummary`(`computer`: String, `reach`: String): String = PhoneWords.format("phoneSettingsComputerSummary", listOf(`computer`, `reach`))
     fun `phoneSettingsConversationStays`(): String = PhoneWords.format("phoneSettingsConversationStays", listOf())
     fun `phoneSettingsCrewGrouping`(): String = PhoneWords.format("phoneSettingsCrewGrouping", listOf())

@@ -179,12 +179,14 @@ struct PhoneCardDeckSlot: Identifiable {
     }
 }
 
-/// Positions a card behind the shown card in the deck at `peekScale` from its top, hidden under it, growing as the top
-/// card moves (FORK-734: no edge peeks above the shown card). Kept non-interactive and hidden from accessibility so only
-/// the shown card's controls are reachable.
+/// Positions a card behind the shown card in the deck at `peekScale` from its top, growing as the top card moves. With
+/// More room for cards on (`PhoneCardsRoom`, FORK-734) it waits hidden under the shown card; off, its edge peeks
+/// `peekPt` above the card in front of it and rises as the top card moves. Kept non-interactive and hidden from
+/// accessibility so only the shown card's controls are reachable.
 struct PhoneCardDeckBehind: ViewModifier {
     let deck: PhoneCardDeckState
     let depth: Int
+    let peeks: Bool
 
     func body(content: Content) -> some View {
         let advance = deck.resisted ? 0 : deck.progress
@@ -192,6 +194,7 @@ struct PhoneCardDeckBehind: ViewModifier {
         let scale = 1 - (1 - PhoneSwipeDecideMotion.peekScale) * effective
         content
             .scaleEffect(scale, anchor: .top)
+            .offset(y: peeks ? -PhoneSwipeDecideMotion.peekPt * effective : 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
@@ -203,12 +206,13 @@ struct PhoneCardDeckEdge: View {
     let row: PhoneCardRow
     let deck: PhoneCardDeckState
     let depth: Int
+    let peeks: Bool
 
     var body: some View {
         Color.clear
             .frame(maxWidth: .infinity, minHeight: 0, maxHeight: max(row.height, 1))
             .phoneCardSurface()
-            .modifier(PhoneCardDeckBehind(deck: deck, depth: depth))
+            .modifier(PhoneCardDeckBehind(deck: deck, depth: depth, peeks: peeks))
     }
 }
 
@@ -223,6 +227,7 @@ struct PhoneCardDeckPlace: ViewModifier {
     let row: PhoneCardRow
     let depth: Int
     let reduceMotion: Bool
+    let peeks: Bool
     let rightToLeft: Bool
     @State private var cardSize: CGSize = .zero
 
@@ -270,6 +275,7 @@ struct PhoneCardDeckPlace: ViewModifier {
             .opacity(shown ? deck.tapOpacity : 1)
             .offset(x: moves ? deck.offset : 0, y: moves ? deck.offsetY : 0)
             .scaleEffect(1 - (1 - PhoneSwipeDecideMotion.peekScale) * effective, anchor: .top)
+            .offset(y: peeks ? -PhoneSwipeDecideMotion.peekPt * effective : 0)
             .allowsHitTesting(shown)
             .accessibilityHidden(!shown)
 

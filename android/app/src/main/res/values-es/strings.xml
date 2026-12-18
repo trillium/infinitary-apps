@@ -3937,6 +3937,8 @@
     <string name="phoneSettingsBackTo">Volver a %1$s</string>
     <string name="phoneSettingsCapabilityFull">Responde tarjetas, envía mensajes y controla tareas en tu computadora.</string>
     <string name="phoneSettingsCapabilityRead">Lee tarjetas, Actividad y tareas. %1$s</string>
+    <string name="phoneSettingsCardsRoom">Más espacio para las tarjetas</string>
+    <string name="phoneSettingsCardsRoomScope">En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas y el cuadro de mensaje hasta que vuelves a subir, y Deslizar para decidir no muestra bordes de tarjetas sobre la tarjeta. Solo se aplica en este %1$s.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">La conversación se queda en tu computadora.</string>
     <string name="phoneSettingsCrewGrouping">Agrupar la animación de la tripulación por proyecto</string>

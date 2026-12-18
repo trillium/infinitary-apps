@@ -101,9 +101,10 @@ extension EnvironmentValues {
     @ObservationIgnored private var bars = PhoneBarsRecede()
     /// The bars' move, none under Reduce Motion, where they leave and return at once.
     @ObservationIgnored var barsMotion: Animation? = .snappy
-    /// The bars stand back. The keyboard, the message box's focus and a held throw's reason in the strip's place keep
-    /// them, whatever the scroll said.
-    var barsAway: Bool { barsRecede && barsReceded && !keyboardUp && !composerFocused && swipeReason == nil }
+    /// The bars stand back. The keyboard and the message box's focus keep them, whatever the scroll said. A held throw's
+    /// reason does not: it shows over the card's top instead (`PhoneCards`), since bars coming back mid-drag would move
+    /// and shorten the card under the finger.
+    var barsAway: Bool { barsRecede && barsReceded && !keyboardUp && !composerFocused }
 
     func readBars(_ reading: PhoneBarsRecede.Reading) {
         guard barsRecede else { return }
@@ -307,10 +308,12 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var takesWorkspaceKeys: Bool {
         takesPanelKeys || takesTailscaleOfferKeys
     }
-    /// FORK-734: Home's bars recede in one column on a phone-sized window, compact one way or both. A window regular both
-    /// ways, an iPad's, has room for them, and VoiceOver moves its focus by scrolling, so its bars stay.
+    /// FORK-734: Home's bars recede in one column on a phone-sized window, compact one way or both, while More room for
+    /// cards is on. A window regular both ways, an iPad's, has room for them, and VoiceOver moves its focus by scrolling,
+    /// so its bars stay.
     private var barsRecede: Bool {
         shown == .home && pages == .column && !(horizontalSize == .regular && verticalSize == .regular) && !voiceOver
+            && (appearance?.cardsRoom ?? true)
     }
     private func togglePanels() {
         panelKeySelected = false

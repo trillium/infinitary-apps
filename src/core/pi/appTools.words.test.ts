@@ -233,13 +233,14 @@ describe("app_change on the captain's words", () => {
 
   it("says no sign-in started when neither a provider nor an account was named", async () => {
     const { run, arrived } = setup();
-    await run({
+    const answer = await run({
       action: "account-sign-in",
       value: {},
       evidence: "sign in",
       from: "turn",
     });
     expect(arrived.at(-1)).toMatchObject({ arrival: {} });
+    expect(answer).toContain("no sign-in started");
   });
 
   it("refuses a card's own button as words and says why", async () => {

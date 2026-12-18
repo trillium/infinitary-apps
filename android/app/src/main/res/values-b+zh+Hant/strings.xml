@@ -4648,8 +4648,6 @@
     <string name="settingsAddRepositoryNew">新增存放庫</string>
     <string name="settingsAddRepositoryNext">在這裡加入的存放庫會成為 %2$s 的一部分，它的任務使用任務編號前綴 %1$s。</string>
     <string name="settingsAddRepositoryTitle">加入存放庫</string>
-    <string name="settingsAppearanceCardExport">允許代理將卡片匯出為頁面</string>
-    <string name="settingsAppearanceCardExportDescription">大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。</string>
     <string name="settingsAppearanceCardFull">全寬</string>
     <string name="settingsAppearanceCardMaximized">最大化</string>
     <string name="settingsAppearanceCardSize">預設卡片大小</string>
@@ -4892,6 +4890,8 @@
     <string name="settingsBudgetTitle">%1$s 的支出預算</string>
     <string name="settingsBudgetWeek">每週</string>
     <string name="settingsBudgetWindow">預算</string>
+    <string name="settingsCardExport">允許代理將卡片匯出為頁面</string>
+    <string name="settingsCardExportDescription">大副與船員可以把一張卡片寫成單一網頁,用於傳送或保存。關閉後所有匯出都會被拒絕。</string>
     <string name="settingsClaudePolicyAutoMode">自動模式</string>
     <string name="settingsClaudePolicyCrew">Claude 船員</string>
     <string name="settingsClaudePolicyCrewAuto">由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。</string>

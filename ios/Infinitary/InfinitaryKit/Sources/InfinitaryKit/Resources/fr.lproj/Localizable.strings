@@ -4103,8 +4103,6 @@
 "settingsAddRepositoryNew" = "Nouveau dépôt";
 "settingsAddRepositoryNext" = "Un dépôt ajouté ici rejoint %2$@, et ses tâches prennent la clé des tâches %1$@.";
 "settingsAddRepositoryTitle" = "Ajouter un dépôt";
-"settingsAppearanceCardExport" = "Laisser les agents exporter une carte en page";
-"settingsAppearanceCardExportDescription" = "Le second et l'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.";
 "settingsAppearanceCardFull" = "Pleine";
 "settingsAppearanceCardMaximized" = "Agrandie";
 "settingsAppearanceCardSize" = "Taille des cartes par défaut";
@@ -4338,6 +4336,8 @@
 "settingsBudgetTitle" = "Budget de dépenses pour %1$@";
 "settingsBudgetWeek" = "Semaine";
 "settingsBudgetWindow" = "Budget";
+"settingsCardExport" = "Laisser les agents exporter une carte en page";
+"settingsCardExportDescription" = "Le second et l'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.";
 "settingsClaudePolicyAutoMode" = "Mode automatique";
 "settingsClaudePolicyCrew" = "Équipiers Claude";
 "settingsClaudePolicyCrewAuto" = "Ils travaillent dans le mode automatique de Claude Code, car la politique désactive le contournement des autorisations. Le propre vérificateur de Claude Code contrôle chaque action, et une action qu’il retient en attente d’un oui ne s’exécute pas.";

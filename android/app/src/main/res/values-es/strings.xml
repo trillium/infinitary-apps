@@ -5010,8 +5010,6 @@
     <string name="settingsAddRepositoryNew">Nuevo repositorio</string>
     <string name="settingsAddRepositoryNext">Un repositorio agregado aquí se une a %2$s, y sus tareas llevan la clave de tareas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Agregar un repositorio</string>
-    <string name="settingsAppearanceCardExport">Permitir que los agentes exporten una tarjeta como página</string>
-    <string name="settingsAppearanceCardExportDescription">El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.</string>
     <string name="settingsAppearanceCardFull">Completa</string>
     <string name="settingsAppearanceCardMaximized">Maximizada</string>
     <string name="settingsAppearanceCardSize">Tamaño predeterminado de las tarjetas</string>
@@ -5260,6 +5258,8 @@
     <string name="settingsBudgetTitle">Presupuesto de gasto de %1$s</string>
     <string name="settingsBudgetWeek">Semana</string>
     <string name="settingsBudgetWindow">Presupuesto</string>
+    <string name="settingsCardExport">Permitir que los agentes exporten una tarjeta como página</string>
+    <string name="settingsCardExportDescription">El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.</string>
     <string name="settingsClaudePolicyAutoMode">Modo automático</string>
     <string name="settingsClaudePolicyCrew">Tripulantes de Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción, y una acción que retiene a la espera de un sí no se ejecuta.</string>

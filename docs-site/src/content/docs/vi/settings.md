@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "21247d4f1b41865d"
   "#appearance":
     "714c042280d2e32f"
   "#fonts":
@@ -59,6 +59,9 @@ Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
   Xem [Thuyền phó](/vi/the-first-mate/#talk-instead-of-typing).
 - **Bảng của bạn** gỡ xuống mọi bảng thuyền phó đã dựng cho bạn, và các bảng bạn đã thêm, cho đến khi bạn bật lại.
   Khi công tắc này tắt, hãy dùng danh sách bên dưới công tắc để gỡ bỏ một bảng của riêng bạn hoặc đã thêm mà không cần bật lại bảng.
+- **Cho phép tác tử xuất một thẻ thành trang** được bật sẵn.
+  Khi bật, thuyền phó và thủy thủ đoàn có thể ghi một thẻ, đang mở hay đã đóng, thành một trang web duy nhất để gửi hoặc lưu, với chữ, hình và các nút dưới dạng nhãn, và không có câu trả lời nào của bạn.
+  Khi tắt, mọi lần xuất đều bị từ chối.
 - **Giữ tệp làm việc của tác vụ đã đóng** đặt thời gian giữ bằng chứng, thư mục tạm và tệp nháp của một thủy thủ sau khi tác vụ của nó đóng lại: **Một tuần**, **30 ngày**, **90 ngày**, **Một năm** hoặc **Cho đến khi tôi xóa**.
   Thời gian dài hơn sẽ chuyển chúng vào thư mục Tệp làm việc đã giữ, tách riêng khỏi hồ sơ tác vụ, và xóa chúng khi hết thời gian.
   **Mở thư mục** hiện chúng, và **Xóa** xóa tất cả sau một câu hỏi; thời gian ngắn hơn sẽ cho biết nó xóa tệp của bao nhiêu tác vụ và hỏi trước.

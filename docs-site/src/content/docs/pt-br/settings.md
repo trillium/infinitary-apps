@@ -5,7 +5,7 @@ source:
   "#the-sections":
     "acc8f324980df860"
   "#general":
-    "dc60d6e31ea377f5"
+    "21247d4f1b41865d"
   "#appearance":
     "714c042280d2e32f"
   "#fonts":
@@ -58,6 +58,9 @@ Veja [Seus outros computadores](/pt-br/your-other-computers/).
   Desligado, ele deixa a tecla e o microfone para outros apps.
   Veja [O imediato](/pt-br/the-first-mate/#talk-instead-of-typing).
 - **Seus painéis** tira do ar todos os painéis que seu imediato criou para você, e os que você adicionou, até você ligá-lo de novo.
+- **Permitir que agentes exportem um cartão como página** vem ligado.
+  Deixa seu imediato e a tripulação escreverem um cartão, aberto ou fechado, como uma única página web para enviar ou guardar, com as palavras, as imagens e os botões como rótulos, e nada das suas respostas.
+  Desligado, toda exportação é recusada.
 - **Manter os arquivos de trabalho de uma tarefa fechada** define por quanto tempo as evidências, a pasta temporária e os rascunhos de um tripulante ficam depois que a tarefa fecha: **Uma semana**, **30 dias**, **90 dias**, **Um ano** ou **Até eu removê-los**.
   Um tempo maior os move para uma pasta de arquivos de trabalho mantidos, separada do registro da tarefa, e os exclui quando o tempo acaba.
   **Abrir pasta** mostra os arquivos, e **Remover** exclui todos depois de uma pergunta; um tempo menor diz de quantas tarefas exclui arquivos e pergunta antes.

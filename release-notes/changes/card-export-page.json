@@ -4,13 +4,15 @@
       "id": "card-export-page",
       "kind": "feature",
       "title": "Export one card as a page",
-      "body": "The crew can now write any card they raised, open or closed, as one self-contained web page you can send or keep. The page holds the card's title, who sent it, its words, pictures and drawings, and its buttons as labels with the suggested one marked and a line saying to answer in Infinitary. It follows the display's light or dark setting and loads nothing from the web. It never holds the thread, your typed answers, paths, models or accounts, and a card Infinitary itself raised is never exported. Settings, Appearance has a switch for it, on by default.",
+      "body": "The first mate and the crew can now write any card they or the first mate raised, open or closed, as one self-contained web page you can send or keep. The page holds the title, who sent it, its words, pictures and drawings, and its buttons as labels with the suggested one marked and a line saying to answer in Infinitary. It follows the display's light or dark setting and loads nothing from the web. It never holds the thread, your typed answers, paths, models or accounts, and a card Infinitary itself raised is never exported. Settings, General has a switch for it, on by default.",
       "area": "cards",
-      "noPicture": "A command the crew runs when asked; the page it writes is the result, and no app screen changes.",
-      "noDocsSite": "The docs site describes what a person does in the window; this is a command the crew runs when asked, documented in docs/card-export.md.",
+      "noPicture": "A switch among the General rows and a page the crew writes on request; neither is a view that makes a picture carry the change.",
       "provenance": {
         "origin": "change"
-      }
+      },
+      "docsSite": [
+        "settings"
+      ]
     }
   ]
 }

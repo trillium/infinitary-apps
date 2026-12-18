@@ -1446,7 +1446,11 @@ describe("the Secrets command's disposable operation proof", () => {
         tool: "export_card",
         argv: ["card-1", "--out", "page.html"],
         // The shell's own folder is where a relative path starts, which the host cannot know.
-        expected: { card_id: "card-1", out: join(process.cwd(), "page.html") },
+        expected: {
+          card_id: "card-1",
+          out: join(process.cwd(), "page.html"),
+          folder: process.cwd(),
+        },
       },
       {
         command: "infinitary-card-axi",

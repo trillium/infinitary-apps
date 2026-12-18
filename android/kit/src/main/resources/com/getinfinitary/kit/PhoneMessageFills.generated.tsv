@@ -4283,8 +4283,6 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
-settingsAppearanceCardExport		
-settingsAppearanceCardExportDescription		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		
@@ -4521,6 +4519,8 @@ settingsBudgetSpentWeek	amount,spent
 settingsBudgetTitle	account	
 settingsBudgetWeek		
 settingsBudgetWindow		
+settingsCardExport		
+settingsCardExportDescription		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
 settingsClaudePolicyCrewAuto		

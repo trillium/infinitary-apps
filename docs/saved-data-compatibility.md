@@ -502,8 +502,7 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
-Letting agents export a card as a page (`docs/card-export.md`, "The setting") is the `card-export` settings row, written only while it is off, so a profile with nothing saved reads on.
-The appearance it hands a view carries `cardExport` only for a view whose hello lists the `card-export-setting` change (`unreadLook`).
+Letting agents export a card as a page (`docs/card-export.md`, "The setting") is the home's `card-export` settings row, written only while it is off, so a profile with nothing saved reads on; it is no part of any look.
 The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 No stored key, event or reference changes.
 

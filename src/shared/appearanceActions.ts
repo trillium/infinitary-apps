@@ -11,7 +11,6 @@ import {
   washStrengthSchema,
 } from "./preferences";
 import {
-  cardExportValue,
   crewGroupingValue,
   crewModelNamesValue,
   newOpensCardsValue,
@@ -95,20 +94,6 @@ export const appearanceLines = {
     readValue: newOpensCardsValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `new count ${v.on ? "opens new cards" : "only counts"}`,
-  },
-  "card-export": {
-    fields: ["cardExport"],
-    area: "appearance",
-    tier: "asked",
-    change: "inf:settings:appearance:set",
-    current: "inf:settings:appearance:get",
-    value: z.strictObject({ on: z.boolean() }),
-    // i18n-exempt: served to the first mate, a model, never shown
-    line: "Whether agents may export a card as a page, when asked: on (the default) lets the first mate and the crew write one card, open or closed, as one self-contained page; off makes every export refuse and says it is turned off in Settings. It changes no card and writes nothing by itself.",
-    toRequest: (v, current) => [{ ...(current as Appearance), cardExport: v.on }],
-    readValue: cardExportValue,
-    // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `card export ${v.on ? "on" : "off"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

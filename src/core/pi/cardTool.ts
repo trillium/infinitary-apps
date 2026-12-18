@@ -1565,8 +1565,11 @@ export function exportCardToolDescription(mode?: AppToolWordsMode): string {
   ].join(" ");
 }
 
-/** export_card, shared by the Firstmate and every crewmate on both runtimes. */
-export function exportCardToolFor(mode?: AppToolWordsMode) {
+/**
+ * export_card on both runtimes. A crewmate's form may name the folder its shell is in, which the
+ * card command fills; the Firstmate's never does, so its pages stay inside its own folder.
+ */
+export function exportCardToolFor(mode?: AppToolWordsMode, shellFolder = true) {
   return crewmateTool({
     name: EXPORT_CARD_TOOL_NAME,
     // i18n-exempt: the tool's name, served to the model
@@ -1579,50 +1582,49 @@ export function exportCardToolFor(mode?: AppToolWordsMode) {
         // i18n-exempt: served to the model, never shown to a person
         description: "The .html file to write, inside your working folder",
       }),
-      folder: Type.Optional(
-        Type.String({
-          minLength: 1,
-          // i18n-exempt: served to the model, never shown to a person
-          description:
-            "The folder the file must land inside. The card command sets it to the folder your shell is in; leave it out otherwise.",
-        }),
-      ),
+      ...(shellFolder
+        ? {
+            folder: Type.Optional(
+              Type.String({
+                minLength: 1,
+                // i18n-exempt: served to the model, never shown to a person
+                description:
+                  "The folder the file must land inside. The card command sets it to the folder your shell is in; leave it out otherwise.",
+              }),
+            ),
+          }
+        : {}),
     }),
     bind: ({ onExportCard, cwd }) =>
       onExportCard &&
       (async (params, signal) => {
         // i18n-exempt: served to the model, never shown to a person
-        const folder = params.folder ?? cwd;
+        const named = shellFolder ? (params as { folder?: string }).folder : undefined;
+        const folder = named ?? cwd;
         if (!folder)
           throw new Error("This conversation has no working folder to write the page in.");
-        try {
-          return {
-            text: await exportCardTo(
-              (input) => callWithSignal(onExportCard, [input], signal),
-              { cardId: params.card_id, out: params.out },
-              folder,
-            ),
-          };
-        } catch (error) {
-          // The refusal's words name a shell; the tool's folder is the working folder.
-          if (params.folder === undefined && error instanceof Error)
+        return {
+          text: await exportCardTo(
+            (input) => callWithSignal(onExportCard, [input], signal),
+            { cardId: params.card_id, out: params.out },
+            folder,
             // i18n-exempt: served to the model, never shown to a person
-            throw new Error(
-              error.message.replace("the folder your shell is in", "your working folder"),
-            );
-          throw error;
-        }
+            named === undefined ? "your working folder" : undefined,
+          ),
+        };
       }),
   });
 }
 
 export const EXPORT_CARD_TOOL = exportCardToolFor("tools");
 
+const FIRSTMATE_EXPORT_CARD_TOOL = exportCardToolFor("tools", false);
+
 export function createExportCardTool(
   onExport: (input: { cardId: string }) => ExportedCardPage,
   cwd: string,
 ) {
-  return bindTool(EXPORT_CARD_TOOL, { onExportCard: onExport, cwd });
+  return bindTool(FIRSTMATE_EXPORT_CARD_TOOL, { onExportCard: onExport, cwd });
 }
 
 export const CLOSE_CARD_TOOL = closeCardToolFor("tools");

@@ -32,7 +32,7 @@ export function cardExport(deps: CardExportDeps): CardPageOfHome {
       if (deps.enabled && !deps.enabled())
         return {
           // i18n-exempt: this tool's answers are read by an agent, in English
-          text: "Card export is turned off in Settings, under Appearance. Ask the captain to turn it on.",
+          text: "Card export is turned off in Settings, under General. Ask the captain to turn it on.",
           refused: "refused",
         };
       // A closed card is drawn as the captain last saw it, as the client copy draws one.
@@ -76,13 +76,14 @@ export async function exportCardTo(
   ask: (input: ExportCardInput) => Promise<ExportedCardPage> | ExportedCardPage,
   input: ExportCardInput & { out: string },
   folder: string,
+  where?: string,
 ): Promise<string> {
-  const before = targetOf(input.out, folder);
+  const before = targetOf(input.out, folder, where);
   if (typeof before !== "string") throw new Error(before.text ?? "Refused.");
   const made = await ask({ cardId: input.cardId });
   // i18n-exempt: this tool's answers are read by an agent, in English
   if (made.html === undefined) throw new Error(made.text ?? "Refused.");
-  const target = writeClientCopyFile({ out: input.out, cwd: folder }, made.html);
+  const target = writeClientCopyFile({ out: input.out, cwd: folder, where }, made.html);
   if (typeof target !== "string") throw new Error(target.text ?? "Refused.");
   // i18n-exempt: this tool's answers are read by an agent, in English
   return `Wrote card ${input.cardId} as one page to ${target}.`;
@@ -96,8 +97,8 @@ export async function exportCardTo(
 export function startHomeCardExport(options: {
   cardStore: CardExportDeps["cards"];
   paths: AppPaths;
-  /** The look on disk: the Settings switch for card export, on unless turned off. */
-  settings: { getAppearance(): { cardExport?: boolean | undefined } };
+  /** The Settings switch for card export, held by the home. */
+  settings: { getCardExportEnabled(): boolean };
   host: { clientCopyStyle?: () => string; clientCopyFonts?: () => string };
   supervisor: {
     hostOps: { setCardExport(wired: CardPageOfHome & { folder: string }): void };
@@ -106,7 +107,7 @@ export function startHomeCardExport(options: {
   mkdirSync(options.paths.firstmateHomeDir, { recursive: true });
   options.supervisor.hostOps.setCardExport({
     ...cardExport({
-      enabled: () => options.settings.getAppearance().cardExport !== false,
+      enabled: () => options.settings.getCardExportEnabled(),
       cards: options.cardStore,
       paths: options.paths,
       style: () => options.host.clientCopyStyle?.() ?? "",

@@ -4289,8 +4289,6 @@ public enum PhoneMessages {
     public static func `settingsAddRepositoryNew`() -> String { PhoneWords.format("settingsAddRepositoryNew", []) }
     public static func `settingsAddRepositoryNext`(`key`: String, `project`: String) -> String { PhoneWords.format("settingsAddRepositoryNext", [`key`, `project`]) }
     public static func `settingsAddRepositoryTitle`() -> String { PhoneWords.format("settingsAddRepositoryTitle", []) }
-    public static func `settingsAppearanceCardExport`() -> String { PhoneWords.format("settingsAppearanceCardExport", []) }
-    public static func `settingsAppearanceCardExportDescription`() -> String { PhoneWords.format("settingsAppearanceCardExportDescription", []) }
     public static func `settingsAppearanceCardFull`() -> String { PhoneWords.format("settingsAppearanceCardFull", []) }
     public static func `settingsAppearanceCardMaximized`() -> String { PhoneWords.format("settingsAppearanceCardMaximized", []) }
     public static func `settingsAppearanceCardSize`() -> String { PhoneWords.format("settingsAppearanceCardSize", []) }
@@ -4527,6 +4525,8 @@ public enum PhoneMessages {
     public static func `settingsBudgetTitle`(`account`: String) -> String { PhoneWords.format("settingsBudgetTitle", [`account`]) }
     public static func `settingsBudgetWeek`() -> String { PhoneWords.format("settingsBudgetWeek", []) }
     public static func `settingsBudgetWindow`() -> String { PhoneWords.format("settingsBudgetWindow", []) }
+    public static func `settingsCardExport`() -> String { PhoneWords.format("settingsCardExport", []) }
+    public static func `settingsCardExportDescription`() -> String { PhoneWords.format("settingsCardExportDescription", []) }
     public static func `settingsClaudePolicyAutoMode`() -> String { PhoneWords.format("settingsClaudePolicyAutoMode", []) }
     public static func `settingsClaudePolicyCrew`() -> String { PhoneWords.format("settingsClaudePolicyCrew", []) }
     public static func `settingsClaudePolicyCrewAuto`() -> String { PhoneWords.format("settingsClaudePolicyCrewAuto", []) }
@@ -11625,8 +11625,6 @@ extension PhoneWords {
         "settingsAddRepositoryNew": [],
         "settingsAddRepositoryNext": ["key", "project"],
         "settingsAddRepositoryTitle": [],
-        "settingsAppearanceCardExport": [],
-        "settingsAppearanceCardExportDescription": [],
         "settingsAppearanceCardFull": [],
         "settingsAppearanceCardMaximized": [],
         "settingsAppearanceCardSize": [],
@@ -11863,6 +11861,8 @@ extension PhoneWords {
         "settingsBudgetTitle": ["account"],
         "settingsBudgetWeek": [],
         "settingsBudgetWindow": [],
+        "settingsCardExport": [],
+        "settingsCardExportDescription": [],
         "settingsClaudePolicyAutoMode": [],
         "settingsClaudePolicyCrew": [],
         "settingsClaudePolicyCrewAuto": [],

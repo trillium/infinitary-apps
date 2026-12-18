@@ -43,8 +43,6 @@ export const CARD_VIEW = contractChange("card-view");
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 /** "N new" beside the count of cards opening the new cards, in the look (`new-opens-cards.md`). */
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
-/** The card export switch in the look (`card-export-setting.md`). */
-export const CARD_EXPORT_SETTING = contractChange("card-export-setting");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

@@ -5191,8 +5191,6 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
-    <string name="settingsAppearanceCardExport">Разрешить агентам экспортировать карточку как страницу</string>
-    <string name="settingsAppearanceCardExportDescription">Первый помощник и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.</string>
     <string name="settingsAppearanceCardFull">Полный</string>
     <string name="settingsAppearanceCardMaximized">Развёрнутый</string>
     <string name="settingsAppearanceCardSize">Размер карточек по умолчанию</string>
@@ -5444,6 +5442,8 @@
     <string name="settingsBudgetTitle">Бюджет расходов для аккаунта %1$s</string>
     <string name="settingsBudgetWeek">Неделя</string>
     <string name="settingsBudgetWindow">Бюджет</string>
+    <string name="settingsCardExport">Разрешить агентам экспортировать карточку как страницу</string>
+    <string name="settingsCardExportDescription">Старпом и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.</string>
     <string name="settingsClaudePolicyAutoMode">Автоматический режим</string>
     <string name="settingsClaudePolicyCrew">Члены экипажа на Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Они работают в автоматическом режиме Claude Code, потому что политика отключает обход разрешений. Собственный проверяющий Claude Code оценивает каждое действие, а действие, которое он задерживает до согласия, не выполняется.</string>

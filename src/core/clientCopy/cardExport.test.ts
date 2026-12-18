@@ -13,11 +13,14 @@ import type { CardAnswer } from "@shared/cards";
 import { WORK_TOOL_REQUESTS } from "@shared/workTools";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { createExportCardTool } from "../pi/cardTool";
+import { createExportCardTool, EXPORT_CARD_TOOL } from "../pi/cardTool";
 import { piToolOf } from "../pi/toolSpec";
+import { bindTool } from "../session/tools";
+import { plainSettingsChannels } from "../settingsChannels";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
-import { cardExport, exportCardTo } from "./cardExport";
+import { SettingsStore } from "../storage/settingsStore";
+import { cardExport, exportCardTo, startHomeCardExport } from "./cardExport";
 import { buildExportedCard, exportedCardSchema, renderCardPage } from "./cardPage";
 
 /**
@@ -270,31 +273,52 @@ describe("the work request for a computer that runs work", () => {
 });
 
 describe("the Settings switch", () => {
-  it("lets a card export while on, and refuses every card while off", () => {
+  // The switch is the home's own setting, changed through the channel every window and the first
+  // mate's action send, so turning it off from any computer refuses every export at the home.
+  it("refuses every card once the home's setting is turned off, and exports again when it is turned on", () => {
     const db = openInMemoryDatabase();
     const cards = new CardStore(db);
     put(cards, "c1");
-    let on = true;
-    const page = cardExport({
-      cards,
-      paths: { crewmatesDir: "/none" } as never,
-      style: () => STYLE,
-      fonts: () => FONT,
-      enabled: () => on,
+    const settings = new SettingsStore(db);
+    const channels = plainSettingsChannels({ settings } as unknown as Parameters<
+      typeof plainSettingsChannels
+    >[0]);
+    let wired: { page(input: { cardId: string }): { html?: string; text?: string } } | undefined;
+    startHomeCardExport({
+      cardStore: cards,
+      paths: { firstmateHomeDir: scratchDir("card-export-home-") } as never,
+      settings,
+      host: { clientCopyStyle: () => STYLE, clientCopyFonts: () => FONT },
+      supervisor: {
+        hostOps: {
+          setCardExport: (made) => {
+            wired = made;
+          },
+        },
+      },
     });
-    expect(page.page({ cardId: "c1" }).html).toContain("<h1>");
-    on = false;
-    const refused = page.page({ cardId: "c1" });
-    expect(refused.html).toBeUndefined();
-    expect(refused.refused).toBe("refused");
-    expect(refused.text).toContain("turned off in Settings");
+    expect(channels["inf:settings:card-export:get"]()).toBe(true);
+    expect(wired?.page({ cardId: "c1" }).html).toContain("<h1>");
+    expect(channels["inf:settings:card-export:set"](false)).toBe(false);
+    const refused = wired?.page({ cardId: "c1" });
+    expect(refused?.html).toBeUndefined();
+    expect(refused?.text).toContain("turned off in Settings");
+    channels["inf:settings:card-export:set"](true);
+    expect(wired?.page({ cardId: "c1" }).html).toContain("<h1>");
   });
 });
 
 describe("the folder the tool writes inside", () => {
-  const run = async (params: Record<string, string>, cwd: string) => {
+  const run = async (
+    params: Record<string, string>,
+    cwd: string,
+    form: "crewmate" | "firstmate" = "crewmate",
+  ) => {
+    const onExport = () => ({ html: "<p>page</p>" });
     const tool = piToolOf(
-      createExportCardTool(() => ({ html: "<p>page</p>" }), cwd),
+      form === "firstmate"
+        ? createExportCardTool(onExport, cwd)
+        : bindTool(EXPORT_CARD_TOOL, { onExportCard: onExport, cwd }),
     ) as unknown as {
       execute(id: string, params: unknown): Promise<{ content: { text: string }[] }>;
     };
@@ -310,6 +334,21 @@ describe("the folder the tool writes inside", () => {
     );
     expect(done.content[0]?.text).toBe(`Wrote card c1 as one page to ${join(shell, "page.html")}.`);
     expect(readFileSync(join(shell, "page.html"), "utf8")).toBe("<p>page</p>");
+  });
+
+  it("keeps the first mate's pages inside its own folder, whatever folder a call names", async () => {
+    const own = realpathSync(scratchDir("card-export-firstmate-"));
+    const elsewhere = realpathSync(scratchDir("card-export-elsewhere-"));
+    await expect(
+      run(
+        { card_id: "c1", out: join(elsewhere, "page.html"), folder: elsewhere },
+        own,
+        "firstmate",
+      ),
+    ).rejects.toThrow("Write the copy inside your working folder.");
+    expect(() => readFileSync(join(elsewhere, "page.html"))).toThrow();
+    const done = await run({ card_id: "c1", out: join(own, "page.html") }, own, "firstmate");
+    expect(done.content[0]?.text).toContain(join(own, "page.html"));
   });
 
   it("refuses a file outside the working folder when no shell is named, in words that name that folder", async () => {

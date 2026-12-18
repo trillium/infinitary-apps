@@ -18,6 +18,7 @@ import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
+import { CardExportRow } from "./CardExportRow";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -669,6 +670,7 @@ export function GeneralTab() {
           }
         />
         <CrewActionsRow />
+        <CardExportRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}
         <KeptFilesRow remote={remote} purges={purges} />

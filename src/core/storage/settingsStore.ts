@@ -630,7 +630,6 @@ export class SettingsStore {
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
-      ...(this.get("card-export") === false ? { cardExport: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -704,7 +703,6 @@ export class SettingsStore {
       cardView,
       sideBySideViews,
       newOpensCards,
-      cardExport,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -736,8 +734,6 @@ export class SettingsStore {
     else this.remove("side-by-side-views");
     if (newOpensCards === false) this.set("new-opens-cards", false);
     else this.remove("new-opens-cards");
-    if (cardExport === false) this.set("card-export", false);
-    else this.remove("card-export");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");
@@ -939,6 +935,16 @@ export class SettingsStore {
   }
 
   /** Global instructions and skills for new crewmate sessions, off by default. */
+  /** Whether agents may export a card as a page: on unless the person turned it off (docs/card-export.md). */
+  getCardExportEnabled(): boolean {
+    return this.get("card-export") !== false;
+  }
+
+  setCardExportEnabled(enabled: boolean): void {
+    if (enabled) this.remove("card-export");
+    else this.set("card-export", false);
+  }
+
   getPersonalResourcesEnabled(): boolean {
     return this.get("personal-resources") === true;
   }

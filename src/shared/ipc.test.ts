@@ -784,6 +784,8 @@ describe("ipc contract", () => {
       "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
+      "inf:settings:card-export:get",
+      "inf:settings:card-export:set",
       "inf:settings:claude-tokens:change",
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",

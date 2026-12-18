@@ -3,7 +3,6 @@ import type { PanelSettingName } from "./panelSettingNames";
 import {
   ambientMusicValue,
   ambientPausedValue,
-  cardExportValue,
   costLimitValue,
   crewModelNamesValue,
   enabledValue,
@@ -52,7 +51,7 @@ const readable = {
   "window-size": { value: sizeValue },
   "crew-model-names": { value: crewModelNamesValue },
   "task-key-names": { value: taskKeyNamesValue },
-  "card-export": { value: cardExportValue },
+  "card-export": { value: enabledValue },
   // A momentary hush stays inside the window; a pause is saved, so it reads.
   "ambient-music": { value: (c) => ({ ...ambientMusicValue(c), ...ambientPausedValue(c) }) },
   notifications: { value: enabledValue },

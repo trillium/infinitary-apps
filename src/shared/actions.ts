@@ -55,22 +55,22 @@ import {
   type KnowledgeDirections,
   knowledgeDirectionChangeSchema,
 } from "./knowledge";
+import { modelPinLines } from "./modelPinActions";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
 import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
 import { AUTOMATIC_COMPUTER } from "./placement";
 import type { Appearance, Layout } from "./preferences";
 import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
+import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
 import { catalogEntry } from "./providers";
-import { type RoutingSettings, restoredPins } from "./quota";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
 import { remoteLoginAddressSchema, remoteLoginWords } from "./remoteLogin";
 import {
   type RepoView,
-  repoMoveTargetSchema,
   repoPolicyOutcome,
   repoPolicyPatchSchema,
   runsHereOnly,
@@ -88,6 +88,7 @@ import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
 import { withOptional } from "./withOptional";
+import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
@@ -394,6 +395,9 @@ export function runsOnDoneSaid(v: Record<string, unknown>): Said {
 }
 
 const actionLines = {
+  ...projectMoveLines,
+  ...modelPinLines,
+  ...wordsActLines,
   "project-setup": {
     area: "projects",
     tier: "hands",
@@ -465,33 +469,6 @@ const actionLines = {
   // Repositories join another project with their tasks, keys kept (INF-5005,
   // docs/fleet.md "Moving a repository to another project"): asked, through
   // the app's move card unless the captain's exact words named the move.
-  "project-move": {
-    area: "projects",
-    tier: "asked",
-    change: "inf:repos:move",
-    current: "inf:projects:list",
-    value: z.strictObject({
-      repoIds: z.array(z.string().min(1)).min(1),
-      project: repoMoveTargetSchema,
-    }),
-    line: "Move repositories (repoIds from the current projects) into another project: project is its task key, or {own:true} for a project of their own (one repository; key only when the captain chose one). Each keeps its name, folder and settings, and its tasks join with their keys; an emptied project leaves the list with its automations moving along. Combine projects this way, never by removing and adding back. Exact captain words apply; otherwise the app asks on its move card.",
-    toRequest: (v) => [v.repoIds, v.project],
-    readValue: (c) => ({
-      projects: (c as ProjectView[])
-        .filter((project) => !project.archived && (project.repos?.length ?? 0) > 0)
-        .map(({ key, name, repos }) => ({
-          key,
-          name,
-          repositories: (repos ?? []).map(({ id, name }) => ({ id, name })),
-        })),
-    }),
-    done: (v) => {
-      const moved = (v.repos as { name: string }[]).map((repo) => repo.name);
-      const names =
-        moved.length > 1 ? `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}` : moved[0];
-      return `Moved ${names} into ${(v.project as { name: string }).name}`;
-    },
-  },
   // A project of several repositories has a name of its own (INF-4220,
   // docs/fleet.md "Adding a repository to a project"); a project of one is
   // named with its repository through project-settings.
@@ -1385,36 +1362,6 @@ const actionLines = {
     readValue: (c) => ({ slots: c }),
     done: (v) => `crew slots reset for ${v.provider ?? "all providers"}`,
   },
-  "model-pins": {
-    fields: ["pins", "dormantPins"],
-    area: "intelligence",
-    tier: "asked",
-    change: "inf:settings:routing:set",
-    current: "inf:settings:routing:get",
-    value: z
-      .strictObject({
-        pins: z
-          .array(z.strictObject({ provider: z.string().min(1), id: z.string().min(1) }))
-          .optional(),
-        restore: z.literal(true).optional(),
-      })
-      .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
-        message: "model-pins takes pins, or restore alone",
-      }),
-    line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
-    toRequest: (v, c) => {
-      const routing = c as RoutingSettings;
-      if (v.restore !== true) return [{ ...routing, pins: v.pins }];
-      if (!routing.dormantPins?.length) throw new Error("No saved pins to restore.");
-      return [restoredPins(routing)];
-    },
-    readValue: (c) => ({
-      pins: (c as RoutingSettings).pins,
-      dormant: (c as RoutingSettings).dormantPins ?? [],
-    }),
-    done: (v) =>
-      `model pins ${(v.pins as { provider: string; id: string }[]).map((p) => `${p.provider}/${p.id}`).join(", ") || "cleared"}`,
-  },
   "decision-model": {
     fields: ["answerer"],
     area: "intelligence",
@@ -1610,22 +1557,6 @@ const actionLines = {
     toRequest: (v) => [v.enabled],
     readValue: enabledValue,
     done: (v) => `notifications ${v.enabled ? "on" : "off"}`,
-  },
-  // The captain's words carry their click's authority (primitives/app-actions.md,
-  // "Your words"); only their words or screen change it, never a program's.
-  "words-act-like-clicks": {
-    area: "general",
-    tier: "own-words",
-    change: "inf:settings:words-act:set",
-    current: "inf:settings:words-act:get",
-    value: z.strictObject({ enabled: z.boolean() }),
-    // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn on or off that the captain's own typed or dictated words run the Settings acts their click runs (your words act like your clicks), on the captain's own words only. On by default. Words that came through a connected program never turn it on or off.",
-    toRequest: (v) => [v.enabled],
-    reverse: (v) => ({ enabled: !v.enabled }),
-    readValue: enabledValue,
-    // i18n-exempt: activity trail line, fork-only
-    done: (v) => `your words ${v.enabled ? "act" : "no longer act"} like your clicks`,
   },
   runbook: {
     area: "intelligence",

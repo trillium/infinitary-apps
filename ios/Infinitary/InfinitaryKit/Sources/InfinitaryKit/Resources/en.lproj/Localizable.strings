@@ -2699,6 +2699,7 @@
 "panelChangeFirstmateAccount" = "The first mate's account";
 "panelChangeFirstmateModel" = "The first mate's model";
 "panelChangeFont" = "Fonts";
+"panelChangeHats" = "Cursorless hats settings";
 "panelChangeHomeMoveCancel" = "Cancel a move of the record";
 "panelChangeHomeOnly" = "%1$@ stays with the computer your first mate runs on. Change it in Infinitary's window there. Nothing was changed.";
 "panelChangeInboxLink" = "Link an inbox";

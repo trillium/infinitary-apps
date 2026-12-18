@@ -2699,6 +2699,7 @@
 "panelChangeFirstmateAccount" = "La cuenta del primer oficial";
 "panelChangeFirstmateModel" = "El modelo del primer oficial";
 "panelChangeFont" = "Fuentes";
+"panelChangeHats" = "Ajustes de los sombreros de Cursorless";
 "panelChangeHomeMoveCancel" = "Cancelar un traslado del registro";
 "panelChangeHomeOnly" = "%1$@ pertenece al ordenador donde se ejecuta tu primer oficial. Cámbialo en la ventana de Infinitary de ese ordenador. No se cambió nada.";
 "panelChangeInboxLink" = "Vincular una bandeja de entrada";

@@ -2807,6 +2807,7 @@ object PhoneMessages {
     fun `panelChangeFirstmateAccount`(): String = PhoneWords.format("panelChangeFirstmateAccount", listOf())
     fun `panelChangeFirstmateModel`(): String = PhoneWords.format("panelChangeFirstmateModel", listOf())
     fun `panelChangeFont`(): String = PhoneWords.format("panelChangeFont", listOf())
+    fun `panelChangeHats`(): String = PhoneWords.format("panelChangeHats", listOf())
     fun `panelChangeHomeMoveCancel`(): String = PhoneWords.format("panelChangeHomeMoveCancel", listOf())
     fun `panelChangeHomeOnly`(`setting`: String): String = PhoneWords.format("panelChangeHomeOnly", listOf(`setting`))
     fun `panelChangeInboxLink`(): String = PhoneWords.format("panelChangeInboxLink", listOf())

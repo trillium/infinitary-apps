@@ -2699,6 +2699,7 @@
 "panelChangeFirstmateAccount" = "Аккаунт старпома";
 "panelChangeFirstmateModel" = "Модель старпома";
 "panelChangeFont" = "Шрифты";
+"panelChangeHats" = "Настройки шляп Cursorless";
 "panelChangeHomeMoveCancel" = "Отменить перенос журнала";
 "panelChangeHomeOnly" = "%1$@ относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.";
 "panelChangeInboxLink" = "Создать ссылку на команду Infinitary";

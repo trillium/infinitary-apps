@@ -2699,6 +2699,7 @@
 "panelChangeFirstmateAccount" = "A conta do imediato";
 "panelChangeFirstmateModel" = "O modelo do imediato";
 "panelChangeFont" = "Fontes";
+"panelChangeHats" = "Configurações dos chapéus do Cursorless";
 "panelChangeHomeMoveCancel" = "Cancelar uma mudança do registro";
 "panelChangeHomeOnly" = "%1$@ fica no computador onde seu imediato roda. Altere na janela do Infinitary nesse computador. Nada foi alterado.";
 "panelChangeInboxLink" = "Vincular uma caixa de entrada";

@@ -33,6 +33,8 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
+    if (channel === "inf:integrations:list")
+      return { integrations: [{ id: "github", secrets: [{ name: "token" }] }, { id: "slack" }] };
     if (channel === "inf:accounts:list") return [{ id: "acct-1", provider: "openai-codex" }];
     if (channel === "inf:devices:list")
       return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
@@ -44,6 +46,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   }) as unknown as CoreDispatch;
   const arrived: { action: string; target: string; arrival?: unknown }[] = [];
   const cards: string[] = [];
+  const offers: { title: string; label: string; paragraphs: string[] }[] = [];
   const window = { opened: true, unknown: false };
   const lastAct = {
     current: undefined as
@@ -52,12 +55,14 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   };
   const tools = createAppTools({
     dispatch,
-    handover: (target) => {
+    handover: (target, offer) => {
       cards.push(String(target));
+      offers.push(offer);
       return "card";
     },
     arrive: async (target, offer, facts) => {
       arrived.push({ action: facts.action, target: String(target), arrival: offer.arrival });
+      offers.push(offer);
       if (window.unknown)
         return { opened: false, message: "The window did not answer.", unknown: true };
       return window.opened
@@ -77,7 +82,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   if (!change) throw new Error("Missing app_change");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
-  return { calls, arrived, cards, lastAct, window, run, workOn: () => workOn };
+  return { calls, arrived, cards, offers, lastAct, window, run, workOn: () => workOn };
 }
 const turnOff = {
   action: "device-ability" as ActionName,
@@ -240,7 +245,69 @@ describe("app_change on the captain's words", () => {
       from: "turn",
     });
     expect(arrived.at(-1)).toMatchObject({ arrival: {} });
-    expect(answer).toContain("no sign-in started");
+    expect(answer).toContain(
+      "No sign-in started: no provider or account was named. Ask the captain which",
+    );
+    expect(answer).not.toContain("Open Settings → Intelligence; no provider");
+  });
+
+  it("files a plain card that only opens Settings when neither was named and no window took it", async () => {
+    const { run, window, offers, cards } = setup();
+    window.opened = false;
+    const answer = await run({
+      action: "account-sign-in",
+      value: {},
+      evidence: "sign in",
+      from: "turn",
+    });
+    expect(cards).toEqual(["subscriptions"]);
+    const card = offers.at(-1);
+    expect(card?.title).toBe("Add or sign in to an account");
+    expect(card?.label).toBe("Open Settings");
+    expect(card?.paragraphs.join(" ")).toContain("No sign-in started");
+    expect(answer).toContain("Ask the captain which provider to add");
+  });
+
+  it("opens the named key's box on arrival, refuses one it does not know and says which is missing when none is named", async () => {
+    const { run, arrived } = setup();
+    await run({
+      action: "integration-key",
+      value: { id: "github" },
+      evidence: "enter the GitHub key",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({
+      arrival: { section: "integrations", item: "key:github" },
+    });
+    await run({
+      action: "decision-key",
+      value: { model: "jev" },
+      evidence: "enter the Jev key",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({ arrival: { item: "decision-key:jev" } });
+    await run({
+      action: "custom-connection",
+      value: {},
+      evidence: "add a custom connection",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({ arrival: { item: "custom-connection" } });
+    const unkeyed = await run({
+      action: "integration-key",
+      value: { id: "slack" },
+      evidence: "key",
+      from: "turn",
+    });
+    expect(unkeyed).toContain("is not an integration with a key to enter");
+    const none = await run({
+      action: "decision-key",
+      value: {},
+      evidence: "enter a key",
+      from: "turn",
+    });
+    expect(none).toContain("No key box opened: no decision model was named");
+    expect(arrived).toHaveLength(3 + 1);
   });
 
   it("refuses a card's own button as words and says why", async () => {

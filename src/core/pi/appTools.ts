@@ -531,7 +531,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             if (arrived?.opened) {
               return {
                 // i18n-exempt: an answer served to the first mate's tool, never shown
-                text: `Opened ${offer.title} on the captain's words, in the window on ${arrived.device}${arrived.note ? ` (${arrived.note})` : ""}; they type any key or password there themselves, and a link shows only there.`,
+                text: `Opened ${offer.title} on the captain's words, in the window on ${arrived.device}${arrived.note ? ` (${arrived.note})` : ""}; they type any key or password there themselves, and a link shows only there.${offer.note ? ` ${offer.note}` : ""}`,
               };
             }
             // A window that never answered may have opened it, so no card is filed
@@ -543,7 +543,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
               };
             const why = arrived ? ` No window took it: ${arrived.message}` : "";
             return {
-              text: `${delegate.handover ? delegate.handover(line.handover, offer) : line.line}${why}`,
+              text: `${delegate.handover ? delegate.handover(line.handover, offer) : line.line}${why}${offer.note ? ` ${offer.note}` : ""}`,
             };
           }
           const refusal = actionRefusal(line, actor);

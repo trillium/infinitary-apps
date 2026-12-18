@@ -3,9 +3,15 @@ import { joinHome } from "@core/helper/join";
 import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
 import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
+import {
+  CREWMATE_QUOTE_MARKER,
+  type CrewmateQuoteSeen,
+  crewmateQuote,
+} from "./scenarios/crewmateQuote";
 
 /**
  * FORK-737 part 1: the captain's typed words run the Settings act their click
@@ -56,7 +62,15 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
 
   const turnOff = { action: "device-ability", value: { deviceId, ability: "work", on: false } };
   await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "no-such-card" });
-  await expect(promptInput(home.page)).toHaveValue("", { timeout: 60_000 });
+  await expect
+    .poll(
+      async () => {
+        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
+        return turn?.reply?.text === MOCK_FM_DONE_TEXT;
+      },
+      { timeout: 60_000 },
+    )
+    .toBe(true);
   expect(await operations(home)).toEqual([]);
   await expect(work).toHaveAttribute("aria-checked", "true");
 
@@ -69,4 +83,16 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
         /^On your words \(“turn off Can take work on the Mac mini[^”]*”, from [^)]+\): .*Was .*, now /,
       ),
     ]);
+});
+
+test("a crewmate's report quoting the captain is refused, and nothing changes", async () => {
+  test.setTimeout(120_000);
+  const seen: CrewmateQuoteSeen = { results: [] };
+  const app = await launchApp({ withMockProvider: true, scenarios: [crewmateQuote(seen)] });
+  apps.push(app);
+  const { page } = app;
+  await askFirstmate(page, `${SPAWN_PROMPT_MARKER} ${CREWMATE_QUOTE_MARKER}`);
+  await expect.poll(() => seen.results.length, { timeout: 60_000 }).toBeGreaterThan(0);
+  expect(seen.results.join("\n")).toMatch(/refused/i);
+  expect(await operations(app)).toEqual([]);
 });

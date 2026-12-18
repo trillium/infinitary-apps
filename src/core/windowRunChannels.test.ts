@@ -230,6 +230,7 @@ describe("opening what a connected program's press opens", () => {
     });
     expect(await failing(new Error("The page was refused."))(effect)).toEqual({
       ran: false,
+      unsure: true,
       message: "The page was refused.",
     });
   });

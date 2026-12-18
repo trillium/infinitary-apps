@@ -1,9 +1,11 @@
 import type { HandoverOffer } from "@shared/actions";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "../connection/connection";
-import type { OpenWindow } from "../windowRunChannels";
+import type { ViewWindows } from "../viewWindows";
+import { type OpenWindow, openWindowOn } from "../windowRunChannels";
 import { arriveOnWords } from "./arriveOnWords";
 
 // Intent: FORK-737 part 1 - a step asked for in words opens in the one window they spoke from, and the answer names the real screen.
@@ -85,11 +87,18 @@ describe("arriveOnWords", () => {
     expect(filed).toEqual([]);
   });
 
-  it("marks a window that never answered as unknown, so no card is filed after it", async () => {
-    const { filed, host } = setup({
-      ran: false,
-      message: WINDOW_ASK_WORDS.noAnswer("this computer"),
-    });
+  it.each([
+    ["the page's own five-second limit", WINDOW_RUN_WORDS.noAnswer],
+    ["the 30-second ask limit", WINDOW_ASK_WORDS.noAnswer("this computer")],
+    ["an answer the window sent broken", WINDOW_ASK_WORDS.badAnswer("this computer")],
+  ])("marks %s as unknown through the real window ask, and files no card", async (_name, words) => {
+    const filed: { title: string }[] = [];
+    const host = {
+      openWindow: openWindowOn({
+        ask: () => Promise.reject(new Error(words)),
+      } as unknown as ViewWindows),
+      tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
+    };
     expect(await arriveOnWords(host, "devices", offer, facts())).toMatchObject({
       opened: false,
       unknown: true,

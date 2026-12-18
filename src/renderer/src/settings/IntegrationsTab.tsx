@@ -449,6 +449,30 @@ export function IntegrationsTab() {
       go: false,
     });
   }, [mcpArrival, loaded, openMcpForm]);
+  // The first mate's words asking to enter an integration's key (`settingsItem`
+  // "key:<id>"): its row opens and the key box takes the cursor, empty.
+  const keyArrival = useShellStore((s) =>
+    s.settingsItem?.section === "integrations" && s.settingsItem.item.startsWith("key:")
+      ? s.settingsItem.item.slice("key:".length)
+      : null,
+  );
+  useEffect(() => {
+    if (!keyArrival || !loaded) return;
+    useShellStore.getState().clearSettingsItem();
+    setOpen(keyArrival);
+    setKeyFocus(keyArrival);
+  }, [keyArrival, loaded]);
+  const [keyFocus, setKeyFocus] = useState<string | null>(null);
+  useEffect(() => {
+    if (!keyFocus) return;
+    const box = document.querySelector<HTMLElement>(
+      `[data-integration-keys="${CSS.escape(keyFocus)}"] input`,
+    );
+    if (!box) return;
+    setKeyFocus(null);
+    box.scrollIntoView?.({ block: "nearest" });
+    focusWithRing(box);
+  }, [keyFocus, open, view]);
   // A card's Slack (`settingsItem` "slack?name=…") opens Slack's setup; nothing starts before Connect.
   const slackArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^slack(\?|$)/.test(s.settingsItem.item)

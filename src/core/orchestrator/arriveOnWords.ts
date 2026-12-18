@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import type { ActionLine, ActionName, HandoverOffer } from "@shared/actions";
-import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { type WordsPassed, wordsScreenName } from "@shared/wordsAuthority";
 import { LOCAL_CLIENT } from "../connection/connection";
 import { onWordsLine } from "../dispatcher/changedValue";
@@ -33,7 +32,7 @@ export async function arriveOnWords(
       opened: false,
       // i18n-exempt: an answer served to the first mate's tool, never shown
       message: result?.message ?? "No window is connected.",
-      ...(result?.message === WINDOW_ASK_WORDS.noAnswer(device.name) ? { unknown: true } : {}),
+      ...(result?.unsure ? { unknown: true } : {}),
     };
   const screen = wordsScreenName(facts.words.screen, place);
   const line = onWordsLine({

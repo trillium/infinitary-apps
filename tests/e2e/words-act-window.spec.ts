@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { linkInTab } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT } from "./mockProvider";
 import { promptInput } from "./prompt";
 import { settingRow } from "./settings";
 
@@ -33,6 +33,19 @@ async function say(app: LaunchedApp, text: string, call: Record<string, unknown>
   await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
   await input.press("Enter");
   await expect(input).toHaveValue("", { timeout: 60_000 });
+}
+
+/** The first mate's answer to words that said `text`: the turn has ended, so any act it made has landed. */
+async function answered(home: LaunchedApp, text: string) {
+  await expect
+    .poll(
+      async () => {
+        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
+        return (turn?.you ?? "").includes(text) && turn?.reply?.text === MOCK_FM_DONE_TEXT;
+      },
+      { timeout: 60_000 },
+    )
+    .toBe(true);
 }
 
 test("words typed in a controlling window open the joining link there alone, and the General switch loads, flips and refuses words there", async () => {
@@ -85,6 +98,20 @@ test("words typed in a controlling window open the joining link there alone, and
       .toBe(false);
   });
 
+  await test.step("a decision model's key box opens focused in the window the words came from", async () => {
+    await studio.page.keyboard.press("Escape");
+    await say(studio, "let me enter the key for the jev model", {
+      action: "decision-key",
+      value: { model: "jev" },
+      from: "turn",
+    });
+    await answered(home, "let me enter the key for the jev model");
+    const key = studio.page.getByRole("dialog").locator("input[type=password]");
+    await expect(key).toBeVisible({ timeout: 30_000 });
+    await expect(key).toBeFocused();
+    await studio.page.keyboard.press("Escape");
+  });
+
   await test.step("with the switch off the same words change nothing", async () => {
     const before = (await wordsLines(home.page)).length;
     await studio.page.keyboard.press("Escape");
@@ -93,6 +120,9 @@ test("words typed in a controlling window open the joining link there alone, and
       value: {},
       from: "turn",
     });
+    // The turn has ended, so a link that was going to open would have by now.
+    await answered(home, "make me another link to add my laptop");
     expect(await wordsLines(home.page)).toHaveLength(before);
+    await expect(studio.page.locator("[data-device-link]")).toHaveCount(0);
   });
 });

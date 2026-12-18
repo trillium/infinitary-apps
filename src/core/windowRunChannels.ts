@@ -101,11 +101,18 @@ function notReached(error: unknown, screen: Screen): string | null {
   return null;
 }
 
+/**
+ * What handing an effect to one window came to. `unsure` marks a window that
+ * was there but whose answer never came (or came broken), so the effect may
+ * have run: a caller must not repeat it or file a card that would.
+ */
+export type OpenedWindow = WindowRunResult & { unsure?: true };
+
 /** Hands an effect to one window: the answer says whether a window took it. */
 export type OpenWindow = (
   device: { deviceId: string; name: string },
   effect: ShellEffect | null,
-) => Promise<WindowRunResult>;
+) => Promise<OpenedWindow>;
 
 /**
  * Asks one window to open what a button would, or with a null effect whether
@@ -123,7 +130,11 @@ export function openWindowOn(viewWindows: ViewWindows): OpenWindow {
     } catch (error) {
       const words = notReached(error, screen);
       if (words !== null) return { ran: false, why: "closed", message: words };
-      return { ran: false, message: error instanceof Error ? error.message : String(error) };
+      return {
+        ran: false,
+        unsure: true,
+        message: error instanceof Error ? error.message : String(error),
+      };
     }
   };
 }

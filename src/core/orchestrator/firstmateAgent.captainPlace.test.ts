@@ -26,11 +26,30 @@ fakeClockEachTest();
 
 // Intent: FORK-737 part 1 - a message that waited its turn keeps the computer it was written on, for an arrival on its words.
 describe("where the running turn's words were written", () => {
-  it("answers the served batch's place when no live message or steer carries one", () => {
-    const { agent } = setup();
-    const turn = (agent as unknown as { turn: FirstmateTurn }).turn;
+  it("answers the computer a waiting card choice was made from once the lane serves it", async () => {
+    const studio = { id: "device-studio", name: "Studio", system: "macos" as const };
+    const places = new CaptainPlaces({
+      devices: () => [studio],
+      homeName: () => "Sam's MacBook Pro",
+      now: () => Date.now(),
+    });
+    const f = setup({ captainPlaces: places });
+    f.supervisor.addFirstmateCard({
+      title: "Pick a theme",
+      body: "<p>Light or dark.</p>",
+      actions: [
+        { id: "light", label: "Light", default: true },
+        { id: "dark", label: "Dark" },
+      ],
+    });
+    const cardId = f.supervisor.cards.snapshot()[0]?.id ?? "";
+    const turn = (f.agent as unknown as { turn: FirstmateTurn }).turn;
     expect(turn.place?.()).toBeUndefined();
-    turn.servedPlace = { kind: "computer", id: "device-studio", name: "Studio" };
+
+    asAView(() => places.during(() => f.supervisor.cardActions.act(cardId, "light")), {
+      view: studio.id,
+    });
+    await drained(f.session, 1);
     expect(turn.place?.()).toEqual({ kind: "computer", id: "device-studio", name: "Studio" });
   });
 });

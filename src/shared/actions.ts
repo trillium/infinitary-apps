@@ -234,6 +234,8 @@ export type HandoverOffer = {
   danger?: boolean;
   /** The button that closes the card and does nothing. */
   decline: string;
+  /** What the step leaves undone, said to the first mate and on the card, when the page can only open. */
+  note?: string;
   /**
    * The facts its title, paragraphs and buttons were worded from, when they
    * are the app's catalog words: the card keeps them (`cardWordsMark`,

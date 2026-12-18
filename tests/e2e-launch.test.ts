@@ -4,7 +4,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import { CLAUDE_USAGE_URL } from "../src/core/quota/providers/claude";
 import { copilotUsageUrl } from "../src/core/quota/providers/copilot";
 import { readStandIns } from "../src/core/standIns";
+import { openDatabase } from "../src/core/storage/db";
+import { SettingsStore } from "../src/core/storage/settingsStore";
+import { DEFAULT_HATS } from "../src/shared/hats";
 import { PHONE_PUSH_RELAY } from "../src/shared/phonePush";
+import { seedHatsOff } from "./e2e/hatsOff";
 import { builtAppDir, hermeticEnv } from "./e2e/launch";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -84,5 +88,46 @@ describe("the hermetic environment", () => {
     const asked = readStandIns(false, env).pushRelayUrl ?? PHONE_PUSH_RELAY;
 
     expect(asked).toBe("http://127.0.0.1:9/v1/push");
+  });
+});
+
+describe("the launcher's hats-off seed", () => {
+  // A journey counts the task board's rows, and the app's own settings request
+  // files a finished task for the captain's change (task-board.spec.ts).
+  it("saves the row off in a fresh home and files no task", () => {
+    const home = temporaryCheckout();
+
+    expect(seedHatsOff(home)).toBe("seeded");
+
+    const db = openDatabase(home);
+    try {
+      expect(new SettingsStore(db).getHats().enabled).toBe(false);
+      expect((db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as { n: number }).n).toBe(0);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps a row the journey saved", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: true });
+    db.close();
+
+    expect(seedHatsOff(home)).toBe("kept");
+
+    const again = openDatabase(home);
+    try {
+      expect(new SettingsStore(again).getHats().enabled).toBe(true);
+    } finally {
+      again.close();
+    }
+  });
+
+  it("leaves a home seeded at an older schema unopened", () => {
+    const home = temporaryCheckout();
+    openDatabase(home, 1).close();
+
+    expect(seedHatsOff(home)).toBe("ask");
   });
 });

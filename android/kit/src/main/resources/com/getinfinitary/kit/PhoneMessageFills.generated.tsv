@@ -5687,6 +5687,9 @@ settingsConnectorAbilityRead
 settingsConnectorAbilityRun		
 settingsConnectorAbilityScreens		
 settingsConnectorAbilityTalk		
+settingsConnectorAdmins		
+settingsConnectorAdminsNote		
+settingsConnectorAdminsTickOff	setting	
 settingsConnectorAnswerBase		
 settingsConnectorAnswerCopied		
 settingsConnectorAnswerCopy		

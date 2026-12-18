@@ -5693,6 +5693,9 @@ public enum PhoneMessages {
     public static func `settingsConnectorAbilityRun`() -> String { PhoneWords.format("settingsConnectorAbilityRun", []) }
     public static func `settingsConnectorAbilityScreens`() -> String { PhoneWords.format("settingsConnectorAbilityScreens", []) }
     public static func `settingsConnectorAbilityTalk`() -> String { PhoneWords.format("settingsConnectorAbilityTalk", []) }
+    public static func `settingsConnectorAdmins`() -> String { PhoneWords.format("settingsConnectorAdmins", []) }
+    public static func `settingsConnectorAdminsNote`() -> String { PhoneWords.format("settingsConnectorAdminsNote", []) }
+    public static func `settingsConnectorAdminsTickOff`(`setting`: String) -> String { PhoneWords.format("settingsConnectorAdminsTickOff", [`setting`]) }
     public static func `settingsConnectorAnswerBase`() -> String { PhoneWords.format("settingsConnectorAnswerBase", []) }
     public static func `settingsConnectorAnswerCopied`() -> String { PhoneWords.format("settingsConnectorAnswerCopied", []) }
     public static func `settingsConnectorAnswerCopy`() -> String { PhoneWords.format("settingsConnectorAnswerCopy", []) }
@@ -14988,6 +14991,9 @@ extension PhoneWords {
         "settingsConnectorAbilityRun": [],
         "settingsConnectorAbilityScreens": [],
         "settingsConnectorAbilityTalk": [],
+        "settingsConnectorAdmins": [],
+        "settingsConnectorAdminsNote": [],
+        "settingsConnectorAdminsTickOff": ["setting"],
         "settingsConnectorAnswerBase": [],
         "settingsConnectorAnswerCopied": [],
         "settingsConnectorAnswerCopy": [],

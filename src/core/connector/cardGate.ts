@@ -110,6 +110,7 @@ export function connectorCardGate(
       service.project !== undefined,
       false,
       card.title,
+      service.adminsOff === true,
     );
 }
 

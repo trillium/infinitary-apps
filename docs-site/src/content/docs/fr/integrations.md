@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "5ac33662fffcf2ed"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -468,6 +468,8 @@ Chaque programme a un interrupteur, **Me demander sur une carte quand ce program
 Chaque programme a aussi un interrupteur **Tout autoriser**. Activé, chaque capacité et chaque consentement compte comme autorisé, y compris les types ajoutés plus tard, et les cases isolées apparaissent couvertes ; désactivé, vos propres cases comptent de nouveau comme vous les avez laissées. Chaque changement que vous ou un programme administrateur faites à une capacité, un consentement ou l’interrupteur laisse une ligne dans Activité, avec le nom du programme et ce qui a changé.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
 **Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
+**Laisser des programmes en autoriser d'autres**, au-dessus des services connectés, désactive cela pour tous les administrateurs à la fois.
+C'est activé jusqu'à ce que tu le désactives ; tant que c'est désactivé, toi seul laisses entrer des programmes et choisis ce que chacun peut faire, un administrateur garde sa case cochée sans effet, et tu ne peux cocher cette case pour aucun autre programme.
 Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.
 Une approbation de Secrets qu'un programme autorise demande toujours la confirmation du système sur ton ordinateur.
 Un bouton qui prend ce que tu saisis ou coches dans les champs Secrets d'Infinitary, ou un mot de passe d'administrateur, reste à toi quoi que tu coches.

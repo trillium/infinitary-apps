@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "5ac33662fffcf2ed"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -468,6 +468,8 @@ Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chươ
 Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
 **Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
+**Cho chương trình cho phép chương trình khác**, ở phía trên các dịch vụ đã kết nối, tắt điều đó cho mọi quản trị viên cùng lúc.
+Mục này bật cho đến khi bạn tắt; khi tắt, chỉ bạn cho các chương trình vào và đặt những gì mỗi chương trình được làm, quản trị viên vẫn giữ dấu chọn của mình nhưng không có tác dụng, và bạn không thể đặt dấu chọn đó cho chương trình nào khác.
 Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
 Một phê duyệt Bí mật mà chương trình cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
 Một nút lấy những gì bạn nhập hoặc đánh dấu trong các ô Bí mật của chính Infinitary, hoặc mật khẩu quản trị viên, vẫn là của bạn dù bạn đánh dấu gì.

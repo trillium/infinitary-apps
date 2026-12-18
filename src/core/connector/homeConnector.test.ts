@@ -34,6 +34,7 @@ it("finds this computer's window by its own name in screens and zoom", async () 
     activity: () => {},
     integrations: { connectorsThrough: () => {}, changed: () => {} },
     consent: { setConnectorConsent: () => {} },
+    settings: { getAdminProgramsOn: () => true, setAdminProgramsOn: () => {} },
     emit: () => {},
     screens: {
       devices: () => [],

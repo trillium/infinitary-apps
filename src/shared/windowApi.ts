@@ -67,7 +67,7 @@ import type {
   ClaudeTokenMintAnswer,
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
-import type { ConnectorTick } from "./connector";
+import type { AdminPrograms, ConnectorTick } from "./connector";
 import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
@@ -1681,6 +1681,9 @@ export type FirstmateApi = {
     setCommandCrew: (on: boolean) => Promise<CommandCrew>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
+    /** Whether a program's consent to allow others has any effect (Let programs allow other programs). */
+    adminPrograms: () => Promise<AdminPrograms>;
+    setAdminPrograms: (on: boolean) => Promise<AdminPrograms>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;

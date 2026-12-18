@@ -9,7 +9,12 @@ import * as m from "@shared/i18n/messages.generated";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { abilitiesToTick, ConnectorsSectionView, kindsToTick } from "./ConnectorsSection";
+import {
+  type AdminsSwitch,
+  abilitiesToTick,
+  ConnectorsSectionView,
+  kindsToTick,
+} from "./ConnectorsSection";
 
 /**
  * docs/connector.md, "What is kept": Settings lists a connected service with
@@ -126,6 +131,63 @@ describe("a connected service's ticks", () => {
     const beforeAdmins = HOME.filter((one) => one !== CONNECTOR_ADMIN);
     expect(offered(beforeAdmins)).toEqual([...first, "standing", "app", "secrets", "connector"]);
     expect(offered(beforeAdmins.filter((one) => one !== CONNECTOR_EVERY_BUTTON))).toEqual(first);
+  });
+});
+
+/**
+ * docs/connector.md, "Turning admin programs off" (FORK-770): the captain's
+ * switch sits over the services, and a consent it stops is never given there.
+ */
+describe("the switch for admin programs", () => {
+  const html = (service: ConnectorServiceView, on: boolean | undefined) => {
+    const admins: AdminsSwitch | undefined =
+      on === undefined ? undefined : { on, onTurn: () => {} };
+    return renderToStaticMarkup(
+      <ConnectorsSectionView
+        services={[service]}
+        onView={() => {}}
+        homeTakesTicks
+        abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
+        admins={admins}
+      />,
+    );
+  };
+  const ADMIN: ConnectorServiceView = { ...SERVICE, grants: ["merge", "connector"] };
+  const why = m.settingsConnectorAdminsTickOff({ setting: m.settingsConnectorAdmins() });
+
+  it("says it is on or off, and marks no tick off while it is on", () => {
+    const on = html(SERVICE, true);
+    expect(on).toMatch(
+      new RegExp(`role="switch"[^>]*aria-checked="true"[^>]*${m.settingsConnectorAdmins()}`),
+    );
+    expect(tickOf(on, "data-connector-grant", "connector")).not.toContain("aria-disabled");
+    expect(html(SERVICE, false)).toMatch(/role="switch"[^>]*aria-checked="false"/);
+  });
+
+  it("marks the admin tick off with its reason while it is off, and no other consent", () => {
+    const off = html(SERVICE, false);
+    const tick = tickOf(off, "data-connector-grant", "connector");
+    expect(tick).toContain('aria-disabled="true"');
+    expect(tick).toContain(`aria-description="${why}"`);
+    expect(
+      CONSENT_KINDS.filter((kind) =>
+        tickOf(off, "data-connector-grant", kind)?.includes("aria-disabled"),
+      ),
+    ).toEqual(["connector"]);
+  });
+
+  it("leaves a held admin tick pressable to clear, saying it has no effect", () => {
+    const tick = tickOf(html(ADMIN, false), "data-connector-grant", "connector");
+    expect(tick).toContain('checked=""');
+    expect(tick).toContain(`aria-description="${why}"`);
+    expect(tick).not.toContain("aria-disabled");
+  });
+
+  it("draws no switch on a home that keeps none, where the tick stays as it was", () => {
+    const older = html(SERVICE, undefined);
+    expect(older).not.toContain("data-connector-admins");
+    expect(tickOf(older, "data-connector-grant", "connector")).not.toContain("aria-disabled");
   });
 });
 

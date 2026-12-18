@@ -25,7 +25,7 @@ import {
   ToolConflict,
   ToolRefused,
 } from "./connectorTools";
-import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
+import { adminsOffWords, ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { PicturedAnswer } from "./screenshotTool";
 import { ConnectorStore, type ConnectorStoreOptions, type Held } from "./store";
@@ -72,7 +72,9 @@ function reply(
 }
 
 export type ConnectorOptions = ConnectorStoreOptions & {
-  host: Omit<ConnectorHost, "dispatch" | "opens" | "picture">;
+  host: Omit<ConnectorHost, "dispatch" | "opens" | "picture" | "admins">;
+  /** The captain's switch for admin programs, kept with their settings; absent reads as on, its default. */
+  admins?: { on: () => boolean; turn: (on: boolean) => void };
   /** The app's own look, which a client's answer page is drawn in. */
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
@@ -112,6 +114,7 @@ export class Connector {
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
+      admins: () => this.adminsOn,
       dispatch: (channel, args, window) => this.dispatcher(channel, args, window),
       opens: (effect) => this.opener(effect),
       picture: (screen) => this.picturer(screen),
@@ -142,10 +145,12 @@ export class Connector {
     const found = this.store.get(service);
     // A program that is paused or was refused answers nothing, as `ConnectorTools.call` has it.
     if (found?.state !== "connected" || found.paused) return false;
-    // An ability is ticked beside the consents; a program limited to one project holds no consent.
+    // An ability is ticked beside the consents; a program limited to one project holds no consent,
+    // and while the captain's switch is off no program's `connector` consent counts.
     return (
       (found?.abilities as readonly string[] | undefined)?.includes(kind) === true ||
       (found?.project === undefined &&
+        (this.adminsOn || kind !== "connector") &&
         (found?.grants as readonly string[] | undefined)?.includes(kind) === true)
     );
   }
@@ -157,7 +162,27 @@ export class Connector {
    */
   as<T>(service: string, work: () => T): T {
     const found = this.store.get(service);
-    return asTheConnector(service, (kind) => this.holds(service, kind), work, found?.project);
+    return asTheConnector(service, (kind) => this.holds(service, kind), work, {
+      project: found?.project,
+      adminsOff: !this.adminsOn,
+    });
+  }
+
+  /** Whether a `connector` consent counts for any program (docs/connector.md, "Turning admin programs off"). */
+  get adminsOn(): boolean {
+    return this.options.admins?.on() ?? true;
+  }
+
+  /** The captain's switch in Settings. A connect card still waiting is drawn again, so it offers the admin tick only while it counts. */
+  turnAdmins(on: boolean): void {
+    this.options.admins?.turn(on);
+    for (const name of this.store.names())
+      if (this.store.get(name)?.card !== undefined) this.cardOf(name);
+  }
+
+  /** The consents the captain can give now: every one, but `connector` only while admins are on. */
+  private givable(): readonly ConsentKind[] {
+    return CONSENT_KINDS.filter((kind) => this.adminsOn || kind !== "connector");
   }
 
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
@@ -178,7 +203,9 @@ export class Connector {
       body: [
         `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
         `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), found.asked.abilities.includes(one))).join("")}</fieldset>`,
-        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${CONSENT_KINDS.map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one))).join("")}</fieldset>`,
+        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${this.givable()
+          .map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one)))
+          .join("")}</fieldset>`,
         `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
         `<p>${escapeHtml(m.settingsConnectorEverythingNote({ service }))}</p>`,
       ].join("\n"),
@@ -239,7 +266,7 @@ export class Connector {
     };
     return [
       ticked("abilities", CONNECTOR_ABILITIES, found.asked.abilities) as ConnectorAbility[],
-      ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
+      ticked("grants", this.givable(), found.asked.grants) as ConsentKind[],
     ];
   }
 
@@ -248,9 +275,12 @@ export class Connector {
     else this.store.refuse(arg);
   }
 
-  /** The press card's Allow this kind: the kinds the latest refusal lacked are added to what the program holds. */
+  /**
+   * The press card's Allow this kind: the kinds the latest refusal lacked are added to what the
+   * program holds, less `connector` while the captain's switch is off, which no card gives then.
+   */
   private allowPress(service: string): void {
-    const kinds = this.store.pressKinds(service);
+    const kinds = this.store.pressKinds(service).filter((kind) => this.givable().includes(kind));
     if (kinds.length === 0 || !this.store.addGrants(service, kinds)) return;
     const [first, ...rest] = kinds.map((kind) => KIND_MESSAGE[kind]);
     this.options.activity?.(
@@ -279,11 +309,13 @@ export class Connector {
    * one press card, naming the program, the button, its card and each missing
    * kind. No card for a program limited to one project, for a press the
    * captain already answered Not now to, for a press on the program's own
-   * card, nor while the captain has turned the card off. Says which of these
-   * the refusal's words should tell the program.
+   * card, for one needing `connector` while the captain's switch for admin
+   * programs is off, nor while the captain has turned the card off. Says which
+   * of these the refusal's words should tell the program.
    */
   private askPress(refused: ConnectorGrantRefused): RefusalAsk {
     if (refused.limited) return "limited";
+    if (refused.adminsOff && refused.lacks.includes("connector")) return "admins-off";
     const name = refused.service;
     if (!this.store.asking(name)) return "off";
     // A press on this program's own cards would rewrite the very ask it answers.
@@ -352,6 +384,7 @@ export class Connector {
    */
   tick(service: string, tick: ConnectorTick): boolean {
     if ("asks" in tick) return this.store.setAsking(service, tick.asks);
+    if ("grant" in tick && tick.on && !this.givable().includes(tick.grant)) return false;
     // A project limit replaces the lists rather than bringing the kept ticks back, so it is
     // compared with what the program held, which with Allow everything on is every ability and consent.
     const limit = "project" in tick;
@@ -450,6 +483,11 @@ export class Connector {
    */
   private grant(name: string, { add, remove }: ConnectorGrantChange): void {
     const admin = connectorNow();
+    if (admin && !this.adminsOn)
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program in English
+        `${adminsOffWords()}, so no program is an admin now and nothing changed for ${name}. Only the captain says what a program may do until they turn it on.`,
+      );
     if (admin && !admin.holds("connector"))
       throw new ToolRefused(
         // i18n-exempt: answered to the connected program in English
@@ -465,6 +503,17 @@ export class Connector {
       throw new ToolRefused(
         // i18n-exempt: answered to the connected program in English
         `The captain answered Not now for ${name}, so nothing changed. Only the captain lets it in: they remove it in Settings, Integrations, or run infinitary-axi program allow ${name}.`,
+      );
+    // One it already ticked stays, without effect, until the switch is on again; Allow everything
+    // holds it without a tick, so a tick added under it would outlast it.
+    if (
+      !this.adminsOn &&
+      add.includes("connector") &&
+      this.store.ticked(name)?.grants.includes("connector") !== true
+    )
+      throw new ToolRefused(
+        // i18n-exempt: answered to the terminal in English
+        `${adminsOffWords()}, so nothing changed for ${name}: turn it on there before giving a program the connector consent.`,
       );
     const connected = found?.state === "connected";
     const asking = found?.state === "pending";
@@ -539,12 +588,7 @@ export class Connector {
           const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           const kept = this.store.get(service);
-          const allowed = {
-            abilities: kept?.abilities ?? [],
-            grants: kept?.grants ?? [],
-            limited: kept?.project !== undefined,
-            asks: this.store.asking(service),
-          };
+          const allowed = this.tools.allowedOf(service);
           return reply(id, {
             result: {
               tools: this.tools.tools

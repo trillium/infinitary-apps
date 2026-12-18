@@ -2,6 +2,7 @@ import type { ConnectorServiceView } from "@shared/connector";
 import { Screens, type ScreensOptions } from "../devices/screens";
 import type { CoreEventSink } from "../events";
 import type { ConnectorConsentHandler } from "../orchestrator/crewSupervisorOptions";
+import type { SettingsStore } from "../storage/settingsStore";
 import { cardHolds, type GateRecord } from "./cardGate";
 import { Connector, type ConnectorOptions } from "./connector";
 
@@ -21,6 +22,8 @@ export function startHomeConnector(options: {
   activity: NonNullable<ConnectorOptions["activity"]>;
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
+  /** Where the captain's switch for admin programs is kept. */
+  settings: Pick<SettingsStore, "getAdminProgramsOn" | "setAdminProgramsOn">;
   emit: CoreEventSink;
   /** `ownName` is required here, so `zoom` always has a name for this computer when none was chosen. */
   screens: Omit<ScreensOptions, "send"> & { ownName: string };
@@ -45,6 +48,10 @@ export function startHomeConnector(options: {
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
     activity: options.activity,
+    admins: {
+      on: () => options.settings.getAdminProgramsOn(),
+      turn: (on) => options.settings.setAdminProgramsOn(on),
+    },
     style: options.style,
   });
   options.integrations.connectorsThrough(() => connector.store.views());

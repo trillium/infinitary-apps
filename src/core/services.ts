@@ -1109,6 +1109,7 @@ export async function createServices(
     activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
     integrations,
     consent: supervisor.hostOps,
+    settings,
     emit,
     screens: { devices: () => devices.list(), homeName, ownName: sourceComputer, now: ticker.now },
     style: () => host.clientCopyStyle?.() ?? "",

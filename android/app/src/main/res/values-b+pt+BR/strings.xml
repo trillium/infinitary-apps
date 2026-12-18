@@ -6561,6 +6561,9 @@
     <string name="settingsConnectorAbilityRun">Iniciar, parar e enfileirar tarefas</string>
     <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela</string>
     <string name="settingsConnectorAbilityTalk">Falar com seu imediato e sua tripulação</string>
+    <string name="settingsConnectorAdmins">Deixar programas permitirem outros programas</string>
+    <string name="settingsConnectorAdminsNote">Um programa marcado para permitir ou recusar outros pode então deixá-los entrar e definir o que cada um pode fazer. Enquanto isto estiver desativado, só você pode, e essa marcação não tem efeito.</string>
+    <string name="settingsConnectorAdminsTickOff">Sem efeito enquanto “%1$s” estiver desativado</string>
     <string name="settingsConnectorAnswerBase">Endereço público que chega a este computador, se houver</string>
     <string name="settingsConnectorAnswerCopied">Link copiado</string>
     <string name="settingsConnectorAnswerCopy">Copiar link</string>

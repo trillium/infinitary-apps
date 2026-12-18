@@ -5470,6 +5470,9 @@
 "settingsConnectorAbilityRun" = "啟動、停止和排入任務";
 "settingsConnectorAbilityScreens" = "查看每個螢幕顯示的卡片，拍下你的視窗的圖片，將一張卡片調到最前，並放大或縮小視窗";
 "settingsConnectorAbilityTalk" = "與你的大副和船員交談";
+"settingsConnectorAdmins" = "讓程式允許其他程式";
+"settingsConnectorAdminsNote" = "勾選了允許或拒絕其他程式的程式可以讓其他程式連線，並設定每個程式可以做什麼。關閉時只有你能這樣做，該勾選不起作用。";
+"settingsConnectorAdminsTickOff" = "「%1$@」關閉時不起作用";
 "settingsConnectorAnswerBase" = "能連到這台電腦的公開位址（如有）";
 "settingsConnectorAnswerCopied" = "已複製連結";
 "settingsConnectorAnswerCopy" = "複製連結";

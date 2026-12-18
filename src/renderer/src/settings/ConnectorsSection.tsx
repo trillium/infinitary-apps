@@ -19,8 +19,9 @@ import type { ProjectView } from "@shared/tasks";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
-import { Button } from "../design";
+import { Button, useRestLabel } from "../design";
 import { ConnectorBatchRow } from "./ConnectorBatchRow";
+import { ConnectorSwitchRowView } from "./ConnectorSwitchRow";
 import { ConnectorZoomRow } from "./ConnectorZoomRow";
 
 /** The line under a service's name; null when the ticks say it all. */
@@ -29,6 +30,43 @@ function stateWords(service: ConnectorServiceView, ticks: boolean): string | nul
   if (service.state === "refused") return m.settingsConnectorRefused();
   if (service.paused) return m.settingsConnectorPaused();
   return ticks ? null : service.abilities.map((one) => ABILITY_WORDS[one]()).join(" · ");
+}
+
+/** The captain's switch for admin programs as a row draws it, and the press that turns it. */
+export type AdminsSwitch = { on: boolean; onTurn: (on: boolean) => void };
+
+/**
+ * Let programs allow other programs (docs/connector.md, "Turning admin
+ * programs off"), read again whenever the services are, since every change to
+ * it pushes that list. Undefined until it is read, and on a home without it,
+ * which answers nothing.
+ */
+function useAdminsSwitch(changed: unknown): AdminsSwitch | undefined {
+  const [on, setOn] = useState<boolean>();
+  useEffect(() => {
+    let live = true;
+    // `changed` is the list this box drew from: a new one reads again.
+    void changed;
+    window.infinitary.integrations.adminPrograms().then(
+      (read) => live && setOn(read.on),
+      () => live && setOn(undefined),
+    );
+    return () => {
+      live = false;
+    };
+  }, [changed]);
+  if (on === undefined) return undefined;
+  const { integrations } = window.infinitary;
+  return {
+    on,
+    // A press that fails reads the switch again, so it never shows a state it is not in.
+    onTurn: (next) =>
+      void integrations
+        .setAdminPrograms(next)
+        .catch(() => integrations.adminPrograms())
+        .then((read) => setOn(read.on))
+        .catch(() => {}),
+  };
 }
 
 /**
@@ -44,6 +82,7 @@ export function ConnectorsSection(props: {
   // A home built before `connector-allowed` refuses the request, so its ticks stay read-only words.
   const [homeChanges, setHomeChanges] = useState<readonly string[]>([]);
   const [projects, setProjects] = useState<readonly Pick<ProjectView, "id" | "name">[]>([]);
+  const admins = useAdminsSwitch(props.services);
   useEffect(() => {
     let live = true;
     void window.infinitary.projects
@@ -78,6 +117,7 @@ export function ConnectorsSection(props: {
       everythingSwitch={homeChanges.includes(ALLOW_EVERYTHING_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
       kinds={kindsToTick(homeChanges)}
+      admins={admins}
     />
   );
 }
@@ -128,6 +168,7 @@ export function ConnectorsSectionView({
   answerPage = false,
   askSwitch = false,
   everythingSwitch = false,
+  admins,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -142,6 +183,8 @@ export function ConnectorsSectionView({
   askSwitch?: boolean;
   /** The home takes the Allow everything tick. */
   everythingSwitch?: boolean;
+  /** The switch for admin programs; absent on a home that keeps none, where admins are always on. */
+  admins?: AdminsSwitch;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -156,6 +199,15 @@ export function ConnectorsSectionView({
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
       <ConnectorZoomRow changed={services} />
       <ConnectorBatchRow changed={services} />
+      {admins && (
+        <ConnectorSwitchRowView
+          name="admins"
+          on={admins.on}
+          title={m.settingsConnectorAdmins()}
+          note={m.settingsConnectorAdminsNote()}
+          onChange={admins.onTurn}
+        />
+      )}
       {services.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">
@@ -255,17 +307,19 @@ export function ConnectorsSectionView({
                   {m.settingsConnectorCardPress()}
                 </legend>
                 {kinds.map((one) => (
-                  <label key={one} className="fm-connector-tick">
-                    <input
-                      type="checkbox"
-                      data-connector-grant={one}
-                      checked={service.grants.includes(one)}
-                      onChange={(event) =>
-                        onTick(service.name, { grant: one, on: event.target.checked })
-                      }
-                    />
-                    <span>{KIND_WORDS[one]()}</span>
-                  </label>
+                  <GrantTick
+                    key={one}
+                    kind={one}
+                    held={service.grants.includes(one)}
+                    inert={
+                      one === "connector" && admins?.on === false
+                        ? m.settingsConnectorAdminsTickOff({
+                            setting: m.settingsConnectorAdmins(),
+                          })
+                        : undefined
+                    }
+                    onTick={(on) => onTick(service.name, { grant: one, on })}
+                  />
                 ))}
               </fieldset>
               {askSwitch && (
@@ -312,6 +366,42 @@ export function ConnectorsSectionView({
         </div>
       ))}
     </div>
+  );
+}
+
+/**
+ * One consent's tick. While it has no effect, for the reason `inert` gives, a
+ * held one can still be cleared and one not held is marked off: a Tab stop
+ * that does nothing (docs/keyboard.md, "Facts shown on rest").
+ */
+function GrantTick({
+  kind,
+  held,
+  inert,
+  onTick,
+}: {
+  kind: ConsentKind;
+  held: boolean;
+  inert: string | undefined;
+  onTick: (on: boolean) => void;
+}) {
+  const rest = useRestLabel(inert, { fact: true });
+  const off = inert !== undefined && !held;
+  return (
+    <label className="fm-connector-tick" data-inert={inert === undefined ? undefined : ""}>
+      <input
+        type="checkbox"
+        data-connector-grant={kind}
+        checked={held}
+        aria-disabled={off || undefined}
+        aria-description={inert}
+        {...rest}
+        onChange={(event) => {
+          if (!off) onTick(event.target.checked);
+        }}
+      />
+      <span>{KIND_WORDS[kind]()}</span>
+    </label>
   );
 }
 

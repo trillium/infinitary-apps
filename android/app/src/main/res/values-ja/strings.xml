@@ -6129,6 +6129,9 @@
     <string name="settingsConnectorAbilityRun">タスクを開始、停止、キュー登録する</string>
     <string name="settingsConnectorAbilityScreens">各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する</string>
     <string name="settingsConnectorAbilityTalk">ファーストメイトやクルーと話す</string>
+    <string name="settingsConnectorAdmins">プログラムがほかのプログラムを許可できるようにする</string>
+    <string name="settingsConnectorAdminsNote">ほかのプログラムの許可と拒否にチェックが付いたプログラムは、ほかのプログラムを許可し、それぞれにできることを決められます。オフの間は、それができるのはあなただけで、そのチェックは効果がありません。</string>
+    <string name="settingsConnectorAdminsTickOff">「%1$s」がオフの間は効果がありません</string>
     <string name="settingsConnectorAnswerBase">このコンピューターに届く公開アドレス（ある場合）</string>
     <string name="settingsConnectorAnswerCopied">リンクをコピーしました</string>
     <string name="settingsConnectorAnswerCopy">リンクをコピー</string>

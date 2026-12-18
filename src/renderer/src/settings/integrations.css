@@ -614,6 +614,14 @@
   color: var(--fg-2);
 }
 
+/* A consent with no effect now: dimmed as a switched-off control is, and still a Tab stop. */
+.fm-connector-tick[data-inert] {
+  color: var(--fg-3);
+}
+.fm-connector-tick[data-inert] input {
+  opacity: 0.4;
+}
+
 /* The project a connected program is limited to: the same field look as the other Settings dropdowns. */
 .fm-connector-tick select {
   color: var(--fg-1);

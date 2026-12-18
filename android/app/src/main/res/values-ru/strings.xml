@@ -6777,6 +6777,9 @@
     <string name="settingsConnectorAbilityRun">Запускать, останавливать и ставить в очередь задачи</string>
     <string name="settingsConnectorAbilityScreens">Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно</string>
     <string name="settingsConnectorAbilityTalk">Говорить с вашим старпомом и экипажем</string>
+    <string name="settingsConnectorAdmins">Разрешить программам допускать другие программы</string>
+    <string name="settingsConnectorAdminsNote">Программа, которой отмечено разрешать или отклонять другие, сможет допускать их и задавать, что может каждая. Пока это выключено, так можете только вы, а эта отметка не действует.</string>
+    <string name="settingsConnectorAdminsTickOff">Не действует, пока выключено «%1$s»</string>
     <string name="settingsConnectorAnswerBase">Публичный адрес, который ведёт на этот компьютер, если он есть</string>
     <string name="settingsConnectorAnswerCopied">Ссылка скопирована</string>
     <string name="settingsConnectorAnswerCopy">Копировать ссылку</string>

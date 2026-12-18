@@ -3,8 +3,9 @@ import { Switch } from "../design";
 
 /**
  * One on-or-off row at the top of Connected services (Let programs zoom your
- * windows, Let programs read and finish many cards at once), on until the
- * person turns it off. `data-connector-<name>` carries its state.
+ * windows, Let programs read and finish many cards at once, Let programs allow
+ * other programs), on until the person turns it off. `data-connector-<name>`
+ * carries its state.
  */
 export function ConnectorSwitchRowView({
   name,

@@ -9,7 +9,7 @@ import { voiceController } from "../voice/voiceController";
 import { mainInputHeld } from "./composer";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
-import { centerView } from "./stack";
+import { centerView, shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, picture, resetShell, settle, viewOfOlderHome } from "./storeTestKit";
 
@@ -878,5 +878,18 @@ describe("a message sent brings the conversation up", () => {
     state().submit();
     await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
     expect(state().conversation).toBeNull();
+  });
+
+  // The captain's standing rule for the fork: a feature asked for sits behind a setting the
+  // captain can switch off.
+  it("opens nothing while Appearance's switch for it is off", async () => {
+    const c = conversation(async () => ({ ok: true as const }));
+    vi.stubGlobal("window", { infinitary: { conversation: c } });
+    useShellStore.setState({ sendOpensConversation: false });
+    state().setInputText("how is the alpha coming along?");
+    state().submit();
+    await vi.waitFor(() => expect(state().lastSent?.askId).toBe("ask-7"));
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("card-quota");
   });
 });

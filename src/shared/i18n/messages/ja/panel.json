@@ -70,6 +70,7 @@
   "panelChangeReleasePage": "バージョンのリリースページを開く",
   "panelChangeRunbook": "有効なランブック",
   "panelChangeRunbookCopy": "ランブックの自分用コピーを作る",
+  "panelChangeSendOpensConversation": "メッセージを送ったら会話を開く",
   "panelChangeShowInDock": "Dockに表示",
   "panelChangeShowWhatsNew": "新機能を表示",
   "panelChangeSideBySideViews": "広いウィンドウでビューを並べて表示",

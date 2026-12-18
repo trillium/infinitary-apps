@@ -2740,6 +2740,7 @@
 "panelChangeReleasePage" = "Abrir a página de uma versão";
 "panelChangeRunbook" = "Quais manuais estão ativos";
 "panelChangeRunbookCopy" = "Fazer sua própria cópia de um manual";
+"panelChangeSendOpensConversation" = "Abrir a conversa ao enviar uma mensagem";
 "panelChangeShowInDock" = "Mostrar no Dock";
 "panelChangeShowWhatsNew" = "Mostrar as novidades";
 "panelChangeSideBySideViews" = "Mostrar as visualizações lado a lado em janelas largas";
@@ -4169,6 +4170,8 @@
 "settingsAppearanceNewOpensCards" = "Abrir os cartões novos pelo número de novos";
 "settingsAppearanceNewOpensCardsDescription" = "Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.";
 "settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";
+"settingsAppearanceSendOpensConversation" = "Abrir a conversa ao enviar uma mensagem";
+"settingsAppearanceSendOpensConversationDescription" = "Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.";
 "settingsAppearanceSideBySide" = "Mostrar as visualizações lado a lado em janelas largas";
 "settingsAppearanceSideBySideDescription" = "Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.";
 "settingsAppearanceSize" = "Tamanho";

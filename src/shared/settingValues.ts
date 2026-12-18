@@ -58,6 +58,9 @@ export const choiceLeavesAtOnceValue = (c: unknown) => ({
   on: look(c).choiceLeavesAtOnce ?? true,
 });
 export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
+export const sendOpensConversationValue = (c: unknown) => ({
+  on: look(c).sendOpensConversation ?? true,
+});
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

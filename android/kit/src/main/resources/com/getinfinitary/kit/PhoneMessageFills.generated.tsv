@@ -2842,6 +2842,7 @@ panelChangeRefreshUsage
 panelChangeReleasePage		
 panelChangeRunbook		
 panelChangeRunbookCopy		
+panelChangeSendOpensConversation		
 panelChangeShowInDock		
 panelChangeShowWhatsNew		
 panelChangeSideBySideViews		
@@ -4349,6 +4350,8 @@ settingsAppearanceKeepMaximizedDescription
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
+settingsAppearanceSendOpensConversation		
+settingsAppearanceSendOpensConversationDescription		
 settingsAppearanceSideBySide		
 settingsAppearanceSideBySideDescription		
 settingsAppearanceSize		

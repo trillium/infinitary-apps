@@ -540,10 +540,12 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             const askId = get().lastTurn?.askId;
             if (get().lastSent === sent && askId) set({ lastSent: { ...sent, askId } });
             // Talking to the first mate brings the conversation up, the
-            // message at its foot (docs/composer.md, "The conversation").
-            // Only a message the core took: one refused opens nothing. The
-            // card overlay always shows the stack (docs/card-overlay.md).
-            if (!isCardOverlayPage()) get().showSentMessage(get().lastTurn?.sentAt, emptyStage);
+            // message at its foot, while Appearance's switch is on
+            // (docs/composer.md, "The conversation"). Only a message the core
+            // took: one refused opens nothing. The card overlay always shows
+            // the stack (docs/card-overlay.md).
+            if (!isCardOverlayPage() && get().sendOpensConversation)
+              get().showSentMessage(get().lastTurn?.sentAt, emptyStage);
           },
           (caught: unknown) => {
             // A turn the core never took. An empty composer gets it back; a

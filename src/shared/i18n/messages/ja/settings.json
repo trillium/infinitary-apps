@@ -68,6 +68,8 @@
   "settingsAppearanceNewOpensCards": "新着の数から新しいカードを開く",
   "settingsAppearanceNewOpensCardsDescription": "会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。",
   "settingsAppearanceOwnLook": "{place} だけの設定です。{computer} は独自の設定を保ちます。",
+  "settingsAppearanceSendOpensConversation": "メッセージを送ったら会話を開く",
+  "settingsAppearanceSendOpensConversationDescription": "メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。",
   "settingsAppearanceSideBySide": "広いウィンドウでビューを並べて表示",
   "settingsAppearanceSideBySideDescription": "広いウィンドウでは、リスト、カード、会話が列として並びます。",
   "settingsAppearanceSize": "サイズ",

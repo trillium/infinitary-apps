@@ -198,6 +198,24 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(on.lines).toEqual(["what's in this build listed in Settings"]);
   });
 
+  // FORK-741 under the captain's standing rule that the fork puts each feature asked for behind
+  // a setting on by default: the first mate reads and turns the sent message's own switch.
+  it("reads a sent message opening the conversation on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "send-opens-conversation",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("send-opens-conversation", { on: false });
+    expect(await appearance()).toEqual({ ...was, sendOpensConversation: false });
+    expect(off.lines).toEqual(["sending leaves the conversation closed"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("send-opens-conversation", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["sending opens the conversation"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.

@@ -3257,6 +3257,7 @@
     <string name="panelChangeReleasePage">Abrir a página de uma versão</string>
     <string name="panelChangeRunbook">Quais manuais estão ativos</string>
     <string name="panelChangeRunbookCopy">Fazer sua própria cópia de um manual</string>
+    <string name="panelChangeSendOpensConversation">Abrir a conversa ao enviar uma mensagem</string>
     <string name="panelChangeShowInDock">Mostrar no Dock</string>
     <string name="panelChangeShowWhatsNew">Mostrar as novidades</string>
     <string name="panelChangeSideBySideViews">Mostrar as visualizações lado a lado em janelas largas</string>
@@ -5076,6 +5077,8 @@
     <string name="settingsAppearanceNewOpensCards">Abrir os cartões novos pelo número de novos</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.</string>
     <string name="settingsAppearanceOwnLook">Definido só em %2$s. %1$s mantém o próprio.</string>
+    <string name="settingsAppearanceSendOpensConversation">Abrir a conversa ao enviar uma mensagem</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.</string>
     <string name="settingsAppearanceSideBySide">Mostrar as visualizações lado a lado em janelas largas</string>
     <string name="settingsAppearanceSideBySideDescription">Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.</string>
     <string name="settingsAppearanceSize">Tamanho</string>

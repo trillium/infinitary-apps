@@ -72,6 +72,8 @@
   "settingsAppearanceNewOpensCards": "Abrir las tarjetas nuevas desde el número de nuevas",
   "settingsAppearanceNewOpensCardsDescription": "Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.",
   "settingsAppearanceOwnLook": "Solo se aplica en {place}. {computer} conserva el suyo.",
+  "settingsAppearanceSendOpensConversation": "Abrir la conversación al enviar un mensaje",
+  "settingsAppearanceSendOpensConversationDescription": "Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.",
   "settingsAppearanceSideBySide": "Mostrar las vistas lado a lado en ventanas anchas",
   "settingsAppearanceSideBySideDescription": "En una ventana ancha, la lista, la tarjeta y la conversación se muestran como columnas.",
   "settingsAppearanceSize": "Tamaño",

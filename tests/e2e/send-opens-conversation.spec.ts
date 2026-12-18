@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { leaveSettings } from "./handoverCards";
 import {
   askFirstmate,
   bubbleWords,
@@ -7,6 +8,7 @@ import {
   conversationReplyTile,
   conversationYou,
   leaveConversation,
+  mateBubble,
   yourBubble,
 } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -25,13 +27,15 @@ import { shownCard, stageAtRest } from "./stack";
  * Intent: the captain's ask, "the default interaction when I talk to you in
  * the UI is to be that we bring up the conversation view with you because
  * this small box doesn't do it for me unless you are yourself gonna route me
- * to another card or something" (docs/composer.md, "The conversation").
- * Fixture: the conversation scenario's reminder (a reply in words) and
- * backlog question (a note), and the mock first mate's answer card, sent
- * from the main message box of the real window. Failure: a message leaves
- * only the strip above the box, the box loses the keyboard, a card arriving
- * on the empty stage or the answer card stays behind the conversation, or Esc
- * loses the card the conversation covered.
+ * to another card or something" (docs/composer.md, "The conversation"), and
+ * the captain's standing rule that the fork puts a feature asked for behind a
+ * setting that is on by default. Fixture: the conversation scenario's
+ * reminder (a reply in words) and backlog question (a note), and the mock
+ * first mate's answer card, sent from the main message box of the real
+ * window. Failure: a message leaves only the strip above the box, the box
+ * loses the keyboard, a card arriving on the empty stage or the answer card
+ * stays behind the conversation, Esc loses the card the conversation covered,
+ * or a message sent with Appearance's switch off opens the conversation.
  */
 
 let launched: LaunchedApp;
@@ -90,6 +94,22 @@ test("a message brings the conversation up, a card its answer shows comes in fro
     await expect(conversationReplyTile(page).last()).toHaveText(new RegExp(MOCK_ANSWER_TITLE));
     // Closing the conversation leaves the answer on the stage.
     await leaveConversation(page);
+    await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible();
+  });
+
+  const thanks = "Thanks, that is all for now.";
+  await test.step("turned off in Appearance, a message leaves the conversation closed and its reply shows above the box", async () => {
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    const opens = page.locator('[data-setting="send-opens-conversation"]').getByRole("switch");
+    await expect(opens).toHaveAttribute("aria-checked", "true");
+    await opens.click();
+    await expect(opens).toHaveAttribute("aria-checked", "false");
+    await leaveSettings(page);
+    await askFirstmate(page, thanks);
+    await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
+    await expect(bubbleWords(yourBubble(page))).toHaveText(thanks);
+    await expect(conversation(page)).toHaveCount(0);
     await expect(shownCard(page, MOCK_ANSWER_TITLE)).toBeVisible();
   });
 });

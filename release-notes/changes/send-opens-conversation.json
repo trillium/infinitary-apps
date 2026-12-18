@@ -5,13 +5,13 @@
       "kind": "improvement",
       "area": "message-box",
       "title": "Sending a message opens the conversation with your first mate",
-      "body": "A message you send from the message box now opens the conversation, with your message at its foot and your first mate's reply following there, instead of only the two short lines above the box. When the reply brings a card, that card comes in front, and Esc on it brings the conversation back.",
+      "body": "A message you send from the message box now opens the conversation, with your message at its foot and your first mate's reply following there, instead of only the two short lines above the box. When the reply brings a card, that card comes in front, and Esc on it brings the conversation back. Open the conversation when you send a message, in Settings under Appearance, turns this off.",
       "picture": {
         "dark": "send-opens-conversation-dark.webp",
         "light": "send-opens-conversation-light.webp",
         "alt": "The conversation open above the message box, holding a question with its card tile and a reminder request with the first mate's reply"
       },
-      "docsSite": ["the-first-mate"],
+      "docsSite": ["the-first-mate", "settings"],
       "provenance": { "origin": "change" }
     }
   ],

@@ -76,6 +76,11 @@ export type AppearanceSlice = {
   choiceLeavesAtOnce: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
+  /**
+   * Whether a message sent from the main message box opens the conversation
+   * (docs/composer.md, "The conversation").
+   */
+  sendOpensConversation: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -129,6 +134,7 @@ export type AppearanceSlice = {
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
+  setSendOpensConversation: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -164,6 +170,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     buildContents: appearance.buildContents ?? true,
+    sendOpensConversation: appearance.sendOpensConversation ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -260,6 +267,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         buildContents: s.buildContents,
+        sendOpensConversation: s.sendOpensConversation,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -294,6 +302,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     newOpensCards: true,
     choiceLeavesAtOnce: true,
     buildContents: true,
+    sendOpensConversation: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -401,6 +410,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setBuildContents: (buildContents) => {
       set({ buildContents });
       saveAppearance("buildContents", { buildContents });
+    },
+    setSendOpensConversation: (sendOpensConversation) => {
+      set({ sendOpensConversation });
+      saveAppearance("sendOpensConversation", { sendOpensConversation });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

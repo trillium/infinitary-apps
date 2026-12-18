@@ -11,7 +11,7 @@ import { launchApp, shippedChromiumEntry } from "./launch";
 import { promptInput } from "./prompt";
 import { expectNoCard, pager, shownCard, stageAtRest } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
-import { focusOn, pressWindowKey, regionAfter, runFromSearch } from "./windowKeys";
+import { focusOn, pressWindowKey, regionAfter, runFromSearch, untilFocused } from "./windowKeys";
 
 // The card list view (the captain's ask: "switch between the stack view and
 // the list view ... jump straight to a card i want to handle - once i dealt
@@ -189,41 +189,65 @@ test("the card list opens a card, goes back, and returns once the card is handle
 // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
 test("the new count beside the count of cards opens each new card, until Appearance turns it off", async ({}) => {
   const userDataDir = scratchDir("infinitary-new-count-");
-  seed(userDataDir);
-  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  const newSeeds = [
+    ...seeds,
+    { id: "list-6", task: "Plan the release", title: "Is the release checklist complete?" },
+  ] as const;
+  seed(userDataDir, newSeeds);
+  const first = await launchApp({ userDataDir, withMockProvider: true });
   try {
-    const { app, page } = launched;
+    const { app, page } = first;
     const newCount = page.locator("[data-card-new]");
     const count = page.locator("[data-card-list-count]");
-    await expect(shownCard(page, seeds[0].title)).toBeVisible();
+    await expect(shownCard(page, newSeeds[0].title)).toBeVisible();
     await stageAtRest(page);
-    await expect(newCount).toHaveText("4 new");
+    await expect(newCount).toHaveText("5 new");
 
-    // Under the conversation the count is a button that opens the first new card in front.
+    // Both numbers count one set: six rows wait in the list, five of them with the new dot.
+    // ↓ lights the second row, so the stack holds a card still new.
+    await viewSwitch(page, "list").click();
+    await expect(rows(page)).toHaveCount(6);
+    await expect(count).toHaveText("6 cards");
+    await expect(list(page).locator('[data-list-row-dot="unread"]')).toHaveCount(5);
+    await focusOn(list(page).getByRole("listbox"));
+    await page.keyboard.press("ArrowDown");
+    await expect(litRow(page)).toContainText(newSeeds[1].title);
+
+    // Under the conversation the count is a button that opens the first new card in front,
+    // the one the stack holds included.
     await viewSwitch(page, "conversation").click();
     await expect(conversation(page)).toBeVisible();
-    await expect(count).toHaveText("5 cards");
-    await expect(newCount).toHaveText("4 new");
+    await expect(count).toHaveText("6 cards");
+    await expect(newCount).toHaveText("5 new");
     await newCount.click();
-    await expect(shownCard(page, seeds[1].title)).toBeVisible();
-    await expect(litView(page)).toHaveAttribute("data-card-view", "stack");
+    await expect(shownCard(page, newSeeds[1].title)).toBeVisible();
     await stageAtRest(page);
-    await expect(newCount).toHaveText("3 new");
+    await expect(newCount).toHaveText("4 new");
 
     // Beside the resting list it opens the next new card in front of the list.
     await viewSwitch(page, "list").click();
-    await expect(rows(page)).toHaveCount(5);
-    await expect(count).toHaveText("5 cards");
+    await expect(rows(page)).toHaveCount(6);
     await newCount.click();
-    await expect(shownCard(page, seeds[2].title)).toBeVisible();
+    await expect(shownCard(page, newSeeds[2].title)).toBeVisible();
     await stageAtRest(page);
 
     // The key does what the press does: from the conversation it opens the next new card.
     await viewSwitch(page, "conversation").click();
     await expect(conversation(page)).toBeVisible();
-    await expect(newCount).toHaveText("2 new");
+    await expect(newCount).toHaveText("3 new");
     await pressWindowKey(app, "]", ["meta", "alt", "shift"]);
-    await expect(shownCard(page, seeds[3].title)).toBeVisible();
+    await expect(shownCard(page, newSeeds[3].title)).toBeVisible();
+    await stageAtRest(page);
+
+    // Tab reaches the count from the view switch, and Enter opens the next new card.
+    await viewSwitch(page, "conversation").click();
+    await expect(conversation(page)).toBeVisible();
+    await expect(newCount).toHaveText("2 new");
+    await focusOn(viewSwitch(page, "conversation"));
+    await page.keyboard.press("Tab");
+    await untilFocused(newCount);
+    await page.keyboard.press("Enter");
+    await expect(shownCard(page, newSeeds[4].title)).toBeVisible();
     await stageAtRest(page);
 
     // Turned off in Appearance, the count under the conversation is only a count again.
@@ -239,7 +263,30 @@ test("the new count beside the count of cards opens each new card, until Appeara
     await expect(page.locator("[data-card-pager-lane] [role=status]")).toHaveText("1 new");
     await expect(newCount).toHaveCount(0);
   } finally {
-    await launched.close();
+    await first.close();
+  }
+
+  // Off is kept across a relaunch, which opens in the list, the last view the switch chose;
+  // turned on again, the count opens the last new card.
+  const second = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { page } = second;
+    const newCount = page.locator("[data-card-new]");
+    await expect(rows(page)).toHaveCount(6);
+    await expect(page.locator("[data-card-pager-lane] [role=status]")).toHaveText("1 new");
+    await expect(newCount).toHaveCount(0);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    const opens = page.locator('[data-setting="new-opens-cards"]').getByRole("switch");
+    await expect(opens).toHaveAttribute("aria-checked", "false");
+    await opens.click();
+    await expect(opens).toHaveAttribute("aria-checked", "true");
+    await leaveSettings(page);
+    await expect(rows(page)).toHaveCount(6);
+    await newCount.click();
+    await expect(shownCard(page, newSeeds[5].title)).toBeVisible();
+  } finally {
+    await second.close();
   }
 });
 

@@ -415,6 +415,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // catalog that holds its icon, so the short smoke part owns both and a broken icon set still fails a request.
   { parts: ["join-read"], files: [
     "ios/Infinitary/Crew.xcconfig",
+    "ios/Infinitary/InfinitaryCrew.entitlements",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Crew.appiconset/AppIcon-Crew.png",
     "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Crew.appiconset/Contents.json",
   ] },

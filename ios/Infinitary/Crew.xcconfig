@@ -11,6 +11,7 @@ INF_PUSHES = NO
 // No INF_SHARED_GROUP: the crew build keeps its own phone key and kept computers, so a test that joins, switches,
 // forgets or leaves a computer never changes the ones the alpha and the stable share, nor the home's entry for their key.
 INF_SHARED_GROUP =
-INF_ENTITLEMENTS = Infinitary.entitlements
+// No push entitlement, so the team's wildcard profile signs this build without registering its ids at Apple.
+INF_ENTITLEMENTS = InfinitaryCrew.entitlements
 // Ends this build's own Tailscale device name, so it is a device of its own beside the alpha and the stable.
 INF_DEVICE_SUFFIX = crew

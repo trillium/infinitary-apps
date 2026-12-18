@@ -1260,11 +1260,15 @@ A development signature lasts a year; after that a build stops opening until it 
 
 `Crew.xcconfig` builds a third personal build, "Crew test", for a crew's test runs on a physical phone, so a test never installs over, opens or closes a build the fork's owner uses on that phone.
 It sets `INF_BASE_ID` `com.trillium.infinitary.crew`, team `85PWBA3B59`, icon `AppIcon-Crew` (the design skill's app icon with a grey T mark, which `INFINITARY_ICON_VARIANT=crew` renders), link scheme `infinitary-crew`, `INF_PUSHES = NO` and `INF_DEVICE_SUFFIX` `crew`.
-It leaves `INF_SHARED_GROUP` empty and builds `Infinitary.entitlements`, so it shares nothing with the alpha and the stable: it keeps its own phone key and kept computers, joins a computer with its own scan, and is its own entry on the computer's Devices list.
+It leaves `INF_SHARED_GROUP` empty, so it shares nothing with the alpha and the stable: it keeps its own phone key and kept computers, joins a computer with its own scan, and is its own entry on the computer's Devices list.
 
 That is deliberate.
 The home keeps every connection of one phone key side by side, lists each role and app version once (`runningVersions`), and never cuts an older connection for a newer one, so a third build on the alpha's key would not take the alpha's connection.
 But Leave in any build takes the key off the home's list, which cuts every build on that key (`src/core/connection/connection.ts`), and Forget or Switch in any build rewrites the shared `KeptMacs.json`: a test build sharing the alpha's key could unpair the owner's phone.
+
+It builds `InfinitaryCrew.entitlements`, which is `Infinitary.entitlements` without `aps-environment`.
+A push entitlement needs a provisioning profile of the app's own, which Xcode makes only on a Mac signed in to the team's Apple account.
+Without it the team's wildcard profile ("iOS Team Provisioning Profile: *") signs the app, its parts and the test runner, so a crew build registers no new id and needs no sign-in; the phone must already be in that profile.
 
 `scripts/phone-crew-device.ts` is how a crew's test run reaches a phone.
 `node scripts/phone-crew-device.ts xcodebuild <arguments>` and `node scripts/phone-crew-device.ts devicectl <arguments>` run `xcodebuild` and `xcrun devicectl` with those arguments once its checks pass, and otherwise refuse before anything runs.

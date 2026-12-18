@@ -157,6 +157,9 @@ function project({ phoneCards = false } = {}): string {
     // Where the compiler writes the Android app's words, and the project root it finds them from.
     "scripts/phone-android.ts",
     "scripts/moduleRunner.ts",
+    // The fork's English-only list's reader, which the compiler imports; with no list copied, the check
+    // holds every translation to every message.
+    "scripts/english-only.ts",
     PHONE_INFO_PLIST,
     PHONE_SHORTCUTS_SWIFT,
   ]) {

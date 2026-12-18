@@ -57,6 +57,7 @@ import {
   PSEUDO_LANGUAGES,
   SOURCE_LANGUAGE,
 } from "../src/shared/i18n/languages.ts";
+import { ENGLISH_ONLY_MESSAGES, readEnglishOnly } from "./english-only.ts";
 import { printErrors } from "./github-errors.ts";
 import { ANDROID_APP_FIXTURES, ANDROID_KIT, ANDROID_KIT_RESOURCES, ANDROID_RES, ktName } from "./phone-android.ts";
 
@@ -315,10 +316,18 @@ function parseCatalog(tag: string, source: string, problems: string[]): Catalog 
   return catalog;
 }
 
-function checkTranslation(tag: string, catalog: Catalog, source: Catalog, problems: string[]): void {
+function checkTranslation(
+  tag: string,
+  catalog: Catalog,
+  source: Catalog,
+  problems: string[],
+  englishOnly: ReadonlySet<string>,
+): void {
   for (const id of source.keys()) {
-    if (!catalog.has(id))
-      problems.push(`${catalogFile(tag, id)}: ${id} is missing; translate it in the change that wrote the English`);
+    if (!catalog.has(id) && !englishOnly.has(id))
+      problems.push(
+        `${catalogFile(tag, id)}: ${id} is missing; translate it in the change that wrote the English, or name it in ${ENGLISH_ONLY_MESSAGES} if only this fork has it`,
+      );
   }
   for (const [id, message] of catalog) {
     const english = source.get(id);
@@ -727,8 +736,16 @@ function androidMessageFiles(english: Catalog, catalogs: Map<string, Catalog>): 
   return files;
 }
 
-/** Every catalog checked and compiled: the compiled file's text, the panels' and the phone's files by path, and each problem found. */
-export function compileCatalogs(sources: Record<string, string>, infoPlist?: string, shortcutsSwift?: string): {
+/**
+ * Every catalog checked and compiled: the compiled file's text, the panels' and the phone's files by path, and each
+ * problem found. A message `englishOnly` names may be missing from a translation, which then words it in English.
+ */
+export function compileCatalogs(
+  sources: Record<string, string>,
+  infoPlist?: string,
+  shortcutsSwift?: string,
+  englishOnly: ReadonlySet<string> = new Set(),
+): {
   output: string;
   inline: string;
   translations: Record<string, string>;
@@ -754,6 +771,8 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
     [...parseCatalog(SOURCE_LANGUAGE, englishSource, problems)].sort(([a], [b]) => byName(a, b)),
   );
   for (const [id, message] of english) checkPluralForms(message, SOURCE_LANGUAGE, `${catalogFile(SOURCE_LANGUAGE, id)}: ${id}`, problems);
+  for (const id of englishOnly)
+    if (!english.has(id)) problems.push(`${ENGLISH_ONLY_MESSAGES}: ${id} is not in the English catalog; remove it`);
   const translations: [string, Catalog][] = [];
   for (const [tag, source] of Object.entries(sources).sort(([a], [b]) => a.localeCompare(b, "en"))) {
     if (tag === SOURCE_LANGUAGE) continue;
@@ -772,7 +791,7 @@ export function compileCatalogs(sources: Record<string, string>, infoPlist?: str
         `${CATALOG_DIR}/${tag}: ${tag} has no row in PLURAL_FORMS (scripts/generate-messages.ts); add the forms Electron's Intl.PluralRules gives it`,
       );
     const catalog = parseCatalog(tag, source, problems);
-    checkTranslation(tag, catalog, english, problems);
+    checkTranslation(tag, catalog, english, problems, englishOnly);
     translations.push([tag, catalog]);
   }
   const pseudo: [string, Catalog][] = PSEUDO_LANGUAGES.map((tag) => [
@@ -1327,12 +1346,19 @@ async function main(): Promise<void> {
         for (const [path, text] of Object.entries(glossaries)) writeIfChanged(path, text);
       }
     }
+    const englishOnly = readEnglishOnly(ENGLISH_ONLY_MESSAGES);
     const compiled = compileCatalogs(
       readCatalogs(),
       readFileSync(PHONE_INFO_PLIST, "utf8"),
       readFileSync(PHONE_SHORTCUTS_SWIFT, "utf8"),
+      englishOnly.entries,
     );
-    const problems = [...layoutProblems(files, strays), ...glossaryProblems(glossaries), ...compiled.problems];
+    const problems = [
+      ...layoutProblems(files, strays),
+      ...glossaryProblems(glossaries),
+      ...englishOnly.problems,
+      ...compiled.problems,
+    ];
     // The desktop's modules are built, never committed: written in every mode, before the fixture words facts with them.
     writeCompiled(".", compiled);
     const phone = await phoneFiles(compiled);

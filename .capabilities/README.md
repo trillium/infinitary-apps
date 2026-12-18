@@ -36,6 +36,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
 | [Russian and Vietnamese for the fork's own words](russian-and-vietnamese-for-fork-words.md) | kept | none |
+| [The fork's own words are English only](english-only-fork-words.md) | kept | none |
 | [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |

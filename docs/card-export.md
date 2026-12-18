@@ -50,7 +50,7 @@ Any card id the home holds, except a host card, can be exported by a task that h
 
 ## Tests
 
-- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards with a path, an account label, a file path and a step seeded in real fields, the strict schema, sender words, the refusal of a host card, a stored diagram, pictures, the page's policy, the refusals, a link swapped in during the ask, the tool's two bounds, the first mate's own-folder bound, the home setting turned off and on through its channel, and what the work request carries.
+- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards with a path, an account label, a file path and a step seeded in real fields, the strict schema, sender words, the refusal of a host card, a stored diagram, pictures, the page's policy, the refusals, a link swapped in during the ask, the tool's two bounds, the served words naming no display product or setup, the first mate's own-folder bound, the home setting turned off and on through its channel, and what the work request carries.
 - `src/main/host/cardExportScheme.test.ts`: the scheme rewrite on the app's real look.
 - `src/main/host/fontFacesAsData.test.ts`: every face of the design system's stylesheet comes out as a `data:` address.
 - `src/core/axi/appToolPositional.test.ts`: the export verb's argument, the file resolved against the shell's folder, and that folder sent as the bound.

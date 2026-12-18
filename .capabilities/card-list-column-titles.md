@@ -1,7 +1,7 @@
 # The card list beside a card shows every card's title
 
 - Status: kept (compared with upstream main 706e9a6e1)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `ff01e9ee5`
 - Upstream change: none
 - Present in the tree: `tests/browser/card-list-column.test.tsx`
 

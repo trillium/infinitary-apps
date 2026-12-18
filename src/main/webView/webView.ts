@@ -309,6 +309,7 @@ export async function keylessAdmitted(
   }
 }
 
+/** Whether a peer's address is loopback or on the tailnet: the only peers the web view answers. */
 export function peerIsOurs(address: string | undefined): boolean {
   if (!address) return false;
   const plain = plainAddress(address);
@@ -873,6 +874,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     }
 
     ws.on("message", (raw: RawData, isBinary: boolean) => {
+      // A socket already closing, such as a page the switch dropped, is served nothing more.
+      if (ws.readyState !== WebSocket.OPEN) return;
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (isBinary) return void ws.close(4400, "Text frames only.");
       let frame: ReturnType<typeof webViewRequestFrame.safeParse>;

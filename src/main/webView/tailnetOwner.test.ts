@@ -1,4 +1,4 @@
-import { chmodSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -190,5 +190,29 @@ describe("finding the command line", () => {
     writeFileSync(program, "#!/bin/sh\n");
     chmodSync(program, 0o755);
     expect(tailscaleCli({ PATH: dir }, "linux")).toBe(program);
+  });
+});
+
+describe("finding the command under a launch agent", () => {
+  // Source: FORK-804's error finding: a Dock or launch-agent start has no search path for Homebrew's
+  // tailscale, so the lookup must read the host's path, which names the installer folders.
+  it("finds the command in an installer folder although the search path names none", () => {
+    const saved = { PATH: process.env.PATH, HOME: process.env.HOME };
+    const home = scratchDir("tailscale-launch-home-");
+    const folder = join(home, ".local", "bin");
+    mkdirSync(folder, { recursive: true });
+    const program = join(folder, "tailscale");
+    writeFileSync(program, "#!/bin/sh\n");
+    chmodSync(program, 0o755);
+    process.env.PATH = "/usr/bin:/bin:/usr/sbin:/sbin";
+    process.env.HOME = home;
+    try {
+      expect(tailscaleCli()).not.toBeNull();
+    } finally {
+      for (const [key, value] of Object.entries(saved)) {
+        if (value === undefined) delete process.env[key];
+        else process.env[key] = value;
+      }
+    }
   });
 });

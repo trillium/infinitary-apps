@@ -25,7 +25,7 @@ Settings → General → Web view is a switch with, while it is on, each link wi
 Turning it on starts the web view at once with `tailnet`, unless the run set `INFINITARY_WEB_VIEW`, whose value is used instead.
 Turning it off closes it, and every open page is dropped.
 The choice is saved in `<user data>/web-view.json` (`{"on": true, "keyless": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
-Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off refuses every keyless device at once, with the running links unchanged.
+Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off drops every page opened with no key at once and refuses every keyless device, with the running links unchanged; a saved choice that cannot be read is off, and a file with no choice in it is on.
 The run token changes at every start, so the links change too; the section reads them again after each change.
 `inf:webview:state`, `inf:webview:set` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
 
@@ -56,12 +56,12 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   Once this Mac welcomes it, the page keeps it in the tab's session storage and removes it from the address bar.
   A browser holds that storage for the one tab and the one address (scheme, host and port) and drops it when the tab closes; a browser that restores closed tabs may keep it with them, and it works only until Infinitary starts again.
   So a reload, the person's or the page's own after a dropped connection, connects again with no new link, while another tab at the bare address gets no token.
-  A link's token wins over a kept one; a kept token this Mac refuses, as after Infinitary started again, is forgotten, so the next load asks for a link.
+  A link's token wins over a kept one; a kept token this Mac refuses, as after Infinitary started again, is tried once with no key (a device the owner check admits needs none) and forgotten when that gets in; if the no-key try is refused too, the page shows the refused words and the next load asks for a link.
   A browser that refuses the page storage keeps nothing, and a reload there needs the link again.
   A socket that has not said hello with the right token in 10 seconds, or says it wrong, is closed; the comparison does not depend on how much matched.
 - **No key on the tailnet.**
   A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
-  The check asks the Tailscale app's command line on this Mac, `status --json` for this Mac's user and `whois --json` for the device, through a child process with `hostEnv()`, each for at most 2 seconds; a missing command, a failed or slow one, or an answer that does not read is a no, and each definitive answer stands for a minute.
+  The check asks Tailscale's command line on this Mac (the program on the host's search path, which includes the Homebrew and installer folders, then the Mac app's or Windows install), `status --json` for this Mac's user and `whois --json` for the device, through a child process with `hostEnv()` and `TAILSCALE_BE_CLI=1`, each for at most 2 seconds, and concurrent asks for one address share one check; a missing command, a failed or slow one, or an answer that does not read is a no, and each definitive answer stands for a minute.
   A no, or an error, closes the socket with 4401 as a wrong token does.
   A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
   Every other device, and every keyed hello, keeps the token as above.

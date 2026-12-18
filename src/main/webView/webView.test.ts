@@ -952,7 +952,7 @@ describe("a page with no key", () => {
   it.skipIf(tailnet === undefined)(
     "drops a page let in with no key when dropKeyless runs, and keeps a keyed page",
     async () => {
-      const { web } = await serve(
+      const { web, dispatched } = await serve(
         {},
         { reach: "full", setting: tailnet, keylessPeer: async () => true },
       );
@@ -969,7 +969,12 @@ describe("a page with no key", () => {
       expect(await next(dropped)).toEqual({ kind: "welcome" });
       const code = closedWith(dropped);
       web.dropKeyless();
+      // Sent before the close is read: a page that ignores the close must still be served nothing.
+      dropped.send(
+        JSON.stringify({ kind: "invoke", id: 9, channel: "inf:app:healthcheck", args: [] }),
+      );
       expect(await code).toBe(4401);
+      expect(dispatched).toEqual([]);
       expect(keyed.readyState).toBe(WebSocket.OPEN);
     },
   );
@@ -1020,5 +1025,20 @@ describe("the keyless decision, without a tailnet", () => {
     const check = vi.fn(yes);
     expect(await keylessAdmitted("::ffff:100.64.0.9", check)).toBe(true);
     expect(check).toHaveBeenCalledWith("100.64.0.9");
+  });
+});
+
+describe("stopping the web view", () => {
+  // Source: FORK-804's finding that a socket still on its hello kept the server from finishing its stop.
+  it("closes a socket still on its hello at once, so stopping never waits on it", async () => {
+    const { web } = await serve({}, { reach: "full" });
+    open.splice(open.indexOf(web), 1);
+    const ws = connect(web);
+    await opened(ws);
+    const closed = closedWith(ws);
+    const started = Date.now();
+    await web.close();
+    expect(await closed).toBeDefined();
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 });

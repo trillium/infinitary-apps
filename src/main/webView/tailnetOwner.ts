@@ -32,7 +32,7 @@ export type OwnerCheck = (address: string) => Promise<boolean>;
  * none is installed, which refuses every device.
  */
 export function tailscaleCli(
-  env: NodeJS.ProcessEnv = process.env,
+  env: NodeJS.ProcessEnv = hostEnv(),
   platform: NodeJS.Platform = hostPlatform(),
 ): string | null {
   const onPath = findOnPath(platform === "win32" ? "tailscale.exe" : "tailscale", env);

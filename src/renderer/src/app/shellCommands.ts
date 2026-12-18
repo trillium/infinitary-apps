@@ -1076,6 +1076,14 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
     if (ask.effect) await useShellStore.getState().openEffect(ask.effect);
     return { ran: true, message: WINDOW_RUN_WORDS.ran };
   }
+  // Talon's command client: the engine loads only now, never with the window.
+  if (ask.kind === "command-server") {
+    const { runCommandServerRequest } = await import("../commandServer/runRequest");
+    return runCommandServerRequest(ask.commandId, ask.args, async (command) => {
+      const answer = await answerWindowRun({ kind: "run", command });
+      return "ran" in answer ? answer : { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
+    });
+  }
   const { panels, bindings } = installedKeymap();
   const s = useShellStore.getState();
   const sections = { devices: s.devicesShown, secrets: s.secretsShown };

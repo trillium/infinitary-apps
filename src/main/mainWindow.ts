@@ -8,6 +8,7 @@ import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
 import type { FrameMountRegistry } from "./frames/frameMounts";
 import { broadcast } from "./ipc";
+import { followCommandServerKey } from "./commandServer/commandServerDoor";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
 import type { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
@@ -17,6 +18,7 @@ import { assertSecurityBaseline, REQUIRED_WEB_PREFERENCES } from "./security/bas
 import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
+import { windowRuns } from "./shellWindowRuns";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
 import { followWindowSize } from "./windowSize";
@@ -110,6 +112,7 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
   followWindowMenu(win);
+  followCommandServerKey(win.webContents, (ask) => windowRuns.ask(ask));
   const { panel: panelCommand, ...pageCommands } = shellCommands(win);
   followWindowCommands(
     win,

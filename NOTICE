@@ -132,8 +132,8 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-This product includes Cursorless's hat allocator
+This product includes Cursorless's engine (lib-engine, lib-common and lib-sentence-parser)
 (https://github.com/cursorless-dev/cursorless, commit
 3c77c47807541aaac08a2f2875a403992d0d4d9c), copyright 2021 Brandon Virgil Rule,
 under the MIT License. The copied files and the license text are in
-src/renderer/src/hats/engine.
+src/renderer/src/cursorless.

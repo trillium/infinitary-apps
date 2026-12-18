@@ -25,6 +25,12 @@ export const windowRunAskSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("list"), screen: z.literal("browser").optional() }),
   /** Do what a connected program's press opens, or with no effect say whether the window is there to. */
   z.strictObject({ kind: z.literal("open"), effect: shellEffectSchema.optional() }),
+  /** A request of Talon's command client, read from the command server's folder (docs/talon-door.md). */
+  z.strictObject({
+    kind: z.literal("command-server"),
+    commandId: z.string().min(1).max(256),
+    args: z.array(z.json()).max(64),
+  }),
 ]);
 export type WindowRunAsk = z.infer<typeof windowRunAskSchema>;
 
@@ -96,6 +102,10 @@ export const windowRunResultSchema = z.strictObject({
    * with no live connection.
    */
   why: z.enum(["unknown", "closed"]).optional(),
+  /** What a command of Talon's command client returned, when it returns one. */
+  value: z.json().optional(),
+  /** Notes beside a run that went ahead, which Talon's client prints. */
+  warnings: z.array(z.string().max(400)).max(8).optional(),
   /** The button a dry run would press: its card, and its id, or none for a note's own Done. */
   press: z
     .strictObject({ card: z.string().min(1).max(128), action: z.string().max(128).optional() })

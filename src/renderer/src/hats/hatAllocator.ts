@@ -1,11 +1,14 @@
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
-import { HatStability, Position, Range, type TextEditor, type TokenHat } from "./engine/common";
-import { allocateHats } from "./engine/engine/allocateHats";
+import { HatStability, type TokenHat } from "../cursorless/lib-common/index";
+import { DisabledTalonSpokenForms } from "../cursorless/lib-engine/disabledComponents/DisabledTalonSpokenForms";
 import {
   TokenGraphemeSplitter,
   UNKNOWN,
-} from "./engine/engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+} from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { HatLine, HatScan } from "./hatTargets";
+import { SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { WindowIde } from "./windowIde";
 
 /** A word wearing a hat, placed in the window and ready to be taken (docs/hats.md). */
 export type PlacedHat = {
@@ -24,10 +27,9 @@ export type PlacedHat = {
   end: number;
 };
 
-const splitter = new TokenGraphemeSplitter();
-
-/** Cursorless's wordSeparators default, which only the tokenizer reads. */
-const ide = { configuration: { getOwnConfiguration: () => ["_"] } };
+/** The IDE the allocator and the engine share (`windowIde.ts`). */
+export const windowIde = new WindowIde();
+const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
@@ -41,13 +43,13 @@ let previous: readonly TokenHat[] = [];
  * every scan, and when its text changes the slots of the lines after the edit
  * follow their lines to their new starts (`carried`).
  */
-const SLOT_SPAN = 2 ** 24;
 type Kept = { text: string; slots: Map<number, number> };
 let kept = new WeakMap<object, Kept>();
 let slots = 0;
 
 export function forgetHats(): void {
   previous = [];
+  latest = null;
   kept = new WeakMap();
   slots = 0;
 }
@@ -99,33 +101,10 @@ function slotFor(line: HatLine, round: Set<object>): number {
   return slot;
 }
 
-/** The window's lines as the one text editor Cursorless's allocator ranks tokens in. */
-function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): TextEditor {
+/** The window's lines as the one text editor Cursorless's allocator ranks tokens in, and its commands run on. */
+function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditor {
   const round = new Set<object>();
   const starts = lines.map((line) => slotFor(line, round) * SLOT_SPAN);
-  const offsetAt = (position: Position) => (starts[position.line] ?? 0) + position.character;
-  const lineAt = (offset: number) => {
-    const found = starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);
-    return found < 0 ? lines.length - 1 : found;
-  };
-  const positionAt = (offset: number) => {
-    const line = lineAt(offset);
-    return new Position(line, offset - (starts[line] ?? 0));
-  };
-  const getText = (range?: Range) => {
-    if (!range) return lines.map((line) => line.text).join("\n");
-    const out: string[] = [];
-    for (let at = range.start.line; at <= range.end.line; at++) {
-      const text = lines[at]?.text ?? "";
-      out.push(
-        text.slice(
-          at === range.start.line ? range.start.character : 0,
-          at === range.end.line ? range.end.character : text.length,
-        ),
-      );
-    }
-    return out.join("\n");
-  };
   const nearest = lines.reduce(
     (best, line, index) => {
       const distance = (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
@@ -133,23 +112,22 @@ function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): Text
     },
     { distance: Number.POSITIVE_INFINITY, index: 0 },
   );
-  return {
-    id: "window",
-    document: {
-      languageId: "plaintext",
-      getText,
-      offsetAt,
-      positionAt,
-    },
-    visibleRanges: lines.map(
-      (line, index) =>
-        new Range(
-          new Position(index, line.shown?.from ?? 0),
-          new Position(index, line.shown?.to ?? 0),
-        ),
-    ),
-    selections: [{ active: new Position(nearest.index, 0) }],
-  };
+  return new WindowEditor(lines, starts, nearest.index);
+}
+
+/** An editor over the lines with no hats, for a command that names text without one. */
+export function editorOver(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditor {
+  const editor = editorOf(lines, at);
+  editor.goLive();
+  windowIde.setEditor(editor);
+  return editor;
+}
+
+/** The editor and hats the last allocation made, which a spoken command names (`latestPlacement`). */
+let latest: { editor: WindowEditor; hats: readonly TokenHat[] } | null = null;
+
+export function latestPlacement(): { editor: WindowEditor; hats: readonly TokenHat[] } | null {
+  return latest;
 }
 
 /**
@@ -163,11 +141,13 @@ export function allocateOver(
 ): readonly TokenHat[] {
   if (lines.length === 0) {
     previous = [];
+    latest = null;
     return previous;
   }
   const editor = editorOf(lines, at);
+  windowIde.setEditor(editor);
   previous = allocateHats({
-    ide,
+    ide: windowIde,
     tokenGraphemeSplitter: splitter,
     enabledHatStyles: hatStyleMap(settings),
     forceTokenHats: undefined,
@@ -176,6 +156,8 @@ export function allocateOver(
     activeTextEditor: editor,
     visibleTextEditors: [editor],
   });
+  editor.goLive();
+  latest = { editor, hats: previous };
   return previous;
 }
 

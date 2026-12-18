@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { CardsListOptions } from "@shared/cardSearch";
 import { CONNECTOR_ABILITIES, type ConnectorTick } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
@@ -43,6 +44,8 @@ let cards: {
   }[];
   files?: { id: string; name: string; bytes: number }[];
 }[];
+/** Open cards an automation's run card lists in their place, as the core lists them only when asked. */
+let inRunCard: typeof cards;
 let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
@@ -85,7 +88,7 @@ function open(): Connector {
   connector.bind(async (channel, args) => {
     switch (channel) {
       case "inf:cards:list":
-        return cards;
+        return (args[0] as CardsListOptions | undefined)?.listed ? [...cards, ...inRunCard] : cards;
       case "inf:cards:act": {
         const [card, action, , chrome] = args as [string, string, string, unknown];
         pressed.push({ card, action, chrome, through: throughNow() });
@@ -153,6 +156,7 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
   withdrawn = [];
+  inRunCard = [];
   pastCards = [];
   afterPress = undefined;
   pressed = [];
@@ -267,6 +271,32 @@ describe("pressing a card", () => {
         through: "connector:chatbot",
       },
     ]);
+  });
+
+  // FORK-697's review: a search and a task's cards name a decision an
+  // automation's run card lists in its place, so card reads it by its id and
+  // its version and buttons answer it; cards goes on listing the stack.
+  it("opens and presses, by its own id, a decision a run card lists in its place, which cards leaves out", async () => {
+    const connector = await connected();
+    const [ship] = cards;
+    if (!ship) throw new Error("one open card");
+    inRunCard = [{ ...ship, id: "card-tide", title: "Which tide notice goes out?" }];
+    const read = async (name: string, args: object) => {
+      const { isError, content } = await call(connector, "chatbot", name, args);
+      expect(isError, content[0].text).toBeUndefined();
+      return JSON.parse(content[0].text);
+    };
+    const stack = (await read("cards", {})).cards as { id: string }[];
+    expect(stack.map((one) => one.id)).toEqual(["card-ship"]);
+    const opened = await read("card", { card: "card-tide" });
+    expect(opened).toMatchObject({ id: "card-tide", title: "Which tide notice goes out?" });
+    const sent = await call(connector, "chatbot", "choose", {
+      card: "card-tide",
+      version: opened.version,
+      button: "go",
+    });
+    expect(sent.isError).toBeUndefined();
+    expect(pressed.map((one) => [one.card, one.action])).toEqual([["card-tide", "go"]]);
   });
 
   it("serves choose again once Settings ticks answer on a connected service, with no new connect card", async () => {

@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
+import {
+  CARD_SEARCH_LIMIT_MAX,
+  type CardSearchAnswer,
+  type CardSearchRequest,
+  type CardsListOptions,
+} from "@shared/cardSearch";
 import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
@@ -29,6 +35,7 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
+import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
@@ -477,9 +484,13 @@ export class ConnectorTools {
     return new Set(board.tasks.filter((one) => one.projectId === project).map((one) => one.id));
   }
 
-  /** The open cards a service reads: every one, or for a client those of its project's tasks. */
-  private async cards(service: string): Promise<Card[]> {
-    const all = (await this.host.dispatch("inf:cards:list", [])) as Card[];
+  /**
+   * The open cards a service reads: every one, or for a client those of its
+   * project's tasks. `listed` adds the ones an automation's run card lists
+   * in their place (docs/automation.md, "A run's card").
+   */
+  private async cards(service: string, options?: CardsListOptions): Promise<Card[]> {
+    const all = (await this.host.dispatch("inf:cards:list", options ? [options] : [])) as Card[];
     const project = this.projectOf(service);
     if (project === undefined) return all;
     const tasks = await this.tasksIn(project);
@@ -501,8 +512,21 @@ export class ConnectorTools {
     return task?.id === past.taskId && task.projectId === project ? past : null;
   }
 
-  private async openCard(id: string, service: string): Promise<Card> {
-    const card = (await this.cards(service)).find((one) => one.id === id);
+  /**
+   * One open card by its id, also one a run card lists in its place: a
+   * search and a task's cards name it, and its own buttons answer it as its
+   * row on the run card does.
+   */
+  private async openById(id: string, service: string): Promise<Card | undefined> {
+    return (await this.cards(service, { listed: true })).find((one) => one.id === id);
+  }
+
+  private async openCard(
+    id: string,
+    service: string,
+    options: CardsListOptions = { listed: true },
+  ): Promise<Card> {
+    const card = (await this.cards(service, options)).find((one) => one.id === id);
     if (!card) throw new ToolRefused(`No open card ${id}; cards lists the open ones`);
     return card;
   }
@@ -514,7 +538,7 @@ export class ConnectorTools {
 
   /** The card as it stands now: open with its version, or closed with how it ended. */
   private async stateOf(id: string, service: string): Promise<Record<string, unknown>> {
-    const open = (await this.cards(service)).find((one) => one.id === id);
+    const open = await this.openById(id, service);
     if (open) return { state: "open", ...this.detailOf(open, service) };
     return (await this.endedOf(id, service)) ?? { state: "closed" };
   }
@@ -525,7 +549,7 @@ export class ConnectorTools {
    * pressed on a card the program did not see.
    */
   private async cardAt(id: string, version: string, service: string): Promise<Card> {
-    const open = (await this.cards(service)).find((one) => one.id === id);
+    const open = await this.openById(id, service);
     if (!open) {
       const ended = await this.endedOf(id, service);
       if (ended)
@@ -601,7 +625,7 @@ export class ConnectorTools {
     };
     let rows = detail.cards;
     if (project !== undefined) {
-      const open = new Set((await this.cards(service)).map((one) => one.id));
+      const open = new Set((await this.cards(service, { listed: true })).map((one) => one.id));
       const kept: TaskCardRow[] = [];
       for (const row of rows) {
         const filed =
@@ -623,6 +647,26 @@ export class ConnectorTools {
   }
 
   /**
+   * One search over open and ended cards (`CardSearch`). A client's is held
+   * to its project, and its open cards to the ones `cards` reads it, so
+   * `card` opens every row it is given.
+   */
+  private async searchCards(
+    search: Pick<CardSearchRequest, "filter" | "limit" | "cursor">,
+    service: string,
+  ): Promise<Record<string, unknown>> {
+    const project = this.projectOf(service);
+    const within =
+      project === undefined
+        ? undefined
+        : { project, open: (await this.cards(service, { listed: true })).map((one) => one.id) };
+    const answer = (await this.host.dispatch("inf:cards:search", [
+      { ...search, ...(within ? { within } : {}) },
+    ])) as CardSearchAnswer;
+    return searchedCards(answer, project !== undefined);
+  }
+
+  /**
    * A client reads a picture, demo or file only of a card in its project: a
    * file is named by its card, and a picture or demo is read under the card
    * that lists it, since its minted name says nothing of whose it is.
@@ -637,7 +681,7 @@ export class ConnectorTools {
       throw new ToolRefused(
         `${service} is limited to one project, so a picture or demo is read with card naming the card that lists it`,
       );
-    const open = (await this.cards(service)).find((one) => one.id === cardId);
+    const open = await this.openById(cardId, service);
     const body = open ? open.body : (await this.pastOf(cardId, service))?.body;
     if (body === undefined) throw new ToolRefused(`No card ${cardId}`);
     if (input.kind === "file") return;
@@ -964,6 +1008,12 @@ export class ConnectorTools {
   private build(): Tool[] {
     const t = (tool: Tool): Tool => tool;
     const task = text(64);
+    const cardsInput = z.strictObject({
+      past: z.boolean().optional(),
+      task: task.optional(),
+      limit: z.number().int().min(1).max(CARD_SEARCH_LIMIT_MAX).optional(),
+      cursor: text(1024).optional(),
+    });
     const replyInput = z.strictObject({
       card: text(128),
       words: text(),
@@ -994,18 +1044,34 @@ export class ConnectorTools {
       t({
         name: "cards",
         ability: "read",
-        description:
-          "Open cards with their version and buttons; held_back names each button this program cannot press now, with the grants it lacks. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
-        input: z.strictObject({ past: z.boolean().optional(), task: task.optional() }),
-        run: async (input: { past?: boolean; task?: string }, caller) => {
-          if (input.task)
+        description: (allowed) => cardsDescription(allowed.limited),
+        input: cardsInput.extend({ filter: z.unknown().optional() }),
+        offered: (allowed) =>
+          cardsInput.extend({ filter: cardFilterShown(allowed.limited).optional() }),
+        run: async (
+          input: {
+            past?: boolean;
+            task?: string;
+            filter?: unknown;
+            limit?: number;
+            cursor?: string;
+          },
+          caller,
+        ) => {
+          const { past, task, ...search } = input;
+          if (Object.values(search).some((one) => one !== undefined)) {
+            if (past || task !== undefined)
+              throw new ToolRefused(
+                `${task === undefined ? "past" : "task"} does not go with filter, limit or cursor; put ${
+                  task === undefined ? `"status": "closed"` : `"task": ${JSON.stringify(task)}`
+                } in the filter`,
+              );
+            return this.searchCards(search, caller.service);
+          }
+          if (task) return { task, cards: await this.cardsOfTask(task, caller.service) };
+          if (past)
             return {
-              task: input.task,
-              cards: await this.cardsOfTask(input.task, caller.service),
-            };
-          if (input.past)
-            return {
-              note: "Past cards are listed by task: name a task's key as task. card reads a past card by its id.",
+              note: 'Past cards are read with filter {"status": "closed"}, or by task: name a task\'s key as task. card reads a past card by its id.',
             };
           const cards = await this.cards(caller.service);
           const client = this.projectOf(caller.service) !== undefined;
@@ -1030,7 +1096,7 @@ export class ConnectorTools {
         }),
         run: async (input: { card: string; full?: boolean; thread?: boolean }, caller) => {
           const client = this.projectOf(caller.service) !== undefined;
-          const open = (await this.cards(caller.service)).find((one) => one.id === input.card);
+          const open = await this.openById(input.card, caller.service);
           if (!open) {
             const past = await this.pastOf(input.card, caller.service);
             if (!past) throw new ToolRefused(`No card ${input.card}`);
@@ -1472,7 +1538,8 @@ export class ConnectorTools {
           const target = () => screens.list().find((one) => one.screen === input.screen);
           if (!target())
             throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
-          await this.openCard(input.card, caller.service);
+          // A screen draws a card a run card lists only on the run card.
+          await this.openCard(input.card, caller.service, {});
           if (target()?.card === input.card)
             return { screen: input.screen, card: input.card, shown: "already" };
           screens.front(input.screen, input.card);

@@ -5,6 +5,8 @@ import { automationRulesOf } from "../automationViews";
 import { Scheduler } from "../orchestrator/scheduler";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
+import { selectEndedCards } from "./cardSelection";
+import { CardStore } from "./cardStore";
 import { ScheduleStore } from "./scheduleStore";
 import { TaskEventStore } from "./taskEventStore";
 
@@ -140,6 +142,41 @@ it("checks for a captain stop through only the stop-line index", () => {
     });
     expect(idleRead()).toEqual([false, at]);
   } finally {
+    db.close();
+  }
+});
+
+// FORK-697: ended cards answer "newest first, paged" over a record that keeps every one, so a page seeks its place.
+it("walks ended cards from a page's place through their own index, sorting nothing", () => {
+  const db = freshDatabase();
+  try {
+    vi.useFakeTimers({ toFake: ["Date"], now: Date.parse("2026-12-10T12:00:00Z") });
+    const store = new CardStore(db);
+    for (const id of ["first-draft", "second-draft"]) {
+      store.upsert({
+        id,
+        author: "crewmate",
+        priority: 30,
+        title: `Review the ${id}`,
+        meta: "crewmate 1",
+        body: "<p>Ready to read.</p>",
+        actions: [],
+        status: "ready",
+        createdAt: Date.now(),
+      });
+      vi.advanceTimersByTime(60_000);
+      store.resolve(id, "close");
+    }
+    const after = { at: Date.now(), id: "second-draft" };
+    const { result, plans } = seekPlans(db, "cards", () =>
+      selectEndedCards(db, { condition: { on: "status", status: "closed" }, after, limit: 5 }),
+    );
+    expect(result.cards.map((one) => one.id)).toEqual(["first-draft"]);
+    expect(plans[0]).toEqual([
+      expect.stringMatching(/^SEARCH cards USING (COVERING )?INDEX cards_ended_order \(/),
+    ]);
+  } finally {
+    vi.useRealTimers();
     db.close();
   }
 });

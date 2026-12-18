@@ -11,6 +11,8 @@ import { DEFAULT_HATS } from "../../src/shared/hats";
  * the home's settings files no task: the app's own settings request records
  * the captain's change as a finished task, and journeys count the board's rows.
  *
+ * @journey-area src/core/storage/settingsStore.ts
+ *
  * - "seeded": the row is saved off.
  * - "kept": the home already holds a hats row, which the journey chose.
  * - "ask": the home was seeded at another schema, which opening would migrate;

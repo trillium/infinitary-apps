@@ -1,9 +1,10 @@
-import { existsSync } from "node:fs";
+import { copyFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import Database from "better-sqlite3";
 import { DATABASE_VERSION, openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { DEFAULT_HATS } from "../../src/shared/hats";
+import { scratchDir } from "../helpers/scratchDirs";
 
 /**
  * Cursorless hats ship on, and a hat drawn over a journey's words moves its
@@ -24,7 +25,13 @@ export function seedHatsOff(
 ): "seeded" | "kept" | "ask" {
   const file = join(userDataDir, "firstmate.db");
   if (existsSync(file)) {
-    const peek = new Database(file, { readonly: true });
+    // Opening a write-ahead database read-only still leaves an empty -wal file
+    // beside it, which a view's "no record of its own" check reads as a record
+    // (view.spec.ts), so the look reads a copy.
+    const copy = join(scratchDir("infinitary-hats-peek-"), "firstmate.db");
+    copyFileSync(file, copy);
+    if (existsSync(`${file}-wal`)) copyFileSync(`${file}-wal`, `${copy}-wal`);
+    const peek = new Database(copy, { readonly: true });
     let current: boolean;
     let saved = false;
     try {

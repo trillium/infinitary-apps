@@ -208,4 +208,34 @@ describe("the log page", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "End" }));
     expect(scroll?.scrollTop).toBeGreaterThan(0);
   });
+  it("keeps one poll loop when a tab is switched while a read is pending", async () => {
+    let reads = 0;
+    const held: (() => void)[] = [];
+    start({
+      storage: store({ [LOG_KEY_STORAGE]: KEY }),
+      fetch: (url) => {
+        reads++;
+        if (reads > 1 && reads <= 3)
+          return new Promise<Response>((resolve) =>
+            held.push(() =>
+              resolve(respond(200, url.includes("host") ? { lines: [], note: null } : answer(1))),
+            ),
+          );
+        return Promise.resolve(
+          respond(200, url.includes("host") ? { lines: [], note: null } : answer(1)),
+        );
+      },
+    });
+    await settle();
+    // Two switches while reads are held open, then both answers arrive.
+    await later(LOG_POLL_MS);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "2" }));
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
+    for (const release of held) release();
+    await settle();
+    const before = reads;
+    for (let i = 0; i < 4; i++) await later(LOG_POLL_MS);
+    // One loop reads once per interval; stale loops would add one read each.
+    expect(reads - before).toBe(4);
+  });
 });

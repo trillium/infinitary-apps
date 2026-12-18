@@ -726,6 +726,10 @@ describe("the log page", () => {
       lines: string[];
     };
     expect(shown.lines).toContain("[ticker] 12ms");
+    const newest = (await (
+      await fetch(`${base}/log/api/host?lines=2&timing=0`, bearer(key))
+    ).json()) as { lines: string[] };
+    expect(newest.lines).toEqual(["[redacted credential]", "[connection] phone caught up"]);
     expect(JSON.stringify(shown)).not.toContain("hunter2");
     expect(JSON.stringify(shown)).not.toContain("abcdefghij1234567890");
     expect(links.view().links[0]?.lastRead).not.toBeNull();

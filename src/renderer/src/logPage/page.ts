@@ -90,6 +90,8 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
   let hostLines: string[] = [];
   /** What the rows on screen show, so a poll that brings nothing new leaves them, and any selection in them, alone. */
   let drawn = "";
+  /** Counts polls; one that finds a newer started while it read is stale, draws nothing and does not re-arm, so switching tabs never multiplies the loop. */
+  let generation = 0;
 
   const say = (text: string | null) => {
     message.hidden = text === null;
@@ -191,11 +193,13 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     // A hidden tab asks nothing: each conversation read goes over the whole transcript. Coming back asks at once.
     if (stopped || doc.hidden) return;
     if (key === null) return ended();
+    const mine = ++generation;
     try {
       if (tab === "conversation") {
         const answer = await get<LogConversationAnswer>(LOG_CONVERSATION_PATH, {
           limit: String(LOG_CONVERSATION_LIMIT_DEFAULT),
         });
+        if (mine !== generation) return;
         if (answer === null) return ended();
         // Entries count from the oldest, so a shorter conversation than the one drawn was compacted: start again.
         if (entries.size > 0 && answer.total < Math.max(...entries.keys()) + 1) {
@@ -211,6 +215,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
           lines: String(LOG_HOST_LINES_DEFAULT),
           timing: timing.checked ? "1" : "0",
         });
+        if (mine !== generation) return;
         if (answer === null) return ended();
         hostLines = answer.lines;
         say(
@@ -226,6 +231,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
       setLive("on");
       draw();
     } catch {
+      if (mine !== generation) return;
       // A conversation the build does not offer, or a read that failed: say so and keep asking.
       setLive("error");
       if (tab === "conversation") say(m.settingsLogPageNoConversation());

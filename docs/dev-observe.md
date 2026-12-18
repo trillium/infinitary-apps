@@ -290,7 +290,7 @@ Motion is a status dot, not a spinner on every row.
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, or `INFINITARY_DEV_OBSERVE=1`, never a user-facing setting.
+- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, a fork build, or `INFINITARY_DEV_OBSERVE=1`, never a user-facing setting.
   It reads existing session JSONL + `usage_events`; see `docs/dev-observe.md`.
   It groups Main, Crew, Review and personal panel MOUNTS (not sessions).
   The retired supervision session is neither listed nor selectable; its historical files and deterministic outcome ledger are untouched.

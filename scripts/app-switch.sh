@@ -378,6 +378,31 @@ RESULT_BACKUP=""
 BACKUP_WANTED=0
 BACKUP_FAILED=0
 
+result_field() { sed -n "s/^  \"$2\": \"\(.*\)\",\$/\1/p" "$1/result.json"; } # result_field <run dir> <field>
+
+# A failed run left v2 live only when v2 was started and gave no answer ("no: ...") and then could
+# not be switched back; every other failure ends before any rename and records "not tried".
+left_new_live() { # left_new_live <run dir>
+  case "$(result_field "$1" state)" in
+    switched) return 0 ;;
+    failed) [[ "$(result_field "$1" answered)" == no:* ]] ;;
+    *) return 1 ;;
+  esac
+}
+
+# The newest run that left its new bundle live, read from the runs' own records: an earlier version
+# of this script, which another checkout may still run, never moved last-switched for a failed one.
+last_swap() {
+  local dir at newest="" found=""
+  for dir in "$SWITCH_DIR"/*/; do
+    dir="${dir%/}"
+    if [[ ! -f "$dir/result.json" ]] || ! left_new_live "$dir"; then continue; fi
+    at="$(result_field "$dir" finishedAt)"
+    if [[ "$at" > "$newest" ]]; then newest="$at"; found="$dir"; fi
+  done
+  echo "$found"
+}
+
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
   RESULT_REASON="$2"
@@ -406,8 +431,8 @@ write_result() { # write_result <state> <reason>
   ln -sfn "$RUN_DIR" "$SWITCH_DIR/last"
   # A run that bounced the app counts for --min-gap; one that was refused before touching it does not.
   if [[ "$RESULT_STATE" != "refused" ]]; then touch "$SWITCH_DIR/last-finished"; fi
-  # Only a run that left the other bundle live moves this one, so a refused or failed run cannot hide what rollback undoes.
-  if [[ "$RESULT_STATE" == "switched" ]]; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
+  # Here only for an earlier version of this script, whose rollback follows this link.
+  if left_new_live "$RUN_DIR"; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
 }
 
 finish() { # finish <state> <exit code> <reason>
@@ -724,10 +749,11 @@ follow_job() { # follow_job <run dir> <label>
 }
 
 cmd_switch() {
-  local target v1_version
+  local target v1_version swap
   if [[ "$COMMAND" == "rollback" ]]; then
-    [[ -f "$SWITCH_DIR/last-switched/result.json" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
-    target="$(sed -n 's/^  "replacedBundle": "\(.*\)",$/\1/p' "$SWITCH_DIR/last-switched/result.json")"
+    swap="$(last_swap)"
+    [[ -n "$swap" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
+    target="$(result_field "$swap" replacedBundle)"
     [[ -n "$target" && -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
     say "rolling back to $target, the bundle the last switch replaced"
   else

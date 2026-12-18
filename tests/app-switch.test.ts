@@ -7,7 +7,10 @@ import {
   readdirSync,
   readFileSync,
   realpathSync,
+  renameSync,
+  rmSync,
   statSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -272,15 +275,17 @@ async function until(check: () => boolean, ms = 20_000) {
   }
 }
 
-afterEach(() => {
-  for (const w of worlds.splice(0)) {
-    for (const line of psFrom(w.root)) {
-      const pid = Number(line.split(/\s+/)[0]);
-      try {
-        process.kill(pid, "SIGKILL");
-      } catch {}
-    }
+function killFrom(dir: string) {
+  for (const line of psFrom(dir)) {
+    const pid = Number(line.split(/\s+/)[0]);
+    try {
+      process.kill(pid, "SIGKILL");
+    } catch {}
   }
+}
+
+afterEach(() => {
+  for (const w of worlds.splice(0)) killFrom(w.root);
 });
 
 function options(w: World, extra: string[] = []) {
@@ -349,6 +354,15 @@ const bundlesIn = (apps: string) =>
 
 function addAnswers(bundle: string) {
   writeFileSync(join(bundle, "Contents/Resources/answers"), "");
+}
+
+/** A finished run's record in the layout the script writes, one field a line. */
+function recordRun(w: World, name: string, fields: Record<string, string>) {
+  const dir = join(w.apps, ".switch", name);
+  mkdirSync(dir, { recursive: true });
+  const record = { ...fields, log: join(dir, "switch.log") };
+  writeFileSync(join(dir, "result.json"), `${JSON.stringify(record, null, 2)}\n`);
+  return dir;
 }
 
 function readResult(dir: string) {
@@ -843,6 +857,11 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     const v2log = readFileSync(join(v2, "Contents/MacOS/Infinitary.log"), "utf8");
     expect(v2log.split("\n").filter((l) => l.includes("args=run")).length).toBe(1);
     expect(psFrom(v2)).toEqual([]);
+
+    // The reversed switch replaced nothing, so there is nothing for rollback to undo.
+    const back = sh(w, ["rollback", ...options(w, [...probe, ...facts()])]);
+    expect(back.status).toBe(1);
+    expect(back.stderr).toContain("no earlier completed switch");
   });
 
   it("rolls back by hand with the same command, after a good switch", async () => {
@@ -884,6 +903,90 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(String(result.reason)).toContain("Infinitary.app is still 0.8.17-fork.2");
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
     expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
+  });
+
+  // Intent (FORK-793): on Dec 18 a switch from fork.10 to fork.11 ended failed with fork.11 live, and
+  // rollback would have installed fork.5, the bundle the switch before it replaced.
+  it("rolls back a failed switch that left v2 live to the bundle it replaced, past later runs that replaced nothing", async () => {
+    const w = world("0.8.18-fork.5");
+    const live = join(w.apps, "Infinitary.app");
+    const fork10 = join(w.side, "Infinitary-0.8.18-fork.10.app");
+    const fork11 = join(w.side, "Infinitary-0.8.18-fork.11.app");
+    makeBundle(fork10, "0.8.18-fork.10");
+    makeBundle(fork11, "0.8.18-fork.11");
+    addAnswers(live);
+    addAnswers(fork10);
+    writeFileSync(join(fork11, "Contents/MacOS/Infinitary.ignore-term"), "");
+    startV1(w, { window: false });
+    await ready(w, 2);
+    const quick = options(w, [
+      ...probe,
+      ...facts(),
+      "--answer-timeout",
+      "3",
+      "--stop-timeout",
+      "3",
+    ]);
+    expect(sh(w, ["switch", fork10, ...quick]).status).toBe(0);
+
+    expect(sh(w, ["switch", fork11, ...quick]).status).toBe(1);
+    expect(readResult(w.apps)).toMatchObject({ state: "failed", replacedBundle: fork10 });
+    expect(marker(live)).toBe("0.8.18-fork.11");
+
+    // fork.11 still cannot be stopped, so switching back by name fails before any rename.
+    expect(sh(w, ["switch", fork10, ...quick]).status).toBe(1);
+    expect(readResult(w.apps)).toMatchObject({ state: "failed", answered: "not tried" });
+    mkdirSync(join(w.apps, ".switch/lock"));
+    writeFileSync(join(w.apps, ".switch/lock/pid"), String(process.pid));
+    expect(sh(w, ["switch", fork10, ...quick]).status).toBe(2);
+    expect(readResult(w.apps).state).toBe("refused");
+    rmSync(join(w.apps, ".switch/lock"), { recursive: true });
+
+    killFrom(live);
+    const back = sh(w, ["rollback", ...quick]);
+
+    expect(back.status, back.stderr + back.stdout).toBe(0);
+    expect(marker(live)).toBe("0.8.18-fork.10");
+    expect(bundlesIn(w.side)).toEqual([
+      "Infinitary-0.8.18-fork.11.app",
+      "Infinitary-0.8.18-fork.5.app",
+    ]);
+  });
+
+  it("reads the same target from the records an earlier script left, and refuses by name when that bundle is gone", () => {
+    const w = world("0.8.18-fork.11");
+    const fork5 = join(w.side, "Infinitary-0.8.18-fork.5.app");
+    const fork10 = join(w.side, "Infinitary-0.8.18-fork.10.app");
+    makeBundle(fork5, "0.8.18-fork.5");
+    makeBundle(fork10, "0.8.18-fork.10");
+    // The last two records of Dec 18 on that Mac, and the links the script left beside them.
+    const switched = recordRun(w, "20261218-001912-80618", {
+      state: "switched",
+      finishedAt: "2026-12-18T08:19:40Z",
+      to: fork10,
+      replacedBundle: fork5,
+      answered: "yes: v2 answered twice within 120s",
+    });
+    const failed = recordRun(w, "20261218-091823-88405", {
+      state: "failed",
+      finishedAt: "2026-12-18T17:21:32Z",
+      to: join(w.side, "Infinitary-0.8.18-fork.11.app"),
+      replacedBundle: fork10,
+      answered: "no: v2 did not answer within 120s",
+    });
+    symlinkSync(switched, join(w.apps, ".switch/last-switched"));
+    symlinkSync(failed, join(w.apps, ".switch/last"));
+
+    const plan = sh(w, ["rollback", "--dry-run", ...options(w, [...probe, ...facts()])]);
+    expect(plan.status, plan.stderr).toBe(0);
+    expect(plan.stdout).toContain(`rolling back to ${fork10},`);
+
+    renameSync(fork10, join(w.root, "moved-away.app"));
+    const refused = sh(w, ["rollback", ...options(w, [...probe, ...facts()])]);
+    expect(refused.status).toBe(1);
+    expect(refused.stderr).toContain(fork10);
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.18-fork.11");
+    expect(marker(fork5)).toBe("0.8.18-fork.5");
   });
 
   it("a refusal inside the one-shot job still writes its result and unloads the job, and rollback still finds the last switch", async () => {

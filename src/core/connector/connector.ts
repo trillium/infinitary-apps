@@ -22,7 +22,7 @@ import {
   ToolConflict,
   ToolRefused,
 } from "./connectorTools";
-import { ConnectorGrantRefused } from "./grants";
+import { adminsOffWords, ConnectorGrantRefused } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
 
@@ -54,11 +54,15 @@ function reply(
 }
 
 export type ConnectorOptions = ConnectorStoreOptions & {
-  host: Omit<ConnectorHost, "dispatch" | "opens">;
+  host: Omit<ConnectorHost, "dispatch" | "opens" | "admins">;
+  /** The captain's switch for admin programs, kept with their settings; absent reads as on, its default. */
+  admins?: { on: () => boolean; turn: (on: boolean) => void };
   /** The app's own look, which a client's answer page is drawn in. */
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
   raiseCard: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
+  /** Rewrites an open connect card's body where it is, so one put aside or snoozed stays so (docs/card-threads.md, "Snooze"). */
+  reviseCard: (id: string, body: string) => void;
   withdrawCard: (id: string, why: string) => void;
 };
 
@@ -86,6 +90,7 @@ export class Connector {
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
+      admins: () => this.adminsOn,
       dispatch: (channel, args) => this.dispatcher(channel, args),
       opens: (effect) => this.opener(effect),
     });
@@ -105,27 +110,54 @@ export class Connector {
     this.opener = opens;
   }
 
+  /** Whether a `connector` consent counts for any program (docs/connector.md, "Turning admin programs off"). */
+  get adminsOn(): boolean {
+    return this.options.admins?.on() ?? true;
+  }
+
+  /** The captain's switch in Settings. A connect card still waiting is revised, so it offers the admin tick only while it counts. */
+  turnAdmins(on: boolean): void {
+    this.options.admins?.turn(on);
+    for (const name of this.store.names()) {
+      const found = this.store.get(name);
+      if (found?.card !== undefined)
+        this.options.reviseCard(found.card, this.cardBody(name, found.asked));
+    }
+  }
+
+  /** The consents the captain can give now: every one, but `connector` only while admins are on. */
+  private givable(): readonly ConsentKind[] {
+    return CONSENT_KINDS.filter((kind) => this.adminsOn || kind !== "connector");
+  }
+
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
   asked(): { abilities: ConnectorAbility[]; grants: ConsentKind[] } {
     return { abilities: [...CONNECTOR_ABILITIES], grants: [] };
+  }
+
+  /** What a connect card says: each ability and consent the captain can give now, ticked as the service asked. */
+  private cardBody(service: string, asked: ReturnType<Connector["asked"]>): string {
+    const row = (name: string, value: string, label: string, on: boolean) =>
+      `<label><input type="checkbox" name="${name}" value="${value}"${on ? " checked" : ""}> ${escapeHtml(label)}</label>`;
+    return [
+      `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
+      `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), asked.abilities.includes(one))).join("")}</fieldset>`,
+      `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${this.givable()
+        .map((one) => row("grants", one, KIND_WORDS[one](), asked.grants.includes(one)))
+        .join("")}</fieldset>`,
+      `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
+    ].join("\n");
   }
 
   private cardOf(service: string): void {
     const found = this.store.get(service);
     if (!found) return;
     const id = `${CONNECT_CARD_PREFIX}${service}`;
-    const row = (name: string, value: string, label: string, on: boolean) =>
-      `<label><input type="checkbox" name="${name}" value="${value}"${on ? " checked" : ""}> ${escapeHtml(label)}</label>`;
     this.options.raiseCard({
       id,
       title: m.settingsConnectorCardTitle({ service }),
       meta: FIRSTMATE_CARD_META,
-      body: [
-        `<p>${escapeHtml(m.settingsConnectorCardIntro({ service }))}</p>`,
-        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), found.asked.abilities.includes(one))).join("")}</fieldset>`,
-        `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${CONSENT_KINDS.map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one))).join("")}</fieldset>`,
-        `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
-      ].join("\n"),
+      body: this.cardBody(service, found.asked),
       actions: [
         {
           id: "allow",
@@ -159,7 +191,7 @@ export class Connector {
     this.store.allow(
       service,
       ticked("abilities", CONNECTOR_ABILITIES, found.asked.abilities) as ConnectorAbility[],
-      ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
+      ticked("grants", this.givable(), found.asked.grants) as ConsentKind[],
     );
   }
 
@@ -178,6 +210,7 @@ export class Connector {
       this.grant(service, tick);
       return true;
     }
+    if ("grant" in tick && tick.on && !this.givable().includes(tick.grant)) return false;
     return this.store.tick(service, tick);
   }
 
@@ -192,6 +225,11 @@ export class Connector {
    */
   private grant(name: string, { add, remove }: ConnectorGrantChange): void {
     const admin = connectorNow();
+    if (admin && !this.adminsOn)
+      throw new ToolRefused(
+        // i18n-exempt: answered to the connected program in English
+        `${adminsOffWords()}, so no program is an admin now and nothing changed for ${name}. Only the captain says what a program may do until they turn it on.`,
+      );
     if (admin && !admin.holds("connector"))
       throw new ToolRefused(
         // i18n-exempt: answered to the connected program in English
@@ -207,6 +245,12 @@ export class Connector {
       throw new ToolRefused(
         // i18n-exempt: answered to the connected program in English
         `The captain answered Not now for ${name}, so nothing changed. Only the captain lets it in: they remove it in Settings, Integrations, or run infinitary-axi program allow ${name}.`,
+      );
+    // One it already holds stays, without effect, until the switch is on again.
+    if (!this.adminsOn && add.includes("connector") && !found?.grants.includes("connector"))
+      throw new ToolRefused(
+        // i18n-exempt: answered to the terminal in English
+        `${adminsOffWords()}, so nothing changed for ${name}: turn it on there before giving a program the connector consent.`,
       );
     const connected = found?.state === "connected";
     const asking = found?.state === "pending";
@@ -274,11 +318,7 @@ export class Connector {
           const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           const kept = this.store.get(service);
-          const allowed = {
-            abilities: kept?.abilities ?? [],
-            grants: kept?.grants ?? [],
-            limited: kept?.project !== undefined,
-          };
+          const allowed = this.tools.allowedOf(service);
           return reply(id, {
             result: {
               tools: this.tools.tools

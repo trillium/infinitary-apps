@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "60a9b2c6ec2a7d2a"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương t
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
 **Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
+**Cho chương trình cho phép chương trình khác**, ở phía trên các dịch vụ đã kết nối, tắt điều đó cho mọi quản trị viên cùng lúc.
+Mục này bật cho đến khi bạn tắt; khi tắt, chỉ bạn cho các chương trình vào và đặt những gì mỗi chương trình được làm, quản trị viên vẫn giữ dấu chọn của mình nhưng không có tác dụng, và bạn không thể đặt dấu chọn đó cho chương trình nào khác.
 Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
 Một phê duyệt Bí mật mà chương trình cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
 Một nút lấy những gì bạn nhập hoặc đánh dấu trong các ô Bí mật của chính Infinitary, hoặc mật khẩu quản trị viên, vẫn là của bạn dù bạn đánh dấu gì.

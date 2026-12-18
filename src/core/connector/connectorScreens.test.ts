@@ -68,6 +68,7 @@ function open(): Connector {
       },
     },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   connector.bind(async (channel, args) => {

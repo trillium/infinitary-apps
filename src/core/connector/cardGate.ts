@@ -107,7 +107,7 @@ export function connectorCardGate(
       card.id,
       chosen.id,
       chosen.label,
-      service.project !== undefined,
+      { limited: service.project !== undefined, adminsOff: service.adminsOff },
     );
 }
 

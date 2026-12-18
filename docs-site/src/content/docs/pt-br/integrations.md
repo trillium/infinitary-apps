@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "60a9b2c6ec2a7d2a"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
 Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
 **Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
+**Deixar programas permitirem outros programas**, acima dos serviços conectados, desativa isso para todos os administradores de uma vez.
+Fica ativado até você desativar; enquanto estiver desativado, só você deixa programas entrarem e define o que cada um pode fazer, um administrador mantém a marcação sem efeito, e você não pode dar essa marcação a nenhum outro programa.
 Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.
 Uma aprovação de Segredos que um programa permita ainda pede a confirmação do sistema no seu computador.
 Um botão que leva o que você digita ou marca nos campos de Segredos do Infinitary, ou uma senha de administrador, continua sendo seu, não importa o que você marque.

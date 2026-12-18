@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "60a9b2c6ec2a7d2a"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer ne
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
+**Programme andere Programme erlauben lassen** über den verbundenen Diensten schaltet das für alle Admins auf einmal aus.
+Es ist an, bis du es ausschaltest; solange es aus ist, lässt nur du Programme zu und legst fest, was jedes darf, ein Admin behält sein Häkchen ohne Wirkung, und du kannst dieses Häkchen keinem weiteren Programm geben.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
 Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.
 Eine Schaltfläche, die übernimmt, was du in Infinitarys eigenen Feldern für Geheimnisse eingibst oder ankreuzt, oder die ein Administratorpasswort braucht, bleibt deine, was du auch ankreuzt.

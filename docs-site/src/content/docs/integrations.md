@@ -342,6 +342,8 @@ Clearing one applies on the program's next call, and a newly ticked ability's to
 A consent you did not tick is refused to that program and left for your own click.
 Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
 **Allow or refuse other programs, and set what each may do** makes a program an admin: it lets other programs in with no card, sets what each may do, and can make another one an admin.
+**Let programs allow other programs**, above the connected services, turns that off for every admin at once.
+It is on until you turn it off; while it is off, only you let programs in and set what each may do, an admin keeps its tick without effect, and you can give that tick to no other program.
 A program you answered **Not now**, or limited to one project, stays as you left it.
 A Secrets approval a program allows still asks for the system confirmation on your computer.
 A button that takes what you type or tick in Infinitary's own Secrets fields, or an administrator's password, stays yours whatever you tick.

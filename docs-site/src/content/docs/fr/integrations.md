@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "60a9b2c6ec2a7d2a"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -375,6 +375,8 @@ Décocher une case s'applique à l'appel suivant du programme, et les outils d'u
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
 **Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
+**Laisser des programmes en autoriser d'autres**, au-dessus des services connectés, désactive cela pour tous les administrateurs à la fois.
+C'est activé jusqu'à ce que tu le désactives ; tant que c'est désactivé, toi seul laisses entrer des programmes et choisis ce que chacun peut faire, un administrateur garde sa case cochée sans effet, et tu ne peux cocher cette case pour aucun autre programme.
 Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.
 Une approbation de Secrets qu'un programme autorise demande toujours la confirmation du système sur ton ordinateur.
 Un bouton qui prend ce que tu saisis ou coches dans les champs Secrets d'Infinitary, ou un mot de passe d'administrateur, reste à toi quoi que tu coches.

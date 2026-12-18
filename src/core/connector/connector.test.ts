@@ -11,11 +11,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { CardsListOptions } from "@shared/cardSearch";
 import { CONNECTOR_ABILITIES, type ConnectorTick } from "@shared/connector";
+import * as m from "@shared/i18n/messages.generated";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
 import { cardHolds } from "./cardGate";
-import { Connector } from "./connector";
+import { Connector, type ConnectorOptions } from "./connector";
 
 /**
  * docs/connector.md: the connect flow, the named grants, the stale version and
@@ -49,7 +50,8 @@ let inRunCard: typeof cards;
 let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
-let raised: { id: string }[];
+let raised: { id: string; body: string }[];
+let revised: { id: string; body: string }[];
 let withdrawn: string[];
 type Turn = {
   you: string;
@@ -78,11 +80,13 @@ let windowAnswer: unknown = { ran: true, message: "ran" };
 
 const record = cardTableRecord(() => cards);
 
-function open(): Connector {
+function open(admins?: ConnectorOptions["admins"]): Connector {
   const connector = new Connector({
     dataDir: dir,
+    admins,
     host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: (card) => raised.push(card),
+    reviseCard: (id, body) => revised.push({ id, body }),
     withdrawCard: (id) => withdrawn.push(id),
   });
   connector.bind(async (channel, args) => {
@@ -155,6 +159,7 @@ async function call(connector: Connector, service: string, name: string, args: u
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
+  revised = [];
   withdrawn = [];
   inRunCard = [];
   pastCards = [];
@@ -1294,6 +1299,7 @@ async function allowed(connector: Connector, service: string, grants: string[]) 
     { name: "grants", values: grants, changed: true },
   ]);
   raised = [];
+  revised = [];
 }
 
 /** What the card tool marks on Merge for a program, read off the same gate a press goes through. */
@@ -1439,6 +1445,135 @@ describe("a program the captain made an admin", () => {
     // The captain's own command still lets in the one they turned away.
     connector.tick("turned-away", { add: ["read"], remove: [] });
     expect(heldBy(connector, "turned-away")).toMatchObject({ state: "connected" });
+  });
+});
+
+/**
+ * The captain's standing ask that each feature ship behind a setting they can
+ * switch off (FORK-770): docs/connector.md, "Turning admin programs off".
+ */
+describe("admin programs while the captain's switch is off", () => {
+  const SWITCH = `"${m.settingsConnectorAdmins()}" is off in Settings, Integrations`;
+
+  /** A connector whose switch is kept as the settings keep it, on until it is turned. */
+  function switched() {
+    let on = true;
+    return open({
+      on: () => on,
+      turn: (next) => {
+        on = next;
+      },
+    });
+  }
+
+  it("lets no admin change another program, and gives the admin its powers back when it is on again", async () => {
+    const connector = switched();
+    await allowed(connector, "steward", ["merge", "connector"]);
+    await allowed(connector, "kiosk", []);
+    const give = { program: "kiosk", add: ["merge"] };
+
+    connector.turnAdmins(false);
+
+    const tools = await toolsOf(connector, "steward");
+    expect(tools).toContain("choose");
+    expect(tools).not.toContain("allow_program");
+    expect(tools).not.toContain("programs");
+    for (const [tool, args] of [
+      ["allow_program", give],
+      ["programs", {}],
+    ] as const) {
+      const refused = await call(connector, "steward", tool, args);
+      expect(refused.isError).toBe(true);
+      expect(refused.content[0].text).toContain(SWITCH);
+    }
+    // The request refuses too, whatever grants the asking program is said to hold.
+    expect(() =>
+      asTheConnector(
+        "steward",
+        () => true,
+        () => connector.tick("kiosk", { add: ["merge"], remove: [] }),
+      ),
+    ).toThrow(SWITCH);
+    expect(heldBy(connector, "kiosk")?.grants).toEqual([]);
+    // Its other consents are untouched.
+    expect(await lacksForMerge(connector, "steward")).toBeUndefined();
+
+    connector.turnAdmins(true);
+
+    expect(await toolsOf(connector, "steward")).toContain("allow_program");
+    expect((await call(connector, "steward", "allow_program", give)).isError).toBeUndefined();
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge"]);
+  });
+
+  it("gives the connector consent to no program, and lets the captain clear one and change the rest", async () => {
+    const connector = switched();
+    await allowed(connector, "steward", ["connector"]);
+    await allowed(connector, "kiosk", []);
+    connector.turnAdmins(false);
+
+    expect(connector.tick("kiosk", { grant: "connector", on: true })).toBe(false);
+    expect(() => connector.tick("kiosk", { add: ["merge", "connector"], remove: [] })).toThrow(
+      SWITCH,
+    );
+    expect(heldBy(connector, "kiosk")?.grants).toEqual([]);
+
+    connector.tick("kiosk", { grant: "spend", on: true });
+    connector.tick("kiosk", { add: ["merge"], remove: [] });
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge", "spend"]);
+    // Naming what an admin already holds beside something new is no reason to refuse.
+    connector.tick("steward", { add: ["connector", "merge"], remove: [] });
+    expect(heldBy(connector, "steward")?.grants).toEqual(["merge", "connector"]);
+    connector.tick("steward", { grant: "connector", on: false });
+    expect(heldBy(connector, "steward")?.grants).toEqual(["merge"]);
+  });
+
+  it("makes no admin of a program whose consent is written into the file, until the switch is on again", async () => {
+    const connector = switched();
+    await allowed(connector, "kiosk", []);
+    connector.turnAdmins(false);
+    const file = join(dir, "connector", "connector.json");
+    const kept = JSON.parse(readFileSync(file, "utf8"));
+    kept.services[0].grants = ["merge", "connector"];
+    writeFileSync(file, JSON.stringify(kept));
+
+    expect(await toolsOf(connector, "kiosk")).not.toContain("allow_program");
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge", "connector"]);
+
+    connector.turnAdmins(true);
+    expect(await toolsOf(connector, "kiosk")).toContain("allow_program");
+  });
+
+  it("offers the admin tick on a connect card only while it counts, on one already waiting too", async () => {
+    const connector = switched();
+    const offers = (card: { body: string } | undefined) => card?.body.includes('value="connector"');
+    await connector.handle("kiosk", rpc(1, "tools/list"));
+    expect(offers(raised.at(-1))).toBe(true);
+
+    connector.turnAdmins(false);
+    expect(revised.map((one) => one.id)).toEqual(["card-connector-kiosk"]);
+    expect(offers(revised.at(-1))).toBe(false);
+    // A press from a window still showing the earlier card gives everything ticked but that.
+    connector.allow("kiosk", [
+      { name: "abilities", values: ["read"], changed: true },
+      { name: "grants", values: ["merge", "connector"], changed: true },
+    ]);
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge"]);
+  });
+
+  it("tells a program only the captain allows more, and that no program answers a connect card", async () => {
+    const connector = switched();
+    await allowed(connector, "steward", ["connector"]);
+    const described = async (tool: string) =>
+      JSON.parse(await connector.handle("steward", rpc(1, "tools/list"))).result.tools.find(
+        (one: { name: string }) => one.name === tool,
+      ).description as string;
+    expect(await described("choose")).not.toContain(SWITCH);
+
+    connector.turnAdmins(false);
+
+    expect(await described("choose")).toContain(SWITCH);
+    connector.tick("steward", { ability: "answer", on: false });
+    expect(await described("card")).toContain("only the captain can allow it");
   });
 });
 

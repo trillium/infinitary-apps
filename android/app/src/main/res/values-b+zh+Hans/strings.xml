@@ -4952,6 +4952,9 @@
     <string name="settingsConnectorAbilityRun">启动、停止和排队任务</string>
     <string name="settingsConnectorAbilityScreens">查看每个屏幕显示的卡片，并将一张卡片调到最前</string>
     <string name="settingsConnectorAbilityTalk">与你的大副和船员交谈</string>
+    <string name="settingsConnectorAdmins">让程序允许其他程序</string>
+    <string name="settingsConnectorAdminsNote">勾选了允许或拒绝其他程序的程序可以让其他程序接入，并设定每个程序可以做什么。关闭时只有你能这样做，该勾选不起作用。</string>
+    <string name="settingsConnectorAdminsTickOff">“%1$s”关闭时不起作用</string>
     <string name="settingsConnectorAnswerBase">能访问这台电脑的公开地址（如有）</string>
     <string name="settingsConnectorAnswerCopied">已复制链接</string>
     <string name="settingsConnectorAnswerCopy">复制链接</string>

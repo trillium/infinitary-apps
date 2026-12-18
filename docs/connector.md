@@ -132,14 +132,14 @@ That process also answers task starts, so a walk over a long history stops after
 | `stop` | Stop task |
 | `app` | the app's other own choices, such as moving the first mate or a task and adding a project, a run card, and a button that opens a page in the window |
 | `secrets` | a Secrets approval |
-| `connector` | a connect card's Allow and Not now, and the two admin tools |
+| `connector` | a connect card's Allow and Not now, and the two admin tools, while admin programs are on ("Turning admin programs off") |
 
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs and keeps the pick in Settings for the captain's own click.
 A kind is pressed only on its own grant; one grant never opens another.
 Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and only the captain, an admin program or an edit of the file adds one to a connected service.
 The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
 `HOST_OP_PLACE` in `grants.ts` sorts every host operation as ordinary, as one of the consents that answer for what it does (`PLACE_CONSENTS`), or as one that needs the person there, so a new one cannot ship unplaced; an operation this build does not know reads as `app`.
-A service holding `connector` sets what any program may do, itself and every consent included, so its tick is worth all of them.
+A service holding `connector` sets what any program may do, itself and every consent included, so its tick is worth all of them while admin programs are on.
 A Secrets approval pressed on the `secrets` grant goes the way the captain's click does, so allowing a use still asks for the system confirmation on the first mate's computer (`docs/secrets.md`).
 A run card answers its rows through their own cards, where a refusal only leaves a row open, so its Send my picks asks for `app` and every consent any button of its rows asks for, and its Not now for `app` and what each row's own no asks for (`rowsOf` in `cardGate.ts`).
 Two kinds of button need the person there, and no grant opens them (`windowOnlyReason`): `secrets-keep` and `secrets-bring` go to Secrets on requests of their own with what the window's fields hold, never as a card choice, and the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed.
@@ -181,6 +181,25 @@ A program Infinitary started, a crewmate's shell included, is refused the comman
 
 A grant belongs to a name, and nothing proves who uses one: every program that connects with the same `--as <name>`, such as all the clients behind one MCP gateway, holds what that name holds.
 Give each program a name of its own before giving one of them a consent the others should not have.
+
+### Turning admin programs off
+
+Let programs allow other programs, over the services in Settings, Integrations, is the captain's switch for all of this, on until they turn it off.
+It is a settings row of its own, `admin-programs` (`SettingsStore.getAdminProgramsOn`), never a field of `connector.json`, so nothing written into that file turns it on.
+`inf:connector:admins:get` and `inf:connector:admins:set` read and set it (the `connector-admins-switch` change), and the box draws no switch on a home without them.
+
+While it is off, the `connector` consent counts for no program:
+
+- `programs` and `allow_program` are served to none, and a call to one is refused.
+- A connect card's Allow and Not now are marked `needs_grant` and refused.
+- `Connector.grant` refuses every program that asks.
+- The consent cannot be given: the connect card leaves its tick out, the tick in Settings is marked off with the reason on rest, and `program allow <name> connector` is refused.
+
+Each refusal a program or a terminal reads names the switch (`adminsOffWords` in `grants.ts`).
+Turning it revises each connect card still waiting where it is, so one put aside or snoozed stays so (`docs/card-threads.md`, "Snooze").
+A program that holds the consent keeps it without effect, and the captain can still clear it; an edit of the file that adds it is kept the same way.
+What admins gave other programs before stays, and the captain's own ticks, command and connect cards work as before.
+Turned on again, it counts on each program's next call, with no new tick, and the two tools appear once the program lists its tools again.
 
 ## Writing a grant into the file
 
@@ -284,6 +303,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.
+The switch for admin programs is kept with the app's settings, outside this file ("Turning admin programs off").
 A connected service's abilities and consents are ticks there too, shown when the home lists the `connector-allowed` change: `inf:connector:allowed` applies one tick to the current lists and raises no new connect card, and it changes only a connected service.
 Its fourth shape, `{ add, remove }`, is `Connector.grant`'s, which also lets a program in; the window never sends it.
 A cleared ability or consent applies on the service's next call; a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts, because the one-line bridge cannot tell it the list changed.

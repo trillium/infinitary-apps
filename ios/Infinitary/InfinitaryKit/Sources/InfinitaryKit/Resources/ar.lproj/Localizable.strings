@@ -4398,6 +4398,9 @@
 "settingsConnectorAbilityRun" = "بدء المهام وإيقافها ووضعها في الطابور";
 "settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة";
 "settingsConnectorAbilityTalk" = "التحدث إلى مساعدك الأول وطاقمك";
+"settingsConnectorAdmins" = "السماح للبرامج بالسماح لبرامج أخرى";
+"settingsConnectorAdminsNote" = "يمكن عندها لبرنامج حُدّد له السماح لبرامج أخرى أو رفضها أن يُدخلها ويحدد ما يمكن لكل منها فعله. وما دام هذا متوقفًا، فأنت وحدك من يمكنه ذلك، ولا أثر لذلك التحديد.";
+"settingsConnectorAdminsTickOff" = "لا أثر له ما دام «%1$@» متوقفًا";
 "settingsConnectorAnswerBase" = "العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد";
 "settingsConnectorAnswerCopied" = "تم نسخ الرابط";
 "settingsConnectorAnswerCopy" = "نسخ الرابط";

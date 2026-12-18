@@ -4398,6 +4398,9 @@
 "settingsConnectorAbilityRun" = "Iniciar, detener y poner en cola tareas";
 "settingsConnectorAbilityScreens" = "Ver qué tarjeta muestra cada pantalla y traer una al frente";
 "settingsConnectorAbilityTalk" = "Hablar con tu primer oficial y tu tripulación";
+"settingsConnectorAdmins" = "Dejar que los programas permitan otros programas";
+"settingsConnectorAdminsNote" = "Un programa marcado para permitir o rechazar a otros puede entonces dejarlos entrar y decidir qué puede hacer cada uno. Mientras esté desactivado, solo tú puedes hacerlo y esa marca no tiene efecto.";
+"settingsConnectorAdminsTickOff" = "Sin efecto mientras «%1$@» esté desactivado";
 "settingsConnectorAnswerBase" = "Dirección pública que llega a este ordenador, si tienes una";
 "settingsConnectorAnswerCopied" = "Enlace copiado";
 "settingsConnectorAnswerCopy" = "Copiar enlace";

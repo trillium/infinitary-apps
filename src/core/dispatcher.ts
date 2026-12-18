@@ -1381,6 +1381,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.tick(name, tick);
       return services.integrations.changed();
     },
+    "inf:connector:admins:get": () => ({ on: services.connector.adminsOn }),
+    "inf:connector:admins:set": (on) => {
+      services.connector.turnAdmins(on);
+      services.integrations.changed();
+      return { on: services.connector.adminsOn };
+    },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);
       return services.integrations.changed();

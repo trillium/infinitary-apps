@@ -56,7 +56,7 @@ import type {
   ClaudeTokenMintAnswer,
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
-import type { ConnectorTick } from "./connector";
+import type { AdminPrograms, ConnectorTick } from "./connector";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -1524,6 +1524,9 @@ export type FirstmateApi = {
     setCommandCrew: (on: boolean) => Promise<CommandCrew>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
+    /** Whether a program's consent to allow others has any effect (Let programs allow other programs). */
+    adminPrograms: () => Promise<AdminPrograms>;
+    setAdminPrograms: (on: boolean) => Promise<AdminPrograms>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (

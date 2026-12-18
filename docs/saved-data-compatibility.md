@@ -1083,6 +1083,12 @@ A build that knows `app` but none of `spend`, `account`, `install` and `stop` op
 This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
 The format revision therefore stays at 1.
 
+## The switch for admin programs
+
+Let programs allow other programs (`docs/connector.md`, "Turning admin programs off") is the `admin-programs` settings row, written only once the captain presses the switch, so a profile with nothing chosen needs no migration and reads on.
+An earlier build ignores the row, so there a program that holds the `connector` consent is an admin whatever the row says; the row stays, and this build reads it again.
+The consents in `connector/connector.json` are never rewritten when the switch turns.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

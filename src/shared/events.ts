@@ -2,7 +2,6 @@ import { z } from "zod";
 import { machineLoginOutcomeSchema } from "./accounts";
 import { sentLineFields } from "./attachments";
 import { CUT_OFF_CLASSES } from "./authFailure";
-import { openEffectSchema } from "./cardEffects";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { deviceKindSchema, foundToolsSchema } from "./devices";
 import { emoteWords, FIRSTMATE_EMOTES } from "./emotes";
@@ -626,21 +625,6 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     item: z.string().optional(),
   }),
   /**
-   * The captain's typed words ran a card's own arrival (`app_change` on their
-   * words, `docs/orchestrator-contract.md` "Your words"): every window opens
-   * what that card's button would open, a provider's page or an exact field in
-   * Settings, as the button's press does. The host writes the effect.
-   */
-  z.object({
-    type: z.literal("settings_arrived"),
-    effect: openEffectSchema,
-    /** The one window that runs it: the first mate's own computer, or the paired computer the words came from. */
-    to: z.discriminatedUnion("kind", [
-      z.strictObject({ kind: z.literal("home") }),
-      z.strictObject({ kind: z.literal("computer"), id: z.string().min(1).max(128) }),
-    ]),
-  }),
-  /**
    * A task's own browser changed for the captain (docs/task-browser.md, "The
    * view"): it opened, moved, acted or stopped. Per-task invalidation for
    * `tasks.detail`, which carries its fact; nothing is stored or shown.
@@ -842,20 +826,7 @@ export type CrewCounts = z.infer<typeof crewCountsSchema>;
  * welcome sends again after a drop is an old ask and moves nobody, as an
  * old page to open is never opened.
  */
-const POINTING_EVENTS: ReadonlySet<string> = new Set([
-  "task_record_shown",
-  "settings_shown",
-  "settings_arrived",
-]);
-
-/** Whether this window is the one a `settings_arrived` push is for: the first mate's own computer, or the paired computer it names. */
-export function settingsArrivedHere(
-  to: { kind: "home" } | { kind: "computer"; id: string },
-  mac: { role: string; deviceId?: string } | null,
-): boolean {
-  const view = mac?.role === "view";
-  return to.kind === "home" ? !view : view && mac?.deviceId === to.id;
-}
+const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "settings_shown"]);
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {

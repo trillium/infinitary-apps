@@ -58,6 +58,26 @@ export function changedPart(
   return { before, after };
 }
 
+/**
+ * A changed value as a person reads it: a row by its name, then each field
+ * that moved as words (`work: false`), and nothing for a reading that held
+ * nothing. The raw value stays on the operation, where undo reads it.
+ */
+export function plainValue(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(plainValue).filter(Boolean).join("; ");
+  if (!isObject(value)) return String(value);
+  const { id, name, ...fields } = value;
+  const label = [name ?? id].filter((one) => typeof one === "string").join("");
+  const parts = Object.entries(fields)
+    .map(([field, one]) => {
+      const text = plainValue(one);
+      return text ? `${field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()}: ${text}` : "";
+    })
+    .filter(Boolean);
+  return [label, parts.join(", ")].filter(Boolean).join(" ");
+}
+
 const cut = (text: string, limit: number) =>
   text.length > limit ? `${text.slice(0, limit - 3)}...` : text;
 
@@ -74,10 +94,9 @@ export function onWordsLine(facts: {
   after?: unknown;
   canUndo?: boolean;
 }): string {
-  const moved =
-    facts.before !== undefined || facts.after !== undefined
-      ? `. Was ${cut(JSON.stringify(facts.before), 160)}, now ${cut(JSON.stringify(facts.after), 160)}`
-      : "";
+  const was = plainValue(facts.before);
+  const now = plainValue(facts.after);
+  const moved = was && now && was !== now ? `. Was ${cut(was, 160)}, now ${cut(now, 160)}` : "";
   // i18n-exempt: activity trail line matching its sibling lines; fork-only words stay English
   return `On your words (“${cut(facts.words, 120)}”, from ${facts.screen}): ${facts.done}${moved}${facts.canUndo ? ". Say undo that to put it back" : ""}`;
 }

@@ -72,6 +72,8 @@ export type FirstmateTurn = {
   askId?: () => string | undefined;
   /** Where the newest typed message of this turn was written from, when the record kept it. */
   place?: () => CaptainInputPlace | undefined;
+  /** Where the messages a served batch carried were written from, kept on their rows while they waited. */
+  servedPlace?: CaptainInputPlace;
   /**
    * Counts the typed messages that have reached the running session, turn
    * after turn, so a readback is answered only by words typed after it.

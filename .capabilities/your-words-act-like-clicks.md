@@ -18,9 +18,9 @@ The captain uses voice and finds a screen of controls hard to work: what they sa
 
 ## Where it lives
 
-src/shared/wordsAuthority.ts, src/shared/actions.ts (`ActionActor.words`, the `words-act-like-clicks` line, `ActionLine.reverse`), src/core/orchestrator/captainOverrides.ts (`citedWordsForAct`, `typedWordsFor`), src/core/orchestrator/firstmateTools.ts, src/core/orchestrator/firstmateTurn.ts, src/core/pi/appTools.ts, src/core/dispatcher/actionTrail.ts, src/core/dispatcher/catalogDispatch.ts, src/core/connector (`holds`), src/core/storage/settingsStore.ts, src/renderer/src/settings/GeneralTab.tsx, src/shared/contract-changes/words-act-switch.md, primitives/app-actions.md ("Your words"), docs/orchestrator-contract.md, docs/devices.md, docs/connector.md
+src/shared/wordsAuthority.ts, src/shared/handoverPlaces.ts (the offers of the sign-in, key and address lines), src/core/windowRunChannels.ts (`openWindowOn`), src/shared/actions.ts (`ActionActor.words`, the `words-act-like-clicks` line, `ActionLine.reverse`), src/core/orchestrator/captainOverrides.ts (`citedWordsForAct`, `typedWordsFor`), src/core/orchestrator/firstmateTools.ts, src/core/orchestrator/firstmateTurn.ts, src/core/pi/appTools.ts, src/core/dispatcher/actionTrail.ts, src/core/dispatcher/catalogDispatch.ts, src/core/connector (`holds`), src/core/storage/settingsStore.ts, src/renderer/src/settings/GeneralTab.tsx, src/shared/contract-changes/words-act-switch.md, primitives/app-actions.md ("Your words"), docs/orchestrator-contract.md, docs/devices.md, docs/connector.md
 
-It edits files shared with upstream: src/shared/events.ts (`settings_arrived`), src/shared/holds.ts (`HoldOverride.origin`), src/renderer/src/app/store.ts, src/shared/actions.ts, src/core/pi/appTools.ts, src/core/dispatcher/catalogDispatch.ts, src/core/dispatcher/actionTrail.ts, src/core/dispatcher.ts, src/preload/api.ts, src/renderer/src/settings/GeneralTab.tsx.
+It edits files shared with upstream: src/shared/holds.ts (`HoldOverride.origin`), src/renderer/src/app/store.ts, src/shared/actions.ts, src/core/pi/appTools.ts, src/core/dispatcher/catalogDispatch.ts, src/core/dispatcher/actionTrail.ts, src/core/dispatcher.ts, src/preload/api.ts, src/renderer/src/settings/GeneralTab.tsx.
 
 ## Checked against upstream
 

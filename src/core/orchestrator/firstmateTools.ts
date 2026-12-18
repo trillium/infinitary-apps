@@ -8,6 +8,7 @@ import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS, wordsScreenName } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
+import { LOCAL_CLIENT } from "../connection/connection";
 import type { CoreDispatch } from "../dispatcher";
 import { onWordsLine } from "../dispatcher/changedValue";
 import {
@@ -830,20 +831,31 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
         ),
       ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
       wordsSeq: () => host.turn.seq,
-      // The card's own arrival, run on the captain's words: every window opens
-      // what its button would open (a provider's page, an exact field), and
-      // the act is one operation like any other on their words.
-      arrive: (target, offer, facts) => {
-        const from = host.turn.place?.();
+      // The card's own arrival, run on the captain's words in the one window
+      // they spoke from (this computer's when the record keeps no screen for
+      // them, as for a phone, a command, a program or a cited card), and the
+      // act is one operation like any other on their words. A window that was
+      // not there to take it files nothing.
+      arrive: async (target, offer, facts) => {
+        const place = facts.words.place;
+        const device = place?.deviceId
+          ? { deviceId: place.deviceId, name: place.name }
+          : { deviceId: LOCAL_CLIENT, name: place?.name ?? "this computer" };
+        const result = await host.options.openWindow?.(device, {
+          kind: "open",
+          target,
+          ...offer.arrival,
+        });
+        if (!result?.ran)
+          return {
+            opened: false,
+            // i18n-exempt: an answer served to the first mate's tool, never shown
+            message: result?.message ?? "No window is connected.",
+          };
         const arrivalLine = onWordsLine({
           words: facts.words.words,
-          screen: wordsScreenName(facts.words.screen),
-          done: `opened ${offer.title}`,
-        });
-        host.options.broadcastEvent({
-          type: "settings_arrived",
-          effect: { kind: "open", target, ...offer.arrival },
-          to: from?.kind === "computer" ? { kind: "computer", id: from.id } : { kind: "home" },
+          screen: wordsScreenName(facts.words.screen, place),
+          done: `opened ${offer.title} on ${device.name}`,
         });
         host.options.tasks.capture.fileOperation({
           id: randomUUID().slice(0, 8),
@@ -856,12 +868,13 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
               words: facts.words.words,
               from: facts.words.from,
               ...(facts.words.askId ? { askId: facts.words.askId } : {}),
-              screen: wordsScreenName(facts.words.screen),
+              screen: wordsScreenName(facts.words.screen, place),
               action: facts.action,
               reverse: null,
             },
           },
         });
+        return { opened: true, device: device.name, kept: place === undefined };
       },
       // The newest act run on their words, read from its saved operation, so
       // "undo that" survives a new session and a restart.

@@ -180,7 +180,7 @@ export class FirstmateAgent {
     askId: () => this.turnAskIds().at(-1),
     place: () =>
       [this.turn.liveCaptain, ...this.acceptedSteers].reverse().find((steer) => steer?.place)
-        ?.place,
+        ?.place ?? this.turn.servedPlace,
     tools: [],
     pausing: false,
   };
@@ -1252,6 +1252,7 @@ export class FirstmateAgent {
     // The captain's live words ride no row until here.
     const live = this.turn.liveCaptain;
     this.turn.liveCaptain = undefined;
+    this.turn.servedPlace = undefined;
     if (failed) {
       // Retry drains the original words, never re-sends them. A thrown
       // turn's unread tail still uses redeliverUndeliveredSteers below.

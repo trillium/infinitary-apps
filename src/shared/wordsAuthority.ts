@@ -21,9 +21,9 @@ export function wordsScreenOf(through: Through | undefined): WordsScreen {
 }
 
 /** The screen or program as the record says it, such as "the window", "infinitary-axi" or "connector zapier". */
-export function wordsScreenName(screen: WordsScreen): string {
+export function wordsScreenName(screen: WordsScreen, place?: { name: string }): string {
   // i18n-exempt: a name in the record, shown as the record keeps it
-  if (screen.kind === "window") return "the window";
+  if (screen.kind === "window") return place ? `the window on ${place.name}` : "the window";
   if (screen.kind === "command") return CAPTAIN_COMMAND;
   // i18n-exempt: a name in the record, shown as the record keeps it
   return `connector ${screen.service}`;
@@ -41,6 +41,8 @@ export type WordsPassed = {
   /** The ask's id, when the cited words are a message of the captain's. */
   askId?: string;
   screen: WordsScreen;
+  /** The computer or phone the words were typed on, when the record kept it; `deviceId` only for a computer that runs a window. */
+  place?: { name: string; deviceId?: string };
   /** Where in the host's order of typed messages these words stand, for a readback to be answered by newer words. */
   seq?: number;
   /** When they were typed, for words kept on a card or a task. */

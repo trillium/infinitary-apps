@@ -35,8 +35,16 @@ describe("onWordsLine", () => {
         canUndo: true,
       }),
     ).toBe(
-      'On your words (“turn off Can take work”, from the window): Mac mini work off. Was [{"id":"mini","work":true}], now [{"id":"mini","work":false}]. Say undo that to put it back',
+      "On your words (“turn off Can take work”, from the window): Mac mini work off. Was mini work: true, now mini work: false. Say undo that to put it back",
     );
+  });
+
+  it("leaves the change out when nothing readable moved", () => {
+    const line = (before: unknown, after: unknown) =>
+      onWordsLine({ words: "do it", screen: "the window", done: "done", before, after });
+    expect(line(null, null)).toBe("On your words (“do it”, from the window): done");
+    expect(line({}, {})).toBe("On your words (“do it”, from the window): done");
+    expect(line([], [])).toBe("On your words (“do it”, from the window): done");
   });
 
   it("cuts long words to 120 characters", () => {

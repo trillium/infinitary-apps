@@ -69,6 +69,8 @@ describe("where words came from", () => {
     expect(wordsScreenOf("command")).toEqual({ kind: "command" });
     expect(wordsScreenOf("connector:zapier")).toEqual({ kind: "connector", service: "zapier" });
     expect(wordsScreenName(wordsScreenOf("connector:zapier"))).toBe("connector zapier");
+    expect(wordsScreenName(window, { name: "MacBook" })).toBe("the window on MacBook");
+    expect(wordsScreenName(window)).toBe("the window");
   });
 });
 

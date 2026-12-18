@@ -38,8 +38,9 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     }
     return undefined;
   }) as unknown as CoreDispatch;
-  const arrived: { action: string; target: string }[] = [];
+  const arrived: { action: string; target: string; arrival?: unknown }[] = [];
   const cards: string[] = [];
+  const window = { opened: true };
   const lastAct = {
     current: undefined as
       | { action: ActionName; reverse: Record<string, unknown> | null }
@@ -51,8 +52,11 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       cards.push(String(target));
       return "card";
     },
-    arrive: (target, _offer, facts) => {
-      arrived.push({ action: facts.action, target: String(target) });
+    arrive: async (target, offer, facts) => {
+      arrived.push({ action: facts.action, target: String(target), arrival: offer.arrival });
+      return window.opened
+        ? { opened: true, device: "MacBook", kept: false }
+        : { opened: false, message: "No window is open on MacBook." };
     },
     lastWordsAct: () => lastAct.current,
     actor: () => ({ kind: "firstmate", wake: "captain" }),
@@ -67,7 +71,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   if (!change) throw new Error("Missing app_change");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
-  return { calls, arrived, cards, lastAct, run, workOn: () => workOn };
+  return { calls, arrived, cards, lastAct, window, run, workOn: () => workOn };
 }
 const turnOff = {
   action: "device-ability" as ActionName,
@@ -128,6 +132,42 @@ describe("app_change on the captain's words", () => {
     expect(arrived.map((each) => each.action)).toEqual(["device-invite"]);
     expect(cards).toEqual([]);
     expect(answer).not.toMatch(/https?:\/\//);
+  });
+
+  it("files the card and says no window took the step when none was there", async () => {
+    const { run, window, cards } = setup();
+    window.opened = false;
+    const answer = await run({
+      action: "device-invite",
+      value: { name: "Laptop" },
+      evidence: "add my laptop",
+      from: "turn",
+    });
+    expect(cards).toEqual(["devices"]);
+    expect(answer).toContain("No window took it: No window is open on MacBook.");
+    expect(answer).not.toContain("Opened");
+  });
+
+  it("starts the named provider's sign-in on arrival and refuses a provider the app does not offer", async () => {
+    const { run, arrived } = setup();
+    await run({
+      action: "account-sign-in",
+      value: { provider: "openai-codex" },
+      evidence: "sign in to Codex",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({
+      action: "account-sign-in",
+      arrival: { addAccount: "openai-codex" },
+    });
+    const refused = await run({
+      action: "account-sign-in",
+      value: { provider: "no-such-provider" },
+      evidence: "sign in",
+      from: "turn",
+    });
+    expect(refused).toContain("not a provider the app offers");
+    expect(arrived).toHaveLength(1);
   });
 
   it("refuses a card's own button as words and says why", async () => {

@@ -151,6 +151,7 @@ import { DEV_STARTER_SETTING, readStarterSession } from "./update/devStarter";
 import { createInstalledUpdateChecker } from "./update/updateChecker";
 import { crewWorkFor } from "./update/updateWork";
 import { homeOrgTelemetry } from "./usageReport/homeUsageReport";
+import type { OpenWindow } from "./windowRunChannels";
 import { adoptBundledGit } from "./workspace/bundledGit";
 import { RepoRegistry } from "./workspace/repoRegistry";
 import { readProjectSshHosts, readSshHostNames, sshHostName } from "./workspace/sshHostName";
@@ -1268,7 +1269,14 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
+  // The window asks are made after the services, so the first mate reaches them through this.
+  const windowOpener: { through?: OpenWindow } = {};
   const firstmate = startHomeFirstmate({
+    openWindow: (device, effect) =>
+      windowOpener.through
+        ? windowOpener.through(device, effect)
+        : // i18n-exempt: an answer served to the first mate's tool, never shown
+          Promise.resolve({ ran: false, why: "closed", message: "No window is connected." }),
     connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
@@ -1740,6 +1748,7 @@ export async function createServices(
     integrationInbox,
     connector,
     logLinks: new LogLinkStore(paths.userData),
+    windowOpener,
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

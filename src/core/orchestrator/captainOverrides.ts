@@ -18,6 +18,7 @@ import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
 import { type Through, throughOf } from "@shared/through";
 import { type WordsPassed, wordsScreenOf } from "@shared/wordsAuthority";
+import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed, inheritedOverride, sameWorkLineage } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
@@ -230,6 +231,7 @@ export type WordsTurn = {
   seq: number;
   throughs?: () => readonly (Through | undefined | "unknown")[];
   askId?: () => string | undefined;
+  place?: () => CaptainInputPlace | undefined;
 };
 
 /**
@@ -279,6 +281,7 @@ export function citedWordsForAct(
         words,
         from: "turn",
         screen: wordsScreenOf(through),
+        ...(placeOf(turn.place?.()) ? { place: placeOf(turn.place?.()) } : {}),
         seq: turn.seq,
         ...(turn.askId?.() ? { askId: turn.askId() } : {}),
       },
@@ -296,6 +299,14 @@ export function citedWordsForAct(
       at: found.at,
     },
   };
+}
+
+/** The computer or phone a message was typed on, by the name the record keeps. */
+function placeOf(place: CaptainInputPlace | undefined): WordsPassed["place"] {
+  if (!place) return undefined;
+  if (place.kind === "computer") return { name: place.name, deviceId: place.id };
+  // i18n-exempt: names the home in the record
+  return { name: place.name ?? "this computer" };
 }
 
 /** A scheduled wake with no words of the captain's own cites none the record keeps. */

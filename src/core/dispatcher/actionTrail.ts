@@ -163,7 +163,7 @@ export function createActionTrail(
     const text = words
       ? onWordsLine({
           words: words.words,
-          screen: wordsScreenName(words.screen),
+          screen: wordsScreenName(words.screen, words.place),
           done,
           before: onWords?.before,
           after: onWords?.after,
@@ -176,7 +176,7 @@ export function createActionTrail(
             words: words.words,
             from: words.from,
             ...(words.askId ? { askId: words.askId } : {}),
-            screen: wordsScreenName(words.screen),
+            screen: wordsScreenName(words.screen, words.place),
             action: name,
             ...(onWords ?? {}),
           },

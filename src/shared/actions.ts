@@ -256,6 +256,7 @@ export type HandoverOffer = {
     | { forgeSignInOn: { deviceId: string; host: string } }
     | { remove: string }
     | { section: string }
+    | { addAccount: string }
     | Record<string, never>
     | { add: string }
     | { addressForm: true }

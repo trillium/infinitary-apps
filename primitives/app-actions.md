@@ -89,10 +89,12 @@ The captain's typed words carry their click's authority (`src/shared/wordsAuthor
 - A passing citation runs `hands` and `yours` lines as the captain, except the lines in `WORDS_STAY_YOURS` (a card's close, a merge, a panel's consent, recovery), whose own button is the act.
   Without a citation, a `hands` line offers its card and a `yours` line refuses naming `from`.
   `app_state` says per line what cited words do (`onCitedWords`: runs, opens or stays).
-- The lines in `WORDS_ARRIVAL_ONLY` (a sign-in, a key, a joining link, the Secrets page) and a `hands` line with no change channel of its own run the card's own arrival: the window the words came from (this computer's for a phone, a command or a program) opens the provider's page or the exact field its button would, and no card is filed; a seat that cannot open a window files the card instead.
+- The lines in `WORDS_ARRIVAL_ONLY` (a sign-in, a key, a joining link, the Secrets page) and a `hands` line with no change channel of its own run the card's own arrival: the one window the words came from (this computer's when the record keeps no screen for them, as for a phone, a command, a program or a card's cited reply) opens the page its button would, and no card is filed; when no window takes the step the answer says so and the card is filed instead.
+  `account-sign-in` takes an optional `provider`, checked against the providers the app offers, and starts that provider's sign-in.
+  The arrival is asked of that one window (`inf:window:open`), never pushed to every window or browser page.
   No typed value goes through the first mate, and a device's joining link shows only in Settings > Devices.
 - An act in `WORDS_DANGER` that is destructive or permanent first returns host-written readback words, taken from the line's own offer, and an id; it runs only on a later call citing a typed message newer than the readback.
-- Each act is one operation and one Activity line, "On your words (“...”): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
+- Each act is one operation and one Activity line, "On your words (“...”, from the window on MacBook): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
   `undo` reads the latest such act from its saved operation, restores the value it replaced when the line has a `reverse`, and refuses when the action it names is not the latest.
   A refusal by the channel reads as "Nothing changed" and records no undo.
 - Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, shown in every window that reaches a home with the contract change `words-act-switch`).

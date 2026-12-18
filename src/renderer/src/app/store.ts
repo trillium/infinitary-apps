@@ -1,7 +1,7 @@
 import type { StripPage } from "@shared/conversation";
 import type { DeviceArrival } from "@shared/deviceArrival";
 import type { ThisMac } from "@shared/devices";
-import { type FmEvent, settingsArrivedHere } from "@shared/events";
+import type { FmEvent } from "@shared/events";
 import type { FirstMatesView } from "@shared/firstMates";
 import type { CrewWord, FirstRunView } from "@shared/firstRun";
 import type { LastRound, LastTurn } from "@shared/lastTurn";
@@ -704,14 +704,6 @@ export const useShellStore = create<ShellState>()((set, get) => ({
       void offersSettingsSection(place.section, get().thisMac).then((offered) => {
         if (offered && newest()) set(settingsPlaceState(place));
       });
-    }
-    // The captain's typed words ran a card's own arrival: this window does what
-    // the card's button would, as its press does (`openEffect`).
-    if (event.type === "settings_arrived") {
-      if (settingsArrivedHere(event.to, get().thisMac)) {
-        beginPointing();
-        void get().openEffect(event.effect);
-      }
     }
     // Fleet moments the character reacts to (captain-approved emote set),
     // keyed on the record since task-system P5: work landing or merging is

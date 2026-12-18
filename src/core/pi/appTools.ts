@@ -86,14 +86,16 @@ export type AppToolsDelegate = {
   /** Where the typed messages stand, so a readback is answered by words typed after it. */
   wordsSeq?: () => number;
   /**
-   * Runs a hands line's card arrival on the captain's words, in every window,
+   * Runs a hands line's card arrival on the captain's words, in the one window they spoke from,
    * and records the act: the page or the exact field its button would open.
    */
   arrive?: (
     target: NonNullable<ActionLine["handover"]>,
     offer: HandoverOffer,
     facts: { action: ActionName; words: WordsPassed },
-  ) => void;
+  ) => Promise<
+    { opened: true; device: string; kept: boolean } | { opened: false; message: string }
+  >;
   /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
   lastWordsAct?: () => { action: ActionName; reverse: Record<string, unknown> | null } | undefined;
   /** The home's system, for an offer whose words name its settings; a Mac's unless named. */
@@ -522,16 +524,18 @@ export function createAppTools(delegate: AppToolsDelegate) {
           if (words && line.tier === "hands" && line.handover && opensPlace(action, line)) {
             const offer = await handoverOffer(delegate.dispatch, action, value, delegate.platform);
             // The window did what the card's button would, so no card stays up to
-            // ask for the same step twice; the card only stands in where this
-            // seat cannot open a window.
-            if (!delegate.arrive) {
+            // ask for the same step twice; the card only stands in where no
+            // window took the step.
+            const arrived = await delegate.arrive?.(line.handover, offer, { action, words });
+            if (arrived?.opened) {
               return {
-                text: delegate.handover ? delegate.handover(line.handover, offer) : line.line,
+                // i18n-exempt: an answer served to the first mate's tool, never shown
+                text: `Opened ${offer.title} on the captain's words, in the window on ${arrived.device}${arrived.kept ? " (the record keeps no screen for those words, so this computer's)" : ""}; they type any key or password there themselves, and a link shows only there.`,
               };
             }
-            delegate.arrive(line.handover, offer, { action, words });
+            const why = arrived ? ` No window took it: ${arrived.message}` : "";
             return {
-              text: `Opened ${offer.title} on the captain's words, in the window they spoke from (this computer's when they spoke from a phone, a command or a program); they type any key or password there themselves, and a link shows only there.`,
+              text: `${delegate.handover ? delegate.handover(line.handover, offer) : line.line}${why}`,
             };
           }
           const refusal = actionRefusal(line, actor);

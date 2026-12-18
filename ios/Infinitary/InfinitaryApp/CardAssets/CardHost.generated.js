@@ -244875,21 +244875,6 @@ ${startersHtml()}`;
       item: string().optional()
     }),
     /**
-     * The captain's typed words ran a card's own arrival (`app_change` on their
-     * words, `docs/orchestrator-contract.md` "Your words"): every window opens
-     * what that card's button would open, a provider's page or an exact field in
-     * Settings, as the button's press does. The host writes the effect.
-     */
-    object({
-      type: literal("settings_arrived"),
-      effect: openEffectSchema,
-      /** The one window that runs it: the first mate's own computer, or the paired computer the words came from. */
-      to: discriminatedUnion("kind", [
-        strictObject({ kind: literal("home") }),
-        strictObject({ kind: literal("computer"), id: string().min(1).max(128) })
-      ])
-    }),
-    /**
      * A task's own browser changed for the captain (docs/task-browser.md, "The
      * view"): it opened, moved, acted or stopped. Per-task invalidation for
      * `tasks.detail`, which carries its fact; nothing is stored or shown.

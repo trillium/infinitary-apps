@@ -146,7 +146,7 @@ A device that uses a closed link is refused as `unknown`.
 
 `inf:devices:invite` answers the link only to the window that asked: this Mac's own, or a computer that controls this first mate (below).
 This account's own `infinitary link` asks the running app's phone door for one instead, and prints it (`docs/run.md`, "A link by command"; below, "A phone that joins by its address").
-Its catalog action is the captain's own (`device-invite`, tier `hands`): the first mate can only offer the card whose button makes one there ("Asking the first mate", below), and on the captain's cited words the same card arrives in their window, opening Settings → Devices; `app_change` reads back only the list after a change, and no link passes through it.
+Its catalog action is the captain's own (`device-invite`, tier `hands`): the first mate can only offer the card whose button makes one there ("Asking the first mate", below), and on the captain's cited words the card's own arrival opens in the one window they spoke from, in Settings → Devices, and no card is filed; `app_change` reads back only the list after a change, and no link passes through it.
 No log line, feed line, record entry, card or error carries a link or a code.
 
 Nothing on either Mac answers the `infinitary:` or `firstmate3000:` scheme.
@@ -1957,15 +1957,15 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 | `inf:devices:keep` | views | none: it takes back the captain's own wait to remove a computer once it is back |
 | `inf:devices:try-again` | views | none: the captain's Try again, or the `devices.try-again` command, tries this Mac's own SSH connection once more and sets nothing |
 | `inf:devices:change-address` | views | none: the captain's Change address reaches a computer added by its address somewhere else, once a look there finds the same computer |
-| `inf:devices:add` | views | none: the captain's click adds the Mac at an address over Remote Login; `device-invite` with `how: "address"`, tier `hands`, only offers the card |
-| `inf:devices:update` | views | none: the captain's click updates Infinitary on a computer that runs work, over Remote Login or the connection; `device-update`, tier `hands`, only offers the card |
+| `inf:devices:add` | views | none: the captain's click adds the Mac at an address over Remote Login; `device-invite` with `how: "address"`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window |
+| `inf:devices:update` | views | none: the captain's click updates Infinitary on a computer that runs work, over Remote Login or the connection; `device-update`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window |
 | `inf:devices:shown` | views | none: whether Devices is offered here; every build's home answers `{ shown: true }`, to its own window and to a computer that controls it |
 | `inf:devices:stop` | views | none: it closes the captain's own open link and sets nothing |
 | `inf:devices:addresses` | views | none |
 | `inf:devices:address:set` | views | `device-address`, tier `hands` |
 | `inf:devices:runs-on` | views | `project-runs-on`, tier `asked`: where a project's next task starts (`docs/helper.md`, "Runs on") |
 | `inf:devices:sign-ins` | views | the current value of `device-sign-in` |
-| `inf:devices:sign-in` | views | none: alias of `inf:accounts:add` and `inf:accounts:sign-in` with a `deviceId`; `device-sign-in`, tier `hands`, only offers the card (`docs/helper.md`, "Its own sign-ins") |
+| `inf:devices:sign-in` | views | none: alias of `inf:accounts:add` and `inf:accounts:sign-in` with a `deviceId`; `device-sign-in`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window (`docs/helper.md`, "Its own sign-ins") |
 | `inf:devices:sign-in:answer` | views | none: alias of `inf:auth:prompt-reply` with a `signInId`; what the captain typed goes to that computer once and is kept nowhere here |
 | `inf:devices:sign-in:cancel` | views | none: alias of `inf:auth:cancel` with a `signInId` |
 | `inf:devices:sign-out` | views | none: alias of `inf:accounts:remove` with a `deviceId` |

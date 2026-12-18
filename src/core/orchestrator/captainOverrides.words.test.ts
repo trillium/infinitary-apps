@@ -25,6 +25,22 @@ describe("citedWordsForAct", () => {
     });
   });
 
+  it("keeps the computer the turn's words were typed on, and none for words cited from a card", () => {
+    const paired = {
+      ...typedTurn(),
+      place: () => ({ kind: "computer" as const, id: "mini-7", name: "Mac mini" }),
+    };
+    expect(citedWordsForAct(paired, {}, none, true)).toMatchObject({
+      ok: true,
+      passed: { place: { name: "Mac mini", deviceId: "mini-7" } },
+    });
+    const card = {
+      typedWordsFor: () => ({ ok: true as const, words: "sign in", at: 9 }),
+    };
+    const fromCard = citedWordsForAct(paired, { from: "card-1" }, card, true);
+    expect(fromCard.ok && fromCard.passed.place).toBeUndefined();
+  });
+
   it("marks words that came through the command and through a connected program", () => {
     expect(citedWordsForAct(typedTurn(["command"]), { from: "turn" }, none, true)).toMatchObject({
       ok: true,

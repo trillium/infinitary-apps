@@ -113,6 +113,7 @@ import type { TaskProtocol } from "./tasks/taskProtocol";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
 import type { UpdateChecker } from "./update/updateChecker";
+import type { OpenWindow } from "./windowRunChannels";
 import type { ProjectChanges } from "./workspace/projectChanges";
 import type { ProjectContributions } from "./workspace/projectContributions";
 import type { ProjectSetups } from "./workspace/projectSetups";
@@ -283,6 +284,8 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
+  /** Where the first mate asks one window to open what a card's button would, set once the window asks exist. */
+  windowOpener: { through?: OpenWindow };
   /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */

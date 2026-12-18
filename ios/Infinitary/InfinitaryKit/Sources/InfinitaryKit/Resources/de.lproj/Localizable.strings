@@ -7341,7 +7341,7 @@
 "viewFromHomeOnly" = "Das gibt es nur in den Einstellungen auf %1$@. Wähle es dort auf dieser Karte.";
 "viewFromHomeOnlyThere" = "Das gibt es nur in den Einstellungen auf dem Computer deines ersten Offiziers. Wähle es dort auf dieser Karte.";
 "viewGoogleUpdateThere" = "Aktualisiere Infinitary auf %1$@, um dich von hier aus bei Google anzumelden.";
-"viewHatsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um die Cursorless-Hüte von dort von hier aus zu lesen und zu ändern.";
+"viewHatsUpdateThere" = "Aktualisiere Infinitary auf %1$@, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.";
 "viewHomeUpdateAskedFrom" = "%1$@ hat dieses Update angefragt.";
 "viewHomeUpdateAsksPassword" = "Dieses Update fragt nach einem Passwort und wird deshalb am Computer selbst installiert.";
 "viewHomeUpdateAtComputer" = "Diese Kopie wird am Computer selbst aktualisiert, nicht aus der Ferne.";

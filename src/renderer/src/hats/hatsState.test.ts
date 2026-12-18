@@ -1,7 +1,16 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markWebViewPage } from "../webView/webViewPage";
-import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
+import {
+  applyHats,
+  hatsActive,
+  hatsView,
+  refusalWords,
+  refuseHats,
+  resetHats,
+  startTaking,
+  toggleHats,
+} from "./hatsState";
 
 /** Intent: The captain's standing direction for the fork (d:d-3c69tv): the switch starts on and a person can turn it off; FORK-25's plan card: hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
 const recording: boolean[] = [];
@@ -33,6 +42,26 @@ describe("the hats state", () => {
   it("draws hats from the start, as the switch ships on", () => {
     applyHats(DEFAULT_HATS);
     expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  it("counts a row not yet read as off: no hats and no toggle until the saved row arrives", () => {
+    expect(hatsActive(hatsView())).toBe(false);
+    toggleHats(true);
+    expect(hatsView().showing).toBe(false);
+    startTaking();
+    expect(hatsView().taking).toBeNull();
+  });
+
+  it("keeps the core's words when the read is refused, without the IPC wrapper, until a row arrives", () => {
+    const wrapped = new Error(
+      "Error invoking remote method 'inf:settings:hats:get': Error: Update Infinitary on the Mac mini to read its hats.",
+    );
+    expect(refusalWords(wrapped)).toBe("Update Infinitary on the Mac mini to read its hats.");
+    refuseHats(refusalWords(wrapped));
+    expect(hatsView().refused).toBe("Update Infinitary on the Mac mini to read its hats.");
+    expect(hatsActive(hatsView())).toBe(false);
+    applyHats(DEFAULT_HATS);
+    expect(hatsView().refused).toBeNull();
   });
 
   it("draws nothing while Cursorless is off, whatever the toggle says", () => {

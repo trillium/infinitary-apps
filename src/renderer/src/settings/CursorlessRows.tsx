@@ -8,11 +8,11 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Switch } from "../design";
-import { saveHats, useHats } from "../hats/hatsState";
+import { refusalWords, saveHats, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
- * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, off by
+ * Settings → Keyboard's Cursorless group (docs/hats.md): a switch, on by
  * default, and under it the rows of VS Code's own Cursorless settings. While
  * the switch is off no hat is measured or drawn.
  */
@@ -134,15 +134,18 @@ function PercentField({
 }
 
 export function CursorlessRows() {
-  const { settings, read } = useHats();
+  const { settings, read, refused } = useHats();
+  const [saveError, setSaveError] = useState<string | null>(null);
   const write = (next: HatsSettings) => {
-    void saveHats(next).catch(() => {});
+    setSaveError(null);
+    void saveHats(next).catch((error: unknown) => setSaveError(refusalWords(error)));
   };
   const off = !read || !settings.enabled;
   return (
     <div data-cursorless-settings="" style={{ marginBottom: ROW_GAP }}>
       <SettingRow
         id="cursorless"
+        error={saveError ?? refused}
         title={m.settingsKeyboardCursorless()}
         description={m.settingsKeyboardCursorlessDescription({
           toggle: m.commandHatsToggle(),
@@ -151,7 +154,7 @@ export function CursorlessRows() {
         control={
           <Switch
             aria-label={m.settingsKeyboardCursorless()}
-            checked={settings.enabled}
+            checked={read && settings.enabled}
             disabled={!read}
             onChange={(enabled) => write({ ...settings, enabled })}
           />

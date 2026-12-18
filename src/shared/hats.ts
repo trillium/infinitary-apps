@@ -76,7 +76,7 @@ const shapeSwitches = z.object({
 
 /**
  * Settings → Keyboard's Cursorless group. The switch is Infinitary's own and
- * starts off, so a person who never turns it on runs no hat work at all; the
+ * starts on; a person who turns it off runs no hat work at all, and the
  * rows under it are VS Code's settings under their own names:
  * `cursorless.showOnStart`, `cursorless.hatEnablement.colors`,
  * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment` and

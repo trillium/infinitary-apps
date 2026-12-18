@@ -109,10 +109,25 @@ function follow(): void {
   if (following || typeof window === "undefined" || !window.infinitary) return;
   following = true;
   window.infinitary.settings.onHats(applyHats);
+  readHats();
+}
+
+/**
+ * Asks for the saved row again, as a window does once its first mate answers:
+ * a read made while the page loads is refused until the first mate's changes
+ * arrive, and only a later row change would push the row otherwise.
+ */
+function readHats(): void {
+  if (typeof window === "undefined" || !window.infinitary) return;
   void window.infinitary.settings
     .getHats()
     .then(applyHats)
     .catch((error: unknown) => refuseHats(error instanceof Error ? error.message : String(error)));
+}
+
+/** Only a window already following the row asks again. */
+export function rereadHats(): void {
+  if (following) readHats();
 }
 
 /** The read was refused: keep the words so the row and the hats commands can say them. */

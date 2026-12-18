@@ -119925,7 +119925,7 @@
     },
     "inf:settings:hats:get": {
       "effect": "read",
-      "reach": "home",
+      "reach": "views",
       "request": {
         "type": "array",
         "items": false,
@@ -120053,7 +120053,7 @@
     },
     "inf:settings:hats:set": {
       "effect": "change",
-      "reach": "home",
+      "reach": "views",
       "request": {
         "type": "array",
         "prefixItems": [

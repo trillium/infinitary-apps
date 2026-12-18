@@ -7343,6 +7343,7 @@
 "viewFromHomeOnly" = "이 항목은 %1$@의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
 "viewFromHomeOnlyThere" = "이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.";
 "viewGoogleUpdateThere" = "여기서 Google에 로그인하려면 %1$@의 Infinitary를 업데이트하세요.";
+"viewHatsUpdateThere" = "여기서 Cursorless 모자를 읽고 바꾸려면 %1$@의 Infinitary를 업데이트하세요.";
 "viewHomeUpdateAskedFrom" = "%1$@에서 이 업데이트를 요청했어요.";
 "viewHomeUpdateAsksPassword" = "이 업데이트는 암호가 필요해서 그 컴퓨터에서 직접 설치해요.";
 "viewHomeUpdateAtComputer" = "이 사본은 원격이 아니라 그 컴퓨터에서 직접 업데이트해요.";

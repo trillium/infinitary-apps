@@ -7341,6 +7341,7 @@
 "viewFromHomeOnly" = "これは %1$@ の設定にしかありません。そちらでこのカードから選んでください。";
 "viewFromHomeOnlyThere" = "これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。";
 "viewGoogleUpdateThere" = "ここから Google にサインインするには、%1$@ の Infinitary をアップデートしてください。";
+"viewHatsUpdateThere" = "ここから Cursorless の帽子を読み取って変更するには、%1$@ の Infinitary をアップデートしてください。";
 "viewHomeUpdateAskedFrom" = "%1$@ がこのアップデートを依頼しました。";
 "viewHomeUpdateAsksPassword" = "このアップデートにはパスワードが必要なため、そのコンピューター上でインストールします。";
 "viewHomeUpdateAtComputer" = "このコピーは、離れた場所からではなく、そのコンピューター上でアップデートします。";

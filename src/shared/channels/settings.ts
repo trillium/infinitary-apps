@@ -331,14 +331,14 @@ export const settingsChannels = {
   "inf:settings:hats:get": {
     effect: "read",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([]),
     response: hatsSettingsSchema,
   },
   "inf:settings:hats:set": {
     effect: "change",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
   },

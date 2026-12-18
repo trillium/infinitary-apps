@@ -8843,6 +8843,7 @@
     <string name="viewFromHomeOnly">Этот параметр есть в Настройках только на компьютере %1$s. Выберите его там, в этой же карточке.</string>
     <string name="viewFromHomeOnlyThere">Этот параметр есть в Настройках только на компьютере вашего старпома. Выберите его там, в этой же карточке.</string>
     <string name="viewGoogleUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы входить в Google отсюда.</string>
+    <string name="viewHatsUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы читать и менять его шляпы Cursorless отсюда.</string>
     <string name="viewHomeUpdateAskedFrom">Это обновление запрошено с устройства %1$s.</string>
     <string name="viewHomeUpdateAsksPassword">Это обновление запрашивает пароль, поэтому его устанавливают на самом компьютере.</string>
     <string name="viewHomeUpdateAtComputer">Эта копия обновляется на самом компьютере, а не удалённо.</string>

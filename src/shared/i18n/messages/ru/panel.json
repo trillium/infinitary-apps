@@ -15,6 +15,7 @@
   "panelChangeAutomationEdit": "Написать или изменить автоматизацию",
   "panelChangeAutomationPauseAll": "Поставить на паузу все автоматизации",
   "panelChangeAutomationState": "Поставить на паузу или возобновить автоматизацию",
+  "panelChangeCardExport": "Разрешить агентам экспортировать карточку как страницу",
   "panelChangeCardSize": "Размер карточек",
   "panelChangeChoiceLeavesAtOnce": "Сразу переходить к следующей карточке после выбора",
   "panelChangeCopyStop": "Перестать хранить копию на другом компьютере",

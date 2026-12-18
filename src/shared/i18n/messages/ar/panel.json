@@ -15,6 +15,7 @@
   "panelChangeAutomationEdit": "كتابة أتمتة أو تغييرها",
   "panelChangeAutomationPauseAll": "إيقاف كل الأتمتة مؤقتًا",
   "panelChangeAutomationState": "إيقاف أتمتة مؤقتًا أو استئنافها",
+  "panelChangeCardExport": "السماح للوكلاء بتصدير بطاقة كصفحة",
   "panelChangeCardSize": "حجم البطاقات",
   "panelChangeChoiceLeavesAtOnce": "الانتقال إلى البطاقة التالية فور الاختيار",
   "panelChangeCopyStop": "إيقاف الاحتفاظ بنسخة على حاسوب آخر",

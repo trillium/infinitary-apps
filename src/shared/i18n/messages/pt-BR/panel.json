@@ -15,6 +15,7 @@
   "panelChangeAutomationEdit": "Escrever ou alterar uma automação",
   "panelChangeAutomationPauseAll": "Pausar todas as automações",
   "panelChangeAutomationState": "Pausar ou retomar uma automação",
+  "panelChangeCardExport": "Permitir que agentes exportem um cartão como página",
   "panelChangeCardSize": "Tamanho dos cartões",
   "panelChangeChoiceLeavesAtOnce": "Ir para o próximo cartão assim que você escolher",
   "panelChangeCopyStop": "Parar de manter uma cópia em outro computador",

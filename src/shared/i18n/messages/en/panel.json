@@ -16,6 +16,7 @@
   "panelChangeAutomationPauseAll": "Pause every automation",
   "panelChangeAutomationState": "Pause or resume an automation",
   "panelChangeBuildContents": "What's in this build",
+  "panelChangeCardExport": "Let agents export a card as a page",
   "panelChangeCardSize": "Card size",
   "panelChangeChoiceLeavesAtOnce": "Move to the next card as soon as you choose",
   "panelChangeCopyStop": "Stop keeping a copy on another computer",

@@ -1,7 +1,9 @@
 import { formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import {
+  LOG_CONVERSATION_LIMIT_DEFAULT,
   LOG_CONVERSATION_PATH,
+  LOG_HOST_LINES_DEFAULT,
   LOG_HOST_PATH,
   LOG_LINK_KEY_PARAM,
   type LogConversationAnswer,
@@ -14,9 +16,6 @@ export const LOG_KEY_STORAGE = "infinitary-log-key";
 
 /** How often the shown tab asks again. */
 export const LOG_POLL_MS = 2000;
-
-const NEWEST = 200;
-const HOST_LINES = 2000;
 
 type Tab = "conversation" | "host";
 
@@ -89,6 +88,8 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
   let entries = new Map<number, LogEntry>();
   let cursor: string | null = null;
   let hostLines: string[] = [];
+  /** What the rows on screen show, so a poll that brings nothing new leaves them, and any selection in them, alone. */
+  let drawn = "";
 
   const say = (text: string | null) => {
     message.hidden = text === null;
@@ -123,12 +124,24 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
   const nearBottom = () => scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 48;
 
   function draw(): void {
-    const stick = nearBottom();
     const needle = filter.value.trim().toLowerCase();
+    const shownNow =
+      tab === "conversation" ? [...entries.values()].sort((a, b) => a.n - b.n) : hostLines;
+    const last = shownNow[shownNow.length - 1];
+    const seen = [
+      tab,
+      needle,
+      cursor === null,
+      shownNow.length,
+      typeof last === "string" ? last : last ? `${last.n}:${last.at}:${last.text.length}` : "",
+      typeof shownNow[0] === "string" ? shownNow[0] : (shownNow[0] as LogEntry | undefined)?.n,
+    ].join("\u0000");
+    if (seen === drawn) return;
+    drawn = seen;
+    const stick = nearBottom();
     rows.textContent = "";
     if (tab === "conversation") {
-      const shown = [...entries.values()].sort((a, b) => a.n - b.n);
-      for (const entry of shown) {
+      for (const entry of shownNow as LogEntry[]) {
         const label = entry.toolName
           ? `${KIND_WORDS[entry.kind]?.() ?? entry.kind} · ${entry.toolName}`
           : (KIND_WORDS[entry.kind]?.() ?? entry.kind);
@@ -151,7 +164,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
       older.hidden = cursor === null;
     } else {
       older.hidden = true;
-      for (const line of hostLines) {
+      for (const line of shownNow as string[]) {
         if (needle && !line.toLowerCase().includes(needle)) continue;
         const row = doc.createElement("li");
         row.className = "log-row";
@@ -170,16 +183,18 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     setLive("off");
     say(m.settingsLogPageNeedsLink());
     rows.textContent = "";
+    drawn = "";
     older.hidden = true;
   }
 
   async function poll(): Promise<void> {
-    if (stopped) return;
+    // A hidden tab asks nothing: each conversation read goes over the whole transcript. Coming back asks at once.
+    if (stopped || doc.hidden) return;
     if (key === null) return ended();
     try {
       if (tab === "conversation") {
         const answer = await get<LogConversationAnswer>(LOG_CONVERSATION_PATH, {
-          limit: String(NEWEST),
+          limit: String(LOG_CONVERSATION_LIMIT_DEFAULT),
         });
         if (answer === null) return ended();
         // Entries count from the oldest, so a shorter conversation than the one drawn was compacted: start again.
@@ -193,12 +208,20 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
         say(entries.size === 0 ? m.settingsLogPageEmpty() : null);
       } else {
         const answer = await get<LogHostAnswer>(LOG_HOST_PATH, {
-          lines: String(HOST_LINES),
+          lines: String(LOG_HOST_LINES_DEFAULT),
           timing: timing.checked ? "1" : "0",
         });
         if (answer === null) return ended();
         hostLines = answer.lines;
-        say(answer.note ?? (answer.lines.length === 0 ? m.settingsLogPageEmpty() : null));
+        say(
+          answer.note === "no-file"
+            ? m.settingsLogPageNoFile()
+            : answer.note === "unreadable"
+              ? m.settingsLogPageUnreadable()
+              : answer.lines.length === 0
+                ? m.settingsLogPageEmpty()
+                : null,
+        );
       }
       setLive("on");
       draw();
@@ -217,6 +240,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     $("log-timing-label").hidden = next !== "host";
     say(null);
     rows.textContent = "";
+    drawn = "";
     if (timer) clearTimeout(timer);
     if (next === "host") hostLines = [];
     void poll();
@@ -231,7 +255,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     const before = cursor;
     void get<LogConversationAnswer>(LOG_CONVERSATION_PATH, {
       before,
-      limit: String(NEWEST),
+      limit: String(LOG_CONVERSATION_LIMIT_DEFAULT),
     })
       .then((answer) => {
         if (answer === null) return ended();
@@ -261,6 +285,12 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     } else return;
   };
   doc.addEventListener("keydown", onKey);
+  const onVisible = () => {
+    if (doc.hidden || stopped) return;
+    if (timer) clearTimeout(timer);
+    void poll();
+  };
+  doc.addEventListener("visibilitychange", onVisible);
 
   void poll();
   return {
@@ -268,6 +298,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
       stopped = true;
       if (timer) clearTimeout(timer);
       doc.removeEventListener("keydown", onKey);
+      doc.removeEventListener("visibilitychange", onVisible);
     },
   };
 }

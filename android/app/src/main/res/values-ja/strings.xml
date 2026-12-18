@@ -5876,12 +5876,14 @@
     <string name="settingsLogPageLive">最新</string>
     <string name="settingsLogPageNeedsLink">このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。</string>
     <string name="settingsLogPageNoConversation">会話を読み取れませんでした。このビルドでは提供されていない可能性があります。</string>
+    <string name="settingsLogPageNoFile">この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。</string>
     <string name="settingsLogPageOffline">オフライン</string>
     <string name="settingsLogPageOlder">古い項目を表示</string>
     <string name="settingsLogPageTabConversation">会話</string>
     <string name="settingsLogPageTabHost">ホストログ</string>
     <string name="settingsLogPageTiming">タイミング行を表示</string>
     <string name="settingsLogPageTitle">一等航海士のログ</string>
+    <string name="settingsLogPageUnreadable">ログファイルを読み取れませんでした。</string>
     <string name="settingsMenuPaused">一時停止中</string>
     <string name="settingsModelsAutomaticChoice">Infinitary はタスクごとにモデルを選びます。タスクにモデルを指定するか、先に試すモデルを固定できます。</string>
     <string name="settingsModelsDormantPins">これらの固定はアップデート前に無効でした。復元するまで Infinitary はこれらを試しません。プロジェクトの実行先を再び Infinitary に任せるには、「プロジェクト」→「実行先」で「自動」を選択します。</string>

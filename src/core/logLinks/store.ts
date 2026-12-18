@@ -66,8 +66,9 @@ export class LogLinkStore {
     for (const link of this.links) this.saved.set(link.id, link.lastRead);
   }
 
-  view(): LogLinksView {
+  view(page: string | null = null): LogLinksView {
     return {
+      page,
       links: this.links.map(({ id, name, made, lastRead }) => ({ id, name, made, lastRead })),
     };
   }
@@ -78,14 +79,17 @@ export class LogLinkStore {
     if (clean === "") throw new Error("A log link needs a device name.");
     const key = randomBytes(24).toString("base64url");
     const id = randomBytes(6).toString("hex");
-    this.links.push({
-      id,
-      name: clean,
-      made: this.now(),
-      lastRead: null,
-      digest: digestOf(key).toString("hex"),
-    });
-    this.write();
+    const before = this.links;
+    this.links = [
+      ...before,
+      { id, name: clean, made: this.now(), lastRead: null, digest: digestOf(key).toString("hex") },
+    ];
+    try {
+      this.write();
+    } catch (caught) {
+      this.links = before;
+      throw caught;
+    }
     return { id, key };
   }
 
@@ -96,11 +100,6 @@ export class LogLinkStore {
     this.saved.delete(id);
     this.write();
     return true;
-  }
-
-  /** Whether any link exists. */
-  any(): boolean {
-    return this.links.length > 0;
   }
 
   /**

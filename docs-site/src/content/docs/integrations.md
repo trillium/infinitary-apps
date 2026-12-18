@@ -365,7 +365,7 @@ Anyone with the link sees that project's open cards and can press their buttons,
 
 ## Log links
 
-**Log links**, in the same list, let another device read Firstmate's log in a browser.
+**Log links**, in the same list, let another device read your first mate's log in a browser.
 Press **New log link**, name the device, and the link is copied once: open it on that device, on your tailnet, with the web view turned on.
 The page shows the first mate's conversation and the host log, newest at the bottom, with a filter; press `1` or `2` to switch, `/` to filter and `End` to jump to the newest line.
 **End link** stops that device at once, and a device whose link has ended is asked for nothing more.

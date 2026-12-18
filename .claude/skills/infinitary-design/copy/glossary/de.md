@@ -117,7 +117,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | level (premium / high / medium / low) | Stufe | Settings → Models places; "model slots" is Modellstufen, never Slots. |
 | live validation | Live-Prüfung | Trying the change for real; kept apart from "Überprüfungen". |
 | log (a check's kept output) | das Log | "Protokoll" already names the task's record. |
-| log link | Protokolllink | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
+| log link | Log-Link | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | main message | Hauptnachricht | |
 | maintainers (of another project, who review a contribution) | Maintainer | |
 | mark (a place marked on a picture or a page) | Markierung | "Markierung {mark}", "Bild mit Markierungen". |

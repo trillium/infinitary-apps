@@ -6274,12 +6274,14 @@
     <string name="settingsLogPageLive">En direct</string>
     <string name="settingsLogPageNeedsLink">Cette page a besoin d\'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.</string>
     <string name="settingsLogPageNoConversation">La conversation n\'a pas pu être lue. Cette version ne la propose peut-être pas.</string>
+    <string name="settingsLogPageNoFile">Cette exécution n\'écrit aucun fichier de journal. Sa sortie va au terminal qui l\'a lancée ou au journal de service du système.</string>
     <string name="settingsLogPageOffline">Hors ligne</string>
     <string name="settingsLogPageOlder">Afficher les entrées plus anciennes</string>
     <string name="settingsLogPageTabConversation">Conversation</string>
     <string name="settingsLogPageTabHost">Journal de l\'hôte</string>
     <string name="settingsLogPageTiming">Afficher les lignes de minutage</string>
     <string name="settingsLogPageTitle">Journal du second</string>
+    <string name="settingsLogPageUnreadable">Le fichier de journal n\'a pas pu être lu.</string>
     <string name="settingsMenuPaused">En pause</string>
     <string name="settingsModelsAutomaticChoice">Infinitary choisit un modèle pour chaque tâche. Indiquez-en un pour la tâche ou épinglez des modèles à essayer en priorité.</string>
     <string name="settingsModelsDormantPins">Ces modèles épinglés étaient inactifs avant la mise à jour. Infinitary ne les essaie que si vous les rétablissez. Pour lui laisser de nouveau le choix de l’ordinateur, choisissez Automatique dans Projets → S’exécute sur.</string>

@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
   "#log-links":
-    "e6f56d64528e4c54"
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -400,9 +400,9 @@ Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuy
 
 ## Liens de journal {#log-links}
 
-Les **Liens de journal**, dans la même liste, laissent un autre appareil lire le journal de Firstmate dans un navigateur.
+Les **Liens de journal**, dans la même liste, laissent un autre appareil lire le journal de votre second dans un navigateur.
 Appuyez sur **Nouveau lien de journal**, nommez l'appareil, et le lien est copié une seule fois : ouvrez-le sur cet appareil, dans votre tailnet, avec la vue web activée.
-La page affiche la conversation du premier officier et le journal de l'hôte, le plus récent en bas, avec un filtre ; `1` ou `2` change d'onglet, `/` filtre et `End` saute à la dernière ligne.
+La page affiche la conversation de votre second et le journal de l'hôte, le plus récent en bas, avec un filtre ; `1` ou `2` change d'onglet, `/` filtre et `End` saute à la dernière ligne.
 **Terminer le lien** arrête cet appareil aussitôt, et un appareil dont le lien est terminé n'obtient plus rien.
 Les identifiants sont masqués, mais vos propres mots, vos cartes et vos chemins sont affichés : ne créez un lien que pour un appareil de confiance.
 

@@ -40,7 +40,11 @@ export const logLinkViewSchema = z.strictObject({
 });
 export type LogLinkView = z.infer<typeof logLinkViewSchema>;
 
-export const logLinksViewSchema = z.strictObject({ links: z.array(logLinkViewSchema) });
+export const logLinksViewSchema = z.strictObject({
+  links: z.array(logLinkViewSchema),
+  /** Where the computer keeping these links serves the log page, as a URL names it (`host:port`), or null while its web view is off. */
+  page: z.string().nullable(),
+});
 export type LogLinksView = z.infer<typeof logLinksViewSchema>;
 
 export const logLinkChangeSchema = z.union([
@@ -50,29 +54,28 @@ export const logLinkChangeSchema = z.union([
 export type LogLinkChange = z.infer<typeof logLinkChangeSchema>;
 
 /**
- * What a change answers. `path` is the page's path with the key in its
- * fragment (`/log#key=...`), answered once to the pressing window and only for
- * `make`; the window adds the address it reaches this computer by. Null
- * otherwise.
+ * What a change answers. `link` is the whole address with the key in its
+ * fragment (`http://<computer>:<port>/log#key=...`), built by the computer
+ * that keeps the links and answered once to the pressing window, only for
+ * `make`; null otherwise.
  */
 export const logLinkChangeResultSchema = z.strictObject({
   view: logLinksViewSchema,
-  path: z.string().max(256).nullable(),
+  link: z.string().max(512).nullable(),
 });
 export type LogLinkChangeResult = z.infer<typeof logLinkChangeResultSchema>;
 
 /** One conversation entry as the page draws it. */
-export const logEntrySchema = z.strictObject({
+export type LogEntry = {
   /** Its place in the whole conversation, oldest 0; the cursor counts in these. */
-  n: z.number().int(),
-  id: z.string(),
-  at: z.number(),
-  kind: z.string(),
-  text: z.string(),
-  toolName: z.string().optional(),
-  isError: z.boolean().optional(),
-});
-export type LogEntry = z.infer<typeof logEntrySchema>;
+  n: number;
+  id: string;
+  at: number;
+  kind: string;
+  text: string;
+  toolName?: string;
+  isError?: boolean;
+};
 
 export type LogConversationAnswer = {
   entries: LogEntry[];
@@ -86,8 +89,18 @@ export type LogConversationAnswer = {
 
 export type LogHostAnswer = {
   lines: string[];
-  /** Where the lines were read, in words, or null when they came from the run's file. */
-  note: string | null;
+  /** Why there are no lines to read, or null when they came from the run's file. */
+  note: "no-file" | "unreadable" | null;
   /** Whether the file held older lines than these. */
   truncated: boolean;
 };
+
+/**
+ * The address a device on the tailnet reaches a web view by: a tailnet address
+ * when one listens, else loopback; null while the web view is off.
+ */
+export function logPageAddress(web: { on: boolean; addresses: readonly string[] }): string | null {
+  if (!web.on) return null;
+  const away = web.addresses.find((one) => !/^(127\.|localhost|\[::1\])/.test(one));
+  return away ?? web.addresses[0] ?? null;
+}

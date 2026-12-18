@@ -5876,12 +5876,14 @@
     <string name="settingsLogPageLive">실시간</string>
     <string name="settingsLogPageNeedsLink">이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.</string>
     <string name="settingsLogPageNoConversation">대화를 읽을 수 없습니다. 이 빌드에서는 제공하지 않을 수 있습니다.</string>
+    <string name="settingsLogPageNoFile">이 실행은 로그 파일을 쓰지 않습니다. 출력은 시작한 터미널이나 시스템의 서비스 로그로 갑니다.</string>
     <string name="settingsLogPageOffline">오프라인</string>
     <string name="settingsLogPageOlder">이전 항목 보기</string>
     <string name="settingsLogPageTabConversation">대화</string>
     <string name="settingsLogPageTabHost">호스트 로그</string>
     <string name="settingsLogPageTiming">타이밍 줄 표시</string>
     <string name="settingsLogPageTitle">일등항해사 로그</string>
+    <string name="settingsLogPageUnreadable">로그 파일을 읽을 수 없습니다.</string>
     <string name="settingsMenuPaused">일시 정지됨</string>
     <string name="settingsModelsAutomaticChoice">Infinitary가 작업마다 모델을 골라요. 작업에 모델을 지정하거나 먼저 시도할 모델을 고정할 수 있어요.</string>
     <string name="settingsModelsDormantPins">이 모델들은 업데이트 전에 고정이 비활성화되어 있었어요. 복원하기 전에는 Infinitary가 이 모델을 시도하지 않아요. 프로젝트를 실행할 컴퓨터를 다시 자동으로 고르려면 프로젝트 → 실행 위치에서 자동을 선택하세요.</string>

@@ -53,6 +53,7 @@ import {
   startLanguage,
 } from "@shared/i18n/start";
 import { PROTOCOL_VERSION } from "@shared/ipc";
+import { logPageAddress } from "@shared/logLinks";
 import { platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -833,7 +834,10 @@ export async function startApp(
           ...(standbyLock ? { standbyLock: standbyLock.custody } : {}),
           ...(approver ? { approver } : {}),
         });
+      // The web view's switch is made further down; the log page's address reads it when asked.
+      let webViewSwitch: ReturnType<typeof webViewControlFor> | null = null;
       const host = createElectronHost({
+        webViewPage: () => (webViewSwitch ? logPageAddress(webViewSwitch.state()) : null),
         resetForController: resets.forController,
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
@@ -1361,6 +1365,7 @@ export async function startApp(
         keyReminders: reminders,
         cardOverlay,
       });
+      webViewSwitch = webView;
       registerIpc({
         rendererSource,
         dataDir,

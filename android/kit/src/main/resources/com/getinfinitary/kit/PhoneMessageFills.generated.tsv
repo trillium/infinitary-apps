@@ -5475,12 +5475,14 @@ settingsLogPageKindUser
 settingsLogPageLive		
 settingsLogPageNeedsLink		
 settingsLogPageNoConversation		
+settingsLogPageNoFile		
 settingsLogPageOffline		
 settingsLogPageOlder		
 settingsLogPageTabConversation		
 settingsLogPageTabHost		
 settingsLogPageTiming		
 settingsLogPageTitle		
+settingsLogPageUnreadable		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		

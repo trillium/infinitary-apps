@@ -147510,11 +147510,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const name = input2.name;
     switch (currentLanguage()) {
       case "ar":
-        return `إنهاء رابط السجل لـ ${name}`;
+        return `إنهاء رابط سجل التشغيل لـ ${name}`;
       case "de":
-        return `Protokolllink von ${name} beenden`;
+        return `Log-Link von ${name} beenden`;
       case "es":
-        return `Terminar el enlace de registro de ${name}`;
+        return `Terminar el enlace de log de ${name}`;
       case "fr":
         return `Terminer le lien de journal de ${name}`;
       case "ja":
@@ -147522,15 +147522,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `${name}의 로그 링크 종료`;
       case "pt-BR":
-        return `Encerrar o link de registro de ${name}`;
+        return `Encerrar o link de log de ${name}`;
       case "ru":
-        return `Завершить ссылку на журнал для ${name}`;
+        return `Завершить ссылку на лог для ${name}`;
       case "vi":
         return `Kết thúc liên kết nhật ký của ${name}`;
       case "zh-Hans":
         return `结束 ${name} 的日志链接`;
       case "zh-Hant":
-        return `結束 ${name} 的記錄連結`;
+        return `結束 ${name} 的日誌連結`;
       case "en-XA":
         return `[Éñð ţĥé ļöĝ ļîñķ ƒöŕ ${name} ~~~~~~~]`;
       case "ar-XB":
@@ -147541,11 +147541,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksFailed() {
     switch (currentLanguage()) {
       case "ar":
-        return `تعذّر إنشاء رابط السجل أو إنهاؤه.`;
+        return `تعذّر إنشاء رابط سجل التشغيل أو إنهاؤه.`;
       case "de":
-        return `Der Protokolllink konnte nicht erstellt oder beendet werden.`;
+        return `Der Log-Link konnte nicht erstellt oder beendet werden.`;
       case "es":
-        return `No se pudo crear ni terminar el enlace de registro.`;
+        return `No se pudo crear ni terminar el enlace de log.`;
       case "fr":
         return `Impossible de créer ou de terminer le lien de journal.`;
       case "ja":
@@ -147553,15 +147553,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `로그 링크를 만들거나 종료하지 못했습니다.`;
       case "pt-BR":
-        return `Não foi possível criar ou encerrar o link de registro.`;
+        return `Não foi possível criar ou encerrar o link de log.`;
       case "ru":
-        return `Не удалось создать или завершить ссылку на журнал.`;
+        return `Не удалось создать или завершить ссылку на лог.`;
       case "vi":
         return `Không thể tạo hoặc kết thúc liên kết nhật ký.`;
       case "zh-Hans":
         return `无法生成或结束日志链接。`;
       case "zh-Hant":
-        return `無法產生或結束記錄連結。`;
+        return `無法產生或結束日誌連結。`;
       case "en-XA":
         return `[Çöûļð ñöţ ɱáķé öŕ éñð ţĥé ļöĝ ļîñķ. ~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -147572,11 +147572,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksIntro() {
     switch (currentLanguage()) {
       case "ar":
-        return `يتيح رابط السجل لجهاز واحد قراءة محادثة نائب القبطان وسجل هذا الحاسوب في متصفح. هو للقراءة فقط ويعمل حتى تنهيه.`;
+        return `يتيح رابط سجل التشغيل لجهاز واحد قراءة محادثة نائب القبطان وسجل التشغيل هذا الحاسوب في متصفح. هو للقراءة فقط ويعمل حتى تنهيه.`;
       case "de":
-        return `Mit einem Protokolllink kann ein Gerät die Unterhaltung deines ersten Offiziers und das Protokoll dieses Computers in einem Browser lesen. Er ist schreibgeschützt und gilt, bis du ihn beendest.`;
+        return `Mit einem Log-Link kann ein Gerät die Unterhaltung deines ersten Offiziers und das Log dieses Computers in einem Browser lesen. Er ist schreibgeschützt und gilt, bis du ihn beendest.`;
       case "es":
-        return `Un enlace de registro permite que un dispositivo lea en un navegador la conversación de tu primer oficial y el registro de este ordenador. Es de solo lectura y funciona hasta que lo termines.`;
+        return `Un enlace de log permite que un dispositivo lea en un navegador la conversación de tu primer oficial y el log de este ordenador. Es de solo lectura y funciona hasta que lo termines.`;
       case "fr":
         return `Un lien de journal permet à un appareil de lire dans un navigateur la conversation de votre second et le journal de cet ordinateur. Il est en lecture seule et reste valable jusqu'à ce que vous le terminiez.`;
       case "ja":
@@ -147584,15 +147584,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `로그 링크를 사용하면 기기 한 대가 브라우저에서 일등항해사의 대화와 이 컴퓨터의 로그를 읽을 수 있습니다. 읽기 전용이며 종료할 때까지 유효합니다.`;
       case "pt-BR":
-        return `Um link de registro permite que um dispositivo leia, em um navegador, a conversa do seu imediato e o registro deste computador. Ele é somente leitura e vale até você encerrá-lo.`;
+        return `Um link de log permite que um dispositivo leia, em um navegador, a conversa do seu imediato e o log deste computador. Ele é somente leitura e vale até você encerrá-lo.`;
       case "ru":
-        return `Ссылка на журнал позволяет одному устройству читать в браузере разговор вашего старпома и журнал этого компьютера. Она только для чтения и действует, пока вы её не завершите.`;
+        return `Ссылка на лог позволяет одному устройству читать в браузере разговор вашего старпома и лог этого компьютера. Она только для чтения и действует, пока вы её не завершите.`;
       case "vi":
         return `Liên kết nhật ký cho phép một thiết bị đọc cuộc trò chuyện của thuyền phó của bạn và nhật ký của máy tính này trong trình duyệt. Liên kết chỉ để đọc và có hiệu lực cho đến khi bạn kết thúc.`;
       case "zh-Hans":
         return `日志链接让一台设备在浏览器中读取你的大副的对话和这台电脑的日志。它是只读的，在你结束之前一直有效。`;
       case "zh-Hant":
-        return `記錄連結讓一部裝置在瀏覽器中讀取你的大副的對話和這部電腦的記錄。它是唯讀的，在你結束之前一直有效。`;
+        return `日誌連結讓一部裝置在瀏覽器中讀取你的大副的對話和這部電腦的日誌。它是唯讀的，在你結束之前一直有效。`;
       case "en-XA":
         return `[Å ļöĝ ļîñķ ļéţš öñé ðéṽîçé ŕéáð ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ áñð ţĥîš çöɱþûţéŕ'š ļöĝ îñ á ƀŕöŵšéŕ. Îţ îš ŕéáð-öñļý áñð ŵöŕķš ûñţîļ ýöû éñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -147728,11 +147728,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksNew() {
     switch (currentLanguage()) {
       case "ar":
-        return `رابط سجل جديد`;
+        return `رابط سجل التشغيل جديد`;
       case "de":
-        return `Neuer Protokolllink`;
+        return `Neuer Log-Link`;
       case "es":
-        return `Nuevo enlace de registro`;
+        return `Nuevo enlace de log`;
       case "fr":
         return `Nouveau lien de journal`;
       case "ja":
@@ -147740,15 +147740,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `새 로그 링크`;
       case "pt-BR":
-        return `Novo link de registro`;
+        return `Novo link de log`;
       case "ru":
-        return `Новая ссылка на журнал`;
+        return `Новая ссылка на лог`;
       case "vi":
         return `Liên kết nhật ký mới`;
       case "zh-Hans":
         return `新建日志链接`;
       case "zh-Hant":
-        return `新增記錄連結`;
+        return `新增日誌連結`;
       case "en-XA":
         return `[Ñéŵ ļöĝ ļîñķ ~~~~]`;
       case "ar-XB":
@@ -147759,11 +147759,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksNone() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا توجد روابط سجل بعد.`;
+        return `لا توجد روابط سجل التشغيل بعد.`;
       case "de":
-        return `Noch keine Protokolllinks.`;
+        return `Noch keine Log-Links.`;
       case "es":
-        return `Aún no hay enlaces de registro.`;
+        return `Aún no hay enlaces de log.`;
       case "fr":
         return `Aucun lien de journal pour l'instant.`;
       case "ja":
@@ -147771,15 +147771,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `로그 링크가 아직 없습니다.`;
       case "pt-BR":
-        return `Ainda não há links de registro.`;
+        return `Ainda não há links de log.`;
       case "ru":
-        return `Ссылок на журнал пока нет.`;
+        return `Ссылок на лог пока нет.`;
       case "vi":
         return `Chưa có liên kết nhật ký.`;
       case "zh-Hans":
         return `还没有日志链接。`;
       case "zh-Hant":
-        return `還沒有記錄連結。`;
+        return `還沒有日誌連結。`;
       case "en-XA":
         return `[Ñö ļöĝ ļîñķš ýéţ. ~~~~~~]`;
       case "ar-XB":
@@ -147822,11 +147822,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `روابط السجل`;
+        return `روابط سجل التشغيل`;
       case "de":
-        return `Protokolllinks`;
+        return `Log-Links`;
       case "es":
-        return `Enlaces de registro`;
+        return `Enlaces de log`;
       case "fr":
         return `Liens de journal`;
       case "ja":
@@ -147834,15 +147834,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `로그 링크`;
       case "pt-BR":
-        return `Links de registro`;
+        return `Links de log`;
       case "ru":
-        return `Ссылки на журнал`;
+        return `Ссылки на лог`;
       case "vi":
         return `Liên kết nhật ký`;
       case "zh-Hans":
         return `日志链接`;
       case "zh-Hant":
-        return `記錄連結`;
+        return `日誌連結`;
       case "en-XA":
         return `[Ļöĝ ļîñķš ~~~]`;
       case "ar-XB":
@@ -147853,11 +147853,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksWebViewOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل.`;
+        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.`;
       case "de":
-        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Protokolllink zu erstellen.`;
+        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.`;
       case "es":
-        return `Activa la vista web en Configuración → General para crear un enlace de registro.`;
+        return `Activa la vista web en Configuración → General para crear un enlace de log.`;
       case "fr":
         return `Activez la vue web dans Réglages → Général pour créer un lien de journal.`;
       case "ja":
@@ -147865,15 +147865,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
       case "pt-BR":
-        return `Ative a visualização web em Ajustes → Geral para criar um link de registro.`;
+        return `Ative a visualização web em Ajustes → Geral para criar um link de log.`;
       case "ru":
-        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на журнал.`;
+        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.`;
       case "vi":
         return `Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.`;
       case "zh-Hans":
         return `在设置 → 通用中打开网页视图，才能生成日志链接。`;
       case "zh-Hant":
-        return `在設定 → 一般中開啟網頁檢視，才能產生記錄連結。`;
+        return `在設定 → 一般中開啟網頁檢視，才能產生日誌連結。`;
       case "en-XA":
         return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -147946,11 +147946,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageKeys() {
     switch (currentLanguage()) {
       case "ar":
-        return `المفاتيح: 1 المحادثة، 2 سجل المضيف، / تصفية، End الأحدث`;
+        return `المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث`;
       case "de":
-        return `Tasten: 1 Unterhaltung, 2 Host-Protokoll, / Filter, End neueste`;
+        return `Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste`;
       case "es":
-        return `Teclas: 1 conversación, 2 registro del equipo, / filtro, End lo más reciente`;
+        return `Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente`;
       case "fr":
         return `Touches : 1 conversation, 2 journal de l'hôte, / filtre, End le plus récent`;
       case "ja":
@@ -147958,15 +147958,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `키: 1 대화, 2 호스트 로그, / 필터, End 최신`;
       case "pt-BR":
-        return `Teclas: 1 conversa, 2 registro do host, / filtro, End mais recente`;
+        return `Teclas: 1 conversa, 2 log do host, / filtro, End mais recente`;
       case "ru":
-        return `Клавиши: 1 разговор, 2 журнал хоста, / фильтр, End последнее`;
+        return `Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее`;
       case "vi":
         return `Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất`;
       case "zh-Hans":
         return `按键：1 对话，2 主机日志，/ 筛选，End 最新`;
       case "zh-Hant":
-        return `按鍵：1 對話，2 主機記錄，/ 篩選，End 最新`;
+        return `按鍵：1 對話，2 主機日誌，/ 篩選，End 最新`;
       case "en-XA":
         return `[Ķéýš: 1 çöñṽéŕšáţîöñ, 2 ĥöšţ ļöĝ, / ƒîļţéŕ, Éñð ñéŵéšţ ~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -148225,11 +148225,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageNeedsLink() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحتاج هذه الصفحة إلى رابط سجل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط السجل، ثم افتحه هنا.`;
+        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.`;
       case "de":
-        return `Diese Seite braucht einen Protokolllink. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Protokolllinks und öffne ihn hier.`;
+        return `Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.`;
       case "es":
-        return `Esta página necesita un enlace de registro. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de registro, y ábrelo aquí.`;
+        return `Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.`;
       case "fr":
         return `Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.`;
       case "ja":
@@ -148237,15 +148237,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.`;
       case "pt-BR":
-        return `Esta página precisa de um link de registro. Crie um no Infinitary, em Ajustes → Integrações → Links de registro, e abra-o aqui.`;
+        return `Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.`;
       case "ru":
-        return `Этой странице нужна ссылка на журнал. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на журнал, и откройте здесь.`;
+        return `Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.`;
       case "vi":
         return `Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.`;
       case "zh-Hans":
         return `此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。`;
       case "zh-Hant":
-        return `此頁面需要記錄連結。請在 Infinitary 的設定 → 整合 → 記錄連結中產生，然後在這裡開啟。`;
+        return `此頁面需要日誌連結。請在 Infinitary 的設定 → 整合 → 日誌連結中產生，然後在這裡開啟。`;
       case "en-XA":
         return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Ṁáķé öñé îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš, ţĥéñ öþéñ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -148283,6 +148283,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The conversation could not be read. This build may not offer it.‬`;
     }
     return `The conversation could not be read. This build may not offer it.`;
+  }
+  function settingsLogPageNoFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.`;
+      case "de":
+        return `Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.`;
+      case "es":
+        return `Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.`;
+      case "fr":
+        return `Cette exécution n'écrit aucun fichier de journal. Sa sortie va au terminal qui l'a lancée ou au journal de service du système.`;
+      case "ja":
+        return `この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。`;
+      case "ko":
+        return `이 실행은 로그 파일을 쓰지 않습니다. 출력은 시작한 터미널이나 시스템의 서비스 로그로 갑니다.`;
+      case "pt-BR":
+        return `Esta execução não grava arquivo de log. A saída vai para o terminal que a iniciou ou para o log de serviço do sistema.`;
+      case "ru":
+        return `Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.`;
+      case "vi":
+        return `Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.`;
+      case "zh-Hans":
+        return `此次运行不写日志文件。它的输出会进入启动它的终端，或系统的服务日志。`;
+      case "zh-Hant":
+        return `此次執行不寫日誌檔。它的輸出會進入啟動它的終端機，或系統的服務日誌。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵŕîţéš ñö ļöĝ ƒîļé. Îţš öûţþûţ ĝöéš ţö ţĥé ţéŕɱîñáļ ţĥáţ šţáŕţéð îţ öŕ ţö ţĥé šýšţéɱ'š šéŕṽîçé ļöĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run writes no log file. Its output goes to the terminal that started it or to the system's service log.‬`;
+    }
+    return `This run writes no log file. Its output goes to the terminal that started it or to the system's service log.`;
   }
   function settingsLogPageOffline() {
     switch (currentLanguage()) {
@@ -148380,11 +148411,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageTabHost() {
     switch (currentLanguage()) {
       case "ar":
-        return `سجل المضيف`;
+        return `سجل التشغيل المضيف`;
       case "de":
-        return `Host-Protokoll`;
+        return `Host-Log`;
       case "es":
-        return `Registro del equipo`;
+        return `Log del equipo`;
       case "fr":
         return `Journal de l'hôte`;
       case "ja":
@@ -148392,15 +148423,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `호스트 로그`;
       case "pt-BR":
-        return `Registro do host`;
+        return `Log do host`;
       case "ru":
-        return `Журнал хоста`;
+        return `Лог хоста`;
       case "vi":
         return `Nhật ký máy chủ`;
       case "zh-Hans":
         return `主机日志`;
       case "zh-Hant":
-        return `主機記錄`;
+        return `主機日誌`;
       case "en-XA":
         return `[Ĥöšţ ļöĝ ~~~]`;
       case "ar-XB":
@@ -148442,11 +148473,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageTitle() {
     switch (currentLanguage()) {
       case "ar":
-        return `سجل نائب القبطان`;
+        return `سجل التشغيل نائب القبطان`;
       case "de":
-        return `Protokoll des ersten Offiziers`;
+        return `Log des ersten Offiziers`;
       case "es":
-        return `Registro del primer oficial`;
+        return `Log del primer oficial`;
       case "fr":
         return `Journal du second`;
       case "ja":
@@ -148454,21 +148485,52 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `일등항해사 로그`;
       case "pt-BR":
-        return `Registro do imediato`;
+        return `Log do imediato`;
       case "ru":
-        return `Журнал старпома`;
+        return `Лог старпома`;
       case "vi":
         return `Nhật ký của thuyền phó`;
       case "zh-Hans":
         return `大副日志`;
       case "zh-Hant":
-        return `大副記錄`;
+        return `大副日誌`;
       case "en-XA":
         return `[Ƒîŕšţ ɱáţé ļöĝ ~~~~~]`;
       case "ar-XB":
         return `‮First mate log‬`;
     }
     return `First mate log`;
+  }
+  function settingsLogPageUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ملف السجل.`;
+      case "de":
+        return `Die Log-Datei konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer el archivo de log.`;
+      case "fr":
+        return `Le fichier de journal n'a pas pu être lu.`;
+      case "ja":
+        return `ログファイルを読み取れませんでした。`;
+      case "ko":
+        return `로그 파일을 읽을 수 없습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler o arquivo de log.`;
+      case "ru":
+        return `Не удалось прочитать файл лога.`;
+      case "vi":
+        return `Không đọc được tệp nhật ký.`;
+      case "zh-Hans":
+        return `无法读取日志文件。`;
+      case "zh-Hant":
+        return `無法讀取日誌檔。`;
+      case "en-XA":
+        return `[Ţĥé ļöĝ ƒîļé çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The log file could not be read.‬`;
+    }
+    return `The log file could not be read.`;
   }
   function settingsMenuPaused() {
     switch (currentLanguage()) {
@@ -215022,12 +215084,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLogPageLive,
     settingsLogPageNeedsLink,
     settingsLogPageNoConversation,
+    settingsLogPageNoFile,
     settingsLogPageOffline,
     settingsLogPageOlder,
     settingsLogPageTabConversation,
     settingsLogPageTabHost,
     settingsLogPageTiming,
     settingsLogPageTitle,
+    settingsLogPageUnreadable,
     settingsMenuPaused,
     settingsModelsAutomaticChoice,
     settingsModelsDormantPins,
@@ -221099,12 +221163,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLogPageLive": [],
     "settingsLogPageNeedsLink": [],
     "settingsLogPageNoConversation": [],
+    "settingsLogPageNoFile": [],
     "settingsLogPageOffline": [],
     "settingsLogPageOlder": [],
     "settingsLogPageTabConversation": [],
     "settingsLogPageTabHost": [],
     "settingsLogPageTiming": [],
     "settingsLogPageTitle": [],
+    "settingsLogPageUnreadable": [],
     "settingsMenuPaused": [],
     "settingsModelsAutomaticChoice": [],
     "settingsModelsDormantPins": [],

@@ -5481,12 +5481,14 @@ public enum PhoneMessages {
     public static func `settingsLogPageLive`() -> String { PhoneWords.format("settingsLogPageLive", []) }
     public static func `settingsLogPageNeedsLink`() -> String { PhoneWords.format("settingsLogPageNeedsLink", []) }
     public static func `settingsLogPageNoConversation`() -> String { PhoneWords.format("settingsLogPageNoConversation", []) }
+    public static func `settingsLogPageNoFile`() -> String { PhoneWords.format("settingsLogPageNoFile", []) }
     public static func `settingsLogPageOffline`() -> String { PhoneWords.format("settingsLogPageOffline", []) }
     public static func `settingsLogPageOlder`() -> String { PhoneWords.format("settingsLogPageOlder", []) }
     public static func `settingsLogPageTabConversation`() -> String { PhoneWords.format("settingsLogPageTabConversation", []) }
     public static func `settingsLogPageTabHost`() -> String { PhoneWords.format("settingsLogPageTabHost", []) }
     public static func `settingsLogPageTiming`() -> String { PhoneWords.format("settingsLogPageTiming", []) }
     public static func `settingsLogPageTitle`() -> String { PhoneWords.format("settingsLogPageTitle", []) }
+    public static func `settingsLogPageUnreadable`() -> String { PhoneWords.format("settingsLogPageUnreadable", []) }
     public static func `settingsMenuPaused`() -> String { PhoneWords.format("settingsMenuPaused", []) }
     public static func `settingsModelsAutomaticChoice`() -> String { PhoneWords.format("settingsModelsAutomaticChoice", []) }
     public static func `settingsModelsDormantPins`() -> String { PhoneWords.format("settingsModelsDormantPins", []) }
@@ -12849,12 +12851,14 @@ extension PhoneWords {
         "settingsLogPageLive": [],
         "settingsLogPageNeedsLink": [],
         "settingsLogPageNoConversation": [],
+        "settingsLogPageNoFile": [],
         "settingsLogPageOffline": [],
         "settingsLogPageOlder": [],
         "settingsLogPageTabConversation": [],
         "settingsLogPageTabHost": [],
         "settingsLogPageTiming": [],
         "settingsLogPageTitle": [],
+        "settingsLogPageUnreadable": [],
         "settingsMenuPaused": [],
         "settingsModelsAutomaticChoice": [],
         "settingsModelsDormantPins": [],

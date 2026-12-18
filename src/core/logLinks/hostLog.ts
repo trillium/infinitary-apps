@@ -19,14 +19,12 @@ import { redactObserveText } from "../observe/redact";
 export async function readHostLog(options: {
   /** The file the run writes, or null where it writes none. */
   file: string | null;
-  /** Said when there is no file: where this run's output goes. */
-  noFileNote: string;
   lines?: number;
   timing?: boolean;
   /** The web view's run token, redacted by value. */
   token?: string;
 }): Promise<LogHostAnswer> {
-  if (!options.file) return { lines: [], note: options.noFileNote, truncated: false };
+  if (!options.file) return { lines: [], note: "no-file", truncated: false };
   const want = Math.min(Math.max(options.lines ?? LOG_HOST_LINES_DEFAULT, 1), LOG_HOST_LINES_MAX);
   let text: string;
   let cut = false;
@@ -43,7 +41,7 @@ export async function readHostLog(options: {
       await handle.close();
     }
   } catch {
-    return { lines: [], note: options.noFileNote, truncated: false };
+    return { lines: [], note: "unreadable", truncated: false };
   }
   const all = text.split(/\r?\n/);
   // A read that starts mid-file starts mid-line: drop the part line.

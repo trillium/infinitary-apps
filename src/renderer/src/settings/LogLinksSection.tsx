@@ -8,12 +8,6 @@ import { Button } from "../design";
 /** The contract change a home lists once it keeps log links (`log-links.md`). */
 const LOG_LINKS_CHANGE = "log-links";
 
-/** The address a page on another device reaches this computer's web view by: a tailnet address when one listens, else loopback. */
-function reachedBy(addresses: readonly string[]): string | null {
-  const away = addresses.find((one) => !/^(127\.|localhost|\[::1\])/.test(one));
-  return away ?? addresses[0] ?? null;
-}
-
 const when = (at: number) => formatDateTime(at, { dateStyle: "medium", timeStyle: "short" });
 
 /**
@@ -25,7 +19,7 @@ const when = (at: number) => formatDateTime(at, { dateStyle: "medium", timeStyle
 export function LogLinksSection() {
   const [available, setAvailable] = useState(false);
   const [links, setLinks] = useState<readonly LogLinkView[]>([]);
-  const [address, setAddress] = useState<string | null>(null);
+  const [page, setPage] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [status, setStatus] = useState<string | null>(null);
@@ -38,10 +32,9 @@ export function LogLinksSection() {
       .then(async (home) => {
         if (!live || !(home.changes ?? []).includes(LOG_LINKS_CHANGE)) return;
         const view = await window.infinitary.integrations.logLinks();
-        const web = await window.infinitary.webView.state().catch(() => null);
         if (!live) return;
         setLinks(view.links);
-        setAddress(web?.on ? reachedBy(web.addresses) : null);
+        setPage(view.page);
         setAvailable(true);
       })
       .catch(() => {});
@@ -61,19 +54,21 @@ export function LogLinksSection() {
       .changeLogLinks({ end: { id } })
       .then(({ view }) => {
         setLinks(view.links);
+        setPage(view.page);
         setStatus(null);
       })
       .catch(() => setStatus(m.settingsLogLinksFailed()));
 
   const make = () => {
     const device = name.trim();
-    if (device === "" || address === null) return;
+    if (device === "" || page === null) return;
     void window.infinitary.integrations
       .changeLogLinks({ make: { name: device } })
-      .then(async ({ view, path }) => {
+      .then(async ({ view, link }) => {
         setLinks(view.links);
-        if (path === null) return setStatus(m.settingsLogLinksFailed());
-        await copyText(`http://${address}${path}`);
+        setPage(view.page);
+        if (link === null) return setStatus(m.settingsLogLinksFailed());
+        await copyText(link);
         setStatus(m.settingsLogLinksCopied());
         setAdding(false);
         setName("");
@@ -153,7 +148,7 @@ export function LogLinksSection() {
             <Button
               variant="secondary"
               size="sm"
-              disabled={address === null}
+              disabled={page === null}
               onClick={() => setAdding(true)}
             >
               {m.settingsLogLinksNew()}
@@ -161,7 +156,7 @@ export function LogLinksSection() {
           </span>
         </div>
       )}
-      {address === null && (
+      {page === null && (
         <p className="fm-integrations-door-note" data-log-links-web-view-off="">
           {m.settingsLogLinksWebViewOff()}
         </p>

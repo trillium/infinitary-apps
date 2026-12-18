@@ -89,9 +89,6 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
           dataDir: options.dataDir,
           label: runLabelOf(ownRunFlavor()),
         }),
-        // i18n-exempt: a note on the page for whoever holds a log link
-        noFileNote:
-          "This run writes no log file. Its output goes to the terminal that started it or to the system's service log.",
         ...query,
       }),
   };

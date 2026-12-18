@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
   "#log-links":
-    "e6f56d64528e4c54"
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -398,11 +398,11 @@ Drücke in der Zeile **Antwortseite** eines Clients **Link erstellen**, um seine
 Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken, jeweils mit **Von** dem Namen des Clients gekennzeichnet; eine Schaltfläche, die eine deiner Zustimmungen braucht, bleibt deinem Druck vorbehalten.
 **Link kopieren** kopiert dieselbe Adresse erneut, **Neuer Link** ersetzt sie und beendet den alten, und **Link beenden** schließt die Seite.
 
-## Protokolllinks {#log-links}
+## Log-Links {#log-links}
 
-Mit **Protokolllinks** in derselben Liste kann ein anderes Gerät das Protokoll von Firstmate in einem Browser lesen.
-Drücke **Neuer Protokolllink**, benenne das Gerät, und der Link wird einmal kopiert: Öffne ihn auf diesem Gerät, in deinem Tailnet, bei eingeschalteter Webansicht.
-Die Seite zeigt die Unterhaltung des ersten Offiziers und das Host-Protokoll, das Neueste unten, mit einem Filter; `1` oder `2` wechselt, `/` filtert und `End` springt zur neuesten Zeile.
+Mit **Log-Links** in derselben Liste kann ein anderes Gerät das Log deines ersten Offiziers in einem Browser lesen.
+Drücke **Neuer Log-Link**, benenne das Gerät, und der Link wird einmal kopiert: Öffne ihn auf diesem Gerät, in deinem Tailnet, bei eingeschalteter Webansicht.
+Die Seite zeigt die Unterhaltung des ersten Offiziers und das Host-Log, das Neueste unten, mit einem Filter; `1` oder `2` wechselt, `/` filtert und `End` springt zur neuesten Zeile.
 **Link beenden** stoppt dieses Gerät sofort, und ein Gerät mit beendetem Link bekommt nichts mehr.
 Zugangsdaten werden verborgen, aber deine eigenen Worte, Karten und Pfade werden angezeigt; erstelle einen Link also nur für ein Gerät, dem du vertraust.
 

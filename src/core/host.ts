@@ -820,6 +820,12 @@ export type HostCapabilities = {
    */
   readonly installedKeys?: () => KeymapSnapshot | null;
   /**
+   * Where this computer's web view serves the log page, as a URL names it
+   * (`host:port`), asked at each read; null while the web view is off. Absent
+   * on a host with no web view (docs/web-view.md, "The log page").
+   */
+  readonly webViewPage?: () => string | null;
+  /**
    * Each task's own browser page (docs/task-browser.md). Absent, crewmates
    * have no browser tools.
    */

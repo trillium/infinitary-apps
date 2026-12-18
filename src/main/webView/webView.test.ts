@@ -661,7 +661,7 @@ describe("the log page", () => {
             asked.push(query);
             return { entries: [], cursor: null, total: 0, live: false };
           },
-          host: (query) => readHostLog({ file, noFileNote: "none", ...query }),
+          host: (query) => readHostLog({ file, ...query }),
         },
       },
     );

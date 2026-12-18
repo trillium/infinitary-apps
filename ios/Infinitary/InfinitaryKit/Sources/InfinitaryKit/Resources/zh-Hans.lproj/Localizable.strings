@@ -5277,12 +5277,14 @@
 "settingsLogPageLive" = "实时";
 "settingsLogPageNeedsLink" = "此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。";
 "settingsLogPageNoConversation" = "无法读取对话。此版本可能不提供对话。";
+"settingsLogPageNoFile" = "此次运行不写日志文件。它的输出会进入启动它的终端，或系统的服务日志。";
 "settingsLogPageOffline" = "离线";
 "settingsLogPageOlder" = "显示更早的条目";
 "settingsLogPageTabConversation" = "对话";
 "settingsLogPageTabHost" = "主机日志";
 "settingsLogPageTiming" = "显示计时行";
 "settingsLogPageTitle" = "大副日志";
+"settingsLogPageUnreadable" = "无法读取日志文件。";
 "settingsMenuPaused" = "已暂停";
 "settingsModelsAutomaticChoice" = "Infinitary 会为每项任务选择模型。你也可以指定模型，或固定想优先尝试的模型。";
 "settingsModelsDormantPins" = "这些固定的模型在更新前未启用。恢复之前，Infinitary 不会尝试它们。要让 Infinitary 再次选择项目在哪台电脑上运行，请在“项目” → “运行于”中选择“自动”。";

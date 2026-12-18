@@ -56039,10 +56039,21 @@
                 "lastRead"
               ]
             }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "links"
+          "links",
+          "page"
         ]
       }
     },
@@ -56145,17 +56156,28 @@
                     "lastRead"
                   ]
                 }
+              },
+              "page": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
-              "links"
+              "links",
+              "page"
             ]
           },
-          "path": {
+          "link": {
             "anyOf": [
               {
                 "type": "string",
-                "maxLength": 256
+                "maxLength": 512
               },
               {
                 "type": "null"
@@ -56165,7 +56187,7 @@
         },
         "required": [
           "view",
-          "path"
+          "link"
         ]
       }
     },

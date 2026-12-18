@@ -5277,12 +5277,14 @@
 "settingsLogPageLive" = "Live";
 "settingsLogPageNeedsLink" = "This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.";
 "settingsLogPageNoConversation" = "The conversation could not be read. This build may not offer it.";
+"settingsLogPageNoFile" = "This run writes no log file. Its output goes to the terminal that started it or to the system's service log.";
 "settingsLogPageOffline" = "Offline";
 "settingsLogPageOlder" = "Show older entries";
 "settingsLogPageTabConversation" = "Conversation";
 "settingsLogPageTabHost" = "Host log";
 "settingsLogPageTiming" = "Show timing lines";
 "settingsLogPageTitle" = "First mate log";
+"settingsLogPageUnreadable" = "The log file could not be read.";
 "settingsMenuPaused" = "Paused";
 "settingsModelsAutomaticChoice" = "Infinitary chooses a model for each task. Name one for a task, or pin models to try first.";
 "settingsModelsDormantPins" = "These pins were off before the upgrade. Infinitary won’t try them unless you restore them. To let Infinitary choose where a project runs again, choose Automatic in Projects → Runs on.";

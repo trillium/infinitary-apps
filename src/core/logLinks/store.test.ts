@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { changeLogLinks } from "./change";
 import { LOG_LINKS_FILE, LogLinkStore } from "./store";
 
 // Intent: FORK-732's spec: the store keeps only a digest of a 192-bit key, an ended link reads nothing, links survive a restart.
@@ -54,5 +55,35 @@ describe("LogLinkStore", () => {
     const second = new LogLinkStore(dir, () => at);
     expect(second.view().links[0]).toMatchObject({ name: "omarchy", made: 1_000, lastRead: 5_000 });
     expect(second.open(key)).not.toBeNull();
+  });
+
+  describe("changeLogLinks", () => {
+    // FORK-794's finding: a link made from any window must open on the computer that keeps it.
+    it("answers the whole address from the keeping computer's own web view, once, and lists no key", () => {
+      const store = new LogLinkStore(dir);
+      const made = changeLogLinks(store, "ultra:47624", { make: { name: "MacBook" } });
+      expect(made.link).toMatch(/^http:\/\/ultra:47624\/log#key=[A-Za-z0-9_-]{32}$/);
+      expect(made.view.page).toBe("ultra:47624");
+      expect(JSON.stringify(made.view)).not.toContain(made.link?.split("=")[1] ?? "?");
+      const ended = changeLogLinks(store, "ultra:47624", {
+        end: { id: made.view.links[0]?.id ?? "" },
+      });
+      expect(ended).toMatchObject({ link: null, view: { links: [] } });
+    });
+
+    it("makes no link while the web view is off", () => {
+      const store = new LogLinkStore(dir);
+      expect(() => changeLogLinks(store, null, { make: { name: "iPhone" } })).toThrow();
+      expect(store.view().links).toEqual([]);
+    });
+  });
+
+  describe("a failed write", () => {
+    it("lists no link nobody holds", () => {
+      const store = new LogLinkStore(join(dir, "missing-parent", "file-in-the-way"));
+      writeFileSync(join(dir, "missing-parent"), "not a folder");
+      expect(() => store.make("iPhone")).toThrow();
+      expect(store.view().links).toEqual([]);
+    });
   });
 });

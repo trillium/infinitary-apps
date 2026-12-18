@@ -4,9 +4,13 @@
       "id": "first-mate-log-page",
       "kind": "feature",
       "area": "settings",
-      "title": "Read Firstmate's log in a browser on another device",
-      "body": "Settings → Integrations → Log links makes a link for each device you name. Open it on your tailnet and a page shows Firstmate's conversation and the host log, newest at the bottom, with a filter. End a link and that device stops reading.",
-      "noPicture": "A web page on the tailnet and a Settings list that this change adds; its pictures are kept with the change, not as a hero pair.",
+      "title": "Read your first mate's log in a browser on another device",
+      "body": "Settings → Integrations → Log links makes a link for each device you name. Open it on your tailnet and a page shows your first mate's conversation and the host log, newest at the bottom, with a filter. End a link and that device stops reading.",
+      "picture": {
+        "dark": "first-mate-log-page-dark.webp",
+        "light": "first-mate-log-page-light.webp",
+        "alt": "The Log links section in Settings, Integrations, with a link named Reading phone, an End link button, a New log link button and a note that the link was copied and is shown once"
+      },
       "docsSite": ["integrations"],
       "provenance": { "origin": "change" }
     }

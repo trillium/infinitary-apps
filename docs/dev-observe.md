@@ -1,6 +1,6 @@
 # Dev observe
 
-Development observability for Infinitary, in development and alpha builds.
+Development observability for Infinitary, in development, alpha and fork builds.
 The captain uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
 
 This document is the information architecture.
@@ -17,18 +17,19 @@ Observe is the missing pane: a structured view over the session logs the app alr
 
 ## Hard gate
 
-Observe is impossible to ship as a user-facing feature of a stable release.
+Observe is not part of a user-facing upstream stable release.
 
 Enabled when any of:
 
 - Electron `app.isPackaged === false` (source / `electron-vite` / unpackaged e2e),
-- the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"), or
+- the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"),
+- the running build is a fork build, `X.Y.Z-fork.N` or `X.Y.Z-alpha.N.fork.M` (`isForkVersion`; FORK-732's conversation_gate answer, so the captain reads the fork's own first mate through Settings, Observe and the web view's log page, `docs/web-view.md`), or
 - `INFINITARY_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
 
 One predicate decides it, `isObserveEnabled` (`src/core/observe/gate.ts`).
-It reads the running build's own version, never the update channel it follows: a packaged build is an alpha only when the logical version it reports is exactly `X.Y.Z-alpha.N` (`isAlphaVersion`), and any other version, malformed or unknown included, counts as stable.
-Never a Settings toggle, never a persisted flag, never a default-on stable path.
-A user who never sets the env var and runs a notarized stable build must not see the tab, must not get the IPC, and must not leak transcripts off-box.
+It reads the running build's own version, never the update channel it follows: a packaged build is an alpha only when the logical version it reports is exactly `X.Y.Z-alpha.N` (`isAlphaVersion`), a fork build only when `isForkVersion` says so, and any other version, malformed or unknown included, counts as an upstream stable.
+Never a Settings toggle, never a persisted flag, never a default-on path in an upstream stable.
+A user who never sets the env var and runs a notarized upstream stable build must not see the tab, must not get the IPC, and must not leak transcripts off-box.
 `tests/e2e/observe-gate.spec.ts` holds both sides through emulated installed builds: an alpha offers the tab and answers its reads, and a stable build offers no tab and refuses them.
 
 The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `INFINITARY_DEV_OBSERVE=1`.
@@ -37,8 +38,6 @@ They have no running build's version to read, so an alpha does not open them.
 The renderer asks main `inf:observe:enabled` and only then paints the tab.
 Main handlers for list/detail/live throw if the gate is off.
 The preload still exposes the methods (the frozen API is one shape); the gate is the handler.
-
-A fork build (`X.Y.Z-fork.N`, `isForkVersion`) opens the gate too, so Settings, Observe and the web view's log page (`docs/web-view.md`, "The log page") read that build's own conversation; a notarized upstream stable still does not.
 
 ## Implementation (phase 1 of the UI plugin system)
 

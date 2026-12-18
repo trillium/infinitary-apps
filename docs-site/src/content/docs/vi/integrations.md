@@ -29,7 +29,7 @@ source:
   "#connect-a-program-as-a-service":
     "33fe90bb13f0c543"
   "#log-links":
-    "e6f56d64528e4c54"
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -400,9 +400,9 @@ Ai có liên kết sẽ thấy các thẻ đang mở của dự án đó và b�
 
 ## Liên kết nhật ký {#log-links}
 
-**Liên kết nhật ký**, trong cùng danh sách, cho phép một thiết bị khác đọc nhật ký của Firstmate trong trình duyệt.
+**Liên kết nhật ký**, trong cùng danh sách, cho phép một thiết bị khác đọc nhật ký của thuyền phó của bạn trong trình duyệt.
 Nhấn **Liên kết nhật ký mới**, đặt tên cho thiết bị, và liên kết được sao chép đúng một lần: mở nó trên thiết bị đó, trong tailnet của bạn, khi chế độ xem web đang bật.
-Trang hiển thị cuộc trò chuyện của hạ sĩ quan thứ nhất và nhật ký máy chủ, mới nhất ở dưới, kèm bộ lọc; `1` hoặc `2` để chuyển tab, `/` để lọc và `End` để nhảy tới dòng mới nhất.
+Trang hiển thị cuộc trò chuyện của thuyền phó và nhật ký máy chủ, mới nhất ở dưới, kèm bộ lọc; `1` hoặc `2` để chuyển tab, `/` để lọc và `End` để nhảy tới dòng mới nhất.
 **Kết thúc liên kết** dừng thiết bị đó ngay lập tức, và thiết bị có liên kết đã kết thúc sẽ không nhận được gì nữa.
 Thông tin xác thực được ẩn, nhưng lời của chính bạn, thẻ và đường dẫn vẫn hiển thị, nên chỉ tạo liên kết cho thiết bị bạn tin cậy.
 

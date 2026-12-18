@@ -70,7 +70,7 @@ describe("isObserveEnabled", () => {
     expect(isObserveEnabled({ packaged: true, version: "0.8.18-fork" })).toBe(false);
   });
 
-  it("treats any version that is not exactly X.Y.Z-alpha.N as stable", () => {
+  it("treats a version that is neither exactly X.Y.Z-alpha.N nor a fork build as stable", () => {
     for (const version of ["0.1.31-beta.1", "0.1.31-alpha", "0.1.31-alpha.4+build", "", "dev"]) {
       expect(isObserveEnabled({ packaged: true, version }), version).toBe(false);
     }

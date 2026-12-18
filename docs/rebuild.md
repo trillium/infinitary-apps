@@ -146,7 +146,10 @@ The verdict is one of:
 
 The result file records `state` (`switched`, `rolled-back`, `failed` or `refused`), the reason, both bundles, the saved-data sentence and whether the window was open.
 A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
-`status` prints the last result; `rollback` reads `.switch/last-switched`, which only a `switched` result moves, so a refused or failed run in between never hides what it undoes.
+`status` prints the last result.
+`rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live: a `switched` one, or a `failed` one whose switch back could not stop v2 or rename, which records in `answered` that v2 did not answer.
+Any other run in between (`refused`, `rolled-back`, or `failed` with v1 still live) replaced nothing, so it never hides what `rollback` undoes.
+When that bundle is no longer where the run recorded it, `rollback` refuses with exit status 1 and names it, and never falls back to an older one.
 
 ### The gap between switches
 
@@ -158,7 +161,7 @@ It counts from `.switch/last-finished` in the app folder, which every switch or 
 
 ### Rolling back by hand
 
-The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you.
+The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you, also when that switch ended `failed` with v2 still live.
 Both go through the same verification, saved-data check and load-run check, so a rollback after v2 changed the format is refused with the reason, not started.
 Only `rollback` skips the gap: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`.
 

@@ -8,7 +8,7 @@
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
 #        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force]
-#        scripts/app-switch.sh rollback [--detach]       the same switch, back to the bundle it replaced
+#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>]   the same switch, back to the bundle it replaced
 #        scripts/app-switch.sh status                    the last switch's result
 #
 # options: [--app-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
@@ -25,9 +25,9 @@
 # dir). `install` writes only a new name there.
 # `switch` quits the window, stops the run and work agents, waits until nothing
 # runs from v1, renames v1 to its own versioned name and v2 to Infinitary.app,
-# starts the agents and reopens the window if it was open, then waits for v2 to
-# answer (default two minutes). If it does not, it runs the same switch the
-# other way once. It refuses to run inside the app's own process tree: from a
+# starts the agents, waits for v2 to answer (default two minutes) and only then
+# reopens the window if it was open. If v2 does not answer, it runs the same
+# switch the other way once. It refuses to run inside the app's own process tree: from a
 # crewmate's shell, use --detach, which starts it as its own one-shot launchd
 # job that writes switch.log and result.json under <app-dir>/.switch/<time>/.
 # `switch` and `rollback` always run as that job unless this shell is already
@@ -35,7 +35,7 @@
 # job and follow its log until its result file appears.
 # `switch` bounces the app for 20-100 seconds, so run it once per batch of work, not once per
 # build: `install` (and `verify`) can run as often as needed, since they never touch what runs.
-# `switch` refuses while an infinitary-load-supervisor or load-run process runs from the live bundle
+# `switch` and `rollback` refuse while an infinitary-load-supervisor or load-run process runs from the live bundle
 # (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
 # also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
@@ -762,9 +762,9 @@ cmd_switch() {
 
   v1_version="$(bundle_version "$LIVE")"
   say "plan: quit the window, stop agents $RUN_LABEL and $WORK_LABEL, wait until nothing runs from Infinitary.app ($v1_version)"
-  say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents$([[ -n "$(window_pids "$LIVE")" ]] && echo ', reopen the window')"
+  say "      rename Infinitary.app to $(basename "$(free_name "$v1_version")"), $(basename "$target") to Infinitary.app, start the agents, wait for v2 to answer$([[ -n "$(window_pids "$LIVE")" ]] && echo ', then reopen the window')"
   if [[ "$FACTS_VERDICT" == "changes" ]]; then say "      before any rename, with everything stopped, copy the database, knowledge folder and format marker into the run folder's data-backup"; fi
-  say "      if it does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
+  say "      if v2 does not answer within ${ANSWER_TIMEOUT}s, switch back once; both bundles stay"
   if [[ "$DRY_RUN" -eq 1 ]]; then say "dry run: nothing was changed"; return 0; fi
 
   if [[ "$FOREGROUND" -eq 1 ]]; then

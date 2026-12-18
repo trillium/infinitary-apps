@@ -692,6 +692,8 @@
   "phoneSettingsBackTo": "返回 {place}",
   "phoneSettingsCapabilityFull": "在 {computer} 上回答卡片、发送消息并控制任务。",
   "phoneSettingsCapabilityRead": "读取卡片、动态和任务。{update}",
+  "phoneSettingsCardsRoom": "给卡片更多空间",
+  "phoneSettingsCardsRoomScope": "在 iPhone 上，向下滚动卡片时，顶部栏、箭头和消息框会隐藏，直到你再向上滚动；滑动决定不会在卡片上方显示其他卡片的边缘。仅在这台 {device} 上设置。",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "对话保留在 {computer} 上。",
   "phoneSettingsCrewGrouping": "分组船员动画",

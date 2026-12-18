@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "العودة إلى %1$@";
 "phoneSettingsCapabilityFull" = "يجيب عن البطاقات ويرسل الرسائل ويتحكم في المهام على %1$@.";
 "phoneSettingsCapabilityRead" = "يقرأ البطاقات والنشاط والمهام. %1$@";
+"phoneSettingsCardsRoom" = "مساحة أكبر للبطاقات";
+"phoneSettingsCardsRoomScope" = "على iPhone، يؤدي تمرير البطاقة إلى الأسفل إلى إخفاء الشريط العلوي والأسهم ومربع الرسالة حتى تمرّر إلى الأعلى مجددًا، ولا يعرض «السحب لاتخاذ القرار» حواف بطاقات فوق البطاقة. مضبوط على جهاز %1$@ هذا فقط.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "تبقى المحادثة على %1$@.";
 "phoneSettingsCrewGrouping" = "تجميع رسوم الطاقم المتحركة";

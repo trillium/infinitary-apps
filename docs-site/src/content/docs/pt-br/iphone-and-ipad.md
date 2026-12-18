@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou
 
 No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
 Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
+Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 

@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bản
 
 Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
 Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
+Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 

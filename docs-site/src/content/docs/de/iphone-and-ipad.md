@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel
 
 Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile unter der Karte und das Nachrichtenfeld aus, sodass die Karte den Bildschirm füllt.
 Scrolle ein Stück zurück nach oben oder zieh am Anfang der Karte nach unten, um sie zurückzuholen.
+Damit sie stehen bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
 

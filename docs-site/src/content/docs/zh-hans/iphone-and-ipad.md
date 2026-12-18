@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ iPhone 和 iPad 上的 Infinitary 会显示你电脑上的大副。
 
 在 iPhone 上，向下滚动卡片时，顶部栏、卡片下方的箭头和消息框会隐藏，让卡片占满屏幕。
 稍微向上滚动，或在卡片顶部向下拉，即可让它们重新出现。
+若要让它们一直显示，请在设置 → **外观** 中关闭 **给卡片更多空间**。
 
 ## 滑动决定 {#swipe-to-decide}
 

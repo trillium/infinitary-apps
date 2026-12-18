@@ -292,9 +292,12 @@ struct PhoneCards<Content: View>: View {
     /// INF-9611: deck view when Swipe to decide is on: up to two cards waiting behind the shown card,
     /// bottom-anchored lean, bookmark, Reduce Motion darkening + side chip, and throw gesture.
     /// FORK-734, the captain: the "multiple cards topper thing on the top part of the card area ... is just wasted
-    /// space", so the cards behind sit hidden under the shown card's top and the shown card stands where the row's does.
+    /// space", so with More room for cards on the cards behind sit hidden under the shown card's top and the shown card
+    /// stands where the row's does; off, their edges peek above it, `peekPt` apart, and push it down by as much.
     private var cardDeck: some View {
-        ZStack(alignment: .top) {
+        let peeks = !(appearance?.cardsRoom ?? true)
+        let peekCount = peeks ? min(max(visibleStack.count - 1, 0), 2) : 0
+        return ZStack(alignment: .top) {
             ForEach(deckSlots) { place in
                 let c = place.card
                 let leaves = !c.value["holdsPlace"].flag && visibleStack.count > 1
@@ -305,17 +308,24 @@ struct PhoneCards<Content: View>: View {
                     cardPane(for: c, shown: shown, visible: shown && !moving && messageContext.cardsVisible,
                              replyLeaves: leaves, deckBridge: shown ? deckBridge : nil)
                         .modifier(PhoneCardDeckPlace(deck: deck, row: row, depth: place.depth, reduceMotion: reduceMotion,
-                                                     rightToLeft: isRightToLeft))
+                                                     peeks: peeks, rightToLeft: isRightToLeft))
                         .zIndex(shown ? 4 : 2)
                 } else {
-                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth)
+                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth, peeks: peeks)
                         .background(alignment: .top) { if place.depth == 1 { loading(c) } }
                         .zIndex(Double(3 - place.depth))
                 }
             }
         }
+        .padding(.top, CGFloat(peekCount) * PhoneSwipeDecideMotion.peekPt)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .overlay { if reduceMotion { PhoneCardSwipeChip(deck: deck) } }
+        // FORK-734: with the bars away the tab strip the reason pill stands over is gone, so it stands over the card's top.
+        .overlay(alignment: .top) {
+            if messageContext.barsAway, let reason = messageContext.swipeReason {
+                PhoneCardSwipeReasonPill(reason: reason, context: messageContext).padding(.top, PhoneTheme.space2)
+            }
+        }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { row.width = $0 }
         .gesture(PhoneCardSwipe(allowed: { swipeAllowed }, touched: {
             if messageContext.cardFirst { messageContext.replyTucked = true }

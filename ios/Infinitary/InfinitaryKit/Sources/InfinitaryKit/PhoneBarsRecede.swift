@@ -75,3 +75,19 @@ public struct PhoneBarsRecede: Equatable, Sendable {
         min(max(reading.offset, 0), max(reading.limit, 0))
     }
 }
+
+/// FORK-734 under the fork's rule that a feature the captain asks for sits behind a setting that ships on: More room
+/// for cards, this device's own switch under Settings → Appearance, on until the person turns it off, saved beside Theme
+/// and never sent to the computer. On, the bars recede (`PhoneBarsRecede`) and Swipe to decide's deck shows no card edge
+/// above the shown card; off, the bars stay and the deck's two edges peek above it again, `peekPt` apart.
+public enum PhoneCardsRoom {
+    static let key = "phone-cards-room"
+
+    public static func saved(in defaults: UserDefaults = .standard) -> Bool {
+        defaults.object(forKey: key) as? Bool ?? true
+    }
+
+    public static func save(_ on: Bool, in defaults: UserDefaults = .standard) {
+        defaults.set(on, forKey: key)
+    }
+}

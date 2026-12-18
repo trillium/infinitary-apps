@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ Mientras **Filtro** centra tu teléfono en un proyecto, un panel que configurast
 
 En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas bajo la tarjeta y el cuadro de mensaje, para que la tarjeta ocupe la pantalla.
 Desplázate un poco hacia arriba, o tira hacia abajo desde el principio de la tarjeta, para que vuelvan.
+Para que se queden en su sitio, desactiva **Más espacio para las tarjetas** en Configuración → **Apariencia**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 

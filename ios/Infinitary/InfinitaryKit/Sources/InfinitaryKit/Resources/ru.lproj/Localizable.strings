@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "Назад: %1$@";
 "phoneSettingsCapabilityFull" = "Отвечает на карточки, отправляет сообщения и управляет задачами на компьютере %1$@.";
 "phoneSettingsCapabilityRead" = "Читает карточки, Активность и задачи. %1$@";
+"phoneSettingsCardsRoom" = "Больше места для карточек";
+"phoneSettingsCardsRoomScope" = "На iPhone при прокрутке карточки вниз верхняя панель, стрелки и поле сообщения скрываются, пока вы не прокрутите обратно вверх, а в режиме «Смахивание для выбора» над карточкой не видны края других карточек. Действует только на этом %1$@.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Разговор остаётся на компьютере %1$@.";
 "phoneSettingsCrewGrouping" = "Группировать анимацию экипажа";

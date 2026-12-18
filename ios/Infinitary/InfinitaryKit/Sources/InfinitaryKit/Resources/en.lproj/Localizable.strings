@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "Back to %1$@";
 "phoneSettingsCapabilityFull" = "Answers cards, sends messages and controls tasks on %1$@.";
 "phoneSettingsCapabilityRead" = "Reads cards, Activity and tasks. %1$@";
+"phoneSettingsCardsRoom" = "More room for cards";
+"phoneSettingsCardsRoomScope" = "On an iPhone, scrolling a card down hides the top bar, the arrows and the message box until you scroll back up, and Swipe to decide shows no card edges above the card. Set on this %1$@ only.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Conversation stays on %1$@.";
 "phoneSettingsCrewGrouping" = "Group crew animation";

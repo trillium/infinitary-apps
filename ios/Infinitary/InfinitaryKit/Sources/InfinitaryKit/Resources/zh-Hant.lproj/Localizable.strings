@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "返回 %1$@";
 "phoneSettingsCapabilityFull" = "在 %1$@ 上回答卡片、傳送訊息並控制任務。";
 "phoneSettingsCapabilityRead" = "讀取卡片、動態和任務。%1$@";
+"phoneSettingsCardsRoom" = "給卡片更多空間";
+"phoneSettingsCardsRoomScope" = "在 iPhone 上，向下捲動卡片時，頂端列、箭頭和訊息框會隱藏，直到你再向上捲動；滑動決定不會在卡片上方顯示其他卡片的邊緣。只套用在這台 %1$@ 上。";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "對話會留在 %1$@ 上。";
 "phoneSettingsCrewGrouping" = "分組船員動畫";

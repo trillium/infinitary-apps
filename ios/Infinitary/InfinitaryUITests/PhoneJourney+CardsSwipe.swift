@@ -51,6 +51,20 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10),
                        .completed, "Return must turn Swipe to decide off from keyboard focus")
+        // FORK-734 under the fork's rule, the captain: "When I ask for new features I would like them to be gated behind
+        // settings, but my stance is that on my fork, those settings are on in every instance of a feature that I asked
+        // for." More room for cards starts on; the down arrow from Swipe to decide reaches it, Space and Return flip it.
+        let room = app.switches["phone-cards-room"].firstMatch
+        XCTAssertTrue(room.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(room.value as? String, "1", "More room for cards must start on")
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        app.typeKey(" ", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: room, timeout: 10),
+                       .completed, "Down from Swipe to decide must reach More room for cards and Space turn it off")
+        XCTAssertEqual(toggle.value as? String, "0", "Swipe to decide stays off when stepping past it")
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: room, timeout: 10),
+                       .completed, "Return must turn More room for cards back on from keyboard focus")
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn on")
@@ -63,7 +77,18 @@ extension PhoneJourney {
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn back on")
+        tapOnPhone(room)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: room, timeout: 10),
+                       .completed, "More room for cards did not turn off")
         closeComputerDetails()
+
+        // Off, the deck draws as it did before FORK-734: the next two cards' edges peek above the shown card, 8 points
+        // apart, so the shown card stands two edges below the row's top.
+        showCard(direct)
+        waitForShownBodyRevealed()
+        XCTAssertEqual(shownCardFrame.frame.minY, rowTop + 2 * 8, accuracy: 0.5,
+                       "With More room for cards off, two card edges must peek above the deck's shown card")
+        picture("swipe-deck-room-off")
 
         // Relaunch to verify local persistence without sending anything to the computer.
         app.terminate()
@@ -75,6 +100,13 @@ extension PhoneJourney {
         tapOnPhone(appearanceRow)
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(toggle.value as? String, "1", "Swipe to decide must persist locally across relaunch")
+        XCTAssertEqual(room.value as? String, "0", "More room for cards must stay off across relaunch")
+        tapOnPhone(room)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: room, timeout: 10),
+                       .completed, "More room for cards did not turn back on")
+        // The switch reads on as its knob starts to slide, so the picture waits for the knob to come to rest.
+        waitForSteadyTarget(room)
+        picture("swipe-settings-room")
         closeComputerDetails()
 
         // 3. Deck on Home: throw right on `direct`, see Undo capsule, tap Undo -> wait past the 4s hold window and verify home received nothing.

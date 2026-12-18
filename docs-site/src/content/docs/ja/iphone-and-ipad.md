@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/inf
 
 iPhone では、カードを下にスクロールすると上部のバー、カードの下の矢印、メッセージ欄が隠れ、カードが画面いっぱいに表示されます。
 少し上にスクロールするか、カードの先頭で下に引くと元に戻ります。
+表示したままにするには、設定 → **外観** で **カードの表示領域を広げる** をオフにします。
 
 ## スワイプで決定 {#swipe-to-decide}
 

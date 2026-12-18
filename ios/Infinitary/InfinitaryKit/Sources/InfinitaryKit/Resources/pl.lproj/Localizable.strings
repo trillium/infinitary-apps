@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "Wróć do: %1$@";
 "phoneSettingsCapabilityFull" = "Odpowiada na karty, wysyła wiadomości i steruje zadaniami na komputerze %1$@.";
 "phoneSettingsCapabilityRead" = "Odczytuje karty, Aktywność i zadania. %1$@";
+"phoneSettingsCardsRoom" = "Więcej miejsca na karty";
+"phoneSettingsCardsRoomScope" = "Na iPhonie przewinięcie karty w dół ukrywa górny pasek, strzałki i pole wiadomości, dopóki nie przewiniesz z powrotem w górę, a Przesuń, aby zdecydować nie pokazuje krawędzi kart nad kartą. Ustawiane tylko na urządzeniu %1$@.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Rozmowa zostaje na komputerze %1$@.";
 "phoneSettingsCrewGrouping" = "Grupuj animację załogi";

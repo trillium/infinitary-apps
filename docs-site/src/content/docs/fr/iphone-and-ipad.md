@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "97ecbed452d0511e"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -116,6 +116,7 @@ Tant que **Filtre** concentre votre téléphone sur un projet, un panneau que vo
 
 Sur un iPhone, faire défiler une carte vers le bas masque la barre du haut, les flèches sous la carte et la zone de message, pour que la carte occupe l’écran.
 Faites défiler un peu vers le haut, ou tirez vers le bas en haut de la carte, pour les faire revenir.
+Pour les garder en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
 
 ## Balayer pour décider {#swipe-to-decide}
 

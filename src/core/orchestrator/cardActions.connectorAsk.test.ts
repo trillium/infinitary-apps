@@ -142,7 +142,7 @@ describe("asking the captain when a connected program's press is refused", () =>
     );
     expect(call.connector.store.get("svc")?.state).toBe("connected");
     expect(Object.keys(call.connector.store.get("svc")?.channels ?? {})).toEqual(["chat-1"]);
-    expect(call.lines).toEqual(["Allowed svc to press Merge."]);
+    expect(call.lines).toEqual(["Allowed svc to press Merge"]);
 
     const pressed = await choose(h, call, "card-ship");
     expect(pressed.isError, pressed.content[0]?.text).toBeUndefined();
@@ -180,7 +180,7 @@ describe("asking the captain when a connected program's press is refused", () =>
     expect(now?.grants).toEqual([...CONSENT_KINDS]);
     expect(now?.abilities).toEqual([...CONNECTOR_ABILITIES]);
     expect(call.connector.store.ticked("svc")?.grants).toEqual(["discard"]);
-    expect(call.lines).toEqual(["Allowed svc to do everything, kinds added later included."]);
+    expect(call.lines).toEqual(["Allowed svc to do everything, kinds added later included"]);
     expect((await choose(h, call, "card-ship")).isError).toBeUndefined();
   });
 

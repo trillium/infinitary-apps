@@ -282,6 +282,12 @@ export type LaunchOptions = {
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
+  /**
+   * Cursorless hats ship on, and a hat drawn over a journey's words moves its
+   * pixel comparisons and its hit tests: a launch turns them off unless the
+   * journey is about hats and names `true` (docs/hats.md).
+   */
+  hats?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -703,6 +709,12 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     const keys = options.keys ?? "legacy";
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
+    if (options.shell !== false && options.hats !== true) {
+      await page.evaluate(async () => {
+        const row = await window.infinitary.settings.getHats();
+        await window.infinitary.settings.setHats({ ...row, enabled: false });
+      });
+    }
   } catch (error) {
     diagnostics.threads(watch(app).child.pid, "before closing a launch that failed");
     diagnostics.snapshot();

@@ -123,7 +123,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-hats-");
   seedHatsCard(userDataDir);
-  const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
+  const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true, hats: true });
   try {
     await showCard(page, CARD_TITLE);
     await test.step("start with hats drawn over the message's words, as the Cursorless switch ships on", async () => {
@@ -408,6 +408,7 @@ test("hat mode started with focus in a card's frame still takes the window's wor
     userDataDir,
     withMockProvider: true,
     keys: "vim",
+    hats: true,
   });
   try {
     await showCard(page, CARD_TITLE);

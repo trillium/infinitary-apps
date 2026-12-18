@@ -49,6 +49,7 @@ import {
 
 export type { FirstmateTurn } from "./firstmateTurn";
 
+import type { Through } from "@shared/through";
 import { unstepped } from "../freeze/passSteps";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
@@ -174,9 +175,21 @@ export class FirstmateAgent {
     originsRead: [],
     asked: [],
     typed: false,
+    seq: 0,
+    throughs: () => this.turnThroughs(),
     tools: [],
     pausing: false,
   };
+
+  /** The marks of the saved messages this turn carries, by their asks (`FirstmateTurn.throughs`). */
+  private turnThroughs(): (Through | undefined)[] {
+    const ids = new Set([
+      ...this.delivery.adoptedAsks(),
+      ...(this.turn.liveCaptain?.askId ? [this.turn.liveCaptain.askId] : []),
+      ...this.acceptedSteers.flatMap((steer) => (steer.askId ? [steer.askId] : [])),
+    ]);
+    return [...ids].map((id) => this.options.tasks.capture.getAsk(id)?.through);
+  }
 
   /** A change the first mate made through the catalog: a direction kept tucks, the rest tick. */
   appActionRecorded(id: string, action?: ActionName, value?: Record<string, unknown>): void {
@@ -750,6 +763,7 @@ export class FirstmateAgent {
       this.steerTexts.set(steer, input.framed.text);
       this.turn.asked.push(words);
       this.turn.typed = true;
+      this.turn.seq += 1;
     } catch {
       // The row stays pending; the next drain delivers it as a turn, and that
       // turn reads the message, so this one does not judge it.

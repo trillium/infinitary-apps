@@ -251,6 +251,13 @@ export type FirstmateAgentOptions = {
    * id. Absent = app_change answers with the line alone.
    */
   proposeProject?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
+  /**
+   * Whether the captain's words carry their click's authority now (Settings →
+   * General, "Your words act like your clicks"); absent = on, the default.
+   */
+  wordsActOn?: () => boolean;
+  /** Whether a connected program holds a consent's tick (docs/connector.md, "Consents"). */
+  connectorHolds?: (service: string, kind: string) => boolean;
   changeProject?: (
     action: ActionName,
     value: unknown,

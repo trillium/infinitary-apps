@@ -519,4 +519,19 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
+  "inf:settings:words-act:get": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:words-act:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
 } as const satisfies Record<string, ChannelDeclaration>;

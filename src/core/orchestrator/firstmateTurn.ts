@@ -2,6 +2,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
 import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
+import type { Through } from "@shared/through";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { KnowledgeOrigin } from "../knowledge/origin";
 import type { TurnOrigin } from "./askCapture";
@@ -60,6 +61,18 @@ export type FirstmateTurn = {
    * carried out (INF-6091; the hold `card-question` reads it).
    */
   typed: boolean;
+  /**
+   * The marks of the typed messages this turn carries, from the saved asks,
+   * one per message: none for the window, `command` or `connector:<name>`
+   * for a message that did not come from it (`src/shared/through.ts`).
+   * The words tier reads them (`wordsAuthority.ts`), never the model.
+   */
+  throughs?: () => readonly (Through | undefined)[];
+  /**
+   * Counts the typed messages that have reached the running session, turn
+   * after turn, so a readback is answered only by words typed after it.
+   */
+  seq: number;
   /** The tools the running turn called, for the digest. */
   tools: string[];
   cutOff?: CutOff;
@@ -83,6 +96,7 @@ export function beginTurn(turn: FirstmateTurn, asked: readonly string[], typed: 
     originsRead: [],
     asked: [...asked],
     typed,
+    seq: turn.seq + (typed ? 1 : 0),
     tools: [],
     cutOff: undefined,
     pausing: false,

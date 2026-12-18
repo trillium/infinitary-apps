@@ -124216,6 +124216,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:words-act:get": {
+      "effect": "read",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:words-act:set": {
+      "effect": "change",
+      "reach": "home",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:secrets:approvals": {
       "effect": "read",
       "reach": "views",

@@ -5313,6 +5313,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewListeningWatch`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningWatch", [`addresses`]) }
     public static func `settingsGeneralWebViewNoTailnet`() -> String { PhoneWords.format("settingsGeneralWebViewNoTailnet", []) }
     public static func `settingsGeneralWebViewProblem`(`reason`: String) -> String { PhoneWords.format("settingsGeneralWebViewProblem", [`reason`]) }
+    public static func `settingsGeneralWordsAct`() -> String { PhoneWords.format("settingsGeneralWordsAct", []) }
+    public static func `settingsGeneralWordsActDescription`() -> String { PhoneWords.format("settingsGeneralWordsActDescription", []) }
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
     public static func `settingsGeneralYourPanelsOn`() -> String { PhoneWords.format("settingsGeneralYourPanelsOn", []) }
     public static func `settingsGeneralYourPanelsSafeMode`() -> String { PhoneWords.format("settingsGeneralYourPanelsSafeMode", []) }
@@ -12750,6 +12752,8 @@ extension PhoneWords {
         "settingsGeneralWebViewListeningWatch": ["addresses"],
         "settingsGeneralWebViewNoTailnet": [],
         "settingsGeneralWebViewProblem": ["reason"],
+        "settingsGeneralWordsAct": [],
+        "settingsGeneralWordsActDescription": [],
         "settingsGeneralYourPanels": [],
         "settingsGeneralYourPanelsOn": [],
         "settingsGeneralYourPanelsSafeMode": [],

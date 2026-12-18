@@ -5110,6 +5110,8 @@
 "settingsGeneralWebViewListeningWatch" = "Đang lắng nghe tại %1$@. Một trang chỉ được xem.";
 "settingsGeneralWebViewNoTailnet" = "Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.";
 "settingsGeneralWebViewProblem" = "Chế độ xem web không bật được: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change settings and press the buttons your click would, and Activity shows each one with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Bảng của bạn";
 "settingsGeneralYourPanelsOn" = "Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.";
 "settingsGeneralYourPanelsSafeMode" = "Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.";

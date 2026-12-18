@@ -6102,6 +6102,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Escuchando en %1$s. Una página solo observa.</string>
     <string name="settingsGeneralWebViewNoTailnet">Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.</string>
     <string name="settingsGeneralWebViewProblem">La vista web no se inició: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change settings and press the buttons your click would, and Activity shows each one with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Tus paneles</string>
     <string name="settingsGeneralYourPanelsOn">Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.</string>

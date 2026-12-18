@@ -20,8 +20,22 @@ import type { KeymapSnapshot } from "@shared/keymap";
 import type { KnowledgeDirectionChanged, KnowledgeDirectionHeard } from "@shared/knowledge";
 import { knownPanels } from "@shared/panelArrangement";
 import type { Layout } from "@shared/preferences";
+import { SETTINGS_SECTION_NAMES } from "@shared/showActions";
 import { runbookGatesOf } from "@shared/surfaces";
 import { isWindowChannel, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
+import {
+  needsReadback,
+  type PendingReadback,
+  READBACK_MODE,
+  readbackWords,
+  WORDS_ARRIVAL_ONLY,
+  WORDS_STAY_YOURS,
+  WORDS_SWITCH_ACTIONS,
+  type WordsPassed,
+  wordsConsentKind,
+  wordsPassOrigin,
+  wordsScreenName,
+} from "@shared/wordsAuthority";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { Type } from "typebox";
 import { LOCAL_CLIENT } from "../connection/connection";
@@ -59,6 +73,19 @@ export type AppToolsDelegate = {
   unheard?: (
     change: DirectionCitation & { op: string; id?: string; text?: string; scope?: string },
   ) => ((saved: KnowledgeDirectionChanged) => string) | undefined;
+  /**
+   * Checks the captain's typed words an act cites (`from`, and `task` for a
+   * task's Crewmate tab or standing reply) and answers them with where they
+   * came from, or the refusal. The switch for the act is read there.
+   */
+  words?: (
+    cite: { from?: string; task?: string },
+    action: ActionName,
+  ) => { ok: true; passed: WordsPassed } | { ok: false; text: string };
+  /** Whether a connected program holds a consent kind's tick (docs/connector.md, "Consents"). */
+  connectorHolds?: (service: string, kind: string) => boolean;
+  /** Where the typed messages stand, so a readback is answered by words typed after it. */
+  wordsSeq?: () => number;
   /** The home's system, for an offer whose words name its settings; a Mac's unless named. */
   platform?: string;
   /** The window's installed keys, which `keyboard.keys` reads; null or absent with no window open, which reads the saved keys. */
@@ -242,7 +269,18 @@ async function stateOf(
     .catch(() => null);
 }
 
+/** The latest acts the captain's words ran, with the value that takes each back. */
+type WordsAct = {
+  action: ActionName;
+  reverse: Record<string, unknown> | null;
+  words: string;
+  screen: string;
+};
+
 export function createAppTools(delegate: AppToolsDelegate) {
+  const readbacks = new Map<string, PendingReadback>();
+  let readbackCounter = 0;
+  const acts: WordsAct[] = [];
   return [
     boundTool({
       name: "app_state",
@@ -328,12 +366,25 @@ export function createAppTools(delegate: AppToolsDelegate) {
     boundTool({
       name: "app_change",
       label: "Change app setting",
-      description: `Apply a catalog action (schema: app_state). evidence quotes the captain's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain.`,
+      description: `Apply a catalog action (schema: app_state). evidence quotes the captain's ask (their message, card choice or schedule), never your own, except a judgment action's reason; ${OWN_WORDS_ACTIONS.join(", ")} need their typed words. For project-settings, project-runs-on and project-move, on_words true declares the exact change their words named; omit it to propose with its source as evidence, applied only on the app’s card, once. Hands offer a card (project-setup at any wake); yours explain. The captain's typed or dictated words also run a hands or yours action when you cite them: from is turn, the id of a card they replied under, crewmate-tab or standing (the last two with task); the host checks that the words are theirs and where they came from. An action marked readback answers first with words to read back and an id; run it only after the captain says yes in a message newer than that, passing readback with that id. undo true takes back their latest act on their words, cited the same way.`,
       parameters: Type.Object({
         action: stringEnum(ACTION_NAMES),
         value: Type.Object({}, { additionalProperties: true }),
         evidence: Type.String({ minLength: 1 }),
         on_words: Type.Optional(Type.Boolean()),
+        from: Type.Optional(
+          Type.String({
+            minLength: 1,
+            maxLength: 200,
+            description:
+              "Where the captain's own words for this act were typed: turn, a card's id, crewmate-tab or standing.",
+          }),
+        ),
+        task: Type.Optional(Type.String({ minLength: 1, maxLength: 64 })),
+        readback: Type.Optional(
+          Type.String({ minLength: 1, description: "The id a readback answered with." }),
+        ),
+        undo: Type.Optional(Type.Boolean()),
         computer: Type.Optional(
           Type.String({
             minLength: 1,
@@ -344,46 +395,136 @@ export function createAppTools(delegate: AppToolsDelegate) {
       }),
       run: async (params) => {
         try {
-          const action = params.action as ActionName;
+          let action = params.action as ActionName;
+          let value: unknown = params.value;
+          let evidence = params.evidence as string;
+          if (params.undo === true) {
+            const entry = acts.at(-1);
+            if (!entry)
+              return {
+                text: "No earlier act of the captain's words is kept to take back; the host keeps the latest only until the app restarts.",
+              };
+            if (!entry.reverse)
+              return {
+                text: `${ACTIONS[entry.action].line.split(".")[0]}: it has no value to put back, so words cannot take it back; the captain undoes it in Settings.`,
+              };
+            action = entry.action;
+            value = entry.reverse;
+            evidence = `undo: ${evidence}`;
+          }
           if (!ACTION_NAMES.includes(action)) return { text: "No such app action." };
           // A proposal changes nothing, so any wake may make one: only the
           // captain's click on the host's card runs the change.
           if (ACTIONS[action].proposes)
             return {
-              text: delegate.propose
-                ? await delegate.propose(action, params.value)
-                : ACTIONS[action].line,
+              text: delegate.propose ? await delegate.propose(action, value) : ACTIONS[action].line,
             };
-          const named = (params.value as { surface?: unknown } | undefined)?.surface;
+          const named = (value as { surface?: unknown } | undefined)?.surface;
           const window = await windowOf(
             delegate.dispatch,
             ACTIONS[action],
             params.computer as string | undefined,
           );
-          const cited =
-            action === "direction" ? heardOf(delegate, params.value) : { ok: true as const };
+          const cited = action === "direction" ? heardOf(delegate, value) : { ok: true as const };
           if (!cited.ok) return { text: cited.text };
           const unheard =
             action === "direction" && !cited.heard
-              ? delegate.unheard?.(heardChange(params.value))
+              ? delegate.unheard?.(heardChange(value))
               : undefined;
-          const actor = {
+          // The captain's typed words run a hands or yours act as their click
+          // would, and the one switch that lets them: the host checks them,
+          // never the first mate's claim (`WordsPassed`).
+          const line = ACTIONS[action];
+          let words: WordsPassed | undefined;
+          const wantsWords =
+            action !== "direction" &&
+            (line.tier === "hands" || line.tier === "yours" || WORDS_SWITCH_ACTIONS.has(action)) &&
+            (params.from !== undefined || WORDS_SWITCH_ACTIONS.has(action));
+          if (wantsWords) {
+            const checked = delegate.words?.({ from: params.from, task: params.task }, action);
+            if (!checked)
+              return { text: "Words refused: this seat cannot check the captain's words." };
+            if (!checked.ok) return { text: checked.text };
+            const origin = wordsPassOrigin(
+              checked.passed.screen,
+              action,
+              wordsConsentKind(action),
+              delegate.connectorHolds ?? (() => false),
+            );
+            if (!origin.ok) return { text: `Words refused: nothing ran. ${origin.why}` };
+            words = checked.passed;
+          }
+          if (words && action in WORDS_STAY_YOURS)
+            return { text: `${WORDS_STAY_YOURS[action]} ${line.line}` };
+          // A readback names what will run and waits for a yes typed after it.
+          if (words && needsReadback(action) && (line.change || WORDS_ARRIVAL_ONLY.has(action))) {
+            const held = params.readback ? readbacks.get(params.readback) : undefined;
+            const wording = JSON.stringify(value);
+            const answered =
+              held &&
+              held.action === action &&
+              held.value === wording &&
+              (words.seq !== undefined ? words.seq > held.seq : (words.at ?? 0) > held.at);
+            if (!answered) {
+              const id = `rb-${++readbackCounter}`;
+              readbacks.set(id, {
+                id,
+                action,
+                value: wording,
+                seq: delegate.wordsSeq?.() ?? words.seq ?? 0,
+                at: Date.now(),
+              });
+              return {
+                text: JSON.stringify({
+                  readback: id,
+                  say: readbackWords(
+                    line.lineOn?.(delegate.platform ?? "darwin") ?? line.line,
+                    value,
+                  ),
+                  then: "Read this to the captain. When they say yes in a new message, call app_change again with the same action and value, this readback id and from citing that message. Nothing ran.",
+                }),
+              };
+            }
+            readbacks.delete(held.id);
+          }
+          const actor: ActionActor = {
             ...delegate.actor(),
             action,
-            evidence: params.evidence as string,
+            evidence,
             projectWords: params.on_words === true,
             ...(action === "panel" && typeof named === "string" ? { target: named } : {}),
             ...(window ? { window } : {}),
             ...(cited.heard ? { heard: cited.heard } : {}),
+            ...(words ? { words } : {}),
           };
           // A window's own request, and the reads around it, go to that window.
           const asked: CoreDispatch = ((channel: CoreInvokeChannel, args: unknown) =>
             delegate.dispatch(channel, args, actor)) as CoreDispatch;
           if (isProjectChange(action) && delegate.changeProject)
-            return { text: await delegate.changeProject(action, params.value, actor) };
-          const refusal = actionRefusal(ACTIONS[action], actor);
+            return { text: await delegate.changeProject(action, value, actor) };
+          // A sign-in, key, secret or joining link opens its place on the
+          // words; no value passes through a message, and the link shows
+          // only where the captain looks (Settings → Devices).
+          if (words && line.tier === "hands" && WORDS_ARRIVAL_ONLY.has(action)) {
+            const offer = await handoverOffer(delegate.dispatch, action, value, delegate.platform);
+            const place = arrivalPlace(line, offer.arrival);
+            await delegate.dispatch("inf:settings:show", [place], {
+              ...delegate.actor(),
+              action: "show-settings",
+              evidence,
+              words,
+            });
+            const card =
+              delegate.handover && line.handover ? delegate.handover(line.handover, offer) : "";
+            const there =
+              SETTINGS_SECTION_NAMES[place.section as keyof typeof SETTINGS_SECTION_NAMES] ??
+              place.section;
+            return {
+              text: `Opened Settings → ${there} on the captain's words${place.item ? ` at ${place.item}` : ""}; the captain types any key or password there themselves, and a link shows only there. ${card}`.trim(),
+            };
+          }
+          const refusal = actionRefusal(line, actor);
           if (refusal) {
-            const line = ACTIONS[action];
             if (line.tier === "hands" && line.handover && delegate.actor().wake !== "other") {
               if (!delegate.handover)
                 return {
@@ -394,14 +535,13 @@ export function createAppTools(delegate: AppToolsDelegate) {
               const offer = await handoverOffer(
                 delegate.dispatch,
                 action,
-                params.value,
+                value,
                 delegate.platform,
               );
               return { text: delegate.handover(line.handover, offer) };
             }
             return { text: `${refusal} ${line.line}` };
           }
-          const line = ACTIONS[action];
           if (!line.change || !line.current) return { text: line.line };
           // A window's request is built from one reading of its value, which
           // the change carries so the window changes only what it changes.
@@ -412,12 +552,21 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   ? Promise.resolve(read)
                   : asked(channel, args)) as CoreDispatch)
             : asked;
-          const args = await actionRequest(
-            reading,
-            action,
-            params.value,
-            params.evidence as string,
-          );
+          const args = await actionRequest(reading, action, value, evidence);
+          // What puts the act back is worked out before it runs, from the
+          // value as read then, and rides the words into its one record.
+          if (words) {
+            const was = actionValue(action, await asked(line.current as CoreInvokeChannel, []));
+            const parsed = line.value.safeParse(value);
+            words = {
+              ...words,
+              reverse:
+                parsed.success && line.reverse
+                  ? line.reverse(parsed.data as Record<string, unknown>, was)
+                  : null,
+            };
+            actor.words = words;
+          }
           const answer = window
             ? await delegate.dispatch(line.change as CoreInvokeChannel, args, {
                 ...actor,
@@ -427,7 +576,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   ...(line.sets
                     ? {
                         sets: line.sets(
-                          parseWithZodRefusal(line.value, params.value, {
+                          parseWithZodRefusal(line.value, value, {
                             prefix: "value",
                           }) as Record<string, unknown>,
                         ),
@@ -442,6 +591,14 @@ export function createAppTools(delegate: AppToolsDelegate) {
             window || action === "integration-settings"
               ? answer
               : await asked(line.current as CoreInvokeChannel, []);
+          if (words)
+            acts.push({
+              action,
+              reverse: words.reverse ?? null,
+              words: words.words,
+              screen: wordsScreenName(words.screen),
+            });
+          if (acts.length > 20) acts.shift();
           // The notice is the answer's first field, before the long list of
           // every direction, so it is read first and the answer stays JSON.
           const notice = unheard?.(answer as KnowledgeDirectionChanged);
@@ -449,6 +606,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             text: JSON.stringify({
               ...(notice ? { notice } : {}),
               action,
+              ...(words ? { onYourWords: true } : {}),
               ...(line.answers ? { answer: line.answers(answer) } : {}),
               ...(action === "integration-settings" && (result as IntegrationsView).refreshPending
                 ? {}
@@ -463,4 +621,23 @@ export function createAppTools(delegate: AppToolsDelegate) {
       },
     }),
   ];
+}
+
+/** Where a hands line's arrival opens Settings: its section, and the item it shows. */
+function arrivalPlace(
+  line: ActionLine,
+  arrival: HandoverOffer["arrival"],
+): { section: string; item?: string } {
+  const byHandover = {
+    devices: "devices",
+    subscriptions: "subscriptions",
+    projects: "projects",
+    settings: "general",
+  } as const;
+  const fallback = line.handover ? byHandover[line.handover] : "general";
+  if (arrival && "section" in arrival && "item" in arrival)
+    return { section: arrival.section, item: arrival.item };
+  if (arrival && "item" in arrival && typeof arrival.item === "string")
+    return { section: fallback, item: arrival.item };
+  return { section: fallback };
 }

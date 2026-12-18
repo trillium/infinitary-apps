@@ -151,6 +151,10 @@ export const PANEL_CHANGES = {
   runbook: true,
   "runbook-copy": true,
   "personal-resources": true,
+  "words-act-like-clicks": [
+    "consent",
+    "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
+  ],
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,

@@ -1,0 +1,185 @@
+import type { ActionName } from "@shared/actions";
+import type { CoreInvokeChannel } from "@shared/ipc";
+import type { WordsPassed } from "@shared/wordsAuthority";
+import { describe, expect, it } from "vitest";
+import type { CoreDispatch } from "../dispatcher";
+import { createAppTools } from "./appTools";
+
+const window = { kind: "window" } as const;
+const words = (over: Partial<WordsPassed> = {}): WordsPassed => ({
+  words: "turn the Mac mini's Can take work off",
+  from: "turn",
+  screen: window,
+  seq: 1,
+  ...over,
+});
+
+/** A home with one computer whose Can take work switch is on, and every call the first mate's tools make of it. */
+function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = () => words()) {
+  const calls: { channel: string; args: unknown; actorWords?: WordsPassed }[] = [];
+  let workOn = true;
+  const device = () => ({
+    id: "mini",
+    kind: "computer",
+    name: "Mac mini",
+    abilities: { control: { on: true }, work: { on: workOn } },
+  });
+  const dispatch = (async (channel: CoreInvokeChannel, args: unknown, actor?: unknown) => {
+    calls.push({
+      channel,
+      args,
+      actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
+    });
+    if (channel === "inf:devices:list") return [device()];
+    if (channel === "inf:devices:set-ability") {
+      workOn = (args as [string, string, boolean])[2];
+      return [device()];
+    }
+    return undefined;
+  }) as unknown as CoreDispatch;
+  const tools = createAppTools({
+    dispatch,
+    actor: () => ({ kind: "firstmate", wake: "captain" }),
+    words: (_cite, _action) => {
+      const checked = passed();
+      return "text" in checked ? { ok: false, text: checked.text } : { ok: true, passed: checked };
+    },
+    wordsSeq: () => seq.now,
+    connectorHolds: (service, kind) => service === "zapier" && kind === "app",
+  });
+  const change = tools.find((tool) => tool.name === "app_change");
+  if (!change) throw new Error("Missing app_change");
+  const run = async (params: Record<string, unknown>) =>
+    (await change.run(params as never)).text as string;
+  return { calls, run, workOn: () => workOn };
+}
+const turnOff = {
+  action: "device-ability" as ActionName,
+  value: { deviceId: "mini", ability: "work", on: false },
+  evidence: "turn the Mac mini's Can take work off",
+};
+
+// Intent: FORK-737 part 1 and the journey - a typed ask turns a computer's Can take work off.
+describe("app_change on the captain's words", () => {
+  it("without a citation offers the card and changes nothing", async () => {
+    const { run, workOn, calls } = setup();
+    await run({ ...turnOff });
+    expect(workOn()).toBe(true);
+    expect(calls.some((call) => call.channel === "inf:devices:set-ability")).toBe(false);
+  });
+
+  it("runs the act on a passing citation and tells the dispatcher whose words ran it", async () => {
+    const { run, workOn, calls } = setup();
+    const answer = JSON.parse(await run({ ...turnOff, from: "turn" }));
+    expect(workOn()).toBe(false);
+    expect(answer.onYourWords).toBe(true);
+    const change = calls.find((call) => call.channel === "inf:devices:set-ability");
+    expect(change?.actorWords?.words).toBe("turn the Mac mini's Can take work off");
+  });
+
+  it("refuses with the host's words when the citation fails", async () => {
+    const { run, workOn } = setup(undefined, () => ({ text: "Words refused: nothing ran. none" }));
+    expect(await run({ ...turnOff, from: "no-card" })).toContain("Words refused");
+    expect(workOn()).toBe(true);
+  });
+
+  // Intent: FORK-737 question 2 - a program's words run only what it ticked.
+  it("refuses words that came through a program that holds no tick for the act", async () => {
+    const { run, workOn } = setup(undefined, () =>
+      words({ screen: { kind: "connector", service: "other" } }),
+    );
+    expect(await run({ ...turnOff, from: "turn" })).toContain("run only what you ticked");
+    expect(workOn()).toBe(true);
+  });
+
+  it("runs an act for a program that holds the tick", async () => {
+    const { run, workOn } = setup(undefined, () =>
+      words({ screen: { kind: "connector", service: "zapier" } }),
+    );
+    await run({ ...turnOff, from: "turn" });
+    expect(workOn()).toBe(false);
+  });
+
+  it("opens the place for a sign-in or a key and runs nothing, so no value passes through", async () => {
+    const { run, calls } = setup();
+    const answer = await run({
+      action: "device-invite",
+      value: { name: "Laptop" },
+      evidence: "add my laptop",
+      from: "turn",
+    });
+    expect(calls.some((call) => call.channel === "inf:devices:invite")).toBe(false);
+    expect(calls.find((call) => call.channel === "inf:settings:show")?.args).toEqual([
+      { section: "devices" },
+    ]);
+    expect(answer).toContain("Opened Settings");
+    expect(answer).not.toMatch(/https?:\/\//);
+  });
+
+  it("takes an act back with undo, from the value the act replaced", async () => {
+    const { run, workOn } = setup();
+    await run({ ...turnOff, from: "turn" });
+    expect(workOn()).toBe(false);
+    await run({
+      action: "device-ability",
+      value: {},
+      evidence: "undo that",
+      from: "turn",
+      undo: true,
+    });
+    expect(workOn()).toBe(true);
+  });
+
+  it("says plainly when there is nothing to take back", async () => {
+    const { run } = setup();
+    expect(
+      await run({
+        action: "device-ability",
+        value: {},
+        evidence: "undo that",
+        from: "turn",
+        undo: true,
+      }),
+    ).toContain("No earlier act");
+  });
+});
+
+// Intent: FORK-737 question 1 - an act marked destructive reads back, and runs on a newer typed yes.
+describe("readback", () => {
+  const remove = {
+    action: "device-remove" as ActionName,
+    value: { deviceId: "mini" },
+    evidence: "remove the Mac mini",
+    from: "turn",
+  };
+
+  it("answers with host-written words and an id, and runs nothing", async () => {
+    const { run, calls } = setup();
+    const answer = JSON.parse(await run(remove));
+    expect(answer.readback).toMatch(/^rb-/);
+    expect(answer.say).toContain("Before this runs, say yes");
+    expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
+  });
+
+  it("does not run on words typed before the readback, or on a changed value", async () => {
+    const seq = { now: 5 };
+    const { run, calls } = setup(seq, () => words({ seq: 5 }));
+    const { readback } = JSON.parse(await run(remove));
+    // The same message again is not a yes typed after the readback.
+    const again = JSON.parse(await run({ ...remove, readback }));
+    expect(again.readback).toBeDefined();
+    expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
+  });
+
+  it("runs on a typed message newer than the readback, once", async () => {
+    const seq = { now: 5 };
+    let typed = 5;
+    const { run, calls } = setup(seq, () => words({ seq: typed }));
+    const { readback } = JSON.parse(await run(remove));
+    typed = 6;
+    await run({ ...remove, readback });
+    expect(calls.filter((call) => call.channel === "inf:devices:remove")).toHaveLength(1);
+    // The id is used up: the next call reads back again.
+    expect(JSON.parse(await run({ ...remove, readback })).readback).toBeDefined();
+  });
+});

@@ -1221,6 +1221,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.settings.getHats();
     },
     ...plainSettingsChannels(services),
+    "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
+    "inf:settings:words-act:set": (enabled) => {
+      services.settings.setWordsActLikeClicks(enabled);
+      return services.settings.getWordsActLikeClicks();
+    },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {

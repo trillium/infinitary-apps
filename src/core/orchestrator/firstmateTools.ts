@@ -5,6 +5,7 @@ import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
+import { WORDS_SWITCH_ACTIONS } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import type { CoreDispatch } from "../dispatcher";
 import {
@@ -51,7 +52,12 @@ import {
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
 import { withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
-import { captainWordsIn, heardDirection, OVERRIDE_REFUSED } from "./captainOverrides";
+import {
+  captainWordsIn,
+  citedWordsForAct,
+  heardDirection,
+  OVERRIDE_REFUSED,
+} from "./captainOverrides";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
@@ -813,6 +819,15 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
         return appDispatch(channel, args, actor);
       },
       heard: (change) => heardDirection(host.turn, change, supervisor.overrides),
+      words: (cite, action) =>
+        citedWordsForAct(
+          host.turn,
+          cite,
+          supervisor.overrides,
+          WORDS_SWITCH_ACTIONS.has(action) || (host.options.wordsActOn?.() ?? true),
+        ),
+      ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
+      wordsSeq: () => host.turn.seq,
       unheard: (change) =>
         unheardDirectionNotice(
           host.turn,

@@ -1270,6 +1270,7 @@ export async function createServices(
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     workDevices,

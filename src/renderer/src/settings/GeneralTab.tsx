@@ -545,6 +545,7 @@ export function GeneralTab() {
   // main (login item with the OS, dock visibility persisted).
   const presenceSave = useSettingSave(() => window.infinitary.presence.get());
   const notificationSave = useSettingSave(() => window.infinitary.settings.getNotifications());
+  const wordsActSave = useSettingSave(() => window.infinitary.settings.getWordsAct());
   const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
   const presence = presenceSave.value;
   const notifications = notificationSave.value;
@@ -560,7 +561,8 @@ export function GeneralTab() {
   useEffect(() => {
     if (!remote) void presenceSave.refresh();
     void notificationSave.refresh();
-  }, [remote, presenceSave.refresh, notificationSave.refresh]);
+    void wordsActSave.refresh();
+  }, [remote, presenceSave.refresh, notificationSave.refresh, wordsActSave.refresh]);
 
   useEffect(() => {
     let live = true;
@@ -665,6 +667,21 @@ export function GeneralTab() {
               checked={notifications ?? true}
               disabled={notifications === null || notificationSave.saving}
               onChange={saveNotifications}
+            />
+          }
+        />
+        <SettingRow
+          id="words-act-like-clicks"
+          error={wordsActSave.error}
+          title={m.settingsGeneralWordsAct()}
+          description={m.settingsGeneralWordsActDescription()}
+          control={
+            <Switch
+              checked={wordsActSave.value ?? true}
+              disabled={wordsActSave.value === null || wordsActSave.saving}
+              onChange={(enabled) =>
+                void wordsActSave.save(() => window.infinitary.settings.setWordsAct(enabled))
+              }
             />
           }
         />

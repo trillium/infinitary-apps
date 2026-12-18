@@ -1234,6 +1234,15 @@ export class SettingsStore {
     this.set("tag-auto-since", at);
   }
 
+  /** Whether the captain's words run the acts their click runs: default on. */
+  getWordsActLikeClicks(): boolean {
+    return this.get("words-act-like-clicks") !== false;
+  }
+
+  setWordsActLikeClicks(enabled: boolean): void {
+    this.set("words-act-like-clicks", enabled);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

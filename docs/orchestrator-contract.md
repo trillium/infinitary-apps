@@ -73,7 +73,11 @@ The captain's ask reaches the first mate wherever it arrives: in the captain's o
 Whether an ask is the captain's, and whether it is the captain's typed words, is the first mate's judgment; the host does not read the turn's wake for it, because a report or a scheduled turn can carry the captain's ask and the host cannot tell when one does not.
 This follows the captain's ask to fix the rigidness, the same way INF-638 lets the first mate keep the captain's directions on its own judgment.
 A message typed on a paired view is a captain message (the captain's pick on FI3-709, `docs/devices.md`).
-`hands` delegates to the captain, and `yours` is captain-only.
+`hands` delegates to the captain, and `yours` is captain-only, unless the captain's own typed words say to run it.
+`app_change` then takes `from` (`turn`, a card's id, `crewmate-tab`, or `standing` with `task`): the host checks that message the way `heardDirection` does, and runs the line as the captain on a passing citation (`primitives/app-actions.md`, "Your words").
+A crewmate's report that quotes the captain passes nothing: only the cited message's own mark counts.
+A sign-in, key or link line opens its Settings section and files its card instead of running, and an act marked destructive or permanent returns readback words first.
+The served text names none of this repository's setup.
 `judgment` is the first mate's at any wake too, on its own judgment: its evidence is its reason, which the change keeps, never the captain's ask.
 `direction` (INF-638, `judgment`) adds, revises and retires one of the captain's standing directions through `inf:knowledge:direction:set`, and lists them as its current value from `inf:knowledge:directions`.
 The captain's ruling made it the first mate's judgment rather than a tier of the captain's words: "why not just give first mate a tool to freely read and write standing directions, and then rely on the agent's judgment on when/how to do it?"

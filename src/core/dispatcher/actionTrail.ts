@@ -3,8 +3,16 @@ import { isDeepStrictEqual } from "node:util";
 import { ACTIONS, type ActionActor, type ActionName, runsOnDoneSaid } from "@shared/actions";
 import { byWho } from "@shared/feed";
 import { type RepoView, repoConfiguredEvent } from "@shared/repos";
+import { wordsScreenName } from "@shared/wordsAuthority";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
+
+/** What an act run on the captain's words keeps beside them: the values before and after, and the one that takes it back. */
+export type OnWordsFacts = {
+  before?: unknown;
+  after?: unknown;
+  reverse?: unknown;
+};
 
 /** The captain's settled-run window (docs/orchestrator-contract.md). */
 export const SETTLE_MS = 10_000;
@@ -137,6 +145,7 @@ export function createActionTrail(
     value: Record<string, unknown>,
     actor: ActionActor,
     step?: SettingStep,
+    onWords?: OnWordsFacts,
   ): void {
     if (step && actor.kind === "captain") {
       settle(name, value, step, actor);
@@ -144,11 +153,30 @@ export function createActionTrail(
     }
     // A change asked of another computer's window names that computer.
     const computer = actor.window?.name;
-    const text = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
-    const said = ACTIONS[name].doneSaid?.(value, {
-      who: byWho(actor.kind, actor.kind === "captain" ? actor.panel : undefined),
-      ...(computer ? { computer } : {}),
-    });
+    const done = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
+    // An act run on the captain's words says so, and keeps what they said
+    // and what changed on its one operation (docs/orchestrator-contract.md,
+    // "Your words").
+    const words = actor.kind === "firstmate" ? actor.words : undefined;
+    const text = words ? `On your words: ${done}` : done;
+    const wordsData = words
+      ? {
+          onWords: {
+            words: words.words,
+            from: words.from,
+            ...(words.askId ? { askId: words.askId } : {}),
+            screen: wordsScreenName(words.screen),
+            action: name,
+            ...(onWords ?? {}),
+          },
+        }
+      : undefined;
+    const said = words
+      ? undefined
+      : ACTIONS[name].doneSaid?.(value, {
+          who: byWho(actor.kind, actor.kind === "captain" ? actor.panel : undefined),
+          ...(computer ? { computer } : {}),
+        });
     const row = services.tasks.capture.fileOperation({
       id: randomUUID().slice(0, 8),
       title:
@@ -165,6 +193,7 @@ export function createActionTrail(
       outcome: text,
       tool: "app_change",
       actor: actor.kind,
+      ...(wordsData ? { data: wordsData } : {}),
       ...(name === "project-settings" ||
       name === "project-runs-on" ||
       name === "project-setup" ||

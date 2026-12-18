@@ -16,6 +16,8 @@ import { type SaidPart, said, saidLine, saidList } from "@shared/i18n/said";
 import type { KnowledgeDirectionHeard } from "@shared/knowledge";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
+import { type Through, throughOf } from "@shared/through";
+import { type WordsPassed, wordsScreenOf } from "@shared/wordsAuthority";
 import type { TaskRecord } from "../storage/taskRecords";
 import { alreadyAllowed, inheritedOverride, sameWorkLineage } from "../tasks/alreadyAllowed";
 import { TaskService } from "../tasks/taskService";
@@ -188,6 +190,89 @@ export function heardDirection(
   }
   if (!citesKeptWords(turn)) return directionRefused(DIRECTION_WHY.scheduled);
   return overrides.directionWords(from, change.task, change.id, change);
+}
+
+/** Why a citation for the captain's words to act is refused, after `WORDS_REFUSED`. */
+// i18n-exempt: refusals served to the first mate, never shown to a person
+const WORDS_WHY = {
+  off: "The captain turned off Your words act like your clicks (Settings, General), so words run nothing a click runs; offer the card or ask them to turn it on.",
+  noTurnWords:
+    "This turn carries no words the captain typed. Cite from as a card's id they replied under, crewmate-tab or standing with task naming the task; a click is a choice, never typed words.",
+  scheduled:
+    "A scheduled wake carries no words of the captain's: cite words kept on a card, in a Crewmate tab or as a standing reply.",
+  taskNeeded: (cited: string) => `${cited} names a task's words: give task as its key.`,
+  noTask: (ref: string) => `There is no task "${ref}".`,
+  noTab: (handle: string) =>
+    `The record holds no words the captain typed in ${handle}'s Crewmate tab.`,
+  noStanding: (handle: string) => `No standing reply of the captain's stands on ${handle}.`,
+  noCard: (cited: string) =>
+    `There is no card "${cited}"; pass from as the id of the card the captain replied under.`,
+  silentCard: (title: string) =>
+    `The record holds no words the captain typed under card "${title}": a click on its buttons is a choice, not words.`,
+  standingNotWords: (handle: string) =>
+    `The standing override on ${handle} is a merge click or cites a direction, not words the captain typed.`,
+};
+/** How a citation for an act on the captain's words refused begins. */
+export const WORDS_REFUSED = "Words refused: nothing ran.";
+
+/** What `citedWordsForAct` reads of the running turn. */
+export type WordsTurn = {
+  canCreate: boolean;
+  asked: readonly string[];
+  typed: boolean;
+  seq: number;
+  throughs?: () => readonly (Through | undefined)[];
+};
+
+/**
+ * The captain's typed words an act cites to run as their click would: this
+ * turn's (`from` omitted or `turn`), the reply they typed under a card, the
+ * line they typed in a task's Crewmate tab, or a standing reply (`from`
+ * standing with `task`). The host checks that the words are theirs and
+ * where they came from (`WordsPassed.screen`), never what they mean. A click
+ * is a choice, not words, so it cites nothing here. With the switch off
+ * nothing passes.
+ */
+export function citedWordsForAct(
+  turn: WordsTurn,
+  cite: { from?: string; task?: string },
+  overrides: Pick<CaptainOverrides, "typedWordsFor">,
+  switchOn: boolean,
+): { ok: true; passed: WordsPassed } | { ok: false; text: string } {
+  const refuse = (why: string) => ({ ok: false as const, text: `${WORDS_REFUSED} ${why}` });
+  if (!switchOn) return refuse(WORDS_WHY.off);
+  const from = cite.from?.trim();
+  if (!from || from === "turn") {
+    const words = turn.asked.join("\n").trim();
+    if (!turn.typed || !words) return refuse(WORDS_WHY.noTurnWords);
+    // A turn that carries any message from a program answers as the program:
+    // the least trusted mark among its messages decides.
+    const marks = turn.throughs?.() ?? [];
+    const through =
+      marks.find((mark) => mark?.startsWith("connector:")) ??
+      marks.find((mark) => mark === "command");
+    return {
+      ok: true,
+      passed: {
+        words,
+        from: "turn",
+        screen: wordsScreenOf(through),
+        seq: turn.seq,
+      },
+    };
+  }
+  if (!citesKeptWords(turn)) return refuse(WORDS_WHY.scheduled);
+  const found = overrides.typedWordsFor(from, cite.task);
+  if (!found.ok) return refuse(found.text);
+  return {
+    ok: true,
+    passed: {
+      words: found.words,
+      from,
+      screen: wordsScreenOf(found.through),
+      at: found.at,
+    },
+  };
 }
 
 /** A scheduled wake with no words of the captain's own cites none the record keeps. */
@@ -719,6 +804,58 @@ export class CaptainOverrides {
     }
     // The mark keeps at most 400 characters of the title, as its schema reads it back.
     return { ok: true, heard: { from: "card", card: card.id, title: card.title.slice(0, 400) } };
+  }
+
+  /**
+   * The words the captain typed that an act cites (`citedWordsForAct`): the
+   * newest reply they typed under a card, their newest line in a task's
+   * Crewmate tab, or a task's standing reply, each with the mark of how it
+   * reached the app (`Through`), absent for the window.
+   */
+  typedWordsFor(
+    cited: string,
+    taskRef: string | undefined,
+  ): { ok: true; words: string; at: number; through?: Through } | { ok: false; text: string } {
+    if (cited === CREWMATE_TAB_VIA || cited === STANDING_WORDS_FROM) {
+      if (!taskRef) return { ok: false, text: WORDS_WHY.taskNeeded(cited) };
+      const record = this.options.tasks.resolve(taskRef);
+      if (!record) return { ok: false, text: WORDS_WHY.noTask(taskRef) };
+      const handle = record.key || record.id;
+      if (cited === STANDING_WORDS_FROM) {
+        const standing = standingOverride(record.delivery, record.delivery?.headSha);
+        if (!standing) return { ok: false, text: WORDS_WHY.noStanding(handle) };
+        if (standing.mergeClick || standing.direction)
+          return { ok: false, text: WORDS_WHY.standingNotWords(handle) };
+        // The override keeps the words, not how they arrived: a standing reply
+        // is read as the window's, which the first mate's own check of the words
+        // at declaring stands for.
+        return { ok: true, words: standing.words, at: standing.at };
+      }
+      const message = this.options.tasks
+        .timeline(record.id)
+        .findLast(
+          (event) =>
+            event.kind === "steered" &&
+            event.actor === "captain" &&
+            event.data?.via === CREWMATE_TAB_VIA,
+        );
+      const span = message?.data?.words as { from: number; to: number } | undefined;
+      const words = message && span ? message.text.slice(span.from, span.to).trim() : "";
+      if (!message || !words) return { ok: false, text: WORDS_WHY.noTab(handle) };
+      const through = throughOf(message.data?.through);
+      return { ok: true, words, at: message.at, ...(through ? { through } : {}) };
+    }
+    const card = this.host.cards.get(cited) ?? this.host.cards.stored(cited);
+    if (!card) return { ok: false, text: WORDS_WHY.noCard(cited) };
+    const reply = this.host.cards.messages(card.id).findLast((entry) => entry.who === "captain");
+    const typed = reply ? this.host.captainCaption(card.id, reply.id)?.trim() : undefined;
+    if (!reply || !typed) return { ok: false, text: WORDS_WHY.silentCard(card.title) };
+    return {
+      ok: true,
+      words: typed,
+      at: reply.at,
+      ...(reply.through ? { through: reply.through } : {}),
+    };
   }
 
   /**

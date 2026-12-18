@@ -150,6 +150,10 @@ A rolled-back result also says if v1 now refuses the data because v2 changed it 
 `rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live: a `switched` one, or a `failed` one whose switch back could not stop v2 or rename, which records in `answered` that v2 did not answer.
 Any other run in between (`refused`, `rolled-back`, or `failed` with v1 still live) replaced nothing, so it never hides what `rollback` undoes.
 When that bundle is no longer where the run recorded it, `rollback` refuses with exit status 1 and names it, and never falls back to an older one.
+A run whose folder has a `switch.log` and no `result.json` was cut off, perhaps after it renamed the bundles, so the build it replaced is not recorded.
+When such a run is newer than the one `rollback` would undo, or no run is recorded, `rollback` refuses with exit status 1, names the run's folder, quotes the last rename in its log and says how to go back by name.
+A switch still under way has no `result.json` either: `rollback` then refuses with exit status 2 and says to wait for it.
+An older run that was cut off changes nothing, so `rollback` works again after the next switch that leaves its new bundle live.
 
 ### The gap between switches
 
@@ -164,6 +168,7 @@ It counts from `.switch/last-finished` in the app folder, which every switch or 
 The switch is symmetric: `switch Infinitary-<older version>.app` swaps back, and `rollback` names the bundle the last switch replaced for you, also when that switch ended `failed` with v2 still live.
 Both go through the same verification, saved-data check and load-run check, so a rollback after v2 changed the format is refused with the reason, not started.
 Only `rollback` skips the gap: `switch` back to the older bundle within `--min-gap` of the last switch needs `--force`.
+The command a `failed` switch prints for going back, and the one a refused `rollback` prints, already carry it.
 
 ### Restoring the copy
 

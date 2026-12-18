@@ -39,8 +39,10 @@
 # (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
 # also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
-# is never held back by the gap. The first-start order is: agents, then the answer probe, and only
-# then the window, so the window cannot take over the home from a run agent still starting.
+# is never held back by the gap, and refuses when a newer switch was cut off before it wrote its
+# result, since what that one replaced is not recorded. The first-start order is: agents, then the
+# answer probe, and only then the window, so the window cannot take over the home from a run agent
+# still starting.
 # The script prints paths, versions and counts, never a file's contents.
 set -euo pipefail
 
@@ -403,6 +405,37 @@ last_swap() {
   echo "$found"
 }
 
+# The newest run that started (it has a log) and has no result, unless it last acted before <since>.
+# Its log's last write stands in for the finish it never recorded; the time in its folder's name is
+# local, so it repeats an hour when the clocks go back.
+last_unrecorded() { # last_unrecorded <since, in finishedAt's form>
+  local dir at newest="$1" found=""
+  for dir in "$SWITCH_DIR"/*/; do
+    dir="${dir%/}"
+    if [[ ! -f "$dir/switch.log" || -f "$dir/result.json" ]]; then continue; fi
+    at="$(TZ=UTC /usr/bin/stat -f %Sm -t %Y-%m-%dT%H:%M:%SZ "$dir/switch.log")"
+    if [[ ! "$at" < "$newest" ]]; then newest="$at"; found="$dir"; fi
+  done
+  echo "$found"
+}
+
+# A switch still under way has no result either. The lock alone misses a job that is still verifying
+# its bundle, which it does before it takes the lock; that job's command line names its run folder.
+still_running() { # still_running <run dir>
+  local pid
+  pid="$(cat "$SWITCH_DIR/lock/pid" 2>/dev/null || true)"
+  if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then return 0; fi
+  [[ -n "$(ps -axo command= | awk -v c="/bin/bash $1/app-switch.sh " 'index($0, c) == 1')" ]]
+}
+
+# An older record would name the build some earlier switch replaced, so nothing is guessed from it.
+refuse_unrecorded() { # refuse_unrecorded <run dir>
+  local renamed
+  if still_running "$1"; then fail "a switch is still running ($1 has no result yet); run rollback again once it has ended" 2; fi
+  renamed="$(sed -n 's/^app-switch: renamed: //p' "$1/switch.log" | tail -1)"
+  fail "the switch in $1 was cut off before it wrote its result, so the build it replaced, if any, is not recorded, and rollback never guesses it from an older switch; ${renamed:+its log last says: $renamed; }go back by name instead, from outside the app, with: scripts/app-switch.sh switch '$SIDE_DIR/<build>.app' --force" 1
+}
+
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
   RESULT_REASON="$2"
@@ -586,7 +619,7 @@ engine() { # the switch, in this process
   switch_once "$target" "$aside" || rc=$?
   if [[ "$rc" -eq 2 ]]; then
     RESULT_NOTE="The new bundle may still be running."
-    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; switch back by hand with scripts/app-switch.sh switch '$aside' from outside the app, or look at its logs"
+    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; look at its logs, or switch back by hand from outside the app with: scripts/app-switch.sh switch '$aside' --force"
   fi
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."
@@ -749,9 +782,11 @@ follow_job() { # follow_job <run dir> <label>
 }
 
 cmd_switch() {
-  local target v1_version swap
+  local target v1_version swap unrecorded
   if [[ "$COMMAND" == "rollback" ]]; then
     swap="$(last_swap)"
+    unrecorded="$(last_unrecorded "${swap:+$(result_field "$swap" finishedAt)}")"
+    [[ -z "$unrecorded" ]] || refuse_unrecorded "$unrecorded"
     [[ -n "$swap" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
     target="$(result_field "$swap" replacedBundle)"
     [[ -n "$target" && -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
@@ -796,6 +831,8 @@ cmd_switch() {
   if [[ "$FOREGROUND" -eq 1 ]]; then
     [[ -n "$RUN_DIR" ]] || RUN_DIR="$SWITCH_DIR/$(stamp)-$$"
     mkdir -p "$RUN_DIR"
+    # launchd made the job's log already; by hand, this is what shows a run started if it is cut off.
+    touch "$RUN_DIR/switch.log"
     engine "$target"
   fi
   # By hand or detached the switch is the same one-shot launchd job, so it outlives this shell.

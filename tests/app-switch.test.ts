@@ -11,6 +11,7 @@ import {
   rmSync,
   statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -888,14 +889,17 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.16-fork.3.app"]);
   });
 
-  it("says failed, naming the new bundle as still live, when the switch back cannot stop it", async () => {
+  // Intent (FORK-797): the switch-back command a failed switch prints works at once, inside the
+  // two-hour gap that the failed run itself started, once the processes it says to end are gone.
+  it("says failed, naming the new bundle as still live, when the switch back cannot stop it, and prints a command that goes back at once", async () => {
     const { w, v2 } = setup();
     rmAnswers(v2);
     // The new bundle ignores the quit, so the reverse cannot stop it.
     writeFileSync(join(v2, "Contents/MacOS/Infinitary.ignore-term"), "");
     await ready(w, 3);
 
-    const r = sh(w, ["switch", v2, ...options(w, [...probe, ...facts()])]);
+    const quick = [...probe, ...facts(), "--answer-timeout", "3", "--stop-timeout", "3"];
+    const r = sh(w, ["switch", v2, ...options(w, quick)]);
 
     expect(r.status, r.stderr + r.stdout).toBe(1);
     const result = readResult(w.apps);
@@ -903,6 +907,22 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(String(result.reason)).toContain("Infinitary.app is still 0.8.17-fork.2");
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
     expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
+
+    // Run while these are left, the command would stop at them again, so the message names them first.
+    // It never starts an agent it did not find loaded, so the message keeps the reader from unloading one.
+    expect(String(result.reason)).toContain(
+      "first end by process id what still runs from Infinitary.app",
+    );
+    expect(String(result.reason)).toContain("leave the run and work agents loaded");
+    killFrom(join(w.apps, "Infinitary.app"));
+    const printed = /scripts\/app-switch\.sh switch '[^']+'.*$/.exec(String(result.reason))?.[0];
+    const back = run(
+      "bash",
+      ["-c", `${printed} "$@"`, "_", ...options(w, [...quick, "--min-gap", "2h"])],
+      { ...process.env, HOME: w.home },
+    );
+    expect(back.status, back.stderr + back.stdout).toBe(0);
+    expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.16-fork.3");
   });
 
   // Intent (FORK-793): on Dec 18 a switch from fork.10 to fork.11 ended failed with fork.11 live, and
@@ -987,6 +1007,113 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(refused.stderr).toContain(fork10);
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.18-fork.11");
     expect(marker(fork5)).toBe("0.8.18-fork.5");
+  });
+
+  // Intent (FORK-797): rollback refuses and says why when a newer switch run ended with no result
+  // record, instead of installing the build an earlier switch replaced.
+  it.each([
+    ["its own job", ["--detach"]],
+    ["a run by hand", ["--foreground"]],
+  ])(
+    "refuses to roll back past a switch cut off after its rename, as %s, until a newer switch is recorded",
+    async (_name, how) => {
+      const w = world("0.8.18-fork.2");
+      const live = join(w.apps, "Infinitary.app");
+      const fork1 = join(w.side, "Infinitary-0.8.18-fork.1.app");
+      const fork2 = join(w.side, "Infinitary-0.8.18-fork.2.app");
+      const fork3 = join(w.side, "Infinitary-0.8.18-fork.3.app");
+      makeBundle(fork1, "0.8.18-fork.1");
+      makeBundle(fork3, "0.8.18-fork.3");
+      addAnswers(live);
+      recordRun(w, "20261214-040336-9166", {
+        state: "switched",
+        finishedAt: "2026-12-14T12:04:26Z",
+        to: fork2,
+        replacedBundle: fork1,
+        answered: "yes: v2 answered twice within 120s",
+      });
+      startV1(w, { window: false });
+      await ready(w, 2);
+      const rehearsal = options(w, [...probe, ...facts()]);
+
+      // fork.3 never answers, so the switch is still waiting for it, past its rename, when it is killed.
+      spawn("bash", [script, "switch", fork3, ...how, ...rehearsal, "--answer-timeout", "50"], {
+        detached: true,
+        stdio: "ignore",
+        env: { ...process.env, HOME: w.home },
+      }).unref();
+      await until(() => psFrom(live).length === 2 && marker(live) === "0.8.18-fork.3");
+      const lock = join(w.apps, ".switch/lock/pid");
+      const pid = Number(readFileSync(lock, "utf8"));
+      const during = sh(w, ["rollback", ...rehearsal]);
+      expect(during.status, during.stderr).toBe(2);
+      expect(during.stderr).toContain("still running");
+
+      process.kill(pid, "SIGKILL");
+      await until(() => run("ps", ["-p", String(pid)]).status !== 0);
+      const cutOff = readdirSync(join(w.apps, ".switch")).find(
+        (n) => /^\d{8}-/.test(n) && n !== "20261214-040336-9166",
+      );
+      const running = psFrom(live);
+      const refused = sh(w, ["rollback", ...rehearsal]);
+      expect(refused.status, refused.stdout).toBe(1);
+      expect(refused.stderr).toContain(join(w.apps, ".switch", String(cutOff)));
+      expect(refused.stderr).toContain("cut off before it wrote its result");
+      expect(marker(live)).toBe("0.8.18-fork.3");
+      expect(marker(fork1)).toBe("0.8.18-fork.1");
+      expect(psFrom(live)).toEqual(running);
+
+      expect(sh(w, ["switch", fork2, ...rehearsal]).status).toBe(0);
+      const plan = sh(w, ["rollback", "--dry-run", ...rehearsal]);
+      expect(plan.status, plan.stderr).toBe(0);
+      expect(plan.stdout).toContain(`rolling back to ${fork3},`);
+    },
+  );
+
+  // Intent (FORK-797): the records the Dec 12 switch left, cut off after it renamed fork.4 away, when
+  // rollback would have installed fork.3. That folder is still there and must not block a rollback now.
+  it("names the cut-off run of Dec 12 and what its log says it renamed, and looks past it once later runs are recorded", () => {
+    const w = world("0.8.18-fork.1");
+    const fork3 = join(w.side, "Infinitary-0.8.17-fork.3.app");
+    const later = join(w.side, "Infinitary-0.8.18-fork.1-2.app");
+    makeBundle(fork3, "0.8.17-fork.3");
+    makeBundle(later, "0.8.18-fork.1");
+    recordRun(w, "20261212-123236-23798", {
+      state: "failed",
+      finishedAt: "2026-12-12T20:35:44Z",
+      replacedBundle: fork3,
+      answered: "no: v2 did not answer within 120s",
+    });
+    const cutOff = join(w.apps, ".switch/20261212-164719-41999");
+    mkdirSync(cutOff);
+    const log = join(cutOff, "switch.log");
+    writeFileSync(
+      log,
+      [
+        "app-switch: stopped agent com.getinfinitary.infinitary.work",
+        "app-switch: renamed: Infinitary-0.8.17-fork.4.app is the bundle that ran; Infinitary.app is now 0.8.18-fork.1",
+        "app-switch: started agent com.getinfinitary.infinitary.run",
+        "app-switch: started agent com.getinfinitary.infinitary.work",
+        "app-switch: reopened the window\n",
+      ].join("\n"),
+    );
+    const lastWrite = new Date("2026-12-13T00:47:30Z");
+    utimesSync(log, lastWrite, lastWrite);
+
+    const refused = sh(w, ["rollback", "--dry-run", ...options(w, [...probe, ...facts()])]);
+    expect(refused.status, refused.stdout).toBe(1);
+    expect(refused.stderr).toContain(cutOff);
+    expect(refused.stderr).toContain("Infinitary-0.8.17-fork.4.app is the bundle that ran");
+
+    recordRun(w, "20261212-202603-4974", {
+      state: "switched",
+      finishedAt: "2026-12-13T04:26:27Z",
+      replacedBundle: later,
+      answered: "yes: v2 answered twice within 120s",
+    });
+    const plan = sh(w, ["rollback", "--dry-run", ...options(w, [...probe, ...facts()])]);
+    expect(plan.status, plan.stderr).toBe(0);
+    expect(plan.stdout).toContain(`rolling back to ${later},`);
   });
 
   it("a refusal inside the one-shot job still writes its result and unloads the job, and rollback still finds the last switch", async () => {

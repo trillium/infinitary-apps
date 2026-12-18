@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-rollback-after-cut-off-run",
+      "reason": "The script that switches between two builds refuses to roll back past a switch that was cut off before it recorded a result, and the command a failed switch prints for going back runs at once; it changes nothing in the app a person opens."
+    }
+  ]
+}

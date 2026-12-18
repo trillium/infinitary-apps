@@ -93,7 +93,7 @@ function openSocket(token: string | null): Promise<WebSocket> {
 }
 
 /** The first connection, tried again for a few seconds: the computer may still be starting. */
-async function firstSocket(token: string | null): Promise<WebSocket> {
+async function openWithRetries(token: string | null): Promise<WebSocket> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await openSocket(token);
@@ -101,6 +101,22 @@ async function firstSocket(token: string | null): Promise<WebSocket> {
       if (refusedToken(caught) || attempt >= 7) throw caught;
       await new Promise((resolve) => setTimeout(resolve, 1000));
     }
+  }
+}
+
+/**
+ * The first connection. A key the Mac refuses is tried once more with no key:
+ * a device its check admits needs none, and a kept key may be an earlier run's.
+ * Returns the token the connection used.
+ */
+async function firstSocket(
+  token: string | null,
+): Promise<{ socket: WebSocket; usedToken: string | null }> {
+  try {
+    return { socket: await openWithRetries(token), usedToken: token };
+  } catch (caught) {
+    if (token === null || !refusedToken(caught)) throw caught;
+    return { socket: await openWithRetries(null), usedToken: null };
   }
 }
 
@@ -123,8 +139,14 @@ export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; ref
   return { ok: true };
 }
 
-export async function connectWebBridge(token: string | null, log?: ClientLog): Promise<BridgeIpc> {
-  const socket = await firstSocket(token);
+export async function connectWebBridge(
+  givenToken: string | null,
+  log?: ClientLog,
+): Promise<BridgeIpc & { usedToken: string | null }> {
+  const first = await firstSocket(givenToken);
+  const socket = first.socket;
+  // The token this page's connections use: none when the Mac let the page in without one.
+  const token = first.usedToken;
   const listeners = new Map<string, Set<Handler>>();
   const pending = new Map<
     number,
@@ -162,8 +184,9 @@ export async function connectWebBridge(token: string | null, log?: ClientLog): P
   };
 
   // The page holds state from the old connection, and pushes were missed
-  // while it was away, so a connection that returns reloads the page, which
-  // connects again with the token its tab kept.
+  // while it was away, so a connection that returns reloads the page. A
+  // refused token reloads too: the reload's first connection tries no key
+  // once, or shows the no-link words when the page had none.
   async function comeBack(): Promise<void> {
     for (;;) {
       await new Promise((resolve) => setTimeout(resolve, RETRY_MS));
@@ -173,9 +196,8 @@ export async function connectWebBridge(token: string | null, log?: ClientLog): P
         location.reload();
         return;
       } catch (caught) {
-        // A page with no key that the Mac now refuses reloads to show the no-link words.
         if (refusedToken(caught)) {
-          if (token === null) location.reload();
+          location.reload();
           return;
         }
       }
@@ -199,6 +221,7 @@ export async function connectWebBridge(token: string | null, log?: ClientLog): P
       socket.send(JSON.stringify({ kind: "log", page, entries }));
   });
   return {
+    usedToken: token,
     invoke: (channel, ...args) =>
       new Promise((resolve, reject) => {
         if (channel === "inf:app:open-external") {
@@ -228,7 +251,8 @@ export async function connectWebBridge(token: string | null, log?: ClientLog): P
 /**
  * Gives the page its `window.infinitary` when Electron's preload did not. A
  * link's token wins over the one the tab kept, since a new link follows a new
- * run. On a page with neither it says so and stops.
+ * run. On a page with neither it connects once with no key, which the Mac
+ * admits only from a device its check lets in, and says the no-link words when refused.
  */
 export async function installWebBridge(): Promise<boolean> {
   const linked = tokenFromAddress(location.hash);
@@ -240,8 +264,10 @@ export async function installWebBridge(): Promise<boolean> {
   const log = startClientLog(token ?? "");
   try {
     const ipc = await connectWebBridge(token, log);
+    // A kept token the Mac refused and a keyless connection then admitted is stale: forget it.
+    if (ipc.usedToken) tabStorage.keep(ipc.usedToken);
+    else tabStorage.forget();
     if (token) {
-      tabStorage.keep(token);
       // Kept in the tab, the token leaves the address bar and history.
       history.replaceState(null, "", location.pathname);
     }

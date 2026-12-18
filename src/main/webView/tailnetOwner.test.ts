@@ -1,4 +1,7 @@
+import { chmodSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   keylessPeerFor,
   OWNER_ANSWER_MS,
@@ -7,6 +10,7 @@ import {
   ownerCheck,
   runTailscale,
   type TailscaleRun,
+  tailscaleCli,
 } from "./tailnetOwner";
 
 /** The shape `tailscale status --json` answers, trimmed to what the check reads. */
@@ -145,5 +149,46 @@ describe("the keyless switch in front of the check", () => {
     const check = vi.fn(async () => true);
     expect(await keylessPeerFor(() => false, check)("100.64.0.9")).toBe(false);
     expect(check).not.toHaveBeenCalled();
+  });
+});
+
+describe("the owner check's shared asks", () => {
+  it("starts one pair of commands for asks that arrive while one is running", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const run = vi.fn<TailscaleRun>((_cli, args) =>
+      args[0] === "status"
+        ? Promise.resolve(JSON.stringify(status))
+        : gate.then(() => JSON.stringify(ownDevice)),
+    );
+    const check = ownerCheck({ cli: () => "/fake/tailscale", run, now: () => 0 });
+    const asks = [check("100.64.0.9"), check("100.64.0.9"), check("100.64.0.9")];
+    await vi.waitFor(() => expect(run).toHaveBeenCalledTimes(2));
+    release();
+    expect(await Promise.all(asks)).toEqual([true, true, true]);
+    expect(run).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("the command's environment", () => {
+  it("passes TAILSCALE_BE_CLI=1 to the command, so the Mac app answers as a command", async () => {
+    const out = await runTailscale("/usr/bin/env", []);
+    expect(out.split("\n")).toContain("TAILSCALE_BE_CLI=1");
+  });
+});
+
+describe("finding the command line", () => {
+  it("finds nothing on an empty search path, so every device is refused", () => {
+    expect(tailscaleCli({ PATH: "" }, "linux")).toBeNull();
+  });
+
+  it("finds the program on the search path", () => {
+    const dir = scratchDir("tailscale-cli-");
+    const program = join(dir, "tailscale");
+    writeFileSync(program, "#!/bin/sh\n");
+    chmodSync(program, 0o755);
+    expect(tailscaleCli({ PATH: dir }, "linux")).toBe(program);
   });
 });

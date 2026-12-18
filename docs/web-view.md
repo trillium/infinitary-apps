@@ -27,7 +27,7 @@ Turning it off closes it, and every open page is dropped.
 The choice is saved in `<user data>/web-view.json` (`{"on": true, "keyless": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
 Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off refuses every keyless device at once, with the running links unchanged.
 The run token changes at every start, so the links change too; the section reads them again after each change.
-`inf:webview:state` and `inf:webview:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
+`inf:webview:state`, `inf:webview:set` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
 
 ## The link
 

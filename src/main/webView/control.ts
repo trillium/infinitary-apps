@@ -52,11 +52,23 @@ export type WebViewControlOptions = {
   log?: (line: string) => void;
 };
 
+/**
+ * The saved choice. A file that is not there is the default; a file there that
+ * cannot be read or parsed is off, keyless devices too, since every doubt refuses.
+ */
 function readSaved(file: string): SavedWebView {
+  let text: string;
   try {
-    return savedWebViewSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+    text = readFileSync(file, "utf8");
+  } catch (caught) {
+    return (caught as NodeJS.ErrnoException).code === "ENOENT"
+      ? DEFAULT_SAVED_WEB_VIEW
+      : { on: false, keyless: false };
+  }
+  try {
+    return savedWebViewSchema.parse(JSON.parse(text));
   } catch {
-    return DEFAULT_SAVED_WEB_VIEW;
+    return { on: false, keyless: false };
   }
 }
 
@@ -162,6 +174,8 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
     setKeyless: (on) =>
       later(async () => {
         save({ ...saved, keyless: on });
+        // Pages already let in with no key are dropped at once when the switch goes off.
+        if (!on) running?.dropKeyless();
         return state();
       }),
     close: () =>

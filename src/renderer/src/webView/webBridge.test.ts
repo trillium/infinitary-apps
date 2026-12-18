@@ -1,4 +1,8 @@
-import { WEB_VIEW_NO_LINK_WORDS, WEB_VIEW_SOCKET_PATH } from "@shared/webView";
+import {
+  WEB_VIEW_NO_LINK_WORDS,
+  WEB_VIEW_REFUSED_WORDS,
+  WEB_VIEW_SOCKET_PATH,
+} from "@shared/webView";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { connectWebBridge, installWebBridge, openInThisBrowser } from "./webBridge";
 
@@ -94,5 +98,70 @@ describe("a page with no link and no key", () => {
     expect(JSON.parse(socket.sent[0] as string)).toEqual({ kind: "hello" });
     socket.onmessage?.({ data: JSON.stringify({ kind: "welcome" }) });
     await expect(connected).resolves.toBeDefined();
+  });
+});
+
+// Source: FORK-804's finding on a stale key: a kept token the Mac refuses is tried once with no key.
+describe("a page with a key the Mac refuses", () => {
+  const root = { textContent: "" };
+  const KEPT = "infinitary-web-view-token";
+  let stored: Map<string, string>;
+  beforeEach(() => {
+    FakeSocket.instances = [];
+    stored = new Map([[KEPT, "stale"]]);
+    vi.stubGlobal("WebSocket", FakeSocket);
+    vi.stubGlobal("location", {
+      hash: "",
+      host: "ultra:47624",
+      protocol: "http:",
+      pathname: "/",
+      reload: vi.fn(),
+    });
+    vi.stubGlobal("history", { replaceState: vi.fn() });
+    vi.stubGlobal("document", {
+      getElementById: () => root,
+      documentElement: { setAttribute: vi.fn() },
+    });
+    vi.stubGlobal("window", {
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      sessionStorage: {
+        getItem: (key: string) => stored.get(key) ?? null,
+        setItem: (key: string, value: string) => void stored.set(key, value),
+        removeItem: (key: string) => void stored.delete(key),
+      },
+    });
+    root.textContent = "";
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("tries no key once, and forgets the stale key when the Mac lets the device in", async () => {
+    const page = installWebBridge();
+    const refused = FakeSocket.instances[0] as FakeSocket;
+    refused.readyState = FakeSocket.OPEN;
+    refused.onopen?.();
+    expect(JSON.parse(refused.sent[0] as string)).toEqual({ kind: "hello", token: "stale" });
+    refused.onclose?.({ code: 4401 });
+    await vi.waitFor(() => expect(FakeSocket.instances.length).toBe(2));
+    const retried = FakeSocket.instances[1] as FakeSocket;
+    retried.readyState = FakeSocket.OPEN;
+    retried.onopen?.();
+    expect(JSON.parse(retried.sent[0] as string)).toEqual({ kind: "hello" });
+    retried.onmessage?.({ data: JSON.stringify({ kind: "welcome" }) });
+    expect(await page).toBe(true);
+    expect(stored.has(KEPT)).toBe(false);
+  });
+
+  it("shows the refused words when no key is admitted either", async () => {
+    const page = installWebBridge();
+    const refused = FakeSocket.instances[0] as FakeSocket;
+    refused.readyState = FakeSocket.OPEN;
+    refused.onopen?.();
+    refused.onclose?.({ code: 4401 });
+    await vi.waitFor(() => expect(FakeSocket.instances.length).toBe(2));
+    (FakeSocket.instances[1] as FakeSocket).onclose?.({ code: 4401 });
+    expect(await page).toBe(false);
+    expect(root.textContent).toBe(WEB_VIEW_REFUSED_WORDS);
+    expect(stored.has(KEPT)).toBe(false);
   });
 });

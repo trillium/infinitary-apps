@@ -13,6 +13,7 @@ import { terminalCode } from "../linkCommand";
 import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
   hostIsOurs,
+  keylessAdmitted,
   linkAnswerWithCode,
   onTailnet,
   peerIsOurs,
@@ -947,6 +948,32 @@ describe("a page with no key", () => {
     },
   );
 
+  // Turning the switch off drops a page already let in with no key; a page opened with the key stays.
+  it.skipIf(tailnet === undefined)(
+    "drops a page let in with no key when dropKeyless runs, and keeps a keyed page",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true },
+      );
+      const keyed = connect(web);
+      await opened(keyed);
+      keyed.send(JSON.stringify({ kind: "hello", token: "secret-token" }));
+      expect(await next(keyed)).toEqual({ kind: "welcome" });
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const dropped = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(dropped);
+      dropped.send(JSON.stringify({ kind: "hello" }));
+      expect(await next(dropped)).toEqual({ kind: "welcome" });
+      const code = closedWith(dropped);
+      web.dropKeyless();
+      expect(await code).toBe(4401);
+      expect(keyed.readyState).toBe(WebSocket.OPEN);
+    },
+  );
+
   it.skipIf(tailnet === undefined)(
     "closes the keyless hello from a tailnet device when the check refuses it",
     async () => {
@@ -964,4 +991,34 @@ describe("a page with no key", () => {
       expect(await code).toBe(4401);
     },
   );
+});
+
+describe("the keyless decision, without a tailnet", () => {
+  const yes = async () => true;
+
+  it("refuses a keyless hello from a non-tailnet address, and asks no check", async () => {
+    const check = vi.fn(yes);
+    expect(await keylessAdmitted("203.0.113.7", check)).toBe(false);
+    expect(await keylessAdmitted("127.0.0.1", check)).toBe(false);
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("lets a tailnet address in only when the check says yes", async () => {
+    expect(await keylessAdmitted("100.64.0.9", yes)).toBe(true);
+    expect(await keylessAdmitted("100.64.0.9", async () => false)).toBe(false);
+  });
+
+  it("refuses when the check throws", async () => {
+    expect(
+      await keylessAdmitted("100.64.0.9", async () => {
+        throw new Error("the command failed");
+      }),
+    ).toBe(false);
+  });
+
+  it("reads an IPv4-mapped IPv6 tailnet address as the plain address the check names", async () => {
+    const check = vi.fn(yes);
+    expect(await keylessAdmitted("::ffff:100.64.0.9", check)).toBe(true);
+    expect(check).toHaveBeenCalledWith("100.64.0.9");
+  });
 });

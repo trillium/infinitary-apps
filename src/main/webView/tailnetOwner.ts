@@ -1,13 +1,15 @@
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { hostEnv } from "@core/hostEnv";
+import { hostPlatform } from "@core/platform";
+import { findOnPath, isExecutable } from "@core/userBin";
 
 /**
  * Whether a tailnet device is one the captain signs in to Tailscale as: the
  * same Tailscale user as this Mac, and no tags (docs/web-view.md, "Who gets
  * in"). The web view lets such a device open its page with no key.
  *
- * It asks the Tailscale app's own command line, through a child process with
+ * It asks Tailscale's own command line, through a child process with
  * `hostEnv()`. Every doubt refuses: no command, a command that fails or runs
  * past the time limit, an answer that does not read, or a device it does not
  * name.
@@ -25,27 +27,44 @@ export type TailscaleRun = (cli: string, args: string[]) => Promise<string>;
 export type OwnerCheck = (address: string) => Promise<boolean>;
 
 /**
- * The places the Tailscale command line lives on macOS: the Tailscale app's
- * own program first, then a Homebrew or a standard install.
+ * The Tailscale command line this computer has: the program on the search
+ * path first, then where the Mac app and Windows install theirs. Null when
+ * none is installed, which refuses every device.
  */
-const CLI_PATHS = [
-  "/Applications/Tailscale.app/Contents/MacOS/Tailscale",
-  "/opt/homebrew/bin/tailscale",
-  "/usr/local/bin/tailscale",
-];
-
-/** The first Tailscale command line on this Mac, or null when none is installed. */
-export function tailscaleCli(exists: (path: string) => boolean = existsSync): string | null {
-  return CLI_PATHS.find((path) => exists(path)) ?? null;
+export function tailscaleCli(
+  env: NodeJS.ProcessEnv = process.env,
+  platform: NodeJS.Platform = hostPlatform(),
+): string | null {
+  const onPath = findOnPath(platform === "win32" ? "tailscale.exe" : "tailscale", env);
+  if (onPath) return onPath;
+  const installed =
+    platform === "darwin"
+      ? ["/Applications/Tailscale.app/Contents/MacOS/Tailscale"]
+      : platform === "win32"
+        ? [
+            // i18n-exempt: the Windows install folder names, not words a person reads
+            join(env.ProgramFiles ?? "C:\\Program Files", "Tailscale", "tailscale.exe"),
+          ]
+        : [];
+  return installed.find((path) => isExecutable(path)) ?? null;
 }
 
-/** Runs a Tailscale command with `hostEnv()` and the time limit, as a child process. */
+/**
+ * Runs a Tailscale command with `hostEnv()` and the time limit, as a child
+ * process. `TAILSCALE_BE_CLI=1` makes the Tailscale app's own program answer
+ * as a command: without it, launched from the Dock or at login, it opens its
+ * window and answers nothing.
+ */
 export const runTailscale: TailscaleRun = (cli, args) =>
   new Promise((resolve, reject) => {
     execFile(
       cli,
       args,
-      { env: hostEnv(), timeout: OWNER_COMMAND_MS, maxBuffer: 4 * 1024 * 1024 },
+      {
+        env: hostEnv({ TAILSCALE_BE_CLI: "1" }),
+        timeout: OWNER_COMMAND_MS,
+        maxBuffer: 4 * 1024 * 1024,
+      },
       (error, stdout) => (error ? reject(error) : resolve(stdout)),
     );
   });
@@ -93,8 +112,9 @@ export function keylessPeerFor(keyless: () => boolean, check: OwnerCheck): Owner
 
 /**
  * The owner check for this Mac. A definitive answer stands for a minute per
- * address; a command that fails is a no and is asked again at once, so a
- * slow command never stands for a minute.
+ * address. While one address is being asked, every other ask for it waits on
+ * that same answer, so a flood of hellos starts one pair of commands, not one
+ * pair each. A command that fails is a no and is not kept.
  */
 export function ownerCheck(
   options: { cli?: () => string | null; run?: TailscaleRun; now?: () => number } = {},
@@ -103,11 +123,9 @@ export function ownerCheck(
   const run = options.run ?? runTailscale;
   const now = options.now ?? Date.now;
   const answers = new Map<string, { yes: boolean; at: number }>();
-  return async (address) => {
-    const known = answers.get(address);
-    if (known && now() - known.at < OWNER_ANSWER_MS) return known.yes;
-    const program = cli();
-    if (!program) return false;
+  const asking = new Map<string, Promise<boolean>>();
+
+  async function ask(address: string, program: string): Promise<boolean> {
     let yes: boolean;
     try {
       const status: unknown = JSON.parse(await run(program, ["status", "--json"]));
@@ -118,5 +136,17 @@ export function ownerCheck(
     }
     answers.set(address, { yes, at: now() });
     return yes;
+  }
+
+  return (address) => {
+    const known = answers.get(address);
+    if (known && now() - known.at < OWNER_ANSWER_MS) return Promise.resolve(known.yes);
+    const waiting = asking.get(address);
+    if (waiting) return waiting;
+    const program = cli();
+    if (!program) return Promise.resolve(false);
+    const answer = ask(address, program).finally(() => asking.delete(address));
+    asking.set(address, answer);
+    return answer;
   };
 }

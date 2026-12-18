@@ -6,10 +6,13 @@ import { createWebViewControl } from "./control";
 import { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 
-function fakeWeb(setting: string): WebView & { closed: boolean; setting: string } {
+function fakeWeb(
+  setting: string,
+): WebView & { closed: boolean; setting: string; droppedKeyless?: number } {
   const web = {
     setting,
     closed: false,
+    droppedKeyless: undefined as number | undefined,
     addresses: ["127.0.0.1:47624", "100.101.102.103:47624"],
     links: ["http://127.0.0.1:47624/#token=a", "http://100.101.102.103:47624/#token=a"],
     phoneLink: "http://100.101.102.103:47624/#token=a",
@@ -17,6 +20,9 @@ function fakeWeb(setting: string): WebView & { closed: boolean; setting: string 
     reach: "watch" as const,
     clientLogs: () => [],
     activePage: () => undefined,
+    dropKeyless() {
+      web.droppedKeyless = (web.droppedKeyless ?? 0) + 1;
+    },
     async close() {
       web.closed = true;
     },
@@ -182,6 +188,36 @@ describe("the keyless switch under the web view", () => {
     const before = control.state().links;
     await control.setKeyless(false);
     expect(control.state().links).toEqual(before);
+  });
+
+  it("drops the pages let in with no key at once when it is turned off", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    const started: ReturnType<typeof fakeWeb>[] = [];
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      start: async (setting) => {
+        const web = fakeWeb(setting);
+        started.push(web);
+        return web;
+      },
+    });
+    await control.set(true);
+    await control.setKeyless(true);
+    expect(started[0]?.droppedKeyless).toBeUndefined();
+    await control.setKeyless(false);
+    expect(started[0]?.droppedKeyless).toBe(1);
+  });
+
+  it("reads a file that cannot be parsed as off, keyless devices too", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    writeFileSync(file, "{ not json");
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      start: async (setting) => fakeWeb(setting),
+    });
+    expect(control.state()).toMatchObject({ on: false, keyless: false });
   });
 
   it("reads a file from before the switch as on", async () => {

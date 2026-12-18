@@ -2399,6 +2399,7 @@
   {"said":{"m":"panelChangeAutomationEdit"},"words":"Write or change an automation"},
   {"said":{"m":"panelChangeAutomationPauseAll"},"words":"Pause every automation"},
   {"said":{"m":"panelChangeAutomationState"},"words":"Pause or resume an automation"},
+  {"said":{"m":"panelChangeCardExport"},"words":"Let agents export a card as a page"},
   {"said":{"m":"panelChangeCardSize"},"words":"Card size"},
   {"said":{"m":"panelChangeCopyStop"},"words":"Stop keeping a copy on another computer"},
   {"said":{"m":"panelChangeCostLimit"},"words":"When a task asks before it spends more"},

@@ -3470,6 +3470,7 @@
     <string name="panelChangeAutomationEdit">كتابة أتمتة أو تغييرها</string>
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
+    <string name="panelChangeCardExport">السماح للوكلاء بتصدير بطاقة كصفحة</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
     <string name="panelChangeCostLimit">متى تسأل المهمة قبل أن تنفق أكثر</string>

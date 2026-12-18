@@ -2644,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Écrire ou modifier une automatisation";
 "panelChangeAutomationPauseAll" = "Mettre en pause toutes les automatisations";
 "panelChangeAutomationState" = "Mettre en pause ou reprendre une automatisation";
+"panelChangeCardExport" = "Laisser les agents exporter une carte en page";
 "panelChangeCardSize" = "Taille des cartes";
 "panelChangeCopyStop" = "Arrêter de garder une copie sur un autre ordinateur";
 "panelChangeCostLimit" = "Quand une tâche demande avant de dépenser plus";

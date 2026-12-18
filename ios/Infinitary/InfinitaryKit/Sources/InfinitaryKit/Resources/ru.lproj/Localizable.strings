@@ -2644,6 +2644,7 @@
 "panelChangeAutomationEdit" = "Написать или изменить автоматизацию";
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
+"panelChangeCardExport" = "Разрешить агентам экспортировать карточку как страницу";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
 "panelChangeCostLimit" = "Когда задача спрашивает, прежде чем потратить больше";

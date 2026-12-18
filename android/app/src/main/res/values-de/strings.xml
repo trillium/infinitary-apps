@@ -3058,6 +3058,7 @@
     <string name="panelChangeAutomationEdit">Automatisierung schreiben oder ändern</string>
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
+    <string name="panelChangeCardExport">Agenten dürfen eine Karte als Seite exportieren</string>
     <string name="panelChangeCardSize">Kartengröße</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
     <string name="panelChangeCostLimit">Wann eine Aufgabe fragt, bevor sie mehr ausgibt</string>

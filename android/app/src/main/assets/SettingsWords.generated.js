@@ -23381,6 +23381,135 @@ ${events}` : prompt;
     const off = usable.length - on;
     return off > 0 ? `${on} on · ${off} off` : `${on} on`;
   }
+  const REFERENCED_FILE_MAX_BYTES = 1024 * 1024 * 1024;
+  const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
+  function hasControlChars(value) {
+    for (let i = 0; i < value.length; i++) {
+      const code = value.charCodeAt(i);
+      if (code < 32 || code === 127) return true;
+    }
+    return false;
+  }
+  strictObject({
+    id: string().min(1).max(64),
+    kind: _enum(["image"]),
+    name: string().max(120),
+    mimeType: _enum(IMAGE_TYPES),
+    bytes: number().int().nonnegative(),
+    sha256: string().length(64),
+    /** The copy's path relative to the attachments folder: `<message id>/<file>`. */
+    file: string().min(1).max(200)
+  });
+  discriminatedUnion("kind", [
+    strictObject({
+      kind: literal("file"),
+      name: string().max(120),
+      path: string().min(1).max(4096),
+      bytes: number().int().nonnegative(),
+      sha256: string().length(64)
+    }),
+    strictObject({
+      kind: literal("reference"),
+      name: string().max(120),
+      path: string().min(1).max(4096).refine((value) => !hasControlChars(value)),
+      bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
+      sha256: string().length(64),
+      /** Display name of the computer where the file stays (e.g. "home" or a paired computer's name). */
+      computer: string().min(1).max(128),
+      /** Machine id (`local` or paired device id) of the computer where the file stays. */
+      computerId: string().min(1).max(128).optional()
+    })
+  ]);
+  discriminatedUnion("kind", [
+    object({
+      kind: literal("regular"),
+      path: string().min(1).max(4096),
+      bytes: number().int().nonnegative().optional(),
+      sha256: string().length(64).optional()
+    }),
+    object({ kind: literal("no-path") }),
+    /** A folder, with its path: the main message box offers it as a project (docs/composer.md, "Files"). */
+    object({ kind: literal("folder"), path: string().min(1).max(4096).optional() }),
+    object({ kind: literal("shortcut") }),
+    object({ kind: literal("other") })
+  ]);
+  discriminatedUnion("kind", [
+    object({
+      kind: literal("image"),
+      name: string().max(120),
+      mimeType: _enum(IMAGE_TYPES),
+      data: _instanceof(Uint8Array)
+    }),
+    object({
+      kind: literal("text"),
+      name: string().max(120),
+      data: _instanceof(Uint8Array)
+    }),
+    /** A non-text file, or text over 5 MB / not strict UTF-8, up to 25 MB: carried as a chip. */
+    object({
+      kind: literal("file"),
+      name: string().max(120),
+      data: _instanceof(Uint8Array),
+      path: string().min(1).max(4096).optional()
+    }),
+    /** A non-picture file over 25 MB up to 1 GB: stays on its computer and is copied later by reference. */
+    object({
+      kind: literal("reference"),
+      name: string().max(120),
+      path: string().min(1).max(4096),
+      bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
+      sha256: string().length(64)
+    }),
+    /** A non-picture file over 1 GB: too large for a crewmate to copy. */
+    object({ kind: literal("over-limit"), name: string().max(120) }),
+    /** Legacy unsupported path fallback. */
+    object({
+      kind: literal("unsupported"),
+      name: string().max(120),
+      path: string().min(1).max(4096)
+    }),
+    object({ kind: literal("too-big"), name: string().max(120) }),
+    object({ kind: literal("folder"), name: string().max(120) }),
+    object({ kind: literal("shortcut"), name: string().max(120) }),
+    object({ kind: literal("unreadable"), name: string().max(120) })
+  ]);
+  const sentPictureOwnerSchema = discriminatedUnion("kind", [
+    strictObject({ kind: literal("ask"), id: string().min(1).max(64) }),
+    strictObject({ kind: literal("card-message"), id: number().int().positive() }),
+    strictObject({ kind: literal("choice"), id: number().int().positive() }),
+    strictObject({ kind: literal("steer"), id: number().int().positive() })
+  ]);
+  const sentPictureSchema = object({
+    id: string(),
+    name: string(),
+    mimeType: _enum(IMAGE_TYPES),
+    bytes: number().int().nonnegative()
+  });
+  object({
+    owner: sentPictureOwnerSchema,
+    pictures: array(sentPictureSchema).min(1)
+  });
+  discriminatedUnion("state", [
+    object({
+      state: literal("ready"),
+      mimeType: _enum(IMAGE_TYPES),
+      /** The picture's bytes, base64. */
+      data: string()
+    }),
+    object({ state: literal("gone") }),
+    object({ state: literal("changed") })
+  ]);
+  const sentFileSchema = object({
+    name: string().max(120),
+    bytes: number().int().nonnegative(),
+    /** Text pasted into the message box with no file name, which a view calls pasted text. */
+    pasted: literal(true).optional()
+  });
+  const sentFilesSchema = array(sentFileSchema).min(1);
+  const sentLineFields = {
+    files: sentFilesSchema.optional(),
+    words: string().optional()
+  };
   const deviceMakeSchema = _enum(["link", "command", "user-command"]);
   const FSEVENTSD_RESTART_OP = "restart-fseventsd";
   const FSEVENTSD_AUTO_RESTART_OP = "restart-fseventsd-automatic";
@@ -23568,135 +23697,6 @@ ${events}` : prompt;
     requestWriteEffectSchema,
     openEffectSchema
   ]);
-  const REFERENCED_FILE_MAX_BYTES = 1024 * 1024 * 1024;
-  const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
-  function hasControlChars(value) {
-    for (let i = 0; i < value.length; i++) {
-      const code = value.charCodeAt(i);
-      if (code < 32 || code === 127) return true;
-    }
-    return false;
-  }
-  strictObject({
-    id: string().min(1).max(64),
-    kind: _enum(["image"]),
-    name: string().max(120),
-    mimeType: _enum(IMAGE_TYPES),
-    bytes: number().int().nonnegative(),
-    sha256: string().length(64),
-    /** The copy's path relative to the attachments folder: `<message id>/<file>`. */
-    file: string().min(1).max(200)
-  });
-  discriminatedUnion("kind", [
-    strictObject({
-      kind: literal("file"),
-      name: string().max(120),
-      path: string().min(1).max(4096),
-      bytes: number().int().nonnegative(),
-      sha256: string().length(64)
-    }),
-    strictObject({
-      kind: literal("reference"),
-      name: string().max(120),
-      path: string().min(1).max(4096).refine((value) => !hasControlChars(value)),
-      bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
-      sha256: string().length(64),
-      /** Display name of the computer where the file stays (e.g. "home" or a paired computer's name). */
-      computer: string().min(1).max(128),
-      /** Machine id (`local` or paired device id) of the computer where the file stays. */
-      computerId: string().min(1).max(128).optional()
-    })
-  ]);
-  discriminatedUnion("kind", [
-    object({
-      kind: literal("regular"),
-      path: string().min(1).max(4096),
-      bytes: number().int().nonnegative().optional(),
-      sha256: string().length(64).optional()
-    }),
-    object({ kind: literal("no-path") }),
-    /** A folder, with its path: the main message box offers it as a project (docs/composer.md, "Files"). */
-    object({ kind: literal("folder"), path: string().min(1).max(4096).optional() }),
-    object({ kind: literal("shortcut") }),
-    object({ kind: literal("other") })
-  ]);
-  discriminatedUnion("kind", [
-    object({
-      kind: literal("image"),
-      name: string().max(120),
-      mimeType: _enum(IMAGE_TYPES),
-      data: _instanceof(Uint8Array)
-    }),
-    object({
-      kind: literal("text"),
-      name: string().max(120),
-      data: _instanceof(Uint8Array)
-    }),
-    /** A non-text file, or text over 5 MB / not strict UTF-8, up to 25 MB: carried as a chip. */
-    object({
-      kind: literal("file"),
-      name: string().max(120),
-      data: _instanceof(Uint8Array),
-      path: string().min(1).max(4096).optional()
-    }),
-    /** A non-picture file over 25 MB up to 1 GB: stays on its computer and is copied later by reference. */
-    object({
-      kind: literal("reference"),
-      name: string().max(120),
-      path: string().min(1).max(4096),
-      bytes: number().int().positive().max(REFERENCED_FILE_MAX_BYTES),
-      sha256: string().length(64)
-    }),
-    /** A non-picture file over 1 GB: too large for a crewmate to copy. */
-    object({ kind: literal("over-limit"), name: string().max(120) }),
-    /** Legacy unsupported path fallback. */
-    object({
-      kind: literal("unsupported"),
-      name: string().max(120),
-      path: string().min(1).max(4096)
-    }),
-    object({ kind: literal("too-big"), name: string().max(120) }),
-    object({ kind: literal("folder"), name: string().max(120) }),
-    object({ kind: literal("shortcut"), name: string().max(120) }),
-    object({ kind: literal("unreadable"), name: string().max(120) })
-  ]);
-  const sentPictureOwnerSchema = discriminatedUnion("kind", [
-    strictObject({ kind: literal("ask"), id: string().min(1).max(64) }),
-    strictObject({ kind: literal("card-message"), id: number().int().positive() }),
-    strictObject({ kind: literal("choice"), id: number().int().positive() }),
-    strictObject({ kind: literal("steer"), id: number().int().positive() })
-  ]);
-  const sentPictureSchema = object({
-    id: string(),
-    name: string(),
-    mimeType: _enum(IMAGE_TYPES),
-    bytes: number().int().nonnegative()
-  });
-  object({
-    owner: sentPictureOwnerSchema,
-    pictures: array(sentPictureSchema).min(1)
-  });
-  discriminatedUnion("state", [
-    object({
-      state: literal("ready"),
-      mimeType: _enum(IMAGE_TYPES),
-      /** The picture's bytes, base64. */
-      data: string()
-    }),
-    object({ state: literal("gone") }),
-    object({ state: literal("changed") })
-  ]);
-  const sentFileSchema = object({
-    name: string().max(120),
-    bytes: number().int().nonnegative(),
-    /** Text pasted into the message box with no file name, which a view calls pasted text. */
-    pasted: literal(true).optional()
-  });
-  const sentFilesSchema = array(sentFileSchema).min(1);
-  const sentLineFields = {
-    files: sentFilesSchema.optional(),
-    words: string().optional()
-  };
   const REPLY_EMOTES = ["nod", "salute", "tick", "tuck", "aww"];
   const FIRSTMATE_EMOTES = [
     "greet",

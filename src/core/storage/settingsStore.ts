@@ -926,7 +926,7 @@ export class SettingsStore {
     this.set("dictation", setting);
   }
 
-  /** Settings → Keyboard's Cursorless group; a row this build cannot read is VS Code's defaults, off. */
+  /** Settings → Keyboard's Cursorless group; a row this build cannot read is the shipped defaults, on. */
   getHats(): HatsSettings {
     const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
     return parsed.success ? parsed.data : { ...DEFAULT_HATS };

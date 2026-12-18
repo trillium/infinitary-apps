@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@ đã đăng nhập vào %1$@.";
 "feedComputerWorkOff" = "%1$@ không nhận công việc mới.%2$@";
 "feedComputerWorkOn" = "%1$@ có thể nhận công việc trở lại.%2$@";
+"feedConnectorAllowedEverything" = "Đã cho %1$@ làm mọi việc, kể cả các loại thêm về sau";
+"feedConnectorAllowedKinds" = "Đã cho %2$@ nhấn %1$@";
 "feedContainerFinished" = "Xong: mọi mục bên dưới đã hoàn tất";
 "feedContainerStopped" = "Đã dừng: không có mục nào bên dưới tiếp tục";
 "feedCrewActionsAskFirst" = "“Thao tác của thủy thủ đoàn” đang là “Hỏi trước”, nên thủy thủ này không thể chạy lệnh hay sửa tệp cho đến khi “Thao tác của thủy thủ đoàn” là “Toàn quyền” hoặc “Rà soát tự động”";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "Nó có thể bấm, theo đúng lời của chính nó";
 "settingsConnectorCardTitle" = "Cho phép %1$@ dùng Infinitary?";
 "settingsConnectorClientOf" = "Máy khách của %1$@: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$@. Không bấm sự đồng ý nào.";
+"settingsConnectorEverything" = "Cho phép tất cả";
+"settingsConnectorEverythingNote" = "Cho phép tất cả để %1$@, và mọi chương trình kết nối dưới tên đó, nhấn mọi nút, kể cả Hợp nhất và chi tiêu, và cho chương trình khác vào, kể cả các loại thêm về sau. Bỏ chọn một ô trong Cài đặt, Tích hợp sẽ kết thúc việc này.";
 "settingsConnectorGrants" = "Có thể bấm: %1$@";
 "settingsConnectorIntro" = "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.";
 "settingsConnectorKindAccount" = "Đổi tài khoản hoặc đăng nhập lại";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "Tạm dừng";
 "settingsConnectorPaused" = "Đã tạm dừng";
 "settingsConnectorPick" = "Muốn bấm %2$@, cần quyền %1$@";
+"settingsConnectorPressAllowKind" = "Cho phép loại này";
+"settingsConnectorPressIntro" = "%3$@ đã thử nhấn %1$@ trên %2$@ và bị từ chối, vì chưa có quyền cho việc đó.";
+"settingsConnectorPressMissing" = "Còn thiếu sự đồng ý để nhấn:";
+"settingsConnectorPressRepeat" = "Chưa nhấn gì cả. Khi bạn cho phép, %1$@ sẽ tự nhấn lại nút.";
+"settingsConnectorPressTitle" = "Cho %2$@ nhấn %1$@?";
 "settingsConnectorProject" = "Giới hạn trong một dự án";
 "settingsConnectorProjectNone" = "Không giới hạn";
 "settingsConnectorRefused" = "Không được phép";

@@ -1088,6 +1088,14 @@ A build that knows `app` but none of `spend`, `account`, `install` and `stop` op
 This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
 The format revision therefore stays at 1.
 
+## A connected program's press card
+
+A service in `connector/connector.json` may carry `everything`, the person's Allow everything, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
+An earlier build drops both fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
+A card the person left up reads to an earlier build as its host operations with a prefixed argument, which it passes on to a build that knows them; one that does not answers nothing, and the card stays until it is put away.
+This build reads a file with neither field as one where the program holds its ticks and no press is asked about.
+The format revision therefore stays at 1.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

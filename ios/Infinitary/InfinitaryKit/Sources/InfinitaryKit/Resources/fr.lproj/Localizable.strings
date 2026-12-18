@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@ est connecté à %1$@.";
 "feedComputerWorkOff" = "%1$@ ne prend plus de nouveau travail.%2$@";
 "feedComputerWorkOn" = "%1$@ peut de nouveau prendre du travail.%2$@";
+"feedConnectorAllowedEverything" = "%1$@ autorisé à tout faire, y compris les types ajoutés plus tard";
+"feedConnectorAllowedKinds" = "%2$@ autorisé à appuyer sur %1$@";
 "feedContainerFinished" = "Terminée : tout ce qu’elle contient est fini";
 "feedContainerStopped" = "Arrêtée : rien de ce qu’elle contient n’a abouti";
 "feedCrewActionsAskFirst" = "« Actions de l’équipage » est réglé sur « Demander d’abord » : cet équipier ne peut ni exécuter de commandes ni modifier de fichiers tant que « Actions de l’équipage » n’est pas réglé sur « Accès complet » ou « Revue automatique »";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "Il peut appuyer, de son propre chef";
 "settingsConnectorCardTitle" = "Autoriser %1$@ à utiliser Infinitary ?";
 "settingsConnectorClientOf" = "Client de %1$@ : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$@. N'appuie sur aucun consentement.";
+"settingsConnectorEverything" = "Tout autoriser";
+"settingsConnectorEverythingNote" = "Tout autoriser permet à %1$@, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.";
 "settingsConnectorGrants" = "Peut appuyer sur : %1$@";
 "settingsConnectorIntro" = "Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement que s'il est coché.";
 "settingsConnectorKindAccount" = "Changer de compte ou s'y reconnecter";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "Mettre en pause";
 "settingsConnectorPaused" = "En pause";
 "settingsConnectorPick" = "A voulu appuyer sur %2$@, qui demande l'autorisation %1$@";
+"settingsConnectorPressAllowKind" = "Autoriser ce type";
+"settingsConnectorPressIntro" = "%3$@ a essayé d’appuyer sur %1$@ dans %2$@ et a été refusé, car il n’en a pas l’autorisation.";
+"settingsConnectorPressMissing" = "Il lui manque le consentement pour appuyer sur :";
+"settingsConnectorPressRepeat" = "Rien n’a été pressé. Dès que vous l’autorisez, %1$@ appuie de nouveau sur le bouton de lui-même.";
+"settingsConnectorPressTitle" = "Laisser %2$@ appuyer sur %1$@ ?";
 "settingsConnectorProject" = "Limiter à un projet";
 "settingsConnectorProjectNone" = "Aucune limite";
 "settingsConnectorRefused" = "Non autorisé";

@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@: выполнен вход в %1$@.";
 "feedComputerWorkOff" = "Компьютер %1$@ больше не берёт новые задачи.%2$@";
 "feedComputerWorkOn" = "Компьютер %1$@ снова может брать задачи.%2$@";
+"feedConnectorAllowedEverything" = "%1$@ разрешено всё, включая виды, добавленные позже";
+"feedConnectorAllowedKinds" = "%2$@ разрешено нажимать: %1$@";
 "feedContainerFinished" = "Готово: всё, что в неё входит, завершено";
 "feedContainerStopped" = "Остановлена: ничего из того, что в неё входит, не выполнено";
 "feedCrewActionsAskFirst" = "Для «Действия экипажа» выбрано «Сначала спрашивать», поэтому этот член экипажа не может выполнять команды и изменять файлы, пока для «Действия экипажа» не выбрано «Полный доступ» или «Автоматическое ревью»";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "Она может нажимать сама";
 "settingsConnectorCardTitle" = "Разрешить программе %1$@ использовать Infinitary?";
 "settingsConnectorClientOf" = "Клиент проекта %1$@: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$@. Не нажимает согласий.";
+"settingsConnectorEverything" = "Разрешить всё";
+"settingsConnectorEverythingNote" = "«Разрешить всё» позволяет %1$@ и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.";
 "settingsConnectorGrants" = "Может нажимать: %1$@";
 "settingsConnectorIntro" = "Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.";
 "settingsConnectorKindAccount" = "Сменить аккаунт или войти в него заново";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "Пауза";
 "settingsConnectorPaused" = "На паузе";
 "settingsConnectorPick" = "Хотела нажать «%2$@», для этого нужно разрешение «%1$@»";
+"settingsConnectorPressAllowKind" = "Разрешить этот вид";
+"settingsConnectorPressIntro" = "%3$@ попытался нажать «%1$@» в %2$@, но получил отказ: у него нет на это разрешения.";
+"settingsConnectorPressMissing" = "Ему не хватает согласия на нажатие:";
+"settingsConnectorPressRepeat" = "Ничего не нажато. Как только вы разрешите, %1$@ сам нажмёт кнопку снова.";
+"settingsConnectorPressTitle" = "Разрешить %2$@ нажимать «%1$@»?";
 "settingsConnectorProject" = "Ограничить проектом";
 "settingsConnectorProjectNone" = "Без ограничений";
 "settingsConnectorRefused" = "Не разрешено";

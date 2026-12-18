@@ -65838,6 +65838,71 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} can take work again.${where}`;
   }
+  function feedConnectorAllowedEverything(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم السماح لـ ${service} بكل شيء، بما فيه الأنواع المضافة لاحقًا`;
+      case "de":
+        return `${service} erlaubt, alles zu tun, auch später hinzugekommene Arten`;
+      case "es":
+        return `Se permitió a ${service} hacerlo todo, también los tipos que se añadan después`;
+      case "fr":
+        return `${service} autorisé à tout faire, y compris les types ajoutés plus tard`;
+      case "ja":
+        return `${service} にすべてを許可しました(あとから追加される種類を含む)`;
+      case "ko":
+        return `${service}이(가) 모든 일을 하도록 허용했습니다(나중에 추가되는 종류 포함)`;
+      case "pt-BR":
+        return `${service} autorizado a fazer tudo, inclusive os tipos adicionados depois`;
+      case "ru":
+        return `${service} разрешено всё, включая виды, добавленные позже`;
+      case "vi":
+        return `Đã cho ${service} làm mọi việc, kể cả các loại thêm về sau`;
+      case "zh-Hans":
+        return `已允许 ${service} 执行一切,之后新增的类别也包括在内`;
+      case "zh-Hant":
+        return `已允許 ${service} 執行一切,之後新增的類別也包括在內`;
+      case "en-XA":
+        return `[Åļļöŵéð ${service} ţö ðö éṽéŕýţĥîñĝ, ķîñðš áððéð ļáţéŕ îñçļûðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed ‬${service}‮ to do everything, kinds added later included‬`;
+    }
+    return `Allowed ${service} to do everything, kinds added later included`;
+  }
+  function feedConnectorAllowedKinds(input2) {
+    const kinds = input2.kinds;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم السماح لـ ${service} بالضغط على ${kinds}`;
+      case "de":
+        return `${service} erlaubt, ${kinds} zu drücken`;
+      case "es":
+        return `Se permitió a ${service} pulsar ${kinds}`;
+      case "fr":
+        return `${service} autorisé à appuyer sur ${kinds}`;
+      case "ja":
+        return `${service} に ${kinds} を押すことを許可しました`;
+      case "ko":
+        return `${service}이(가) ${kinds}을(를) 누르도록 허용했습니다`;
+      case "pt-BR":
+        return `${service} autorizado a pressionar ${kinds}`;
+      case "ru":
+        return `${service} разрешено нажимать: ${kinds}`;
+      case "vi":
+        return `Đã cho ${service} nhấn ${kinds}`;
+      case "zh-Hans":
+        return `已允许 ${service} 按下 ${kinds}`;
+      case "zh-Hant":
+        return `已允許 ${service} 按下 ${kinds}`;
+      case "en-XA":
+        return `[Åļļöŵéð ${service} ţö þŕéšš ${kinds} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed ‬${service}‮ to press ‬${kinds}`;
+    }
+    return `Allowed ${service} to press ${kinds}`;
+  }
   function feedContainerFinished() {
     switch (currentLanguage()) {
       case "ar":
@@ -119876,6 +119941,69 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Client of ${project}: sees and presses every open card of that project's tasks at once, marked From ${service}. Presses no consents.`;
   }
+  function settingsConnectorEverything() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بكل شيء`;
+      case "de":
+        return `Alles erlauben`;
+      case "es":
+        return `Permitir todo`;
+      case "fr":
+        return `Tout autoriser`;
+      case "ja":
+        return `すべて許可`;
+      case "ko":
+        return `모두 허용`;
+      case "pt-BR":
+        return `Permitir tudo`;
+      case "ru":
+        return `Разрешить всё`;
+      case "vi":
+        return `Cho phép tất cả`;
+      case "zh-Hans":
+        return `全部允许`;
+      case "zh-Hant":
+        return `全部允許`;
+      case "en-XA":
+        return `[Åļļöŵ éṽéŕýţĥîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow everything‬`;
+    }
+    return `Allow everything`;
+  }
+  function settingsConnectorEverythingNote(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بكل شيء يتيح لـ ${service} ولكل برنامج يتصل بهذا الاسم الضغط على أي زر، بما فيه الدمج والإنفاق، وإدخال برامج أخرى، حتى للأنواع المضافة لاحقًا. إلغاء علامة في الإعدادات، التكاملات ينهي ذلك.`;
+      case "de":
+        return `Alles erlauben lässt ${service} und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.`;
+      case "es":
+        return `Permitir todo deja que ${service}, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.`;
+      case "fr":
+        return `Tout autoriser permet à ${service}, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.`;
+      case "ja":
+        return `すべて許可すると、${service} と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。`;
+      case "ko":
+        return `모두 허용하면 ${service}과(와) 그 이름으로 연결하는 모든 프로그램이 병합과 지출을 포함한 모든 버튼을 누르고, 나중에 추가되는 종류까지 포함해 다른 프로그램을 들일 수 있습니다. 설정, 통합에서 체크를 해제하면 끝납니다.`;
+      case "pt-BR":
+        return `Permitir tudo deixa ${service}, e todo programa que se conectar com esse nome, pressionar qualquer botão, inclusive Mesclar e gastos, e deixar outros programas entrarem, também nos tipos adicionados depois. Desmarcar uma opção em Configurações, Integrações encerra isso.`;
+      case "ru":
+        return `«Разрешить всё» позволяет ${service} и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.`;
+      case "vi":
+        return `Cho phép tất cả để ${service}, và mọi chương trình kết nối dưới tên đó, nhấn mọi nút, kể cả Hợp nhất và chi tiêu, và cho chương trình khác vào, kể cả các loại thêm về sau. Bỏ chọn một ô trong Cài đặt, Tích hợp sẽ kết thúc việc này.`;
+      case "zh-Hans":
+        return `“全部允许”让 ${service} 以及以该名称连接的所有程序按下任何按钮(包括合并和支出),并放行其他程序,之后新增的类别也包括在内。在设置、集成中取消一个勾选即可结束。`;
+      case "zh-Hant":
+        return `「全部允許」讓 ${service} 以及以該名稱連線的所有程式按下任何按鈕(包括合併和支出),並放行其他程式,之後新增的類別也包括在內。在設定、整合中取消一個勾選即可結束。`;
+      case "en-XA":
+        return `[Åļļöŵ éṽéŕýţĥîñĝ ļéţš ${service}, áñð éṽéŕý þŕöĝŕáɱ ţĥáţ çöññéçţš ûñðéŕ ţĥáţ ñáɱé, þŕéšš éṽéŕý ƀûţţöñ, Ṁéŕĝé áñð šþéñðîñĝ îñçļûðéð, áñð ļéţ öţĥéŕ þŕöĝŕáɱš îñ, ķîñðš áððéð ļáţéŕ ţöö. Çļéáŕîñĝ á ţîçķ îñ Šéţţîñĝš, Îñţéĝŕáţîöñš éñðš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow everything lets ‬${service}‮, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.‬`;
+    }
+    return `Allow everything lets ${service}, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.`;
+  }
   function settingsConnectorGrants(input2) {
     const kinds = input2.kinds;
     switch (currentLanguage()) {
@@ -120654,6 +120782,167 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wanted to press ‬${label}‮, which needs the ‬${kind}‮ grant‬`;
     }
     return `Wanted to press ${label}, which needs the ${kind} grant`;
+  }
+  function settingsConnectorPressAllowKind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بهذا النوع`;
+      case "de":
+        return `Diese Art erlauben`;
+      case "es":
+        return `Permitir este tipo`;
+      case "fr":
+        return `Autoriser ce type`;
+      case "ja":
+        return `この種類を許可`;
+      case "ko":
+        return `이 종류 허용`;
+      case "pt-BR":
+        return `Permitir este tipo`;
+      case "ru":
+        return `Разрешить этот вид`;
+      case "vi":
+        return `Cho phép loại này`;
+      case "zh-Hans":
+        return `允许此类`;
+      case "zh-Hant":
+        return `允許此類`;
+      case "en-XA":
+        return `[Åļļöŵ ţĥîš ķîñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Allow this kind‬`;
+    }
+    return `Allow this kind`;
+  }
+  function settingsConnectorPressIntro(input2) {
+    const button = input2.button;
+    const card = input2.card;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاول ${service} الضغط على ${button} في ${card} فرُفض لأنه لا يملك إذنًا بذلك.`;
+      case "de":
+        return `${service} wollte ${button} auf ${card} drücken und wurde abgewiesen, weil es dafür keine Erlaubnis hat.`;
+      case "es":
+        return `${service} intentó pulsar ${button} en ${card} y se le rechazó, porque no tiene permiso para ello.`;
+      case "fr":
+        return `${service} a essayé d’appuyer sur ${button} dans ${card} et a été refusé, car il n’en a pas l’autorisation.`;
+      case "ja":
+        return `${service} が ${card} の ${button} を押そうとしましたが、その許可がないため断られました。`;
+      case "ko":
+        return `${service}이(가) ${card}에서 ${button}을(를) 누르려 했지만 그 권한이 없어 거절되었습니다.`;
+      case "pt-BR":
+        return `${service} tentou pressionar ${button} em ${card} e foi recusado, porque não tem permissão para isso.`;
+      case "ru":
+        return `${service} попытался нажать «${button}» в ${card}, но получил отказ: у него нет на это разрешения.`;
+      case "vi":
+        return `${service} đã thử nhấn ${button} trên ${card} và bị từ chối, vì chưa có quyền cho việc đó.`;
+      case "zh-Hans":
+        return `${service} 尝试在 ${card} 上按下“${button}”,但因没有相应授权被拒绝。`;
+      case "zh-Hant":
+        return `${service} 嘗試在 ${card} 上按下「${button}」,但因沒有相應授權被拒絕。`;
+      case "en-XA":
+        return `[${service} ţŕîéð ţö þŕéšš ${button} öñ ${card} áñð ŵáš ŕéƒûšéð, ƀéçáûšé îţ ĥöļðš ñö ĝŕáñţ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${service}‮ tried to press ‬${button}‮ on ‬${card}‮ and was refused, because it holds no grant for it.‬`;
+    }
+    return `${service} tried to press ${button} on ${card} and was refused, because it holds no grant for it.`;
+  }
+  function settingsConnectorPressMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنقصه الموافقة على الضغط على:`;
+      case "de":
+        return `Es fehlt die Zustimmung zum Drücken von:`;
+      case "es":
+        return `Le falta el consentimiento para pulsar:`;
+      case "fr":
+        return `Il lui manque le consentement pour appuyer sur :`;
+      case "ja":
+        return `次の操作を押す同意が足りません:`;
+      case "ko":
+        return `다음을 누를 동의가 없습니다:`;
+      case "pt-BR":
+        return `Falta o consentimento para pressionar:`;
+      case "ru":
+        return `Ему не хватает согласия на нажатие:`;
+      case "vi":
+        return `Còn thiếu sự đồng ý để nhấn:`;
+      case "zh-Hans":
+        return `它缺少按下以下内容的许可:`;
+      case "zh-Hant":
+        return `它缺少按下以下項目的許可:`;
+      case "en-XA":
+        return `[Îţ ļáçķš ţĥé çöñšéñţ ţö þŕéšš: ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It lacks the consent to press:‬`;
+    }
+    return `It lacks the consent to press:`;
+  }
+  function settingsConnectorPressRepeat(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُضغط على شيء. بمجرد أن تسمح، يضغط ${service} الزر مرة أخرى بنفسه.`;
+      case "de":
+        return `Es wurde nichts gedrückt. Sobald du es erlaubst, drückt ${service} den Button selbst erneut.`;
+      case "es":
+        return `No se pulsó nada. En cuanto lo permitas, ${service} volverá a pulsar el botón por su cuenta.`;
+      case "fr":
+        return `Rien n’a été pressé. Dès que vous l’autorisez, ${service} appuie de nouveau sur le bouton de lui-même.`;
+      case "ja":
+        return `何も押されていません。許可すると、${service} が自分でもう一度ボタンを押します。`;
+      case "ko":
+        return `아무것도 눌리지 않았습니다. 허용하면 ${service}이(가) 직접 버튼을 다시 누릅니다.`;
+      case "pt-BR":
+        return `Nada foi pressionado. Assim que você permitir, ${service} pressiona o botão de novo por conta própria.`;
+      case "ru":
+        return `Ничего не нажато. Как только вы разрешите, ${service} сам нажмёт кнопку снова.`;
+      case "vi":
+        return `Chưa nhấn gì cả. Khi bạn cho phép, ${service} sẽ tự nhấn lại nút.`;
+      case "zh-Hans":
+        return `没有按下任何按钮。你允许后,${service} 会自行再按一次。`;
+      case "zh-Hant":
+        return `沒有按下任何按鈕。你允許後,${service} 會自行再按一次。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáš þŕéššéð. Öñçé ýöû áļļöŵ îţ, ${service} þŕéššéš ţĥé ƀûţţöñ áĝáîñ îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing was pressed. Once you allow it, ‬${service}‮ presses the button again itself.‬`;
+    }
+    return `Nothing was pressed. Once you allow it, ${service} presses the button again itself.`;
+  }
+  function settingsConnectorPressTitle(input2) {
+    const button = input2.button;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح لـ ${service} بالضغط على ${button}؟`;
+      case "de":
+        return `${service} das Drücken von ${button} erlauben?`;
+      case "es":
+        return `¿Dejar que ${service} pulse ${button}?`;
+      case "fr":
+        return `Laisser ${service} appuyer sur ${button} ?`;
+      case "ja":
+        return `${service} に ${button} を押すことを許可しますか?`;
+      case "ko":
+        return `${service}이(가) ${button}을(를) 누르도록 허용할까요?`;
+      case "pt-BR":
+        return `Deixar ${service} pressionar ${button}?`;
+      case "ru":
+        return `Разрешить ${service} нажимать «${button}»?`;
+      case "vi":
+        return `Cho ${service} nhấn ${button}?`;
+      case "zh-Hans":
+        return `允许 ${service} 按下“${button}”吗?`;
+      case "zh-Hant":
+        return `允許 ${service} 按下「${button}」嗎?`;
+      case "en-XA":
+        return `[Ļéţ ${service} þŕéšš ${button}? ~~~~]`;
+      case "ar-XB":
+        return `‮Let ‬${service}‮ press ‬${button}‮?‬`;
+    }
+    return `Let ${service} press ${button}?`;
   }
   function settingsConnectorProject() {
     switch (currentLanguage()) {
@@ -212973,6 +213262,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerSignedIn,
     feedComputerWorkOff,
     feedComputerWorkOn,
+    feedConnectorAllowedEverything,
+    feedConnectorAllowedKinds,
     feedContainerFinished,
     feedContainerStopped,
     feedCrewActionsAskFirst,
@@ -214542,6 +214833,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorCardPress,
     settingsConnectorCardTitle,
     settingsConnectorClientOf,
+    settingsConnectorEverything,
+    settingsConnectorEverythingNote,
     settingsConnectorGrants,
     settingsConnectorIntro,
     settingsConnectorKindAccount,
@@ -214567,6 +214860,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorPause,
     settingsConnectorPaused,
     settingsConnectorPick,
+    settingsConnectorPressAllowKind,
+    settingsConnectorPressIntro,
+    settingsConnectorPressMissing,
+    settingsConnectorPressRepeat,
+    settingsConnectorPressTitle,
     settingsConnectorProject,
     settingsConnectorProjectNone,
     settingsConnectorRefused,
@@ -219055,6 +219353,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerSignedIn": ["provider", "who"],
     "feedComputerWorkOff": ["name", "where"],
     "feedComputerWorkOn": ["name", "where"],
+    "feedConnectorAllowedEverything": ["service"],
+    "feedConnectorAllowedKinds": ["kinds", "service"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
     "feedCrewActionsAskFirst": [],
@@ -220624,6 +220924,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorCardPress": [],
     "settingsConnectorCardTitle": ["service"],
     "settingsConnectorClientOf": ["project", "service"],
+    "settingsConnectorEverything": [],
+    "settingsConnectorEverythingNote": ["service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
     "settingsConnectorKindAccount": [],
@@ -220649,6 +220951,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorPause": [],
     "settingsConnectorPaused": [],
     "settingsConnectorPick": ["kind", "label"],
+    "settingsConnectorPressAllowKind": [],
+    "settingsConnectorPressIntro": ["button", "card", "service"],
+    "settingsConnectorPressMissing": [],
+    "settingsConnectorPressRepeat": ["service"],
+    "settingsConnectorPressTitle": ["button", "service"],
     "settingsConnectorProject": [],
     "settingsConnectorProjectNone": [],
     "settingsConnectorRefused": [],

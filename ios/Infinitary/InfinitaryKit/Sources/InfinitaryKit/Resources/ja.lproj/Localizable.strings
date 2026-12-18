@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@ は %1$@ にサインインしています。";
 "feedComputerWorkOff" = "%1$@ は新しい作業を引き受けません。%2$@";
 "feedComputerWorkOn" = "%1$@ が再び作業を引き受けられるようになりました。%2$@";
+"feedConnectorAllowedEverything" = "%1$@ にすべてを許可しました(あとから追加される種類を含む)";
+"feedConnectorAllowedKinds" = "%2$@ に %1$@ を押すことを許可しました";
 "feedContainerFinished" = "完了：配下の作業はすべて終わりました";
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
 "feedCrewActionsAskFirst" = "「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "自分の判断で押せるもの";
 "settingsConnectorCardTitle" = "%1$@ に Infinitary の使用を許可しますか？";
 "settingsConnectorClientOf" = "%1$@ のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$@ からと表示されます。同意は押しません。";
+"settingsConnectorEverything" = "すべて許可";
+"settingsConnectorEverythingNote" = "すべて許可すると、%1$@ と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。";
 "settingsConnectorGrants" = "押せる同意: %1$@";
 "settingsConnectorIntro" = "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。";
 "settingsConnectorKindAccount" = "アカウントを切り替える、またはサインインし直す";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "一時停止";
 "settingsConnectorPaused" = "一時停止中";
 "settingsConnectorPick" = "%2$@ を押そうとしましたが、%1$@ の許可が必要です";
+"settingsConnectorPressAllowKind" = "この種類を許可";
+"settingsConnectorPressIntro" = "%3$@ が %2$@ の %1$@ を押そうとしましたが、その許可がないため断られました。";
+"settingsConnectorPressMissing" = "次の操作を押す同意が足りません:";
+"settingsConnectorPressRepeat" = "何も押されていません。許可すると、%1$@ が自分でもう一度ボタンを押します。";
+"settingsConnectorPressTitle" = "%2$@ に %1$@ を押すことを許可しますか?";
 "settingsConnectorProject" = "プロジェクトに限定";
 "settingsConnectorProjectNone" = "制限なし";
 "settingsConnectorRefused" = "許可されていません";

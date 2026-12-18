@@ -2163,6 +2163,8 @@
     <string name="feedComputerSignedIn">%2$s tiene la sesión iniciada en %1$s.</string>
     <string name="feedComputerWorkOff">%1$s no acepta trabajo nuevo.%2$s</string>
     <string name="feedComputerWorkOn">%1$s puede volver a aceptar trabajo.%2$s</string>
+    <string name="feedConnectorAllowedEverything">Se permitió a %1$s hacerlo todo, también los tipos que se añadan después</string>
+    <string name="feedConnectorAllowedKinds">Se permitió a %2$s pulsar %1$s</string>
     <string name="feedContainerFinished">Hecho: todo lo que contiene está terminado</string>
     <string name="feedContainerStopped">Detenida: nada de lo que contiene siguió adelante</string>
     <string name="feedCrewActionsAskFirst">«Acciones de la tripulación» está en «Preguntar antes», así que este tripulante no puede ejecutar comandos ni editar archivos hasta que «Acciones de la tripulación» esté en «Acceso total» o «Revisión automática»</string>
@@ -5340,6 +5342,8 @@
     <string name="settingsConnectorCardPress">Puede pulsar, por su cuenta</string>
     <string name="settingsConnectorCardTitle">¿Permitir que %1$s use Infinitary?</string>
     <string name="settingsConnectorClientOf">Cliente de %1$s: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$s. No pulsa consentimientos.</string>
+    <string name="settingsConnectorEverything">Permitir todo</string>
+    <string name="settingsConnectorEverythingNote">Permitir todo deja que %1$s, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.</string>
     <string name="settingsConnectorGrants">Puede pulsar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo mientras esté marcado.</string>
     <string name="settingsConnectorKindAccount">Cambiar de cuenta o volver a iniciar sesión en ella</string>
@@ -5365,6 +5369,11 @@
     <string name="settingsConnectorPause">Pausar</string>
     <string name="settingsConnectorPaused">En pausa</string>
     <string name="settingsConnectorPick">Quiso pulsar %2$s, que necesita el permiso %1$s</string>
+    <string name="settingsConnectorPressAllowKind">Permitir este tipo</string>
+    <string name="settingsConnectorPressIntro">%3$s intentó pulsar %1$s en %2$s y se le rechazó, porque no tiene permiso para ello.</string>
+    <string name="settingsConnectorPressMissing">Le falta el consentimiento para pulsar:</string>
+    <string name="settingsConnectorPressRepeat">No se pulsó nada. En cuanto lo permitas, %1$s volverá a pulsar el botón por su cuenta.</string>
+    <string name="settingsConnectorPressTitle">¿Dejar que %2$s pulse %1$s?</string>
     <string name="settingsConnectorProject">Limitar a un proyecto</string>
     <string name="settingsConnectorProjectNone">Sin límite</string>
     <string name="settingsConnectorRefused">No permitido</string>

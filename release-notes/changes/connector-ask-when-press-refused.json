@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "connector-ask-when-press-refused",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Get asked when a connected program is refused a button",
+      "body": "When a program connected through MCP presses a button it holds no consent for, Infinitary now asks you on a card instead of only keeping the press in Settings. The card names the program, the button, its card and each missing kind. Allow this kind adds those kinds, and Allow everything lets the program press any button now and later, Merge and spending included. Not now changes nothing and that button does not ask again. Either Allow keeps the program's connection, chats and ticks, and each leaves a line in Activity. The card also reaches your phone, and the first Allow card for a new program has Allow everything too.",
+      "noPicture": "A first picture of the new card waits on the person's own run of the app, which a crewmate's isolated build cannot take.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

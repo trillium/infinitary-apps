@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "851ade7403b1c770"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -375,6 +375,7 @@ Sous **Services connectés**, dans le même cadre, chaque programme montre ses c
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
+Infinitary te demande aussi sur une carte quand un bouton est refusé à un programme : **Autoriser ce type** ajoute les consentements manquants, **Tout autoriser** laisse le programme appuyer sur chaque bouton, maintenant et plus tard, Fusionner et les dépenses compris, et **Pas maintenant** ne change rien et ne redemande pas pour ce bouton. Le programme appuie de nouveau une fois que tu l'as autorisé.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
 **Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
 Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.

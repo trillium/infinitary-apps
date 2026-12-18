@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@ 已登录 %1$@。";
 "feedComputerWorkOff" = "%1$@ 不再接新工作。%2$@";
 "feedComputerWorkOn" = "%1$@ 可以重新接工作了。%2$@";
+"feedConnectorAllowedEverything" = "已允许 %1$@ 执行一切,之后新增的类别也包括在内";
+"feedConnectorAllowedKinds" = "已允许 %2$@ 按下 %1$@";
 "feedContainerFinished" = "完成：其下的所有任务都已结束";
 "feedContainerStopped" = "已停止：其下没有任何任务继续";
 "feedCrewActionsAskFirst" = "“船员操作”为“先询问”，所以在“船员操作”改为“完全访问”或“自动审查”之前，这位船员无法运行命令或编辑文件";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "它可以自行按下";
 "settingsConnectorCardTitle" = "允许 %1$@ 使用 Infinitary 吗？";
 "settingsConnectorClientOf" = "%1$@ 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 %2$@。不按任何同意。";
+"settingsConnectorEverything" = "全部允许";
+"settingsConnectorEverythingNote" = "“全部允许”让 %1$@ 以及以该名称连接的所有程序按下任何按钮(包括合并和支出),并放行其他程序,之后新增的类别也包括在内。在设置、集成中取消一个勾选即可结束。";
 "settingsConnectorGrants" = "可按下：%1$@";
 "settingsConnectorIntro" = "你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只在同意被勾选时才能按下它。";
 "settingsConnectorKindAccount" = "切换账户或重新登录";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "暂停";
 "settingsConnectorPaused" = "已暂停";
 "settingsConnectorPick" = "想按下 %2$@，但这需要 %1$@ 授权";
+"settingsConnectorPressAllowKind" = "允许此类";
+"settingsConnectorPressIntro" = "%3$@ 尝试在 %2$@ 上按下“%1$@”,但因没有相应授权被拒绝。";
+"settingsConnectorPressMissing" = "它缺少按下以下内容的许可:";
+"settingsConnectorPressRepeat" = "没有按下任何按钮。你允许后,%1$@ 会自行再按一次。";
+"settingsConnectorPressTitle" = "允许 %2$@ 按下“%1$@”吗?";
 "settingsConnectorProject" = "限定一个项目";
 "settingsConnectorProjectNone" = "不限定";
 "settingsConnectorRefused" = "不允许";

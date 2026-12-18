@@ -2027,6 +2027,8 @@
     <string name="feedComputerSignedIn">%2$s 已登录 %1$s。</string>
     <string name="feedComputerWorkOff">%1$s 不再接新工作。%2$s</string>
     <string name="feedComputerWorkOn">%1$s 可以重新接工作了。%2$s</string>
+    <string name="feedConnectorAllowedEverything">已允许 %1$s 执行一切,之后新增的类别也包括在内</string>
+    <string name="feedConnectorAllowedKinds">已允许 %2$s 按下 %1$s</string>
     <string name="feedContainerFinished">完成：其下的所有任务都已结束</string>
     <string name="feedContainerStopped">已停止：其下没有任何任务继续</string>
     <string name="feedCrewActionsAskFirst">“船员操作”为“先询问”，所以在“船员操作”改为“完全访问”或“自动审查”之前，这位船员无法运行命令或编辑文件</string>
@@ -4972,6 +4974,8 @@
     <string name="settingsConnectorCardPress">它可以自行按下</string>
     <string name="settingsConnectorCardTitle">允许 %1$s 使用 Infinitary 吗？</string>
     <string name="settingsConnectorClientOf">%1$s 的客户端：可查看并按下该项目任务的每张未结卡片，立即生效，标注为来自 %2$s。不按任何同意。</string>
+    <string name="settingsConnectorEverything">全部允许</string>
+    <string name="settingsConnectorEverythingNote">“全部允许”让 %1$s 以及以该名称连接的所有程序按下任何按钮(包括合并和支出),并放行其他程序,之后新增的类别也包括在内。在设置、集成中取消一个勾选即可结束。</string>
     <string name="settingsConnectorGrants">可按下：%1$s</string>
     <string name="settingsConnectorIntro">你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只在同意被勾选时才能按下它。</string>
     <string name="settingsConnectorKindAccount">切换账户或重新登录</string>
@@ -4997,6 +5001,11 @@
     <string name="settingsConnectorPause">暂停</string>
     <string name="settingsConnectorPaused">已暂停</string>
     <string name="settingsConnectorPick">想按下 %2$s，但这需要 %1$s 授权</string>
+    <string name="settingsConnectorPressAllowKind">允许此类</string>
+    <string name="settingsConnectorPressIntro">%3$s 尝试在 %2$s 上按下“%1$s”,但因没有相应授权被拒绝。</string>
+    <string name="settingsConnectorPressMissing">它缺少按下以下内容的许可:</string>
+    <string name="settingsConnectorPressRepeat">没有按下任何按钮。你允许后,%1$s 会自行再按一次。</string>
+    <string name="settingsConnectorPressTitle">允许 %2$s 按下“%1$s”吗?</string>
     <string name="settingsConnectorProject">限定一个项目</string>
     <string name="settingsConnectorProjectNone">不限定</string>
     <string name="settingsConnectorRefused">不允许</string>

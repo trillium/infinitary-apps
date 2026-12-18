@@ -11,7 +11,9 @@ import {
   type ConsentKind,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
+import { formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { type Said, said } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
 import { connectorNow } from "../askedFromTheCommand";
@@ -39,6 +41,19 @@ const SERVER = { name: "infinitary", version: "1" } as const;
 /** The text the connect card draws and its host ops read. */
 export const CONNECT_CARD_PREFIX = "card-connector-";
 
+/** The card that asks about a refused press: `card-connector-press-<name>`. */
+export const PRESS_CARD_PREFIX = `${CONNECT_CARD_PREFIX}press-`;
+
+/**
+ * The prefixed argument the two connect host ops carry beyond a bare service
+ * name, which older builds read as the connect card's own: `press:<name>` is
+ * the press card's, `everything:<name>` an Allow everything.
+ */
+const PRESS_ARG = "press:";
+const EVERYTHING_ARG = "everything:";
+export const pressArg = (service: string) => `${PRESS_ARG}${service}`;
+export const everythingArg = (service: string) => `${EVERYTHING_ARG}${service}`;
+
 type Rpc = {
   jsonrpc?: string;
   id?: string | number | null;
@@ -60,6 +75,8 @@ export type ConnectorOptions = ConnectorStoreOptions & {
   /** Puts the connect card up, or revises it under the same id. */
   raiseCard: (card: Pick<Card, "id" | "title" | "meta" | "body" | "actions">) => void;
   withdrawCard: (id: string, why: string) => void;
+  /** One Activity line, as a fact worded where it is shown. */
+  activity?: (line: Said) => void;
 };
 
 export class Connector {
@@ -125,6 +142,7 @@ export class Connector {
         `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardMay())}</legend>${CONNECTOR_ABILITIES.map((one) => row("abilities", one, ABILITY_WORDS[one](), found.asked.abilities.includes(one))).join("")}</fieldset>`,
         `<fieldset data-inf-options-only><legend>${escapeHtml(m.settingsConnectorCardPress())}</legend>${CONSENT_KINDS.map((one) => row("grants", one, KIND_WORDS[one](), found.asked.grants.includes(one))).join("")}</fieldset>`,
         `<p>${escapeHtml(m.settingsConnectorCardFrom({ service }))}</p>`,
+        `<p>${escapeHtml(m.settingsConnectorEverythingNote({ service }))}</p>`,
       ].join("\n"),
       actions: [
         {
@@ -133,6 +151,12 @@ export class Connector {
           variant: "primary",
           default: true,
           effect: { kind: "host", op: "connector-allow", arg: service },
+        },
+        {
+          id: "allow-everything",
+          label: m.settingsConnectorEverything(),
+          variant: "secondary",
+          effect: { kind: "host", op: "connector-allow", arg: everythingArg(service) },
         },
         {
           id: "not-now",
@@ -146,8 +170,19 @@ export class Connector {
     this.store.setCard(service, id);
   }
 
-  /** The connect card's Allow: what stayed ticked, or what the service asked when the card sent no ticks. */
-  allow(service: string, answers?: readonly CardAnswer[]): void {
+  /**
+   * The connect card's Allow: what stayed ticked, or what the service asked
+   * when the card sent no ticks. A prefixed argument is the press card's
+   * Allow this kind or an Allow everything.
+   */
+  allow(arg: string, answers?: readonly CardAnswer[]): void {
+    if (arg.startsWith(PRESS_ARG)) this.allowPress(arg.slice(PRESS_ARG.length));
+    else if (arg.startsWith(EVERYTHING_ARG))
+      this.allowEverything(arg.slice(EVERYTHING_ARG.length), answers);
+    else this.allowTicked(arg, answers);
+  }
+
+  private allowTicked(service: string, answers?: readonly CardAnswer[]): void {
     const found = this.store.get(service);
     if (!found) return;
     const ticked = (name: string, known: readonly string[], asked: readonly string[]) => {
@@ -163,8 +198,100 @@ export class Connector {
     );
   }
 
-  decline(service: string): void {
-    this.store.refuse(service);
+  decline(arg: string): void {
+    if (arg.startsWith(PRESS_ARG)) this.store.declinePress(arg.slice(PRESS_ARG.length));
+    else this.store.refuse(arg);
+  }
+
+  /** The press card's Allow this kind: the kinds the latest refusal lacked are added to what the program holds. */
+  private allowPress(service: string): void {
+    const kinds = this.store.pressKinds(service);
+    if (kinds.length === 0 || !this.store.addGrants(service, kinds)) return;
+    const words = formatList(kinds.map((kind) => KIND_WORDS[kind]()));
+    this.options.activity?.(said("feedConnectorAllowedKinds", { service, kinds: words }));
+  }
+
+  /** An Allow everything, on the press card or the connect card. */
+  private allowEverything(service: string, answers?: readonly CardAnswer[]): void {
+    const found = this.store.get(service);
+    if (!found) return;
+    const ticked = (name: string, known: readonly string[], asked: readonly string[]) => {
+      const answer = answers?.find((one) => one.name === name);
+      return answer
+        ? known.filter((one) => answer.values.includes(one))
+        : known.filter((one) => asked.includes(one));
+    };
+    const pending = found.state === "pending";
+    const done = this.store.allowEverything(
+      service,
+      pending
+        ? {
+            abilities: ticked(
+              "abilities",
+              CONNECTOR_ABILITIES,
+              found.asked.abilities,
+            ) as ConnectorAbility[],
+            grants: ticked("grants", CONSENT_KINDS, found.asked.grants) as ConsentKind[],
+          }
+        : undefined,
+    );
+    if (!done) return;
+    this.options.activity?.(said("feedConnectorAllowedEverything", { service }));
+  }
+
+  /**
+   * A refused press the captain can answer: raises (or revises) the program's
+   * one press card, naming the program, the button, its card and each missing
+   * kind. No card for a program limited to one project, nor for a press the
+   * captain already answered Not now to.
+   */
+  private askPress(refused: ConnectorGrantRefused): void {
+    if (refused.limited || refused.quiet) return;
+    const service = this.store.get(refused.service);
+    if (!service || service.state !== "connected" || service.project !== undefined) return;
+    const asked = this.store.askPress(refused.service, {
+      kinds: [...refused.lacks],
+      card: refused.card,
+      action: refused.action,
+      label: refused.label,
+    });
+    if (asked !== "ask") return;
+    const name = refused.service;
+    const kinds = refused.lacks;
+    this.options.raiseCard({
+      id: `${PRESS_CARD_PREFIX}${name}`,
+      title: m.settingsConnectorPressTitle({ service: name, button: refused.label }),
+      meta: FIRSTMATE_CARD_META,
+      body: [
+        `<p>${escapeHtml(m.settingsConnectorPressIntro({ service: name, button: refused.label, card: refused.card }))}</p>`,
+        `<p>${escapeHtml(m.settingsConnectorPressMissing())}</p>`,
+        `<ul>${kinds.map((kind) => `<li>${escapeHtml(KIND_WORDS[kind]())}</li>`).join("")}</ul>`,
+        `<p>${escapeHtml(m.settingsConnectorPressRepeat({ service: name }))}</p>`,
+        `<p>${escapeHtml(m.settingsConnectorEverythingNote({ service: name }))}</p>`,
+      ].join("\n"),
+      actions: [
+        {
+          id: "allow-kind",
+          label: m.settingsConnectorPressAllowKind(),
+          variant: "primary",
+          default: true,
+          effect: { kind: "host", op: "connector-allow", arg: pressArg(name) },
+        },
+        {
+          id: "allow-everything",
+          label: m.settingsConnectorEverything(),
+          variant: "secondary",
+          effect: { kind: "host", op: "connector-allow", arg: everythingArg(name) },
+        },
+        {
+          id: "not-now",
+          label: m.settingsConnectorCardNotNow(),
+          variant: "secondary",
+          declines: true,
+          effect: { kind: "host", op: "connector-decline", arg: pressArg(name) },
+        },
+      ],
+    });
   }
 
   /** Settings' Pause and Remove. */
@@ -238,8 +365,11 @@ export class Connector {
 
   remove(service: string): boolean {
     const had = this.store.remove(service);
+    if (!had) return had;
     // i18n-exempt: the reason is kept on the record for the crew, in English
-    if (had) this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`, "service removed");
+    const why = "service removed";
+    this.options.withdrawCard(`${CONNECT_CARD_PREFIX}${service}`, why);
+    this.options.withdrawCard(`${PRESS_CARD_PREFIX}${service}`, why);
     return had;
   }
 
@@ -306,6 +436,7 @@ export class Connector {
               result: { content: [{ type: "text", text: JSON.stringify(value ?? null) }] },
             });
           } catch (error) {
+            if (error instanceof ConnectorGrantRefused) this.askPress(error);
             if (
               !(error instanceof ToolRefused) &&
               !(error instanceof ConnectorGrantRefused) &&

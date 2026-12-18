@@ -1821,6 +1821,8 @@
 "feedComputerSignedIn" = "%2$@ tiene la sesión iniciada en %1$@.";
 "feedComputerWorkOff" = "%1$@ no acepta trabajo nuevo.%2$@";
 "feedComputerWorkOn" = "%1$@ puede volver a aceptar trabajo.%2$@";
+"feedConnectorAllowedEverything" = "Se permitió a %1$@ hacerlo todo, también los tipos que se añadan después";
+"feedConnectorAllowedKinds" = "Se permitió a %2$@ pulsar %1$@";
 "feedContainerFinished" = "Hecho: todo lo que contiene está terminado";
 "feedContainerStopped" = "Detenida: nada de lo que contiene siguió adelante";
 "feedCrewActionsAskFirst" = "«Acciones de la tripulación» está en «Preguntar antes», así que este tripulante no puede ejecutar comandos ni editar archivos hasta que «Acciones de la tripulación» esté en «Acceso total» o «Revisión automática»";
@@ -4418,6 +4420,8 @@
 "settingsConnectorCardPress" = "Puede pulsar, por su cuenta";
 "settingsConnectorCardTitle" = "¿Permitir que %1$@ use Infinitary?";
 "settingsConnectorClientOf" = "Cliente de %1$@: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$@. No pulsa consentimientos.";
+"settingsConnectorEverything" = "Permitir todo";
+"settingsConnectorEverythingNote" = "Permitir todo deja que %1$@, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.";
 "settingsConnectorGrants" = "Puede pulsar: %1$@";
 "settingsConnectorIntro" = "Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo mientras esté marcado.";
 "settingsConnectorKindAccount" = "Cambiar de cuenta o volver a iniciar sesión en ella";
@@ -4443,6 +4447,11 @@
 "settingsConnectorPause" = "Pausar";
 "settingsConnectorPaused" = "En pausa";
 "settingsConnectorPick" = "Quiso pulsar %2$@, que necesita el permiso %1$@";
+"settingsConnectorPressAllowKind" = "Permitir este tipo";
+"settingsConnectorPressIntro" = "%3$@ intentó pulsar %1$@ en %2$@ y se le rechazó, porque no tiene permiso para ello.";
+"settingsConnectorPressMissing" = "Le falta el consentimiento para pulsar:";
+"settingsConnectorPressRepeat" = "No se pulsó nada. En cuanto lo permitas, %1$@ volverá a pulsar el botón por su cuenta.";
+"settingsConnectorPressTitle" = "¿Dejar que %2$@ pulse %1$@?";
 "settingsConnectorProject" = "Limitar a un proyecto";
 "settingsConnectorProjectNone" = "Sin límite";
 "settingsConnectorRefused" = "No permitido";

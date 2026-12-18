@@ -356,7 +356,7 @@ function heldBack(allowed: Allowed): string {
   const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
   const refused = allowed.limited
     ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
-    : `is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program${
+    : `is refused and nothing runs, but pressing it asks the captain on a card (once for each button) and keeps the pick in Settings, Integrations; press again once they allow it${
         allowed.grants.includes("connector")
           ? ", unless this program, as an admin, gives itself that consent with allow_program first"
           : ""
@@ -1083,7 +1083,7 @@ export class ConnectorTools {
         ability: "read",
         description: (allowed) =>
           allowed.abilities.includes("answer")
-            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose would refuse until the captain ticks them for it in Settings, Integrations; one marked window_only needs the person at a computer."
+            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose refuses and asks the captain about on a card, so press again once they allow it; one marked window_only needs the person at a computer."
             : `One card: its words, buttons, questions and version. ${NOT_ANSWERING}${
                 allowed.abilities.includes("talk")
                   ? " Of the talk tools, reply writes in a card's thread and talk_to_first_mate tells the first mate; neither presses a button."

@@ -2027,6 +2027,8 @@
     <string name="feedComputerSignedIn">%2$s: %1$s에 로그인했어요.</string>
     <string name="feedComputerWorkOff">%1$s 컴퓨터는 새 작업을 맡지 않아요.%2$s</string>
     <string name="feedComputerWorkOn">%1$s 컴퓨터가 다시 작업을 맡을 수 있어요.%2$s</string>
+    <string name="feedConnectorAllowedEverything">%1$s이(가) 모든 일을 하도록 허용했습니다(나중에 추가되는 종류 포함)</string>
+    <string name="feedConnectorAllowedKinds">%2$s이(가) %1$s을(를) 누르도록 허용했습니다</string>
     <string name="feedContainerFinished">완료: 하위 작업이 모두 끝났어요</string>
     <string name="feedContainerStopped">중지: 하위 작업이 하나도 진행되지 않았어요</string>
     <string name="feedCrewActionsAskFirst">‘선원들의 동작’이 ‘먼저 묻기’라서, ‘선원들의 동작’을 ‘전체 권한’이나 ‘자동 검토’로 바꿀 때까지 이 선원은 명령을 실행하거나 파일을 편집할 수 없어요</string>
@@ -4972,6 +4974,8 @@
     <string name="settingsConnectorCardPress">스스로 누를 수 있는 것</string>
     <string name="settingsConnectorCardTitle">%1$s에 Infinitary 사용을 허용할까요?</string>
     <string name="settingsConnectorClientOf">%1$s의 클라이언트: 그 프로젝트 작업의 열린 카드를 모두 보고 즉시 누릅니다. %2$s에서 보낸 것으로 표시됩니다. 동의는 누르지 않습니다.</string>
+    <string name="settingsConnectorEverything">모두 허용</string>
+    <string name="settingsConnectorEverythingNote">모두 허용하면 %1$s과(와) 그 이름으로 연결하는 모든 프로그램이 병합과 지출을 포함한 모든 버튼을 누르고, 나중에 추가되는 종류까지 포함해 다른 프로그램을 들일 수 있습니다. 설정, 통합에서 체크를 해제하면 끝납니다.</string>
     <string name="settingsConnectorGrants">누를 수 있는 동의: %1$s</string>
     <string name="settingsConnectorIntro">MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 체크된 동안만 동의를 누를 수 있어요.</string>
     <string name="settingsConnectorKindAccount">계정 전환 또는 다시 로그인</string>
@@ -4997,6 +5001,11 @@
     <string name="settingsConnectorPause">일시중지</string>
     <string name="settingsConnectorPaused">일시중지됨</string>
     <string name="settingsConnectorPick">%2$s 버튼을 누르려 했지만 %1$s 허용이 필요해요</string>
+    <string name="settingsConnectorPressAllowKind">이 종류 허용</string>
+    <string name="settingsConnectorPressIntro">%3$s이(가) %2$s에서 %1$s을(를) 누르려 했지만 그 권한이 없어 거절되었습니다.</string>
+    <string name="settingsConnectorPressMissing">다음을 누를 동의가 없습니다:</string>
+    <string name="settingsConnectorPressRepeat">아무것도 눌리지 않았습니다. 허용하면 %1$s이(가) 직접 버튼을 다시 누릅니다.</string>
+    <string name="settingsConnectorPressTitle">%2$s이(가) %1$s을(를) 누르도록 허용할까요?</string>
     <string name="settingsConnectorProject">프로젝트로 제한</string>
     <string name="settingsConnectorProjectNone">제한 없음</string>
     <string name="settingsConnectorRefused">허용되지 않음</string>

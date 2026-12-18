@@ -2095,6 +2095,8 @@
     <string name="feedComputerSignedIn">%2$s is signed in to %1$s.</string>
     <string name="feedComputerWorkOff">%1$s takes no new work.%2$s</string>
     <string name="feedComputerWorkOn">%1$s can take work again.%2$s</string>
+    <string name="feedConnectorAllowedEverything">Allowed %1$s to do everything, kinds added later included</string>
+    <string name="feedConnectorAllowedKinds">Allowed %2$s to press %1$s</string>
     <string name="feedContainerFinished">Done: everything under it is finished</string>
     <string name="feedContainerStopped">Stopped: nothing under it went ahead</string>
     <string name="feedCrewActionsAskFirst">Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review</string>
@@ -5156,6 +5158,8 @@
     <string name="settingsConnectorCardPress">It may press, on its own word</string>
     <string name="settingsConnectorCardTitle">Allow %1$s to use Infinitary?</string>
     <string name="settingsConnectorClientOf">Client of %1$s: sees and presses every open card of that project\'s tasks at once, marked From %2$s. Presses no consents.</string>
+    <string name="settingsConnectorEverything">Allow everything</string>
+    <string name="settingsConnectorEverythingNote">Allow everything lets %1$s, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.</string>
     <string name="settingsConnectorGrants">May press: %1$s</string>
     <string name="settingsConnectorIntro">Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.</string>
     <string name="settingsConnectorKindAccount">Switch an account or sign it in again</string>
@@ -5181,6 +5185,11 @@
     <string name="settingsConnectorPause">Pause</string>
     <string name="settingsConnectorPaused">Paused</string>
     <string name="settingsConnectorPick">Wanted to press %2$s, which needs the %1$s grant</string>
+    <string name="settingsConnectorPressAllowKind">Allow this kind</string>
+    <string name="settingsConnectorPressIntro">%3$s tried to press %1$s on %2$s and was refused, because it holds no grant for it.</string>
+    <string name="settingsConnectorPressMissing">It lacks the consent to press:</string>
+    <string name="settingsConnectorPressRepeat">Nothing was pressed. Once you allow it, %1$s presses the button again itself.</string>
+    <string name="settingsConnectorPressTitle">Let %2$s press %1$s?</string>
     <string name="settingsConnectorProject">Limit to a project</string>
     <string name="settingsConnectorProjectNone">No limit</string>
     <string name="settingsConnectorRefused">Not allowed</string>

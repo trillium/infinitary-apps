@@ -112,13 +112,7 @@ function follow(): void {
   void window.infinitary.settings
     .getHats()
     .then(applyHats)
-    .catch((error: unknown) => refuseHats(refusalWords(error)));
-}
-
-/** Electron wraps a handler's error message; the words a person reads are the inner ones. */
-export function refusalWords(error: unknown): string {
-  const message = error instanceof Error ? error.message : String(error);
-  return message.replace(/^Error invoking remote method '[^']*': (Error: )?/, "");
+    .catch((error: unknown) => refuseHats(error instanceof Error ? error.message : String(error)));
 }
 
 /** The read was refused: keep the words so the row and the hats commands can say them. */
@@ -144,7 +138,8 @@ export async function saveHats(next: HatsSettings): Promise<void> {
   applyHats(await window.infinitary.settings.setHats(next));
 }
 
-/** For tests: back to a window that has read nothing. */
+/** For tests: back to a window that has read nothing and follows nothing yet. */
 export function resetHats(): void {
+  following = false;
   publish(UNREAD);
 }

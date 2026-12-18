@@ -314,7 +314,10 @@ describe("the words served to an agent", () => {
   // Goal: help and served words name no display product or setup.
   it("name no display product or setup, in the description or any parameter", () => {
     const served = JSON.stringify(
-      [EXPORT_CARD_TOOL, createExportCardTool(() => ({}), "/work")].map((tool) => {
+      [
+        bindTool(EXPORT_CARD_TOOL, { onExportCard: () => ({}), cwd: "/work" }),
+        createExportCardTool(() => ({}), "/work"),
+      ].map((tool) => {
         const spec = piToolOf(tool) as unknown as { description: string; parameters: unknown };
         return [spec.description, spec.parameters];
       }),

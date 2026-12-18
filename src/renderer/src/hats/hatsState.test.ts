@@ -1,7 +1,15 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markWebViewPage } from "../webView/webViewPage";
-import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
+import {
+  applyHats,
+  hatsActive,
+  hatsView,
+  rereadHats,
+  resetHats,
+  startTaking,
+  toggleHats,
+} from "./hatsState";
 
 /** Intent: The captain's standing direction for the fork (d:d-3c69tv): the switch starts on and a person can turn it off; FORK-25's plan card: hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
 const recording: boolean[] = [];
@@ -41,6 +49,29 @@ describe("the hats state", () => {
     expect(hatsView().showing).toBe(false);
     startTaking();
     expect(hatsView().taking).toBeNull();
+  });
+
+  it("reads the row again when the first mate's answer arrives after a refused read", async () => {
+    let reads = 0;
+    vi.stubGlobal("window", {
+      infinitary: {
+        keyboard: { record: async () => {} },
+        settings: {
+          onHats: () => () => {},
+          getHats: () =>
+            ++reads === 1
+              ? Promise.reject(new Error("Update Infinitary there."))
+              : Promise.resolve(DEFAULT_HATS),
+        },
+      },
+    });
+    resetHats();
+    hatsView();
+    await vi.waitFor(() => expect(hatsView().refused).not.toBeNull());
+    rereadHats();
+    await vi.waitFor(() => expect(hatsView().read).toBe(true));
+    expect(hatsView().refused).toBeNull();
+    expect(hatsActive(hatsView())).toBe(true);
   });
 
   it("keeps the words of a refused read until a row arrives, and draws nothing meanwhile", async () => {

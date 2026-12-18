@@ -710,9 +710,15 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
     if (options.shell !== false && options.hats !== true) {
+      // A window joined to another first mate has no row of its own: its calls
+      // are refused until that first mate's welcome arrives, and the first
+      // mate's own launch already turned its row off. An app that is its own
+      // first mate is never refused.
       await page.evaluate(async () => {
-        const row = await window.infinitary.settings.getHats();
-        await window.infinitary.settings.setHats({ ...row, enabled: false });
+        try {
+          const row = await window.infinitary.settings.getHats();
+          await window.infinitary.settings.setHats({ ...row, enabled: false });
+        } catch {}
       });
     }
   } catch (error) {

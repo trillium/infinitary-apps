@@ -86,5 +86,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-scan.test.ts` scans a real layout: clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
+`tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats. A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts`).
+A journey's launch (`launchApp`) turns hats off after it starts unless the journey passes `hats: true`, so a journey that does not test hats keeps its pixels and hit tests; a window joined to another first mate leaves its row to that first mate.
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

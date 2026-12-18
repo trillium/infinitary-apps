@@ -76,14 +76,18 @@ test("a window whose first mate lacks hats-settings says to update it there", as
     await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toBeVisible();
     await expect(row.getByRole("switch")).not.toBeChecked();
     await expect(air.page.locator("[data-hats-overlay] [data-hat]")).toHaveCount(0);
-    // Take a word by its hat answers with the same refusal and starts no hat mode.
+    // Take a word by its hat is refused in the same words and starts no hat mode.
     const search = commandSearch(air.page);
     await pressWindowKey(air.app, "k", ["meta"]);
     await search.field.fill("take a word by its hat");
     await expect(search.row("hats.take")).toHaveAttribute("aria-selected", "true");
+    await expect(search.row("hats.take").locator("[data-command-refusal]")).toHaveText(
+      m.viewHatsUpdateThere({ mac: PRO }),
+    );
     await pressWindowKey(air.app, "Enter");
+    await expect(search.dialog).toBeVisible();
     await expect(air.page.locator("[data-hats-status]")).toHaveCount(0);
-    if (await search.dialog.count()) await pressWindowKey(air.app, "Escape");
+    await pressWindowKey(air.app, "Escape");
     await expect(search.dialog).toHaveCount(0);
   } finally {
     await air.close();

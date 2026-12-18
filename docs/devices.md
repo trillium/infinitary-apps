@@ -721,10 +721,10 @@ The first mate's offer to update the same computer answers that the card is stan
 
 Update it, Update now (after an update by itself its save let go) and Match carry the host op `update-computer` for a computer this Mac updates over the connection, so the iPhone, the iPad, Android and a browser's web view press them as they press any host op (`updatesOverConnection`, `src/shared/deviceUpdateNudge.ts`).
 Its argument is the computer's id, with `now:` in front for Update now (`updateComputerArg`).
-The click runs the update the app runs by itself (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, Update now cuts what its save waited for, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
+The click runs the update the captain started (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, its save is bounded at 2 minutes and then cut, Update now runs with no wait, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
 A refusal raises the card again with what refused it, still carrying the op, so the next press is the phone's too.
 A click also passes the package fallback and the connection, so a joined Linux computer whose copy this connection cannot replace asks for a password or an update address on this computer instead of repeating that refusal.
-A click whose save was let go at its limit raises it again offering Update now, so the phone can finish the update it started.
+An update the app started by itself, whose save its limit let go, raises its card again offering Update now, so the phone can finish that update.
 A question only this Mac can answer, a password, a changed host to confirm or an update address, raises it again as the form that opens Devices on the row (`askedHere`), saying that it is given on this computer, which a view that controls this Mac names by that Mac's own name.
 A computer that needs Remote Login, a command, a package line or an install there keeps the open effect from the start, as does one whose version is not an update over the connection.
 The op's answer is an open effect on Devices naming the computer (`item`), so a Mac window's click still lands on that row, where the update shows; a phone has no such page and ignores it.

@@ -542,6 +542,7 @@
   "tests/browser/devices-tab-update-from-card.test.tsx": 6.5,
   "tests/browser/devices-tab-update-saving.test.tsx": 5.4,
   "tests/browser/devices-tab-updating.test.tsx": 3.5,
+  "tests/browser/devices-ubuntu-update-now.test.tsx": 11,
   "tests/browser/devices-ubuntu-update-other-cancel.test.tsx": 3.1,
   "tests/browser/devices-ubuntu-update-questions.test.tsx": 5.9,
   "tests/browser/devices-ubuntu-update-uncertain.test.tsx": 5.4,

@@ -57,7 +57,7 @@ describe("a crewmate's conversation after the crew's approval changes", () => {
     ).toBe(false);
   });
 
-  // The fork's restored rule (`RouteResult.approvalOnly`): outside Full
+  // The rule of `RouteResult.approvalOnly`: outside Full
   // access only Claude's client takes a crewmate, so a Pi conversation lets
   // go under any other mode, even one it opened under, and stays at Full access.
   it("lets a Pi conversation go outside Full access, and keeps it at Full access", () => {

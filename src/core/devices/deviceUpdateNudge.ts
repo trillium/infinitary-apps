@@ -430,8 +430,8 @@ export class DeviceUpdateNudge {
         );
       if (asked) this.askedHere.add(deviceId);
       // A click's card is already answered, so only a forced card comes back after it.
-      // A click whose save was let go left the computer behind with nothing to press
-      // but this card's Update now, so that comes back too.
+      // A click on a computer still holding an update whose save its limit let go
+      // leaves it behind with nothing to press but this card's Update now, so that comes back too.
       const letGo = clicked
         ? this.options.devices().find((entry) => entry.id === deviceId)?.updateLetGo
         : undefined;

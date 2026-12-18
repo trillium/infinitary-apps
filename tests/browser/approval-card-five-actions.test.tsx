@@ -13,7 +13,7 @@ import { openSize, openWindow } from "./window";
  * GitHub write that offers Yes, and make it standing beside Only this time,
  * Allow for this task, Always allow here and Not now wrapped four of its
  * five labels onto two lines each at the card's usual width. Under the
- * fork's restored footer rule (FORK-34's review, as
+ * The footer rule from FORK-34's review, as
  * tests/browser/card-footer-whole-words.test.tsx asserts), a label may wrap
  * at its spaces to keep one row, but no word is ever broken inside its
  * button, as the four-action card does. Data: the host's own approval

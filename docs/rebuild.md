@@ -174,3 +174,39 @@ A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite
 A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
 Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one is refused at once, before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.
+
+## Upgrading the whole fleet
+
+`scripts/fleet-upgrade.sh` brings every Mac that runs a fork build to the newest fork version, or one Mac, with the two scripts above.
+It is a fork's tool and part of how this fork's Macs are run, not of the app.
+Running it is the consent for the signing, the build and the switch on every machine it names: it asks nothing, so a crewmate never runs it for real (the signing rule in `docs/local-code-signing.md`), and the person runs it from a shell outside `Infinitary.app`.
+
+```
+scripts/fleet-upgrade.sh --all [--version <fork version or commit>] [--dry-run]
+scripts/fleet-upgrade.sh <machine> [--version <fork version or commit>] [--dry-run]
+```
+
+`<machine>` is a Tailscale short name, tailnet name or IP, found through `tailscale status`.
+`--all` is every online Mac of the same Tailscale user, this one included, whose app folder holds a fork build; a Mac that cannot be reached, is offline or runs no fork build is reported and skipped, never a failure of the others.
+`--dry-run` reads each machine and prints what it would do, and writes nothing.
+`--checkout`, `--remote` and `--user` name the source checkout on each Mac (default `$HOME/infinitary-apps`), the git remote a missing commit is fetched from (default `origin`) and the ssh user; `--force` and `--wait-idle` go to `app-switch.sh switch` ("The gap between switches", "Switch" step 3).
+The rehearsal options (`--ssh`, `--tailscale`, `--build-cmd`, `--stamp-cmd`, `--go`, `--app-switch`) put stand-ins in the place of the real ones, which is how `tests/fleet-upgrade.test.ts` runs it.
+
+The target is the newest fork build any Mac of the fleet runs, read from each live bundle's `Contents/Resources/self-map.json` (its version and the commit it was built from, never Info.plist's).
+`--version` names another: a fork version a machine holds, or a commit, which takes `--as <version>` when no machine holds a bundle of it.
+A Mac already on the target is skipped.
+
+On each Mac that is not, the script sends itself over ssh and runs there, in order:
+
+1. It makes the target commit a detached git worktree of the checkout under `~/infinitary-builds/<version>/src`, fetching the commit first when the checkout lacks it.
+   The checkout's own files are left alone; a folder already there at another commit stops that Mac, and nothing is overwritten.
+2. It builds with the chain in the header of `electron-builder.fork.yml` (`pnpm install`, the bundled Tailscale helper, `electron-vite build`, the self-source, `electron-builder` and `verify-local-codesign.mjs --packaged`), `INFINITARY_RELEASE_VERSION` set to the target version.
+   The signing is the build's own, with that Mac's local identity: a bundle built elsewhere is never copied in.
+   A Mac without the Go toolchain is given a built helper from another Mac that has one, found by the hash of the helper's sources (`sourceStamp` in `scripts/build-tailscale.ts`) and copied over ssh, so it needs no Go of its own; when no Mac holds one, that Mac is reported with the two ways out.
+3. It checks the built bundle's `self-map.json` names the target version and commit, then `app-switch.sh install` and `app-switch.sh switch`, from that commit's own scripts and with the worktree as `--repo`.
+   Nothing is written into `Infinitary.app` or the app folder except by `app-switch.sh`, and no bundle is deleted: the replaced one stays in the side folder.
+   A build installed by an earlier run is switched to without building again, so a switch refused by the gap is repeated later by running the script again.
+
+It prints one line per machine, `<machine>: <version before> -> <version after>: <result>`, with the versions read from `self-map.json` before and after.
+A machine that fails prints why and where its full log is (`~/infinitary-builds/fleet-upgrade-logs/<time>/<machine>.log`), and the rest go on; the exit status is 1 when any failed, 0 otherwise.
+A fork commit that no remote holds cannot be fetched by another Mac: push it to the fork's remote first.

@@ -65,6 +65,8 @@
   "settingsAppearanceHeading": "Appearance",
   "settingsAppearanceKeepMaximized": "Keep cards maximized",
   "settingsAppearanceKeepMaximizedDescription": "After you maximize a card, every card stays maximized until you restore one.",
+  "settingsAppearanceNewOpensCards": "Open new cards from the new count",
+  "settingsAppearanceNewOpensCardsDescription": "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.",
   "settingsAppearanceOwnLook": "Set on {place} only. {computer} keeps its own.",
   "settingsAppearanceSideBySide": "Show views side by side on wide windows",
   "settingsAppearanceSideBySideDescription": "On a wide window, the list, the card and the conversation show as columns.",

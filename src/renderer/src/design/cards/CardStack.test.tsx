@@ -28,3 +28,24 @@ describe('the pager\'s "N new" badge', () => {
     expect(html).toContain(m.uiCardStackNew({ count: 1 }));
   });
 });
+
+// FORK-745: under the conversation, "66 cards" stood beside "4 new" that a press did not open.
+describe('"N new" beside the count of cards', () => {
+  const counted = (props: Parameters<typeof CardStack>[0]) =>
+    renderToStaticMarkup(
+      <CardStack count={66} index={0} listing onNew={() => {}} unreadAfter={3} {...props} />,
+    );
+
+  it("presses to open a new card while the new count opens cards", () => {
+    const html = counted({ unreadCurrent: true, newLeft: true, newOpens: true });
+    expect(html).toContain("data-card-list-count");
+    expect(html).toContain("data-card-new");
+    expect(html).toContain(m.uiCardStackNew({ count: 4 }));
+  });
+
+  it("stays a plain count with the setting off", () => {
+    const html = counted({ unreadCurrent: true, newLeft: true, newOpens: false });
+    expect(html).not.toContain("data-card-new");
+    expect(html).toContain(m.uiCardStackNew({ count: 4 }));
+  });
+});

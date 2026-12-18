@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "397d8a6948f88499"
+    "714c042280d2e32f"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -102,6 +102,9 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Mostrar las vistas lado a lado en ventanas anchas** está activado de forma predeterminada y muestra la lista de tarjetas, la tarjeta y la conversación como columnas en una ventana ancha.
 - **Escribir las claves de tareas con el nombre del proyecto** viene desactivado.
   Si lo activas, una clave de tarea dice `lighthouse-4` en lugar de `LIGH-4`; solo cambia cómo se escriben las claves, y ambas formas encuentran la tarea.
+- **Abrir las tarjetas nuevas desde el número de nuevas** está activado de forma predeterminada.
+  Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.
+  Si lo desactivas, «3 nuevas» solo es un número allí.
 - **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
   Viene desactivado y aparece mientras tengas dos proyectos o más.
   También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.

@@ -3497,6 +3497,7 @@
     <string name="panelChangeModelPins">النموذج لكل نوع من المهام</string>
     <string name="panelChangeModelUseWhen">متى يمكن استخدام نموذج</string>
     <string name="panelChangeModelsCheck">التحقق من نماذج جديدة</string>
+    <string name="panelChangeNewOpensCards">فتح البطاقات الجديدة من عددها</string>
     <string name="panelChangeNoDelete">لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.</string>
     <string name="panelChangeNotAsked">لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.</string>
     <string name="panelChangeNotGranted">لا يمكن لهذه اللوحة تغيير %1$s. لم يتغير شيء.</string>
@@ -5126,6 +5127,7 @@
     <string name="refuseFirstMateCannotControl">لا يمكن لهذا الكمبيوتر التحكم فيه</string>
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة</string>
+    <string name="refuseNoCardIsNew">لا توجد بطاقة جديدة</string>
     <string name="refuseNoCardIsShown">لا توجد بطاقة معروضة</string>
     <string name="refuseNoCardIsShownOrPutAside">لا توجد بطاقة معروضة أو موضوعة جانبًا</string>
     <string name="refuseNoCardThreadIsReadAboveIts">لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها</string>
@@ -5562,6 +5564,8 @@
     <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
+    <string name="settingsAppearanceNewOpensCards">فتح البطاقات الجديدة من عددها</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.</string>
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>
     <string name="settingsAppearanceSideBySide">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>
     <string name="settingsAppearanceSideBySideDescription">في نافذة عريضة، تظهر القائمة والبطاقة والمحادثة كأعمدة.</string>

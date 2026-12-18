@@ -3188,6 +3188,7 @@
     <string name="panelChangeModelPins">Le modèle de chaque type de tâche</string>
     <string name="panelChangeModelUseWhen">Quand un modèle peut être utilisé</string>
     <string name="panelChangeModelsCheck">Rechercher de nouveaux modèles</string>
+    <string name="panelChangeNewOpensCards">Ouvrir les nouvelles cartes depuis leur nombre</string>
     <string name="panelChangeNoDelete">Un panneau ne supprime jamais rien qui vous appartient. Rien n’a été modifié.</string>
     <string name="panelChangeNotAsked">Seul votre propre clic ou appui sur une touche dans ce panneau modifie un réglage. Rien n’a été modifié.</string>
     <string name="panelChangeNotGranted">Ce panneau ne peut pas modifier %1$s. Rien n’a été modifié.</string>
@@ -4625,6 +4626,7 @@
     <string name="refuseFirstMateCannotControl">Cet ordinateur ne peut pas le contrôler</string>
     <string name="refuseFirstMateShownNow">Il est déjà affiché</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary n’a pas pu confirmer comment cette copie a été installée</string>
+    <string name="refuseNoCardIsNew">Aucune carte n’est nouvelle</string>
     <string name="refuseNoCardIsShown">Aucune carte n’est affichée</string>
     <string name="refuseNoCardIsShownOrPutAside">Aucune carte n’est affichée ni mise de côté</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Aucun fil de carte n’est lu au-dessus de son dernier message</string>
@@ -5019,6 +5021,8 @@
     <string name="settingsAppearanceHeading">Apparence</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
+    <string name="settingsAppearanceNewOpensCards">Ouvrir les nouvelles cartes depuis leur nombre</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.</string>
     <string name="settingsAppearanceOwnLook">Réglé sur %2$s seulement. %1$s garde le sien.</string>
     <string name="settingsAppearanceSideBySide">Afficher les vues côte à côte dans les fenêtres larges</string>
     <string name="settingsAppearanceSideBySideDescription">Dans une fenêtre large, la liste, la carte et la conversation s’affichent en colonnes.</string>

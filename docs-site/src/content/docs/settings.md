@@ -83,6 +83,9 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
 - **Write task keys with project names** is off by default.
   Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
+- **Open new cards from the new count** is on by default.
+  Under the conversation and the card list, pressing "3 new" beside "66 cards" opens the first new card, then the next.
+  Turned off, "3 new" there is only a count.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.
   Command search and your first mate can switch it too.

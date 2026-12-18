@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "d50c4944647c3192"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -85,6 +85,8 @@ Sobald du die Karte beantwortest oder beiseitelegst, kommt die Liste zurück, mi
 Unter dem Mauszeiger bietet eine Zeile **Beiseitelegen** an, und eine Notiz zusätzlich ihr eigenes Häkchen, sodass du sie erledigen kannst, ohne sie zu öffnen.
 Das Minus oben rechts in der Titelleiste der Liste legt alle Karten auf einmal beiseite, wie ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows), und macht die Fenstermitte frei.
 Karten, die du beiseitegelegt hast, liegen zusammengeklappt am Ende der Liste.
+Unter der Liste und der Unterhaltung steht an der Stelle der Kartennummern eine Anzahl wie „66 Karten“, daneben eine Anzahl wie „4 neu“ für die Karten, die du noch nicht gelesen hast.
+Drücke „4 neu“ oder ⌥⇧⌘] (Ctrl+Alt+Shift+] unter Linux und Windows), um die erste davon zu öffnen, dann die nächste; soll es nur eine Anzahl bleiben, schalte **Neue Karten über die Anzahl neuer Karten öffnen** unter Einstellungen, Erscheinungsbild aus.
 Drücke **Stapel**, um wieder eine Karte nach der anderen zu sehen; die App merkt sich deine Wahl.
 
 ## Nebeneinander in einem breiten Fenster {#side-by-side-on-a-wide-window}

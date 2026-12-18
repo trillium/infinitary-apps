@@ -281,8 +281,11 @@ export type StackSlice = {
   /** The pager's arrows, going round past either end (INF-4541). */
   prevCard: () => void;
   nextCard: () => void;
-  /** "N new": shows the first new card in the pager's order besides the shown one (INF-4541). */
-  showNewCard: (visibleId?: string) => void;
+  /**
+   * "N new": shows the first new card in the pager's order besides the shown
+   * one (INF-4541), or, given null, among them all (`newCountFrom`).
+   */
+  showNewCard: (visibleId?: string | null) => void;
   /** What "N new" remembers of the cards still new (`newCardIndex`). Window memory only. */
   newPass: NewPass;
   /** The shown entry's body drew at rest, so "N new" never comes back to it (`newCardIndex`). */
@@ -1009,12 +1012,18 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => {
         const shown = stackOf(s);
         const visible = shown.findIndex((entry) => entry.id === visibleId);
-        const at = visible >= 0 ? visible : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+        const at =
+          visibleId === null
+            ? -1
+            : visible >= 0
+              ? visible
+              : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
         const cardIndex = newCardIndex(shown, at, s.unreadCardIds, s.newPass);
         const entry = shown[cardIndex];
         if (!entry) return {};
         const leaving = conversationShown(s);
         if (leaving) forgetConversationVisit();
+        const resting = listRests(s);
         return {
           cardIndex,
           unreadCardIds: withoutShown(s, cardIndex),
@@ -1022,6 +1031,15 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           // The new card shows in front, so the conversation it stood behind closes.
           ...(leaving
             ? { conversation: null, listOpen: true, viewMove: moveTo(s, "stack", "slide") }
+            : {}),
+          // In front of the resting list it opens as a pressed row does (`openListRow`).
+          ...(resting
+            ? {
+                listOpen: true,
+                cardFocusRequest: s.cardFocusRequest + 1,
+                cardFocusTarget: entry.id,
+                cardFocusPresses: pressesSoFar(),
+              }
             : {}),
         };
       }),

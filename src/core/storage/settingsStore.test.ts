@@ -166,6 +166,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sideBySideViews).toBeUndefined();
   });
 
+  // FORK-745 under the fork's rule that a new feature ships on in every instance: the new count
+  // opens cards unless turned off, and the off is kept in its own row an older build never meets.
+  it("keeps the new count opening no cards only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().newOpensCards).toBeUndefined();
+    settings.setAppearance({ theme: "dark", newOpensCards: false });
+    expect(readRow("new-opens-cards")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "newOpensCards",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBe(false);
+    settings.setAppearance({ theme: "light", newOpensCards: true });
+    expect(readRow("new-opens-cards")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

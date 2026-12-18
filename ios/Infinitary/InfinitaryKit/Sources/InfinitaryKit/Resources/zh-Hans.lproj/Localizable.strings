@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "每类任务使用的模型";
 "panelChangeModelUseWhen" = "模型何时可以使用";
 "panelChangeModelsCheck" = "检查新模型";
+"panelChangeNewOpensCards" = "从新卡片数打开新卡片";
 "panelChangeNoDelete" = "面板从不删除你的任何内容。没有任何更改。";
 "panelChangeNotAsked" = "只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。";
 "panelChangeNotGranted" = "此面板不能更改 %1$@。没有任何更改。";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "这台电脑无法控制它";
 "refuseFirstMateShownNow" = "已在显示";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary 无法确认这份副本的安装方式";
+"refuseNoCardIsNew" = "没有新卡片";
 "refuseNoCardIsShown" = "没有显示任何卡片";
 "refuseNoCardIsShownOrPutAside" = "没有显示或放到一边的卡片";
 "refuseNoCardThreadIsReadAboveIts" = "没有哪张卡片的讨论停在最新消息之上";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "外观";
 "settingsAppearanceKeepMaximized" = "保持卡片最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。";
+"settingsAppearanceNewOpensCards" = "从新卡片数打开新卡片";
+"settingsAppearanceNewOpensCardsDescription" = "在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。";
 "settingsAppearanceOwnLook" = "仅在 %2$@ 上设置。%1$@ 保留自己的设置。";
 "settingsAppearanceSideBySide" = "在宽窗口中并排显示视图";
 "settingsAppearanceSideBySideDescription" = "在宽窗口中，列表、卡片和对话以列的形式并排显示。";

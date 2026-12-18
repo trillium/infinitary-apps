@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "397d8a6948f88499"
+    "714c042280d2e32f"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -102,6 +102,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Ansichten in breiten Fenstern nebeneinander zeigen** ist standardmäßig an und zeigt in einem breiten Fenster die Kartenliste, die Karte und die Unterhaltung als Spalten.
 - **Aufgabenschlüssel mit Projektnamen schreiben** ist standardmäßig aus.
   Wenn du es einschaltest, lautet ein Aufgabenschlüssel `lighthouse-4` statt `LIGH-4`; nur die Schreibweise ändert sich, und beide Formen finden die Aufgabe.
+- **Neue Karten über die Anzahl neuer Karten öffnen** ist standardmäßig an.
+  Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.
+  Ausgeschaltet ist „3 neu“ dort nur eine Anzahl.
 - **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
   Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
   Auch die Befehlssuche und dein erster Offizier können es umschalten.

@@ -442,6 +442,17 @@ export function newCardIndex(
 }
 
 /**
+ * Where "N new" counts from in a center view: `shownAt`, the entry in front,
+ * which a press passes over, or -1 under the conversation and the resting
+ * list while the new count opens cards there (docs/renderer.md, "The center
+ * views"). No card is in front of either, so the count stands for the whole
+ * stack, the stack's shown entry among it, and a press shows the first new one.
+ */
+export function newCountFrom(view: CenterView, newOpensCards: boolean, shownAt: number): number {
+  return newOpensCards && view !== "stack" ? -1 : shownAt;
+}
+
+/**
  * What "N new" remembers after a press from `from` brought up `to`: each list
  * kept to the entries still new, then the one it left and the one it showed
  * passed, and `to` returned to when an earlier press had already passed it.

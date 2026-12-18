@@ -2773,6 +2773,7 @@ panelChangeLanguage
 panelChangeModelPins		
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
+panelChangeNewOpensCards		
 panelChangeNoDelete		
 panelChangeNotAsked		
 panelChangeNotGranted	setting	
@@ -3954,6 +3955,7 @@ refuseEveryProjectIsShown
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
+refuseNoCardIsNew		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
@@ -4292,6 +4294,8 @@ settingsAppearanceCrewModelNamesDescription
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
+settingsAppearanceNewOpensCards		
+settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
 settingsAppearanceSideBySide		
 settingsAppearanceSideBySideDescription		

@@ -1512,6 +1512,7 @@ declare module "@infinitary/contracts" {
     | "language"
     | "model-pins"
     | "models-check"
+    | "new-opens-cards"
     | "notifications"
     | "panel"
     | "panel-collapse"

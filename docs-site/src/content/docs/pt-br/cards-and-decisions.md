@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "d50c4944647c3192"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -85,6 +85,8 @@ Depois que você responde ou deixa o cartão de lado, a lista volta com o próxi
 Sob o ponteiro, uma linha oferece **Deixar de lado**, e uma nota oferece também a própria marca, para você resolvê-la sem abrir.
 O sinal de menos no canto superior direito da barra de título da lista deixa todos os cartões de lado de uma vez, como faz ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows), para liberar o meio da janela.
 Os cartões deixados de lado ficam recolhidos no fim da lista.
+Abaixo da lista e da conversa, um número como “66 cartões” fica no lugar dos números dos cartões, ao lado de outro como “4 novos” com os cartões que você ainda não leu.
+Pressione “4 novos”, ou ⌥⇧⌘] (Ctrl+Alt+Shift+] no Linux e no Windows), para abrir o primeiro deles e depois o próximo; para deixar só o número, desative **Abrir os cartões novos pelo número de novos** em Ajustes, Aparência.
 Pressione **Pilha** para voltar a ver um cartão por vez; o app lembra a sua escolha.
 
 ## Lado a lado em uma janela larga {#side-by-side-on-a-wide-window}

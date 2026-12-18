@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "Qual modelo cada tipo de tarefa usa";
 "panelChangeModelUseWhen" = "Quando um modelo pode ser usado";
 "panelChangeModelsCheck" = "Verificar novos modelos";
+"panelChangeNewOpensCards" = "Abrir os cartões novos pelo número de novos";
 "panelChangeNoDelete" = "Um painel nunca apaga nada seu. Nada foi alterado.";
 "panelChangeNotAsked" = "Só o seu próprio clique ou tecla neste painel altera uma configuração. Nada foi alterado.";
 "panelChangeNotGranted" = "Este painel não pode alterar %1$@. Nada foi alterado.";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "Este computador não pode controlá-lo";
 "refuseFirstMateShownNow" = "Ele já está sendo exibido";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "O Infinitary não conseguiu confirmar como esta cópia foi instalada";
+"refuseNoCardIsNew" = "Nenhum cartão é novo";
 "refuseNoCardIsShown" = "Nenhum cartão está sendo mostrado";
 "refuseNoCardIsShownOrPutAside" = "Nenhum cartão está sendo mostrado nem foi deixado de lado";
 "refuseNoCardThreadIsReadAboveIts" = "Nenhuma conversa de cartão está sendo lida acima da última mensagem";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "Aparência";
 "settingsAppearanceKeepMaximized" = "Manter os cartões maximizados";
 "settingsAppearanceKeepMaximizedDescription" = "Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.";
+"settingsAppearanceNewOpensCards" = "Abrir os cartões novos pelo número de novos";
+"settingsAppearanceNewOpensCardsDescription" = "Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.";
 "settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";
 "settingsAppearanceSideBySide" = "Mostrar as visualizações lado a lado em janelas largas";
 "settingsAppearanceSideBySideDescription" = "Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.";

@@ -5,6 +5,7 @@ import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
+import { leaveSettings } from "./handoverCards";
 import { conversation, conversationTile, conversationView } from "./lastTurn";
 import { launchApp, shippedChromiumEntry } from "./launch";
 import { promptInput } from "./prompt";
@@ -179,6 +180,66 @@ test("the card list opens a card, goes back, and returns once the card is handle
     await expect(list(second.page)).toHaveCount(0);
   } finally {
     await second.close();
+  }
+});
+
+// FORK-745, the captain's report: under the conversation "66 cards" stood beside "4 new" that a
+// press did not open. Beside the count of cards, under the conversation and the resting list,
+// "N new" opens the first new card and then the next, as its key does, until Appearance turns it off.
+// biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature.
+test("the new count beside the count of cards opens each new card, until Appearance turns it off", async ({}) => {
+  const userDataDir = scratchDir("infinitary-new-count-");
+  seed(userDataDir);
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    const newCount = page.locator("[data-card-new]");
+    const count = page.locator("[data-card-list-count]");
+    await expect(shownCard(page, seeds[0].title)).toBeVisible();
+    await stageAtRest(page);
+    await expect(newCount).toHaveText("4 new");
+
+    // Under the conversation the count is a button that opens the first new card in front.
+    await viewSwitch(page, "conversation").click();
+    await expect(conversation(page)).toBeVisible();
+    await expect(count).toHaveText("5 cards");
+    await expect(newCount).toHaveText("4 new");
+    await newCount.click();
+    await expect(shownCard(page, seeds[1].title)).toBeVisible();
+    await expect(litView(page)).toHaveAttribute("data-card-view", "stack");
+    await stageAtRest(page);
+    await expect(newCount).toHaveText("3 new");
+
+    // Beside the resting list it opens the next new card in front of the list.
+    await viewSwitch(page, "list").click();
+    await expect(rows(page)).toHaveCount(5);
+    await expect(count).toHaveText("5 cards");
+    await newCount.click();
+    await expect(shownCard(page, seeds[2].title)).toBeVisible();
+    await stageAtRest(page);
+
+    // The key does what the press does: from the conversation it opens the next new card.
+    await viewSwitch(page, "conversation").click();
+    await expect(conversation(page)).toBeVisible();
+    await expect(newCount).toHaveText("2 new");
+    await pressWindowKey(app, "]", ["meta", "alt", "shift"]);
+    await expect(shownCard(page, seeds[3].title)).toBeVisible();
+    await stageAtRest(page);
+
+    // Turned off in Appearance, the count under the conversation is only a count again.
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+    const opens = page.locator('[data-setting="new-opens-cards"]').getByRole("switch");
+    await expect(opens).toHaveAttribute("aria-checked", "true");
+    await opens.click();
+    await expect(opens).toHaveAttribute("aria-checked", "false");
+    await leaveSettings(page);
+    await viewSwitch(page, "conversation").click();
+    await expect(conversation(page)).toBeVisible();
+    await expect(page.locator("[data-card-pager-lane] [role=status]")).toHaveText("1 new");
+    await expect(newCount).toHaveCount(0);
+  } finally {
+    await launched.close();
   }
 });
 

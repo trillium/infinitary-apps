@@ -2982,6 +2982,7 @@
     <string name="panelChangeModelPins">每類任務使用的模型</string>
     <string name="panelChangeModelUseWhen">模型何時可以使用</string>
     <string name="panelChangeModelsCheck">檢查新模型</string>
+    <string name="panelChangeNewOpensCards">從新卡片數打開新卡片</string>
     <string name="panelChangeNoDelete">面板從不刪除你的任何內容。沒有任何更改。</string>
     <string name="panelChangeNotAsked">只有你在此面板中親自點按或按鍵才會變更設定。沒有任何變更。</string>
     <string name="panelChangeNotGranted">此面板不能變更 %1$s。沒有任何變更。</string>
@@ -4291,6 +4292,7 @@
     <string name="refuseFirstMateCannotControl">這台電腦無法控制它</string>
     <string name="refuseFirstMateShownNow">已在顯示</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary 無法確認這份程式的安裝方式</string>
+    <string name="refuseNoCardIsNew">沒有新卡片</string>
     <string name="refuseNoCardIsShown">目前沒有顯示卡片</string>
     <string name="refuseNoCardIsShownOrPutAside">目前沒有顯示或放到一旁的卡片</string>
     <string name="refuseNoCardThreadIsReadAboveIts">沒有卡片討論串停在最新訊息之前</string>
@@ -4657,6 +4659,8 @@
     <string name="settingsAppearanceHeading">外觀</string>
     <string name="settingsAppearanceKeepMaximized">讓卡片保持最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。</string>
+    <string name="settingsAppearanceNewOpensCards">從新卡片數打開新卡片</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。</string>
     <string name="settingsAppearanceOwnLook">只在 %2$s 上設定。%1$s 保留自己的設定。</string>
     <string name="settingsAppearanceSideBySide">在寬視窗中並排顯示檢視</string>
     <string name="settingsAppearanceSideBySideDescription">在寬視窗中，清單、卡片和對話會以欄的形式並排顯示。</string>

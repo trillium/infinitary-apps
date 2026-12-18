@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "d50c4944647c3192"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -85,6 +85,8 @@ Une fois la carte répondue ou mise de côté, la liste revient avec la carte su
 Sous le pointeur, une ligne propose **Mettre de côté**, et une note propose aussi sa propre coche, pour la traiter sans l’ouvrir.
 Le moins en haut à droite de la barre de titre de la liste met toutes les cartes de côté d’un coup, comme ⌥⇧⌘M (Ctrl+Alt+Shift+M sous Linux et Windows), pour libérer le milieu de la fenêtre.
 Les cartes mises de côté sont repliées en bas de la liste.
+Sous la liste et la conversation, un nombre comme « 66 cartes » prend la place des numéros de carte, à côté d’un nombre comme « 4 nouvelles » pour les cartes que vous n’avez pas encore lues.
+Appuyez sur « 4 nouvelles », ou sur ⌥⇧⌘] (Ctrl+Alt+Shift+] sous Linux et Windows), pour ouvrir la première, puis la suivante ; pour n’en garder que le nombre, désactivez **Ouvrir les nouvelles cartes depuis leur nombre** dans Réglages, Apparence.
 Appuie sur **Pile** pour revenir à une carte à la fois ; l’app retient ton choix.
 
 ## Côte à côte dans une fenêtre large {#side-by-side-on-a-wide-window}

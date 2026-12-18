@@ -3291,6 +3291,7 @@
     <string name="panelChangeModelPins">Какую модель использует каждый вид задач</string>
     <string name="panelChangeModelUseWhen">Когда можно использовать модель</string>
     <string name="panelChangeModelsCheck">Проверить наличие новых моделей</string>
+    <string name="panelChangeNewOpensCards">Открывать новые карточки по их числу</string>
     <string name="panelChangeNoDelete">Панель никогда не удаляет ваши данные. Ничего не изменено.</string>
     <string name="panelChangeNotAsked">Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.</string>
     <string name="panelChangeNotGranted">Эта панель не может менять настройку %1$s. Ничего не изменено.</string>
@@ -4792,6 +4793,7 @@
     <string name="refuseFirstMateCannotControl">Этот компьютер не может им управлять</string>
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
+    <string name="refuseNoCardIsNew">Новых карточек нет</string>
     <string name="refuseNoCardIsShown">Ни одна карточка не показана</string>
     <string name="refuseNoCardIsShownOrPutAside">Нет показанных или убранных в сторону карточек</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ни одна переписка карточки не прокручена выше последнего сообщения</string>
@@ -5200,6 +5202,8 @@
     <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
+    <string name="settingsAppearanceNewOpensCards">Открывать новые карточки по их числу</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.</string>
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>
     <string name="settingsAppearanceSideBySide">Показывать виды рядом в широких окнах</string>
     <string name="settingsAppearanceSideBySideDescription">В широком окне список, карточка и разговор показываются колонками.</string>

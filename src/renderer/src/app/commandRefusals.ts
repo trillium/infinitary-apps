@@ -37,8 +37,10 @@ import { cardStage } from "./cardStage";
 import { mainMessageRefusal } from "./composer";
 import {
   cardFindable,
+  centerView,
   isHeldEntry,
   newCardIndex,
+  newCountFrom,
   type StackEntry,
   shownEntry,
   stackOf,
@@ -85,6 +87,11 @@ export type RefusalState = Pick<
       | "cardAnswers"
       | "newPass"
       | "firstMates"
+      | "conversation"
+      | "cardView"
+      | "listOpen"
+      | "viewBand"
+      | "newOpensCards"
     >
   >;
 
@@ -416,8 +423,9 @@ const REFUSALS: Readonly<
       stage?.shownId === shown[index]?.id
         ? shown.findIndex((entry) => entry.id === stage?.visibleId)
         : -1;
-    const at = visible >= 0 ? visible : index;
-    if (newCardIndex(shown, at, s.unreadCardIds) < 0) return m.refuseNoOtherCardIsNew();
+    const at = newCountFrom(centerView(s), s.newOpensCards ?? true, visible >= 0 ? visible : index);
+    if (newCardIndex(shown, at, s.unreadCardIds) < 0)
+      return at < 0 ? m.refuseNoCardIsNew() : m.refuseNoOtherCardIsNew();
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;

@@ -192,6 +192,14 @@ export const appearanceSchema = z.strictObject({
    */
   sideBySideViews: z.boolean().optional(),
   /**
+   * Whether "N new" beside the count of cards, under the conversation and
+   * the resting list, opens the first new card and then the next
+   * (docs/renderer.md, "The center views"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  newOpensCards: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

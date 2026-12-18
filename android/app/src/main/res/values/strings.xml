@@ -3085,6 +3085,7 @@
     <string name="panelChangeModelPins">Which model each kind of task uses</string>
     <string name="panelChangeModelUseWhen">When a model may be used</string>
     <string name="panelChangeModelsCheck">Check for new models</string>
+    <string name="panelChangeNewOpensCards">Open new cards from the new count</string>
     <string name="panelChangeNoDelete">A panel never deletes anything of yours. Nothing was changed.</string>
     <string name="panelChangeNotAsked">Only your own click or key press in this panel changes a setting. Nothing was changed.</string>
     <string name="panelChangeNotGranted">This panel may not change %1$s. Nothing was changed.</string>
@@ -4458,6 +4459,7 @@
     <string name="refuseFirstMateCannotControl">This computer cannot control it</string>
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary could not confirm how this copy was installed</string>
+    <string name="refuseNoCardIsNew">No card is new</string>
     <string name="refuseNoCardIsShown">No card is shown</string>
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
@@ -4838,6 +4840,8 @@
     <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
+    <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Set on %2$s only. %1$s keeps its own.</string>
     <string name="settingsAppearanceSideBySide">Show views side by side on wide windows</string>
     <string name="settingsAppearanceSideBySideDescription">On a wide window, the list, the card and the conversation show as columns.</string>

@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "Which model each kind of task uses";
 "panelChangeModelUseWhen" = "When a model may be used";
 "panelChangeModelsCheck" = "Check for new models";
+"panelChangeNewOpensCards" = "Open new cards from the new count";
 "panelChangeNoDelete" = "A panel never deletes anything of yours. Nothing was changed.";
 "panelChangeNotAsked" = "Only your own click or key press in this panel changes a setting. Nothing was changed.";
 "panelChangeNotGranted" = "This panel may not change %1$@. Nothing was changed.";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "This computer cannot control it";
 "refuseFirstMateShownNow" = "It is shown now";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary could not confirm how this copy was installed";
+"refuseNoCardIsNew" = "No card is new";
 "refuseNoCardIsShown" = "No card is shown";
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "Appearance";
 "settingsAppearanceKeepMaximized" = "Keep cards maximized";
 "settingsAppearanceKeepMaximizedDescription" = "After you maximize a card, every card stays maximized until you restore one.";
+"settingsAppearanceNewOpensCards" = "Open new cards from the new count";
+"settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Set on %2$@ only. %1$@ keeps its own.";
 "settingsAppearanceSideBySide" = "Show views side by side on wide windows";
 "settingsAppearanceSideBySideDescription" = "On a wide window, the list, the card and the conversation show as columns.";

@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "Welches Modell jede Art von Aufgabe nutzt";
 "panelChangeModelUseWhen" = "Wann ein Modell eingesetzt werden darf";
 "panelChangeModelsCheck" = "Nach neuen Modellen suchen";
+"panelChangeNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
 "panelChangeNoDelete" = "Ein Panel löscht nie etwas von dir. Nichts wurde geändert.";
 "panelChangeNotAsked" = "Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.";
 "panelChangeNotGranted" = "Dieses Panel darf %1$@ nicht ändern. Nichts wurde geändert.";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "Dieser Computer kann ihn nicht steuern";
 "refuseFirstMateShownNow" = "Er wird gerade gezeigt";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde";
+"refuseNoCardIsNew" = "Keine Karte ist neu";
 "refuseNoCardIsShown" = "Es wird keine Karte angezeigt";
 "refuseNoCardIsShownOrPutAside" = "Keine Karte wird angezeigt oder liegt beiseite";
 "refuseNoCardThreadIsReadAboveIts" = "Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "Erscheinungsbild";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
+"settingsAppearanceNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
+"settingsAppearanceNewOpensCardsDescription" = "Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";
 "settingsAppearanceSideBySide" = "Ansichten in breiten Fenstern nebeneinander zeigen";
 "settingsAppearanceSideBySideDescription" = "In einem breiten Fenster erscheinen die Liste, die Karte und die Unterhaltung als Spalten.";

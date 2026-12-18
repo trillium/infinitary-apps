@@ -2982,6 +2982,7 @@
     <string name="panelChangeModelPins">タスクの種類ごとのモデル</string>
     <string name="panelChangeModelUseWhen">モデルを使える時間と条件</string>
     <string name="panelChangeModelsCheck">新しいモデルを確認</string>
+    <string name="panelChangeNewOpensCards">新着の数から新しいカードを開く</string>
     <string name="panelChangeNoDelete">パネルがあなたのものを削除することはありません。何も変更されていません。</string>
     <string name="panelChangeNotAsked">設定を変更できるのは、このパネル内でのあなた自身のクリックやキー操作だけです。何も変更していません。</string>
     <string name="panelChangeNotGranted">このパネルは %1$s を変更できません。何も変更していません。</string>
@@ -4291,6 +4292,7 @@
     <string name="refuseFirstMateCannotControl">このコンピュータからは操作できません</string>
     <string name="refuseFirstMateShownNow">すでに表示中です</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary はこのコピーのインストール方法を確認できませんでした</string>
+    <string name="refuseNoCardIsNew">新着カードはありません</string>
     <string name="refuseNoCardIsShown">カードが表示されていません</string>
     <string name="refuseNoCardIsShownOrPutAside">表示中のカードも脇に置いたカードもありません</string>
     <string name="refuseNoCardThreadIsReadAboveIts">最新メッセージより上を読んでいるカードのスレッドはありません</string>
@@ -4657,6 +4659,8 @@
     <string name="settingsAppearanceHeading">外観</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
+    <string name="settingsAppearanceNewOpensCards">新着の数から新しいカードを開く</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。</string>
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>
     <string name="settingsAppearanceSideBySide">広いウィンドウでビューを並べて表示</string>
     <string name="settingsAppearanceSideBySideDescription">広いウィンドウでは、リスト、カード、会話が列として並びます。</string>

@@ -1193,6 +1193,7 @@ export type PanelChangeSetting =
   | "language"
   | "model-pins"
   | "models-check"
+  | "new-opens-cards"
   | "notifications"
   | "panel"
   | "panel-collapse"

@@ -63,6 +63,8 @@
   "settingsAppearanceHeading": "外観",
   "settingsAppearanceKeepMaximized": "カードを最大化したままにする",
   "settingsAppearanceKeepMaximizedDescription": "カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。",
+  "settingsAppearanceNewOpensCards": "新着の数から新しいカードを開く",
+  "settingsAppearanceNewOpensCardsDescription": "会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。",
   "settingsAppearanceOwnLook": "{place} だけの設定です。{computer} は独自の設定を保ちます。",
   "settingsAppearanceSideBySide": "広いウィンドウでビューを並べて表示",
   "settingsAppearanceSideBySideDescription": "広いウィンドウでは、リスト、カード、会話が列として並びます。",

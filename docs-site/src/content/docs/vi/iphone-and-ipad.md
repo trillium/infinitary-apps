@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "d188846b2dd4392d"
+    "067337ed2a43ee44"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -102,6 +102,9 @@ Khi có từ hai dự án trở lên, **Lọc** ở bên phải thanh trên cùn
 - **Hoạt động** hiển thị những gì đã xảy ra, mới nhất ở dưới cùng.
 
 Khi các bảng của bạn đang bật, thẻ mục thứ tư, **Bảng**, hiển thị chúng lần lượt từ trên xuống.
+Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
+Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
+Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 

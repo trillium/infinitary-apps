@@ -3426,6 +3426,8 @@ phoneSettingsBack
 phoneSettingsBackTo	place	
 phoneSettingsCapabilityFull		
 phoneSettingsCapabilityRead	update	
+phoneSettingsCardsRoom		
+phoneSettingsCardsRoomScope	device	
 phoneSettingsComputerSummary	computer,reach	
 phoneSettingsConversationStays		
 phoneSettingsCrewGrouping		

@@ -59,10 +59,12 @@ extension PhoneJourney {
             return ["\(step): no scroller or body\n\(app.debugDescription)"]
         }
         waitForSteadyTarget(scroll)
-        let foot = pager.exists ? pager.frame.minY : app.frame.maxY
+        // FORK-734: the scroll to the card's end takes the count away with the bars and the card grows into their room, so
+        // the card's foot is read where the card stands each time.
+        func foot() -> CGFloat { pager.exists ? pager.frame.minY : app.frame.maxY }
         func pressable(_ id: String) -> Bool {
             let button = app.buttons[id]
-            return button.exists && button.isHittable && button.frame.minY >= scroll.frame.minY - 0.5 && button.frame.maxY <= foot + 0.5
+            return button.exists && button.isHittable && button.frame.minY >= scroll.frame.minY - 0.5 && button.frame.maxY <= foot() + 0.5
         }
         // The words slide up inside the frame when its own scroller takes the swipe, so they sit above the body's top.
         func wordsAtTop(_ place: String) {
@@ -81,7 +83,7 @@ extension PhoneJourney {
             say("a swipe up did not move the card's body, and not every choice shows at rest")
         }
         for id in actions where !atRest.contains(id) && !pressable("card-action-\(id)") {
-            say("card-action-\(id) cannot be pressed at rest or at the card's end, at \(app.buttons["card-action-\(id)"].frame), card foot \(foot)")
+            say("card-action-\(id) cannot be pressed at rest or at the card's end, at \(app.buttons["card-action-\(id)"].frame), card foot \(foot())")
         }
         print(String(format: "REVISED SCROLL %@: scroll %@ body at rest %.1f, at the end %@, inner scroll areas %d -> %@",
                      step, "\(scroll.frame)", bodyAtRest, "\(body.frame)", body.scrollViews.count,

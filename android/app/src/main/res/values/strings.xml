@@ -3810,6 +3810,8 @@
     <string name="phoneSettingsBackTo">Back to %1$s</string>
     <string name="phoneSettingsCapabilityFull">Answers cards, sends messages and controls tasks on your computer.</string>
     <string name="phoneSettingsCapabilityRead">Reads cards, Activity and tasks. %1$s</string>
+    <string name="phoneSettingsCardsRoom">More room for cards</string>
+    <string name="phoneSettingsCardsRoomScope">On an iPhone, scrolling a card down hides the top bar, the arrows and the message box until you scroll back up, and Swipe to decide shows no card edges above the card. Set on this %1$s only.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">Conversation stays on your computer.</string>
     <string name="phoneSettingsCrewGrouping">Group crew animation by project</string>

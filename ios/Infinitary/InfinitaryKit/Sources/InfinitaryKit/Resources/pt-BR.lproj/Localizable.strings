@@ -3300,6 +3300,8 @@
 "phoneSettingsBackTo" = "Voltar para %1$@";
 "phoneSettingsCapabilityFull" = "Responde a cartões, envia mensagens e controla tarefas no seu computador.";
 "phoneSettingsCapabilityRead" = "Lê cartões, Atividade e tarefas. %1$@";
+"phoneSettingsCardsRoom" = "Mais espaço para os cartões";
+"phoneSettingsCardsRoomScope" = "No iPhone, rolar um cartão para baixo esconde a barra superior, as setas e a caixa de mensagem até você rolar de volta para cima, e Deslizar para decidir não mostra bordas de cartões acima do cartão. Definido só neste %1$@.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "A conversa fica no seu computador.";
 "phoneSettingsCrewGrouping" = "Agrupar a animação da tripulação por projeto";

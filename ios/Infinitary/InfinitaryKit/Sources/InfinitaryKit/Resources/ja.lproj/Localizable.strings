@@ -3300,6 +3300,8 @@
 "phoneSettingsBackTo" = "%1$@ に戻る";
 "phoneSettingsCapabilityFull" = "コンピューター上のカードに答え、メッセージを送信し、タスクを操作します。";
 "phoneSettingsCapabilityRead" = "カード、アクティビティ、タスクを読み込みます。%1$@";
+"phoneSettingsCardsRoom" = "カードの表示領域を広げる";
+"phoneSettingsCardsRoomScope" = "iPhone では、カードを下にスクロールすると、上にスクロールし直すまで上部のバー、矢印、メッセージ欄が隠れます。スワイプで決定では、カードの上に他のカードの縁が表示されません。この %1$@ でのみ設定されます。";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "会話はコンピューターに残ります。";
 "phoneSettingsCrewGrouping" = "乗組員のアニメーションをプロジェクトごとにまとめる";

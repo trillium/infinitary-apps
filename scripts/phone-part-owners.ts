@@ -123,6 +123,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneSymbol.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneWorkspace.swift",
+    // FORK-734: the bars every part's Home takes away while its card scrolls down (PhoneWorkspace.swift, PhoneCards.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift",
     "ios/Infinitary/InfinitaryKit/Package.resolved",
     "ios/Infinitary/InfinitaryKit/Package.swift",
     // The version its hello tells its computer, which every part's connection says.

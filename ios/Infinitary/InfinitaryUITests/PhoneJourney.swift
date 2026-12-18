@@ -127,6 +127,7 @@ import XCTest
     /// INF-2820 piece 1: the computer's page is Settings' first row, Your computer, which names the computer shown and
     /// its reach; piece 2 takes the top bar's computer button away, so a step reaches the page through Settings.
     func computerDetails(repeatDiscarded: Bool = true) {
+        bringPhoneBarsBack(in: app)
         let settings = app.buttons["phone-settings"]
         XCTAssertTrue(settings.waitForPresence(timeout: 10), app.debugDescription)
         tapOnPhone(settings, repeatDiscarded: repeatDiscarded)
@@ -146,6 +147,7 @@ import XCTest
 
     func tab(_ name: String, repeatDiscarded: Bool = true) {
         // INF-1062: the tabs are words in the top bar's strip, the same on iPhone and an upright iPad; the pressed one lights.
+        bringPhoneBarsBack(in: app)
         let tab = app.buttons["tab-" + name.lowercased()]
         XCTAssertTrue(tab.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(tab, repeatDiscarded: repeatDiscarded)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: tab, timeout: 10), .completed, "\(name) is the lit tab after its press")
@@ -172,6 +174,8 @@ import XCTest
     var settingsButton: XCUIElement { app.buttons["phone-settings"] }
 
     func reach(_ words: String, timeout: TimeInterval = 20) {
+        // FORK-734: Settings leaves with the top bar while a card's scroll keeps the bars away.
+        bringPhoneBarsBack(in: app)
         let button = settingsButton
         // Reading an absent button's value fails at once, so a join still under way is waited for first. While the
         // keyboard is open Done stands in Settings' place, so the reach is read from the line under the bar alone.
@@ -447,11 +451,21 @@ import XCTest
                    withVelocity: .fast, thenHoldForDuration: 0)
     }
 
+    /// The shown card's frame, which holds the part that stays and the scroller: named card-frame while its choices stay
+    /// at its foot, and card-scroll, beside its scroller of that name, while they scroll; a frame holding only its
+    /// scroller is it.
+    var shownCardFrame: XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == 'card-frame' OR (identifier == 'card-scroll' AND elementType != %d)",
+            XCUIElement.ElementType.scrollView.rawValue)).firstMatch
+    }
+
     func showCard(_ title: String) {
         if app.staticTexts["card-title"].label == title { return }
         // INF-1651: a pick made while the shown card finishes drawing is lost with the menu still open, so the pager
         // opens once the shown body is revealed: until then it is one closed element with nothing inside.
         waitForShownBodyRevealed()
+        bringPhoneBarsBack(in: app)
         // The count opens its menu as a popup; find it by its own stable identity rather than by an element type.
         let pager = app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch
         XCTAssertTrue(pager.waitForPresence(timeout: 10), app.debugDescription); tapOnPhone(pager)

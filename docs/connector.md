@@ -178,7 +178,7 @@ The program has one such card, which a later refusal revises in place, and its m
   A different button asks again.
 - The app never repeats the refused press: the refusal, and the `needs_grant` mark, say that pressing asks the captain and to press again once allowed.
   After Not now to that press the refusal says the captain answered Not now and where the consent can still be ticked, and it promises no card.
-- Each button answers the ask it was drawn for: the buttons' ids carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and the card stays up as it is now.
+- Each button answers the ask it was drawn for: the buttons' ids carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and grants nothing: the window shows the card again with its newer ask and the refusal (`docs/card-threads.md`, "A choice leaves at once").
   A refusal of the same press again keeps the number.
 - A refusal on the program's own press or connect card raises and revises nothing.
 - The card body names the button's card by its title; a task's button names the task's key.

@@ -159,13 +159,13 @@ A card opened in front of the list or the conversation lights Stack; its List or
 A change by the switch, ⌥⌘← and ⌥⌘→, the strip or Esc out of the conversation slides by the row's order, `--move-page` over `--dur-page`, as paging does: the view on the right comes in from the right.
 A card a conversation tile opens comes forward by Depth, and Esc returns the same way.
 While the conversation is on the stage the pager shows the count of cards, and its arrows step to the stack.
+Reduced motion makes every move a cut.
 
 ## Beside the count of cards
 
 Where the count of cards stands in place of the arrows, under the conversation and the resting list, no card is in front, so the New badge counts every new card on the stack, the stack's shown one included.
 While Appearance's "Open new cards from the new count" is on, as it is by default (`newOpens`), the badge is the same button as on the stack, with its key: a press opens the first new card in the pager's order, as an arrow or a row's press opens a card, and the stack's badge goes on from there; once it has shown each, it goes away as on the stack.
 With the setting off it is a plain count there.
-Reduced motion makes every move a cut.
 
 ## Side by side
 

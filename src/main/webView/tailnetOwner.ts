@@ -50,6 +50,13 @@ export const runTailscale: TailscaleRun = (cli, args) =>
     );
   });
 
+// i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
+const SELF_USER = ["Self", "UserID"];
+// i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
+const DEVICE_USER = ["Node", "User"];
+// i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
+const DEVICE_TAGS = ["Node", "Tags"];
+
 /**
  * Whether a device the Tailscale app names is the captain's own and untagged:
  * `whois` names its user and its tags, `status` names this Mac's user. A
@@ -57,11 +64,11 @@ export const runTailscale: TailscaleRun = (cli, args) =>
  * is a no. Pure, so the comparison is tested without a command.
  */
 export function ownedAsYou(status: unknown, whois: unknown): boolean {
-  const selfUser = readField(status, ["Self", "UserID"]);
-  const deviceUser = readField(whois, ["Node", "User"]);
+  const selfUser = readField(status, SELF_USER);
+  const deviceUser = readField(whois, DEVICE_USER);
   if (typeof selfUser !== "number" || !Number.isFinite(selfUser)) return false;
   if (deviceUser !== selfUser) return false;
-  const tags = readField(whois, ["Node", "Tags"]);
+  const tags = readField(whois, DEVICE_TAGS);
   // A device with no tags leaves the field out; a tagged one names them.
   return tags === undefined || (Array.isArray(tags) && tags.length === 0);
 }
@@ -73,6 +80,15 @@ function readField(value: unknown, path: string[]): unknown {
     at = (at as Record<string, unknown>)[key];
   }
   return at;
+}
+
+/**
+ * The check the web view asks for a keyless device, with the Settings switch in
+ * front: switched off, nothing is asked and every such device is refused. The
+ * switch is read at each ask, so turning it off reaches a running page at once.
+ */
+export function keylessPeerFor(keyless: () => boolean, check: OwnerCheck): OwnerCheck {
+  return async (address) => (keyless() ? check(address) : false);
 }
 
 /**

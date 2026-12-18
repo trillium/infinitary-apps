@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
-import { ownerCheck } from "./tailnetOwner";
+import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
   hostIsOurs,
   linkAnswerWithCode,
@@ -918,6 +918,32 @@ describe("a page with no key", () => {
       ws.send(JSON.stringify({ kind: "hello" }));
       expect(await next(ws)).toEqual({ kind: "welcome" });
       ws.close();
+    },
+  );
+
+  // The Settings switch off: a device the check would admit is still refused with no key.
+  it.skipIf(tailnet === undefined)(
+    "closes a keyless hello from this Mac's tailnet address while the switch is off",
+    async () => {
+      const { web } = await serve(
+        {},
+        {
+          reach: "full",
+          setting: tailnet,
+          keylessPeer: keylessPeerFor(
+            () => false,
+            async () => true,
+          ),
+        },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      const code = closedWith(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await code).toBe(4401);
     },
   );
 

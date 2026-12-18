@@ -5719,6 +5719,8 @@
     <string name="settingsGeneralWebViewCopied">Đã sao chép</string>
     <string name="settingsGeneralWebViewCopy">Sao chép liên kết</string>
     <string name="settingsGeneralWebViewDescription">Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.</string>
+    <string name="settingsGeneralWebViewKeyless">Mở không cần liên kết từ các thiết bị của bạn</string>
+    <string name="settingsGeneralWebViewKeylessDescription">Thiết bị đăng nhập Tailscale bằng tài khoản của bạn và không có thẻ thì mở được địa chỉ chế độ web mà không cần liên kết. Các thiết bị khác vẫn cần liên kết.</string>
     <string name="settingsGeneralWebViewLaunch">Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.</string>
     <string name="settingsGeneralWebViewLinkFor">Liên kết cho %1$s</string>
     <string name="settingsGeneralWebViewLinksNote">Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.</string>

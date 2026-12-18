@@ -30,6 +30,8 @@ export type WebViewControl = {
   logPage(): string | null;
   /** Starts or stops the web view and saves the choice; answers the state it reached. */
   set(on: boolean): Promise<WebViewState>;
+  /** Saves whether your own tailnet devices open the page with no link, and answers the state; a running page follows at once. */
+  setKeyless(on: boolean): Promise<WebViewState>;
   /** Opens the web view at launch when the run or the saved choice asks. */
   open(): Promise<void>;
   /** Stops the web view without changing the saved choice, as quitting does. */
@@ -41,8 +43,11 @@ export type WebViewControlOptions = {
   file: string;
   /** The run's own `INFINITARY_WEB_VIEW` setting, when it asked, else undefined. */
   launchSetting: string | undefined;
-  /** Starts a web view for a setting word; throws why it could not. */
-  start: (setting: string) => Promise<WebView>;
+  /**
+   * Starts a web view for a setting word; throws why it could not. `keyless`
+   * reads the saved switch whenever a device asks, so a change reaches a running page.
+   */
+  start: (setting: string, keyless: () => boolean) => Promise<WebView>;
   tailnetName: TailnetName;
   log?: (line: string) => void;
 };
@@ -78,16 +83,18 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
           links: running.links,
           phoneLink: running.phoneLink,
           problem,
+          keyless: saved.keyless,
         }
       : {
           ...WEB_VIEW_OFF,
           saved: saved.on,
           fromLaunch: options.launchSetting !== undefined,
           problem,
+          keyless: saved.keyless,
         };
 
-  const save = (on: boolean) => {
-    saved = { on };
+  const save = (next: SavedWebView) => {
+    saved = next;
     try {
       mkdirSync(dirname(options.file), { recursive: true });
       writePrivate(options.file, JSON.stringify(saved));
@@ -101,7 +108,10 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
   async function begin(): Promise<void> {
     if (running) return;
     try {
-      running = await options.start(options.launchSetting ?? WEB_VIEW_TAILNET_WORD);
+      running = await options.start(
+        options.launchSetting ?? WEB_VIEW_TAILNET_WORD,
+        () => saved.keyless,
+      );
       problem = null;
       // A browser keeps its log link for the address it was first handed, so even the first has to carry the name.
       const address = logPageAddress(state());
@@ -141,12 +151,17 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
         if (on) {
           // A start that fails leaves the switch off, and says why.
           await begin();
-          if (running) save(true);
+          if (running) save({ ...saved, on: true });
         } else {
           problem = null;
-          save(false);
+          save({ ...saved, on: false });
           await end();
         }
+        return state();
+      }),
+    setKeyless: (on) =>
+      later(async () => {
+        save({ ...saved, keyless: on });
         return state();
       }),
     close: () =>

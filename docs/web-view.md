@@ -24,7 +24,8 @@ The environment variable wins at launch and starts the web view with its own val
 Settings → General → Web view is a switch with, while it is on, each link with a Copy button and a QR code of the Tailscale link a phone reads.
 Turning it on starts the web view at once with `tailnet`, unless the run set `INFINITARY_WEB_VIEW`, whose value is used instead.
 Turning it off closes it, and every open page is dropped.
-The choice is saved in `<user data>/web-view.json` (`{"on": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
+The choice is saved in `<user data>/web-view.json` (`{"on": true, "keyless": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
+Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off refuses every keyless device at once, with the running links unchanged.
 The run token changes at every start, so the links change too; the section reads them again after each change.
 `inf:webview:state` and `inf:webview:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
 
@@ -64,6 +65,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A no, or an error, closes the socket with 4401 as a wrong token does.
   A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
   Every other device, and every keyed hello, keeps the token as above.
+  The Settings switch "Open with no link from your own devices" must be on for the check to run: off, every keyless hello is closed with 4401 whatever the check would answer (`keylessPeerFor`), and the switch is read at each ask, so it reaches a running page at once.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.

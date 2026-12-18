@@ -1174,6 +1174,8 @@
   "settingsGeneralWebViewCopied": "تم النسخ",
   "settingsGeneralWebViewCopy": "نسخ الرابط",
   "settingsGeneralWebViewDescription": "افتح Infinitary في متصفح على هذا الكمبيوتر أو على جهاز آخر في شبكة Tailscale الخاصة بك. يبدأ ويتوقف من هنا بينما يستمر التطبيق في العمل.",
+  "settingsGeneralWebViewKeyless": "الفتح بلا رابط من أجهزتك الخاصة",
+  "settingsGeneralWebViewKeylessDescription": "يمكن لجهاز مسجَّل في Tailscale باسمك، وبلا وسوم، فتح عنوان عرض الويب دون رابط. ما زالت الأجهزة الأخرى تحتاج إلى الرابط.",
   "settingsGeneralWebViewLaunch": "بدأ هذا التشغيل باستخدام INFINITARY_WEB_VIEW، لذا يبدأ عرض الويب أيضًا عند كل بدء لـ Infinitary.",
   "settingsGeneralWebViewLinkFor": "رابط {address}",
   "settingsGeneralWebViewLinksNote": "ينشئ كل بدء روابط جديدة. يستطيع أي شخص لديه الرابط فتح عرض الويب، لذا شاركه مع أجهزتك أنت فقط.",

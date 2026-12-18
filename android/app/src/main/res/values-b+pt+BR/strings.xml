@@ -6115,6 +6115,8 @@
     <string name="settingsGeneralWebViewCopied">Copiado</string>
     <string name="settingsGeneralWebViewCopy">Copiar link</string>
     <string name="settingsGeneralWebViewDescription">Abra o Infinitary em um navegador neste computador ou em outro dispositivo da sua rede Tailscale. Ela inicia e para aqui enquanto o app continua em execução.</string>
+    <string name="settingsGeneralWebViewKeyless">Abrir sem link a partir dos seus próprios dispositivos</string>
+    <string name="settingsGeneralWebViewKeylessDescription">Um dispositivo com o seu login no Tailscale e sem tags abre o endereço da visualização web sem link. Os outros dispositivos ainda precisam do link.</string>
     <string name="settingsGeneralWebViewLaunch">Esta execução foi iniciada com INFINITARY_WEB_VIEW, então a visualização web também inicia sempre que o Infinitary inicia.</string>
     <string name="settingsGeneralWebViewLinkFor">Link de %1$s</string>
     <string name="settingsGeneralWebViewLinksNote">Cada início cria novos links. Quem tiver um link pode abrir a visualização web, então compartilhe só com os seus próprios dispositivos.</string>

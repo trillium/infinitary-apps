@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  keylessPeerFor,
   OWNER_ANSWER_MS,
   OWNER_COMMAND_MS,
   ownedAsYou,
@@ -130,5 +131,19 @@ describe("the command's time limit", () => {
 
   it("rejects a command that exits with an error", async () => {
     await expect(runTailscale("/usr/bin/false", [])).rejects.toThrow();
+  });
+});
+
+describe("the keyless switch in front of the check", () => {
+  it("asks the check while the switch is on, and answers what it answers", async () => {
+    const check = vi.fn(async () => true);
+    expect(await keylessPeerFor(() => true, check)("100.64.0.9")).toBe(true);
+    expect(check).toHaveBeenCalledWith("100.64.0.9");
+  });
+
+  it("refuses every device, and asks no check, while the switch is off", async () => {
+    const check = vi.fn(async () => true);
+    expect(await keylessPeerFor(() => false, check)("100.64.0.9")).toBe(false);
+    expect(check).not.toHaveBeenCalled();
   });
 });

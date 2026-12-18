@@ -1,5 +1,7 @@
 import type { ActionName } from "@shared/actions";
+import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import { runComingSoonProviders } from "@shared/providers";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { describe, expect, it } from "vitest";
 import type { CoreDispatch } from "../dispatcher";
@@ -31,6 +33,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
+    if (channel === "inf:accounts:list") return [{ id: "acct-1", provider: "openai-codex" }];
     if (channel === "inf:devices:list")
       return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
     if (channel === "inf:devices:set-ability") {
@@ -41,7 +44,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   }) as unknown as CoreDispatch;
   const arrived: { action: string; target: string; arrival?: unknown }[] = [];
   const cards: string[] = [];
-  const window = { opened: true };
+  const window = { opened: true, unknown: false };
   const lastAct = {
     current: undefined as
       | { action: ActionName; reverse: Record<string, unknown> | null }
@@ -55,8 +58,10 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     },
     arrive: async (target, offer, facts) => {
       arrived.push({ action: facts.action, target: String(target), arrival: offer.arrival });
+      if (window.unknown)
+        return { opened: false, message: "The window did not answer.", unknown: true };
       return window.opened
-        ? { opened: true, device: "MacBook", kept: false }
+        ? { opened: true, device: "MacBook" }
         : { opened: false, message: "No window is open on MacBook." };
     },
     lastWordsAct: () => lastAct.current,
@@ -183,6 +188,58 @@ describe("app_change on the captain's words", () => {
     });
     expect(refused).toContain("not a provider the app offers");
     expect(arrived).toHaveLength(1);
+  });
+
+  it("says it cannot tell and files no card when the window never answered", async () => {
+    const { run, window, cards } = setup();
+    window.unknown = true;
+    const answer = await run({
+      action: "device-invite",
+      value: { name: "Laptop" },
+      evidence: "add my laptop",
+      from: "turn",
+    });
+    expect(cards).toEqual([]);
+    expect(answer).toContain("I cannot tell whether it opened");
+    expect(answer).not.toContain("Opened");
+  });
+
+  it("signs an existing account in again, and refuses an account or a coming-soon provider it cannot start", async () => {
+    const { run, arrived } = setup();
+    await run({
+      action: "account-sign-in",
+      value: { accountId: "acct-1" },
+      evidence: "sign in to my Codex account again",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({ arrival: { restoreAccountId: "acct-1" } });
+    const unknownAccount = await run({
+      action: "account-sign-in",
+      value: { accountId: "acct-9" },
+      evidence: "sign in again",
+      from: "turn",
+    });
+    expect(unknownAccount).toContain("is not one of the captain's accounts");
+    runComingSoonProviders(false);
+    const comingSoon = await run({
+      action: "account-sign-in",
+      value: { provider: ANTIGRAVITY_PROVIDER_ID },
+      evidence: "sign in to Antigravity",
+      from: "turn",
+    }).finally(() => runComingSoonProviders(true));
+    expect(comingSoon).toContain("not a provider the app offers");
+    expect(arrived).toHaveLength(1);
+  });
+
+  it("says no sign-in started when neither a provider nor an account was named", async () => {
+    const { run, arrived } = setup();
+    await run({
+      action: "account-sign-in",
+      value: {},
+      evidence: "sign in",
+      from: "turn",
+    });
+    expect(arrived.at(-1)).toMatchObject({ arrival: {} });
   });
 
   it("refuses a card's own button as words and says why", async () => {

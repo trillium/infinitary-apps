@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
+import { INTEGRATION_RULE_WORDS } from "../../shared/integrations";
 
 type Json = Record<string, unknown>;
 
@@ -42,8 +43,11 @@ export function changedPart(
     return { before, after };
   }
   if (isObject(before) && isObject(after)) {
-    const named = (row: Json) =>
-      "id" in row ? { id: row.id } : "name" in row ? { name: row.name } : {};
+    // The name rides beside the id: a computer's id is a UUID a person cannot read.
+    const named = (row: Json): Json => ({
+      ...("id" in row ? { id: row.id } : {}),
+      ...("name" in row ? { name: row.name } : {}),
+    });
     const was: Json = named(before);
     const now: Json = named(after);
     for (const field of new Set([...Object.keys(before), ...Object.keys(after)])) {
@@ -58,21 +62,37 @@ export function changedPart(
   return { before, after };
 }
 
+/** The two switches on a computer's row, by the words Settings gives them. */
+const FIELD_LABELS: Record<string, string> = {
+  work: "can take work",
+  control: "can control your first mate",
+};
+
 /**
- * A changed value as a person reads it: a row by its name, then each field
- * that moved as words (`work: false`), and nothing for a reading that held
- * nothing. The raw value stays on the operation, where undo reads it.
+ * A changed value as a person reads it: a row by its name (its id only when
+ * it has none), each field that moved as words, a switch as on or off, an
+ * integration rule by the word Settings shows, and the list's own field name
+ * left out. The raw value stays on the operation, where undo reads it.
  */
 export function plainValue(value: unknown): string {
   if (value === null || value === undefined) return "";
   if (Array.isArray(value)) return value.map(plainValue).filter(Boolean).join("; ");
+  if (typeof value === "boolean") return value ? "on" : "off";
   if (!isObject(value)) return String(value);
   const { id, name, ...fields } = value;
-  const label = [name ?? id].filter((one) => typeof one === "string").join("");
+  const label = [typeof name === "string" ? name : id]
+    .filter((one) => typeof one === "string")
+    .join("");
   const parts = Object.entries(fields)
     .map(([field, one]) => {
-      const text = plainValue(one);
-      return text ? `${field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()}: ${text}` : "";
+      const text =
+        field === "rule" && typeof one === "string" && one in INTEGRATION_RULE_WORDS
+          ? INTEGRATION_RULE_WORDS[one as keyof typeof INTEGRATION_RULE_WORDS]
+          : plainValue(one);
+      if (!text) return "";
+      if (Array.isArray(one) || field === "rule") return text;
+      const words = FIELD_LABELS[field] ?? field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+      return `${words}: ${text}`;
     })
     .filter(Boolean);
   return [label, parts.join(", ")].filter(Boolean).join(" ");

@@ -15,6 +15,7 @@ import {
 } from "../../../tests/helpers/firstmateHarness";
 import { asAView } from "../askedFromAView";
 import { CaptainPlaces } from "../devices/captainPlaces";
+import type { FirstmateTurn } from "./firstmateTurn";
 
 // the product spawns runs at this run's own priority (tests/helpers/unclampedQos.ts).
 vi.mock("../utilityQos", async (importOriginal) =>
@@ -22,6 +23,17 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 fakeClockEachTest();
+
+// Intent: FORK-737 part 1 - a message that waited its turn keeps the computer it was written on, for an arrival on its words.
+describe("where the running turn's words were written", () => {
+  it("answers the served batch's place when no live message or steer carries one", () => {
+    const { agent } = setup();
+    const turn = (agent as unknown as { turn: FirstmateTurn }).turn;
+    expect(turn.place?.()).toBeUndefined();
+    turn.servedPlace = { kind: "computer", id: "device-studio", name: "Studio" };
+    expect(turn.place?.()).toEqual({ kind: "computer", id: "device-studio", name: "Studio" });
+  });
+});
 
 describe("the captain_at line on a first mate turn", () => {
   it("names a controlling computer and points window settings there via app_change computer", async () => {

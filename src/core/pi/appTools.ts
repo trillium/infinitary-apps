@@ -94,7 +94,8 @@ export type AppToolsDelegate = {
     offer: HandoverOffer,
     facts: { action: ActionName; words: WordsPassed },
   ) => Promise<
-    { opened: true; device: string; kept: boolean } | { opened: false; message: string }
+    | { opened: true; device: string; note?: string }
+    | { opened: false; message: string; unknown?: true }
   >;
   /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
   lastWordsAct?: () => { action: ActionName; reverse: Record<string, unknown> | null } | undefined;
@@ -530,9 +531,16 @@ export function createAppTools(delegate: AppToolsDelegate) {
             if (arrived?.opened) {
               return {
                 // i18n-exempt: an answer served to the first mate's tool, never shown
-                text: `Opened ${offer.title} on the captain's words, in the window on ${arrived.device}${arrived.kept ? " (the record keeps no screen for those words, so this computer's)" : ""}; they type any key or password there themselves, and a link shows only there.`,
+                text: `Opened ${offer.title} on the captain's words, in the window on ${arrived.device}${arrived.note ? ` (${arrived.note})` : ""}; they type any key or password there themselves, and a link shows only there.`,
               };
             }
+            // A window that never answered may have opened it, so no card is filed
+            // that could make a second link or sign-in.
+            if (arrived && "unknown" in arrived)
+              return {
+                // i18n-exempt: an answer served to the first mate's tool, never shown
+                text: `I cannot tell whether it opened: ${arrived.message} Ask the captain to look before asking again.`,
+              };
             const why = arrived ? ` No window took it: ${arrived.message}` : "";
             return {
               text: `${delegate.handover ? delegate.handover(line.handover, offer) : line.line}${why}`,

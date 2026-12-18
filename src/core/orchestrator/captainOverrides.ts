@@ -305,6 +305,7 @@ export function citedWordsForAct(
 function placeOf(place: CaptainInputPlace | undefined): WordsPassed["place"] {
   if (!place) return undefined;
   if (place.kind === "computer") return { name: place.name, deviceId: place.id };
+  if (place.kind === "phone") return { name: place.name, phone: true };
   // i18n-exempt: names the home in the record
   return { name: place.name ?? "this computer" };
 }

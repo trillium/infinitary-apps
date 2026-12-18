@@ -257,6 +257,7 @@ export type HandoverOffer = {
     | { remove: string }
     | { section: string }
     | { addAccount: string }
+    | { restoreAccountId: string }
     | Record<string, never>
     | { add: string }
     | { addressForm: true }

@@ -13,8 +13,8 @@ describe("changedPart", () => {
       { id: "air", name: "Air", work: true, control: true },
     ];
     expect(changedPart(before, after)).toEqual({
-      before: [{ id: "mini", work: true }],
-      after: [{ id: "mini", work: false }],
+      before: [{ id: "mini", name: "Mac mini", work: true }],
+      after: [{ id: "mini", name: "Mac mini", work: false }],
     });
   });
 
@@ -30,13 +30,47 @@ describe("onWordsLine", () => {
         words: "turn off Can take work",
         screen: "the window",
         done: "Mac mini work off",
-        before: [{ id: "mini", work: true }],
-        after: [{ id: "mini", work: false }],
+        before: [{ id: "mini", name: "Mac mini", work: true }],
+        after: [{ id: "mini", name: "Mac mini", work: false }],
         canUndo: true,
       }),
     ).toBe(
-      "On your words (“turn off Can take work”, from the window): Mac mini work off. Was mini work: true, now mini work: false. Say undo that to put it back",
+      "On your words (“turn off Can take work”, from the window): Mac mini work off. Was Mac mini can take work: on, now Mac mini can take work: off. Say undo that to put it back",
     );
+  });
+
+  it("shows a paired computer by its name, never its id", () => {
+    const id = "3f2b8c1e-7d44-4a0e-9b53-1c2d3e4f5a6b";
+    const moved = changedPart(
+      { devices: [{ id, name: "Studio", work: true }] },
+      { devices: [{ id, name: "Studio", work: false }] },
+    );
+    const line = onWordsLine({
+      words: "stop work on Studio",
+      screen: "the window",
+      done: "done",
+      ...moved,
+    });
+    expect(line).toContain("Was Studio can take work: on, now Studio can take work: off");
+    expect(line).not.toContain(id);
+    expect(line).not.toContain("devices:");
+  });
+
+  it("says an integration rule by the words Settings shows", () => {
+    const moved = changedPart(
+      { integrations: [{ id: "github", rules: [{ name: "create_issue", rule: "ask" }] }] },
+      { integrations: [{ id: "github", rules: [{ name: "create_issue", rule: "allow" }] }] },
+    );
+    const line = onWordsLine({
+      words: "always allow",
+      screen: "the window",
+      done: "done",
+      ...moved,
+    });
+    expect(line).toContain(
+      "Was github create_issue Asks you, now github create_issue Always allowed",
+    );
+    expect(line).not.toContain("rules:");
   });
 
   it("leaves the change out when nothing readable moved", () => {

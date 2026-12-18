@@ -1,0 +1,98 @@
+import { expect, type Page, test } from "@playwright/test";
+import { linkInTab } from "./deviceFixtures";
+import { type LaunchedApp, launchApp } from "./launch";
+import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
+import { promptInput } from "./prompt";
+import { settingRow } from "./settings";
+
+/**
+ * FORK-737 part 1, the controlling window's half: words typed in a second
+ * app that controls the first mate's open the page their button would in
+ * that window alone, and the General row for the switch loads and flips
+ * there. A joining link asked for in words shows in the window the words
+ * came from and nowhere at home; with Your words act like your clicks off, the same
+ * words change nothing.
+ * Data: the first mate on the mock provider and a second app joined to it as
+ * a window, both on this computer with their own data.
+ * Completion signal: the window's Devices link panel, the home's panels, the
+ * switch's saved value and Activity lines.
+ * Prerequisites: Electron and the built renderer; no account or network.
+ */
+const apps: LaunchedApp[] = [];
+test.afterEach(async () => {
+  for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
+});
+
+const wordsLines = async (page: Page) =>
+  (await page.evaluate(() => window.infinitary.feed.recent()))
+    .map((line) => line.text)
+    .filter((text) => text.startsWith("On your words"));
+
+async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
+  const input = promptInput(app.page);
+  await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
+  await input.press("Enter");
+  await expect(input).toHaveValue("", { timeout: 60_000 });
+}
+
+test("words typed in a controlling window open the joining link there alone, and the General switch loads, flips and refuses words there", async () => {
+  test.setTimeout(240_000);
+  const home = await launchApp({
+    withMockProvider: true,
+    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+  });
+  apps.push(home);
+  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  const studio = await launchApp({
+    withMockProvider: true,
+    env: { INFINITARY_DEVICE_NAME: "Studio" },
+  });
+  apps.push(studio);
+  // Joining starts the window over, so its answer may never return to this page.
+  await studio.page.evaluate((link) => {
+    void window.infinitary.devices.join(link);
+  }, invite.link);
+  await expect(studio.page.locator("[data-remote-control]")).toHaveAttribute(
+    "data-remote-control",
+    "in-reach",
+    { timeout: 30_000 },
+  );
+
+  await test.step("a joining link asked for in words typed in the window shows there and not at home", async () => {
+    await say(studio, "make me a link to add my laptop", {
+      action: "device-invite",
+      value: {},
+      from: "turn",
+    });
+    await expect(linkInTab(studio.page)).toBeVisible({ timeout: 60_000 });
+    await expect(home.page.locator("[data-device-link]")).toHaveCount(0);
+    await expect
+      .poll(async () => (await wordsLines(home.page)).join("\n"), { timeout: 60_000 })
+      .toMatch(/from the window on Studio/);
+  });
+
+  await test.step("the General row for the switch loads in the window and turns off there", async () => {
+    await studio.page.getByRole("button", { name: "Settings", exact: true }).click();
+    await studio.page.getByRole("tab", { name: "General", exact: true }).click();
+    const row = settingRow(studio.page, "words-act-like-clicks");
+    await expect(row).toBeVisible({ timeout: 30_000 });
+    const toggle = row.getByRole("switch");
+    await expect(toggle).toHaveAttribute("aria-checked", "true");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-checked", "false");
+    await expect
+      .poll(() => home.page.evaluate(() => window.infinitary.settings.getWordsAct()))
+      .toBe(false);
+  });
+
+  await test.step("with the switch off the same words change nothing", async () => {
+    const before = (await wordsLines(home.page)).length;
+    await studio.page.keyboard.press("Escape");
+    await say(studio, "make me another link to add my laptop", {
+      action: "device-invite",
+      value: {},
+      from: "turn",
+    });
+    expect(await wordsLines(home.page)).toHaveLength(before);
+  });
+});

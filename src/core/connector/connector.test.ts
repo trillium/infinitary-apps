@@ -51,6 +51,7 @@ let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
 let raised: { id: string; body: string }[];
+let revised: { id: string; body: string }[];
 let withdrawn: string[];
 type Turn = {
   you: string;
@@ -85,6 +86,7 @@ function open(admins?: ConnectorOptions["admins"]): Connector {
     admins,
     host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: (card) => raised.push(card),
+    reviseCard: (id, body) => revised.push({ id, body }),
     withdrawCard: (id) => withdrawn.push(id),
   });
   connector.bind(async (channel, args) => {
@@ -157,6 +159,7 @@ async function call(connector: Connector, service: string, name: string, args: u
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
+  revised = [];
   withdrawn = [];
   inRunCard = [];
   pastCards = [];
@@ -1296,6 +1299,7 @@ async function allowed(connector: Connector, service: string, grants: string[]) 
     { name: "grants", values: grants, changed: true },
   ]);
   raised = [];
+  revised = [];
 }
 
 /** What the card tool marks on Merge for a program, read off the same gate a press goes through. */
@@ -1541,13 +1545,13 @@ describe("admin programs while the captain's switch is off", () => {
 
   it("offers the admin tick on a connect card only while it counts, on one already waiting too", async () => {
     const connector = switched();
-    const offered = () => raised.at(-1)?.body.includes('value="connector"');
+    const offers = (card: { body: string } | undefined) => card?.body.includes('value="connector"');
     await connector.handle("kiosk", rpc(1, "tools/list"));
-    expect(offered()).toBe(true);
+    expect(offers(raised.at(-1))).toBe(true);
 
     connector.turnAdmins(false);
-    expect(raised.map((one) => one.id)).toEqual(["card-connector-kiosk", "card-connector-kiosk"]);
-    expect(offered()).toBe(false);
+    expect(revised.map((one) => one.id)).toEqual(["card-connector-kiosk"]);
+    expect(offers(revised.at(-1))).toBe(false);
     // A press from a window still showing the earlier card gives everything ticked but that.
     connector.allow("kiosk", [
       { name: "abilities", values: ["read"], changed: true },

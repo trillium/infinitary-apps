@@ -80,6 +80,7 @@ beforeEach(async () => {
     dataDir: dir,
     host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   connector.bind(async (channel, args) => {

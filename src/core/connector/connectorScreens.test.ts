@@ -117,6 +117,7 @@ function open(): Connector {
       },
     },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   // Every window here reports in process and takes its own picture; the paired phone keeps no

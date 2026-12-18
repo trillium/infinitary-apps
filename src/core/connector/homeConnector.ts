@@ -18,6 +18,7 @@ export function startHomeConnector(options: {
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
   record: GateRecord;
   raiseCard: ConnectorOptions["raiseCard"];
+  reviseCard: ConnectorOptions["reviseCard"];
   withdrawCard: ConnectorOptions["withdrawCard"];
   activity: NonNullable<ConnectorOptions["activity"]>;
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
@@ -46,6 +47,7 @@ export function startHomeConnector(options: {
       }),
     },
     raiseCard: options.raiseCard,
+    reviseCard: options.reviseCard,
     withdrawCard: options.withdrawCard,
     activity: options.activity,
     admins: {

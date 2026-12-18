@@ -119579,33 +119579,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorIntro() {
     switch (currentLanguage()) {
       case "ar":
-        return `برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط بالإذن الذي سمّيته.`;
+        return `برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط ما دامت محددة.`;
       case "de":
-        return `Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur mit der Freigabe, die du genannt hast.`;
+        return `Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.`;
       case "es":
-        return `Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo con el permiso que nombraste.`;
+        return `Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo mientras esté marcado.`;
       case "fr":
-        return `Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement qu'avec l'autorisation que vous avez nommée.`;
+        return `Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement que s'il est coché.`;
       case "ja":
-        return `MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、あなたが指定した許可がある同意だけを押せます。`;
+        return `MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。`;
       case "ko":
-        return `MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 지정한 허용이 있는 동의만 누를 수 있어요.`;
+        return `MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 체크된 동안만 동의를 누를 수 있어요.`;
       case "pt-BR":
-        return `Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento com a permissão que você nomeou.`;
+        return `Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.`;
       case "ru":
-        return `Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие только там, где вы это разрешили.`;
+        return `Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.`;
       case "vi":
-        return `Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý theo quyền bạn đã nêu.`;
+        return `Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.`;
       case "zh-Hans":
-        return `你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只能凭你指定的授权按下对应的同意。`;
+        return `你允许通过 MCP 命令使用 Infinitary 的程序。每个程序只在同意被勾选时才能按下它。`;
       case "zh-Hant":
-        return `你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只能憑你指定的授權按下對應的同意。`;
+        return `你允許透過 MCP 指令使用 Infinitary 的程式。每個程式只在同意被勾選時才能按下它。`;
       case "en-XA":
-        return `[Þŕöĝŕáɱš ýöû ļéţ ûšé Îñƒîñîţáŕý ţĥŕöûĝĥ îţš ṀÇÞ çöɱɱáñð. Éáçĥ þŕéššéš á çöñšéñţ öñļý öñ ţĥé ĝŕáñţ ýöû ñáɱéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕöĝŕáɱš ýöû ļéţ ûšé Îñƒîñîţáŕý ţĥŕöûĝĥ îţš ṀÇÞ çöɱɱáñð. Éáçĥ þŕéššéš á çöñšéñţ öñļý ŵĥîļé îţ îš ţîçķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.‬`;
+        return `‮Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.‬`;
     }
-    return `Programs you let use Infinitary through its MCP command. Each presses a consent only on the grant you named.`;
+    return `Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.`;
+  }
+  function settingsConnectorKindAccount() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تبديل حساب أو تسجيل الدخول إليه من جديد`;
+      case "de":
+        return `Ein Konto wechseln oder erneut anmelden`;
+      case "es":
+        return `Cambiar de cuenta o volver a iniciar sesión en ella`;
+      case "fr":
+        return `Changer de compte ou s'y reconnecter`;
+      case "ja":
+        return `アカウントを切り替える、またはサインインし直す`;
+      case "ko":
+        return `계정 전환 또는 다시 로그인`;
+      case "pt-BR":
+        return `Trocar de conta ou entrar nela de novo`;
+      case "ru":
+        return `Сменить аккаунт или войти в него заново`;
+      case "vi":
+        return `Đổi tài khoản hoặc đăng nhập lại`;
+      case "zh-Hans":
+        return `切换账户或重新登录`;
+      case "zh-Hant":
+        return `切換帳號或重新登入`;
+      case "en-XA":
+        return `[Šŵîţçĥ áñ áççöûñţ öŕ šîĝñ îţ îñ áĝáîñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Switch an account or sign it in again‬`;
+    }
+    return `Switch an account or sign it in again`;
   }
   function settingsConnectorKindAllows() {
     switch (currentLanguage()) {
@@ -119641,33 +119672,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorKindApp() {
     switch (currentLanguage()) {
       case "ar":
-        return `الضغط على أزرار التطبيق نفسه، مثل تبديل حساب أو السماح بتكلفة أو فتح صفحة`;
+        return `الضغط على أزرار التطبيق الأخرى، مثل نقل مهمة أو فتح صفحة`;
       case "de":
-        return `Die eigenen Schaltflächen der App drücken, etwa ein Konto wechseln, Kosten erlauben oder eine Seite öffnen`;
+        return `Die übrigen Schaltflächen der App drücken, etwa eine Aufgabe verschieben oder eine Seite öffnen`;
       case "es":
-        return `Pulsar los botones propios de la app, como cambiar de cuenta, permitir un coste o abrir una página`;
+        return `Pulsar los demás botones de la app, como mover una tarea o abrir una página`;
       case "fr":
-        return `Appuyer sur les boutons de l'app elle-même, comme changer de compte, autoriser un coût ou ouvrir une page`;
+        return `Appuyer sur les autres boutons de l'app, comme déplacer une tâche ou ouvrir une page`;
       case "ja":
-        return `アカウントの切り替え、費用の許可、ページを開くなど、アプリ自体のボタンを押す`;
+        return `タスクの移動やページを開くなど、アプリのその他のボタンを押す`;
       case "ko":
-        return `계정 전환, 비용 허용, 페이지 열기처럼 앱 자체의 버튼 누르기`;
+        return `작업 이동, 페이지 열기처럼 앱의 다른 버튼 누르기`;
       case "pt-BR":
-        return `Apertar os botões do próprio app, como trocar de conta, permitir um custo ou abrir uma página`;
+        return `Apertar os outros botões do app, como mover uma tarefa ou abrir uma página`;
       case "ru":
-        return `Нажимать кнопки самого приложения, например сменить аккаунт, разрешить расход или открыть страницу`;
+        return `Нажимать другие кнопки приложения, например перенести задачу или открыть страницу`;
       case "vi":
-        return `Bấm các nút của chính ứng dụng, chẳng hạn đổi tài khoản, cho phép một khoản chi phí hoặc mở một trang`;
+        return `Bấm các nút khác của ứng dụng, chẳng hạn chuyển một tác vụ hoặc mở một trang`;
       case "zh-Hans":
-        return `按下应用自身的按钮，例如切换账户、允许一笔费用或打开页面`;
+        return `按下应用的其他按钮，例如移动任务或打开页面`;
       case "zh-Hant":
-        return `按下 App 本身的按鈕，例如切換帳號、允許一筆費用或開啟頁面`;
+        return `按下 App 的其他按鈕，例如移動任務或開啟頁面`;
       case "en-XA":
-        return `[Þŕéšš ţĥé áþþ'š öŵñ ƀûţţöñš, šûçĥ áš šŵîţçĥîñĝ áñ áççöûñţ, áļļöŵîñĝ á çöšţ öŕ öþéñîñĝ á þáĝé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Þŕéšš ţĥé áþþ'š öţĥéŕ ƀûţţöñš, šûçĥ áš ɱöṽîñĝ á ţášķ öŕ öþéñîñĝ á þáĝé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Press the app's own buttons, such as switching an account, allowing a cost or opening a page‬`;
+        return `‮Press the app's other buttons, such as moving a task or opening a page‬`;
     }
-    return `Press the app's own buttons, such as switching an account, allowing a cost or opening a page`;
+    return `Press the app's other buttons, such as moving a task or opening a page`;
   }
   function settingsConnectorKindBrowser() {
     switch (currentLanguage()) {
@@ -119703,33 +119734,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorKindConnector() {
     switch (currentLanguage()) {
       case "ar":
-        return `السماح لبرنامج آخر أو رفضه`;
+        return `السماح لبرامج أخرى أو رفضها، وتحديد ما يمكن لكل منها فعله`;
       case "de":
-        return `Ein anderes Programm erlauben oder ablehnen`;
+        return `Andere Programme erlauben oder ablehnen und festlegen, was jedes darf`;
       case "es":
-        return `Permitir o rechazar otro programa`;
+        return `Permitir o rechazar otros programas y decidir qué puede hacer cada uno`;
       case "fr":
-        return `Autoriser ou refuser un autre programme`;
+        return `Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire`;
       case "ja":
-        return `別のプログラムを許可または拒否する`;
+        return `ほかのプログラムを許可または拒否し、それぞれにできることを決める`;
       case "ko":
-        return `다른 프로그램 허용 또는 거부`;
+        return `다른 프로그램을 허용하거나 거부하고 각각 할 수 있는 일 정하기`;
       case "pt-BR":
-        return `Permitir ou recusar outro programa`;
+        return `Permitir ou recusar outros programas e definir o que cada um pode fazer`;
       case "ru":
-        return `Разрешать или отклонять другую программу`;
+        return `Разрешать или отклонять другие программы и задавать, что может каждая`;
       case "vi":
-        return `Cho phép hoặc từ chối một chương trình khác`;
+        return `Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm`;
       case "zh-Hans":
-        return `允许或拒绝另一个程序`;
+        return `允许或拒绝其他程序，并设定每个程序可以做什么`;
       case "zh-Hant":
-        return `允許或拒絕另一個程式`;
+        return `允許或拒絕其他程式，並設定每個程式可以做什麼`;
       case "en-XA":
-        return `[Åļļöŵ öŕ ŕéƒûšé áñöţĥéŕ þŕöĝŕáɱ ~~~~~~~~~~~]`;
+        return `[Åļļöŵ öŕ ŕéƒûšé öţĥéŕ þŕöĝŕáɱš, áñð šéţ ŵĥáţ éáçĥ ɱáý ðö ~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Allow or refuse another program‬`;
+        return `‮Allow or refuse other programs, and set what each may do‬`;
     }
-    return `Allow or refuse another program`;
+    return `Allow or refuse other programs, and set what each may do`;
   }
   function settingsConnectorKindDanger() {
     switch (currentLanguage()) {
@@ -119792,6 +119823,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Discard a task‬`;
     }
     return `Discard a task`;
+  }
+  function settingsConnectorKindInstall() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إضافة لوحة أو تحديث حاسوب`;
+      case "de":
+        return `Ein Panel hinzufügen oder einen Computer aktualisieren`;
+      case "es":
+        return `Añadir un panel o actualizar una computadora`;
+      case "fr":
+        return `Ajouter un panneau ou mettre à jour un ordinateur`;
+      case "ja":
+        return `パネルを追加する、またはコンピューターをアップデートする`;
+      case "ko":
+        return `패널 추가 또는 컴퓨터 업데이트`;
+      case "pt-BR":
+        return `Adicionar um painel ou atualizar um computador`;
+      case "ru":
+        return `Добавить панель или обновить компьютер`;
+      case "vi":
+        return `Thêm một bảng hoặc cập nhật một máy tính`;
+      case "zh-Hans":
+        return `添加面板或更新电脑`;
+      case "zh-Hant":
+        return `新增面板或更新電腦`;
+      case "en-XA":
+        return `[Åðð á þáñéļ öŕ ûþðáţé á çöɱþûţéŕ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Add a panel or update a computer‬`;
+    }
+    return `Add a panel or update a computer`;
   }
   function settingsConnectorKindIntegration() {
     switch (currentLanguage()) {
@@ -119948,6 +120010,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Answer a Secrets approval`;
   }
+  function settingsConnectorKindSpend() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديد ما يمكن إنفاقه، مثل السماح بتكلفة أو استخدام إعادة تعيين محفوظة`;
+      case "de":
+        return `Entscheiden, was ausgegeben werden darf, etwa Kosten erlauben oder einen gespeicherten Reset einlösen`;
+      case "es":
+        return `Decidir qué se puede gastar, como permitir un costo o usar un restablecimiento guardado`;
+      case "fr":
+        return `Décider de ce qui peut être dépensé, comme autoriser un coût ou utiliser une réinitialisation enregistrée`;
+      case "ja":
+        return `費用の許可や保存済みのリセットの使用など、使ってよい額を決める`;
+      case "ko":
+        return `비용 허용, 저장된 재설정 사용처럼 무엇을 쓸 수 있는지 정하기`;
+      case "pt-BR":
+        return `Decidir o que pode ser gasto, como permitir um custo ou usar uma redefinição salva`;
+      case "ru":
+        return `Решать, что можно тратить, например разрешить расход или использовать сохранённый сброс`;
+      case "vi":
+        return `Quyết định những gì được chi tiêu, chẳng hạn cho phép một khoản chi phí hoặc dùng một lượt đặt lại đã lưu`;
+      case "zh-Hans":
+        return `决定可以花费什么，例如允许一笔费用或使用一次已保存的重置`;
+      case "zh-Hant":
+        return `決定可以花費什麼，例如允許一筆費用或使用一次已儲存的重設`;
+      case "en-XA":
+        return `[Ðéçîðé ŵĥáţ ɱáý ƀé šþéñţ, šûçĥ áš áļļöŵîñĝ á çöšţ öŕ ûšîñĝ á šáṽéð ŕéšéţ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Decide what may be spent, such as allowing a cost or using a saved reset‬`;
+    }
+    return `Decide what may be spent, such as allowing a cost or using a saved reset`;
+  }
   function settingsConnectorKindStanding() {
     switch (currentLanguage()) {
       case "ar":
@@ -119978,6 +120071,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Say yes and make it standing for later writes‬`;
     }
     return `Say yes and make it standing for later writes`;
+  }
+  function settingsConnectorKindStop() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقاف مهمة`;
+      case "de":
+        return `Eine Aufgabe stoppen`;
+      case "es":
+        return `Detener una tarea`;
+      case "fr":
+        return `Arrêter une tâche`;
+      case "ja":
+        return `タスクを停止する`;
+      case "ko":
+        return `작업 중지`;
+      case "pt-BR":
+        return `Parar uma tarefa`;
+      case "ru":
+        return `Остановить задачу`;
+      case "vi":
+        return `Dừng một tác vụ`;
+      case "zh-Hans":
+        return `停止任务`;
+      case "zh-Hant":
+        return `停止任務`;
+      case "en-XA":
+        return `[Šţöþ á ţášķ ~~~~]`;
+      case "ar-XB":
+        return `‮Stop a task‬`;
+    }
+    return `Stop a task`;
   }
   function settingsConnectorKindValidation() {
     switch (currentLanguage()) {
@@ -212966,18 +213090,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorClientOf,
     settingsConnectorGrants,
     settingsConnectorIntro,
+    settingsConnectorKindAccount,
     settingsConnectorKindAllows,
     settingsConnectorKindApp,
     settingsConnectorKindBrowser,
     settingsConnectorKindConnector,
     settingsConnectorKindDanger,
     settingsConnectorKindDiscard,
+    settingsConnectorKindInstall,
     settingsConnectorKindIntegration,
     settingsConnectorKindMerge,
     settingsConnectorKindRequestWrite,
     settingsConnectorKindRequiredAction,
     settingsConnectorKindSecrets,
+    settingsConnectorKindSpend,
     settingsConnectorKindStanding,
+    settingsConnectorKindStop,
     settingsConnectorKindValidation,
     settingsConnectorLastUsed,
     settingsConnectorNeverUsed,
@@ -219005,18 +219133,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorClientOf": ["project", "service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
+    "settingsConnectorKindAccount": [],
     "settingsConnectorKindAllows": [],
     "settingsConnectorKindApp": [],
     "settingsConnectorKindBrowser": [],
     "settingsConnectorKindConnector": [],
     "settingsConnectorKindDanger": [],
     "settingsConnectorKindDiscard": [],
+    "settingsConnectorKindInstall": [],
     "settingsConnectorKindIntegration": [],
     "settingsConnectorKindMerge": [],
     "settingsConnectorKindRequestWrite": [],
     "settingsConnectorKindRequiredAction": [],
     "settingsConnectorKindSecrets": [],
+    "settingsConnectorKindSpend": [],
     "settingsConnectorKindStanding": [],
+    "settingsConnectorKindStop": [],
     "settingsConnectorKindValidation": [],
     "settingsConnectorLastUsed": ["when"],
     "settingsConnectorNeverUsed": [],

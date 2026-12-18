@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "3e0e3ad5c2615f3f"
+    "33fe90bb13f0c543"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -374,8 +374,14 @@ Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
-Mit **Ein anderes Programm erlauben oder ablehnen** entscheidet es, was andere Programme dürfen, und eine Freigabe für Geheimnisse, die es erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.
+**Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
+Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
+Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.
 Eine Schaltfläche, die übernimmt, was du in Infinitarys eigenen Feldern für Geheimnisse eingibst oder ankreuzt, oder die ein Administratorpasswort braucht, bleibt deine, was du auch ankreuzt.
+
+Du oder ein Agent, den du selbst startest, kannst dasselbe im Terminal tun: `infinitary-axi program` listet die Programme auf, `infinitary-axi program allow <name> <ability or consent>` lässt eines zu oder gibt ihm mehr, und `infinitary-axi program clear` nimmt etwas weg.
+Die Häkchen stehen in `connector/connector.json` in Infinitarys Datenordner, und eine dort geschriebene Änderung gilt ab dem nächsten Aufruf des Programms.
+Programme, die sich unter demselben Namen verbinden, teilen dessen Häkchen, also gib jedem Programm einen eigenen Namen.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.

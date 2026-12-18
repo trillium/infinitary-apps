@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "3e0e3ad5c2615f3f"
+    "33fe90bb13f0c543"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -374,8 +374,14 @@ Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào b�
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
-**Cho phép hoặc từ chối một chương trình khác** để nó chọn các chương trình khác được làm gì, và một phê duyệt Bí mật mà nó cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
+**Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
+Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
+Một phê duyệt Bí mật mà chương trình cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
 Một nút lấy những gì bạn nhập hoặc đánh dấu trong các ô Bí mật của chính Infinitary, hoặc mật khẩu quản trị viên, vẫn là của bạn dù bạn đánh dấu gì.
+
+Bạn, hoặc một tác nhân do chính bạn chạy, có thể làm điều tương tự từ terminal: `infinitary-axi program` liệt kê các chương trình, `infinitary-axi program allow <name> <ability or consent>` cho một chương trình vào hoặc cho nó thêm quyền, và `infinitary-axi program clear` bớt quyền đi.
+Các dấu chọn được lưu trong `connector/connector.json` ở thư mục dữ liệu của Infinitary, và một thay đổi ghi vào đó có hiệu lực từ lần gọi tiếp theo của chương trình.
+Các chương trình kết nối bằng cùng một tên dùng chung dấu chọn của tên đó, nên hãy đặt cho mỗi chương trình một tên riêng.
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.

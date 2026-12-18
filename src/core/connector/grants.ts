@@ -1,5 +1,5 @@
 import type { CardAction } from "@shared/cards";
-import type { ConsentKind } from "@shared/connector";
+import { type ConsentKind, OWN_CHOICE_KINDS } from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -32,7 +32,7 @@ export function consentKindsOf(
   }
   if (effect?.kind === "open") kinds.push(effect.target === "browser" ? "browser" : "app");
   const place = effect?.kind === "host" ? hostOpPlace(effect.op) : "ordinary";
-  if (place === "app" || place === "secrets" || place === "connector") kinds.push(place);
+  if (isPlaceConsent(place)) kinds.push(place);
   if (
     facts.stepCard ||
     (effect?.kind === "host" &&
@@ -41,44 +41,52 @@ export function consentKindsOf(
     kinds.push("required_action");
   if (facts.validationRow) kinds.push("validation");
   if (facts.allowsMarked) kinds.push("allows");
-  if (
-    action.danger === true ||
-    action.variant === "danger" ||
-    // Stop task ends started work, as `task_button` stop does, which takes this grant.
-    (effect?.kind === "host" && effect.op === "stop-task")
-  )
-    kinds.push("danger");
+  if (action.danger === true || action.variant === "danger") kinds.push("danger");
   return kinds;
+}
+
+/** The consents that answer for a host operation by what it does. */
+const PLACE_CONSENTS = [
+  "app",
+  "secrets",
+  "connector",
+  ...OWN_CHOICE_KINDS,
+] as const satisfies readonly ConsentKind[];
+type PlaceConsent = (typeof PLACE_CONSENTS)[number];
+
+function isPlaceConsent(place: string): place is PlaceConsent {
+  return (PLACE_CONSENTS as readonly string[]).includes(place);
 }
 
 /**
  * What a card's host operation means to a connected service. `ordinary` ops
- * only steer a task or answer a retry. `app`, `secrets` and `connector` name
- * the consent the press needs: `app` changes what the app may spend, install
- * or reach or opens something on the captain's screen, `secrets` answers a
- * Secrets approval, and `connector` sets what another program may do, so a
- * service holding it can open any grant. `typed` and `password` need the
- * person at a computer, so no grant covers them. A new op must be placed
- * here, or the types refuse it.
+ * only steer a task or answer a retry. A consent's name is the one the press
+ * needs: `spend` decides what the app may spend, `account` which sign-in it
+ * works with, `install` adds a panel or updates a computer, `stop` ends
+ * started work, `app` is any other choice that reaches further or opens
+ * something on the captain's screen, `secrets` answers a Secrets approval, and
+ * `connector` sets what another program may do, so a service holding it can
+ * open any grant. `typed` and `password` need the person at a computer, so no
+ * grant covers them. A new op must be placed here, or the types refuse it.
  */
 const HOST_OP_PLACE: Record<
   (typeof HOST_OPS)[number],
-  "ordinary" | "app" | "secrets" | "connector" | WindowOnlyReason
+  "ordinary" | PlaceConsent | WindowOnlyReason
 > = {
   // An administrator prompt opens only where it was pressed (docs/fseventsd.md).
   [FSEVENTSD_RESTART_OP]: "password",
   [FSEVENTSD_AUTO_RESTART_OP]: "password",
   [FSEVENTSD_AUTO_OFF_OP]: "password",
-  "restore-account": "app",
-  "use-setup-token": "app",
-  "mint-setup-token": "app",
+  "restore-account": "account",
+  "use-setup-token": "account",
+  "mint-setup-token": "account",
   "move-flagship": "app",
   "retry-firstmate": "ordinary",
   "try-again": "ordinary",
-  "keep-going-on-credits": "app",
-  "use-saved-reset": "app",
-  "use-saved-resets": "app",
-  "add-plugin": "app",
+  "keep-going-on-credits": "spend",
+  "use-saved-reset": "spend",
+  "use-saved-resets": "spend",
+  "add-plugin": "install",
   "decline-plugin": "ordinary",
   "apply-project-change": "app",
   "decline-project-change": "ordinary",
@@ -90,18 +98,18 @@ const HOST_OP_PLACE: Record<
   "backlog-task": "ordinary",
   "move-task": "app",
   // Stay decides what the app spends.
-  "decline-move-back": "app",
+  "decline-move-back": "spend",
   // Keep waiting or Not now on an app-raised offer spends and switches nothing.
   "decline-offer": "ordinary",
-  "switch-claude-account": "app",
-  "spent-start-answer": "app",
-  "stop-task": "app",
+  "switch-claude-account": "account",
+  "spent-start-answer": "spend",
+  "stop-task": "stop",
   "start-task": "ordinary",
   "ask-again": "ordinary",
   "confirm-required-action": "ordinary",
   "defer-required-action": "ordinary",
-  "allow-cost": "app",
-  "lift-cost-limit": "app",
+  "allow-cost": "spend",
+  "lift-cost-limit": "spend",
   "stop-at-cost": "ordinary",
   "secrets-decision": "secrets",
   // Both ride a request of their own with what the window's fields hold, never a card choice (docs/secrets.md).
@@ -113,7 +121,7 @@ const HOST_OP_PLACE: Record<
   "connector-allow": "connector",
   "connector-decline": "connector",
   // It updates a computer, which restarts its crew's work.
-  "update-computer": "app",
+  "update-computer": "install",
   "open-card-page": "app",
   "end-card-page": "app",
 };
@@ -121,6 +129,20 @@ const HOST_OP_PLACE: Record<
 /** An op this build does not know, as on a card a newer build kept, reads as the app's own choice. */
 function hostOpPlace(op: string): (typeof HOST_OP_PLACE)[keyof typeof HOST_OP_PLACE] {
   return HOST_OP_PLACE[op as keyof typeof HOST_OP_PLACE] ?? "app";
+}
+
+/**
+ * The consent a program lacks to stop a task's started work or to drop the
+ * task, or undefined when it may. `danger` opened both before `stop` was a
+ * consent of its own, so a program that holds it still stops one.
+ */
+export function lacksToEnd(
+  what: "stop" | "drop",
+  holds: (kind: ConsentKind) => boolean,
+): ConsentKind | undefined {
+  if (holds("danger")) return undefined;
+  if (what === "drop") return "danger";
+  return holds("stop") ? undefined : "stop";
 }
 
 /**

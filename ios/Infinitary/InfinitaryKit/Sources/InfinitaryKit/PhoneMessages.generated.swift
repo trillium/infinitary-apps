@@ -4606,18 +4606,22 @@ public enum PhoneMessages {
     public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
+    public static func `settingsConnectorKindAccount`() -> String { PhoneWords.format("settingsConnectorKindAccount", []) }
     public static func `settingsConnectorKindAllows`() -> String { PhoneWords.format("settingsConnectorKindAllows", []) }
     public static func `settingsConnectorKindApp`() -> String { PhoneWords.format("settingsConnectorKindApp", []) }
     public static func `settingsConnectorKindBrowser`() -> String { PhoneWords.format("settingsConnectorKindBrowser", []) }
     public static func `settingsConnectorKindConnector`() -> String { PhoneWords.format("settingsConnectorKindConnector", []) }
     public static func `settingsConnectorKindDanger`() -> String { PhoneWords.format("settingsConnectorKindDanger", []) }
     public static func `settingsConnectorKindDiscard`() -> String { PhoneWords.format("settingsConnectorKindDiscard", []) }
+    public static func `settingsConnectorKindInstall`() -> String { PhoneWords.format("settingsConnectorKindInstall", []) }
     public static func `settingsConnectorKindIntegration`() -> String { PhoneWords.format("settingsConnectorKindIntegration", []) }
     public static func `settingsConnectorKindMerge`() -> String { PhoneWords.format("settingsConnectorKindMerge", []) }
     public static func `settingsConnectorKindRequestWrite`() -> String { PhoneWords.format("settingsConnectorKindRequestWrite", []) }
     public static func `settingsConnectorKindRequiredAction`() -> String { PhoneWords.format("settingsConnectorKindRequiredAction", []) }
     public static func `settingsConnectorKindSecrets`() -> String { PhoneWords.format("settingsConnectorKindSecrets", []) }
+    public static func `settingsConnectorKindSpend`() -> String { PhoneWords.format("settingsConnectorKindSpend", []) }
     public static func `settingsConnectorKindStanding`() -> String { PhoneWords.format("settingsConnectorKindStanding", []) }
+    public static func `settingsConnectorKindStop`() -> String { PhoneWords.format("settingsConnectorKindStop", []) }
     public static func `settingsConnectorKindValidation`() -> String { PhoneWords.format("settingsConnectorKindValidation", []) }
     public static func `settingsConnectorLastUsed`(`when`: String) -> String { PhoneWords.format("settingsConnectorLastUsed", [`when`]) }
     public static func `settingsConnectorNeverUsed`() -> String { PhoneWords.format("settingsConnectorNeverUsed", []) }
@@ -11936,18 +11940,22 @@ extension PhoneWords {
         "settingsConnectorClientOf": ["project", "service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
+        "settingsConnectorKindAccount": [],
         "settingsConnectorKindAllows": [],
         "settingsConnectorKindApp": [],
         "settingsConnectorKindBrowser": [],
         "settingsConnectorKindConnector": [],
         "settingsConnectorKindDanger": [],
         "settingsConnectorKindDiscard": [],
+        "settingsConnectorKindInstall": [],
         "settingsConnectorKindIntegration": [],
         "settingsConnectorKindMerge": [],
         "settingsConnectorKindRequestWrite": [],
         "settingsConnectorKindRequiredAction": [],
         "settingsConnectorKindSecrets": [],
+        "settingsConnectorKindSpend": [],
         "settingsConnectorKindStanding": [],
+        "settingsConnectorKindStop": [],
         "settingsConnectorKindValidation": [],
         "settingsConnectorLastUsed": ["when"],
         "settingsConnectorNeverUsed": [],

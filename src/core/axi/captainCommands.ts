@@ -4,6 +4,13 @@ import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { parseSnoozeUntil } from "@shared/cardSnooze";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
+import {
+  ALLOWED_NAMES,
+  type AllowedName,
+  CONNECTOR_ABILITIES,
+  CONSENT_KINDS,
+  type ConnectorServiceView,
+} from "@shared/connector";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -1027,6 +1034,70 @@ async function project(args: AxiArguments, connection: CaptainConnection): Promi
   return printed(args, rowOf(found), [`${C} task list --project ${found.key}`]);
 }
 
+const PROGRAM_USAGE =
+  "program [list | show <name> | allow <name> [<ability or consent>]... | clear <name> <ability or consent>...] [--json]";
+
+/** The programs connected through `mcp`, and what each may do (docs/connector.md, "An admin program"). */
+async function program(args: AxiArguments, connection: CaptainConnection): Promise<string> {
+  const verb = verbOf(args, ["list", "show", "allow", "clear"], "program");
+  const rowOf = (one: ConnectorServiceView) => ({
+    name: one.name,
+    state: one.paused ? "paused" : one.state,
+    abilities: one.abilities.join(", "),
+    consents: one.grants.join(", "),
+    ...(one.project ? { project: one.project } : {}),
+    last_used: one.lastUsedAt === undefined ? "" : new Date(one.lastUsedAt).toISOString(),
+  });
+  const programsIn = (view: { connectors?: ConnectorServiceView[] }) =>
+    (view.connectors ?? []).map(rowOf);
+  if (verb === "list") {
+    const rows = programsIn(await read(connection, "program", "inf:integrations:list"));
+    // i18n-exempt: the command answers in English, as its usage line does
+    return printed(
+      args,
+      listed(
+        "programs",
+        rows,
+        ["name", "state", "abilities", "consents"],
+        args,
+        "0 programs have connected",
+      ),
+      [`${C} program allow <name> <ability or consent>`],
+    );
+  }
+  const [name, ...names] = args.positional.slice(1);
+  // i18n-exempt: the command answers in English, as its usage line does
+  if (!name) invalid(`${verb} takes a program's name`, [`Usage: ${C} ${PROGRAM_USAGE}`]);
+  const rowIn = (view: { connectors?: ConnectorServiceView[] }) => {
+    const found = programsIn(view).find((one) => one.name === name);
+    // i18n-exempt: the command answers in English, as its usage line does
+    if (!found) throw new AxiError(`No program ${name}`, "REFUSED", [`${C} program list`]);
+    // i18n-exempt: the command answers in English, as its usage line does
+    return printed(args, found, [
+      verb === "clear"
+        ? `${C} program allow ${name} <ability or consent>`
+        : `${C} program clear ${name} <ability or consent>`,
+    ]);
+  };
+  if (verb === "show") return rowIn(await read(connection, "program", "inf:integrations:list"));
+  const unknown = names.filter((one) => !(ALLOWED_NAMES as readonly string[]).includes(one));
+  if (unknown.length > 0 || (verb === "clear" && names.length === 0))
+    // i18n-exempt: the command answers in English, as its usage line does
+    invalid(
+      unknown.length > 0
+        ? `No ability or consent is called ${unknown.join(" or ")}, so nothing changed`
+        : "clear takes the abilities and consents to take away",
+      [`Abilities: ${CONNECTOR_ABILITIES.join(", ")}`, `Consents: ${CONSENT_KINDS.join(", ")}`],
+    );
+  const chosen = [...new Set(names)] as AllowedName[];
+  return rowIn(
+    await read(connection, "program", "inf:connector:allowed", [
+      name,
+      verb === "allow" ? { add: chosen, remove: [] } : { add: [], remove: chosen },
+    ]),
+  );
+}
+
 type Rule = { id: string; name: string; state: string; when?: string; nextFire?: number | null };
 
 async function automation(args: AxiArguments, connection: CaptainConnection): Promise<string> {
@@ -1499,6 +1570,13 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       description: "Your knowledge: its collections, concepts that match words, and one entry.",
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--scope": "value" },
       run: knowledge,
+    },
+    program: {
+      usage: PROGRAM_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description: `The programs connected through ${C} mcp, what each may do and the consents it presses: list them, show one, allow one more abilities or consents by name, or clear some. allow also lets in a program that has not connected yet or that you answered Not now, with every ability unless you name some. The consent connector makes a program an admin, which lets others in and sets what they may do itself. What you change holds on the program's next call. It is kept in connector/connector.json in Infinitary's data folder, where the app also reads an edit made while it runs. Abilities: ${CONNECTOR_ABILITIES.join(", ")}. Consents: ${CONSENT_KINDS.join(", ")}.`,
+      flags: { ...LIST_FLAGS },
+      run: program,
     },
     watch: {
       usage: WATCH_USAGE,

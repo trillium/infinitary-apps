@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "3e0e3ad5c2615f3f"
+    "33fe90bb13f0c543"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -374,8 +374,14 @@ Marcas o desmarcas cualquiera de ellas ahí en cualquier momento, sin quitar el 
 Desmarcar una se aplica en la siguiente llamada del programa, y las herramientas de una capacidad recién marcada aparecen cuando el programa vuelve a listar sus herramientas, por ejemplo al reiniciarse.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic.
 Cada tipo de botón tiene uno, desde una fusión hasta una aprobación de Secretos, así que un programa con todos marcados pulsa los botones que pulsas tú.
-**Permitir o rechazar otro programa** le deja elegir qué pueden hacer otros programas, y una aprobación de Secretos que permita sigue pidiendo la confirmación del sistema en tu ordenador.
+**Permitir o rechazar otros programas y decidir qué puede hacer cada uno** convierte a un programa en administrador: deja entrar a otros programas sin tarjeta, decide qué puede hacer cada uno y puede hacer administrador a otro.
+Un programa al que respondiste **Ahora no**, o que limitaste a un proyecto, se queda como lo dejaste.
+Una aprobación de Secretos que permita un programa sigue pidiendo la confirmación del sistema en tu ordenador.
 Un botón que lleva lo que escribes o marcas en los campos de Secretos de Infinitary, o una contraseña de administrador, sigue siendo tuyo marques lo que marques.
+
+Tú, o un agente que ejecutes tú mismo, podéis hacer lo mismo desde un terminal: `infinitary-axi program` lista los programas, `infinitary-axi program allow <name> <ability or consent>` deja entrar a uno o le da más, y `infinitary-axi program clear` le quita algo.
+Las marcas se guardan en `connector/connector.json`, en la carpeta de datos de Infinitary, y un cambio escrito ahí vale desde la siguiente llamada del programa.
+Los programas que se conectan con el mismo nombre comparten sus marcas, así que da a cada programa un nombre propio.
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.

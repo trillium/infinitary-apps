@@ -19,6 +19,8 @@ describe("a connected service's mark (docs/connector.md)", () => {
 });
 
 describe("the connected services Settings lists", () => {
+  // The captain's ask (FORK-663, FORK-696): each kind opens on a grant of its own. Saved grants,
+  // the program command and an agent's edit of the file all spell these names, so none may change.
   it("keeps one grant per consent kind the captain's card names", () => {
     expect([...CONSENT_KINDS]).toEqual([
       "merge",
@@ -34,6 +36,10 @@ describe("the connected services Settings lists", () => {
       "app",
       "secrets",
       "connector",
+      "spend",
+      "account",
+      "install",
+      "stop",
     ]);
   });
 

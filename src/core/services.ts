@@ -1124,8 +1124,7 @@ export async function createServices(
     note: (text, source) => integrationInbox.door.note({ text, source }),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
-    // i18n-exempt: the reason is kept on the record for the crew, in English
-    withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
+    withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
     integrations,
     consent: supervisor.hostOps,
     emit,

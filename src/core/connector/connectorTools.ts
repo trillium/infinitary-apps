@@ -4,11 +4,15 @@ import type { QuestionReading } from "@shared/cardQuestions";
 import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
+  ALLOWED_NAMES,
   type ChatTagKind,
   CLIENT_TOOLS,
+  CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorGrantChange,
   type ConsentKind,
+  connectorNameSchema,
 } from "@shared/connector";
 import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
@@ -25,15 +29,16 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
-import { ConnectorGrantRefused, needsWindow } from "./grants";
+import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
- * The 25 tools a connected service calls (docs/connector.md, "The tools").
+ * The 27 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service, and each is in one of
- * seven abilities the captain ticked on the connect card.
+ * (`ConnectorHost.dispatch`), marked From the service. 25 are each in one of
+ * seven abilities the captain ticked on the connect card, and two are an
+ * admin's, served on the `connector` consent alone.
  */
 
 export type ConnectorHost = {
@@ -160,7 +165,6 @@ const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
 
 type Tool = {
   name: string;
-  ability: ConnectorAbility;
   /** Words that depend on what this program was allowed take it; the rest are the same for every program. */
   description: string | ((allowed: Allowed) => string);
   input: z.ZodType;
@@ -171,7 +175,18 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
-};
+} & (
+  | { ability: ConnectorAbility }
+  /** Served on a consent in place of an ability, since what it does is that consent's alone. */
+  | { consent: ConsentKind }
+);
+
+/** Whether a program is served a tool, by what it was allowed. */
+export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants">): boolean {
+  return "consent" in tool
+    ? allowed.grants.includes(tool.consent)
+    : allowed.abilities.includes(tool.ability);
+}
 
 type Caller = { service: string; channelsSeen?: string[] };
 
@@ -308,19 +323,25 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
   integration: "integration (an integration's held call)",
   danger: "danger (a button marked dangerous)",
   standing: "standing (a yes that also stands for later writes)",
-  app: "app (the app's own buttons: a choice that spends, installs or reaches, such as an account switch, a cost or stopping a task, and one that opens a page in Infinitary's window)",
+  app: "app (the app's other own buttons, such as moving the first mate or a task, adding a project or a run card, and one that opens a page in Infinitary's window)",
   secrets:
     "secrets (a Secrets approval; allowing one still asks the person to confirm on that computer)",
-  connector: "connector (allowing or refusing another program)",
+  connector:
+    "connector (an admin: allowing or refusing another program, and setting what each may do)",
+  spend: "spend (a choice of what may be spent: a cost, credits or a saved reset)",
+  account: "account (an account's sign-in, its token or a switch to another)",
+  install: "install (adding a panel or updating a computer)",
+  stop: "stop (Stop task)",
 };
 
+/** Who lets a program do more, said where a refusal or a description names what it lacks. */
+const WHO_ALLOWS = "only the captain, or a program the captain made an admin, can allow it";
+
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
-const NOT_ANSWERING =
-  "This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+const NOT_ANSWERING = `This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** Why a program not allowed to answer sends a reply's words without answers, said on reply. */
-const NOT_ANSWERING_IN_REPLY =
-  "This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+const NOT_ANSWERING_IN_REPLY = `This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** The buttons a program cannot press and why, from the grants the captain gave it. */
 function heldBack(allowed: Allowed): string {
@@ -328,7 +349,11 @@ function heldBack(allowed: Allowed): string {
   const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
   const refused = allowed.limited
     ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
-    : "is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program";
+    : `is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program${
+        allowed.grants.includes("connector")
+          ? ", unless this program, as an admin, gives itself that consent with allow_program first"
+          : ""
+      }`;
   return [
     `A button that needs a consent is pressed only on its grant, and card and cards mark it needs_grant with each grant this program lacks for it. This program holds ${held.length > 0 ? held.join(", ") : "none"}${
       lacked.length > 0
@@ -716,7 +741,7 @@ export class ConnectorTools {
     if (given.length === 0) return [];
     if (this.store.get(caller.service)?.abilities.includes("answer") !== true)
       throw new ToolRefused(
-        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and only the captain can allow answering cards, in Infinitary's Settings, Integrations`,
+        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations`,
       );
     if (given.some((one) => one.name === ANYTHING_ELSE_ANSWER))
       throw new ToolRefused(
@@ -1379,7 +1404,7 @@ export class ConnectorTools {
         name: "task_button",
         ability: "run",
         description:
-          "Start, stop, continue, queue, unqueue or drop a task. Stop and drop end started work and need the danger grant.",
+          "Start, stop, continue, queue, unqueue or drop a task. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant.",
         input: z.strictObject({
           key: task,
           button: z.enum(["start", "stop", "continue", "queue", "unqueue", "drop"]),
@@ -1393,17 +1418,18 @@ export class ConnectorTools {
             queue: "queue-task",
             unqueue: "unqueue-task",
           } as const;
-          if (
-            (input.button === "drop" || input.button === "stop") &&
-            !this.store.get(caller.service)?.grants.includes("danger")
-          )
-            throw new ConnectorGrantRefused(
-              caller.service,
-              ["danger"],
-              input.key,
-              input.button,
-              input.button === "stop" ? "Stop task" : "Drop task",
-            );
+          if (input.button === "drop" || input.button === "stop") {
+            const grants = this.store.get(caller.service)?.grants ?? [];
+            const lacks = lacksToEnd(input.button, (kind) => grants.includes(kind));
+            if (lacks)
+              throw new ConnectorGrantRefused(
+                caller.service,
+                [lacks],
+                input.key,
+                input.button,
+                input.button === "stop" ? "Stop task" : "Drop task",
+              );
+          }
           const id = (await this.taskOf(input.key)).id;
           const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as { status: string };
           if (
@@ -1544,7 +1570,53 @@ export class ConnectorTools {
         input: z.strictObject({ text: text(8000) }),
         run: async (input: { text: string }, caller) => this.host.note(input.text, caller.service),
       }),
+      t({
+        name: "programs",
+        consent: "connector",
+        description:
+          "Every program that asked to use Infinitary: its state, what it may do and the consents it holds. A program limited to one project says so. allow_program changes them.",
+        input: z.strictObject({}),
+        run: async () => ({ programs: this.programRows() }),
+      }),
+      t({
+        name: "allow_program",
+        consent: "connector",
+        description: [
+          "Let another program use Infinitary, or change what it may do, as the admin the captain made this program: the captain is asked nothing, and what you give holds on the other program's next call.",
+          "program is the name it connects under (infinitary-axi mcp --as <name>), and every program that connects under that name holds what you give it. One that has not connected yet is let in before it asks.",
+          `add and remove name abilities (${CONNECTOR_ABILITIES.join(", ")}) and consents. A program let in with no ability named gets every one, and no consent you do not name.`,
+          `The consents: ${CONSENT_KINDS.map((kind) => CONSENT_GLOSS[kind]).join(", ")}. Giving connector makes that program an admin as this one is.`,
+          "A program the captain answered Not now, or limited to one project, is refused: only the captain changes those.",
+        ].join(" "),
+        input: z.strictObject({
+          program: connectorNameSchema,
+          add: z.array(z.enum(ALLOWED_NAMES)).max(ALLOWED_NAMES.length).optional(),
+          remove: z.array(z.enum(ALLOWED_NAMES)).max(ALLOWED_NAMES.length).optional(),
+        }),
+        run: async (input: { program: string } & Partial<ConnectorGrantChange>) => {
+          await this.host.dispatch("inf:connector:allowed", [
+            input.program,
+            { add: input.add ?? [], remove: input.remove ?? [] },
+          ]);
+          return this.programRows().find((one) => one.program === input.program);
+        },
+      }),
     ];
+  }
+
+  /** Each program as an admin reads it. */
+  private programRows(): Record<string, unknown>[] {
+    return this.store.views().map((one) => ({
+      program: one.name,
+      state: one.state,
+      ...(one.paused ? { paused: true } : {}),
+      ...(one.project ? { limited_to_one_project: true } : {}),
+      abilities: one.abilities,
+      consents: one.grants,
+      ...(one.lastUsedAt !== undefined
+        ? { last_used: new Date(one.lastUsedAt).toISOString() }
+        : {}),
+    }));
   }
 
   /** A tool's description for one program, from what the captain allowed it. */
@@ -1563,9 +1635,11 @@ export class ConnectorTools {
     const found = this.store.get(service);
     if (!found || found.state !== "connected") throw new ToolRefused(`${service} is not connected`);
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
-    if (!found.abilities.includes(tool.ability))
+    if (!served(tool, found))
       throw new ToolRefused(
-        `${service} was not allowed to ${tool.ability}; ${name} is in that ability`,
+        "consent" in tool
+          ? `${service} holds no ${tool.consent} grant, so it is not an admin and ${name} is not served to it`
+          : `${service} was not allowed to ${tool.ability}; ${name} is in that ability`,
       );
     if (found.project !== undefined && !(CLIENT_TOOLS as readonly string[]).includes(name))
       throw new ToolRefused(

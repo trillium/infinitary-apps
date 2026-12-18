@@ -4600,18 +4600,22 @@ settingsConnectorCardTitle	service
 settingsConnectorClientOf	project,service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
+settingsConnectorKindAccount		
 settingsConnectorKindAllows		
 settingsConnectorKindApp		
 settingsConnectorKindBrowser		
 settingsConnectorKindConnector		
 settingsConnectorKindDanger		
 settingsConnectorKindDiscard		
+settingsConnectorKindInstall		
 settingsConnectorKindIntegration		
 settingsConnectorKindMerge		
 settingsConnectorKindRequestWrite		
 settingsConnectorKindRequiredAction		
 settingsConnectorKindSecrets		
+settingsConnectorKindSpend		
 settingsConnectorKindStanding		
+settingsConnectorKindStop		
 settingsConnectorKindValidation		
 settingsConnectorLastUsed	when	
 settingsConnectorNeverUsed		

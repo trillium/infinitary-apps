@@ -19,6 +19,7 @@ import {
   COMPUTER_RESTARTING,
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
+  CONNECTOR_ADMIN_CHANGE,
   CREW_GROUPING,
   DEVICE_ADDS_BY_ADDRESS,
   DEVICE_SAVED_NAMES,
@@ -28,6 +29,7 @@ import {
   HOME_ADDED_ADDRESSES,
   MCP_COMMAND_EDIT,
   NEW_OPENS_CARDS,
+  OWN_CHOICES_UNREAD,
   OWN_COLOR_THEMES,
   PACKAGE_INSTALL_ORDER,
   PACKAGE_KEPT_COPY,
@@ -171,6 +173,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, COMMANDS_CHANGE) ? [] : [COMMANDS_ABILITY_UNREAD]),
     // A service's newer consents, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, EVERY_BUTTON_CHANGE) ? [] : [EVERY_BUTTON_UNREAD]),
+    ...(listsChange(hello.changes, CONNECTOR_ADMIN_CHANGE) ? [] : [OWN_CHOICES_UNREAD]),
     // A service's project limit, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // A client's answer page, which an older view's strict integrations view cannot read.

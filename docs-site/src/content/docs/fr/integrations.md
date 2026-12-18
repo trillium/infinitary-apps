@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "3e0e3ad5c2615f3f"
+    "33fe90bb13f0c543"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -374,8 +374,14 @@ Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le prog
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
-**Autoriser ou refuser un autre programme** lui laisse choisir ce que les autres programmes peuvent faire, et une approbation de Secrets qu'il autorise demande toujours la confirmation du système sur ton ordinateur.
+**Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
+Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.
+Une approbation de Secrets qu'un programme autorise demande toujours la confirmation du système sur ton ordinateur.
 Un bouton qui prend ce que tu saisis ou coches dans les champs Secrets d'Infinitary, ou un mot de passe d'administrateur, reste à toi quoi que tu coches.
+
+Toi, ou un agent que tu lances toi-même, pouvez faire la même chose depuis un terminal : `infinitary-axi program` liste les programmes, `infinitary-axi program allow <name> <ability or consent>` en laisse entrer un ou lui en donne plus, et `infinitary-axi program clear` en retire.
+Les cases cochées sont gardées dans `connector/connector.json`, dans le dossier de données d'Infinitary, et une modification écrite là vaut dès le prochain appel du programme.
+Les programmes qui se connectent sous le même nom partagent ses cases, alors donne à chaque programme un nom à lui.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.

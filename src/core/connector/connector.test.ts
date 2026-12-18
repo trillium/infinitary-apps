@@ -1,7 +1,15 @@
-import { mkdtempSync, rmSync, statSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CONNECTOR_ABILITIES } from "@shared/connector";
+import { CONNECTOR_ABILITIES, type ConnectorTick } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
@@ -39,6 +47,7 @@ let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
 let raised: { id: string }[];
+let withdrawn: string[];
 type Turn = {
   you: string;
   words?: string;
@@ -71,7 +80,7 @@ function open(): Connector {
     dataDir: dir,
     host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: (card) => raised.push(card),
-    withdrawCard: () => {},
+    withdrawCard: (id) => withdrawn.push(id),
   });
   connector.bind(async (channel, args) => {
     switch (channel) {
@@ -120,6 +129,9 @@ function open(): Connector {
         return windowAnswer;
       case "inf:tasks:board":
         return { tasks: [] };
+      case "inf:connector:allowed":
+        connector.tick(...(args as [string, ConnectorTick]));
+        return {};
       default:
         throw new Error(`unstood channel ${channel}`);
     }
@@ -140,6 +152,7 @@ async function call(connector: Connector, service: string, name: string, args: u
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
+  withdrawn = [];
   pastCards = [];
   afterPress = undefined;
   pressed = [];
@@ -1235,5 +1248,308 @@ describe("the actor", () => {
         () => throughNow(),
       ),
     ).toBe("connector:chatbot");
+  });
+});
+
+const toolsOf = async (connector: Connector, service: string): Promise<string[]> =>
+  JSON.parse(await connector.handle(service, rpc(1, "tools/list"))).result.tools.map(
+    (one: { name: string }) => one.name,
+  );
+
+/** A program the captain allowed on its connect card, with these consents ticked. */
+async function allowed(connector: Connector, service: string, grants: string[]) {
+  await connector.handle(service, rpc(1, "tools/list"));
+  connector.allow(service, [
+    { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+    { name: "grants", values: grants, changed: true },
+  ]);
+  raised = [];
+}
+
+/** What the card tool marks on Merge for a program, read off the same gate a press goes through. */
+const lacksForMerge = async (connector: Connector, service: string) => {
+  const read = await call(connector, service, "card", { card: "card-ship" });
+  return JSON.parse(read.content[0].text).actions.find((one: { id: string }) => one.id === "merge")
+    .needs_grant;
+};
+
+const heldBy = (connector: Connector, service: string) => {
+  const found = connector.store.views().find((one) => one.name === service);
+  return found && { state: found.state, abilities: found.abilities, grants: found.grants };
+};
+
+/**
+ * The captain's ask (FORK-696): "I want an authorized system to be able to
+ * authorize other systems ... If you're an admin, you can make other admins."
+ */
+describe("a program the captain made an admin", () => {
+  it("lets another program in with what it names, no connect card asked, and that program holds it", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+
+    const answer = await call(connector, "steward", "allow_program", {
+      program: "scribe",
+      add: ["read", "answer", "merge"],
+    });
+
+    expect(JSON.parse(answer.content[0].text)).toEqual({
+      program: "scribe",
+      state: "connected",
+      abilities: ["read", "answer"],
+      consents: ["merge"],
+    });
+    expect(await toolsOf(connector, "scribe")).toContain("choose");
+    expect(await lacksForMerge(connector, "scribe")).toBeUndefined();
+    expect(raised).toEqual([]);
+  });
+
+  it("makes another admin, which lets in a third program in its turn", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+
+    await call(connector, "steward", "allow_program", { program: "scribe", add: ["connector"] });
+    await call(connector, "scribe", "allow_program", { program: "kiosk" });
+
+    // A program let in with no ability named gets every one, and no consent.
+    expect(heldBy(connector, "kiosk")).toEqual({
+      state: "connected",
+      abilities: [...CONNECTOR_ABILITIES],
+      grants: [],
+    });
+    expect(raised).toEqual([]);
+    const listed = await call(connector, "scribe", "programs", {});
+    expect(
+      JSON.parse(listed.content[0].text).programs.map(
+        (one: { program: string; consents: string[] }) => [one.program, one.consents],
+      ),
+    ).toEqual([
+      ["steward", ["connector"]],
+      ["scribe", ["connector"]],
+      ["kiosk", []],
+    ]);
+  });
+
+  it("gives and takes only what it names on a program already connected", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await allowed(connector, "kiosk", ["merge", "danger"]);
+
+    await call(connector, "steward", "allow_program", {
+      program: "kiosk",
+      add: ["spend"],
+      remove: ["danger", "commands"],
+    });
+
+    expect(heldBy(connector, "kiosk")).toEqual({
+      state: "connected",
+      abilities: ["read", "notes", "talk", "answer", "run", "screens"],
+      grants: ["merge", "spend"],
+    });
+  });
+
+  it("answers a connect card that waits on the captain, and the card comes down", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await connector.handle("kiosk", rpc(1, "tools/list"));
+    expect(raised.map((one) => one.id)).toEqual(["card-connector-kiosk"]);
+
+    await call(connector, "steward", "allow_program", { program: "kiosk", add: ["read"] });
+
+    expect(withdrawn).toEqual(["card-connector-kiosk"]);
+    expect(heldBy(connector, "kiosk")).toMatchObject({ state: "connected", abilities: ["read"] });
+  });
+
+  it("serves neither admin tool to a program without the connector consent, and changes nothing for it", async () => {
+    const connector = open();
+    const others = ["merge", "danger", "app", "secrets", "spend", "account", "install", "stop"];
+    await allowed(connector, "kiosk", others);
+
+    const tools = await toolsOf(connector, "kiosk");
+    expect(tools).not.toContain("allow_program");
+    expect(tools).not.toContain("programs");
+    const refused = await call(connector, "kiosk", "allow_program", {
+      program: "kiosk",
+      add: ["connector"],
+    });
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("holds no connector grant");
+    // The request itself refuses too, so no other tool's dispatch is a way around the list.
+    expect(() =>
+      asTheConnector(
+        "kiosk",
+        (kind) => others.includes(kind),
+        () => connector.tick("scribe", { add: ["merge"], remove: [] }),
+      ),
+    ).toThrow("holds no connector grant");
+    expect(heldBy(connector, "kiosk")?.grants).not.toContain("connector");
+    expect(heldBy(connector, "scribe")).toBeUndefined();
+  });
+
+  it("leaves a program the captain answered Not now, or limited to one project, as the captain left it", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await connector.handle("turned-away", rpc(1, "tools/list"));
+    connector.decline("turned-away");
+    await allowed(connector, "acme-client", []);
+    connector.tick("acme-client", { project: "p-acme" });
+
+    for (const program of ["turned-away", "acme-client"]) {
+      const refused = await call(connector, "steward", "allow_program", {
+        program,
+        add: ["merge"],
+      });
+      expect(refused.isError).toBe(true);
+    }
+
+    expect(heldBy(connector, "turned-away")).toMatchObject({ state: "refused", grants: [] });
+    expect(heldBy(connector, "acme-client")).toMatchObject({
+      abilities: ["read", "answer"],
+      grants: [],
+    });
+    // The captain's own command still lets in the one they turned away.
+    connector.tick("turned-away", { add: ["read"], remove: [] });
+    expect(heldBy(connector, "turned-away")).toMatchObject({ state: "connected" });
+  });
+});
+
+/**
+ * The captain's ask (FORK-696): "I want to be able to have my agent just find
+ * the storage of where the grants are and then insert a grant"
+ * (docs/connector.md, "Writing a grant into the file").
+ */
+describe("a grant written into the file", () => {
+  const file = () => join(dir, "connector", "connector.json");
+  type Row = { name: string; state?: string; abilities?: string[]; grants?: string[] };
+  const edit = (change: (services: Row[]) => void) => {
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    change(kept.services);
+    writeFileSync(file(), JSON.stringify(kept, null, 2));
+  };
+  const rowOf = (services: Row[], name: string) => {
+    const found = services.find((one) => one.name === name);
+    if (!found) throw new Error(`the file holds no ${name}`);
+    return found;
+  };
+
+  it("holds on the program's next call with the app running, and outlives the app's own writes", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    expect(await lacksForMerge(connector, "kiosk")).toEqual(["merge"]);
+
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["merge"];
+    });
+
+    expect(await lacksForMerge(connector, "kiosk")).toBeUndefined();
+    connector.tick("kiosk", { ability: "commands", on: false });
+    expect(rowOf(JSON.parse(readFileSync(file(), "utf8")).services, "kiosk").grants).toEqual([
+      "merge",
+    ]);
+  });
+
+  it("is not lost when the app writes the file before it has read the edit", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["merge"];
+    });
+    connector.tick("kiosk", { grant: "spend", on: true });
+
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge", "spend"]);
+    expect(heldBy(open(), "kiosk")?.grants).toEqual(["merge", "spend"]);
+  });
+
+  it("lets in a program the app has never seen, as an admin when it says so", async () => {
+    const connector = open();
+    await allowed(connector, "steward", []);
+
+    edit((services) => {
+      services.push({
+        name: "scribe",
+        state: "connected",
+        abilities: ["read"],
+        grants: ["connector"],
+      });
+    });
+
+    expect(await toolsOf(connector, "scribe")).toContain("allow_program");
+    expect(raised).toEqual([]);
+  });
+
+  it.each([
+    ["with the app running", false],
+    ["with the app closed", true],
+  ])("takes down the connect card it answers, %s", async (_name, closed) => {
+    const before = open();
+    await before.handle("kiosk", rpc(1, "tools/list"));
+
+    edit((services) => {
+      Object.assign(rowOf(services, "kiosk"), { state: "connected", abilities: ["read"] });
+    });
+    const connector = closed ? open() : before;
+
+    expect(await toolsOf(connector, "kiosk")).toContain("cards");
+    expect(withdrawn).toEqual(["card-connector-kiosk"]);
+  });
+
+  it("changes nothing while the file is half written, and skips a name it does not know", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", ["merge"]);
+    const whole = readFileSync(file(), "utf8");
+
+    writeFileSync(file(), whole.slice(0, whole.length / 2));
+    expect(heldBy(connector, "kiosk")).toMatchObject({ state: "connected", grants: ["merge"] });
+
+    writeFileSync(file(), whole);
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["mrege", "discard"];
+    });
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["discard"]);
+  });
+
+  it("keeps what came in since the copy was made, and a program the copy lacks", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    const copy = JSON.parse(readFileSync(file(), "utf8"));
+    await allowed(connector, "scribe", ["merge"]);
+    const kept = { card: "card-ship", action: "merge", label: "Merge", kind: "merge" } as const;
+    connector.store.pick("kiosk", kept);
+
+    copy.services[0].grants = ["discard"];
+    writeFileSync(file(), JSON.stringify(copy));
+
+    const [kiosk, scribe] = connector.store.views();
+    expect(kiosk).toMatchObject({
+      grants: ["discard"],
+      picks: [kept],
+    });
+    expect(scribe).toMatchObject({ name: "scribe", grants: ["merge"] });
+  });
+
+  it("keeps a copy of an edit it cannot read while it runs, since a program's next call replaces it", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    const typo =
+      '{"version":1,"services":[{"name":"kiosk","state":"connected","grants":["merge"],}]}';
+    writeFileSync(file(), typo);
+
+    await call(connector, "kiosk", "cards", {});
+
+    const written = JSON.parse(readFileSync(file(), "utf8")).services;
+    expect(rowOf(written, "kiosk").grants).toEqual([]);
+    expect(readFileSync(`${file()}.unreadable`, "utf8")).toBe(typo);
+  });
+
+  it("keeps a copy of a file it cannot read at start, since the next write replaces it", async () => {
+    mkdirSync(join(dir, "connector"));
+    writeFileSync(file(), '{"version":1,"services":[{"name":"kiosk",}]}');
+
+    const connector = open();
+    expect(connector.store.views()).toEqual([]);
+    await allowed(connector, "scribe", []);
+
+    expect(readFileSync(`${file()}.unreadable`, "utf8")).toContain('"kiosk"');
+    expect(existsSync(file())).toBe(true);
   });
 });

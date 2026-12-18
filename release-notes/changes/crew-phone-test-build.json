@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "crew-phone-test-build",
+      "reason": "Give the fork's own test runs on a physical phone a separate app id and a guard that refuses the owner's builds; only how the project is checked changes."
+    }
+  ]
+}

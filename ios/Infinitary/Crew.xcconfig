@@ -1,0 +1,16 @@
+// The fork's crew variant, for a crew's runs on a physical phone (docs/ios.md, "The fork's crew variant").
+// scripts/phone-crew-device.ts passes it to every build and refuses the ids of the App Store app, the alpha and the
+// stable, so a crew test never installs over, opens or closes a build the fork's owner uses.
+INF_BASE_ID = com.trillium.infinitary.crew
+INF_TEAM = 85PWBA3B59
+INF_DISPLAY_NAME = Crew test
+INF_ICON = AppIcon-Crew
+INF_LINK_SCHEME = infinitary-crew
+// The relay pushes only to the App Store app, so this variant never asks for notifications or calls the relay.
+INF_PUSHES = NO
+// No INF_SHARED_GROUP: the crew build keeps its own phone key and kept computers, so a test that joins, switches,
+// forgets or leaves a computer never changes the ones the alpha and the stable share, nor the home's entry for their key.
+INF_SHARED_GROUP =
+INF_ENTITLEMENTS = Infinitary.entitlements
+// Ends this build's own Tailscale device name, so it is a device of its own beside the alpha and the stable.
+INF_DEVICE_SUFFIX = crew

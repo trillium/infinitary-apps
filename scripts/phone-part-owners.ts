@@ -411,6 +411,13 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   // The test home's appearance commands sit with its settings seeds: the panels part turns the music on, and the
   // join-read part saves and removes an own theme (INF-7024).
   { parts: [...family("settings"), ...family("panels"), "join-read"], files: ["tests/helpers/phoneSettings.ts"] },
+  // The fork's crew variant: no simulator part builds with its overlay, but every part's build compiles the asset
+  // catalog that holds its icon, so the short smoke part owns both and a broken icon set still fails a request.
+  { parts: ["join-read"], files: [
+    "ios/Infinitary/Crew.xcconfig",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Crew.appiconset/AppIcon-Crew.png",
+    "ios/Infinitary/InfinitaryApp/Assets.xcassets/AppIcon-Crew.appiconset/Contents.json",
+  ] },
   // Every native gate runs the Swift package tests before its part. One smoke part owns their inputs; the weak-link
   // part's own package target (INF-4326) is its test code, read in affected-phone.
   { parts: ["join-read"], files: ["ios/Infinitary/InfinitaryKit/Tests/InfinitaryKitTests/"] },

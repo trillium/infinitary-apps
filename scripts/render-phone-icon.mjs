@@ -13,15 +13,18 @@ if (!home || process.env.HOME !== home || process.env.CFFIXED_USER_HOME !== home
 app.setPath("userData", join(home, "icon-renderer"));
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The fork's alpha variant draws the same asset with an alpha mark, into its own icon set (docs/ios.md, "The fork's alpha variant").
-// and the stable variant draws it with an S mark, into AppIcon-Stable.
+// and the stable variant draws it with an S mark, into AppIcon-Stable, and the crew variant with a grey T, into AppIcon-Crew.
 const variant = process.env.INFINITARY_ICON_VARIANT;
 const alpha = variant === "alpha";
 const stable = variant === "stable";
+const crew = variant === "crew";
 const output = join(root, "ios/Infinitary/InfinitaryApp/Assets.xcassets",
-  alpha ? "AppIcon-Alpha.appiconset/AppIcon-Alpha.png" : stable ? "AppIcon-Stable.appiconset/AppIcon-Stable.png" : "AppIcon.appiconset/AppIcon.png");
+  alpha ? "AppIcon-Alpha.appiconset/AppIcon-Alpha.png" : stable ? "AppIcon-Stable.appiconset/AppIcon-Stable.png"
+    : crew ? "AppIcon-Crew.appiconset/AppIcon-Crew.png" : "AppIcon.appiconset/AppIcon.png");
 const alphaMark = `<circle cx="790" cy="790" r="190" fill="#ffb454"/><text x="790" y="790" font-family="Helvetica Neue, Arial, sans-serif" font-size="300" font-weight="700" fill="#0c1528" text-anchor="middle" dominant-baseline="central">&#945;</text>`;
 
 const stableMark = alphaMark.replace("#ffb454", "#6fd08c").replace("&#945;", "S");
+const crewMark = alphaMark.replace("#ffb454", "#c3c8d4").replace("&#945;", "T");
 
 // An opaque RGB PNG, not an RGBA PNG whose alpha happens to be 255: Apple
 // refuses an alpha channel on the store icon. NativeImage's bitmap is BGRA.
@@ -50,7 +53,7 @@ function rgbPng(image) {
 
 app.whenReady().then(async () => {
   const source = readFileSync(join(root, ".claude/skills/infinitary-design/assets/app-icon.svg"), "utf8");
-  const mark = alpha ? alphaMark : stable ? stableMark : "";
+  const mark = alpha ? alphaMark : stable ? stableMark : crew ? crewMark : "";
   const svg = mark ? source.replace("</svg>", `${mark}</svg>`) : source;
   const window = new BrowserWindow({ show: false, width: 1024, height: 1024, webPreferences: { offscreen: true } });
   await window.loadURL(`data:text/html;base64,${Buffer.from(`<html><body style="margin:0;overflow:hidden">${svg}</body></html>`).toString("base64")}`);

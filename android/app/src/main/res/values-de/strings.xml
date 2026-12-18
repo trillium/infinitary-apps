@@ -8020,7 +8020,7 @@
     <string name="viewFromHomeOnly">Das gibt es nur in den Einstellungen auf %1$s. Wähle es dort auf dieser Karte.</string>
     <string name="viewFromHomeOnlyThere">Das gibt es nur in den Einstellungen auf dem Computer deines ersten Offiziers. Wähle es dort auf dieser Karte.</string>
     <string name="viewGoogleUpdateThere">Aktualisiere Infinitary auf %1$s, um dich von hier aus bei Google anzumelden.</string>
-    <string name="viewHatsUpdateThere">Aktualisiere Infinitary auf %1$s, um die Cursorless-Hüte von dort von hier aus zu lesen und zu ändern.</string>
+    <string name="viewHatsUpdateThere">Aktualisiere Infinitary auf %1$s, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s hat dieses Update angefragt.</string>
     <string name="viewHomeUpdateAsksPassword">Dieses Update fragt nach einem Passwort und wird deshalb am Computer selbst installiert.</string>
     <string name="viewHomeUpdateAtComputer">Diese Kopie wird am Computer selbst aktualisiert, nicht aus der Ferne.</string>

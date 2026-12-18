@@ -208770,7 +208770,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ar":
         return `حدّث Infinitary على ${mac} لقراءة قبعات Cursorless فيه وتغييرها من هنا.`;
       case "de":
-        return `Aktualisiere Infinitary auf ${mac}, um die Cursorless-Hüte von dort von hier aus zu lesen und zu ändern.`;
+        return `Aktualisiere Infinitary auf ${mac}, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.`;
       case "es":
         return `Actualiza Infinitary en ${mac} para leer y cambiar desde aquí sus sombreros de Cursorless.`;
       case "fr":

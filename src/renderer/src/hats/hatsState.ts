@@ -12,12 +12,31 @@ export type HatsView = {
   settings: HatsSettings;
   /** The saved row has been read, so `showOnStart` has been applied once. */
   read: boolean;
+  /**
+   * Why the row could not be read, in the core's own words (a window on
+   * another computer whose first mate predates the row says to update it
+   * there). Null once a read succeeds.
+   */
+  refused: string | null;
   showing: boolean;
   /** Hat mode: the next keys name a hat. `action` is what the hat will be made to do. */
   taking: null | { action: HatAction; typed: string };
 };
 
-let current: HatsView = { settings: DEFAULT_HATS, read: false, showing: false, taking: null };
+/**
+ * A row not yet read counts as off: the default ships on, but a window must
+ * not load the engine or answer Take before it knows the saved row, and a
+ * window whose read is refused never learns it.
+ */
+const UNREAD: HatsView = {
+  settings: { ...DEFAULT_HATS, enabled: false },
+  read: false,
+  refused: null,
+  showing: false,
+  taking: null,
+};
+
+let current: HatsView = UNREAD;
 let following = false;
 const listeners = new Set<() => void>();
 
@@ -41,6 +60,7 @@ export function applyHats(settings: HatsSettings): void {
   publish({
     settings,
     read: true,
+    refused: null,
     showing: !settings.enabled ? false : turnedOn ? settings.showOnStart : current.showing,
     taking: settings.enabled ? current.taking : null,
   });
@@ -92,7 +112,19 @@ function follow(): void {
   void window.infinitary.settings
     .getHats()
     .then(applyHats)
-    .catch(() => {});
+    .catch((error: unknown) => refuseHats(refusalWords(error)));
+}
+
+/** Electron wraps a handler's error message; the words a person reads are the inner ones. */
+export function refusalWords(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.replace(/^Error invoking remote method '[^']*': (Error: )?/, "");
+}
+
+/** The read was refused: keep the words so the row and the hats commands can say them. */
+export function refuseHats(words: string): void {
+  if (current.read) return;
+  publish({ ...current, refused: words });
 }
 
 function subscribe(listener: () => void): () => void {
@@ -114,5 +146,5 @@ export async function saveHats(next: HatsSettings): Promise<void> {
 
 /** For tests: back to a window that has read nothing. */
 export function resetHats(): void {
-  publish({ settings: DEFAULT_HATS, read: false, showing: false, taking: null });
+  publish(UNREAD);
 }

@@ -142,6 +142,14 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await row.getByRole("switch").click();
       await expect(hats(page)).toHaveCount(0);
       await expect(row.getByRole("switch")).not.toBeChecked();
+      // While off, Take a word by its hat answers with a refusal and starts no hat mode.
+      await pressWindowKey(app, "k", ["meta"]);
+      await search.field.fill(TAKE[1]);
+      await expect(search.row(TAKE[0])).toHaveAttribute("aria-selected", "true");
+      await pressWindowKey(app, "Enter");
+      await expect(page.locator("[data-hats-status]")).toHaveCount(0);
+      if (await search.dialog.count()) await pressWindowKey(app, "Escape");
+      await expect(search.dialog).toHaveCount(0);
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     });

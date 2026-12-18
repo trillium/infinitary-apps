@@ -205,10 +205,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The captain makes, copies or ends a client's answer page address in Settings; the key opens that client's cards to whoever holds it, so a service never makes its own and the first mate has no tool for it",
   ],
-  "inf:log-links:list": [
-    "not-a-setting",
-    "A read of which devices hold a log link: names, made and last read, never a key",
-  ],
   "inf:log-links:change": [
     "credential",
     "The captain's press in Settings makes or ends a device's log link; a link is a credential that opens the first mate's conversation and the host log, so the first mate has no tool for it",

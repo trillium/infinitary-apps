@@ -52,6 +52,8 @@
   "settingsAddRepositoryNew": "Nuevo repositorio",
   "settingsAddRepositoryNext": "Un repositorio agregado aquí se une a {project}, y sus tareas llevan la clave de tareas {key}.",
   "settingsAddRepositoryTitle": "Agregar un repositorio",
+  "settingsAppearanceCardExport": "Permitir que los agentes exporten una tarjeta como página",
+  "settingsAppearanceCardExportDescription": "El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.",
   "settingsAppearanceCardFull": "Completa",
   "settingsAppearanceCardMaximized": "Maximizada",
   "settingsAppearanceCardSize": "Tamaño predeterminado de las tarjetas",

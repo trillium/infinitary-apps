@@ -4204,6 +4204,8 @@
 "settingsAddRepositoryNew" = "Novo repositório";
 "settingsAddRepositoryNext" = "Um repositório adicionado aqui entra em %2$@, e as tarefas dele usam a chave das tarefas %1$@.";
 "settingsAddRepositoryTitle" = "Adicionar um repositório";
+"settingsAppearanceCardExport" = "Permitir que agentes exportem um cartão como página";
+"settingsAppearanceCardExportDescription" = "O primeiro imediato e a tripulação podem escrever um cartão como uma única página web para enviar ou guardar. Desative para recusar toda exportação.";
 "settingsAppearanceCardFull" = "Completo";
 "settingsAppearanceCardMaximized" = "Maximizado";
 "settingsAppearanceCardSize" = "Tamanho padrão dos cartões";

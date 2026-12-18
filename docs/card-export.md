@@ -11,6 +11,12 @@ The command resolves a relative `--out` against the folder its shell is in and s
 The tool form, which has no shell, bounds the file by the agent's working folder.
 `export_card`'s description is the one home of the rules the agent reads, and names no display product or setup.
 
+## The setting
+
+Settings, Appearance has a switch, Let agents export a card as a page, on by default in every home, computer and window (`appearance.cardExport`, `src/shared/preferences.ts`).
+While it is off the home refuses every export, naming Settings, and the first mate can change it with `app_change` (`card-export`, `src/shared/appearanceActions.ts`).
+It is kept in a row of its own, `card-export`, written only while off, so an older build never meets it; a view whose hello lacks the contract change `card-export-setting` is not sent the field (`docs/saved-data-compatibility.md`).
+
 ## What the page holds
 
 | Part | Source |

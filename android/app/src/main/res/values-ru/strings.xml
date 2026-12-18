@@ -5296,6 +5296,8 @@
     <string name="settingsAddRepositoryNew">Новый репозиторий</string>
     <string name="settingsAddRepositoryNext">Репозиторий, добавленный здесь, войдёт в проект %2$s, а его задачи получат префикс %1$s.</string>
     <string name="settingsAddRepositoryTitle">Добавить репозиторий</string>
+    <string name="settingsAppearanceCardExport">Разрешить агентам экспортировать карточку как страницу</string>
+    <string name="settingsAppearanceCardExportDescription">Первый помощник и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.</string>
     <string name="settingsAppearanceCardFull">Полный</string>
     <string name="settingsAppearanceCardMaximized">Развёрнутый</string>
     <string name="settingsAppearanceCardSize">Размер карточек по умолчанию</string>

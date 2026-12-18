@@ -81,6 +81,7 @@ export type AppearanceSlice = {
    * (docs/composer.md, "The conversation").
    */
   sendOpensConversation: boolean;
+  cardExport: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -135,6 +136,7 @@ export type AppearanceSlice = {
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
+  setCardExport: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -171,6 +173,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     buildContents: appearance.buildContents ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
+    cardExport: appearance.cardExport ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -268,6 +271,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         buildContents: s.buildContents,
         sendOpensConversation: s.sendOpensConversation,
+        cardExport: s.cardExport,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -303,6 +307,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     choiceLeavesAtOnce: true,
     buildContents: true,
     sendOpensConversation: true,
+    cardExport: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -394,6 +399,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setTaskKeyNames: (taskKeyNames) => {
       set({ taskKeyNames });
       saveAppearance("taskKeyNames", { taskKeyNames });
+    },
+    setCardExport: (cardExport) => {
+      set({ cardExport });
+      saveAppearance("cardExport", { cardExport });
     },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });

@@ -5115,6 +5115,8 @@
     <string name="settingsAddRepositoryNew">Nuevo repositorio</string>
     <string name="settingsAddRepositoryNext">Un repositorio agregado aquí se une a %2$s, y sus tareas llevan la clave de tareas %1$s.</string>
     <string name="settingsAddRepositoryTitle">Agregar un repositorio</string>
+    <string name="settingsAppearanceCardExport">Permitir que los agentes exporten una tarjeta como página</string>
+    <string name="settingsAppearanceCardExportDescription">El primer oficial y la tripulación pueden escribir una tarjeta como una sola página web para enviar o guardar. Desactívalo para que toda exportación se rechace.</string>
     <string name="settingsAppearanceCardFull">Completa</string>
     <string name="settingsAppearanceCardMaximized">Maximizada</string>
     <string name="settingsAppearanceCardSize">Tamaño predeterminado de las tarjetas</string>

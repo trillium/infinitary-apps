@@ -4204,6 +4204,8 @@
 "settingsAddRepositoryNew" = "Nouveau dépôt";
 "settingsAddRepositoryNext" = "Un dépôt ajouté ici rejoint %2$@, et ses tâches prennent la clé des tâches %1$@.";
 "settingsAddRepositoryTitle" = "Ajouter un dépôt";
+"settingsAppearanceCardExport" = "Laisser les agents exporter une carte en page";
+"settingsAppearanceCardExportDescription" = "Le second et l'équipage peuvent écrire une carte en une seule page web à envoyer ou à garder. Désactivez pour que tout export soit refusé.";
 "settingsAppearanceCardFull" = "Pleine";
 "settingsAppearanceCardMaximized" = "Agrandie";
 "settingsAppearanceCardSize" = "Taille des cartes par défaut";

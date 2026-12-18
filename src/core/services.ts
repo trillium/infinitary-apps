@@ -1118,7 +1118,7 @@ export async function createServices(
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
   const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
-  startHomeCardExport({ cardStore, paths, host, supervisor });
+  startHomeCardExport({ cardStore, paths, host, supervisor, settings });
   // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
   // screens they read: which card each window and phone shows in front (docs/screens.md).
   const { connector, screens } = startHomeConnector({

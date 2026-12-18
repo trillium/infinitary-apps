@@ -639,6 +639,7 @@ export class SettingsStore {
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
+      ...(this.get("card-export") === false ? { cardExport: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -717,6 +718,7 @@ export class SettingsStore {
       choiceLeavesAtOnce,
       buildContents,
       sendOpensConversation,
+      cardExport,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -754,6 +756,8 @@ export class SettingsStore {
     else this.remove("build-contents");
     if (sendOpensConversation === false) this.set("send-opens-conversation", false);
     else this.remove("send-opens-conversation");
+    if (cardExport === false) this.set("card-export", false);
+    else this.remove("card-export");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

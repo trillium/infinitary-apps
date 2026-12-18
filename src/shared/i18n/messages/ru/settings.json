@@ -54,6 +54,8 @@
   "settingsAddRepositoryNew": "Новый репозиторий",
   "settingsAddRepositoryNext": "Репозиторий, добавленный здесь, войдёт в проект {project}, а его задачи получат префикс {key}.",
   "settingsAddRepositoryTitle": "Добавить репозиторий",
+  "settingsAppearanceCardExport": "Разрешить агентам экспортировать карточку как страницу",
+  "settingsAppearanceCardExportDescription": "Первый помощник и экипаж могут записать одну карточку как единую веб-страницу, чтобы отправить или сохранить. Выключите, чтобы любой экспорт отклонялся.",
   "settingsAppearanceCardFull": "Полный",
   "settingsAppearanceCardMaximized": "Развёрнутый",
   "settingsAppearanceCardSize": "Размер карточек по умолчанию",

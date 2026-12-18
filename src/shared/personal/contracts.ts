@@ -670,6 +670,7 @@ export type PanelSettingValues = {
   "crew-model-names": { visible: boolean };
   /** Whether the window draws a task key's project part as the project's name. */
   "task-key-names": { on: boolean };
+  "card-export": { on: boolean };
   /** Whether the ambient music is on, paused by the captain, its style and its volume in percent. */
   "ambient-music": { on: boolean; paused: boolean; style: string; volume: number };
   notifications: { enabled: boolean };
@@ -1219,6 +1220,7 @@ export type PanelChangeSetting =
   | "show-in-dock"
   | "show-whats-new"
   | "side-by-side-views"
+  | "card-export"
   | "start-at-login"
   | "summary-point"
   | "task-key-names"

@@ -4391,6 +4391,8 @@ object PhoneMessages {
     fun `settingsAddRepositoryNew`(): String = PhoneWords.format("settingsAddRepositoryNew", listOf())
     fun `settingsAddRepositoryNext`(`key`: String, `project`: String): String = PhoneWords.format("settingsAddRepositoryNext", listOf(`key`, `project`))
     fun `settingsAddRepositoryTitle`(): String = PhoneWords.format("settingsAddRepositoryTitle", listOf())
+    fun `settingsAppearanceCardExport`(): String = PhoneWords.format("settingsAppearanceCardExport", listOf())
+    fun `settingsAppearanceCardExportDescription`(): String = PhoneWords.format("settingsAppearanceCardExportDescription", listOf())
     fun `settingsAppearanceCardFull`(): String = PhoneWords.format("settingsAppearanceCardFull", listOf())
     fun `settingsAppearanceCardMaximized`(): String = PhoneWords.format("settingsAppearanceCardMaximized", listOf())
     fun `settingsAppearanceCardSize`(): String = PhoneWords.format("settingsAppearanceCardSize", listOf())

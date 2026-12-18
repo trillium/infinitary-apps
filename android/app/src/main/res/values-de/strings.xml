@@ -4934,6 +4934,8 @@
     <string name="settingsAddRepositoryNew">Neues Repository</string>
     <string name="settingsAddRepositoryNext">Ein hier hinzugefügtes Repository gehört zu %2$s, und seine Aufgaben tragen das Aufgabenkürzel %1$s.</string>
     <string name="settingsAddRepositoryTitle">Ein Repository hinzufügen</string>
+    <string name="settingsAppearanceCardExport">Agenten dürfen eine Karte als Seite exportieren</string>
+    <string name="settingsAppearanceCardExportDescription">Der Erste Maat und die Crew können eine Karte als einzelne Webseite zum Senden oder Aufbewahren schreiben. Ausschalten, damit jeder Export abgelehnt wird.</string>
     <string name="settingsAppearanceCardFull">Voll</string>
     <string name="settingsAppearanceCardMaximized">Maximiert</string>
     <string name="settingsAppearanceCardSize">Standardgröße der Karten</string>

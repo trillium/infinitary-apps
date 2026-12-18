@@ -709,10 +709,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
     if (options.shell !== false && options.hats !== true) {
-      // A window joined to another first mate has no row of its own: its calls
-      // are refused until that first mate's welcome arrives, and the first
-      // mate's own launch already turned its row off. An app that is its own
-      // first mate is never refused.
+      // A window joined to another first mate is refused until that first
+      // mate's welcome arrives, and the step is then skipped. Once the welcome
+      // is in, the step turns that first mate's row off too, so a journey that
+      // launches a first mate with `hats: true` must launch its windows with it.
       await page.evaluate(async () => {
         try {
           const row = await window.infinitary.settings.getHats();

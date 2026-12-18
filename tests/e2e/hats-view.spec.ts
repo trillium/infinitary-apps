@@ -3,7 +3,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { settingRow, settingsSection } from "./settings";
-import { pressKey } from "./windowKeys";
+import { commandSearch, pressKey, pressWindowKey } from "./windowKeys";
 
 const PRO = "MacBook Pro";
 const AIR = "MacBook Air";
@@ -76,6 +76,15 @@ test("a window whose first mate lacks hats-settings says to update it there", as
     await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toBeVisible();
     await expect(row.getByRole("switch")).not.toBeChecked();
     await expect(air.page.locator("[data-hats-overlay] [data-hat]")).toHaveCount(0);
+    // Take a word by its hat answers with the same refusal and starts no hat mode.
+    const search = commandSearch(air.page);
+    await pressWindowKey(air.app, "k", ["meta"]);
+    await search.field.fill("take a word by its hat");
+    await expect(search.row("hats.take")).toHaveAttribute("aria-selected", "true");
+    await pressWindowKey(air.app, "Enter");
+    await expect(air.page.locator("[data-hats-status]")).toHaveCount(0);
+    if (await search.dialog.count()) await pressWindowKey(air.app, "Escape");
+    await expect(search.dialog).toHaveCount(0);
   } finally {
     await air.close();
     await pro.close();

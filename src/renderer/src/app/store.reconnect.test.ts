@@ -1,9 +1,11 @@
 import type { Card, CardMessage } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
+import { DEFAULT_HATS } from "@shared/hats";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import type { TaskBoard, TaskView } from "@shared/tasks";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { catchUpOf, changesOffWords } from "../devices/viewWords";
+import { hatsView, resetHats } from "../hats/hatsState";
 import { onResync } from "../plugins/reads/resync";
 import { cardSearchRows } from "./cardSearchRows";
 import { useShellStore } from "./store";
@@ -94,6 +96,7 @@ const board = (tasks: TaskView[]): TaskBoard => ({
 
 describe("changes coming back on for a window controlling another computer (docs/view.md)", () => {
   afterEach(() => {
+    resetHats();
     vi.unstubAllGlobals();
     resetShell();
   });
@@ -150,6 +153,31 @@ describe("changes coming back on for a window controlling another computer (docs
     expect(reads.devices.shown).toHaveBeenCalledTimes(1);
     expect(reads.releaseNotes.list).toHaveBeenCalledTimes(1);
     expect(reads.secrets.shown).toHaveBeenCalledTimes(1);
+  });
+
+  // FORK-761: a window started again reads the hats row while its page loads,
+  // before its first mate's changes arrive, and that read is refused.
+  it("reads the hats row again once the first mate is back in reach after a refused read", async () => {
+    const getHats = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Update Infinitary there."))
+      .mockResolvedValue(DEFAULT_HATS);
+    vi.stubGlobal("window", {
+      infinitary: {
+        ...onceReads(),
+        keyboard: { record: async () => {} },
+        settings: { onHats: () => () => {}, getHats },
+      },
+    });
+    resetHats();
+    useShellStore.setState({ thisMac: view("lost") });
+    hatsView();
+    await settle();
+    expect(hatsView()).toMatchObject({ read: false, refused: "Update Infinitary there." });
+
+    state().applyThisMac(view("in-reach"));
+    await settle();
+    expect(hatsView()).toMatchObject({ read: true, refused: null });
   });
 
   // INF-3808: on the first mate's own computer a drop the link dialed through

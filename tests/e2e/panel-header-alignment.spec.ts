@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { UI_SIZES } from "../../src/shared/preferences";
 import { chooseSize } from "./captureMarkers";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { settled } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -133,6 +134,9 @@ for (const deviceScaleFactor of [1, 2]) {
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
       await input.press("Enter");
+      // The message brought the conversation up, which folds the rails; closed,
+      // the panels are in reach.
+      await leaveConversation(page);
       const key = await taskKey(page, TITLE);
       await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
 

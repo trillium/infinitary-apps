@@ -535,6 +535,9 @@ test.describe("the build loop: an ask becomes a panel (Step 4)", () => {
       await watchPageBackground(page);
       await watchBuild(page, MOCK_PANEL_ID);
       await ask(`${PERSONAL_PANEL_PROMPT_MARKER} ${MOCK_PANEL_TITLE}`);
+      // The ask brought the conversation up, which folds the rails; closed,
+      // the place hears the panel drawn on an open rail.
+      await leaveConversation(page);
       // Mount the Activity frame before the delayed report and close so both
       // lifecycle pushes are rendered before their assertions begin.
       await expandDock(page, "activity");

@@ -86,18 +86,22 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   const { page } = launched;
   // A crewmate at work puts a row on the board, so Tasks docks on the right.
   await say(page, `${SPAWN_PROMPT_MARKER} ${PERSONALIZE_TIDY_TITLE}`);
+  // Each message brings the conversation up, which folds the rails. Closed at
+  // once, Tasks opens without waiting on the rails, a wait that held the next
+  // ask until the crewmate's report shared its turn and the stand-in answered
+  // the report alone.
+  await leaveConversation(page);
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible({
     timeout: 30_000,
   });
   await page.screenshot({ path: test.info().outputPath("panel-before.png") });
   await say(page, PERSONALIZE_HIDE_PROMPT_MARKER);
+  await leaveConversation(page);
+  await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await expect(
     feedLine(page, ACTIONS.panel.done({ surface: "Tasks", description: "hidden" })),
   ).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-side-panel="now"]')).toHaveCount(0);
-  // The messages brought the conversation up; closed, nothing stands behind it.
-  await leaveConversation(page);
-  await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   // The record is the core's, and it says exactly that.
   const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
   expect(layout.hiddenPanels).toEqual({ now: true });

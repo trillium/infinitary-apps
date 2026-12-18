@@ -304,11 +304,12 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
       `${APP_CATALOG_PROMPT_MARKER}${JSON.stringify({ action: "window-size", value: { size: 125 } })}`,
     );
     await input.press("Enter");
+    // The message brought the conversation up, which folds the rails; closed,
+    // Activity is in sight and nothing stands behind it.
+    await leaveConversation(page);
     await expect.poll(() => zoomFactor(app)).toBe(1.25);
     await expect(firstmateSizeLine(page, 125)).toBeVisible();
     await waitForFirstmateIdle(page);
-    // The message brought the conversation up; closed, nothing stands behind it.
-    await leaveConversation(page);
     await capture(launched, "firstmate-125.png");
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     const board = await page.evaluate(() => window.infinitary.tasks.board());
@@ -518,10 +519,11 @@ for (const size of ROOM_SIZES) {
       const input = promptInput(page);
       await input.fill(`${SPAWN_PROMPT_MARKER} keep the headers clear`);
       await input.press("Enter");
-      await expect(page.locator('[data-side-panel="now"]')).toBeVisible({ timeout: 30_000 });
-      // The message brought the conversation up; closed, the stage is empty.
+      // The message brought the conversation up, which folds the rails;
+      // closed, the stage is empty and Tasks docks in sight.
       await leaveConversation(page);
       await expect(page.locator("[data-card-layer]")).toHaveCount(0);
+      await expect(page.locator('[data-side-panel="now"]')).toBeVisible({ timeout: 30_000 });
       for (const window of windows) {
         await resizeWindow(app, page, window);
         await expectHeadersClearOfInput(page, { cardUp: false });

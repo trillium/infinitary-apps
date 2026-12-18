@@ -1162,7 +1162,7 @@ describe("card action receipts", () => {
       /** The press, with the home's answer and its pushes in the order the core sends them. */
       async function press(
         openExternal: () => Promise<unknown>,
-        { leavesAtOnce = true, backFirst = false, during = () => {} } = {},
+        { leavesAtOnce = true, backFirst = false, linkDrops = false, during = () => {} } = {},
       ) {
         useShellStore.setState({ choiceLeavesAtOnce: leavesAtOnce });
         const ipc = twoCards(page("first"));
@@ -1170,7 +1170,13 @@ describe("card action receipts", () => {
         const { applyCards, actOnCard } = useShellStore.getState();
         vi.stubGlobal("window", {
           infinitary: {
-            cards: { act: ipc.act, list: vi.fn(async () => raised) },
+            cards: {
+              act: ipc.act,
+              list: async () => {
+                if (linkDrops) throw new Error("The link to the first mate's computer dropped.");
+                return raised;
+              },
+            },
             app: { openExternal },
           },
         });
@@ -1205,6 +1211,15 @@ describe("card action receipts", () => {
           during: () => useShellStore.getState().openConversation(),
         });
         expect(conversationShown(useShellStore.getState())).toBe(true);
+        expect(useShellStore.getState().cardActionErrors).toEqual({
+          note: "This device cannot open the page’s address.",
+        });
+      });
+
+      // The review of FORK-796: a window on another computer loses its link as the browser refuses.
+      it("keeps the reason for a note that only a later push brings back", async () => {
+        await press(async () => ({ ok: false, refused: true }), { linkDrops: true });
+        expect(drawnIds()).toContain("note");
         expect(useShellStore.getState().cardActionErrors).toEqual({
           note: "This device cannot open the page’s address.",
         });

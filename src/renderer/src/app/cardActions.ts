@@ -325,13 +325,12 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
   /**
    * The home took the press, and this window then could not do what it asked: the browser
    * refused a card page's address (docs/card-pages.md). The press took the note down, and the
-   * home's push that raises it again trails the answer, so the cards are read first: a reason
-   * set on a card not listed goes with the next list.
+   * home's push that raises it again trails the answer, so the cards are read first: only a
+   * listed note can come to the front. The reason is set even when that read brought no note,
+   * since `applyCards` keeps it for a note the next list holds.
    */
   const sayOnReturn = async (cardId: string, reason: string, pressedAt: number) => {
-    const back = () => get().cards.some((card) => card.id === cardId);
-    if (!back()) await readCardsAgain(get).catch(() => {});
-    if (!back()) return;
+    if (!get().cards.some((card) => card.id === cardId)) await readCardsAgain(get).catch(() => {});
     set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: reason } }));
     toFront(cardId, pressedAt);
   };

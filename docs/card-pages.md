@@ -30,7 +30,9 @@ A restart keeps each live note, which the stack restores with its other cards, a
 Open the page asks the home for the address at the press.
 `inf:cards:act` answers with an `open` effect whose target is `card-page` and whose `cardPage.address` is the address; only the pressing view gets it, and the window or phone hands it to that device's browser.
 When this device's browser cannot open it, the note comes back to the front with the reason as its alert (`sayOnReturn` in `src/renderer/src/app/cardActions.ts`); while the captain types in the card now shown or reads the conversation, it waits behind with the reason.
-The press took the note down and the home's push that raises it again can trail the browser's refusal, so the window reads the cards again before it shows the reason; `cardActions.test.ts` ("Open the page on a card page's note") owns both orders.
+The press took the note down and the home's push that raises it again can trail the browser's refusal, so the window reads the cards again before it shows the reason.
+When that read brings no note, as when the link to the first mate's computer drops, the note keeps the reason for the next list that holds it and waits behind the card now shown.
+`cardActions.test.ts` ("Open the page on a card page's note") owns both orders, the failed read and the note behind an open conversation.
 Both phone apps list the change in their hello, which Android's `PhoneSessionTest` and the iPhone's `PhoneCardPagesTests` read, and press both buttons as any card button; one that cannot hand the address on says so in the catalog's words, never with the address.
 A connected program presses both on its `app` consent, and its answer names the page without the address (`docs/connector.md`, "Consents").
 Until the page's own listener is serving (`CardPages.serveWith`), `gather_cards` is refused with a plain answer, so no note promises a page that cannot open; `serveWith` redraws every live note.

@@ -456,7 +456,7 @@ export const LEDGER: Ledger = {
             1,
           ),
         ],
-        "src/core/dispatcher/accountHandlers.ts": [merges("accounts-shape", 1)],
+        "src/core/dispatcher/accountHandlers.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/dispatcher/signInActions.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/firstLaunch.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/index.ts": [stands("owns", OWN_WIRING, 1)],
@@ -464,7 +464,7 @@ export const LEDGER: Ledger = {
         "src/core/quota/homeCredits.ts": [merges("accounts-readers", 2)],
         "src/core/quota/homeQuota.ts": [merges("accounts-readers", 5)],
         "src/core/quota/readerless.ts": [merges("accounts-readers", 1)],
-        "src/core/routing/accountRouter.ts": [merges("accounts-shape", 4)],
+        "src/core/routing/accountRouter.ts": [merges("accounts-shape", 3), stands("owns", SIGN_IN_THERE, 1)],
         "src/core/routing/homeRouting.ts": [merges("accounts-shape", 2)],
         "src/core/routing/modelNews.ts": [merges("accounts-readers", 1)],
         "src/core/routing/quotaGate.ts": [

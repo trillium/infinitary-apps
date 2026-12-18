@@ -131,8 +131,8 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | live validation | validação ao vivo | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | voz ao vivo / modelo de voz ao vivo | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | o log | "Registro" already names the task's record. |
-| loopback (a computer's own network address) | loopback | Masculine ("o loopback"); the computer's own network address. |
 | log link | link de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
+| loopback (a computer's own network address) | loopback | Masculine ("o loopback"); the computer's own network address. |
 | machine (avoided) | computador | Also in the voice consent line, where the English says "this machine". |
 | maintainers (of another project, who review a contribution) | mantenedores | |
 | managed settings (Claude Code's) | ajustes gerenciados | "arquivo de ajustes gerenciados". |

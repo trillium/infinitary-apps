@@ -18,10 +18,10 @@ import { GRADES_BUDGETS } from "./budgets";
 import type * as ClientCopyPage from "./clientCopyPage";
 import { firstmateIdleReadings, layoutReadings } from "./journeyHelperPages";
 import type * as LetGoCardTrace from "./letGoCardTrace";
-import type * as UbuntuNowTrace from "./ubuntuNowTrace";
 import { processorShare } from "./loadClock";
 import { pageGuardCopies } from "./pageGuardCopies";
 import { pageGuardHolds } from "./pageGuardHolds";
+import type * as UbuntuNowTrace from "./ubuntuNowTrace";
 
 /**
  * What a browser test asks of the page that holds it, beyond the runner's

@@ -136,8 +136,8 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | live validation | 实测验证 | Trying the change for real; kept apart from the checks. |
 | live voice / live voice model | 实时语音 / 实时语音模型 | Settings → Intelligence's section for speech-to-speech models such as Grok Voice and Gemini Live. |
 | log (a check's kept output) | 日志 | Distinct from the record, 记录. |
-| loopback (a computer's own network address) | 环回接口 | The computer's own network address. |
 | log link | 日志链接 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
+| loopback (a computer's own network address) | 环回接口 | The computer's own network address. |
 | maintainers (of another project, who review a contribution) | 维护者 | |
 | managed settings (Claude Code's) | 托管设置 | The file an administrator gives Claude Code; kept apart from 策略 (Infinitary's own policy). |
 | mark (a place marked on a picture or a page) | 标记 | “标记 {mark}”, “带标记的图片”. |

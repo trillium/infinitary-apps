@@ -71,7 +71,11 @@ export type UbuntuObserved = {
 
 type Trace = {
   devices: () => DeviceView[];
-  update: (deviceId: string, options?: RemoteLoginUpdateOptions, how?: { byItself?: boolean }) => Promise<unknown>;
+  update: (
+    deviceId: string,
+    options?: RemoteLoginUpdateOptions,
+    how?: { byItself?: boolean },
+  ) => Promise<unknown>;
   /** The save's 30-minute limit passes. */
   limit: () => void;
   /** The connection drops while the held install runs there, and comes back. */

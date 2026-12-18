@@ -171,3 +171,26 @@ describe("what words do at a call", () => {
     expect(wordsReach(action, ACTIONS[action as keyof typeof ACTIONS])).toBe(reach);
   });
 });
+
+// Intent: FORK-737 part 1 - an integration action set to Always allowed on words can be undone to Asks you.
+describe("undoing an integration action's rule", () => {
+  const reverse = ACTIONS["integration-action-rule"].reverse;
+  const before = {
+    integrations: [{ id: "github", rules: [{ name: "create_issue", rule: "ask" }] }],
+  };
+
+  it("restores the rule the act replaced", () => {
+    expect(reverse?.({ id: "github", action: "create_issue", allowed: true }, before)).toEqual({
+      id: "github",
+      action: "create_issue",
+      allowed: false,
+    });
+  });
+
+  it("offers no undo for a rule that was switched off, which this change cannot set again", () => {
+    const off = {
+      integrations: [{ id: "github", rules: [{ name: "create_issue", rule: "off" }] }],
+    };
+    expect(reverse?.({ id: "github", action: "create_issue", allowed: true }, off)).toBeNull();
+  });
+});

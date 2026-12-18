@@ -31,7 +31,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
-    if (channel === "inf:devices:list") return [device(), { ...device(), id: "air", name: "Air" }];
+    if (channel === "inf:devices:list") return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
     if (channel === "inf:devices:set-ability") {
       workOn = (args as [string, string, boolean])[2];
       return [device()];
@@ -132,6 +132,20 @@ describe("app_change on the captain's words", () => {
     expect(arrived.map((each) => each.action)).toEqual(["device-invite"]);
     expect(cards).toEqual([]);
     expect(answer).not.toMatch(/https?:\/\//);
+  });
+
+  it("opens the place for an act with no request of its own, such as updating a computer", async () => {
+    const { run, calls, arrived, cards } = setup();
+    const answer = await run({
+      action: "device-update",
+      value: { deviceId: "air" },
+      evidence: "update the Air",
+      from: "turn",
+    });
+    expect(arrived.map((each) => each.action)).toEqual(["device-update"]);
+    expect(calls.some((call) => call.channel === "inf:devices:update")).toBe(false);
+    expect(cards).toEqual([]);
+    expect(answer).toContain("in the window on MacBook");
   });
 
   it("files the card and says no window took the step when none was there", async () => {

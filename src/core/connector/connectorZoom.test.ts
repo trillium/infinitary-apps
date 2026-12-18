@@ -44,6 +44,7 @@ function open(): Connector {
     dataDir: dir,
     host: { note: () => ({}), holds: () => new Map(), home: () => HOME },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   connector.bind(async (channel, args, window) => {

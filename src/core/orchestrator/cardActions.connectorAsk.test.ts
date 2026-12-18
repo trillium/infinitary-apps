@@ -45,6 +45,7 @@ async function connect(h: Harness, grants: ConsentKind[], dataDir?: string) {
       holds: (card) => cardHolds({ cards: h.supervisor.cards, options: { tasks: h.tasks } }, card),
     },
     raiseCard: (card) => h.supervisor.cards.hostCards.raiseHostCard(card),
+    reviseCard: (id, body) => h.supervisor.cards.reviseBody(id, body),
     withdrawCard: (id, why) => h.supervisor.cards.hostCards.withdrawHostCard(id, why),
     activity: (line) => lines.push(englishOf(line)),
   });

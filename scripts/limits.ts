@@ -1297,11 +1297,6 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/shared/voice.ts": {
     VOICE_CLIP_MAX_SAMPLES: physical("never met: capture stops at 120 s; past it, refused as too long"),
   },
-  "src/shared/cardExport.ts": {
-    CARD_EXPORT_PAGE_MAX_CHARS: physical(
-      "the export is refused at the home, naming the cause: export a card with fewer or smaller pictures",
-    ),
-  },
   "src/shared/work.ts": {
     PLACED_EVENTS_MAX_PER_REQUEST: physical("batched: the rest go in the next request"),
     PICTURE_DATA_MAX_CHARS: physical("none needed: the card tool refuses pictures over 8 MiB first"),

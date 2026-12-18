@@ -932,7 +932,6 @@
     <string name="cardExportDefault">Suggested</string>
     <string name="cardExportFromCrewmate">From a crewmate</string>
     <string name="cardExportFromFirstmate">From the first mate</string>
-    <string name="cardExportFromHost">From Infinitary</string>
     <string name="cardFileInChange">in the change</string>
     <string name="cardFileInFolder">saved in the folder %1$s</string>
     <string name="cardFileLabel">File</string>

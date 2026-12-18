@@ -741,7 +741,6 @@
   {"said":{"m":"cardExportDefault"},"words":"Suggested"},
   {"said":{"m":"cardExportFromCrewmate"},"words":"From a crewmate"},
   {"said":{"m":"cardExportFromFirstmate"},"words":"From the first mate"},
-  {"said":{"m":"cardExportFromHost"},"words":"From Infinitary"},
   {"said":{"m":"cardFileInChange"},"words":"in the change"},
   {"said":{"m":"cardFileInFolder","a":{"folder":"‹folder›"}},"words":"saved in the folder ‹folder›"},
   {"said":{"m":"cardFileLabel"},"words":"File"},

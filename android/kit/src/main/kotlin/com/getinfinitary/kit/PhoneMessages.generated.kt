@@ -815,7 +815,6 @@ object PhoneMessages {
     fun `cardExportDefault`(): String = PhoneWords.format("cardExportDefault", listOf())
     fun `cardExportFromCrewmate`(): String = PhoneWords.format("cardExportFromCrewmate", listOf())
     fun `cardExportFromFirstmate`(): String = PhoneWords.format("cardExportFromFirstmate", listOf())
-    fun `cardExportFromHost`(): String = PhoneWords.format("cardExportFromHost", listOf())
     fun `cardFileInChange`(): String = PhoneWords.format("cardFileInChange", listOf())
     fun `cardFileInFolder`(`folder`: String): String = PhoneWords.format("cardFileInFolder", listOf(`folder`))
     fun `cardFileLabel`(): String = PhoneWords.format("cardFileLabel", listOf())

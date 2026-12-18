@@ -635,6 +635,8 @@ export function parseAppToolParams(
     }
   }
 
+  if (verbDef?.shellFolder && cwd && params[verbDef.shellFolder] === undefined)
+    params[verbDef.shellFolder] = cwd;
   for (const name of verbDef?.paths ?? []) {
     const value = params[name];
     if (typeof value === "string" && cwd) params[name] = resolve(cwd, value);

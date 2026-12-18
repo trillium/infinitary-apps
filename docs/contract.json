@@ -144655,8 +144655,7 @@
         "type": "object",
         "properties": {
           "html": {
-            "type": "string",
-            "maxLength": 48000000
+            "type": "string"
           },
           "text": {
             "type": "string"

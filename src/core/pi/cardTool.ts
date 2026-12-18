@@ -1579,19 +1579,39 @@ export function exportCardToolFor(mode?: AppToolWordsMode) {
         // i18n-exempt: served to the model, never shown to a person
         description: "The .html file to write, inside your working folder",
       }),
+      folder: Type.Optional(
+        Type.String({
+          minLength: 1,
+          // i18n-exempt: served to the model, never shown to a person
+          description:
+            "The folder the file must land inside. The card command sets it to the folder your shell is in; leave it out otherwise.",
+        }),
+      ),
     }),
     bind: ({ onExportCard, cwd }) =>
       onExportCard &&
       (async (params, signal) => {
         // i18n-exempt: served to the model, never shown to a person
-        if (!cwd) throw new Error("This conversation has no working folder to write the page in.");
-        return {
-          text: await exportCardTo(
-            (input) => callWithSignal(onExportCard, [input], signal),
-            { cardId: params.card_id, out: params.out },
-            cwd,
-          ),
-        };
+        const folder = params.folder ?? cwd;
+        if (!folder)
+          throw new Error("This conversation has no working folder to write the page in.");
+        try {
+          return {
+            text: await exportCardTo(
+              (input) => callWithSignal(onExportCard, [input], signal),
+              { cardId: params.card_id, out: params.out },
+              folder,
+            ),
+          };
+        } catch (error) {
+          // The refusal's words name a shell; the tool's folder is the working folder.
+          if (params.folder === undefined && error instanceof Error)
+            // i18n-exempt: served to the model, never shown to a person
+            throw new Error(
+              error.message.replace("the folder your shell is in", "your working folder"),
+            );
+          throw error;
+        }
       }),
   });
 }

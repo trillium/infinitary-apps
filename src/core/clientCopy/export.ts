@@ -74,6 +74,17 @@ function findProject(
   return { project: found[0] as ProjectRecord };
 }
 
+/** A card picture's bytes from the card pictures folder of its task, or nothing when the file is gone. */
+export function pictureReader(paths: AppPaths) {
+  return (taskId: string, fileName: string): Buffer | undefined => {
+    try {
+      return readFileSync(join(crewmateCardPicturesDir(paths, taskId), fileName));
+    } catch {
+      return undefined;
+    }
+  };
+}
+
 /**
  * The file a copy is written to: a `.html` path inside the folder the
  * crewmate's shell was in, never through a link out of it, replacing at most
@@ -156,13 +167,7 @@ export function clientCopyExport(deps: ClientCopyDeps): TaskClientCopy & ClientC
       closedCards: (taskId) =>
         deps.cards.closedIdsForTask(taskId).flatMap((id) => deps.cards.past(id) ?? []),
       hasOpenCard: (taskId) => waiting.has(taskId),
-      picture: (taskId, fileName) => {
-        try {
-          return readFileSync(join(crewmateCardPicturesDir(deps.paths, taskId), fileName));
-        } catch {
-          return undefined;
-        }
-      },
+      picture: pictureReader(deps.paths),
     });
     const html = renderClientCopy(copy, { title, style: deps.style() });
     if (html.length > CLIENT_COPY_PAGE_MAX_CHARS)

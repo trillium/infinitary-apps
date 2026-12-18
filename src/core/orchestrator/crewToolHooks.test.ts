@@ -162,6 +162,33 @@ describe("the sign-in where a project lives", () => {
     expect(specs[0]?.onWebRead).toBeUndefined();
   });
 
+  // docs/agents-reach.md: a reader reads no card and writes no file, and export_card does both.
+  it("hands export_card to a crewmate but not to an unsafe data reader", async () => {
+    const plain = fakeCrewmate();
+    const first = setup(plain);
+    await first.supervisor.intake.commission({
+      title: "Fix the form",
+      intent: { goal: "fix the booking form", userWords: "fix it", constraints: [] },
+    });
+    await tick();
+    expect(first.specs[0]?.onExportCard).toBeDefined();
+
+    const reading = fakeCrewmate();
+    const second = setup(reading);
+    await second.supervisor.intake.commission({
+      title: "Read the waiting issues",
+      intent: {
+        goal: "summarize the issues",
+        userWords: "what do they say?",
+        constraints: [{ kind: "read-only" }],
+      },
+      shape: { unsafe_data_reader: true },
+    });
+    await tick();
+    expect(second.specs[0]?.onExportCard).toBeUndefined();
+    expect(second.specs[0]?.onReadCard).toBeUndefined();
+  });
+
   // INF-2146 piece 2: an operation that reads a red workflow run reserves its one
   // rerun on its own record, as alpha 44's fix tasks could not.
   it("gives an operation check_change for a run's diagnosis and rerun, never its pull request reading", async () => {

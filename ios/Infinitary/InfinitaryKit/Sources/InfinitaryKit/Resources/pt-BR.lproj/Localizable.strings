@@ -770,7 +770,6 @@
 "cardExportDefault" = "Sugerido";
 "cardExportFromCrewmate" = "De um tripulante";
 "cardExportFromFirstmate" = "Do imediato";
-"cardExportFromHost" = "Do Infinitary";
 "cardFileInChange" = "na mudança";
 "cardFileInFolder" = "salvo na pasta %1$@";
 "cardFileLabel" = "Arquivo";

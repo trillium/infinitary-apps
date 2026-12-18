@@ -770,7 +770,6 @@
 "cardExportDefault" = "Suggéré";
 "cardExportFromCrewmate" = "D’un équipier";
 "cardExportFromFirstmate" = "Du second";
-"cardExportFromHost" = "D’Infinitary";
 "cardFileInChange" = "dans la modification";
 "cardFileInFolder" = "enregistré dans le dossier %1$@";
 "cardFileLabel" = "Fichier";

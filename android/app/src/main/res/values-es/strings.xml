@@ -972,7 +972,6 @@
     <string name="cardExportDefault">Sugerido</string>
     <string name="cardExportFromCrewmate">De un tripulante</string>
     <string name="cardExportFromFirstmate">Del primer oficial</string>
-    <string name="cardExportFromHost">De Infinitary</string>
     <string name="cardFileInChange">en el cambio</string>
     <string name="cardFileInFolder">guardado en la carpeta %1$s</string>
     <string name="cardFileLabel">Archivo</string>

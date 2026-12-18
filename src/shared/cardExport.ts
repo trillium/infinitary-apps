@@ -10,12 +10,9 @@ import { z } from "zod";
 export const exportCardInputSchema = z.object({ cardId: z.string().min(1).max(200) });
 export type ExportCardInput = z.infer<typeof exportCardInputSchema>;
 
-/** An exported page's HTML, inside the connection's 64 MiB frame with room for its envelope. */
-export const CARD_EXPORT_PAGE_MAX_CHARS = 48_000_000;
-
-/** What the home answers for one card: its page, or a refusal that says what passes. */
+/** What the home answers for one card: its page, or a refusal that says what passes. The home refuses a page past the client copy's bound. */
 export const exportedCardPageSchema = z.object({
-  html: z.string().max(CARD_EXPORT_PAGE_MAX_CHARS).optional(),
+  html: z.string().optional(),
   text: z.string().optional(),
   refused: z.enum(["refused", "invalid"]).optional(),
 });

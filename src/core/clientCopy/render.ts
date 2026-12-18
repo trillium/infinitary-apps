@@ -126,6 +126,30 @@ export function frameDocument(
   );
 }
 
+/**
+ * A page's content-security policy: pictures, and typefaces when the page
+ * carries them, only as `data:`, and the one pinned script that sizes the
+ * frames. The one home of the policy the client copy's pages and a card
+ * export's page share.
+ */
+export function pagePolicy(fonts: boolean): string {
+  const scriptHash = createHash("sha256").update(SIZE_SCRIPT).digest("base64");
+  return (
+    `default-src 'none'; style-src 'unsafe-inline'; img-src data:; ${fonts ? "font-src data:; " : ""}frame-src about:; ` +
+    // i18n-exempt: a policy, not words
+    `script-src 'sha256-${scriptHash}'`
+  );
+}
+
+/** One card body's frame on a page: sandboxed so the body draws and can do no more. */
+export function cardFrame(title: string, srcdoc: string): string {
+  return (
+    `<iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
+    // i18n-exempt: markup, not words
+    `title="${escapeAttribute(title)}" srcdoc="${escapeAttribute(srcdoc)}"></iframe>`
+  );
+}
+
 function cardMarkup(card: ClientTask["cards"][number], style: string, language: string): string {
   const chosen = card.actions.find((action) => action.chosen);
   const lines = [
@@ -138,9 +162,7 @@ function cardMarkup(card: ClientTask["cards"][number], style: string, language: 
   ].join("");
   return (
     `<article class="card"><h4>${escapeText(card.title)}</h4>` +
-    `<iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
-    // i18n-exempt: markup, not words
-    `title="${escapeAttribute(card.title)}" srcdoc="${escapeAttribute(frameDocument(card.body, style, language))}"></iframe>` +
+    cardFrame(card.title, frameDocument(card.body, style, language)) +
     `${lines}</article>`
   );
 }
@@ -181,11 +203,7 @@ export function renderClientCopy(
 ): string {
   const language = currentLanguage();
   const title = options.title?.trim() || m.clientCopyHeading();
-  const scriptHash = createHash("sha256").update(SIZE_SCRIPT).digest("base64");
-  const policy =
-    `default-src 'none'; style-src 'unsafe-inline'; img-src data:; frame-src about:; ` +
-    // i18n-exempt: a policy, not words
-    `script-src 'sha256-${scriptHash}'`;
+  const policy = pagePolicy(false);
   const pageStyle = `${options.style}
 body{margin:0;padding:2rem 1rem;background:var(--bg-0);color:var(--fg-1)}
 main{max-width:52rem;margin:0 auto}

@@ -972,7 +972,6 @@
     <string name="cardExportDefault">Suggéré</string>
     <string name="cardExportFromCrewmate">D’un équipier</string>
     <string name="cardExportFromFirstmate">Du second</string>
-    <string name="cardExportFromHost">D’Infinitary</string>
     <string name="cardFileInChange">dans la modification</string>
     <string name="cardFileInFolder">enregistré dans le dossier %1$s</string>
     <string name="cardFileLabel">Fichier</string>

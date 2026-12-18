@@ -20,8 +20,8 @@ import { type OpenLocalDoor, openLocalDoor } from "@core/connection/localDoor";
 import { createKeyIdentity } from "@core/devices/identity";
 import { INFINITARY_COMMAND } from "@core/integrations/commandWords";
 import type { ShellGroup } from "@core/placed/shellGroups";
-import type { windowRunChannels } from "@core/windowRunChannels";
 import type { ViewWindows } from "@core/viewWindows";
+import type { windowRunChannels } from "@core/windowRunChannels";
 import {
   COMMAND_RELAY_WORDS,
   type CommandRelayAnswer,

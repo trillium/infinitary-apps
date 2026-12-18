@@ -109,6 +109,14 @@
         "shellConversationShow",
         "shellProjectPillWords"
       ]
+    },
+    {
+      "reason": "This iPhone build's refusal when the shared list of computers is newer than the build, which the Android app words on its own screens.",
+      "phrases": ["phoneModelSharedListHeld"]
+    },
+    {
+      "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
+      "phrases": ["phoneSettingsNotificationsViaStore"]
     }
   ],
   "android": [

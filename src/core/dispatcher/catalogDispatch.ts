@@ -594,6 +594,8 @@ export function createCatalogDispatch({
         services.corrections?.cases.saved(direction.id);
       } else if (name === "crew-reasoning") {
         trail(name, { key: args[0], slot: args[1], level: args[2] }, actor);
+      } else if (name === "crew-simple-only") {
+        trail(name, { key: args[0], on: args[1] }, actor);
       } else if (name === "crew-slots-reset") {
         trail(name, { provider: args[0] }, actor);
       } else if (name === "firstmate-account") {

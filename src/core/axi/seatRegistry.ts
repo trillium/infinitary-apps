@@ -134,6 +134,7 @@ export const SEAT_COMMANDS = [
       rulesUnder: [{ field: "actions", opens: "Action buttons: id" }],
     },
     close: "close_card",
+    gather: "gather_cards",
     "flag-duplicate": "flag_duplicate",
   }),
   seatCommand(CREW_AXI_COMMAND, {

@@ -155,6 +155,44 @@ function takesPlainText(schema: JsonSchema): boolean {
   return (unionMembers(schema) ?? []).some((member) => member.type === "string");
 }
 
+/**
+ * A flag's value as JSON. A field that also takes plain text (a number or a string) reads words that are not
+ * JSON of one of its kinds as text, so `false` in `--answers-message` is the string "false".
+ */
+function jsonFlagValue(text: string, schema: JsonSchema, flag: string, help: string[]): unknown {
+  const plain = takesPlainText(schema);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    // i18n-exempt: served to the crew in English
+    if (!plain) invalid(`Invalid JSON for ${flag}`, help);
+    return text;
+  }
+  const kinds = unionMembers(schema) ?? [schema];
+  if (plain && !kinds.some((kind) => jsonKindFits(kind, parsed))) return text;
+  return parsed;
+}
+
+function jsonKindFits(kind: JsonSchema, value: unknown): boolean {
+  switch (kind.type) {
+    case "string":
+      return typeof value === "string";
+    case "integer":
+      return Number.isInteger(value);
+    case "number":
+      return typeof value === "number";
+    case "boolean":
+      return typeof value === "boolean";
+    case "array":
+      return Array.isArray(value);
+    case "object":
+      return typeof value === "object" && value !== null && !Array.isArray(value);
+    default:
+      return true;
+  }
+}
+
 function literalText(value: unknown): string {
   return typeof value === "string" ? value : JSON.stringify(value);
 }
@@ -820,27 +858,12 @@ export function parseAppToolParams(
         field.jsonFlag,
         help,
       );
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(raw);
-      } catch {
-        // i18n-exempt: served to the crew in English
-        invalid(`Invalid JSON for ${field.jsonFlag}`, help);
-      }
-      params[field.name] = parsed;
+      params[field.name] = jsonFlagValue(raw, field.schema, field.jsonFlag, help);
     } else if (hasMain) {
       const raw = String(args.flags[field.flag]);
       const jsonText =
         files && raw.startsWith("@") ? readUtf8File(raw.slice(1), cwd, field.flag, help) : raw;
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(jsonText);
-      } catch {
-        // i18n-exempt: served to the crew in English
-        if (!takesPlainText(field.schema)) invalid(`Invalid JSON for ${field.flag}`, help);
-        parsed = jsonText;
-      }
-      params[field.name] = parsed;
+      params[field.name] = jsonFlagValue(jsonText, field.schema, field.flag, help);
     } else if (hasFile && field.fileFlag) {
       const path = String(args.flags[field.fileFlag]);
       const jsonText = readUtf8File(path, cwd, field.fileFlag, help);

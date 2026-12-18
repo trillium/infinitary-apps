@@ -45,32 +45,4 @@ Upstream v0.8.18 brings src/shared/work.ts to 1,798 lines and src/shared/actions
 
 Bringing fork main's later commits onto upstream v0.8.18 adapts three of them to upstream's shape. The routing fix's router.levels.test.ts (263613ee9) drops the crew approval mode upstream removed, so its pinned-model case keeps the Codex model off the task's ladder (placed at low) instead of out by the mode. The setup-token mint's end (cc3557aef) reaches `attachSignIns` from src/core/accounts/homeAccountUpkeep.ts, where upstream's split of services.ts moved that call. Upstream's new src/core/antigravity/antigravityPrompts.ts reads `modelChoiceOf` from src/core/acp/acpReading.ts, the shared ACP client's place (660edac1e). Behavior is unchanged. Where Snooze's migration sits is in card-snooze.md.
 
-The fork also takes upstream's 9194a0b66 ahead of the merge that will bring it: the journey that signs in again to a GitHub Enterprise Copilot account reads its allowance from the stand-in in tests/e2e/copilotAllowance.ts, and a Copilot read of a journey that names no stand-in goes to a closed local port.
-
-## Why
-
-Each was needed to bring upstream into the fork and keep its checks green.
-GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
-
-## Where it lives
-
-src/shared/ipc.ts, src/core/services.ts, src/core/claude/homeClaude.ts, src/renderer/src/settings/ConnectorsSection.tsx, src/core/tasks/taskCardClicks.ts, release-notes/changes/fork-upstream-catch-up.json
-
-tests/e2e/copilotAllowance.ts, tests/e2e/copilot-sign-in.spec.ts, tests/e2e/quota-live-sensor.spec.ts, tests/e2e/launch.ts (`INFINITARY_COPILOT_USAGE_URL`), tests/e2e-launch.test.ts, release-notes/changes/copilot-journey-allowance-stand-in.json
-
-## Checked against upstream
-
-Upstream's 5722a7047 split services.ts along its owners. Its replacement for the placed-session answers is src/core/placed/homePlacedCrew.ts (startHomePlacedCrew); the fork already has that file identical to upstream's, and no servePlacedSessions remains in src. (src/core/placed/homePlacedSessions.ts predates the sync point and is a different file.) The Claude backend start has no upstream counterpart. The task card button reader moved into upstream's taskCardClicks.ts (9c0f2a891, in both refs).
-9194a0b66 is in upstream main beb5aad65 and in no release; the fork's copy changes the same lines.
-
-## For the merge
-
-c8823ea9c, the squash-landed merge of upstream 7fdd090c2, re-points the fork's card-diagram assertion in piResources.test.ts at the first mate's figures guide, where upstream moved the sentence, and counts the merged placement flag in the second-copies ledger. Drop both when upstream carries the diagram sentence itself. It also drops the fork's whole-file 15 s timeout in crewPrograms.test.ts, which upstream's per-test COMBINE_BUDGET replaces.
-
-The placed-session half of bcf640bd9 and the task card reader move (5c40db02c) are already dropped, by a80307f93. Nothing else here is replaced: keep homeClaude.ts and the connectors section move, and re-check the size lines of services.ts and IntegrationsTab.tsx after the next merge.
-
-The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is a squash and git still names 5eb7f2a92 as the merge base, which makes hundreds of files conflict. The commit that recorded a5f147b70 as already carried changed no file; the merge after it resolved about 25 source files by keeping both sides and rebuilt every generated file with its script. The squash flattened both merges, so upstream-sync.md records the upstream commit the fork carries.
-
-c8823ea9c also keeps five merged files under the 1,800-line warning line. It moves upstream's `roomCutTurn` and `ROOM_CUT_TEXT` from src/core/pi/session.ts into src/core/pi/roomCutTurn.ts (session.ts re-exports them), changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment and session lines, and drop roomCutTurn.ts if upstream splits session.ts itself.
-
 Take upstream's version of the lines 9194a0b66 changes: the fork's copy adds nothing to them.

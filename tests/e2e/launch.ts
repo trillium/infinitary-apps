@@ -18,6 +18,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
+import { seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -596,6 +597,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // stops with it too.
   stopWithWorker(userDataDir);
   const diagnostics = launchDiagnostics(userDataDir, mockProvider);
+  const hatsOff =
+    options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.
@@ -713,11 +716,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     const keys = options.keys ?? "legacy";
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
-    if (options.shell !== false && options.hats !== true) {
-      // A window joined to another first mate is refused until that first
-      // mate's welcome arrives, and the step is then skipped. Once the welcome
-      // is in, the step turns that first mate's row off too, so a journey that
-      // launches a first mate with `hats: true` must launch its windows with it.
+    if (hatsOff === "ask") {
+      // A home seeded at an older schema is left alone, so its hats are turned
+      // off through the app. That is the captain's own settings request and
+      // files a finished task, which a journey on such a home does not count.
       await page.evaluate(async () => {
         try {
           const row = await window.infinitary.settings.getHats();

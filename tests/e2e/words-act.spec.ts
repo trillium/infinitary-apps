@@ -35,6 +35,14 @@ async function say(app: LaunchedApp, text: string, call: Record<string, unknown>
   await input.press("Enter");
 }
 
+// Settings opens over the message box, so a person closes it before typing
+// and opens it again to read the switch.
+async function showSwitch(app: LaunchedApp, deviceId: string) {
+  await openDevices(app.page);
+  await selectDevice(app.page, deviceId);
+  return abilitySwitch(app.page, deviceId, "work");
+}
+
 async function joinComputer(home: LaunchedApp): Promise<string> {
   const root = scratchDir("infinitary-words-act-work-");
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
@@ -59,10 +67,8 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
   apps.push(home);
   const deviceId = await joinComputer(home);
 
-  await openDevices(home.page);
-  await selectDevice(home.page, deviceId);
-  const work = abilitySwitch(home.page, deviceId, "work");
-  await expect(work).toHaveAttribute("aria-checked", "true");
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
+  await home.page.keyboard.press("Escape");
 
   const turnOff = { action: "device-ability", value: { deviceId, ability: "work", on: false } };
   await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "no-such-card" });
@@ -76,10 +82,19 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
     )
     .toBe(true);
   expect(await operations(home)).toEqual([]);
-  await expect(work).toHaveAttribute("aria-checked", "true");
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
+  await home.page.keyboard.press("Escape");
 
   await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "turn" });
-  await expect(work).toHaveAttribute("aria-checked", "false", { timeout: 60_000 });
+  await expect
+    .poll(
+      async () =>
+        (await showSwitch(home, deviceId))
+          .getAttribute("aria-checked")
+          .finally(() => home.page.keyboard.press("Escape")),
+      { timeout: 60_000 },
+    )
+    .toBe("false");
   await expect
     .poll(() => operations(home), { timeout: 60_000 })
     .toEqual([
@@ -101,10 +116,8 @@ test("a crewmate's report quoting the captain is refused, and the computer keeps
   });
   apps.push(home);
   target.deviceId = await joinComputer(home);
-  await openDevices(home.page);
-  await selectDevice(home.page, target.deviceId);
-  const work = abilitySwitch(home.page, target.deviceId, "work");
-  await expect(work).toHaveAttribute("aria-checked", "true");
+  await expect(await showSwitch(home, target.deviceId)).toHaveAttribute("aria-checked", "true");
+  await home.page.keyboard.press("Escape");
 
   await askFirstmate(home.page, `${SPAWN_PROMPT_MARKER} ${CREWMATE_QUOTE_MARKER}`);
   await expect.poll(() => seen.results.length, { timeout: 60_000 }).toBeGreaterThan(0);
@@ -112,5 +125,5 @@ test("a crewmate's report quoting the captain is refused, and the computer keeps
     "Words refused: nothing ran. This turn carries no words the captain typed.",
   );
   expect(await operations(home)).toEqual([]);
-  await expect(work).toHaveAttribute("aria-checked", "true");
+  await expect(await showSwitch(home, target.deviceId)).toHaveAttribute("aria-checked", "true");
 });

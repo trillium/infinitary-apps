@@ -1,7 +1,7 @@
 # Cursorless hats
 
 Settings → Keyboard has a Cursorless group.
-Its switch is off by default: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
+Its switch is on by default in every home and a person turns it off in Settings: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
 Turned on, a hat sits over one letter of each word the window shows, and a person names a word by its hat, as in Cursorless for VS Code.
 The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c77c47, `packages/app-vscode/package.json`).
 
@@ -10,11 +10,11 @@ The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c7
 `src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
 The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
 The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel cannot read it yet (`PANEL_SETTINGS.hats`).
-A row an older or newer build wrote that this build cannot read is the defaults, switched off.
+A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
 
 | Row | VS Code's setting | Default |
 | --- | --- | --- |
-| Cursorless switch | none: Infinitary's own | off |
+| Cursorless switch | none: Infinitary's own | on |
 | Show hats at start | `cursorless.showOnStart` | on |
 | Hat colors | `cursorless.hatEnablement.colors` | blue, green, red, pink, yellow |
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |

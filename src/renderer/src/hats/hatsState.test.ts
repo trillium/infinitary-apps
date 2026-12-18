@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markWebViewPage } from "../webView/webViewPage";
 import { applyHats, hatsActive, hatsView, resetHats, startTaking, toggleHats } from "./hatsState";
 
-/** Intent: FORK-25's plan card: the switch is off by default, and hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
+/** Intent: The captain's standing direction for the fork (d:d-3c69tv): the switch starts on and a person can turn it off; FORK-25's plan card: hiding hats leaves Cursorless on, as VS Code's toggleDecorations does. */
 const recording: boolean[] = [];
 
 describe("the hats state", () => {
@@ -30,8 +30,13 @@ describe("the hats state", () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it("draws nothing while Cursorless is off, whatever the toggle says", () => {
+  it("draws hats from the start, as the switch ships on", () => {
     applyHats(DEFAULT_HATS);
+    expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  it("draws nothing while Cursorless is off, whatever the toggle says", () => {
+    applyHats({ ...DEFAULT_HATS, enabled: false });
     toggleHats(true);
     expect(hatsActive(hatsView())).toBe(false);
   });

@@ -148,7 +148,7 @@ The result file records `state` (`switched`, `rolled-back`, `failed` or `refused
 A rolled-back result also says if v1 now refuses the data because v2 changed it before it stopped answering.
 `status` prints the last result.
 `rollback` reads every run's `result.json` under `.switch/` and goes back to the bundle replaced by the newest run that left its new bundle live: a `switched` one, or a `failed` one whose switch back could not stop v2 or rename, which records in `answered` that v2 did not answer.
-Any other run in between (`refused`, `rolled-back`, or `failed` before any rename) replaced nothing, so it never hides what `rollback` undoes.
+Any other run in between (`refused`, `rolled-back`, or `failed` with v1 still live) replaced nothing, so it never hides what `rollback` undoes.
 When that bundle is no longer where the run recorded it, `rollback` refuses with exit status 1 and names it, and never falls back to an older one.
 
 ### The gap between switches

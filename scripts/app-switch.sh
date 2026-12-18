@@ -381,7 +381,7 @@ BACKUP_FAILED=0
 result_field() { sed -n "s/^  \"$2\": \"\(.*\)\",\$/\1/p" "$1/result.json"; } # result_field <run dir> <field>
 
 # A failed run left v2 live only when v2 was started and gave no answer ("no: ...") and then could
-# not be switched back; every other failure ends before any rename and records "not tried".
+# not be switched back; every other failed run leaves v1 live and records "not tried".
 left_new_live() { # left_new_live <run dir>
   case "$(result_field "$1" state)" in
     switched) return 0 ;;

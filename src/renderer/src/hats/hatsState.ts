@@ -112,11 +112,7 @@ function follow(): void {
   readHats();
 }
 
-/**
- * Asks for the saved row again, as a window does once its first mate answers:
- * a read made while the page loads is refused until the first mate's changes
- * arrive, and only a later row change would push the row otherwise.
- */
+/** Asks for the saved row. */
 function readHats(): void {
   if (typeof window === "undefined" || !window.infinitary) return;
   void window.infinitary.settings
@@ -125,7 +121,11 @@ function readHats(): void {
     .catch((error: unknown) => refuseHats(error instanceof Error ? error.message : String(error)));
 }
 
-/** Only a window already following the row asks again. */
+/**
+ * A window started again reads the row while its page loads, before its first
+ * mate's changes arrive, and that read is refused; it asks again once the first
+ * mate answers. Only a window already following the row asks.
+ */
 export function rereadHats(): void {
   if (following) readHats();
 }

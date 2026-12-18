@@ -890,7 +890,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
   });
 
   // Intent (FORK-797): the switch-back command a failed switch prints works at once, inside the
-  // two-hour gap that the failed run itself started.
+  // two-hour gap that the failed run itself started, once the processes it says to end are gone.
   it("says failed, naming the new bundle as still live, when the switch back cannot stop it, and prints a command that goes back at once", async () => {
     const { w, v2 } = setup();
     rmAnswers(v2);
@@ -908,6 +908,10 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(marker(join(w.apps, "Infinitary.app"))).toBe("0.8.17-fork.2");
     expect(marker(join(w.side, "Infinitary-0.8.16-fork.3.app"))).toBe("0.8.16-fork.3");
 
+    // Run while these are left, the command would stop at them again, so the message names them first.
+    expect(String(result.reason)).toContain(
+      "first end every process still running from Infinitary.app",
+    );
     killFrom(join(w.apps, "Infinitary.app"));
     const printed = /scripts\/app-switch\.sh switch '[^']+'.*$/.exec(String(result.reason))?.[0];
     const back = run(

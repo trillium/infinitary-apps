@@ -119012,6 +119012,100 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Talk to your first mate and your crew`;
   }
+  function settingsConnectorAdmins() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للبرامج بالسماح لبرامج أخرى`;
+      case "de":
+        return `Programme andere Programme erlauben lassen`;
+      case "es":
+        return `Dejar que los programas permitan otros programas`;
+      case "fr":
+        return `Laisser des programmes en autoriser d’autres`;
+      case "ja":
+        return `プログラムがほかのプログラムを許可できるようにする`;
+      case "ko":
+        return `프로그램이 다른 프로그램을 허용하게 하기`;
+      case "pt-BR":
+        return `Deixar programas permitirem outros programas`;
+      case "ru":
+        return `Разрешить программам допускать другие программы`;
+      case "vi":
+        return `Cho chương trình cho phép chương trình khác`;
+      case "zh-Hans":
+        return `让程序允许其他程序`;
+      case "zh-Hant":
+        return `讓程式允許其他程式`;
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš áļļöŵ öţĥéŕ þŕöĝŕáɱš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs allow other programs‬`;
+    }
+    return `Let programs allow other programs`;
+  }
+  function settingsConnectorAdminsNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يمكن عندها لبرنامج حُدّد له السماح لبرامج أخرى أو رفضها أن يُدخلها ويحدد ما يمكن لكل منها فعله. وما دام هذا متوقفًا، فأنت وحدك من يمكنه ذلك، ولا أثر لذلك التحديد.`;
+      case "de":
+        return `Ein Programm, das zum Erlauben oder Ablehnen anderer angehakt ist, kann sie dann zulassen und festlegen, was jedes darf. Solange das aus ist, kannst nur du das, und dieses Häkchen hat keine Wirkung.`;
+      case "es":
+        return `Un programa marcado para permitir o rechazar a otros puede entonces dejarlos entrar y decidir qué puede hacer cada uno. Mientras esté desactivado, solo tú puedes hacerlo y esa marca no tiene efecto.`;
+      case "fr":
+        return `Un programme coché pour autoriser ou refuser les autres peut alors les laisser entrer et choisir ce que chacun peut faire. Tant que ce réglage est désactivé, vous seul le pouvez, et cette case n’a aucun effet.`;
+      case "ja":
+        return `ほかのプログラムの許可と拒否にチェックが付いたプログラムは、ほかのプログラムを許可し、それぞれにできることを決められます。オフの間は、それができるのはあなただけで、そのチェックは効果がありません。`;
+      case "ko":
+        return `다른 프로그램을 허용하거나 거부하도록 체크된 프로그램은 다른 프로그램을 들이고 각각 할 수 있는 일을 정할 수 있어요. 꺼져 있는 동안에는 나만 할 수 있고, 그 체크는 효과가 없어요.`;
+      case "pt-BR":
+        return `Um programa marcado para permitir ou recusar outros pode então deixá-los entrar e definir o que cada um pode fazer. Enquanto isto estiver desativado, só você pode, e essa marcação não tem efeito.`;
+      case "ru":
+        return `Программа, которой отмечено разрешать или отклонять другие, сможет допускать их и задавать, что может каждая. Пока это выключено, так можете только вы, а эта отметка не действует.`;
+      case "vi":
+        return `Chương trình được chọn mục cho phép hoặc từ chối chương trình khác khi đó có thể cho chúng vào và đặt những gì mỗi chương trình được làm. Khi tắt, chỉ bạn làm được việc này và mục đã chọn đó không có tác dụng.`;
+      case "zh-Hans":
+        return `勾选了允许或拒绝其他程序的程序可以让其他程序接入，并设定每个程序可以做什么。关闭时只有你能这样做，该勾选不起作用。`;
+      case "zh-Hant":
+        return `勾選了允許或拒絕其他程式的程式可以讓其他程式連線，並設定每個程式可以做什麼。關閉時只有你能這樣做，該勾選不起作用。`;
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ ţîçķéð ţö áļļöŵ öŕ ŕéƒûšé öţĥéŕš çáñ ţĥéñ ļéţ ţĥéɱ îñ áñð šéţ ŵĥáţ éáçĥ ɱáý ðö. Ŵĥîļé ţĥîš îš öƒƒ, öñļý ýöû çáñ, áñð ţĥáţ ţîçķ ĥáš ñö éƒƒéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.‬`;
+    }
+    return `A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.`;
+  }
+  function settingsConnectorAdminsTickOff(input2) {
+    const setting = input2.setting;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا أثر له ما دام «${setting}» متوقفًا`;
+      case "de":
+        return `Keine Wirkung, solange „${setting}“ aus ist`;
+      case "es":
+        return `Sin efecto mientras «${setting}» esté desactivado`;
+      case "fr":
+        return `Sans effet tant que « ${setting} » est désactivé`;
+      case "ja":
+        return `「${setting}」がオフの間は効果がありません`;
+      case "ko":
+        return `“${setting}” 설정이 꺼져 있는 동안에는 효과가 없어요`;
+      case "pt-BR":
+        return `Sem efeito enquanto “${setting}” estiver desativado`;
+      case "ru":
+        return `Не действует, пока выключено «${setting}»`;
+      case "vi":
+        return `Không có tác dụng khi “${setting}” đang tắt`;
+      case "zh-Hans":
+        return `“${setting}”关闭时不起作用`;
+      case "zh-Hant":
+        return `「${setting}」關閉時不起作用`;
+      case "en-XA":
+        return `[Ñö éƒƒéçţ ŵĥîļé “${setting}” îš öƒƒ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No effect while “‬${setting}‮” is off‬`;
+    }
+    return `No effect while “${setting}” is off`;
+  }
   function settingsConnectorAnswerBase() {
     switch (currentLanguage()) {
       case "ar":
@@ -213071,6 +213165,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAbilityRun,
     settingsConnectorAbilityScreens,
     settingsConnectorAbilityTalk,
+    settingsConnectorAdmins,
+    settingsConnectorAdminsNote,
+    settingsConnectorAdminsTickOff,
     settingsConnectorAnswerBase,
     settingsConnectorAnswerCopied,
     settingsConnectorAnswerCopy,
@@ -219114,6 +219211,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAbilityRun": [],
     "settingsConnectorAbilityScreens": [],
     "settingsConnectorAbilityTalk": [],
+    "settingsConnectorAdmins": [],
+    "settingsConnectorAdminsNote": [],
+    "settingsConnectorAdminsTickOff": ["setting"],
     "settingsConnectorAnswerBase": [],
     "settingsConnectorAnswerCopied": [],
     "settingsConnectorAnswerCopy": [],

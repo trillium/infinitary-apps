@@ -1,7 +1,7 @@
 # The phone presses a computer's Update it
 
 - Status: kept (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
-- Commits: `9b772c663` `cedfb0c51`
+- Commits: `9b772c663` `cedfb0c51` `aaa0b49b0`
 - Upstream change: none
 - Present in the tree: `src/shared/contract-changes/update-computer.md` `tests/e2e/phone-update-card.spec.ts`
 

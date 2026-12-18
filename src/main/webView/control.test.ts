@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -207,6 +207,17 @@ describe("the keyless switch under the web view", () => {
     expect(started[0]?.droppedKeyless).toBeUndefined();
     await control.setKeyless(false);
     expect(started[0]?.droppedKeyless).toBe(1);
+  });
+
+  it("reads a file that cannot be read as off, keyless devices too", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    mkdirSync(file);
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      start: async (setting) => fakeWeb(setting),
+    });
+    expect(control.state()).toMatchObject({ on: false, keyless: false });
   });
 
   it("reads a file that cannot be parsed as off, keyless devices too", async () => {

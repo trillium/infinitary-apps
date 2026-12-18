@@ -19,7 +19,7 @@ src/core/clientCopy (cardExport.ts, cardPage.ts), src/core/pi/cardTool.ts, src/c
 
 ## Checked against upstream
 
-Upstream has the client copy command and its renderer, which this reuses, and has no tool or command that writes a card.
+Upstream has no client copy (a fork feature, client-copy-and-diagram-layout.md), whose renderer this reuses, and no tool or command that writes a card.
 
 ## For the merge
 

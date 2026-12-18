@@ -1,10 +1,20 @@
+import { join } from "node:path";
 import { chromium, expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { claimedPort } from "../helpers/claimedPort";
+import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot } from "./pictures";
 import { settingsSection } from "./settings";
+import {
+  observeTranscriptEntries,
+  observeTranscriptRow,
+  seedRunLog,
+  seedTranscript,
+} from "./transcriptFixtures";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -25,7 +35,20 @@ test.setTimeout(180_000);
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture signature.
 test("a window makes a log link, a browser reads both logs with it, and ending the link stops it", async ({}) => {
   const port = await claimedPort();
+  // A first mate transcript and a run.log the page can read, so each tab shows rows from a file.
+  const userDataDir = scratchDir("infinitary-log-page-");
+  const transcript = join(userDataDir, "main.jsonl");
+  seedTranscript(transcript, observeTranscriptEntries(3));
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setFirstmateSessionFile(transcript);
+  db.close();
+  seedRunLog(userDataDir, [
+    "[crew] seeded host line",
+    "[ticker] 5ms",
+    "curl -H 'Authorization: Bearer abcdefghij1234567890' https://api.example.test",
+  ]);
   launched = await launchApp({
+    userDataDir,
     withMockProvider: true,
     env: {
       INFINITARY_WEB_VIEW: "1",
@@ -74,11 +97,22 @@ test("a window makes a log link, a browser reads both logs with it, and ending t
     // The key leaves the address bar once the page holds it.
     await expect.poll(() => new URL(log.url()).hash).toBe("");
     await expect(log.locator("#log-live")).toHaveAttribute("data-state", "on");
+    // The page holds the key in this browser's local storage until the link ends.
+    expect(await log.evaluate(() => Object.keys(localStorage).length)).toBe(1);
+    await expect(log.getByText(observeTranscriptRow(2))).toBeVisible();
 
     await log.keyboard.press("2");
     await expect(log.locator("#tab-host")).toHaveAttribute("aria-selected", "true");
+    await expect(log.getByText("[crew] seeded host line")).toBeVisible();
+    await expect(log.getByText("curl -H [redacted credential]")).toBeVisible();
+    await expect(log.getByText("abcdefghij1234567890")).toHaveCount(0);
+    await expect(log.getByText("[ticker] 5ms")).toHaveCount(0);
     await log.keyboard.press("1");
     await expect(log.locator("#tab-conversation")).toHaveAttribute("aria-selected", "true");
+    await log.keyboard.press("/");
+    await expect(log.locator("#log-filter")).toBeFocused();
+    await log.keyboard.press("Escape");
+    await log.keyboard.press("End");
 
     // A request without the key is refused, and the page reads only: a write is not offered.
     const base = `http://127.0.0.1:${port}`;

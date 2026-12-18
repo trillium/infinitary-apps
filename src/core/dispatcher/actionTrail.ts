@@ -6,6 +6,7 @@ import { type RepoView, repoConfiguredEvent } from "@shared/repos";
 import { wordsScreenName } from "@shared/wordsAuthority";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
+import { onWordsLine } from "./changedValue";
 
 /** What an act run on the captain's words keeps beside them: the values before and after, and the one that takes it back. */
 export type OnWordsFacts = {
@@ -160,8 +161,14 @@ export function createActionTrail(
     const words = actor.kind === "firstmate" ? actor.words : undefined;
     // Activity shows what they said beside what ran, and that "undo that" puts it back.
     const text = words
-      ? // i18n-exempt: activity trail line matching its sibling lines; fork-only words stay English
-        `On your words (“${words.words.length > 120 ? `${words.words.slice(0, 117)}...` : words.words}”): ${done}${onWords?.reverse ? ". Say undo that to put it back" : ""}`
+      ? onWordsLine({
+          words: words.words,
+          screen: wordsScreenName(words.screen),
+          done,
+          before: onWords?.before,
+          after: onWords?.after,
+          canUndo: Boolean(onWords?.reverse),
+        })
       : done;
     const wordsData = words
       ? {

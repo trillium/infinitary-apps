@@ -37,6 +37,7 @@ import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
 import { handoverLines } from "./handoverActions";
+import { withPlaces } from "./handoverPlaces";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, type Said, type SaidPart, said } from "./i18n/said";
 import { integrationLines, integrationsBrief, projectSignInFacts } from "./integrationActions";
@@ -254,6 +255,8 @@ export type HandoverOffer = {
     | { fromHome: true }
     | { forgeSignInOn: { deviceId: string; host: string } }
     | { remove: string }
+    | { section: string }
+    | Record<string, never>
     | { add: string }
     | { addressForm: true }
     | { addFormCan: "control" | "work" }
@@ -473,9 +476,6 @@ const actionLines = {
     done: (v) =>
       `Applied the change to ${(v.repo as RepoView).name}'s .infinitary/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
   },
-  // Repositories join another project with their tasks, keys kept (INF-5005,
-  // docs/fleet.md "Moving a repository to another project"): asked, through
-  // the app's move card unless the captain's exact words named the move.
   // A project of several repositories has a name of its own (INF-4220,
   // docs/fleet.md "Adding a repository to a project"); a project of one is
   // named with its repository through project-settings.
@@ -1664,7 +1664,7 @@ export type ActionName = keyof typeof actionLines;
 
 /** The value an action accepts, as its line's schema reads it (unknown where a line is built generically). */
 export type ActionValue<A extends ActionName> = z.input<(typeof actionLines)[A]["value"]>;
-export const ACTIONS: Record<ActionName, ActionLine> = actionLines;
+export const ACTIONS: Record<ActionName, ActionLine> = withPlaces(actionLines);
 export const ACTION_NAMES = Object.keys(ACTIONS) as ActionName[];
 export type ActionActor =
   | {

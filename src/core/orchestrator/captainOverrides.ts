@@ -193,7 +193,6 @@ export function heardDirection(
 }
 
 /** Why a citation for the captain's words to act is refused, after `WORDS_REFUSED`. */
-// i18n-exempt: refusals served to the first mate, never shown to a person
 // i18n-exempt: served to the first mate, a model, never shown
 const WORDS_WHY = {
   off: "The captain turned off Your words act like your clicks (Settings, General), so words run nothing a click runs; offer the card or ask them to turn it on.",

@@ -5,6 +5,9 @@ import type { ProjectView } from "./tasks";
 
 /** The catalog line that moves repositories between projects (docs/fleet.md). */
 export const projectMoveLines = {
+  // Repositories join another project with their tasks, keys kept (INF-5005,
+  // docs/fleet.md "Moving a repository to another project"): asked, through
+  // the app's move card unless the captain's exact words named the move.
   "project-move": {
     area: "projects",
     tier: "asked",

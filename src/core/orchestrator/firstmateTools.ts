@@ -9,6 +9,7 @@ import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS, wordsScreenName } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import type { CoreDispatch } from "../dispatcher";
+import { onWordsLine } from "../dispatcher/changedValue";
 import {
   KNOWLEDGE_TOOL,
   knowledgeBinding,
@@ -833,14 +834,21 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       // what its button would open (a provider's page, an exact field), and
       // the act is one operation like any other on their words.
       arrive: (target, offer, facts) => {
+        const from = host.turn.place?.();
+        const arrivalLine = onWordsLine({
+          words: facts.words.words,
+          screen: wordsScreenName(facts.words.screen),
+          done: `opened ${offer.title}`,
+        });
         host.options.broadcastEvent({
           type: "settings_arrived",
           effect: { kind: "open", target, ...offer.arrival },
+          to: from?.kind === "computer" ? { kind: "computer", id: from.id } : { kind: "home" },
         });
         host.options.tasks.capture.fileOperation({
           id: randomUUID().slice(0, 8),
-          title: `On your words (“${facts.words.words.length > 120 ? `${facts.words.words.slice(0, 117)}...` : facts.words.words}”): opened ${offer.title}`,
-          outcome: `On your words: opened ${offer.title}`,
+          title: arrivalLine,
+          outcome: arrivalLine,
           tool: "app_change",
           actor: "firstmate",
           data: {
@@ -857,22 +865,7 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       },
       // The newest act run on their words, read from its saved operation, so
       // "undo that" survives a new session and a restart.
-      lastWordsAct: () => {
-        const tasks = host.options.tasks;
-        const newest = tasks
-          .list()
-          .filter((task) => task.kind === "operation")
-          .sort((a, b) => b.createdAt - a.createdAt)
-          .slice(0, 50);
-        for (const row of newest) {
-          const kept = tasks.timeline(row.id).find((event) => event.data?.onWords !== undefined)
-            ?.data?.onWords as
-            | { action?: ActionName; reverse?: Record<string, unknown> | null }
-            | undefined;
-          if (kept?.action) return { action: kept.action, reverse: kept.reverse ?? null };
-        }
-        return undefined;
-      },
+      lastWordsAct: () => latestWordsAct(host.options.tasks),
       unheard: (change) =>
         unheardDirectionNotice(
           host.turn,
@@ -1261,4 +1254,21 @@ function personalizeTitle(params: Record<string, unknown>): string {
 
 function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
+export function latestWordsAct(
+  tasks: Pick<FirstmateToolHost["options"]["tasks"], "list" | "timeline">,
+): { action: ActionName; reverse: Record<string, unknown> | null } | undefined {
+  const newest = tasks
+    .list()
+    .filter((task) => task.kind === "operation")
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 50);
+  for (const row of newest) {
+    const kept = tasks.timeline(row.id).find((event) => event.data?.onWords !== undefined)?.data
+      ?.onWords as { action?: ActionName; reverse?: Record<string, unknown> | null } | undefined;
+    if (kept?.action) return { action: kept.action, reverse: kept.reverse ?? null };
+  }
+  return undefined;
 }

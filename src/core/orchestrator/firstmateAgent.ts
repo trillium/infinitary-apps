@@ -178,6 +178,9 @@ export class FirstmateAgent {
     seq: 0,
     throughs: () => this.turnThroughs(),
     askId: () => this.turnAskIds().at(-1),
+    place: () =>
+      [this.turn.liveCaptain, ...this.acceptedSteers].reverse().find((steer) => steer?.place)
+        ?.place,
     tools: [],
     pausing: false,
   };

@@ -25,9 +25,9 @@ import { isWindowChannel, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import {
   needsReadback,
   type PendingReadback,
+  PURGE_SAYS,
   readbackWords,
   WORDS_ARRIVAL_ONLY,
-  WORDS_DANGER,
   WORDS_STAY_YOURS,
   WORDS_SWITCH_ACTIONS,
   type WordsPassed,
@@ -473,7 +473,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
               (words.seq !== undefined ? words.seq > held.seq : (words.at ?? 0) > held.at);
             if (!answered) {
               // The card's own words name the computer and the effect.
-              let says: string = WORDS_DANGER[action]?.says ?? "";
+              let says = action === "purge" ? PURGE_SAYS : "";
               if (line.offer) {
                 const offer = await handoverOffer(
                   delegate.dispatch,
@@ -493,7 +493,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
               return {
                 text: JSON.stringify({
                   readback: id,
-                  say: readbackWords(says),
+                  say: readbackWords(says, wordsReach(action, line) === "opens"),
                   next: "Read this to the captain. When they say yes in a new message, call app_change again with the same action and value, this readback id and from citing that message. Nothing ran.",
                 }),
               };
@@ -517,14 +517,21 @@ export function createAppTools(delegate: AppToolsDelegate) {
             return { text: await delegate.changeProject(action, value, actor) };
           // A sign-in, key, secret or joining link, and an act with no request
           // of its own, runs the card's arrival on the words: its page or exact
-          // field opens in the captain's windows, no value passes through a
+          // field opens in the window they spoke from, no value passes through a
           // message, and a link shows only where the captain looks.
           if (words && line.tier === "hands" && line.handover && opensPlace(action, line)) {
             const offer = await handoverOffer(delegate.dispatch, action, value, delegate.platform);
-            delegate.arrive?.(line.handover, offer, { action, words });
-            const card = delegate.handover ? delegate.handover(line.handover, offer) : "";
+            // The window did what the card's button would, so no card stays up to
+            // ask for the same step twice; the card only stands in where this
+            // seat cannot open a window.
+            if (!delegate.arrive) {
+              return {
+                text: delegate.handover ? delegate.handover(line.handover, offer) : line.line,
+              };
+            }
+            delegate.arrive(line.handover, offer, { action, words });
             return {
-              text: `Opened ${offer.title} on the captain's words, in their windows; they type any key or password there themselves, and a link shows only there. ${card}`.trim(),
+              text: `Opened ${offer.title} on the captain's words, in the window they spoke from (this computer's when they spoke from a phone, a command or a program); they type any key or password there themselves, and a link shows only there.`,
             };
           }
           const refusal = actionRefusal(line, actor);

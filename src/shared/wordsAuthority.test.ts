@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ACTIONS, actionRefusal } from "./actions";
 import {
   needsReadback,
+  readbackWords,
   WORDS_ARRIVAL_ONLY,
   WORDS_DANGER,
   WORDS_STAY_YOURS,
@@ -125,26 +126,32 @@ describe("the consent kinds a click needs", () => {
 // Intent: FORK-737 question 1 - the default reads back only acts marked permanent or destructive.
 describe("which acts read back", () => {
   it("reads back exactly the destructive and permanent acts", () => {
-    for (const name of [
-      "device-remove",
-      "purge",
-      "kept-job-forget",
-      "kept-job-remove",
-      "home-move",
-      "keep-home",
-    ])
+    for (const name of ["device-remove", "purge", "kept-job-forget", "home-move", "keep-home"])
       expect(needsReadback(name), name).toBe(true);
-    for (const name of ["device-ability", "diagnostics", "device-update", "words-act-like-clicks"])
+    for (const name of [
+      "device-ability",
+      "diagnostics",
+      "device-update",
+      "words-act-like-clicks",
+      "kept-job-remove",
+    ])
       expect(needsReadback(name), name).toBe(false);
   });
 
   it("marks only acts the catalog has", () => {
-    for (const name of [
-      ...Object.keys(WORDS_DANGER),
-      ...WORDS_ARRIVAL_ONLY,
-      ...Object.keys(WORDS_STAY_YOURS),
-    ])
+    for (const name of [...WORDS_DANGER, ...WORDS_ARRIVAL_ONLY, ...Object.keys(WORDS_STAY_YOURS)])
       expect(Object.hasOwn(ACTIONS, name), name).toBe(true);
+  });
+});
+
+describe("the readback's closing words", () => {
+  it("says it will do the act when the line runs, and open the place when it only opens one", () => {
+    expect(readbackWords("Remove Mac mini?")).toBe(
+      "Remove Mac mini? Say yes to this and I will do it.",
+    );
+    expect(readbackWords("Move it?", true)).toBe(
+      "Move it? Say yes and I will open the place where you confirm it.",
+    );
   });
 });
 

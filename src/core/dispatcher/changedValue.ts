@@ -57,3 +57,27 @@ export function changedPart(
   }
   return { before, after };
 }
+
+const cut = (text: string, limit: number) =>
+  text.length > limit ? `${text.slice(0, limit - 3)}...` : text;
+
+/**
+ * The one Activity line of an act run on the captain's words: what they said,
+ * where it came from, what ran, what changed and how to take it back. The
+ * trail and an arrival both write it, so the line reads the same either way.
+ */
+export function onWordsLine(facts: {
+  words: string;
+  screen: string;
+  done: string;
+  before?: unknown;
+  after?: unknown;
+  canUndo?: boolean;
+}): string {
+  const moved =
+    facts.before !== undefined || facts.after !== undefined
+      ? `. Was ${cut(JSON.stringify(facts.before), 160)}, now ${cut(JSON.stringify(facts.after), 160)}`
+      : "";
+  // i18n-exempt: activity trail line matching its sibling lines; fork-only words stay English
+  return `On your words (“${cut(facts.words, 120)}”, from ${facts.screen}): ${facts.done}${moved}${facts.canUndo ? ". Say undo that to put it back" : ""}`;
+}

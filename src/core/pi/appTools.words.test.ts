@@ -20,6 +20,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   let workOn = true;
   const device = () => ({
     id: "mini",
+    inReach: true,
     kind: "computer",
     name: "Mac mini",
     abilities: { control: { on: true }, work: { on: workOn } },
@@ -30,7 +31,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
-    if (channel === "inf:devices:list") return [device()];
+    if (channel === "inf:devices:list") return [device(), { ...device(), id: "air", name: "Air" }];
     if (channel === "inf:devices:set-ability") {
       workOn = (args as [string, string, boolean])[2];
       return [device()];
@@ -38,6 +39,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     return undefined;
   }) as unknown as CoreDispatch;
   const arrived: { action: string; target: string }[] = [];
+  const cards: string[] = [];
   const lastAct = {
     current: undefined as
       | { action: ActionName; reverse: Record<string, unknown> | null }
@@ -45,6 +47,10 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   };
   const tools = createAppTools({
     dispatch,
+    handover: (target) => {
+      cards.push(String(target));
+      return "card";
+    },
     arrive: (target, _offer, facts) => {
       arrived.push({ action: facts.action, target: String(target) });
     },
@@ -61,7 +67,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   if (!change) throw new Error("Missing app_change");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
-  return { calls, arrived, lastAct, run, workOn: () => workOn };
+  return { calls, arrived, cards, lastAct, run, workOn: () => workOn };
 }
 const turnOff = {
   action: "device-ability" as ActionName,
@@ -111,7 +117,7 @@ describe("app_change on the captain's words", () => {
   });
 
   it("opens the place for a sign-in or a key and runs nothing, so no value passes through", async () => {
-    const { run, calls, arrived } = setup();
+    const { run, calls, arrived, cards } = setup();
     const answer = await run({
       action: "device-invite",
       value: { name: "Laptop" },
@@ -120,6 +126,7 @@ describe("app_change on the captain's words", () => {
     });
     expect(calls.some((call) => call.channel === "inf:devices:invite")).toBe(false);
     expect(arrived.map((each) => each.action)).toEqual(["device-invite"]);
+    expect(cards).toEqual([]);
     expect(answer).not.toMatch(/https?:\/\//);
   });
 
@@ -202,7 +209,32 @@ describe("readback", () => {
     expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
   });
 
-  it("does not run on words typed before the readback, or on a changed value", async () => {
+  it("reads back a line that only opens a place by saying it opens that place", async () => {
+    const { run } = setup();
+    const answer = JSON.parse(
+      await run({
+        action: "home-move",
+        value: { deviceId: "mini" },
+        evidence: "move home",
+        from: "turn",
+      }),
+    );
+    expect(answer.say).toContain("Say yes and I will open the place where you confirm it.");
+    expect(answer.say).not.toContain("I will do it");
+  });
+
+  it("does not run a removal read back for one computer on a yes given for another", async () => {
+    const seq = { now: 5 };
+    let typed = 5;
+    const { run, calls } = setup(seq, () => words({ seq: typed }));
+    const { readback } = JSON.parse(await run(remove));
+    typed = 6;
+    const other = JSON.parse(await run({ ...remove, value: { deviceId: "air" }, readback }));
+    expect(other.readback).toBeDefined();
+    expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
+  });
+
+  it("does not run on words typed before the readback", async () => {
     const seq = { now: 5 };
     const { run, calls } = setup(seq, () => words({ seq: 5 }));
     const { readback } = JSON.parse(await run(remove));

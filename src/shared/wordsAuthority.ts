@@ -89,32 +89,22 @@ export const WORDS_SWITCH_ACTIONS: ReadonlySet<string> = new Set(["words-act-lik
 /**
  * Acts that read back before they run: the host writes the words and an id,
  * and the act runs only on a later call citing a typed message newer than
- * the readback. Each is marked destructive or permanent, with the plain
- * sentence a person hears when the line has no card of its own to read from.
+ * the readback. Each is a hands or yours line marked destructive or permanent.
  */
-// i18n-exempt: read back in English like the offer words of the line they stand in for
-export const WORDS_DANGER: Readonly<
-  Record<string, { kind: "destructive" | "permanent"; says: string }>
-> = {
-  "device-remove": { kind: "destructive", says: "This removes a paired computer from your list." },
-  purge: {
-    kind: "destructive",
-    says: "This purges your saved task data, and it cannot be undone.",
-  },
-  "kept-job-forget": {
-    kind: "destructive",
-    says: "This forgets a kept job and its saved record.",
-  },
-  "kept-job-remove": { kind: "destructive", says: "This removes a kept job." },
-  "home-move": { kind: "permanent", says: "This moves your first mate to another computer." },
-  "keep-home": {
-    kind: "permanent",
-    says: "This keeps a copy of your first mate on another computer.",
-  },
-};
+export const WORDS_DANGER: ReadonlySet<string> = new Set([
+  "device-remove",
+  "purge",
+  "kept-job-forget",
+  "home-move",
+  "keep-home",
+]);
+
+/** What a readback says for a line with no card of its own to read from. */
+// i18n-exempt: host-written readback, served to the first mate to read out
+export const PURGE_SAYS = "This purges your saved task data, and it cannot be undone.";
 
 export function needsReadback(action: string): boolean {
-  return Object.hasOwn(WORDS_DANGER, action);
+  return WORDS_DANGER.has(action);
 }
 
 /** What a readback holds while it waits for the captain's yes. */
@@ -127,9 +117,11 @@ export type PendingReadback = {
 };
 
 /** The host-written readback: what will happen, in the words of the line's own card when it has one. */
-export function readbackWords(says: string): string {
+export function readbackWords(says: string, opensPlace = false): string {
   // i18n-exempt: host-written readback, served to the first mate to read out
-  return `${says} Say yes to this and I will do it.`;
+  return opensPlace
+    ? `${says} Say yes and I will open the place where you confirm it.`
+    : `${says} Say yes to this and I will do it.`;
 }
 
 /** What an act on the captain's words does at a call, for the first mate to be told in `app_state`. */
@@ -162,7 +154,7 @@ const WORDS_EXTRA_KINDS: Readonly<Record<string, readonly string[]>> = {
 export function wordsConsentKinds(action: string): string[] {
   return [
     "app",
-    ...(Object.hasOwn(WORDS_DANGER, action) ? ["danger"] : []),
+    ...(WORDS_DANGER.has(action) ? ["danger"] : []),
     ...(WORDS_EXTRA_KINDS[action] ?? []),
   ];
 }

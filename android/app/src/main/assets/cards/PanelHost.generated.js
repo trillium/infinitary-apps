@@ -240430,7 +240430,15 @@ ${FRAME_KEYBOARD_SCRIPT}
      * what that card's button would open, a provider's page or an exact field in
      * Settings, as the button's press does. The host writes the effect.
      */
-    object({ type: literal("settings_arrived"), effect: openEffectSchema }),
+    object({
+      type: literal("settings_arrived"),
+      effect: openEffectSchema,
+      /** The one window that runs it: the first mate's own computer, or the paired computer the words came from. */
+      to: discriminatedUnion("kind", [
+        strictObject({ kind: literal("home") }),
+        strictObject({ kind: literal("computer"), id: string().min(1).max(128) })
+      ])
+    }),
     /**
      * A task's own browser changed for the captain (docs/task-browser.md, "The
      * view"): it opened, moved, acted or stopped. Per-task invalidation for

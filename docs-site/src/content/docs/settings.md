@@ -69,7 +69,7 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 ### Your words act like your clicks
 
 **Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.
-Activity shows each change with your words and an undo.
+Activity shows each change with your words, where they came from and what changed, and an undo where the change can be put back.
 A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
 Words that came through a connected program only do what you ticked for that program.
 It is on by default, and your words can turn it off.

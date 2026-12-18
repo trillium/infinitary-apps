@@ -631,7 +631,15 @@ export const fmEventSchema = z.discriminatedUnion("type", [
    * what that card's button would open, a provider's page or an exact field in
    * Settings, as the button's press does. The host writes the effect.
    */
-  z.object({ type: z.literal("settings_arrived"), effect: openEffectSchema }),
+  z.object({
+    type: z.literal("settings_arrived"),
+    effect: openEffectSchema,
+    /** The one window that runs it: the first mate's own computer, or the paired computer the words came from. */
+    to: z.discriminatedUnion("kind", [
+      z.strictObject({ kind: z.literal("home") }),
+      z.strictObject({ kind: z.literal("computer"), id: z.string().min(1).max(128) }),
+    ]),
+  }),
   /**
    * A task's own browser changed for the captain (docs/task-browser.md, "The
    * view"): it opened, moved, acted or stopped. Per-task invalidation for
@@ -839,6 +847,15 @@ const POINTING_EVENTS: ReadonlySet<string> = new Set([
   "settings_shown",
   "settings_arrived",
 ]);
+
+/** Whether this window is the one a `settings_arrived` push is for: the first mate's own computer, or the paired computer it names. */
+export function settingsArrivedHere(
+  to: { kind: "home" } | { kind: "computer"; id: string },
+  mac: { role: string; deviceId?: string } | null,
+): boolean {
+  const view = mac?.role === "view";
+  return to.kind === "home" ? !view : view && mac?.deviceId === to.id;
+}
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {

@@ -6,6 +6,7 @@ import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { type Core, startCore } from "./index";
 import { citedWordsForAct } from "./orchestrator/captainOverrides";
+import { latestWordsAct } from "./orchestrator/firstmateTools";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 
@@ -94,7 +95,7 @@ describe("the captain's words run the acts their click runs, driven through the 
     const added = operations().filter((task) => !known.has(task.id));
     expect(added).toHaveLength(1);
     expect(added[0]?.title).toMatch(
-      new RegExp(`^On your words \\(“turn diagnostics on”\\): diagnostics ${next ? "on" : "off"}`),
+      /^On your words \(“turn diagnostics on”, from infinitary-axi\)/,
     );
     const kept = core.services.tasks
       .timeline(added[0]?.id ?? "")
@@ -105,6 +106,9 @@ describe("the captain's words run the acts their click runs, driven through the 
       screen: "infinitary-axi",
       action: "diagnostics",
     });
+    const reverse = { args: ["diagnostics", !next] };
+    expect(kept).toMatchObject({ before: { enabled: !next }, after: { enabled: next }, reverse });
+    expect(latestWordsAct(core.services.tasks)).toEqual({ action: "diagnostics", reverse });
   });
 
   it("refuses a program's words without the tick its click needs and runs them with it", async () => {

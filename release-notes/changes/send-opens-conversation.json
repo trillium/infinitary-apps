@@ -9,7 +9,7 @@
       "picture": {
         "dark": "send-opens-conversation-dark.webp",
         "light": "send-opens-conversation-light.webp",
-        "alt": "The conversation open above the message box, holding a question with its card tile and a reminder request with the first mate's reply"
+        "alt": "The conversation with the first mate: a question about charting the backlog, its reply with a tile for the chart's note card, then a reminder request and its reply"
       },
       "docsSite": ["the-first-mate", "settings"],
       "provenance": { "origin": "change" }

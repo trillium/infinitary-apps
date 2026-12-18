@@ -341,6 +341,7 @@ You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
 A consent you did not tick is refused to that program and left for your own click.
 Infinitary also asks you on a card when a program is refused a button: **Allow this kind** adds the missing consents, **Allow everything** lets the program press every button now and later, Merge and spending included, and **Not now** changes nothing and does not ask again about that button. The program presses again once you allow it.
+Each program has a switch, **Ask me on a card when this program presses a button it may not**, in Settings, Integrations. It is on until you turn it off; off, a refused button asks nothing and stays for your own click there.
 Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
 **Allow or refuse other programs, and set what each may do** makes a program an admin: it lets other programs in with no card, sets what each may do, and can make another one an admin.
 A program you answered **Not now**, or limited to one project, stays as you left it.

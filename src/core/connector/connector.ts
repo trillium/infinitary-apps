@@ -46,23 +46,14 @@ export { PRESS_CARD_PREFIX };
 /**
  * The prefixed argument the two connect host ops carry beyond a bare service
  * name, which older builds read as the connect card's own: `press:<name>` is
- * the press card's, `everything:<name>` an Allow everything. The press card's
- * carry the ask they were drawn for as `:<n>` after the name, which a service
- * name never holds, so a click on a card an newer ask replaced is refused.
+ * the press card's, `everything:<name>` an Allow everything. The press
+ * card's button ids carry the ask they answer, so `act()` refuses a click on
+ * an older card before an argument is read.
  */
 const PRESS_ARG = "press:";
 const EVERYTHING_ARG = "everything:";
-export const pressArg = (service: string, ask?: number) =>
-  `${PRESS_ARG}${service}${ask === undefined ? "" : `:${ask}`}`;
-export const everythingArg = (service: string, ask?: number) =>
-  `${EVERYTHING_ARG}${service}${ask === undefined ? "" : `:${ask}`}`;
-
-/** A service name and the ask a press card's argument carries, when it carries one. */
-function askOf(rest: string): { service: string; ask?: number } {
-  const at = rest.lastIndexOf(":");
-  const ask = at < 0 ? "" : rest.slice(at + 1);
-  return /^\d+$/.test(ask) ? { service: rest.slice(0, at), ask: Number(ask) } : { service: rest };
-}
+export const pressArg = (service: string) => `${PRESS_ARG}${service}`;
+export const everythingArg = (service: string) => `${EVERYTHING_ARG}${service}`;
 
 type Rpc = {
   jsonrpc?: string;
@@ -189,14 +180,10 @@ export class Connector {
    * Allow this kind or an Allow everything.
    */
   allow(arg: string, answers?: readonly CardAnswer[]): void {
-    if (arg.startsWith(PRESS_ARG)) {
-      const { service, ask } = askOf(arg.slice(PRESS_ARG.length));
-      if (ask !== undefined && this.store.pressIs(service, ask)) this.allowPress(service);
-    } else if (arg.startsWith(EVERYTHING_ARG)) {
-      const { service, ask } = askOf(arg.slice(EVERYTHING_ARG.length));
-      if (ask === undefined || this.store.pressIs(service, ask))
-        this.allowEverything(service, answers);
-    } else this.allowTicked(arg, answers);
+    if (arg.startsWith(PRESS_ARG)) this.allowPress(arg.slice(PRESS_ARG.length));
+    else if (arg.startsWith(EVERYTHING_ARG))
+      this.allowEverything(arg.slice(EVERYTHING_ARG.length), answers);
+    else this.allowTicked(arg, answers);
   }
 
   private allowTicked(service: string, answers?: readonly CardAnswer[]): void {
@@ -223,10 +210,8 @@ export class Connector {
   }
 
   decline(arg: string): void {
-    if (arg.startsWith(PRESS_ARG)) {
-      const { service, ask } = askOf(arg.slice(PRESS_ARG.length));
-      if (ask !== undefined && this.store.pressIs(service, ask)) this.store.declinePress(service);
-    } else this.store.refuse(arg);
+    if (arg.startsWith(PRESS_ARG)) this.store.declinePress(arg.slice(PRESS_ARG.length));
+    else this.store.refuse(arg);
   }
 
   /** The press card's Allow this kind: the kinds the latest refusal lacked are added to what the program holds. */
@@ -279,8 +264,9 @@ export class Connector {
       action: refused.action,
       label: refused.label,
     });
-    if (asked !== "ask") return asked === "declined" ? "answered" : "off";
-    const ask = this.store.pressNow(name)?.n ?? 0;
+    if (asked === undefined) return "off";
+    if (asked === "declined") return "answered";
+    const ask = asked;
     const kinds = refused.lacks;
     this.options.raiseCard({
       id: `${PRESS_CARD_PREFIX}${name}`,
@@ -299,20 +285,20 @@ export class Connector {
           label: m.settingsConnectorPressAllowKind(),
           variant: "primary",
           default: true,
-          effect: { kind: "host", op: "connector-allow", arg: pressArg(name, ask) },
+          effect: { kind: "host", op: "connector-allow", arg: pressArg(name) },
         },
         {
           id: `allow-everything-${ask}`,
           label: m.settingsConnectorEverything(),
           variant: "secondary",
-          effect: { kind: "host", op: "connector-allow", arg: everythingArg(name, ask) },
+          effect: { kind: "host", op: "connector-allow", arg: everythingArg(name) },
         },
         {
           id: `not-now-${ask}`,
           label: m.settingsConnectorCardNotNow(),
           variant: "secondary",
           declines: true,
-          effect: { kind: "host", op: "connector-decline", arg: pressArg(name, ask) },
+          effect: { kind: "host", op: "connector-decline", arg: pressArg(name) },
         },
       ],
     });

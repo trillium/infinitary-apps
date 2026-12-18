@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "851ade7403b1c770"
+    "5965e6afc95bdb4b"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -376,6 +376,7 @@ Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
 Infinitary fragt dich außerdem auf einer Karte, wenn einem Programm ein Button verweigert wird: **Diese Art erlauben** fügt die fehlenden Zustimmungen hinzu, **Alles erlauben** lässt das Programm jetzt und später jeden Button drücken, auch Zusammenführen und Ausgaben, und **Nicht jetzt** ändert nichts und fragt zu diesem Button nicht erneut. Das Programm drückt erneut, sobald du es erlaubst.
+Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf**. Er ist an, bis du ihn ausschaltest; aus fragt ein abgelehnter Button nichts und bleibt dort für deinen eigenen Klick.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.

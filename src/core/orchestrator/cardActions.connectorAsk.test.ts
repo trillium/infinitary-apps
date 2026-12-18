@@ -374,15 +374,15 @@ describe("asking the captain when a connected program's press is refused", () =>
     expect(pressCard(h)).toBeDefined();
   });
 
+  // The gate refuses a client only on a card of its own project, which needs a seeded project; the
+  // refusal is raised here as that gate raises it, so the asking guards are what run.
   it.each([
-    ["is limited to one project", { limited: true, project: true }],
-    ["holds a project limit the refusal did not know", { limited: false, project: true }],
-  ])("raises no card for a program that %s", async (_why, { limited, project }) => {
+    ["the refusal says the program is limited, though the store holds no limit", true, false],
+    ["the store holds a project limit the refusal did not know", false, true],
+  ])("raises no card when %s", async (_why, limited, project) => {
     const h = setup(fakeCrewmate());
     const call = await connect(h, []);
     if (project) call.connector.tick("svc", { project: "some-project" });
-    // The gate refuses a client only on a card of its own project, which needs a seeded project;
-    // the refusal is raised here as that gate raises it, so the asking guard is what runs.
     call.connector.tools.call = async () => {
       throw new ConnectorGrantRefused("svc", ["merge"], "card-ship", "merge", "Merge", limited);
     };
@@ -390,6 +390,46 @@ describe("asking the captain when a connected program's press is refused", () =>
     await call("choose", { card: "card-ship", version: "0/0", button: "merge" });
 
     expect(pressCard(h)).toBeUndefined();
+  });
+
+  it("gives Allow everything even when an edit of the file just gave the missing kind", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, []);
+    await choose(h, call, "card-ship");
+    const file = join(call.dir, "connector", "connector.json");
+    const kept = JSON.parse(readFileSync(file, "utf8"));
+    kept.services[0].grants = ["merge"];
+    writeFileSync(file, JSON.stringify(kept));
+
+    await captainPresses(h, buttonOf(h, "allow-everything"));
+
+    expect(call.connector.store.get("svc")?.everything).toBe(true);
+    expect(call.lines).toEqual(["Allowed svc to do everything, kinds added later included"]);
+  });
+
+  it("tells the program the earlier words, not the card's, while the switch is off", async () => {
+    const h = setup(fakeCrewmate());
+    const call = await connect(h, []);
+    const described = async () => {
+      const out = JSON.parse(
+        await call.connector.handle(
+          "svc",
+          JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        ),
+      ).result.tools as { name: string; description: string }[];
+      return out.map((one) => one.description).join("\n");
+    };
+    expect(await described()).toContain("asks the captain on a card (once for each button)");
+
+    call.connector.tick("svc", { asks: false });
+
+    const off = await described();
+    expect(off).toContain(
+      "would refuse until the captain ticks them for it in Settings, Integrations",
+    );
+    expect(off).toContain("the pick waits in Settings, Integrations, where the captain clicks it");
+    expect(off).not.toContain("asks the captain on a card (once for each button)");
   });
 
   it("never lets Allow everything cover a program limited to one project", async () => {

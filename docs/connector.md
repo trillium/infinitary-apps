@@ -160,7 +160,8 @@ A validation approval is the button of a task's requested validation permission,
 `everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card.
 While it is on, a connected service holds every ability and every consent, kinds added later too: `ConnectorStore.get` and `views` read its lists as full, so the tool lists, the gate and Settings all agree, and Settings draws every tick on.
 The ticks the captain gave stay in the file (`ticked`), and Allow everything keeps the connection, the chats and those ticks.
-It ends when the captain clears or sets a tick in Settings, or an admin or the command takes something away through `Connector.grant`; the change applies to the ticks kept beside it, so the program holds those ticks again, less what was taken, and a tick or an admin only adding something leaves it on.
+It ends when the captain changes any tick in Settings, on or off, and the change applies to the ticks kept beside it, so the program holds those ticks again with that one changed.
+It also ends when an admin or the command takes something away through `Connector.grant`, which starts from the kept ticks too; one that only adds leaves it on.
 A short list in the file does not end it: an edit takes `everything` as the file says it, and ends it only when the file says it is not on.
 A client of one project never holds it.
 Every program that connects under one name shares it, such as every client behind one MCP gateway, so the card says that Allow everything lets each of them press every button, Merge and spending included, and let other programs in.
@@ -177,7 +178,7 @@ The program has one such card, which a later refusal revises in place, and its m
   A different button asks again.
 - The app never repeats the refused press: the refusal, and the `needs_grant` mark, say that pressing asks the captain and to press again once allowed.
   After Not now to that press the refusal says the captain answered Not now and where the consent can still be ticked, and it promises no card.
-- Each button answers the ask it was drawn for: the buttons' ids and arguments carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and the card stays up as it is now.
+- Each button answers the ask it was drawn for: the buttons' ids carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and the card stays up as it is now.
   A refusal of the same press again keeps the number.
 - A refusal on the program's own press or connect card raises and revises nothing.
 - The card body names the button's card by its title; a task's button names the task's key.
@@ -186,7 +187,7 @@ The program has one such card, which a later refusal revises in place, and its m
   Off, a refused press raises no card and the refusal and `needs_grant` words are the earlier ones.
 - No card for a button that needs the person at a computer (`window_only`), for a program limited to one project, nor for a refusal made inside the host's own stop and drop (`ConnectorGrantRefused.quiet`).
 - A program presses this card only with the `connector` consent, like any connect card.
-- Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>:<n>` for the card's Allow this kind and Not now, `everything:<name>:<n>` for Allow everything (the connect card's has no number), and the bare name for the connect card's own, so a computer on an older build presses the new card too.
+- Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>` for the card's Allow this kind and Not now, `everything:<name>` for Allow everything, and the bare name for the connect card's own, so a computer on an older build presses the new card too.
 - A program named `press-<other>` shares the card id of `<other>`'s press card, so the two cards and their withdrawals cannot be told apart by id.
 
 ## An admin program

@@ -129,10 +129,10 @@ type Service = {
   /**
    * Set by the captain's Allow everything: while on, the service holds every
    * ability and consent, ones added later too, and `abilities` and `grants`
-   * stay as ticked for the day it is turned off. A client never holds it.
+   * stay as ticked for the day it is turned off. A client never holds it (`holdsAll`).
    */
   everything?: boolean;
-  /** True once the captain turned the press card off for this service; absent while it is on. A client never holds it. */
+  /** True once the captain turned the press card off for this service; absent while it is on. */
   noAsk?: true;
   /** The refused press the captain is asked about, and the presses they answered Not now to. */
   pressAsk?: PressAsk;
@@ -574,8 +574,8 @@ export class ConnectorStore {
     return true;
   }
 
-  /** Keeps the press the captain is asked about; `declined` when they already said Not now to that same press. */
-  askPress(name: string, press: Omit<PressAsk, "declined" | "n">): "ask" | "declined" | undefined {
+  /** Keeps the press the captain is asked about and answers its ask number, or `declined` when they already said Not now to that same press. */
+  askPress(name: string, press: Omit<PressAsk, "declined" | "n">): number | "declined" | undefined {
     const service = this.find(name);
     if (!service || service.state !== "connected" || service.project) return undefined;
     const before = service.pressAsk;
@@ -587,20 +587,10 @@ export class ConnectorStore {
       before.card === press.card &&
       before.action === press.action &&
       before.kinds.join() === press.kinds.join();
-    service.pressAsk = { ...press, declined, n: same ? before.n : (before?.n ?? 0) + 1 };
+    const n = same ? before.n : (before?.n ?? 0) + 1;
+    service.pressAsk = { ...press, declined, n };
     this.save();
-    return "ask";
-  }
-
-  /** The ask the card showed is still the one asked and still unanswered. */
-  pressIs(name: string, n: number): boolean {
-    const ask = this.find(name)?.pressAsk;
-    return ask !== undefined && ask.n === n && ask.kinds.length > 0;
-  }
-
-  /** The ask now, for the card that shows it. */
-  pressNow(name: string): PressAsk | undefined {
-    return this.find(name)?.pressAsk;
+    return n;
   }
 
   /** What the press card adds when allowed: the kinds of the latest refusal. */

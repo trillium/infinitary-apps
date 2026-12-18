@@ -497,6 +497,7 @@ export class CardActions {
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
       // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
       // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
+      // A press card's button ids carry its ask, so one drawn for a newer ask does the same.
       if (card.author === "host" && (card.id.startsWith(SECRET_USE_CARD) || isPressCard(card.id))) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");

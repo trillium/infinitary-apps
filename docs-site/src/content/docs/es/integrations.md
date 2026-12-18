@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "851ade7403b1c770"
+    "5965e6afc95bdb4b"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -376,6 +376,7 @@ Marcas o desmarcas cualquiera de ellas ahí en cualquier momento, sin quitar el 
 Desmarcar una se aplica en la siguiente llamada del programa, y las herramientas de una capacidad recién marcada aparecen cuando el programa vuelve a listar sus herramientas, por ejemplo al reiniciarse.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic.
 Infinitary también te pregunta en una tarjeta cuando se le rechaza un botón a un programa: **Permitir este tipo** añade los consentimientos que faltan, **Permitir todo** deja que el programa pulse cualquier botón ahora y después, Fusionar y los gastos incluidos, y **Ahora no** no cambia nada y no vuelve a preguntar por ese botón. El programa vuelve a pulsar cuando lo permites.
+Cada programa tiene un interruptor, **Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar**, en Ajustes, Integraciones. Está activado hasta que lo desactivas; desactivado, un botón rechazado no pregunta nada y queda para tu propio clic allí.
 Cada tipo de botón tiene uno, desde una fusión hasta una aprobación de Secretos, así que un programa con todos marcados pulsa los botones que pulsas tú.
 **Permitir o rechazar otros programas y decidir qué puede hacer cada uno** convierte a un programa en administrador: deja entrar a otros programas sin tarjeta, decide qué puede hacer cada uno y puede hacer administrador a otro.
 Un programa al que respondiste **Ahora no**, o que limitaste a un proyecto, se queda como lo dejaste.

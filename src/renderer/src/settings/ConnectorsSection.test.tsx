@@ -209,3 +209,29 @@ describe("a client's answer page", () => {
     expect(html(CLIENT, false)).not.toContain("data-connector-answer");
   });
 });
+
+/** The switch for the card a refused press raises (`connector-ask-on-refusal.md`), on by default. */
+describe("a connected service's press-card switch", () => {
+  const html = (service: ConnectorServiceView, askSwitch: boolean) =>
+    renderToStaticMarkup(
+      <ConnectorsSectionView
+        services={[service]}
+        onView={() => {}}
+        homeTakesTicks
+        abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
+        askSwitch={askSwitch}
+      />,
+    );
+  const switchOf = (page: string) => /<input[^>]*>(?=<span>Ask me on a card)/.exec(page)?.[0];
+
+  it("is ticked while the service says nothing, and unticked once it says asks is false", () => {
+    expect(switchOf(html(SERVICE, true))).toContain('checked=""');
+    expect(switchOf(html({ ...SERVICE, asks: false }, true))).not.toContain('checked=""');
+    expect(html(SERVICE, true)).toContain(m.settingsConnectorAsks());
+  });
+
+  it("is not drawn on a home that lacks the change", () => {
+    expect(html(SERVICE, false)).not.toContain(m.settingsConnectorAsks());
+  });
+});

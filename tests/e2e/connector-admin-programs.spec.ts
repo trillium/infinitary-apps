@@ -2,6 +2,7 @@ import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { adminsOffWords } from "../../src/core/connector/grants";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
@@ -37,7 +38,6 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  */
 
 const ADMIN = "voice-desk";
-const SETTING = `"${m.settingsConnectorAdmins()}" is off in Settings, Integrations`;
 
 let launched: LaunchedApp | undefined;
 test.afterEach(async () => {
@@ -180,7 +180,7 @@ test("an admin program lets others in until Let programs allow other programs is
     expect(names).not.toContain("allow_program");
     const call = await tool(line, "allow_program", { program: "ledger", add: ["discard"] });
     expect(call.refused).toBe(true);
-    expect(call.text).toContain(SETTING);
+    expect(call.text).toContain(adminsOffWords());
     expect((await service("ledger"))?.grants).toEqual(["merge"]);
 
     await rpc(line, "kiosk", "tools/list", {});
@@ -197,7 +197,7 @@ test("an admin program lets others in until Let programs allow other programs is
       ],
     });
     expect(press.refused).toBe(true);
-    expect(press.text).toContain(SETTING);
+    expect(press.text).toContain(adminsOffWords());
     expect((await service("kiosk"))?.state).toBe("pending");
   });
 
@@ -231,7 +231,7 @@ test("an admin program lets others in until Let programs allow other programs is
     await expect(admins()).not.toBeChecked();
     const still = await tool(line, "allow_program", { program: "ledger", add: ["browser"] });
     expect(still.refused).toBe(true);
-    expect(still.text).toContain(SETTING);
+    expect(still.text).toContain(adminsOffWords());
 
     await focusOn(admins());
     await pressKey(admins(), "Space");

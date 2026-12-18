@@ -94,6 +94,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
 | Group Policy (Windows) | directiva de grupo | Windows' own Spanish word. |
 | harness (the program the crew runs in, which enforces its rules) | entorno de ejecución | "Infinitary es su propio entorno de ejecución". |
+| Hat (a Cursorless hat) | sombrero | The Cursorless mark over a word; plural sombreros. |
 | header (a request's) | encabezado | |
 | heartbeat (the metric a computer sends its collector) | latido | |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |

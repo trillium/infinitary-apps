@@ -97,6 +97,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | harness (the program the crew runs in, which enforces its rules) | environnement d’exécution | "Infinitary est son propre environnement d’exécution". |
+| Hat (a Cursorless hat) | chapeau | The Cursorless mark over a word; plural chapeaux. |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | heartbeat (a computer's periodic report) | signal de vie | What each computer sends its organization's collector every few minutes. |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |

@@ -100,6 +100,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | harness (what the first mate and crew run in) | 运行环境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 请求头 | Short form of 请求标头, as Chinese developer docs say it. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | held (a batch that stopped) | 暂缓 | The same word as a merge a rule holds (暂缓了它); 暂停 stays for what a person pauses. |

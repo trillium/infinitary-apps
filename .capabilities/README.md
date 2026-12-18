@@ -81,6 +81,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
+| [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
 
 ## How it was checked
 

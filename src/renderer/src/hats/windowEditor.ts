@@ -206,7 +206,8 @@ export class WindowEditor implements EditableTextEditor {
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
     const [first] = selections;
     if (!first) return;
-    if (opts?.focusEditor !== true && cursorMovedIntoBox()) return;
+    const restoring = opts?.focusEditor !== true;
+    if (restoring && cursorMovedIntoBox()) return;
     const from = this.lines[first.start.line];
     const to = this.lines[first.end.line];
     if (!from || !to) return;
@@ -216,7 +217,8 @@ export class WindowEditor implements EditableTextEditor {
     const startOffset = from.base + first.start.character;
     const endOffset = (end === to ? to.base + first.end.character : from.base + from.text.length);
     if (from.field) {
-      if (opts?.focusEditor === true) from.field.focus();
+      // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
+      if (!restoring || from.field === commandStart) from.field.focus();
       from.field.setSelectionRange(startOffset, endOffset);
       return;
     }

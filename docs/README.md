@@ -75,6 +75,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `crew-orbits.md`: the crew's orbital formation around the first mate.
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
+- `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `card-pages.md`: the curated page of cards an agent gathers for the captain, its key, its note and when it ends.

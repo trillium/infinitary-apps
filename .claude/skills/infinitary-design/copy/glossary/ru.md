@@ -133,6 +133,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | level (premium / high / medium / low) | уровень | Settings → Models places; "model slots" is "уровни моделей", never "слоты". |
 | live validation | проверка вживую | Trying the change for real; kept apart from "проверки". |
 | log (a check's kept output) | лог | "Журнал" already names the task's record. |
+| log link | ссылка на лог | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
 | mark (a place marked on a picture or a page) | отметка | "Отметка {mark}", "изображение с отметками"; kept apart from "метка", a task's tag. |

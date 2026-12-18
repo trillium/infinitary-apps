@@ -123,6 +123,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | local merge | ローカルマージ | Delivery pill. |
 | log (a check's kept output) | ログ | Plain loanword, distinct from the record, 記録. |
 | log in (to a computer's user account) | ログイン | Kept apart from サインイン, which is for services. |
+| log link | ログリンク | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine (avoided) | コンピューター | Vocabulary rule; マシン appears only as a search word. |
 | main message | メインのメッセージ欄 | Command label. |
 | maintainers (of another project, who review a contribution) | メンテナー | |

@@ -386,7 +386,7 @@ Observe's session **detail** (not the list) carries `threads`: open cards on tha
 The first mate session lists first-mate-authored cards; a crewmate session lists that task's.
 Empty threads stay off the pane.
 `CardService.observeThreads` is the source; the frame paints one header line per thread (`[data-observe-threads]`, `"Title: N · last who"`).
-Observe stays in development and alpha builds only (`docs/dev-observe.md`).
+Observe stays in development, alpha and fork builds only (`docs/dev-observe.md`).
 
 ## The settle hand-off, with no classifier
 

@@ -40,7 +40,7 @@ Consequences:
 - A card presentation's chrome and body policy is a manifest row, read by the card layer through `describeCardKind` with the presentation it derived (`cardPresentation` in `src/shared/cards.ts`: actions = decision, host author = attention, none = note; an undescribed name gets the neutral note dress, never a crash).
   A row says only how a STREAMING body is shown; there is no body profile since the sanitizer was removed (captain decision, 2026-09-15).
   `builtin/index.test.ts` fails if a presentation in `CARD_PRESENTATIONS` ships without a row.
-- A settings tab is a manifest entry plus a binding; `SettingsScreen` renders the registry in `order`, resolving each binding's `enabled` gate (Observe's development and alpha gate) before offering it.
+- A settings tab is a manifest entry plus a binding; `SettingsScreen` renders the registry in `order`, resolving each binding's `enabled` gate (Observe's development, alpha and fork gate) before offering it.
   A binding is a React component (Tier 1: General, Subscriptions) or a frame template (Tier 2: Observe, since phase 1); the registry never knows which.
 - The built-in manifest declares `capabilities.reads` for the three reads Observe's frame subscribes to, like any plugin would; a host serving no catalog refuses it, and `builtin/index.test.ts` pins that every read the frame script names is declared.
 - The left rail carries the activity feed as a Tier-2 side panel (phase 2, below; the crew strip that shipped beside it was removed on 2026-09-13); the right rail carries the now panel (task-system P4, below), the one panel the captain chose for it.

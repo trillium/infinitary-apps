@@ -147413,6 +147413,1125 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The local model setting could not be saved. Try again.`;
   }
+  function settingsLogLinksCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function settingsLogLinksCopied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم نسخ الرابط. يظهر مرة واحدة فقط، لذا أنشئ رابطًا جديدًا إن فقدته.`;
+      case "de":
+        return `Link kopiert. Er wird nur einmal angezeigt; erstelle einen neuen, wenn du ihn verlierst.`;
+      case "es":
+        return `Enlace copiado. Solo se muestra una vez, así que crea otro si lo pierdes.`;
+      case "fr":
+        return `Lien copié. Il n'est affiché qu'une fois : créez-en un autre si vous le perdez.`;
+      case "ja":
+        return `リンクをコピーしました。表示されるのは一度だけです。失くした場合は新しく作成してください。`;
+      case "ko":
+        return `링크를 복사했습니다. 한 번만 표시되므로 잃어버리면 새로 만드세요.`;
+      case "pt-BR":
+        return `Link copiado. Ele aparece só uma vez; crie outro se perdê-lo.`;
+      case "ru":
+        return `Ссылка скопирована. Она показывается один раз, так что при потере создайте новую.`;
+      case "vi":
+        return `Đã sao chép liên kết. Liên kết chỉ hiện một lần, nên hãy tạo liên kết mới nếu bạn làm mất.`;
+      case "zh-Hans":
+        return `链接已复制。它只显示一次，丢失后请重新生成。`;
+      case "zh-Hant":
+        return `連結已拷貝。它只顯示一次，遺失後請重新產生。`;
+      case "en-XA":
+        return `[Ļîñķ çöþîéð. Îţ îš šĥöŵñ öñļý öñçé, šö ɱáķé á ñéŵ öñé îƒ ýöû ļöšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Link copied. It is shown only once, so make a new one if you lose it.‬`;
+    }
+    return `Link copied. It is shown only once, so make a new one if you lose it.`;
+  }
+  function settingsLogLinksEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء الرابط`;
+      case "de":
+        return `Link beenden`;
+      case "es":
+        return `Terminar enlace`;
+      case "fr":
+        return `Terminer le lien`;
+      case "ja":
+        return `リンクを終了`;
+      case "ko":
+        return `링크 종료`;
+      case "pt-BR":
+        return `Encerrar link`;
+      case "ru":
+        return `Завершить ссылку`;
+      case "vi":
+        return `Kết thúc liên kết`;
+      case "zh-Hans":
+        return `结束链接`;
+      case "zh-Hant":
+        return `結束連結`;
+      case "en-XA":
+        return `[Éñð ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮End link‬`;
+    }
+    return `End link`;
+  }
+  function settingsLogLinksEndFor(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء رابط سجل التشغيل لـ ${name}`;
+      case "de":
+        return `Log-Link von ${name} beenden`;
+      case "es":
+        return `Terminar el enlace de log de ${name}`;
+      case "fr":
+        return `Terminer le lien de journal de ${name}`;
+      case "ja":
+        return `${name} のログリンクを終了`;
+      case "ko":
+        return `${name}의 로그 링크 종료`;
+      case "pt-BR":
+        return `Encerrar o link de log de ${name}`;
+      case "ru":
+        return `Завершить ссылку на лог для ${name}`;
+      case "vi":
+        return `Kết thúc liên kết nhật ký của ${name}`;
+      case "zh-Hans":
+        return `结束 ${name} 的日志链接`;
+      case "zh-Hant":
+        return `結束 ${name} 的日誌連結`;
+      case "en-XA":
+        return `[Éñð ţĥé ļöĝ ļîñķ ƒöŕ ${name} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮End the log link for ‬${name}`;
+    }
+    return `End the log link for ${name}`;
+  }
+  function settingsLogLinksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إنشاء رابط سجل التشغيل أو إنهاؤه.`;
+      case "de":
+        return `Der Log-Link konnte nicht erstellt oder beendet werden.`;
+      case "es":
+        return `No se pudo crear ni terminar el enlace de log.`;
+      case "fr":
+        return `Impossible de créer ou de terminer le lien de journal.`;
+      case "ja":
+        return `ログリンクを作成または終了できませんでした。`;
+      case "ko":
+        return `로그 링크를 만들거나 종료하지 못했습니다.`;
+      case "pt-BR":
+        return `Não foi possível criar ou encerrar o link de log.`;
+      case "ru":
+        return `Не удалось создать или завершить ссылку на лог.`;
+      case "vi":
+        return `Không thể tạo hoặc kết thúc liên kết nhật ký.`;
+      case "zh-Hans":
+        return `无法生成或结束日志链接。`;
+      case "zh-Hant":
+        return `無法產生或結束日誌連結。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ɱáķé öŕ éñð ţĥé ļöĝ ļîñķ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not make or end the log link.‬`;
+    }
+    return `Could not make or end the log link.`;
+  }
+  function settingsLogLinksIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتيح رابط سجل التشغيل لجهاز واحد قراءة محادثة نائب القبطان وسجل التشغيل هذا الحاسوب في متصفح. هو للقراءة فقط ويعمل حتى تنهيه.`;
+      case "de":
+        return `Mit einem Log-Link kann ein Gerät die Unterhaltung deines ersten Offiziers und das Log dieses Computers in einem Browser lesen. Er ist schreibgeschützt und gilt, bis du ihn beendest.`;
+      case "es":
+        return `Un enlace de log permite que un dispositivo lea en un navegador la conversación de tu primer oficial y el log de este ordenador. Es de solo lectura y funciona hasta que lo termines.`;
+      case "fr":
+        return `Un lien de journal permet à un appareil de lire dans un navigateur la conversation de votre second et le journal de cet ordinateur. Il est en lecture seule et reste valable jusqu'à ce que vous le terminiez.`;
+      case "ja":
+        return `ログリンクを使うと、1台のデバイスがブラウザで一等航海士の会話とこのコンピュータのログを読めます。読み取り専用で、終了するまで有効です。`;
+      case "ko":
+        return `로그 링크를 사용하면 기기 한 대가 브라우저에서 일등항해사의 대화와 이 컴퓨터의 로그를 읽을 수 있습니다. 읽기 전용이며 종료할 때까지 유효합니다.`;
+      case "pt-BR":
+        return `Um link de log permite que um dispositivo leia, em um navegador, a conversa do seu imediato e o log deste computador. Ele é somente leitura e vale até você encerrá-lo.`;
+      case "ru":
+        return `Ссылка на лог позволяет одному устройству читать в браузере разговор вашего старпома и лог этого компьютера. Она только для чтения и действует, пока вы её не завершите.`;
+      case "vi":
+        return `Liên kết nhật ký cho phép một thiết bị đọc cuộc trò chuyện của thuyền phó của bạn và nhật ký của máy tính này trong trình duyệt. Liên kết chỉ để đọc và có hiệu lực cho đến khi bạn kết thúc.`;
+      case "zh-Hans":
+        return `日志链接让一台设备在浏览器中读取你的大副的对话和这台电脑的日志。它是只读的，在你结束之前一直有效。`;
+      case "zh-Hant":
+        return `日誌連結讓一部裝置在瀏覽器中讀取你的大副的對話和這部電腦的日誌。它是唯讀的，在你結束之前一直有效。`;
+      case "en-XA":
+        return `[Å ļöĝ ļîñķ ļéţš öñé ðéṽîçé ŕéáð ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ áñð ţĥîš çöɱþûţéŕ'š ļöĝ îñ á ƀŕöŵšéŕ. Îţ îš ŕéáð-öñļý áñð ŵöŕķš ûñţîļ ýöû éñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A log link lets one device read your first mate's conversation and this computer's log in a browser. It is read-only and works until you end it.‬`;
+    }
+    return `A log link lets one device read your first mate's conversation and this computer's log in a browser. It is read-only and works until you end it.`;
+  }
+  function settingsLogLinksMade(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئ ${when}`;
+      case "de":
+        return `Erstellt ${when}`;
+      case "es":
+        return `Creado ${when}`;
+      case "fr":
+        return `Créé ${when}`;
+      case "ja":
+        return `${when} に作成`;
+      case "ko":
+        return `${when}에 만듦`;
+      case "pt-BR":
+        return `Criado ${when}`;
+      case "ru":
+        return `Создана ${when}`;
+      case "vi":
+        return `Tạo lúc ${when}`;
+      case "zh-Hans":
+        return `创建于 ${when}`;
+      case "zh-Hant":
+        return `建立於 ${when}`;
+      case "en-XA":
+        return `[Ṁáðé ${when} ~~]`;
+      case "ar-XB":
+        return `‮Made ‬${when}`;
+    }
+    return `Made ${when}`;
+  }
+  function settingsLogLinksMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء الرابط ونسخه`;
+      case "de":
+        return `Erstellen und Link kopieren`;
+      case "es":
+        return `Crear y copiar enlace`;
+      case "fr":
+        return `Créer et copier le lien`;
+      case "ja":
+        return `作成してリンクをコピー`;
+      case "ko":
+        return `만들고 링크 복사`;
+      case "pt-BR":
+        return `Criar e copiar link`;
+      case "ru":
+        return `Создать и скопировать ссылку`;
+      case "vi":
+        return `Tạo và sao chép liên kết`;
+      case "zh-Hans":
+        return `生成并复制链接`;
+      case "zh-Hant":
+        return `產生並拷貝連結`;
+      case "en-XA":
+        return `[Ṁáķé áñð çöþý ļîñķ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Make and copy link‬`;
+    }
+    return `Make and copy link`;
+  }
+  function settingsLogLinksName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم الجهاز`;
+      case "de":
+        return `Gerätename`;
+      case "es":
+        return `Nombre del dispositivo`;
+      case "fr":
+        return `Nom de l'appareil`;
+      case "ja":
+        return `デバイス名`;
+      case "ko":
+        return `기기 이름`;
+      case "pt-BR":
+        return `Nome do dispositivo`;
+      case "ru":
+        return `Название устройства`;
+      case "vi":
+        return `Tên thiết bị`;
+      case "zh-Hans":
+        return `设备名称`;
+      case "zh-Hant":
+        return `裝置名稱`;
+      case "en-XA":
+        return `[Ðéṽîçé ñáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Device name‬`;
+    }
+    return `Device name`;
+  }
+  function settingsLogLinksNeverRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُقرأ بعد`;
+      case "de":
+        return `Noch nicht gelesen`;
+      case "es":
+        return `Aún sin leer`;
+      case "fr":
+        return `Pas encore lu`;
+      case "ja":
+        return `未読`;
+      case "ko":
+        return `아직 읽지 않음`;
+      case "pt-BR":
+        return `Ainda não lido`;
+      case "ru":
+        return `Ещё не читалась`;
+      case "vi":
+        return `Chưa đọc`;
+      case "zh-Hans":
+        return `尚未读取`;
+      case "zh-Hant":
+        return `尚未讀取`;
+      case "en-XA":
+        return `[Ñöţ ŕéáð ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Not read yet‬`;
+    }
+    return `Not read yet`;
+  }
+  function settingsLogLinksNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رابط سجل التشغيل جديد`;
+      case "de":
+        return `Neuer Log-Link`;
+      case "es":
+        return `Nuevo enlace de log`;
+      case "fr":
+        return `Nouveau lien de journal`;
+      case "ja":
+        return `新しいログリンク`;
+      case "ko":
+        return `새 로그 링크`;
+      case "pt-BR":
+        return `Novo link de log`;
+      case "ru":
+        return `Новая ссылка на лог`;
+      case "vi":
+        return `Liên kết nhật ký mới`;
+      case "zh-Hans":
+        return `新建日志链接`;
+      case "zh-Hant":
+        return `新增日誌連結`;
+      case "en-XA":
+        return `[Ñéŵ ļöĝ ļîñķ ~~~~]`;
+      case "ar-XB":
+        return `‮New log link‬`;
+    }
+    return `New log link`;
+  }
+  function settingsLogLinksNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد روابط سجل التشغيل بعد.`;
+      case "de":
+        return `Noch keine Log-Links.`;
+      case "es":
+        return `Aún no hay enlaces de log.`;
+      case "fr":
+        return `Aucun lien de journal pour l'instant.`;
+      case "ja":
+        return `ログリンクはまだありません。`;
+      case "ko":
+        return `로그 링크가 아직 없습니다.`;
+      case "pt-BR":
+        return `Ainda não há links de log.`;
+      case "ru":
+        return `Ссылок на лог пока нет.`;
+      case "vi":
+        return `Chưa có liên kết nhật ký.`;
+      case "zh-Hans":
+        return `还没有日志链接。`;
+      case "zh-Hant":
+        return `還沒有日誌連結。`;
+      case "en-XA":
+        return `[Ñö ļöĝ ļîñķš ýéţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮No log links yet.‬`;
+    }
+    return `No log links yet.`;
+  }
+  function settingsLogLinksRead(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر قراءة ${when}`;
+      case "de":
+        return `Zuletzt gelesen ${when}`;
+      case "es":
+        return `Última lectura ${when}`;
+      case "fr":
+        return `Dernière lecture ${when}`;
+      case "ja":
+        return `最終読み取り ${when}`;
+      case "ko":
+        return `마지막 읽음 ${when}`;
+      case "pt-BR":
+        return `Última leitura ${when}`;
+      case "ru":
+        return `Последнее чтение ${when}`;
+      case "vi":
+        return `Đọc lần cuối ${when}`;
+      case "zh-Hans":
+        return `上次读取 ${when}`;
+      case "zh-Hant":
+        return `上次讀取 ${when}`;
+      case "en-XA":
+        return `[Ļášţ ŕéáð ${when} ~~~~]`;
+      case "ar-XB":
+        return `‮Last read ‬${when}`;
+    }
+    return `Last read ${when}`;
+  }
+  function settingsLogLinksTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `روابط سجل التشغيل`;
+      case "de":
+        return `Log-Links`;
+      case "es":
+        return `Enlaces de log`;
+      case "fr":
+        return `Liens de journal`;
+      case "ja":
+        return `ログリンク`;
+      case "ko":
+        return `로그 링크`;
+      case "pt-BR":
+        return `Links de log`;
+      case "ru":
+        return `Ссылки на лог`;
+      case "vi":
+        return `Liên kết nhật ký`;
+      case "zh-Hans":
+        return `日志链接`;
+      case "zh-Hant":
+        return `日誌連結`;
+      case "en-XA":
+        return `[Ļöĝ ļîñķš ~~~]`;
+      case "ar-XB":
+        return `‮Log links‬`;
+    }
+    return `Log links`;
+  }
+  function settingsLogLinksWebViewOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.`;
+      case "de":
+        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.`;
+      case "es":
+        return `Activa la vista web en Configuración → General para crear un enlace de log.`;
+      case "fr":
+        return `Activez la vue web dans Réglages → Général pour créer un lien de journal.`;
+      case "ja":
+        return `ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。`;
+      case "ko":
+        return `로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
+      case "pt-BR":
+        return `Ative a visualização web em Ajustes → Geral para criar um link de log.`;
+      case "ru":
+        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.`;
+      case "vi":
+        return `Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.`;
+      case "zh-Hans":
+        return `在设置 → 通用中打开网页视图，才能生成日志链接。`;
+      case "zh-Hant":
+        return `在設定 → 一般中開啟網頁檢視，才能產生日誌連結。`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on the web view in Settings → General to make a log link.‬`;
+    }
+    return `Turn on the web view in Settings → General to make a log link.`;
+  }
+  function settingsLogPageEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لعرضه بعد.`;
+      case "de":
+        return `Noch nichts anzuzeigen.`;
+      case "es":
+        return `Aún no hay nada que mostrar.`;
+      case "fr":
+        return `Rien à afficher pour l'instant.`;
+      case "ja":
+        return `表示できるものはまだありません。`;
+      case "ko":
+        return `아직 표시할 내용이 없습니다.`;
+      case "pt-BR":
+        return `Nada para mostrar ainda.`;
+      case "ru":
+        return `Пока нечего показать.`;
+      case "vi":
+        return `Chưa có gì để hiển thị.`;
+      case "zh-Hans":
+        return `暂无内容。`;
+      case "zh-Hant":
+        return `尚無內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö šĥöŵ ýéţ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to show yet.‬`;
+    }
+    return `Nothing to show yet.`;
+  }
+  function settingsLogPageFilter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية`;
+      case "de":
+        return `Filter`;
+      case "es":
+        return `Filtro`;
+      case "fr":
+        return `Filtre`;
+      case "ja":
+        return `フィルタ`;
+      case "ko":
+        return `필터`;
+      case "pt-BR":
+        return `Filtro`;
+      case "ru":
+        return `Фильтр`;
+      case "vi":
+        return `Lọc`;
+      case "zh-Hans":
+        return `筛选`;
+      case "zh-Hant":
+        return `篩選`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ~~]`;
+      case "ar-XB":
+        return `‮Filter‬`;
+    }
+    return `Filter`;
+  }
+  function settingsLogPageKeys() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث`;
+      case "de":
+        return `Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste`;
+      case "es":
+        return `Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente`;
+      case "fr":
+        return `Touches : 1 conversation, 2 journal de l'hôte, / filtre, End le plus récent`;
+      case "ja":
+        return `キー: 1 会話、2 ホストログ、/ フィルタ、End 最新`;
+      case "ko":
+        return `키: 1 대화, 2 호스트 로그, / 필터, End 최신`;
+      case "pt-BR":
+        return `Teclas: 1 conversa, 2 log do host, / filtro, End mais recente`;
+      case "ru":
+        return `Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее`;
+      case "vi":
+        return `Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất`;
+      case "zh-Hans":
+        return `按键：1 对话，2 主机日志，/ 筛选，End 最新`;
+      case "zh-Hant":
+        return `按鍵：1 對話，2 主機日誌，/ 篩選，End 最新`;
+      case "en-XA":
+        return `[Ķéýš: 1 çöñṽéŕšáţîöñ, 2 ĥöšţ ļöĝ, / ƒîļţéŕ, Éñð ñéŵéšţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keys: 1 conversation, 2 host log, / filter, End newest‬`;
+    }
+    return `Keys: 1 conversation, 2 host log, / filter, End newest`;
+  }
+  function settingsLogPageKindAssistant() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد`;
+      case "de":
+        return `Antwort`;
+      case "es":
+        return `Respuesta`;
+      case "fr":
+        return `Réponse`;
+      case "ja":
+        return `返信`;
+      case "ko":
+        return `답장`;
+      case "pt-BR":
+        return `Resposta`;
+      case "ru":
+        return `Ответ`;
+      case "vi":
+        return `Phản hồi`;
+      case "zh-Hans":
+        return `回复`;
+      case "zh-Hant":
+        return `回覆`;
+      case "en-XA":
+        return `[Ŕéþļý ~~]`;
+      case "ar-XB":
+        return `‮Reply‬`;
+    }
+    return `Reply`;
+  }
+  function settingsLogPageKindCompaction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملخص`;
+      case "de":
+        return `Zusammenfassung`;
+      case "es":
+        return `Resumen`;
+      case "fr":
+        return `Résumé`;
+      case "ja":
+        return `要約`;
+      case "ko":
+        return `요약`;
+      case "pt-BR":
+        return `Resumo`;
+      case "ru":
+        return `Сводка`;
+      case "vi":
+        return `Tóm tắt`;
+      case "zh-Hans":
+        return `摘要`;
+      case "zh-Hant":
+        return `摘要`;
+      case "en-XA":
+        return `[Šûɱɱáŕý ~~~]`;
+      case "ar-XB":
+        return `‮Summary‬`;
+    }
+    return `Summary`;
+  }
+  function settingsLogPageKindContext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السياق`;
+      case "de":
+        return `Kontext`;
+      case "es":
+        return `Contexto`;
+      case "fr":
+        return `Contexte`;
+      case "ja":
+        return `コンテキスト`;
+      case "ko":
+        return `컨텍스트`;
+      case "pt-BR":
+        return `Contexto`;
+      case "ru":
+        return `Контекст`;
+      case "vi":
+        return `Ngữ cảnh`;
+      case "zh-Hans":
+        return `上下文`;
+      case "zh-Hant":
+        return `背景資訊`;
+      case "en-XA":
+        return `[Çöñţéẋţ ~~~]`;
+      case "ar-XB":
+        return `‮Context‬`;
+    }
+    return `Context`;
+  }
+  function settingsLogPageKindError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطأ`;
+      case "de":
+        return `Fehler`;
+      case "es":
+        return `Error`;
+      case "fr":
+        return `Erreur`;
+      case "ja":
+        return `エラー`;
+      case "ko":
+        return `오류`;
+      case "pt-BR":
+        return `Erro`;
+      case "ru":
+        return `Ошибка`;
+      case "vi":
+        return `Lỗi`;
+      case "zh-Hans":
+        return `错误`;
+      case "zh-Hant":
+        return `錯誤`;
+      case "en-XA":
+        return `[Éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮Error‬`;
+    }
+    return `Error`;
+  }
+  function settingsLogPageKindOp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراء`;
+      case "de":
+        return `Aktion`;
+      case "es":
+        return `Acción`;
+      case "fr":
+        return `Action`;
+      case "ja":
+        return `操作`;
+      case "ko":
+        return `동작`;
+      case "pt-BR":
+        return `Ação`;
+      case "ru":
+        return `Действие`;
+      case "vi":
+        return `Hành động`;
+      case "zh-Hans":
+        return `操作`;
+      case "zh-Hant":
+        return `動作`;
+      case "en-XA":
+        return `[Åçţîöñ ~~]`;
+      case "ar-XB":
+        return `‮Action‬`;
+    }
+    return `Action`;
+  }
+  function settingsLogPageKindTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداة`;
+      case "de":
+        return `Werkzeug`;
+      case "es":
+        return `Herramienta`;
+      case "fr":
+        return `Outil`;
+      case "ja":
+        return `ツール`;
+      case "ko":
+        return `도구`;
+      case "pt-BR":
+        return `Ferramenta`;
+      case "ru":
+        return `Инструмент`;
+      case "vi":
+        return `Công cụ`;
+      case "zh-Hans":
+        return `工具`;
+      case "zh-Hant":
+        return `工具`;
+      case "en-XA":
+        return `[Ţööļ ~~]`;
+      case "ar-XB":
+        return `‮Tool‬`;
+    }
+    return `Tool`;
+  }
+  function settingsLogPageKindUser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت`;
+      case "de":
+        return `Du`;
+      case "es":
+        return `Tú`;
+      case "fr":
+        return `Vous`;
+      case "ja":
+        return `あなた`;
+      case "ko":
+        return `나`;
+      case "pt-BR":
+        return `Você`;
+      case "ru":
+        return `Вы`;
+      case "vi":
+        return `Bạn`;
+      case "zh-Hans":
+        return `你`;
+      case "zh-Hant":
+        return `你`;
+      case "en-XA":
+        return `[Ýöû ~]`;
+      case "ar-XB":
+        return `‮You‬`;
+    }
+    return `You`;
+  }
+  function settingsLogPageLive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مباشر`;
+      case "de":
+        return `Live`;
+      case "es":
+        return `En vivo`;
+      case "fr":
+        return `En direct`;
+      case "ja":
+        return `最新`;
+      case "ko":
+        return `실시간`;
+      case "pt-BR":
+        return `Ao vivo`;
+      case "ru":
+        return `Онлайн`;
+      case "vi":
+        return `Trực tiếp`;
+      case "zh-Hans":
+        return `实时`;
+      case "zh-Hant":
+        return `即時`;
+      case "en-XA":
+        return `[Ļîṽé ~~]`;
+      case "ar-XB":
+        return `‮Live‬`;
+    }
+    return `Live`;
+  }
+  function settingsLogPageNeedsLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.`;
+      case "de":
+        return `Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.`;
+      case "es":
+        return `Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.`;
+      case "fr":
+        return `Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.`;
+      case "ja":
+        return `このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。`;
+      case "ko":
+        return `이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.`;
+      case "pt-BR":
+        return `Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.`;
+      case "ru":
+        return `Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.`;
+      case "vi":
+        return `Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.`;
+      case "zh-Hans":
+        return `此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。`;
+      case "zh-Hant":
+        return `此頁面需要日誌連結。請在 Infinitary 的設定 → 整合 → 日誌連結中產生，然後在這裡開啟。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Ṁáķé öñé îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš, ţĥéñ öþéñ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.‬`;
+    }
+    return `This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.`;
+  }
+  function settingsLogPageNoConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.`;
+      case "de":
+        return `Die Unterhaltung konnte nicht gelesen werden. Diese Version bietet sie möglicherweise nicht an.`;
+      case "es":
+        return `No se pudo leer la conversación. Puede que esta versión no la ofrezca.`;
+      case "fr":
+        return `La conversation n'a pas pu être lue. Cette version ne la propose peut-être pas.`;
+      case "ja":
+        return `会話を読み取れませんでした。このビルドでは提供されていない可能性があります。`;
+      case "ko":
+        return `대화를 읽을 수 없습니다. 이 빌드에서는 제공하지 않을 수 있습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler a conversa. Esta versão pode não oferecê-la.`;
+      case "ru":
+        return `Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.`;
+      case "vi":
+        return `Không thể đọc cuộc trò chuyện. Phiên bản này có thể không cung cấp.`;
+      case "zh-Hans":
+        return `无法读取对话。此版本可能不提供对话。`;
+      case "zh-Hant":
+        return `無法讀取對話。此版本可能不提供對話。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ çöûļð ñöţ ƀé ŕéáð. Ţĥîš ƀûîļð ɱáý ñöţ öƒƒéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation could not be read. This build may not offer it.‬`;
+    }
+    return `The conversation could not be read. This build may not offer it.`;
+  }
+  function settingsLogPageNoFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.`;
+      case "de":
+        return `Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.`;
+      case "es":
+        return `Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.`;
+      case "fr":
+        return `Cette exécution n'écrit aucun fichier de journal. Sa sortie va au terminal qui l'a lancée ou au journal de service du système.`;
+      case "ja":
+        return `この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。`;
+      case "ko":
+        return `이 실행은 로그 파일을 쓰지 않습니다. 출력은 시작한 터미널이나 시스템의 서비스 로그로 갑니다.`;
+      case "pt-BR":
+        return `Esta execução não grava arquivo de log. A saída vai para o terminal que a iniciou ou para o log de serviço do sistema.`;
+      case "ru":
+        return `Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.`;
+      case "vi":
+        return `Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.`;
+      case "zh-Hans":
+        return `此次运行不写日志文件。它的输出会进入启动它的终端，或系统的服务日志。`;
+      case "zh-Hant":
+        return `此次執行不寫日誌檔。它的輸出會進入啟動它的終端機，或系統的服務日誌。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵŕîţéš ñö ļöĝ ƒîļé. Îţš öûţþûţ ĝöéš ţö ţĥé ţéŕɱîñáļ ţĥáţ šţáŕţéð îţ öŕ ţö ţĥé šýšţéɱ'š šéŕṽîçé ļöĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run writes no log file. Its output goes to the terminal that started it or to the system's service log.‬`;
+    }
+    return `This run writes no log file. Its output goes to the terminal that started it or to the system's service log.`;
+  }
+  function settingsLogPageOffline() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير متصل`;
+      case "de":
+        return `Offline`;
+      case "es":
+        return `Sin conexión`;
+      case "fr":
+        return `Hors ligne`;
+      case "ja":
+        return `オフライン`;
+      case "ko":
+        return `오프라인`;
+      case "pt-BR":
+        return `Offline`;
+      case "ru":
+        return `Не в сети`;
+      case "vi":
+        return `Ngoại tuyến`;
+      case "zh-Hans":
+        return `离线`;
+      case "zh-Hant":
+        return `離線`;
+      case "en-XA":
+        return `[Öƒƒļîñé ~~~]`;
+      case "ar-XB":
+        return `‮Offline‬`;
+    }
+    return `Offline`;
+  }
+  function settingsLogPageOlder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الإدخالات الأقدم`;
+      case "de":
+        return `Ältere Einträge anzeigen`;
+      case "es":
+        return `Mostrar entradas anteriores`;
+      case "fr":
+        return `Afficher les entrées plus anciennes`;
+      case "ja":
+        return `古い項目を表示`;
+      case "ko":
+        return `이전 항목 보기`;
+      case "pt-BR":
+        return `Mostrar entradas mais antigas`;
+      case "ru":
+        return `Показать более ранние записи`;
+      case "vi":
+        return `Hiện các mục cũ hơn`;
+      case "zh-Hans":
+        return `显示更早的条目`;
+      case "zh-Hant":
+        return `顯示較早的項目`;
+      case "en-XA":
+        return `[Šĥöŵ öļðéŕ éñţŕîéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show older entries‬`;
+    }
+    return `Show older entries`;
+  }
+  function settingsLogPageTabConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحادثة`;
+      case "de":
+        return `Unterhaltung`;
+      case "es":
+        return `Conversación`;
+      case "fr":
+        return `Conversation`;
+      case "ja":
+        return `会話`;
+      case "ko":
+        return `대화`;
+      case "pt-BR":
+        return `Conversa`;
+      case "ru":
+        return `Разговор`;
+      case "vi":
+        return `Cuộc trò chuyện`;
+      case "zh-Hans":
+        return `对话`;
+      case "zh-Hant":
+        return `對話`;
+      case "en-XA":
+        return `[Çöñṽéŕšáţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Conversation‬`;
+    }
+    return `Conversation`;
+  }
+  function settingsLogPageTabHost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل التشغيل المضيف`;
+      case "de":
+        return `Host-Log`;
+      case "es":
+        return `Log del equipo`;
+      case "fr":
+        return `Journal de l'hôte`;
+      case "ja":
+        return `ホストログ`;
+      case "ko":
+        return `호스트 로그`;
+      case "pt-BR":
+        return `Log do host`;
+      case "ru":
+        return `Лог хоста`;
+      case "vi":
+        return `Nhật ký máy chủ`;
+      case "zh-Hans":
+        return `主机日志`;
+      case "zh-Hant":
+        return `主機日誌`;
+      case "en-XA":
+        return `[Ĥöšţ ļöĝ ~~~]`;
+      case "ar-XB":
+        return `‮Host log‬`;
+    }
+    return `Host log`;
+  }
+  function settingsLogPageTiming() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أسطر التوقيت`;
+      case "de":
+        return `Zeitzeilen anzeigen`;
+      case "es":
+        return `Mostrar líneas de tiempo`;
+      case "fr":
+        return `Afficher les lignes de minutage`;
+      case "ja":
+        return `タイミング行を表示`;
+      case "ko":
+        return `타이밍 줄 표시`;
+      case "pt-BR":
+        return `Mostrar linhas de tempo`;
+      case "ru":
+        return `Показать строки времени`;
+      case "vi":
+        return `Hiện các dòng thời gian`;
+      case "zh-Hans":
+        return `显示计时行`;
+      case "zh-Hant":
+        return `顯示計時行`;
+      case "en-XA":
+        return `[Šĥöŵ ţîɱîñĝ ļîñéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show timing lines‬`;
+    }
+    return `Show timing lines`;
+  }
+  function settingsLogPageTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل التشغيل نائب القبطان`;
+      case "de":
+        return `Log des ersten Offiziers`;
+      case "es":
+        return `Log del primer oficial`;
+      case "fr":
+        return `Journal du second`;
+      case "ja":
+        return `一等航海士のログ`;
+      case "ko":
+        return `일등항해사 로그`;
+      case "pt-BR":
+        return `Log do imediato`;
+      case "ru":
+        return `Лог старпома`;
+      case "vi":
+        return `Nhật ký của thuyền phó`;
+      case "zh-Hans":
+        return `大副日志`;
+      case "zh-Hant":
+        return `大副日誌`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ļöĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮First mate log‬`;
+    }
+    return `First mate log`;
+  }
+  function settingsLogPageUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ملف السجل.`;
+      case "de":
+        return `Die Log-Datei konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer el archivo de log.`;
+      case "fr":
+        return `Le fichier de journal n'a pas pu être lu.`;
+      case "ja":
+        return `ログファイルを読み取れませんでした。`;
+      case "ko":
+        return `로그 파일을 읽을 수 없습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler o arquivo de log.`;
+      case "ru":
+        return `Не удалось прочитать файл лога.`;
+      case "vi":
+        return `Không đọc được tệp nhật ký.`;
+      case "zh-Hans":
+        return `无法读取日志文件。`;
+      case "zh-Hant":
+        return `無法讀取日誌檔。`;
+      case "en-XA":
+        return `[Ţĥé ļöĝ ƒîļé çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The log file could not be read.‬`;
+    }
+    return `The log file could not be read.`;
+  }
   function settingsMenuPaused() {
     switch (currentLanguage()) {
       case "ar":
@@ -213937,6 +215056,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLocalSeatModelLabel,
     settingsLocalSeatRun,
     settingsLocalSeatSaveFailed,
+    settingsLogLinksCancel,
+    settingsLogLinksCopied,
+    settingsLogLinksEnd,
+    settingsLogLinksEndFor,
+    settingsLogLinksFailed,
+    settingsLogLinksIntro,
+    settingsLogLinksMade,
+    settingsLogLinksMake,
+    settingsLogLinksName,
+    settingsLogLinksNeverRead,
+    settingsLogLinksNew,
+    settingsLogLinksNone,
+    settingsLogLinksRead,
+    settingsLogLinksTitle,
+    settingsLogLinksWebViewOff,
+    settingsLogPageEmpty,
+    settingsLogPageFilter,
+    settingsLogPageKeys,
+    settingsLogPageKindAssistant,
+    settingsLogPageKindCompaction,
+    settingsLogPageKindContext,
+    settingsLogPageKindError,
+    settingsLogPageKindOp,
+    settingsLogPageKindTool,
+    settingsLogPageKindUser,
+    settingsLogPageLive,
+    settingsLogPageNeedsLink,
+    settingsLogPageNoConversation,
+    settingsLogPageNoFile,
+    settingsLogPageOffline,
+    settingsLogPageOlder,
+    settingsLogPageTabConversation,
+    settingsLogPageTabHost,
+    settingsLogPageTiming,
+    settingsLogPageTitle,
+    settingsLogPageUnreadable,
     settingsMenuPaused,
     settingsModelsAutomaticChoice,
     settingsModelsDormantPins,
@@ -219980,6 +221135,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLocalSeatModelLabel": [],
     "settingsLocalSeatRun": [],
     "settingsLocalSeatSaveFailed": [],
+    "settingsLogLinksCancel": [],
+    "settingsLogLinksCopied": [],
+    "settingsLogLinksEnd": [],
+    "settingsLogLinksEndFor": ["name"],
+    "settingsLogLinksFailed": [],
+    "settingsLogLinksIntro": [],
+    "settingsLogLinksMade": ["when"],
+    "settingsLogLinksMake": [],
+    "settingsLogLinksName": [],
+    "settingsLogLinksNeverRead": [],
+    "settingsLogLinksNew": [],
+    "settingsLogLinksNone": [],
+    "settingsLogLinksRead": ["when"],
+    "settingsLogLinksTitle": [],
+    "settingsLogLinksWebViewOff": [],
+    "settingsLogPageEmpty": [],
+    "settingsLogPageFilter": [],
+    "settingsLogPageKeys": [],
+    "settingsLogPageKindAssistant": [],
+    "settingsLogPageKindCompaction": [],
+    "settingsLogPageKindContext": [],
+    "settingsLogPageKindError": [],
+    "settingsLogPageKindOp": [],
+    "settingsLogPageKindTool": [],
+    "settingsLogPageKindUser": [],
+    "settingsLogPageLive": [],
+    "settingsLogPageNeedsLink": [],
+    "settingsLogPageNoConversation": [],
+    "settingsLogPageNoFile": [],
+    "settingsLogPageOffline": [],
+    "settingsLogPageOlder": [],
+    "settingsLogPageTabConversation": [],
+    "settingsLogPageTabHost": [],
+    "settingsLogPageTiming": [],
+    "settingsLogPageTitle": [],
+    "settingsLogPageUnreadable": [],
     "settingsMenuPaused": [],
     "settingsModelsAutomaticChoice": [],
     "settingsModelsDormantPins": [],
@@ -245498,7 +246689,7 @@ ${startersHtml()}`;
       args: noArgs,
       toRequest: () => [],
       invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2e3 },
-      description: "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md)."
+      description: "Every agent session Observe lists (development, alpha and fork builds; docs/dev-observe.md)."
     }),
     "observe.session": entry({
       channel: "inf:observe:detail",

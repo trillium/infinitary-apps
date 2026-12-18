@@ -162,6 +162,29 @@ To read them, send the run's token as a bearer:
 `?refresh=1` first asks every open page, with a `logs-wanted` frame, to send again what it still holds, and waits under a second, so a line the rate limit dropped can still be read.
 It answers `401` without the token, and sets no CORS header, so a page of another site cannot read it.
 
+## The log page
+
+`/log` on the same listener shows the first mate's conversation and the host log to a device the person has made a log link for, so the fork's own log reads in a browser (`docs/dev-observe.md`).
+It answers only while the web view is on, behind the same peer, Host and Origin checks as every other route, and takes `GET` only (`405` otherwise).
+
+- **The link.**
+  Settings, Integrations, Log links lists each device with when its link was made and last read, and **End link**; **New log link** names a device (40 characters at most) and copies `http://<computer>:<port>/log#key=<key>` once.
+  The computer that keeps the links builds the whole address from its own web view (`HostCapabilities.webViewPage`, `changeLogLinks`), so a link made from any window, a paired view or a home window showing another kept first mate opens on the computer that holds it; with that web view off the section says so and makes no link.
+  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
+  A link comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
+- **The page.**
+  `/log` is a static page (`src/renderer/src/logPage`, built as `log.html`) with Conversation and Host log tabs, a filter, the newest line at the bottom and a Live dot; keys `1`, `2`, `/` and `End`.
+  It keeps the key in that browser's local storage, removes it from the address bar and sends it only as `Authorization: Bearer <key>`; a `401` makes it forget the key.
+- **The reads.**
+  `/log/api/conversation` (`before` cursor, `limit` up to 500, 200 by default) answers the newest entries of the first mate's conversation through `ObserveService`'s detail read, with its parsers and redaction, polled every 2 seconds while the tab is visible; the page redraws its rows only when an answer differs from what it shows, so a selection or a find-in-page highlight stays.
+  `/log/api/host` (`lines` up to 5,000, `timing` 0 or 1) reads the end of the run's log, at most 2 MiB: the file the login agent names, else the session agent's, else the data folder's `run.log` (`runLogFile`).
+  When there is no file, or it cannot be read, the answer says so as a typed note (`no-file`, `unreadable`) and the page draws it in the browser's language.
+  Lines are cut at 2,000 characters, `[ticker]` timing lines are hidden unless `timing=1`, and each goes through `redactObserveText` and `redactLogText`.
+- **Refusals.**
+  No key, a wrong key and an ended key all get the same `401`; no response sets a CORS header, and every response is `Cache-Control: no-store`.
+- The redaction hides credentials and the system prompt and keeps the person's own words, card text, task titles and paths, so a link is the privacy boundary: make one only for a device that may read all of it.
+  The page never touches Tailscale Serve or Funnel; it is reachable where the web view is.
+
 ## Commands
 
 A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).

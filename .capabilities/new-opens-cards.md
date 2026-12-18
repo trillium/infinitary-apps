@@ -1,7 +1,7 @@
 # "N new" beside the count of cards opens the new cards
 
 - Status: kept (compared with upstream main; upstream draws a plain count there)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `23bf52140`
 - Upstream change: none
 
 ## What

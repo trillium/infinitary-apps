@@ -639,7 +639,8 @@ export function createApi(
           invoke("inf:settings:dictation:set", setting),
         ),
       onHats: (listener) => subscribe("inf:settings:hats", listener),
-      getHats: () => invoke("inf:settings:hats:get"),
+      getHats: () =>
+        readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),

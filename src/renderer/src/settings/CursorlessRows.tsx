@@ -8,7 +8,7 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { Switch } from "../design";
-import { refusalWords, saveHats, useHats } from "../hats/hatsState";
+import { saveHats, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
@@ -138,7 +138,9 @@ export function CursorlessRows() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const write = (next: HatsSettings) => {
     setSaveError(null);
-    void saveHats(next).catch((error: unknown) => setSaveError(refusalWords(error)));
+    void saveHats(next).catch((error: unknown) =>
+      setSaveError(error instanceof Error ? error.message : String(error)),
+    );
   };
   const off = !read || !settings.enabled;
   return (

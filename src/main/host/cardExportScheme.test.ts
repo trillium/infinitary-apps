@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   buildExportedCard,
@@ -11,6 +13,14 @@ import { clientCopyStyle } from "./clientCopyStyle";
  * the display's scheme (docs/card-export.md); this reads the app's own look,
  * which the core's tests cannot import.
  */
+/** The first `--bg-0` of the tokens is the dark theme's, the second the light theme's. */
+const [DARK, LIGHT] = [
+  ...readFileSync(
+    join(process.cwd(), "src/renderer/src/design/tokens/colors.css"),
+    "utf8",
+  ).matchAll(/--bg-0:\s*(#[0-9a-f]{6})/gi),
+].map((found) => found[1] as string);
+
 const FONT = "@font-face{font-family:Test;src:url(data:font/woff2;base64,AAAA)}";
 
 describe("following the display's scheme", () => {
@@ -18,14 +28,14 @@ describe("following the display's scheme", () => {
 
   it("moves the light tokens under the display's light scheme and leaves dark the default", () => {
     const followed = followDisplayScheme(style);
-    expect(style).toContain('[data-theme="light"] {\n  --bg-0: #eef1f7;');
+    expect(style).toContain(`[data-theme="light"] {\n  --bg-0: ${LIGHT};`);
     // No rule of the light theme still waits for a theme attribute no script of the page sets.
     expect(followed).not.toMatch(/\[data-theme="light"\]\s*\{\s*--bg-0/);
     expect(followed).not.toContain(':root[data-theme="light"] [data-inf-theme');
     const light = /@media \(prefers-color-scheme: light\)\{([\s\S]*)\}$/.exec(followed)?.[1] ?? "";
-    expect(light).toContain("--bg-0: #eef1f7");
+    expect(light).toContain(`--bg-0: ${LIGHT}`);
     expect(light).toContain("color-scheme: light");
-    expect(followed).toContain("--bg-0: #05070d");
+    expect(followed).toContain(`--bg-0: ${DARK}`);
     expect(followed).toContain(
       '@media (prefers-color-scheme: light){[data-inf-theme="dark"]{display:none}}',
     );

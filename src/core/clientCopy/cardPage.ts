@@ -1,11 +1,18 @@
-import { createHash } from "node:crypto";
-import type { Card, CardAuthor } from "@shared/cards";
+import type { Card } from "@shared/cards";
+import type { CLIENT_COPY_AUTHORS } from "@shared/clientCopy";
 import { currentLanguage } from "@shared/i18n/current";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { z } from "zod";
 import { inlinePictures } from "./projection";
-import { escapeAttribute, escapeText, frameDocument, SIZE_SCRIPT } from "./render";
+import {
+  cardFrame,
+  escapeAttribute,
+  escapeText,
+  frameDocument,
+  pagePolicy,
+  SIZE_SCRIPT,
+} from "./render";
 
 /**
  * One card as a self-contained page (docs/card-export.md): its title and
@@ -18,14 +25,15 @@ import { escapeAttribute, escapeText, frameDocument, SIZE_SCRIPT } from "./rende
 
 export const exportedCardSchema = z.strictObject({
   title: z.string(),
-  sender: z.enum(["firstmate", "crewmate", "host"]),
+  sender: z.enum(["firstmate", "crewmate"]),
   body: z.string(),
   actions: z.array(z.strictObject({ label: z.string(), default: z.boolean() })),
 });
 export type ExportedCard = z.infer<typeof exportedCardSchema>;
 
 /** What the builder reads of a card, open or closed: the fields every shape of a card shares. */
-export type CardToExport = Pick<Card, "title" | "body" | "author"> & {
+export type CardToExport = Pick<Card, "title" | "body"> & {
+  author: (typeof CLIENT_COPY_AUTHORS)[number];
   taskId?: string | undefined;
   actions: readonly { label: string; default?: boolean | undefined }[];
 };
@@ -45,10 +53,9 @@ export function buildExportedCard(
   });
 }
 
-const SENDER_WORDS: Record<CardAuthor, () => string> = {
+const SENDER_WORDS: Record<ExportedCard["sender"], () => string> = {
   firstmate: m.cardExportFromFirstmate,
   crewmate: m.cardExportFromCrewmate,
-  host: m.cardExportFromHost,
 };
 
 /**
@@ -88,11 +95,7 @@ export function renderCardPage(
 ): string {
   const language = currentLanguage();
   const style = `${options.fonts}\n${followDisplayScheme(options.style)}`;
-  const scriptHash = createHash("sha256").update(SIZE_SCRIPT).digest("base64");
-  const policy =
-    `default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; frame-src about:; ` +
-    // i18n-exempt: a policy, not words
-    `script-src 'sha256-${scriptHash}'`;
+  const policy = pagePolicy(true);
   // i18n-exempt: a stylesheet, not words
   const pageStyle = `${style}
 body{margin:0;padding:2rem 1rem;background:var(--bg-0);color:var(--fg-1)}
@@ -122,9 +125,7 @@ iframe.card-body{width:100%;min-height:6rem;border:0;display:block}
     `<title>${escapeText(card.title)}</title><style>${pageStyle}</style></head>` +
     `<body><main><h1>${escapeText(card.title)}</h1>` +
     `<p class="sender">${escapeText(SENDER_WORDS[card.sender]())}</p>` +
-    `<iframe class="card-body" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" ` +
-    // i18n-exempt: markup, not words
-    `title="${escapeAttribute(card.title)}" srcdoc="${escapeAttribute(frameDocument(card.body, style, language, true))}"></iframe>` +
+    cardFrame(card.title, frameDocument(card.body, style, language, true)) +
     `${choices}</main><script>${SIZE_SCRIPT}</script></body></html>\n`
   );
 }

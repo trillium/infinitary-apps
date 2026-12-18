@@ -99,13 +99,47 @@ describe.each([
     expect(border(buttons[1] as HTMLElement)).not.toBe(border(buttons[0] as HTMLElement));
   });
 
-  test("loads nothing past the file itself", async () => {
-    const pageDocument = await openPage({ ...CARD, closed: true }, scheme);
-    const requests = (pageDocument.defaultView as Window).performance
-      .getEntriesByType("resource")
-      .map((entry) => entry.name)
-      .filter((name) => !name.startsWith("data:"));
-    expect(requests).toEqual([]);
+  test("loads nothing past the file itself, in the page or in the card's frame", async () => {
+    // The body asks for a remote picture. The policies of the page and of its frame must refuse a
+    // remote picture and a remote typeface, which a violation report shows: a request that fails
+    // on its own (an unreachable host) reports nothing.
+    const remote = "https://remote.invalid/picture.png";
+    const pageDocument = await openPage(
+      { ...CARD, closed: true, body: `${CARD.body}<p><img src="${remote}" alt="Remote"></p>` },
+      scheme,
+    );
+    const frame = pageDocument.querySelector<HTMLIFrameElement>("iframe.card-body");
+    const body = frame?.contentDocument;
+    if (!frame || !body) throw new Error("The page drew no frame for the card's body");
+
+    const blocked = (document: Document, directive: string, make: () => Element) =>
+      new Promise<string>((done) => {
+        document.addEventListener(
+          "securitypolicyviolation",
+          (event) => done(event.violatedDirective),
+          {
+            once: true,
+          },
+        );
+        document.head.append(make());
+        setTimeout(() => done(`nothing blocked ${directive}`), 3000);
+      });
+    const picture = (view: Document) => () => {
+      const image = view.createElement("img");
+      image.src = "https://remote.invalid/later.png";
+      return image;
+    };
+    const face = (view: Document) => () => {
+      const style = view.createElement("style");
+      style.textContent =
+        "@font-face{font-family:Late;src:url(https://remote.invalid/late.woff2)}body{font-family:Late}";
+      return style;
+    };
+    expect(await blocked(body, "img-src", picture(body))).toMatch(/^img-src|^default-src/);
+    expect(await blocked(pageDocument, "img-src", picture(pageDocument))).toMatch(
+      /^img-src|^default-src/,
+    );
+    expect(await blocked(body, "font-src", face(body))).toMatch(/^font-src|^default-src/);
   });
 });
 

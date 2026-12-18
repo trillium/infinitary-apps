@@ -5,9 +5,10 @@ It shares the client copy's renderer (`docs/client-copy.md`) and its refusals; i
 
 ## The command
 
-`infinitary-card-axi export <card id> --out <file>.html` writes the page and answers `Wrote card <id> as one page to <path>.` The first mate has the same thing as the `export_card` tool, writing inside its own folder.
-Every crewmate has it, on this Mac and on a computer that runs work ("On a computer that runs work" below).
-The command resolves a relative `--out` against the folder its shell is in, so the tool receives an absolute path; the host never learns the shell's folder.
+`infinitary-card-axi export <card id> --out <file>.html` writes the page and answers `Wrote card <id> as one page to <path>.` The first mate has the same thing as the `export_card` tool, writing inside its own folder; that file stays there until a crewmate is handed its path, since the first mate cannot open, attach or move it.
+Every crewmate except an unsafe data reader has it, on this Mac and on a computer that runs work ("On a computer that runs work" below); a reader reads no card and writes no file (`docs/agents-reach.md`).
+The command resolves a relative `--out` against the folder its shell is in and sends that folder with it (the tool's optional `folder`, set by the command, which the registry names as the verb's `shellFolder`), so the file is bounded by the shell's folder, as the client copy's is, and the host never has to learn it.
+The tool form, which has no shell, bounds the file by the agent's working folder.
 `export_card`'s description is the one home of the rules the agent reads, and names no display product or setup.
 
 ## What the page holds
@@ -15,13 +16,14 @@ The command resolves a relative `--out` against the folder its shell is in, so t
 | Part | Source |
 | --- | --- |
 | Heading | the card's title |
-| Sender line | the card's author as catalog words: a crewmate, the first mate or Infinitary |
+| Sender line | the card's author as catalog words: a crewmate or the first mate |
 | Body | drawn by the client copy's renderer (`src/core/clientCopy/render.ts`) in a sandboxed frame that runs nothing, with the app's own look (`HostCapabilities.clientCopyStyle`) |
 | Pictures | inlined as `data:` addresses (`inlinePictures`, `src/core/clientCopy/projection.ts`) |
 | Diagrams | the stored drawings, as they are |
 | Buttons | each label, the card's default marked and a catalog line saying to answer in Infinitary; no press does anything |
 
 A closed card is drawn as the captain last saw it (`CardStore.past`).
+Only a card the first mate or a crewmate wrote is exported: a card the host raised (a secret, account, integration or forge approval) carries paths, account labels and call inputs, so it is refused, as the client copy leaves host cards out (`CLIENT_COPY_AUTHORS`).
 The page is one strict schema (`exportedCardSchema`, `src/core/clientCopy/cardPage.ts`): a field it does not name cannot be in it.
 It never holds the thread, the captain's typed answers, paths, models, places or accounts, and which button was chosen is not marked.
 The page carries the app's font faces as `data:` addresses (`HostCapabilities.clientCopyFonts`, `src/main/host/clientCopyFonts.ts`), follows the display's light or dark scheme with no script (`followDisplayScheme`), and loads nothing: its policy names only `data:` pictures and faces, inline styles and the one pinned script that sizes the frame.
@@ -29,17 +31,21 @@ The page carries the app's font faces as `data:` addresses (`HostCapabilities.cl
 ## Refusals
 
 The file lands inside the folder the shell was in, with the client copy's refusals (`targetOf`, `src/core/clientCopy/export.ts`): a name that is not `.html`, a path out of the folder or through a link out of it, a missing folder, and a target that is not a plain file.
-These are checked before the home is asked.
-An unknown card id is refused by id, and a page over `CARD_EXPORT_PAGE_MAX_CHARS` (`src/shared/cardExport.ts`) is refused at the home.
+These are checked before the home is asked and again when the page is written, through the client copy's own write (`writeClientCopyFile`), since the ask can be a long wait for a remote home.
+The refusal says the folder the shell is in for the command, and the working folder for the tool.
+An unknown card id is refused by id, and a page over `CLIENT_COPY_PAGE_MAX_CHARS` (`src/shared/work.ts`) is refused at the home.
 
 ## On a computer that runs work
 
 The work request `inf:work:export-card` (`WORK_TOOL_REQUESTS`, `src/shared/workTools.ts`; the contract change `card-export`) carries only the card's id; the home draws the page and the computer writes it into the crewmate's folder.
 A home without the change leaves the tool unserved there.
-Any card id the home holds can be exported by any task.
+Any card id the home holds, except a host card, can be exported by a task that has the tool.
 
 ## Tests
 
-- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards, the strict schema, sender words, pictures, the page's policy, the scheme rewrite on the real look, the refusals and what the work request carries.
+- `src/core/clientCopy/cardExport.test.ts`: the never-list on open and closed cards with a path, an account label, a file path and a step seeded in real fields, the strict schema, sender words, the refusal of a host card, a stored diagram, pictures, the page's policy, the refusals, a link swapped in during the ask, the tool's two bounds, and what the work request carries.
+- `src/main/host/cardExportScheme.test.ts`: the scheme rewrite on the app's real look.
 - `src/main/host/fontFacesAsData.test.ts`: every face of the design system's stylesheet comes out as a `data:` address.
-- `tests/browser/card-export-page.test.ts`: the page drawn 1436 px wide in light and in dark, with its typefaces loaded, its default marked and nothing fetched.
+- `src/core/axi/appToolPositional.test.ts`: the export verb's argument, the file resolved against the shell's folder, and that folder sent as the bound.
+- `src/core/orchestrator/crewToolHooks.test.ts`: a crewmate has the tool and an unsafe data reader does not.
+- `tests/browser/card-export-page.test.ts`: the page drawn 1436 px wide in light and in dark, with its typefaces loaded, its default marked, and the policies of the page and of its frame refusing a remote picture and a remote typeface.

@@ -30,6 +30,8 @@ export type AppToolVerbDef = {
    * path, since the host that runs the tool does not know where the shell stands.
    */
   readonly paths?: readonly string[];
+  /** The field that takes the shell's folder, so the tool bounds the paths by it rather than by the task's working copy. */
+  readonly shellFolder?: string;
 };
 
 export type AppToolCommandDef = {
@@ -69,6 +71,7 @@ export const APP_TOOL_COMMANDS = [
         does: "export one card as a page",
         positional: "card_id",
         paths: ["out"],
+        shellFolder: "folder",
       },
       { verb: "reply", tool: "reply", does: "reply in card threads" },
       { verb: "revise-action", tool: "revise_required_action", does: "revise required actions" },

@@ -769,7 +769,6 @@
 "cardExportDefault" = "مقترح";
 "cardExportFromCrewmate" = "من فرد من الطاقم";
 "cardExportFromFirstmate" = "من نائب القبطان";
-"cardExportFromHost" = "من Infinitary";
 "cardFileInChange" = "ضمن التغيير";
 "cardFileInFolder" = "حُفظ في المجلد %1$@";
 "cardFileLabel" = "ملف";

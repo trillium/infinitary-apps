@@ -37,10 +37,11 @@ const parse = (argv: string[], cwd = "/work/folder") =>
   );
 
 describe("export <card id> --out <file>", () => {
-  it("takes the card id as the argument and the file against the shell's folder", () => {
+  it("takes the card id as the argument, the file against the shell's folder and that folder as the bound", () => {
     expect(parse(["card-1", "--out", "page.html"])).toEqual({
       card_id: "card-1",
       out: join("/work/folder", "page.html"),
+      folder: "/work/folder",
     });
   });
 
@@ -48,6 +49,7 @@ describe("export <card id> --out <file>", () => {
     expect(parse(["--card-id", "card-1", "--out", "/elsewhere/page.html"])).toEqual({
       card_id: "card-1",
       out: "/elsewhere/page.html",
+      folder: "/work/folder",
     });
   });
 

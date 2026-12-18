@@ -1011,7 +1011,6 @@
     <string name="cardExportDefault">Предложено</string>
     <string name="cardExportFromCrewmate">От члена экипажа</string>
     <string name="cardExportFromFirstmate">От старпома</string>
-    <string name="cardExportFromHost">От Infinitary</string>
     <string name="cardFileInChange">в изменении</string>
     <string name="cardFileInFolder">сохранён в папке %1$s</string>
     <string name="cardFileLabel">Файл</string>

@@ -29422,37 +29422,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `From the first mate`;
   }
-  function cardExportFromHost() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `من Infinitary`;
-      case "de":
-        return `Von Infinitary`;
-      case "es":
-        return `De Infinitary`;
-      case "fr":
-        return `D’Infinitary`;
-      case "ja":
-        return `Infinitary から`;
-      case "ko":
-        return `Infinitary가 보냄`;
-      case "pt-BR":
-        return `Do Infinitary`;
-      case "ru":
-        return `От Infinitary`;
-      case "vi":
-        return `Từ Infinitary`;
-      case "zh-Hans":
-        return `来自 Infinitary`;
-      case "zh-Hant":
-        return `來自 Infinitary`;
-      case "en-XA":
-        return `[Ƒŕöɱ Îñƒîñîţáŕý ~~~~~]`;
-      case "ar-XB":
-        return `‮From Infinitary‬`;
-    }
-    return `From Infinitary`;
-  }
   function cardFileInChange() {
     switch (currentLanguage()) {
       case "ar":
@@ -210473,7 +210442,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardExportDefault,
     cardExportFromCrewmate,
     cardExportFromFirstmate,
-    cardExportFromHost,
     cardFileInChange,
     cardFileInFolder,
     cardFileLabel,
@@ -216517,7 +216485,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardExportDefault": [],
     "cardExportFromCrewmate": [],
     "cardExportFromFirstmate": [],
-    "cardExportFromHost": [],
     "cardFileInChange": [],
     "cardFileInFolder": ["folder"],
     "cardFileLabel": [],

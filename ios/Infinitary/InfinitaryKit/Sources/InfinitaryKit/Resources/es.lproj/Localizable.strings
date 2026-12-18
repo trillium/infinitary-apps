@@ -769,7 +769,6 @@
 "cardExportDefault" = "Sugerido";
 "cardExportFromCrewmate" = "De un tripulante";
 "cardExportFromFirstmate" = "Del primer oficial";
-"cardExportFromHost" = "De Infinitary";
 "cardFileInChange" = "en el cambio";
 "cardFileInFolder" = "guardado en la carpeta %1$@";
 "cardFileLabel" = "Archivo";

@@ -769,7 +769,6 @@
 "cardExportDefault" = "おすすめ";
 "cardExportFromCrewmate" = "乗組員から";
 "cardExportFromFirstmate" = "一等航海士から";
-"cardExportFromHost" = "Infinitary から";
 "cardFileInChange" = "変更に含まれる";
 "cardFileInFolder" = "フォルダ %1$@ に保存しました";
 "cardFileLabel" = "ファイル";

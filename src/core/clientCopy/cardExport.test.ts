@@ -1,4 +1,11 @@
-import { mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  rmdirSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { exportCardInputSchema } from "@shared/cardExport";
@@ -6,6 +13,8 @@ import type { CardAnswer } from "@shared/cards";
 import { WORK_TOOL_REQUESTS } from "@shared/workTools";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { createExportCardTool } from "../pi/cardTool";
+import { piToolOf } from "../pi/toolSpec";
 import { CardStore } from "../storage/cardStore";
 import { openInMemoryDatabase } from "../storage/db";
 import { cardExport, exportCardTo } from "./cardExport";
@@ -26,6 +35,9 @@ const SECRETS = {
   thread: "thread-line-secret",
   written: "the captain's own written-in words",
   path: "/Users/secret/worktrees/portage",
+  account: "work-account@secret.example",
+  file: "/Users/secret/evidence/proof-secret.txt",
+  step: "/Users/secret/bin/secret-step",
 };
 
 const STYLE = ':root{--bg-0:#05070d}\n[data-theme="light"]{--bg-0:#eef1f7}';
@@ -52,10 +64,31 @@ function put(
     author: "crewmate",
     priority: 0,
     title: `Pick the layout for ${id}`,
-    meta: SECRETS.meta,
+    meta: `${SECRETS.meta} ${SECRETS.path} ${SECRETS.account}`,
     model: SECRETS.model,
     place: SECRETS.place,
-    body: `<p>Two layouts.</p><p>${SECRETS.path}</p>`.replace(SECRETS.path, "Drawn below."),
+    files: [
+      {
+        id: "f1",
+        name: "proof.txt",
+        bytes: 10,
+        sha256: "a".repeat(64),
+        path: SECRETS.file,
+      },
+    ],
+    requiredActions: [
+      {
+        id: "run-it",
+        target: "this-mac",
+        title: "Run the step",
+        consequence: "It changes things.",
+        instructions: [SECRETS.step],
+        criterion: "It ran.",
+        prerequisites: [],
+        completion: { kind: "manual", label: "Done" },
+      },
+    ],
+    body: "<p>Two layouts.</p><p>Drawn below.</p>",
     actions: [
       { id: "stacked", label: "Stacked form" },
       { id: "side", label: "Side by side", default: true },
@@ -108,8 +141,33 @@ describe("one card's page", () => {
     expect(exportedCardSchema.safeParse({ ...base, sender: "captain" }).success).toBe(false);
   });
 
+  it("refuses a card the host raised, whose body may hold paths, accounts and call inputs", () => {
+    const { cards, page } = setup();
+    put(cards, "approval", {
+      author: "host",
+      body: `<p>Allow ${SECRETS.account} to run ${SECRETS.path}?</p>`,
+    });
+    cards.resolve("approval", "side");
+    for (const id of ["approval"]) {
+      const made = page.page({ cardId: id });
+      expect(made.html).toBeUndefined();
+      expect(made.refused).toBe("refused");
+      expect(made.text).toBe("Only a card the first mate or a crewmate wrote can be exported.");
+    }
+  });
+
+  it("draws a stored diagram as it was stored", () => {
+    const { cards, page } = setup();
+    const drawing = '<svg viewBox="0 0 10 10"><rect width="4" height="4"/></svg>';
+    put(cards, "flow", { body: `<figure aria-label="Flow">${drawing}</figure>` });
+    const html = page.page({ cardId: "flow" }).html ?? "";
+    const frame = /srcdoc="([^"]*)"/.exec(html)?.[1] ?? "";
+    const body = frame.replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+    expect(body).toContain(drawing);
+  });
+
   it("names the sender in words for each author and shows no buttons for a note", () => {
-    const note = (sender: "firstmate" | "crewmate" | "host") =>
+    const note = (sender: "firstmate" | "crewmate") =>
       renderCardPage(
         buildExportedCard(
           { title: "Heads up", body: "<p>b</p>", author: sender, actions: [] },
@@ -118,7 +176,6 @@ describe("one card's page", () => {
         { style: "", fonts: "" },
       );
     expect(note("firstmate")).toContain("From the first mate");
-    expect(note("host")).toContain("From Infinitary");
     expect(note("crewmate")).not.toContain("open this card in Infinitary");
   });
 
@@ -209,5 +266,50 @@ describe("the work request for a computer that runs work", () => {
     ]);
     expect(wire.input).toEqual({ cardId: "c1" });
     expect(exportCardInputSchema.safeParse({ cardId: "" }).success).toBe(false);
+  });
+});
+
+describe("the folder the tool writes inside", () => {
+  const run = async (params: Record<string, string>, cwd: string) => {
+    const tool = piToolOf(
+      createExportCardTool(() => ({ html: "<p>page</p>" }), cwd),
+    ) as unknown as {
+      execute(id: string, params: unknown): Promise<{ content: { text: string }[] }>;
+    };
+    return tool.execute("call", params);
+  };
+
+  it("bounds the file by the shell's folder when the command names it, wherever the working copy is", async () => {
+    const working = realpathSync(scratchDir("card-export-working-"));
+    const shell = realpathSync(scratchDir("card-export-shell-"));
+    const done = await run(
+      { card_id: "c1", out: join(shell, "page.html"), folder: shell },
+      working,
+    );
+    expect(done.content[0]?.text).toBe(`Wrote card c1 as one page to ${join(shell, "page.html")}.`);
+    expect(readFileSync(join(shell, "page.html"), "utf8")).toBe("<p>page</p>");
+  });
+
+  it("refuses a file outside the working folder when no shell is named, in words that name that folder", async () => {
+    const working = realpathSync(scratchDir("card-export-working-"));
+    const elsewhere = realpathSync(scratchDir("card-export-elsewhere-"));
+    await expect(
+      run({ card_id: "c1", out: join(elsewhere, "page.html") }, working),
+    ).rejects.toThrow("Write the copy inside your working folder.");
+  });
+
+  it("writes through a link swapped in while the home was asked, never outside the folder", async () => {
+    const shell = realpathSync(scratchDir("card-export-swap-"));
+    const outside = realpathSync(scratchDir("card-export-outside-"));
+    mkdirSync(join(shell, "swapped"));
+    const slow = async () => {
+      rmdirSync(join(shell, "swapped"));
+      symlinkSync(outside, join(shell, "swapped"));
+      return { html: "<p>page</p>" };
+    };
+    await expect(
+      exportCardTo(slow, { cardId: "c1", out: join(shell, "swapped", "page.html") }, shell),
+    ).rejects.toThrow();
+    expect(() => readFileSync(join(outside, "page.html"))).toThrow();
   });
 });

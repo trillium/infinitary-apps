@@ -157,7 +157,7 @@ describe("CardList snoozed row", () => {
       snoozedUntil: Date.now() + 3_600_000,
     };
     const html = renderToStaticMarkup(
-      <AsideRow card={asleep} working={false} phone={false} onPress={() => {}} />,
+      <AsideRow card={asleep} working={false} twoLines={false} onPress={() => {}} />,
     );
     expect(html).toContain("data-list-snoozed");
     expect(html).toContain("Snoozed until");
@@ -170,7 +170,7 @@ describe("CardList snoozed row", () => {
       snoozedUntil: Date.now() + 3_600_000,
     };
     const html = renderToStaticMarkup(
-      <AsideRow card={asleep} working={false} phone onPress={() => {}} />,
+      <AsideRow card={asleep} working={false} twoLines onPress={() => {}} />,
     );
     expect(html).toMatch(/data-list-snoozed="" style="[^"]*margin-inline-start:var\(--space-2\)/);
   });

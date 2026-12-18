@@ -16,9 +16,9 @@ type Work = { id: string; title: string; repoId: string };
 /**
  * A waiting card, about one of `work`'s tasks or, with no task, the first
  * mate's own; `related` are the tasks such a card names, whose projects its
- * row then shows.
+ * row then shows. One put `aside` folds at the list's foot.
  */
-type Row = { id: string; title: string; taskId?: string; related?: string[] };
+type Row = { id: string; title: string; taskId?: string; related?: string[]; aside?: true };
 
 type Input = { projects: Project[]; work: Work[]; rows: Row[] };
 
@@ -48,7 +48,8 @@ function repo(dir: string): string {
  * `rows`' order, so the stack holds them in it.
  */
 export default function seed(userDataDir: string, { projects, work, rows }: Input): void {
-  if (rows.map((row) => row.id).join() !== asked.map(([, [id]]) => id).join())
+  const stacked = rows.filter((row) => !row.aside).map((row) => row.id);
+  if (stacked.join() !== asked.map(([, [id]]) => id).join())
     throw new Error("The seed reads the thread of each row it stacks, in order");
   const db = openDatabase(userDataDir);
   try {
@@ -73,6 +74,7 @@ export default function seed(userDataDir: string, { projects, work, rows }: Inpu
       cards.upsert({
         id: row.id,
         ...(row.taskId ? { taskId: row.taskId } : {}),
+        ...(row.aside ? { minimized: true as const } : {}),
         author: row.taskId ? "crewmate" : "firstmate",
         meta: row.taskId ? "crewmate" : FIRSTMATE_CARD_META,
         priority: 60 - order * 5,

@@ -7341,6 +7341,7 @@
 "viewFromHomeOnly" = "这只在 %1$@ 的设置里。请在那里的这张卡片上选择。";
 "viewFromHomeOnlyThere" = "这只在大副的电脑的设置里。请在那里的这张卡片上选择。";
 "viewGoogleUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里登录 Google。";
+"viewHatsUpdateThere" = "请更新 %1$@ 上的 Infinitary，才能从这里读取和更改它的 Cursorless 帽子。";
 "viewHomeUpdateAskedFrom" = "%1$@ 请求了这次更新。";
 "viewHomeUpdateAsksPassword" = "这次更新需要输入密码，所以要在那台电脑上安装。";
 "viewHomeUpdateAtComputer" = "这份副本只能在那台电脑上更新，不能远程更新。";

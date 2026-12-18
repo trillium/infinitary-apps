@@ -8093,6 +8093,7 @@
     <string name="viewFromHomeOnly">這只在 %1$s 的設定裡。請在那裡的這張卡片上選擇。</string>
     <string name="viewFromHomeOnlyThere">這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。</string>
     <string name="viewGoogleUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡登入 Google。</string>
+    <string name="viewHatsUpdateThere">請先更新 %1$s 上的 Infinitary，才能從這裡讀取和更改它的 Cursorless 帽子。</string>
     <string name="viewHomeUpdateAskedFrom">%1$s 要求了這次更新。</string>
     <string name="viewHomeUpdateAsksPassword">這次更新需要輸入密碼，所以要在那台電腦上安裝。</string>
     <string name="viewHomeUpdateAtComputer">這份副本只能在那台電腦上更新，不能遠端更新。</string>

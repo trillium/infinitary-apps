@@ -8093,6 +8093,7 @@
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewFromHomeOnlyThere">これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewGoogleUpdateThere">ここから Google にサインインするには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewHatsUpdateThere">ここから Cursorless の帽子を読み取って変更するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewHomeUpdateAskedFrom">%1$s がこのアップデートを依頼しました。</string>
     <string name="viewHomeUpdateAsksPassword">このアップデートにはパスワードが必要なため、そのコンピューター上でインストールします。</string>
     <string name="viewHomeUpdateAtComputer">このコピーは、離れた場所からではなく、そのコンピューター上でアップデートします。</string>

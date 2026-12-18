@@ -8593,6 +8593,7 @@
     <string name="viewFromHomeOnly">Esto solo está en Configuración en %1$s. Elígelo allí en esta tarjeta.</string>
     <string name="viewFromHomeOnlyThere">Esto solo está en Configuración en la computadora de tu primer oficial. Elígelo allí en esta tarjeta.</string>
     <string name="viewGoogleUpdateThere">Actualiza Infinitary en %1$s para iniciar sesión en Google desde aquí.</string>
+    <string name="viewHatsUpdateThere">Actualiza Infinitary en %1$s para leer y cambiar desde aquí sus sombreros de Cursorless.</string>
     <string name="viewHomeUpdateAskedFrom">%1$s pidió esta actualización.</string>
     <string name="viewHomeUpdateAsksPassword">Esta actualización pide una contraseña, así que se instala en la propia computadora.</string>
     <string name="viewHomeUpdateAtComputer">Esta copia se actualiza en la propia computadora, no a distancia.</string>

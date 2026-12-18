@@ -7596,6 +7596,7 @@ object PhoneMessages {
     fun `viewFromHomeOnly`(`mac`: String): String = PhoneWords.format("viewFromHomeOnly", listOf(`mac`))
     fun `viewFromHomeOnlyThere`(): String = PhoneWords.format("viewFromHomeOnlyThere", listOf())
     fun `viewGoogleUpdateThere`(`mac`: String): String = PhoneWords.format("viewGoogleUpdateThere", listOf(`mac`))
+    fun `viewHatsUpdateThere`(`mac`: String): String = PhoneWords.format("viewHatsUpdateThere", listOf(`mac`))
     fun `viewHomeUpdateAskedFrom`(`name`: String): String = PhoneWords.format("viewHomeUpdateAskedFrom", listOf(`name`))
     fun `viewHomeUpdateAsksPassword`(): String = PhoneWords.format("viewHomeUpdateAsksPassword", listOf())
     fun `viewHomeUpdateAtComputer`(): String = PhoneWords.format("viewHomeUpdateAtComputer", listOf())

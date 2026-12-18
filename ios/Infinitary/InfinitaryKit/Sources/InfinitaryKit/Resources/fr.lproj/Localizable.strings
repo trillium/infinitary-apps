@@ -7341,6 +7341,7 @@
 "viewFromHomeOnly" = "Ceci ne se trouve que dans les Réglages de %1$@. Choisissez-le là-bas sur cette carte.";
 "viewFromHomeOnlyThere" = "Ceci ne se trouve que dans les Réglages de l’ordinateur de votre second. Choisissez-le là-bas sur cette carte.";
 "viewGoogleUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour vous connecter à Google d’ici.";
+"viewHatsUpdateThere" = "Mettez Infinitary à jour sur %1$@ pour lire et modifier d’ici ses chapeaux Cursorless.";
 "viewHomeUpdateAskedFrom" = "%1$@ a demandé cette mise à jour.";
 "viewHomeUpdateAsksPassword" = "Cette mise à jour demande un mot de passe : elle s’installe donc sur l’ordinateur lui-même.";
 "viewHomeUpdateAtComputer" = "Cette copie se met à jour sur l’ordinateur lui-même, pas à distance.";

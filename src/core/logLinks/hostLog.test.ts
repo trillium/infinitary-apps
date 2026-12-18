@@ -53,6 +53,12 @@ describe("readHostLog", () => {
       "curl -H [redacted credential]",
       "[crew] three",
     ]);
+    // Three lines reach back past the timing line, so a default read must leave it out.
+    expect((await readHostLog({ file: file(), lines: 3 })).lines).toEqual([
+      "[crew] one",
+      "curl -H [redacted credential]",
+      "[crew] three",
+    ]);
     expect((await readHostLog({ file: file(), timing: true })).lines).toContain("[ticker] 5ms");
   });
 

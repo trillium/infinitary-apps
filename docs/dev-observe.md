@@ -85,7 +85,8 @@ Two panes, one job.
 
 ```
 ┌ Observe ────────────────────────────────────────────────────┐
-│ Development and alpha builds only. Transcripts stay local.  │
+│ Development, alpha and fork builds only. Transcripts stay   │
+│ local.                                                      │
 ├──────────────────────┬──────────────────────────────────────┤
 │ MAIN                 │ First mate  [main] [streaming]       │
 │  [main] ● streaming  │ The first mate you talk to. Captain  │

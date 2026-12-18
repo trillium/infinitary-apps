@@ -81106,6 +81106,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pause or resume an automation`;
   }
+  function panelChangeCardExport() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح للوكلاء بتصدير بطاقة كصفحة`;
+      case "de":
+        return `Agenten dürfen eine Karte als Seite exportieren`;
+      case "es":
+        return `Permitir que los agentes exporten una tarjeta como página`;
+      case "fr":
+        return `Laisser les agents exporter une carte en page`;
+      case "ja":
+        return `エージェントによるカードのページ書き出しを許可`;
+      case "ko":
+        return `에이전트가 카드를 페이지로 내보내도록 허용`;
+      case "pt-BR":
+        return `Permitir que agentes exportem um cartão como página`;
+      case "ru":
+        return `Разрешить агентам экспортировать карточку как страницу`;
+      case "vi":
+        return `Cho phép tác tử xuất một thẻ thành trang`;
+      case "zh-Hans":
+        return `允许代理将卡片导出为页面`;
+      case "zh-Hant":
+        return `允許代理將卡片匯出為頁面`;
+      case "en-XA":
+        return `[Ļéţ áĝéñţš éẋþöŕţ á çáŕð áš á þáĝé ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let agents export a card as a page‬`;
+    }
+    return `Let agents export a card as a page`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -212055,6 +212086,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationEdit,
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
+    panelChangeCardExport,
     panelChangeCardSize,
     panelChangeCopyStop,
     panelChangeCostLimit,
@@ -218100,6 +218132,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationEdit": [],
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
+    "panelChangeCardExport": [],
     "panelChangeCardSize": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],

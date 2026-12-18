@@ -7,7 +7,7 @@
 
 ## What
 
-The first mate and every crewmate get a `gather_cards` tool, and the card command has a gather verb. It takes 1 to 12 card ids, a title and an optional why. The home keeps one private page per set behind a 192-bit key that no answer, note, log or record holds, and raises one note with Open the page and End the page. A page ends when every card on it closes, after 7 days, or at End the page; the same task naming the same cards revises its note. Until the page's own listener serves, every call is refused with a plain answer that tells the agent to show the cards with emit_card instead. The phone apps list the card-pages change in their hello and hand a pressed page's address to the device's browser.
+The first mate and every crewmate get a `gather_cards` tool, and the card command has a gather verb. It takes 1 to 12 card ids, a title and an optional why. The home keeps one private page per set behind a 192-bit key that no answer, note, log or record holds, and raises one note with Open the page and End the page. A page ends when every card on it closes, after 7 days, or at End the page; the same task naming the same cards revises its note. When the device's browser cannot open the page, the desktop window brings the note back to the front with the reason. Until the page's own listener serves, every call is refused with a plain answer that tells the agent to show the cards with emit_card instead. The phone apps list the card-pages change in their hello and hand a pressed page's address to the device's browser.
 
 ## Why
 
@@ -15,7 +15,7 @@ A set of cards that belong together had no way to open together on one page; a n
 
 ## Where it lives
 
-src/core/cardPages (cardPages.ts, cardPageStore.ts, cardPageNote.ts, homeCardPages.ts), src/shared/cardPages.ts, src/shared/contract-changes/card-pages.md, src/core/pi/cardTool.ts, src/core/axi/appToolRegistry.ts, docs/card-pages.md, and the phone's PhoneCardPagesTests.swift and PhoneSessionTest.kt.
+src/core/cardPages (cardPages.ts, cardPageStore.ts, cardPageNote.ts, homeCardPages.ts), src/shared/cardPages.ts, src/shared/contract-changes/card-pages.md, src/core/pi/cardTool.ts, src/core/axi/appToolRegistry.ts, `sayOnReturn` in src/renderer/src/app/cardActions.ts, docs/card-pages.md, and the phone's PhoneCardPagesTests.swift and PhoneSessionTest.kt.
 
 ## Checked against upstream
 

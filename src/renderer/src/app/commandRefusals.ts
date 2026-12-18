@@ -321,10 +321,17 @@ const WAITS_FOR_CARD = new Set<ShellCommandId>([
   "focus.card-reply",
 ]);
 
+/** A refused read says why in the core's words; a read row that is off says so. */
+function hatsOffRefusal(): string | null {
+  const view = hatsView();
+  if (view.settings.enabled) return null;
+  return view.refused ?? m.refuseCursorlessIsOff();
+}
+
 /** Hats answer only while Settings → Keyboard has Cursorless on. */
 function hatsRefusal(): string | null {
   if (isWebViewPage()) return m.refuseHatsInBrowserPage();
-  return hatsView().settings.enabled ? null : m.refuseCursorlessIsOff();
+  return hatsOffRefusal();
 }
 
 const REFUSALS: Readonly<
@@ -464,7 +471,8 @@ const REFUSALS: Readonly<
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();
     if (isWebViewPage()) return m.refuseHatsInBrowserPage();
-    if (!view.settings.enabled) return m.refuseCursorlessIsOff();
+    const off = hatsOffRefusal();
+    if (off !== null) return off;
     return view.showing ? null : m.refuseHatsAreHidden();
   },
   // Words are moved through and selected where they are found, in a body the card draws.

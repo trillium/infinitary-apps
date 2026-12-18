@@ -6,7 +6,7 @@
   "viewFromHomeOnly": "Das gibt es nur in den Einstellungen auf {mac}. Wähle es dort auf dieser Karte.",
   "viewFromHomeOnlyThere": "Das gibt es nur in den Einstellungen auf dem Computer deines ersten Offiziers. Wähle es dort auf dieser Karte.",
   "viewGoogleUpdateThere": "Aktualisiere Infinitary auf {mac}, um dich von hier aus bei Google anzumelden.",
-  "viewHatsUpdateThere": "Aktualisiere Infinitary auf {mac}, um die Cursorless-Hüte von dort von hier aus zu lesen und zu ändern.",
+  "viewHatsUpdateThere": "Aktualisiere Infinitary auf {mac}, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.",
   "viewHomeUpdateAskedFrom": "{name} hat dieses Update angefragt.",
   "viewHomeUpdateAsksPassword": "Dieses Update fragt nach einem Passwort und wird deshalb am Computer selbst installiert.",
   "viewHomeUpdateAtComputer": "Diese Kopie wird am Computer selbst aktualisiert, nicht aus der Ferne.",

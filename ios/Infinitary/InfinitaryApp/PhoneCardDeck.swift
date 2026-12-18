@@ -179,8 +179,9 @@ struct PhoneCardDeckSlot: Identifiable {
     }
 }
 
-/// Positions a card behind the shown card in the deck (`peekPt = 8`, `peekScale = 0.97`), rising as the top card moves.
-/// Kept non-interactive and hidden from accessibility so only the shown card's controls are reachable.
+/// Positions a card behind the shown card in the deck at `peekScale` from its top, hidden under it, growing as the top
+/// card moves (FORK-734: no edge peeks above the shown card). Kept non-interactive and hidden from accessibility so only
+/// the shown card's controls are reachable.
 struct PhoneCardDeckBehind: ViewModifier {
     let deck: PhoneCardDeckState
     let depth: Int
@@ -189,16 +190,14 @@ struct PhoneCardDeckBehind: ViewModifier {
         let advance = deck.resisted ? 0 : deck.progress
         let effective = max(0, Double(depth) - advance)
         let scale = 1 - (1 - PhoneSwipeDecideMotion.peekScale) * effective
-        let lift = -PhoneSwipeDecideMotion.peekPt * effective
         content
             .scaleEffect(scale, anchor: .top)
-            .offset(y: lift)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
 }
 
-/// A peeking card behind the shown card in the deck (`peekPt = 8`, `peekScale = 0.97`).
+/// A card waiting behind the shown card in the deck (`PhoneCardDeckBehind`).
 /// Drawn as a plain raised surface while the deck is still, with the next card's body loading behind it (INF-3460).
 struct PhoneCardDeckEdge: View {
     let row: PhoneCardRow
@@ -271,7 +270,6 @@ struct PhoneCardDeckPlace: ViewModifier {
             .opacity(shown ? deck.tapOpacity : 1)
             .offset(x: moves ? deck.offset : 0, y: moves ? deck.offsetY : 0)
             .scaleEffect(1 - (1 - PhoneSwipeDecideMotion.peekScale) * effective, anchor: .top)
-            .offset(y: -PhoneSwipeDecideMotion.peekPt * effective)
             .allowsHitTesting(shown)
             .accessibilityHidden(!shown)
 

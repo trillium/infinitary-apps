@@ -24,7 +24,6 @@ public enum PhoneSwipeDecideMotion {
     public static let undoHoldSeconds: Double = 4
     public static let heldMovesPercent: Double = 0.30
     public static let flySeconds: Double = 0.30
-    public static let peekPt: Double = 8
     public static let peekScale: Double = 0.97
     public static let startPt: Double = 10
     public static let fadeSeconds: Double = 0.16

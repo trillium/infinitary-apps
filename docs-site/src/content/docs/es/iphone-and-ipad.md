@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "d188846b2dd4392d"
+    "b05587058ed0bc04"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -102,6 +102,8 @@ Con dos proyectos o más, **Filtro** a la derecha de la barra superior centra el
 - **Actividad** muestra lo que pasó, lo más reciente abajo.
 
 Cuando tus paneles están activados, una cuarta pestaña, **Paneles**, los muestra uno debajo de otro.
+En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas bajo la tarjeta y el cuadro de mensaje, para que la tarjeta ocupe la pantalla.
+Desplázate un poco hacia arriba, o tira hacia abajo desde el principio de la tarjeta, para que vuelvan.
 
 ## Deslizar para decidir {#swipe-to-decide}
 

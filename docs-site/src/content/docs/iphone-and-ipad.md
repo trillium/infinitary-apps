@@ -65,6 +65,8 @@ With two projects or more, **Filter** at the right of the top bar focuses the ph
 - **Activity** shows what happened, newest at the bottom.
 
 When your panels are on, a fourth tab, **Panels**, shows them one under another.
+On an iPhone, scrolling down a card hides the top bar, the arrows under the card and the message box, so the card fills the screen.
+Scroll back up a little, or pull down at the card's top, to bring them back.
 
 ## Swipe to decide
 

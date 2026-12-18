@@ -162,6 +162,8 @@ extension PhoneJourney {
         let middle = scroll.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
         middle.press(forDuration: 0.05, thenDragTo: middle.withOffset(CGVector(dx: -30, dy: -160)), withVelocity: .slow, thenHoldForDuration: 0.2)
         XCTAssertTrue(cardHeading(choice).exists, "An upward drag on the card changed cards")
+        // FORK-734: that drag reads the card further down, which takes the count away with the bars.
+        bringPhoneBarsBack(in: app)
         XCTAssertEqual(pager.label, place)
         // INF-1263: the paged-back body offers its text only where a tap reaches it. Read the body and the text in one
         // snapshot the moment the text appears; before the fix it appeared while the body was its 48-point placeholder.
@@ -194,6 +196,8 @@ extension PhoneJourney {
         waitForAnsweredPhoneForm(in: app)
         picture("card-form-picked")
         _ = try await home("capture-stop")
+        // The reveals above read the card further down, which can take the chevrons away with the bars.
+        bringPhoneBarsBack(in: app)
         _ = try await home("capture-page-start")
         tapOnPhone(app.buttons["next-card"])
         XCTAssertTrue(cardHeading(chart).waitForPresence(timeout: 10))

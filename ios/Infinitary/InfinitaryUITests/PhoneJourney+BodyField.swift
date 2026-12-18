@@ -25,7 +25,7 @@ extension PhoneJourney {
         XCTAssertTrue(note.waitForPresence(timeout: 10), app.debugDescription)
         reveal(note)
         var failures: [String] = []
-        let resting = bodyFieldProbe("A as opened, before the tap", note, keyboardExpected: false, into: &failures)
+        let resting = bodyFieldProbe("A as opened, before the tap", note, keyboardExpected: false, read: true, into: &failures)
         focusForPhoneTyping(note, in: app)
         bodyFieldProbe("A as opened, focused", note, since: resting, into: &failures)
         note.typeText(" and evening")
@@ -44,7 +44,7 @@ extension PhoneJourney {
                 waitForSteadyTarget(scroll)
             }
         }
-        let high = bodyFieldProbe("B high in the card, before the tap", note, keyboardExpected: false, into: &failures)
+        let high = bodyFieldProbe("B high in the card, before the tap", note, keyboardExpected: false, read: true, into: &failures)
         if note.isHittable {
             focusForPhoneTyping(note, in: app)
             bodyFieldProbe("B high in the card, focused", note, since: high, into: &failures)
@@ -62,7 +62,7 @@ extension PhoneJourney {
         let crew = app.webViews.textFields["Anything the crew should know"].firstMatch
         XCTAssertTrue(crew.waitForPresence(timeout: 10), app.debugDescription)
         reveal(crew)
-        let resting2 = bodyFieldProbe("C long card, before the tap", crew, keyboardExpected: false, into: &failures)
+        let resting2 = bodyFieldProbe("C long card, before the tap", crew, keyboardExpected: false, read: true, into: &failures)
         focusForPhoneTyping(crew, in: app)
         bodyFieldProbe("C long card, focused", crew, since: resting2, into: &failures)
         crew.typeText("Watch the first hour")
@@ -86,7 +86,7 @@ extension PhoneJourney {
         try await dismissKeyboardForProbe()
         turnForProbe(.landscapeLeft)
         reveal(crew)
-        let resting3 = bodyFieldProbe("D long card on its side, before the tap", crew, keyboardExpected: false, into: &failures)
+        let resting3 = bodyFieldProbe("D long card on its side, before the tap", crew, keyboardExpected: false, read: true, into: &failures)
         if crew.isHittable {
             focusForPhoneTyping(crew, in: app)
             bodyFieldProbe("D long card on its side, focused", crew, since: resting3, into: &failures)
@@ -103,8 +103,9 @@ extension PhoneJourney {
     /// Records where the body's text input sits against the room it is visible in: the card's scroller, the bar's foot,
     /// the keyboard's drawn top and the message box. With `since`, also how far the body's page moved inside its own web
     /// view (its first paragraph against the web view's top) and how far the web view moved with the card's scroller.
+    /// `read` marks a look right after the card was read further down, which may have taken the bars away (FORK-734).
     @discardableResult
-    func bodyFieldProbe(_ situation: String, _ field: XCUIElement, keyboardExpected: Bool = true,
+    func bodyFieldProbe(_ situation: String, _ field: XCUIElement, keyboardExpected: Bool = true, read: Bool = false,
                         since: BodyFieldReading? = nil, into failures: inout [String]) -> BodyFieldReading {
         let leadWords = situation.hasPrefix("C") || situation.hasPrefix("D")
             ? "Choose when the next release goes out. Each window trades speed against how closely the crew can watch it."
@@ -157,10 +158,13 @@ extension PhoneJourney {
         // INF-3468, the captain: "hide pager and everything below the card (the main chat input etc) to make more space.
         // they come back when the keyboard gets collapsed".
         let aside = screen.first("phone-composer-aside") != nil, pager = screen.first("card-pager") != nil
+        // FORK-734, the captain: reading a card further down takes the pager and the message box away until the keyboard
+        // or a scroll back up brings them back.
+        let receded = read && screen.first("phone-composer-receded") != nil
         if keyboardExpected {
             if !aside { problems.append("the message box stayed in view") }
             if pager { problems.append("the pager stayed in view") }
-        } else {
+        } else if !receded {
             if aside || composer == nil { problems.append("the message box is not in view") }
             if !pager { problems.append("the pager is not in view") }
         }

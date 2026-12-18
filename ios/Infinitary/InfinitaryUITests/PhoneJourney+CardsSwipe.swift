@@ -8,7 +8,8 @@ import XCTest
 /// without sending, and a note thrown left is put aside — verified against the real test home's received actions. The
 /// card that comes up after a throw is the card drawn under it, going round past the last, and a diagram opened during the
 /// hold stays open past its end; a card arriving while a throw's menu is parked waits, and a held card changed on the
-/// computer comes back with a not-sent line and sends nothing (INF-11143).
+/// computer comes back with a not-sent line and sends nothing (INF-11143). The deck's shown card stands where the row's
+/// does, with no card edge peeking above it (FORK-734).
 extension PhoneJourney {
     func testCardsSwipeToDecide() async throws {
         try await launchJoined()
@@ -23,6 +24,7 @@ extension PhoneJourney {
         // 1. Switch starts off by default: row swipe still pages without answering anything.
         showCard(direct)
         waitForShownBodyRevealed()
+        let rowTop = shownCardFrame.frame.minY
         swipeRowLeft(from: cardHeading(direct))
         XCTAssertTrue(cardHeading(menu).waitForPresence(timeout: 10), "Switch off: sideways swipe must still page the row")
         let afterRowSwipe = try await swipeHomeState()
@@ -74,6 +76,10 @@ extension PhoneJourney {
         // 3. Deck on Home: throw right on `direct`, see Undo capsule, tap Undo -> wait past the 4s hold window and verify home received nothing.
         showCard(direct)
         waitForShownBodyRevealed()
+        // FORK-734, the captain: "this little multiple cards topper thing on the top part of the card area. I don't care
+        // about that. That's just wasted space." The deck's shown card stands where the row's does, no card edge above it.
+        XCTAssertEqual(shownCardFrame.frame.minY, rowTop, accuracy: 0.5,
+                       "The deck's shown card must stand at the row's top, with no card edges peeking above it")
         picture("swipe-deck")
         _ = try await home("capture-start")
         throwCard(right: true, from: cardHeading(direct))

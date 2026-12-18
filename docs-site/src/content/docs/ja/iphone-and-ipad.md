@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "9d8c6a349f2d62d9"
   "#what-it-shows":
-    "d188846b2dd4392d"
+    "b05587058ed0bc04"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -102,6 +102,8 @@ iPhone と iPad 版の Infinitary は [App Store](https://apps.apple.com/app/inf
 - **アクティビティ** には、起きたことが新しいものほど下に表示されます。
 
 パネルがオンのときは、4 つ目のタブ **パネル** に、パネルが縦に並んで表示されます。
+iPhone では、カードを下にスクロールすると上部のバー、カードの下の矢印、メッセージ欄が隠れ、カードが画面いっぱいに表示されます。
+少し上にスクロールするか、カードの先頭で下に引くと元に戻ります。
 
 ## スワイプで決定 {#swipe-to-decide}
 

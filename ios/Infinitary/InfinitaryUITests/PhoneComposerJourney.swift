@@ -91,6 +91,8 @@ import XCTest
         }
         revealPhoneCardReading(title, in: card, app: app)
         XCTAssertTrue(phoneCardReadingBounds(card, app: app).contains(phoneAccessibilityBounds(title.frame)))
+        // FORK-734: reading the card further down can take the message box away with the bars until a scroll back up.
+        bringPhoneBarsBack(in: app)
         XCTAssertEqual(input.value as? String, words, "Reading the card leaves the draft alone")
         XCTAssertEqual(app.buttons.matching(identifier: "photo-chip").count, 1)
     } else { picture("draft-landscape") }
@@ -125,9 +127,11 @@ import XCTest
 }
 
 /// The native scroll view extends behind translucent navigation chrome; that covered area is not readable.
+/// FORK-734: on a phone-sized window the card's scroll down takes the bar away, which leaves the whole card readable.
 @MainActor func phoneCardReadingBounds(_ card: XCUIElement, app: XCUIApplication) -> CGRect {
     let frame = phoneAccessibilityBounds(card.frame.intersection(app.frame))
-    let top = max(frame.minY, phoneAccessibilityBounds(app.navigationBars.firstMatch.frame).maxY)
+    let bar = app.navigationBars.firstMatch
+    let top = bar.exists ? max(frame.minY, phoneAccessibilityBounds(bar.frame).maxY) : frame.minY
     return CGRect(x: frame.minX, y: top, width: frame.width, height: max(0, frame.maxY - top))
 }
 

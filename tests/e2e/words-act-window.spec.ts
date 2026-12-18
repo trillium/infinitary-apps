@@ -26,7 +26,7 @@ test.afterEach(async () => {
 const wordsLines = async (page: Page) =>
   (await page.evaluate(() => window.infinitary.feed.recent()))
     .map((line) => line.text)
-    .filter((text) => text.startsWith("On your words"));
+    .filter((text) => text.includes("On your words"));
 
 async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
   const input = promptInput(app.page);

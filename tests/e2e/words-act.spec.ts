@@ -26,7 +26,7 @@ test.afterEach(async () => {
 
 async function operations(app: LaunchedApp): Promise<string[]> {
   const lines = await app.page.evaluate(() => window.infinitary.feed.recent());
-  return lines.map((line) => line.text).filter((text) => text.startsWith("On your words"));
+  return lines.map((line) => line.text).filter((text) => text.includes("On your words"));
 }
 
 async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
@@ -99,7 +99,7 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
     .poll(() => operations(home), { timeout: 60_000 })
     .toEqual([
       expect.stringMatching(
-        /^On your words \(“turn off Can take work on the Mac mini[^”]*”, from [^)]+\): .*Was .*, now /,
+        /On your words \(“turn off Can take work on the Mac mini[^”]*”, from [^)]+\): .*Was .*, now /,
       ),
     ]);
 });

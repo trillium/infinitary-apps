@@ -27,14 +27,16 @@ const words = (place?: WordsPassed["place"]): WordsPassed => ({
 function setup(answer: Awaited<ReturnType<OpenWindow>>) {
   const asked: { deviceId: string; name: string }[] = [];
   const filed: { title: string }[] = [];
+  const said: { type: string; text?: string }[] = [];
   const host = {
+    broadcast: (event: { type: string; text?: string }) => said.push(event),
     openWindow: (async (device) => {
       asked.push(device);
       return answer;
     }) as OpenWindow,
     tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
   };
-  return { asked, filed, host };
+  return { asked, filed, said, host };
 }
 const took = { ran: true, message: "ran" };
 const facts = (place?: WordsPassed["place"]) => ({
@@ -44,7 +46,7 @@ const facts = (place?: WordsPassed["place"]) => ({
 
 describe("arriveOnWords", () => {
   it("asks the paired computer's own window and files one line naming it", async () => {
-    const { asked, filed, host } = setup(took);
+    const { asked, filed, said, host } = setup(took);
     const done = await arriveOnWords(
       host,
       "devices",
@@ -56,6 +58,8 @@ describe("arriveOnWords", () => {
     expect(filed).toHaveLength(1);
     expect(filed[0]?.title).toContain("from the window on Mac mini");
     expect(filed[0]?.title).toContain("opened Make a link to add a computer on Mac mini");
+    // Activity reads the broadcast line, not the operation row.
+    expect(said).toEqual([{ type: "personalized", text: filed[0]?.title, actor: "firstmate" }]);
   });
 
   it("opens this computer's window for a phone and says the phone opened nothing", async () => {
@@ -98,6 +102,7 @@ describe("arriveOnWords", () => {
         ask: () => Promise.reject(new Error(words)),
       } as unknown as ViewWindows),
       tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
+      broadcast: () => {},
     };
     expect(await arriveOnWords(host, "devices", offer, facts())).toMatchObject({
       opened: false,
@@ -114,7 +119,7 @@ describe("arriveOnWords", () => {
 
   it("says no window is connected when the seat has none to ask", async () => {
     const done = await arriveOnWords(
-      { tasks: { capture: { fileOperation: () => {} } } as never },
+      { tasks: { capture: { fileOperation: () => {} } } as never, broadcast: () => {} },
       "devices",
       offer,
       facts(),

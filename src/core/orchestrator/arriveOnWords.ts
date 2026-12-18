@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { ActionLine, ActionName, HandoverOffer } from "@shared/actions";
+import type { FmEvent } from "@shared/events";
 import { type WordsPassed, wordsScreenName } from "@shared/wordsAuthority";
 import { LOCAL_CLIENT } from "../connection/connection";
 import { onWordsLine } from "../dispatcher/changedValue";
@@ -14,7 +15,11 @@ import type { OpenWindow } from "../windowRunChannels";
  * no card. The act is one operation like any other on their words.
  */
 export async function arriveOnWords(
-  host: { openWindow?: OpenWindow; tasks: Pick<TaskService, "capture"> },
+  host: {
+    openWindow?: OpenWindow;
+    tasks: Pick<TaskService, "capture">;
+    broadcast: (event: FmEvent) => void;
+  },
   target: NonNullable<ActionLine["handover"]>,
   offer: HandoverOffer,
   facts: { action: ActionName; words: WordsPassed },
@@ -58,6 +63,8 @@ export async function arriveOnWords(
       },
     },
   });
+  // Activity lists the line the app broadcasts; the operation alone is only the record.
+  host.broadcast({ type: "personalized", text: line, actor: "firstmate" });
   // i18n-exempt: an answer served to the first mate's tool, never shown
   const note = place?.phone
     ? `a phone opens nothing itself, so this computer's window did; they spoke from ${place.name}`

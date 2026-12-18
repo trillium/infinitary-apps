@@ -832,7 +832,11 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       wordsSeq: () => host.turn.seq,
       arrive: (target, offer, facts) =>
         arriveOnWords(
-          { openWindow: host.options.openWindow, tasks: host.options.tasks },
+          {
+            openWindow: host.options.openWindow,
+            tasks: host.options.tasks,
+            broadcast: host.options.broadcastEvent,
+          },
           target,
           offer,
           facts,

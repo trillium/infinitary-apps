@@ -90,8 +90,8 @@ describe("the hats state", () => {
   });
 });
 
-// A later file in the shared unit worker must not see this file's stubbed window, or
-// typingInCard.ts reads a document that is not there (the stack reorder test failed so).
+// A later file in the shared unit worker must see no document or window from this file:
+// typingInCard.ts would find the stubbed document and then fail on HTMLElement, which this worker does not define.
 describe("after the hats state tests", () => {
   it("leaves no stubbed document or window behind for the next test file", () => {
     expect(globalThis.document).toBeUndefined();

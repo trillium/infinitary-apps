@@ -21,6 +21,28 @@ import { commandSearch, focusOn, frameHoldsWindowFocus, pressWindowKey } from ".
  * default Vim preset, never `page.keyboard`.
  */
 
+const CARD_TITLE = "Name the export file";
+
+/** Seeds the card both journeys show, whose Approve button is the window's one control with a word on it. */
+function seedHatsCard(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    new CardStore(db).upsert({
+      id: "card-hats-frame",
+      author: "firstmate",
+      meta: "firstmate",
+      title: CARD_TITLE,
+      body: `<p>Which name should the file take?</p><input type="text" name="file" aria-label="File name">`,
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 30,
+      status: "ready",
+      createdAt: Date.now(),
+    });
+  } finally {
+    db.close();
+  }
+}
+
 // Both commands have a key only on a Mac, so they run from command search everywhere.
 const TOGGLE = ["hats.toggle", "show or hide hats"] as const;
 const TAKE = ["hats.take", "take a word by its hat"] as const;
@@ -99,8 +121,11 @@ const selected = (page: Page) =>
 
 test("hats are on from the start, Settings turns them off and on, and they name words by real keys", async () => {
   test.setTimeout(180_000);
-  const { app, page, close } = await launchApp({ withMockProvider: true });
+  const userDataDir = scratchDir("infinitary-hats-");
+  seedHatsCard(userDataDir);
+  const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
   try {
+    await showCard(page, CARD_TITLE);
     await test.step("start with hats drawn over the message's words, as the Cursorless switch ships on", async () => {
       await promptInput(page).fill("alpha beta gamma");
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
@@ -219,20 +244,23 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     await test.step("bring writes a word of a button into the message box that had focus", async () => {
       await promptInput(page).fill("");
       await focusOn(promptInput(page));
-      const word = await page.evaluate(() => {
-        for (const hat of document.querySelectorAll<HTMLElement>(
-          "[data-hats-overlay] [data-hat]",
-        )) {
-          const at = hat.getBoundingClientRect();
-          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-          if (
-            under?.closest("button, a[href], [role='button']") &&
-            !under.closest("[data-composer-field]")
-          )
-            return hat.dataset.hatWord ?? "";
-        }
-        return "";
-      });
+      const buttonWord = () =>
+        page.evaluate(() => {
+          for (const hat of document.querySelectorAll<HTMLElement>(
+            "[data-hats-overlay] [data-hat]",
+          )) {
+            const at = hat.getBoundingClientRect();
+            const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
+            if (
+              under?.closest("button, a[href], [role='button']") &&
+              !under.closest("[data-composer-field]")
+            )
+              return hat.dataset.hatWord ?? "";
+          }
+          return "";
+        });
+      await expect.poll(buttonWord).not.toBe("");
+      const word = await buttonWord();
       expect(word).not.toBe("");
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
@@ -357,8 +385,6 @@ test("hats are on from the start, Settings turns them off and on, and they name 
   }
 });
 
-const CARD_TITLE = "Name the export file";
-
 test("hat mode started with focus in a card's frame still takes the window's word by its keys", {
   tag: MAC_ONLY_TAG,
 }, async () => {
@@ -369,22 +395,7 @@ test("hat mode started with focus in a card's frame still takes the window's wor
   );
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-hats-frame-");
-  const db = openDatabase(userDataDir);
-  try {
-    new CardStore(db).upsert({
-      id: "card-hats-frame",
-      author: "firstmate",
-      meta: "firstmate",
-      title: CARD_TITLE,
-      body: `<p>Which name should the file take?</p><input type="text" name="file" aria-label="File name">`,
-      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
-      priority: 30,
-      status: "ready",
-      createdAt: Date.now(),
-    });
-  } finally {
-    db.close();
-  }
+  seedHatsCard(userDataDir);
   const { app, page, close } = await launchApp({
     userDataDir,
     withMockProvider: true,

@@ -39,6 +39,7 @@ import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { startScreenReport } from "./screenReport";
 import { shownEntry, withoutKey } from "./stack";
+import { rereadHats } from "../hats/hatsState";
 import { openNotifiedCard, type StackSlice, stackSlice } from "./stackActions";
 import { STRIP_ROUNDS } from "./strip";
 import { type VoiceSlice, voiceSlice } from "./voice";
@@ -347,6 +348,7 @@ function readOnceAgain(): void {
   readDevicesShown();
   readSecretsShown();
   readBrowserPolicy();
+  rereadHats();
 }
 
 function readBoard(): Promise<void> {

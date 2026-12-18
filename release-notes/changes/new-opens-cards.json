@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "cards",
       "title": "Open new cards from the count under the conversation and the list",
-      "body": "Under the conversation and the card list, a count such as 4 new beside 66 cards is now a button: press it, or ⌥⇧⌘] (Ctrl+Alt+Shift+] on Linux), to open the first new card, then the next. It counts every card you have not read yet, the one the stack holds included. To keep it a plain count, turn off Open new cards from the new count in Settings, Appearance.",
+      "body": "Under the conversation and the card list, a count such as 4 new beside 66 cards is now a button: press it, or ⌥⇧⌘] (Ctrl+Alt+Shift+] on Linux and Windows), to open the first new card, then the next. It counts every card you have not read yet, the one the stack holds included. To keep it a plain count, turn off Open new cards from the new count in Settings, Appearance.",
       "noPicture": "At rest the count looks as it did; the change is that a press on it opens the new cards, which a still picture cannot show, and the Settings switch is one more row among the others.",
       "docsSite": [
         "cards-and-decisions",

@@ -499,6 +499,11 @@ The appearance it hands a view carries `sideBySideViews` only for a view whose h
 Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
 The appearance it hands a view carries `newOpensCards` only for a view whose hello lists the `new-opens-cards` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## A choice leaving at once
+
+A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
+The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

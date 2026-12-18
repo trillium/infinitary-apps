@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
 "panelChangeCardSize" = "حجم البطاقات";
+"panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
 "panelChangeCostLimit" = "متى تسأل المهمة قبل أن تنفق أكثر";
 "panelChangeCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.";
 "settingsAppearanceCardUsual" = "عادي";
 "settingsAppearanceCardWide" = "عريض";
+"settingsAppearanceChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.";
 "settingsAppearanceCrewGroupedByComputer" = "جُمّعت رسوم الطاقم المتحركة حسب الحاسوب";
 "settingsAppearanceCrewGroupedByProject" = "جُمّعت رسوم الطاقم المتحركة حسب المشروع";
 "settingsAppearanceCrewGrouping" = "تجميع رسوم الطاقم المتحركة حسب المشروع";

@@ -54,6 +54,8 @@
   "settingsAppearanceCardSizeDescription": "選擇卡片開啟時的大小。你仍然可以調整每張卡片的大小。",
   "settingsAppearanceCardUsual": "一般",
   "settingsAppearanceCardWide": "寬",
+  "settingsAppearanceChoiceLeavesAtOnce": "選擇後立即前往下一張卡片",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。",
   "settingsAppearanceCrewGroupedByComputer": "船員動畫已按電腦分組",
   "settingsAppearanceCrewGroupedByProject": "船員動畫已按專案分組",
   "settingsAppearanceCrewGrouping": "按專案分組船員動畫",

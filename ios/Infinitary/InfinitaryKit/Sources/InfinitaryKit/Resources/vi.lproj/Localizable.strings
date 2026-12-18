@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeCardSize" = "Kích thước thẻ";
+"panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
 "panelChangeCostLimit" = "Khi nào tác vụ hỏi trước khi chi thêm";
 "panelChangeCrewGrouping" = "Nhóm hoạt ảnh thủy thủ đoàn theo dự án";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.";
 "settingsAppearanceCardUsual" = "Thường";
 "settingsAppearanceCardWide" = "Rộng";
+"settingsAppearanceChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.";
 "settingsAppearanceCrewGroupedByComputer" = "Hình động thủy thủ đoàn nhóm theo máy tính";
 "settingsAppearanceCrewGroupedByProject" = "Hình động thủy thủ đoàn nhóm theo dự án";
 "settingsAppearanceCrewGrouping" = "Nhóm hình động thủy thủ đoàn theo dự án";

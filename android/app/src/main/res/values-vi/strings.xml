@@ -2952,6 +2952,7 @@
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
+    <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
     <string name="panelChangeCostLimit">Khi nào tác vụ hỏi trước khi chi thêm</string>
     <string name="panelChangeCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn theo dự án</string>
@@ -4650,6 +4651,8 @@
     <string name="settingsAppearanceCardSizeDescription">Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.</string>
     <string name="settingsAppearanceCardUsual">Thường</string>
     <string name="settingsAppearanceCardWide">Rộng</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Hình động thủy thủ đoàn nhóm theo máy tính</string>
     <string name="settingsAppearanceCrewGroupedByProject">Hình động thủy thủ đoàn nhóm theo dự án</string>
     <string name="settingsAppearanceCrewGrouping">Nhóm hình động thủy thủ đoàn theo dự án</string>

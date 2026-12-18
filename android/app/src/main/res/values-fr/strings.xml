@@ -3158,6 +3158,7 @@
     <string name="panelChangeAutomationPauseAll">Mettre en pause toutes les automatisations</string>
     <string name="panelChangeAutomationState">Mettre en pause ou reprendre une automatisation</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
+    <string name="panelChangeChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
     <string name="panelChangeCostLimit">Quand une tâche demande avant de dépenser plus</string>
     <string name="panelChangeCrewGrouping">Grouper l’animation de l’équipage par projet</string>
@@ -5012,6 +5013,8 @@
     <string name="settingsAppearanceCardSizeDescription">Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.</string>
     <string name="settingsAppearanceCardUsual">Habituelle</string>
     <string name="settingsAppearanceCardWide">Large</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animation de l’équipage groupée par ordinateur</string>
     <string name="settingsAppearanceCrewGroupedByProject">Animation de l’équipage groupée par projet</string>
     <string name="settingsAppearanceCrewGrouping">Grouper l’animation de l’équipage par projet</string>

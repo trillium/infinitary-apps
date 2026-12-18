@@ -58,6 +58,8 @@
   "settingsAppearanceCardSizeDescription": "Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.",
   "settingsAppearanceCardUsual": "Habituelle",
   "settingsAppearanceCardWide": "Large",
+  "settingsAppearanceChoiceLeavesAtOnce": "Passer à la carte suivante dès le choix",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.",
   "settingsAppearanceCrewGroupedByComputer": "Animation de l’équipage groupée par ordinateur",
   "settingsAppearanceCrewGroupedByProject": "Animation de l’équipage groupée par projet",
   "settingsAppearanceCrewGrouping": "Grouper l’animation de l’équipage par projet",

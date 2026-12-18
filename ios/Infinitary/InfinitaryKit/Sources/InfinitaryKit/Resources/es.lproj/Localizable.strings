@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
+"panelChangeChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
 "panelChangeCostLimit" = "Cuándo una tarea pregunta antes de gastar más";
 "panelChangeCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "Elige cómo se abren las tarjetas. Igual puedes cambiar el tamaño de cada una.";
 "settingsAppearanceCardUsual" = "Habitual";
 "settingsAppearanceCardWide" = "Ancha";
+"settingsAppearanceChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.";
 "settingsAppearanceCrewGroupedByComputer" = "Animación de la tripulación agrupada por computadora";
 "settingsAppearanceCrewGroupedByProject" = "Animación de la tripulación agrupada por proyecto";
 "settingsAppearanceCrewGrouping" = "Agrupar la animación de la tripulación por proyecto";

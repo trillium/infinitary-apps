@@ -76,6 +76,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
+| [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 
 ## How it was checked
 

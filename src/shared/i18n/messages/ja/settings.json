@@ -54,6 +54,8 @@
   "settingsAppearanceCardSizeDescription": "カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。",
   "settingsAppearanceCardUsual": "通常",
   "settingsAppearanceCardWide": "ワイド",
+  "settingsAppearanceChoiceLeavesAtOnce": "選んだらすぐ次のカードへ進む",
+  "settingsAppearanceChoiceLeavesAtOnceDescription": "カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。",
   "settingsAppearanceCrewGroupedByComputer": "乗組員のアニメーションをコンピューターごとにまとめました",
   "settingsAppearanceCrewGroupedByProject": "乗組員のアニメーションをプロジェクトごとにまとめました",
   "settingsAppearanceCrewGrouping": "乗組員のアニメーションをプロジェクトごとにまとめる",

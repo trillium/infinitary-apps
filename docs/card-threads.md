@@ -504,16 +504,33 @@ These release and durable-gate policies are unchanged.
 
 Other thrown action/reply refusals keep their reason, but the preload removes Electron's remote-method wrapper and error-class prefix before the shell or an embedded card receives them (`src/preload/readableRequest.ts`, shared with Settings' directly displayed request failures).
 A failure with no usable reason gets a short choice/reply-specific fallback.
-This does not change acceptance receipts, the wire contract, or the shell's refusal recovery: choices stay open and replies return with their unsent words and pictures kept.
+This does not change acceptance receipts, the wire contract, or the shell's refusal recovery: a refused choice's card comes back, and replies return with their unsent words and pictures kept.
 
 A hidden or associated closed-task card refuses an action before resolution, author guidance or an effect.
 The emit boundary agrees, so no choice shows that this would refuse: a card with actions whose `task_id` names a closed task is refused at emit (the first mate's lint names its ways out, `CardService` holds it for every author), while a review relay may still name a closed task and a note may name one in `related`.
 A choice naming no action declared by the shown offer also refuses before bookkeeping, leaving both the card and its task open; an unseen action from a pending revision is not yet offered.
-Refusal is typed internally and transported as `refusal` text, not the empty acceptance receipt: the shell retains an open card and shows the refusal without a transport wrapper, rather than removing it optimistically.
+Refusal is typed internally and transported as `refusal` text, not the empty acceptance receipt: the shell brings the card back and shows the refusal without a transport wrapper ("A choice leaves at once", below).
 Valid choices still use the shown offer, including when a newer stored revision changes its actions.
 Gate-backed decisions/operations use their existing typed card-raised task association after closure (closure clears the live gate).
 Submission metadata, required-answer rules and routing are unchanged.
 Cancellation and terminal session failure retire the task's open cards through `TaskClosing.closeRecord`, as ordinary settle closure does through `closeTask`.
+
+## A choice leaves at once
+
+The captain asked that a choice move them to the next card at once and run in the background, and that a choice which fails come back.
+Appearance's "Move to the next card as soon as you choose" switch (`choiceLeavesAtOnce`, on unless its own `choice-leaves-at-once` row keeps it off: `docs/saved-data-compatibility.md`, "A choice leaving at once") turns it on; off, every footer choice and a note's own button wait on their card for the answer, reading Working..., as a choice that opens something does, and the first mate can read and turn it.
+A footer choice leaves the stack as it is sent, and the next card comes up by the stack's own rule (`leaveForChoice` in `src/renderer/src/app/stackActions.ts`).
+The checks the window runs before it sends, such as a required question still unanswered, keep the card in place as before, so only the answer is left when it goes.
+The window keeps the choice as a `choose` intent of the shared intent table (`src/shared/intents.ts`), which folds the card out of every owner list that still names it; an accepted choice stays gone until the owner's next list drops the card.
+A refused or failed choice draws the owner's last list again, and its card comes to the front with the refusal as its alert: its picks, words, notes, files and pictures are kept and its buttons are ready.
+It takes the keys only when nothing was pressed since; while the captain types in the card now shown or reads the conversation, it waits behind as a new card.
+A note's own button, Got it, Done or an ended card's Close, leaves the same way, as a `close` intent.
+A choice that opens something in this window, an `open` effect or a host op that opens Subscriptions or Devices, waits on its card for its answer as before (`waitsForAnswer` in `src/shared/cardShellClicks.ts`), and so does a button in the card's body.
+Open the page on a card page's note hands its address to the device's own browser, outside this window, so it leaves at once like any other choice (`docs/card-pages.md`).
+The card overlay keeps its panel until the last card's choice is accepted (`stackEmptied` in `src/renderer/src/app/stack.ts`), so a refusal there still has a card to come back to.
+The phone predicts a choice the same way (`docs/ios.md`, "Changes show at the tap").
+The window's draft of the card stays while its choice is on its way (`src/renderer/src/app/cardDrafts.ts`), so words not yet sent to the first mate's computer come back with it.
+`cardActions.test.ts` owns the leave, the kick-back, the choices that wait and the switch turned off, `cardDrafts.test.ts` the kept draft, `stackEmptied.test.ts` the overlay's empty stack, and `card-action-feedback.spec.ts` drives the leave and the kick-back through the real core, a real refusal included.
 
 ## Tests
 

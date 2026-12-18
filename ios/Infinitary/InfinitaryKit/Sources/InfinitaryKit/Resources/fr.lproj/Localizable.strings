@@ -2641,6 +2641,7 @@
 "panelChangeAutomationPauseAll" = "Mettre en pause toutes les automatisations";
 "panelChangeAutomationState" = "Mettre en pause ou reprendre une automatisation";
 "panelChangeCardSize" = "Taille des cartes";
+"panelChangeChoiceLeavesAtOnce" = "Passer à la carte suivante dès le choix";
 "panelChangeCopyStop" = "Arrêter de garder une copie sur un autre ordinateur";
 "panelChangeCostLimit" = "Quand une tâche demande avant de dépenser plus";
 "panelChangeCrewGrouping" = "Grouper l’animation de l’équipage par projet";
@@ -4105,6 +4106,8 @@
 "settingsAppearanceCardSizeDescription" = "Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.";
 "settingsAppearanceCardUsual" = "Habituelle";
 "settingsAppearanceCardWide" = "Large";
+"settingsAppearanceChoiceLeavesAtOnce" = "Passer à la carte suivante dès le choix";
+"settingsAppearanceChoiceLeavesAtOnceDescription" = "Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.";
 "settingsAppearanceCrewGroupedByComputer" = "Animation de l’équipage groupée par ordinateur";
 "settingsAppearanceCrewGroupedByProject" = "Animation de l’équipage groupée par projet";
 "settingsAppearanceCrewGrouping" = "Grouper l’animation de l’équipage par projet";

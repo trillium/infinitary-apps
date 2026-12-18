@@ -3055,6 +3055,7 @@
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
     <string name="panelChangeCardSize">Kartengröße</string>
+    <string name="panelChangeChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
     <string name="panelChangeCostLimit">Wann eine Aufgabe fragt, bevor sie mehr ausgibt</string>
     <string name="panelChangeCrewGrouping">Crew-Animation nach Projekt gruppieren</string>
@@ -4831,6 +4832,8 @@
     <string name="settingsAppearanceCardSizeDescription">Wähle, wie Karten sich öffnen. Du kannst die Größe jeder Karte trotzdem ändern.</string>
     <string name="settingsAppearanceCardUsual">Normal</string>
     <string name="settingsAppearanceCardWide">Breit</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
+    <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew-Animation nach Computer gruppiert</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation nach Projekt gruppieren</string>

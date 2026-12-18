@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "714c042280d2e32f"
+    "ca1593caeadce5ea"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -103,6 +103,9 @@ Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **T
 - **Mở thẻ mới từ số thẻ mới** bật sẵn.
   Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.
   Khi tắt, “3 mới” ở đó chỉ là một con số.
+- **Chuyển sang thẻ tiếp theo ngay khi bạn chọn** bật sẵn.
+  Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi, và lựa chọn không thành công sẽ quay lại phía trước kèm lý do.
+  Khi tắt, thẻ vẫn hiện cho đến khi lựa chọn của nó được trả lời.
 - **Nhóm hoạt ảnh thủy thủ đoàn theo dự án** xếp thủy thủ đoàn của mỗi dự án ngồi cùng nhau trong hoạt ảnh thủy thủ đoàn, dù máy tính nào đang chạy họ.
   Mặc định công tắc này tắt, và chỉ hiện khi bạn có từ hai dự án trở lên.
   Tìm kiếm lệnh và thuyền phó cũng có thể chuyển nó.

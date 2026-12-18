@@ -33,7 +33,7 @@ Only opt in where an asynchronous wait actually exists, not on local toggles or 
 ```
 
 Pending acknowledges the request, never its success.
-Card work that continues after dismissal must report its result or refusal through the persistent activity feed.
+Card work that continues after the host accepts a choice reports its result through the persistent activity feed; a refused card choice brings its card back with the reason (`../cards/ResponseCard.prompt.md`).
 An unaccepted request leaves its card available with a concise inline error (`--danger`, `--text-sm`, `role="alert"`).
 Settings requests keep failures beside the control in the existing error/description area.
 Never drop rejected promises.

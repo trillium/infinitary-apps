@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { machineLoginOutcomeSchema } from "./accounts";
-import { openEffectSchema } from "./cardEffects";
 import { sentLineFields } from "./attachments";
 import { CUT_OFF_CLASSES } from "./authFailure";
+import { openEffectSchema } from "./cardEffects";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { deviceKindSchema, foundToolsSchema } from "./devices";
 import { emoteWords, FIRSTMATE_EMOTES } from "./emotes";
@@ -834,7 +834,11 @@ export type CrewCounts = z.infer<typeof crewCountsSchema>;
  * welcome sends again after a drop is an old ask and moves nobody, as an
  * old page to open is never opened.
  */
-const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "settings_shown", "settings_arrived"]);
+const POINTING_EVENTS: ReadonlySet<string> = new Set([
+  "task_record_shown",
+  "settings_shown",
+  "settings_arrived",
+]);
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {

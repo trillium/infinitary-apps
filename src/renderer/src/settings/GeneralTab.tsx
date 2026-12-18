@@ -672,21 +672,21 @@ export function GeneralTab() {
           }
         />
         {wordsActsHere && (
-        <SettingRow
-          id="words-act-like-clicks"
-          error={wordsActSave.error}
-          title={m.settingsGeneralWordsAct()}
-          description={m.settingsGeneralWordsActDescription()}
-          control={
-            <Switch
-              checked={wordsActSave.value ?? true}
-              disabled={wordsActSave.value === null || wordsActSave.saving}
-              onChange={(enabled) =>
-                void wordsActSave.save(() => window.infinitary.settings.setWordsAct(enabled))
-              }
-            />
-          }
-        />
+          <SettingRow
+            id="words-act-like-clicks"
+            error={wordsActSave.error}
+            title={m.settingsGeneralWordsAct()}
+            description={m.settingsGeneralWordsActDescription()}
+            control={
+              <Switch
+                checked={wordsActSave.value ?? true}
+                disabled={wordsActSave.value === null || wordsActSave.saving}
+                onChange={(enabled) =>
+                  void wordsActSave.save(() => window.infinitary.settings.setWordsAct(enabled))
+                }
+              />
+            }
+          />
         )}
         <CrewActionsRow />
         {!remote && <DictationRow />}

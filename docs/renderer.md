@@ -333,6 +333,7 @@ Each changes only on an event, so the loop's `step` runs one frame that draws no
 A state that ends on its own time, an emote or a submit's grace, steps again when it ends (`FirstmateMachine.nextChangeAt`).
 Shown again, a loop draws at once; the stage clock has run on meanwhile, and on that first frame the crew model first runs the last 2.5 s it missed in 50 ms steps (`crew/catchUp.ts`), so its springs stand where a loop that never stopped would have them and the first frame shown does not jump.
 A reduced-motion still draws once more when shown, so it shows the state reached meanwhile.
+A still drawn mid-turn, as one shown again from behind the cards or the conversation is, draws once more when that turn ends, and a still showing an emote or a submit's grace draws once more when it ends, so it never keeps a state that has ended; a still that stood through a whole turn stays as it was (`tests/browser/still-character-turn.test.tsx`).
 `figuresSeen` and `onFiguresSeenChange` read and follow the same three facts for anything else that runs only while the crew can be seen: the crew's state-word clock (`docs/first-launch.md`, "The crewmate's state words") stops with the loop, after one read that cuts a word being shown.
 `tests/browser/figures-pause.test.tsx` holds the three facts and the label behind the stack, and `tests/browser/crew-state-word-unseen.test.ts` the state-word clock.
 

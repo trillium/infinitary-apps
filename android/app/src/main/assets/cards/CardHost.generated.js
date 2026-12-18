@@ -246689,7 +246689,7 @@ ${startersHtml()}`;
       args: noArgs,
       toRequest: () => [],
       invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2e3 },
-      description: "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md)."
+      description: "Every agent session Observe lists (development, alpha and fork builds; docs/dev-observe.md)."
     }),
     "observe.session": entry({
       channel: "inf:observe:detail",

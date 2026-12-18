@@ -98,10 +98,10 @@ export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
  * VS Code's defaults, kept as they are: five colours on and every extra shape
  * off, so grey and five colours show until a person turns more on in Settings. Their
  * answers for thing names such as "navy" are the user colours, which start
- * off.
+ * off. The switch itself starts on in every home; a person turns it off in Settings.
  */
 export const DEFAULT_HATS: HatsSettings = {
-  enabled: false,
+  enabled: true,
   showOnStart: true,
   colors: {
     blue: true,

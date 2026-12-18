@@ -13,8 +13,8 @@ import { MAC_ONLY_TAG } from "./tags";
 import { commandSearch, focusOn, frameHoldsWindowFocus, pressWindowKey } from "./windowKeys";
 
 /**
- * Cursorless hats (docs/hats.md; FORK-25's plan card): off until Settings →
- * Keyboard turns the Cursorless switch on, then a hat over a letter of each
+ * Cursorless hats (docs/hats.md; FORK-25's plan card): on from the start, Settings →
+ * Keyboard turns the Cursorless switch off and on, and a hat over a letter of each
  * word the window shows, a Show or hide hats command that leaves Cursorless
  * on, and hat mode, where a hat's keys take, copy, bring, follow, chuck or
  * change a word. Every key is a real window key (`pressWindowKey`) under the
@@ -97,30 +97,25 @@ const selected = (page: Page) =>
     return input.value.slice(input.selectionStart, input.selectionEnd);
   });
 
-test("hats are off until Settings turns Cursorless on, then name words by real keys", async () => {
+test("hats are on from the start, Settings turns them off and on, and they name words by real keys", async () => {
   test.setTimeout(180_000);
   const { app, page, close } = await launchApp({ withMockProvider: true });
   try {
-    await test.step("start with no hats and no recorded keys while the Cursorless switch is off", async () => {
+    await test.step("start with hats drawn over the message's words, as the Cursorless switch ships on", async () => {
       await promptInput(page).fill("alpha beta gamma");
-      await expect(hats(page)).toHaveCount(0);
-      await pressWindowKey(app, "k", ["meta"]);
-      const search = commandSearch(page);
-      await search.field.fill(TAKE[1]);
-      await expect(search.row(TAKE[0])).toHaveAttribute("aria-selected", "true");
-      await pressWindowKey(app, "Enter");
-      await expect(page.locator("[data-hats-status]")).toHaveCount(0);
-      if (await search.dialog.count()) await pressWindowKey(app, "Escape");
-      await expect(search.dialog).toHaveCount(0);
+      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     });
 
-    await test.step("turn Cursorless on in Settings, Keyboard: hats appear", async () => {
+    await test.step("turn Cursorless off in Settings, Keyboard: no hats, then turn it on again", async () => {
       await pressWindowKey(app, "k", ["meta"]);
       const search = commandSearch(page);
       await search.field.fill("keyboard");
       await pressWindowKey(app, "Enter");
       const row = page.locator('[data-setting="cursorless"]');
       await expect(row).toBeVisible();
+      await expect(row.getByRole("switch")).toBeChecked();
+      await row.getByRole("switch").click();
+      await expect(hats(page)).toHaveCount(0);
       await expect(row.getByRole("switch")).not.toBeChecked();
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
@@ -396,13 +391,6 @@ test("hat mode started with focus in a card's frame still takes the window's wor
     keys: "vim",
   });
   try {
-    await pressWindowKey(app, "k", ["meta"]);
-    const search = commandSearch(page);
-    await search.field.fill("keyboard");
-    await pressWindowKey(app, "Enter");
-    await page.locator('[data-setting="cursorless"]').getByRole("switch").click();
-    await pressWindowKey(app, "Escape");
-    await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     await showCard(page, CARD_TITLE);
     await promptInput(page).fill("alpha beta gamma");
     const field = cardBody(page, CARD_TITLE).getByLabel("File name");

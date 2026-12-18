@@ -16,24 +16,33 @@ import { DEFAULT_HATS } from "../../src/shared/hats";
  * - "ask": the home was seeded at another schema, which opening would migrate;
  *   the launch turns the row off through the app instead.
  */
-export function seedHatsOff(userDataDir: string): "seeded" | "kept" | "ask" {
+export function seedHatsOff(
+  userDataDir: string,
+  open: typeof openDatabase = openDatabase,
+): "seeded" | "kept" | "ask" {
   const file = join(userDataDir, "firstmate.db");
   if (existsSync(file)) {
     const peek = new Database(file, { readonly: true });
     let current: boolean;
+    let saved = false;
     try {
       const done = peek.prepare("SELECT COUNT(*) AS n FROM schema_migrations").get() as {
         n: number;
       };
       current = done.n === DATABASE_VERSION;
+      saved = current && peek.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined;
     } catch {
       current = false;
     } finally {
       peek.close();
     }
     if (!current) return "ask";
+    // A first mate may already run on this folder, so a row that is there is
+    // read, never opened for writing (docs/e2e-contracts.md, "One writer once
+    // the app runs"). A journey that starts one saves the row before it does.
+    if (saved) return "kept";
   }
-  const db = openDatabase(userDataDir);
+  const db = open(userDataDir);
   try {
     if (db.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined) return "kept";
     new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });

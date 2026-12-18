@@ -52,6 +52,7 @@ import type { ViewWindows } from "../viewWindows";
 import { CHANGES_THERE } from "./accountHandlers";
 import { accountTrail } from "./accountTrail";
 import type { createActionTrail } from "./actionTrail";
+import { changedPart } from "./changedValue";
 
 /** Each core request's handler, by channel, as `createCoreDispatcher` builds them. */
 export type CoreHandlers = {
@@ -353,11 +354,13 @@ export function createCatalogDispatch({
       for (const name of names) {
         const line = ACTIONS[name];
         if (!line.current || reads) continue;
-        const beforeValue = actionValue(name, before.get(name));
-        const afterValue = actionValue(name, await readAfter(line.current as string));
+        const changed = changedPart(
+          actionValue(name, before.get(name)),
+          actionValue(name, await readAfter(line.current as string)),
+        );
         onWords.set(name, {
-          before: beforeValue,
-          after: afterValue,
+          before: changed?.before ?? null,
+          after: changed?.after ?? null,
           reverse: actor.words.reverse ?? null,
         });
       }

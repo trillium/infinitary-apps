@@ -158,7 +158,11 @@ export function createActionTrail(
     // and what changed on its one operation (docs/orchestrator-contract.md,
     // "Your words").
     const words = actor.kind === "firstmate" ? actor.words : undefined;
-    const text = words ? `On your words: ${done}` : done;
+    // Activity shows what they said beside what ran, and that "undo that" puts it back.
+    const text = words
+      ? // i18n-exempt: activity trail line matching its sibling lines; fork-only words stay English
+        `On your words (“${words.words.length > 120 ? `${words.words.slice(0, 117)}...` : words.words}”): ${done}${onWords?.reverse ? ". Say undo that to put it back" : ""}`
+      : done;
     const wordsData = words
       ? {
           onWords: {

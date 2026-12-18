@@ -124218,7 +124218,7 @@
     },
     "inf:settings:words-act:get": {
       "effect": "read",
-      "reach": "home",
+      "reach": "views",
       "request": {
         "type": "array",
         "items": false,
@@ -124230,7 +124230,7 @@
     },
     "inf:settings:words-act:set": {
       "effect": "change",
-      "reach": "home",
+      "reach": "views",
       "request": {
         "type": "array",
         "prefixItems": [
@@ -155643,6 +155643,196 @@
                               "properties": {
                                 "type": {
                                   "type": "string",
+                                  "const": "settings_arrived"
+                                },
+                                "effect": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "const": "open"
+                                    },
+                                    "target": {
+                                      "type": "string",
+                                      "enum": [
+                                        "settings",
+                                        "subscriptions",
+                                        "projects",
+                                        "devices",
+                                        "browser",
+                                        "wrapped"
+                                      ]
+                                    },
+                                    "folder": {
+                                      "type": "boolean",
+                                      "const": true
+                                    },
+                                    "savedSignIn": {
+                                      "type": "boolean",
+                                      "const": true
+                                    },
+                                    "signIn": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 253
+                                    },
+                                    "make": {
+                                      "type": "string",
+                                      "enum": [
+                                        "link",
+                                        "command",
+                                        "user-command"
+                                      ]
+                                    },
+                                    "remove": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64
+                                    },
+                                    "add": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 255
+                                    },
+                                    "addressForm": {
+                                      "type": "boolean",
+                                      "const": true
+                                    },
+                                    "addFormCan": {
+                                      "type": "string",
+                                      "enum": [
+                                        "control",
+                                        "work"
+                                      ]
+                                    },
+                                    "update": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64
+                                    },
+                                    "ability": {
+                                      "type": "object",
+                                      "properties": {
+                                        "deviceId": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "ability": {
+                                          "type": "string",
+                                          "enum": [
+                                            "control",
+                                            "work"
+                                          ]
+                                        },
+                                        "on": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "deviceId",
+                                        "ability",
+                                        "on"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "updateNow": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64
+                                    },
+                                    "tailscale": {
+                                      "type": "boolean"
+                                    },
+                                    "privateSite": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 253
+                                    },
+                                    "signInOn": {
+                                      "type": "object",
+                                      "properties": {
+                                        "deviceId": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "providerId": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 256
+                                        }
+                                      },
+                                      "required": [
+                                        "deviceId",
+                                        "providerId"
+                                      ]
+                                    },
+                                    "forgeSignInOn": {
+                                      "type": "object",
+                                      "properties": {
+                                        "deviceId": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "host": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 253
+                                        }
+                                      },
+                                      "required": [
+                                        "deviceId",
+                                        "host"
+                                      ]
+                                    },
+                                    "addAccount": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 256
+                                    },
+                                    "readerCommand": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 4096
+                                    },
+                                    "section": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 64
+                                    },
+                                    "item": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 128,
+                                      "pattern": "^[^\\r\\n]*$"
+                                    },
+                                    "phone": {
+                                      "type": "boolean",
+                                      "const": true
+                                    },
+                                    "fromHome": {
+                                      "type": "boolean",
+                                      "const": true
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "target"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "effect"
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
                                   "const": "task_browser"
                                 },
                                 "taskId": {
@@ -162686,6 +162876,195 @@
             "required": [
               "type",
               "section"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "settings_arrived"
+              },
+              "effect": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "open"
+                  },
+                  "target": {
+                    "type": "string",
+                    "enum": [
+                      "settings",
+                      "subscriptions",
+                      "projects",
+                      "devices",
+                      "browser",
+                      "wrapped"
+                    ]
+                  },
+                  "folder": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "savedSignIn": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "signIn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "make": {
+                    "type": "string",
+                    "enum": [
+                      "link",
+                      "command",
+                      "user-command"
+                    ]
+                  },
+                  "remove": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "add": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "addressForm": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "addFormCan": {
+                    "type": "string",
+                    "enum": [
+                      "control",
+                      "work"
+                    ]
+                  },
+                  "update": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "ability": {
+                    "type": "object",
+                    "properties": {
+                      "deviceId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "ability": {
+                        "type": "string",
+                        "enum": [
+                          "control",
+                          "work"
+                        ]
+                      },
+                      "on": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "deviceId",
+                      "ability",
+                      "on"
+                    ]
+                  },
+                  "updateNow": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "tailscale": {
+                    "type": "boolean"
+                  },
+                  "privateSite": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 253
+                  },
+                  "signInOn": {
+                    "type": "object",
+                    "properties": {
+                      "deviceId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "providerId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      }
+                    },
+                    "required": [
+                      "deviceId",
+                      "providerId"
+                    ]
+                  },
+                  "forgeSignInOn": {
+                    "type": "object",
+                    "properties": {
+                      "deviceId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "host": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 253
+                      }
+                    },
+                    "required": [
+                      "deviceId",
+                      "host"
+                    ]
+                  },
+                  "addAccount": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "readerCommand": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "section": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "item": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128,
+                    "pattern": "^[^\\r\\n]*$"
+                  },
+                  "phone": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "fromHome": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "target"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "effect"
             ]
           },
           {

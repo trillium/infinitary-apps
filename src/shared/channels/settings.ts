@@ -523,14 +523,14 @@ export const settingsChannels = {
   "inf:settings:words-act:get": {
     effect: "read",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([]),
     response: z.boolean(),
   },
   "inf:settings:words-act:set": {
     effect: "change",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },

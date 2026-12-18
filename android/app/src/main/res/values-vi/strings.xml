@@ -5707,7 +5707,7 @@
     <string name="settingsGeneralWebViewNoTailnet">Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.</string>
     <string name="settingsGeneralWebViewProblem">Chế độ xem web không bật được: %1$s</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
-    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change settings and press the buttons your click would, and Activity shows each one with your words. Words that came through a connected program only do what you ticked for it.</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>
     <string name="settingsGeneralYourPanelsOn">Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.</string>

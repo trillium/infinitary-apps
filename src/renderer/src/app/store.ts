@@ -705,6 +705,12 @@ export const useShellStore = create<ShellState>()((set, get) => ({
         if (offered && newest()) set(settingsPlaceState(place));
       });
     }
+    // The captain's typed words ran a card's own arrival: this window does what
+    // the card's button would, as its press does (`openEffect`).
+    if (event.type === "settings_arrived") {
+      beginPointing();
+      void get().openEffect(event.effect);
+    }
     // Fleet moments the character reacts to (captain-approved emote set),
     // keyed on the record since task-system P5: work landing or merging is
     // the rare success worth a celebrate; a task failing for good, or a

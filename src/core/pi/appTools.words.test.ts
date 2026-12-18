@@ -37,8 +37,18 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     }
     return undefined;
   }) as unknown as CoreDispatch;
+  const arrived: { action: string; target: string }[] = [];
+  const lastAct = {
+    current: undefined as
+      | { action: ActionName; reverse: Record<string, unknown> | null }
+      | undefined,
+  };
   const tools = createAppTools({
     dispatch,
+    arrive: (target, _offer, facts) => {
+      arrived.push({ action: facts.action, target: String(target) });
+    },
+    lastWordsAct: () => lastAct.current,
     actor: () => ({ kind: "firstmate", wake: "captain" }),
     words: (_cite, _action) => {
       const checked = passed();
@@ -51,7 +61,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   if (!change) throw new Error("Missing app_change");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
-  return { calls, run, workOn: () => workOn };
+  return { calls, arrived, lastAct, run, workOn: () => workOn };
 }
 const turnOff = {
   action: "device-ability" as ActionName,
@@ -101,7 +111,7 @@ describe("app_change on the captain's words", () => {
   });
 
   it("opens the place for a sign-in or a key and runs nothing, so no value passes through", async () => {
-    const { run, calls } = setup();
+    const { run, calls, arrived } = setup();
     const answer = await run({
       action: "device-invite",
       value: { name: "Laptop" },
@@ -109,17 +119,29 @@ describe("app_change on the captain's words", () => {
       from: "turn",
     });
     expect(calls.some((call) => call.channel === "inf:devices:invite")).toBe(false);
-    expect(calls.find((call) => call.channel === "inf:settings:show")?.args).toEqual([
-      { section: "devices" },
-    ]);
-    expect(answer).toContain("Opened Settings");
+    expect(arrived.map((each) => each.action)).toEqual(["device-invite"]);
     expect(answer).not.toMatch(/https?:\/\//);
   });
 
-  it("takes an act back with undo, from the value the act replaced", async () => {
-    const { run, workOn } = setup();
+  it("refuses a card's own button as words and says why", async () => {
+    const { run } = setup();
+    const answer = await run({
+      action: "card-close",
+      value: {},
+      evidence: "close it",
+      from: "turn",
+    });
+    expect(answer).toContain("only the captain's click does");
+  });
+
+  it("takes an act back by putting the replaced value back, not by flipping the current one", async () => {
+    const { run, workOn, lastAct } = setup();
     await run({ ...turnOff, from: "turn" });
     expect(workOn()).toBe(false);
+    lastAct.current = {
+      action: "device-ability",
+      reverse: { deviceId: "mini", ability: "work", on: true },
+    };
     await run({
       action: "device-ability",
       value: {},
@@ -128,6 +150,24 @@ describe("app_change on the captain's words", () => {
       undo: true,
     });
     expect(workOn()).toBe(true);
+  });
+
+  it("refuses an undo that names an action other than the latest one", async () => {
+    const { run, workOn, lastAct } = setup();
+    await run({ ...turnOff, from: "turn" });
+    lastAct.current = {
+      action: "diagnostics",
+      reverse: { args: ["diagnostics", false] },
+    };
+    const answer = await run({
+      action: "device-ability",
+      value: {},
+      evidence: "undo that",
+      from: "turn",
+      undo: true,
+    });
+    expect(workOn()).toBe(false);
+    expect(answer).toContain("diagnostics");
   });
 
   it("says plainly when there is nothing to take back", async () => {
@@ -157,7 +197,8 @@ describe("readback", () => {
     const { run, calls } = setup();
     const answer = JSON.parse(await run(remove));
     expect(answer.readback).toMatch(/^rb-/);
-    expect(answer.say).toContain("Before this runs, say yes");
+    expect(answer.say).toContain("Remove Mac mini?");
+    expect(answer.say).toContain("Say yes to this and I will do it.");
     expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
   });
 

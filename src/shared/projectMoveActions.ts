@@ -28,7 +28,9 @@ export const projectMoveLines = {
     done: (v) => {
       const moved = (v.repos as { name: string }[]).map((repo) => repo.name);
       const names =
+        // i18n-exempt: activity trail line matching sibling project-* actions
         moved.length > 1 ? `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}` : moved[0];
+      // i18n-exempt: activity trail line matching sibling project-* actions
       return `Moved ${names} into ${(v.project as { name: string }).name}`;
     },
   },

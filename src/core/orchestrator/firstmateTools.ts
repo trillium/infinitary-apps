@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
+import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
-import { WORDS_SWITCH_ACTIONS } from "@shared/wordsAuthority";
+import { WORDS_SWITCH_ACTIONS, wordsScreenName } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import type { CoreDispatch } from "../dispatcher";
 import {
@@ -828,6 +829,50 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
         ),
       ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
       wordsSeq: () => host.turn.seq,
+      // The card's own arrival, run on the captain's words: every window opens
+      // what its button would open (a provider's page, an exact field), and
+      // the act is one operation like any other on their words.
+      arrive: (target, offer, facts) => {
+        host.options.broadcastEvent({
+          type: "settings_arrived",
+          effect: { kind: "open", target, ...offer.arrival },
+        });
+        host.options.tasks.capture.fileOperation({
+          id: randomUUID().slice(0, 8),
+          title: `On your words (“${facts.words.words.length > 120 ? `${facts.words.words.slice(0, 117)}...` : facts.words.words}”): opened ${offer.title}`,
+          outcome: `On your words: opened ${offer.title}`,
+          tool: "app_change",
+          actor: "firstmate",
+          data: {
+            onWords: {
+              words: facts.words.words,
+              from: facts.words.from,
+              ...(facts.words.askId ? { askId: facts.words.askId } : {}),
+              screen: wordsScreenName(facts.words.screen),
+              action: facts.action,
+              reverse: null,
+            },
+          },
+        });
+      },
+      // The newest act run on their words, read from its saved operation, so
+      // "undo that" survives a new session and a restart.
+      lastWordsAct: () => {
+        const tasks = host.options.tasks;
+        const newest = tasks
+          .list()
+          .filter((task) => task.kind === "operation")
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .slice(0, 50);
+        for (const row of newest) {
+          const kept = tasks.timeline(row.id).find((event) => event.data?.onWords !== undefined)
+            ?.data?.onWords as
+            | { action?: ActionName; reverse?: Record<string, unknown> | null }
+            | undefined;
+          if (kept?.action) return { action: kept.action, reverse: kept.reverse ?? null };
+        }
+        return undefined;
+      },
       unheard: (change) =>
         unheardDirectionNotice(
           host.turn,

@@ -1,2 +1,3 @@
-Adds the requests `inf:settings:words-act:get` and `inf:settings:words-act:set`, the switch for whether the captain's own words run the Settings acts their click runs.
-Both are asked of the home only; an older side never sends them, and a home without them has no such switch.
+Adds the requests `inf:settings:words-act:get` and `inf:settings:words-act:set`, the switch for whether the captain's own words run the Settings acts their click runs; a window that controls another first mate asks them of that first mate.
+A home without them has no such switch, and a window shows its row only when the home lists this change.
+Adds the push `settings_arrived`, which tells every desktop window to run an open effect the host wrote, so a card's own arrival (a provider's page, an exact field) opens on the captain's words as it does on their click; a view without the change ignores a push it does not know.

@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#private-sites":
-    "06be0830f254c7a1"
+    "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -183,7 +183,7 @@ Si une connexion gardée n’a pas connecté la page, la carte suivante propose 
 
 Un site du réseau de votre bureau, de votre domicile ou de votre VPN n’est joint qu’une fois que vous l’avez listé.
 Quand un équipier en a besoin d’un, votre second vous le demande sur une carte, comme « Laisser les navigateurs des tâches joindre wiki.corp.example ? ».
-Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute jamais un lui-même.
+Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute un que sur votre propre clic ou vos propres mots.
 
 La liste se trouve sous **Sites privés** dans Réglages → **Intégrations**, et s’applique sur tous vos ordinateurs.
 

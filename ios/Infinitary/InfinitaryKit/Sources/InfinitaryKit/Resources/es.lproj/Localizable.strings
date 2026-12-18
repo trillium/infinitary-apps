@@ -5111,7 +5111,7 @@
 "settingsGeneralWebViewNoTailnet" = "Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.";
 "settingsGeneralWebViewProblem" = "La vista web no se inició: %1$@";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
-"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change settings and press the buttons your click would, and Activity shows each one with your words. Words that came through a connected program only do what you ticked for it.";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Tus paneles";
 "settingsGeneralYourPanelsOn" = "Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.";
 "settingsGeneralYourPanelsSafeMode" = "Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.";

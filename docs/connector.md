@@ -193,7 +193,7 @@ The program has one such card, which a later refusal revises in place, and its m
 ## Words through a connector
 
 A message that arrives through a connector carries the mark `connector:<name>`.
-When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds the consent kind the act needs: `danger` for a destructive or permanent act, `app` otherwise (`WORDS_DANGER`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
+When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
 It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
 
 ## An admin program

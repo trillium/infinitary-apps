@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "66596510fae22bc4"
   "#project":
     "7b6ff2df7e14b465"
   "#pull-request":
@@ -351,7 +351,7 @@ Consulta [Lo que puedes pedir](/es/what-you-can-ask-for/#a-plan-before-building)
 ### Sitios privados {#private-sites}
 
 Sitios de la red de tu oficina, de tu casa o de tu VPN que agregaste a la lista, para que el navegador de una tarea pueda abrirlos.
-Tu primer oficial nunca agrega uno por su cuenta: te pregunta en una tarjeta.
+Tu primer oficial solo agrega uno con tu propio clic o tus propias palabras; si no, te pregunta en una tarjeta.
 Consulta [El navegador de la tripulación](/es/the-crews-browser/#private-sites).
 
 ### Proyecto {#project}

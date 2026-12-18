@@ -558,11 +558,12 @@ export function GeneralTab() {
   // before the first click (docs/knowledge.md).
   const [purgesKnowledge, setPurgesKnowledge] = useState(false);
 
+  const wordsActsHere = !remote || thisMac.wordsActs === true;
   useEffect(() => {
     if (!remote) void presenceSave.refresh();
     void notificationSave.refresh();
-    void wordsActSave.refresh();
-  }, [remote, presenceSave.refresh, notificationSave.refresh, wordsActSave.refresh]);
+    if (wordsActsHere) void wordsActSave.refresh();
+  }, [remote, wordsActsHere, presenceSave.refresh, notificationSave.refresh, wordsActSave.refresh]);
 
   useEffect(() => {
     let live = true;
@@ -670,6 +671,7 @@ export function GeneralTab() {
             />
           }
         />
+        {wordsActsHere && (
         <SettingRow
           id="words-act-like-clicks"
           error={wordsActSave.error}
@@ -685,6 +687,7 @@ export function GeneralTab() {
             />
           }
         />
+        )}
         <CrewActionsRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

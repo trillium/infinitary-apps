@@ -1,10 +1,11 @@
 import { rmSync } from "node:fs";
 import type { ActionName } from "@shared/actions";
-import type { WordsPassed } from "@shared/wordsAuthority";
+import type { Through } from "@shared/through";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { type Core, startCore } from "./index";
+import { citedWordsForAct } from "./orchestrator/captainOverrides";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 
@@ -34,21 +35,26 @@ describe("the captain's words run the acts their click runs, driven through the 
     delete process.env.INFINITARY_QUOTA_FIXTURE_DIR;
   });
 
-  const words = (over: Partial<WordsPassed> = {}): WordsPassed => ({
-    words: "turn diagnostics on",
-    from: "turn",
-    screen: { kind: "window" },
-    seq: 1,
-    ...over,
-  });
-  const change = (cite: () => WordsPassed | undefined) => {
+  // The real citation path: the turn's marks and the saved switch decide, as in the first mate's seat.
+  const change = async (marks: readonly (Through | undefined)[], holds: string[] = []) => {
+    const switchOn = (await core.dispatch("inf:settings:words-act:get", [])) as boolean;
     const found = createAppTools({
       dispatch: core.dispatch,
       actor: () => ({ kind: "firstmate", wake: "captain" }),
-      words: () => {
-        const passed = cite();
-        return passed ? { ok: true, passed } : { ok: false, text: "Words refused: nothing ran." };
-      },
+      connectorHolds: (_service, kind) => holds.includes(kind),
+      words: (cite) =>
+        citedWordsForAct(
+          {
+            canCreate: false,
+            asked: ["turn diagnostics on"],
+            typed: true,
+            seq: 1,
+            throughs: () => marks,
+          },
+          cite,
+          { typedWordsFor: () => ({ ok: false, text: "no saved words here" }) },
+          switchOn,
+        ),
     }).find((each) => each.name === "app_change");
     if (!found) throw new Error("Missing app_change");
     return async (action: ActionName, value: Record<string, unknown>, from?: string) =>
@@ -61,33 +67,35 @@ describe("the captain's words run the acts their click runs, driven through the 
         })
       ).text;
   };
+  const diagnostics = async () =>
+    (
+      (await core.dispatch("inf:settings:sharing:get", [])) as {
+        diagnostics: { enabled: boolean };
+      }
+    ).diagnostics.enabled;
   const operations = () => core.services.tasks.list().filter((task) => task.kind === "operation");
 
   it("refuses a yours line without a citation, naming from, and changes nothing", async () => {
-    const run = change(() => words());
-    const before = await core.dispatch("inf:settings:sharing:get", []);
-    const answer = await run("diagnostics", { args: ["diagnostics", true] });
-    expect(answer).toContain("cite them with from");
-    expect(await core.dispatch("inf:settings:sharing:get", [])).toEqual(before);
+    const run = await change([undefined]);
+    const before = await diagnostics();
+    expect(await run("diagnostics", { args: ["diagnostics", !before] })).toContain(
+      "cite them with from",
+    );
+    expect(await diagnostics()).toBe(before);
   });
 
   it("runs it on a citation and keeps the words, where they came from and what changed on one operation", async () => {
-    const run = change(() => words({ screen: { kind: "command" } }));
-    const diagnostics = async () =>
-      (
-        (await core.dispatch("inf:settings:sharing:get", [])) as {
-          diagnostics: { enabled: boolean };
-        }
-      ).diagnostics.enabled;
+    const run = await change(["command"]);
     const next = !(await diagnostics());
     const known = new Set(operations().map((task) => task.id));
     const answer = JSON.parse(await run("diagnostics", { args: ["diagnostics", next] }, "turn"));
     expect(answer.onYourWords).toBe(true);
     expect(await diagnostics()).toBe(next);
     const added = operations().filter((task) => !known.has(task.id));
-    expect(added.map((task) => task.title)).toEqual([
-      `On your words: diagnostics ${next ? "on" : "off"}`,
-    ]);
+    expect(added).toHaveLength(1);
+    expect(added[0]?.title).toMatch(
+      new RegExp(`^On your words \\(“turn diagnostics on”\\): diagnostics ${next ? "on" : "off"}`),
+    );
     const kept = core.services.tasks
       .timeline(added[0]?.id ?? "")
       .find((event) => event.data?.onWords)?.data?.onWords as Record<string, unknown>;
@@ -99,10 +107,30 @@ describe("the captain's words run the acts their click runs, driven through the 
     });
   });
 
-  it("holds the switch as the captain sets it", async () => {
+  it("refuses a program's words without the tick its click needs and runs them with it", async () => {
+    const before = await diagnostics();
+    const lacking = await change(["connector:zapier"], []);
+    expect(await lacking("diagnostics", { args: ["diagnostics", !before] }, "turn")).toContain(
+      'holds no "app" tick',
+    );
+    expect(await diagnostics()).toBe(before);
+    const holding = await change(["connector:zapier"], ["app"]);
+    await holding("diagnostics", { args: ["diagnostics", !before] }, "turn");
+    expect(await diagnostics()).toBe(!before);
+  });
+
+  it("holds nothing when the switch is off and runs again when it is back on", async () => {
     await core.dispatch("inf:settings:words-act:set", [false]);
-    expect(await core.dispatch("inf:settings:words-act:get", [])).toBe(false);
-    await core.dispatch("inf:settings:words-act:set", [true]);
+    try {
+      const before = await diagnostics();
+      const run = await change([undefined]);
+      expect(await run("diagnostics", { args: ["diagnostics", !before] }, "turn")).toContain(
+        "Words refused",
+      );
+      expect(await diagnostics()).toBe(before);
+    } finally {
+      await core.dispatch("inf:settings:words-act:set", [true]);
+    }
     expect(await core.dispatch("inf:settings:words-act:get", [])).toBe(true);
   });
 });

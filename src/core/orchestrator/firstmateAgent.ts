@@ -177,18 +177,29 @@ export class FirstmateAgent {
     typed: false,
     seq: 0,
     throughs: () => this.turnThroughs(),
+    askId: () => this.turnAskIds().at(-1),
     tools: [],
     pausing: false,
   };
 
   /** The marks of the saved messages this turn carries, by their asks (`FirstmateTurn.throughs`). */
-  private turnThroughs(): (Through | undefined)[] {
-    const ids = new Set([
-      ...this.delivery.adoptedAsks(),
-      ...(this.turn.liveCaptain?.askId ? [this.turn.liveCaptain.askId] : []),
-      ...this.acceptedSteers.flatMap((steer) => (steer.askId ? [steer.askId] : [])),
-    ]);
-    return [...ids].map((id) => this.options.tasks.capture.getAsk(id)?.through);
+  private turnAskIds(): string[] {
+    return [
+      ...new Set([
+        ...this.delivery.adoptedAsks(),
+        ...(this.turn.liveCaptain?.askId ? [this.turn.liveCaptain.askId] : []),
+        ...this.acceptedSteers.flatMap((steer) => (steer.askId ? [steer.askId] : [])),
+      ]),
+    ];
+  }
+
+  private turnThroughs(): (Through | undefined | "unknown")[] {
+    const ids = this.turnAskIds();
+    // A message the record cannot find has no known mark; it is never read as the window's.
+    return [...ids].map((id) => {
+      const ask = this.options.tasks.capture.getAsk(id);
+      return ask ? ask.through : "unknown";
+    });
   }
 
   /** A change the first mate made through the catalog: a direction kept tucks, the rest tick. */

@@ -8,9 +8,6 @@ import { CAPTAIN_COMMAND, type Through, throughName } from "./through";
  * holds; the host never reads what the words mean.
  */
 
-/** The switch (Settings → General, "Your words act like your clicks"): on unless the captain turned it off. */
-export const WORDS_ACT_LIKE_CLICKS_DEFAULT = true;
-
 /** Where the words came from, as the host checked it: the captain's own screen, command or a connected program. */
 export type WordsScreen =
   | { kind: "window" }
@@ -25,8 +22,10 @@ export function wordsScreenOf(through: Through | undefined): WordsScreen {
 
 /** The screen or program as the record says it, such as "the window", "infinitary-axi" or "connector zapier". */
 export function wordsScreenName(screen: WordsScreen): string {
+  // i18n-exempt: a name in the record, shown as the record keeps it
   if (screen.kind === "window") return "the window";
   if (screen.kind === "command") return CAPTAIN_COMMAND;
+  // i18n-exempt: a name in the record, shown as the record keeps it
   return `connector ${screen.service}`;
 }
 
@@ -72,7 +71,11 @@ export const WORDS_ARRIVAL_ONLY: ReadonlySet<string> = new Set([
  * Acts that stay the captain's even on their words, each with the reason a
  * person reads: the host holds no way to do them from a message.
  */
+// i18n-exempt: served to the first mate, a model, never shown
 export const WORDS_STAY_YOURS: Readonly<Record<string, string>> = {
+  "card-close":
+    "A card closes where its own button is pressed, which only the captain's click does.",
+  "ask-first-merge": "A merge waits for the captain's click on its own card.",
   "plugin-consent": "A panel's consent is given on its own card, where its button is pressed.",
   recovery: "A recovery button asks for the person at the computer it is on.",
 };
@@ -84,32 +87,38 @@ export const WORDS_STAY_YOURS: Readonly<Record<string, string>> = {
 export const WORDS_SWITCH_ACTIONS: ReadonlySet<string> = new Set(["words-act-like-clicks"]);
 
 /**
- * Acts that read back before they run, with why: the host writes the
- * words and an id, and the act runs only on a later call citing a typed
- * message newer than the readback. Marked destructive or permanent.
+ * Acts that read back before they run: the host writes the words and an id,
+ * and the act runs only on a later call citing a typed message newer than
+ * the readback. Each is marked destructive or permanent, with the plain
+ * sentence a person hears when the line has no card of its own to read from.
  */
-export const WORDS_DANGER: Readonly<Record<string, "destructive" | "permanent">> = {
-  "device-remove": "destructive",
-  purge: "destructive",
-  "kept-job-forget": "destructive",
-  "kept-job-remove": "destructive",
-  "home-move": "permanent",
-  "keep-home": "permanent",
+// i18n-exempt: read back in English like the offer words of the line they stand in for
+export const WORDS_DANGER: Readonly<
+  Record<string, { kind: "destructive" | "permanent"; says: string }>
+> = {
+  "device-remove": { kind: "destructive", says: "This removes a paired computer from your list." },
+  purge: {
+    kind: "destructive",
+    says: "This purges your saved task data, and it cannot be undone.",
+  },
+  "kept-job-forget": {
+    kind: "destructive",
+    says: "This forgets a kept job and its saved record.",
+  },
+  "kept-job-remove": { kind: "destructive", says: "This removes a kept job." },
+  "home-move": { kind: "permanent", says: "This moves your first mate to another computer." },
+  "keep-home": {
+    kind: "permanent",
+    says: "This keeps a copy of your first mate on another computer.",
+  },
 };
 
-/** Which acts read back: the answer to the readback question. `none` and `every` are the other picks. */
-export type ReadbackMode = "none" | "permanent" | "every";
-export const READBACK_MODE: ReadbackMode = "permanent";
-
-export function needsReadback(action: string, mode: ReadbackMode = READBACK_MODE): boolean {
-  if (mode === "none") return false;
-  if (mode === "every") return true;
+export function needsReadback(action: string): boolean {
   return Object.hasOwn(WORDS_DANGER, action);
 }
 
 /** What a readback holds while it waits for the captain's yes. */
 export type PendingReadback = {
-  id: string;
   action: string;
   /** The value as read back; the act runs only with this exact one. */
   value: string;
@@ -117,42 +126,71 @@ export type PendingReadback = {
   at: number;
 };
 
-/** The host-written readback words: what will run, in the first mate's own catalog words. */
-export function readbackWords(line: string, value: unknown): string {
-  return `Before this runs, say yes to it: ${line} Value: ${JSON.stringify(value)}.`;
+/** The host-written readback: what will happen, in the words of the line's own card when it has one. */
+export function readbackWords(says: string): string {
+  // i18n-exempt: host-written readback, served to the first mate to read out
+  return `${says} Say yes to this and I will do it.`;
+}
+
+/** What an act on the captain's words does at a call, for the first mate to be told in `app_state`. */
+export function wordsReach(
+  action: string,
+  line: { tier: string; change?: unknown },
+): "runs" | "opens" | "stays" {
+  if (action in WORDS_STAY_YOURS) return "stays";
+  if (line.tier === "hands")
+    return WORDS_ARRIVAL_ONLY.has(action) || !line.change ? "opens" : "runs";
+  if (line.tier === "yours") return line.change ? "runs" : "stays";
+  return "runs";
 }
 
 /**
- * Whether words of a connected program carry the click's authority: only for
- * a consent kind that program holds (docs/connector.md, "Consents"), and
- * never for the switch itself or for an act of the `connector` kind.
+ * Every consent kind a connected program must hold for the captain's words
+ * through it to run an act (docs/connector.md, "Consents"): the click's own
+ * kinds, all of them, since one grant never opens another.
+ */
+const WORDS_EXTRA_KINDS: Readonly<Record<string, readonly string[]>> = {
+  "integration-action-rule": ["integration"],
+  "device-update": ["install"],
+  "device-sign-in": ["account"],
+  "account-sign-in": ["account"],
+  "custom-connection": ["account"],
+  "decision-key": ["account"],
+  "secrets-page": ["secrets"],
+};
+
+export function wordsConsentKinds(action: string): string[] {
+  return [
+    "app",
+    ...(Object.hasOwn(WORDS_DANGER, action) ? ["danger"] : []),
+    ...(WORDS_EXTRA_KINDS[action] ?? []),
+  ];
+}
+
+/**
+ * Whether words of a connected program carry the click's authority: only
+ * when that program holds every consent its click needs, and never for the
+ * switch itself.
  */
 export function wordsPassOrigin(
   screen: WordsScreen,
   action: string,
-  kind: string,
+  kinds: readonly string[],
   holds: (service: string, kind: string) => boolean,
 ): { ok: true } | { ok: false; why: string } {
   if (screen.kind !== "connector") return { ok: true };
   if (WORDS_SWITCH_ACTIONS.has(action))
     return {
       ok: false,
+      // i18n-exempt: served to the first mate, a model, never shown
       why: `Words that came through ${wordsScreenName(screen)} never turn on or off the switch that lets words act, or widen what that program may do; only your screen or command does.`,
     };
-  if (kind === "connector")
+  const missing = kinds.filter((kind) => !holds(screen.service, kind));
+  if (missing.length > 0)
     return {
       ok: false,
-      why: `${wordsScreenName(screen)} holds no say over what programs may do; only your screen or command does.`,
-    };
-  if (!holds(screen.service, kind))
-    return {
-      ok: false,
-      why: `Words that came through ${wordsScreenName(screen)} run only what you ticked for it, and it holds no "${kind}" tick.`,
+      // i18n-exempt: served to the first mate, a model, never shown
+      why: `Words that came through ${wordsScreenName(screen)} run only what you ticked for it, and it holds no ${missing.map((kind) => `"${kind}"`).join(" or ")} tick.`,
     };
   return { ok: true };
-}
-
-/** The consent kind a Settings act belongs to in a connected program's ticks. */
-export function wordsConsentKind(action: string): "app" | "danger" {
-  return Object.hasOwn(WORDS_DANGER, action) ? "danger" : "app";
 }

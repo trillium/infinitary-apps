@@ -79,13 +79,24 @@ The captain's click alone is no ground: a control with none of these is a catalo
 
 The captain's typed words carry their click's authority (`src/shared/wordsAuthority.ts`).
 
-- `app_change` takes `from`: `turn`, a card's id, `crewmate-tab`, or `standing` with `task`. The host checks it with the rule `heardDirection` and `captainWordsIn` use (`captainOverrides.ts`) and reads the cited message's `through` mark.
-- A window, paired view or phone message and the `command` door pass. A `connector:<name>` message passes only when that service holds the consent kind the act needs: `danger` for the acts in `WORDS_DANGER`, `app` otherwise. A card's click carries no `through`, so only a typed reply counts. A scheduled wake never passes.
-- A passing citation runs `hands` and `yours` lines as the captain, except `plugin-consent` and `recovery` (`WORDS_STAY_YOURS`). Without one, a `hands` line offers its card and a `yours` line refuses naming `from`.
-- The lines in `WORDS_ARRIVAL_ONLY` (a sign-in, a key, a joining link, the Secrets page) never run on words: the call opens Settings at that line's section and files the hand-over card, and no typed value goes through the first mate. A device's joining link shows only in Settings > Devices.
-- An act in `WORDS_DANGER` that is destructive or permanent first returns host-written readback words and an id (`READBACK_MODE`); it runs only on a later call citing a typed message newer than the readback.
-- Each act is one operation and one Activity line, "On your words: ...", keeping the words, the ask id, the screen, the values before and after and the reverse value. `undo` runs the reverse of the last such act when the line has a `reverse`; the ledger lives in memory.
-- Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, home only). Words change it, and a program's words never turn it on or widen the service's own ticks.
+- `app_change` takes `from`: `turn`, a card's id, `crewmate-tab`, or `standing` with `task`.
+  The host checks it with the rule `heardDirection` and `captainWordsIn` use (`captainOverrides.ts`) and reads the cited message's `through` mark.
+  A message the record cannot find is unknown and passes nothing; an override keeps the mark of the words it cites, so a standing citation answers as the same screen or program, and an override with no recorded mark passes nothing.
+- A window, paired view or phone message and the `command` door pass.
+  A `connector:<name>` message passes only when that service holds every consent kind the click needs (`wordsConsentKinds`: `app`, plus `danger` for the acts in `WORDS_DANGER`, plus the act's own kind such as `integration`, `install`, `account` or `secrets`).
+  A card's click carries no `through`, so only a typed reply counts.
+  A scheduled wake never passes.
+- A passing citation runs `hands` and `yours` lines as the captain, except the lines in `WORDS_STAY_YOURS` (a card's close, a merge, a panel's consent, recovery), whose own button is the act.
+  Without a citation, a `hands` line offers its card and a `yours` line refuses naming `from`.
+  `app_state` says per line what cited words do (`onCitedWords`: runs, opens or stays).
+- The lines in `WORDS_ARRIVAL_ONLY` (a sign-in, a key, a joining link, the Secrets page) and a `hands` line with no change channel of its own run the card's own arrival: the window opens the provider's page or the exact field its button would, and the card is filed.
+  No typed value goes through the first mate, and a device's joining link shows only in Settings > Devices.
+- An act in `WORDS_DANGER` that is destructive or permanent first returns host-written readback words, taken from the line's own offer, and an id; it runs only on a later call citing a typed message newer than the readback.
+- Each act is one operation and one Activity line, "On your words (“...”): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
+  `undo` reads the latest such act from its saved operation, restores the value it replaced when the line has a `reverse`, and refuses when the action it names is not the latest.
+  A refusal by the channel reads as "Nothing changed" and records no undo.
+- Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, shown in every window that reaches a home with the contract change `words-act-switch`).
+  Words change it, and a program's words never turn it on or widen the service's own ticks.
 
 ## Compositions
 

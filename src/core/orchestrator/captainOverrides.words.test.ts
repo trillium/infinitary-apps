@@ -84,7 +84,11 @@ import type { Card } from "@shared/cards";
 import { CaptainOverrides, type CaptainOverridesHost } from "./captainOverrides";
 
 /** The record behind the host: one card with a captain's reply, and one task with a tab line. */
-function overridesWith(reply: { id: number; at: number; through?: string }, caption?: string) {
+function overridesWith(
+  reply: { id: number; at: number; through?: string },
+  caption?: string,
+  override?: Record<string, unknown>,
+) {
   const card = { id: "c1", title: "Computers", taskId: undefined } as unknown as Card;
   const host = {
     cards: {
@@ -97,7 +101,10 @@ function overridesWith(reply: { id: number; at: number; through?: string }, capt
   return new CaptainOverrides(
     {
       tasks: {
-        resolve: (ref: string) => (ref === "T-1" ? { id: "t1", key: "T-1" } : undefined),
+        resolve: (ref: string) =>
+          ref === "T-1"
+            ? { id: "t1", key: "T-1", delivery: override ? { override } : undefined }
+            : undefined,
         timeline: () => [
           {
             kind: "steered",
@@ -142,5 +149,41 @@ describe("CaptainOverrides.typedWordsFor", () => {
       text: expect.stringContaining('no task "T-9"'),
     });
     expect(overrides.typedWordsFor("no-such-card", undefined)).toMatchObject({ ok: false });
+  });
+
+  // Intent: FORK-737 part 1 finding - a standing citation answers as the screen or program that gave the words.
+  describe("standing words", () => {
+    const standing = { words: "turn it off", holds: [], until: "task", at: 9 };
+
+    it("carries a program's mark kept on the override", () => {
+      const found = overridesWith({ id: 1, at: 1 }, "x", {
+        ...standing,
+        origin: "connector:zapier",
+      }).typedWordsFor("standing", "T-1");
+      expect(found).toEqual({ ok: true, words: "turn it off", at: 9, through: "connector:zapier" });
+    });
+
+    it("reads a window origin as the window", () => {
+      const found = overridesWith({ id: 1, at: 1 }, "x", {
+        ...standing,
+        origin: "window",
+      }).typedWordsFor("standing", "T-1");
+      expect(found).toEqual({ ok: true, words: "turn it off", at: 9 });
+    });
+
+    it("refuses words recorded without how they reached the app", () => {
+      const found = overridesWith({ id: 1, at: 1 }, "x", standing).typedWordsFor("standing", "T-1");
+      expect(found.ok).toBe(false);
+      expect(!found.ok && found.text).toContain("without how they reached the app");
+    });
+  });
+});
+
+// Intent: FORK-737 part 1 finding - a message the record cannot find is unknown, never the window.
+describe("citedWordsForAct with an unknown mark", () => {
+  it("refuses a turn whose message the record cannot place", () => {
+    const refused = citedWordsForAct(typedTurn(["unknown"]), {}, none, true);
+    expect(refused.ok).toBe(false);
+    expect(!refused.ok && refused.text).toContain(WORDS_REFUSED);
   });
 });

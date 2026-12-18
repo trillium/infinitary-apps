@@ -66,6 +66,14 @@ See [Your other computers](/your-other-computers/).
 On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
 On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
 
+### Your words act like your clicks
+
+**Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.
+Activity shows each change with your words and an undo.
+A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
+Words that came through a connected program only do what you ticked for that program.
+It is on by default, and your words can turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.

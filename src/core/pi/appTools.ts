@@ -20,21 +20,20 @@ import type { KeymapSnapshot } from "@shared/keymap";
 import type { KnowledgeDirectionChanged, KnowledgeDirectionHeard } from "@shared/knowledge";
 import { knownPanels } from "@shared/panelArrangement";
 import type { Layout } from "@shared/preferences";
-import { SETTINGS_SECTION_NAMES } from "@shared/showActions";
 import { runbookGatesOf } from "@shared/surfaces";
 import { isWindowChannel, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import {
   needsReadback,
   type PendingReadback,
-  READBACK_MODE,
   readbackWords,
   WORDS_ARRIVAL_ONLY,
+  WORDS_DANGER,
   WORDS_STAY_YOURS,
   WORDS_SWITCH_ACTIONS,
   type WordsPassed,
-  wordsConsentKind,
+  wordsConsentKinds,
   wordsPassOrigin,
-  wordsScreenName,
+  wordsReach,
 } from "@shared/wordsAuthority";
 import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { Type } from "typebox";
@@ -86,6 +85,17 @@ export type AppToolsDelegate = {
   connectorHolds?: (service: string, kind: string) => boolean;
   /** Where the typed messages stand, so a readback is answered by words typed after it. */
   wordsSeq?: () => number;
+  /**
+   * Runs a hands line's card arrival on the captain's words, in every window,
+   * and records the act: the page or the exact field its button would open.
+   */
+  arrive?: (
+    target: NonNullable<ActionLine["handover"]>,
+    offer: HandoverOffer,
+    facts: { action: ActionName; words: WordsPassed },
+  ) => void;
+  /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
+  lastWordsAct?: () => { action: ActionName; reverse: Record<string, unknown> | null } | undefined;
   /** The home's system, for an offer whose words name its settings; a Mac's unless named. */
   platform?: string;
   /** The window's installed keys, which `keyboard.keys` reads; null or absent with no window open, which reads the saved keys. */
@@ -269,24 +279,15 @@ async function stateOf(
     .catch(() => null);
 }
 
-/** The latest acts the captain's words ran, with the value that takes each back. */
-type WordsAct = {
-  action: ActionName;
-  reverse: Record<string, unknown> | null;
-  words: string;
-  screen: string;
-};
-
 export function createAppTools(delegate: AppToolsDelegate) {
   const readbacks = new Map<string, PendingReadback>();
   let readbackCounter = 0;
-  const acts: WordsAct[] = [];
   return [
     boundTool({
       name: "app_state",
       label: "App actions",
       description:
-        "App actions: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. area reads lists reads, a runbook's crew part among them, which your runbook text leaves out. No changes.",
+        "App actions: schemas, current values, who may act (captainAllowed, firstmateAllowed); asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. onCitedWords says what their typed words, cited with from, do with a line: runs it, opens its place in their window, or stays their click; readback true means it reads back first. area reads lists reads, a runbook's crew part among them, which your runbook text leaves out. No changes.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -336,6 +337,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   area: line.area,
                   tier: line.tier,
                   ...actionActors(line),
+                  // What the captain's own typed words, cited with from, do with this line.
+                  onCitedWords: wordsReach(name, line),
+                  ...(needsReadback(name) ? { readback: true } : {}),
                   allowedNow:
                     line.proposes === true ||
                     isProjectChange(name) ||
@@ -395,20 +399,22 @@ export function createAppTools(delegate: AppToolsDelegate) {
       }),
       run: async (params) => {
         try {
-          let action = params.action as ActionName;
+          const action = params.action as ActionName;
           let value: unknown = params.value;
           let evidence = params.evidence as string;
           if (params.undo === true) {
-            const entry = acts.at(-1);
+            const entry = delegate.lastWordsAct?.();
             if (!entry)
+              return { text: "No earlier act on the captain's words is kept to take back." };
+            // Only the latest can be taken back, and the call names it.
+            if (entry.action !== action)
               return {
-                text: "No earlier act of the captain's words is kept to take back; the host keeps the latest only until the app restarts.",
+                text: `Their latest act on their words was ${entry.action}, not ${action}; name ${entry.action} to take it back.`,
               };
             if (!entry.reverse)
               return {
-                text: `${ACTIONS[entry.action].line.split(".")[0]}: it has no value to put back, so words cannot take it back; the captain undoes it in Settings.`,
+                text: `${entry.action} has no earlier value to put back, so words cannot take it back; the captain undoes it in Settings.`,
               };
-            action = entry.action;
             value = entry.reverse;
             evidence = `undo: ${evidence}`;
           }
@@ -448,7 +454,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             const origin = wordsPassOrigin(
               checked.passed.screen,
               action,
-              wordsConsentKind(action),
+              wordsConsentKinds(action),
               delegate.connectorHolds ?? (() => false),
             );
             if (!origin.ok) return { text: `Words refused: nothing ran. ${origin.why}` };
@@ -457,7 +463,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           if (words && action in WORDS_STAY_YOURS)
             return { text: `${WORDS_STAY_YOURS[action]} ${line.line}` };
           // A readback names what will run and waits for a yes typed after it.
-          if (words && needsReadback(action) && (line.change || WORDS_ARRIVAL_ONLY.has(action))) {
+          if (words && needsReadback(action)) {
             const held = params.readback ? readbacks.get(params.readback) : undefined;
             const wording = JSON.stringify(value);
             const answered =
@@ -466,9 +472,19 @@ export function createAppTools(delegate: AppToolsDelegate) {
               held.value === wording &&
               (words.seq !== undefined ? words.seq > held.seq : (words.at ?? 0) > held.at);
             if (!answered) {
+              // The card's own words name the computer and the effect.
+              let says: string = WORDS_DANGER[action]?.says ?? "";
+              if (line.offer) {
+                const offer = await handoverOffer(
+                  delegate.dispatch,
+                  action,
+                  value,
+                  delegate.platform,
+                );
+                says = [offer.title, ...offer.paragraphs].join(" ");
+              }
               const id = `rb-${++readbackCounter}`;
               readbacks.set(id, {
-                id,
                 action,
                 value: wording,
                 seq: delegate.wordsSeq?.() ?? words.seq ?? 0,
@@ -477,15 +493,12 @@ export function createAppTools(delegate: AppToolsDelegate) {
               return {
                 text: JSON.stringify({
                   readback: id,
-                  say: readbackWords(
-                    line.lineOn?.(delegate.platform ?? "darwin") ?? line.line,
-                    value,
-                  ),
-                  then: "Read this to the captain. When they say yes in a new message, call app_change again with the same action and value, this readback id and from citing that message. Nothing ran.",
+                  say: readbackWords(says),
+                  next: "Read this to the captain. When they say yes in a new message, call app_change again with the same action and value, this readback id and from citing that message. Nothing ran.",
                 }),
               };
             }
-            readbacks.delete(held.id);
+            if (held) readbacks.delete(params.readback as string);
           }
           const actor: ActionActor = {
             ...delegate.actor(),
@@ -502,25 +515,16 @@ export function createAppTools(delegate: AppToolsDelegate) {
             delegate.dispatch(channel, args, actor)) as CoreDispatch;
           if (isProjectChange(action) && delegate.changeProject)
             return { text: await delegate.changeProject(action, value, actor) };
-          // A sign-in, key, secret or joining link opens its place on the
-          // words; no value passes through a message, and the link shows
-          // only where the captain looks (Settings → Devices).
-          if (words && line.tier === "hands" && WORDS_ARRIVAL_ONLY.has(action)) {
+          // A sign-in, key, secret or joining link, and an act with no request
+          // of its own, runs the card's arrival on the words: its page or exact
+          // field opens in the captain's windows, no value passes through a
+          // message, and a link shows only where the captain looks.
+          if (words && line.tier === "hands" && line.handover && opensPlace(action, line)) {
             const offer = await handoverOffer(delegate.dispatch, action, value, delegate.platform);
-            const place = arrivalPlace(line, offer.arrival);
-            await delegate.dispatch("inf:settings:show", [place], {
-              ...delegate.actor(),
-              action: "show-settings",
-              evidence,
-              words,
-            });
-            const card =
-              delegate.handover && line.handover ? delegate.handover(line.handover, offer) : "";
-            const there =
-              SETTINGS_SECTION_NAMES[place.section as keyof typeof SETTINGS_SECTION_NAMES] ??
-              place.section;
+            delegate.arrive?.(line.handover, offer, { action, words });
+            const card = delegate.handover ? delegate.handover(line.handover, offer) : "";
             return {
-              text: `Opened Settings → ${there} on the captain's words${place.item ? ` at ${place.item}` : ""}; the captain types any key or password there themselves, and a link shows only there. ${card}`.trim(),
+              text: `Opened ${offer.title} on the captain's words, in their windows; they type any key or password there themselves, and a link shows only there. ${card}`.trim(),
             };
           }
           const refusal = actionRefusal(line, actor);
@@ -585,20 +589,18 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 },
               })
             : await asked(line.change as CoreInvokeChannel, args);
+          // A change its own channel refused ran nothing and keeps no undo.
+          const refused = (answer as { ok?: unknown; refused?: unknown } | null)?.refused;
+          if ((answer as { ok?: unknown } | null)?.ok === false && typeof refused === "string")
+            return {
+              text: `Nothing changed: ${ABILITY_REFUSED[refused] ?? `the app refused it (${refused})`}`,
+            };
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
             window || action === "integration-settings"
               ? answer
               : await asked(line.current as CoreInvokeChannel, []);
-          if (words)
-            acts.push({
-              action,
-              reverse: words.reverse ?? null,
-              words: words.words,
-              screen: wordsScreenName(words.screen),
-            });
-          if (acts.length > 20) acts.shift();
           // The notice is the answer's first field, before the long list of
           // every direction, so it is read first and the answer stays JSON.
           const notice = unheard?.(answer as KnowledgeDirectionChanged);
@@ -623,21 +625,15 @@ export function createAppTools(delegate: AppToolsDelegate) {
   ];
 }
 
-/** Where a hands line's arrival opens Settings: its section, and the item it shows. */
-function arrivalPlace(
-  line: ActionLine,
-  arrival: HandoverOffer["arrival"],
-): { section: string; item?: string } {
-  const byHandover = {
-    devices: "devices",
-    subscriptions: "subscriptions",
-    projects: "projects",
-    settings: "general",
-  } as const;
-  const fallback = line.handover ? byHandover[line.handover] : "general";
-  if (arrival && "section" in arrival && "item" in arrival)
-    return { section: arrival.section, item: arrival.item };
-  if (arrival && "item" in arrival && typeof arrival.item === "string")
-    return { section: fallback, item: arrival.item };
-  return { section: fallback };
+/** Whether a hands line, on the captain's words, runs its card's arrival and no request of its own. */
+function opensPlace(action: ActionName, line: ActionLine): boolean {
+  return WORDS_ARRIVAL_ONLY.has(action) || !line.change;
 }
+
+// i18n-exempt: answers served to the first mate, never shown to a person
+const ABILITY_REFUSED: Record<string, string> = {
+  last: "that is the computer's last switch on, so Settings → Devices asks there to remove the computer instead.",
+  fixed: "that switch cannot be changed on this kind of computer.",
+  unknown: "no computer with that id is paired.",
+  unreadable: "the computer's switches cannot be read now.",
+};

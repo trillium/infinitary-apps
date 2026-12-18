@@ -5707,7 +5707,7 @@
     <string name="settingsGeneralWebViewNoTailnet">这台电脑没有 Tailscale 地址，因此只有这台电脑能打开。</string>
     <string name="settingsGeneralWebViewProblem">网页视图未能启动：%1$s</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
-    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change settings and press the buttons your click would, and Activity shows each one with your words. Words that came through a connected program only do what you ticked for it.</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">你的面板</string>
     <string name="settingsGeneralYourPanelsOn">你的大副为你制作的面板，以及你添加的面板。关闭后会把它们全部撤下，直到你重新打开。</string>
     <string name="settingsGeneralYourPanelsSafeMode">应用两次在启动后不久就关闭，因此已将它们关闭。准备好后再重新打开。</string>

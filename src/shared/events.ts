@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { machineLoginOutcomeSchema } from "./accounts";
+import { openEffectSchema } from "./cardEffects";
 import { sentLineFields } from "./attachments";
 import { CUT_OFF_CLASSES } from "./authFailure";
 import { deviceAbilitySchema } from "./deviceAbilities";
@@ -625,6 +626,13 @@ export const fmEventSchema = z.discriminatedUnion("type", [
     item: z.string().optional(),
   }),
   /**
+   * The captain's typed words ran a card's own arrival (`app_change` on their
+   * words, `docs/orchestrator-contract.md` "Your words"): every window opens
+   * what that card's button would open, a provider's page or an exact field in
+   * Settings, as the button's press does. The host writes the effect.
+   */
+  z.object({ type: z.literal("settings_arrived"), effect: openEffectSchema }),
+  /**
    * A task's own browser changed for the captain (docs/task-browser.md, "The
    * view"): it opened, moved, acted or stopped. Per-task invalidation for
    * `tasks.detail`, which carries its fact; nothing is stored or shown.
@@ -826,7 +834,7 @@ export type CrewCounts = z.infer<typeof crewCountsSchema>;
  * welcome sends again after a drop is an old ask and moves nobody, as an
  * old page to open is never opened.
  */
-const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "settings_shown"]);
+const POINTING_EVENTS: ReadonlySet<string> = new Set(["task_record_shown", "settings_shown", "settings_arrived"]);
 
 /** Whether a push a welcome sent again after a drop is an old pointing event, which no window applies. */
 export function replayedPointing(channel: string, payload: unknown, replayed: boolean): boolean {

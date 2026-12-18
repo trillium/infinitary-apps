@@ -18,8 +18,10 @@ export const modelPinLines = {
         restore: z.literal(true).optional(),
       })
       .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
+        // i18n-exempt: served to the first mate, a model, never shown
         message: "model-pins takes pins, or restore alone",
       }),
+    // i18n-exempt: served to the first mate, a model, never shown
     line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
     toRequest: (v, c) => {
       const routing = c as RoutingSettings;
@@ -32,6 +34,7 @@ export const modelPinLines = {
       dormant: (c as RoutingSettings).dormantPins ?? [],
     }),
     done: (v) =>
+      // i18n-exempt: activity trail line matching sibling actions
       `model pins ${(v.pins as { provider: string; id: string }[]).map((p) => `${p.provider}/${p.id}`).join(", ") || "cleared"}`,
   },
 } as const satisfies Record<string, ActionLine>;

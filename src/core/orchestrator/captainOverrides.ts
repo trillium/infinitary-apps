@@ -194,6 +194,7 @@ export function heardDirection(
 
 /** Why a citation for the captain's words to act is refused, after `WORDS_REFUSED`. */
 // i18n-exempt: refusals served to the first mate, never shown to a person
+// i18n-exempt: served to the first mate, a model, never shown
 const WORDS_WHY = {
   off: "The captain turned off Your words act like your clicks (Settings, General), so words run nothing a click runs; offer the card or ask them to turn it on.",
   noTurnWords:
@@ -209,10 +210,17 @@ const WORDS_WHY = {
     `There is no card "${cited}"; pass from as the id of the card the captain replied under.`,
   silentCard: (title: string) =>
     `The record holds no words the captain typed under card "${title}": a click on its buttons is a choice, not words.`,
+  // i18n-exempt: served to the first mate, a model, never shown
+  unknownOrigin:
+    "The record does not say how one of this turn's messages reached the app, so its words pass nothing; cite words kept on a card or in a Crewmate tab.",
+  // i18n-exempt: served to the first mate, a model, never shown
+  standingOrigin: (handle: string) =>
+    `The standing words on ${handle} were recorded without how they reached the app, so they pass nothing here; cite a card the captain replied under or crewmate-tab.`,
   standingNotWords: (handle: string) =>
     `The standing override on ${handle} is a merge click or cites a direction, not words the captain typed.`,
 };
 /** How a citation for an act on the captain's words refused begins. */
+// i18n-exempt: served to the first mate, a model, never shown
 export const WORDS_REFUSED = "Words refused: nothing ran.";
 
 /** What `citedWordsForAct` reads of the running turn. */
@@ -221,8 +229,24 @@ export type WordsTurn = {
   asked: readonly string[];
   typed: boolean;
   seq: number;
-  throughs?: () => readonly (Through | undefined)[];
+  throughs?: () => readonly (Through | undefined | "unknown")[];
+  askId?: () => string | undefined;
 };
+
+/**
+ * The mark a turn's messages answer as: the least trusted one among them
+ * (unknown, then a program, then the command, then the window).
+ */
+export function turnMark(
+  marks: readonly (Through | undefined | "unknown")[],
+): "window" | "unknown" | Through {
+  if (marks.includes("unknown")) return "unknown";
+  return (
+    marks.find((mark): mark is Through => mark?.startsWith("connector:") === true) ??
+    marks.find((mark): mark is Through => mark === "command") ??
+    "window"
+  );
+}
 
 /**
  * The captain's typed words an act cites to run as their click would: this
@@ -247,10 +271,9 @@ export function citedWordsForAct(
     if (!turn.typed || !words) return refuse(WORDS_WHY.noTurnWords);
     // A turn that carries any message from a program answers as the program:
     // the least trusted mark among its messages decides.
-    const marks = turn.throughs?.() ?? [];
-    const through =
-      marks.find((mark) => mark?.startsWith("connector:")) ??
-      marks.find((mark) => mark === "command");
+    const mark = turnMark(turn.throughs?.() ?? []);
+    if (mark === "unknown") return refuse(WORDS_WHY.unknownOrigin);
+    const through = mark === "window" ? undefined : mark;
     return {
       ok: true,
       passed: {
@@ -258,6 +281,7 @@ export function citedWordsForAct(
         from: "turn",
         screen: wordsScreenOf(through),
         seq: turn.seq,
+        ...(turn.askId?.() ? { askId: turn.askId() } : {}),
       },
     };
   }
@@ -333,6 +357,7 @@ export class CaptainOverrides {
       until: "version" | "task";
       mergeClick?: true;
       direction?: CitedDirection;
+      origin?: "window" | Through;
     },
   ): { ok: boolean; text: string } {
     const record = this.options.tasks.get(taskId);
@@ -374,6 +399,7 @@ export class CaptainOverrides {
         ? { head, ...(prNumber !== undefined ? { prNumber, prUrl: record.delivery?.prUrl } : {}) }
         : {}),
       ...(input.direction ? { direction: input.direction } : {}),
+      ...(input.origin ? { origin: input.origin } : {}),
       at: this.host.now(),
     };
     const line = input.direction
@@ -826,10 +852,13 @@ export class CaptainOverrides {
         if (!standing) return { ok: false, text: WORDS_WHY.noStanding(handle) };
         if (standing.mergeClick || standing.direction)
           return { ok: false, text: WORDS_WHY.standingNotWords(handle) };
-        // The override keeps the words, not how they arrived: a standing reply
-        // is read as the window's, which the first mate's own check of the words
-        // at declaring stands for.
-        return { ok: true, words: standing.words, at: standing.at };
+        if (!standing.origin) return { ok: false, text: WORDS_WHY.standingOrigin(handle) };
+        return {
+          ok: true,
+          words: standing.words,
+          at: standing.at,
+          ...(standing.origin === "window" ? {} : { through: standing.origin }),
+        };
       }
       const message = this.options.tasks
         .timeline(record.id)
@@ -856,6 +885,43 @@ export class CaptainOverrides {
       at: reply.at,
       ...(reply.through ? { through: reply.through } : {}),
     };
+  }
+
+  /**
+   * How the words an override cites reached the app, kept on the override so
+   * a standing citation later answers as the same screen or program
+   * (`typedWordsFor`): this turn's marks, the newest typed reply on the card
+   * or the newest Crewmate tab line. Absent when the record does not say.
+   */
+  originOfCited(
+    taskId: string,
+    from: string | undefined,
+    turnMarks: readonly (Through | undefined | "unknown")[],
+  ): "window" | Through | undefined {
+    const cited = from?.trim();
+    if (!cited || cited === "turn") {
+      const mark = turnMark(turnMarks);
+      return mark === "unknown" ? undefined : mark;
+    }
+    if (cited === STANDING_WORDS_FROM)
+      return this.options.tasks.get(taskId)?.delivery?.override?.origin;
+    if (cited === CREWMATE_TAB_VIA) {
+      const message = this.options.tasks
+        .timeline(taskId)
+        .findLast(
+          (event) =>
+            event.kind === "steered" &&
+            event.actor === "captain" &&
+            event.data?.via === CREWMATE_TAB_VIA,
+        );
+      return message ? (throughOf(message.data?.through) ?? "window") : undefined;
+    }
+    const card = this.host.cards.get(cited) ?? this.host.cards.stored(cited);
+    if (!card) return undefined;
+    const line = this.captainWordsOnCard(card)?.line;
+    if (line === undefined) return undefined;
+    const reply = this.host.cards.messages(card.id).find((entry) => entry.id === line);
+    return reply ? (reply.through ?? "window") : undefined;
   }
 
   /**

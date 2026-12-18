@@ -20856,6 +20856,12 @@ ${events}` : prompt;
        */
       homeResets: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Your words act like your
+       * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      wordsActs: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -23375,6 +23381,193 @@ ${events}` : prompt;
     const off = usable.length - on;
     return off > 0 ? `${on} on · ${off} off` : `${on} on`;
   }
+  const deviceMakeSchema = _enum(["link", "command", "user-command"]);
+  const FSEVENTSD_RESTART_OP = "restart-fseventsd";
+  const FSEVENTSD_AUTO_RESTART_OP = "restart-fseventsd-automatic";
+  const FSEVENTSD_AUTO_OFF_OP = "turn-off-fseventsd-automatic";
+  const HOST_OPS = [
+    FSEVENTSD_RESTART_OP,
+    FSEVENTSD_AUTO_RESTART_OP,
+    FSEVENTSD_AUTO_OFF_OP,
+    "restore-account",
+    "use-setup-token",
+    "mint-setup-token",
+    "move-flagship",
+    "decline-move-back",
+    "decline-offer",
+    "retry-firstmate",
+    "try-again",
+    "keep-going-on-credits",
+    "use-saved-reset",
+    "use-saved-resets",
+    "add-plugin",
+    "decline-plugin",
+    "apply-project-change",
+    "decline-project-change",
+    "plan-queue",
+    "keep-delivery",
+    "add-project",
+    "decline-project",
+    "continue-task",
+    "backlog-task",
+    "move-task",
+    "switch-claude-account",
+    "spent-start-answer",
+    "stop-task",
+    "start-task",
+    "ask-again",
+    "confirm-required-action",
+    "defer-required-action",
+    "allow-cost",
+    "lift-cost-limit",
+    "stop-at-cost",
+    "secrets-decision",
+    "secrets-keep",
+    "turn-on-event-screen",
+    "secrets-bring",
+    "answer-run-card",
+    "connector-allow",
+    "connector-decline",
+    "update-computer",
+    "open-card-page",
+    "end-card-page"
+  ];
+  const settleEffectSchema = object({
+    kind: literal("settle"),
+    mode: literal("discard"),
+    confirm: literal(true).optional(),
+    proceedWithOpen: literal(true).optional()
+  });
+  const mergeEffectSchema = object({
+    kind: literal("merge"),
+    review: string().min(1).max(64).optional(),
+    after: _enum(["close", "continue"]),
+    asksFirst: string().min(1).max(400).optional(),
+    proceedWithOpen: literal(true).optional()
+  });
+  const requestWriteEffectSchema = object({
+    kind: literal("request_write"),
+    ask: string().min(1).max(64),
+    /**
+     * Only the host's integration approval card declares the duration or
+     * refusal; `task` allows it for the rest of the asking task, sent only to
+     * a view that lists `integration-task-allow` (INF-2993).
+     */
+    integration: _enum(["always", "task", "once", "deny"]).optional(),
+    /**
+     * The place's own choice this button sends with `once`: one of the
+     * values a place's question offers (Google's confirmation,
+     * docs/integrations.md, "Google"). Only the host's card for that question
+     * declares it.
+     */
+    pick: string().min(1).max(256).optional(),
+    /**
+     * The project direction's words the click also asks the first mate to
+     * keep, heard from this card: only the host's Yes, and make it standing
+     * beside a crewmate's kept write carries it (docs/forge.md, "A yes that
+     * still stands").
+     */
+    standing: string().min(1).optional()
+  });
+  const signInOnSchema = object({
+    deviceId: string().min(1).max(64),
+    providerId: string().min(1).max(256)
+  });
+  const forgeSignInOnSchema = object({
+    deviceId: string().min(1).max(64),
+    host: string().min(1).max(253)
+  });
+  const settingsPlaceShape = {
+    section: string().min(1).max(64).optional(),
+    item: string().min(1).max(128).regex(/^[^\r\n]*$/).optional(),
+    phone: literal(true).optional(),
+    fromHome: literal(true).optional()
+  };
+  const openEffectSchema = object({
+    kind: literal("open"),
+    target: _enum(["settings", "subscriptions", "projects", "devices", "browser", "wrapped"]),
+    folder: literal(true).optional(),
+    // A Choose folder button on projects (docs/fleet.md)
+    savedSignIn: literal(true).optional(),
+    signIn: string().min(1).max(253).optional(),
+    make: deviceMakeSchema.optional(),
+    remove: string().min(1).max(64).optional(),
+    // The address, as the line's own value schema read it (`remoteLoginAddressSchema`);
+    // `inf:devices:add` reads it again before anything is reached.
+    add: string().min(1).max(255).optional(),
+    // + A computer's address form, for a computer the captain names there
+    // (docs/devices.md, "Asking the first mate").
+    addressForm: literal(true).optional(),
+    // + A computer's form with only this switch on, for a computer the captain
+    // asked to only take work or only control (docs/devices.md, "Choosing what it
+    // can do"). Its own field, so a view without the change opens Devices and makes nothing.
+    addFormCan: deviceAbilitySchema.optional(),
+    update: string().min(1).max(64).optional(),
+    // A computer's switch the first mate offered to turn (docs/devices.md, "What
+    // a computer can do"): Devices opens that row, and turning off asks there
+    // first. A view without the `device-abilities` change opens Devices only.
+    ability: strictObject({
+      deviceId: string().min(1).max(64),
+      ability: deviceAbilitySchema,
+      on: boolean()
+    }).optional(),
+    // Update now on the card the host raises when a computer's update by itself
+    // was let go at its save's limit (docs/devices.md, "Saving work before an update").
+    updateNow: string().min(1).max(64).optional(),
+    // Settings -> Devices turns built-in Tailscale on or off on arrival; older views ignore it.
+    tailscale: boolean().optional(),
+    privateSite: string().min(1).max(253).optional(),
+    signInOn: signInOnSchema.optional(),
+    forgeSignInOn: forgeSignInOnSchema.optional(),
+    // A provider whose new account's sign-in Settings -> Intelligence starts
+    // under its Add account chips on arrival (the contract change `add-account-on-arrival`).
+    addAccount: string().min(1).max(256).optional(),
+    /**
+     * With `item` `reader:<account id>`: the command the account's allowance
+     * reader sheet opens filled in with, for the person to review; only their
+     * Save sets it (docs/quota.md, "Offering a reader").
+     */
+    // The sheet's own limit (`ALLOWANCE_READER_COMMAND_MAX`); this file loads in plain Node.
+    readerCommand: string().min(1).max(4096).optional(),
+    ...settingsPlaceShape
+  });
+  const TASK_LIFECYCLE_OPS = [
+    "answer-done",
+    "dismiss-question",
+    "start-task",
+    "start-again",
+    "stop-task",
+    "continue-task",
+    "drop-task",
+    "queue-task",
+    "unqueue-task",
+    "show-card"
+  ];
+  _enum(TASK_LIFECYCLE_OPS);
+  object({
+    parts: array(string().min(1).max(64)).max(64),
+    waiting: array(string().min(1).max(64)).max(64),
+    underway: array(string().min(1).max(64)).max(64)
+  });
+  strictObject({ panel: string().min(1).max(40) });
+  const hostEffectSchema = object({
+    kind: literal("host"),
+    op: _enum(HOST_OPS),
+    arg: string().optional()
+  });
+  discriminatedUnion("kind", [
+    settleEffectSchema,
+    mergeEffectSchema,
+    requestWriteEffectSchema,
+    openEffectSchema,
+    hostEffectSchema
+  ]);
+  discriminatedUnion("kind", [
+    settleEffectSchema,
+    mergeEffectSchema,
+    requestWriteEffectSchema,
+    openEffectSchema
+  ]);
   const REFERENCED_FILE_MAX_BYTES = 1024 * 1024 * 1024;
   const IMAGE_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
   function hasControlChars(value) {
@@ -24365,6 +24558,13 @@ ${events}` : prompt;
       section: string(),
       item: string().optional()
     }),
+    /**
+     * The captain's typed words ran a card's own arrival (`app_change` on their
+     * words, `docs/orchestrator-contract.md` "Your words"): every window opens
+     * what that card's button would open, a provider's page or an exact field in
+     * Settings, as the button's press does. The host writes the effect.
+     */
+    object({ type: literal("settings_arrived"), effect: openEffectSchema }),
     /**
      * A task's own browser changed for the captain (docs/task-browser.md, "The
      * view"): it opened, moved, acted or stopped. Per-task invalidation for

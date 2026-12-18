@@ -67,7 +67,9 @@ export type FirstmateTurn = {
    * for a message that did not come from it (`src/shared/through.ts`).
    * The words tier reads them (`wordsAuthority.ts`), never the model.
    */
-  throughs?: () => readonly (Through | undefined)[];
+  throughs?: () => readonly (Through | undefined | "unknown")[];
+  /** The newest typed message's ask id this turn carries, which an act on its words keeps on its record. */
+  askId?: () => string | undefined;
   /**
    * Counts the typed messages that have reached the running session, turn
    * after turn, so a readback is answered only by words typed after it.

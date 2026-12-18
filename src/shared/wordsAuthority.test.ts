@@ -5,7 +5,9 @@ import {
   WORDS_ARRIVAL_ONLY,
   WORDS_DANGER,
   WORDS_STAY_YOURS,
+  wordsConsentKinds,
   wordsPassOrigin,
+  wordsReach,
   wordsScreenName,
   wordsScreenOf,
 } from "./wordsAuthority";
@@ -67,33 +69,73 @@ describe("where words came from", () => {
     expect(wordsScreenOf("connector:zapier")).toEqual({ kind: "connector", service: "zapier" });
     expect(wordsScreenName(wordsScreenOf("connector:zapier"))).toBe("connector zapier");
   });
+});
 
-  // Intent: FORK-737 question 2 - a program's words carry authority only within the ticks it holds.
-  it("lets the window and the command pass, and a program only for a tick it holds", () => {
-    const holds = (service: string, kind: string) => service === "zapier" && kind === "app";
-    expect(wordsPassOrigin({ kind: "window" }, "purge", "danger", holds).ok).toBe(true);
-    expect(wordsPassOrigin({ kind: "command" }, "purge", "danger", holds).ok).toBe(true);
-    const program = { kind: "connector", service: "zapier" } as const;
-    expect(wordsPassOrigin(program, "device-ability", "app", holds).ok).toBe(true);
-    expect(wordsPassOrigin(program, "purge", "danger", holds).ok).toBe(false);
+// Intent: FORK-737 question 2 - a program's words carry authority only within the ticks it holds, every one its click needs.
+describe("where a program's words may act", () => {
+  const holdsOnly = (service: string, have: string[]) => (s: string, kind: string) =>
+    s === service && have.includes(kind);
+  const program = { kind: "connector", service: "zapier" } as const;
+
+  it("lets the window and the command pass whatever ticks exist", () => {
+    const none = () => false;
+    expect(wordsPassOrigin({ kind: "window" }, "purge", ["app", "danger"], none).ok).toBe(true);
+    expect(wordsPassOrigin({ kind: "command" }, "purge", ["app", "danger"], none).ok).toBe(true);
+  });
+
+  it("refuses a program that lacks one of the kinds, naming the missing one", () => {
+    const result = wordsPassOrigin(
+      program,
+      "purge",
+      ["app", "danger"],
+      holdsOnly("zapier", ["app"]),
+    );
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.why).toContain('"danger"');
+  });
+
+  it("passes a program that holds every kind", () => {
+    expect(
+      wordsPassOrigin(program, "purge", ["app", "danger"], holdsOnly("zapier", ["app", "danger"]))
+        .ok,
+    ).toBe(true);
   });
 
   // Intent: FORK-737 - a program's words never widen its own ticks or turn the switch on.
-  it("never lets a program's words turn the switch or its own ticks", () => {
+  it("never lets a program's words turn the switch, even holding every tick", () => {
     const everything = () => true;
-    const program = { kind: "connector", service: "zapier" } as const;
-    expect(wordsPassOrigin(program, "words-act-like-clicks", "app", everything).ok).toBe(false);
-    expect(wordsPassOrigin(program, "anything", "connector", everything).ok).toBe(false);
+    expect(wordsPassOrigin(program, "words-act-like-clicks", ["app"], everything).ok).toBe(false);
+  });
+});
+
+describe("the consent kinds a click needs", () => {
+  it.each([
+    ["device-ability", ["app"]],
+    ["purge", ["app", "danger"]],
+    ["device-remove", ["app", "danger"]],
+    ["integration-action-rule", ["app", "integration"]],
+    ["device-update", ["app", "install"]],
+    ["secrets-page", ["app", "secrets"]],
+    ["account-sign-in", ["app", "account"]],
+  ])("%s needs %j", (action, kinds) => {
+    expect(wordsConsentKinds(action)).toEqual(kinds);
   });
 });
 
 // Intent: FORK-737 question 1 - the default reads back only acts marked permanent or destructive.
 describe("which acts read back", () => {
-  it("reads back each marked act by default and no other", () => {
-    for (const name of Object.keys(WORDS_DANGER)) expect(needsReadback(name)).toBe(true);
-    expect(needsReadback("device-ability")).toBe(false);
-    expect(needsReadback("device-ability", "every")).toBe(true);
-    expect(needsReadback("purge", "none")).toBe(false);
+  it("reads back exactly the destructive and permanent acts", () => {
+    for (const name of [
+      "device-remove",
+      "purge",
+      "kept-job-forget",
+      "kept-job-remove",
+      "home-move",
+      "keep-home",
+    ])
+      expect(needsReadback(name), name).toBe(true);
+    for (const name of ["device-ability", "diagnostics", "device-update", "words-act-like-clicks"])
+      expect(needsReadback(name), name).toBe(false);
   });
 
   it("marks only acts the catalog has", () => {
@@ -103,5 +145,20 @@ describe("which acts read back", () => {
       ...Object.keys(WORDS_STAY_YOURS),
     ])
       expect(Object.hasOwn(ACTIONS, name), name).toBe(true);
+  });
+});
+
+describe("what words do at a call", () => {
+  it.each([
+    ["card-close", "stays"],
+    ["plugin-consent", "stays"],
+    ["device-invite", "opens"],
+    ["integration-key", "opens"],
+    ["device-update", "opens"],
+    ["diagnostics", "runs"],
+    ["device-ability", "runs"],
+    ["purge", "runs"],
+  ])("%s %s", (action, reach) => {
+    expect(wordsReach(action, ACTIONS[action as keyof typeof ACTIONS])).toBe(reach);
   });
 });

@@ -1258,7 +1258,7 @@ A development signature lasts a year; after that a build stops opening until it 
 
 ## The fork's crew variant
 
-`Crew.xcconfig` builds a third personal build, "Crew test", for a crew's runs on a physical phone, so a test never installs over, opens or closes a build the fork's owner uses on that phone.
+`Crew.xcconfig` builds a third personal build, "Crew test", for a crew's test runs on a physical phone, so a test never installs over, opens or closes a build the fork's owner uses on that phone.
 It sets `INF_BASE_ID` `com.trillium.infinitary.crew`, team `85PWBA3B59`, icon `AppIcon-Crew` (the design skill's app icon with a grey T mark, which `INFINITARY_ICON_VARIANT=crew` renders), link scheme `infinitary-crew`, `INF_PUSHES = NO` and `INF_DEVICE_SUFFIX` `crew`.
 It leaves `INF_SHARED_GROUP` empty and builds `Infinitary.entitlements`, so it shares nothing with the alpha and the stable: it keeps its own phone key and kept computers, joins a computer with its own scan, and is its own entry on the computer's Devices list.
 
@@ -1266,7 +1266,7 @@ That is deliberate.
 The home keeps every connection of one phone key side by side, lists each role and app version once (`runningVersions`), and never cuts an older connection for a newer one, so a third build on the alpha's key would not take the alpha's connection.
 But Leave in any build takes the key off the home's list, which cuts every build on that key (`src/core/connection/connection.ts`), and Forget or Switch in any build rewrites the shared `KeptMacs.json`: a test build sharing the alpha's key could unpair the owner's phone.
 
-`scripts/phone-crew-device.ts` is how a crew run reaches a phone.
+`scripts/phone-crew-device.ts` is how a crew's test run reaches a phone.
 `node scripts/phone-crew-device.ts xcodebuild <arguments>` and `node scripts/phone-crew-device.ts devicectl <arguments>` run `xcodebuild` and `xcrun devicectl` with those arguments once its checks pass, and otherwise refuse before anything runs.
 It reads the owner's ids from the project file's own `INF_BASE_ID` (the App Store app's), `Alpha.xcconfig` and `Stable.xcconfig`, and refuses:
 
@@ -1274,12 +1274,13 @@ It reads the owner's ids from the project file's own `INF_BASE_ID` (the App Stor
 - an overlay other than `Crew.xcconfig`; a run that names none gets the project's own `Crew.xcconfig`;
 - a build whose settings (`-showBuildSettings`) give any target such an id;
 - a test build or run whose UI or unit test sources, or whose built `.xctestrun`, name such an id;
-- `devicectl device process` other than `launch`, since stopping a process by its number can stop any app, and `device install app` of a build whose app or extensions carry such an id.
+- a `devicectl` command other than `list devices`, `device info`, `device install app`, `device uninstall app`, `device process launch`, `device capture` and `device copy from`, since another, such as `device reboot` or stopping a process by its number, can close any app;
+- `device install app` of a build whose app or extensions carry such an id.
 
 `tests/phone-crew-device.test.ts` holds those refusals.
 The project's UI tests need the simulator's test home (`PHONE_TEST_HOME`), so a run on a phone brings its own short test, which opens the app under test with `XCUIApplication()` and so opens only Crew test.
 Afterward the run removes Crew test and its test runner with `device uninstall app` through the script.
-Installing the owner's own alpha or stable build again is a restore the owner agrees to, never part of a test run.
+The owner's own alpha or stable build is installed only when the owner asks, such as a new build to try or a restore after a test replaced it, with `xcrun devicectl` directly and never inside a test run.
 
 ## TestFlight releases
 

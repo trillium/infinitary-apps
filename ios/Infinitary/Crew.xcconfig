@@ -1,4 +1,4 @@
-// The fork's crew variant, for a crew's runs on a physical phone (docs/ios.md, "The fork's crew variant").
+// The fork's crew variant, for a crew's test runs on a physical phone (docs/ios.md, "The fork's crew variant").
 // scripts/phone-crew-device.ts passes it to every build and refuses the ids of the App Store app, the alpha and the
 // stable, so a crew test never installs over, opens or closes a build the fork's owner uses.
 INF_BASE_ID = com.trillium.infinitary.crew

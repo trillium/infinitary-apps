@@ -244,20 +244,27 @@ describe("a devicectl run", () => {
     ).toEqual({
       refused: "/tmp/alpha/Infinitary.app is com.trillium.infinitary, the owner's own build",
     });
-    expect(
-      guardDevicectl(
-        ["device", "process", "terminate", "--device", "A", "--pid", "412"],
-        bases,
-        "/work",
-        ids,
-      ),
-    ).toEqual({
-      refused:
-        "device process terminate acts on a process by its number, which may be the owner's build: relaunch the crew build with process launch --terminate-existing com.trillium.infinitary.crew",
-    });
   });
 
-  it("lets the crew build be installed, opened and removed", () => {
+  it("refuses every devicectl command a test run does not need, such as a reboot, which closes every app", () => {
+    const uses =
+      "a run uses list devices, device info, device install app, device uninstall app, device process launch, device capture, device copy from";
+    for (const [args, command] of [
+      [["device", "reboot", "--device", "A"], "device reboot"],
+      [["--quiet", "-t", "30", "device", "reboot", "--device", "A"], "device reboot"],
+      [
+        ["device", "process", "terminate", "--device", "A", "--pid", "412"],
+        "device process terminate",
+      ],
+      [["device", "settings", "--device", "A"], "device settings"],
+      [["manage", "unpair", "--device", "A"], "manage unpair"],
+    ] as const)
+      expect(guardDevicectl(args, bases, "/work", ids), command).toEqual({
+        refused: `devicectl ${command} is not a command a crew's test run needs, and it may close or change the owner's build: ${uses}`,
+      });
+  });
+
+  it("lets the crew build be installed, opened and removed, and the phone be read", () => {
     for (const args of [
       ["device", "install", "app", "--device", "A", "/tmp/crew/Infinitary.app"],
       [
@@ -277,6 +284,8 @@ describe("a devicectl run", () => {
         "A",
         "com.trillium.infinitary.crew.uitests.xctrunner",
       ],
+      ["--json-output", "-", "device", "info", "apps", "--device", "A"],
+      ["list", "devices"],
     ])
       expect(guardDevicectl(args, bases, "/work", ids)).toEqual({ args });
   });

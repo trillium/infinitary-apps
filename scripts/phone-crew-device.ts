@@ -1,5 +1,5 @@
 /**
- * The fork's guard for a crew's runs on a physical phone (docs/ios.md, "The fork's crew variant").
+ * The fork's guard for a crew's test runs on a physical phone (docs/ios.md, "The fork's crew variant").
  *
  *   node scripts/phone-crew-device.ts xcodebuild <xcodebuild arguments>
  *   node scripts/phone-crew-device.ts devicectl <devicectl arguments>
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const IOS = join(dirname(fileURLToPath(import.meta.url)), "..", "ios", "Infinitary");
 const CREW_OVERLAY = "Crew.xcconfig";
-const RULE = `A crew run on a phone builds ${CREW_OVERLAY} (docs/ios.md, "The fork's crew variant").`;
+const RULE = `A crew's test run on a phone builds ${CREW_OVERLAY} (docs/ios.md, "The fork's crew variant").`;
 
 /** The owner's ids, the App Store app's, the alpha's and the stable's bases and the group the last two share, beside the crew build's base. */
 export type PhoneBases = { captain: string[]; crew: string };
@@ -136,6 +136,14 @@ export function guardXcodebuild(
   return { args };
 }
 
+// The devicectl commands a crew's test run needs. Every other one can reach the owner's build without naming it, such
+// as `device reboot`, which closes every app, or `device process terminate`, which stops a process by its number.
+const DEVICECTL_COMMANDS = [["list", "devices"], ["device", "info"], ["device", "install", "app"], ["device", "uninstall", "app"],
+  ["device", "process", "launch"], ["device", "capture"], ["device", "copy", "from"]];
+// devicectl's own options, which may stand before and between its command's words; the first three take a value.
+const DEVICECTL_VALUE_OPTIONS = ["-t", "--timeout", "-j", "--json-output", "-l", "--log-output"];
+const DEVICECTL_FLAGS = ["-v", "--verbose", "-q", "--quiet", "--omit-deprecated-fields-in-json"];
+
 /** The devicectl arguments to run, or why the run is refused. */
 export function guardDevicectl(
   given: readonly string[],
@@ -145,12 +153,19 @@ export function guardDevicectl(
 ): { args: string[] } | { refused: string } {
   const named = given.map((arg) => captainId(arg, bases)).find(Boolean);
   if (named) return { refused: `the arguments name ${named}, the owner's own build` };
-  const processAt = given.indexOf("process");
-  if (processAt >= 0 && given[processAt + 1] !== "launch")
-    return { refused: `device process ${given[processAt + 1] ?? ""} acts on a process by its number, which may be the owner's build: relaunch the crew build with process launch --terminate-existing ${bases.crew}` };
-  const install = given.indexOf("install");
-  if (install >= 0 && given[install + 1] === "app") {
-    const apps = given.slice(install + 2).filter((arg) => /\.app\/?$/.test(arg));
+  const words: string[] = [];
+  for (let at = 0; at < given.length; at++) {
+    const arg = given[at]!;
+    if (DEVICECTL_VALUE_OPTIONS.includes(arg)) at++;
+    else if (DEVICECTL_FLAGS.includes(arg) || DEVICECTL_VALUE_OPTIONS.some((option) => arg.startsWith(`${option}=`))) continue;
+    else if (arg.startsWith("-")) break;
+    else words.push(arg);
+  }
+  const command = DEVICECTL_COMMANDS.find((each) => each.every((word, at) => words[at] === word));
+  if (!command)
+    return { refused: `devicectl ${words.join(" ") || "with no command"} is not a command a crew's test run needs, and it may close or change the owner's build: a run uses ${DEVICECTL_COMMANDS.map((each) => each.join(" ")).join(", ")}` };
+  if (command.join(" ") === "device install app") {
+    const apps = given.filter((arg) => /\.app\/?$/.test(arg));
     if (!apps.length) return { refused: "device install app names no .app folder whose ids the guard can read" };
     for (const app of apps) {
       const id = bundleIds(resolve(cwd, app)).map((bundle) => captainId(bundle, bases)).find(Boolean);

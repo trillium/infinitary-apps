@@ -12,8 +12,8 @@ import { BUNDLED_NAMING } from "../helpers/namingRunbook";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
-import { launchApp } from "./launch";
 import { leaveConversation } from "./lastTurn";
+import { launchApp } from "./launch";
 import {
   MERGE_PROMPT_MARKER,
   type Scenario,

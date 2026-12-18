@@ -17,6 +17,7 @@ import {
   USE_WITHOUT_ASKING_LABEL,
 } from "../../src/shared/taskBrowser";
 import { MOCK_LEAVE_WAITING } from "./browserScript";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -113,11 +114,15 @@ function crewmateCalls(title: string): string[] {
   );
 }
 
-/** Ask for a club page task, and wait for its crewmate to ask the captain to sign in. */
+/**
+ * Ask for a club page task, close the conversation the message brings up,
+ * and wait for its crewmate to ask the captain to sign in.
+ */
 async function askToSignIn(title: string): Promise<TaskDetail> {
   const { page } = launched;
   await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await promptInput(page).press("Enter");
+  await leaveConversation(page);
   await expect
     .poll(async () => (await detailTitled(title))?.outcome ?? "", { timeout: 60_000 })
     .toContain(MOCK_SAVED_ASKED_REPORT);

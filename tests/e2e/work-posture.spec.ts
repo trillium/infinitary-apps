@@ -2,6 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { emberRing, waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -86,6 +87,7 @@ test("both visible indicators stay hot for a background job and cool when no wor
     await input.fill(`${SPAWN_PROMPT_MARKER} ${WORK_POSTURE_MARKER} ${WORK_POSTURE_QUIET_MARKER}`);
     await input.press("Enter");
     const key = await taskKey(page, `${WORK_POSTURE_MARKER} ${WORK_POSTURE_QUIET_MARKER}`);
+    await leaveConversation(page);
     const task = () =>
       page.evaluate(
         async (key) => (await window.infinitary.tasks.board()).tasks.find((t) => t.key === key),

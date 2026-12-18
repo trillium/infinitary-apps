@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { frameFontUrl } from "../../src/shared/plugins/frameDocument";
 import { cardBody, cardBodyAsHeld, cardBodyElement } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -193,6 +194,7 @@ test("a preview draws its project's own font file, a damaged one is refused when
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${PROJECT_FONT_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   // The crewmate first names a copy damaged inside its compressed data,
   // which the host's font engine refuses with what to fix; only reading that
   // refusal does it send the preview again, naming the real file.

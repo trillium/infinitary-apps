@@ -194,6 +194,12 @@ export type WebViewOptions = {
   port: number;
   /** A test hands its own token; a run makes a fresh one. */
   token?: string;
+  /**
+   * Whether a tailnet device may open a page with no key. Asked only for a
+   * tailnet peer that sends a hello with no token; loopback never reaches it.
+   * Without it, no keyless page is let in.
+   */
+  keylessPeer?: (address: string) => Promise<boolean>;
   log?: (line: string) => void;
 };
 
@@ -825,6 +831,17 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     };
     // i18n-exempt: a close reason on the wire, read by the page's code
     const hello = setTimeout(() => ws.close(4401, "No hello."), HELLO_MS);
+    // Set while a keyless hello from a tailnet peer waits on the check; a frame before welcome still closes the socket.
+    let pendingKeyless = false;
+
+    function welcome(): void {
+      if (ws.readyState !== WebSocket.OPEN) return;
+      welcomed = true;
+      clearTimeout(hello);
+      clients.add(ws);
+      pages.set(ws, { push: client.push, spoke: Date.now() });
+      send(ws, { kind: "welcome" });
+    }
 
     ws.on("message", (raw: RawData, isBinary: boolean) => {
       // i18n-exempt: a close reason on the wire, read by the page's code
@@ -840,14 +857,27 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       if (!frame.success) return void ws.close(4400, "Not a frame.");
       const asked = frame.data;
       if (asked.kind === "hello") {
-        if (welcomed) return;
+        if (welcomed || pendingKeyless) return;
+        if (asked.token === undefined) {
+          // Loopback keeps the key; a tailnet peer is let in only when the check admits its address.
+          // i18n-exempt: a close reason on the wire, read by the page's code
+          if (!onTailnet(from)) return void ws.close(4401, "Wrong token.");
+          const plain = from.toLowerCase().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/, "");
+          pendingKeyless = true;
+          void Promise.resolve()
+            .then(() => options.keylessPeer?.(plain) ?? false)
+            .catch(() => false)
+            .then((allowed) => {
+              pendingKeyless = false;
+              // i18n-exempt: a close reason on the wire, read by the page's code
+              if (!allowed) return void ws.close(4401, "Wrong token.");
+              welcome();
+            });
+          return;
+        }
         // i18n-exempt: a close reason on the wire, read by the page's code
         if (!tokenMatches(asked.token, token)) return void ws.close(4401, "Wrong token.");
-        welcomed = true;
-        clearTimeout(hello);
-        clients.add(ws);
-        pages.set(ws, { push: client.push, spoke: Date.now() });
-        return send(ws, { kind: "welcome" });
+        return welcome();
       }
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (!welcomed) return void ws.close(4401, "Hello first.");

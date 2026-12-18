@@ -31,6 +31,7 @@ The run token changes at every start, so the links change too; the section reads
 ## The link
 
 The link a person opens carries the run's token, so it is never written to the log.
+A device the owner check below admits opens the bare address with no link at all.
 At start the run writes a key, as the one header line `x-infinitary-web-view-key: <key>`, to `<data folder>/web-view/key`, readable by this account alone, and removes it when the web view closes.
 The log names the command that shows the link, never the key or the link:
 
@@ -57,6 +58,12 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A link's token wins over a kept one; a kept token this Mac refuses, as after Infinitary started again, is forgotten, so the next load asks for a link.
   A browser that refuses the page storage keeps nothing, and a reload there needs the link again.
   A socket that has not said hello with the right token in 10 seconds, or says it wrong, is closed; the comparison does not depend on how much matched.
+- **No key on the tailnet.**
+  A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
+  The check asks the Tailscale app's command line on this Mac, `status --json` for this Mac's user and `whois --json` for the device, through a child process with `hostEnv()`, each for at most 2 seconds; a missing command, a failed or slow one, or an answer that does not read is a no, and each definitive answer stands for a minute.
+  A no, or an error, closes the socket with 4401 as a wrong token does.
+  A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
+  Every other device, and every keyed hello, keeps the token as above.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.

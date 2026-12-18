@@ -16,6 +16,7 @@ import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
 import { TailnetName } from "./tailnetName";
+import { ownerCheck } from "./tailnetOwner";
 import {
   startWebView,
   type WebView,
@@ -108,6 +109,8 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     setting,
     reach: webViewReach(settingFrom(process.env, "WEB_VIEW_REACH")),
     linkKeyFile: join(options.dataDir, "web-view", "key"),
+    // A page with no key is let in only from the captain's own untagged tailnet devices.
+    keylessPeer: ownerCheck(),
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });

@@ -49,7 +49,8 @@ export type WebViewLogEntry = z.infer<typeof webViewLogEntry>;
 
 /** What a page may send. The first frame must be the hello. */
 export const webViewRequestFrame = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("hello"), token: z.string().min(1).max(256) }),
+  // A hello with no token is a page with no key; the host lets in only a tailnet device its check admits.
+  z.object({ kind: z.literal("hello"), token: z.string().min(1).max(256).optional() }),
   z.object({
     kind: z.literal("log"),
     page: z.string().min(1).max(64),

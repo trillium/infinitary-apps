@@ -71,11 +71,13 @@ const tabStorage = {
   },
 };
 
-function openSocket(token: string): Promise<WebSocket> {
+/** A page with no link and no kept token says hello with no token: the Mac lets in a device its check admits. */
+function openSocket(token: string | null): Promise<WebSocket> {
   const scheme = location.protocol === "https:" ? "wss:" : "ws:";
   return new Promise((resolve, reject) => {
     const socket = new WebSocket(`${scheme}//${location.host}${WEB_VIEW_SOCKET_PATH}`);
-    socket.onopen = () => socket.send(JSON.stringify({ kind: "hello", token }));
+    socket.onopen = () =>
+      socket.send(JSON.stringify(token === null ? { kind: "hello" } : { kind: "hello", token }));
     socket.onmessage = (message) => {
       try {
         const frame = webViewReplyFrame.parse(JSON.parse(String(message.data)));
@@ -91,7 +93,7 @@ function openSocket(token: string): Promise<WebSocket> {
 }
 
 /** The first connection, tried again for a few seconds: the computer may still be starting. */
-async function firstSocket(token: string): Promise<WebSocket> {
+async function firstSocket(token: string | null): Promise<WebSocket> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await openSocket(token);
@@ -121,7 +123,7 @@ export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; ref
   return { ok: true };
 }
 
-export async function connectWebBridge(token: string, log?: ClientLog): Promise<BridgeIpc> {
+export async function connectWebBridge(token: string | null, log?: ClientLog): Promise<BridgeIpc> {
   const socket = await firstSocket(token);
   const listeners = new Map<string, Set<Handler>>();
   const pending = new Map<
@@ -171,7 +173,11 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
         location.reload();
         return;
       } catch (caught) {
-        if (refusedToken(caught)) return;
+        // A page with no key that the Mac now refuses reloads to show the no-link words.
+        if (refusedToken(caught)) {
+          if (token === null) location.reload();
+          return;
+        }
       }
     }
   }
@@ -227,19 +233,18 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
 export async function installWebBridge(): Promise<boolean> {
   const linked = tokenFromAddress(location.hash);
   const kept = linked ? null : tabStorage.read();
+  // With neither a link nor a kept token the page connects once with no key.
   const token = linked ?? kept;
   const root = document.getElementById("root");
-  if (!token) {
-    if (root) root.textContent = WEB_VIEW_NO_LINK_WORDS;
-    return false;
-  }
   // Before the socket opens, so an error while the page starts is held and sent.
-  const log = startClientLog(token);
+  const log = startClientLog(token ?? "");
   try {
     const ipc = await connectWebBridge(token, log);
-    tabStorage.keep(token);
-    // Kept in the tab, the token leaves the address bar and history.
-    history.replaceState(null, "", location.pathname);
+    if (token) {
+      tabStorage.keep(token);
+      // Kept in the tab, the token leaves the address bar and history.
+      history.replaceState(null, "", location.pathname);
+    }
     const api: FirstmateApi = createApi(ipc, {
       pathForFile: () => {
         throw new Error("A browser does not know a file's place on the computer.");
@@ -255,7 +260,12 @@ export async function installWebBridge(): Promise<boolean> {
     if (kept && refusedToken(caught)) tabStorage.forget();
     if (root)
       // i18n-exempt: shown before the window's own code, and so its catalog, has loaded; a browser page with no link or no connection
-      root.textContent = caught instanceof Error ? caught.message : "The connection failed.";
+      root.textContent =
+        token === null && refusedToken(caught)
+          ? WEB_VIEW_NO_LINK_WORDS
+          : caught instanceof Error
+            ? caught.message
+            : "The connection failed.";
     return false;
   }
 }

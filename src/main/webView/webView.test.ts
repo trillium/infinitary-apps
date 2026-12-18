@@ -1,14 +1,16 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
+import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import { readHostLog } from "@core/logLinks/hostLog";
 import { LogPasses } from "@core/logLinks/passes";
 import { LogLinkStore } from "@core/logLinks/store";
 import { phoneCodeModules } from "@shared/phoneCode";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
+import { ownerCheck } from "./tailnetOwner";
 import {
   hostIsOurs,
   linkAnswerWithCode,
@@ -866,4 +868,74 @@ describe("the log page", () => {
     expect((await fetch(`http://${web.addresses[0]}/log`)).status).toBe(404);
     expect((await fetch(`http://${web.addresses[0]}/log/api/host`)).status).toBe(404);
   });
+});
+
+/** The socket's close code, once it closes. */
+const closedWith = (ws: WebSocket) => new Promise<number>((resolve) => ws.on("close", resolve));
+
+// Source: the captain's ask that a page with no key open on tailnet (FORK-738): a keyless hello
+// is let in only from a tailnet peer the check admits; loopback and every refusal keep the key.
+describe("a page with no key", () => {
+  it("never asks the check for loopback, and closes a keyless hello from it with 4401", async () => {
+    const asked = vi.fn(async () => true);
+    const { web } = await serve({}, { reach: "full", keylessPeer: asked });
+    const ws = connect(web);
+    await opened(ws);
+    const code = closedWith(ws);
+    ws.send(JSON.stringify({ kind: "hello" }));
+    expect(await code).toBe(4401);
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it("still welcomes a keyed hello from loopback, and a wrong key is closed", async () => {
+    const { web } = await serve({}, { reach: "full", keylessPeer: async () => true });
+    const welcomed = connect(web);
+    await opened(welcomed);
+    welcomed.send(JSON.stringify({ kind: "hello", token: "secret-token" }));
+    expect(await next(welcomed)).toEqual({ kind: "welcome" });
+    const wrong = connect(web);
+    await opened(wrong);
+    const code = closedWith(wrong);
+    wrong.send(JSON.stringify({ kind: "hello", token: "not-the-token" }));
+    expect(await code).toBe(4401);
+  });
+
+  // The real socket from this Mac's own Tailscale address, with the real `tailscale` answers.
+  // A device on the tailnet, as the captain's own, is admitted with no key; the check's refusal closes it.
+  const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
+  it.skipIf(tailnet === undefined)(
+    "lets this Mac's own tailnet device in with no key when the owner check admits it",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: ownerCheck() },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await next(ws)).toEqual({ kind: "welcome" });
+      ws.close();
+    },
+  );
+
+  it.skipIf(tailnet === undefined)(
+    "closes the keyless hello from a tailnet device when the check refuses it",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => false },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      const code = closedWith(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await code).toBe(4401);
+    },
+  );
 });

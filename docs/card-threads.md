@@ -502,8 +502,8 @@ Acknowledgement or an unreleased revision does not redraw it, and neither does a
 An unanswered reply keeps its send-time visibility across restart; restart releases close-out.
 These release and durable-gate policies are unchanged.
 
-Other thrown action/reply refusals keep their reason, but the preload removes Electron's remote-method wrapper and error-class prefix before the shell or an embedded card receives them (`src/preload/readableRequest.ts`, shared with Settings' directly displayed request failures).
-A failure with no usable reason gets a short choice/reply-specific fallback.
+Other thrown refusals of a choice, a note's own button or a reply keep their reason, but the preload removes Electron's remote-method wrapper and error-class prefix before the shell or an embedded card receives them (`src/preload/readableRequest.ts`, shared with Settings' directly displayed request failures).
+A failure with no usable reason gets a short fallback: one for a choice or a note's own button, another for a reply.
 This does not change acceptance receipts, the wire contract, or the shell's refusal recovery: a refused choice's card comes back, and replies return with their unsent words and pictures kept.
 
 A hidden or associated closed-task card refuses an action before resolution, author guidance or an effect.

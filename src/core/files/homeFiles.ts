@@ -66,6 +66,7 @@ export function startHomeFiles(options: {
     protectedPlaces: protectedPlaces({ userData: paths.userData, home }),
     privatePlaces: privateFolders(home),
     stagingDir: join(fileReachDir(paths), "set-aside"),
+    computer: async () => options.homeName(),
     ...(options.setAsideProcess ? { setAsideProcess: options.setAsideProcess } : {}),
   });
   const computers = (): FileComputer[] =>

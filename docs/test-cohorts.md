@@ -360,6 +360,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/run-temp-root.test.ts` | a nested vitest run | 120 s |
 | `tests/generate-self-source.test.ts` | node, git archive | 60 s |
 | `src/core/sql/sqlService.test.ts` | a forked SQL process, bundled with vite | 5 s default (60 s on the bundling `beforeAll`, kept) |
+| `src/main/host/helperProcess.integration.test.ts` | a stand-in app bundled with vite with the set-aside and command process entries, run by the Electron binary before Electron is ready, which starts the app's own program again for each helper | 5 s default (Mac fastest per case 0.57 s; 60 s on the bundling `beforeAll`) |
 | `src/core/files/fileReachLocks.integration.test.ts` | the forked process a file is set aside in and a Node process holding a database open, both bundled with vite, and a fresh Node reader | 5 s default (Mac fastest per case 0.43 s; 60 s on the bundling `beforeAll`) |
 | `src/core/personal/panelKeptFiles.integration.test.ts` | the forked process a file is set aside in, bundled with vite, and a database held open in the test's own process | 5 s default (60 s on the bundling `beforeAll`) |
 | `src/core/program/programRunner.test.ts` | a forked program process per program, the entry as it stands | 5 s default |

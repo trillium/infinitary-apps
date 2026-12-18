@@ -17,7 +17,8 @@ import { FILE_PIECE_BYTES } from "@shared/files";
 import Database from "better-sqlite3";
 import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { FileReach, privateFolders, protectedPlaces } from "./fileReach";
+import type { HostChildProcess } from "../host";
+import { FileReach, type FileReachOptions, privateFolders, protectedPlaces } from "./fileReach";
 
 /**
  * One computer's own files as the files command reads them (docs/files.md;
@@ -57,7 +58,7 @@ function swapForLink(path: string, target: string): () => void {
   };
 }
 
-function computer() {
+function computer(options: Pick<FileReachOptions, "setAsideProcess" | "computer"> = {}) {
   const home = scratchDir("infinitary-file-reach-home-");
   const userData = join(home, "Library", "Application Support", "infinitary");
   mkdirSync(join(userData, "accounts", "a1"), { recursive: true });
@@ -70,6 +71,7 @@ function computer() {
     privatePlaces: privateFolders(home),
     stagingDir,
     caseInsensitive: true,
+    ...options,
   });
   return { home, userData, reach, stagingDir };
 }
@@ -382,6 +384,40 @@ describe("one computer's files", () => {
     await expect(
       reach.answer("inf:files:list", [{ path: "~/Documents/empty.txt" }]),
     ).rejects.toThrow("~/Documents/empty.txt is a file, not a folder: copy it with get.");
+  });
+
+  // The crewmate reading the refusal may be on another computer: it names this one and says what to
+  // do, never the process's own error, such as Electron's before it is ready (docs/files.md).
+  it("refuses a copy whose process did not start or ended before it answered, naming this computer and never the error", async () => {
+    const endedBeforeAnswering = (): HostChildProcess => ({
+      pid: undefined,
+      postMessage: () => {},
+      onMessage: () => {},
+      onExit: (listener) => queueMicrotask(() => listener(null)),
+      kill: () => {},
+    });
+    const notStarted = (): HostChildProcess => {
+      throw new Error("utilityProcess cannot be created before app is ready.");
+    };
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      for (const spawn of [notStarted, endedBeforeAnswering]) {
+        const { home, reach, stagingDir } = computer({
+          setAsideProcess: { spawn },
+          computer: async () => "Studio",
+        });
+        writeFileSync(join(home, "Documents", "shells"), "/bin/zsh\n");
+        await expect(
+          reach.answer("inf:files:snapshot", [{ path: "~/Documents/shells" }]),
+        ).rejects.toHaveProperty(
+          "message",
+          "~/Documents/shells could not be copied: the process that copies it on Studio did not start or stopped before it finished. Ask for it again; if it is refused the same way, Infinitary on Studio needs a restart.",
+        );
+        expect(readdirSync(stagingDir)).toEqual([]);
+      }
+    } finally {
+      warned.mockRestore();
+    }
   });
 
   it("names the app data folders of every name and flavor, the folder work runs from, and the system's saved passwords", () => {

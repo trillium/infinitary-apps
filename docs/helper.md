@@ -24,12 +24,18 @@ A local update, rejoin, restart, removal or home move already under way finishes
   On Linux it draws on a display of its own (below, "No screen needed").
 - **One process.**
   Nothing is drawn and the connection is Node's own, so hardware acceleration is off and Chromium's graphics and network services run as threads of the app's process (`in-process-gpu`, `NetworkServiceInProcess2`) rather than as processes beside it.
+  Its helpers are the exception (below, "Its helpers before Electron is ready").
 - **The core's windowless composition** (`src/core/helper/`) does the work, on the Node.js already inside Electron; it imports no Electron, like the rest of `src/core/`.
   `src/main/work.ts` only gives it the app's version, where its data lives, and the Terminal it was started from.
 - **No new program ships.**
   Electron's run-as-Node switch stays off (`electronFuses.runAsNode`, §4): with it on, any program could run its own code as Infinitary, with Infinitary's microphone and Keychain grants.
   The work mode runs only Infinitary's own code, from the archive the fuses already pin, and joining still needs its person's typed yes.
   On another Mac, the whole app is what the one command gets from the home and keeps in the data folder's `app/` (`docs/devices.md`, "Joining by a command").
+- **Its helpers before Electron is ready.**
+  The process a file is set aside in (`docs/files.md`) and each task command's process (`docs/axi-commands.md`) are Electron utility processes once Electron is ready, and Electron refuses to start one before then.
+  On a Mac where nobody is logged in at the screen, as with a run started over SSH, the app's main process runs its Node.js but Electron never becomes ready.
+  So until it is, the run starts each of those helpers as the app's own program, `<app> work child <entry>`, started as the run was, with its Chromium switches, and Chromium's own files in `chromium/child-processes/` (`startHelperProcess`, `src/main/host/helperProcess.ts`).
+  That program loads the helper's built entry and nothing of the app, never waits for Electron to be ready, answers over Node's own channel, which the entry reads as its parent in place of a utility process's port, and ends when its run lets it go (`runWorkChild`, `src/main/workChild.ts`); started with no channel, or for another entry, it ends with 1.
 - **Terminal shows only what it says to its person.**
   The notes its parts leave on the console go to the folder's `work.log`; an error stays on stderr.
 
@@ -74,7 +80,7 @@ Until it is made, Infinitary's work is read where it is, in Firstmate 3000's fol
 | `service.log` | What the run the background started says |
 | `logs/` | `claude-renewals.jsonl`, how each Claude sign-in renewal here ended, newest 200, never sent, written by `ClaudeRenewalRecord` (`docs/claude-renew-probe.md`, "The record"); a removal takes it |
 | `display.auth` | On Linux, the key to the work mode's own display (below, "No screen needed") |
-| `chromium/` | What Electron itself writes, even with no window, kept out of the app's own userData; the task browsers' kept profile lives there, the built-in engine's partition and Chrome's `task-browser-chrome-kept` folder, holding the sites the captain signed in to on this computer (`docs/task-browser.md`, "Signed-in sites") |
+| `chromium/` | What Electron itself writes, even with no window, kept out of the app's own userData, and in `child-processes/` what it writes for a helper started as the app's own program (above, "Its helpers before Electron is ready"); the task browsers' kept profile lives there, the built-in engine's partition and Chrome's `task-browser-chrome-kept` folder, holding the sites the captain signed in to on this computer (`docs/task-browser.md`, "Signed-in sites") |
 | `home-browser-engine.json` | The home's last answer to whether the crew's browser opens only in an installed Chrome or Edge (`inf:work:browser-policy`), keyed to the grant's device so another home's answer never counts, which stands while the home is out of reach and across a restart, written by `ComputerBrowsers` (`src/core/helper/browsers.ts`), its one writer (`docs/task-browser.md`, "Under the organization's policy") |
 | `web-sign-ins/` | The list of those signed-in sites and the captain's rule for each, with no cookie or page storage in it, written by `WebSignIns` (`src/core/browser/webSignIns.ts`), its one writer |
 | `task-channel/` | One key per task whose crewmate here has its own browser, the home's integrations or the files command, which its `infinitary-browser-axi`, `infinitary-integrations-axi` and `infinitary-files-axi` reach them by (`docs/axi-commands.md`), emptied when the conversations start and stop |
@@ -103,6 +109,7 @@ Chromium's own switches may stand before `work` (`workCommand`): an AppImage's r
 | `connect --from-home` | The far end of the home's own SSH connection: keeps the route this computer's work dials for as long as that connection lasts (below, "Through the home's SSH"). |
 
 Anything else prints how to use it and exits 2.
+`<app> work child <entry>` is not a command for a person: a run starts it for one of its helpers (above, "Its helpers before Electron is ready").
 `<app> run`, with no `work`, is the app itself with no window, its own core and record included (`docs/run.md`).
 Ctrl-C or a stop signal quits the app; the command ends first, says so, and the app exits with its code.
 That holds once it loaded its own sign-ins too: the work mode listens for SIGINT, SIGTERM and SIGHUP itself from its start, so a module that listens later (Pi's sign-in store, through signal-exit) never ends the process by the signal instead (`src/main/work.ts`).

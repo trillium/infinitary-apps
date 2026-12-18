@@ -64,6 +64,21 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [A Mac's copy folder is made with the Mac's own mktemp](mac-own-mktemp.md) | kept | none |
 | [A computer's Update it and Match from any view](phone-update-it.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
+| [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
+| [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
+| [Keep a model to Simple work only](simple-work-only.md) | kept | none |
+| [The phone presses a computer's Update it](phone-presses-update-it.md) | kept | none |
+| [A task a Use when, Use on or Crew actions limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
+| [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
+| [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
+| [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
+| [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
+| [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
+| [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
+| [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
+| ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
+| [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
+| [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 
 ## How it was checked
 

@@ -2,7 +2,7 @@ import { bootUnit, serviceUnit } from "@core/helper/background";
 import { describe, expect, it } from "vitest";
 import { execStart } from "../../tests/helpers/unitExecStart";
 import { runCommand, runOptions } from "./runCommand";
-import { workCommand } from "./workCommand";
+import { leadingSwitches, workChildWords, workCommand } from "./workCommand";
 
 /** How the app knows it was started to run work for another Mac (docs/helper.md). */
 
@@ -61,6 +61,56 @@ describe("the commands a Linux unit starts", () => {
       const argv = execStart(serviceUnit({ launcher, dataDir: "/home/kai/work", env: {} }));
       expect(argv).toContain("--ozone-platform=x11");
       expect(workCommand(argv, defaultApp)).toEqual(["run", "--background"]);
+    }
+  });
+});
+
+// Before Electron is ready, which on a Mac where nobody is logged in at the screen is never, a work
+// run's helpers start as the app's own program, started as the run was (./host/helperProcess.ts).
+describe("starting one of a run's helpers as the app's own program", () => {
+  it("carries the run's own switches, gives Chromium a folder of its own, and reads as work child", () => {
+    const folder = "/home/kai/.config/Infinitary/work/chromium/child-processes";
+    const starts = [
+      {
+        argv: ["/tmp/.mount_InfinhX2a/infinitary", "--no-sandbox", "work", "run"],
+        defaultApp: false,
+        program: [],
+        switches: ["--no-sandbox"],
+        carried: ["--no-sandbox"],
+      },
+      {
+        argv: [
+          "/repo/node_modules/electron/dist/electron",
+          "--ozone-platform=x11",
+          "/repo",
+          "--user-data-dir=/scratch/app",
+          "work",
+          "run",
+        ],
+        defaultApp: true,
+        program: ["/repo"],
+        switches: ["--ozone-platform=x11", "--user-data-dir=/scratch/app"],
+        // Its own folder for Chromium's files replaces the run's.
+        carried: ["--ozone-platform=x11"],
+      },
+    ];
+    for (const start of starts) {
+      expect(leadingSwitches(start.argv, start.defaultApp)).toEqual(start.switches);
+      const words = workChildWords({
+        switches: leadingSwitches(start.argv, start.defaultApp),
+        userDataDir: folder,
+        entry: "setAsideProcess",
+      });
+      expect(words).toEqual([
+        ...start.carried,
+        `--user-data-dir=${folder}`,
+        "work",
+        "child",
+        "setAsideProcess",
+      ]);
+      expect(
+        workCommand([start.argv[0] ?? "", ...start.program, ...words], start.defaultApp),
+      ).toEqual(["child", "setAsideProcess"]);
     }
   });
 });

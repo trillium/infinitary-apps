@@ -857,8 +857,9 @@ export type HostCapabilities = {
    * Starts the process that runs one task command (`infinitary-browser-axi`,
    * src/core/axi/axiProcess.ts): axi-sdk-js writes `process.exitCode`, so
    * each command runs in a process of its own. Electron spawns a utility
-   * process; a test forks the same entry with Node. Absent, no task is
-   * given a command, and so no crewmate has a browser.
+   * process, or before it is ready the app's own program
+   * (src/main/host/helperProcess.ts); a test forks the same entry with Node.
+   * Absent, no task is given a command, and so no crewmate has a browser.
    */
   readonly axiProcess?: HostChildSpawner;
   /**
@@ -880,8 +881,9 @@ export type HostCapabilities = {
    * (src/core/files/setAsideProcess.ts, docs/files.md "How a copy
    * travels"): closing a handle to a file drops every lock its process holds
    * on it, so the copy never runs in the process that holds the record open.
-   * Electron spawns a utility process; a test forks the same entry with
-   * Node. Absent, a file is set aside in the core's own process.
+   * Electron spawns a utility process, or before it is ready the app's own
+   * program (src/main/host/helperProcess.ts); a test forks the same entry
+   * with Node. Absent, a file is set aside in the core's own process.
    */
   readonly setAsideProcess?: HostChildSpawner;
   /**

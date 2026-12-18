@@ -3188,6 +3188,7 @@
     <string name="panelChangeModelPins">Qué modelo usa cada tipo de tarea</string>
     <string name="panelChangeModelUseWhen">Cuándo se puede usar un modelo</string>
     <string name="panelChangeModelsCheck">Buscar modelos nuevos</string>
+    <string name="panelChangeNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
     <string name="panelChangeNoDelete">Un panel nunca borra nada tuyo. No se cambió nada.</string>
     <string name="panelChangeNotAsked">Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.</string>
     <string name="panelChangeNotGranted">Este panel no puede cambiar %1$s. No se cambió nada.</string>
@@ -4625,6 +4626,7 @@
     <string name="refuseFirstMateCannotControl">Este ordenador no puede controlarlo</string>
     <string name="refuseFirstMateShownNow">Ya se muestra</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary no pudo confirmar cómo se instaló esta copia</string>
+    <string name="refuseNoCardIsNew">No hay ninguna tarjeta nueva</string>
     <string name="refuseNoCardIsShown">No se muestra ninguna tarjeta</string>
     <string name="refuseNoCardIsShownOrPutAside">No se muestra ni está apartada ninguna tarjeta</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Ningún hilo de tarjeta está leído por encima de su último mensaje</string>
@@ -5019,6 +5021,8 @@
     <string name="settingsAppearanceHeading">Apariencia</string>
     <string name="settingsAppearanceKeepMaximized">Mantener las tarjetas maximizadas</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.</string>
+    <string name="settingsAppearanceNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>
     <string name="settingsAppearanceSideBySide">Mostrar las vistas lado a lado en ventanas anchas</string>
     <string name="settingsAppearanceSideBySideDescription">En una ventana ancha, la lista, la tarjeta y la conversación se muestran como columnas.</string>

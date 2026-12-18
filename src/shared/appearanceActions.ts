@@ -13,6 +13,7 @@ import {
 import {
   crewGroupingValue,
   crewModelNamesValue,
+  newOpensCardsValue,
   sideBySideValue,
   sizeValue,
   taskKeyNamesValue,
@@ -79,6 +80,20 @@ export const appearanceLines = {
     toRequest: (v, current) => [{ ...(current as Appearance), sideBySideViews: v.on }],
     readValue: sideBySideValue,
     done: (v) => `side-by-side views ${v.on ? "on" : "off"}`,
+  },
+  "new-opens-cards": {
+    fields: ["newOpensCards"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Open new cards from the new count, when asked: on (the default) makes "N new" beside the count of cards, under the conversation and the resting card list, a button that opens the first new card and then the next; off leaves it a plain count there. It changes only that press in this window, never any card.',
+    toRequest: (v, current) => [{ ...(current as Appearance), newOpensCards: v.on }],
+    readValue: newOpensCardsValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `new count ${v.on ? "opens new cards" : "only counts"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

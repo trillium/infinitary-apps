@@ -6535,6 +6535,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crew-model-names": true,
     "crew-grouping": true,
     "side-by-side-views": true,
+    "new-opens-cards": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -82181,6 +82182,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Check for new models`;
   }
+  function panelChangeNewOpensCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح البطاقات الجديدة من عددها`;
+      case "de":
+        return `Neue Karten über die Anzahl neuer Karten öffnen`;
+      case "es":
+        return `Abrir las tarjetas nuevas desde el número de nuevas`;
+      case "fr":
+        return `Ouvrir les nouvelles cartes depuis leur nombre`;
+      case "ja":
+        return `新着の数から新しいカードを開く`;
+      case "ko":
+        return `새 카드 수에서 새 카드 열기`;
+      case "pt-BR":
+        return `Abrir os cartões novos pelo número de novos`;
+      case "ru":
+        return `Открывать новые карточки по их числу`;
+      case "vi":
+        return `Mở thẻ mới từ số thẻ mới`;
+      case "zh-Hans":
+        return `从新卡片数打开新卡片`;
+      case "zh-Hant":
+        return `從新卡片數打開新卡片`;
+      case "en-XA":
+        return `[Öþéñ ñéŵ çáŕðš ƒŕöɱ ţĥé ñéŵ çöûñţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open new cards from the new count‬`;
+    }
+    return `Open new cards from the new count`;
+  }
   function panelChangeNoDelete() {
     switch (currentLanguage()) {
       case "ar":
@@ -98299,6 +98331,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not confirm how this copy was installed`;
   }
+  function refuseNoCardIsNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد بطاقة جديدة`;
+      case "de":
+        return `Keine Karte ist neu`;
+      case "es":
+        return `No hay ninguna tarjeta nueva`;
+      case "fr":
+        return `Aucune carte n’est nouvelle`;
+      case "ja":
+        return `新着カードはありません`;
+      case "ko":
+        return `새 카드가 없어요`;
+      case "pt-BR":
+        return `Nenhum cartão é novo`;
+      case "ru":
+        return `Новых карточек нет`;
+      case "vi":
+        return `Không có thẻ mới nào`;
+      case "zh-Hans":
+        return `没有新卡片`;
+      case "zh-Hant":
+        return `沒有新卡片`;
+      case "en-XA":
+        return `[Ñö çáŕð îš ñéŵ ~~~~~]`;
+      case "ar-XB":
+        return `‮No card is new‬`;
+    }
+    return `No card is new`;
+  }
   function refuseNoCardIsShown() {
     switch (currentLanguage()) {
       case "ar":
@@ -109979,6 +110042,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you maximize a card, every card stays maximized until you restore one.‬`;
     }
     return `After you maximize a card, every card stays maximized until you restore one.`;
+  }
+  function settingsAppearanceNewOpensCards() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح البطاقات الجديدة من عددها`;
+      case "de":
+        return `Neue Karten über die Anzahl neuer Karten öffnen`;
+      case "es":
+        return `Abrir las tarjetas nuevas desde el número de nuevas`;
+      case "fr":
+        return `Ouvrir les nouvelles cartes depuis leur nombre`;
+      case "ja":
+        return `新着の数から新しいカードを開く`;
+      case "ko":
+        return `새 카드 수에서 새 카드 열기`;
+      case "pt-BR":
+        return `Abrir os cartões novos pelo número de novos`;
+      case "ru":
+        return `Открывать новые карточки по их числу`;
+      case "vi":
+        return `Mở thẻ mới từ số thẻ mới`;
+      case "zh-Hans":
+        return `从新卡片数打开新卡片`;
+      case "zh-Hant":
+        return `從新卡片數打開新卡片`;
+      case "en-XA":
+        return `[Öþéñ ñéŵ çáŕðš ƒŕöɱ ţĥé ñéŵ çöûñţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open new cards from the new count‬`;
+    }
+    return `Open new cards from the new count`;
+  }
+  function settingsAppearanceNewOpensCardsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.`;
+      case "de":
+        return `Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.`;
+      case "es":
+        return `Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.`;
+      case "fr":
+        return `Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.`;
+      case "ja":
+        return `会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。`;
+      case "ko":
+        return `대화와 카드 목록 아래에서 “카드 66개” 옆의 “새 카드 3개”를 누르면 첫 번째 새 카드가 열리고, 다시 누르면 다음 카드가 열려요.`;
+      case "pt-BR":
+        return `Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.`;
+      case "ru":
+        return `Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.`;
+      case "vi":
+        return `Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.`;
+      case "zh-Hans":
+        return `在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。`;
+      case "zh-Hant":
+        return `在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。`;
+      case "en-XA":
+        return `[Ûñðéŕ ţĥé çöñṽéŕšáţîöñ áñð ţĥé çáŕð ļîšţ, á þŕéšš öñ “3 ñéŵ” ƀéšîðé “66 çáŕðš” öþéñš ţĥé ƒîŕšţ ñéŵ çáŕð, ţĥéñ ţĥé ñéẋţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.‬`;
+    }
+    return `Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.`;
   }
   function settingsAppearanceOwnLook(input2) {
     const computer = input2.computer;
@@ -212009,6 +212134,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeModelPins,
     panelChangeModelUseWhen,
     panelChangeModelsCheck,
+    panelChangeNewOpensCards,
     panelChangeNoDelete,
     panelChangeNotAsked,
     panelChangeNotGranted,
@@ -212433,6 +212559,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
+    refuseNoCardIsNew,
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
@@ -212771,6 +212898,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
+    settingsAppearanceNewOpensCards,
+    settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
     settingsAppearanceSideBySide,
     settingsAppearanceSideBySideDescription,
@@ -218044,6 +218173,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeModelPins": [],
     "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
+    "panelChangeNewOpensCards": [],
     "panelChangeNoDelete": [],
     "panelChangeNotAsked": [],
     "panelChangeNotGranted": ["setting"],
@@ -218468,6 +218598,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
+    "refuseNoCardIsNew": [],
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
@@ -218806,6 +218937,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
+    "settingsAppearanceNewOpensCards": [],
+    "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
     "settingsAppearanceSideBySide": [],
     "settingsAppearanceSideBySideDescription": [],

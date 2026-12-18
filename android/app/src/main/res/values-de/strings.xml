@@ -3085,6 +3085,7 @@
     <string name="panelChangeModelPins">Welches Modell jede Art von Aufgabe nutzt</string>
     <string name="panelChangeModelUseWhen">Wann ein Modell eingesetzt werden darf</string>
     <string name="panelChangeModelsCheck">Nach neuen Modellen suchen</string>
+    <string name="panelChangeNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
     <string name="panelChangeNoDelete">Ein Panel löscht nie etwas von dir. Nichts wurde geändert.</string>
     <string name="panelChangeNotAsked">Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.</string>
     <string name="panelChangeNotGranted">Dieses Panel darf %1$s nicht ändern. Nichts wurde geändert.</string>
@@ -4458,6 +4459,7 @@
     <string name="refuseFirstMateCannotControl">Dieser Computer kann ihn nicht steuern</string>
     <string name="refuseFirstMateShownNow">Er wird gerade gezeigt</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary konnte nicht bestätigen, wie diese Kopie installiert wurde</string>
+    <string name="refuseNoCardIsNew">Keine Karte ist neu</string>
     <string name="refuseNoCardIsShown">Es wird keine Karte angezeigt</string>
     <string name="refuseNoCardIsShownOrPutAside">Keine Karte wird angezeigt oder liegt beiseite</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Kein Kartenverlauf ist oberhalb seiner neuesten Nachricht gelesen</string>
@@ -4838,6 +4840,8 @@
     <string name="settingsAppearanceHeading">Erscheinungsbild</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
+    <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>
     <string name="settingsAppearanceSideBySide">Ansichten in breiten Fenstern nebeneinander zeigen</string>
     <string name="settingsAppearanceSideBySideDescription">In einem breiten Fenster erscheinen die Liste, die Karte und die Unterhaltung als Spalten.</string>

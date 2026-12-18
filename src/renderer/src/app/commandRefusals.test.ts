@@ -420,6 +420,18 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.next-new", undrawn, CLEAR)).toBeNull();
   });
 
+  // FORK-745: beside the count of cards no card is in front, so the stack's shown card counts too.
+  it("shows the stack's shown card from the conversation's new count, unless the setting is off", () => {
+    const talking = { ...HOME, unreadCardIds: ["a"], conversation: {} };
+    expect(commandRefusal("cards.next-new", talking, CLEAR)).toBeNull();
+    expect(commandRefusal("cards.next-new", { ...talking, newOpensCards: false }, CLEAR)).toBe(
+      m.refuseNoOtherCardIsNew(),
+    );
+    expect(commandRefusal("cards.next-new", { ...talking, unreadCardIds: [] }, CLEAR)).toBe(
+      m.refuseNoCardIsNew(),
+    );
+  });
+
   it("holds every shell command while the dictation key is picked, and all but its own while search is open", () => {
     const picking = { ...HOME, pickingDictationKey: true, view: "settings" as const };
     expect(commandRefusal("commands.search", picking, CLEAR)).toBe(

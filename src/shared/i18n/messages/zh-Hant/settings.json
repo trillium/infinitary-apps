@@ -63,6 +63,8 @@
   "settingsAppearanceHeading": "外觀",
   "settingsAppearanceKeepMaximized": "讓卡片保持最大化",
   "settingsAppearanceKeepMaximizedDescription": "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。",
+  "settingsAppearanceNewOpensCards": "從新卡片數打開新卡片",
+  "settingsAppearanceNewOpensCardsDescription": "在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。",
   "settingsAppearanceOwnLook": "只在 {place} 上設定。{computer} 保留自己的設定。",
   "settingsAppearanceSideBySide": "在寬視窗中並排顯示檢視",
   "settingsAppearanceSideBySideDescription": "在寬視窗中，清單、卡片和對話會以欄的形式並排顯示。",

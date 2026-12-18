@@ -63,6 +63,12 @@ export type AppearanceSlice = {
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
+  /**
+   * Whether "N new" beside the count of cards, under the conversation and the
+   * resting list, opens the first new card and then the next (docs/renderer.md,
+   * "The center views").
+   */
+  newOpensCards: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -113,6 +119,7 @@ export type AppearanceSlice = {
   setCrewGrouping: (grouping: CrewGrouping) => void;
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
+  setNewOpensCards: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -145,6 +152,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     // disk, never from these, so the overlay leaves the window's look as it is.
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
+    newOpensCards: appearance.newOpensCards ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -238,6 +246,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         crewGrouping: s.crewGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
+        newOpensCards: s.newOpensCards,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -269,6 +278,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     crewGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
+    newOpensCards: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -364,6 +374,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
+    },
+    setNewOpensCards: (newOpensCards) => {
+      set({ newOpensCards });
+      saveAppearance("newOpensCards", { newOpensCards });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

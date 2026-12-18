@@ -2779,6 +2779,7 @@ public enum PhoneMessages {
     public static func `panelChangeModelPins`() -> String { PhoneWords.format("panelChangeModelPins", []) }
     public static func `panelChangeModelUseWhen`() -> String { PhoneWords.format("panelChangeModelUseWhen", []) }
     public static func `panelChangeModelsCheck`() -> String { PhoneWords.format("panelChangeModelsCheck", []) }
+    public static func `panelChangeNewOpensCards`() -> String { PhoneWords.format("panelChangeNewOpensCards", []) }
     public static func `panelChangeNoDelete`() -> String { PhoneWords.format("panelChangeNoDelete", []) }
     public static func `panelChangeNotAsked`() -> String { PhoneWords.format("panelChangeNotAsked", []) }
     public static func `panelChangeNotGranted`(`setting`: String) -> String { PhoneWords.format("panelChangeNotGranted", [`setting`]) }
@@ -3960,6 +3961,7 @@ public enum PhoneMessages {
     public static func `refuseFirstMateCannotControl`() -> String { PhoneWords.format("refuseFirstMateCannotControl", []) }
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
+    public static func `refuseNoCardIsNew`() -> String { PhoneWords.format("refuseNoCardIsNew", []) }
     public static func `refuseNoCardIsShown`() -> String { PhoneWords.format("refuseNoCardIsShown", []) }
     public static func `refuseNoCardIsShownOrPutAside`() -> String { PhoneWords.format("refuseNoCardIsShownOrPutAside", []) }
     public static func `refuseNoCardThreadIsReadAboveIts`() -> String { PhoneWords.format("refuseNoCardThreadIsReadAboveIts", []) }
@@ -4298,6 +4300,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceHeading`() -> String { PhoneWords.format("settingsAppearanceHeading", []) }
     public static func `settingsAppearanceKeepMaximized`() -> String { PhoneWords.format("settingsAppearanceKeepMaximized", []) }
     public static func `settingsAppearanceKeepMaximizedDescription`() -> String { PhoneWords.format("settingsAppearanceKeepMaximizedDescription", []) }
+    public static func `settingsAppearanceNewOpensCards`() -> String { PhoneWords.format("settingsAppearanceNewOpensCards", []) }
+    public static func `settingsAppearanceNewOpensCardsDescription`() -> String { PhoneWords.format("settingsAppearanceNewOpensCardsDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
     public static func `settingsAppearanceSideBySide`() -> String { PhoneWords.format("settingsAppearanceSideBySide", []) }
     public static func `settingsAppearanceSideBySideDescription`() -> String { PhoneWords.format("settingsAppearanceSideBySideDescription", []) }
@@ -10105,6 +10109,7 @@ extension PhoneWords {
         "panelChangeModelPins": [],
         "panelChangeModelUseWhen": [],
         "panelChangeModelsCheck": [],
+        "panelChangeNewOpensCards": [],
         "panelChangeNoDelete": [],
         "panelChangeNotAsked": [],
         "panelChangeNotGranted": ["setting"],
@@ -11286,6 +11291,7 @@ extension PhoneWords {
         "refuseFirstMateCannotControl": [],
         "refuseFirstMateShownNow": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
+        "refuseNoCardIsNew": [],
         "refuseNoCardIsShown": [],
         "refuseNoCardIsShownOrPutAside": [],
         "refuseNoCardThreadIsReadAboveIts": [],
@@ -11624,6 +11630,8 @@ extension PhoneWords {
         "settingsAppearanceHeading": [],
         "settingsAppearanceKeepMaximized": [],
         "settingsAppearanceKeepMaximizedDescription": [],
+        "settingsAppearanceNewOpensCards": [],
+        "settingsAppearanceNewOpensCardsDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],
         "settingsAppearanceSideBySide": [],
         "settingsAppearanceSideBySideDescription": [],

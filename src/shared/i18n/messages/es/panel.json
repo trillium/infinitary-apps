@@ -46,6 +46,7 @@
   "panelChangeModelPins": "Qué modelo usa cada tipo de tarea",
   "panelChangeModelUseWhen": "Cuándo se puede usar un modelo",
   "panelChangeModelsCheck": "Buscar modelos nuevos",
+  "panelChangeNewOpensCards": "Abrir las tarjetas nuevas desde el número de nuevas",
   "panelChangeNoDelete": "Un panel nunca borra nada tuyo. No se cambió nada.",
   "panelChangeNotAsked": "Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.",
   "panelChangeNotGranted": "Este panel no puede cambiar {setting}. No se cambió nada.",

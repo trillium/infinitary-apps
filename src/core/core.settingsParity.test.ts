@@ -143,6 +143,24 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(paused.lines).toEqual(["ambient music pauses while you're away"]);
   });
 
+  // FORK-745: the fork puts each feature asked for behind a setting on by default, and the
+  // first mate turns a setting for the captain; this line turns the new count's own switch.
+  it("reads the new count opening new cards on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "new-opens-cards",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("new-opens-cards", { on: false });
+    expect(await appearance()).toEqual({ ...was, newOpensCards: false });
+    expect(off.lines).toEqual(["new count only counts"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("new-opens-cards", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["new count opens new cards"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.

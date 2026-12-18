@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "Qué modelo usa cada tipo de tarea";
 "panelChangeModelUseWhen" = "Cuándo se puede usar un modelo";
 "panelChangeModelsCheck" = "Buscar modelos nuevos";
+"panelChangeNewOpensCards" = "Abrir las tarjetas nuevas desde el número de nuevas";
 "panelChangeNoDelete" = "Un panel nunca borra nada tuyo. No se cambió nada.";
 "panelChangeNotAsked" = "Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.";
 "panelChangeNotGranted" = "Este panel no puede cambiar %1$@. No se cambió nada.";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "Este ordenador no puede controlarlo";
 "refuseFirstMateShownNow" = "Ya se muestra";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary no pudo confirmar cómo se instaló esta copia";
+"refuseNoCardIsNew" = "No hay ninguna tarjeta nueva";
 "refuseNoCardIsShown" = "No se muestra ninguna tarjeta";
 "refuseNoCardIsShownOrPutAside" = "No se muestra ni está apartada ninguna tarjeta";
 "refuseNoCardThreadIsReadAboveIts" = "Ningún hilo de tarjeta está leído por encima de su último mensaje";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "Apariencia";
 "settingsAppearanceKeepMaximized" = "Mantener las tarjetas maximizadas";
 "settingsAppearanceKeepMaximizedDescription" = "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.";
+"settingsAppearanceNewOpensCards" = "Abrir las tarjetas nuevas desde el número de nuevas";
+"settingsAppearanceNewOpensCardsDescription" = "Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.";
 "settingsAppearanceOwnLook" = "Solo se aplica en %2$@. %1$@ conserva el suyo.";
 "settingsAppearanceSideBySide" = "Mostrar las vistas lado a lado en ventanas anchas";
 "settingsAppearanceSideBySideDescription" = "En una ventana ancha, la lista, la tarjeta y la conversación se muestran como columnas.";

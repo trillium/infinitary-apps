@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "397d8a6948f88499"
+    "714c042280d2e32f"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -100,6 +100,9 @@ Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **T
 - **Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng** bật sẵn và hiển thị danh sách thẻ, thẻ và cuộc trò chuyện thành các cột trên cửa sổ rộng.
 - **Viết mã nhiệm vụ bằng tên dự án** tắt theo mặc định.
   Khi bật, mã nhiệm vụ hiện là `lighthouse-4` thay vì `LIGH-4`; chỉ cách viết mã thay đổi, và cả hai dạng đều tìm ra nhiệm vụ.
+- **Mở thẻ mới từ số thẻ mới** bật sẵn.
+  Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.
+  Khi tắt, “3 mới” ở đó chỉ là một con số.
 - **Nhóm hoạt ảnh thủy thủ đoàn theo dự án** xếp thủy thủ đoàn của mỗi dự án ngồi cùng nhau trong hoạt ảnh thủy thủ đoàn, dù máy tính nào đang chạy họ.
   Mặc định công tắc này tắt, và chỉ hiện khi bạn có từ hai dự án trở lên.
   Tìm kiếm lệnh và thuyền phó cũng có thể chuyển nó.

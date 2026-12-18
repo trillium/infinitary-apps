@@ -2671,6 +2671,7 @@
 "panelChangeModelPins" = "النموذج لكل نوع من المهام";
 "panelChangeModelUseWhen" = "متى يمكن استخدام نموذج";
 "panelChangeModelsCheck" = "التحقق من نماذج جديدة";
+"panelChangeNewOpensCards" = "فتح البطاقات الجديدة من عددها";
 "panelChangeNoDelete" = "لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.";
 "panelChangeNotAsked" = "لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.";
 "panelChangeNotGranted" = "لا يمكن لهذه اللوحة تغيير %1$@. لم يتغير شيء.";
@@ -3788,6 +3789,7 @@
 "refuseFirstMateCannotControl" = "لا يمكن لهذا الكمبيوتر التحكم فيه";
 "refuseFirstMateShownNow" = "إنه معروض الآن";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة";
+"refuseNoCardIsNew" = "لا توجد بطاقة جديدة";
 "refuseNoCardIsShown" = "لا توجد بطاقة معروضة";
 "refuseNoCardIsShownOrPutAside" = "لا توجد بطاقة معروضة أو موضوعة جانبًا";
 "refuseNoCardThreadIsReadAboveIts" = "لا توجد سلسلة بطاقة مقروءة حتى ما قبل أحدث رسائلها";
@@ -4112,6 +4114,8 @@
 "settingsAppearanceHeading" = "المظهر";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
+"settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
+"settingsAppearanceNewOpensCardsDescription" = "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.";
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";
 "settingsAppearanceSideBySide" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";
 "settingsAppearanceSideBySideDescription" = "في نافذة عريضة، تظهر القائمة والبطاقة والمحادثة كأعمدة.";

@@ -3188,6 +3188,7 @@
     <string name="panelChangeModelPins">Qual modelo cada tipo de tarefa usa</string>
     <string name="panelChangeModelUseWhen">Quando um modelo pode ser usado</string>
     <string name="panelChangeModelsCheck">Verificar novos modelos</string>
+    <string name="panelChangeNewOpensCards">Abrir os cartões novos pelo número de novos</string>
     <string name="panelChangeNoDelete">Um painel nunca apaga nada seu. Nada foi alterado.</string>
     <string name="panelChangeNotAsked">Só o seu próprio clique ou tecla neste painel altera uma configuração. Nada foi alterado.</string>
     <string name="panelChangeNotGranted">Este painel não pode alterar %1$s. Nada foi alterado.</string>
@@ -4625,6 +4626,7 @@
     <string name="refuseFirstMateCannotControl">Este computador não pode controlá-lo</string>
     <string name="refuseFirstMateShownNow">Ele já está sendo exibido</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">O Infinitary não conseguiu confirmar como esta cópia foi instalada</string>
+    <string name="refuseNoCardIsNew">Nenhum cartão é novo</string>
     <string name="refuseNoCardIsShown">Nenhum cartão está sendo mostrado</string>
     <string name="refuseNoCardIsShownOrPutAside">Nenhum cartão está sendo mostrado nem foi deixado de lado</string>
     <string name="refuseNoCardThreadIsReadAboveIts">Nenhuma conversa de cartão está sendo lida acima da última mensagem</string>
@@ -5019,6 +5021,8 @@
     <string name="settingsAppearanceHeading">Aparência</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
+    <string name="settingsAppearanceNewOpensCards">Abrir os cartões novos pelo número de novos</string>
+    <string name="settingsAppearanceNewOpensCardsDescription">Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.</string>
     <string name="settingsAppearanceOwnLook">Definido só em %2$s. %1$s mantém o próprio.</string>
     <string name="settingsAppearanceSideBySide">Mostrar as visualizações lado a lado em janelas largas</string>
     <string name="settingsAppearanceSideBySideDescription">Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.</string>

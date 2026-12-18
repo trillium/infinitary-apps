@@ -67,6 +67,8 @@
   "settingsAppearanceHeading": "Apariencia",
   "settingsAppearanceKeepMaximized": "Mantener las tarjetas maximizadas",
   "settingsAppearanceKeepMaximizedDescription": "Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.",
+  "settingsAppearanceNewOpensCards": "Abrir las tarjetas nuevas desde el número de nuevas",
+  "settingsAppearanceNewOpensCardsDescription": "Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.",
   "settingsAppearanceOwnLook": "Solo se aplica en {place}. {computer} conserva el suyo.",
   "settingsAppearanceSideBySide": "Mostrar las vistas lado a lado en ventanas anchas",
   "settingsAppearanceSideBySideDescription": "En una ventana ancha, la lista, la tarjeta y la conversación se muestran como columnas.",

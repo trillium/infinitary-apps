@@ -46,6 +46,7 @@
   "panelChangeModelPins": "النموذج لكل نوع من المهام",
   "panelChangeModelUseWhen": "متى يمكن استخدام نموذج",
   "panelChangeModelsCheck": "التحقق من نماذج جديدة",
+  "panelChangeNewOpensCards": "فتح البطاقات الجديدة من عددها",
   "panelChangeNoDelete": "لا تحذف اللوحة أي شيء يخصك أبدًا. لم يتغير شيء.",
   "panelChangeNotAsked": "لا يغيّر إعدادًا إلا نقرك أو ضغطك مفتاحًا بنفسك في هذه اللوحة. لم يتغير شيء.",
   "panelChangeNotGranted": "لا يمكن لهذه اللوحة تغيير {setting}. لم يتغير شيء.",

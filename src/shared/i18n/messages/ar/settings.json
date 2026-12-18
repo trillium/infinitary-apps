@@ -73,6 +73,8 @@
   "settingsAppearanceHeading": "المظهر",
   "settingsAppearanceKeepMaximized": "إبقاء البطاقات مكبّرة",
   "settingsAppearanceKeepMaximizedDescription": "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.",
+  "settingsAppearanceNewOpensCards": "فتح البطاقات الجديدة من عددها",
+  "settingsAppearanceNewOpensCardsDescription": "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.",
   "settingsAppearanceOwnLook": "مضبوط على {place} فقط. يحتفظ {computer} بإعداده الخاص.",
   "settingsAppearanceSideBySide": "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة",
   "settingsAppearanceSideBySideDescription": "في نافذة عريضة، تظهر القائمة والبطاقة والمحادثة كأعمدة.",

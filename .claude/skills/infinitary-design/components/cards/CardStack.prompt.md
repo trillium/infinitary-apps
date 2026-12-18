@@ -117,7 +117,7 @@ Holding is this window's view, never saved; another Mac's view and the phone's H
 
 The stage shows the waiting cards as a stack (the default) or as a list (`appearance.cardView`, `docs/renderer.md`, "The list view").
 The view switch ("The view switch" below) changes it.
-On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge is a plain count.
+On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge counts every new card, the lit row's among them ("Beside the count of cards" below).
 With one entry waiting both views show it open, and the switch offers no List segment.
 The list is one acrylic surface, the card's own (`--acrylic-bg`, `--acrylic-border`, `--radius-l`, `--acrylic-shadow`), 800 px wide, 1,040 px when cards open full or maximized, giving way to the docks as a lone card does.
 At its top sits a fixed 48 px head (`20 px` inline-start, `12 px` inline-end, matching `ResponseCard`'s head) over a 1 px `--line-1` hairline: "Waiting on you" on the left (`--text-md`, weight 500, `--fg-1`, `--tracking-display`, single line with ellipsis) and a 32 px neutral `IconButton` minus on the right (the card corner's 16 px Lucide minus, labelled "Put every card aside" with rest words "Put every card aside · each waits in Tasks, back when it changes" and the installed `cards.minimize-all` key).
@@ -160,6 +160,12 @@ A change by the switch, ⌥⌘← and ⌥⌘→, the strip or Esc out of the con
 A card a conversation tile opens comes forward by Depth, and Esc returns the same way.
 While the conversation is on the stage the pager shows the count of cards, and its arrows step to the stack.
 Reduced motion makes every move a cut.
+
+## Beside the count of cards
+
+Where the count of cards stands in place of the arrows, under the conversation and the resting list, no card is in front, so the New badge counts every new card on the stack, the stack's shown one included.
+While Appearance's "Open new cards from the new count" is on, as it is by default (`newOpens`), the badge is the same button as on the stack, with its key: a press opens the first new card in the pager's order, as an arrow or a row's press opens a card, and the stack's badge goes on from there; once it has shown each, it goes away as on the stack.
+With the setting off it is a plain count there.
 
 ## Side by side
 

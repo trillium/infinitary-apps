@@ -100557,6 +100557,9 @@
           "sideBySideViews": {
             "type": "boolean"
           },
+          "newOpensCards": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -113410,6 +113413,9 @@
               "sideBySideViews": {
                 "type": "boolean"
               },
+              "newOpensCards": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -115399,6 +115405,9 @@
             ]
           },
           "sideBySideViews": {
+            "type": "boolean"
+          },
+          "newOpensCards": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -117988,6 +117997,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "newOpensCards": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -137662,6 +137674,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -138353,6 +138366,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -139284,6 +139298,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -169463,6 +169478,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -170154,6 +170170,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -170945,6 +170962,7 @@
                       "crew-model-names",
                       "crew-grouping",
                       "side-by-side-views",
+                      "new-opens-cards",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -171316,6 +171334,9 @@
                 ]
               },
               "sideBySideViews": {
+                "type": "boolean"
+              },
+              "newOpensCards": {
                 "type": "boolean"
               },
               "taskKeyNames": {

@@ -164,6 +164,8 @@ export function AppearanceTab() {
   const taskKeyNames = useShellStore((s) => s.taskKeyNames);
   const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
+  const newOpensCards = useShellStore((s) => s.newOpensCards);
+  const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
   const showCrewModelNames = useShellStore((s) => s.showCrewModelNames);
   const setShowCrewModelNames = useShellStore((s) => s.setShowCrewModelNames);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
@@ -328,6 +330,19 @@ export function AppearanceTab() {
               checked={taskKeyNames}
               aria-label={m.settingsAppearanceTaskKeyNames()}
               onChange={setTaskKeyNames}
+            />
+          }
+        />
+        <SettingRow
+          id="new-opens-cards"
+          error={errorFor("newOpensCards")}
+          title={m.settingsAppearanceNewOpensCards()}
+          description={m.settingsAppearanceNewOpensCardsDescription()}
+          control={
+            <Switch
+              checked={newOpensCards}
+              aria-label={m.settingsAppearanceNewOpensCards()}
+              onChange={setNewOpensCards}
             />
           }
         />

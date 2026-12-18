@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "d50c4944647c3192"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -85,6 +85,8 @@ Khi bạn trả lời hoặc đặt thẻ sang một bên, danh sách trở lạ
 Khi con trỏ chuột nằm trên một hàng, hàng đó có **Đặt sang một bên**, và một ghi chú còn có dấu kiểm riêng của nó, để bạn xử lý mà không cần mở ra.
 Dấu trừ ở góc trên bên phải thanh tiêu đề của danh sách đặt mọi thẻ sang một bên cùng lúc, như ⌥⇧⌘M (Ctrl+Alt+Shift+M trên Linux và Windows), để dọn trống phần giữa cửa sổ.
 Các thẻ bạn đã đặt sang một bên được gấp lại ở cuối danh sách.
+Bên dưới danh sách và cuộc trò chuyện, một con số như “66 thẻ” nằm ở chỗ các số thứ tự thẻ, cạnh một con số như “4 mới” cho các thẻ bạn chưa đọc.
+Nhấn “4 mới”, hoặc ⌥⇧⌘] (Ctrl+Alt+Shift+] trên Linux và Windows), để mở thẻ đầu tiên trong số đó, rồi thẻ tiếp theo; để chỉ giữ con số, hãy tắt **Mở thẻ mới từ số thẻ mới** trong Cài đặt, Giao diện.
 Nhấn **Xếp chồng** để quay lại xem từng thẻ một; ứng dụng ghi nhớ lựa chọn của bạn.
 
 ## Cạnh nhau trên cửa sổ rộng {#side-by-side-on-a-wide-window}

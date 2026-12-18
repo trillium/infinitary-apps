@@ -63,6 +63,8 @@
   "settingsAppearanceHeading": "Giao diện",
   "settingsAppearanceKeepMaximized": "Giữ thẻ ở trạng thái phóng to",
   "settingsAppearanceKeepMaximizedDescription": "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.",
+  "settingsAppearanceNewOpensCards": "Mở thẻ mới từ số thẻ mới",
+  "settingsAppearanceNewOpensCardsDescription": "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.",
   "settingsAppearanceOwnLook": "Chỉ đặt trên {place}. {computer} giữ cài đặt riêng.",
   "settingsAppearanceSideBySide": "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng",
   "settingsAppearanceSideBySideDescription": "Trên cửa sổ rộng, danh sách, thẻ và cuộc trò chuyện hiển thị thành các cột.",

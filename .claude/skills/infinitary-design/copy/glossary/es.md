@@ -84,6 +84,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | fork | bifurcación | As GitHub's Spanish docs say it. |
 | Full access | Acceso total | a Crew actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
+| Hat (a Cursorless hat) | sombrero | The Cursorless mark over a word; plural sombreros. |
 | header (a request's) | encabezado | |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |
 | hold (on a task) | retención | "está retenida", "cuando termine su retención"; as in "lo retiene" for a merge. |

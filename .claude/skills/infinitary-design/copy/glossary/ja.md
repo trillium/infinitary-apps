@@ -97,6 +97,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | fork | フォーク | As GitHub's Japanese docs say it. |
 | Full access | フルアクセス | a Crew actions mode |
 | gate | 関門 | The checks work passes before it merges; ゲート would read as a physical gate. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word; never the katakana ハット. |
 | header (an extra request header) | ヘッダー | Long-vowel mark. |
 | held (a batch that stopped) | 保留中 | The same word as a merge a rule holds (保留しています); 一時停止 stays for what a person pauses. |
 | hold (on a task) | 保留 | 「保留が解ける」 for a hold ending. |

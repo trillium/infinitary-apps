@@ -158,6 +158,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an agent cap above 20 is refused, never cut; the cap is a count of agents on one subscription, which its provider's own limits keep far below this",
     ),
   },
+  "src/shared/hats.ts": {
+    HAT_SCAN_LIMIT: physical(
+      "a window showing more lines of text than this leaves the later lines bare; scroll or open a smaller view",
+    ),
+  },
   "src/shared/zodRefusal.ts": {
     MAX_ENUM_LISTED: physical(
       "lists above 12 enum values print the total count and the first 8 values so a tool refusal stays readable",

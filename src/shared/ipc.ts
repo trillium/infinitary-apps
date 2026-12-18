@@ -33,6 +33,7 @@ import { dictationSettingsSchema } from "./dictation";
 import { fmEventSchema } from "./events";
 import { firstMatesViewSchema } from "./firstMates";
 import { forgesViewSchema } from "./forges";
+import { hatsSettingsSchema } from "./hats";
 import { homeMoveProgressSchema } from "./homeMove";
 import { integrationsViewSchema } from "./integrations";
 import {
@@ -412,6 +413,8 @@ export const pushContract = {
   "inf:plugins:app-panels": { payload: appPanelsSchema, surface: "core" },
   // Dictation is changed only in Settings; every renderer reads the saved choice.
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
+  // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
+  "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

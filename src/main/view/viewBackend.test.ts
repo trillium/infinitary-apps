@@ -10,6 +10,7 @@ import type { UpdateChecker } from "@core/update/updateChecker";
 import { withAnythingElse } from "@shared/cards";
 import { customApiConnectInputSchema } from "@shared/customApi";
 import type { ThisMac } from "@shared/devices";
+import { DEFAULT_HATS } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import type { OwnList, OwnListRemoval } from "@shared/ownList";
@@ -23,7 +24,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import type { WebSocket } from "ws";
 import { home } from "../../../tests/helpers/connectionHome";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { ViewBackend } from "./viewBackend";
+import { VIEW_PUSHES, ViewBackend } from "./viewBackend";
 
 const views: ViewBackend[] = [];
 afterEach(() => {
@@ -251,6 +252,45 @@ it("keeps Secrets' requests from a first mate there without the change, and send
     crewOff: false,
   });
   expect(invoke).toHaveBeenCalledExactlyOnceWith("inf:secrets:shown", []);
+});
+
+// FORK-742: a window on another Mac reads and saves the Cursorless row of the first mate it views, and hears its
+// pushes, so that Mac's switch is the one it draws hats by; a first mate without `hats-settings` is sent nothing.
+it("sends the hats row's requests to a first mate there that lists hats-settings, and says to update one that does not", async () => {
+  let changes: HomeLinkState["homeChanges"] = [];
+  const row = { ...DEFAULT_HATS };
+  const invoke = vi.fn(async () => row);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const [channel, args] of [
+    ["inf:settings:hats:get", []],
+    ["inf:settings:hats:set", [{ ...row, enabled: false }]],
+  ] as const)
+    await expect(view.dispatch(channel, args as never)).rejects.toThrow(
+      m.viewHatsUpdateThere({ mac: "MacBook Pro" }),
+    );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["hats-settings"];
+  await expect(view.dispatch("inf:settings:hats:get", [])).resolves.toEqual(row);
+  await expect(
+    view.dispatch("inf:settings:hats:set", [{ ...row, enabled: false }]),
+  ).resolves.toEqual(row);
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:hats:get", []],
+    ["inf:settings:hats:set", [{ ...row, enabled: false }]],
+  ]);
+  expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
 });
 
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the

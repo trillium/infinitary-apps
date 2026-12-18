@@ -1,0 +1,184 @@
+import { DEFAULT_HATS } from "@shared/hats";
+import { describe, expect, it } from "vitest";
+import type { TokenHat } from "./engine/common";
+import { allocateOver, forgetHats } from "./hatAllocator";
+import type { HatLine } from "./hatTargets";
+
+/** Read-only lines as the scan makes them; `owner` stands for the text node the line is measured in. */
+function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): HatLine[] {
+  return texts.map((text, at) => ({
+    text,
+    base: 0,
+    node: owners[at] as Text,
+    field: null,
+    element: {} as Element,
+    fontPx: 16,
+    shown: { from: 0, to: text.length },
+    top: at * 20,
+    left: 0,
+    yShift: 0,
+    clip: null,
+  }));
+}
+
+function describeHats(hats: readonly TokenHat[]) {
+  return hats.map((hat) => `${hat.token.text}: ${hat.hatStyle} ${hat.grapheme}`);
+}
+
+function allocate(lines: string[], settings = DEFAULT_HATS) {
+  forgetHats();
+  return describeHats(allocateOver(linesOf(lines), settings, { x: 0, y: 0 }));
+}
+
+/** Intent: hats match what a person sees in VS Code (FORK-25 plan card; FORK-70 review): the engine's allocator gives the word nearest the cursor the grey default hat. */
+describe("the hat allocator, through the window adapter", () => {
+  it("gives the grey hat to the word nearest the cursor, over a letter after its first, as Cursorless does", () => {
+    expect(allocate(["bat bar"])).toEqual(["bat: default a", "bar: default r"]);
+  });
+
+  it("moves to a coloured hat once the grey one over a letter is taken", () => {
+    expect(allocate(["aa aa"])).toEqual(["aa: default a", "aa: blue a"]);
+  });
+
+  it("gives plain colours before shaped ones when shapes are on", () => {
+    const hats = allocate(
+      Array.from({ length: 8 }, () => "a"),
+      {
+        ...DEFAULT_HATS,
+        shapes: { ...DEFAULT_HATS.shapes, fox: true },
+      },
+    );
+    expect(hats.slice(0, 6).map((hat) => hat.split(": ")[1])).toEqual([
+      "default a",
+      "blue a",
+      "green a",
+      "red a",
+      "pink a",
+      "yellow a",
+    ]);
+    expect(hats[6]).toBe("a: default-fox a");
+  });
+
+  it("keeps each word's hat when the view scrolls by a line", () => {
+    forgetHats();
+    const owners: [object, object, object] = [{}, {}, {}];
+    const first = allocateOver(
+      linesOf(["alpha beta", "gamma delta", "omega sigma"], owners),
+      DEFAULT_HATS,
+      { x: 0, y: 0 },
+    );
+    const scrolled = allocateOver(
+      linesOf(["gamma delta", "omega sigma", "theta kappa"], [owners[1], owners[2], {}]),
+      DEFAULT_HATS,
+      { x: 0, y: 0 },
+    );
+    const hatOf = (hats: readonly TokenHat[], word: string) =>
+      describeHats(hats).find((hat) => hat.startsWith(`${word}:`));
+    for (const word of ["gamma", "delta", "omega", "sigma"])
+      expect(hatOf(scrolled, word), word).toBe(hatOf(first, word));
+  });
+});
+
+/** Intent: hats match what a person sees in VS Code (FORK-25 plan card; review of the hat engine): a word keeps its hat when text above it is edited. */
+describe("hats while the text above them is edited", () => {
+  /** One text node holding `text`, as the scan reads it: a line for each of its lines. */
+  function nodeLines(owner: { data: string }): HatLine[] {
+    let base = 0;
+    return owner.data.split("\n").map((text, at) => {
+      const line = linesOf([text], [owner])[0] as HatLine;
+      line.base = base;
+      line.top = at * 20;
+      base += text.length + 1;
+      return line;
+    });
+  }
+
+  it("leaves the hats of the lines after an edited line where they were, even when the cursor has since moved nearer another word", () => {
+    forgetHats();
+    const owner = { data: "aa\naa\naa" };
+    const byLine = (hats: readonly TokenHat[]) =>
+      hats
+        .filter((hat) => hat.token.text === "aa")
+        .map((hat) => `${hat.token.range.start.line}: ${hat.hatStyle}`)
+        .sort();
+    const first = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 }));
+    expect(first).toEqual(["0: default", "1: blue", "2: green"]);
+    owner.data = "aa xx\naa\naa";
+    const edited = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 40 }));
+    expect(edited).toEqual(first);
+  });
+
+  it("holds the next line's hat when a whole line above it is deleted, though a better hat has come free", () => {
+    forgetHats();
+    const gone = { data: "aa" };
+    const text = { data: "aa\nxx\naa" };
+    const hatsOf = (owners: { data: string }[], skip: number) =>
+      allocateOver(owners.flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .filter((hat) => hat.token.text === "aa" && hat.token.range.start.line >= skip)
+        .map((hat) => `${hat.token.range.start.line - skip}:${hat.hatStyle}`)
+        .sort();
+    expect(hatsOf([gone, text], 1)).toEqual(["0:blue", "2:green"]);
+    text.data = "aa\naa";
+    expect(hatsOf([text], 0)).toEqual(["0:blue", "1:green"]);
+  });
+
+  it("holds the next line's hat when Enter opens a blank line before it, though a better hat has come free", () => {
+    forgetHats();
+    const gone = { data: "aa" };
+    const text = { data: "aa\naa\naa" };
+    const hatsOf = (owners: { data: string }[], skip: number) =>
+      allocateOver(owners.flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .filter((hat) => hat.token.range.start.line >= skip)
+        .map((hat) => `${hat.token.range.start.line - skip}:${hat.hatStyle}`)
+        .sort();
+    expect(hatsOf([gone, text], 1)).toEqual(["0:blue", "1:green", "2:red"]);
+    text.data = "aa\n\naa\naa";
+    expect(hatsOf([text], 0)).toEqual(["0:blue", "2:green", "3:red"]);
+  });
+});
+
+/** Intent: hats match VS Code (FORK-70 review): lodash's deburr folds only Latin-1 and Latin Extended-A, so a Vietnamese letter stays unknown and bare. */
+describe("the letters a hat can sit over", () => {
+  it("folds accented Latin letters to their base and leaves Vietnamese dotted and horned letters unknown", () => {
+    expect(allocate(["xé"])).toEqual(["xé: default e"]);
+    expect(allocate(["xŋ"])).toEqual(["xŋ: default n"]);
+    expect(allocate(["ạơư"])).toEqual(["ạơư: default [unk]"]);
+  });
+});
+
+/**
+ * Intent: hats match VS Code (FORK-25 plan; the task's `hats-match-vscode` proof). Each expected list is written down from
+ * Cursorless's hat-assignment page (cursorless.org, "Hat assignment") and its penalty table, never read back from the allocator:
+ * a gray dot costs 0, a colored dot 1, the nearest token picks first, and a token avoids its first letter unless that costs a
+ * cheaper hat. Words of two letters make each choice forced.
+ */
+describe("hats written down from Cursorless's documented rules", () => {
+  it("puts a lone word's gray hat over its second letter, not its first", () => {
+    expect(allocate(["ab"])).toEqual(["ab: default b"]);
+  });
+
+  it("takes the free gray hat over the first letter before paying for a colored hat", () => {
+    expect(allocate(["ab ab"])).toEqual(["ab: default b", "ab: default a"]);
+  });
+
+  it("then hands out colored dots in VS Code's color order, each over the second letter", () => {
+    expect(allocate(["ab ab ab ab ab ab ab"])).toEqual([
+      "ab: default b",
+      "ab: default a",
+      "ab: blue b",
+      "ab: green b",
+      "ab: red b",
+      "ab: pink b",
+      "ab: yellow b",
+    ]);
+  });
+
+  it("gives the best hat to the word nearest the cursor, which is the nearer line", () => {
+    forgetHats();
+    const hats = allocateOver(linesOf(["ab", "ab"]), DEFAULT_HATS, { x: 0, y: 20 });
+    const byLine = Object.fromEntries(
+      hats.map((hat) => [hat.token.range.start.line, `${hat.hatStyle} ${hat.grapheme}`]),
+    );
+    expect(byLine).toEqual({ 0: "default a", 1: "default b" });
+  });
+});

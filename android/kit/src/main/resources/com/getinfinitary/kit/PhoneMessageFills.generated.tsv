@@ -1232,6 +1232,10 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsTake		
+commandHatsTakeWords		
+commandHatsToggle		
+commandHatsToggleWords		
 commandHomeUpdate		
 commandHomeUpdateWords		
 commandMessageDeleteToLineEnd		
@@ -2059,6 +2063,39 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+hatsActionBring		
+hatsActionChange		
+hatsActionChuck		
+hatsActionCopy		
+hatsActionFollow		
+hatsActionPoint		
+hatsActionTake		
+hatsColorBlue		
+hatsColorGreen		
+hatsColorPink		
+hatsColorRed		
+hatsColorUserColor1		
+hatsColorUserColor2		
+hatsColorUserColor3		
+hatsColorUserColor4		
+hatsColorYellow		
+hatsCopyFailed		
+hatsModeLine	action	
+hatsNoHat	keys	
+hatsNoTextBox		
+hatsNotEditable		
+hatsNothingToFollow		
+hatsShapeBolt		
+hatsShapeCrosshairs		
+hatsShapeCurve		
+hatsShapeEx		
+hatsShapeEye		
+hatsShapeFox		
+hatsShapeFrame		
+hatsShapeHole		
+hatsShapePlay		
+hatsShapeWing		
+hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -2764,6 +2801,7 @@ panelChangeDictation
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
+panelChangeHats		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -3950,11 +3988,14 @@ refuseBrowserTabCannotBeFound
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
+refuseCursorlessIsOff		
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
+refuseHatsAreHidden		
+refuseHatsInBrowserPage		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCardIsNew		
 refuseNoCardIsShown		
@@ -5327,6 +5368,18 @@ settingsKeyboardCardOverlayTaken	key,system
 settingsKeyboardChanged		
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
+settingsKeyboardCursorless		
+settingsKeyboardCursorlessColors		
+settingsKeyboardCursorlessColorsDescription		
+settingsKeyboardCursorlessDescription	take,toggle	
+settingsKeyboardCursorlessHeight		
+settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessShapes		
+settingsKeyboardCursorlessShapesDescription		
+settingsKeyboardCursorlessShowOnStart		
+settingsKeyboardCursorlessShowOnStartDescription		
+settingsKeyboardCursorlessSize		
+settingsKeyboardCursorlessSizeDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobSwitchesWorkspaces		
@@ -7238,6 +7291,7 @@ viewDevicesAddAbilitiesUpdateThere	mac
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
+viewHatsUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	
 viewHomeUpdateAsksPassword		
 viewHomeUpdateAtComputer		

@@ -87,7 +87,8 @@ test("an unpackaged run opens the installed app's <appData>/infinitary, keeping 
 test("INFINITARY_USER_DATA_DIR still wins on an unpackaged run", {
   tag: MAC_ONLY_TAG,
 }, async () => {
-  const launched = await launchApp();
+  // Hats stay on so the launcher saves nothing here: only the app can create the file.
+  const launched = await launchApp({ hats: true });
   try {
     const userData = await launched.app.evaluate(({ app }) => app.getPath("userData"));
     expect(realpathSync(userData)).toBe(realpathSync(launched.userDataDir));

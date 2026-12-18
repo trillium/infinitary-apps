@@ -90,6 +90,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | fork | 포크 | As GitHub's Korean docs say it. |
 | Full access | 전체 권한 | a Crew actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
+| Hat (a Cursorless hat) | 모자 | The Cursorless mark over a word. |
 | header (a request header) | 헤더 | Only in the custom API form and the usage reporting form, where the person types header names |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
 | hold (on a task) | 보류 | "once its hold ends" is 보류가 풀리면 |

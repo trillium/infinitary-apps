@@ -230,6 +230,7 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
+- Cursorless hats: the page answers the key recording with a bare answer and never sends the keys back, so no hat could be named; it draws none and refuses Show or hide hats and Take a word by its hat in words (`docs/hats.md`).
 - The window's own keys, system file pickers (the presses above say so), dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

@@ -463,6 +463,7 @@ export function IntegrationsTab() {
     setKeyFocus(keyArrival);
   }, [keyArrival, loaded]);
   const [keyFocus, setKeyFocus] = useState<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: open and view re-run the lookup until the row's key box has rendered
   useEffect(() => {
     if (!keyFocus) return;
     const box = document.querySelector<HTMLElement>(

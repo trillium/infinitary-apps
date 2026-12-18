@@ -239,6 +239,7 @@ describe("writing the page where the agent's folder is", () => {
   it("refuses with the client copy's refusals, asking the home only after the target holds", async () => {
     const home = realpathSync(scratchDir("card-export-refuse-"));
     symlinkSync(tmpdir(), join(home, "link"));
+    mkdirSync(join(home, "dir.html"));
     let asked = 0;
     const counted = () => {
       asked += 1;
@@ -250,6 +251,7 @@ describe("writing the page where the agent's folder is", () => {
     expect(await refused("../a.html")).toBe("Write the copy inside the folder your shell is in.");
     expect(await refused("link/a.html")).toBe("Write the copy inside the folder your shell is in.");
     expect(await refused("none/a.html")).toBe("The folder of --out does not exist.");
+    expect(await refused("dir.html")).toBe("--out names something that is not a plain file.");
     expect(asked).toBe(0);
     await expect(
       exportCardTo(

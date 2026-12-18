@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "97ecbed452d0511e"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -113,6 +113,9 @@ iPhone과 iPad용 Infinitary는 [App Store](https://apps.apple.com/app/infinitar
 패널의 버튼도 거기서 작동해요. 예를 들어 **일괄 끌어오기 요청** 패널의 **지금 시작**과 **일시 정지**, 작업을 시작하거나 대기열에 넣는 패널 버튼이 있어요. 탭하면 컴퓨터에서 실행돼요.
 휴대폰에서는 패널이 테마 같은 컴퓨터 자체의 모양을 바꿀 수 없어요.
 **필터**로 휴대폰을 한 프로젝트에 집중하는 동안에는 다른 프로젝트에서만 보이도록 설정한 패널이 **패널**에서 빠지고, **모든 프로젝트**를 고르면 같은 자리로 돌아와요. [일부 프로젝트에서만 패널 보이기](/ko/panels/#show-a-panel-only-in-some-projects)를 보세요.
+
+iPhone에서 카드를 아래로 스크롤하면 위쪽 막대, 카드 아래 화살표, 메시지 상자가 숨겨져 카드가 화면을 가득 채워요.
+조금 위로 스크롤하거나 카드 맨 위에서 아래로 당기면 다시 나타나요.
 
 ## 스와이프로 결정 {#swipe-to-decide}
 

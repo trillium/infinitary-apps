@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "97ecbed452d0511e"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -113,6 +113,9 @@ Cuando tus paneles están activados, una cuarta pestaña, **Paneles**, los muest
 Los botones de un panel también funcionan ahí, como **Empezar ahora** y **Pausar** en el panel **Lotes**, o el botón de un panel que inicia o pone en cola una tarea: tócalo y ocurre en tu computadora.
 Desde tu teléfono, un panel no puede cambiar el aspecto propio de tu computadora, como su tema.
 Mientras **Filtro** centra tu teléfono en un proyecto, un panel que configuraste para mostrarse solo en otros proyectos sale de **Paneles**, y **Todos los proyectos** lo devuelve al mismo lugar; consulta [Mostrar un panel solo en algunos proyectos](/es/panels/#show-a-panel-only-in-some-projects).
+
+En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas bajo la tarjeta y el cuadro de mensaje, para que la tarjeta ocupe la pantalla.
+Desplázate un poco hacia arriba, o tira hacia abajo desde el principio de la tarjeta, para que vuelvan.
 
 ## Deslizar para decidir {#swipe-to-decide}
 

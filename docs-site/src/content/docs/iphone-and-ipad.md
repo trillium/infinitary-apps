@@ -71,6 +71,9 @@ A panel's buttons work there too, such as **Start now** and **Pause** in the **B
 From your phone, a panel cannot change your computer's own look, such as its theme.
 While **Filter** focuses your phone on one project, a panel you set to show only in other projects leaves **Panels**, and **All projects** brings it back in the same place; see [Show a panel only in some projects](/panels/#show-a-panel-only-in-some-projects).
 
+On an iPhone, scrolling down a card hides the top bar, the arrows under the card and the message box, so the card fills the screen.
+Scroll back up a little, or pull down at the card's top, to bring them back.
+
 ## Swipe to decide
 
 Turn on **Swipe to decide** under Settings → **Appearance** to turn **Home** into a deck you answer by swiping.

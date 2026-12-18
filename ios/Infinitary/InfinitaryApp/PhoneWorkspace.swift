@@ -113,6 +113,30 @@ extension EnvironmentValues {
     /// shown card holds the keyboard, the pager and the message box with its last turn step aside for the card, a
     /// computer's card or a panel's own card (INF-4350).
     var composerAside: Bool { keyboardUp && (replyFocused || panelCardTyping) }
+    /// FORK-734, the captain: "scrolling down should take away both of the option sections including the chat panel
+    /// and scrolling up should kind of swipe everything back". Home allows it in a phone-sized column (`PhoneWorkspace`).
+    var barsRecede = false
+    /// The shown card's scroll took the top bar, the arrows and the message box away; only `readBars` and
+    /// `bringBarsBack` write it, each only when it changes, so a scroll redraws Home only as the bars go or come back.
+    private(set) var barsReceded = false
+    @ObservationIgnored private var bars = PhoneBarsRecede()
+    /// The bars' move, none under Reduce Motion, where they leave and return at once.
+    @ObservationIgnored var barsMotion: Animation? = .snappy
+    /// The bars stand back. The keyboard, the message box's focus and a held throw's reason in the strip's place keep
+    /// them, whatever the scroll said.
+    var barsAway: Bool { barsRecede && barsReceded && !keyboardUp && !composerFocused && swipeReason == nil }
+
+    func readBars(_ reading: PhoneBarsRecede.Reading) {
+        guard barsRecede else { return }
+        let receded = bars.read(reading)
+        if receded != barsReceded { withAnimation(barsMotion) { barsReceded = receded } }
+    }
+
+    /// Another card, the keyboard or another tab brings the bars back and starts the scroll's count again.
+    func bringBarsBack() {
+        bars.bringBack()
+        if barsReceded { withAnimation(barsMotion) { barsReceded = false } }
+    }
     /// The captain's Approve and build on comfortable Apple Pencil input: where the Pencil's move rule puts the message
     /// box (`PhonePencilPlacement`), and when a touch last came down and whether it was the Pencil, so a field's focus
     /// knows what gave it. Held only while Infinitary runs.
@@ -319,6 +343,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var takesWorkspaceKeys: Bool {
         takesPanelKeys || takesTailscaleOfferKeys
     }
+    /// FORK-734: Home's bars recede in one column on a phone-sized window, compact one way or both. A window regular both
+    /// ways, an iPad's, has room for them, and VoiceOver moves its focus by scrolling, so its bars stay.
+    private var barsRecede: Bool {
+        shown == .home && pages == .column && !(horizontalSize == .regular && verticalSize == .regular) && !voiceOver
+    }
     private func togglePanels() {
         panelKeySelected = false
         appearance?.duoPanelsShown = panelsFolded
@@ -384,6 +413,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 ToolbarItem(placement: .principal) { PhoneCardSwipeReasonPill(reason: reason, context: messageContext) }
             }
         }
+        // FORK-734: Settings, the strip and Filter leave with the bar while the card's scroll takes it away.
+        .toolbar(messageContext.barsAway ? .hidden : .automatic, for: .navigationBar)
         // The panel toggle runs when a card replaces the crew scene, and on Home with no card the Tailscale offer's
         // keys step aside while `messageContext.crewBrowsing` holds them, so the two responders never own the keys together.
         .background {
@@ -479,7 +510,16 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
         .onChange(of: shown) { _, tab in if tab != .home { dismissPhoneKeyboard() } }
-        .onPhoneKeyboard { up in messageContext.keyboardUp = up }
+        .onPhoneKeyboard { up in
+            messageContext.keyboardUp = up
+            if up { messageContext.bringBarsBack() }
+        }
+        .onChange(of: barsRecede, initial: true) { _, recedes in
+            messageContext.barsRecede = recedes
+            if !recedes { messageContext.bringBarsBack() }
+        }
+        .onChange(of: reduceMotion, initial: true) { _, still in messageContext.barsMotion = still ? nil : .snappy }
+        .onChange(of: messageContext.composerFocused) { _, focused in if focused { messageContext.bringBarsBack() } }
         .onChange(of: messageContext.restoring) { _, id in if id != nil { selection = .home } }
         .onChange(of: messageContext.showOnHome) { _, id in if id != nil { selection = .home } }
         // A panel's draft starts the message on Home, whose message box takes the words once it shows.
@@ -627,7 +667,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     if session.call.on && callCovered { PhoneCallChip(call: session.call).padding(.bottom, PhoneTheme.space2) }
                     reachLine(tab)
                     // INF-2820 piece 2: the focused project's row, under the reach line, across the sidebar and the stage.
+                    // FORK-734: on Home it leaves with the top bar; the reach line stays, since it says the computer is out
+                    // of reach.
                     PhoneFocusRow(session: session).background(tab == .home ? .clear : PhoneTheme.background)
+                        .phoneStandsBack(tab == .home && messageContext.barsAway)
                 }
             }
             // INF-1208's direction C: the tab controller asks the shown tab about the bar, so each tab asks for one row.
@@ -671,21 +714,24 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 .layoutValue(key: PhonePagesRole.self, value: .stage)
             if sharedFoot { pager.layoutValue(key: PhonePagesRole.self, value: .pager) }
             if let composer {
+                // FORK-734: the card's scroll down takes the message box and its last turn away as the keyboard's typing
+                // in a card does, and its scroll up brings them back.
+                let away = messageContext.composerAside || messageContext.barsAway
                 composer
                     .fixedSize(horizontal: false, vertical: true)
                     // Stepped aside, it answers to its own name, so a reading of the message box never finds it undrawn.
                     .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier(messageContext.composerAside ? "phone-composer-aside" : "phone-composer")
+                    .accessibilityIdentifier(messageContext.composerAside ? "phone-composer-aside"
+                                             : messageContext.barsAway ? "phone-composer-receded" : "phone-composer")
                     .padding(.horizontal, PhoneTheme.space4)
                     .padding(.bottom, PhoneTheme.space2)
                     // INF-2568 and INF-3468, the captain: "hide pager and everything below the card (the main chat
                     // input etc) to make more space". While a text box in a card holds the keyboard, the message box,
                     // the last turn and its notes step aside, kept in place so the draft stays, and the card keeps
-                    // the message box's 8 points above the keyboard, except where a body's box or a panel's card reaches it.
-                    .frame(height: messageContext.composerAside ? 0 : nil, alignment: .top)
-                    .opacity(messageContext.composerAside ? 0 : 1).allowsHitTesting(!messageContext.composerAside)
-                    .accessibilityHidden(messageContext.composerAside)
-                    .padding(.bottom, messageContext.composerAside && !cardReachesKeyboard ? PhoneTheme.space2 : 0)
+                    // the message box's 8 points above the keyboard, except where a body's box or a panel's card reaches it,
+                    // or above the screen's foot once the scroll took it.
+                    .phoneStandsBack(away)
+                    .padding(.bottom, away && !cardReachesKeyboard ? PhoneTheme.space2 : 0)
                     // INF-1208's direction A: the layout keeps the message box to the card's side of the fold.
                     // Under a maximized card the message box waits hidden, its draft kept, as the Mac's main message does.
                     .phoneWaits(pages.homeWaits || maximized)

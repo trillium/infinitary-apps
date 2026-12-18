@@ -168,10 +168,11 @@ export function readsUpdateComputer(changes?: readonly string[], system?: string
 }
 
 /**
- * Whether a view reads a connected service's connect card and its mark
+ * Whether a view reads a connected service's mark and the list of services
  * (`connector-services.md`): a view that lists the change. One without it
- * reads a host operation and a record's `through` as closed sets, so it gets
- * the card without Allow and Not now and the record without a service's mark.
+ * reads a record's `through` as a closed set, so it gets the record without a
+ * service's mark. The card's buttons go by `readsConnectorButtons`, which a
+ * phone of any build reads.
  */
 export function readsConnector(changes?: readonly string[]): boolean {
   return listsChange(changes, CONNECTOR_SERVICES);
@@ -227,7 +228,7 @@ export interface ActionReads {
   moveBackStay?: boolean;
   /** Declining an app-raised offer (`readsOfferAnswers`); absent reads as true. */
   offerAnswers?: boolean;
-  /** The connect card's buttons and a service's mark (`readsConnector`); absent reads as true. */
+  /** A service's mark and the list of services (`readsConnector`); absent reads as true. */
   connector?: boolean;
   /** The connect card's and press card's buttons (`readsConnectorButtons`); absent reads as true. */
   connectorButtons?: boolean;

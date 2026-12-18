@@ -4412,6 +4412,7 @@
 "settingsConnectorAnswerNew" = "رابط جديد";
 "settingsConnectorAnswerNote" = "كل من لديه الرابط يرى بطاقات هذا المشروع المفتوحة ويمكنه الضغط على أزرارها. الرابط الجديد ينهي القديم.";
 "settingsConnectorAnswerPage" = "صفحة الإجابات";
+"settingsConnectorAsks" = "اسألني على بطاقة عندما يضغط هذا البرنامج زرًا غير مسموح له";
 "settingsConnectorCardAllow" = "سماح";
 "settingsConnectorCardFrom" = "تظهر تغييراته بعبارة من %1$@. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.";
 "settingsConnectorCardIntro" = "طلب برنامج على هذا الكمبيوتر اسمه %1$@ الاتصال عبر أمر MCP. كل بند أدناه مسموح فقط ما دام محددًا.";

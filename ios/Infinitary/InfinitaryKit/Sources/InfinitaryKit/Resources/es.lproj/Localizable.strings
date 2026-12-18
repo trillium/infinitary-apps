@@ -4412,6 +4412,7 @@
 "settingsConnectorAnswerNew" = "Enlace nuevo";
 "settingsConnectorAnswerNote" = "Quien tenga el enlace ve las tarjetas abiertas de este proyecto y puede pulsar sus botones. Un enlace nuevo termina el anterior.";
 "settingsConnectorAnswerPage" = "Página de respuestas";
+"settingsConnectorAsks" = "Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar";
 "settingsConnectorCardAllow" = "Permitir";
 "settingsConnectorCardFrom" = "Sus cambios aparecen como De %1$@. Ajustes, Integraciones lo lista, con Pausar y Quitar.";
 "settingsConnectorCardIntro" = "Un programa de este ordenador llamado %1$@ pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.";

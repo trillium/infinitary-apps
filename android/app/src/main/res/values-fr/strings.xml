@@ -5334,6 +5334,7 @@
     <string name="settingsConnectorAnswerNew">Nouveau lien</string>
     <string name="settingsConnectorAnswerNote">Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuyer sur leurs boutons. Un nouveau lien termine l\'ancien.</string>
     <string name="settingsConnectorAnswerPage">Page de réponses</string>
+    <string name="settingsConnectorAsks">Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit</string>
     <string name="settingsConnectorCardAllow">Autoriser</string>
     <string name="settingsConnectorCardFrom">Ses changements apparaissent comme De %1$s. Réglages, Intégrations le liste, avec Mettre en pause et Retirer.</string>
     <string name="settingsConnectorCardIntro">Un programme de cet ordinateur nommé %1$s demande à se connecter avec la commande MCP. Chaque élément ci-dessous n\'est permis que s\'il est coché.</string>

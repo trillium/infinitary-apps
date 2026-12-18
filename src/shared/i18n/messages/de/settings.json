@@ -375,6 +375,7 @@
   "settingsConnectorAnswerNew": "Neuer Link",
   "settingsConnectorAnswerNote": "Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.",
   "settingsConnectorAnswerPage": "Antwortseite",
+  "settingsConnectorAsks": "Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf",
   "settingsConnectorCardAllow": "Erlauben",
   "settingsConnectorCardFrom": "Seine Änderungen erscheinen als Von {service}. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.",
   "settingsConnectorCardIntro": "Ein Programm auf diesem Computer namens {service} möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.",

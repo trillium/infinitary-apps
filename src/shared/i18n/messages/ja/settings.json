@@ -370,6 +370,7 @@
   "settingsConnectorAnswerNew": "新しいリンク",
   "settingsConnectorAnswerNote": "リンクを知っている人は、このプロジェクトの未処理カードを見て、そのボタンを押せます。新しいリンクを作ると古いリンクは無効になります。",
   "settingsConnectorAnswerPage": "回答ページ",
+  "settingsConnectorAsks": "このプログラムが許可のないボタンを押したら、カードで確認する",
   "settingsConnectorCardAllow": "許可",
   "settingsConnectorCardFrom": "その変更は「{service} から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。",
   "settingsConnectorCardIntro": "このコンピュータの {service} というプログラムが、MCP コマンドでの接続を求めています。下の項目は、チェックされている間だけ許可されます。",

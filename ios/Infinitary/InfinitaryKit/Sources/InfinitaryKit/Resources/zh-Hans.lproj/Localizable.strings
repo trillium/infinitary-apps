@@ -4412,6 +4412,7 @@
 "settingsConnectorAnswerNew" = "新链接";
 "settingsConnectorAnswerNote" = "拿到链接的人可以看到此项目的待处理卡片，并按下其中的按钮。新链接会让旧链接失效。";
 "settingsConnectorAnswerPage" = "回答页面";
+"settingsConnectorAsks" = "当此程序按下它无权按的按钮时，用卡片询问我";
 "settingsConnectorCardAllow" = "允许";
 "settingsConnectorCardFrom" = "它的更改会显示为“来自 %1$@”。设置中的集成会列出它，并提供暂停和移除。";
 "settingsConnectorCardIntro" = "这台电脑上名为 %1$@ 的程序请求通过 MCP 命令连接。下面每一项只在勾选时才被允许。";

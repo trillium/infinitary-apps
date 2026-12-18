@@ -160,7 +160,9 @@ A validation approval is the button of a task's requested validation permission,
 `everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card.
 While it is on, a connected service holds every ability and every consent, kinds added later too: `ConnectorStore.get` and `views` read its lists as full, so the tool lists, the gate and Settings all agree, and Settings draws every tick on.
 The ticks the captain gave stay in the file (`ticked`), and Allow everything keeps the connection, the chats and those ticks.
-It ends when the captain clears a tick in Settings, which turns every other tick on as drawn and turns `everything` off, when a list written whole through `Connector.grant` or the file is short of everything, or when the file says `everything` is not on; a client of one project never holds it.
+It ends when the captain clears or sets a tick in Settings, or an admin or the command takes something away through `Connector.grant`; the change applies to the ticks kept beside it, so the program holds those ticks again, less what was taken, and a tick or an admin only adding something leaves it on.
+A short list in the file does not end it: an edit takes `everything` as the file says it, and ends it only when the file says it is not on.
+A client of one project never holds it.
 Every program that connects under one name shares it, such as every client behind one MCP gateway, so the card says that Allow everything lets each of them press every button, Merge and spending included, and let other programs in.
 
 ## Asking when a press is refused
@@ -174,9 +176,17 @@ The program has one such card, which a later refusal revises in place, and its m
 - **Not now** changes nothing, and the same button on the same card never raises the card again (`pressAsk.declined`, the last 50).
   A different button asks again.
 - The app never repeats the refused press: the refusal, and the `needs_grant` mark, say that pressing asks the captain and to press again once allowed.
+  After Not now to that press the refusal says the captain answered Not now and where the consent can still be ticked, and it promises no card.
+- Each button answers the ask it was drawn for: the buttons' ids and arguments carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and the card stays up as it is now.
+  A refusal of the same press again keeps the number.
+- A refusal on the program's own press or connect card raises and revises nothing.
+- The card body names the button's card by its title; a task's button names the task's key.
+- The card goes away when nothing it asks for is missing or can be given: the consents are ticked in Settings, given by an admin, the command or an edit of the file, or the program is limited to one project (`settlePress`).
+- Each program has a switch, "Ask me on a card when this program presses a button it may not", in Settings, Integrations, on by default (`noAsk` in the file, the `{ asks }` tick, `contract-changes/connector-ask-on-refusal.md`).
+  Off, a refused press raises no card and the refusal and `needs_grant` words are the earlier ones.
 - No card for a button that needs the person at a computer (`window_only`), for a program limited to one project, nor for a refusal made inside the host's own stop and drop (`ConnectorGrantRefused.quiet`).
 - A program presses this card only with the `connector` consent, like any connect card.
-- Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>` for the card's Allow this kind and Not now, `everything:<name>` for Allow everything, and the bare name for the connect card's own, so a computer on an older build presses the new card too.
+- Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>:<n>` for the card's Allow this kind and Not now, `everything:<name>:<n>` for Allow everything (the connect card's has no number), and the bare name for the connect card's own, so a computer on an older build presses the new card too.
 - A program named `press-<other>` shares the card id of `<other>`'s press card, so the two cards and their withdrawals cannot be told apart by id.
 
 ## An admin program
@@ -217,7 +227,7 @@ Each service is one entry of `services`:
 ```
 
 1. Read the file, and find the entry by `name`, the name after `--as`; add an entry like the one above for a program that has not connected.
-2. Put the consent's name in `grants`, and an ability's name in `abilities`, from the two tables above; `"state": "connected"` lets in one that waits on its card or was answered Not now.
+2. Put the consent's name in `grants`, and an ability's name in `abilities`, from the two tables above (`everything` is `true` while Allow everything is on, and the file's lists then stay as the person ticked them); `"state": "connected"` lets in one that waits on its card or was answered Not now.
 3. Write the whole file back, best to a file beside it renamed over it, so nothing reads half of it.
 
 It holds on the program's next call, with no restart.

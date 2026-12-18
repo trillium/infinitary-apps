@@ -370,6 +370,7 @@
   "settingsConnectorAnswerNew": "Liên kết mới",
   "settingsConnectorAnswerNote": "Ai có liên kết sẽ thấy các thẻ đang mở của dự án này và bấm được nút của chúng. Liên kết mới sẽ kết thúc liên kết cũ.",
   "settingsConnectorAnswerPage": "Trang trả lời",
+  "settingsConnectorAsks": "Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép",
   "settingsConnectorCardAllow": "Cho phép",
   "settingsConnectorCardFrom": "Các thay đổi nó thực hiện được ghi là Từ {service}. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.",
   "settingsConnectorCardIntro": "Một chương trình trên máy tính này tên {service} đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.",

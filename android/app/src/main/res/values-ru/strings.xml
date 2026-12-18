@@ -5518,6 +5518,7 @@
     <string name="settingsConnectorAnswerNew">Новая ссылка</string>
     <string name="settingsConnectorAnswerNote">Каждый, у кого есть ссылка, видит открытые карточки этого проекта и может нажимать их кнопки. Новая ссылка закрывает прежнюю.</string>
     <string name="settingsConnectorAnswerPage">Страница ответов</string>
+    <string name="settingsConnectorAsks">Спрашивать меня на карточке, когда эта программа нажимает кнопку, которую ей нельзя нажимать</string>
     <string name="settingsConnectorCardAllow">Разрешить</string>
     <string name="settingsConnectorCardFrom">Изменения, которые она вносит, подписаны «От %1$s». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».</string>
     <string name="settingsConnectorCardIntro">Программа %1$s на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.</string>

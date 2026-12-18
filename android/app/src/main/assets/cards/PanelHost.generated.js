@@ -119688,6 +119688,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Answer page`;
   }
+  function settingsConnectorAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسألني على بطاقة عندما يضغط هذا البرنامج زرًا غير مسموح له`;
+      case "de":
+        return `Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf`;
+      case "es":
+        return `Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar`;
+      case "fr":
+        return `Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit`;
+      case "ja":
+        return `このプログラムが許可のないボタンを押したら、カードで確認する`;
+      case "ko":
+        return `이 프로그램이 허용되지 않은 버튼을 누르면 카드로 묻기`;
+      case "pt-BR":
+        return `Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar`;
+      case "ru":
+        return `Спрашивать меня на карточке, когда эта программа нажимает кнопку, которую ей нельзя нажимать`;
+      case "vi":
+        return `Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép`;
+      case "zh-Hans":
+        return `当此程序按下它无权按的按钮时，用卡片询问我`;
+      case "zh-Hant":
+        return `當此程式按下它無權按的按鈕時，用卡片詢問我`;
+      case "en-XA":
+        return `[Åšķ ɱé öñ á çáŕð ŵĥéñ ţĥîš þŕöĝŕáɱ þŕéššéš á ƀûţţöñ îţ ɱáý ñöţ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask me on a card when this program presses a button it may not‬`;
+    }
+    return `Ask me on a card when this program presses a button it may not`;
+  }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -214825,6 +214856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNew,
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
+    settingsConnectorAsks,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -220916,6 +220948,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNew": [],
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
+    "settingsConnectorAsks": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],

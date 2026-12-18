@@ -42,7 +42,8 @@
  * with `update-computer` (`arg` = the computer's id, `now:` in front for
  * Update now; docs/devices.md, "From any view"). A
  * service's connect card answers with `connector-allow` or `connector-decline`
- * (`arg` = the service's name; docs/connector.md). A curated card page's note
+ * (`arg` = the service's name, and its press card's carry `press:` or
+ * `everything:` in front and `:` and an ask number after; docs/connector.md). A curated card page's note
  * opens the page with `open-card-page` and ends it with `end-card-page` (`arg` =
  * the page's id; docs/card-pages.md). `plan-queue`
  * and `keep-delivery` are retired: a card saved by an earlier version may

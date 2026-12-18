@@ -380,6 +380,7 @@
   "settingsConnectorAnswerNew": "Nouveau lien",
   "settingsConnectorAnswerNote": "Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuyer sur leurs boutons. Un nouveau lien termine l'ancien.",
   "settingsConnectorAnswerPage": "Page de réponses",
+  "settingsConnectorAsks": "Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit",
   "settingsConnectorCardAllow": "Autoriser",
   "settingsConnectorCardFrom": "Ses changements apparaissent comme De {service}. Réglages, Intégrations le liste, avec Mettre en pause et Retirer.",
   "settingsConnectorCardIntro": "Un programme de cet ordinateur nommé {service} demande à se connecter avec la commande MCP. Chaque élément ci-dessous n'est permis que s'il est coché.",

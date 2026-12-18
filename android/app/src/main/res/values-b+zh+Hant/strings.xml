@@ -4966,6 +4966,7 @@
     <string name="settingsConnectorAnswerNew">新連結</string>
     <string name="settingsConnectorAnswerNote">拿到連結的人可以看到此專案的待處理卡片，並按下其中的按鈕。新連結會讓舊連結失效。</string>
     <string name="settingsConnectorAnswerPage">回答頁面</string>
+    <string name="settingsConnectorAsks">當此程式按下它無權按的按鈕時，用卡片詢問我</string>
     <string name="settingsConnectorCardAllow">允許</string>
     <string name="settingsConnectorCardFrom">它的變更會顯示為「來自 %1$s」。設定中的整合會列出它，並提供暫停和移除。</string>
     <string name="settingsConnectorCardIntro">這台電腦上名為 %1$s 的程式要求透過 MCP 指令連線。下面每一項只在勾選時才被允許。</string>

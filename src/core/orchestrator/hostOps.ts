@@ -259,6 +259,11 @@ export class HostOps {
     this.connectorConsent = handler;
   }
 
+  /** Whether a press card's button still answers the ask it was drawn for (docs/connector.md, "Asking when a press is refused"). */
+  connectorFresh(arg: string): boolean {
+    return this.connectorConsent?.fresh(arg) ?? true;
+  }
+
   /** The curated pages answer their note's two host ops (docs/card-pages.md). */
   setCardPages(handler: CardPageHandler): void {
     this.cardPages = handler;

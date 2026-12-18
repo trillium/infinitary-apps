@@ -13,6 +13,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import { cardHolds } from "../connector/cardGate";
 import { Connector, PRESS_CARD_PREFIX } from "../connector/connector";
+import { ConnectorGrantRefused } from "../connector/grants";
+import { CardChoiceUnavailableError } from "./cardActions";
 
 fakeCrewTimersEachTest();
 
@@ -49,6 +51,7 @@ async function connect(h: Harness, grants: ConsentKind[], dataDir?: string) {
   h.supervisor.hostOps.setConnectorConsent({
     allow: (arg, answers) => connector.allow(arg, answers),
     decline: (arg) => connector.decline(arg),
+    fresh: (arg) => connector.fresh(arg),
   });
   connector.bind(async (channel, args) => {
     switch (channel) {
@@ -91,25 +94,40 @@ const versionOf = (h: Harness, id: string) => {
   return `${card?.offerId ?? ""}/${card?.lifecycleId ?? ""}`;
 };
 
+function raiseDiscard(h: Harness, id: string) {
+  h.supervisor.cards.hostCards.raiseHostCard({
+    id,
+    title: "Drop the old draft",
+    meta: "the app",
+    body: "<p>Drop it?</p>",
+    actions: [{ id: "drop", label: "Discard", effect: { kind: "settle", mode: "discard" } }],
+  });
+}
+
 function raiseMerge(h: Harness, id: string) {
   h.supervisor.cards.hostCards.raiseHostCard({
     id,
-    title: "A question the app asks",
+    title: "Ship the harbour fix",
     meta: "the app",
     body: "<p>Go ahead?</p>",
     actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
   });
 }
 
-const choose = (h: Harness, call: Awaited<ReturnType<typeof connect>>, card: string) =>
-  call("choose", { card, version: versionOf(h, card), button: "merge" });
+type Call = Awaited<ReturnType<typeof connect>>;
+const choose = (h: Harness, call: Call, card: string, button = "merge") =>
+  call("choose", { card, version: versionOf(h, card), button });
 
 const pressCard = (h: Harness) => h.supervisor.cards.get(`${PRESS_CARD_PREFIX}svc`);
 const captainPresses = (h: Harness, action: string) =>
   h.supervisor.cardActions.act(`${PRESS_CARD_PREFIX}svc`, action, "chrome");
+/** The press card's button ids, which carry the ask they answer. */
+const buttons = (h: Harness) => pressCard(h)?.actions.map((one) => one.id) ?? [];
+const buttonOf = (h: Harness, prefix: string) =>
+  buttons(h).find((id) => id.startsWith(prefix)) ?? `${prefix}missing`;
 
 describe("asking the captain when a connected program's press is refused", () => {
-  it("raises one card naming the program, button, card and missing kind, and Allow this kind lets the next press through", async () => {
+  it("raises one card naming the program, button, the card's title and missing kind, and Allow this kind lets the next press through", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-ship");
     const call = await connect(h, ["discard"]);
@@ -122,10 +140,14 @@ describe("asking the captain when a connected program's press is refused", () =>
     const card = pressCard(h);
     expect(card?.title).toContain("Merge");
     expect(card?.body).toContain("svc");
-    expect(card?.body).toContain("card-ship");
-    expect(card?.body).toContain("Merge");
+    expect(card?.body).toContain("Ship the harbour fix");
+    expect(card?.body).not.toContain("card-ship");
     expect(
-      card?.actions.map((one) => [one.id, one.default === true, one.declines === true]),
+      card?.actions.map((one) => [
+        one.id.replace(/-\d+$/, ""),
+        one.default === true,
+        one.declines === true,
+      ]),
     ).toEqual([
       ["allow-kind", true, false],
       ["allow-everything", false, false],
@@ -134,12 +156,8 @@ describe("asking the captain when a connected program's press is refused", () =>
     // The refused press itself was never repeated.
     expect(h.supervisor.cards.get("card-ship")?.status).toBe("ready");
 
-    await captainPresses(h, "allow-kind");
-    expect(call.connector.store.get("svc")?.grants).toEqual(
-      ["merge", "discard"].sort(
-        (a, b) => CONSENT_KINDS.indexOf(a as never) - CONSENT_KINDS.indexOf(b as never),
-      ),
-    );
+    await captainPresses(h, buttonOf(h, "allow-kind"));
+    expect(call.connector.store.get("svc")?.grants).toEqual(["merge", "discard"]);
     expect(call.connector.store.get("svc")?.state).toBe("connected");
     expect(Object.keys(call.connector.store.get("svc")?.channels ?? {})).toEqual(["chat-1"]);
     expect(call.lines).toEqual(["Allowed svc to press Merge"]);
@@ -149,23 +167,68 @@ describe("asking the captain when a connected program's press is refused", () =>
     expect(h.supervisor.cards.get("card-ship")?.status).not.toBe("ready");
   });
 
-  it("revises the one card for a later refusal and adds that refusal's kinds", async () => {
+  it("revises the one card for a later refusal, and an older window's click on it changes nothing", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-one");
-    raiseMerge(h, "card-two");
+    raiseDiscard(h, "card-two");
     const call = await connect(h, []);
 
     await choose(h, call, "card-one");
-    const first = pressCard(h);
-    await choose(h, call, "card-two");
-    const second = pressCard(h);
+    const older = buttons(h);
+    await choose(h, call, "card-two", "drop");
+    const newer = buttons(h);
 
-    expect(
-      h.supervisor.cards.ended.stack().filter((one) => one.id.startsWith(PRESS_CARD_PREFIX)),
-    ).toHaveLength(1);
-    expect(first?.body).toContain("card-one");
-    expect(second?.body).toContain("card-two");
-    expect(second?.body).not.toContain("card-one");
+    expect(pressCard(h)?.body).toContain("Drop the old draft");
+    expect(pressCard(h)?.body).not.toContain("Ship the harbour fix");
+    expect(newer).not.toEqual(older);
+
+    for (const stale of [older[0], older[1], older[2]] as string[]) {
+      expect(() => captainPresses(h, stale)).toThrow(CardChoiceUnavailableError);
+    }
+    expect(call.connector.store.get("svc")?.grants).toEqual([]);
+    expect(call.lines).toEqual([]);
+
+    // The same press refused again is the same ask: the card a window already shows stays good.
+    await choose(h, call, "card-two", "drop");
+    expect(buttons(h)).toEqual(newer);
+
+    await captainPresses(h, buttonOf(h, "allow-kind"));
+    expect(call.connector.store.get("svc")?.grants).toEqual(["discard"]);
+  });
+
+  it("answers Not now only for the ask the card showed", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-one");
+    raiseDiscard(h, "card-two");
+    const call = await connect(h, []);
+    await choose(h, call, "card-one");
+    const older = buttonOf(h, "not-now");
+    await choose(h, call, "card-two", "drop");
+
+    expect(() => captainPresses(h, older)).toThrow(CardChoiceUnavailableError);
+    // The newer press was not answered Not now, so it asks again.
+    await choose(h, call, "card-two", "drop");
+    expect(pressCard(h)?.body).toContain("Drop the old draft");
+  });
+
+  it("leaves the ask alone when the program presses its own card", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, []);
+    await choose(h, call, "card-ship");
+    const before = pressCard(h);
+    const ids = buttons(h);
+
+    const own = await call("choose", {
+      card: `${PRESS_CARD_PREFIX}svc`,
+      version: versionOf(h, `${PRESS_CARD_PREFIX}svc`),
+      button: buttonOf(h, "allow-everything"),
+    });
+
+    expect(own.isError).toBe(true);
+    expect(buttons(h)).toEqual(ids);
+    expect(pressCard(h)?.body).toBe(before?.body);
+    expect(call.connector.store.get("svc")?.grants).toEqual([]);
   });
 
   it("Allow everything holds every ability and kind, later ones too, and keeps the ticks", async () => {
@@ -174,7 +237,7 @@ describe("asking the captain when a connected program's press is refused", () =>
     const call = await connect(h, ["discard"]);
     await choose(h, call, "card-ship");
 
-    await captainPresses(h, "allow-everything");
+    await captainPresses(h, buttonOf(h, "allow-everything"));
 
     const now = call.connector.store.get("svc");
     expect(now?.grants).toEqual([...CONSENT_KINDS]);
@@ -184,62 +247,148 @@ describe("asking the captain when a connected program's press is refused", () =>
     expect((await choose(h, call, "card-ship")).isError).toBeUndefined();
   });
 
-  it("turns off with a cleared tick in Settings, and the ticks count again", async () => {
+  it("clearing one tick while Allow everything is on ends it and leaves the ticks kept before, less that one", async () => {
     const h = setup(fakeCrewmate());
-    const call = await connect(h, ["discard"]);
+    const call = await connect(h, ["discard", "browser"]);
     call.connector.allow("everything:svc");
+    expect(call.connector.store.get("svc")?.grants).toEqual([...CONSENT_KINDS]);
 
-    expect(call.connector.tick("svc", { grant: "merge", on: false })).toBe(true);
+    expect(call.connector.tick("svc", { grant: "discard", on: false })).toBe(true);
 
     const now = call.connector.store.get("svc");
     expect(now?.everything).toBeUndefined();
-    expect(now?.grants).not.toContain("merge");
-    expect(now?.grants).toContain("discard");
+    expect(now?.grants).toEqual(["browser"]);
+    expect(now?.abilities).toEqual([...CONNECTOR_ABILITIES]);
   });
 
-  it("Not now changes nothing, and the same button on the same card does not ask again", async () => {
+  it("an admin taking a consent away ends Allow everything the same way, and adding one keeps it", async () => {
+    const h = setup(fakeCrewmate());
+    const call = await connect(h, ["discard", "browser"]);
+    call.connector.allow("everything:svc");
+
+    call.connector.tick("svc", { add: ["merge"], remove: [] });
+    expect(call.connector.store.get("svc")?.everything).toBe(true);
+
+    call.connector.tick("svc", { add: [], remove: ["browser"] });
+    const now = call.connector.store.get("svc");
+    expect(now?.everything).toBeUndefined();
+    expect(now?.grants).toEqual(["merge", "discard"]);
+  });
+
+  it("Not now changes nothing, the same button on the same card does not ask again, and the refusal says so", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-ship");
     raiseMerge(h, "card-other");
     const call = await connect(h, ["discard"]);
     await choose(h, call, "card-ship");
 
-    await captainPresses(h, "not-now");
+    await captainPresses(h, buttonOf(h, "not-now"));
     expect(call.connector.store.get("svc")?.grants).toEqual(["discard"]);
     expect(call.lines).toEqual([]);
 
-    await choose(h, call, "card-ship");
+    const again = await choose(h, call, "card-ship");
     expect(pressCard(h)).toBeUndefined();
-    expect((await choose(h, call, "card-ship")).isError).toBe(true);
+    expect(again.isError).toBe(true);
+    expect(again.content[0]?.text).toContain("answered Not now to this press");
+    expect(again.content[0]?.text).not.toContain("asks the captain on a card");
 
     await choose(h, call, "card-other");
-    expect(pressCard(h)?.body).toContain("card-other");
+    expect(pressCard(h)?.body).toContain("Ship the harbour fix");
   });
 
-  it("keeps the answers across a restart", async () => {
+  it("keeps Not now across a restart, so the declined button does not ask on the reopened store", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-ship");
     const call = await connect(h, []);
     await choose(h, call, "card-ship");
-    await captainPresses(h, "not-now");
-    await choose(h, call, "card-ship");
-    expect(pressCard(h)).toBeUndefined();
+    await captainPresses(h, buttonOf(h, "not-now"));
 
-    const again = await connect(h, [], call.dir);
-    again.connector.allow("everything:svc");
     const restarted = await connect(h, [], call.dir);
+    const again = await choose(h, restarted, "card-ship");
+
+    expect(again.isError).toBe(true);
+    expect(again.content[0]?.text).toContain("answered Not now to this press");
+    expect(pressCard(h)).toBeUndefined();
+  });
+
+  it("keeps Allow everything across a restart", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, []);
+    call.connector.allow("everything:svc");
+
+    const restarted = await connect(h, [], call.dir);
+
     expect(restarted.connector.store.get("svc")?.grants).toEqual([...CONSENT_KINDS]);
     expect(restarted.connector.store.ticked("svc")?.grants).toEqual([]);
     expect((await choose(h, restarted, "card-ship")).isError).toBeUndefined();
   });
 
-  it("raises no card for a program limited to one project", async () => {
+  it("takes the card down once what it asks for is ticked in Settings", async () => {
     const h = setup(fakeCrewmate());
     raiseMerge(h, "card-ship");
     const call = await connect(h, []);
-    call.connector.tick("svc", { project: "some-project" });
-
     await choose(h, call, "card-ship");
+    expect(pressCard(h)).toBeDefined();
+
+    call.connector.tick("svc", { grant: "merge", on: true });
+
+    expect(pressCard(h)).toBeUndefined();
+  });
+
+  it("takes the card down when the program is limited to one project, and when an edit of the file gives the kind", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, []);
+    await choose(h, call, "card-ship");
+    call.connector.tick("svc", { project: "some-project" });
+    expect(pressCard(h)).toBeUndefined();
+
+    call.connector.tick("svc", { project: null });
+    await choose(h, call, "card-ship");
+    expect(pressCard(h)).toBeDefined();
+    const file = join(call.dir, "connector", "connector.json");
+    const kept = JSON.parse(readFileSync(file, "utf8"));
+    kept.services[0].grants = ["merge"];
+    writeFileSync(file, JSON.stringify(kept));
+    call.connector.store.get("svc");
+    expect(pressCard(h)).toBeUndefined();
+  });
+
+  it("raises no card, and says so, once the captain turned the card off for the program", async () => {
+    const h = setup(fakeCrewmate());
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, []);
+    expect(call.connector.store.views()[0]?.asks).toBeUndefined();
+    call.connector.tick("svc", { asks: false });
+    expect(call.connector.store.views()[0]?.asks).toBe(false);
+
+    const refused = await choose(h, call, "card-ship");
+
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0]?.text).not.toContain("asks the captain on a card");
+    expect(refused.content[0]?.text).toContain("tick");
+    expect(pressCard(h)).toBeUndefined();
+
+    call.connector.tick("svc", { asks: true });
+    await choose(h, call, "card-ship");
+    expect(pressCard(h)).toBeDefined();
+  });
+
+  it.each([
+    ["is limited to one project", { limited: true, project: true }],
+    ["holds a project limit the refusal did not know", { limited: false, project: true }],
+  ])("raises no card for a program that %s", async (_why, { limited, project }) => {
+    const h = setup(fakeCrewmate());
+    const call = await connect(h, []);
+    if (project) call.connector.tick("svc", { project: "some-project" });
+    // The gate refuses a client only on a card of its own project, which needs a seeded project;
+    // the refusal is raised here as that gate raises it, so the asking guard is what runs.
+    call.connector.tools.call = async () => {
+      throw new ConnectorGrantRefused("svc", ["merge"], "card-ship", "merge", "Merge", limited);
+    };
+
+    await call("choose", { card: "card-ship", version: "0/0", button: "merge" });
 
     expect(pressCard(h)).toBeUndefined();
   });
@@ -265,10 +414,11 @@ describe("asking the captain when a connected program's press is refused", () =>
     const card = h.supervisor.cards.get("card-connector-newbie");
     expect(card?.actions.map((one) => one.id)).toEqual(["allow", "allow-everything", "not-now"]);
 
-    fresh.connector.allow("everything:newbie");
+    await h.supervisor.cardActions.act("card-connector-newbie", "allow-everything", "chrome");
 
     expect(fresh.connector.store.get("newbie")?.state).toBe("connected");
     expect(fresh.connector.store.get("newbie")?.grants).toEqual([...CONSENT_KINDS]);
+    expect(fresh.lines).toEqual(["Allowed newbie to do everything, kinds added later included"]);
   });
 
   // Source: the plan lists `task_button` stop and drop beside a card press.
@@ -285,17 +435,20 @@ describe("asking the captain when a connected program's press is refused", () =>
     const card = pressCard(h);
     expect(card?.body).toContain(label);
     expect(card?.body).toContain("SHIP-1");
-    await captainPresses(h, "allow-kind");
+    await captainPresses(h, buttonOf(h, "allow-kind"));
     expect(call.connector.store.get("svc")?.grants).toEqual(kinds);
   });
 
-  it("keeps the field in the file for a restart and reads an edit that turns it on or off", async () => {
+  it("keeps the field in the file for a restart, reads an edit that turns it off, and keeps it through an edit that leaves it on", async () => {
     const h = setup(fakeCrewmate());
     const call = await connect(h, ["merge"]);
     call.connector.allow("everything:svc");
     const file = join(call.dir, "connector", "connector.json");
     const kept = JSON.parse(readFileSync(file, "utf8")).services[0];
     expect(kept).toMatchObject({ everything: true, grants: ["merge"] });
+
+    writeFileSync(file, JSON.stringify({ version: 1, services: [{ ...kept, grants: [] }] }));
+    expect(call.connector.store.get("svc")?.grants).toEqual([...CONSENT_KINDS]);
 
     kept.everything = false;
     writeFileSync(file, JSON.stringify({ version: 1, services: [kept] }));

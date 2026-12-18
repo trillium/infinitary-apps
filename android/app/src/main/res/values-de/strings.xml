@@ -5150,6 +5150,7 @@
     <string name="settingsConnectorAnswerNew">Neuer Link</string>
     <string name="settingsConnectorAnswerNote">Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.</string>
     <string name="settingsConnectorAnswerPage">Antwortseite</string>
+    <string name="settingsConnectorAsks">Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf</string>
     <string name="settingsConnectorCardAllow">Erlauben</string>
     <string name="settingsConnectorCardFrom">Seine Änderungen erscheinen als Von %1$s. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.</string>
     <string name="settingsConnectorCardIntro">Ein Programm auf diesem Computer namens %1$s möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.</string>

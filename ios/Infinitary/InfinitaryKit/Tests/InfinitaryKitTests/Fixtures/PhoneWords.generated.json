@@ -3647,6 +3647,7 @@
   {"said":{"m":"settingsConnectorAnswerNew"},"words":"New link"},
   {"said":{"m":"settingsConnectorAnswerNote"},"words":"Anyone with the link sees this project's open cards and can press their buttons. A new link ends the old one."},
   {"said":{"m":"settingsConnectorAnswerPage"},"words":"Answer page"},
+  {"said":{"m":"settingsConnectorAsks"},"words":"Ask me on a card when this program presses a button it may not"},
   {"said":{"m":"settingsConnectorCardAllow"},"words":"Allow"},
   {"said":{"m":"settingsConnectorCardFrom","a":{"service":"‹service›"}},"words":"Changes it makes read From ‹service›. Settings, Integrations lists it, with Pause and Remove."},
   {"said":{"m":"settingsConnectorCardIntro","a":{"service":"‹service›"}},"words":"A program on this computer called ‹service› asked to connect through the MCP command. Each thing below is allowed only while it is ticked."},

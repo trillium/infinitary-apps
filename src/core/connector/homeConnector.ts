@@ -49,6 +49,7 @@ export function startHomeConnector(options: {
   options.consent.setConnectorConsent({
     allow: (service, answers) => connector.allow(service, answers),
     decline: (service) => connector.decline(service),
+    fresh: (service) => connector.fresh(service),
   });
   return { connector, screens };
 }

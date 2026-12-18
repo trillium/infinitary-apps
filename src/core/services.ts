@@ -1,7 +1,7 @@
 import { join, resolve } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
-import { englishOf, saidLine } from "@shared/i18n/said";
+import { saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { desktopConventions } from "@shared/platform";
@@ -1125,8 +1125,7 @@ export async function createServices(
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
-    activity: (line) =>
-      broadcastEvent({ type: "firstmate_note", text: englishOf(line), said: line }),
+    activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
     integrations,
     consent: supervisor.hostOps,
     emit,

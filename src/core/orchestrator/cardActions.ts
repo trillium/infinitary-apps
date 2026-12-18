@@ -45,7 +45,7 @@ import { throughNow } from "../askedFromTheCommand";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import { connectorCardGate } from "../connector/cardGate";
+import { answersOlderAsk, connectorCardGate, isPressCard } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -497,13 +497,17 @@ export class CardActions {
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
       // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
       // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
-      if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
+      if (card.author === "host" && (card.id.startsWith(SECRET_USE_CARD) || isPressCard(card.id))) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }
       throw new CardChoiceUnavailableError("undeclared");
     }
     connectorCardGate(this.core, card, chosen, source, associated);
+    if (answersOlderAsk(chosen, (arg) => this.core.hostOps.connectorFresh(arg))) {
+      this.core.cards.showOpenCard(card.id);
+      throw new CardChoiceUnavailableError("action-changed");
+    }
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");

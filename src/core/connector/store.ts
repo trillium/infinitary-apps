@@ -132,6 +132,8 @@ type Service = {
    * stay as ticked for the day it is turned off. A client never holds it.
    */
   everything?: boolean;
+  /** True once the captain turned the press card off for this service; absent while it is on. A client never holds it. */
+  noAsk?: true;
   /** The refused press the captain is asked about, and the presses they answered Not now to. */
   pressAsk?: PressAsk;
   picks: Pick[];
@@ -140,8 +142,14 @@ type Service = {
 
 /** A refused press the captain is asked about on `card-connector-press-<name>` (docs/connector.md, "Asking when a press is refused"). */
 export type PressAsk = {
-  /** The consents the latest refused press lacks; empty once answered. */
+  /** The consents the latest refused press lacks; empty once answered or no longer missing. */
   kinds: ConsentKind[];
+  /**
+   * Which ask the card shows. A later refusal that lacks something else, or on
+   * another button, is a new ask, so a click made on the older card is refused
+   * as changed instead of answering the newer one.
+   */
+  n: number;
   card: string;
   action: string;
   label: string;
@@ -200,6 +208,7 @@ function pressAskOf(value: unknown): { pressAsk?: PressAsk } {
   return {
     pressAsk: {
       kinds: listOf(one.kinds, CONSENT_KINDS),
+      n: typeof one.n === "number" && Number.isInteger(one.n) && one.n >= 0 ? one.n : 0,
       card: one.card,
       action: one.action,
       label: typeof one.label === "string" ? one.label : one.action,
@@ -245,6 +254,7 @@ function serviceOf(raw: unknown): Service | undefined {
     ...(typeof one.lastUsedAt === "number" ? { lastUsedAt: one.lastUsedAt } : {}),
     ...(typeof one.card === "string" ? { card: one.card } : {}),
     ...(one.everything === true && !project ? { everything: true } : {}),
+    ...(one.noAsk === true ? { noAsk: true as const } : {}),
     ...pressAskOf(one.pressAsk),
     picks: [...picksOf(one.picks), ...picksOf(one.everyButtonPicks)]
       .sort((a, b) => a.at - b.at)
@@ -264,6 +274,8 @@ export type ConnectorStoreOptions = {
   onChange?: () => void;
   /** A service an edit of the file answered for: its connect card has nothing left to ask. */
   onAnswered?: (name: string) => void;
+  /** A service whose press card asks for nothing any more: the consents are held, or the program cannot be given them. */
+  onPressSettled?: (name: string) => void;
 };
 
 /** One version of the file as the system tells it, so a read costs one look while nothing changed it. */
@@ -299,6 +311,21 @@ export class ConnectorStore {
     // With no earlier list to fall back on, nothing is connected until the file reads again.
     this.services = this.readFile() ?? [];
     this.settleCards();
+    this.settlePress();
+  }
+
+  /** Whether a refused press of this service raises a card for the captain; on until they turn it off (docs/connector.md, "Asking when a press is refused"). */
+  asking(name: string): boolean {
+    return this.find(name)?.noAsk !== true;
+  }
+
+  setAsking(name: string, on: boolean): boolean {
+    const service = this.find(name);
+    if (!service) return false;
+    if (on) delete service.noAsk;
+    else service.noAsk = true;
+    this.save();
+    return true;
   }
 
   /**
@@ -347,11 +374,27 @@ export class ConnectorStore {
         held.grants = edited.grants;
         if (edited.everything) held.everything = true;
         else delete held.everything;
+        if (edited.noAsk) held.noAsk = true;
+        else delete held.noAsk;
         if (edited.project) held.project = edited.project;
       }
     }
     this.settleCards();
+    this.settlePress();
     this.changed();
+  }
+
+  /** Ends each press ask that has nothing left to give, and takes its card down. */
+  private settlePress(): void {
+    for (const service of this.services) {
+      const ask = service.pressAsk;
+      if (!ask || ask.kinds.length === 0) continue;
+      const held =
+        this.holdsAll(service) || ask.kinds.every((kind) => service.grants.includes(kind));
+      if (service.state === "connected" && !service.project && !held) continue;
+      ask.kinds = [];
+      this.options.onPressSettled?.(service.name);
+    }
   }
 
   /** Takes down each connect card an edit answered, since every other answer forgets its card as it lands. */
@@ -386,6 +429,7 @@ export class ConnectorStore {
       this.pending = true;
       return;
     }
+    this.settlePress();
     mkdirSync(dirname(this.file), { recursive: true, mode: 0o700 });
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
@@ -480,9 +524,6 @@ export class ConnectorStore {
     service.state = "connected";
     service.abilities = abilities;
     service.grants = grants;
-    // Lists written whole mean what they say: a list short of everything ends Allow everything.
-    if (abilities.length < CONNECTOR_ABILITIES.length || grants.length < CONSENT_KINDS.length)
-      delete service.everything;
     service.connectedAt ??= this.now();
     delete service.card;
     this.save();
@@ -513,6 +554,14 @@ export class ConnectorStore {
     return true;
   }
 
+  /** Ends Allow everything, leaving the ticks kept beside it. */
+  endEverything(name: string): void {
+    const service = this.find(name);
+    if (!service?.everything) return;
+    delete service.everything;
+    this.save();
+  }
+
   /** Adds consents to a connected service, keeping its other ticks and its connection. */
   addGrants(name: string, kinds: readonly ConsentKind[]): boolean {
     const service = this.find(name);
@@ -526,14 +575,32 @@ export class ConnectorStore {
   }
 
   /** Keeps the press the captain is asked about; `declined` when they already said Not now to that same press. */
-  askPress(name: string, press: Omit<PressAsk, "declined">): "ask" | "declined" | undefined {
+  askPress(name: string, press: Omit<PressAsk, "declined" | "n">): "ask" | "declined" | undefined {
     const service = this.find(name);
     if (!service || service.state !== "connected" || service.project) return undefined;
-    const declined = service.pressAsk?.declined ?? [];
+    const before = service.pressAsk;
+    const declined = before?.declined ?? [];
     if (declined.includes(pressKey(press.card, press.action))) return "declined";
-    service.pressAsk = { ...press, declined };
+    const same =
+      before !== undefined &&
+      before.kinds.length > 0 &&
+      before.card === press.card &&
+      before.action === press.action &&
+      before.kinds.join() === press.kinds.join();
+    service.pressAsk = { ...press, declined, n: same ? before.n : (before?.n ?? 0) + 1 };
     this.save();
     return "ask";
+  }
+
+  /** The ask the card showed is still the one asked and still unanswered. */
+  pressIs(name: string, n: number): boolean {
+    const ask = this.find(name)?.pressAsk;
+    return ask !== undefined && ask.n === n && ask.kinds.length > 0;
+  }
+
+  /** The ask now, for the card that shows it. */
+  pressNow(name: string): PressAsk | undefined {
+    return this.find(name)?.pressAsk;
   }
 
   /** What the press card adds when allowed: the kinds of the latest refusal. */
@@ -575,15 +642,15 @@ export class ConnectorStore {
    * pending one is answered on its card, and a refused one is removed and
    * connected again.
    */
-  tick(name: string, tick: Exclude<ConnectorTick, ConnectorGrantChange>): boolean {
+  tick(
+    name: string,
+    tick: Exclude<ConnectorTick, ConnectorGrantChange | { asks: boolean }>,
+  ): boolean {
     const service = this.find(name);
     if (!service || service.state !== "connected") return false;
-    // A tick cleared in Settings, which shows every box ticked while Allow everything is on, ends it.
-    if (this.holdsAll(service)) {
-      service.abilities = [...CONNECTOR_ABILITIES];
-      service.grants = [...CONSENT_KINDS];
-      delete service.everything;
-    }
+    // A tick changed in Settings, which shows every box ticked while Allow everything is on, ends it and
+    // applies to the ticks kept beside it, which come back as they were.
+    if (this.holdsAll(service)) delete service.everything;
     if ("project" in tick) {
       if (tick.project === null) {
         delete service.project;
@@ -710,6 +777,7 @@ export class ConnectorStore {
         ...(service.answerKey ? { answerLink: true } : {}),
         ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
         picks: service.picks,
+        ...(service.noAsk ? { asks: false as const } : {}),
       };
     });
   }

@@ -375,6 +375,7 @@
   "settingsConnectorAnswerNew": "New link",
   "settingsConnectorAnswerNote": "Anyone with the link sees this project's open cards and can press their buttons. A new link ends the old one.",
   "settingsConnectorAnswerPage": "Answer page",
+  "settingsConnectorAsks": "Ask me on a card when this program presses a button it may not",
   "settingsConnectorCardAllow": "Allow",
   "settingsConnectorCardFrom": "Changes it makes read From {service}. Settings, Integrations lists it, with Pause and Remove.",
   "settingsConnectorCardIntro": "A program on this computer called {service} asked to connect through the MCP command. Each thing below is allowed only while it is ticked.",

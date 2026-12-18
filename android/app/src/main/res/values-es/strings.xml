@@ -5334,6 +5334,7 @@
     <string name="settingsConnectorAnswerNew">Enlace nuevo</string>
     <string name="settingsConnectorAnswerNote">Quien tenga el enlace ve las tarjetas abiertas de este proyecto y puede pulsar sus botones. Un enlace nuevo termina el anterior.</string>
     <string name="settingsConnectorAnswerPage">Página de respuestas</string>
+    <string name="settingsConnectorAsks">Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar</string>
     <string name="settingsConnectorCardAllow">Permitir</string>
     <string name="settingsConnectorCardFrom">Sus cambios aparecen como De %1$s. Ajustes, Integraciones lo lista, con Pausar y Quitar.</string>
     <string name="settingsConnectorCardIntro">Un programa de este ordenador llamado %1$s pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.</string>

@@ -60,6 +60,9 @@ export type ConsentKind = (typeof CONSENT_KINDS)[number];
 /** The contract change that added `EVERY_BUTTON_KINDS` (`contract-changes/connector-every-button.md`). */
 export const CONNECTOR_EVERY_BUTTON = "connector-every-button";
 
+/** The contract change that added the switch for the card a refused press raises (`contract-changes/connector-ask-on-refusal.md`). */
+export const CONNECTOR_ASK_ON_REFUSAL = "connector-ask-on-refusal";
+
 /** The consents a window or a home from before that change refuses to read. */
 export const EVERY_BUTTON_KINDS = [
   "standing",
@@ -87,6 +90,9 @@ export const OWN_CHOICE_KINDS = [
 export const CLIENT_ABILITIES = ["read", "answer"] as const satisfies readonly ConnectorAbility[];
 export const CLIENT_TOOLS = ["card", "cards", "card_media", "choose", "done"] as const;
 
+/** The card that asks about a refused press: `card-connector-press-<name>`. */
+export const PRESS_CARD_PREFIX = "card-connector-press-";
+
 export const connectorNameSchema = z.string().regex(CONNECTOR_NAME);
 
 export const connectorServiceViewSchema = z.strictObject({
@@ -103,6 +109,8 @@ export const connectorServiceViewSchema = z.strictObject({
   /** Milliseconds since the epoch of the service's last call; absent before its first. */
   lastUsedAt: z.number().int().nonnegative().optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
+  /** False once the captain turned off the card a refused press raises; absent while it is on. */
+  asks: z.literal(false).optional(),
   picks: z
     .array(
       z.strictObject({
@@ -136,6 +144,8 @@ export const connectorTickSchema = z.union([
   /** Limits the service to one project's cards, or with null lifts the limit. */
   z.strictObject({ project: z.string().min(1).max(128).nullable() }),
   connectorGrantChangeSchema,
+  /** Turns the card that asks about a refused press on or off (`contract-changes/connector-ask-on-refusal.md`). */
+  z.strictObject({ asks: z.boolean() }),
 ]);
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 

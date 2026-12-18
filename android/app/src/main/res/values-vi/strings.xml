@@ -4966,6 +4966,7 @@
     <string name="settingsConnectorAnswerNew">Liên kết mới</string>
     <string name="settingsConnectorAnswerNote">Ai có liên kết sẽ thấy các thẻ đang mở của dự án này và bấm được nút của chúng. Liên kết mới sẽ kết thúc liên kết cũ.</string>
     <string name="settingsConnectorAnswerPage">Trang trả lời</string>
+    <string name="settingsConnectorAsks">Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép</string>
     <string name="settingsConnectorCardAllow">Cho phép</string>
     <string name="settingsConnectorCardFrom">Các thay đổi nó thực hiện được ghi là Từ %1$s. Cài đặt, Tích hợp liệt kê nó, kèm Tạm dừng và Gỡ bỏ.</string>
     <string name="settingsConnectorCardIntro">Một chương trình trên máy tính này tên %1$s đã xin kết nối qua lệnh MCP. Mỗi mục dưới đây chỉ được cho phép khi đang được chọn.</string>

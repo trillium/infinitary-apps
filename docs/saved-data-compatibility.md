@@ -1090,9 +1090,9 @@ The format revision therefore stays at 1.
 
 ## A connected program's press card
 
-A service in `connector/connector.json` may carry `everything`, the person's Allow everything, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
-An earlier build drops both fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
-A card the person left up reads to an earlier build as its host operations with a prefixed argument, which it passes on to a build that knows them; one that does not answers nothing, and the card stays until it is put away.
+A service in `connector/connector.json` may carry `everything`, the person's Allow everything, `noAsk`, the person's switch turning the press card off, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
+An earlier build drops these fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
+A press card the person left up reads to an earlier build as a card with host operations whose prefixed argument names no service there: a press on it closes the card as answered and changes nothing, so the program stays as it was and asks again on its next refused press only in a build that knows the card.
 This build reads a file with neither field as one where the program holds its ticks and no press is asked about.
 The format revision therefore stays at 1.
 

@@ -26,6 +26,7 @@ import type { MessageFile } from "../overflow";
 import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResources";
 import type { ModelSession } from "../session/session";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import type { OpenWindow } from "../windowRunChannels";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { AskCapture } from "./askCapture";
@@ -299,6 +300,11 @@ export class FirstmateAgent {
   private unreadAsks = new Set<string>();
   /** Prospective provenance: one decision per served turn (R2). */
   private readonly decisions: DecisionCapture;
+
+  /** Late-bound: the window asks are made after the services, and an arrival on the captain's words goes through them. */
+  openWindowsThrough(open: OpenWindow): void {
+    this.options.openWindow = open;
+  }
 
   constructor(private readonly options: FirstmateAgentOptions) {
     const now = options.now;

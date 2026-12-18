@@ -35,7 +35,6 @@ import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { KeptJobs } from "../tasks/keptJobs";
 import type { TaskService } from "../tasks/taskService";
-import type { OpenWindow } from "../windowRunChannels";
 import type { ProjectChanges } from "../workspace/projectChanges";
 import type { ProjectSetups } from "../workspace/projectSetups";
 import type { RepoRegistry } from "../workspace/repoRegistry";
@@ -69,7 +68,6 @@ export function startHomeFirstmate({
   ticker,
   settings,
   connectorHolds,
-  openWindow,
   onCaptainTurnAccepted,
   forges,
   integrations,
@@ -126,7 +124,6 @@ export function startHomeFirstmate({
   settings: SettingsStore;
   /** Whether a connected program holds a consent's tick, for the captain's words that came through it. */
   connectorHolds: (service: string, kind: string) => boolean;
-  openWindow: OpenWindow;
   /** Late-bound: the first launch is built after the first mate. */
   onCaptainTurnAccepted: () => void;
   forges: Pick<HomeForges, "access">;
@@ -303,8 +300,7 @@ export function startHomeFirstmate({
     installPlugin: (request) => pluginInstaller.install(request),
     wordsActOn: () => settings.getWordsActLikeClicks(),
     connectorHolds,
-    openWindow,
-    proposeProject: (value) => projectSetups.propose(value),
+      proposeProject: (value) => projectSetups.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });
   askToConfirmDirections({ knowledge, inbox, notify: (wake) => firstmate.notifyOp(wake, "agent") });

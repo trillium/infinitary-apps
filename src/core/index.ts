@@ -139,7 +139,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
   services.connector.opensThrough(openHere(viewWindows));
-  services.windowOpener.through = openWindowOn(viewWindows);
+  services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(
         services,

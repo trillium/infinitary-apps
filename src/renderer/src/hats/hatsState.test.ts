@@ -89,3 +89,12 @@ describe("the hats state", () => {
     expect(recording).toEqual([true, false]);
   });
 });
+
+// A later file in the shared unit worker must not see this file's stubbed window, or
+// typingInCard.ts reads a document that is not there (the stack reorder test failed so).
+describe("after the hats state tests", () => {
+  it("leaves no stubbed document or window behind for the next test file", () => {
+    expect(globalThis.document).toBeUndefined();
+    expect(globalThis.window).toBeUndefined();
+  });
+});

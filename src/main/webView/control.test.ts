@@ -168,6 +168,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting, keyless) => {
         keylessNow = keyless;
         return fakeWeb(setting);
@@ -188,6 +189,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => {
         const web = fakeWeb(setting);
         started.push(web);
@@ -208,6 +210,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => {
         const web = fakeWeb(setting);
         started.push(web);
@@ -227,6 +230,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });
     expect(control.state()).toMatchObject({ on: false, keyless: false });
@@ -238,6 +242,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });
     expect(control.state()).toMatchObject({ on: false, keyless: false });
@@ -249,6 +254,7 @@ describe("the keyless switch under the web view", () => {
     const control = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });
     expect(control.state()).toMatchObject({ keyless: true });

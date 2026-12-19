@@ -56,16 +56,20 @@ The engine's own hat allocator is not used: the overlay places the hats a person
 When hats are hidden the engine gets the lines with no hats.
 
 Selecting, copying, scrolling and following work on any text of the window a hat names.
-The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, "crown" scrolls the page to it, and "chuck" or "change" edits a word of a text box there, one change at a time, never a secret box; copying and bringing read the word's text.
+The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, "crown" scrolls the page to it without moving focus, "pre" and "post" put the caret of a text box there, and "chuck", "change", "bring" and a swap or move inside one box edit its words, never a secret box.
+Several edits of one box go last first, one act each, and the page checks every word against its read.
+A "bring" with no place named writes at the caret of the card's text box the command began in; with that box not holding a caret it is refused in words.
+A flash or highlight over a card's words is drawn over the rectangles the page measures (`hats-place` with an end), and a highlight is measured again with each scan.
 A page that changed since the hats were drawn refuses in words.
-A selection over two lines of a card's page is refused, one across the window's text and a card's page keeps the window's text, and a card's words draw no flash or highlight, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
+A selection over two lines of a card's page is refused, one across the window's text and a card's page keeps the window's text, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
 Cursorless's "link" (scope type `url`) on the page is the whole text of the link or button a word sits in, from its first word to its last, so "follow link air" presses a link that shows a name, a button, or an address with no dot such as `staging:8300`, and "take link air" selects the link's whole name.
 A word in no link or button, and every text box, keeps Cursorless's own address pattern, as in VS Code: a written-out web address with a dot in it is a link there, and following one in plain text is refused in words, since nothing holds it to press.
 Cursorless's "block" (scope type `paragraph`) ends at a blank line, and the page's text has none, so on the page it is the paragraph, bullet or other block a word sits in, across its bold words and links; a text box keeps Cursorless's own.
 The window gives both scopes (`src/renderer/src/hats/windowScopes.ts`) through a hook in the copied engine that asks the host's own scope handlers before the engine's (`README.md` there).
-A hat edit works only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, that edit is refused in words.
+Edits work in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing, and in a text box of a card, through its page; on anything else, in a secret box, or on text that moved, the command is refused in words.
+An edit of a card's box leaves the cursor in the box the command began in, as a message box's edit does, and a "change" then puts the caret in the card's box.
 A cursor command in a place the engine does not edit answers with the fallback instead.
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
 The page never reads the clipboard itself, and drops what it was sent when the command ends.

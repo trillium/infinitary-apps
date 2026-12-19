@@ -68,6 +68,12 @@ export class FrameHatsAsk {
       ?.points;
   }
 
+  /** The rectangles of each `[line, from, to]` of a read, in the page's pixels. */
+  async measure(send: HatsSend | undefined, seq: number, at: [number, number, number][]) {
+    if (!send) return undefined;
+    return (await this.ask(seq, "hats-placed", () => send({ type: "hats-place", seq, at })))?.boxes;
+  }
+
   async act(send: HatsSend | undefined, ask: ActAsk) {
     if (!send) return undefined;
     return (await this.ask(ask.seq, "hats-acted", () => send({ type: "hats-act", ...ask })))

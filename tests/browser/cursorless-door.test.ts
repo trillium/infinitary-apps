@@ -2,7 +2,12 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { Range, RevealLineAt, Selection } from "../../src/renderer/src/cursorless/lib-common/index";
+import {
+  Position,
+  Range,
+  RevealLineAt,
+  Selection,
+} from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
 import {
   editorsOver,
@@ -16,8 +21,10 @@ import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import {
   actionNameOf,
-  CARD_ONE_EDIT_WORDS,
+  beginCommand,
+  endCommand,
   MOVED_WORDS,
+  NO_CARD_BOX_WORDS,
   NOTHING_TO_FOLLOW,
   READ_ONLY_WORDS,
   WindowEditor,
@@ -518,6 +525,11 @@ async function withCardPage(
       asked.push(ask);
       return answer;
     },
+    hatsInsert: async (text: string) => {
+      asked.push({ act: "insert", text });
+      return answer;
+    },
+    hatsMeasure: async () => [[[10, 20, 30, 12]]],
   } as never);
   const cardLine = {
     ...windowLine,
@@ -611,13 +623,117 @@ test("a card page's refusals are in true words: moved, nothing to follow, read-o
       READ_ONLY_WORDS,
     );
   }, 0);
+});
+
+/**
+ * Intent (the review of FORK-57, build-now: "edits of a card's text boxes"): pre,
+ * post, bring and a chuck of several words work in a card's text box, each
+ * edit checked by the page against its own read, last first.
+ */
+test("a caret, an insertion and several chucks in a card's text box go through its page, last first", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 5)]);
+    await editor.edit([{ range: new Range(1, 5, 1, 5), text: "new " }]);
+    await editor.edit([
+      { range: new Range(1, 0, 1, 4), text: "" },
+      { range: new Range(1, 5, 1, 10), text: "" },
+    ]);
+    expect(asked.map(({ act, from, to, word, text }) => ({ act, from, to, word, text }))).toEqual([
+      { act: "caret", from: 5, to: 5, word: " w", text: undefined },
+      { act: "edit", from: 5, to: 5, word: " w", text: "new " },
+      { act: "edit", from: 5, to: 10, word: "words", text: "" },
+      { act: "edit", from: 0, to: 4, word: "Card", text: "" },
+    ]);
+  });
+});
+
+test("a caret in a card's read-only words puts nothing in the page", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 5)]);
+    expect(asked).toEqual([]);
+  }, 0);
+});
+
+test("a bring with no place named writes at the caret of the card's box the command began in", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    const [frame] = document.querySelectorAll("iframe");
+    frame?.focus();
+    beginCommand();
+    try {
+      await editor.edit([{ range: new Range(0, 0, 0, 0), text: "air" }]);
+      expect(asked).toEqual([{ act: "insert", text: "air" }]);
+    } finally {
+      endCommand();
+    }
+  });
+  await withCardPage(
+    async (editor) => {
+      const [frame] = document.querySelectorAll("iframe");
+      frame?.focus();
+      beginCommand();
+      try {
+        await expect(editor.edit([{ range: new Range(0, 0, 0, 0), text: "air" }])).rejects.toThrow(
+          NO_CARD_BOX_WORDS,
+        );
+      } finally {
+        endCommand();
+      }
+    },
+    1,
+    "none",
+  );
+});
+
+/**
+ * Intent (the review of FORK-57): a Talon command on a card word does not take
+ * the window's focus from where the command began: a scroll takes none, and a
+ * chuck gives the cursor back to the message box it was said from.
+ */
+test("a scroll leaves focus where it was and a card edit gives the cursor back to the box it began in", async () => {
+  const box = document.createElement("textarea");
+  document.body.append(box);
+  try {
+    await withCardPage(async (editor) => {
+      editor.goLive();
+      box.focus();
+      box.value = "draft";
+      box.setSelectionRange(2, 4);
+      beginCommand();
+      try {
+        await editor.revealRange(new Range(1, 5, 1, 10));
+        expect(document.activeElement).toBe(box);
+        await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
+        expect(document.activeElement).toBe(box);
+        expect([box.selectionStart, box.selectionEnd]).toEqual([2, 4]);
+      } finally {
+        endCommand();
+      }
+    });
+  } finally {
+    box.remove();
+  }
+});
+
+/** Intent (the review of FORK-57, build-now: flash): a copy or highlight of a card word draws over the words the page measured. */
+test("a card word's rectangles are the page's, in the window's pixels", async () => {
   await withCardPage(async (editor) => {
-    await expect(
-      editor.edit([
-        { range: new Range(1, 0, 1, 4), text: "" },
-        { range: new Range(1, 5, 1, 10), text: "" },
-      ]),
-    ).rejects.toThrow(CARD_ONE_EDIT_WORDS);
+    const [frame] = document.querySelectorAll("iframe");
+    const at = frame?.getBoundingClientRect() as DOMRect;
+    const [rect] = await editor.cardRectsOf({
+      type: "character",
+      start: new Position(1, 0),
+      end: new Position(1, 4),
+    });
+    expect([rect?.left, rect?.top, rect?.width, rect?.height]).toEqual([
+      at.left + 10,
+      at.top + 20,
+      30,
+      12,
+    ]);
+    expect(await editor.cardRectsOf({ type: "line", start: 0, end: 0 })).toEqual([]);
   });
 });
 

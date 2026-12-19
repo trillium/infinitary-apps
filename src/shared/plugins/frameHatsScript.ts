@@ -261,9 +261,31 @@ export const FRAME_HATS_SCRIPT = `
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
+  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
+  function hatsBoxes(line, at, to, mirrors, range) {
+    var out = [];
+    if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
+    line.pieces.forEach(function (piece) {
+      var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
+      var node = piece.node;
+      if (end <= start || out.length >= 64) return;
+      if (line.field) {
+        if (!line.field.isConnected) return;
+        var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+        mirrors.set(line.field, mirror);
+        node = mirror.firstChild;
+      }
+      if (!node || !node.isConnected) return;
+      try {
+        range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top, rect.width, rect.height]); });
+      } catch (e) { return; }
+    });
+    return out;
+  }
   function hatsPlace(data) {
-    var mirrors = new Map(), points = [], range = document.createRange();
-    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [] }); return; }
+    var mirrors = new Map(), points = [], boxes = [], range = document.createRange();
+    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
     data.at.slice(0, ${FRAME_HATS_LINES_MAX} * 64).forEach(function (hat) {
       var line = Array.isArray(hat) ? hatsRound.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
       if (line && Number.isSafeInteger(at) && at >= 0 && at < line.text.length) {
@@ -286,9 +308,10 @@ export const FRAME_HATS_SCRIPT = `
         }
       }
       points.push(point);
+      boxes.push(hatsBoxes(line, Array.isArray(hat) ? hat[1] : -1, Array.isArray(hat) ? hat[2] : undefined, mirrors, range));
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
-    post({ type: "hats-placed", document: documentId, seq: data.seq, points: points });
+    post({ type: "hats-placed", document: documentId, seq: data.seq, points: points, boxes: boxes });
   }
   function hatsEdit(field, from, to, text) {
     field.focus({ preventScroll: true });
@@ -326,11 +349,24 @@ export const FRAME_HATS_SCRIPT = `
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length || line.text.slice(from, from + word.length) !== word || !word) { reply("moved"); return; }
-    if (line.field) {
+    // A caret, or an insertion, is a place between characters: the word names the characters beside it.
+    var empty = from === to && (data.act === "caret" || data.act === "edit");
+    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length) { reply("moved"); return; }
+    if (empty) {
+      var near = [Math.max(0, from - 1), Math.min(line.text.length, from + 1)];
+      if (!line.field || line.text.slice(near[0], near[1]) !== word) { reply("moved"); return; }
+      if (!line.field.isConnected || line.field.value.slice(line.base + near[0], line.base + near[1]) !== word) { reply("moved"); return; }
+    } else if (line.text.slice(from, from + word.length) !== word || !word) { reply("moved"); return; }
+    else if (line.field) {
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
     } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
+    if (data.act === "caret") {
+      line.field.focus({ preventScroll: true });
+      line.field.setSelectionRange(line.base + from, line.base + from);
+      reply("done");
+      return;
+    }
     if (data.act === "edit") {
       var text = typeof data.text === "string" ? data.text : "";
       if (!line.field || text.length > ${FRAME_HATS_EDIT_MAX}) { reply("locked"); return; }

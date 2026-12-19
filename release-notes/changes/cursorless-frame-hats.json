@@ -4,7 +4,7 @@
       "id": "cursorless-frame-hats",
       "kind": "improvement",
       "title": "Cursorless hats reach cards and text boxes",
-      "body": "Hats now sit over the words inside a card, not only the window around it, and a hat's line is the whole paragraph, bullet or table row. In hat mode you can take or follow a word in a card, and chuck or change a word in Annotate's note box and in a card's text boxes, though never in a password or other secret box.",
+      "body": "Hats now sit over the words inside a card, not only the window around it, and a hat's line is the whole paragraph, bullet or table row. In hat mode you can take or follow a word in a card, and chuck or change a word in Annotate's note box and in a card's text boxes, though never in a password or other secret box. Talon's Cursorless commands reach the same words: take, follow, crown, pre, post, chuck, change and bring work on a card's words and flash over them.",
       "area": "settings",
       "provenance": {
         "origin": "change"

@@ -1157,6 +1157,11 @@ export class FrameController {
     return this.hats.place(this.hatsSend(), seq, at);
   }
 
+  /** The rectangles of characters `from` to `to` of lines of a read, one list for each place asked, empty where the page cannot measure. */
+  hatsMeasure(seq: number, at: [number, number, number][]) {
+    return this.hats.measure(this.hatsSend(), seq, at);
+  }
+
   /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
   hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
     return this.hats.act(this.hatsSend(), ask);

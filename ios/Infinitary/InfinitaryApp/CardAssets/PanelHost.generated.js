@@ -230809,7 +230809,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       type: literal("hats-placed"),
       document: string(),
       seq: correlationId,
-      points: array(union([tuple([number().finite(), number().finite()]), _null()])).max(FRAME_HATS_LINES_MAX * 64)
+      points: array(union([tuple([number().finite(), number().finite()]), _null()])).max(FRAME_HATS_LINES_MAX * 64),
+      /** For each asked place that named an end, the rectangles of its characters, which the window flashes or highlights; otherwise empty. */
+      boxes: array(
+        array(
+          tuple([number().finite(), number().finite(), number().finite(), number().finite()])
+        ).max(64)
+      ).max(FRAME_HATS_LINES_MAX * 64).optional()
     }),
     /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
     object({ fm: fmMarker, type: literal("hats-moved"), document: string() }),
@@ -232785,9 +232791,31 @@ ${FRAME_TAG_SCRIPT}
     hatsRound = { seq: data.seq, lines: flat };
     post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
   }
+  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
+  function hatsBoxes(line, at, to, mirrors, range) {
+    var out = [];
+    if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
+    line.pieces.forEach(function (piece) {
+      var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
+      var node = piece.node;
+      if (end <= start || out.length >= 64) return;
+      if (line.field) {
+        if (!line.field.isConnected) return;
+        var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+        mirrors.set(line.field, mirror);
+        node = mirror.firstChild;
+      }
+      if (!node || !node.isConnected) return;
+      try {
+        range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top, rect.width, rect.height]); });
+      } catch (e) { return; }
+    });
+    return out;
+  }
   function hatsPlace(data) {
-    var mirrors = new Map(), points = [], range = document.createRange();
-    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [] }); return; }
+    var mirrors = new Map(), points = [], boxes = [], range = document.createRange();
+    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
     data.at.slice(0, ${FRAME_HATS_LINES_MAX} * 64).forEach(function (hat) {
       var line = Array.isArray(hat) ? hatsRound.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
       if (line && Number.isSafeInteger(at) && at >= 0 && at < line.text.length) {
@@ -232810,9 +232838,10 @@ ${FRAME_TAG_SCRIPT}
         }
       }
       points.push(point);
+      boxes.push(hatsBoxes(line, Array.isArray(hat) ? hat[1] : -1, Array.isArray(hat) ? hat[2] : undefined, mirrors, range));
     });
     mirrors.forEach(function (mirror) { mirror.remove(); });
-    post({ type: "hats-placed", document: documentId, seq: data.seq, points: points });
+    post({ type: "hats-placed", document: documentId, seq: data.seq, points: points, boxes: boxes });
   }
   function hatsEdit(field, from, to, text) {
     field.focus({ preventScroll: true });
@@ -232850,11 +232879,24 @@ ${FRAME_TAG_SCRIPT}
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length || line.text.slice(from, from + word.length) !== word || !word) { reply("moved"); return; }
-    if (line.field) {
+    // A caret, or an insertion, is a place between characters: the word names the characters beside it.
+    var empty = from === to && (data.act === "caret" || data.act === "edit");
+    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to < from || to > line.text.length) { reply("moved"); return; }
+    if (empty) {
+      var near = [Math.max(0, from - 1), Math.min(line.text.length, from + 1)];
+      if (!line.field || line.text.slice(near[0], near[1]) !== word) { reply("moved"); return; }
+      if (!line.field.isConnected || line.field.value.slice(line.base + near[0], line.base + near[1]) !== word) { reply("moved"); return; }
+    } else if (line.text.slice(from, from + word.length) !== word || !word) { reply("moved"); return; }
+    else if (line.field) {
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
     } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
+    if (data.act === "caret") {
+      line.field.focus({ preventScroll: true });
+      line.field.setSelectionRange(line.base + from, line.base + from);
+      reply("done");
+      return;
+    }
     if (data.act === "edit") {
       var text = typeof data.text === "string" ? data.text : "";
       if (!line.field || text.length > ${FRAME_HATS_EDIT_MAX}) { reply("locked"); return; }
@@ -235539,7 +235581,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-tcAEd27ZHdOPAvQjJEbNP5MtdiqFsJG1KkBAgiGirzE=";
+  const FRAME_BRIDGE_SHA256 = "sha256-C8pTbKeyUhm1FIOwwC4swB35pk0trchw/6EKvjm6Im4=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",
@@ -235905,6 +235947,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     async place(send, seq, at) {
       if (!send) return void 0;
       return (await this.ask(seq, "hats-placed", () => send({ type: "hats-place", seq, at })))?.points;
+    }
+    /** The rectangles of each `[line, from, to]` of a read, in the page's pixels. */
+    async measure(send, seq, at) {
+      if (!send) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send({ type: "hats-place", seq, at })))?.boxes;
     }
     async act(send, ask2) {
       if (!send) return void 0;
@@ -247080,6 +247127,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Where the hats of a read sit: each `[line, offset]` of that read, in order, null where it cannot be measured. */
     hatsPlace(seq, at) {
       return this.hats.place(this.hatsSend(), seq, at);
+    }
+    /** The rectangles of characters `from` to `to` of lines of a read, one list for each place asked, empty where the page cannot measure. */
+    hatsMeasure(seq, at) {
+      return this.hats.measure(this.hatsSend(), seq, at);
     }
     /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
     hatsAct(ask2) {

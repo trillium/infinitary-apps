@@ -502,6 +502,22 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     points: z
       .array(z.union([z.tuple([z.number().finite(), z.number().finite()]), z.null()]))
       .max(FRAME_HATS_LINES_MAX * 64),
+    /** For each asked place that named an end, the rectangles of its characters, which the window flashes or highlights; otherwise empty. */
+    boxes: z
+      .array(
+        z
+          .array(
+            z.tuple([
+              z.number().finite(),
+              z.number().finite(),
+              z.number().finite(),
+              z.number().finite(),
+            ]),
+          )
+          .max(64),
+      )
+      .max(FRAME_HATS_LINES_MAX * 64)
+      .optional(),
   }),
   /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
   z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
@@ -848,20 +864,23 @@ export type HostMessage =
       type: "hats-place";
       document: string;
       seq: number;
-      at: [number, number][];
+      /** A third number asks for the rectangles of the characters from the second to it. */
+      at: [number, number, number?][];
     }
   /**
    * Act on a word of the read of the same number: select it (`take`), click the
    * link or button around it (`follow`), or replace it with `text` in a text
    * box (`edit`, with the empty text to chuck). `word` is what the hat named,
-   * so a word that changed since is refused (`hats-acted`).
+   * so a word that changed since is refused (`hats-acted`). `caret` puts the
+   * caret of a text box between two characters, and an `edit` with no
+   * characters inserts there; `word` is then the characters beside the place.
    */
   | {
       fm: typeof FRAME_BRIDGE_VERSION;
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert" | "scroll";
+      act: "take" | "follow" | "edit" | "insert" | "scroll" | "caret";
       line: number;
       from: number;
       to: number;

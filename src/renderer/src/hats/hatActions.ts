@@ -2,8 +2,9 @@ import { type HatAction, hatWrites } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controllerOf, focusFrame, giveFocusBack } from "../plugins/frames/frameFocus";
+import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
 import { pressControlAround } from "./doorPress";
+import { actOnCardLine } from "./frameActs";
 import type { PlacedHat } from "./hatAllocator";
 import { hatReturnFrame } from "./hatsState";
 import { elementAt, pointIn } from "./hatTargets";
@@ -48,35 +49,19 @@ const FRAME_REFUSALS = {
   locked: () => m.hatsNotEditable(),
 } as const;
 
-/**
- * Acts on a word in a card's page, which edits and selects it itself; the
- * window only names the word. The frame gets the window's focus first: its
- * page may focus a box, click a link or move a caret only while its frame
- * holds focus (`focusFrame`).
- */
+/** Acts on a word in a card's page, which edits and selects it itself; the window only names the word (`actOnCardLine`). */
 function actInFrame(
   act: "take" | "follow" | "edit",
   hat: PlacedHat,
   to: number,
   text?: string,
 ): Promise<string | null> {
-  const where = hat.line.inFrame;
-  const controller = where ? controllerOf(where.frame) : null;
-  if (!where || !controller) return Promise.resolve(m.hatsWordMoved());
-  focusFrame(where.frame);
-  return controller
-    .hatsAct({
-      seq: where.seq,
-      act,
-      line: where.index,
-      from: hat.from,
-      to,
-      word: hat.word,
-      ...(text === undefined ? {} : { text }),
-    })
-    .then((result) =>
-      result === "done" ? null : result ? FRAME_REFUSALS[result]() : m.hatsWordMoved(),
-    );
+  return actOnCardLine(hat.line, {
+    act,
+    from: hat.from,
+    to,
+    ...(text === undefined ? {} : { text }),
+  }).then((result) => (result === "done" ? null : FRAME_REFUSALS[result]()));
 }
 
 /** Writes a word into the text box of the card or panel the person was typing in when hat mode began. */

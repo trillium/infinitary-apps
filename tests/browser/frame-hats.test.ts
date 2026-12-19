@@ -220,6 +220,58 @@ test("chucking a word of a text box edits the box and the page hears an input; a
   ).toBe("moved");
 });
 
+/** Intent (the review of FORK-57, build-now: pre, post and bring in a card's text box): a place between two characters takes a caret or an insertion, checked against the characters beside it. */
+test("a caret and an insertion go between two characters of a text box, and changed characters beside them refuse", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  expect(await act(host, 1, { act: "caret", line: at, from: 6, to: 6, word: "e " })).toBe("done");
+  expect(
+    await inFrame(() => {
+      const box = document.getElementById("note") as HTMLTextAreaElement;
+      return [box.selectionStart, box.selectionEnd];
+    }, null),
+  ).toEqual([6, 6]);
+  expect(await act(host, 1, { act: "caret", line: at, from: 6, to: 6, word: "xx" })).toBe("moved");
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 6, to: 6, word: "e ", text: " all" }),
+  ).toBe("done");
+  expect(
+    await inFrame(() => (document.getElementById("note") as HTMLTextAreaElement).value, null),
+  ).toBe("remove all this word");
+  // Read-only words have no caret.
+  const plain = lines.findIndex((line) => line.text === "Plain paragraph here");
+  expect(await act(host, 1, { act: "caret", line: plain, from: 5, to: 5, word: "n " })).toBe(
+    "moved",
+  );
+});
+
+/** Intent (the review of FORK-57, build-now: flash and highlight): the page measures the rectangles of a range of its own words. */
+test("a place that names an end answers the rectangles of its characters", async () => {
+  const host = await mounted();
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  host.heard.length = 0;
+  host.post({
+    type: "hats-place",
+    document: host.document(),
+    seq: 1,
+    at: [
+      [at, 0, 5],
+      [at, 0],
+    ],
+  });
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+  const boxes = host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][];
+  const line = lines[at] as Line;
+  // Five characters of 16px monospace, about 9.6px each.
+  expect(boxes[0]?.length).toBe(1);
+  expect(boxes[0]?.[0]?.[0]).toBeCloseTo(line.left, 0);
+  expect(boxes[0]?.[0]?.[2]).toBeGreaterThan(40);
+  expect(boxes[0]?.[0]?.[2]).toBeLessThan(55);
+  expect(boxes[1]).toEqual([]);
+});
+
 test("read-only text cannot be edited, and an act for a read the page did not make is refused", async () => {
   const host = await mounted();
   const lines = await read(host, 3);

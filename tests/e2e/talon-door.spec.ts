@@ -5,6 +5,7 @@ import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
@@ -52,6 +53,14 @@ function seedCards(userDataDir: string): void {
       body: "<p>Send it now?</p>",
       actions: [{ id: "publish", label: "Publish changelog", variant: "primary", default: true }],
       priority: 10,
+    } as never);
+    cards.upsert({
+      ...base,
+      id: "card-door-words",
+      title: "Name the export",
+      body: `<p>Ship the release today</p><input type="text" name="file" aria-label="File name" value="remove this word">`,
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 5,
     } as never);
   } finally {
     db.close();
@@ -505,6 +514,53 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
           ),
         )
         .toBe("publish");
+    });
+
+    /** Intent (the captain's answer on the review of FORK-57, "build Talon on card words"): Talon takes, scrolls to and chucks words inside a card's own page. */
+    await test.step("take, crown and chuck on a hat over a card's words run through the card's page", async () => {
+      await showCard(page, "Name the export");
+      const onWord = async (word: string) => {
+        const hat = await hatOver(page, word);
+        return {
+          type: "primitive",
+          mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+        };
+      };
+      const body = cardBody(page, "Name the export");
+      let answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take release",
+          usePrePhraseSnapshot: false,
+          action: { name: "setSelection", target: await onWord("release") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() => body.locator("body").evaluate(() => String(getSelection())))
+        .toBe("release");
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "crown release",
+          usePrePhraseSnapshot: false,
+          action: { name: "scrollToTop", target: await onWord("release") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await focusOn(promptInput(page));
+      answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "chuck this",
+          usePrePhraseSnapshot: false,
+          action: { name: "remove", target: await onWord("this") },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(body.getByLabel("File name")).toHaveValue("remove word");
+      // The cursor goes back to the message box the command was said from.
+      await expect(promptInput(page)).toBeFocused();
     });
 
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {

@@ -20,8 +20,9 @@ import {
   type ConsentKind,
   connectorNameSchema,
 } from "@shared/connector";
+import * as m from "@shared/i18n/messages.generated";
 import type { InvokeResponse } from "@shared/ipc";
-import { PRESS_SHOWN_MS } from "@shared/screens";
+import { type CardViewAsk, cardViewAskSchema, PRESS_SHOWN_MS, viewsAs } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
@@ -420,6 +421,10 @@ export class ConnectorTools {
 
   private screensKept(): NonNullable<ConnectorHost["screens"]> {
     if (!this.host.screens) throw new ToolRefused("This first mate keeps no screens");
+    if (!this.store.screensOn())
+      throw new ToolRefused(
+        `Programs may not see or guide the screens here: ${m.settingsConnectorScreens()} is off in Infinitary's Settings, Integrations. Only the person there turns it on.`,
+      );
     return this.host.screens;
   }
 
@@ -469,6 +474,7 @@ export class ConnectorTools {
                   questions: questionsAskedOf(card),
                 }
             : one.card,
+          ...(one.view === undefined ? {} : { view: one.view }),
         };
       }),
       ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
@@ -1575,30 +1581,46 @@ export class ConnectorTools {
         name: "show_card",
         ability: "screens",
         description:
-          "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it.",
-        input: z.strictObject({ screen: text(64), card: text(256) }),
-        run: async (input: { screen: string; card: string }, caller) => {
+          "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it. It also sets how the screen shows the card: maximized true or false, scroll from 0 at the card's top to 1 at its end, and picture, the number of a picture or diagram to open over the whole screen, counted in the order the card draws them, or null to close what is open. What you leave out stays as it is; the answer's view is what the screen says after.",
+        input: z.strictObject({ screen: text(64), card: text(256), ...cardViewAskSchema.shape }),
+        run: async (
+          { screen, card, ...view }: { screen: string; card: string } & CardViewAsk,
+          caller,
+        ) => {
           const screens = this.screensKept();
-          const target = () => screens.list().find((one) => one.screen === input.screen);
-          if (!target())
-            throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
+          const target = () => screens.list().find((one) => one.screen === screen);
+          const there = target();
+          if (!there)
+            throw new ToolRefused(`No screen ${screen}; screens lists the screens up now`);
+          const ask = Object.values(view).some((one) => one !== undefined) ? view : undefined;
+          if (ask && there.view === undefined)
+            throw new ToolRefused(
+              `Screen ${screen} runs an older Infinitary that cannot be asked to size, scroll or open a picture. Nothing was asked of it; name the screen and card alone to bring the card to its front, or update Infinitary on ${there.on}.`,
+            );
           // A screen draws a card a run card lists only on the run card.
-          await this.openCard(input.card, caller.service, {});
-          if (target()?.card === input.card)
-            return { screen: input.screen, card: input.card, shown: "already" };
-          screens.front(input.screen, input.card);
+          await this.openCard(card, caller.service, {});
+          const asAsked = () => {
+            const now = target();
+            return now?.card === card && (!ask || (!!now.view && viewsAs(now.view, ask)));
+          };
+          const answer = (shown: "already" | "yes" | "not yet") => {
+            const seen = target()?.view;
+            return { screen, card, shown, ...(ask && seen !== undefined ? { view: seen } : {}) };
+          };
+          if (asAsked()) return answer("already");
+          screens.front(screen, card, ask);
           // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
           const until = Date.now() + SHOWN_WAIT_MS;
-          while (target()?.card !== input.card && Date.now() < until)
+          while (!asAsked() && Date.now() < until)
             await screens.changedAfter(screens.revision(), until - Date.now());
-          return target()?.card === input.card
-            ? { screen: input.screen, card: input.card, shown: "yes" }
-            : {
-                screen: input.screen,
-                card: input.card,
-                shown: "not yet",
-                note: "The screen was asked but has not said it shows the card; screens says what it shows now.",
-              };
+          if (asAsked()) return answer("yes");
+          return {
+            ...answer("not yet"),
+            note:
+              target()?.card === card
+                ? "The screen shows the card but has not said it views it as asked; view is how it views it now. A picture number the card does not have opens nothing."
+                : "The screen was asked but has not said it shows the card; screens says what it shows now.",
+          };
         },
       }),
       t(zoomTool(this.host, () => this.store.zoomOn())),

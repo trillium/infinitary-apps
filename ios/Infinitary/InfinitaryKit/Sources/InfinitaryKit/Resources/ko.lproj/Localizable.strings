@@ -4452,7 +4452,7 @@
 "settingsConnectorAbilityNotes" = "받은 편지함에 메모 남기기";
 "settingsConnectorAbilityRead" = "카드, 작업, 대화 읽기";
 "settingsConnectorAbilityRun" = "작업 시작, 중지, 대기열 추가";
-"settingsConnectorAbilityScreens" = "각 화면에 표시된 카드를 보고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기";
+"settingsConnectorAbilityScreens" = "각 화면의 카드 표시를 보고 바꾸고, 창을 확대하거나 축소하기";
 "settingsConnectorAbilityTalk" = "일등항해사와 크루에게 말하기";
 "settingsConnectorAnswerBase" = "이 컴퓨터에 닿는 공개 주소(있는 경우)";
 "settingsConnectorAnswerCopied" = "링크를 복사했습니다";
@@ -4510,6 +4510,8 @@
 "settingsConnectorRefused" = "허용되지 않음";
 "settingsConnectorRemove" = "제거";
 "settingsConnectorResume" = "다시 시작";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "연결된 서비스";
 "settingsConnectorWaiting" = "카드에서 답을 기다리는 중";
 "settingsConnectorZoom" = "Let programs zoom your windows";

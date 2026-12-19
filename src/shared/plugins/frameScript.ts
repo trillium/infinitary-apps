@@ -617,6 +617,11 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
         var shown = caps.pictures && Number.isSafeInteger(data.picture) && data.picture >= 0 ? partPictureSet(target, data.picture) : null;
         post({ type: "revealed", seq: data.seq, offerId: data.offerId, top: rect.top + window.scrollY, height: rect.height, index: shown ? shown.index : undefined, pictures: shown ? shown.pictures : undefined });
       });
+    } else if (data.type === "picture") {
+      // The host opens a picture by its number, for a program or from the window: no press lands in this frame.
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.number)) return;
+      var numbered = caps.pictures ? numberedSet(data.number) : null;
+      post({ type: "picture-set", seq: data.seq, index: numbered ? numbered.index : undefined, pictures: numbered ? numbered.pictures : undefined });
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
@@ -1003,4 +1008,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-UoZAzxcMUy/lHkmV4axaBoMpR8CvtCTDXWBoE3RTXnM=";
+export const FRAME_BRIDGE_SHA256 = "sha256-d98bJQ4orx84n8foJA7xWDuwlC/2SaAbLmMFi5E59y0=";

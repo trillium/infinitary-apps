@@ -5010,7 +5010,7 @@
     <string name="settingsConnectorAbilityNotes">受信箱にメモを残す</string>
     <string name="settingsConnectorAbilityRead">カード、タスク、会話を読む</string>
     <string name="settingsConnectorAbilityRun">タスクを開始、停止、キュー登録する</string>
-    <string name="settingsConnectorAbilityScreens">各画面に表示中のカードを確認し、カードを前面に出し、ウィンドウを拡大・縮小する</string>
+    <string name="settingsConnectorAbilityScreens">各画面でのカードの表示を確認・変更し、ウィンドウを拡大・縮小する</string>
     <string name="settingsConnectorAbilityTalk">ファーストメイトやクルーと話す</string>
     <string name="settingsConnectorAnswerBase">このコンピューターに届く公開アドレス（ある場合）</string>
     <string name="settingsConnectorAnswerCopied">リンクをコピーしました</string>
@@ -5068,6 +5068,8 @@
     <string name="settingsConnectorRefused">許可されていません</string>
     <string name="settingsConnectorRemove">削除</string>
     <string name="settingsConnectorResume">再開</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">接続済みのサービス</string>
     <string name="settingsConnectorWaiting">カードでのあなたの返答を待っています</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

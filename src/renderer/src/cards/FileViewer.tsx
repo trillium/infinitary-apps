@@ -12,6 +12,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { FRAME_ALLOW, FRAME_SANDBOX } from "@shared/plugins/containment";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useOpenOver } from "../app/shownCardView";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import {
   HEADING_STYLE,
@@ -102,6 +103,7 @@ export function FileViewer({
   const [media, setMedia] = useState<Media | null>(null);
   const [picture, setPicture] = useState<{ width: number; height: number } | null>(null);
   const { shown, leaving, open, close } = useViewerFade(dialogRef, onClose);
+  useOpenOver("file", close);
 
   // The view opens on the press and is forgotten when the viewer goes.
   // biome-ignore lint/correctness/useExhaustiveDependencies: one view per viewer: its owner keys it by the file

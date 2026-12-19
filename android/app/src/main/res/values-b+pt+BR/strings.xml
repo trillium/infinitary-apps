@@ -5378,7 +5378,7 @@
     <string name="settingsConnectorAbilityNotes">Deixar notas na caixa de entrada</string>
     <string name="settingsConnectorAbilityRead">Ler seus cartões, tarefas e conversa</string>
     <string name="settingsConnectorAbilityRun">Iniciar, parar e enfileirar tarefas</string>
-    <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra, trazer um para a frente e ampliar ou reduzir uma janela</string>
+    <string name="settingsConnectorAbilityScreens">Ver e guiar o cartão que cada tela mostra e ampliar ou reduzir uma janela</string>
     <string name="settingsConnectorAbilityTalk">Falar com seu imediato e sua tripulação</string>
     <string name="settingsConnectorAnswerBase">Endereço público que chega a este computador, se houver</string>
     <string name="settingsConnectorAnswerCopied">Link copiado</string>
@@ -5436,6 +5436,8 @@
     <string name="settingsConnectorRefused">Não permitido</string>
     <string name="settingsConnectorRemove">Remover</string>
     <string name="settingsConnectorResume">Retomar</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">Serviços conectados</string>
     <string name="settingsConnectorWaiting">Esperando sua resposta no cartão</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

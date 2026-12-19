@@ -5194,7 +5194,7 @@
     <string name="settingsConnectorAbilityNotes">Notizen im Posteingang ablegen</string>
     <string name="settingsConnectorAbilityRead">Deine Karten, Aufgaben und das Gespräch lesen</string>
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
-    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, eine nach vorn holen und ein Fenster vergrößern oder verkleinern</string>
+    <string name="settingsConnectorAbilityScreens">Sehen und ändern, wie jeder Bildschirm eine Karte zeigt, und ein Fenster vergrößern oder verkleinern</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
     <string name="settingsConnectorAnswerBase">Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden</string>
     <string name="settingsConnectorAnswerCopied">Link kopiert</string>
@@ -5252,6 +5252,8 @@
     <string name="settingsConnectorRefused">Nicht erlaubt</string>
     <string name="settingsConnectorRemove">Entfernen</string>
     <string name="settingsConnectorResume">Fortsetzen</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">Verbundene Dienste</string>
     <string name="settingsConnectorWaiting">Wartet auf deine Antwort auf seiner Karte</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

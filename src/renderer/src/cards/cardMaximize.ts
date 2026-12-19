@@ -23,8 +23,14 @@ export function isMaximized(
   return at !== null && at.entryId === shownId && at.focusRequest === focusRequest;
 }
 
-/** Where a person is reading in a scrolled body: its end, or how far down its top edge is. */
-export type ReadingAnchor = { at: "end" } | { at: "fraction"; fraction: number };
+/**
+ * Where a scrolled body is read: its end, how far down its top edge is, or a
+ * program's place from 0, its top, to 1, its end (docs/screens.md).
+ */
+export type ReadingAnchor =
+  | { at: "end" }
+  | { at: "fraction"; fraction: number }
+  | { at: "place"; place: number };
 
 type Scrolled = { top: number; height: number; scrollHeight: number };
 
@@ -41,6 +47,7 @@ export function anchoredScrollTop(
 ): number {
   const end = Math.max(0, scrollHeight - height);
   if (anchor.at === "end") return end;
+  if (anchor.at === "place") return Math.round(anchor.place * end);
   return Math.min(end, Math.round(anchor.fraction * scrollHeight));
 }
 

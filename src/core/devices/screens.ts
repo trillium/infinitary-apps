@@ -1,6 +1,7 @@
+import { isDeepStrictEqual } from "node:util";
 import { HOME } from "@shared/deviceNames";
 import { type DeviceView, isPhone } from "@shared/devices";
-import type { ScreenShow, ScreenShown } from "@shared/screens";
+import type { CardView, CardViewAsk, ScreenShow, ScreenShown } from "@shared/screens";
 import type { BrowserViewer } from "../browser/browserViews";
 
 /** Where a program's press was drawn (`Screens.press`). */
@@ -19,6 +20,8 @@ export type ScreenView = {
   card: string | null;
   /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
   visible: boolean;
+  /** How it views that card; null when it draws none, absent from a build that does not say (`screen-view`). */
+  view?: CardView | null;
   /** When it last said what it shows, in milliseconds since the epoch. */
   since: number;
 };
@@ -63,7 +66,7 @@ export function screenOnly(): never {
  * The screens that show this first mate's cards (docs/screens.md): each
  * window and each phone says which open card it draws in front on its
  * connection (`inf:screens:shown`), which names the computer or phone it is
- * on, and its word is kept until its goodbye or that connection drops.
+ * on, and how it views that card, and its word is kept until its goodbye or that connection drops.
  * What a program asks of them goes out as one `inf:screens:show` frame each
  * screen reads for itself.
  */
@@ -111,6 +114,7 @@ export class Screens {
     if (
       before?.shown.card !== shown.card ||
       before.shown.visible !== shown.visible ||
+      !isDeepStrictEqual(before.shown.view, shown.view) ||
       before.device !== device
     )
       this.changed();
@@ -134,6 +138,7 @@ export class Screens {
         kind: device && isPhone(device) ? "phone" : "window",
         card: entry.shown.card,
         visible: entry.shown.visible,
+        ...(entry.shown.view === undefined ? {} : { view: entry.shown.view }),
         since: entry.at,
       });
     }
@@ -159,9 +164,9 @@ export class Screens {
     });
   }
 
-  /** Asks `screen` to bring `card` to its front. */
-  front(screen: string, card: string): void {
-    this.options.send({ card, screen });
+  /** Asks `screen` to bring `card` to its front and, with `view`, to view it that way. */
+  front(screen: string, card: string, view?: CardViewAsk): void {
+    this.options.send({ card, screen, ...(view ? { view } : {}) });
   }
 
   /**

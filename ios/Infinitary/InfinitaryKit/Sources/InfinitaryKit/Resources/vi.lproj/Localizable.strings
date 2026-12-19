@@ -4452,7 +4452,7 @@
 "settingsConnectorAbilityNotes" = "Thả ghi chú vào hộp thư đến";
 "settingsConnectorAbilityRead" = "Đọc thẻ, tác vụ và cuộc trò chuyện của bạn";
 "settingsConnectorAbilityRun" = "Bắt đầu, dừng và xếp hàng tác vụ";
-"settingsConnectorAbilityScreens" = "Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ";
+"settingsConnectorAbilityScreens" = "Xem và thay đổi cách mỗi màn hình hiện thẻ, và phóng to hoặc thu nhỏ một cửa sổ";
 "settingsConnectorAbilityTalk" = "Trò chuyện với thuyền phó và thủy thủ đoàn của bạn";
 "settingsConnectorAnswerBase" = "Địa chỉ công khai dẫn tới máy tính này, nếu có";
 "settingsConnectorAnswerCopied" = "Đã sao chép liên kết";
@@ -4510,6 +4510,8 @@
 "settingsConnectorRefused" = "Không được phép";
 "settingsConnectorRemove" = "Gỡ bỏ";
 "settingsConnectorResume" = "Tiếp tục";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "Dịch vụ đã kết nối";
 "settingsConnectorWaiting" = "Đang chờ bạn trả lời trên thẻ của nó";
 "settingsConnectorZoom" = "Let programs zoom your windows";

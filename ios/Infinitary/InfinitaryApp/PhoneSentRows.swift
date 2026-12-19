@@ -22,6 +22,8 @@ struct PhoneSentRows: View {
 struct PhoneSentPictureRow: View {
     let sent: PhoneSentPictures
     @Environment(\.phoneSentSession) private var session
+    @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
+    @State private var viewer = UUID()
     /// Each picture read so far, drawn small: the row keeps no full picture, which only its open viewer reads.
     @State private var shown: [Int: UIImage] = [:]
     @State private var gone: Set<Int> = []
@@ -46,6 +48,9 @@ struct PhoneSentPictureRow: View {
         // Read once the row is drawn, which a lazy list does only as it comes into view, and again each time the
         // computer comes back in reach, for a picture whose read failed while it was away.
         .task(id: Reading(sent: sent, inReach: session?.contact == "in-reach")) { await read() }
+        .onChange(of: open != nil) { _, shows in messageContext?.over[viewer] = shows ? "picture" : nil }
+        .onChange(of: messageContext?.overCloses) { open = nil }
+        .onDisappear { messageContext?.over[viewer] = nil }
         .sheet(isPresented: Binding(get: { open != nil }, set: { if !$0 { open = nil } }), onDismiss: {
             gone.formUnion(closing)
             for index in closing { shown[index] = nil }

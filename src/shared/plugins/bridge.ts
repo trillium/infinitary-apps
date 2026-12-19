@@ -251,6 +251,12 @@ export const framePictureSchema = z.object({
    * nearest heading before it (INF-7148). Absent when the card names neither.
    */
   where: z.string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional(),
+  /**
+   * Which of the body's pictures and diagrams this is, in the order they are drawn from 1, and how
+   * many there are: what a program names it by (docs/screens.md, "A picture's number").
+   */
+  number: z.number().int().positive().optional(),
+  count: z.number().int().positive().optional(),
 });
 export type FramePicture = z.infer<typeof framePictureSchema>;
 
@@ -404,6 +410,15 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     top: z.number().finite().nonnegative().max(1_000_000).optional(),
     height: z.number().finite().nonnegative().max(1_000_000).optional(),
     /** The pictures the revealed part's picture opens with, when the host asked for them (`picture`). */
+    index: z.number().int().nonnegative().optional(),
+    pictures: z.array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES).optional(),
+  }),
+  /** The set the host's `picture` of that `seq` opens, as a press on that picture would; empty when the body has none of that number. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("picture-set"),
+    document: z.string(),
+    seq: correlationId,
     index: z.number().int().nonnegative().optional(),
     pictures: z.array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES).optional(),
   }),
@@ -744,6 +759,14 @@ export type HostMessage =
        * which of its pictures counted from 1 (a note's place, `NotePlace.picture`).
        */
       picture?: number;
+    }
+  /** Answer with the set the body's picture or diagram of that `number` opens with (`picture-set`). */
+  | {
+      fm: typeof FRAME_BRIDGE_VERSION;
+      type: "picture";
+      document: string;
+      seq: number;
+      number: number;
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }

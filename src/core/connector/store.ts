@@ -169,6 +169,7 @@ type Kept = {
   services: KeptService[];
   /** Written only when the person turned it off, so a file from before the switch reads as on. */
   zoomOff?: boolean;
+  screensOff?: boolean;
 };
 
 /**
@@ -298,6 +299,7 @@ export class ConnectorStore {
   private readonly now: () => number;
   private services: Service[] = [];
   private zoomOff = false;
+  private screensOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -318,6 +320,7 @@ export class ConnectorStore {
     const kept = this.readFile();
     this.services = kept?.services ?? [];
     this.zoomOff = kept?.zoomOff === true;
+    this.screensOff = kept?.screensOff === true;
     this.settleCards();
     this.settlePress();
   }
@@ -349,18 +352,32 @@ export class ConnectorStore {
     this.save();
   }
 
+  /** Whether connected programs may see and guide the screens; on until the person turns it off (docs/screens.md, "The switch"). */
+  screensOn(): boolean {
+    this.takeEdits();
+    return !this.screensOff;
+  }
+
+  setScreensOn(on: boolean): void {
+    this.takeEdits();
+    if (this.screensOff !== on) return;
+    this.screensOff = !on;
+    this.save();
+  }
+
   /**
    * What the file holds, or undefined when it cannot be read whole, as
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
-  private readFile(): { services: Service[]; zoomOff: boolean } | undefined {
+  private readFile(): { services: Service[]; zoomOff: boolean; screensOff?: boolean } | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
       if (Array.isArray(kept.services))
         return {
           services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
           zoomOff: kept.zoomOff === true,
+          ...(typeof kept.screensOff === "boolean" ? { screensOff: kept.screensOff } : {}),
         };
     } catch {
       // Not JSON, which is kept like a file that holds no list of services.
@@ -378,8 +395,8 @@ export class ConnectorStore {
 
   /**
    * Takes what the captain or their agent wrote into the file since: a
-   * service's state, abilities, grants and a new limit, and a service it did
-   * not hold.
+   * service's state, abilities, grants and a new limit, a service it did not
+   * hold, and the screens switch when the copy names it.
    * Everything else stays as it is here, so an edit made from an older copy
    * loses no message or tag, a service the copy lacks is kept, and a client
    * keeps its limit. Every reader and every change of the list goes through
@@ -391,6 +408,7 @@ export class ConnectorStore {
     this.seen = version;
     const file = this.readFile();
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
+    this.screensOff = file?.screensOff ?? this.screensOff;
     for (const edited of file?.services ?? []) {
       const held = this.services.find((one) => one.name === edited.name);
       if (held?.project) continue;
@@ -465,6 +483,7 @@ export class ConnectorStore {
         version: 1,
         services: this.services.map(keptOf),
         ...(this.zoomOff ? { zoomOff: true } : {}),
+        ...(this.screensOff ? { screensOff: true } : {}),
       } satisfies Kept)}\n`,
       {
         mode: 0o600,

@@ -5010,7 +5010,7 @@
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
-    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ</string>
+    <string name="settingsConnectorAbilityScreens">Xem và thay đổi cách mỗi màn hình hiện thẻ, và phóng to hoặc thu nhỏ một cửa sổ</string>
     <string name="settingsConnectorAbilityTalk">Trò chuyện với thuyền phó và thủy thủ đoàn của bạn</string>
     <string name="settingsConnectorAnswerBase">Địa chỉ công khai dẫn tới máy tính này, nếu có</string>
     <string name="settingsConnectorAnswerCopied">Đã sao chép liên kết</string>
@@ -5068,6 +5068,8 @@
     <string name="settingsConnectorRefused">Không được phép</string>
     <string name="settingsConnectorRemove">Gỡ bỏ</string>
     <string name="settingsConnectorResume">Tiếp tục</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">Dịch vụ đã kết nối</string>
     <string name="settingsConnectorWaiting">Đang chờ bạn trả lời trên thẻ của nó</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

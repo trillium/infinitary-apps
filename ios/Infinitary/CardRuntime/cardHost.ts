@@ -1,6 +1,6 @@
 import { type Card, cardAnswersSchema, cardQuestionsSchema, isPlayableBody, splitSettleFacts, takesTaskFacts } from "../../../src/shared/cards";
 import { cardDataName, cardDataNames, demoSources, isReadableLogSource, logSources, playableSoundKind, soundSources, viewablePictures } from "../../../src/shared/cardPictures";
-import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
+import { ACTION_VALUE_MAX_BYTES, frameMessageSchema, type FramePicture, frameRequestSchema, type FrameAnswers } from "../../../src/shared/plugins/bridge";
 import { FRAME_SANDBOX, frameCsp } from "../../../src/shared/plugins/containment";
 import { buildFrameDocument, type FrameTheme } from "../../../src/shared/plugins/frameDocument";
 import { isSafeCardHref } from "../../../src/shared/linkify";
@@ -28,6 +28,7 @@ declare global {
       mount(input: Input): Promise<void>; collect(): Promise<FrameAnswers>; theme(value: FrameTheme, colorTheme?: PhoneColorTheme): void; ping(seq: number): void;
       annotate(state: Annotation): void; annotateSelection(): void; reveal(note: unknown): Promise<Revealed>;
       question(ask: QuestionAsk): Promise<Questioned>; questionKey(key: string, shift: boolean): void;
+      picture(number: number): Promise<NumberedSet>;
       expanded(index: number, state: string): void; textScale(value: number): void; pressMoved(): void;
       fill(answers: unknown): boolean;
       reads(value: CardReads): void; push(channel: string, payload: unknown): void; resync(): void;
@@ -75,6 +76,8 @@ type Revealed = { top: number; height: number } | "missing" | "unavailable";
 type QuestionAsk = { step: 1 | -1; unpicked: boolean; keyboard: boolean };
 /** Where a step went: the box of the question now marked, `end` past the last one, or `none` when the body asks none. */
 type Questioned = { top: number; height: number } | "end" | "none";
+/** The set a program's picture opens with and its place there, or null when the body has none of that number (docs/screens.md). */
+type NumberedSet = { index: number; pictures: FramePicture[] } | null;
 /** The phone's own stamp, which the bridge's reveal asks for, as the Mac's revision navigation writes its offer. */
 const OFFER = "phone";
 const native = (message: unknown) => window.webkit.messageHandlers.cardHost.postMessage(message);
@@ -94,6 +97,7 @@ let pointing = false;
 let selectionAsked = false;
 const reveals = new Map<number, (revealed: Revealed) => void>();
 const questionings = new Map<number, (questioned: Questioned) => void>();
+const numberings = new Map<number, (set: NumberedSet) => void>();
 const questioned = (message: { end?: boolean; top?: number; height?: number }): Questioned =>
   message.end === true ? "end" : message.top === undefined || message.height === undefined ? "none" : { top: message.top, height: message.height };
 /** The captain's own press in the body, as a picture's viewer asks: only then does a link, draft or key leave it. */
@@ -197,6 +201,15 @@ window.addEventListener("message", (event: MessageEvent) => {
       // nothing from a tap, only when its own script asks (`inf.picture`).
       const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
       if (set) void native({ type: "image", ...set }).catch(() => {});
+      break;
+    }
+    // The set of the picture native code named, filtered as a tap on it is; no tap is asked of the captain for it.
+    case "picture-set": {
+      const done = numberings.get(message.seq);
+      if (!done) break;
+      numberings.delete(message.seq);
+      done((message.index !== undefined && message.pictures
+        && viewablePictures(message.index, message.pictures, !isPlayableBody(input.body))) || null);
       break;
     }
     case "expand":
@@ -378,6 +391,15 @@ window.phoneCard = {
   // A push from the computer, or a reload of what the phone held, which the card's live reads read again on.
   push(channel, payload) { reads.push(channel, payload); },
   resync() { reads.resync(); },
+  picture(number) {
+    if (!documentID) return Promise.resolve(null);
+    const seq = ++next;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { numberings.delete(seq); resolve(null); }, 3000);
+      numberings.set(seq, (set) => { clearTimeout(timer); resolve(set); });
+      send({ type: "picture", document: documentID, seq, number });
+    });
+  },
   expanded(index, state) {
     if (documentID && !input.expanded && typeof state === "string") send({ type: "expanded", document: documentID, index, state });
   },

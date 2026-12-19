@@ -57,6 +57,7 @@ import {
   PROTOCOL_VERSION,
   VIEW_FLOOR,
 } from "@shared/ipc";
+import type { ScreenShow } from "@shared/screens";
 import { HOME_GOODBYE_LIVE, HOME_ROUTES_LIVE } from "@shared/standby";
 import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import { WebSocket, WebSocketServer } from "ws";
@@ -87,6 +88,7 @@ import {
   PLAN_STEPS_IN_BODY,
   pastCardFor,
   REQUIRED_BUILD_NAMES,
+  SCREEN_VIEW_CHANGE,
   SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
@@ -548,7 +550,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             : channel === DRAFTS_CHANNEL
               ? (client: Client) => client.drafts
               : channel === SCREENS_CHANNEL
-                ? (client: Client) => client.screens
+                ? (client: Client) =>
+                    (payload as ScreenShow).view ? client.screenViews : client.screens
                 : null;
       if (unnumbered) {
         try {
@@ -731,6 +734,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.readings = unnumberedFor(hello, COMPUTER_READINGS_LIVE);
       client.drafts = listsChange(hello.changes, CARD_DRAFTS_CHANGE) ? "live" : "none";
       client.screens = listsChange(hello.changes, SCREENS_CHANGE) ? "live" : "none";
+      client.screenViews = listsChange(hello.changes, SCREEN_VIEW_CHANGE) ? "live" : "none";
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);
       // A view changes things across majors its floor allows; work only on this home's own.
@@ -1038,6 +1042,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         readings: "none",
         drafts: "none",
         screens: "none",
+        screenViews: "none",
         access: "read",
         closing: false,
         out: new Outbox(ws, pacing),

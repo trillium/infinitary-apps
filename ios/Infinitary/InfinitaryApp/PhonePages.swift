@@ -74,9 +74,10 @@ extension PhoneLayout {
 
     /// The captain's pick "Maximize card, as on the Mac": the card takes the window wherever a side panel shares it with
     /// Home, while one shows and the choice is on; with no card, or one column, the layout is as before. Home waiting
-    /// under the keyboard for a panel's field keeps the split, so the field the person types in stays in sight.
-    static func maximized(_ pages: Pages, chosen: Bool, cardShown: Bool) -> Bool {
-        chosen && cardShown && pages != .column && !pages.homeWaits
+    /// under the keyboard for a panel's field keeps the split, so the field the person types in stays in sight. A size a
+    /// program asked for (docs/screens.md) wins over the choice, and in one column gives the card the message box's room.
+    static func maximized(_ pages: Pages, chosen: Bool, asked: Bool? = nil, cardShown: Bool) -> Bool {
+        (asked ?? (chosen && pages != .column)) && cardShown && !pages.homeWaits
     }
 
     /// The captain's Approve and build on comfortable Apple Pencil input: with a Pencil in hand and the switch on, the

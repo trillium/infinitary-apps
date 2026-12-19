@@ -1,15 +1,20 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
+import type { CardView } from "../../src/shared/screens";
+import { harbourChart } from "../helpers/harbourChart";
 import { scratchDir } from "../helpers/scratchDirs";
+import { seedCardMediaDirectory } from "./cardFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
+import { atRest } from "./layout";
+import { windowShot } from "./pictures";
 import { settingsSection } from "./settings";
 import { expectNoCard, showCard, shownCard, shownCardFrame, shownEntry } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
@@ -24,10 +29,15 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   front and that card's choices; `show_card` brings the other card to the
  *   front of this window; `choose` draws the pressed choice on the window's
  *   button before the card leaves; a window that goes leaves the list.
+ *   `screens` says how the window views its card (its size, how far down it
+ *   is, the picture open over the window) as the person changes it, and
+ *   `show_card` sets the same; the switch in Settings starts on, and turned
+ *   off refuses both until it is on again.
  * - Also walked: the connect card lists the screens ability.
  * - Not walked here: a phone's screen (the phone journey's Screens part), and
- *   the refusals and the ability's gate (src/core/connector/connectorScreens.test.ts).
- * - Data: two seeded decisions, each with its own buttons.
+ *   the ability's gate and an older screen (src/core/connector/connectorScreens.test.ts).
+ * - Data: two seeded decisions, each with its own buttons, and a long chart
+ *   card with three pictures kept as the host keeps a card's pictures.
  * - Completion signal: the tools' answers read from the shell, and the stage.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: none; the link goes into a scratch folder through
@@ -107,11 +117,41 @@ async function tool(line: string, name: string, args: object): Promise<unknown> 
   return JSON.parse(result.content[0]?.text ?? "null");
 }
 
+/** Links the command, connects the service and allows what it asked; returns the line a program runs. */
+async function connect(app: ElectronApplication, page: Page, linkDir: string): Promise<string> {
+  // Link the command the way Settings does: the inbox's own link button.
+  await runFromSearch(app, page, "settings.integrations");
+  const integrations = settingsSection(page, "integrations");
+  const toggle = integrations.getByRole("switch", { name: INBOX_WORDS.toggle });
+  await focusOn(toggle);
+  await pressKey(toggle, "Space");
+  const link = integrations.getByRole("button", { name: INBOX_WORDS.link });
+  await focusOn(link);
+  await pressKey(link, "Enter");
+  await expect.poll(() => existsSync(join(linkDir, INFINITARY_COMMAND))).toBe(true);
+  const line = (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
+  await pressKey(page.locator("body"), "Escape");
+
+  // The service's first call raises its connect card; the captain allows what it asked.
+  await rpc(line, "tools/list", {});
+  const asked = m.settingsConnectorCardTitle({ service: SERVICE });
+  await showCard(page, asked);
+  await expect(shownCardFrame(page).getByText(m.settingsConnectorAbilityScreens())).toBeVisible();
+  const allow = shownEntry(page).getByRole("button", {
+    name: m.settingsConnectorCardAllow(),
+    exact: true,
+  });
+  await pressKey(allow, "Enter");
+  await expectNoCard(page, asked);
+  return line;
+}
+
 type ScreenRow = {
   screen: string;
   kind: string;
   visible: boolean;
   card: { id: string; version: string; actions: { id: string; label: string }[] } | null;
+  view?: CardView | null;
 };
 
 test("a program reads the window's front card, brings another to the front and its press is drawn", async () => {
@@ -134,30 +174,7 @@ test("a program reads the window's front card, brings another to the front and i
   const { app, page } = launched;
   await expect(shownCard(page, RELEASE.title).or(shownCard(page, DEPLOY.title))).toBeVisible();
 
-  // Link the command the way Settings does: the inbox's own link button.
-  await runFromSearch(app, page, "settings.integrations");
-  const integrations = settingsSection(page, "integrations");
-  const toggle = integrations.getByRole("switch", { name: INBOX_WORDS.toggle });
-  await focusOn(toggle);
-  await pressKey(toggle, "Space");
-  const link = integrations.getByRole("button", { name: INBOX_WORDS.link });
-  await focusOn(link);
-  await pressKey(link, "Enter");
-  await expect.poll(() => existsSync(join(linkDir, INFINITARY_COMMAND))).toBe(true);
-  const line = (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
-  await pressKey(page.locator("body"), "Escape");
-
-  // The service's first call raises its connect card; the captain allows what it asked.
-  await rpc(line, "tools/list", {});
-  const connect = m.settingsConnectorCardTitle({ service: SERVICE });
-  await showCard(page, connect);
-  await expect(shownCardFrame(page).getByText(m.settingsConnectorAbilityScreens())).toBeVisible();
-  const allow = shownEntry(page).getByRole("button", {
-    name: m.settingsConnectorCardAllow(),
-    exact: true,
-  });
-  await pressKey(allow, "Enter");
-  await expectNoCard(page, connect);
+  const line = await connect(app, page, linkDir);
   const listed = await rpc(line, "tools/list", {});
   const names = (listed.result as { tools: { name: string }[] }).tools.map((one) => one.name);
   expect(names).toEqual(expect.arrayContaining(["screens", "show_card"]));
@@ -215,4 +232,174 @@ test("a program reads the window's front card, brings another to the front and i
       { timeout: 15_000 },
     )
     .toEqual([false]);
+});
+
+const CHART_ID = "card-harbour-chart";
+const CHART_TASK = "harbour-task";
+
+/**
+ * The ask: "is it maximized? Is it not maximized? ... are you 50% down the
+ * card? Are you looking at the card and have a image maximized? All that
+ * information should be in there", and "the ability to like control the
+ * position of the card on the screen".
+ */
+test("a program reads and sets how the window views its card, until the person turns that off", async () => {
+  test.setTimeout(240_000);
+  const userDataDir = scratchDir("infinitary-connector-views-");
+  const db = openDatabase(userDataDir);
+  try {
+    const store = new CardStore(db);
+    store.upsert({
+      ...harbourChart(seedCardMediaDirectory(userDataDir, CHART_TASK), CHART_TASK),
+      id: CHART_ID,
+      author: "firstmate",
+      meta: "firstmate",
+      status: "ready",
+      priority: 20,
+      createdAt: 1_797_000_000_000,
+    });
+    store.upsert(DEPLOY);
+  } finally {
+    db.close();
+  }
+  const linkDir = scratchDir("infinitary-connector-views-link-");
+  const env = { INFINITARY_INBOX_LINK_DIR: linkDir };
+  launched = await launchApp({ userDataDir, withMockProvider: true, env });
+  let { app, page } = launched;
+  const line = await connect(app, page, linkDir);
+  const CHART = "Read the harbour chart";
+  const entry = () => shownEntry(page);
+  const body = () => entry().locator("[data-card-body]");
+  const opened = () => page.getByRole("dialog", { name: `Pictures from ${CHART}` });
+  const row = async () => {
+    const read = (await tool(line, "screens", {})) as { screens: ScreenRow[] };
+    expect(read.screens).toHaveLength(1);
+    return read.screens[0] as ScreenRow;
+  };
+  const view = async () => {
+    const { card, view: now } = await row();
+    return { card: card?.id ?? null, view: now };
+  };
+  /** How far down the window itself stands, read off its scroller: 0 at the top, 1 at the end. */
+  const stands = () =>
+    body().evaluate((at) => at.scrollTop / Math.max(1, at.scrollHeight - at.clientHeight));
+  const show = (args: object) =>
+    row().then(({ screen }) => tool(line, "show_card", { screen, ...args }));
+
+  // The person reads the card, and the program reads each move.
+  await showCard(page, CHART);
+  await expect
+    .poll(view)
+    .toEqual({ card: CHART_ID, view: { maximized: false, scroll: 0, open: null } });
+  await body().hover();
+  const halfway = await body().evaluate((at) => (at.scrollHeight - at.clientHeight) / 2);
+  await page.mouse.wheel(0, halfway);
+  await expect.poll(stands).toBeCloseTo(0.5, 2);
+  await expect
+    .poll(view)
+    .toEqual({ card: CHART_ID, view: { maximized: false, scroll: 0.5, open: null } });
+  await pressKey(entry().locator('[data-card-size-toggle="maximize"]'), "Enter");
+  await expect.poll(async () => (await view()).view?.maximized).toBe(true);
+  await pressKey(entry().locator('[data-card-size-toggle="restore"]'), "Enter");
+  await expect.poll(async () => (await view()).view?.maximized).toBe(false);
+
+  const second = shownCardFrame(page).getByAltText("Survey of the outer buoy");
+  await second.scrollIntoViewIfNeeded();
+  await second.click();
+  await expect(opened()).toBeVisible();
+  const open = async () => (await view()).view?.open;
+  await expect.poll(open).toEqual({ kind: "picture", number: 2, of: 3 });
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(open).toEqual({ kind: "picture", number: 3, of: 3 });
+  await page.keyboard.press("Escape");
+  await expect(opened()).toHaveCount(0);
+  await expect.poll(open).toBeNull();
+
+  // A card that fits whole has no place to say.
+  await showCard(page, DEPLOY.title);
+  await expect
+    .poll(view)
+    .toEqual({ card: DEPLOY.id, view: { maximized: false, scroll: null, open: null } });
+
+  // The program guides the window: another card to its front, maximized, halfway down, its second picture open.
+  const guided = { maximized: true, scroll: 0.5, open: { kind: "picture", number: 2, of: 3 } };
+  expect(await show({ card: CHART_ID, maximized: true, scroll: 0.5, picture: 2 })).toMatchObject({
+    card: CHART_ID,
+    shown: "yes",
+    view: guided,
+  });
+  await expect(shownCard(page, CHART)).toBeVisible();
+  await expect(page.locator("[data-card-layer][data-card-maximized]")).toBeVisible();
+  expect(await stands()).toBeCloseTo(0.5, 1);
+  await expect(opened().locator("[data-picture-caption]")).toContainText(
+    "Survey of the outer buoy",
+  );
+  // The person can mark a note on it, as on one they opened.
+  const pointAt = m.cardNotePointAt();
+  await expect(opened().getByRole("button", { name: pointAt, exact: true })).toBeVisible();
+  await atRest(opened());
+  // The fade's last frame is drawn after its end is told.
+  await page.evaluate(
+    () => new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn))),
+  );
+  await windowShot(page, test.info().outputPath("window-guided.png"));
+  // One ask alone leaves the rest, and a number the card does not have opens nothing.
+  expect(await show({ card: CHART_ID, picture: 3 })).toMatchObject({
+    shown: "yes",
+    view: { ...guided, open: { kind: "picture", number: 3, of: 3 } },
+  });
+  await expect(opened().locator("[data-picture-caption]")).toContainText(
+    "Survey of the inner quay",
+  );
+  expect(await show({ card: CHART_ID, picture: null })).toMatchObject({
+    shown: "yes",
+    view: { ...guided, open: null },
+  });
+  await expect(opened()).toHaveCount(0);
+  expect(await show({ card: CHART_ID, picture: 9 })).toMatchObject({
+    shown: "not yet",
+    view: { ...guided, open: null },
+  });
+  expect(await show({ card: CHART_ID, scroll: 1, maximized: false })).toMatchObject({
+    shown: "yes",
+    view: { maximized: false, scroll: 1, open: null },
+  });
+  await expect(page.locator("[data-card-layer][data-card-maximized]")).toHaveCount(0);
+  expect(await stands()).toBeCloseTo(1, 1);
+
+  // The person's switch over it all starts on; off, both tools say where it is.
+  const screensSwitch = () =>
+    settingsSection(page, "integrations").getByRole("switch", {
+      name: m.settingsConnectorScreens(),
+    });
+  const refusal = async (name: string, args: object) => {
+    const out = await rpc(line, "tools/call", { name, arguments: args });
+    const result = out.result as { isError?: boolean; content: { text: string }[] };
+    expect(result.isError).toBe(true);
+    return result.content[0]?.text ?? "";
+  };
+  const { screen } = await row();
+  await runFromSearch(app, page, "settings.integrations");
+  await expect(screensSwitch()).toBeChecked();
+  await focusOn(screensSwitch());
+  await pressKey(screensSwitch(), "Space");
+  await expect(screensSwitch()).not.toBeChecked();
+  const off = "Let programs see and guide your screens is off in Infinitary's Settings";
+  expect(await refusal("screens", {})).toContain(off);
+  expect(await refusal("show_card", { screen, card: CHART_ID })).toContain(off);
+  await pressKey(screensSwitch(), "Space");
+  await expect(screensSwitch()).toBeChecked();
+  expect(await show({ card: CHART_ID, scroll: 0 })).toMatchObject({ shown: "yes" });
+  await runFromSearch(app, page, "settings.integrations");
+  await focusOn(screensSwitch());
+  await pressKey(screensSwitch(), "Space");
+  await expect(screensSwitch()).not.toBeChecked();
+
+  // Turned off, it stays off when Infinitary starts again.
+  await launched.close();
+  launched = await launchApp({ userDataDir, withMockProvider: true, env });
+  ({ app, page } = launched);
+  await runFromSearch(app, page, "settings.integrations");
+  await expect(screensSwitch()).not.toBeChecked();
+  expect(await refusal("screens", {})).toContain(off);
 });

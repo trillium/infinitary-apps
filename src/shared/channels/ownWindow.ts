@@ -102,8 +102,10 @@ export const ownWindowChannels = {
    * What a connected program's press opens, for the window on the first
    * mate's own computer to do as it does for the captain's click, or null to
    * ask whether a window is there to do it (docs/connector.md, "Consents").
-   * Only the core asks it, by `inf:view:ask`, of a window whose hello lists
-   * `connector-every-button`. The effect can carry a card page's private
+   * The first mate asks it too, of the one window the captain's words came
+   * from, to run a card's own arrival on those words (docs/orchestrator-contract.md,
+   * "Your words"). Only the core asks it, by `inf:view:ask`, of a window whose
+   * hello lists `connector-every-button`. The effect can carry a card page's private
    * address, so no answer repeats it.
    */
   "inf:window:open": {

@@ -1,6 +1,8 @@
 import { type FoldedInto16, hasSince16 } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import {
+  ALLOW_EVERYTHING_CHANGE,
+  ALLOW_EVERYTHING_UNREAD,
   AMBIENT_AWAY,
   AMBIENT_MUSIC,
   AMBIENT_OWN_STYLES,
@@ -10,7 +12,10 @@ import {
   ANDROID_SYSTEM,
   ANSWER_PAGE_CHANGE,
   ANSWER_PAGE_UNREAD,
+  ASK_ON_REFUSAL_CHANGE,
+  ASK_ON_REFUSAL_UNREAD,
   CARD_VIEW,
+  CHOICE_LEAVES_AT_ONCE,
   CLIENT_PROJECT_CHANGE,
   CLIENT_PROJECT_UNREAD,
   COLOR_THEME,
@@ -127,6 +132,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CARD_VIEW) ? [] : ["cardView"]),
     ...(listsChange(hello.changes, SIDE_BY_SIDE_VIEWS) ? [] : ["sideBySideViews"]),
     ...(listsChange(hello.changes, NEW_OPENS_CARDS) ? [] : ["newOpensCards"]),
+    ...(listsChange(hello.changes, CHOICE_LEAVES_AT_ONCE) ? [] : ["choiceLeavesAtOnce"]),
     ...(listsChange(hello.changes, TASK_KEY_NAMES) ? [] : ["taskKeyNames"]),
     ...(listsChange(hello.changes, SMALLER_SIZES) ? [] : [SIZES_BELOW_100]),
     ...(listsChange(hello.changes, COLOR_THEME) ? [] : ["colorTheme"]),
@@ -178,6 +184,10 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
     // A client's answer page, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, ANSWER_PAGE_CHANGE) ? [] : [ANSWER_PAGE_UNREAD]),
+    // A service's switch for the press card, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ASK_ON_REFUSAL_CHANGE) ? [] : [ASK_ON_REFUSAL_UNREAD]),
+    // A service's Allow everything switch, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
   ];

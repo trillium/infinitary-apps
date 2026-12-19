@@ -48,6 +48,8 @@ export const CARD_VIEW = contractChange("card-view");
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 /** "N new" beside the count of cards opening the new cards, in the look (`new-opens-cards.md`). */
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
+/** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
+export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
@@ -182,6 +184,18 @@ export const ANSWER_PAGE_CHANGE = contractChange("connector-answer-page");
 
 /** What `unreadLook` names for a view that cannot read a service's `answerLink`. */
 export const ANSWER_PAGE_UNREAD = "answerPage";
+
+/** The switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
+export const ASK_ON_REFUSAL_CHANGE = contractChange("connector-ask-on-refusal");
+
+/** What `unreadLook` names for a view that cannot read a service's `asks`. */
+export const ASK_ON_REFUSAL_UNREAD = "askOnRefusal";
+
+/** The switch for Allow everything (`connector-allow-everything.md`). */
+export const ALLOW_EVERYTHING_CHANGE = contractChange("connector-allow-everything");
+
+/** What `unreadLook` names for a view that cannot read a service's `everything`. */
+export const ALLOW_EVERYTHING_UNREAD = "allowEverything";
 
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
@@ -438,7 +452,9 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
             unread.includes(EVERY_BUTTON_UNREAD) ||
             unread.includes(OWN_CHOICES_UNREAD) ||
             unread.includes(CLIENT_PROJECT_UNREAD) ||
-            unread.includes(ANSWER_PAGE_UNREAD)
+            unread.includes(ANSWER_PAGE_UNREAD) ||
+            unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+            unread.includes(ALLOW_EVERYTHING_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       return unread.includes("signInAttempt") && listed.signingIn
@@ -511,7 +527,9 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes(EVERY_BUTTON_UNREAD) ||
       unread.includes(OWN_CHOICES_UNREAD) ||
       unread.includes(CLIENT_PROJECT_UNREAD) ||
-      unread.includes(ANSWER_PAGE_UNREAD))
+      unread.includes(ANSWER_PAGE_UNREAD) ||
+      unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+      unread.includes(ALLOW_EVERYTHING_UNREAD))
   );
 }
 
@@ -519,7 +537,7 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
  * The connected services as a view before `screens.md`, `window-run-screens.md`,
  * `connector-client-project.md`, `connector-answer-page.md`,
  * `connector-every-button.md` or `connector-admin.md` reads them: with no
- * `screens` or `commands` ability, no `project`, no `answerLink`, and no newer
+ * `screens` or `commands` ability, no `project`, no `answerLink`, no `asks`, no `everything`, and no newer
  * consent or kept pick of one, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(
@@ -533,6 +551,8 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
       const dropped = [
         ...(unread.includes(CLIENT_PROJECT_UNREAD) ? ["project"] : []),
         ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
+        ...(unread.includes(ASK_ON_REFUSAL_UNREAD) ? ["asks"] : []),
+        ...(unread.includes(ALLOW_EVERYTHING_UNREAD) ? ["everything"] : []),
       ];
       const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
       const { abilities, grants, picks } = kept as {

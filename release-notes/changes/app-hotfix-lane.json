@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-hotfix-lane",
+      "reason": "Repo rule for the fork only: scripts/app-hotfix.sh builds a reviewed outage fix onto a Mac's running commit and installs it beside, and docs/rebuild.md describes the lane; it changes nothing in the app a person opens."
+    }
+  ]
+}

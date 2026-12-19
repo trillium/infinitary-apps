@@ -64,6 +64,7 @@ import { SignInRequiredError, signInRefusal } from "./forge";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
+import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -1211,7 +1212,20 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:dictation", services.settings.getDictation());
       return services.settings.getDictation();
     },
+    // Settings → Keyboard's Cursorless group: the switch and its hat rows are
+    // pushed whole, so every window draws the same hats at once (docs/hats.md).
+    "inf:settings:hats:get": () => services.settings.getHats(),
+    "inf:settings:hats:set": (setting) => {
+      services.settings.setHats(setting);
+      emit("inf:settings:hats", services.settings.getHats());
+      return services.settings.getHats();
+    },
     ...plainSettingsChannels(services),
+    "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
+    "inf:settings:words-act:set": (enabled) => {
+      services.settings.setWordsActLikeClicks(enabled);
+      return services.settings.getWordsActLikeClicks();
+    },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {
@@ -1388,6 +1402,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),
+
+    "inf:log-links:list": () => services.logLinks.view(host.webViewPage?.() ?? null),
+    "inf:log-links:change": (change) =>
+      changeLogLinks(services.logLinks, host.webViewPage?.() ?? null, change),
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 

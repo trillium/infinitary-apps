@@ -27,7 +27,9 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "de67d075fc8d28fd"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -369,10 +371,13 @@ Até você responder, toda chamada dele é recusada, e **Agora não** o mantém 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
 Um programa com permissão para responder cartões pressiona os botões de um cartão e responde às perguntas dele como o seu clique na janela faria: o botão padrão espera cada resposta obrigatória, e um cartão que mudou desde que o programa o leu é recusado, com o cartão como está agora.
 Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que precisa de você em pessoa.
-Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
+Assim que um programa se conecta, **Serviços conectados** é a primeira caixa da página. Ali, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
+O Infinitary também pergunta em um cartão quando um botão é recusado a um programa: **Permitir este tipo** adiciona os consentimentos que faltam, **Permitir tudo** deixa o programa pressionar todo botão, agora e depois, inclusive Mesclar e gastos, e **Agora não** não muda nada e não pergunta de novo sobre esse botão. O programa pressiona de novo quando você permite.
+Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
+Cada programa também tem um interruptor **Permitir tudo**. Ligado, cada capacidade e consentimento conta como permitido, inclusive os tipos adicionados depois, e as marcas avulsas aparecem cobertas; desligado, suas próprias marcas voltam a valer como você as deixou. Cada mudança que você ou um programa administrador fizer numa capacidade, num consentimento ou no interruptor deixa uma linha em Atividade com o nome do programa e o que mudou.
 Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
 **Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
 Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.
@@ -395,6 +400,14 @@ Escolha **Sem limite** para remover a restrição.
 Na linha **Página de respostas** de um cliente, aperte **Criar link** para colocar a página no ar e copiar o endereço; digite antes um endereço público se um proxy ficar na frente deste computador.
 Quem tiver o link vê os cartões abertos desse projeto e pode apertar os botões deles, cada um marcado **De** com o nome do cliente; um botão que precisa de um dos seus consentimentos continua só seu.
 **Copiar link** copia o mesmo endereço de novo, **Novo link** o substitui e encerra o anterior, e **Encerrar link** fecha a página.
+
+## Links de log {#log-links}
+
+Os **Links de log**, na mesma lista, deixam outro dispositivo ler o log do seu imediato em um navegador.
+Pressione **Novo link de log**, dê um nome ao dispositivo e o link é copiado uma única vez: abra-o nesse dispositivo, dentro do seu tailnet, com a visualização web ligada.
+A página mostra a conversa do seu imediato e o log do host, o mais recente embaixo, com um filtro; `1` ou `2` troca de aba, `/` filtra e `End` vai para a linha mais recente.
+**Encerrar link** para esse dispositivo na hora, e um dispositivo cujo link foi encerrado não recebe mais nada.
+As credenciais ficam ocultas, mas suas próprias palavras, cartões e caminhos aparecem; crie um link só para um dispositivo em que você confia.
 
 ## Sites privados {#private-sites}
 

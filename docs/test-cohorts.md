@@ -389,6 +389,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/claude/claudeTimedWait.live.test.ts` | the installed Claude client on the machine's own login under a real crew supervisor, a crewmate waiting by its check-back (accepted between 5 and 15 minutes) while the idle-client job lets its client go, until the gate sweep's steer; it refuses a third turn, and the client's own model-turn limit holds each turn to 4 requests (opt-in, `INFINITARY_CLAUDE_TIMED_WAIT_LIVE=1`) | 30 min opt-in |
 | `src/core/core.settings.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.settings.trail.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 20 s on adding three MCP servers (Linux fastest 3.567 s, three child starts) |
+| `src/core/core.wordsAuthority.test.ts` | the whole core: a booted core and the first mate's app tools driven on cited words | 60 s on its boot |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projectAccountChoices.integration.test.ts` | real project setup and account storage, with disposable local Git repositories | 60 s, including boot |
@@ -424,6 +425,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
 | `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
+| `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
 | `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |
 | `tests/saved-data-facts.test.ts` | node, git and better-sqlite3 on a scratch repository and data folder | 5 s default |
 | `tests/mockClaudeClient.test.ts` | the e2e Claude stub and a recording client, a shell | 5 s default |

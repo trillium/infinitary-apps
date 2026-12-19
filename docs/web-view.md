@@ -62,6 +62,10 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.
   The socket's upgrade must carry an `Origin` equal to `http://<its own Host>`; any other request that carries an `Origin` must carry that one.
 - **At most eight pages** at once.
+- **A page that stops reading is let go.**
+  A page in a computer gone to sleep, or in a tab the browser froze, stays connected while everything sent to it waits in this Mac's own process.
+  Once more than 32 MiB of pushes wait for one page, the server drops its connection, as the home's connection does for a device (`docs/connection.md`, close code 4408); the page reloads when it is back ("How it is built").
+  Answers do not count, so a page on a slow link keeps its connection while it reads the large pictures sent with a message.
 - **What a page may ask.**
   A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
@@ -118,7 +122,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **A task record's action bar wraps whole buttons.**
   Drop task, Close as done and Show the card, or Continue or Start, are wider together than a record at 402 px, so the bar keeps Drop task at its left edge and moves Close as done down with the next step to the right edge of a line of their own, inside the card (`RecordPaneFooter`, design skill `components/cards/TaskRecord.prompt.md`).
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/record-head-phone.test.tsx` a task record's head, `tests/browser/record-find-phone.test.tsx` the find field in a task's record and Crewmate tab, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/record-bar-phone.test.tsx` a task record's action bar, `tests/browser/project-focus-phone.test.tsx` the open project row, `tests/browser/project-focus-long-menu.test.tsx` its +N pill's menu of more projects than the page's height holds, `tests/browser/card-list-room.test.tsx` a long card list with its put-aside fold open staying above the pager there and in the smallest window, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest on a page whose device answers no fine pointer and no hover.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/record-head-phone.test.tsx` a task record's head, `tests/browser/record-find-phone.test.tsx` the find field in a task's record and Crewmate tab, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/record-bar-phone.test.tsx` a task record's action bar, `tests/browser/project-focus-phone.test.tsx`, `project-focus-phone-aside.test.tsx` and `project-focus-phone-direction.test.tsx` the open project row, `tests/browser/project-focus-long-menu.test.tsx` its +N pill's menu of more projects than the page's height holds, `tests/browser/card-list-room.test.tsx` a long card list with its put-aside fold open staying above the pager there and in the smallest window, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest on a page whose device answers no fine pointer and no hover.
 
 ## The project focus
 
@@ -161,6 +165,29 @@ To read them, send the run's token as a bearer:
 `?limit=n` bounds it (100 by default, 500 at most).
 `?refresh=1` first asks every open page, with a `logs-wanted` frame, to send again what it still holds, and waits under a second, so a line the rate limit dropped can still be read.
 It answers `401` without the token, and sets no CORS header, so a page of another site cannot read it.
+
+## The log page
+
+`/log` on the same listener shows the first mate's conversation and the host log to a device the person has made a log link for, so the fork's own log reads in a browser (`docs/dev-observe.md`).
+It answers only while the web view is on, behind the same peer, Host and Origin checks as every other route, and takes `GET` only (`405` otherwise).
+
+- **The link.**
+  Settings, Integrations, Log links lists each device with when its link was made and last read, and **End link**; **New log link** names a device (40 characters at most) and copies `http://<computer>:<port>/log#key=<key>` once.
+  The computer that keeps the links builds the whole address from its own web view (`HostCapabilities.webViewPage`, `changeLogLinks`), so a link made from any window, a paired view or a home window showing another kept first mate opens on the computer that holds it; with that web view off the section says so and makes no link.
+  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
+  A link comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
+- **The page.**
+  `/log` is a static page (`src/renderer/src/logPage`, built as `log.html`) with Conversation and Host log tabs, a filter, the newest line at the bottom and a Live dot; keys `1`, `2`, `/` and `End`.
+  It keeps the key in that browser's local storage, removes it from the address bar and sends it only as `Authorization: Bearer <key>`; a `401` makes it forget the key.
+- **The reads.**
+  `/log/api/conversation` (`before` cursor, `limit` up to 500, 200 by default) answers the newest entries of the first mate's conversation through `ObserveService`'s detail read, with its parsers and redaction, polled every 2 seconds while the tab is visible; the page redraws its rows only when an answer differs from what it shows, so a selection or a find-in-page highlight stays.
+  `/log/api/host` (`lines` up to 5,000, `timing` 0 or 1) reads the end of the run's log, at most 2 MiB: the file the login agent names, else the session agent's, else the data folder's `run.log` (`runLogFile`).
+  When there is no file, or it cannot be read, the answer says so as a typed note (`no-file`, `unreadable`) and the page draws it in the browser's language.
+  Lines are cut at 2,000 characters, `[ticker]` timing lines are hidden unless `timing=1`, and each goes through `redactObserveText` and `redactLogText`.
+- **Refusals.**
+  No key, a wrong key and an ended key all get the same `401`; no response sets a CORS header, and every response is `Cache-Control: no-store`.
+- The redaction hides credentials and the system prompt and keeps the person's own words, card text, task titles and paths, so a link is the privacy boundary: make one only for a device that may read all of it.
+  The page never touches Tailscale Serve or Funnel; it is reachable where the web view is.
 
 ## Commands
 
@@ -207,6 +234,7 @@ A sign-in that sends the person to a provider's page works from a phone's browse
 - A sign-in whose page sends the browser back to the Mac's own loopback address, such as Google's, from a page.
 - Tasks, Activity and the other panels at a phone's width: they draw in no browser (below).
 - Plugin panels and card frames, which draw in the `app-frame:` scheme a browser lacks; the page logs a warning for each (`"Activity" could not be mounted`).
+- Cursorless hats: the page answers the key recording with a bare answer and never sends the keys back, so no hat could be named; it draws none and refuses Show or hide hats and Take a word by its hat in words (`docs/hats.md`).
 - The window's own keys, system file pickers (the presses above say so), dropped file paths, voice and notifications.
 - The task browser's pictures reach a page through the same viewer a window uses but were not exercised in a browser.
 - TLS: the traffic is plain HTTP, so use it on loopback or a private network such as a tailnet, which encrypts it.

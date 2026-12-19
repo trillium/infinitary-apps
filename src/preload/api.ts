@@ -474,9 +474,11 @@ export function createApi(
       snooze: (cardId, request) => invoke("inf:cards:snooze", cardId, request),
       close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
-        value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
+        readableRequest("inf:cards:note-done", () =>
+          value
+            ? invoke("inf:cards:note-done", cardId, submission, value)
+            : invoke("inf:cards:note-done", cardId, submission),
+        ),
       onCards: (listener) => subscribe("inf:cards", listener),
       seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
@@ -635,6 +637,11 @@ export function createApi(
         readableRequest("inf:settings:dictation:set", () =>
           invoke("inf:settings:dictation:set", setting),
         ),
+      onHats: (listener) => subscribe("inf:settings:hats", listener),
+      getHats: () =>
+        readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
+      setHats: (setting) =>
+        readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
@@ -667,6 +674,11 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getWordsAct: () => invoke("inf:settings:words-act:get"),
+      setWordsAct: (enabled) =>
+        readableRequest("inf:settings:words-act:set", () =>
+          invoke("inf:settings:words-act:set", enabled),
+        ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("inf:settings:notifications:set", () =>
@@ -1070,6 +1082,8 @@ export function createApi(
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)
           : invoke("inf:connector:answer-link", name, how, base),
+      logLinks: () => invoke("inf:log-links:list"),
+      changeLogLinks: (change) => invoke("inf:log-links:change", change),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

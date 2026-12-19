@@ -1232,6 +1232,10 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsTake		
+commandHatsTakeWords		
+commandHatsToggle		
+commandHatsToggleWords		
 commandHomeUpdate		
 commandHomeUpdateWords		
 commandMessageDeleteToLineEnd		
@@ -1888,6 +1892,12 @@ feedComputerOutOfReach	here,name,projects
 feedComputerSignedIn	provider,who	
 feedComputerWorkOff	name,where	
 feedComputerWorkOn	name,where	
+feedConnectorAllowedEverything	service	
+feedConnectorAllowedKinds	kinds,service	
+feedConnectorEverythingOff	service	
+feedConnectorGave	names,service	
+feedConnectorGaveTook	added,removed,service	
+feedConnectorTook	names,service	
 feedContainerFinished		
 feedContainerStopped		
 feedCrewActionsAskFirst		
@@ -2059,6 +2069,39 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+hatsActionBring		
+hatsActionChange		
+hatsActionChuck		
+hatsActionCopy		
+hatsActionFollow		
+hatsActionPoint		
+hatsActionTake		
+hatsColorBlue		
+hatsColorGreen		
+hatsColorPink		
+hatsColorRed		
+hatsColorUserColor1		
+hatsColorUserColor2		
+hatsColorUserColor3		
+hatsColorUserColor4		
+hatsColorYellow		
+hatsCopyFailed		
+hatsModeLine	action	
+hatsNoHat	keys	
+hatsNoTextBox		
+hatsNotEditable		
+hatsNothingToFollow		
+hatsShapeBolt		
+hatsShapeCrosshairs		
+hatsShapeCurve		
+hatsShapeEx		
+hatsShapeEye		
+hatsShapeFox		
+hatsShapeFrame		
+hatsShapeHole		
+hatsShapePlay		
+hatsShapeWing		
+hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -2743,6 +2786,7 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeCardSize		
+panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewGrouping		
@@ -2763,6 +2807,7 @@ panelChangeDictation
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
+panelChangeHats		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -3949,11 +3994,14 @@ refuseBrowserTabCannotBeFound
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
+refuseCursorlessIsOff		
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
+refuseHatsAreHidden		
+refuseHatsInBrowserPage		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCardIsNew		
 refuseNoCardIsShown		
@@ -4285,6 +4333,8 @@ settingsAppearanceCardSize
 settingsAppearanceCardSizeDescription		
 settingsAppearanceCardUsual		
 settingsAppearanceCardWide		
+settingsAppearanceChoiceLeavesAtOnce		
+settingsAppearanceChoiceLeavesAtOnceDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
@@ -4590,6 +4640,7 @@ settingsConnectorAnswerMake
 settingsConnectorAnswerNew		
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
+settingsConnectorAsks		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -4598,6 +4649,9 @@ settingsConnectorCardNotNow
 settingsConnectorCardPress		
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
+settingsConnectorEverything		
+settingsConnectorEverythingCovered		
+settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
 settingsConnectorKindAccount		
@@ -4623,6 +4677,11 @@ settingsConnectorNoGrants
 settingsConnectorPause		
 settingsConnectorPaused		
 settingsConnectorPick	kind,label	
+settingsConnectorPressAllowKind		
+settingsConnectorPressIntro	button,card,service	
+settingsConnectorPressMissing		
+settingsConnectorPressRepeat	service	
+settingsConnectorPressTitle	button,service	
 settingsConnectorProject		
 settingsConnectorProjectNone		
 settingsConnectorRefused		
@@ -5253,6 +5312,8 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWordsAct		
+settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		
@@ -5324,6 +5385,18 @@ settingsKeyboardCardOverlayTaken	key,system
 settingsKeyboardChanged		
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
+settingsKeyboardCursorless		
+settingsKeyboardCursorlessColors		
+settingsKeyboardCursorlessColorsDescription		
+settingsKeyboardCursorlessDescription	take,toggle	
+settingsKeyboardCursorlessHeight		
+settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessShapes		
+settingsKeyboardCursorlessShapesDescription		
+settingsKeyboardCursorlessShowOnStart		
+settingsKeyboardCursorlessShowOnStartDescription		
+settingsKeyboardCursorlessSize		
+settingsKeyboardCursorlessSizeDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobSwitchesWorkspaces		
@@ -5447,6 +5520,42 @@ settingsLocalSeatModelDescription	model
 settingsLocalSeatModelLabel		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
+settingsLogLinksCancel		
+settingsLogLinksCopied		
+settingsLogLinksEnd		
+settingsLogLinksEndFor	name	
+settingsLogLinksFailed		
+settingsLogLinksIntro		
+settingsLogLinksMade	when	
+settingsLogLinksMake		
+settingsLogLinksName		
+settingsLogLinksNeverRead		
+settingsLogLinksNew		
+settingsLogLinksNone		
+settingsLogLinksRead	when	
+settingsLogLinksTitle		
+settingsLogLinksWebViewOff		
+settingsLogPageEmpty		
+settingsLogPageFilter		
+settingsLogPageKeys		
+settingsLogPageKindAssistant		
+settingsLogPageKindCompaction		
+settingsLogPageKindContext		
+settingsLogPageKindError		
+settingsLogPageKindOp		
+settingsLogPageKindTool		
+settingsLogPageKindUser		
+settingsLogPageLive		
+settingsLogPageNeedsLink		
+settingsLogPageNoConversation		
+settingsLogPageNoFile		
+settingsLogPageOffline		
+settingsLogPageOlder		
+settingsLogPageTabConversation		
+settingsLogPageTabHost		
+settingsLogPageTiming		
+settingsLogPageTitle		
+settingsLogPageUnreadable		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		
@@ -7199,6 +7308,7 @@ viewDevicesAddAbilitiesUpdateThere	mac
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
+viewHatsUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	
 viewHomeUpdateAsksPassword		
 viewHomeUpdateAtComputer		

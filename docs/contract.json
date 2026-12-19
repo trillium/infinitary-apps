@@ -53384,6 +53384,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54163,6 +54171,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54402,6 +54418,30 @@
                 "required": [
                   "add",
                   "remove"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "asks": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "asks"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "everything": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "everything"
                 ],
                 "additionalProperties": false
               }
@@ -55099,6 +55139,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -55876,6 +55924,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -55993,6 +56049,201 @@
         },
         "required": [
           "address"
+        ]
+      }
+    },
+    "inf:log-links:list": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "made": {
+                  "type": "number"
+                },
+                "lastRead": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "made",
+                "lastRead"
+              ]
+            }
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "links",
+          "page"
+        ]
+      }
+    },
+    "inf:log-links:change": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "make": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "make"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "end": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "end"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "view": {
+            "type": "object",
+            "properties": {
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "made": {
+                      "type": "number"
+                    },
+                    "lastRead": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "made",
+                    "lastRead"
+                  ]
+                }
+              },
+              "page": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "links",
+              "page"
+            ]
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "view",
+          "link"
         ]
       }
     },
@@ -56752,6 +57003,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -57540,6 +57799,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -58664,6 +58931,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -59439,6 +59714,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -60232,6 +60515,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -61021,6 +61312,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -61858,6 +62157,14 @@
                       "minimum": 0,
                       "maximum": 9007199254740991
                     },
+                    "asks": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -62639,6 +62946,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -63424,6 +63739,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -64229,6 +64552,14 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 9007199254740991
+                    },
+                    "asks": {
+                      "type": "boolean",
+                      "const": false
+                    },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "picks": {
                       "maxItems": 20,
@@ -65071,6 +65402,14 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -65839,6 +66178,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -100900,6 +101247,9 @@
           "newOpensCards": {
             "type": "boolean"
           },
+          "choiceLeavesAtOnce": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -113756,6 +114106,9 @@
               "newOpensCards": {
                 "type": "boolean"
               },
+              "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -115748,6 +116101,9 @@
             "type": "boolean"
           },
           "newOpensCards": {
+            "type": "boolean"
+          },
+          "choiceLeavesAtOnce": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -118340,6 +118696,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -121567,6 +121926,385 @@
         ]
       }
     },
+    "inf:settings:hats:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
+        ]
+      }
+    },
+    "inf:settings:hats:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "showOnStart": {
+                "type": "boolean"
+              },
+              "colors": {
+                "type": "object",
+                "properties": {
+                  "blue": {
+                    "type": "boolean"
+                  },
+                  "green": {
+                    "type": "boolean"
+                  },
+                  "red": {
+                    "type": "boolean"
+                  },
+                  "pink": {
+                    "type": "boolean"
+                  },
+                  "yellow": {
+                    "type": "boolean"
+                  },
+                  "userColor1": {
+                    "type": "boolean"
+                  },
+                  "userColor2": {
+                    "type": "boolean"
+                  },
+                  "userColor3": {
+                    "type": "boolean"
+                  },
+                  "userColor4": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "blue",
+                  "green",
+                  "red",
+                  "pink",
+                  "yellow",
+                  "userColor1",
+                  "userColor2",
+                  "userColor3",
+                  "userColor4"
+                ]
+              },
+              "shapes": {
+                "type": "object",
+                "properties": {
+                  "bolt": {
+                    "type": "boolean"
+                  },
+                  "curve": {
+                    "type": "boolean"
+                  },
+                  "fox": {
+                    "type": "boolean"
+                  },
+                  "frame": {
+                    "type": "boolean"
+                  },
+                  "play": {
+                    "type": "boolean"
+                  },
+                  "wing": {
+                    "type": "boolean"
+                  },
+                  "hole": {
+                    "type": "boolean"
+                  },
+                  "ex": {
+                    "type": "boolean"
+                  },
+                  "crosshairs": {
+                    "type": "boolean"
+                  },
+                  "eye": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "bolt",
+                  "curve",
+                  "fox",
+                  "frame",
+                  "play",
+                  "wing",
+                  "hole",
+                  "ex",
+                  "crosshairs",
+                  "eye"
+                ]
+              },
+              "sizeAdjustment": {
+                "type": "integer",
+                "minimum": -90,
+                "maximum": 300
+              },
+              "verticalOffset": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "enabled",
+              "showOnStart",
+              "colors",
+              "shapes",
+              "sizeAdjustment",
+              "verticalOffset"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
+        ]
+      }
+    },
     "inf:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
@@ -123537,6 +124275,36 @@
       }
     },
     "inf:settings:notifications:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:words-act:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:words-act:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -137983,6 +138751,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -138015,6 +138784,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -138675,6 +139445,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -138707,6 +139478,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -139607,6 +140379,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -139639,6 +140412,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -169787,6 +170561,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -169819,6 +170594,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -170479,6 +171255,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -170511,6 +171288,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -171271,6 +172049,7 @@
                       "integration-settings",
                       "integration-check",
                       "dictation",
+                      "hats",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -171303,6 +172082,7 @@
                       "crew-grouping",
                       "side-by-side-views",
                       "new-opens-cards",
+                      "choice-leaves-at-once",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -171522,6 +172302,127 @@
         ]
       }
     },
+    "inf:settings:hats": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "showOnStart": {
+            "type": "boolean"
+          },
+          "colors": {
+            "type": "object",
+            "properties": {
+              "blue": {
+                "type": "boolean"
+              },
+              "green": {
+                "type": "boolean"
+              },
+              "red": {
+                "type": "boolean"
+              },
+              "pink": {
+                "type": "boolean"
+              },
+              "yellow": {
+                "type": "boolean"
+              },
+              "userColor1": {
+                "type": "boolean"
+              },
+              "userColor2": {
+                "type": "boolean"
+              },
+              "userColor3": {
+                "type": "boolean"
+              },
+              "userColor4": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "blue",
+              "green",
+              "red",
+              "pink",
+              "yellow",
+              "userColor1",
+              "userColor2",
+              "userColor3",
+              "userColor4"
+            ]
+          },
+          "shapes": {
+            "type": "object",
+            "properties": {
+              "bolt": {
+                "type": "boolean"
+              },
+              "curve": {
+                "type": "boolean"
+              },
+              "fox": {
+                "type": "boolean"
+              },
+              "frame": {
+                "type": "boolean"
+              },
+              "play": {
+                "type": "boolean"
+              },
+              "wing": {
+                "type": "boolean"
+              },
+              "hole": {
+                "type": "boolean"
+              },
+              "ex": {
+                "type": "boolean"
+              },
+              "crosshairs": {
+                "type": "boolean"
+              },
+              "eye": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "bolt",
+              "curve",
+              "fox",
+              "frame",
+              "play",
+              "wing",
+              "hole",
+              "ex",
+              "crosshairs",
+              "eye"
+            ]
+          },
+          "sizeAdjustment": {
+            "type": "integer",
+            "minimum": -90,
+            "maximum": 300
+          },
+          "verticalOffset": {
+            "type": "integer",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "enabled",
+          "showOnStart",
+          "colors",
+          "shapes",
+          "sizeAdjustment",
+          "verticalOffset"
+        ]
+      }
+    },
     "inf:shell:preferences": {
       "payload": {
         "type": "object",
@@ -171677,6 +172578,9 @@
                 "type": "boolean"
               },
               "newOpensCards": {
+                "type": "boolean"
+              },
+              "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -174919,6 +175823,14 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,

@@ -7,9 +7,13 @@
 # usage: scripts/app-switch.sh install <bundle.app>      copy v2 complete, verified, beside v1
 #        scripts/app-switch.sh verify <bundle.app>       signature, files and helper versions
 #        scripts/app-switch.sh facts <bundle.app>        does v2 change the saved-data format?
-#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force]
-#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>]   the same switch, back to the bundle it replaced
+#        scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s>] [--min-gap <d>] [--force] [--wait-hold]
+#        scripts/app-switch.sh rollback [--detach] [--wait-idle <s>] [--wait-hold]   the same switch, back to the bundle it replaced
 #        scripts/app-switch.sh status                    the last switch's result
+#        scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
+#                                                         the daily hours no switch starts in
+#        scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
+#                                                         the fixes this Mac must keep
 #
 # options: [--app-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
 #   [--side-dir <dir>]
@@ -17,7 +21,7 @@
 #              [--codesign <cmd>] [--verify-codesign <cmd>] [--facts <cmd>] [--probe <cmd>]
 #              [--answer-timeout <s>] [--probe-interval <s>] [--quit-timeout <s>] [--stop-timeout <s>]
 #              [--accept-unknown-format]
-#   [--wait-idle <seconds>] [--min-gap <duration>] [--force]
+#   [--wait-idle <seconds>] [--min-gap <duration>] [--force] [--wait-hold] [--now <epoch>]
 #
 # The app dir holds only Infinitary.app (v1, what the agents run): the app's own
 # start-up deletes every other .app beside it. Every other bundle is kept as
@@ -39,8 +43,16 @@
 # (it prints their pids); --wait-idle <seconds> waits that long for them to finish first. `switch`
 # also refuses within --min-gap of the last finished switch (default 2h; a number of seconds or
 # 90s, 30m, 2h); --force skips that gap for a hotfix or after a wait-idle that starved. `rollback`
-# is never held back by the gap. The first-start order is: agents, then the answer probe, and only
-# then the window, so the window cannot take over the home from a run agent still starting.
+# is never held back by the gap, and refuses when a newer switch was cut off before it wrote its
+# result, since what that one replaced is not recorded. The first-start order is: agents, then the
+# answer probe, and only then the window, so the window cannot take over the home from a run agent
+# still starting.
+# `switch` and a `rollback` started by hand refuse inside the hold and from 5 minutes before it;
+# --wait-hold leaves the wait to the one-shot job, which starts at the hold's end, and --force never skips it.
+# The job reads the hold again after its --wait-idle wait; the switch's own automatic return never does. `switch` also refuses a bundle whose commit descends from none
+# of the commits of a kept fix, naming the fix; `rollback` is exempt and says which fix goes away
+# (docs/rebuild.md, "The hold" and "Fixes the Mac must keep"). --now <epoch> sets the clock the
+# hold reads, for a rehearsal.
 # The script prints paths, versions and counts, never a file's contents.
 set -euo pipefail
 
@@ -73,11 +85,16 @@ SIDE_DIR=""
 WAIT_IDLE=0
 MIN_GAP="2h"
 FORCE=0
+WAIT_HOLD=0
+AS_ROLLBACK=0
+NOW_BASE=""
+POS=()
 
-# A refusal inside the one-shot job still writes the result file and unloads the job.
+# A refusal inside the one-shot job, or a switch run by hand with --foreground, still writes the result file;
+# without one, a later rollback would take the run for a switch that was cut off.
 fail() {
   echo "app-switch: $1" >&2
-  if [[ "${FOREGROUND:-0}" -eq 1 && -n "${JOB_LABEL:-}" && -n "${RUN_DIR:-}" ]]; then finish refused "${2:-1}" "$1"; fi
+  if [[ "${FOREGROUND:-0}" -eq 1 && -n "${RUN_DIR:-}" ]]; then finish refused "${2:-1}" "$1"; fi
   exit "${2:-1}"
 }
 say() { echo "app-switch: $1"; }
@@ -119,17 +136,27 @@ while [[ $# -gt 0 ]]; do
     --wait-idle) WAIT_IDLE="${2:-}"; shift 2 ;;
     --min-gap) MIN_GAP="${2:-}"; shift 2 ;;
     --force) FORCE=1; shift ;;
+    --wait-hold) WAIT_HOLD=1; shift ;;
+    --as-rollback) AS_ROLLBACK=1; shift ;;
+    --now) NOW_BASE="${2:-}"; shift 2 ;;
     --side-dir) SIDE_DIR="${2:-}"; shift 2 ;;
     --run-dir) RUN_DIR="${2:-}"; shift 2 ;;
     --job-label) JOB_LABEL="${2:-}"; shift 2 ;;
     -h | --help) usage 0 ;;
     -*) echo "app-switch: unknown option $1" >&2; usage 2 ;;
-    *) [[ -z "$BUNDLE_ARG" ]] || fail "one bundle at a time, not '$BUNDLE_ARG' and '$1'" 2; BUNDLE_ARG="$1"; shift ;;
+    *)
+      case "$COMMAND" in
+        hold | fix) POS+=("$1") ;;
+        *) [[ -z "$BUNDLE_ARG" ]] || fail "one bundle at a time, not '$BUNDLE_ARG' and '$1'" 2; BUNDLE_ARG="$1" ;;
+      esac
+      shift ;;
   esac
 done
 
 # Physical path, so a comparison with what ps shows never trips on a symlink such as /var.
 if [[ -d "$APP_DIR" ]]; then APP_DIR="$(cd "$APP_DIR" && pwd -P)"; fi
+# One physical folder for git and the helpers, wherever --repo is linked (FORK-658).
+if [[ -d "$REPO" ]]; then REPO="$(cd "$REPO" && pwd -P)"; fi
 LIVE="$APP_DIR/Infinitary.app"
 # Beside the app dir, never in it: on every start the run agent deletes each .app next to the
 # recorded copy (retireStrays in src/core/helper/background.ts), so a kept bundle there would go.
@@ -269,10 +296,14 @@ verify_bundle() { # verify_bundle <bundle>: prints each finding, returns 1 on an
   if [[ -n "$VERIFY_CODESIGN" ]]; then
     # shellcheck disable=SC2086 # a command and its arguments
     if $VERIFY_CODESIGN "$b" >/dev/null 2>&1; then good "carries this Mac's local code identity"; else bad "does not carry this Mac's local code identity"; fi
-  elif node "$REPO/scripts/verify-local-codesign.mjs" --packaged "$b" >/dev/null 2>&1; then
-    good "verify-local-codesign.mjs --packaged"
   else
-    bad "verify-local-codesign.mjs --packaged failed"
+    # A helper that exits 0 without printing a result for the bundle ran nothing: that is a failure.
+    local signed
+    if signed="$(node "$REPO/scripts/verify-local-codesign.mjs" --packaged "$b" 2>&1)"; then
+      if printf '%s\n' "$signed" | grep -q '^ok  '; then good "verify-local-codesign.mjs --packaged"; else bad "verify-local-codesign.mjs ran nothing: it printed no result for the bundle (is --repo $REPO a checkout?)"; fi
+    else
+      bad "does not carry this Mac's local code identity (verify-local-codesign.mjs --packaged failed)"
+    fi
   fi
   [[ "$VERIFY_FAILS" -eq 0 ]]
 }
@@ -378,6 +409,62 @@ RESULT_BACKUP=""
 BACKUP_WANTED=0
 BACKUP_FAILED=0
 
+result_field() { sed -n "s/^  \"$2\": \"\(.*\)\",\$/\1/p" "$1/result.json"; } # result_field <run dir> <field>
+
+# A failed run left v2 live only when v2 was started and gave no answer ("no: ...") and then could
+# not be switched back; every other failed run leaves v1 live and records "not tried".
+left_new_live() { # left_new_live <run dir>
+  case "$(result_field "$1" state)" in
+    switched) return 0 ;;
+    failed) [[ "$(result_field "$1" answered)" == no:* ]] ;;
+    *) return 1 ;;
+  esac
+}
+
+# The newest run that left its new bundle live, read from the runs' own records: an earlier version
+# of this script, which another checkout may still run, never moved last-switched for a failed one.
+last_swap() {
+  local dir at newest="" found=""
+  for dir in "$SWITCH_DIR"/*/; do
+    dir="${dir%/}"
+    if [[ ! -f "$dir/result.json" ]] || ! left_new_live "$dir"; then continue; fi
+    at="$(result_field "$dir" finishedAt)"
+    if [[ "$at" > "$newest" ]]; then newest="$at"; found="$dir"; fi
+  done
+  echo "$found"
+}
+
+# The newest run that started (it has a log) and has no result, unless it last acted before <since>.
+# Its log's last write stands in for the finish it never recorded; the time in its folder's name is
+# local, so it repeats an hour when the clocks go back.
+last_unrecorded() { # last_unrecorded <since, in finishedAt's form>
+  local dir at newest="$1" found=""
+  for dir in "$SWITCH_DIR"/*/; do
+    dir="${dir%/}"
+    if [[ ! -f "$dir/switch.log" || -f "$dir/result.json" ]]; then continue; fi
+    at="$(TZ=UTC /usr/bin/stat -f %Sm -t %Y-%m-%dT%H:%M:%SZ "$dir/switch.log")"
+    if [[ ! "$at" < "$newest" ]]; then newest="$at"; found="$dir"; fi
+  done
+  echo "$found"
+}
+
+# A switch still under way has no result either. The lock alone misses a job that is still verifying
+# its bundle, which it does before it takes the lock; that job's command line names its run folder.
+still_running() { # still_running <run dir>
+  local pid
+  pid="$(cat "$SWITCH_DIR/lock/pid" 2>/dev/null || true)"
+  if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then return 0; fi
+  [[ -n "$(ps -axo command= | awk -v c="/bin/bash $1/app-switch.sh " 'index($0, c) == 1')" ]]
+}
+
+# An older record would name the build some earlier switch replaced, so nothing is guessed from it.
+refuse_unrecorded() { # refuse_unrecorded <run dir>
+  local renamed
+  if still_running "$1"; then fail "a switch is still running ($1 has no result yet); run rollback again once it has ended" 2; fi
+  renamed="$(sed -n 's/^app-switch: renamed: //p' "$1/switch.log" | tail -1)"
+  fail "the switch in $1 was cut off before it wrote its result, so the build it replaced, if any, is not recorded, and rollback never guesses it from an older switch; ${renamed:+its log last says: $renamed; }go back by name instead, from outside the app, with: scripts/app-switch.sh switch '$SIDE_DIR/<build>.app' --force; a kept fix that build lacks refuses it, so take that fix off first with: scripts/app-switch.sh fix remove <name>" 1
+}
+
 write_result() { # write_result <state> <reason>
   RESULT_STATE="$1"
   RESULT_REASON="$2"
@@ -406,8 +493,8 @@ write_result() { # write_result <state> <reason>
   ln -sfn "$RUN_DIR" "$SWITCH_DIR/last"
   # A run that bounced the app counts for --min-gap; one that was refused before touching it does not.
   if [[ "$RESULT_STATE" != "refused" ]]; then touch "$SWITCH_DIR/last-finished"; fi
-  # Only a run that left the other bundle live moves this one, so a refused or failed run cannot hide what rollback undoes.
-  if [[ "$RESULT_STATE" == "switched" ]]; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
+  # Here only for an earlier version of this script, whose rollback follows this link.
+  if left_new_live "$RUN_DIR"; then ln -sfn "$RUN_DIR" "$SWITCH_DIR/last-switched"; fi
 }
 
 finish() { # finish <state> <exit code> <reason>
@@ -421,6 +508,141 @@ finish() { # finish <state> <exit code> <reason>
     "$LAUNCHCTL" bootout "$DOMAIN/$JOB_LABEL" >/dev/null 2>&1 || true
   fi
   exit "$2"
+}
+
+# --- the hold and the fixes the Mac keeps ----------------------------------
+
+# The clock the hold reads: the real one, or --now's epoch moving on from this start.
+STARTED_EPOCH="$(now)"
+clock() { if [[ -n "$NOW_BASE" ]]; then echo $((NOW_BASE + $(now) - STARTED_EPOCH)); else now; fi; }
+
+# The hold plus the 5 minutes before it must leave part of the day free, or it would wrap onto itself.
+hold_hours_ok() { # hold_hours_ok <from HH:MM> <to HH:MM>
+  [[ $((($(hm_seconds "$2") - $(hm_seconds "$1") + 86400) % 86400 + 300)) -lt 86400 ]]
+}
+valid_hm() { [[ "$1" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]]; }
+hm_seconds() { echo $((10#${1:0:2} * 3600 + 10#${1:3:2} * 60)); }
+hold_file_value() { sed -n "s/^$1=//p" "$SWITCH_DIR/hold" | head -1; }
+
+# Sets HOLD_LEFT to the seconds until the hold ends and returns 0 while the clock is inside the hold
+# or in the 5 minutes before it. A hold file that cannot be read refuses rather than lets a switch by.
+HOLD_FROM="" HOLD_TO="" HOLD_ZONE="" HOLD_LEFT=0 HOLD_WAITED=0
+hold_active() {
+  [[ -f "$SWITCH_DIR/hold" ]] || return 1
+  HOLD_FROM="$(hold_file_value from)"; HOLD_TO="$(hold_file_value to)"; HOLD_ZONE="$(hold_file_value zone)"
+  if ! valid_hm "$HOLD_FROM" || ! valid_hm "$HOLD_TO" || ! hold_hours_ok "$HOLD_FROM" "$HOLD_TO" || [[ -z "$HOLD_ZONE" || ! -f "/usr/share/zoneinfo/$HOLD_ZONE" ]]; then
+    fail "the hold file $SWITCH_DIR/hold cannot be read (from '$HOLD_FROM', to '$HOLD_TO', zone '$HOLD_ZONE'); set it again with: scripts/app-switch.sh hold set <from> <to> <zone>" 2
+  fi
+  local hms s from to guard
+  hms="$(TZ="$HOLD_ZONE" /bin/date -r "$(clock)" +%H:%M:%S)"
+  s=$((10#${hms:0:2} * 3600 + 10#${hms:3:2} * 60 + 10#${hms:6:2}))
+  from="$(hm_seconds "$HOLD_FROM")"; to="$(hm_seconds "$HOLD_TO")"
+  guard=$(((from - 300 + 86400) % 86400))
+  [[ $(((s - guard + 86400) % 86400)) -lt $(((to - guard + 86400) % 86400)) ]] || return 1
+  HOLD_LEFT=$(((to - s + 86400) % 86400))
+}
+
+# No switch or rollback starts in the hold: the shell that asks refuses it (or, with --wait-hold, leaves
+# the wait to the job), and the job reads it again after its idle wait, before it stops anything. The
+# switch back inside a running switch never comes here.
+enforce_hold() {
+  local told=0
+  while hold_active; do
+    HOLD_WAITED=1
+    if [[ "$WAIT_HOLD" -eq 0 ]]; then
+      fail "refusing: the hold is $HOLD_FROM to $HOLD_TO $HOLD_ZONE, and a switch does not start from 5 minutes before it until it ends (${HOLD_LEFT}s from now); --wait-hold waits for its end and then starts, and --force never skips the hold" 2
+    fi
+    if [[ "$told" -eq 0 ]]; then say "waiting for the hold to end ($HOLD_FROM to $HOLD_TO $HOLD_ZONE, ${HOLD_LEFT}s from now)"; told=1; fi
+    local nap=$HOLD_LEFT
+    [[ "$nap" -le 300 ]] || nap=300
+    sleep "$nap"
+  done
+  [[ "$told" -eq 0 ]] || say "the hold has ended"
+}
+
+FIXES_FILE_NAME="fixes"
+# No dot or other pattern character: the name is matched in the file with grep and sed.
+valid_fix_name() { [[ "$1" =~ ^[A-Za-z0-9_-]+$ ]]; }
+bundle_commit() { [[ -f "$1/Contents/Resources/self-map.json" ]] && plist_get "$1/Contents/Resources/self-map.json" commit || true; }
+
+# Sets LACKING to the kept fixes (names) whose commits the bundle's commit descends from none of, and
+# LACK_WHY when that cannot be told: the bundle names no commit, or the checkout does not know it.
+LACKING="" LACK_WHY=""
+fixes_lacking() { # fixes_lacking <bundle>
+  LACKING="" LACK_WHY=""
+  [[ -s "$SWITCH_DIR/$FIXES_FILE_NAME" ]] || return 0
+  local commit line name rest c ok
+  commit="$(bundle_commit "$1")"
+  if [[ -z "$commit" ]]; then LACK_WHY="$(basename "$1") names no source commit in Resources/self-map.json"; return 0; fi
+  if ! git -C "$REPO" cat-file -e "$commit^{commit}" 2>/dev/null; then
+    LACK_WHY="the checkout $REPO does not know commit $commit of $(basename "$1"); fetch it there first"
+    return 0
+  fi
+  while IFS= read -r line; do
+    [[ -n "$line" ]] || continue
+    name="${line%%:*}"; rest="${line#*:}"; ok=0
+    for c in $rest; do
+      git -C "$REPO" cat-file -e "$c^{commit}" 2>/dev/null || continue
+      if git -C "$REPO" merge-base --is-ancestor "$c" "$commit" 2>/dev/null; then ok=1; break; fi
+    done
+    [[ "$ok" -eq 1 ]] || LACKING="${LACKING:+$LACKING, }$name"
+  done <"$SWITCH_DIR/$FIXES_FILE_NAME"
+}
+
+cmd_hold() {
+  local verb="${POS[0]:-}"
+  case "$verb" in
+    set)
+      local from="${POS[1]:-}" to="${POS[2]:-}" zone="${POS[3]:-}"
+      valid_hm "$from" && valid_hm "$to" || fail "hold set needs two hours as HH:MM (00:00 to 23:59), not '$from' and '$to'" 2
+      [[ "$from" != "$to" ]] || fail "the hold's two hours are the same" 2
+      hold_hours_ok "$from" "$to" || fail "the hold $from to $to leaves less than 5 minutes of the day free, and a hold starts being kept 5 minutes before it" 2
+      [[ -n "$zone" && "$zone" != *..* && -f "/usr/share/zoneinfo/$zone" ]] || fail "'$zone' is not a time zone this Mac knows (America/Los_Angeles, for one)" 2
+      mkdir -p "$SWITCH_DIR"
+      printf 'from=%s\nto=%s\nzone=%s\n' "$from" "$to" "$zone" >"$SWITCH_DIR/hold.tmp"
+      mv "$SWITCH_DIR/hold.tmp" "$SWITCH_DIR/hold"
+      say "hold set: $from to $to $zone; no switch starts from 5 minutes before it until it ends"
+      ;;
+    show)
+      if [[ -f "$SWITCH_DIR/hold" ]]; then
+        say "hold: $(hold_file_value from) to $(hold_file_value to) $(hold_file_value zone)"
+      else
+        say "no hold: a switch may start at any hour"
+      fi
+      ;;
+    clear) rm -f "$SWITCH_DIR/hold"; say "no hold: a switch may start at any hour" ;;
+    *) fail "hold needs set <from> <to> <zone>, show or clear" 2 ;;
+  esac
+}
+
+cmd_fix() {
+  local verb="${POS[0]:-}" name="${POS[1]:-}" file="$SWITCH_DIR/$FIXES_FILE_NAME" line c commits=""
+  case "$verb" in
+    add)
+      valid_fix_name "$name" || fail "fix add needs a name of letters, digits, dashes and underscores, not '$name'" 2
+      [[ "${#POS[@]}" -ge 3 ]] || fail "fix add <name> <commit>... needs at least one commit" 2
+      for c in "${POS[@]:2}"; do
+        [[ "$c" =~ ^[0-9a-f]{7,40}$ ]] || fail "'$c' is not a commit id (7 to 40 lowercase hex digits)" 2
+      done
+      mkdir -p "$SWITCH_DIR"
+      [[ ! -f "$file" ]] || commits="$(sed -n "s/^$name: //p" "$file" | head -1)"
+      for c in "${POS[@]:2}"; do [[ " $commits " == *" $c "* ]] || commits="${commits:+$commits }$c"; done
+      { [[ ! -f "$file" ]] || grep -v "^$name: " "$file" || true; echo "$name: $commits"; } >"$file.tmp"
+      mv "$file.tmp" "$file"
+      say "kept fix $name: $commits"
+      ;;
+    remove)
+      valid_fix_name "$name" || fail "fix remove needs the name of a kept fix, not '$name'" 2
+      [[ -f "$file" ]] && grep -q "^$name: " "$file" || fail "no kept fix named '$name'" 1
+      { grep -v "^$name: " "$file" || true; } >"$file.tmp"
+      mv "$file.tmp" "$file"
+      say "removed kept fix $name; a later build no longer has to carry it"
+      ;;
+    list)
+      if [[ -s "$file" ]]; then say "fixes this Mac keeps:"; cat "$file"; else say "no fixes kept: any build may switch in"; fi
+      ;;
+    *) fail "fix needs add <name> <commit>..., remove <name> or list" 2 ;;
+  esac
 }
 
 # --- the switch itself ------------------------------------------------------
@@ -521,15 +743,24 @@ engine() { # the switch, in this process
   echo $$ >"$lock/pid"
   trap 'rm -rf "$SWITCH_DIR/lock"' EXIT
 
-  # Before anything is stopped: a load run or its supervisor would outlast the stop and time it out.
-  if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
-    say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
-    wait_for "$WAIT_IDLE" idle "$LIVE" || true
-  fi
-  if ! idle "$LIVE"; then
-    RESULT_PROBE="not tried"
-    finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
-  fi
+  # The order matters for --wait-hold: the hold first, since a load run can start or end in hours of
+  # waiting; then the load runs, which would outlast the agents' stop and time it out; then the hold once
+  # more, since the idle wait can run into it. A wait there goes round again, and without --wait-hold
+  # the hold refuses. Nothing is stopped until all three agree.
+  while :; do
+    enforce_hold
+    if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
+      say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
+      wait_for "$WAIT_IDLE" idle "$LIVE" || true
+    fi
+    if ! idle "$LIVE"; then
+      RESULT_PROBE="not tried"
+      finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
+    fi
+    HOLD_WAITED=0
+    enforce_hold
+    [[ "$HOLD_WAITED" -eq 1 ]] || break
+  done
 
   v1_version="$(bundle_version "$LIVE")"
   v2_version="$(bundle_version "$target")"
@@ -561,7 +792,7 @@ engine() { # the switch, in this process
   switch_once "$target" "$aside" || rc=$?
   if [[ "$rc" -eq 2 ]]; then
     RESULT_NOTE="The new bundle may still be running."
-    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; switch back by hand with scripts/app-switch.sh switch '$aside' from outside the app, or look at its logs"
+    finish failed 1 "the new bundle ($v2_version) did not answer within ${ANSWER_TIMEOUT}s and the switch back could not stop it or rename: Infinitary.app is still $v2_version, which did not answer; $(basename "$aside") ($v1_version) is kept; look at its logs, or switch back by hand from outside the app: first end by process id what still runs from Infinitary.app (this run's log lists what did not stop), but leave the run and work agents loaded, since launchd restarts them and the command stops them itself; then run, which is exempt from the fixes this Mac keeps and names the one that goes away: scripts/app-switch.sh rollback"
   fi
   if [[ "$rc" -eq 0 ]]; then
     RESULT_NOTE="v1 answers again."
@@ -609,6 +840,10 @@ detach() { # detach <bundle>: start the engine as its own one-shot launchd job
     [[ -z "$FACTS" ]] || echo "<string>--facts</string><string>$(xml_escape "$FACTS")</string>"
     [[ -z "$PROBE" ]] || echo "<string>--probe</string><string>$(xml_escape "$PROBE")</string>"
     [[ "$ACCEPT_UNKNOWN" -eq 0 ]] || echo "<string>--accept-unknown-format</string>"
+    [[ "$WAIT_HOLD" -eq 0 ]] || echo "<string>--wait-hold</string>"
+    [[ -z "$NOW_BASE" ]] || echo "<string>--now</string><string>$(clock)</string>"
+    # The job runs as a switch; a rollback's job stays exempt from the kept fixes.
+    [[ "$COMMAND" != "rollback" ]] || echo "<string>--as-rollback</string>"
     echo '</array>'
     echo '<key>RunAtLoad</key><true/>'
     echo "<key>EnvironmentVariables</key><dict><key>PATH</key><string>$(xml_escape "$PATH")</string><key>HOME</key><string>$(xml_escape "$HOME_DIR")</string></dict>"
@@ -696,6 +931,7 @@ check_agent_programs() {
 follow_job() { # follow_job <run dir> <label>
   local dir="$1" label="$2" shown=0 total waited=0 limit state
   limit=$((ANSWER_TIMEOUT * 2 + QUIT_TIMEOUT + STOP_TIMEOUT * 2 + WAIT_IDLE + 120))
+  [[ "$WAIT_HOLD" -eq 0 ]] || limit=$((limit + 86400))
   while [[ ! -f "$dir/result.json" ]]; do
     if [[ -f "$dir/switch.log" ]]; then
       total="$(wc -l <"$dir/switch.log" | tr -d ' ')"
@@ -724,10 +960,13 @@ follow_job() { # follow_job <run dir> <label>
 }
 
 cmd_switch() {
-  local target v1_version
+  local target v1_version swap unrecorded
   if [[ "$COMMAND" == "rollback" ]]; then
-    [[ -f "$SWITCH_DIR/last-switched/result.json" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
-    target="$(sed -n 's/^  "replacedBundle": "\(.*\)",$/\1/p' "$SWITCH_DIR/last-switched/result.json")"
+    swap="$(last_swap)"
+    unrecorded="$(last_unrecorded "${swap:+$(result_field "$swap" finishedAt)}")"
+    [[ -z "$unrecorded" ]] || refuse_unrecorded "$unrecorded"
+    [[ -n "$swap" ]] || fail "no earlier completed switch in $SWITCH_DIR to roll back from" 1
+    target="$(result_field "$swap" replacedBundle)"
     [[ -n "$target" && -d "$target" ]] || fail "the bundle the last switch replaced is not at '$target'" 1
     say "rolling back to $target, the bundle the last switch replaced"
   else
@@ -739,6 +978,9 @@ cmd_switch() {
   [[ -d "$SIDE_DIR" && "$(dirname "$target")" == "$SIDE_DIR" ]] || fail "$target is not in $SIDE_DIR; install it there first (scripts/app-switch.sh install), so both renames stay on one volume and the app's own clean-up never sees it" 2
   [[ "$(/usr/bin/stat -f %d "$target")" == "$(/usr/bin/stat -f %d "$LIVE")" ]] || fail "$target and $LIVE are on different volumes" 2
   check_agent_programs
+  # The one-shot job (--foreground) was started by a shell that already passed this and the gap.
+  # With --wait-hold the one-shot job waits, so the wait outlives this shell and follows the checks below.
+  if [[ "$FOREGROUND" -eq 0 && "$WAIT_HOLD" -eq 0 ]]; then enforce_hold; fi
   # The one-shot job (--foreground) was already checked by the shell that started it.
   if [[ "$COMMAND" == "switch" && "$FORCE" -eq 0 && "$FOREGROUND" -eq 0 && -e "$SWITCH_DIR/last-finished" ]]; then
     local gap age
@@ -751,6 +993,15 @@ cmd_switch() {
 
   say "verifying $(basename "$target") before any switch"
   verify_bundle "$target" || fail "$(basename "$target") did not verify; nothing was changed" 1
+
+  fixes_lacking "$target"
+  if [[ "$COMMAND" == "rollback" || "$AS_ROLLBACK" -eq 1 ]]; then
+    [[ -z "$LACKING" ]] || say "WARNING: the fix $LACKING goes away with $(basename "$target"); rollback is exempt from the fixes this Mac keeps (scripts/app-switch.sh fix list)"
+    [[ -z "$LACK_WHY" ]] || say "WARNING: cannot tell which kept fix goes away: $LACK_WHY"
+  else
+    [[ -z "$LACK_WHY" ]] || fail "refusing: $LACK_WHY, so it cannot be shown to carry the fixes this Mac keeps (scripts/app-switch.sh fix list)" 1
+    [[ -z "$LACKING" ]] || fail "refusing: $(basename "$target") lacks the fix $LACKING this Mac keeps: its commit descends from none of that fix's commits (scripts/app-switch.sh fix list); build it from a commit that carries the fix" 1
+  fi
 
   read_facts "$target"
   RESULT_FACTS="$FACTS_SENTENCE"
@@ -770,6 +1021,8 @@ cmd_switch() {
   if [[ "$FOREGROUND" -eq 1 ]]; then
     [[ -n "$RUN_DIR" ]] || RUN_DIR="$SWITCH_DIR/$(stamp)-$$"
     mkdir -p "$RUN_DIR"
+    # launchd made the job's log already; by hand, this is what shows a run started if it is cut off.
+    touch "$RUN_DIR/switch.log"
     engine "$target"
   fi
   # By hand or detached the switch is the same one-shot launchd job, so it outlives this shell.
@@ -786,5 +1039,7 @@ case "$COMMAND" in
   facts) cmd_facts ;;
   switch | rollback) cmd_switch ;;
   status) cmd_status ;;
+  hold) cmd_hold ;;
+  fix) cmd_fix ;;
   *) echo "app-switch: unknown command $COMMAND" >&2; usage 2 ;;
 esac

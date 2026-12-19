@@ -16,6 +16,12 @@ import { train, trainingCommits } from "./lib/train.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CATALOG = /^src\/shared\/i18n\/messages\/[^/]+\/[^/]+\.json$/;
 const DOCS_ROOT = "docs-site/src/content/docs";
+/**
+ * Step 3's first command: it rewrites the fork's English-only lists against the merge's upstream side, so the message
+ * check the generators run lets a language lack only what the merged fork has and upstream does not.
+ */
+const ENGLISH_ONLY_REFRESH = "scripts/refresh-english-only.ts";
+const ENGLISH_ONLY_LISTS = ".capabilities/english-only";
 /** The generators of step 3, in the order they must run: the phone's strings first, since the rest read them. */
 const GENERATORS = [
   ["script", "generate:messages"],
@@ -183,10 +189,16 @@ function spliceDocs(git, root, paths) {
   return { done, notes };
 }
 
-function runGenerators(root) {
+function runGenerators(git, root, upstream) {
   const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
   const env = { PATH: `${join(root, "node_modules/.bin")}:${process.env.PATH}` };
   const failures = [];
+  // A fork tree from before the lists has no refresh to run.
+  if (existsSync(join(root, ENGLISH_ONLY_REFRESH))) {
+    const r = run("node", [ENGLISH_ONLY_REFRESH, upstream], { cwd: root, env });
+    if (r.status !== 0) failures.push({ generator: ENGLISH_ONLY_REFRESH, error: (r.stderr || r.stdout).trim().split("\n").slice(-6).join("\n") });
+    else git.out(["add", "--", ENGLISH_ONLY_LISTS]);
+  }
   for (const [kind, what] of GENERATORS) {
     const command = kind === "script" ? pkg.scripts?.[what] : what;
     if (!command) {
@@ -303,7 +315,7 @@ function finishPipeline({ git, root, upstream, resultRev, ours, base, finishing,
   if (!resultRev) {
     // Generators always run: a generated file git merged cleanly can still be stale against the merged sources.
     // A generator reads source files a hand conflict may still hold, so with any left its failure waits for `finish`.
-    const failures = runGenerators(root);
+    const failures = runGenerators(git, root, upstream);
     if (conflicts.length > 0 && failures.length > 0) {
       steps.generatorsPending = failures;
       log("hand conflicts are left, so a generator could not run: run `finish` once they are resolved");

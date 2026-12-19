@@ -62,7 +62,15 @@ describe("isObserveEnabled", () => {
     ).toBe(true);
   });
 
-  it("treats any version that is not exactly X.Y.Z-alpha.N as stable", () => {
+  // FORK-732's conversation_gate answer: every fork build opens Observe, an upstream stable build still does not.
+  it("is on for a packaged fork build, stable or alpha, and off for the upstream stable it stands on", () => {
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18-fork.5" })).toBe(true);
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18-alpha.2.fork.3" })).toBe(true);
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18" })).toBe(false);
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18-fork" })).toBe(false);
+  });
+
+  it("treats a version that is neither exactly X.Y.Z-alpha.N nor a fork build as stable", () => {
     for (const version of ["0.1.31-beta.1", "0.1.31-alpha", "0.1.31-alpha.4+build", "", "dev"]) {
       expect(isObserveEnabled({ packaged: true, version }), version).toBe(false);
     }

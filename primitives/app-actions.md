@@ -52,7 +52,9 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - Hand over: a `hands` line the first mate asks for becomes a host-written card (`HandoverOffer`) whose button opens the relevant Settings section; it never submits credentials.
 - A hand-over card opens the exact place: its open effect names the Settings `section` and the `item` that section shows on arrival, a project in Projects, a computer in Devices, a page in Secrets, `inbox` in Integrations, `mcp?name=…&runs=…` in Integrations (the MCP form filled in), `slack?name=…` in Integrations (the Slack setup) or `kept:<id>` in Automation, the same `item` a panel's `point.openSettings` passes.
 - Only a card's own arrival carries an act the captain's click starts, such as `phone` (make a phone's link) or a computer's GitHub sign-in; an `item` only chooses and shows, so every control there stays the captain's.
-- The hand-over lines for acts that stay the captain's are `device-invite` (a computer or a phone), `device-change-address`, `home-move`, `standby-keep`, `device-forge-sign-in`, `keep-home`, `kept-job-forget`, `secrets-page` and `integration-add` (kind inbox opens the Infinitary command's switch).
+- The custom connection, decision key and integration key lines open the exact box with the cursor in it (`custom-connection`, `decision-key:<model>`, `key:<integration>`); the key and integration lines take which one is meant and are checked against the known ones, and with none named only the page opens and the answer asks which.
+  The captain types the value there, never through the first mate.
+- The hand-over lines for acts that open a sign-in, a key or a joining link, or that wait for the click, are `device-invite` (a computer or a phone), `device-change-address`, `home-move`, `standby-keep`, `device-forge-sign-in`, `keep-home`, `kept-job-forget`, `secrets-page` and `integration-add` (kind inbox opens the Infinitary command's switch).
 - Point: `show-task` and `show-settings` are `asked` lines that open a task's record or a Settings section and item in the captain's desktop windows, as `point.openRecord` and `point.openSettings` do; they change nothing, and each leaves one feed line.
   `show-settings` and `point.openSettings` take one shape and meet one check where they open: a section this window offers now, registered, shown on this kind of window and with its own gate open, and one it does not offer opens nothing.
   Each moves a window once, as it arrives: the same ask sent again after a connection drop moves nobody.
@@ -72,8 +74,33 @@ The captain's click alone is no ground: a control with none of these is a catalo
 - The first mate cannot run a change outside the catalog, and a shared request object may change only in the fields its named action claims ("Only the named ... action may change").
 - Settings writes through the same action-catalog dispatcher as `app_change project-settings`, and a refused configure is a feed line, not a silent revert.
 - A project change from a click applies only on the app's exact-change card (Apply change), which refuses if the saved project changed since the offer ([projects-and-working-copies.md](projects-and-working-copies.md), `docs/fleet.md` "Changing a project").
-- Sharing switches and purge, panels consent, recovery and ask-first merge stay the captain's.
+- Recovery and plugin consent stay the captain's own click; every other `hands` and `yours` line runs on the captain's words (below).
 - A panel the captain agreed may change named settings runs those lines as the captain, while the captain's own click or key is in it, the same focus gate as a task move; the host allowlist `PANEL_CHANGES` (`src/shared/panelChanges.ts`) gives every line a yes or a grounded excuse, and the feed names the panel (`docs/ui-plugins.md`, "Changing settings"); pressed in another computer's window, a window's own line changes that window and a line whose request stays with the first mate's computer is refused (`panelChangePlace`).
+
+## Your words
+
+The captain's typed words carry their click's authority (`src/shared/wordsAuthority.ts`).
+
+- `app_change` takes `from`: `turn`, a card's id, `crewmate-tab`, or `standing` with `task`.
+  The host checks it with the rule `heardDirection` and `captainWordsIn` use (`captainOverrides.ts`) and reads the cited message's `through` mark.
+  A message the record cannot find is unknown and passes nothing; an override keeps the mark of the words it cites, so a standing citation answers as the same screen or program, and an override with no recorded mark passes nothing.
+- A window, paired view or phone message and the `command` door pass.
+  A `connector:<name>` message passes only when that service holds every consent kind the click needs (`wordsConsentKinds`: `app`, plus `danger` for the acts in `WORDS_DANGER`, plus the act's own kind such as `integration`, `install`, `account` or `secrets`).
+  A card's click carries no `through`, so only a typed reply counts.
+  A scheduled wake never passes.
+- A passing citation runs `hands` and `yours` lines as the captain, except the lines in `WORDS_STAY_YOURS` (a card's close, a merge, a panel's consent, recovery), whose own button is the act.
+  Without a citation, a `hands` line offers its card and a `yours` line refuses naming `from`.
+  `app_state` says per line what cited words do (`onCitedWords`: runs, opens or stays).
+- The lines in `WORDS_ARRIVAL_ONLY` (a sign-in, a key, a joining link, the Secrets page) and a `hands` line with no change channel of its own run the card's own arrival: the one window the words came from (this computer's when the record keeps no screen for them, as for a command, a program or a card's cited reply; for words from a phone, which opens nothing itself, this computer's window opens it and the answer says so, naming the phone only as where the words came from) opens the page its button would, and no card is filed; when no window takes the step the answer says so and the card is filed instead, and when a window never answers in time the answer says the outcome is unknown and no card is filed.
+  `account-sign-in` takes an optional `provider`, checked against the providers the app offers, which starts a new account's sign-in, or an `accountId`, checked against the known accounts, which signs that account in again; with neither named it starts nothing and the answer asks which.
+  The arrival is asked of that one window (`inf:window:open`), never pushed to every window or browser page.
+  No typed value goes through the first mate, and a device's joining link shows only in Settings > Devices.
+- An act in `WORDS_DANGER` that is destructive or permanent first returns host-written readback words, taken from the line's own offer, and an id; it runs only on a later call citing a typed message newer than the readback.
+- Each act is one operation and one Activity line, "On your words (“...”, from the window on MacBook): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
+  `undo` reads the latest such act from its saved operation, restores the value it replaced when the line has a `reverse`, and refuses when the action it names is not the latest.
+  A refusal by the channel reads as "Nothing changed" and records no undo.
+- Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, shown in every window that reaches a home with the contract change `words-act-switch`).
+  Words change it, and a program's words never turn it on or widen the service's own ticks.
 
 ## Compositions
 

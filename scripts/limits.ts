@@ -158,6 +158,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "an agent cap above 20 is refused, never cut; the cap is a count of agents on one subscription, which its provider's own limits keep far below this",
     ),
   },
+  "src/shared/hats.ts": {
+    HAT_SCAN_LIMIT: physical(
+      "a window showing more lines of text than this leaves the later lines bare; scroll or open a smaller view",
+    ),
+  },
   "src/shared/zodRefusal.ts": {
     MAX_ENUM_LISTED: physical(
       "lists above 12 enum values print the total count and the first 8 values so a tool refusal stays readable",
@@ -922,7 +927,15 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/main/webView/webView.ts": {
     MAX_CLIENTS: physical("a ninth page is refused with a 503; close one and open it again"),
     MAX_FRAME_BYTES: physical("a larger frame closes that page's socket; send a smaller request"),
+    MAX_WAITING_BYTES: physical("a page that reads nothing is disconnected; it reloads by itself when it is back"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
+  },
+  "src/shared/logLinks.ts": {
+    LOG_LINK_NAME_MAX: physical("a longer device name is refused; use a shorter one"),
+    LOG_CONVERSATION_LIMIT_MAX: physical("a larger limit is cut to this many entries; page back with the cursor"),
+    LOG_CONVERSATION_LIMIT_DEFAULT: physical("the page asks for more entries, or pages back with the cursor"),
+    LOG_HOST_LINES_MAX: physical("a larger count is cut to this many lines; read the file itself for more"),
+    LOG_HOST_LINE_MAX: physical("a longer line is cut at this length; the file keeps it whole"),
   },
   "src/shared/webView.ts": {
     WEB_VIEW_LOG_TEXT_MAX: physical("a longer logged line is cut at this length"),

@@ -22,10 +22,12 @@ const TOOLS_THERE = "a session's tools are built on the computer that runs it; a
 const RUNS_ON_NULL = "a project's Runs on keeps null for this Mac, so a choice naming this Mac is turned into the record's null";
 const HANDS_IN_ADAPTER = "the home hands each area the adapter that reaches a computer that runs work, so its wiring names that adapter to tell it from this Mac's own";
 const NULL_IS_HOME = "a saved or reported computer id of null is this Mac, the one record's way of naming the home";
+const WORDS_WINDOW = "an arrival on the captain's words opens the page in the one window they spoke from, which a paired computer's window reaches over the connection";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 
 export const LEDGER: Ledger = {
   branches: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/opencode/session.ts": [stands("owns", OWN_SESSION, 1)],
@@ -330,6 +332,7 @@ export const LEDGER: Ledger = {
   },
 
   flags: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 3)],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 10)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],

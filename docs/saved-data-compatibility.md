@@ -499,6 +499,11 @@ The appearance it hands a view carries `sideBySideViews` only for a view whose h
 Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
 The appearance it hands a view carries `newOpensCards` only for a view whose hello lists the `new-opens-cards` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## A choice leaving at once
+
+A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
+The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.
@@ -1081,6 +1086,14 @@ It reads every entry of `picks` as it stands and cannot draw Settings, Integrati
 Once an earlier build writes the file, the ticks it does not know and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
 A build that knows `app` but none of `spend`, `account`, `install` and `stop` opened those choices on `app`; this build opens each on its own consent, so a service ticked only for `app` there presses fewer buttons here until the person ticks the rest.
 This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
+## A connected program's press card
+
+A service in `connector/connector.json` may carry `everything`, the person's Allow everything, `noAsk`, the person's switch turning the press card off, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
+An earlier build drops these fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
+A press card the person left up reads to an earlier build as a card with host operations whose prefixed argument names no service there: a press on it closes the card as answered and changes nothing, so the program stays as it was and asks again on its next refused press only in a build that knows the card.
+This build reads a file with none of these fields as one where the program holds its ticks and no press is asked about.
 The format revision therefore stays at 1.
 
 ## A grant written into the connector's file

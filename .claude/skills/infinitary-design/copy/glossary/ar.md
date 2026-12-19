@@ -96,6 +96,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
+| Hat (a Cursorless hat) | قبعة | The small mark Cursorless draws over a word; plural قبعات. |
 | header (a request header) | ترويسة | Plural "ترويسات"; only in the custom API form and the usage reporting form. |
 | held (a batch that stopped) | معلّقة | "إيقاف مؤقت" stays for what a person pauses. |
 | hold (on a task) | تعليق | "بعد رفع تعليقها" for once its hold ends. |
@@ -120,6 +121,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | level (premium / high / medium / low) | مستوى | Plural "مستويات"; "model slots" is "مستويات النماذج", never a word for slot. |
 | live validation | التحقق المباشر | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | سجل التشغيل | Never "سجل" alone, which reads as the task's record ("سجل المهمة"). |
+| log link | رابط سجل التشغيل | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine, server, home computer (never said) | الحاسوب باسمه | "هذا الحاسوب" on itself. |
 | main message | الرسالة الرئيسية | |
 | maintainers (of another project, who review a contribution) | المشرفون | |

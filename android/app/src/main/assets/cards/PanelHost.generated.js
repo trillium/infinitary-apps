@@ -6484,6 +6484,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "kept-files": ["destructive", "A shorter time deletes kept working files at once"],
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
+    hats: true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -6530,12 +6531,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     runbook: true,
     "runbook-copy": true,
     "personal-resources": true,
+    "words-act-like-clicks": [
+      "consent",
+      "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
+    ],
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
     "crew-grouping": true,
     "side-by-side-views": true,
     "new-opens-cards": true,
+    "choice-leaves-at-once": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -44351,6 +44357,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go to the main message`;
   }
+  function commandHatsTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار كلمة بقبعتها`;
+      case "de":
+        return `Wort über seinen Hut nehmen`;
+      case "es":
+        return `Tomar una palabra por su sombrero`;
+      case "fr":
+        return `Prendre un mot par son chapeau`;
+      case "ja":
+        return `帽子で単語を選ぶ`;
+      case "ko":
+        return `모자로 단어 선택`;
+      case "pt-BR":
+        return `Pegar uma palavra pelo chapéu`;
+      case "ru":
+        return `Взять слово по его шляпе`;
+      case "vi":
+        return `Lấy một từ bằng mũ của nó`;
+      case "zh-Hans":
+        return `通过帽子选取单词`;
+      case "zh-Hant":
+        return `透過帽子選取單字`;
+      case "en-XA":
+        return `[Ţáķé á ŵöŕð ƀý îţš ĥáţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take a word by its hat‬`;
+    }
+    return `Take a word by its hat`;
+  }
+  function commandHatsTakeWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "de":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "es":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "fr":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "ja":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "ko":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "pt-BR":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "ru":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "vi":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "zh-Hans":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "zh-Hant":
+        return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+      case "en-XA":
+        return `[çûŕšöŕļéšš, ĥáţ, ţáķé, šéļéçţ, çöþý, ƀŕîñĝ, çĥûçķ, çĥáñĝé, ƒöļļöŵ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cursorless, hat, take, select, copy, bring, chuck, change, follow‬`;
+    }
+    return `cursorless, hat, take, select, copy, bring, chuck, change, follow`;
+  }
+  function commandHatsToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات أو إخفاؤها`;
+      case "de":
+        return `Hüte zeigen oder verbergen`;
+      case "es":
+        return `Mostrar u ocultar sombreros`;
+      case "fr":
+        return `Afficher ou masquer les chapeaux`;
+      case "ja":
+        return `帽子を表示または非表示`;
+      case "ko":
+        return `모자 표시 또는 숨기기`;
+      case "pt-BR":
+        return `Mostrar ou ocultar chapéus`;
+      case "ru":
+        return `Показать или скрыть шляпы`;
+      case "vi":
+        return `Hiện hoặc ẩn mũ`;
+      case "zh-Hans":
+        return `显示或隐藏帽子`;
+      case "zh-Hant":
+        return `顯示或隱藏帽子`;
+      case "en-XA":
+        return `[Šĥöŵ öŕ ĥîðé ĥáţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show or hide hats‬`;
+    }
+    return `Show or hide hats`;
+  }
+  function commandHatsToggleWords() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "de":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "es":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "fr":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "ja":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "ko":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "pt-BR":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "ru":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "vi":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "zh-Hans":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "zh-Hant":
+        return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+      case "en-XA":
+        return `[çûŕšöŕļéšš, ĥáţš, ðéçöŕáţîöñš, ţöĝĝļé, šĥöŵ, ĥîðé, öñ, öƒƒ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cursorless, hats, decorations, toggle, show, hide, on, off‬`;
+    }
+    return `cursorless, hats, decorations, toggle, show, hide, on, off`;
+  }
   function commandHomeUpdate() {
     switch (currentLanguage()) {
       case "ar":
@@ -65837,6 +65967,203 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${name} can take work again.${where}`;
   }
+  function feedConnectorAllowedEverything(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم السماح لـ ${service} بكل شيء، بما فيه الأنواع المضافة لاحقًا`;
+      case "de":
+        return `${service} erlaubt, alles zu tun, auch später hinzugekommene Arten`;
+      case "es":
+        return `Se permitió a ${service} hacerlo todo, también los tipos que se añadan después`;
+      case "fr":
+        return `${service} autorisé à tout faire, y compris les types ajoutés plus tard`;
+      case "ja":
+        return `${service} にすべてを許可しました(あとから追加される種類を含む)`;
+      case "ko":
+        return `${service}이(가) 모든 일을 하도록 허용했습니다(나중에 추가되는 종류 포함)`;
+      case "pt-BR":
+        return `${service} autorizado a fazer tudo, inclusive os tipos adicionados depois`;
+      case "ru":
+        return `${service} разрешено всё, включая виды, добавленные позже`;
+      case "vi":
+        return `Đã cho ${service} làm mọi việc, kể cả các loại thêm về sau`;
+      case "zh-Hans":
+        return `已允许 ${service} 执行一切,之后新增的类别也包括在内`;
+      case "zh-Hant":
+        return `已允許 ${service} 執行一切,之後新增的類別也包括在內`;
+      case "en-XA":
+        return `[Åļļöŵéð ${service} ţö ðö éṽéŕýţĥîñĝ, ķîñðš áððéð ļáţéŕ îñçļûðéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed ‬${service}‮ to do everything, kinds added later included‬`;
+    }
+    return `Allowed ${service} to do everything, kinds added later included`;
+  }
+  function feedConnectorAllowedKinds(input2) {
+    const kinds = input2.kinds;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم السماح لـ ${service} بالضغط على ${kinds}`;
+      case "de":
+        return `${service} erlaubt, ${kinds} zu drücken`;
+      case "es":
+        return `Se permitió a ${service} pulsar ${kinds}`;
+      case "fr":
+        return `${service} autorisé à appuyer sur ${kinds}`;
+      case "ja":
+        return `${service} に ${kinds} を押すことを許可しました`;
+      case "ko":
+        return `${service}이(가) ${kinds}을(를) 누르도록 허용했습니다`;
+      case "pt-BR":
+        return `${service} autorizado a pressionar ${kinds}`;
+      case "ru":
+        return `${service} разрешено нажимать: ${kinds}`;
+      case "vi":
+        return `Đã cho ${service} nhấn ${kinds}`;
+      case "zh-Hans":
+        return `已允许 ${service} 按下 ${kinds}`;
+      case "zh-Hant":
+        return `已允許 ${service} 按下 ${kinds}`;
+      case "en-XA":
+        return `[Åļļöŵéð ${service} ţö þŕéšš ${kinds} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed ‬${service}‮ to press ‬${kinds}`;
+    }
+    return `Allowed ${service} to press ${kinds}`;
+  }
+  function feedConnectorEverythingOff(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى السماح بكل شيء لـ ${service}؛ وتعود علاماته الخاصة للعمل`;
+      case "de":
+        return `Alles erlauben für ${service} beendet; seine eigenen Haken gelten wieder`;
+      case "es":
+        return `Se terminó Permitir todo para ${service}; sus propias marcas vuelven a contar`;
+      case "fr":
+        return `Tout autoriser terminé pour ${service} ; ses propres cases comptent de nouveau`;
+      case "ja":
+        return `${service} のすべて許可を終了しました。個別のチェックが再び有効です`;
+      case "ko":
+        return `${service}의 모두 허용을 끝냈습니다. 개별 체크가 다시 적용됩니다`;
+      case "pt-BR":
+        return `Permitir tudo encerrado para ${service}; as marcas dele voltam a valer`;
+      case "ru":
+        return `«Разрешить всё» для ${service} отключено; его собственные галочки снова действуют`;
+      case "vi":
+        return `Đã kết thúc Cho phép tất cả cho ${service}; các ô riêng của nó có hiệu lực trở lại`;
+      case "zh-Hans":
+        return `已结束 ${service} 的“全部允许”;它自己的勾选重新生效`;
+      case "zh-Hant":
+        return `已結束 ${service} 的「全部允許」;它自己的勾選重新生效`;
+      case "en-XA":
+        return `[Éñðéð Åļļöŵ éṽéŕýţĥîñĝ ƒöŕ ${service}; îţš öŵñ ţîçķš çöûñţ áĝáîñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ended Allow everything for ‬${service}‮; its own ticks count again‬`;
+    }
+    return `Ended Allow everything for ${service}; its own ticks count again`;
+  }
+  function feedConnectorGave(input2) {
+    const names = input2.names;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعطي ${service}: ${names}`;
+      case "de":
+        return `${service} gegeben: ${names}`;
+      case "es":
+        return `Se dio a ${service}: ${names}`;
+      case "fr":
+        return `${service} a reçu : ${names}`;
+      case "ja":
+        return `${service} に許可しました: ${names}`;
+      case "ko":
+        return `${service}에 허용함: ${names}`;
+      case "pt-BR":
+        return `Concedido a ${service}: ${names}`;
+      case "ru":
+        return `${service} получил: ${names}`;
+      case "vi":
+        return `Đã cấp cho ${service}: ${names}`;
+      case "zh-Hans":
+        return `已给 ${service}:${names}`;
+      case "zh-Hant":
+        return `已給 ${service}:${names}`;
+      case "en-XA":
+        return `[Ĝáṽé ${service}: ${names} ~~~]`;
+      case "ar-XB":
+        return `‮Gave ‬${service}‮: ‬${names}`;
+    }
+    return `Gave ${service}: ${names}`;
+  }
+  function feedConnectorGaveTook(input2) {
+    const added = input2.added;
+    const removed = input2.removed;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعطي ${service}: ${added}. سُحب منه: ${removed}`;
+      case "de":
+        return `${service} gegeben: ${added}. Entzogen: ${removed}`;
+      case "es":
+        return `Se dio a ${service}: ${added}. Se le quitó: ${removed}`;
+      case "fr":
+        return `${service} a reçu : ${added}. Retiré : ${removed}`;
+      case "ja":
+        return `${service} に許可しました: ${added}。外したもの: ${removed}`;
+      case "ko":
+        return `${service}에 허용함: ${added}. 뺀 것: ${removed}`;
+      case "pt-BR":
+        return `Concedido a ${service}: ${added}. Retirado dele: ${removed}`;
+      case "ru":
+        return `${service} получил: ${added}. Убрано: ${removed}`;
+      case "vi":
+        return `Đã cấp cho ${service}: ${added}. Đã gỡ: ${removed}`;
+      case "zh-Hans":
+        return `已给 ${service}:${added}。已收回:${removed}`;
+      case "zh-Hant":
+        return `已給 ${service}:${added}。已收回:${removed}`;
+      case "en-XA":
+        return `[Ĝáṽé ${service}: ${added}. Ţööķ ƒŕöɱ îţ: ${removed} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Gave ‬${service}‮: ‬${added}‮. Took from it: ‬${removed}`;
+    }
+    return `Gave ${service}: ${added}. Took from it: ${removed}`;
+  }
+  function feedConnectorTook(input2) {
+    const names = input2.names;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب من ${service}: ${names}`;
+      case "de":
+        return `${service} entzogen: ${names}`;
+      case "es":
+        return `Se quitó a ${service}: ${names}`;
+      case "fr":
+        return `${service} a perdu : ${names}`;
+      case "ja":
+        return `${service} から外しました: ${names}`;
+      case "ko":
+        return `${service}에서 뺌: ${names}`;
+      case "pt-BR":
+        return `Retirado de ${service}: ${names}`;
+      case "ru":
+        return `У ${service} убрано: ${names}`;
+      case "vi":
+        return `Đã gỡ khỏi ${service}: ${names}`;
+      case "zh-Hans":
+        return `已从 ${service} 收回:${names}`;
+      case "zh-Hant":
+        return `已從 ${service} 收回:${names}`;
+      case "en-XA":
+        return `[Ţööķ ƒŕöɱ ${service}: ${names} ~~~~]`;
+      case "ar-XB":
+        return `‮Took from ‬${service}‮: ‬${names}`;
+    }
+    return `Took from ${service}: ${names}`;
+  }
   function feedContainerFinished() {
     switch (currentLanguage()) {
       case "ar":
@@ -71615,6 +71942,1031 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${from}‮ has not stopped‬`;
     }
     return `${from} has not stopped`;
+  }
+  function hatsActionBring() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إحضار`;
+      case "de":
+        return `Holen`;
+      case "es":
+        return `Traer`;
+      case "fr":
+        return `Amener`;
+      case "ja":
+        return `持ってくる`;
+      case "ko":
+        return `가져오기`;
+      case "pt-BR":
+        return `Trazer`;
+      case "ru":
+        return `Перенести`;
+      case "vi":
+        return `Đưa vào`;
+      case "zh-Hans":
+        return `带入`;
+      case "zh-Hant":
+        return `帶入`;
+      case "en-XA":
+        return `[Ɓŕîñĝ ~~]`;
+      case "ar-XB":
+        return `‮Bring‬`;
+    }
+    return `Bring`;
+  }
+  function hatsActionChange() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تغيير`;
+      case "de":
+        return `Ändern`;
+      case "es":
+        return `Cambiar`;
+      case "fr":
+        return `Changer`;
+      case "ja":
+        return `変更`;
+      case "ko":
+        return `바꾸기`;
+      case "pt-BR":
+        return `Alterar`;
+      case "ru":
+        return `Заменить`;
+      case "vi":
+        return `Đổi`;
+      case "zh-Hans":
+        return `更改`;
+      case "zh-Hant":
+        return `變更`;
+      case "en-XA":
+        return `[Çĥáñĝé ~~]`;
+      case "ar-XB":
+        return `‮Change‬`;
+    }
+    return `Change`;
+  }
+  function hatsActionChuck() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حذف`;
+      case "de":
+        return `Löschen`;
+      case "es":
+        return `Quitar`;
+      case "fr":
+        return `Supprimer`;
+      case "ja":
+        return `削除`;
+      case "ko":
+        return `지우기`;
+      case "pt-BR":
+        return `Remover`;
+      case "ru":
+        return `Удалить`;
+      case "vi":
+        return `Xóa`;
+      case "zh-Hans":
+        return `删除`;
+      case "zh-Hant":
+        return `刪除`;
+      case "en-XA":
+        return `[Çĥûçķ ~~]`;
+      case "ar-XB":
+        return `‮Chuck‬`;
+    }
+    return `Chuck`;
+  }
+  function hatsActionCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نسخ`;
+      case "de":
+        return `Kopieren`;
+      case "es":
+        return `Copiar`;
+      case "fr":
+        return `Copier`;
+      case "ja":
+        return `コピー`;
+      case "ko":
+        return `복사`;
+      case "pt-BR":
+        return `Copiar`;
+      case "ru":
+        return `Копировать`;
+      case "vi":
+        return `Sao chép`;
+      case "zh-Hans":
+        return `复制`;
+      case "zh-Hant":
+        return `複製`;
+      case "en-XA":
+        return `[Çöþý ~~]`;
+      case "ar-XB":
+        return `‮Copy‬`;
+    }
+    return `Copy`;
+  }
+  function hatsActionFollow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متابعة`;
+      case "de":
+        return `Folgen`;
+      case "es":
+        return `Seguir`;
+      case "fr":
+        return `Suivre`;
+      case "ja":
+        return `たどる`;
+      case "ko":
+        return `따라가기`;
+      case "pt-BR":
+        return `Seguir`;
+      case "ru":
+        return `Перейти`;
+      case "vi":
+        return `Theo`;
+      case "zh-Hans":
+        return `跟随`;
+      case "zh-Hant":
+        return `跟隨`;
+      case "en-XA":
+        return `[Ƒöļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮Follow‬`;
+    }
+    return `Follow`;
+  }
+  function hatsActionPoint() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تأشير`;
+      case "de":
+        return `Zeigen`;
+      case "es":
+        return `Señalar`;
+      case "fr":
+        return `Pointer`;
+      case "ja":
+        return `指す`;
+      case "ko":
+        return `가리키기`;
+      case "pt-BR":
+        return `Apontar`;
+      case "ru":
+        return `Указать`;
+      case "vi":
+        return `Trỏ tới`;
+      case "zh-Hans":
+        return `指向`;
+      case "zh-Hant":
+        return `指向`;
+      case "en-XA":
+        return `[Þöîñţ ~~]`;
+      case "ar-XB":
+        return `‮Point‬`;
+    }
+    return `Point`;
+  }
+  function hatsActionTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار`;
+      case "de":
+        return `Nehmen`;
+      case "es":
+        return `Tomar`;
+      case "fr":
+        return `Prendre`;
+      case "ja":
+        return `選ぶ`;
+      case "ko":
+        return `선택`;
+      case "pt-BR":
+        return `Pegar`;
+      case "ru":
+        return `Взять`;
+      case "vi":
+        return `Lấy`;
+      case "zh-Hans":
+        return `选取`;
+      case "zh-Hant":
+        return `選取`;
+      case "en-XA":
+        return `[Ţáķé ~~]`;
+      case "ar-XB":
+        return `‮Take‬`;
+    }
+    return `Take`;
+  }
+  function hatsColorBlue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `blue`;
+      case "de":
+        return `blue`;
+      case "es":
+        return `blue`;
+      case "fr":
+        return `blue`;
+      case "ja":
+        return `blue`;
+      case "ko":
+        return `blue`;
+      case "pt-BR":
+        return `blue`;
+      case "ru":
+        return `blue`;
+      case "vi":
+        return `blue`;
+      case "zh-Hans":
+        return `blue`;
+      case "zh-Hant":
+        return `blue`;
+      case "en-XA":
+        return `[ƀļûé ~~]`;
+      case "ar-XB":
+        return `‮blue‬`;
+    }
+    return `blue`;
+  }
+  function hatsColorGreen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `green`;
+      case "de":
+        return `green`;
+      case "es":
+        return `green`;
+      case "fr":
+        return `green`;
+      case "ja":
+        return `green`;
+      case "ko":
+        return `green`;
+      case "pt-BR":
+        return `green`;
+      case "ru":
+        return `green`;
+      case "vi":
+        return `green`;
+      case "zh-Hans":
+        return `green`;
+      case "zh-Hant":
+        return `green`;
+      case "en-XA":
+        return `[ĝŕééñ ~~]`;
+      case "ar-XB":
+        return `‮green‬`;
+    }
+    return `green`;
+  }
+  function hatsColorPink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `pink`;
+      case "de":
+        return `pink`;
+      case "es":
+        return `pink`;
+      case "fr":
+        return `pink`;
+      case "ja":
+        return `pink`;
+      case "ko":
+        return `pink`;
+      case "pt-BR":
+        return `pink`;
+      case "ru":
+        return `pink`;
+      case "vi":
+        return `pink`;
+      case "zh-Hans":
+        return `pink`;
+      case "zh-Hant":
+        return `pink`;
+      case "en-XA":
+        return `[þîñķ ~~]`;
+      case "ar-XB":
+        return `‮pink‬`;
+    }
+    return `pink`;
+  }
+  function hatsColorRed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `red`;
+      case "de":
+        return `red`;
+      case "es":
+        return `red`;
+      case "fr":
+        return `red`;
+      case "ja":
+        return `red`;
+      case "ko":
+        return `red`;
+      case "pt-BR":
+        return `red`;
+      case "ru":
+        return `red`;
+      case "vi":
+        return `red`;
+      case "zh-Hans":
+        return `red`;
+      case "zh-Hant":
+        return `red`;
+      case "en-XA":
+        return `[ŕéð ~]`;
+      case "ar-XB":
+        return `‮red‬`;
+    }
+    return `red`;
+  }
+  function hatsColorUserColor1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 1`;
+      case "de":
+        return `Benutzerfarbe 1`;
+      case "es":
+        return `Color propio 1`;
+      case "fr":
+        return `Couleur perso 1`;
+      case "ja":
+        return `ユーザー色 1`;
+      case "ko":
+        return `사용자 색 1`;
+      case "pt-BR":
+        return `Cor própria 1`;
+      case "ru":
+        return `Свой цвет 1`;
+      case "vi":
+        return `Màu riêng 1`;
+      case "zh-Hans":
+        return `自定义颜色 1`;
+      case "zh-Hant":
+        return `自訂顏色 1`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 1 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 1‬`;
+    }
+    return `User color 1`;
+  }
+  function hatsColorUserColor2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 2`;
+      case "de":
+        return `Benutzerfarbe 2`;
+      case "es":
+        return `Color propio 2`;
+      case "fr":
+        return `Couleur perso 2`;
+      case "ja":
+        return `ユーザー色 2`;
+      case "ko":
+        return `사용자 색 2`;
+      case "pt-BR":
+        return `Cor própria 2`;
+      case "ru":
+        return `Свой цвет 2`;
+      case "vi":
+        return `Màu riêng 2`;
+      case "zh-Hans":
+        return `自定义颜色 2`;
+      case "zh-Hant":
+        return `自訂顏色 2`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 2 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 2‬`;
+    }
+    return `User color 2`;
+  }
+  function hatsColorUserColor3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 3`;
+      case "de":
+        return `Benutzerfarbe 3`;
+      case "es":
+        return `Color propio 3`;
+      case "fr":
+        return `Couleur perso 3`;
+      case "ja":
+        return `ユーザー色 3`;
+      case "ko":
+        return `사용자 색 3`;
+      case "pt-BR":
+        return `Cor própria 3`;
+      case "ru":
+        return `Свой цвет 3`;
+      case "vi":
+        return `Màu riêng 3`;
+      case "zh-Hans":
+        return `自定义颜色 3`;
+      case "zh-Hant":
+        return `自訂顏色 3`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 3 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 3‬`;
+    }
+    return `User color 3`;
+  }
+  function hatsColorUserColor4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 4`;
+      case "de":
+        return `Benutzerfarbe 4`;
+      case "es":
+        return `Color propio 4`;
+      case "fr":
+        return `Couleur perso 4`;
+      case "ja":
+        return `ユーザー色 4`;
+      case "ko":
+        return `사용자 색 4`;
+      case "pt-BR":
+        return `Cor própria 4`;
+      case "ru":
+        return `Свой цвет 4`;
+      case "vi":
+        return `Màu riêng 4`;
+      case "zh-Hans":
+        return `自定义颜色 4`;
+      case "zh-Hant":
+        return `自訂顏色 4`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 4 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 4‬`;
+    }
+    return `User color 4`;
+  }
+  function hatsColorYellow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `yellow`;
+      case "de":
+        return `yellow`;
+      case "es":
+        return `yellow`;
+      case "fr":
+        return `yellow`;
+      case "ja":
+        return `yellow`;
+      case "ko":
+        return `yellow`;
+      case "pt-BR":
+        return `yellow`;
+      case "ru":
+        return `yellow`;
+      case "vi":
+        return `yellow`;
+      case "zh-Hans":
+        return `yellow`;
+      case "zh-Hant":
+        return `yellow`;
+      case "en-XA":
+        return `[ýéļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮yellow‬`;
+    }
+    return `yellow`;
+  }
+  function hatsCopyFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر نسخ الكلمة`;
+      case "de":
+        return `Das Wort konnte nicht kopiert werden`;
+      case "es":
+        return `No se pudo copiar la palabra`;
+      case "fr":
+        return `Le mot n’a pas pu être copié`;
+      case "ja":
+        return `単語をコピーできませんでした`;
+      case "ko":
+        return `단어를 복사하지 못했습니다`;
+      case "pt-BR":
+        return `Não foi possível copiar a palavra`;
+      case "ru":
+        return `Не удалось скопировать слово`;
+      case "vi":
+        return `Không sao chép được từ này`;
+      case "zh-Hans":
+        return `无法复制这个词`;
+      case "zh-Hant":
+        return `無法複製這個詞`;
+      case "en-XA":
+        return `[Ţĥé ŵöŕð çöûļð ñöţ ƀé çöþîéð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The word could not be copied‬`;
+    }
+    return `The word could not be copied`;
+  }
+  function hatsModeLine(input2) {
+    const action = input2.action;
+    switch (currentLanguage()) {
+      case "ar":
+        return `وضع القبعات: ${action}. اكتب الحرف الذي تحته قبعة. للقبعة الملونة أو ذات الشكل، اضغط ⇧ مع حرف لونها أو شكلها أولًا. يخرج Escape.`;
+      case "de":
+        return `Hutmodus: ${action}. Tippe das Zeichen unter einem Hut. Für einen farbigen oder geformten Hut halte zuerst ⇧ und tippe den Buchstaben seiner Farbe oder Form. Escape beendet.`;
+      case "es":
+        return `Modo sombrero: ${action}. Escribe el carácter bajo un sombrero. Para un sombrero de color o de forma, mantén ⇧ y escribe antes la letra de su color o forma. Escape sale.`;
+      case "fr":
+        return `Mode chapeau : ${action}. Tapez le caractère sous un chapeau. Pour un chapeau coloré ou à forme, maintenez ⇧ et tapez d’abord la lettre de sa couleur ou de sa forme. Échap quitte.`;
+      case "ja":
+        return `帽子モード: ${action}。帽子の下の文字を入力します。色付きや形付きの帽子は、先に ⇧ を押しながら色や形の文字を入力します。Escape で終了します。`;
+      case "ko":
+        return `모자 모드: ${action}. 모자 아래의 문자를 입력하세요. 색깔이나 모양이 있는 모자는 먼저 ⇧를 누른 채 색이나 모양의 글자를 입력하세요. Escape로 나갑니다.`;
+      case "pt-BR":
+        return `Modo chapéu: ${action}. Digite o caractere sob um chapéu. Para um chapéu colorido ou com forma, segure ⇧ e digite antes a letra da cor ou da forma. Escape sai.`;
+      case "ru":
+        return `Режим шляп: ${action}. Введите символ под шляпой. Для цветной шляпы или шляпы с формой удерживайте ⇧ и сначала введите букву её цвета или формы. Escape выходит.`;
+      case "vi":
+        return `Chế độ mũ: ${action}. Gõ ký tự dưới một chiếc mũ. Với mũ có màu hoặc hình dạng, giữ ⇧ và gõ trước chữ cái của màu hoặc hình dạng đó. Escape để thoát.`;
+      case "zh-Hans":
+        return `帽子模式：${action}。输入帽子下方的字符。带颜色或形状的帽子，先按住 ⇧ 输入其颜色或形状的字母。按 Escape 退出。`;
+      case "zh-Hant":
+        return `帽子模式：${action}。輸入帽子下方的字元。有顏色或形狀的帽子，先按住 ⇧ 輸入其顏色或形狀的字母。按 Escape 離開。`;
+      case "en-XA":
+        return `[Ĥáţ ɱöðé: ${action}. Ţýþé ţĥé çĥáŕáçţéŕ ûñðéŕ á ĥáţ. Ƒöŕ á çöļöŕéð öŕ šĥáþéð ĥáţ, ĥöļð ⇧ áñð ţýþé îţš çöļöŕ'š öŕ šĥáþé'š ļéţţéŕ ƒîŕšţ. Éšçáþé ļéáṽéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hat mode: ‬${action}‮. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.‬`;
+    }
+    return `Hat mode: ${action}. Type the character under a hat. For a colored or shaped hat, hold ⇧ and type its color's or shape's letter first. Escape leaves.`;
+  }
+  function hatsNoHat(input2) {
+    const keys = input2.keys;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد قبعة اسمها ${keys}`;
+      case "de":
+        return `Kein Hut heißt ${keys}`;
+      case "es":
+        return `Ningún sombrero se llama ${keys}`;
+      case "fr":
+        return `Aucun chapeau ne s’appelle ${keys}`;
+      case "ja":
+        return `${keys} という名前の帽子はありません`;
+      case "ko":
+        return `${keys}라는 모자가 없습니다`;
+      case "pt-BR":
+        return `Nenhum chapéu se chama ${keys}`;
+      case "ru":
+        return `Нет шляпы с именем ${keys}`;
+      case "vi":
+        return `Không có mũ nào tên ${keys}`;
+      case "zh-Hans":
+        return `没有名为 ${keys} 的帽子`;
+      case "zh-Hant":
+        return `沒有名為 ${keys} 的帽子`;
+      case "en-XA":
+        return `[Ñö ĥáţ îš ñáɱéð ${keys} ~~~~~~]`;
+      case "ar-XB":
+        return `‮No hat is named ‬${keys}`;
+    }
+    return `No hat is named ${keys}`;
+  }
+  function hatsNoTextBox() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يوجد مربع رسالة لإحضار الكلمة إليه`;
+      case "de":
+        return `Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte`;
+      case "es":
+        return `No hay un cuadro de mensaje donde traer la palabra`;
+      case "fr":
+        return `Aucune zone de message n’est disponible pour y amener le mot`;
+      case "ja":
+        return `単語を持ってくるメッセージ欄がありません`;
+      case "ko":
+        return `단어를 가져올 메시지 입력란이 없습니다`;
+      case "pt-BR":
+        return `Não há caixa de mensagem para trazer a palavra`;
+      case "ru":
+        return `Нет поля сообщения, куда можно перенести слово`;
+      case "vi":
+        return `Không có ô tin nhắn để đưa từ vào`;
+      case "zh-Hans":
+        return `没有可放入该单词的消息框`;
+      case "zh-Hant":
+        return `沒有可放入該單字的訊息方塊`;
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ɱéššáĝé ƀöẋ ţö ƀŕîñĝ ţĥé ŵöŕð îñţö ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no message box to bring the word into‬`;
+    }
+    return `There is no message box to bring the word into`;
+  }
+  function hatsNotEditable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يعمل chuck وchange في مربعات الرسائل فقط`;
+      case "de":
+        return `Löschen und Ändern funktionieren nur in den Nachrichtenfeldern`;
+      case "es":
+        return `Chuck y change solo funcionan en los cuadros de mensaje`;
+      case "fr":
+        return `Chuck et change ne fonctionnent que dans les zones de message`;
+      case "ja":
+        return `chuck と change はメッセージ欄でのみ使えます`;
+      case "ko":
+        return `chuck과 change는 메시지 입력란에서만 작동합니다`;
+      case "pt-BR":
+        return `Chuck e change só funcionam nas caixas de mensagem`;
+      case "ru":
+        return `Chuck и change работают только в полях сообщений`;
+      case "vi":
+        return `Chuck và change chỉ dùng được trong các ô tin nhắn`;
+      case "zh-Hans":
+        return `chuck 和 change 只能在消息框中使用`;
+      case "zh-Hant":
+        return `chuck 和 change 只能在訊息方塊中使用`;
+      case "en-XA":
+        return `[Çĥûçķ áñð çĥáñĝé ŵöŕķ öñļý îñ ţĥé ɱéššáĝé ƀöẋéš ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Chuck and change work only in the message boxes‬`;
+    }
+    return `Chuck and change work only in the message boxes`;
+  }
+  function hatsNothingToFollow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه الكلمة ليست رابطًا ولا زرًا`;
+      case "de":
+        return `Dieses Wort ist kein Link und keine Schaltfläche`;
+      case "es":
+        return `Esa palabra no es un enlace ni un botón`;
+      case "fr":
+        return `Ce mot n’est ni un lien ni un bouton`;
+      case "ja":
+        return `その単語はリンクでもボタンでもありません`;
+      case "ko":
+        return `그 단어는 링크도 버튼도 아닙니다`;
+      case "pt-BR":
+        return `Essa palavra não é um link nem um botão`;
+      case "ru":
+        return `Это слово не ссылка и не кнопка`;
+      case "vi":
+        return `Từ đó không phải liên kết hay nút`;
+      case "zh-Hans":
+        return `该单词不是链接或按钮`;
+      case "zh-Hant":
+        return `該單字不是連結或按鈕`;
+      case "en-XA":
+        return `[Ţĥáţ ŵöŕð îš ñöţ á ļîñķ öŕ á ƀûţţöñ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That word is not a link or a button‬`;
+    }
+    return `That word is not a link or a button`;
+  }
+  function hatsShapeBolt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `bolt`;
+      case "de":
+        return `bolt`;
+      case "es":
+        return `bolt`;
+      case "fr":
+        return `bolt`;
+      case "ja":
+        return `bolt`;
+      case "ko":
+        return `bolt`;
+      case "pt-BR":
+        return `bolt`;
+      case "ru":
+        return `bolt`;
+      case "vi":
+        return `bolt`;
+      case "zh-Hans":
+        return `bolt`;
+      case "zh-Hant":
+        return `bolt`;
+      case "en-XA":
+        return `[ƀöļţ ~~]`;
+      case "ar-XB":
+        return `‮bolt‬`;
+    }
+    return `bolt`;
+  }
+  function hatsShapeCrosshairs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `crosshairs`;
+      case "de":
+        return `crosshairs`;
+      case "es":
+        return `crosshairs`;
+      case "fr":
+        return `crosshairs`;
+      case "ja":
+        return `crosshairs`;
+      case "ko":
+        return `crosshairs`;
+      case "pt-BR":
+        return `crosshairs`;
+      case "ru":
+        return `crosshairs`;
+      case "vi":
+        return `crosshairs`;
+      case "zh-Hans":
+        return `crosshairs`;
+      case "zh-Hant":
+        return `crosshairs`;
+      case "en-XA":
+        return `[çŕöššĥáîŕš ~~~~]`;
+      case "ar-XB":
+        return `‮crosshairs‬`;
+    }
+    return `crosshairs`;
+  }
+  function hatsShapeCurve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `curve`;
+      case "de":
+        return `curve`;
+      case "es":
+        return `curve`;
+      case "fr":
+        return `curve`;
+      case "ja":
+        return `curve`;
+      case "ko":
+        return `curve`;
+      case "pt-BR":
+        return `curve`;
+      case "ru":
+        return `curve`;
+      case "vi":
+        return `curve`;
+      case "zh-Hans":
+        return `curve`;
+      case "zh-Hant":
+        return `curve`;
+      case "en-XA":
+        return `[çûŕṽé ~~]`;
+      case "ar-XB":
+        return `‮curve‬`;
+    }
+    return `curve`;
+  }
+  function hatsShapeEx() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ex`;
+      case "de":
+        return `ex`;
+      case "es":
+        return `ex`;
+      case "fr":
+        return `ex`;
+      case "ja":
+        return `ex`;
+      case "ko":
+        return `ex`;
+      case "pt-BR":
+        return `ex`;
+      case "ru":
+        return `ex`;
+      case "vi":
+        return `ex`;
+      case "zh-Hans":
+        return `ex`;
+      case "zh-Hant":
+        return `ex`;
+      case "en-XA":
+        return `[éẋ ~]`;
+      case "ar-XB":
+        return `‮ex‬`;
+    }
+    return `ex`;
+  }
+  function hatsShapeEye() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `eye`;
+      case "de":
+        return `eye`;
+      case "es":
+        return `eye`;
+      case "fr":
+        return `eye`;
+      case "ja":
+        return `eye`;
+      case "ko":
+        return `eye`;
+      case "pt-BR":
+        return `eye`;
+      case "ru":
+        return `eye`;
+      case "vi":
+        return `eye`;
+      case "zh-Hans":
+        return `eye`;
+      case "zh-Hant":
+        return `eye`;
+      case "en-XA":
+        return `[éýé ~]`;
+      case "ar-XB":
+        return `‮eye‬`;
+    }
+    return `eye`;
+  }
+  function hatsShapeFox() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `fox`;
+      case "de":
+        return `fox`;
+      case "es":
+        return `fox`;
+      case "fr":
+        return `fox`;
+      case "ja":
+        return `fox`;
+      case "ko":
+        return `fox`;
+      case "pt-BR":
+        return `fox`;
+      case "ru":
+        return `fox`;
+      case "vi":
+        return `fox`;
+      case "zh-Hans":
+        return `fox`;
+      case "zh-Hant":
+        return `fox`;
+      case "en-XA":
+        return `[ƒöẋ ~]`;
+      case "ar-XB":
+        return `‮fox‬`;
+    }
+    return `fox`;
+  }
+  function hatsShapeFrame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `frame`;
+      case "de":
+        return `frame`;
+      case "es":
+        return `frame`;
+      case "fr":
+        return `frame`;
+      case "ja":
+        return `frame`;
+      case "ko":
+        return `frame`;
+      case "pt-BR":
+        return `frame`;
+      case "ru":
+        return `frame`;
+      case "vi":
+        return `frame`;
+      case "zh-Hans":
+        return `frame`;
+      case "zh-Hant":
+        return `frame`;
+      case "en-XA":
+        return `[ƒŕáɱé ~~]`;
+      case "ar-XB":
+        return `‮frame‬`;
+    }
+    return `frame`;
+  }
+  function hatsShapeHole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `hole`;
+      case "de":
+        return `hole`;
+      case "es":
+        return `hole`;
+      case "fr":
+        return `hole`;
+      case "ja":
+        return `hole`;
+      case "ko":
+        return `hole`;
+      case "pt-BR":
+        return `hole`;
+      case "ru":
+        return `hole`;
+      case "vi":
+        return `hole`;
+      case "zh-Hans":
+        return `hole`;
+      case "zh-Hant":
+        return `hole`;
+      case "en-XA":
+        return `[ĥöļé ~~]`;
+      case "ar-XB":
+        return `‮hole‬`;
+    }
+    return `hole`;
+  }
+  function hatsShapePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `play`;
+      case "de":
+        return `play`;
+      case "es":
+        return `play`;
+      case "fr":
+        return `play`;
+      case "ja":
+        return `play`;
+      case "ko":
+        return `play`;
+      case "pt-BR":
+        return `play`;
+      case "ru":
+        return `play`;
+      case "vi":
+        return `play`;
+      case "zh-Hans":
+        return `play`;
+      case "zh-Hant":
+        return `play`;
+      case "en-XA":
+        return `[þļáý ~~]`;
+      case "ar-XB":
+        return `‮play‬`;
+    }
+    return `play`;
+  }
+  function hatsShapeWing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `wing`;
+      case "de":
+        return `wing`;
+      case "es":
+        return `wing`;
+      case "fr":
+        return `wing`;
+      case "ja":
+        return `wing`;
+      case "ko":
+        return `wing`;
+      case "pt-BR":
+        return `wing`;
+      case "ru":
+        return `wing`;
+      case "vi":
+        return `wing`;
+      case "zh-Hans":
+        return `wing`;
+      case "zh-Hant":
+        return `wing`;
+      case "en-XA":
+        return `[ŵîñĝ ~~]`;
+      case "ar-XB":
+        return `‮wing‬`;
+    }
+    return `wing`;
+  }
+  function hatsWordMoved() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحركت الكلمة؛ ابدأ وضع القبعات من جديد`;
+      case "de":
+        return `Das Wort hat sich bewegt; starte den Hutmodus neu`;
+      case "es":
+        return `Esa palabra se movió; vuelve a iniciar el modo sombrero`;
+      case "fr":
+        return `Ce mot a bougé ; relancez le mode chapeau`;
+      case "ja":
+        return `単語が動きました。帽子モードをもう一度始めてください`;
+      case "ko":
+        return `단어가 움직였습니다. 모자 모드를 다시 시작하세요`;
+      case "pt-BR":
+        return `Essa palavra se moveu; inicie o modo chapéu de novo`;
+      case "ru":
+        return `Слово сдвинулось; запустите режим шляп заново`;
+      case "vi":
+        return `Từ đó đã di chuyển; hãy bắt đầu lại chế độ mũ`;
+      case "zh-Hans":
+        return `这个词已移动，请重新开始帽子模式`;
+      case "zh-Hant":
+        return `這個詞已移動，請重新開始帽子模式`;
+      case "en-XA":
+        return `[Ţĥáţ ŵöŕð ɱöṽéð; šţáŕţ ĥáţ ɱöðé áĝáîñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That word moved; start hat mode again‬`;
+    }
+    return `That word moved; start hat mode again`;
   }
   function integrationsAheadAllow() {
     switch (currentLanguage()) {
@@ -81251,6 +82603,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card size`;
   }
+  function panelChangeChoiceLeavesAtOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى البطاقة التالية فور الاختيار`;
+      case "de":
+        return `Nach einer Wahl sofort zur nächsten Karte`;
+      case "es":
+        return `Pasar a la siguiente tarjeta en cuanto eliges`;
+      case "fr":
+        return `Passer à la carte suivante dès le choix`;
+      case "ja":
+        return `選んだらすぐ次のカードへ進む`;
+      case "ko":
+        return `선택하면 바로 다음 카드로 이동`;
+      case "pt-BR":
+        return `Ir para o próximo cartão assim que você escolher`;
+      case "ru":
+        return `Сразу переходить к следующей карточке после выбора`;
+      case "vi":
+        return `Chuyển sang thẻ tiếp theo ngay khi bạn chọn`;
+      case "zh-Hans":
+        return `选择后立即转到下一张卡片`;
+      case "zh-Hant":
+        return `選擇後立即前往下一張卡片`;
+      case "en-XA":
+        return `[Ṁöṽé ţö ţĥé ñéẋţ çáŕð áš šööñ áš ýöû çĥööšé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move to the next card as soon as you choose‬`;
+    }
+    return `Move to the next card as soon as you choose`;
+  }
   function panelChangeCopyStop() {
     switch (currentLanguage()) {
       case "ar":
@@ -81870,6 +83253,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Fonts‬`;
     }
     return `Fonts`;
+  }
+  function panelChangeHats() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إعدادات قبعات Cursorless`;
+      case "de":
+        return `Einstellungen der Cursorless-Hüte`;
+      case "es":
+        return `Ajustes de los sombreros de Cursorless`;
+      case "fr":
+        return `Réglages des chapeaux Cursorless`;
+      case "ja":
+        return `Cursorless の帽子の設定`;
+      case "ko":
+        return `Cursorless 모자 설정`;
+      case "pt-BR":
+        return `Configurações dos chapéus do Cursorless`;
+      case "ru":
+        return `Настройки шляп Cursorless`;
+      case "vi":
+        return `Cài đặt mũ Cursorless`;
+      case "zh-Hans":
+        return `Cursorless 帽子设置`;
+      case "zh-Hant":
+        return `Cursorless 帽子設定`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš šéţţîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats settings‬`;
+    }
+    return `Cursorless hats settings`;
   }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
@@ -98144,6 +99558,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Command search is open`;
   }
+  function refuseCursorlessIsOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Cursorless متوقف في الإعدادات، لوحة المفاتيح`;
+      case "de":
+        return `Cursorless ist in den Einstellungen unter Tastatur aus`;
+      case "es":
+        return `Cursorless está desactivado en Ajustes, Teclado`;
+      case "fr":
+        return `Cursorless est désactivé dans Réglages, Clavier`;
+      case "ja":
+        return `Cursorless は「設定」の「キーボード」でオフになっています`;
+      case "ko":
+        return `Cursorless가 설정의 키보드에서 꺼져 있습니다`;
+      case "pt-BR":
+        return `O Cursorless está desligado em Ajustes, Teclado`;
+      case "ru":
+        return `Cursorless выключен в разделе «Настройки», «Клавиатура»`;
+      case "vi":
+        return `Cursorless đang tắt trong Cài đặt, Bàn phím`;
+      case "zh-Hans":
+        return `Cursorless 在“设置”的“键盘”中已关闭`;
+      case "zh-Hant":
+        return `Cursorless 在「設定」的「鍵盤」中已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš îš öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless is off in Settings, Keyboard‬`;
+    }
+    return `Cursorless is off in Settings, Keyboard`;
+  }
   function refuseDevicesOn(input2) {
     const home = input2.home;
     switch (currentLanguage()) {
@@ -98299,6 +99744,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮It is shown now‬`;
     }
     return `It is shown now`;
+  }
+  function refuseHatsAreHidden() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `القبعات مخفية`;
+      case "de":
+        return `Die Hüte sind verborgen`;
+      case "es":
+        return `Los sombreros están ocultos`;
+      case "fr":
+        return `Les chapeaux sont masqués`;
+      case "ja":
+        return `帽子は非表示です`;
+      case "ko":
+        return `모자가 숨겨져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus estão ocultos`;
+      case "ru":
+        return `Шляпы скрыты`;
+      case "vi":
+        return `Các mũ đang bị ẩn`;
+      case "zh-Hans":
+        return `帽子已隐藏`;
+      case "zh-Hant":
+        return `帽子已隱藏`;
+      case "en-XA":
+        return `[Ĥáţš áŕé ĥîððéñ ~~~~~]`;
+      case "ar-XB":
+        return `‮Hats are hidden‬`;
+    }
+    return `Hats are hidden`;
+  }
+  function refuseHatsInBrowserPage() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها`;
+      case "de":
+        return `Hüte werden auf einer Browserseite nicht gezeichnet, weil dort die Tasten des Hutmodus nicht ankommen`;
+      case "es":
+        return `Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero`;
+      case "fr":
+        return `Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues`;
+      case "ja":
+        return `ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません`;
+      case "ko":
+        return `브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다`;
+      case "pt-BR":
+        return `Os chapéus não são desenhados numa página do navegador, onde as teclas do modo chapéu não chegam`;
+      case "ru":
+        return `Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят`;
+      case "vi":
+        return `Mũ không được vẽ trong trang trình duyệt, nơi các phím của chế độ mũ không đến được`;
+      case "zh-Hans":
+        return `浏览器页面里收不到帽子模式的按键，所以不绘制帽子`;
+      case "zh-Hant":
+        return `瀏覽器頁面收不到帽子模式的按鍵，所以不繪製帽子`;
+      case "en-XA":
+        return `[Ĥáţš áŕé ñöţ ðŕáŵñ îñ á ƀŕöŵšéŕ þáĝé, ŵĥéŕé ĥáţ ɱöðé'š ķéýš áŕé ñöţ ĥéáŕð ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hats are not drawn in a browser page, where hat mode's keys are not heard‬`;
+    }
+    return `Hats are not drawn in a browser page, where hat mode's keys are not heard`;
   }
   function refuseInfinitaryCouldNotConfirmHowThisCopy() {
     switch (currentLanguage()) {
@@ -109764,6 +111271,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wide`;
   }
+  function settingsAppearanceChoiceLeavesAtOnce() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الانتقال إلى البطاقة التالية فور الاختيار`;
+      case "de":
+        return `Nach einer Wahl sofort zur nächsten Karte`;
+      case "es":
+        return `Pasar a la siguiente tarjeta en cuanto eliges`;
+      case "fr":
+        return `Passer à la carte suivante dès le choix`;
+      case "ja":
+        return `選んだらすぐ次のカードへ進む`;
+      case "ko":
+        return `선택하면 바로 다음 카드로 이동`;
+      case "pt-BR":
+        return `Ir para o próximo cartão assim que você escolher`;
+      case "ru":
+        return `Сразу переходить к следующей карточке после выбора`;
+      case "vi":
+        return `Chuyển sang thẻ tiếp theo ngay khi bạn chọn`;
+      case "zh-Hans":
+        return `选择后立即转到下一张卡片`;
+      case "zh-Hant":
+        return `選擇後立即前往下一張卡片`;
+      case "en-XA":
+        return `[Ṁöṽé ţö ţĥé ñéẋţ çáŕð áš šööñ áš ýöû çĥööšé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Move to the next card as soon as you choose‬`;
+    }
+    return `Move to the next card as soon as you choose`;
+  }
+  function settingsAppearanceChoiceLeavesAtOnceDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.`;
+      case "de":
+        return `Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.`;
+      case "es":
+        return `Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.`;
+      case "fr":
+        return `Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.`;
+      case "ja":
+        return `カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。`;
+      case "ko":
+        return `카드에서 선택지를 누르면 보내는 동안 다음 카드가 나타나요. 실패한 선택은 이유와 함께 돌아와요.`;
+      case "pt-BR":
+        return `Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto ela é enviada. Uma escolha que falha volta com o motivo.`;
+      case "ru":
+        return `Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.`;
+      case "vi":
+        return `Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.`;
+      case "zh-Hans":
+        return `在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。`;
+      case "zh-Hant":
+        return `在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。`;
+      case "en-XA":
+        return `[Åƒţéŕ ýöû þŕéšš á çĥöîçé öñ á çáŕð, ţĥé ñéẋţ çáŕð çöɱéš ûþ ŵĥîļé îţ îš šéñţ. Å çĥöîçé ţĥáţ ƒáîļš çöɱéš ƀáçķ ŵîţĥ ţĥé ŕéášöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.‬`;
+    }
+    return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
+  }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
       case "ar":
@@ -119529,6 +121098,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Answer page`;
   }
+  function settingsConnectorAsks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسألني على بطاقة عندما يضغط هذا البرنامج زرًا غير مسموح له`;
+      case "de":
+        return `Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf`;
+      case "es":
+        return `Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar`;
+      case "fr":
+        return `Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit`;
+      case "ja":
+        return `このプログラムが許可のないボタンを押したら、カードで確認する`;
+      case "ko":
+        return `이 프로그램이 허용되지 않은 버튼을 누르면 카드로 묻기`;
+      case "pt-BR":
+        return `Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar`;
+      case "ru":
+        return `Спрашивать меня на карточке, когда эта программа нажимает кнопку, которую ей нельзя нажимать`;
+      case "vi":
+        return `Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép`;
+      case "zh-Hans":
+        return `当此程序按下它无权按的按钮时，用卡片询问我`;
+      case "zh-Hant":
+        return `當此程式按下它無權按的按鈕時，用卡片詢問我`;
+      case "en-XA":
+        return `[Åšķ ɱé öñ á çáŕð ŵĥéñ ţĥîš þŕöĝŕáɱ þŕéššéš á ƀûţţöñ îţ ɱáý ñöţ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ask me on a card when this program presses a button it may not‬`;
+    }
+    return `Ask me on a card when this program presses a button it may not`;
+  }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -119781,6 +121381,100 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Client of ‬${project}‮: sees and presses every open card of that project's tasks at once, marked From ‬${service}‮. Presses no consents.‬`;
     }
     return `Client of ${project}: sees and presses every open card of that project's tasks at once, marked From ${service}. Presses no consents.`;
+  }
+  function settingsConnectorEverything() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بكل شيء`;
+      case "de":
+        return `Alles erlauben`;
+      case "es":
+        return `Permitir todo`;
+      case "fr":
+        return `Tout autoriser`;
+      case "ja":
+        return `すべて許可`;
+      case "ko":
+        return `모두 허용`;
+      case "pt-BR":
+        return `Permitir tudo`;
+      case "ru":
+        return `Разрешить всё`;
+      case "vi":
+        return `Cho phép tất cả`;
+      case "zh-Hans":
+        return `全部允许`;
+      case "zh-Hant":
+        return `全部允許`;
+      case "en-XA":
+        return `[Åļļöŵ éṽéŕýţĥîñĝ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow everything‬`;
+    }
+    return `Allow everything`;
+  }
+  function settingsConnectorEverythingCovered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقافه أو إلغاء علامة يعيد علاماتك الخاصة. وما دام قيد التشغيل، تُعدّ كل علامة أدناه مسموحًا بها.`;
+      case "de":
+        return `Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.`;
+      case "es":
+        return `Al desactivarlo, o al quitar una marca, vuelven tus propias marcas. Mientras está activado, cada marca de abajo cuenta como permitida.`;
+      case "fr":
+        return `En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.`;
+      case "ja":
+        return `オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。`;
+      case "ko":
+        return `끄거나 체크를 해제하면 직접 지정한 체크가 돌아옵니다. 켜져 있는 동안에는 아래의 모든 체크가 허용된 것으로 간주됩니다.`;
+      case "pt-BR":
+        return `Ao desativar, ou ao desmarcar uma opção, suas próprias marcas voltam. Enquanto está ativado, cada marca abaixo conta como permitida.`;
+      case "ru":
+        return `Если выключить или снять галочку, ваши собственные галочки вернутся. Пока включено, каждая галочка ниже считается разрешённой.`;
+      case "vi":
+        return `Tắt đi, hoặc bỏ chọn một ô, sẽ đưa các ô bạn đã chọn trở lại. Khi đang bật, mọi ô bên dưới được tính là đã cho phép.`;
+      case "zh-Hans":
+        return `关闭它或取消一个勾选,你自己的勾选就会恢复。开启期间,下面每个勾选都视为已允许。`;
+      case "zh-Hant":
+        return `關閉它或取消一個勾選,你自己的勾選就會恢復。開啟期間,下面每個勾選都視為已允許。`;
+      case "en-XA":
+        return `[Ţûŕñîñĝ îţ öƒƒ, öŕ çļéáŕîñĝ á ţîçķ, ƀŕîñĝš ýöûŕ öŵñ ţîçķš ƀáçķ. Ŵĥîļé îţ îš öñ, éṽéŕý ţîçķ ƀéļöŵ çöûñţš áš áļļöŵéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.‬`;
+    }
+    return `Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.`;
+  }
+  function settingsConnectorEverythingNote(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بكل شيء يتيح لـ ${service} ولكل برنامج يتصل بهذا الاسم الضغط على أي زر، بما فيه الدمج والإنفاق، وإدخال برامج أخرى، حتى للأنواع المضافة لاحقًا. إلغاء علامة في الإعدادات، التكاملات ينهي ذلك.`;
+      case "de":
+        return `Alles erlauben lässt ${service} und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.`;
+      case "es":
+        return `Permitir todo deja que ${service}, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.`;
+      case "fr":
+        return `Tout autoriser permet à ${service}, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.`;
+      case "ja":
+        return `すべて許可すると、${service} と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。`;
+      case "ko":
+        return `모두 허용하면 ${service}과(와) 그 이름으로 연결하는 모든 프로그램이 병합과 지출을 포함한 모든 버튼을 누르고, 나중에 추가되는 종류까지 포함해 다른 프로그램을 들일 수 있습니다. 설정, 통합에서 체크를 해제하면 끝납니다.`;
+      case "pt-BR":
+        return `Permitir tudo deixa ${service}, e todo programa que se conectar com esse nome, pressionar qualquer botão, inclusive Mesclar e gastos, e deixar outros programas entrarem, também nos tipos adicionados depois. Desmarcar uma opção em Configurações, Integrações encerra isso.`;
+      case "ru":
+        return `«Разрешить всё» позволяет ${service} и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.`;
+      case "vi":
+        return `Cho phép tất cả để ${service}, và mọi chương trình kết nối dưới tên đó, nhấn mọi nút, kể cả Hợp nhất và chi tiêu, và cho chương trình khác vào, kể cả các loại thêm về sau. Bỏ chọn một ô trong Cài đặt, Tích hợp sẽ kết thúc việc này.`;
+      case "zh-Hans":
+        return `“全部允许”让 ${service} 以及以该名称连接的所有程序按下任何按钮(包括合并和支出),并放行其他程序,之后新增的类别也包括在内。在设置、集成中取消一个勾选即可结束。`;
+      case "zh-Hant":
+        return `「全部允許」讓 ${service} 以及以該名稱連線的所有程式按下任何按鈕(包括合併和支出),並放行其他程式,之後新增的類別也包括在內。在設定、整合中取消一個勾選即可結束。`;
+      case "en-XA":
+        return `[Åļļöŵ éṽéŕýţĥîñĝ ļéţš ${service}, áñð éṽéŕý þŕöĝŕáɱ ţĥáţ çöññéçţš ûñðéŕ ţĥáţ ñáɱé, þŕéšš éṽéŕý ƀûţţöñ, Ṁéŕĝé áñð šþéñðîñĝ îñçļûðéð, áñð ļéţ öţĥéŕ þŕöĝŕáɱš îñ, ķîñðš áððéð ļáţéŕ ţöö. Çļéáŕîñĝ á ţîçķ îñ Šéţţîñĝš, Îñţéĝŕáţîöñš éñðš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow everything lets ‬${service}‮, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.‬`;
+    }
+    return `Allow everything lets ${service}, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.`;
   }
   function settingsConnectorGrants(input2) {
     const kinds = input2.kinds;
@@ -120560,6 +122254,167 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wanted to press ‬${label}‮, which needs the ‬${kind}‮ grant‬`;
     }
     return `Wanted to press ${label}, which needs the ${kind} grant`;
+  }
+  function settingsConnectorPressAllowKind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بهذا النوع`;
+      case "de":
+        return `Diese Art erlauben`;
+      case "es":
+        return `Permitir este tipo`;
+      case "fr":
+        return `Autoriser ce type`;
+      case "ja":
+        return `この種類を許可`;
+      case "ko":
+        return `이 종류 허용`;
+      case "pt-BR":
+        return `Permitir este tipo`;
+      case "ru":
+        return `Разрешить этот вид`;
+      case "vi":
+        return `Cho phép loại này`;
+      case "zh-Hans":
+        return `允许此类`;
+      case "zh-Hant":
+        return `允許此類`;
+      case "en-XA":
+        return `[Åļļöŵ ţĥîš ķîñð ~~~~~]`;
+      case "ar-XB":
+        return `‮Allow this kind‬`;
+    }
+    return `Allow this kind`;
+  }
+  function settingsConnectorPressIntro(input2) {
+    const button = input2.button;
+    const card = input2.card;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاول ${service} الضغط على ${button} في ${card} فرُفض لأنه لا يملك إذنًا بذلك.`;
+      case "de":
+        return `${service} wollte ${button} auf ${card} drücken und wurde abgewiesen, weil es dafür keine Erlaubnis hat.`;
+      case "es":
+        return `${service} intentó pulsar ${button} en ${card} y se le rechazó, porque no tiene permiso para ello.`;
+      case "fr":
+        return `${service} a essayé d’appuyer sur ${button} dans ${card} et a été refusé, car il n’en a pas l’autorisation.`;
+      case "ja":
+        return `${service} が ${card} の ${button} を押そうとしましたが、その許可がないため断られました。`;
+      case "ko":
+        return `${service}이(가) ${card}에서 ${button}을(를) 누르려 했지만 그 권한이 없어 거절되었습니다.`;
+      case "pt-BR":
+        return `${service} tentou pressionar ${button} em ${card} e foi recusado, porque não tem permissão para isso.`;
+      case "ru":
+        return `${service} попытался нажать «${button}» в ${card}, но получил отказ: у него нет на это разрешения.`;
+      case "vi":
+        return `${service} đã thử nhấn ${button} trên ${card} và bị từ chối, vì chưa có quyền cho việc đó.`;
+      case "zh-Hans":
+        return `${service} 尝试在 ${card} 上按下“${button}”,但因没有相应授权被拒绝。`;
+      case "zh-Hant":
+        return `${service} 嘗試在 ${card} 上按下「${button}」,但因沒有相應授權被拒絕。`;
+      case "en-XA":
+        return `[${service} ţŕîéð ţö þŕéšš ${button} öñ ${card} áñð ŵáš ŕéƒûšéð, ƀéçáûšé îţ ĥöļðš ñö ĝŕáñţ ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${service}‮ tried to press ‬${button}‮ on ‬${card}‮ and was refused, because it holds no grant for it.‬`;
+    }
+    return `${service} tried to press ${button} on ${card} and was refused, because it holds no grant for it.`;
+  }
+  function settingsConnectorPressMissing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تنقصه الموافقة على الضغط على:`;
+      case "de":
+        return `Es fehlt die Zustimmung zum Drücken von:`;
+      case "es":
+        return `Le falta el consentimiento para pulsar:`;
+      case "fr":
+        return `Il lui manque le consentement pour appuyer sur :`;
+      case "ja":
+        return `次の操作を押す同意が足りません:`;
+      case "ko":
+        return `다음을 누를 동의가 없습니다:`;
+      case "pt-BR":
+        return `Falta o consentimento para pressionar:`;
+      case "ru":
+        return `Ему не хватает согласия на нажатие:`;
+      case "vi":
+        return `Còn thiếu sự đồng ý để nhấn:`;
+      case "zh-Hans":
+        return `它缺少按下以下内容的许可:`;
+      case "zh-Hant":
+        return `它缺少按下以下項目的許可:`;
+      case "en-XA":
+        return `[Îţ ļáçķš ţĥé çöñšéñţ ţö þŕéšš: ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮It lacks the consent to press:‬`;
+    }
+    return `It lacks the consent to press:`;
+  }
+  function settingsConnectorPressRepeat(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُضغط على شيء. بمجرد أن تسمح، يضغط ${service} الزر مرة أخرى بنفسه.`;
+      case "de":
+        return `Es wurde nichts gedrückt. Sobald du es erlaubst, drückt ${service} den Button selbst erneut.`;
+      case "es":
+        return `No se pulsó nada. En cuanto lo permitas, ${service} volverá a pulsar el botón por su cuenta.`;
+      case "fr":
+        return `Rien n’a été pressé. Dès que vous l’autorisez, ${service} appuie de nouveau sur le bouton de lui-même.`;
+      case "ja":
+        return `何も押されていません。許可すると、${service} が自分でもう一度ボタンを押します。`;
+      case "ko":
+        return `아무것도 눌리지 않았습니다. 허용하면 ${service}이(가) 직접 버튼을 다시 누릅니다.`;
+      case "pt-BR":
+        return `Nada foi pressionado. Assim que você permitir, ${service} pressiona o botão de novo por conta própria.`;
+      case "ru":
+        return `Ничего не нажато. Как только вы разрешите, ${service} сам нажмёт кнопку снова.`;
+      case "vi":
+        return `Chưa nhấn gì cả. Khi bạn cho phép, ${service} sẽ tự nhấn lại nút.`;
+      case "zh-Hans":
+        return `没有按下任何按钮。你允许后,${service} 会自行再按一次。`;
+      case "zh-Hant":
+        return `沒有按下任何按鈕。你允許後,${service} 會自行再按一次。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ŵáš þŕéššéð. Öñçé ýöû áļļöŵ îţ, ${service} þŕéššéš ţĥé ƀûţţöñ áĝáîñ îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing was pressed. Once you allow it, ‬${service}‮ presses the button again itself.‬`;
+    }
+    return `Nothing was pressed. Once you allow it, ${service} presses the button again itself.`;
+  }
+  function settingsConnectorPressTitle(input2) {
+    const button = input2.button;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح لـ ${service} بالضغط على ${button}؟`;
+      case "de":
+        return `${service} das Drücken von ${button} erlauben?`;
+      case "es":
+        return `¿Dejar que ${service} pulse ${button}?`;
+      case "fr":
+        return `Laisser ${service} appuyer sur ${button} ?`;
+      case "ja":
+        return `${service} に ${button} を押すことを許可しますか?`;
+      case "ko":
+        return `${service}이(가) ${button}을(를) 누르도록 허용할까요?`;
+      case "pt-BR":
+        return `Deixar ${service} pressionar ${button}?`;
+      case "ru":
+        return `Разрешить ${service} нажимать «${button}»?`;
+      case "vi":
+        return `Cho ${service} nhấn ${button}?`;
+      case "zh-Hans":
+        return `允许 ${service} 按下“${button}”吗?`;
+      case "zh-Hant":
+        return `允許 ${service} 按下「${button}」嗎?`;
+      case "en-XA":
+        return `[Ļéţ ${service} þŕéšš ${button}? ~~~~]`;
+      case "ar-XB":
+        return `‮Let ‬${service}‮ press ‬${button}‮?‬`;
+    }
+    return `Let ${service} press ${button}?`;
   }
   function settingsConnectorProject() {
     switch (currentLanguage()) {
@@ -141468,6 +143323,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The web view did not start: ${reason}`;
   }
+  function settingsGeneralWordsAct() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕðš áçţ ļîķé ýöûŕ çļîçķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your words act like your clicks‬`;
+    }
+    return `Your words act like your clicks`;
+  }
+  function settingsGeneralWordsActDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ţýþé öŕ ðîçţáţé ţö ýöûŕ ƒîŕšţ ɱáţé çáñ çĥáñĝé ţĥé šéţţîñĝš áñð ðéṽîçéš ýöûŕ çļîçķ ŵöûļð, áñð Åçţîṽîţý šĥöŵš éáçĥ çĥáñĝé ŵîţĥ ýöûŕ ŵöŕðš. Ŵöŕðš ţĥáţ çáɱé ţĥŕöûĝĥ á çöññéçţéð þŕöĝŕáɱ öñļý ðö ŵĥáţ ýöû ţîçķéð ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.‬`;
+    }
+    return `What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.`;
+  }
   function settingsGeneralYourPanels() {
     switch (currentLanguage()) {
       case "ar":
@@ -143789,6 +145662,380 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${clash}‮. Saving moves it here, and “‬${command}‮” will have no key.‬`;
     }
     return `${clash}. Saving moves it here, and “${command}” will have no key.`;
+  }
+  function settingsKeyboardCursorless() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Cursorless`;
+      case "de":
+        return `Cursorless`;
+      case "es":
+        return `Cursorless`;
+      case "fr":
+        return `Cursorless`;
+      case "ja":
+        return `Cursorless`;
+      case "ko":
+        return `Cursorless`;
+      case "pt-BR":
+        return `Cursorless`;
+      case "ru":
+        return `Cursorless`;
+      case "vi":
+        return `Cursorless`;
+      case "zh-Hans":
+        return `Cursorless`;
+      case "zh-Hant":
+        return `Cursorless`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless‬`;
+    }
+    return `Cursorless`;
+  }
+  function settingsKeyboardCursorlessColors() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألوان القبعات`;
+      case "de":
+        return `Hutfarben`;
+      case "es":
+        return `Colores de sombrero`;
+      case "fr":
+        return `Couleurs des chapeaux`;
+      case "ja":
+        return `帽子の色`;
+      case "ko":
+        return `모자 색`;
+      case "pt-BR":
+        return `Cores dos chapéus`;
+      case "ru":
+        return `Цвета шляп`;
+      case "vi":
+        return `Màu mũ`;
+      case "zh-Hans":
+        return `帽子颜色`;
+      case "zh-Hant":
+        return `帽子顏色`;
+      case "en-XA":
+        return `[Ĥáţ çöļöŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat colors‬`;
+    }
+    return `Hat colors`;
+  }
+  function settingsKeyboardCursorlessColorsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.`;
+      case "de":
+        return `Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.`;
+      case "es":
+        return `Los colores que puede tener un sombrero. Menos colores significan menos sombreros en una pantalla.`;
+      case "fr":
+        return `Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.`;
+      case "ja":
+        return `帽子に使える色です。色が少ないと、1画面の帽子も少なくなります。`;
+      case "ko":
+        return `모자가 가질 수 있는 색입니다. 색이 적으면 한 화면의 모자도 적습니다.`;
+      case "pt-BR":
+        return `As cores que um chapéu pode ter. Menos cores significam menos chapéus em uma tela.`;
+      case "ru":
+        return `Какие цвета может иметь шляпа. Меньше цветов — меньше шляп на экране.`;
+      case "vi":
+        return `Các màu một chiếc mũ có thể có. Ít màu thì ít mũ trên một màn hình.`;
+      case "zh-Hans":
+        return `帽子可以使用的颜色。颜色越少，一屏上的帽子越少。`;
+      case "zh-Hant":
+        return `帽子可以使用的顏色。顏色越少，一個畫面上的帽子越少。`;
+      case "en-XA":
+        return `[Ţĥé çöļöŕš á ĥáţ ɱáý ĥáṽé. Ƒéŵéŕ çöļöŕš ɱéáñ ƒéŵéŕ ĥáţš öñ öñé šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The colors a hat may have. Fewer colors mean fewer hats on one screen.‬`;
+    }
+    return `The colors a hat may have. Fewer colors mean fewer hats on one screen.`;
+  }
+  function settingsKeyboardCursorlessDescription(input2) {
+    const take = input2.take;
+    const toggle = input2.toggle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي ${toggle} و${take}.`;
+      case "de":
+        return `Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind ${toggle} und ${take}.`;
+      case "es":
+        return `Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son ${toggle} y ${take}.`;
+      case "fr":
+        return `Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont ${toggle} et ${take}.`;
+      case "ja":
+        return `ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは ${toggle} と ${take} です。`;
+      case "ko":
+        return `창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 ${toggle}과 ${take}입니다.`;
+      case "pt-BR":
+        return `Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são ${toggle} e ${take}.`;
+      case "ru":
+        return `Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: ${toggle} и ${take}.`;
+      case "vi":
+        return `Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là ${toggle} và ${take}.`;
+      case "zh-Hans":
+        return `在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 ${toggle} 和 ${take}。`;
+      case "zh-Hant":
+        return `在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 ${toggle} 和 ${take}。`;
+      case "en-XA":
+        return `[Þûţ á çöļöŕéð ĥáţ öṽéŕ ţĥé ŵöŕðš ţĥé ŵîñðöŵ šĥöŵš, áñð ñáɱé á ŵöŕð ƀý îţš ĥáţ. Îţš çöɱɱáñðš áŕé ${toggle} áñð ${take}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ‬${toggle}‮ and ‬${take}‮.‬`;
+    }
+    return `Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ${toggle} and ${take}.`;
+  }
+  function settingsKeyboardCursorlessHeight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارتفاع القبعة`;
+      case "de":
+        return `Huthöhe`;
+      case "es":
+        return `Altura del sombrero`;
+      case "fr":
+        return `Hauteur des chapeaux`;
+      case "ja":
+        return `帽子の高さ`;
+      case "ko":
+        return `모자 높이`;
+      case "pt-BR":
+        return `Altura do chapéu`;
+      case "ru":
+        return `Высота шляп`;
+      case "vi":
+        return `Độ cao mũ`;
+      case "zh-Hans":
+        return `帽子高度`;
+      case "zh-Hant":
+        return `帽子高度`;
+      case "en-XA":
+        return `[Ĥáţ ĥéîĝĥţ ~~~~]`;
+      case "ar-XB":
+        return `‮Hat height‬`;
+    }
+    return `Hat height`;
+  }
+  function settingsKeyboardCursorlessHeightDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.`;
+      case "de":
+        return `Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.`;
+      case "es":
+        return `Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.`;
+      case "fr":
+        return `De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.`;
+      case "ja":
+        return `帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。`;
+      case "ko":
+        return `모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.`;
+      case "ru":
+        return `Насколько шляпы приподняты над буквами, в процентах от размера текста.`;
+      case "vi":
+        return `Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.`;
+      case "zh-Hans":
+        return `帽子高出字母多少，以文字大小的百分比计。`;
+      case "zh-Hant":
+        return `帽子高出字母多少，以文字大小的百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ƒáŕ ţĥé ĥáţš ŕîšé áƀöṽé ţĥéîŕ ļéţţéŕš, îñ þéŕçéñţ öƒ ţĥé ţéẋţ šîžé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How far the hats rise above their letters, in percent of the text size.‬`;
+    }
+    return `How far the hats rise above their letters, in percent of the text size.`;
+  }
+  function settingsKeyboardCursorlessShapes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشكال القبعات`;
+      case "de":
+        return `Hutformen`;
+      case "es":
+        return `Formas de sombrero`;
+      case "fr":
+        return `Formes des chapeaux`;
+      case "ja":
+        return `帽子の形`;
+      case "ko":
+        return `모자 모양`;
+      case "pt-BR":
+        return `Formas dos chapéus`;
+      case "ru":
+        return `Формы шляп`;
+      case "vi":
+        return `Hình dạng mũ`;
+      case "zh-Hans":
+        return `帽子形状`;
+      case "zh-Hant":
+        return `帽子形狀`;
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes‬`;
+    }
+    return `Hat shapes`;
+  }
+  function settingsKeyboardCursorlessShapesDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.`;
+      case "de":
+        return `Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.`;
+      case "es":
+        return `Cada forma añade otro sombrero por color. La forma simple siempre está activa.`;
+      case "fr":
+        return `Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.`;
+      case "ja":
+        return `形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。`;
+      case "ko":
+        return `모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.`;
+      case "pt-BR":
+        return `Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.`;
+      case "ru":
+        return `Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.`;
+      case "vi":
+        return `Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.`;
+      case "zh-Hans":
+        return `每种形状为每种颜色多增加一顶帽子。普通形状始终开启。`;
+      case "zh-Hant":
+        return `每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。`;
+      case "en-XA":
+        return `[Éáçĥ šĥáþé áððš áñöţĥéŕ ĥáţ þéŕ çöļöŕ. Ţĥé þļáîñ šĥáþé îš áļŵáýš öñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each shape adds another hat per color. The plain shape is always on.‬`;
+    }
+    return `Each shape adds another hat per color. The plain shape is always on.`;
+  }
+  function settingsKeyboardCursorlessShowOnStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات عند البدء`;
+      case "de":
+        return `Hüte beim Start zeigen`;
+      case "es":
+        return `Mostrar sombreros al inicio`;
+      case "fr":
+        return `Afficher les chapeaux au démarrage`;
+      case "ja":
+        return `起動時に帽子を表示`;
+      case "ko":
+        return `시작할 때 모자 표시`;
+      case "pt-BR":
+        return `Mostrar chapéus ao iniciar`;
+      case "ru":
+        return `Показывать шляпы при запуске`;
+      case "vi":
+        return `Hiện mũ khi bắt đầu`;
+      case "zh-Hans":
+        return `启动时显示帽子`;
+      case "zh-Hant":
+        return `啟動時顯示帽子`;
+      case "en-XA":
+        return `[Šĥöŵ ĥáţš áţ šţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show hats at start‬`;
+    }
+    return `Show hats at start`;
+  }
+  function settingsKeyboardCursorlessShowOnStartDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.`;
+      case "de":
+        return `Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.`;
+      case "es":
+        return `Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.`;
+      case "fr":
+        return `Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.`;
+      case "ja":
+        return `Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。`;
+      case "ko":
+        return `Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.`;
+      case "pt-BR":
+        return `Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.`;
+      case "ru":
+        return `Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.`;
+      case "vi":
+        return `Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.`;
+      case "zh-Hans":
+        return `开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。`;
+      case "zh-Hant":
+        return `開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。`;
+      case "en-XA":
+        return `[Ŵĥéñ Çûŕšöŕļéšš ţûŕñš öñ, ţĥé ĥáţš šĥöŵ áţ öñçé. Öţĥéŕŵîšé ţĥéý šţáý ĥîððéñ ûñţîļ ýöû šĥöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.‬`;
+    }
+    return `When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.`;
+  }
+  function settingsKeyboardCursorlessSize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حجم القبعة`;
+      case "de":
+        return `Hutgröße`;
+      case "es":
+        return `Tamaño del sombrero`;
+      case "fr":
+        return `Taille des chapeaux`;
+      case "ja":
+        return `帽子のサイズ`;
+      case "ko":
+        return `모자 크기`;
+      case "pt-BR":
+        return `Tamanho do chapéu`;
+      case "ru":
+        return `Размер шляп`;
+      case "vi":
+        return `Cỡ mũ`;
+      case "zh-Hans":
+        return `帽子大小`;
+      case "zh-Hant":
+        return `帽子大小`;
+      case "en-XA":
+        return `[Ĥáţ šîžé ~~~]`;
+      case "ar-XB":
+        return `‮Hat size‬`;
+    }
+    return `Hat size`;
+  }
+  function settingsKeyboardCursorlessSizeDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.`;
+      case "de":
+        return `Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.`;
+      case "es":
+        return `Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.`;
+      case "fr":
+        return `De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.`;
+      case "ja":
+        return `帽子を標準より大きく、または小さく描く割合（パーセント）です。`;
+      case "ko":
+        return `모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.`;
+      case "ru":
+        return `Насколько шляпы крупнее или мельче обычного, в процентах.`;
+      case "vi":
+        return `Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.`;
+      case "zh-Hans":
+        return `帽子比正常大小放大或缩小多少，以百分比计。`;
+      case "zh-Hant":
+        return `帽子比正常大小放大或縮小多少，以百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ɱûçĥ ļáŕĝéŕ öŕ šɱáļļéŕ ţĥáñ ñöŕɱáļ ţĥé ĥáţš ðŕáŵ, îñ þéŕçéñţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
+    }
+    return `How much larger or smaller than normal the hats draw, in percent.`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -147650,6 +149897,1125 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The local model setting could not be saved. Try again.‬`;
     }
     return `The local model setting could not be saved. Try again.`;
+  }
+  function settingsLogLinksCancel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إلغاء`;
+      case "de":
+        return `Abbrechen`;
+      case "es":
+        return `Cancelar`;
+      case "fr":
+        return `Annuler`;
+      case "ja":
+        return `キャンセル`;
+      case "ko":
+        return `취소`;
+      case "pt-BR":
+        return `Cancelar`;
+      case "ru":
+        return `Отмена`;
+      case "vi":
+        return `Hủy`;
+      case "zh-Hans":
+        return `取消`;
+      case "zh-Hant":
+        return `取消`;
+      case "en-XA":
+        return `[Çáñçéļ ~~]`;
+      case "ar-XB":
+        return `‮Cancel‬`;
+    }
+    return `Cancel`;
+  }
+  function settingsLogLinksCopied() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم نسخ الرابط. يظهر مرة واحدة فقط، لذا أنشئ رابطًا جديدًا إن فقدته.`;
+      case "de":
+        return `Link kopiert. Er wird nur einmal angezeigt; erstelle einen neuen, wenn du ihn verlierst.`;
+      case "es":
+        return `Enlace copiado. Solo se muestra una vez, así que crea otro si lo pierdes.`;
+      case "fr":
+        return `Lien copié. Il n'est affiché qu'une fois : créez-en un autre si vous le perdez.`;
+      case "ja":
+        return `リンクをコピーしました。表示されるのは一度だけです。失くした場合は新しく作成してください。`;
+      case "ko":
+        return `링크를 복사했습니다. 한 번만 표시되므로 잃어버리면 새로 만드세요.`;
+      case "pt-BR":
+        return `Link copiado. Ele aparece só uma vez; crie outro se perdê-lo.`;
+      case "ru":
+        return `Ссылка скопирована. Она показывается один раз, так что при потере создайте новую.`;
+      case "vi":
+        return `Đã sao chép liên kết. Liên kết chỉ hiện một lần, nên hãy tạo liên kết mới nếu bạn làm mất.`;
+      case "zh-Hans":
+        return `链接已复制。它只显示一次，丢失后请重新生成。`;
+      case "zh-Hant":
+        return `連結已拷貝。它只顯示一次，遺失後請重新產生。`;
+      case "en-XA":
+        return `[Ļîñķ çöþîéð. Îţ îš šĥöŵñ öñļý öñçé, šö ɱáķé á ñéŵ öñé îƒ ýöû ļöšé îţ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Link copied. It is shown only once, so make a new one if you lose it.‬`;
+    }
+    return `Link copied. It is shown only once, so make a new one if you lose it.`;
+  }
+  function settingsLogLinksEnd() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء الرابط`;
+      case "de":
+        return `Link beenden`;
+      case "es":
+        return `Terminar enlace`;
+      case "fr":
+        return `Terminer le lien`;
+      case "ja":
+        return `リンクを終了`;
+      case "ko":
+        return `링크 종료`;
+      case "pt-BR":
+        return `Encerrar link`;
+      case "ru":
+        return `Завершить ссылку`;
+      case "vi":
+        return `Kết thúc liên kết`;
+      case "zh-Hans":
+        return `结束链接`;
+      case "zh-Hant":
+        return `結束連結`;
+      case "en-XA":
+        return `[Éñð ļîñķ ~~~]`;
+      case "ar-XB":
+        return `‮End link‬`;
+    }
+    return `End link`;
+  }
+  function settingsLogLinksEndFor(input2) {
+    const name = input2.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنهاء رابط سجل التشغيل لـ ${name}`;
+      case "de":
+        return `Log-Link von ${name} beenden`;
+      case "es":
+        return `Terminar el enlace de log de ${name}`;
+      case "fr":
+        return `Terminer le lien de journal de ${name}`;
+      case "ja":
+        return `${name} のログリンクを終了`;
+      case "ko":
+        return `${name}의 로그 링크 종료`;
+      case "pt-BR":
+        return `Encerrar o link de log de ${name}`;
+      case "ru":
+        return `Завершить ссылку на лог для ${name}`;
+      case "vi":
+        return `Kết thúc liên kết nhật ký của ${name}`;
+      case "zh-Hans":
+        return `结束 ${name} 的日志链接`;
+      case "zh-Hant":
+        return `結束 ${name} 的日誌連結`;
+      case "en-XA":
+        return `[Éñð ţĥé ļöĝ ļîñķ ƒöŕ ${name} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮End the log link for ‬${name}`;
+    }
+    return `End the log link for ${name}`;
+  }
+  function settingsLogLinksFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إنشاء رابط سجل التشغيل أو إنهاؤه.`;
+      case "de":
+        return `Der Log-Link konnte nicht erstellt oder beendet werden.`;
+      case "es":
+        return `No se pudo crear ni terminar el enlace de log.`;
+      case "fr":
+        return `Impossible de créer ou de terminer le lien de journal.`;
+      case "ja":
+        return `ログリンクを作成または終了できませんでした。`;
+      case "ko":
+        return `로그 링크를 만들거나 종료하지 못했습니다.`;
+      case "pt-BR":
+        return `Não foi possível criar ou encerrar o link de log.`;
+      case "ru":
+        return `Не удалось создать или завершить ссылку на лог.`;
+      case "vi":
+        return `Không thể tạo hoặc kết thúc liên kết nhật ký.`;
+      case "zh-Hans":
+        return `无法生成或结束日志链接。`;
+      case "zh-Hant":
+        return `無法產生或結束日誌連結。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ɱáķé öŕ éñð ţĥé ļöĝ ļîñķ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not make or end the log link.‬`;
+    }
+    return `Could not make or end the log link.`;
+  }
+  function settingsLogLinksIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتيح رابط سجل التشغيل لجهاز واحد قراءة محادثة نائب القبطان وسجل التشغيل هذا الحاسوب في متصفح. هو للقراءة فقط ويعمل حتى تنهيه.`;
+      case "de":
+        return `Mit einem Log-Link kann ein Gerät die Unterhaltung deines ersten Offiziers und das Log dieses Computers in einem Browser lesen. Er ist schreibgeschützt und gilt, bis du ihn beendest.`;
+      case "es":
+        return `Un enlace de log permite que un dispositivo lea en un navegador la conversación de tu primer oficial y el log de este ordenador. Es de solo lectura y funciona hasta que lo termines.`;
+      case "fr":
+        return `Un lien de journal permet à un appareil de lire dans un navigateur la conversation de votre second et le journal de cet ordinateur. Il est en lecture seule et reste valable jusqu'à ce que vous le terminiez.`;
+      case "ja":
+        return `ログリンクを使うと、1台のデバイスがブラウザで一等航海士の会話とこのコンピュータのログを読めます。読み取り専用で、終了するまで有効です。`;
+      case "ko":
+        return `로그 링크를 사용하면 기기 한 대가 브라우저에서 일등항해사의 대화와 이 컴퓨터의 로그를 읽을 수 있습니다. 읽기 전용이며 종료할 때까지 유효합니다.`;
+      case "pt-BR":
+        return `Um link de log permite que um dispositivo leia, em um navegador, a conversa do seu imediato e o log deste computador. Ele é somente leitura e vale até você encerrá-lo.`;
+      case "ru":
+        return `Ссылка на лог позволяет одному устройству читать в браузере разговор вашего старпома и лог этого компьютера. Она только для чтения и действует, пока вы её не завершите.`;
+      case "vi":
+        return `Liên kết nhật ký cho phép một thiết bị đọc cuộc trò chuyện của thuyền phó của bạn và nhật ký của máy tính này trong trình duyệt. Liên kết chỉ để đọc và có hiệu lực cho đến khi bạn kết thúc.`;
+      case "zh-Hans":
+        return `日志链接让一台设备在浏览器中读取你的大副的对话和这台电脑的日志。它是只读的，在你结束之前一直有效。`;
+      case "zh-Hant":
+        return `日誌連結讓一部裝置在瀏覽器中讀取你的大副的對話和這部電腦的日誌。它是唯讀的，在你結束之前一直有效。`;
+      case "en-XA":
+        return `[Å ļöĝ ļîñķ ļéţš öñé ðéṽîçé ŕéáð ýöûŕ ƒîŕšţ ɱáţé'š çöñṽéŕšáţîöñ áñð ţĥîš çöɱþûţéŕ'š ļöĝ îñ á ƀŕöŵšéŕ. Îţ îš ŕéáð-öñļý áñð ŵöŕķš ûñţîļ ýöû éñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A log link lets one device read your first mate's conversation and this computer's log in a browser. It is read-only and works until you end it.‬`;
+    }
+    return `A log link lets one device read your first mate's conversation and this computer's log in a browser. It is read-only and works until you end it.`;
+  }
+  function settingsLogLinksMade(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُنشئ ${when}`;
+      case "de":
+        return `Erstellt ${when}`;
+      case "es":
+        return `Creado ${when}`;
+      case "fr":
+        return `Créé ${when}`;
+      case "ja":
+        return `${when} に作成`;
+      case "ko":
+        return `${when}에 만듦`;
+      case "pt-BR":
+        return `Criado ${when}`;
+      case "ru":
+        return `Создана ${when}`;
+      case "vi":
+        return `Tạo lúc ${when}`;
+      case "zh-Hans":
+        return `创建于 ${when}`;
+      case "zh-Hant":
+        return `建立於 ${when}`;
+      case "en-XA":
+        return `[Ṁáðé ${when} ~~]`;
+      case "ar-XB":
+        return `‮Made ‬${when}`;
+    }
+    return `Made ${when}`;
+  }
+  function settingsLogLinksMake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء الرابط ونسخه`;
+      case "de":
+        return `Erstellen und Link kopieren`;
+      case "es":
+        return `Crear y copiar enlace`;
+      case "fr":
+        return `Créer et copier le lien`;
+      case "ja":
+        return `作成してリンクをコピー`;
+      case "ko":
+        return `만들고 링크 복사`;
+      case "pt-BR":
+        return `Criar e copiar link`;
+      case "ru":
+        return `Создать и скопировать ссылку`;
+      case "vi":
+        return `Tạo và sao chép liên kết`;
+      case "zh-Hans":
+        return `生成并复制链接`;
+      case "zh-Hant":
+        return `產生並拷貝連結`;
+      case "en-XA":
+        return `[Ṁáķé áñð çöþý ļîñķ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Make and copy link‬`;
+    }
+    return `Make and copy link`;
+  }
+  function settingsLogLinksName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اسم الجهاز`;
+      case "de":
+        return `Gerätename`;
+      case "es":
+        return `Nombre del dispositivo`;
+      case "fr":
+        return `Nom de l'appareil`;
+      case "ja":
+        return `デバイス名`;
+      case "ko":
+        return `기기 이름`;
+      case "pt-BR":
+        return `Nome do dispositivo`;
+      case "ru":
+        return `Название устройства`;
+      case "vi":
+        return `Tên thiết bị`;
+      case "zh-Hans":
+        return `设备名称`;
+      case "zh-Hant":
+        return `裝置名稱`;
+      case "en-XA":
+        return `[Ðéṽîçé ñáɱé ~~~~]`;
+      case "ar-XB":
+        return `‮Device name‬`;
+    }
+    return `Device name`;
+  }
+  function settingsLogLinksNeverRead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يُقرأ بعد`;
+      case "de":
+        return `Noch nicht gelesen`;
+      case "es":
+        return `Aún sin leer`;
+      case "fr":
+        return `Pas encore lu`;
+      case "ja":
+        return `未読`;
+      case "ko":
+        return `아직 읽지 않음`;
+      case "pt-BR":
+        return `Ainda não lido`;
+      case "ru":
+        return `Ещё не читалась`;
+      case "vi":
+        return `Chưa đọc`;
+      case "zh-Hans":
+        return `尚未读取`;
+      case "zh-Hant":
+        return `尚未讀取`;
+      case "en-XA":
+        return `[Ñöţ ŕéáð ýéţ ~~~~]`;
+      case "ar-XB":
+        return `‮Not read yet‬`;
+    }
+    return `Not read yet`;
+  }
+  function settingsLogLinksNew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رابط سجل التشغيل جديد`;
+      case "de":
+        return `Neuer Log-Link`;
+      case "es":
+        return `Nuevo enlace de log`;
+      case "fr":
+        return `Nouveau lien de journal`;
+      case "ja":
+        return `新しいログリンク`;
+      case "ko":
+        return `새 로그 링크`;
+      case "pt-BR":
+        return `Novo link de log`;
+      case "ru":
+        return `Новая ссылка на лог`;
+      case "vi":
+        return `Liên kết nhật ký mới`;
+      case "zh-Hans":
+        return `新建日志链接`;
+      case "zh-Hant":
+        return `新增日誌連結`;
+      case "en-XA":
+        return `[Ñéŵ ļöĝ ļîñķ ~~~~]`;
+      case "ar-XB":
+        return `‮New log link‬`;
+    }
+    return `New log link`;
+  }
+  function settingsLogLinksNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجد روابط سجل التشغيل بعد.`;
+      case "de":
+        return `Noch keine Log-Links.`;
+      case "es":
+        return `Aún no hay enlaces de log.`;
+      case "fr":
+        return `Aucun lien de journal pour l'instant.`;
+      case "ja":
+        return `ログリンクはまだありません。`;
+      case "ko":
+        return `로그 링크가 아직 없습니다.`;
+      case "pt-BR":
+        return `Ainda não há links de log.`;
+      case "ru":
+        return `Ссылок на лог пока нет.`;
+      case "vi":
+        return `Chưa có liên kết nhật ký.`;
+      case "zh-Hans":
+        return `还没有日志链接。`;
+      case "zh-Hant":
+        return `還沒有日誌連結。`;
+      case "en-XA":
+        return `[Ñö ļöĝ ļîñķš ýéţ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮No log links yet.‬`;
+    }
+    return `No log links yet.`;
+  }
+  function settingsLogLinksRead(input2) {
+    const when = input2.when;
+    switch (currentLanguage()) {
+      case "ar":
+        return `آخر قراءة ${when}`;
+      case "de":
+        return `Zuletzt gelesen ${when}`;
+      case "es":
+        return `Última lectura ${when}`;
+      case "fr":
+        return `Dernière lecture ${when}`;
+      case "ja":
+        return `最終読み取り ${when}`;
+      case "ko":
+        return `마지막 읽음 ${when}`;
+      case "pt-BR":
+        return `Última leitura ${when}`;
+      case "ru":
+        return `Последнее чтение ${when}`;
+      case "vi":
+        return `Đọc lần cuối ${when}`;
+      case "zh-Hans":
+        return `上次读取 ${when}`;
+      case "zh-Hant":
+        return `上次讀取 ${when}`;
+      case "en-XA":
+        return `[Ļášţ ŕéáð ${when} ~~~~]`;
+      case "ar-XB":
+        return `‮Last read ‬${when}`;
+    }
+    return `Last read ${when}`;
+  }
+  function settingsLogLinksTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `روابط سجل التشغيل`;
+      case "de":
+        return `Log-Links`;
+      case "es":
+        return `Enlaces de log`;
+      case "fr":
+        return `Liens de journal`;
+      case "ja":
+        return `ログリンク`;
+      case "ko":
+        return `로그 링크`;
+      case "pt-BR":
+        return `Links de log`;
+      case "ru":
+        return `Ссылки на лог`;
+      case "vi":
+        return `Liên kết nhật ký`;
+      case "zh-Hans":
+        return `日志链接`;
+      case "zh-Hant":
+        return `日誌連結`;
+      case "en-XA":
+        return `[Ļöĝ ļîñķš ~~~]`;
+      case "ar-XB":
+        return `‮Log links‬`;
+    }
+    return `Log links`;
+  }
+  function settingsLogLinksWebViewOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.`;
+      case "de":
+        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.`;
+      case "es":
+        return `Activa la vista web en Configuración → General para crear un enlace de log.`;
+      case "fr":
+        return `Activez la vue web dans Réglages → Général pour créer un lien de journal.`;
+      case "ja":
+        return `ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。`;
+      case "ko":
+        return `로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
+      case "pt-BR":
+        return `Ative a visualização web em Ajustes → Geral para criar um link de log.`;
+      case "ru":
+        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.`;
+      case "vi":
+        return `Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.`;
+      case "zh-Hans":
+        return `在设置 → 通用中打开网页视图，才能生成日志链接。`;
+      case "zh-Hant":
+        return `在設定 → 一般中開啟網頁檢視，才能產生日誌連結。`;
+      case "en-XA":
+        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn on the web view in Settings → General to make a log link.‬`;
+    }
+    return `Turn on the web view in Settings → General to make a log link.`;
+  }
+  function settingsLogPageEmpty() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا شيء لعرضه بعد.`;
+      case "de":
+        return `Noch nichts anzuzeigen.`;
+      case "es":
+        return `Aún no hay nada que mostrar.`;
+      case "fr":
+        return `Rien à afficher pour l'instant.`;
+      case "ja":
+        return `表示できるものはまだありません。`;
+      case "ko":
+        return `아직 표시할 내용이 없습니다.`;
+      case "pt-BR":
+        return `Nada para mostrar ainda.`;
+      case "ru":
+        return `Пока нечего показать.`;
+      case "vi":
+        return `Chưa có gì để hiển thị.`;
+      case "zh-Hans":
+        return `暂无内容。`;
+      case "zh-Hant":
+        return `尚無內容。`;
+      case "en-XA":
+        return `[Ñöţĥîñĝ ţö šĥöŵ ýéţ. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing to show yet.‬`;
+    }
+    return `Nothing to show yet.`;
+  }
+  function settingsLogPageFilter() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تصفية`;
+      case "de":
+        return `Filter`;
+      case "es":
+        return `Filtro`;
+      case "fr":
+        return `Filtre`;
+      case "ja":
+        return `フィルタ`;
+      case "ko":
+        return `필터`;
+      case "pt-BR":
+        return `Filtro`;
+      case "ru":
+        return `Фильтр`;
+      case "vi":
+        return `Lọc`;
+      case "zh-Hans":
+        return `筛选`;
+      case "zh-Hant":
+        return `篩選`;
+      case "en-XA":
+        return `[Ƒîļţéŕ ~~]`;
+      case "ar-XB":
+        return `‮Filter‬`;
+    }
+    return `Filter`;
+  }
+  function settingsLogPageKeys() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث`;
+      case "de":
+        return `Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste`;
+      case "es":
+        return `Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente`;
+      case "fr":
+        return `Touches : 1 conversation, 2 journal de l'hôte, / filtre, End le plus récent`;
+      case "ja":
+        return `キー: 1 会話、2 ホストログ、/ フィルタ、End 最新`;
+      case "ko":
+        return `키: 1 대화, 2 호스트 로그, / 필터, End 최신`;
+      case "pt-BR":
+        return `Teclas: 1 conversa, 2 log do host, / filtro, End mais recente`;
+      case "ru":
+        return `Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее`;
+      case "vi":
+        return `Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất`;
+      case "zh-Hans":
+        return `按键：1 对话，2 主机日志，/ 筛选，End 最新`;
+      case "zh-Hant":
+        return `按鍵：1 對話，2 主機日誌，/ 篩選，End 最新`;
+      case "en-XA":
+        return `[Ķéýš: 1 çöñṽéŕšáţîöñ, 2 ĥöšţ ļöĝ, / ƒîļţéŕ, Éñð ñéŵéšţ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keys: 1 conversation, 2 host log, / filter, End newest‬`;
+    }
+    return `Keys: 1 conversation, 2 host log, / filter, End newest`;
+  }
+  function settingsLogPageKindAssistant() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رد`;
+      case "de":
+        return `Antwort`;
+      case "es":
+        return `Respuesta`;
+      case "fr":
+        return `Réponse`;
+      case "ja":
+        return `返信`;
+      case "ko":
+        return `답장`;
+      case "pt-BR":
+        return `Resposta`;
+      case "ru":
+        return `Ответ`;
+      case "vi":
+        return `Phản hồi`;
+      case "zh-Hans":
+        return `回复`;
+      case "zh-Hant":
+        return `回覆`;
+      case "en-XA":
+        return `[Ŕéþļý ~~]`;
+      case "ar-XB":
+        return `‮Reply‬`;
+    }
+    return `Reply`;
+  }
+  function settingsLogPageKindCompaction() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ملخص`;
+      case "de":
+        return `Zusammenfassung`;
+      case "es":
+        return `Resumen`;
+      case "fr":
+        return `Résumé`;
+      case "ja":
+        return `要約`;
+      case "ko":
+        return `요약`;
+      case "pt-BR":
+        return `Resumo`;
+      case "ru":
+        return `Сводка`;
+      case "vi":
+        return `Tóm tắt`;
+      case "zh-Hans":
+        return `摘要`;
+      case "zh-Hant":
+        return `摘要`;
+      case "en-XA":
+        return `[Šûɱɱáŕý ~~~]`;
+      case "ar-XB":
+        return `‮Summary‬`;
+    }
+    return `Summary`;
+  }
+  function settingsLogPageKindContext() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `السياق`;
+      case "de":
+        return `Kontext`;
+      case "es":
+        return `Contexto`;
+      case "fr":
+        return `Contexte`;
+      case "ja":
+        return `コンテキスト`;
+      case "ko":
+        return `컨텍스트`;
+      case "pt-BR":
+        return `Contexto`;
+      case "ru":
+        return `Контекст`;
+      case "vi":
+        return `Ngữ cảnh`;
+      case "zh-Hans":
+        return `上下文`;
+      case "zh-Hant":
+        return `背景資訊`;
+      case "en-XA":
+        return `[Çöñţéẋţ ~~~]`;
+      case "ar-XB":
+        return `‮Context‬`;
+    }
+    return `Context`;
+  }
+  function settingsLogPageKindError() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطأ`;
+      case "de":
+        return `Fehler`;
+      case "es":
+        return `Error`;
+      case "fr":
+        return `Erreur`;
+      case "ja":
+        return `エラー`;
+      case "ko":
+        return `오류`;
+      case "pt-BR":
+        return `Erro`;
+      case "ru":
+        return `Ошибка`;
+      case "vi":
+        return `Lỗi`;
+      case "zh-Hans":
+        return `错误`;
+      case "zh-Hant":
+        return `錯誤`;
+      case "en-XA":
+        return `[Éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮Error‬`;
+    }
+    return `Error`;
+  }
+  function settingsLogPageKindOp() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراء`;
+      case "de":
+        return `Aktion`;
+      case "es":
+        return `Acción`;
+      case "fr":
+        return `Action`;
+      case "ja":
+        return `操作`;
+      case "ko":
+        return `동작`;
+      case "pt-BR":
+        return `Ação`;
+      case "ru":
+        return `Действие`;
+      case "vi":
+        return `Hành động`;
+      case "zh-Hans":
+        return `操作`;
+      case "zh-Hant":
+        return `動作`;
+      case "en-XA":
+        return `[Åçţîöñ ~~]`;
+      case "ar-XB":
+        return `‮Action‬`;
+    }
+    return `Action`;
+  }
+  function settingsLogPageKindTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداة`;
+      case "de":
+        return `Werkzeug`;
+      case "es":
+        return `Herramienta`;
+      case "fr":
+        return `Outil`;
+      case "ja":
+        return `ツール`;
+      case "ko":
+        return `도구`;
+      case "pt-BR":
+        return `Ferramenta`;
+      case "ru":
+        return `Инструмент`;
+      case "vi":
+        return `Công cụ`;
+      case "zh-Hans":
+        return `工具`;
+      case "zh-Hant":
+        return `工具`;
+      case "en-XA":
+        return `[Ţööļ ~~]`;
+      case "ar-XB":
+        return `‮Tool‬`;
+    }
+    return `Tool`;
+  }
+  function settingsLogPageKindUser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أنت`;
+      case "de":
+        return `Du`;
+      case "es":
+        return `Tú`;
+      case "fr":
+        return `Vous`;
+      case "ja":
+        return `あなた`;
+      case "ko":
+        return `나`;
+      case "pt-BR":
+        return `Você`;
+      case "ru":
+        return `Вы`;
+      case "vi":
+        return `Bạn`;
+      case "zh-Hans":
+        return `你`;
+      case "zh-Hant":
+        return `你`;
+      case "en-XA":
+        return `[Ýöû ~]`;
+      case "ar-XB":
+        return `‮You‬`;
+    }
+    return `You`;
+  }
+  function settingsLogPageLive() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مباشر`;
+      case "de":
+        return `Live`;
+      case "es":
+        return `En vivo`;
+      case "fr":
+        return `En direct`;
+      case "ja":
+        return `最新`;
+      case "ko":
+        return `실시간`;
+      case "pt-BR":
+        return `Ao vivo`;
+      case "ru":
+        return `Онлайн`;
+      case "vi":
+        return `Trực tiếp`;
+      case "zh-Hans":
+        return `实时`;
+      case "zh-Hant":
+        return `即時`;
+      case "en-XA":
+        return `[Ļîṽé ~~]`;
+      case "ar-XB":
+        return `‮Live‬`;
+    }
+    return `Live`;
+  }
+  function settingsLogPageNeedsLink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.`;
+      case "de":
+        return `Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.`;
+      case "es":
+        return `Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.`;
+      case "fr":
+        return `Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.`;
+      case "ja":
+        return `このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。`;
+      case "ko":
+        return `이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.`;
+      case "pt-BR":
+        return `Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.`;
+      case "ru":
+        return `Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.`;
+      case "vi":
+        return `Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.`;
+      case "zh-Hans":
+        return `此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。`;
+      case "zh-Hant":
+        return `此頁面需要日誌連結。請在 Infinitary 的設定 → 整合 → 日誌連結中產生，然後在這裡開啟。`;
+      case "en-XA":
+        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Ṁáķé öñé îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš, ţĥéñ öþéñ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.‬`;
+    }
+    return `This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.`;
+  }
+  function settingsLogPageNoConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.`;
+      case "de":
+        return `Die Unterhaltung konnte nicht gelesen werden. Diese Version bietet sie möglicherweise nicht an.`;
+      case "es":
+        return `No se pudo leer la conversación. Puede que esta versión no la ofrezca.`;
+      case "fr":
+        return `La conversation n'a pas pu être lue. Cette version ne la propose peut-être pas.`;
+      case "ja":
+        return `会話を読み取れませんでした。このビルドでは提供されていない可能性があります。`;
+      case "ko":
+        return `대화를 읽을 수 없습니다. 이 빌드에서는 제공하지 않을 수 있습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler a conversa. Esta versão pode não oferecê-la.`;
+      case "ru":
+        return `Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.`;
+      case "vi":
+        return `Không thể đọc cuộc trò chuyện. Phiên bản này có thể không cung cấp.`;
+      case "zh-Hans":
+        return `无法读取对话。此版本可能不提供对话。`;
+      case "zh-Hant":
+        return `無法讀取對話。此版本可能不提供對話。`;
+      case "en-XA":
+        return `[Ţĥé çöñṽéŕšáţîöñ çöûļð ñöţ ƀé ŕéáð. Ţĥîš ƀûîļð ɱáý ñöţ öƒƒéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The conversation could not be read. This build may not offer it.‬`;
+    }
+    return `The conversation could not be read. This build may not offer it.`;
+  }
+  function settingsLogPageNoFile() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.`;
+      case "de":
+        return `Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.`;
+      case "es":
+        return `Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.`;
+      case "fr":
+        return `Cette exécution n'écrit aucun fichier de journal. Sa sortie va au terminal qui l'a lancée ou au journal de service du système.`;
+      case "ja":
+        return `この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。`;
+      case "ko":
+        return `이 실행은 로그 파일을 쓰지 않습니다. 출력은 시작한 터미널이나 시스템의 서비스 로그로 갑니다.`;
+      case "pt-BR":
+        return `Esta execução não grava arquivo de log. A saída vai para o terminal que a iniciou ou para o log de serviço do sistema.`;
+      case "ru":
+        return `Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.`;
+      case "vi":
+        return `Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.`;
+      case "zh-Hans":
+        return `此次运行不写日志文件。它的输出会进入启动它的终端，或系统的服务日志。`;
+      case "zh-Hant":
+        return `此次執行不寫日誌檔。它的輸出會進入啟動它的終端機，或系統的服務日誌。`;
+      case "en-XA":
+        return `[Ţĥîš ŕûñ ŵŕîţéš ñö ļöĝ ƒîļé. Îţš öûţþûţ ĝöéš ţö ţĥé ţéŕɱîñáļ ţĥáţ šţáŕţéð îţ öŕ ţö ţĥé šýšţéɱ'š šéŕṽîçé ļöĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This run writes no log file. Its output goes to the terminal that started it or to the system's service log.‬`;
+    }
+    return `This run writes no log file. Its output goes to the terminal that started it or to the system's service log.`;
+  }
+  function settingsLogPageOffline() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير متصل`;
+      case "de":
+        return `Offline`;
+      case "es":
+        return `Sin conexión`;
+      case "fr":
+        return `Hors ligne`;
+      case "ja":
+        return `オフライン`;
+      case "ko":
+        return `오프라인`;
+      case "pt-BR":
+        return `Offline`;
+      case "ru":
+        return `Не в сети`;
+      case "vi":
+        return `Ngoại tuyến`;
+      case "zh-Hans":
+        return `离线`;
+      case "zh-Hant":
+        return `離線`;
+      case "en-XA":
+        return `[Öƒƒļîñé ~~~]`;
+      case "ar-XB":
+        return `‮Offline‬`;
+    }
+    return `Offline`;
+  }
+  function settingsLogPageOlder() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض الإدخالات الأقدم`;
+      case "de":
+        return `Ältere Einträge anzeigen`;
+      case "es":
+        return `Mostrar entradas anteriores`;
+      case "fr":
+        return `Afficher les entrées plus anciennes`;
+      case "ja":
+        return `古い項目を表示`;
+      case "ko":
+        return `이전 항목 보기`;
+      case "pt-BR":
+        return `Mostrar entradas mais antigas`;
+      case "ru":
+        return `Показать более ранние записи`;
+      case "vi":
+        return `Hiện các mục cũ hơn`;
+      case "zh-Hans":
+        return `显示更早的条目`;
+      case "zh-Hant":
+        return `顯示較早的項目`;
+      case "en-XA":
+        return `[Šĥöŵ öļðéŕ éñţŕîéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show older entries‬`;
+    }
+    return `Show older entries`;
+  }
+  function settingsLogPageTabConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المحادثة`;
+      case "de":
+        return `Unterhaltung`;
+      case "es":
+        return `Conversación`;
+      case "fr":
+        return `Conversation`;
+      case "ja":
+        return `会話`;
+      case "ko":
+        return `대화`;
+      case "pt-BR":
+        return `Conversa`;
+      case "ru":
+        return `Разговор`;
+      case "vi":
+        return `Cuộc trò chuyện`;
+      case "zh-Hans":
+        return `对话`;
+      case "zh-Hant":
+        return `對話`;
+      case "en-XA":
+        return `[Çöñṽéŕšáţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Conversation‬`;
+    }
+    return `Conversation`;
+  }
+  function settingsLogPageTabHost() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل التشغيل المضيف`;
+      case "de":
+        return `Host-Log`;
+      case "es":
+        return `Log del equipo`;
+      case "fr":
+        return `Journal de l'hôte`;
+      case "ja":
+        return `ホストログ`;
+      case "ko":
+        return `호스트 로그`;
+      case "pt-BR":
+        return `Log do host`;
+      case "ru":
+        return `Лог хоста`;
+      case "vi":
+        return `Nhật ký máy chủ`;
+      case "zh-Hans":
+        return `主机日志`;
+      case "zh-Hant":
+        return `主機日誌`;
+      case "en-XA":
+        return `[Ĥöšţ ļöĝ ~~~]`;
+      case "ar-XB":
+        return `‮Host log‬`;
+    }
+    return `Host log`;
+  }
+  function settingsLogPageTiming() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض أسطر التوقيت`;
+      case "de":
+        return `Zeitzeilen anzeigen`;
+      case "es":
+        return `Mostrar líneas de tiempo`;
+      case "fr":
+        return `Afficher les lignes de minutage`;
+      case "ja":
+        return `タイミング行を表示`;
+      case "ko":
+        return `타이밍 줄 표시`;
+      case "pt-BR":
+        return `Mostrar linhas de tempo`;
+      case "ru":
+        return `Показать строки времени`;
+      case "vi":
+        return `Hiện các dòng thời gian`;
+      case "zh-Hans":
+        return `显示计时行`;
+      case "zh-Hant":
+        return `顯示計時行`;
+      case "en-XA":
+        return `[Šĥöŵ ţîɱîñĝ ļîñéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show timing lines‬`;
+    }
+    return `Show timing lines`;
+  }
+  function settingsLogPageTitle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجل التشغيل نائب القبطان`;
+      case "de":
+        return `Log des ersten Offiziers`;
+      case "es":
+        return `Log del primer oficial`;
+      case "fr":
+        return `Journal du second`;
+      case "ja":
+        return `一等航海士のログ`;
+      case "ko":
+        return `일등항해사 로그`;
+      case "pt-BR":
+        return `Log do imediato`;
+      case "ru":
+        return `Лог старпома`;
+      case "vi":
+        return `Nhật ký của thuyền phó`;
+      case "zh-Hans":
+        return `大副日志`;
+      case "zh-Hant":
+        return `大副日誌`;
+      case "en-XA":
+        return `[Ƒîŕšţ ɱáţé ļöĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮First mate log‬`;
+    }
+    return `First mate log`;
+  }
+  function settingsLogPageUnreadable() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ملف السجل.`;
+      case "de":
+        return `Die Log-Datei konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer el archivo de log.`;
+      case "fr":
+        return `Le fichier de journal n'a pas pu être lu.`;
+      case "ja":
+        return `ログファイルを読み取れませんでした。`;
+      case "ko":
+        return `로그 파일을 읽을 수 없습니다.`;
+      case "pt-BR":
+        return `Não foi possível ler o arquivo de log.`;
+      case "ru":
+        return `Не удалось прочитать файл лога.`;
+      case "vi":
+        return `Không đọc được tệp nhật ký.`;
+      case "zh-Hans":
+        return `无法读取日志文件。`;
+      case "zh-Hant":
+        return `無法讀取日誌檔。`;
+      case "en-XA":
+        return `[Ţĥé ļöĝ ƒîļé çöûļð ñöţ ƀé ŕéáð. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The log file could not be read.‬`;
+    }
+    return `The log file could not be read.`;
   }
   function settingsMenuPaused() {
     switch (currentLanguage()) {
@@ -205903,6 +209269,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} to sign in to Google from here.`;
   }
+  function viewHatsUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لقراءة قبعات Cursorless فيه وتغييرها من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para leer y cambiar desde aquí sus sombreros de Cursorless.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour lire et modifier d’ici ses chapeaux Cursorless.`;
+      case "ja":
+        return `ここから Cursorless の帽子を読み取って変更するには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 Cursorless 모자를 읽고 바꾸려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para ler e alterar daqui os chapéus do Cursorless dele.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы читать и менять его шляпы Cursorless отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để đọc và đổi mũ Cursorless của nó từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里读取和更改它的 Cursorless 帽子。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡讀取和更改它的 Cursorless 帽子。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ĥáţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless hats from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless hats from here.`;
+  }
   function viewHomeUpdateAskedFrom(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -211104,6 +214502,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusCardReply,
     commandFocusCardReplyWords,
     commandFocusMainMessage,
+    commandHatsTake,
+    commandHatsTakeWords,
+    commandHatsToggle,
+    commandHatsToggleWords,
     commandHomeUpdate,
     commandHomeUpdateWords,
     commandMessageDeleteToLineEnd,
@@ -211760,6 +215162,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerSignedIn,
     feedComputerWorkOff,
     feedComputerWorkOn,
+    feedConnectorAllowedEverything,
+    feedConnectorAllowedKinds,
+    feedConnectorEverythingOff,
+    feedConnectorGave,
+    feedConnectorGaveTook,
+    feedConnectorTook,
     feedContainerFinished,
     feedContainerStopped,
     feedCrewActionsAskFirst,
@@ -211931,6 +215339,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     handoverStoppingTitle,
     handoverWontStopText,
     handoverWontStopTitle,
+    hatsActionBring,
+    hatsActionChange,
+    hatsActionChuck,
+    hatsActionCopy,
+    hatsActionFollow,
+    hatsActionPoint,
+    hatsActionTake,
+    hatsColorBlue,
+    hatsColorGreen,
+    hatsColorPink,
+    hatsColorRed,
+    hatsColorUserColor1,
+    hatsColorUserColor2,
+    hatsColorUserColor3,
+    hatsColorUserColor4,
+    hatsColorYellow,
+    hatsCopyFailed,
+    hatsModeLine,
+    hatsNoHat,
+    hatsNoTextBox,
+    hatsNotEditable,
+    hatsNothingToFollow,
+    hatsShapeBolt,
+    hatsShapeCrosshairs,
+    hatsShapeCurve,
+    hatsShapeEx,
+    hatsShapeEye,
+    hatsShapeFox,
+    hatsShapeFrame,
+    hatsShapeHole,
+    hatsShapePlay,
+    hatsShapeWing,
+    hatsWordMoved,
     integrationsAheadAllow,
     integrationsAheadExact,
     integrationsAheadExample,
@@ -212228,6 +215669,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeCardSize,
+    panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
     panelChangeCostLimit,
     panelChangeCrewGrouping,
@@ -212248,6 +215690,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
+    panelChangeHats,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -212677,11 +216120,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
+    refuseCursorlessIsOff,
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
+    refuseHatsAreHidden,
+    refuseHatsInBrowserPage,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCardIsNew,
     refuseNoCardIsShown,
@@ -213013,6 +216459,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardSizeDescription,
     settingsAppearanceCardUsual,
     settingsAppearanceCardWide,
+    settingsAppearanceChoiceLeavesAtOnce,
+    settingsAppearanceChoiceLeavesAtOnceDescription,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -213318,6 +216766,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNew,
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
+    settingsConnectorAsks,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -213326,6 +216775,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorCardPress,
     settingsConnectorCardTitle,
     settingsConnectorClientOf,
+    settingsConnectorEverything,
+    settingsConnectorEverythingCovered,
+    settingsConnectorEverythingNote,
     settingsConnectorGrants,
     settingsConnectorIntro,
     settingsConnectorKindAccount,
@@ -213351,6 +216803,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorPause,
     settingsConnectorPaused,
     settingsConnectorPick,
+    settingsConnectorPressAllowKind,
+    settingsConnectorPressIntro,
+    settingsConnectorPressMissing,
+    settingsConnectorPressRepeat,
+    settingsConnectorPressTitle,
     settingsConnectorProject,
     settingsConnectorProjectNone,
     settingsConnectorRefused,
@@ -213981,6 +217438,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewListeningWatch,
     settingsGeneralWebViewNoTailnet,
     settingsGeneralWebViewProblem,
+    settingsGeneralWordsAct,
+    settingsGeneralWordsActDescription,
     settingsGeneralYourPanels,
     settingsGeneralYourPanelsOn,
     settingsGeneralYourPanelsSafeMode,
@@ -214052,6 +217511,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardChanged,
     settingsKeyboardClashMovesKeeps,
     settingsKeyboardClashMovesNoKey,
+    settingsKeyboardCursorless,
+    settingsKeyboardCursorlessColors,
+    settingsKeyboardCursorlessColorsDescription,
+    settingsKeyboardCursorlessDescription,
+    settingsKeyboardCursorlessHeight,
+    settingsKeyboardCursorlessHeightDescription,
+    settingsKeyboardCursorlessShapes,
+    settingsKeyboardCursorlessShapesDescription,
+    settingsKeyboardCursorlessShowOnStart,
+    settingsKeyboardCursorlessShowOnStartDescription,
+    settingsKeyboardCursorlessSize,
+    settingsKeyboardCursorlessSizeDescription,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobSwitchesWorkspaces,
@@ -214175,6 +217646,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLocalSeatModelLabel,
     settingsLocalSeatRun,
     settingsLocalSeatSaveFailed,
+    settingsLogLinksCancel,
+    settingsLogLinksCopied,
+    settingsLogLinksEnd,
+    settingsLogLinksEndFor,
+    settingsLogLinksFailed,
+    settingsLogLinksIntro,
+    settingsLogLinksMade,
+    settingsLogLinksMake,
+    settingsLogLinksName,
+    settingsLogLinksNeverRead,
+    settingsLogLinksNew,
+    settingsLogLinksNone,
+    settingsLogLinksRead,
+    settingsLogLinksTitle,
+    settingsLogLinksWebViewOff,
+    settingsLogPageEmpty,
+    settingsLogPageFilter,
+    settingsLogPageKeys,
+    settingsLogPageKindAssistant,
+    settingsLogPageKindCompaction,
+    settingsLogPageKindContext,
+    settingsLogPageKindError,
+    settingsLogPageKindOp,
+    settingsLogPageKindTool,
+    settingsLogPageKindUser,
+    settingsLogPageLive,
+    settingsLogPageNeedsLink,
+    settingsLogPageNoConversation,
+    settingsLogPageNoFile,
+    settingsLogPageOffline,
+    settingsLogPageOlder,
+    settingsLogPageTabConversation,
+    settingsLogPageTabHost,
+    settingsLogPageTiming,
+    settingsLogPageTitle,
+    settingsLogPageUnreadable,
     settingsMenuPaused,
     settingsModelsAutomaticChoice,
     settingsModelsDormantPins,
@@ -215927,6 +219434,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
     viewGoogleUpdateThere,
+    viewHatsUpdateThere,
     viewHomeUpdateAskedFrom,
     viewHomeUpdateAsksPassword,
     viewHomeUpdateAtComputer,
@@ -217147,6 +220655,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusCardReply": [],
     "commandFocusCardReplyWords": [],
     "commandFocusMainMessage": [],
+    "commandHatsTake": [],
+    "commandHatsTakeWords": [],
+    "commandHatsToggle": [],
+    "commandHatsToggleWords": [],
     "commandHomeUpdate": [],
     "commandHomeUpdateWords": [],
     "commandMessageDeleteToLineEnd": [],
@@ -217803,6 +221315,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerSignedIn": ["provider", "who"],
     "feedComputerWorkOff": ["name", "where"],
     "feedComputerWorkOn": ["name", "where"],
+    "feedConnectorAllowedEverything": ["service"],
+    "feedConnectorAllowedKinds": ["kinds", "service"],
+    "feedConnectorEverythingOff": ["service"],
+    "feedConnectorGave": ["names", "service"],
+    "feedConnectorGaveTook": ["added", "removed", "service"],
+    "feedConnectorTook": ["names", "service"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
     "feedCrewActionsAskFirst": [],
@@ -217974,6 +221492,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "handoverStoppingTitle": ["from"],
     "handoverWontStopText": ["to"],
     "handoverWontStopTitle": ["from"],
+    "hatsActionBring": [],
+    "hatsActionChange": [],
+    "hatsActionChuck": [],
+    "hatsActionCopy": [],
+    "hatsActionFollow": [],
+    "hatsActionPoint": [],
+    "hatsActionTake": [],
+    "hatsColorBlue": [],
+    "hatsColorGreen": [],
+    "hatsColorPink": [],
+    "hatsColorRed": [],
+    "hatsColorUserColor1": [],
+    "hatsColorUserColor2": [],
+    "hatsColorUserColor3": [],
+    "hatsColorUserColor4": [],
+    "hatsColorYellow": [],
+    "hatsCopyFailed": [],
+    "hatsModeLine": ["action"],
+    "hatsNoHat": ["keys"],
+    "hatsNoTextBox": [],
+    "hatsNotEditable": [],
+    "hatsNothingToFollow": [],
+    "hatsShapeBolt": [],
+    "hatsShapeCrosshairs": [],
+    "hatsShapeCurve": [],
+    "hatsShapeEx": [],
+    "hatsShapeEye": [],
+    "hatsShapeFox": [],
+    "hatsShapeFrame": [],
+    "hatsShapeHole": [],
+    "hatsShapePlay": [],
+    "hatsShapeWing": [],
+    "hatsWordMoved": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
     "integrationsAheadExample": [],
@@ -218271,6 +221822,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeCardSize": [],
+    "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
     "panelChangeCrewGrouping": [],
@@ -218291,6 +221843,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
+    "panelChangeHats": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],
@@ -218720,11 +222273,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
+    "refuseCursorlessIsOff": [],
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
+    "refuseHatsAreHidden": [],
+    "refuseHatsInBrowserPage": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCardIsNew": [],
     "refuseNoCardIsShown": [],
@@ -219056,6 +222612,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardSizeDescription": [],
     "settingsAppearanceCardUsual": [],
     "settingsAppearanceCardWide": [],
+    "settingsAppearanceChoiceLeavesAtOnce": [],
+    "settingsAppearanceChoiceLeavesAtOnceDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
@@ -219361,6 +222919,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNew": [],
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
+    "settingsConnectorAsks": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
@@ -219369,6 +222928,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorCardPress": [],
     "settingsConnectorCardTitle": ["service"],
     "settingsConnectorClientOf": ["project", "service"],
+    "settingsConnectorEverything": [],
+    "settingsConnectorEverythingCovered": [],
+    "settingsConnectorEverythingNote": ["service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],
     "settingsConnectorKindAccount": [],
@@ -219394,6 +222956,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorPause": [],
     "settingsConnectorPaused": [],
     "settingsConnectorPick": ["kind", "label"],
+    "settingsConnectorPressAllowKind": [],
+    "settingsConnectorPressIntro": ["button", "card", "service"],
+    "settingsConnectorPressMissing": [],
+    "settingsConnectorPressRepeat": ["service"],
+    "settingsConnectorPressTitle": ["button", "service"],
     "settingsConnectorProject": [],
     "settingsConnectorProjectNone": [],
     "settingsConnectorRefused": [],
@@ -220024,6 +223591,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewListeningWatch": ["addresses"],
     "settingsGeneralWebViewNoTailnet": [],
     "settingsGeneralWebViewProblem": ["reason"],
+    "settingsGeneralWordsAct": [],
+    "settingsGeneralWordsActDescription": [],
     "settingsGeneralYourPanels": [],
     "settingsGeneralYourPanelsOn": [],
     "settingsGeneralYourPanelsSafeMode": [],
@@ -220095,6 +223664,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardChanged": [],
     "settingsKeyboardClashMovesKeeps": ["clash", "command"],
     "settingsKeyboardClashMovesNoKey": ["clash", "command"],
+    "settingsKeyboardCursorless": [],
+    "settingsKeyboardCursorlessColors": [],
+    "settingsKeyboardCursorlessColorsDescription": [],
+    "settingsKeyboardCursorlessDescription": ["take", "toggle"],
+    "settingsKeyboardCursorlessHeight": [],
+    "settingsKeyboardCursorlessHeightDescription": [],
+    "settingsKeyboardCursorlessShapes": [],
+    "settingsKeyboardCursorlessShapesDescription": [],
+    "settingsKeyboardCursorlessShowOnStart": [],
+    "settingsKeyboardCursorlessShowOnStartDescription": [],
+    "settingsKeyboardCursorlessSize": [],
+    "settingsKeyboardCursorlessSizeDescription": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobSwitchesWorkspaces": [],
@@ -220218,6 +223799,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLocalSeatModelLabel": [],
     "settingsLocalSeatRun": [],
     "settingsLocalSeatSaveFailed": [],
+    "settingsLogLinksCancel": [],
+    "settingsLogLinksCopied": [],
+    "settingsLogLinksEnd": [],
+    "settingsLogLinksEndFor": ["name"],
+    "settingsLogLinksFailed": [],
+    "settingsLogLinksIntro": [],
+    "settingsLogLinksMade": ["when"],
+    "settingsLogLinksMake": [],
+    "settingsLogLinksName": [],
+    "settingsLogLinksNeverRead": [],
+    "settingsLogLinksNew": [],
+    "settingsLogLinksNone": [],
+    "settingsLogLinksRead": ["when"],
+    "settingsLogLinksTitle": [],
+    "settingsLogLinksWebViewOff": [],
+    "settingsLogPageEmpty": [],
+    "settingsLogPageFilter": [],
+    "settingsLogPageKeys": [],
+    "settingsLogPageKindAssistant": [],
+    "settingsLogPageKindCompaction": [],
+    "settingsLogPageKindContext": [],
+    "settingsLogPageKindError": [],
+    "settingsLogPageKindOp": [],
+    "settingsLogPageKindTool": [],
+    "settingsLogPageKindUser": [],
+    "settingsLogPageLive": [],
+    "settingsLogPageNeedsLink": [],
+    "settingsLogPageNoConversation": [],
+    "settingsLogPageNoFile": [],
+    "settingsLogPageOffline": [],
+    "settingsLogPageOlder": [],
+    "settingsLogPageTabConversation": [],
+    "settingsLogPageTabHost": [],
+    "settingsLogPageTiming": [],
+    "settingsLogPageTitle": [],
+    "settingsLogPageUnreadable": [],
     "settingsMenuPaused": [],
     "settingsModelsAutomaticChoice": [],
     "settingsModelsDormantPins": [],
@@ -221970,6 +225587,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
     "viewGoogleUpdateThere": ["mac"],
+    "viewHatsUpdateThere": ["mac"],
     "viewHomeUpdateAskedFrom": ["name"],
     "viewHomeUpdateAsksPassword": [],
     "viewHomeUpdateAtComputer": [],
@@ -222102,6 +225720,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function searchWords(words2) {
     return words2.split(/[,、，]/).map((word) => word.trim()).filter(Boolean);
   }
+  const HATS_TOGGLE = {
+    get label() {
+      return commandHatsToggle();
+    },
+    get searchWords() {
+      return searchWords(commandHatsToggleWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "h", ctrl: true, alt: true }]
+  };
+  const HATS_TAKE = {
+    get label() {
+      return commandHatsTake();
+    },
+    get searchWords() {
+      return searchWords(commandHatsTakeWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "h", ctrl: true, meta: true }]
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -222755,6 +226399,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       risk: "navigate",
       keys: []
     },
+    "hats.toggle": HATS_TOGGLE,
+    "hats.take": HATS_TAKE,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {
@@ -232359,6 +236005,12 @@ ${FRAME_KEYBOARD_SCRIPT}
        */
       homeResets: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Your words act like your
+       * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      wordsActs: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -241066,7 +244718,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       args: noArgs,
       toRequest: () => [],
       invalidate: { events: (event) => OBSERVE_RELOAD_EVENTS.has(event.type), pollMs: 2e3 },
-      description: "Every agent session Observe lists (development and alpha builds; docs/dev-observe.md)."
+      description: "Every agent session Observe lists (development, alpha and fork builds; docs/dev-observe.md)."
     }),
     "observe.session": entry({
       channel: "inf:observe:detail",
@@ -243106,6 +246758,17 @@ details[open]::details-content {
   --hot-glow: rgba(255, 148, 66, 0.35);
   --warn: #ffa257; /* attention, pace behind — ember */
   --warn-dim: rgba(255, 162, 87, 0.14);
+  /* Cursorless hats (docs/hats.md): one colour per hat colour, apart from the two chromatic families above because a hat is told from its neighbours by hue alone. */
+  --hat-default: #9aa3b5;
+  --hat-blue: #4f8cff;
+  --hat-green: #3fb950;
+  --hat-red: #f2564b;
+  --hat-pink: #e873c0;
+  --hat-yellow: #e6b422;
+  --hat-userColor1: #7a5cff;
+  --hat-userColor2: #1fb8b0;
+  --hat-userColor3: #ff8a3d;
+  --hat-userColor4: #c0a07a;
   --danger: #ff6b52; /* lava — errors, exhausted quota (hot family, redder) */
   --danger-dim: rgba(255, 107, 82, 0.12);
   --captain: #b99aff; /* violet — the captain's own activity */
@@ -243148,6 +246811,16 @@ details[open]::details-content {
   --on-accent: #05070d;
   --ok: #0e8fd0;
   --ok-dim: rgba(14, 143, 208, 0.1);
+  --hat-default: #5d6677;
+  --hat-blue: #1f5fd6;
+  --hat-green: #1f8a35;
+  --hat-red: #cf2f25;
+  --hat-pink: #c2379a;
+  --hat-yellow: #a87d00;
+  --hat-userColor1: #5638d6;
+  --hat-userColor2: #0c8a84;
+  --hat-userColor3: #c25d12;
+  --hat-userColor4: #8a6b45;
   --hot: #d97a1f;
   --hot-dim: rgba(217, 122, 31, 0.12);
   --hot-glow: rgba(217, 122, 31, 0.28);

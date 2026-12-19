@@ -26,16 +26,19 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
+| [The captain's typed words run the Settings acts their click runs](your-words-act-like-clicks.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
+| [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
 | [Russian and Vietnamese for the fork's own words](russian-and-vietnamese-for-fork-words.md) | kept | none |
+| [The fork's own words are English only](english-only-fork-words.md) | kept | none |
 | [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
@@ -48,6 +51,8 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
 | [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
+| [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
+| [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` |
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
@@ -71,9 +76,13 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
+| [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
+| [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
+| [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
+| [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 
 ## How it was checked
 

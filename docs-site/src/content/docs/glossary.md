@@ -212,7 +212,7 @@ See [What you can ask for](/what-you-can-ask-for/#a-plan-before-building).
 ### Private sites
 
 Sites on your office, home or VPN network that you listed, so a task's browser may open them.
-Your first mate never adds one itself: it asks you on a card.
+Your first mate adds one only on your own click or words, and otherwise asks you on a card.
 See [The crew's browser](/the-crews-browser/#private-sites).
 
 ### Project

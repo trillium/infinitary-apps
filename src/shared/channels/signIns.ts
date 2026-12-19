@@ -57,6 +57,7 @@ import {
   integrationSignInConsentSchema,
   integrationsViewSchema,
 } from "../integrations";
+import { logLinkChangeResultSchema, logLinkChangeSchema, logLinksViewSchema } from "../logLinks";
 import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
@@ -583,6 +584,22 @@ export const signInChannels = {
       z.string().max(200).optional(),
     ]),
     response: z.strictObject({ address: z.string().max(2048).nullable() }),
+  },
+  // Log links (docs/web-view.md, "The log page"): the list a view reads, and the captain's press that makes or ends one.
+  // The key travels only in the answer to `make`, to the window that pressed it.
+  "inf:log-links:list": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: logLinksViewSchema,
+  },
+  "inf:log-links:change": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([logLinkChangeSchema]),
+    response: logLinkChangeResultSchema,
   },
   "inf:integrations:configure": {
     effect: "change",

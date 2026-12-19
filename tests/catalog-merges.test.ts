@@ -13,6 +13,7 @@ import {
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BATCH_GENERATOR_ARGUMENTS } from "../scripts/batch-regenerate";
+import { ENGLISH_ONLY_MESSAGES } from "../scripts/english-only";
 import {
   androidValuesDir,
   CATALOG_DIR,
@@ -157,6 +158,8 @@ function project({ phoneCards = false } = {}): string {
     // Where the compiler writes the Android app's words, and the project root it finds them from.
     "scripts/phone-android.ts",
     "scripts/moduleRunner.ts",
+    // The fork's English-only list's reader, which the compiler imports.
+    "scripts/english-only.ts",
     PHONE_INFO_PLIST,
     PHONE_SHORTCUTS_SWIFT,
   ]) {
@@ -168,6 +171,9 @@ function project({ phoneCards = false } = {}): string {
   for (const name of readdirSync(join(REPO, i18n)))
     if (/^[a-z]+\.ts$/.test(name)) copyFileSync(join(REPO, i18n, name), join(root, i18n, name));
   cpSync(join(REPO, CATALOG_DIR), join(root, CATALOG_DIR), { recursive: true });
+  // The messages only the fork has, which the check lets a translation leave out.
+  mkdirSync(join(root, dirname(ENGLISH_ONLY_MESSAGES)), { recursive: true });
+  copyFileSync(join(REPO, ENGLISH_ONLY_MESSAGES), join(root, ENGLISH_ONLY_MESSAGES));
   cpSync(join(REPO, GLOSSARY_DIR), join(root, GLOSSARY_DIR), { recursive: true });
   symlinkSync(join(REPO, "node_modules"), join(root, "node_modules"));
   write(root, "package.json", '{ "type": "module" }\n');

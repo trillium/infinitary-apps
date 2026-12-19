@@ -84,6 +84,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | fork | bifurcación | As GitHub's Spanish docs say it. |
 | Full access | Acceso total | a Crew actions mode |
 | gate | control | The checks work passes before it merges: "Aquí nada pasa por un control." |
+| Hat (a Cursorless hat) | sombrero | The Cursorless mark over a word; plural sombreros. |
 | header (a request's) | encabezado | |
 | held (a batch that stopped) | retenido | "Lote retenido", "Retenido desde las {since}"; the same verb as "lo retiene" on a merge a rule holds. |
 | hold (on a task) | retención | "está retenida", "cuando termine su retención"; as in "lo retiene" for a merge. |
@@ -108,6 +109,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | level (a model's slot) | nivel | "slot" is never said: "Niveles de modelos", "tu modelo más barato con nivel asignado". |
 | live validation | validación en vivo | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | el log | "Registro" already names the task's record. |
+| log link | enlace de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine, server, host (never said) | computadora, por su nombre | "this machine" in the voice consent reads "esta computadora". |
 | main message | mensaje principal | |
 | maintainers (of another project, who review a contribution) | mantenedores | |

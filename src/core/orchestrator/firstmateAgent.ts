@@ -26,6 +26,7 @@ import type { MessageFile } from "../overflow";
 import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResources";
 import type { ModelSession } from "../session/session";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import type { OpenWindow } from "../windowRunChannels";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
 import { AskCapture } from "./askCapture";
@@ -49,6 +50,7 @@ import {
 
 export type { FirstmateTurn } from "./firstmateTurn";
 
+import type { Through } from "@shared/through";
 import { unstepped } from "../freeze/passSteps";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
@@ -174,9 +176,35 @@ export class FirstmateAgent {
     originsRead: [],
     asked: [],
     typed: false,
+    seq: 0,
+    throughs: () => this.turnThroughs(),
+    askId: () => this.turnAskIds().at(-1),
+    place: () =>
+      [this.turn.liveCaptain, ...this.acceptedSteers].reverse().find((steer) => steer?.place)
+        ?.place ?? this.turn.servedPlace,
     tools: [],
     pausing: false,
   };
+
+  /** The marks of the saved messages this turn carries, by their asks (`FirstmateTurn.throughs`). */
+  private turnAskIds(): string[] {
+    return [
+      ...new Set([
+        ...this.delivery.adoptedAsks(),
+        ...(this.turn.liveCaptain?.askId ? [this.turn.liveCaptain.askId] : []),
+        ...this.acceptedSteers.flatMap((steer) => (steer.askId ? [steer.askId] : [])),
+      ]),
+    ];
+  }
+
+  private turnThroughs(): (Through | undefined | "unknown")[] {
+    const ids = this.turnAskIds();
+    // A message the record cannot find has no known mark; it is never read as the window's.
+    return [...ids].map((id) => {
+      const ask = this.options.tasks.capture.getAsk(id);
+      return ask ? ask.through : "unknown";
+    });
+  }
 
   /** A change the first mate made through the catalog: a direction kept tucks, the rest tick. */
   appActionRecorded(id: string, action?: ActionName, value?: Record<string, unknown>): void {
@@ -272,6 +300,11 @@ export class FirstmateAgent {
   private unreadAsks = new Set<string>();
   /** Prospective provenance: one decision per served turn (R2). */
   private readonly decisions: DecisionCapture;
+
+  /** Late-bound: the window asks are made after the services, and an arrival on the captain's words goes through them. */
+  openWindowsThrough(open: OpenWindow): void {
+    this.options.openWindow = open;
+  }
 
   constructor(private readonly options: FirstmateAgentOptions) {
     const now = options.now;
@@ -750,6 +783,7 @@ export class FirstmateAgent {
       this.steerTexts.set(steer, input.framed.text);
       this.turn.asked.push(words);
       this.turn.typed = true;
+      this.turn.seq += 1;
     } catch {
       // The row stays pending; the next drain delivers it as a turn, and that
       // turn reads the message, so this one does not judge it.
@@ -1224,6 +1258,7 @@ export class FirstmateAgent {
     // The captain's live words ride no row until here.
     const live = this.turn.liveCaptain;
     this.turn.liveCaptain = undefined;
+    this.turn.servedPlace = undefined;
     if (failed) {
       // Retry drains the original words, never re-sends them. A thrown
       // turn's unread tail still uses redeliverUndeliveredSteers below.

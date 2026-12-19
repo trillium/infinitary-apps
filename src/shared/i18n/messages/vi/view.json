@@ -6,6 +6,7 @@
   "viewFromHomeOnly": "Mục này chỉ có trong Cài đặt trên {mac}. Hãy chọn trên thẻ này ở máy đó.",
   "viewFromHomeOnlyThere": "Mục này chỉ có trong Cài đặt trên máy tính của thuyền phó. Hãy chọn trên thẻ này ở máy đó.",
   "viewGoogleUpdateThere": "Cập nhật Infinitary trên {mac} để đăng nhập Google từ đây.",
+  "viewHatsUpdateThere": "Cập nhật Infinitary trên {mac} để đọc và đổi mũ Cursorless của nó từ đây.",
   "viewHomeUpdateAskedFrom": "{name} đã yêu cầu bản cập nhật này.",
   "viewHomeUpdateAsksPassword": "Bản cập nhật này yêu cầu mật khẩu, nên cần được cài đặt trực tiếp trên máy tính đó.",
   "viewHomeUpdateAtComputer": "Bản sao này được cập nhật trực tiếp trên máy tính đó, không phải từ xa.",

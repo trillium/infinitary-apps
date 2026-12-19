@@ -33,6 +33,7 @@ import {
 } from "@shared/dictation";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
+import { DEFAULT_HATS, type HatsSettings, hatsSettingsSchema } from "@shared/hats";
 import {
   DEFAULT_KEPT_FILES_LENGTH,
   type KeptFilesLength,
@@ -630,6 +631,7 @@ export class SettingsStore {
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
+      ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -663,7 +665,8 @@ export class SettingsStore {
    * `ambient-away-plays`, kept only while on, and grouping the crew by
    * project is `crew-grouping`, kept only while chosen, as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
-   * while off, as "N new" opening cards is `new-opens-cards`, and task keys
+   * while off, as "N new" opening cards is `new-opens-cards` and a choice
+   * leaving at once `choice-leaves-at-once`, and task keys
    * as project names are `task-key-names`, kept only while on. A look saved
    * paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
@@ -703,6 +706,7 @@ export class SettingsStore {
       cardView,
       sideBySideViews,
       newOpensCards,
+      choiceLeavesAtOnce,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -734,6 +738,8 @@ export class SettingsStore {
     else this.remove("side-by-side-views");
     if (newOpensCards === false) this.set("new-opens-cards", false);
     else this.remove("new-opens-cards");
+    if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
+    else this.remove("choice-leaves-at-once");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");
@@ -918,6 +924,16 @@ export class SettingsStore {
 
   setDictation(setting: DictationSettings): void {
     this.set("dictation", setting);
+  }
+
+  /** Settings → Keyboard's Cursorless group; a row this build cannot read is the shipped defaults, on. */
+  getHats(): HatsSettings {
+    const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
+    return parsed.success ? parsed.data : { ...DEFAULT_HATS };
+  }
+
+  setHats(setting: HatsSettings): void {
+    this.set("hats", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {
@@ -1216,6 +1232,15 @@ export class SettingsStore {
 
   setTagAutoSince(at: number): void {
     this.set("tag-auto-since", at);
+  }
+
+  /** Whether the captain's words run the acts their click runs: default on. */
+  getWordsActLikeClicks(): boolean {
+    return this.get("words-act-like-clicks") !== false;
+  }
+
+  setWordsActLikeClicks(enabled: boolean): void {
+    this.set("words-act-like-clicks", enabled);
   }
 
   /** Notifications when the window is not front (P2): default on. */

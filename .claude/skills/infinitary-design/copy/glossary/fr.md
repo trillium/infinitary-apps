@@ -88,6 +88,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | fork | fork | Masculine, as GitHub's French docs say it. |
 | Full access | Accès complet | a Crew actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
+| Hat (a Cursorless hat) | chapeau | The Cursorless mark over a word; plural chapeaux. |
 | header (a request's) | en-tête | Masculine: "un en-tête". |
 | held (a batch that stopped) | retenu | "Lot retenu", "Retenu depuis {since}"; the same verb as "la retient" on a merge a rule holds. |
 | hold (on a task) | retenue | "elle est retenue", "à la fin de sa retenue"; as in "la retient" for a merge. |
@@ -110,6 +111,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | level (a model's slot) | niveau | "slot" is never said: "Niveaux des modèles", "en {level}". |
 | live validation | validation en direct | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | le journal | Distinct from the task's record, "la fiche". |
+| log link | lien de journal | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine (never said) | ordinateur | "Il fonctionne sur cet ordinateur" in the voice consent line. |
 | main message | message principal | |
 | maintainers (of another project, who review a contribution) | mainteneurs | |

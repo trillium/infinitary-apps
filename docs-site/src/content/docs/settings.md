@@ -66,6 +66,14 @@ See [Your other computers](/your-other-computers/).
 On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
 On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
 
+### Your words act like your clicks
+
+**Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.
+Activity shows each change with your words, where they came from and what changed, and an undo where the change can be put back.
+A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
+Words that came through a connected program only do what you ticked for that program.
+It is on by default, and your words can turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.
@@ -86,6 +94,9 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Open new cards from the new count** is on by default.
   Under the conversation and the card list, pressing "3 new" beside "66 cards" opens the first new card, then the next.
   Turned off, "3 new" there is only a count.
+- **Move to the next card as soon as you choose** is on by default.
+  After you press a choice on a card, the next card comes up while the choice is sent, and a choice that fails comes back to the front with the reason.
+  Turned off, the card stays up until its choice is answered.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.
   Command search and your first mate can switch it too.

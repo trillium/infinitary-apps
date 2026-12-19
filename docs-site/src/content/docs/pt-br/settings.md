@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "714c042280d2e32f"
+    "ca1593caeadce5ea"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -105,6 +105,9 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Abrir os cartões novos pelo número de novos** vem ativado.
   Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.
   Ao desativar, “3 novos” ali é só um número.
+- **Ir para o próximo cartão assim que você escolher** vem ativado.
+  Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto a escolha é enviada, e uma escolha que falha volta para a frente com o motivo.
+  Desativado, o cartão continua na tela até a escolha ser respondida.
 - **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
   Vem desligado e aparece enquanto você tiver dois projetos ou mais.
   A busca de comandos e o seu imediato também podem alterá-lo.

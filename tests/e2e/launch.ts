@@ -18,6 +18,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
+import { seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -282,6 +283,12 @@ export type LaunchOptions = {
    * that hears on opening that it was removed does (`pickKeyPreset`).
    */
   startsOver?: boolean;
+  /**
+   * Cursorless hats ship on, and a hat drawn over a journey's words moves its
+   * pixel comparisons and its hit tests: a launch turns them off unless the
+   * journey is about hats and names `true` (docs/hats.md).
+   */
+  hats?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -585,6 +592,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   // stops with it too.
   stopWithWorker(userDataDir);
   const diagnostics = launchDiagnostics(userDataDir, mockProvider);
+  const hatsOff =
+    options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.
@@ -702,6 +711,17 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     const keys = options.keys ?? "legacy";
     if (options.shell !== false && keys !== "new-profile")
       await pickKeyPreset(page, keys, { startsOver: options.startsOver === true });
+    if (hatsOff === "ask") {
+      // A home seeded at an older schema is left alone, so its hats are turned
+      // off through the app. That is the captain's own settings request and
+      // files a finished task, which a journey on such a home does not count.
+      await page.evaluate(async () => {
+        try {
+          const row = await window.infinitary.settings.getHats();
+          await window.infinitary.settings.setHats({ ...row, enabled: false });
+        } catch {}
+      });
+    }
   } catch (error) {
     diagnostics.threads(watch(app).child.pid, "before closing a launch that failed");
     diagnostics.snapshot();

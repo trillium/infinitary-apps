@@ -10,6 +10,7 @@ import {
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { dictationSettingsSchema } from "../dictation";
+import { hatsSettingsSchema } from "../hats";
 import { managedPolicySchema } from "../managedPolicy";
 import { workedOwnThemeSchema } from "../ownColorThemes";
 import {
@@ -323,6 +324,22 @@ export const settingsChannels = {
     request: z.tuple([dictationSettingsSchema]),
     response: dictationSettingsSchema,
   },
+  // Settings → Keyboard's Cursorless group (docs/hats.md): one row, read by
+  // every window and written only there.
+  "inf:settings:hats:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: hatsSettingsSchema,
+  },
+  "inf:settings:hats:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([hatsSettingsSchema]),
+    response: hatsSettingsSchema,
+  },
   "inf:settings:runbooks:get": {
     effect: "read",
     surface: "core",
@@ -496,6 +513,21 @@ export const settingsChannels = {
     response: z.boolean(),
   },
   "inf:settings:notifications:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
+  // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
+  "inf:settings:words-act:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:words-act:set": {
     effect: "change",
     surface: "core",
     reach: "views",

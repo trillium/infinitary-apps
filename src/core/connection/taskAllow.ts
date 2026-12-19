@@ -147,6 +147,17 @@ export function readsOfferAnswers(changes?: readonly string[], system?: string):
 }
 
 /**
+ * Whether a view reads the connect card's host operations and the press
+ * card's buttons: a desktop view that lists `connector-services`, and a
+ * phone of any build, which reads a host effect's operation as text and
+ * sends the press to the home, as it does for `update-computer`. A phone
+ * still reads no service's mark nor the list of services (`readsConnector`).
+ */
+export function readsConnectorButtons(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, CONNECTOR_SERVICES);
+}
+
+/**
  * Whether a view reads `update-computer` (`update-computer.md`): a desktop
  * view that lists the change; the phone reads a host effect's operation as
  * text and sends one it does not hold as a plain choice. One without it gets
@@ -157,10 +168,11 @@ export function readsUpdateComputer(changes?: readonly string[], system?: string
 }
 
 /**
- * Whether a view reads a connected service's connect card and its mark
+ * Whether a view reads a connected service's mark and the list of services
  * (`connector-services.md`): a view that lists the change. One without it
- * reads a host operation and a record's `through` as closed sets, so it gets
- * the card without Allow and Not now and the record without a service's mark.
+ * reads a record's `through` as a closed set, so it gets the record without a
+ * service's mark. The card's buttons go by `readsConnectorButtons`, which a
+ * phone of any build reads.
  */
 export function readsConnector(changes?: readonly string[]): boolean {
   return listsChange(changes, CONNECTOR_SERVICES);
@@ -216,8 +228,10 @@ export interface ActionReads {
   moveBackStay?: boolean;
   /** Declining an app-raised offer (`readsOfferAnswers`); absent reads as true. */
   offerAnswers?: boolean;
-  /** The connect card's buttons and a service's mark (`readsConnector`); absent reads as true. */
+  /** A service's mark and the list of services (`readsConnector`); absent reads as true. */
   connector?: boolean;
+  /** The connect card's and press card's buttons (`readsConnectorButtons`); absent reads as true. */
+  connectorButtons?: boolean;
   /** Use a setup token on a Claude sign-in card (`readsSetupTokenChoice`); absent reads as true. */
   setupTokenChoice?: boolean;
   /** Use a setup token that makes the token (`readsSetupTokenMint`); absent reads as true. */
@@ -247,6 +261,7 @@ export function actionReadsFor(hello: {
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
     offerAnswers: readsOfferAnswers(hello.changes, hello.system),
     connector: readsConnector(hello.changes),
+    connectorButtons: readsConnectorButtons(hello.changes, hello.system),
     setupTokenChoice: readsSetupTokenChoice(hello.changes),
     setupTokenMint: readsSetupTokenMint(hello.changes),
     updateComputer: readsUpdateComputer(hello.changes, hello.system),
@@ -306,7 +321,7 @@ function unread(action: unknown, reads: ActionReads): boolean {
   if (reads.moveBackStay === false && effect.kind === "host" && effect.op === "decline-move-back")
     return true;
   if (
-    reads.connector === false &&
+    reads.connectorButtons === false &&
     effect.kind === "host" &&
     typeof effect.op === "string" &&
     CONNECTOR_OPS.has(effect.op)
@@ -370,6 +385,7 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.moveBackStay !== false &&
     reads.offerAnswers !== false &&
     reads.connector !== false &&
+    reads.connectorButtons !== false &&
     reads.setupTokenChoice !== false &&
     reads.setupTokenMint !== false &&
     reads.updateComputer !== false &&
@@ -418,7 +434,7 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.openWrapped === false && text.includes(OPEN_WRAPPED_MARK)) ||
     (reads.moveBackStay === false && text.includes(MOVE_BACK_STAY_MARK)) ||
     (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK)) ||
-    (reads.connector === false &&
+    (reads.connectorButtons === false &&
       (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK))) ||
     (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK)) ||
     (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||

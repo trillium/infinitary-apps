@@ -16,6 +16,7 @@
       "!.claude",
       "!.lavish",
       "!src/core/runbooks/parts/map.js",
+      "!src/renderer/src/hats/engine",
       "!src/core/runbooks/parts/map.*.js",
       "!src/shared/glimmervoidLayout/vendor"
     ]
@@ -406,6 +407,7 @@
         "!src/core/core.settings.test.ts",
         "!src/core/core.settings.trail.test.ts",
         "!src/core/core.settingsParity.test.ts",
+        "!src/core/core.wordsAuthority.test.ts",
         "!src/core/core.wiring.test.ts",
         "!src/core/core.feedback.test.ts",
         "!src/core/forge/providers/plainGit.test.ts",
@@ -676,6 +678,7 @@
         "!tests/rebuild.test.ts",
         "!tests/app-switch.test.ts",
         "!tests/fleet-upgrade.test.ts",
+        "!tests/app-hotfix.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",
         "!tests/on-screen.test.ts",

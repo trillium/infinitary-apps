@@ -195,6 +195,74 @@ it("leaves a service's answer link off a view that cannot read it", async () => 
   for (const one of [older, current]) await one.close();
 });
 
+// connector-ask-on-refusal.md: a service's `asks` is a field an older desktop view's strict
+// integrations view cannot read, so the home leaves it off what it sends a view that does not list the change.
+it("leaves a service's press-card switch off a view that cannot read it", async () => {
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "duet",
+        state: "connected",
+        paused: false,
+        abilities: ["read"],
+        grants: [],
+        asks: false,
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:integrations:list") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const older = await connectClient(await at.join(), { changes: ["connector-services"] });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", "connector-ask-on-refusal"],
+  });
+  const { asks: _asks, ...bare } = view.connectors[0] as (typeof view.connectors)[0];
+  expect(await older.invoke("inf:integrations:list", [])).toEqual({ ...view, connectors: [bare] });
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  for (const one of [older, current]) await one.close();
+});
+
+// connector-allow-everything.md: a service's `everything` is a field an older desktop view's strict
+// integrations view cannot read, so the home leaves it off what it sends a view that does not list the change.
+it("leaves a service's Allow everything off a view that cannot read it", async () => {
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "duet",
+        state: "connected",
+        paused: false,
+        abilities: ["read"],
+        grants: [],
+        everything: true,
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:integrations:list") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const older = await connectClient(await at.join(), { changes: ["connector-services"] });
+  const current = await connectClient(await at.join(), {
+    changes: ["connector-services", "connector-allow-everything"],
+  });
+  const { everything: _everything, ...bare } = view.connectors[0] as (typeof view.connectors)[0];
+  expect(await older.invoke("inf:integrations:list", [])).toEqual({ ...view, connectors: [bare] });
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  for (const one of [older, current]) await one.close();
+});
+
 // connector-every-button.md, connector-admin.md: the newer consents are values an older desktop view's strict list of
 // grants refuses, so the home leaves them, and a pick kept for one, off what it sends such a view.
 it("leaves a service's newer consents and their picks off a view that cannot read them", async () => {

@@ -17,7 +17,7 @@ The door's checks stand: a program Infinitary started is refused, and the inbox 
 
 A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
 It lists the seven abilities and the seventeen consents, each ticked as the service asked and ticked or cleared by the captain.
-Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Not now leaves it refused until it is removed in Settings.
+Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Allow everything connects it with `everything` on ("Allow everything"); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
@@ -134,10 +134,11 @@ That process also answers task starts, so a walk over a long history stops after
 | `secrets` | a Secrets approval |
 | `connector` | a connect card's Allow and Not now, and the two admin tools |
 
-`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs and keeps the pick in Settings for the captain's own click.
+`CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs, keeps the pick in Settings for the captain's own click and asks them on a card ("Asking when a press is refused").
 A kind is pressed only on its own grant; one grant never opens another.
 Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and only the captain, an admin program or an edit of the file adds one to a connected service.
-The connect card is desktop only: a service is allowed, paused, removed and has its abilities and consents ticked in the desktop window, and the iPhone and iPad app does not list `connector-services`, so it neither shows the connect card's Allow and Not now nor the connected services.
+A service is paused, removed and has its abilities and consents ticked in the desktop window only, and the iPhone and iPad app does not list `connector-services`, so it does not show the connected services nor a service's mark on a line.
+The connect card's and the press card's buttons reach a phone of any build, which reads a host effect's operation as text and sends the press to the home, as it does for `update-computer` (`readsConnectorButtons` in `taskAllow.ts`); a desktop view reads them only when it lists `connector-services`.
 `HOST_OP_PLACE` in `grants.ts` sorts every host operation as ordinary, as one of the consents that answer for what it does (`PLACE_CONSENTS`), or as one that needs the person there, so a new one cannot ship unplaced; an operation this build does not know reads as `app`.
 A service holding `connector` sets what any program may do, itself and every consent included, so its tick is worth all of them.
 A Secrets approval pressed on the `secrets` grant goes the way the captain's click does, so allowing a use still asks for the system confirmation on the first mate's computer (`docs/secrets.md`).
@@ -153,6 +154,58 @@ A service connected before `spend`, `account`, `install` and `stop` existed hold
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop needs the `stop` or the `danger` grant and drop needs `danger`, and the host refuses them to a service without it (`lacksToEnd` in `grants.ts`).
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
+
+## Allow everything
+
+`everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card, by the Allow everything switch in Settings, or by a program holding `connector` that presses either card's Allow everything button.
+While it is on, a connected service holds every ability and every consent, kinds added later too: `ConnectorStore.get` and `views` read its lists as full, so the tool lists, the gate and Settings all agree, and Settings draws every tick on.
+The ticks the captain gave stay in the file (`ticked`), and Allow everything keeps the connection, the chats and those ticks.
+Settings, Integrations draws it as a switch per connected program with no project limit, the first row under the project limit, when the home lists `connector-allow-everything` (`contract-changes/connector-allow-everything.md`): it is the `{ everything }` tick of `inf:connector:allowed` (`Connector.tick`, `ConnectorStore.allowEverything` and `endEverything`) and the view's `everything` field, which is `true` only while it is on.
+On, the single ticks show as covered and the switch says so; off, the program holds the ticks kept beside it again, exactly as they were.
+Like the other consents it is the captain's, classed `consent` in `actionCoverage`, and the crew and the first mate have no tool for it; an admin program changes ticks with `allow_program` but sends no `{ everything }` tick, so it can turn the switch on only by pressing a card's Allow everything button, which it may as it may any connect card.
+It ends when the captain changes any tick in Settings, on or off, and the change applies to the ticks kept beside it, so the program holds those ticks again with that one changed.
+It also ends when an admin or the command takes something away through `Connector.grant`, which starts from the kept ticks too; one that only adds leaves it on.
+A short list in the file does not end it: an edit takes `everything` as the file says it, and ends it only when the file says it is not on.
+A client of one project never holds it.
+Every program that connects under one name shares it, such as every client behind one MCP gateway, so the card says that Allow everything lets each of them press every button, Merge and spending included, and let other programs in.
+
+### What changes a permission
+
+`Connector.tick` carries a tick in Settings, the command's `program allow` and `program clear`, and an admin's `allow_program`, and writes one Activity line naming the program and the permission, worded from the ticks the program held before and after (`saidChange`): `feedConnectorGave`, `feedConnectorTook` or `feedConnectorGaveTook` for ticks, `feedConnectorAllowedEverything` for the switch turned on and `feedConnectorEverythingOff` whenever it ends, beside the tick's own line when a tick ended it.
+A project limit writes its line too, compared with what the program held (every ability and consent while Allow everything is on), so it names all that the limit takes away and never says the kept ticks count again, because it replaces them with read and answer.
+The press card's two Allow buttons write theirs by their own host operation (`allowPress`, `allowEverything`), so do not pass through `Connector.tick`.
+The connect card's plain Allow, an edit of the file, Pause, Remove and the press-card switch write no such line.
+A change that changes nothing writes no line, and a refused one throws before it changes anything.
+
+## Asking when a press is refused
+
+When a connected program's press is refused for a missing consent, which `ConnectorTools.call` reads as a `ConnectorGrantRefused` (a `choose`, a chat's numbered button, a `window_run` of a card command, and `task_button` stop and drop included), `Connector.handle` raises one host card, `card-connector-press-<name>`, and keeps today's line in Settings.
+The card names the program, the button, its card (a task's key for `task_button`) and each missing consent, with three buttons: Allow this kind (the default), Allow everything and Not now (which declines).
+The program has one such card, which a later refusal revises in place, and its missing kinds are the latest refusal's, kept as `pressAsk` in the file.
+
+- **Allow this kind** adds those consents to what the program holds (`ConnectorStore.addGrants`); **Allow everything** turns `everything` on.
+  Either keeps its connection, chats and ticks, and each writes one Activity line.
+- **Not now** changes nothing, and the same button on the same card never raises the card again (`pressAsk.declined`, the last 50).
+  A different button asks again.
+- The app never repeats the refused press: the refusal, and the `needs_grant` mark, say that pressing asks the captain and to press again once allowed.
+  After Not now to that press the refusal says the captain answered Not now and where the consent can still be ticked, and it promises no card.
+- Each button answers the ask it was drawn for: the buttons' ids carry an ask number that changes when a later refusal lacks other consents or is on another button, so a click on an older card, from a window or a phone, is refused as changed and grants nothing: the window shows the card again with its newer ask and the refusal (`docs/card-threads.md`, "A choice leaves at once").
+  A refusal of the same press again keeps the number.
+- A refusal on the program's own press or connect card raises and revises nothing.
+- The card body names the button's card by its title; a task's button names the task's key.
+- The card goes away when nothing it asks for is missing or can be given: the consents are ticked in Settings, given by an admin, the command or an edit of the file, or the program is limited to one project (`settlePress`).
+- Each program has a switch, "Ask me on a card when this program presses a button it may not", in Settings, Integrations, on by default (`noAsk` in the file, the `{ asks }` tick, `contract-changes/connector-ask-on-refusal.md`).
+  Off, a refused press raises no card and the refusal and `needs_grant` words are the earlier ones.
+- No card for a button that needs the person at a computer (`window_only`), for a program limited to one project, nor for a refusal made inside the host's own stop and drop (`ConnectorGrantRefused.quiet`).
+- A program presses this card only with the `connector` consent, like any connect card.
+- Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>` for the card's Allow this kind and Not now, `everything:<name>` for Allow everything, and the bare name for the connect card's own, so a computer on an older build presses the new card too.
+- A program named `press-<other>` shares the card id of `<other>`'s press card, so the two cards and their withdrawals cannot be told apart by id.
+
+## Words through a connector
+
+A message that arrives through a connector carries the mark `connector:<name>`.
+When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
+It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
 
 ## An admin program
 
@@ -192,7 +245,7 @@ Each service is one entry of `services`:
 ```
 
 1. Read the file, and find the entry by `name`, the name after `--as`; add an entry like the one above for a program that has not connected.
-2. Put the consent's name in `grants`, and an ability's name in `abilities`, from the two tables above; `"state": "connected"` lets in one that waits on its card or was answered Not now.
+2. Put the consent's name in `grants`, and an ability's name in `abilities`, from the two tables above (`everything` is `true` while Allow everything is on, and the file's lists then stay as the person ticked them); `"state": "connected"` lets in one that waits on its card or was answered Not now.
 3. Write the whole file back, best to a file beside it renamed over it, so nothing reads half of it.
 
 It holds on the program's next call, with no restart.
@@ -280,7 +333,8 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 ## What is kept
 
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
-`ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file").
+`ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
+`everything` and `pressAsk` are fields an older build drops when it writes the file (`docs/saved-data-compatibility.md`, "A connected program's press card").
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).
 Settings, Integrations lists each service with Pause and Remove through `inf:connector:pause` and `inf:connector:remove`; the same list is the integrations view's `connectors` field.

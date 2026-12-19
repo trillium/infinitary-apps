@@ -107,6 +107,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Full access | Полный доступ | a Crew actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
+| Hat (a Cursorless hat) | шляпа | The Cursorless mark over a word; plural шляпы. |
 | header (a request header) | заголовок | Only in the custom API form and the usage reporting form. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
 | hold (on a task) | задерживать, задержка | "как только её перестанут задерживать". |
@@ -133,6 +134,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | level (premium / high / medium / low) | уровень | Settings → Models places; "model slots" is "уровни моделей", never "слоты". |
 | live validation | проверка вживую | Trying the change for real; kept apart from "проверки". |
 | log (a check's kept output) | лог | "Журнал" already names the task's record. |
+| log link | ссылка на лог | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
 | mark (a place marked on a picture or a page) | отметка | "Отметка {mark}", "изображение с отметками"; kept apart from "метка", a task's tag. |

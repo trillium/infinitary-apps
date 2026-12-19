@@ -106,6 +106,7 @@ import type {
   ForgeSignInFlow,
   ForgesView,
 } from "./forges";
+import type { HatsSettings } from "./hats";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
@@ -128,6 +129,7 @@ import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
+import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
@@ -1107,6 +1109,10 @@ export type FirstmateApi = {
     onDictation: (listener: (setting: DictationSettings) => void) => () => void;
     getDictation: () => Promise<DictationSettings>;
     setDictation: (setting: DictationSettings) => Promise<DictationSettings>;
+    /** Settings → Keyboard's Cursorless group, pushed whole after every write (docs/hats.md). */
+    onHats: (listener: (setting: HatsSettings) => void) => () => void;
+    getHats: () => Promise<HatsSettings>;
+    setHats: (setting: HatsSettings) => Promise<HatsSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;
@@ -1136,6 +1142,8 @@ export type FirstmateApi = {
     /** Keeps the key in Secrets and adds the service to the Web search list. */
     addWebSearchService: (service: SearchService, key: string) => Promise<WebSearchAdded>;
     removeWebSearchService: (service: SearchService) => Promise<WebSearchView>;
+    getWordsAct: () => Promise<boolean>;
+    setWordsAct: (enabled: boolean) => Promise<boolean>;
     getNotifications: () => Promise<boolean>;
     setNotifications: (enabled: boolean) => Promise<boolean>;
     getAppearance: () => Promise<Appearance>;
@@ -1531,6 +1539,10 @@ export type FirstmateApi = {
       how: "make" | "copy" | "remove",
       base?: string,
     ) => Promise<{ address: string | null }>;
+    /** The devices that hold a log link: names and times, never a key. */
+    logLinks: () => Promise<LogLinksView>;
+    /** Makes a device's log link (answering its path with the key, once) or ends one. */
+    changeLogLinks: (change: LogLinkChange) => Promise<LogLinkChangeResult>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

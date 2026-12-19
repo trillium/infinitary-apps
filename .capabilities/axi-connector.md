@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f`
 - Upstream change: none
 
 ## What
@@ -36,6 +36,8 @@ Before the card answers, `choose` sent the answers as the program gave them rath
 
 Before the admin programs, only a tick in Settings or a connect card said what a program may do, so the captain could not have one program authorize another, nor have an agent write a grant: the running app wrote over an edit of the file. The app's own choices also shared one consent, so allowing a program to stop a task allowed it to spend and to switch accounts.
 
+Before the press card, a refused press of a program was kept only as a line in Settings, so the captain learned of it by opening Settings and ticking the consent, with no way to say yes for one button or for everything; and a captain who wanted a program to do anything it asked had to tick every consent one by one, with each later consent unticked again.
+
 Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
 
 Before the card search, a program reached a past card only by its id or through its task, so it could not ask which cards ended last week or which ones name a word.
@@ -49,6 +51,8 @@ The ticks add `ConnectorStore.tick` and `connectorTickSchema`, src/renderer/src/
 The card answers add src/core/connector/windowAnswers.ts and change src/core/connector/connectorTools.ts and connector.ts; they move `recommendedAnswers`' reading of a card's questions into `questionReadings` in upstream's src/shared/cardQuestions.ts, which src/core/pi/cardLint.ts imports, and add to the docs site's Integrations page in every language. The marks and the consents for every button change src/core/connector/grants.ts, cardGate.ts and homeConnector.ts, add `associatedTaskOf` to upstream's src/core/orchestrator/reviewCard.ts, which src/core/orchestrator/cardActions.ts reads in place of its own lines, and add src/shared/contract-changes/connector-every-button.md, with the older windows' reading in src/core/connection/cardCompatibility.ts and viewHello.ts. A press that opens a page adds the window ask `inf:window:open` beside the fork's `inf:window:run` in src/shared/channels/ownWindow.ts, windowAsks.ts, windowRun.ts, src/main/windowRuns.ts and src/core/windowRunChannels.ts, hands `showsAnother` from src/main/shell.ts through shellHome.ts to view/localWindow.ts so a window showing another first mate refuses it, and moves what upstream's `actOnCard` does with a press's effect into `openEffect` in src/renderer/src/app/cardActions.ts. Their tests are in src/core/connector/connector.test.ts, src/core/orchestrator/cardActions.connector.test.ts and src/main/shell.firstMates.test.ts.
 
 The admin programs change `Connector.grant` and `withdrawCard`'s reason in src/core/connector/connector.ts, `takeEdits` and `settleCards` in store.ts, `served`, `programs` and `allow_program` in connectorTools.ts and `HOST_OP_PLACE` and `lacksToEnd` in grants.ts; they add the `program` command to upstream's src/core/axi/captainCommands.ts, the `{ add, remove }` shape of `connectorTickSchema` in src/shared/connector.ts and src/shared/contract-changes/connector-admin.md, and read `lacksToEnd` in upstream's src/core/orchestrator/hostOps.ts, with the older windows' reading beside the one above. Their tests are in src/core/connector/connector.test.ts, connectorClient.test.ts and grants.test.ts, src/core/orchestrator/cardActions.connector.test.ts, src/core/axi/captainCommands.test.ts and connectorLauncher.test.ts.
+
+The press card adds `askPress` and the ask number in src/core/connector/connector.ts, `PressAsk`, `everything`, `noAsk`, `settlePress` and `addGrants` in store.ts, `ConnectorGrantRefused.words` in grants.ts, the `{ asks }` tick in src/shared/connector.ts, src/shared/contract-changes/connector-ask-on-refusal.md with the older windows' reading in cardCompatibility.ts and viewHello.ts, `readsConnectorButtons` in src/core/connection/taskAllow.ts, the refusal of an older button's id in upstream's src/core/orchestrator/cardActions.ts; the two new file fields `everything` and `noAsk`, and `pressAsk`, are dropped by an older build, and the host operations `connector-allow` and `connector-decline` take the arguments `press:<name>` and `everything:<name>`. Its tests are in src/core/orchestrator/cardActions.connectorAsk.test.ts and src/core/connection/taskAllow.test.ts.
 
 The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
 
@@ -64,9 +68,13 @@ The card answers, the marks and the consents for every button were compared with
 
 The admin programs were compared with upstream main e217a3e23 and v0.8.18: neither has a `program` command, a consent or a saved grant, so nothing there overlaps.
 
+The press card was compared with the same: neither has a card raised for a connected program's refused press, an Allow everything, nor a switch for either.
+
 The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
 
 The card search was compared with upstream main d89de8d2b: its cardSearchRows.ts finds open cards by their words in the window's command search, which the fork carries too, and nothing there searches ended cards, reads a filter or answers a program outside the window.
+
+Connected services is the first box in Settings, Integrations while any program is recorded. Each connected program with no project limit has an Allow everything switch, one more tick of `inf:connector:allowed` (`{ everything }`) behind the `connector-allow-everything` contract change, classed `consent` in `actionCoverage`, with no tool for the crew or the first mate. On, the single ticks show as covered; off, they count again as they were. Every change of an ability, a consent or the switch, from Settings, an admin program, the command or the press card, writes one Activity line naming the program and the permission (`Connector.tick`). Neither exists upstream, which has no connector.
 
 ## For the merge
 

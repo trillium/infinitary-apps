@@ -28,6 +28,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 
 - **Signing.** Never package with the release `electron-builder.yml`, and leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and a packaging run with `electron-builder.fork.yml` to the person: they sign with this Mac's real material (`docs/local-code-signing.md`, "In a crewmate's working copy").
 - **Replacing the running app.** Never `mv`, `ditto` or `cp` a bundle in a home's app folder by hand, which crashed the run agent (FORK-168): install and switch only through `scripts/app-switch.sh`, outside the app's own process tree (`docs/rebuild.md`, "Switching between two builds").
+- **A fix for a live outage** reaches the Mac through `scripts/app-hotfix.sh`, built from the running commit, never by waiting for main; its packaging run signs only where the captain's standing direction for that Mac covers it (`docs/rebuild.md`, "The hotfix lane").
 - **Sign-ins.** Never let a test or probe start a real Claude sign-in or boot into the real home folders; launch through `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`).
 - **Tests.** Weakening, skipping or deleting a test that was there before the change waits for the captain's approval. Never run the full journey suite locally. Never call a test your change edited a flake.
 - **Pictures.** Photograph each changed view before the first edit and again after it, and show each reworded rule's old and new wording side by side (`docs/testing.md`, "Capturing pictures of a change").
@@ -43,7 +44,7 @@ Product vision and interaction model: `.claude/skills/infinitary-design/readme.m
 ## Every change
 
 1. UI follows the `infinitary-design` skill: consume its tokens, and extend the skill before inventing a rule.
-2. Every word a person reads follows the vocabulary and goes in the catalog in every catalog language in the same change (`docs/i18n.md`, "Translating"). Text served to a model stays English.
+2. Every word a person reads follows the vocabulary and goes in the catalog in every catalog language in the same change, except a fork-only message or docs section, which stays English and goes on `.capabilities/english-only/` (`docs/i18n.md`, "Translating"). Text served to a model stays English.
 3. A change a person notices adds a note under `release-notes/changes/`, and a feature, improvement or removal names the docs site page it updated or says why none needs to; internal work adds an exclusion with a reason (`docs/release-notes.md`).
 4. Regenerate a generated file with its script; never hand-edit one (`*.generated.ts`, the phone's message files, `docs/contract.json`, `CHANGELOG.md`).
 5. Run `pnpm check:changed` bare (it takes its own load place) after the final file change and before every push; any later change makes that proof stale, and after a rebase that brings in only others' changes it re-checks only what the rebase changed, which is the push's proof (`docs/testing.md`, "After a rebase"); a declared conflict repair runs focused tests on the clashing files and its branch checks instead (`docs/testing.md`, "A conflict repair's gate").

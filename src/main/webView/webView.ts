@@ -15,6 +15,13 @@ import {
   PROGRAM_ONLY_CHANNELS,
   type PushChannel,
 } from "@shared/ipc";
+import {
+  LOG_CONVERSATION_PATH,
+  LOG_HOST_PATH,
+  LOG_PAGE_PATH,
+  type LogConversationAnswer,
+  type LogHostAnswer,
+} from "@shared/logLinks";
 import { phoneCodeModules } from "@shared/phoneCode";
 import {
   redactLogText,
@@ -54,6 +61,16 @@ import { terminalCode } from "../linkCommand";
 const HELLO_MS = 10_000;
 const MAX_CLIENTS = 8;
 const MAX_FRAME_BYTES = 8 * 1024 * 1024;
+/**
+ * The most that may wait in pushes for one page, as for a device on the home's
+ * connection (`maxBufferedBytes`). A page that stopped reading, in a computer
+ * gone to sleep or a tab the browser froze, stays connected until its network
+ * gives up, and every push meanwhile waits in this process: each short frame
+ * keeps a whole 64 KiB allocation shared with other views' frames, so what
+ * waits weighs several times its own length. Answers are not counted: a page
+ * asks for each, and the pictures sent with one message can pass this alone.
+ */
+const MAX_WAITING_BYTES = 32 * 1024 * 1024;
 /** The lines the host keeps, across every page, for the read endpoint. */
 const KEPT_LOG_LINES = 500;
 /** What one page may report: this many lines in each window, then a count of the rest. */
@@ -118,7 +135,25 @@ export type WebViewLocalAnswer = (
   client: WebViewClient,
 ) => unknown | Promise<unknown>;
 
+/**
+ * What the log page reads (docs/web-view.md, "The log page"). The door asks
+ * `open` first and answers every refusal alike, so no reader sees a request
+ * a key did not open.
+ */
+export type WebViewLogPage = {
+  /** The link a presented key opens, noting that it read now; null for any other key. */
+  open: (key: string) => { id: string } | null;
+  /** The conversation's newest entries, or older ones before a cursor; null while its gate is closed. */
+  conversation: (query: {
+    before?: string;
+    limit?: number;
+  }) => Promise<LogConversationAnswer | null>;
+  host: (query: { lines?: number; timing: boolean; token: string }) => Promise<LogHostAnswer>;
+};
+
 export type WebViewOptions = {
+  /** Serves `/log` and its two reads, for the one who holds a log link. Without it they are not served. */
+  logPage?: WebViewLogPage;
   /** The shell's dispatch: validates the request against the contract and answers it. */
   dispatch: (
     channel: CoreInvokeChannel,
@@ -362,6 +397,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const clients = new Set<WebSocket>();
   // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
   const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
+  /** The bytes of the pushes each page's socket has not yet taken. */
+  const waiting = new WeakMap<WebSocket, number>();
   const kept: ClientLogLine[] = [];
   const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME_BYTES });
 
@@ -476,6 +513,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       return void response.end();
     }
     if (pathname === WEB_VIEW_LOGS_PATH) return void (await readLogs(request, response, plain));
+    if (options.logPage && isLogPath(pathname))
+      return void (await serveLogPage(options.logPage, pathname, request, response, plain));
     const wanted = pathname === "/" ? "/index.html" : pathname;
     const file = normalize(join(root, wanted));
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
@@ -542,6 +581,86 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   function originIsOurs(request: IncomingMessage): boolean {
     const origin = request.headers.origin;
     return origin === undefined || origin === `http://${request.headers.host}`;
+  }
+
+  function isLogPath(pathname: string): boolean {
+    return (
+      pathname === LOG_PAGE_PATH || pathname === LOG_CONVERSATION_PATH || pathname === LOG_HOST_PATH
+    );
+  }
+
+  /**
+   * The log page and its two reads. The page is the one file of the built
+   * renderer and asks nothing of its reader; each read needs a log link's key
+   * as a bearer and answers every refusal the same way: one 401 that says
+   * nothing of what was wrong. No CORS header is set, so a page of another
+   * site cannot read an answer, and nothing is cached.
+   */
+  async function serveLogPage(
+    page: WebViewLogPage,
+    pathname: string,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ): Promise<void> {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "GET") return plain(405, "GET only.");
+    if (pathname === LOG_PAGE_PATH) {
+      const file = join(root, "log.html");
+      try {
+        const info = await stat(file);
+        response.writeHead(200, {
+          // i18n-exempt: a content type, not shown
+          "content-type": "text/html; charset=utf-8",
+          "content-length": info.size,
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+        });
+        createReadStream(file)
+          .on("error", () => response.destroy())
+          .pipe(response);
+      } catch {
+        // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+        plain(404, "Not found.");
+      }
+      return;
+    }
+    const presented = /^Bearer (\S+)$/.exec(request.headers.authorization ?? "")?.[1];
+    const opened = presented ? page.open(presented) : null;
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (!opened) return plain(401, "A log link's key is needed.");
+    const query = new URL(request.url ?? "/", "http://web-view.invalid").searchParams;
+    const number = (name: string): number | undefined => {
+      const value = query.get(name);
+      return value !== null && /^\d{1,9}$/.test(value) ? Number(value) : undefined;
+    };
+    try {
+      const answer =
+        pathname === LOG_CONVERSATION_PATH
+          ? await page.conversation({
+              ...(query.get("before") === null ? {} : { before: query.get("before") as string }),
+              ...(number("limit") === undefined ? {} : { limit: number("limit") }),
+            })
+          : await page.host({
+              ...(number("lines") === undefined ? {} : { lines: number("lines") }),
+              timing: query.get("timing") === "1",
+              token,
+            });
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      if (answer === null) return plain(404, "The conversation is not offered by this build.");
+      response.writeHead(200, {
+        // i18n-exempt: a content type, not shown
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+      });
+      response.end(JSON.stringify(answer));
+    } catch {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      plain(500, "Could not read.");
+    }
   }
 
   /**
@@ -621,8 +740,23 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
 
   function send(ws: WebSocket, frame: WebViewReplyFrame): void {
     if (ws.readyState !== WebSocket.OPEN) return;
+    const behind = waiting.get(ws) ?? 0;
+    if (behind > MAX_WAITING_BYTES) {
+      // i18n-exempt: a log line
+      log("web view: closed a page that stopped reading; it reloads when it is back");
+      // Not a close: its frame would wait behind everything the page is not reading.
+      ws.terminate();
+      return;
+    }
     try {
-      ws.send(JSON.stringify(frame));
+      const text = JSON.stringify(frame);
+      if (frame.kind !== "push") {
+        ws.send(text);
+        return;
+      }
+      const bytes = Buffer.byteLength(text);
+      waiting.set(ws, behind + bytes);
+      ws.send(text, () => waiting.set(ws, (waiting.get(ws) ?? 0) - bytes));
     } catch (caught) {
       log(
         // i18n-exempt: a log line

@@ -90,6 +90,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | fork | 포크 | As GitHub's Korean docs say it. |
 | Full access | 전체 권한 | a Crew actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |
+| Hat (a Cursorless hat) | 모자 | The Cursorless mark over a word. |
 | header (a request header) | 헤더 | Only in the custom API form and the usage reporting form, where the person types header names |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
 | hold (on a task) | 보류 | "once its hold ends" is 보류가 풀리면 |
@@ -114,6 +115,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | level (premium / high / medium / low) | 수준 | Settings → Models places; "Reset model slots" is 모델 수준 재설정, never 슬롯 |
 | live validation | 실제 검증 | Trying the change for real; kept apart from the checks |
 | log (a check's kept output) | 로그 | Plain loanword, distinct from the record, 기록. |
+| log link | 로그 링크 | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | machine | (not used) | 컴퓨터 instead |
 | maintainers (of another project, who review a contribution) | 메인테이너 | |
 | mark (a place marked on a picture or a page) | 표시 | "표시 {mark}", "표시한 사진". |

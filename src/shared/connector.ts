@@ -87,6 +87,9 @@ export const OWN_CHOICE_KINDS = [
 export const CLIENT_ABILITIES = ["read", "answer"] as const satisfies readonly ConnectorAbility[];
 export const CLIENT_TOOLS = ["card", "cards", "card_media", "choose", "done"] as const;
 
+/** The card that asks about a refused press: `card-connector-press-<name>`. */
+export const PRESS_CARD_PREFIX = "card-connector-press-";
+
 export const connectorNameSchema = z.string().regex(CONNECTOR_NAME);
 
 export const connectorServiceViewSchema = z.strictObject({
@@ -102,6 +105,10 @@ export const connectorServiceViewSchema = z.strictObject({
   answerLink: z.boolean().optional(),
   /** Milliseconds since the epoch of the service's last call; absent before its first. */
   lastUsedAt: z.number().int().nonnegative().optional(),
+  /** False once the captain turned off the card a refused press raises; absent while it is on. */
+  asks: z.literal(false).optional(),
+  /** True while the captain's Allow everything is on; absent while it is off (`contract-changes/connector-allow-everything.md`). */
+  everything: z.literal(true).optional(),
   /** Presses the service made that its grants did not cover, newest last, each kept for the captain's click. */
   picks: z
     .array(
@@ -136,6 +143,10 @@ export const connectorTickSchema = z.union([
   /** Limits the service to one project's cards, or with null lifts the limit. */
   z.strictObject({ project: z.string().min(1).max(128).nullable() }),
   connectorGrantChangeSchema,
+  /** Turns the card that asks about a refused press on or off (`contract-changes/connector-ask-on-refusal.md`). */
+  z.strictObject({ asks: z.boolean() }),
+  /** Turns Allow everything on or off for the named service (`contract-changes/connector-allow-everything.md`). */
+  z.strictObject({ everything: z.boolean() }),
 ]);
 export type ConnectorTick = z.infer<typeof connectorTickSchema>;
 

@@ -27,7 +27,9 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "de67d075fc8d28fd"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -369,10 +371,13 @@ Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** häl
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
 Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
 Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die dich selbst braucht.
-Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
+Sobald ein Programm verbunden ist, steht **Verbundene Dienste** als erstes Feld auf der Seite. Dort zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
+Infinitary fragt dich außerdem auf einer Karte, wenn einem Programm ein Button verweigert wird: **Diese Art erlauben** fügt die fehlenden Zustimmungen hinzu, **Alles erlauben** lässt das Programm jetzt und später jeden Button drücken, auch Zusammenführen und Ausgaben, und **Nicht jetzt** ändert nichts und fragt zu diesem Button nicht erneut. Das Programm drückt erneut, sobald du es erlaubst.
+Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf**. Er ist an, bis du ihn ausschaltest; aus fragt ein abgelehnter Button nichts und bleibt dort für deinen eigenen Klick.
+Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
@@ -395,6 +400,14 @@ Wähle **Keine Beschränkung**, um das aufzuheben.
 Drücke in der Zeile **Antwortseite** eines Clients **Link erstellen**, um seine Seite online zu stellen und ihre Adresse zu kopieren; gib vorher eine öffentliche Adresse ein, wenn ein Proxy vor diesem Computer steht.
 Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken, jeweils mit **Von** dem Namen des Clients gekennzeichnet; eine Schaltfläche, die eine deiner Zustimmungen braucht, bleibt deinem Druck vorbehalten.
 **Link kopieren** kopiert dieselbe Adresse erneut, **Neuer Link** ersetzt sie und beendet den alten, und **Link beenden** schließt die Seite.
+
+## Log-Links {#log-links}
+
+Mit **Log-Links** in derselben Liste kann ein anderes Gerät das Log deines ersten Offiziers in einem Browser lesen.
+Drücke **Neuer Log-Link**, benenne das Gerät, und der Link wird einmal kopiert: Öffne ihn auf diesem Gerät, in deinem Tailnet, bei eingeschalteter Webansicht.
+Die Seite zeigt die Unterhaltung des ersten Offiziers und das Host-Log, das Neueste unten, mit einem Filter; `1` oder `2` wechselt, `/` filtert und `End` springt zur neuesten Zeile.
+**Link beenden** stoppt dieses Gerät sofort, und ein Gerät mit beendetem Link bekommt nichts mehr.
+Zugangsdaten werden verborgen, aber deine eigenen Worte, Karten und Pfade werden angezeigt; erstelle einen Link also nur für ein Gerät, dem du vertraust.
 
 ## Private Websites {#private-sites}
 

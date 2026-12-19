@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "714c042280d2e32f"
+    "ca1593caeadce5ea"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -105,6 +105,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Neue Karten über die Anzahl neuer Karten öffnen** ist standardmäßig an.
   Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.
   Ausgeschaltet ist „3 neu“ dort nur eine Anzahl.
+- **Nach einer Wahl sofort zur nächsten Karte** ist standardmäßig an.
+  Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird; schlägt sie fehl, kommt die Karte mit dem Grund wieder nach vorn.
+  Ausgeschaltet bleibt die Karte stehen, bis deine Wahl beantwortet ist.
 - **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
   Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
   Auch die Befehlssuche und dein erster Offizier können es umschalten.

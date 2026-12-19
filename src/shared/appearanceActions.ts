@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
@@ -11,6 +12,7 @@ import {
   washStrengthSchema,
 } from "./preferences";
 import {
+  choiceLeavesAtOnceValue,
   crewGroupingValue,
   crewModelNamesValue,
   newOpensCardsValue,
@@ -27,6 +29,7 @@ import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
  * (primitives/app-actions.md).
  */
 export const appearanceLines = {
+  ...hatsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",
@@ -94,6 +97,20 @@ export const appearanceLines = {
     readValue: newOpensCardsValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `new count ${v.on ? "opens new cards" : "only counts"}`,
+  },
+  "choice-leaves-at-once": {
+    fields: ["choiceLeavesAtOnce"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Move to the next card as soon as you choose, when asked: on (the default) takes a card away the moment a choice on it is pressed, so the next card comes up while the choice is sent, and brings it back with the reason if the choice fails; off keeps the card up, reading Working..., until the choice is answered. It changes only how this window shows a press, never what a choice does.",
+    toRequest: (v, current) => [{ ...(current as Appearance), choiceLeavesAtOnce: v.on }],
+    readValue: choiceLeavesAtOnceValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

@@ -37,6 +37,7 @@ import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
 import type { ForgesView } from "./forges";
 import { handoverLines } from "./handoverActions";
+import { withPlaces } from "./handoverPlaces";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, type Said, type SaidPart, said } from "./i18n/said";
 import { integrationLines, integrationsBrief, projectSignInFacts } from "./integrationActions";
@@ -55,22 +56,22 @@ import {
   type KnowledgeDirections,
   knowledgeDirectionChangeSchema,
 } from "./knowledge";
+import { modelPinLines } from "./modelPinActions";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
 import { panelLines } from "./panelActions";
 import { phoneOffer } from "./phoneInviteOffer";
 import { AUTOMATIC_COMPUTER } from "./placement";
 import type { Appearance, Layout } from "./preferences";
 import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
+import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
 import { catalogEntry } from "./providers";
-import { type RoutingSettings, restoredPins } from "./quota";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
 import { remoteLoginAddressSchema, remoteLoginWords } from "./remoteLogin";
 import {
   type RepoView,
-  repoMoveTargetSchema,
   repoPolicyOutcome,
   repoPolicyPatchSchema,
   runsHereOnly,
@@ -88,6 +89,8 @@ import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
 import { withOptional } from "./withOptional";
+import { wordsActLines } from "./wordsActions";
+import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
 /**
@@ -109,6 +112,15 @@ export type ActionLine = {
    * the first mate asks of a window"). Absent, every one of `fields`.
    */
   sets?: (value: Record<string, unknown>) => string[];
+  /**
+   * The value that takes this act back, from the value it ran with and the
+   * line's value as read before; null when it has none. "Undo that" on the
+   * captain's words runs it (docs/orchestrator-contract.md, "Your words").
+   */
+  reverse?: (
+    value: Record<string, unknown>,
+    before: Record<string, unknown>,
+  ) => Record<string, unknown> | null;
   area:
     | "projects"
     | "appearance"
@@ -222,6 +234,8 @@ export type HandoverOffer = {
   danger?: boolean;
   /** The button that closes the card and does nothing. */
   decline: string;
+  /** What the step leaves undone, said to the first mate, when the page can only open. */
+  note?: string;
   /**
    * The facts its title, paragraphs and buttons were worded from, when they
    * are the app's catalog words: the card keeps them (`cardWordsMark`,
@@ -243,6 +257,10 @@ export type HandoverOffer = {
     | { fromHome: true }
     | { forgeSignInOn: { deviceId: string; host: string } }
     | { remove: string }
+    | { section: string }
+    | { addAccount: string }
+    | { restoreAccountId: string }
+    | Record<string, never>
     | { add: string }
     | { addressForm: true }
     | { addFormCan: "control" | "work" }
@@ -306,6 +324,13 @@ function presence(field: "startAtLogin" | "showInDock", label: string): ActionLi
     readValue: (c) => ({ enabled: (c as Record<string, unknown>)[field] }),
     done: (v) => `${label} ${v.enabled ? "on" : "off"}`,
   };
+}
+/** The value that puts a sharing or panels switch back as it was read before the act. */
+function restoredEnabled(
+  before: Record<string, unknown>,
+  lead: string[],
+): Record<string, unknown> | null {
+  return typeof before.enabled === "boolean" ? { args: [...lead, before.enabled] } : null;
 }
 function owned(
   change: CoreInvokeChannel,
@@ -384,6 +409,9 @@ export function runsOnDoneSaid(v: Record<string, unknown>): Said {
 }
 
 const actionLines = {
+  ...projectMoveLines,
+  ...modelPinLines,
+  ...wordsActLines,
   "project-setup": {
     area: "projects",
     tier: "hands",
@@ -451,36 +479,6 @@ const actionLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
       `Applied the change to ${(v.repo as RepoView).name}'s .infinitary/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
-  },
-  // Repositories join another project with their tasks, keys kept (INF-5005,
-  // docs/fleet.md "Moving a repository to another project"): asked, through
-  // the app's move card unless the captain's exact words named the move.
-  "project-move": {
-    area: "projects",
-    tier: "asked",
-    change: "inf:repos:move",
-    current: "inf:projects:list",
-    value: z.strictObject({
-      repoIds: z.array(z.string().min(1)).min(1),
-      project: repoMoveTargetSchema,
-    }),
-    line: "Move repositories (repoIds from the current projects) into another project: project is its task key, or {own:true} for a project of their own (one repository; key only when the captain chose one). Each keeps its name, folder and settings, and its tasks join with their keys; an emptied project leaves the list with its automations moving along. Combine projects this way, never by removing and adding back. Exact captain words apply; otherwise the app asks on its move card.",
-    toRequest: (v) => [v.repoIds, v.project],
-    readValue: (c) => ({
-      projects: (c as ProjectView[])
-        .filter((project) => !project.archived && (project.repos?.length ?? 0) > 0)
-        .map(({ key, name, repos }) => ({
-          key,
-          name,
-          repositories: (repos ?? []).map(({ id, name }) => ({ id, name })),
-        })),
-    }),
-    done: (v) => {
-      const moved = (v.repos as { name: string }[]).map((repo) => repo.name);
-      const names =
-        moved.length > 1 ? `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}` : moved[0];
-      return `Moved ${names} into ${(v.project as { name: string }).name}`;
-    },
   },
   // A project of several repositories has a name of its own (INF-4220,
   // docs/fleet.md "Adding a repository to a project"); a project of one is
@@ -626,7 +624,7 @@ const actionLines = {
     change: "inf:browser:private-sites:add",
     current: "inf:browser:private-sites",
     value: z.strictObject({ site: z.string().min(1).max(2_048) }),
-    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and only the captain's Allow click adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
+    line: "Offer to let task browsers on every computer reach a private site - one on an office, home or VPN network - when a crewmate's report or the captain names one: app_change puts up the app's own card, and the captain's Allow click, or their own typed words (cite them with from), adds it to Settings → Integrations → Private sites. Pass site: the name the crewmate gave (wiki.corp.example), or a suffix of two or more parts (.corp.example.com) for every name under it, never an address. A listed site opens over https or http from any page; it never reaches loopback, link-local or cloud metadata addresses, so a program that listens only inside this computer stays out of reach.",
     toRequest: (v) => [v.site],
     readValue: (c) => ({ privateSites: (c as PrivateSitesView).sites }),
     done: (v) => `allowed ${String(v.site)} for task browsers`,
@@ -661,7 +659,7 @@ const actionLines = {
     change: "inf:devices:remove",
     current: "inf:devices:list",
     value: z.strictObject({ deviceId: z.string().min(1) }),
-    line: `Remove a device when the captain asks: app_change offers the captain one card whose button removes it in Settings → Devices. Only the captain's click removes it; it is cut off at once and needs a new link or command to join again. A computer that runs work has its tasks stopped and its unmerged work brought here first, then removes what was set up there, and its projects run on ${HERE.this}. Name it by its id from app_state.`,
+    line: `Remove a device when the captain asks: app_change offers the captain one card whose button removes it in Settings → Devices; on the captain's own typed words (cite them with from) it reads back what will go and removes it after their yes. It is cut off at once and needs a new link or command to join again. A computer that runs work has its tasks stopped and its unmerged work brought here first, then removes what was set up there, and its projects run on ${HERE.this}. Name it by its id from app_state.`,
     toRequest: (v) => [v.deviceId],
     // `earlier` names an entry out of reach that this one joined again
     // after, and `carriesOn` one whose tasks Settings -> Devices can carry
@@ -686,12 +684,9 @@ const actionLines = {
         paragraphs: deviceRunsWork(device.kind)
           ? [
               deviceWords.removeStops(device),
-              "Then I remove what I set up there, with its sign-ins. Only your click can remove it.",
+              "Then I remove what I set up there, with its sign-ins.",
             ]
-          : [
-              "It is cut off at once.",
-              `To come back, it needs a new link. Only your click can remove a ${COMPUTER.one}.`,
-            ],
+          : ["It is cut off at once.", `To come back, it needs a new link.`],
         label: `Remove ${label}`,
         danger: true,
         decline: "Keep it",
@@ -939,8 +934,10 @@ const actionLines = {
     current: "inf:devices:tailscale:get",
     value: z.strictObject({ enabled: z.boolean() }),
     // i18n-exempt: served to the first mate model (English)
-    line: `Turn ${HERE.this}'s built-in Tailscale device on or off when asked. Off by default. Only the captain's click in Settings → Devices changes it; app_change puts up the consent card.`,
+    line: `Turn ${HERE.this}'s built-in Tailscale device on or off when asked. Off by default. The captain's click in Settings → Devices, or their own typed words (cite them with from), changes it; without them app_change puts up the consent card.`,
     toRequest: (v) => [{ enabled: v.enabled }],
+    reverse: (_v, before) =>
+      typeof before.enabled === "boolean" ? { enabled: before.enabled } : null,
     readValue: (c) => c as Record<string, unknown>,
     // i18n-exempt: activity trail line matching sibling device-* actions
     done: (v) => `turned built-in Tailscale ${v.enabled ? "on" : "off"} for ${HERE.this}`,
@@ -1222,10 +1219,11 @@ const actionLines = {
     ...owned(
       "inf:settings:sharing:set",
       "inf:settings:sharing:get",
-      "Diagnostics stays yours: Settings → General, beside the preview.",
+      "Diagnostics changes in Settings → General, beside the preview, or on the captain's own typed words (cite them with from).",
       "diagnostics changed",
     ),
     alwaysTrail: false,
+    reverse: (_v, before) => restoredEnabled(before, ["diagnostics"]),
     readValue: (c) => ({
       enabled: (c as { diagnostics: { enabled: boolean } }).diagnostics.enabled,
     }),
@@ -1236,10 +1234,11 @@ const actionLines = {
     ...owned(
       "inf:settings:sharing:set",
       "inf:settings:sharing:get",
-      "Contribution stays yours; unavailable until its terms are published.",
+      "Contribution changes in Settings → General or on the captain's own typed words (cite them with from); unavailable until its terms are published.",
       "contribution changed",
     ),
     alwaysTrail: false,
+    reverse: (_v, before) => restoredEnabled(before, ["contribution"]),
     readValue: (c) => ({
       enabled: (c as { contribution: { enabled: boolean } }).contribution.enabled,
     }),
@@ -1249,7 +1248,7 @@ const actionLines = {
     ...owned(
       "inf:settings:sharing:ask",
       "inf:settings:sharing:get",
-      "Answering the sharing ask stays yours in Settings → General.",
+      "Answering the sharing ask is the captain's in Settings → General, or on their own typed words (cite them with from).",
       "sharing ask answered",
     ),
     fields: ["contribute", "not-now"],
@@ -1258,17 +1257,18 @@ const actionLines = {
   purge: owned(
     "inf:retention:purge",
     "inf:app:healthcheck",
-    "Purge stays yours in Settings → General; it erases this conversation.",
+    "Purge is the captain's in Settings → General, or on their own typed words (cite them with from) after a readback; it erases this conversation.",
     "task data purged",
   ),
   "panels-switch": {
     ...owned(
       "inf:settings:panels:set",
       "inf:shell:preferences",
-      "The panels switch stays yours in Settings → General.",
+      "The panels switch is the captain's in Settings → General, or on their own typed words (cite them with from).",
       "panels switch changed",
     ),
     alwaysTrail: false,
+    reverse: (_v, before) => restoredEnabled(before, []),
     readValue: panelsSwitchValue,
     done: (v) => `panels ${v.enabled ? "on" : "off"}`,
   },
@@ -1373,36 +1373,6 @@ const actionLines = {
     toRequest: (v) => (v.provider ? [v.provider] : []),
     readValue: (c) => ({ slots: c }),
     done: (v) => `crew slots reset for ${v.provider ?? "all providers"}`,
-  },
-  "model-pins": {
-    fields: ["pins", "dormantPins"],
-    area: "intelligence",
-    tier: "asked",
-    change: "inf:settings:routing:set",
-    current: "inf:settings:routing:get",
-    value: z
-      .strictObject({
-        pins: z
-          .array(z.strictObject({ provider: z.string().min(1), id: z.string().min(1) }))
-          .optional(),
-        restore: z.literal(true).optional(),
-      })
-      .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
-        message: "model-pins takes pins, or restore alone",
-      }),
-    line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
-    toRequest: (v, c) => {
-      const routing = c as RoutingSettings;
-      if (v.restore !== true) return [{ ...routing, pins: v.pins }];
-      if (!routing.dormantPins?.length) throw new Error("No saved pins to restore.");
-      return [restoredPins(routing)];
-    },
-    readValue: (c) => ({
-      pins: (c as RoutingSettings).pins,
-      dormant: (c as RoutingSettings).dormantPins ?? [],
-    }),
-    done: (v) =>
-      `model pins ${(v.pins as { provider: string; id: string }[]).map((p) => `${p.provider}/${p.id}`).join(", ") || "cleared"}`,
   },
   "decision-model": {
     fields: ["answerer"],
@@ -1698,7 +1668,7 @@ export type ActionName = keyof typeof actionLines;
 
 /** The value an action accepts, as its line's schema reads it (unknown where a line is built generically). */
 export type ActionValue<A extends ActionName> = z.input<(typeof actionLines)[A]["value"]>;
-export const ACTIONS: Record<ActionName, ActionLine> = actionLines;
+export const ACTIONS: Record<ActionName, ActionLine> = withPlaces(actionLines);
 export const ACTION_NAMES = Object.keys(ACTIONS) as ActionName[];
 export type ActionActor =
   | {
@@ -1754,6 +1724,13 @@ export type ActionActor =
        * own judgment.
        */
       heard?: KnowledgeDirectionHeard;
+      /**
+       * The captain's words the host checked and cites for this act
+       * (`wordsAuthority.ts`): set only by the host from a passing citation,
+       * never from what the first mate wrote. With it a hands or yours line
+       * runs as the captain's click would.
+       */
+      words?: WordsPassed;
     };
 /** Settings and Firstmate share this project-change path. */
 export function isProjectChange(action: ActionName): boolean {
@@ -1769,8 +1746,16 @@ export function actionRefusal(line: ActionLine, actor: ActionActor): string | nu
   // the reason the record keeps.
   if (line.tier === "judgment")
     return actor.evidence?.trim() ? null : "Give the reason for this change.";
-  if (line.tier === "hands" || line.tier === "yours")
-    return "This action stays with the captain in Settings.";
+  if (line.tier === "hands" || line.tier === "yours") {
+    const name = actor.action;
+    if (actor.words && name && !(name in WORDS_STAY_YOURS) && !WORDS_ARRIVAL_ONLY.has(name)) {
+      if (!actor.evidence?.trim()) return "Give the captain's words that asked for this change.";
+      return null;
+    }
+    return line.tier === "yours" && !(name && name in WORDS_STAY_YOURS)
+      ? "This action stays with the captain in Settings, or runs on their own words: cite them with from (turn, a card's id, crewmate-tab, or standing with task)."
+      : "This action stays with the captain in Settings.";
+  }
   // Whatever began the turn: his choice relayed in a crewmate's report, or a
   // message he sent while the turn ran, reaches the first mate there too.
   if (!actor.evidence?.trim())

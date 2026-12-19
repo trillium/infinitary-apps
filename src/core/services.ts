@@ -56,6 +56,7 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
+import { LogLinkStore } from "./logLinks/store";
 import { CATALOG_REFRESH_EVERY_MS, SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
@@ -155,15 +156,13 @@ import { RepoRegistry } from "./workspace/repoRegistry";
 import { readProjectSshHosts, readSshHostNames, sshHostName } from "./workspace/sshHostName";
 
 /**
- * The core composition root (daemon study D1,
- * data/fm3000-daemon-process-study-s1 section 4.5).
+ * The core composition root (daemon study D1, data/fm3000-daemon-process-study-s1 section 4.5).
  *
- * Everything the app actually IS - the Firstmate agent, the supervisor and
- * the supervision session, the model sessions, the durable inbox, jobs, the
- * scheduler, quota, the account vault, routing, workspaces, the stores - is
- * built here, in plain Node. The only way out to the desktop shell is
- * `host` (src/core/host.ts); the only way back to a client is `emit`. That
- * is the whole reason src/core/ is import-fenced against Electron.
+ * Everything the app actually IS - the Firstmate agent, the supervisor and the supervision
+ * session, the model sessions, the durable inbox, jobs, the scheduler, quota, the account vault,
+ * routing, workspaces, the stores - is built here, in plain Node. The only way out to the desktop
+ * shell is `host` (src/core/host.ts); the only way back to a client is `emit`. That is the whole
+ * reason src/core/ is import-fenced against Electron.
  */
 export async function createServices(
   host: HostCapabilities,
@@ -735,7 +734,6 @@ export async function createServices(
     ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
   };
   const source = () => readSelfSource(sourceLocation);
-  const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     tasks,
@@ -820,7 +818,7 @@ export async function createServices(
     repos,
     namingRule,
     knowledge,
-    skillsSourceDir: selfSourceDir,
+    skillsSourceDir: runbookSource,
     enabled: personalPanelsEnabled,
     tasks,
     preferences,
@@ -1118,14 +1116,14 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
-  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
-  // screens they read: which card each window and phone shows in front (docs/screens.md).
+  // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
+    activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
     integrations,
     consent: supervisor.hostOps,
     emit,
@@ -1271,6 +1269,7 @@ export async function createServices(
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     workDevices,
@@ -1309,7 +1308,7 @@ export async function createServices(
     knowledge,
     scheduler,
     keptJobs: placed.keptJobs,
-    selfSourceDir,
+    selfSourceDir: runbookSource,
     source,
     sourceLocation,
     noteCutOff,
@@ -1740,6 +1739,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    logLinks: new LogLinkStore(paths.userData),
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

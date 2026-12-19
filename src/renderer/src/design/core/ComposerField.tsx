@@ -194,6 +194,18 @@ function shellEdit(field: HTMLTextAreaElement, edit: ShellEdit): boolean {
 }
 
 /**
+ * Types `text` at the caret of a message box as an ordinary edit, or deletes
+ * its selection when `text` is empty. False when the box is gone, disabled or
+ * read-only, so a caller can refuse in words (docs/hats.md).
+ */
+export function editMessageBox(field: HTMLTextAreaElement, text: string): boolean {
+  if (!field.isConnected || field.disabled || field.readOnly) return false;
+  field.focus();
+  asOwnEdit(field, "step", () => (text ? typeAtCaret(field, text) : deleteSelection(field)));
+  return true;
+}
+
+/**
  * Types file paths into `field` at its caret as an ordinary edit (undoable
  * like typing), one per line and set apart from the words around them.
  * False when the field is gone or disabled; the caller then keeps the paths
@@ -609,6 +621,7 @@ export function ComposerField({
     <textarea
       {...rest}
       data-message-field={messageField}
+      data-composer-field=""
       ref={setField}
       rows={1}
       value={value}

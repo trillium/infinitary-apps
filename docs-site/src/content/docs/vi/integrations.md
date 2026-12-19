@@ -27,7 +27,9 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "de67d075fc8d28fd"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -369,10 +371,13 @@ Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ c
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
 Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
 Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút cần chính bạn có mặt.
-Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
+Khi một chương trình đã kết nối, **Dịch vụ đã kết nối** là ô đầu tiên của trang. Ở đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
+Infinitary cũng hỏi bạn trên một thẻ khi một chương trình bị từ chối nút: **Cho phép loại này** thêm các sự đồng ý còn thiếu, **Cho phép tất cả** để chương trình nhấn mọi nút, bây giờ và về sau, kể cả Hợp nhất và chi tiêu, còn **Để sau** không đổi gì và không hỏi lại về nút đó. Chương trình nhấn lại khi bạn cho phép.
+Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép**, trong Cài đặt, Tích hợp. Công tắc bật cho đến khi bạn tắt; khi tắt, một nút bị từ chối không hỏi gì và chờ lượt bấm của chính bạn ở đó.
+Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
 **Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
 Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
@@ -395,6 +400,14 @@ Chọn **Không giới hạn** để bỏ giới hạn.
 Trong hàng **Trang trả lời** của một client, bấm **Tạo liên kết** để đưa trang lên mạng và sao chép địa chỉ; hãy nhập địa chỉ công khai trước nếu có proxy đứng trước máy tính này.
 Ai có liên kết sẽ thấy các thẻ đang mở của dự án đó và bấm được nút của chúng, mỗi lần bấm được đánh dấu **Từ** tên của client; nút cần một trong các sự đồng ý của bạn vẫn chỉ bạn bấm được.
 **Sao chép liên kết** sao chép lại cùng địa chỉ, **Liên kết mới** thay thế và kết thúc liên kết cũ, còn **Kết thúc liên kết** đóng trang.
+
+## Liên kết nhật ký {#log-links}
+
+**Liên kết nhật ký**, trong cùng danh sách, cho phép một thiết bị khác đọc nhật ký của thuyền phó của bạn trong trình duyệt.
+Nhấn **Liên kết nhật ký mới**, đặt tên cho thiết bị, và liên kết được sao chép đúng một lần: mở nó trên thiết bị đó, trong tailnet của bạn, khi chế độ xem web đang bật.
+Trang hiển thị cuộc trò chuyện của thuyền phó và nhật ký máy chủ, mới nhất ở dưới, kèm bộ lọc; `1` hoặc `2` để chuyển tab, `/` để lọc và `End` để nhảy tới dòng mới nhất.
+**Kết thúc liên kết** dừng thiết bị đó ngay lập tức, và thiết bị có liên kết đã kết thúc sẽ không nhận được gì nữa.
+Thông tin xác thực được ẩn, nhưng lời của chính bạn, thẻ và đường dẫn vẫn hiển thị, nên chỉ tạo liên kết cho thiết bị bạn tin cậy.
 
 ## Trang riêng tư {#private-sites}
 

@@ -1,33 +1,61 @@
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
+  type Event,
   FakeIDE,
+  type FlashDescriptor,
+  type GeneralizedRange,
   type RunMode,
+  type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
-import { NOT_IN_WINDOW, WindowEditor } from "./windowEditor";
+import {
+  type BoxEditor,
+  isTextBox,
+  NOT_IN_WINDOW,
+  noteBoxOpened,
+  WindowEditor,
+} from "./windowEditor";
+import { flash, highlight } from "./windowFlash";
 
 /** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */
 export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: string }>;
 
+/** The editors of the window as the last placement made them (`hatAllocator.ts`). */
+export type WindowEditors = {
+  page: WindowEditor | null;
+  boxes: readonly BoxEditor[];
+  /** The editor the hats were ranked from. */
+  nearest: TextEditor;
+};
+
 /**
- * Cursorless's IDE for Infinitary's window (docs/talon-door.md): one editor,
- * the window's text as the last scan saw it. The members the engine reads and
- * a window has no answer to refuse in words; everything else is the engine's
- * own stand-in IDE (`FakeIDE`), which reads defaults and never fires events,
- * since the window's scan decides when hats are placed.
+ * Cursorless's IDE for Infinitary's window (docs/talon-door.md): the page's
+ * read-only text and each text box are editors, as the last placement saw
+ * them. The members the engine reads and a window has no answer to refuse in
+ * words; the rest is the engine's own stand-in IDE (`FakeIDE`), which reads
+ * defaults, since the window's scan decides when hats are placed.
  */
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
-  private editor: WindowEditor | undefined;
+  private editors: WindowEditors | undefined;
   private runner: CommandRunner | undefined;
+  private clipboardText = "";
+  private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
 
   constructor() {
     super();
-    // The page's own clipboard, in place of the stand-in's memory.
-    this.clipboard.readText = () => navigator.clipboard.readText();
+    // The page's own clipboard, in place of the stand-in's memory; the page never reads the
+    // clipboard itself, so a paste reads what the main process saw when the request began.
+    this.clipboard.readText = async () => this.clipboardText;
     this.clipboard.writeText = (value) => copyText(value);
-    this.capabilities.commands.clipboardCopy = { acceptsLocation: true } as never;
+    this.onDidChangeTextDocument = ((listener: (event: TextDocumentChangeEvent) => void) => {
+      this.listeners.add(listener);
+      return { dispose: () => this.listeners.delete(listener) };
+    }) as Event<TextDocumentChangeEvent>;
+    this.emitDidChangeTextDocument = (event) => {
+      for (const listener of [...this.listeners]) listener(event);
+    };
   }
 
   get assetsRoot(): string {
@@ -35,38 +63,75 @@ export class WindowIde extends FakeIDE {
   }
 
   get activeTextEditor(): TextEditor | undefined {
-    return this.editor;
+    const all = this.visibleTextEditors;
+    const focused = typeof document === "undefined" ? null : document.activeElement;
+    return (
+      all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused) ??
+      this.editors?.nearest ??
+      all[0]
+    );
   }
 
   get activeEditableTextEditor(): EditableTextEditor | undefined {
-    return this.editor;
+    return this.activeTextEditor as EditableTextEditor | undefined;
   }
 
   get visibleTextEditors(): TextEditor[] {
-    return this.editor ? [this.editor] : [];
+    return this.editors
+      ? [...(this.editors.page ? [this.editors.page] : []), ...this.editors.boxes]
+      : [];
   }
 
-  /** The editor over the window's text as it is now, which every later command reads. */
-  setEditor(editor: WindowEditor): void {
-    this.editor = editor;
+  /** The editors over the window's text as it is now, which every later command reads. */
+  setEditors(editors: WindowEditors): void {
+    this.editors = editors;
   }
 
   setCommandRunner(runner: CommandRunner): void {
     this.runner = runner;
   }
 
+  /** What the clipboard held when the request began, for a paste. */
+  setClipboard(text: string): void {
+    this.clipboardText = text;
+  }
+
   getEditableTextEditor(editor: TextEditor): EditableTextEditor {
-    if (editor instanceof WindowEditor) return editor;
+    if (this.visibleTextEditors.includes(editor)) return editor as EditableTextEditor;
     throw new Error(NOT_IN_WINDOW("That editor"));
+  }
+
+  async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
+    for (const { editor, range, style } of descriptors) flash(rectsOf(editor, range), style);
+  }
+
+  async setHighlightRanges(
+    id: string | undefined,
+    editor: TextEditor,
+    ranges: GeneralizedRange[],
+  ): Promise<void> {
+    highlight(
+      id ?? "",
+      ranges.flatMap((range) => rectsOf(editor, range)),
+    );
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
   async executeCommand<T>(command: string): Promise<T | undefined> {
+    const before = document.activeElement;
     const answer = await this.runner?.(command);
     if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW(command));
     // A command that opens a box focuses it after the page draws; Cursorless
     // restores the old selection once this returns, so wait for that draw.
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));
+    const after = document.activeElement;
+    if (after && after !== before && isTextBox(after)) noteBoxOpened(after);
     return undefined;
   }
+}
+
+function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {
+  return editor instanceof WindowEditor || "rectsOf" in editor
+    ? (editor as WindowEditor).rectsOf(range)
+    : [];
 }

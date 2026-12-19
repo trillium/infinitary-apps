@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
@@ -56,7 +56,6 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
     const response = join(folder, "response.json");
     rmSync(response, { force: true });
-    mkdirSync(folder, { recursive: true, mode: 0o770 });
     writeFileSync(
       join(folder, "request.json"),
       JSON.stringify({ uuid, commandId, args, returnCommandOutput: false, waitForFinish: true }),
@@ -72,6 +71,9 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
     return answer;
   }
   try {
+    // Talon's client stops when the folder is missing, before it writes a request or presses the key,
+    // so the app has made it with no press.
+    await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
     await promptInput(page).fill("alpha beta gamma");
     await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     const beta = await hatOver(page, "beta");
@@ -100,6 +102,84 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
           }),
         )
         .toBe("beta");
+    });
+
+    await test.step("a command that opens a box leaves the cursor in it", async () => {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "focus beta",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "executeCommand",
+            commandId: "focus.main-message",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(promptInput(page)).toBeFocused();
+    });
+
+    await test.step("take line selects the whole message", async () => {
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take line",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              modifiers: [{ type: "containingScope", scopeType: { type: "line" } }],
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((field) => {
+            const input = field as HTMLTextAreaElement;
+            return input.value.slice(input.selectionStart, input.selectionEnd);
+          }),
+        )
+        .toBe("alpha beta gamma");
+    });
+
+    await test.step("chuck on a hat over text no message box holds is refused in words", async () => {
+      const outside = await page.evaluate(() => {
+        const own = ["alpha", "beta", "gamma"];
+        const found = [
+          ...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat-word]"),
+        ].find((hat) => !own.includes(hat.dataset.hatWord ?? ""));
+        return found?.dataset.hat ?? "";
+      });
+      expect(outside).not.toBe("");
+      const split = outside.lastIndexOf("-");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "chuck",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "remove",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: outside.slice(0, split),
+                character: outside.slice(split + 1),
+              },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toContain("read-only");
     });
 
     await test.step("a command the app does not answer is refused by its id", async () => {

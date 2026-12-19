@@ -110,7 +110,7 @@ function visibleBox(rect: DOMRect): boolean {
 }
 
 /** The mirror that lays a text box's value out as a page would, to measure its words. */
-function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
+export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
   const style = getComputedStyle(field);
   const rect = field.getBoundingClientRect();
   const mirror = document.createElement("div");

@@ -24,6 +24,16 @@ export const commandRequestSchema = z.object({
 });
 export type CommandRequest = z.infer<typeof commandRequestSchema>;
 
+/** A request that cannot run, with its uuid when the file said one, so Talon is answered, not left to time out. */
+export class RequestRefused extends Error {
+  constructor(
+    message: string,
+    readonly uuid: string | null,
+  ) {
+    super(message);
+  }
+}
+
 export type CommandResponse = {
   uuid: string;
   error: string | null;
@@ -46,17 +56,19 @@ export function communicationDir(
   return join(temp, `${name}${suffix}`);
 }
 
-/** Creates the folder for this user alone and refuses one that another user, a link or a shared folder could write in. */
+/**
+ * Creates the folder for this user alone and refuses one that another user, a
+ * link or a shared folder could write in: whoever can write a request there
+ * can press a button of the window. Windows has no user id or write bits to read.
+ */
 export async function initializeCommunicationDir(dir: string): Promise<void> {
-  await mkdir(dir, { recursive: true, mode: 0o770 });
+  await mkdir(dir, { recursive: true, mode: 0o700 });
   const stats = await lstat(dir);
   const uid = userInfo().uid;
   if (
     !stats.isDirectory() ||
     stats.isSymbolicLink() ||
-    stats.mode & constants.S_IWOTH ||
-    // Windows has no user id to compare.
-    (uid >= 0 && stats.uid !== uid)
+    (uid >= 0 && (stats.mode & (constants.S_IWGRP | constants.S_IWOTH) || stats.uid !== uid))
   )
     throw new Error(`Refusing to use ${dir}: another user or a link could write there`); // i18n-exempt: written for Talon's log, never shown in the window
 }
@@ -77,6 +89,17 @@ export class CommandServerIo {
 
   async initialize(): Promise<void> {
     await initializeCommunicationDir(this.dir);
+    // Talon's client touches `signals/prePhrase` as a phrase begins; the folder is ours to make, as VS Code's server makes it.
+    await initializeCommunicationDir(join(this.dir, "signals"));
+  }
+
+  /** When Talon last touched the phrase-start signal, as a version; null when it never has. */
+  async prePhraseVersion(): Promise<string | null> {
+    try {
+      return String((await stat(join(this.dir, "signals", "prePhrase"))).mtimeMs);
+    } catch {
+      return null;
+    }
   }
 
   /**
@@ -91,12 +114,21 @@ export class CommandServerIo {
 
   async readRequest(): Promise<CommandRequest> {
     const stats = await stat(this.requestPath);
-    const request = commandRequestSchema.parse(
-      JSON.parse(await readFile(this.requestPath, "utf8")),
-    );
+    const text = await readFile(this.requestPath, "utf8");
+    const parsed = commandRequestSchema.safeParse(JSON.parse(text));
+    if (!parsed.success) {
+      const said = z.object({ uuid: z.string() }).safeParse(JSON.parse(text));
+      throw new RequestRefused(
+        "The request file is not a command request", // i18n-exempt: written for Talon's log
+        said.success ? said.data.uuid : null,
+      );
+    }
     if (Math.abs(stats.mtimeMs - this.now()) > REQUEST_MAX_AGE_MS)
-      throw new Error("The request file is older than 3 seconds, so nothing ran"); // i18n-exempt: written for Talon's log
-    return request;
+      throw new RequestRefused(
+        "The request file is older than 3 seconds, so nothing ran", // i18n-exempt: written for Talon's log
+        parsed.data.uuid,
+      );
+    return parsed.data;
   }
 
   /** One line with a trailing newline, so Talon reads again until it sees the newline. */

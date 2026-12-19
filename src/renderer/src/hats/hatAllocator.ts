@@ -1,5 +1,5 @@
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
-import { HatStability, type TokenHat } from "../cursorless/lib-common/index";
+import { HatStability, type TextEditor, type TokenHat } from "../cursorless/lib-common/index";
 import { DisabledTalonSpokenForms } from "../cursorless/lib-engine/disabledComponents/DisabledTalonSpokenForms";
 import {
   TokenGraphemeSplitter,
@@ -7,8 +7,8 @@ import {
 } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { HatLine, HatScan } from "./hatTargets";
-import { SLOT_SPAN, WindowEditor } from "./windowEditor";
-import { WindowIde } from "./windowIde";
+import { BoxEditor, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { type WindowEditors, WindowIde } from "./windowIde";
 
 /** A word wearing a hat, placed in the window and ready to be taken (docs/hats.md). */
 export type PlacedHat = {
@@ -101,32 +101,78 @@ function slotFor(line: HatLine, round: Set<object>): number {
   return slot;
 }
 
-/** The window's lines as the one text editor Cursorless's allocator ranks tokens in, and its commands run on. */
-function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditor {
+type Field = HTMLTextAreaElement | HTMLInputElement;
+const boxEditors = new WeakMap<Field, BoxEditor>();
+
+/**
+ * The window's text as the editors Cursorless's allocator ranks tokens in and
+ * its commands run on: the page's read-only lines as one, and each text box
+ * over its whole value, a message box that holds nothing yet included, so a
+ * command can write into it. A box keeps its editor while its text stays, so a
+ * phrase's later commands read the document the earlier ones edited.
+ */
+function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
   const round = new Set<object>();
-  const starts = lines.map((line) => slotFor(line, round) * SLOT_SPAN);
-  const nearest = lines.reduce(
-    (best, line, index) => {
-      const distance = (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
-      return distance < best.distance ? { distance, index } : best;
-    },
-    { distance: Number.POSITIVE_INFINITY, index: 0 },
+  const pageLines = lines.filter((line) => !line.field);
+  const starts = pageLines.map((line) => slotFor(line, round) * SLOT_SPAN);
+  const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
+  let nearestLine: HatLine | undefined;
+  for (const line of lines)
+    if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
+  const nearestPage = pageLines.reduce(
+    (best, line, index) =>
+      distanceTo(line) < distanceTo(pageLines[best] as HatLine) ? index : best,
+    0,
   );
-  return new WindowEditor(lines, starts, nearest.index);
+  const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
+  const byBox = new Map<Field, HatLine[]>();
+  for (const line of lines)
+    if (line.field) byBox.set(line.field, [...(byBox.get(line.field) ?? []), line]);
+  if (typeof document !== "undefined")
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>(
+      "textarea[data-composer-field]",
+    ))
+      if (!byBox.has(box) && box.getClientRects().length > 0) byBox.set(box, []);
+  const boxes = [...byBox].map(([field, scanned]) => {
+    let editor = boxEditors.get(field);
+    if (!editor?.current) {
+      editor = new BoxEditor(field, (event) => windowIde.emitDidChangeTextDocument(event));
+      boxEditors.set(field, editor);
+    }
+    const near = scanned.reduce<HatLine | undefined>(
+      (best, line) => (!best || distanceTo(line) < distanceTo(best) ? line : best),
+      undefined,
+    );
+    editor.place(scanned, near?.base ?? null);
+    return editor;
+  });
+  const nearest: TextEditor | undefined =
+    (nearestLine?.field ? boxes.find((box) => box.field === nearestLine?.field) : page) ??
+    page ??
+    boxes[0];
+  return { page, boxes, nearest: nearest ?? new WindowEditor([], [], 0) };
 }
 
-/** An editor over the lines with no hats, for a command that names text without one. */
-export function editorOver(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditor {
-  const editor = editorOf(lines, at);
-  editor.goLive();
-  windowIde.setEditor(editor);
-  return editor;
+/** Editors over the lines with no hats, for a command that names text without one. */
+export function editorsOver(
+  lines: readonly HatLine[],
+  at: { x: number; y: number },
+): WindowEditors {
+  const editors = editorsOf(lines, at);
+  goLive(editors);
+  windowIde.setEditors(editors);
+  return editors;
 }
 
-/** The editor and hats the last allocation made, which a spoken command names (`latestPlacement`). */
-let latest: { editor: WindowEditor; hats: readonly TokenHat[] } | null = null;
+function goLive(editors: WindowEditors): void {
+  editors.page?.goLive();
+  for (const box of editors.boxes) box.goLive();
+}
 
-export function latestPlacement(): { editor: WindowEditor; hats: readonly TokenHat[] } | null {
+/** The editors and hats the last allocation made, which a spoken command names (`latestPlacement`). */
+let latest: { editors: WindowEditors; hats: readonly TokenHat[] } | null = null;
+
+export function latestPlacement(): { editors: WindowEditors; hats: readonly TokenHat[] } | null {
   return latest;
 }
 
@@ -144,8 +190,9 @@ export function allocateOver(
     latest = null;
     return previous;
   }
-  const editor = editorOf(lines, at);
-  windowIde.setEditor(editor);
+  const editors = editorsOf(lines, at);
+  windowIde.setEditors(editors);
+  const visible = windowIde.visibleTextEditors;
   previous = allocateHats({
     ide: windowIde,
     tokenGraphemeSplitter: splitter,
@@ -153,11 +200,11 @@ export function allocateOver(
     forceTokenHats: undefined,
     oldTokenHats: previous,
     hatStability: HatStability.balanced,
-    activeTextEditor: editor,
-    visibleTextEditors: [editor],
+    activeTextEditor: editors.nearest,
+    visibleTextEditors: visible,
   });
-  editor.goLive();
-  latest = { editor, hats: previous };
+  goLive(editors);
+  latest = { editors, hats: previous };
   return previous;
 }
 
@@ -172,19 +219,24 @@ export function placeHats(
   at: { x: number; y: number },
 ): PlacedHat[] {
   const { lines } = scan;
+  const pageLines = lines.filter((line) => !line.field);
   const hats = allocateOver(lines, settings, at);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
   for (const hat of hats) {
     if (hat.grapheme === UNKNOWN) continue;
-    const line = lines[hat.hatRange.start.line];
+    const editor = hat.token.editor;
+    const line =
+      editor instanceof BoxEditor
+        ? editor.hatLine(hat.hatRange.start.line)
+        : pageLines[hat.hatRange.start.line];
     if (!line) continue;
     range.setStart(line.node, line.base + hat.hatRange.start.character);
     range.setEnd(line.node, line.base + hat.hatRange.end.character);
     const rect = range.getBoundingClientRect();
     const start = line.base + hat.token.range.start.character;
     placed.push({
-      id: `${hat.token.offsets.start}:${hat.token.offsets.end}`,
+      id: `${editor.id}:${hat.token.offsets.start}:${hat.token.offsets.end}`,
       style: hat.hatStyle,
       grapheme: hat.grapheme,
       x: rect.left + rect.width / 2,

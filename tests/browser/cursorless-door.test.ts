@@ -1,7 +1,13 @@
 import { DEFAULT_HATS } from "@shared/hats";
-import { afterEach, beforeEach, expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { forgetHats, latestPlacement, placeHats } from "../../src/renderer/src/hats/hatAllocator";
+import { personsClick } from "../../src/renderer/src/hats/doorPress";
+import {
+  forgetHats,
+  latestPlacement,
+  placeHats,
+  windowIde,
+} from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 
@@ -42,6 +48,7 @@ beforeEach(() => {
 afterEach(() => {
   for (const root of mounted.splice(0)) root.remove();
   window.getSelection()?.removeAllRanges();
+  document.querySelector("[data-cursorless-ranges]")?.remove();
 });
 
 function takeHatTarget(hat: { style: string; grapheme: string } | undefined) {
@@ -206,4 +213,200 @@ test("a command that opens a box keeps the cursor in it", async () => {
   expect(answer.ran).toBe(true);
   expect(document.activeElement?.id).toBe("note");
   expect(latestPlacement()).not.toBeNull();
+});
+
+/** The hat on a word, as the overlay drew it, as a Cursorless mark. */
+function hatOn(word: string) {
+  const hat = drawHats().find((placed) => placed.word === word);
+  expect(hat, `a hat on ${word}`).toBeDefined();
+  return takeHatTarget(hat);
+}
+
+function command(action: Record<string, unknown>) {
+  return { version: 7, spokenForm: "", usePrePhraseSnapshot: false, action };
+}
+
+const lineScope = {
+  type: "primitive",
+  modifiers: [{ type: "containingScope", scopeType: { type: "line" } }],
+};
+
+test("change on a word leaves the cursor where the word was, with nothing selected after it", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "clearAndSetSelection", target: hatOn("beta") })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(true);
+  expect(box.value).toBe("alpha  gamma");
+  expect([box.selectionStart, box.selectionEnd]).toEqual([6, 6]);
+});
+
+test("chuck line acts on the line the cursor is on, in a message of several lines", async () => {
+  mount(`<textarea data-composer-field style="width:300px;height:90px">one\ntwo\nthree</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  box.setSelectionRange(9, 9);
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "remove", target: lineScope })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(true);
+  expect(box.value).toBe("one\ntwo");
+});
+
+test("chuck line empties a message of one line", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "remove", target: lineScope })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(true);
+  expect(box.value).toBe("");
+});
+
+test("bring writes a word from the page into an empty message box", async () => {
+  mount(`<p>alpha beta</p><textarea data-composer-field style="width:300px"></textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "replaceWithTarget",
+        source: hatOn("beta"),
+        destination: { type: "implicit" },
+      }),
+    ],
+    noCommands,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value).toBe("beta");
+});
+
+test("carve on two words removes both and puts both on the clipboard", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const copied = vi.spyOn(windowIde.clipboard, "writeText").mockResolvedValue(undefined);
+  const target = {
+    type: "list",
+    elements: [hatOn("alpha"), hatOn("gamma")],
+  };
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "cutToClipboard", target })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(true);
+  expect(box.value.trim()).toBe("beta");
+  expect(copied).toHaveBeenCalledWith("alpha\ngamma");
+  copied.mockRestore();
+});
+
+test("a command that would add a second selection is refused in words", async () => {
+  mount("<p>alpha beta gamma</p>");
+  const target = { type: "list", elements: [hatOn("alpha"), hatOn("gamma")] };
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toContain("one selection");
+});
+
+test("paste writes what the clipboard held when the request began", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  box.setSelectionRange(5, 5);
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "pasteFromClipboard", destination: { type: "implicit" } })],
+    noCommands,
+    { clipboard: " pasted", prePhrase: null },
+  );
+  expect(answer.ran).toBe(true);
+  expect(box.value).toBe("alpha pasted");
+});
+
+test("follow presses a button that is on, and refuses one that is off or gone", async () => {
+  const root = mount(`<button id="on">Save</button><button id="off" disabled>Discard</button>`);
+  let pressed = 0;
+  root.querySelector("#on")?.addEventListener("click", (event) => {
+    // The page's own buttons count only a person's click (`personsClick`).
+    if (!personsClick(event)) return;
+    pressed += 1;
+  });
+  const on = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "followLink", target: hatOn("Save") })],
+    noCommands,
+  );
+  expect(on.ran).toBe(true);
+  expect(pressed).toBe(1);
+  const off = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "followLink", target: hatOn("Discard") })],
+    noCommands,
+  );
+  expect(off.ran).toBe(false);
+  expect(off.message).toContain("cannot be pressed");
+});
+
+test("a command names the hats drawn when the phrase began, not those of a window that has changed since", async () => {
+  mount(`<p id="words">alpha beta</p>`);
+  const target = hatOn("beta");
+  const phrase = { clipboard: "", prePhrase: "1" };
+  const first = await runCommandServerRequest(
+    "cursorless.command",
+    [{ ...command({ name: "setSelection", target }), usePrePhraseSnapshot: true }],
+    noCommands,
+    phrase,
+  );
+  expect(first.ran).toBe(true);
+  expect(window.getSelection()?.toString()).toBe("beta");
+  // The window changes while the person is still speaking the same phrase.
+  (document.querySelector("#words") as HTMLElement).textContent = "gamma delta";
+  const second = await runCommandServerRequest(
+    "cursorless.command",
+    [{ ...command({ name: "setSelection", target }), usePrePhraseSnapshot: true }],
+    noCommands,
+    phrase,
+  );
+  expect(second.ran).toBe(false);
+  expect(second.message).toContain("moved");
+});
+
+test("a flash draws over a word and goes", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout"] });
+  try {
+    mount("<p>alpha beta</p>");
+    drawHats();
+    const placement = latestPlacement();
+    const editor = placement?.editors.page;
+    expect(editor).toBeTruthy();
+    await windowIde.flashRanges([
+      {
+        style: "referenced" as never,
+        editor: editor as never,
+        range: {
+          type: "character",
+          start: { line: 0, character: 0 },
+          end: { line: 0, character: 5 },
+        } as never,
+      },
+    ]);
+    expect(document.querySelectorAll("[data-cursorless-range]").length).toBeGreaterThan(0);
+    vi.advanceTimersByTime(400);
+    expect(document.querySelectorAll("[data-cursorless-range]").length).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
 });

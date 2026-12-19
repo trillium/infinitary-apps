@@ -2,6 +2,7 @@ import { type HatAction, hatWrites } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
 import { editMessageBox } from "../design/core/ComposerField";
+import { pressControlAround } from "./doorPress";
 import type { PlacedHat } from "./hatAllocator";
 
 /**
@@ -78,12 +79,8 @@ export function runHatAction(
       return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
     }
     case "follow": {
-      const control = hat.line.element.closest<HTMLElement>(
-        "a[href], button, [role='button'], [role='link'], [role='tab'], summary, label",
-      );
-      if (!control) return { refused: m.hatsNothingToFollow() };
-      control.click();
-      return { done: true };
+      const outcome = pressControlAround(hat.line.element);
+      return outcome === "pressed" ? { done: true } : { refused: m.hatsNothingToFollow() };
     }
     case "chuck":
     case "change": {

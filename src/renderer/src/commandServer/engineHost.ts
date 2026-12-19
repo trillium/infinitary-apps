@@ -1,4 +1,4 @@
-import type { Hats } from "../cursorless/lib-common/index";
+import type { CommandServerApi, Hats } from "../cursorless/lib-common/index";
 import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEngineApi";
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";
@@ -19,11 +19,28 @@ const overlayHats: Hats = {
   onDidChangeIsEnabled: () => noDisposal,
 };
 
+/** The version of Talon's phrase-start signal the running request carries, or null when it carries none. */
+let prePhraseVersion: string | null = null;
+
+export function setPrePhraseVersion(version: string | null): void {
+  prePhraseVersion = version;
+}
+
+/**
+ * Cursorless's phrase-start signal, which Talon's client touches as a phrase
+ * begins: when its version changes, the engine keeps the hats as they are then,
+ * and a command of the phrase that asks for them (`usePrePhraseSnapshot`) names those.
+ */
+const commandServerApi: CommandServerApi = {
+  getFocusedElementType: async () => undefined,
+  signals: { prePhrase: { getVersion: async () => prePhraseVersion } },
+};
+
 let engine: Promise<CursorlessEngine> | undefined;
 
 /** The Cursorless engine over the window, started on the first spoken command. */
 export function cursorlessEngine(): Promise<CursorlessEngine> {
-  engine ??= createCursorlessEngine({ ide: windowIde, hats: overlayHats });
+  engine ??= createCursorlessEngine({ ide: windowIde, hats: overlayHats, commandServerApi });
   return engine;
 }
 

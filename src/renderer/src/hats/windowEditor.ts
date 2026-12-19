@@ -1,20 +1,23 @@
 import { URI } from "vscode-uri";
-import { copyText } from "../clipboard";
+import { InMemoryTextDocument } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextDocument";
 import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
 import {
   type Edit,
   type EditableTextEditor,
+  type GeneralizedRange,
   Position,
   Range,
   type RevealLineAt,
   Selection,
   type SetSelectionsOpts,
   type TextDocument,
+  type TextDocumentChangeEvent,
   type TextEditor,
   type TextLine,
 } from "../cursorless/lib-common/index";
 import { editMessageBox } from "../design/core/ComposerField";
-import type { HatLine } from "./hatTargets";
+import { pressControlAround } from "./doorPress";
+import { type HatLine, mirrorOf } from "./hatTargets";
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
@@ -22,16 +25,151 @@ export const NOT_IN_WINDOW = (what: string) => `${what} has no meaning on Infini
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const NOT_AVAILABLE = "That button cannot be pressed right now";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const READ_ONLY_WORDS = "That text is read-only; only the message boxes can be edited";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const MOVED_WORDS = "That text moved before the edit ran; say the command again";
+export const MOVED_WORDS = "That text moved before the command ran; say it again";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
 
-/** Each line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
+/** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
 export const SLOT_SPAN = 2 ** 24;
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
-/** The window's lines as one document, with offsets that belong to each line's own slot. */
+/** The element that held focus when the running command began, set by the door (`runCommandServerRequest`). */
+let commandStart: Element | null = null;
+/** The text box a window command of the running command opened, which keeps the cursor. */
+let openedBox: Element | null = null;
+
+export function beginCommand(): void {
+  commandStart = document.activeElement;
+  openedBox = null;
+}
+
+export function endCommand(): void {
+  commandStart = null;
+  openedBox = null;
+}
+
+/** Said by the window command that moved focus into a text box: that box keeps the cursor. */
+export function noteBoxOpened(box: Element): void {
+  openedBox = box;
+}
+
+export function isTextBox(element: Element | null): element is Field {
+  return element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement;
+}
+
+export function isMessageBox(field: Field | null): field is HTMLTextAreaElement {
+  return field instanceof HTMLTextAreaElement && field.hasAttribute("data-composer-field");
+}
+
+/**
+ * A command that opened a box and moved focus into it, such as one that opens
+ * a card's note box, keeps the cursor there. Cursorless puts the old
+ * selection back after a command it ran for a hat's text, which would move
+ * the cursor back to the card; so a selection that is only a restore, one set
+ * without asking for focus, is left alone once such a box is open.
+ */
+function cursorStaysInOpenedBox(opts: SetSelectionsOpts | undefined): boolean {
+  return opts?.focusEditor !== true && openedBox?.isConnected === true;
+}
+
+/** The rectangles of a range of characters laid out in a text node, as the page draws them. */
+function rectsIn(node: Text, from: number, to: number, shiftY: number): DOMRect[] {
+  const range = document.createRange();
+  range.setStart(node, from);
+  range.setEnd(node, to);
+  return [...range.getClientRects()].map(
+    (rect) => new DOMRect(rect.left, rect.top + shiftY, rect.width, rect.height),
+  );
+}
+
+/** What both editors of the window share: the actions a window has no meaning for, and following a link. */
+abstract class WindowEditorBase implements EditableTextEditor {
+  abstract readonly id: string;
+  readonly isActive = true;
+  readonly options = { insertSpaces: true, tabSize: 4 };
+  abstract readonly document: TextDocument;
+  abstract readonly visibleRanges: Range[];
+  abstract selections: Selection[];
+
+  abstract setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void>;
+  abstract edit(edits: Edit[]): Promise<boolean>;
+  abstract insertSnippet(snippet: string, ranges?: Range[]): Promise<void>;
+  /** The element a line sits in, which a reveal scrolls to and `follow` looks in for a link or a button. */
+  protected abstract elementOf(line: number): Element | undefined;
+  /** Where the characters of a range are drawn now, for the flash and highlight. */
+  abstract rectsOf(range: GeneralizedRange): DOMRect[];
+
+  isEqual(other: TextEditor): boolean {
+    return other.id === this.id;
+  }
+
+  async focus(): Promise<void> {
+    // The window is always the active editor, and focus is the page's own.
+  }
+
+  async revealRange(range: Range): Promise<void> {
+    this.reveal(range.start.line, "nearest");
+  }
+
+  async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
+    this.reveal(lineNumber, at === "top" ? "start" : at === "bottom" ? "end" : "center");
+  }
+
+  private reveal(line: number, block: ScrollLogicalPosition): void {
+    this.elementOf(line)?.scrollIntoView({ block, behavior: "instant" });
+  }
+
+  /** Copying joins every target through the IDE's clipboard (`windowIde.ts`), so this editor is never asked to. */
+  async clipboardCopy(): Promise<void> {
+    throw new Error(NOT_IN_WINDOW("Copying through the editor"));
+  }
+
+  async clipboardPaste(): Promise<void> {
+    throw new Error(NOT_IN_WINDOW("Pasting through the editor"));
+  }
+
+  async openLink(range: Range): Promise<void> {
+    const element = this.elementOf(range.start.line);
+    const outcome = element ? pressControlAround(element) : "none";
+    if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW);
+    if (outcome === "unavailable") throw new Error(NOT_AVAILABLE);
+  }
+
+  editNewNotebookCellAbove = this.unsupported("Notebook cells");
+  editNewNotebookCellBelow = this.unsupported("Notebook cells");
+  fold = this.unsupported("Fold");
+  unfold = this.unsupported("Unfold");
+  toggleBreakpoint = this.unsupported("Break point");
+  toggleLineComment = this.unsupported("Comment");
+  indentLine = this.unsupported("Indent");
+  outdentLine = this.unsupported("Outdent");
+  insertLineAfter = this.unsupported("Insert line");
+  rename = this.unsupported("Rename");
+  showReferences = this.unsupported("References");
+  quickFix = this.unsupported("Quick fix");
+  revealDefinition = this.unsupported("Define");
+  revealTypeDefinition = this.unsupported("Define type");
+  showHover = this.unsupported("Hover");
+  showDebugHover = this.unsupported("Debug hover");
+  extractVariable = this.unsupported("Extract");
+  gitAccept = this.unsupported("Git accept");
+  gitRevert = this.unsupported("Git revert");
+  gitStageFile = this.unsupported("Git stage");
+  gitUnstageFile = this.unsupported("Git unstage");
+  gitStageRange = this.unsupported("Git stage");
+  gitUnstageRange = this.unsupported("Git unstage");
+
+  private unsupported(what: string): () => Promise<void> {
+    return () => Promise.reject(new Error(NOT_IN_WINDOW(what)));
+  }
+}
+
+/** The read-only text of the page as one document, with offsets that belong to each line's own slot. */
 export class WindowDocument implements TextDocument {
   readonly uri = URI.parse("infinitary://window");
   readonly filename = "window";
@@ -91,48 +229,14 @@ export class WindowDocument implements TextDocument {
   }
 }
 
-/** The element that held focus when the running command began, set by the door (`runCommandServerRequest`). */
-let commandStart: Element | null = null;
-
-export function beginCommand(): void {
-  commandStart = document.activeElement;
-}
-
-export function endCommand(): void {
-  commandStart = null;
-}
-
 /**
- * A command that opened a box and moved focus into it, such as one that opens
- * a card's note box, keeps the cursor there. Cursorless puts the old
- * selection back after a command it ran for a hat's text, which would move
- * the cursor back to the card; so a selection that is only a restore, one set
- * without asking for focus, is left alone once focus is in a text box other
- * than the one the command started in.
+ * The window's read-only text, which no text box holds, as one text editor
+ * Cursorless's engine runs commands on (docs/talon-door.md). Selecting,
+ * scrolling and copying work on any text a hat names; every edit refuses in
+ * words, since only a message box can be edited (`BoxEditor`).
  */
-function cursorMovedIntoBox(): boolean {
-  const now = document.activeElement;
-  return (
-    commandStart !== null &&
-    now !== commandStart &&
-    (now instanceof HTMLTextAreaElement || now instanceof HTMLInputElement)
-  );
-}
-
-function isMessageBox(field: Field | null): field is HTMLTextAreaElement {
-  return field instanceof HTMLTextAreaElement && field.hasAttribute("data-composer-field");
-}
-
-/**
- * The window's text as the one text editor Cursorless's engine runs commands
- * on (docs/talon-door.md). Selecting, scrolling and copying work on any text a
- * hat names; edits work only in a message box, and refuse in words anywhere
- * else.
- */
-export class WindowEditor implements EditableTextEditor {
+export class WindowEditor extends WindowEditorBase {
   readonly id = "window";
-  readonly isActive = true;
-  readonly options = { insertSpaces: true, tabSize: 4 };
   readonly document: WindowDocument;
   readonly visibleRanges: Range[];
 
@@ -142,6 +246,7 @@ export class WindowEditor implements EditableTextEditor {
     /** The line a cursor sits on when nothing is selected: the one nearest the focused control. */
     private readonly nearest: number,
   ) {
+    super();
     this.document = new WindowDocument(lines, starts);
     this.visibleRanges = lines.map(
       (line, index) =>
@@ -150,10 +255,6 @@ export class WindowEditor implements EditableTextEditor {
           new Position(index, line.shown?.to ?? 0),
         ),
     );
-  }
-
-  isEqual(other: TextEditor): boolean {
-    return other.id === this.id;
   }
 
   private live = false;
@@ -167,20 +268,13 @@ export class WindowEditor implements EditableTextEditor {
     this.live = true;
   }
 
-  /** The window's own selection, read from the page each time, as VS Code's editor reads its own. */
+  /** The page's own selection, read each time, as VS Code's editor reads its own. */
   get selections(): Selection[] {
     if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
-    const focused = document.activeElement;
-    if (focused instanceof HTMLTextAreaElement || focused instanceof HTMLInputElement) {
-      const at = this.lines.findIndex((line) => line.field === focused);
-      if (at >= 0) return [this.selectionIn(focused, at)];
-    }
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
-      const found = this.lines.findIndex(
-        (line) => !line.field && line.node === range.startContainer,
-      );
+      const found = this.lines.findIndex((line) => line.node === range.startContainer);
       const line = this.lines[found];
       if (line && range.endContainer === range.startContainer)
         return [
@@ -195,34 +289,18 @@ export class WindowEditor implements EditableTextEditor {
     return [new Selection(this.nearest, 0, this.nearest, 0)];
   }
 
-  private selectionIn(field: Field, index: number): Selection {
-    const line = this.lines[index];
-    const base = line?.base ?? 0;
-    const start = (field.selectionStart ?? 0) - base;
-    const end = (field.selectionEnd ?? 0) - base;
-    return new Selection(index, Math.max(start, 0), index, Math.max(end, 0));
-  }
-
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
+    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
     const [first] = selections;
-    if (!first) return;
-    const restoring = opts?.focusEditor !== true;
-    if (restoring && cursorMovedIntoBox()) return;
+    if (!first || cursorStaysInOpenedBox(opts)) return;
     const from = this.lines[first.start.line];
     const to = this.lines[first.end.line];
     if (!from || !to) return;
-    // A selection that spans lines holds only when they are one text node or one box.
-    const owner = (line: HatLine) => line.field ?? line.node;
-    const end = owner(from) === owner(to) ? to : from;
+    // A selection that spans lines holds only when they are one text node.
+    const end = from.node === to.node ? to : from;
     const startOffset = from.base + first.start.character;
     const endOffset = end === to ? to.base + first.end.character : from.base + from.text.length;
-    if (from.field) {
-      // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
-      if (!restoring || from.field === commandStart) from.field.focus();
-      from.field.setSelectionRange(startOffset, endOffset);
-      return;
-    }
-    if (!from.node.isConnected) return;
+    if (!from.node.isConnected || endOffset > from.node.data.length) throw new Error(MOVED_WORDS);
     const range = document.createRange();
     range.setStart(from.node, startOffset);
     range.setEnd(from.node, endOffset);
@@ -231,95 +309,182 @@ export class WindowEditor implements EditableTextEditor {
     selection?.addRange(range);
   }
 
-  /**
-   * Edits in one message box go through the box's own edit, so undo and the
-   * draft see them as typing. Anything else, or text that moved, refuses.
-   */
   async edit(edits: Edit[]): Promise<boolean> {
-    const boxes = new Set<Field | null>(
-      edits.map((edit) => this.lines[edit.range.start.line]?.field ?? null),
-    );
-    const [box] = boxes;
-    if (boxes.size !== 1 || !box || !isMessageBox(box)) throw new Error(READ_ONLY_WORDS);
-    // Last edit first, so each earlier range still means what it said.
-    const ordered = [...edits].sort(
-      (a, b) =>
-        b.range.start.line - a.range.start.line ||
-        b.range.start.character - a.range.start.character,
-    );
-    for (const edit of ordered) {
-      const from = this.lines[edit.range.start.line];
-      const to = this.lines[edit.range.end.line];
-      if (!from || !to) throw new Error(MOVED_WORDS);
-      const start = from.base + edit.range.start.character;
-      const end = to.base + edit.range.end.character;
-      if (box.value.slice(start, end) !== this.document.getText(edit.range))
-        throw new Error(MOVED_WORDS);
-      box.setSelectionRange(start, end);
-      if (!editMessageBox(box, edit.text)) throw new Error(READ_ONLY_WORDS);
-    }
-    return true;
-  }
-
-  async focus(): Promise<void> {
-    // The window is always the active editor, and focus is the page's own.
-  }
-
-  async revealRange(range: Range): Promise<void> {
-    this.reveal(range.start.line, "nearest");
-  }
-
-  async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
-    this.reveal(lineNumber, at === "top" ? "start" : at === "bottom" ? "end" : "center");
-  }
-
-  private reveal(line: number, block: ScrollLogicalPosition): void {
-    this.lines[line]?.element.scrollIntoView({ block, behavior: "instant" });
-  }
-
-  async clipboardCopy(ranges?: Range[]): Promise<void> {
-    const range = ranges?.[0] ?? this.selections[0];
-    if (range) await copyText(this.document.getText(range));
-  }
-
-  async clipboardPaste(): Promise<void> {
+    // A bring asks every editor of its targets to apply the edits it filtered to it, which may be none.
+    if (edits.length === 0) return true;
     throw new Error(READ_ONLY_WORDS);
   }
 
-  async openLink(range: Range): Promise<void> {
-    const control = this.lines[range.start.line]?.element.closest<HTMLElement>(
-      "a[href], button, [role='button'], [role='link'], [role='tab'], summary, label",
-    );
-    if (!control) throw new Error(NOTHING_TO_FOLLOW);
-    control.click();
+  async insertSnippet(): Promise<void> {
+    throw new Error(READ_ONLY_WORDS);
   }
 
-  editNewNotebookCellAbove = this.unsupported("Notebook cells");
-  editNewNotebookCellBelow = this.unsupported("Notebook cells");
-  fold = this.unsupported("Fold");
-  unfold = this.unsupported("Unfold");
-  toggleBreakpoint = this.unsupported("Break point");
-  toggleLineComment = this.unsupported("Comment");
-  indentLine = this.unsupported("Indent");
-  outdentLine = this.unsupported("Outdent");
-  insertLineAfter = this.unsupported("Insert line");
-  insertSnippet = this.unsupported("Snippets");
-  rename = this.unsupported("Rename");
-  showReferences = this.unsupported("References");
-  quickFix = this.unsupported("Quick fix");
-  revealDefinition = this.unsupported("Define");
-  revealTypeDefinition = this.unsupported("Define type");
-  showHover = this.unsupported("Hover");
-  showDebugHover = this.unsupported("Debug hover");
-  extractVariable = this.unsupported("Extract");
-  gitAccept = this.unsupported("Git accept");
-  gitRevert = this.unsupported("Git revert");
-  gitStageFile = this.unsupported("Git stage");
-  gitUnstageFile = this.unsupported("Git unstage");
-  gitStageRange = this.unsupported("Git stage");
-  gitUnstageRange = this.unsupported("Git unstage");
+  protected elementOf(line: number): Element | undefined {
+    return this.lines[line]?.element;
+  }
 
-  private unsupported(what: string): () => Promise<void> {
-    return () => Promise.reject(new Error(NOT_IN_WINDOW(what)));
+  rectsOf(range: GeneralizedRange): DOMRect[] {
+    const first = range.type === "line" ? range.start : range.start.line;
+    const last = range.type === "line" ? range.end : range.end.line;
+    const out: DOMRect[] = [];
+    for (let at = first; at <= last; at++) {
+      const line = this.lines[at];
+      if (!line?.node.isConnected) continue;
+      const from = range.type === "character" && at === first ? range.start.character : 0;
+      const to = range.type === "character" && at === last ? range.end.character : line.text.length;
+      out.push(...rectsIn(line.node, line.base + from, line.base + to, 0));
+    }
+    return out;
+  }
+}
+
+let boxIds = 0;
+const idOfBox = new WeakMap<Field, string>();
+
+/**
+ * One text box of the window as a text editor over its whole value: a message
+ * box takes edits, any other box reads only. The document is the box's text as
+ * it was when the editor was made; an edit finds the box changed since and
+ * refuses in words.
+ */
+export class BoxEditor extends WindowEditorBase {
+  readonly id: string;
+  document: InMemoryTextDocument;
+  visibleRanges: Range[] = [];
+  private scan: readonly HatLine[] = [];
+  private nearest = 0;
+  private live = false;
+
+  constructor(
+    readonly field: Field,
+    private readonly changed: (event: TextDocumentChangeEvent) => void,
+  ) {
+    super();
+    let id = idOfBox.get(field);
+    if (id === undefined) {
+      id = `box-${boxIds++}`;
+      idOfBox.set(field, id);
+    }
+    this.id = id;
+    this.document = new InMemoryTextDocument(
+      URI.parse(`infinitary://${id}`),
+      "plaintext",
+      field.value,
+    );
+  }
+
+  /** Whether the box still holds the text this editor's document has. */
+  get current(): boolean {
+    return this.field.isConnected && this.field.value === this.document.text;
+  }
+
+  /** The lines of the box that show, and the one nearest where the hats are ranked from. */
+  place(scan: readonly HatLine[], nearestBase: number | null): void {
+    this.scan = scan;
+    this.nearest = nearestBase === null ? 0 : this.document.positionAt(nearestBase).line;
+    this.live = false;
+    this.visibleRanges = scan.length
+      ? scan.map((line) => {
+          const at = this.document.positionAt(line.base).line;
+          return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
+        })
+      : [this.document.range];
+  }
+
+  goLive(): void {
+    this.live = true;
+  }
+
+  /** The scanned line that starts at this line of the document, which a hat's place is measured in. */
+  hatLine(line: number): HatLine | undefined {
+    const base = this.document.offsetAt(new Position(line, 0));
+    return this.scan.find((candidate) => candidate.base === base);
+  }
+
+  get selections(): Selection[] {
+    if (!this.live) return [new Selection(this.nearest, 0, this.nearest, 0)];
+    const start = this.document.positionAt(this.field.selectionStart ?? 0);
+    const end = this.document.positionAt(this.field.selectionEnd ?? 0);
+    return [
+      this.field.selectionDirection === "backward"
+        ? new Selection(end, start)
+        : new Selection(start, end),
+    ];
+  }
+
+  async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
+    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    const [first] = selections;
+    if (!first || cursorStaysInOpenedBox(opts)) return;
+    if (!this.field.isConnected) throw new Error(MOVED_WORDS);
+    // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
+    if (opts?.focusEditor === true || this.field === commandStart) this.field.focus();
+    const start = this.document.offsetAt(first.start);
+    const end = this.document.offsetAt(first.end);
+    this.field.setSelectionRange(start, end, first.isReversed ? "backward" : "forward");
+  }
+
+  /**
+   * Edits go through the message box's own edit, so undo and the draft see
+   * them as typing; the engine hears each change, so its selections and hats
+   * follow the text.
+   */
+  async edit(edits: Edit[]): Promise<boolean> {
+    if (edits.length === 0) return true;
+    if (!isMessageBox(this.field)) throw new Error(READ_ONLY_WORDS);
+    if (!this.current) throw new Error(MOVED_WORDS);
+    const box = this.field;
+    const spans = edits
+      .map((edit) => ({
+        start: this.document.offsetAt(edit.range.start),
+        end: this.document.offsetAt(edit.range.end),
+        text: edit.text,
+      }))
+      // Last edit first, so each earlier range still means what it said.
+      .sort((a, b) => b.start - a.start || b.end - a.end);
+    for (const span of spans) {
+      box.setSelectionRange(span.start, span.end);
+      if (!editMessageBox(box, span.text)) throw new Error(READ_ONLY_WORDS);
+    }
+    const changes = this.document.edit(edits);
+    this.changed({ document: this.document, contentChanges: changes });
+    return true;
+  }
+
+  /** A snippet's text, with each placeholder's default in place of it, replaces each range. */
+  async insertSnippet(snippet: string, ranges?: Range[]): Promise<void> {
+    const text = snippet
+      .replace(/\$\{\d+:([^}]*)\}/gu, "$1")
+      .replace(/\$\{\d+\}|\$\d+|\$0/gu, "")
+      .replace(/\\([$}\\])/gu, "$1");
+    const where = ranges ?? this.selections.map((selection) => selection as Range);
+    await this.edit(where.map((range) => ({ range, text })));
+  }
+
+  protected elementOf(): Element | undefined {
+    return this.field;
+  }
+
+  rectsOf(range: GeneralizedRange): DOMRect[] {
+    if (!this.field.isConnected) return [];
+    const mirror = mirrorOf(this.field);
+    document.body.append(mirror);
+    try {
+      const node = mirror.firstChild;
+      if (!(node instanceof Text)) return [];
+      const first = range.type === "line" ? range.start : range.start.line;
+      const last = range.type === "line" ? range.end : range.end.line;
+      const from =
+        range.type === "line"
+          ? this.document.offsetAt(new Position(first, 0))
+          : this.document.offsetAt(range.start);
+      const to =
+        range.type === "line"
+          ? this.document.offsetAt(new Position(last, this.document.lineAt(last).text.length))
+          : this.document.offsetAt(range.end);
+      return rectsIn(node, from, to, -this.field.scrollTop);
+    } finally {
+      mirror.remove();
+    }
   }
 }

@@ -58,7 +58,7 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(
-      "a request file older than 3 seconds is refused in words; Talon sends the command again, which writes a fresh file",
+      "a request file older than 3 seconds is answered with its uuid and the reason, and nothing runs; Talon sends the command again, which writes a fresh file",
     ),
   },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on

@@ -3,11 +3,11 @@
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `docs/talon-door.md` `tests/browser/cursorless-door.test.ts` `tests/e2e/talon-door.spec.ts`
+- Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `docs/talon-door.md` `tests/browser/cursorless-door.test.ts` `tests/e2e/talon-door.spec.ts`
 
 ## What
 
-With Cursorless on, Talon's command client can send Cursorless commands to Infinitary the way it sends them to VS Code: a request file in the command server's folder and Command-Shift-F17. The window runs `cursorless.command` through Cursorless's own engine, bundled at the commit the hats part pinned, on the hats a person sees; `cursorless.toggleDecorations` shows or hides the hats. Edits work only in the message boxes and are refused in words elsewhere. A command that opens a box, such as Annotate, keeps the cursor in that box instead of Cursorless putting the old selection back.
+With Cursorless on, Talon's command client can send Cursorless commands to Infinitary the way it sends them to VS Code: a request file in the command server's folder and Command-Shift-F17. The window runs `cursorless.command` through Cursorless's own engine, bundled at the commit the hats part pinned, on the hats a person sees; `cursorless.toggleDecorations` shows or hides the hats. Each text box is its own editor, and edits work only in the message boxes and are refused in words elsewhere; paste, snippets, flash and highlight work, and a spoken hat presses the button it sits on. A command that opens a box, such as Annotate, keeps the cursor in that box instead of Cursorless putting the old selection back.
 
 ## Why
 

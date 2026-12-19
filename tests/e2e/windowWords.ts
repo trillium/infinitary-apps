@@ -13,7 +13,12 @@ export async function say(app: LaunchedApp, text: string, call: Record<string, u
   const input = promptInput(app.page);
   await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
   await input.press("Enter");
-  await expect(input).toHaveValue("", { timeout: 60_000 });
+  // An act can open Settings in the prompt's place before this first looks, so a prompt that is gone has sent its words too.
+  const unsent = () =>
+    input.evaluateAll((fields) =>
+      fields.map((field) => (field as HTMLTextAreaElement).value).join(""),
+    );
+  await expect.poll(unsent, { timeout: 60_000 }).toBe("");
 }
 
 /** The first mate's answer to words that said `text`: the turn has ended, so any act it made has landed. */

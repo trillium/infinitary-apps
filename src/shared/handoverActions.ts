@@ -121,11 +121,13 @@ export const handoverLines = {
     unqueued: true,
     trailOnWords: true,
     toRequest: (v) => [v.deviceId, v.address ?? ""],
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     trailOf: (args, result, before) =>
       didNothing(result)
         ? null
         : { text: `changed the address of ${computerName(before, args[0])}` },
     readValue: devicesValue,
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     done: (v) => String(v.text ?? `changed the address of a ${COMPUTER.one}`),
     answers: plainAnswer,
     offer: (v, c) => {
@@ -151,13 +153,16 @@ export const handoverLines = {
     unqueued: true,
     trailOnWords: true,
     toRequest: (v) => [v.deviceId],
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     trailOf: (args, result, before) =>
       didNothing(result)
         ? null
         : { text: `moved the first mate to ${computerName(before, args[0])}` },
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     says: (v, c) =>
       `This moves your first mate and its whole record to ${computerName(c, v.deviceId)}. ${HERE.This} keeps a copy and can run it again.`,
     readValue: devicesValue,
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     done: (v) => String(v.text ?? "moved the first mate"),
     answers: plainAnswer,
     offer: (v, c) => {
@@ -289,9 +294,11 @@ export const handoverLines = {
           : "Only one first mate answers, so there is nothing to keep.",
       );
     },
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     trailOf: (args, result, before) => {
       if (didNothing(result)) return null;
       const other = (before as StandbyViews | undefined)?.twoHomes;
+      // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
       return {
         text:
           args[0] === "here"
@@ -299,8 +306,10 @@ export const handoverLines = {
             : `kept the first mate on ${other?.name ?? "the other computer"}`,
       };
     },
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     says: (v, c) => {
       const other = (c as StandbyViews | undefined)?.twoHomes;
+      // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
       return v.keep === "here"
         ? `This keeps the first mate on ${HERE.this}; the one on ${other?.name ?? "the other computer"} stops running your first mate and keeps a copy.`
         : `This keeps the first mate on ${other?.name ?? "the other computer"}; ${HERE.this} stops running your first mate and keeps a copy.`;
@@ -309,6 +318,7 @@ export const handoverLines = {
       const other = (c as StandbyViews).twoHomes;
       return other ? { twoHomes: { name: other.name, deviceId: other.deviceId } } : {};
     },
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     done: (v) => String(v.text ?? "kept one of two first mates"),
     answers: plainAnswer,
     offer: (_v, c) => {
@@ -338,13 +348,17 @@ export const handoverLines = {
     unqueued: true,
     trailOnWords: true,
     toRequest: (v) => [v.id],
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     trailOf: (args, result, before) => {
       if (didNothing(result)) return null;
       const job = (before as KeptJobsView | undefined)?.jobs.find((entry) => entry.id === args[0]);
+      // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
       return { text: `forgot the kept job ${job?.label ?? "(not named)"}` };
     },
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     says: (v, c) => {
       const job = (c as KeptJobsView | undefined)?.jobs.find((entry) => entry.id === v.id);
+      // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
       return `This takes the kept job ${job?.label ?? "named"}${job ? ` on ${job.computerName}` : ""} off the list without removing it, so it may still run there.`;
     },
     answers: plainAnswer,
@@ -356,6 +370,7 @@ export const handoverLines = {
         ...(job.removeFailed ? { removeFailed: job.removeFailed.outcome } : {}),
       })),
     }),
+    // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     done: (v) => String(v.text ?? "forgot a kept job"),
     offer: (v, c) => {
       const job = (c as KeptJobsView).jobs.find((entry) => entry.id === v.id);

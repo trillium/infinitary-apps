@@ -94,6 +94,7 @@ export function computerName(devices: unknown, id: unknown): string {
   const device = Array.isArray(devices)
     ? (devices as DeviceView[]).find((candidate) => candidate.id === id)
     : undefined;
+  // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   return device ? deviceWords.label(device) : "a computer I could not name";
 }
 
@@ -298,6 +299,7 @@ export const wordsSettingsLines = {
     readValue: computersOf,
     did: (args, result, before) => {
       const moving = (result as { moving?: number }).moving ?? 0;
+      // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
       return `began carrying ${moving} tasks of ${computerName(before, args[0])} on ${computerName(before, args[1])}`;
     },
     says: (value, current) =>
@@ -636,6 +638,7 @@ function customLabel(current: unknown, id: unknown): string {
         (entry) => (entry.draftId ?? entry.accountId) === id,
       )
     : undefined;
+  // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   return row ? row.label : "a connection I could not name";
 }
 
@@ -647,8 +650,11 @@ function describeTool(tool: unknown): string {
     path?: string;
     allowPlainHttp?: boolean;
   };
+  // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   if (row.kind === "command") return `the program ${JSON.stringify(row.path)}`;
+  // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   if (row.kind === "http")
     return `the address ${JSON.stringify(row.url)}${row.allowPlainHttp ? " (plain http allowed)" : ""}`;
+  // i18n-exempt: an Activity line or a readback served to the first mate, written in the project's own language
   return "no tool";
 }

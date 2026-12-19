@@ -49,7 +49,7 @@ extension PhoneJourney {
         for _ in 0..<8 where !shows() {
             let shown = room(), place = phoneAccessibilityBounds(words.frame)
             let need = place.maxY > shown.maxY ? place.maxY - shown.maxY + 8 : place.minY - shown.minY - 8
-            drag(scroller, by: max(-shown.height * 0.8, min(shown.height * 0.8, need)))
+            slowDrag(scroller, by: max(-shown.height * 0.8, min(shown.height * 0.8, need)))
             waitForSteadyTarget(words)
         }
         XCTAssertTrue(shows(), "\(words) is in view: \(words.frame) in \(scroller.frame)")
@@ -58,7 +58,7 @@ extension PhoneJourney {
     /// Drags `scroller` up by most of what it shows until `shows` is false.
     private func dragAway(in scroller: XCUIElement, steady: XCUIElement, while shows: () -> Bool) {
         for _ in 0..<4 where shows() {
-            drag(scroller, by: phoneCardReadingBounds(scroller, app: app).height * 0.8)
+            slowDrag(scroller, by: phoneCardReadingBounds(scroller, app: app).height * 0.8)
             waitForSteadyTarget(steady)
         }
     }
@@ -67,7 +67,7 @@ extension PhoneJourney {
     /// who means to stop where they let go. XCTest's swipe leaves a scroller gliding for seconds after its pixels hold
     /// still, and a tap in the glide only stops it, as on any iPhone: a tap on a body line 5 s after a swipe moved no
     /// reading, since WebKit never made it a click.
-    private func drag(_ scroller: XCUIElement, by distance: CGFloat) {
+    private func slowDrag(_ scroller: XCUIElement, by distance: CGFloat) {
         let room = phoneCardReadingBounds(scroller, app: app)
         let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: room.midX, dy: room.midY + distance / 2))
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)), withVelocity: .slow,
@@ -301,7 +301,7 @@ extension PhoneJourney {
                       "A reading scrolled away from leaves the thread where it is: \(first.frame.minY), was \(place)")
         for _ in 0..<8 where !opens(first) {
             let room = phoneCardReadingBounds(thread, app: app)
-            drag(thread, by: max(-room.height * 0.8, min(room.height * 0.8, first.frame.minY - room.minY - 8)))
+            slowDrag(thread, by: max(-room.height * 0.8, min(room.height * 0.8, first.frame.minY - room.minY - 8)))
             waitForSteadyTarget(first)
         }
         XCTAssertTrue(opens(first), "The drag back shows the message: \(first.frame) in \(thread.frame)")

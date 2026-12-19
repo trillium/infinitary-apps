@@ -4,6 +4,7 @@ import { HERE } from "./deviceNames";
 import { type DeviceView, deviceWords } from "./devices";
 import { type CoreInvokeChannel, invokeContract } from "./ipc";
 import { RUNS_ON_THIS_MAC } from "./repos";
+import { type DeviceSignIns, signInPlace } from "./signIns";
 
 /**
  * The Settings buttons that were the captain's click alone (consents and acts
@@ -223,6 +224,12 @@ type ServiceRow = {
   everything: boolean;
 };
 
+type ConnectorRow = { name: string; paused?: boolean };
+const connectorRow = (view: unknown, name: unknown): ConnectorRow | undefined =>
+  (view as { connectors?: ConnectorRow[] } | null)?.connectors?.find(
+    (service) => service.name === name,
+  );
+
 /** The tick that puts one program's setting back as it stood. */
 function connectorTickReverse(value: Record<string, unknown>, before: Record<string, unknown>) {
   const name = argAt(value, 0);
@@ -233,12 +240,13 @@ function connectorTickReverse(value: Record<string, unknown>, before: Record<str
   if (!was || !tick) return null;
   const has = (word: unknown) =>
     was.abilities.includes(String(word)) || was.grants.includes(String(word));
-  // A tick that ends Allow everything is put back by turning it on again; one
-  // {project} tick replaces the abilities and clears the grants, which no single
-  // tick restores, so it keeps no undo.
+  // One {project} tick replaces the abilities and clears the grants, which no
+  // single tick restores, and Allow everything is refused for a limited
+  // program, so it keeps no undo. Any other tick that ends Allow everything is
+  // put back by turning it on again.
+  if ("project" in tick) return null;
   if (was.everything && !("everything" in tick) && !("asks" in tick))
     return { args: [name, { everything: true }] };
-  if ("project" in tick) return null;
   let back: Record<string, unknown> | null = null;
   if ("ability" in tick)
     back = { ability: tick.ability, on: was.abilities.includes(String(tick.ability)) };
@@ -414,7 +422,7 @@ export const wordsSettingsLines = {
   "browser-ask-answer": wordsLine("inf:browser:ask", {
     area: "integrations",
     current: "inf:browser:sign-ins",
-    line: "Answer a task browser's question, as its Allow or Not now does. args is [taskId, handle, askNumber, answer]: the handle and the ask number are the open browser's and its ask's own, from that task's browser field in the tasks tool's key read (session and generation make the handle; ask.id is the ask number) while the captain holds it.",
+    line: "Answer a task browser's question, as its Allow or Not now does. args is [taskId, handle, askNumber, answer]: the handle {session, generation} and the ask number (ask.id) are those the app_state read tasks.browser gives for that task's id, while the captain holds its browser and its page asks.",
     did: (args) => `answered a task browser's question on task ${asName(args[0])}`,
   }),
   "browser-sign-ins-automatic": wordsLine("inf:browser:sign-ins:automatic", {
@@ -464,17 +472,19 @@ export const wordsSettingsLines = {
   "allowance-reader-set": wordsLine("inf:accounts:allowance-reader", {
     area: "intelligence",
     current: "inf:accounts:list",
-    offerReads: "inf:devices:list",
-    line: "Set the command Infinitary runs every five minutes to read an account's allowance, as its Save does, or clear it with null. args is [accountId, command | null] (a deviceId from device-update-app's computers may follow), with accountId from this value's accounts. It runs a program on that computer, so the captain's words must give the command whole.",
+    offerReads: "inf:devices:sign-ins",
+    line: "Set the command Infinitary runs every five minutes to read an account's allowance, as its Save does, or clear it with null. args is [accountId, command | null], with accountId from this value's accounts; for another computer add its deviceId as a third argument and take the accountId from that computer's signedIn in device-sign-in's value. It runs a program on that computer, so the captain's words must give the command whole.",
     readValue: accountsValue,
     did: (args, _result, before) =>
-      args[1] === null
-        ? `cleared the allowance reader of ${accountLabel(before, args[0])}`
-        : `set the allowance reader of ${accountLabel(before, args[0])}`,
-    says: (value, current, also) =>
-      argAt(value, 1) === null
-        ? `This stops the command that reads the allowance of ${accountLabel(current, argAt(value, 0))}.`
-        : `This runs the command ${JSON.stringify(argAt(value, 1))} every five minutes on ${computerName(also, argAt(value, 2))} to read the allowance of ${accountLabel(current, argAt(value, 0))}.`,
+      // Only this computer's accounts are read before, so another's is named by its place.
+      `${args[1] === null ? "cleared" : "set"} the allowance reader of ${args[2] === undefined ? accountLabel(before, args[0]) : "an account on another computer"}`,
+    says: (value, current, also) => {
+      const account = readerAccount(current, also, argAt(value, 2), argAt(value, 0));
+      const computer = readerComputer(also, argAt(value, 2));
+      return argAt(value, 1) === null
+        ? `This stops the command that reads the allowance of ${account} on ${computer}.`
+        : `This runs the command ${JSON.stringify(argAt(value, 1))} every five minutes on ${computer} to read the allowance of ${account}.`;
+    },
   }),
   "allowance-reader-check": wordsLine("inf:accounts:allowance-reader-check", {
     area: "intelligence",
@@ -498,8 +508,14 @@ export const wordsSettingsLines = {
       );
       return was ? { args: [name, was.paused] } : null;
     },
-    did: (args) =>
-      `${args[1] === true ? "paused" : "resumed"} the connected program ${asName(args[0])}`,
+    // The handler answers the whole view whether or not the program was there
+    // or already stood so, so Activity says it only for a program that changed.
+    did: (args, _result, before) => {
+      const row = connectorRow(before, args[0]);
+      return row !== undefined && (row.paused === true) !== (args[1] === true)
+        ? `${args[1] === true ? "paused" : "resumed"} the connected program ${asName(args[0])}`
+        : null;
+    },
   }),
   "connector-allowed": wordsLine("inf:connector:allowed", {
     area: "integrations",
@@ -507,14 +523,21 @@ export const wordsSettingsLines = {
     line: "Tick or clear one thing a connected program may do, as its ticks in Settings do: args is [name, tick] with tick {ability, on}, {grant, on}, {project}, {asks}, or {everything}. Words that came through a connected program never run this.",
     readValue: connectorsValue,
     reverse: connectorTickReverse,
-    did: (args) => `changed what the connected program ${asName(args[0])} may do`,
+    did: (args, result, before) => {
+      const was = connectorRow(before, args[0]);
+      const now = connectorRow(result, args[0]);
+      return was && now && JSON.stringify(was) !== JSON.stringify(now)
+        ? `changed what the connected program ${asName(args[0])} may do`
+        : null;
+    },
   }),
   "connector-remove": wordsLine("inf:connector:remove", {
     area: "integrations",
     current: "inf:integrations:list",
     line: "Remove a connected program, as its Remove does. args is [name]. Words that came through a connected program never run this.",
     readValue: connectorsValue,
-    did: (args) => `removed the connected program ${asName(args[0])}`,
+    did: (args, _result, before) =>
+      connectorRow(before, args[0]) ? `removed the connected program ${asName(args[0])}` : null,
     says: (value) =>
       `This removes the connected program ${asName(argAt(value, 0))} and what you ticked for it.`,
   }),
@@ -531,7 +554,15 @@ export const wordsSettingsLines = {
     current: "inf:integrations:places",
     line: "Forget a place an integration action was allowed to reach, as its Forget does. args is [integration, action, scope], each from this value's places.",
     readValue: placesValue,
-    did: (args) => `forgot a place for ${asName(args[0])}`,
+    did: (args, _result, before) =>
+      (
+        before as { places?: { integration: string; action: string; scope: string }[] } | null
+      )?.places?.some(
+        (place) =>
+          place.integration === args[0] && place.action === args[1] && place.scope === args[2],
+      )
+        ? `forgot a place for ${asName(args[0])}`
+        : null,
   }),
   // The check, cancel and discover steps of a sign-in the captain started: each
   // carries a draft's or an account's id, never a key or a code.
@@ -586,9 +617,17 @@ export const wordsSettingsLines = {
   }),
   "device-sign-in-cancel": wordsLine("inf:devices:sign-in:cancel", {
     area: "intelligence",
-    current: null,
-    line: "Cancel an account sign-in the captain started on a computer that runs work, as its Cancel does. args is [signInId], the id the sign-in's own start gave; no list of them is served, so ask the captain's screen if you do not hold it.",
-    did: () => "cancelled a sign-in on a computer",
+    current: "inf:devices:sign-ins",
+    line: "Cancel an account sign-in the captain started on a computer that runs work, as its Cancel does. args is [signInId], the signInId of a running sign-in in this value's signIns, which names its computer and provider.",
+    readValue: runningSignIns,
+    did: (args, _result, before) => {
+      const flow = (before as DeviceSignIns[] | null)
+        ?.flatMap((device) => (device.flows ?? []).map((flow) => ({ device, flow })))
+        .find(({ flow }) => flow.signInId === args[0]);
+      return flow
+        ? `cancelled a sign-in on ${signInPlace(flow.device).label}`
+        : "cancelled a sign-in on a computer";
+    },
   }),
   "device-custom-connection-check": wordsLine("inf:devices:custom:check", {
     area: "intelligence",
@@ -639,6 +678,47 @@ function accountLabel(current: unknown, id: unknown): string {
     : undefined;
   // i18n-exempt: a readback served to the first mate, written in the project's own language
   return row ? row.label : "an account I could not name";
+}
+
+/** Each sign-in running on a computer that runs work: its id, computer and provider, never its link or prompt. */
+function runningSignIns(current: unknown): Record<string, unknown> {
+  return {
+    signIns: ((current as DeviceSignIns[] | null) ?? []).flatMap((device) =>
+      (device.flows ?? [])
+        .filter((flow) => flow.phase === "running")
+        .map((flow) => ({
+          signInId: flow.signInId,
+          computer: signInPlace(device).label,
+          provider: flow.providerId,
+        })),
+    ),
+  };
+}
+
+/** The account an allowance reader line names, on this computer or on the one `deviceId` names. */
+function readerAccount(
+  current: unknown,
+  computers: unknown,
+  deviceId: unknown,
+  accountId: unknown,
+): string {
+  if (deviceId === undefined || deviceId === RUNS_ON_THIS_MAC || deviceId === "here")
+    return accountLabel(current, accountId);
+  const device = (computers as DeviceSignIns[] | null)?.find(
+    (entry) => entry.deviceId === deviceId,
+  );
+  return accountLabel(device?.signIns?.accounts, accountId);
+}
+
+/** The computer an allowance reader line names, as Settings words it. */
+function readerComputer(computers: unknown, deviceId: unknown): string {
+  if (deviceId === undefined || deviceId === RUNS_ON_THIS_MAC || deviceId === "here")
+    return HERE.this;
+  const device = (computers as DeviceSignIns[] | null)?.find(
+    (entry) => entry.deviceId === deviceId,
+  );
+  // i18n-exempt: a readback served to the first mate, written in the project's own language
+  return device ? signInPlace(device).label : "a computer I could not name";
 }
 
 /** Each saved place, by the three parts a Forget sends back. */

@@ -10,6 +10,8 @@ What the first mate is now told:
 - Words that came through a connected program never pause, retick, remove or end the answer page of a program; its answer page runs only to end it.
 - Four buttons stay the captain's, each with its ground in the coverage table: a device's signed decision on a secret, the window's own update hold, and the two resets' system confirmation.
 
+`app_state` also gains the read `tasks.browser` (a task's open browser: handle, who holds it and the question it asks), which the task-browser answer line names for its ids.
+
 Homes: the lines and their texts are the catalog's (`src/shared/wordsSettingsActions.ts`) and arrive through `app_state`; the refusals are the host's in words. `app_change`'s description is unchanged.
 `app_change`'s action list gains the new names, a few hundred characters of the fixed context; the lines' texts are served by `app_state`, not in the prompt or a tool description.
 

@@ -36,6 +36,26 @@ describe("the Settings buttons that run on the captain's words", () => {
   const MINI = { id: "dev-mini", kind: "mac", name: "Mac mini" };
   const STUDIO = { id: "dev-studio", kind: "mac", name: "Mac Studio" };
   const devices = [MINI, STUDIO];
+  // What the computers' sign-ins read gives: Studio has an account and a running sign-in, Mini has said nothing.
+  const signIns = [
+    { deviceId: MINI.id, name: MINI.name, onThisMac: false, signIns: null, flows: [] },
+    {
+      deviceId: STUDIO.id,
+      name: STUDIO.name,
+      onThisMac: false,
+      signIns: { accounts: [{ id: "s1", label: "Studio Claude" }] },
+      flows: [
+        {
+          signInId: "flow-1",
+          deviceId: STUDIO.id,
+          providerId: "openai-codex",
+          target: "account",
+          phase: "running",
+          link: "https://example.invalid/secret",
+        },
+      ],
+    },
+  ];
 
   // The captain hears these words before they say yes, so each names what it acts on.
   it("reads back each act by the name of the computer, job, program or command it acts on", () => {
@@ -75,12 +95,12 @@ describe("the Settings buttons that run on the captain's words", () => {
     expect(
       say(
         "allowance-reader-set",
-        { args: ["acct", "/usr/bin/reader", STUDIO.id] },
+        { args: ["s1", "/usr/bin/reader", STUDIO.id] },
         [{ id: "acct", label: "Work Claude" }],
-        devices,
+        signIns,
       ),
     ).toBe(
-      'This runs the command "/usr/bin/reader" every five minutes on Mac Studio to read the allowance of Work Claude.',
+      'This runs the command "/usr/bin/reader" every five minutes on Mac Studio to read the allowance of Studio Claude.',
     );
     expect(
       say("recommendation-tool-set", { args: [{ kind: "command", path: "/opt/pick" }] }),
@@ -244,16 +264,66 @@ describe("the Settings buttons that run on the captain's words", () => {
     expect(
       line.reverse?.({ args: ["zapier", { project: "p1" }] }, reading({ project: "p0" })),
     ).toBeNull();
+    // Allow everything is refused for a limited program, so no undo is offered.
+    expect(
+      line.reverse?.({ args: ["zapier", { project: "p1" }] }, reading({ everything: true })),
+    ).toBeNull();
   });
 
+  // Intent: the approved plan has the readback say what will happen, and an account on another computer is not in this computer's list.
   it("names the account and the computer when an allowance reader is read back", () => {
     const line = wordsSettingsLines["allowance-reader-set"];
     const accounts = [{ id: "a1", label: "Work Claude" }];
-    expect(line.says?.({ args: ["a1", null] }, accounts)).toBe(
-      "This stops the command that reads the allowance of Work Claude.",
+    expect(line.says?.({ args: ["a1", null] }, accounts, signIns)).toBe(
+      "This stops the command that reads the allowance of Work Claude on this computer.",
     );
-    expect(line.says?.({ args: ["a1", "/usr/bin/r", MINI.id] }, accounts, devices)).toBe(
-      'This runs the command "/usr/bin/r" every five minutes on Mac mini to read the allowance of Work Claude.',
+    expect(line.says?.({ args: ["s1", null, STUDIO.id] }, accounts, signIns)).toBe(
+      "This stops the command that reads the allowance of Studio Claude on Mac Studio.",
     );
+    expect(line.says?.({ args: ["a1", "/usr/bin/r", MINI.id] }, accounts, signIns)).toBe(
+      'This runs the command "/usr/bin/r" every five minutes on Mac mini to read the allowance of an account I could not name.',
+    );
+  });
+
+  // Intent: the approved task runs the cancel step of a sign-in on the captain's words, which needs the running sign-in's id.
+  it("serves each running sign-in's id with its computer and provider, never its link", () => {
+    const line = wordsSettingsLines["device-sign-in-cancel"];
+    expect(line.current).toBe("inf:devices:sign-ins");
+    expect(line.readValue?.(signIns)).toEqual({
+      signIns: [{ signInId: "flow-1", computer: "Mac Studio", provider: "openai-codex" }],
+    });
+    expect(line.trailOf?.(["flow-1"], { ok: true }, signIns)).toEqual({
+      text: "cancelled a sign-in on Mac Studio",
+    });
+  });
+
+  // Intent: an Activity line says what happened, and these handlers answer the whole view either way.
+  it("writes no Activity line for a program or place that was not there or did not change", () => {
+    const view = {
+      connectors: [{ name: "zapier", paused: false, abilities: ["read"], grants: [] }],
+      places: [{ integration: "github", action: "read", scope: "repo-1" }],
+    };
+    const trail = (name: keyof typeof wordsSettingsLines, args: unknown[], result: unknown) =>
+      wordsSettingsLines[name].trailOf?.(args, result, view);
+    expect(trail("connector-pause", ["zapier", true], view)).toEqual({
+      text: "paused the connected program zapier",
+    });
+    expect(trail("connector-pause", ["zapier", false], view)).toBeNull();
+    expect(trail("connector-pause", ["gone", true], view)).toBeNull();
+    const ticked = {
+      connectors: [{ name: "zapier", paused: false, abilities: [], grants: [] }],
+    };
+    expect(trail("connector-allowed", ["zapier", { ability: "read", on: false }], ticked)).toEqual({
+      text: "changed what the connected program zapier may do",
+    });
+    expect(trail("connector-allowed", ["zapier", { ability: "read", on: true }], view)).toBeNull();
+    expect(trail("connector-remove", ["gone"], view)).toBeNull();
+    expect(trail("connector-remove", ["zapier"], view)).toEqual({
+      text: "removed the connected program zapier",
+    });
+    expect(trail("integration-forget-place", ["github", "read", "repo-9"], view)).toBeNull();
+    expect(trail("integration-forget-place", ["github", "read", "repo-1"], view)).toEqual({
+      text: "forgot a place for github",
+    });
   });
 });

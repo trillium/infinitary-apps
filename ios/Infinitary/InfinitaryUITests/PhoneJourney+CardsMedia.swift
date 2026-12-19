@@ -129,11 +129,17 @@ extension PhoneJourney {
 
     /// Brings the card's title and the body's first line back into view. The reading strip stands under the body in the
     /// card's own scroller, so a press on it takes the top of a card longer than the phone off the screen.
-    private func showCardTop() {
-        let scroller = app.scrollViews["card-scroll"], title = app.staticTexts["card-title"].firstMatch
-        func shows() -> Bool { phoneCardReadingBounds(scroller, app: app).contains(phoneAccessibilityBounds(title.frame)) }
-        for _ in 0..<4 where !shows() { scroller.swipeDown(); waitForSteadyTarget(title) }
-        XCTAssertTrue(shows(), "The card's top is in view: \(title.frame) in \(scroller.frame)")
+    private func showCardTop() { show(app.staticTexts["card-title"].firstMatch, in: app.scrollViews["card-scroll"]) }
+
+    /// Swipes `scroller` toward `words` until all of them show, and requires that they do.
+    private func show(_ words: XCUIElement, in scroller: XCUIElement) {
+        func room() -> CGRect { phoneCardReadingBounds(scroller, app: app) }
+        func shows() -> Bool { room().contains(phoneAccessibilityBounds(words.frame)) }
+        for _ in 0..<4 where !shows() {
+            if words.frame.midY < room().midY { scroller.swipeDown() } else { scroller.swipeUp() }
+            waitForSteadyTarget(words)
+        }
+        XCTAssertTrue(shows(), "\(words) is in view: \(words.frame) in \(scroller.frame)")
     }
 
     /// The captain's ask, "The read aloud should highlight the section being read, sentence per sentence" ("The sentence
@@ -172,7 +178,8 @@ extension PhoneJourney {
         let below = body.staticTexts["Move the harbour marker."].firstMatch, choice = app.buttons["card-action-browser"]
         XCTAssertFalse(inView(below), "The line starts below the screen: \(below.frame) in \(scroller.frame)")
         tapOnPhone(body.staticTexts["The approach in three legs"].firstMatch)
-        // A picture is said between the two, so the line is two lines of ten seconds on; the choice is three after it.
+        // A picture is said between the two, so the line is two lines of ten seconds on. The choice is four after it: the
+        // sound clip's caption, the word that leads the choices and Decline, which the app adds, come first.
         waitForLight(below, over: cardPaper, timeout: 40, "The line from below the screen is lit")
         waitForSteadyTarget(below)
         XCTAssertTrue(inView(below), "The line being said is brought into view: \(below.frame) in \(scroller.frame)")
@@ -276,7 +283,8 @@ extension PhoneJourney {
 
     /// The newest answer's sentences, lit one after the other in that message only; the address in the second stays a link.
     private func verifyMessageLight(_ words: XCUIElement, in back: XCUIElement, link: String) throws {
-        let earlier = back.staticTexts["The chart is ready."].firstMatch, paper = try paper(of: words)
+        let earlier = back.staticTexts["The chart is ready."].firstMatch, thread = app.scrollViews["card-thread"]
+        let paper = try paper(of: words)
         let speaker = back.buttons.matching(identifier: "read-aloud-message").allElementsBoundByIndex.last
         tapOnPhone(try XCTUnwrap(speaker, app.debugDescription))
         let toggle = app.buttons["card-reading-toggle"]
@@ -290,11 +298,12 @@ extension PhoneJourney {
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
         waitForLight(words, over: paper, "The message's second sentence is lit")
-        if earlier.exists, phoneCardReadingBounds(app.scrollViews["card-thread"], app: app).contains(earlier.frame) {
-            waitForLight(earlier, over: paper, shows: false, "Another message is not lit")
-        }
         XCTAssertTrue(back.links[link].exists, "The lit address stays a link: \(app.debugDescription)")
         picture("card-reading-message")
+        show(earlier, in: thread)
+        waitForLight(earlier, over: paper, shows: false, "Another message is not lit")
+        show(words, in: thread)
+        waitForLight(words, over: paper, "The message being read is still the one lit")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(toggle.waitForAbsence(timeout: 10), "Stop ends the message's reading")
     }

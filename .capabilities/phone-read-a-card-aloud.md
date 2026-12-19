@@ -14,7 +14,7 @@ The captain asked for audio feedback on what a card shows. The phone's own voice
 
 ## Where it lives
 
-ios/Infinitary/InfinitaryKit/Sources (CardReading.swift, PhoneFormats), ios/Infinitary/Infinitary (CardReader, PhoneCardRead.swift, PhoneCardParts.swift, PhoneCards.swift), the readAloud script under src, the phone catalog's read-aloud strings in every language, tests/browser/phone-read-aloud.test.ts, docs/ios.md ("Reading a card aloud"), the docs-site iphone-and-ipad pages, release-notes/changes/read-a-card-aloud-phone.json
+ios/Infinitary/InfinitaryKit/Sources (CardReading.swift, PhoneFormats), ios/Infinitary/InfinitaryApp (CardReader, PhoneCardRead.swift, PhoneCardParts.swift, PhoneCards.swift), src/shared/readAloud.ts and ios/Infinitary/CardRuntime/readAloudScript.ts, the phone catalog's read-aloud strings in every language, tests/browser/phone-read-aloud.test.ts, docs/ios.md ("Reading a card aloud"), the docs-site iphone-and-ipad pages, release-notes/changes/read-a-card-aloud-phone.json
 
 ## Checked against upstream
 

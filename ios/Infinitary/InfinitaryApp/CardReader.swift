@@ -9,9 +9,9 @@ import SwiftUI
 @MainActor @Observable final class CardReader: NSObject {
     static let shared = CardReader()
     /// Settings' Read cards aloud switch, this device's own, on until a person turns it off. A key never set reads as on,
-    /// so the Siri path and the `@AppStorage` rows agree.
+    /// and a launch argument's string reads through `bool(forKey:)` as the `@AppStorage` rows read it.
     static let enabledKey = "phone.readCardsAloud"
-    static var enabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
+    static var enabled: Bool { UserDefaults.standard.object(forKey: enabledKey) == nil || UserDefaults.standard.bool(forKey: enabledKey) }
     /// The reading's own id for words that belong to no card, such as a first mate reply.
     static let messageID = "message"
 

@@ -30,7 +30,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var foldFocused: Bool
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
-    /// This device's own Read cards aloud switch, off at first (docs/ios.md, "Reading a card aloud").
+    /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
     @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var groupingFocused: Bool
     /// Which General link the keyboard rings; none until Tab is pressed.
@@ -603,7 +603,7 @@ struct PhoneSettingsSheet: View {
         }
     }
 
-    /// Read cards aloud: this device's own switch, off at first. While it is off the card shows no speaker button, ⌥⌘S does
+    /// Read cards aloud: this device's own switch, on until a person turns it off. While it is off the card shows no speaker button, ⌥⌘S does
     /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
     private var readCardsAloudRow: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {

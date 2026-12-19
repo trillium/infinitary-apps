@@ -1,7 +1,7 @@
 # The captain's typed words run the Settings buttons that were their click alone
 
 - Status: kept (upstream main 7fdd090c2 and release v0.8.17 keep these buttons as the captain's click in `ACTION_EXCEPTIONS`)
-- Commits: none yet (named after landing)
+- Commits: `5c26a6e4a`
 - Upstream change: none
 
 ## What

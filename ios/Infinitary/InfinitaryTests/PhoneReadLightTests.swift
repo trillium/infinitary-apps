@@ -5,7 +5,7 @@ import XCTest
 
 /// The captain's ask, "The read aloud should highlight the section being read, sentence per sentence": the sentence lit is
 /// kept where it can be seen, without taking the card from someone who scrolls it. Which sentence is lit is
-/// `CardReadingTests`' (InfinitaryKit); how it is drawn is the cards-media part's.
+/// `CardReadingTests`' (InfinitaryKit); how it is drawn is the cards-read-aloud part's.
 @MainActor final class PhoneReadLightTests: XCTestCase {
     /// Keeps whether each move it was asked for is animated.
     private final class Scroller: UIScrollView {
@@ -44,6 +44,12 @@ import XCTest
             follow.lit(light(.words(message)), at: view.bounds, in: view, moves: moves)
             return view
         }
+        /// A message's view as SwiftUI makes one: told what is said in it before it has a place on the card.
+        func mark(_ message: Int, top: CGFloat) -> PhoneReadMark {
+            let mark = PhoneReadMark(frame: CGRect(x: 0, y: top, width: 300, height: 40))
+            mark.stands = { view in follow.lit(light(.words(message)), at: view.bounds, in: view) }
+            return mark
+        }
         /// The title over a thread, which stands above its scroller.
         func sayThreadTitle(after last: UIView) -> UIView {
             last.removeFromSuperview()
@@ -64,6 +70,19 @@ import XCTest
         card.say(1, top: 2600)
         XCTAssertTrue(card.shows(2600), "the next one follows it")
     }
+
+    /// A reading started from a card's foot lit its title and left it off the screen when the title's view came late.
+    func testASentenceWhoseViewComesToTheScreenLateIsBroughtIntoViewThen() async {
+        let card = Card(), mark = card.mark(0, top: 1500)
+        await mainQueueTurn()
+        XCTAssertEqual(card.scroller.contentOffset.y, 0, "nothing moves for words that are not on the card yet")
+        card.words.addSubview(mark)
+        card.window.layoutIfNeeded()
+        await mainQueueTurn()
+        XCTAssertTrue(card.shows(1500), "its sentence is brought in from \(card.scroller.contentOffset)")
+    }
+
+    private func mainQueueTurn() async { await withCheckedContinuation { turn in DispatchQueue.main.async { turn.resume() } } }
 
     func testASentenceAlreadyInViewMovesNothing() {
         let card = Card()

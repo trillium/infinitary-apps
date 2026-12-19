@@ -65,15 +65,35 @@ struct PhoneReadMarker: UIViewRepresentable {
     var box: CGRect?
     @Environment(\.phoneReadMoves) private var moves
 
-    func makeUIView(context: Context) -> UIView {
-        let view = UIView()
-        view.isUserInteractionEnabled = false
-        return view
+    func makeUIView(context: Context) -> PhoneReadMark {
+        let mark = PhoneReadMark()
+        mark.isUserInteractionEnabled = false
+        return mark
     }
 
-    func updateUIView(_ view: UIView, context: Context) {
-        // After the layout under way, which gives the view its place.
-        DispatchQueue.main.async { PhoneReadFollow.shared.lit(light, at: box ?? view.bounds, in: view, moves: moves) }
+    func updateUIView(_ mark: PhoneReadMark, context: Context) {
+        mark.stands = { view in PhoneReadFollow.shared.lit(light, at: box ?? view.bounds, in: view, moves: moves) }
+    }
+}
+
+/// The marker's own view, which says where it stands once it has a place on the screen. SwiftUI updates a view before it
+/// puts it in the window, at times well before, so a place read right after the update can be none, and nothing reads it
+/// again: the sentence stays off the screen.
+final class PhoneReadMark: UIView {
+    var stands: ((UIView) -> Void)? { didSet { setNeedsLayout() } }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { setNeedsLayout() }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // After the layout under way, which a scroll asked for inside it would be lost to.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, window != nil else { return }
+            stands?(self)
+        }
     }
 }
 

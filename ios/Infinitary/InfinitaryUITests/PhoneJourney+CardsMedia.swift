@@ -10,8 +10,9 @@ extension PhoneJourney {
         app.launchEnvironment["INFINITARY_TEST_SOUND_CLOCK"] = "1"
         // Reading a card aloud has no sound device on the check's simulators either: its lines run on the stand-in clock,
         // and the device's own Read cards aloud switch is on, as it is until a person turns it off in Settings.
-        // A line takes four seconds at speed 1, so a check pauses the reading before the next line comes.
-        app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "4"
+        // A line takes ten seconds at speed 1, shared evenly by its sentences, so a check pauses the reading in the line, or
+        // in the sentence, it waits for.
+        app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "10"
         app.launchArguments += ["-phone.readCardsAloud", "YES"]
         try await launchJoined()
         try await verifyCardMediaAndBody()
@@ -89,6 +90,7 @@ extension PhoneJourney {
         XCTAssertNotEqual(count.label, held, "A line forward moves the paused reading")
         tapOnPhone(app.buttons["card-reading-back"])
         XCTAssertEqual(count.label, held, "A line back moves it again")
+        try await verifyReadingLight(count: count, toggle: toggle, line: bodyLine)
         let speed = app.buttons["card-reading-speed"]
         XCTAssertEqual(speed.label, "Speed 1×")
         tapOnPhone(speed)
@@ -107,14 +109,165 @@ extension PhoneJourney {
         // Stop ends a reading and leaves the card as it was.
         reveal(speaker); tapOnPhone(speaker)
         XCTAssertTrue(count.waitForPresence(timeout: 20), app.debugDescription)
+        let title = app.staticTexts["card-title"].firstMatch
+        waitForLight(title, over: cardPaper, "The title is lit as its reading starts")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(reading.waitForAbsence(timeout: 10), "Stop ends the reading")
+        waitForLight(title, over: cardPaper, shows: false, "Stop takes the light with it")
         XCTAssertEqual(speaker.label, "Read aloud")
         // ⌥⌘S starts a reading of the shown card and, pressed again, stops it.
         try await pressPhoneKey("s", modifiers: [.command, .option], in: app)
         XCTAssertTrue(count.waitForPresence(timeout: 20), "⌥⌘S starts a reading: \(app.debugDescription)")
         try await pressPhoneKey("s", modifiers: [.command, .option], in: app)
         XCTAssertTrue(reading.waitForAbsence(timeout: 10), "⌥⌘S pressed again stops it")
+        try await verifyReadingLightSwitch(speaker: speaker, toggle: toggle, title: title)
+    }
+
+    /// The light display's card, which the title and the body are written on (`PhoneTheme.surface`).
+    private var cardPaper: UInt32 { 0xffffff }
+
+    /// The captain's ask, "The read aloud should highlight the section being read, sentence per sentence" ("The sentence
+    /// being said", docs/ios.md), on the screen's own pixels: the title; the body's first line, its first sentence and then
+    /// its second while the strip still names that line; a line below the screen, brought into view; and the last choice.
+    /// Someone who scrolls the sentence away is left there. Takes and leaves a reading paused on line 2, the body's first.
+    private func verifyReadingLight(count: XCUIElement, toggle: XCUIElement, line: XCUIElement) async throws {
+        let title = app.staticTexts["card-title"].firstMatch, forward = app.buttons["card-reading-forward"]
+        let body = app.webViews.matching(identifier: "card-body").firstMatch, scroller = app.scrollViews["card-scroll"]
+        func isLine(_ number: Int) -> Bool { count.label.hasPrefix("Line \(number) of ") }
+        waitForLight(line, over: cardPaper, opening: true, "A paused reading keeps its line's first sentence lit")
+        waitForLight(title, over: cardPaper, shows: false, "The title's light left with its line")
+        tapOnPhone(app.buttons["card-reading-back"])
+        waitForLight(title, over: cardPaper, "The title is lit while it is read")
+        waitForLight(line, over: cardPaper, shows: false, "Only the sentence being said is lit")
+        picture("card-reading-title")
+        tapOnPhone(forward)
+        waitForLight(line, over: cardPaper, opening: true, "The body's line is lit from its first sentence")
+        picture("card-reading-first-sentence")
+        tapOnPhone(toggle)
+        waitForLight(line, over: cardPaper, opening: true, shows: false, "The first sentence's light goes as the second is said")
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        XCTAssertTrue(isLine(2), "The light moved inside the line: \(count.label)")
+        waitForLight(line, over: cardPaper, "The second sentence is lit")
+        waitForLight(line, over: cardPaper, opening: true, shows: false, "The first sentence stays unlit")
+        // The sentence lit in the card's body, in both appearances, for the change's pictures.
+        try await appearances("card-reading-second-sentence", showing: line)
+
+        // The body's last line is the sound clip's caption; the word that leads the choices and the two choices follow it.
+        let last = try XCTUnwrap(count.label.split(separator: " ").last.flatMap { Int($0) }, count.label)
+        for _ in 2..<(last - 3) { tapOnPhone(forward) }
+        let caption = body.staticTexts["The harbour bell at the north entrance."].firstMatch
+        waitForLight(caption, over: cardPaper, "The body's last line is lit")
+        XCTAssertTrue(isLine(last - 3), count.label)
+        let seen = phoneCardReadingBounds(scroller, app: app)
+        XCTAssertTrue(seen.contains(caption.frame), "The line being said is brought into view: \(caption.frame) in \(seen)")
+        XCTAssertFalse(seen.contains(line.frame), "The card scrolled to it: \(line.frame) in \(seen)")
+        picture("card-reading-followed")
+        for _ in 0..<3 { tapOnPhone(forward) }
+        let choice = app.buttons["card-action-browser"]
+        waitForLight(choice, over: cardPaper, "The choice being said is lit on its button")
+        XCTAssertTrue(choice.isHittable, "The choice being said is in view")
+        picture("card-reading-choice")
+
+        reveal(line); tapOnPhone(line)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in isLine(2) }, object: nil, timeout: 10), .completed, count.label)
+        waitForLight(choice, over: cardPaper, shows: false, "The choice's light leaves with the jump")
+        scroller.swipeUp(); waitForSteadyTarget(body)
+        XCTAssertFalse(phoneCardReadingBounds(scroller, app: app).intersects(line.frame), "The swipe took the sentence out of view")
+        let left = body.frame.minY
+        tapOnPhone(forward)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in isLine(3) }, object: nil, timeout: 10), .completed, count.label)
+        XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in abs(body.frame.minY - left) > 1 }, object: nil, for: 1.5),
+                      "A reading scrolled away from leaves the card where it is: \(body.frame.minY), was \(left)")
+        tapOnPhone(app.buttons["card-reading-back"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in isLine(2) }, object: nil, timeout: 10), .completed, count.label)
+    }
+
+    /// The captain's standing ask that a new feature stands behind a switch that is on at first: under Read cards aloud,
+    /// the highlight switch is on though nothing set it; Space turns it off by keys while a card is read, which goes on
+    /// with no light, and Return turns it back on.
+    private func verifyReadingLightSwitch(speaker: XCUIElement, toggle: XCUIElement, title: XCUIElement) async throws {
+        reveal(speaker); tapOnPhone(speaker)
+        XCTAssertTrue(toggle.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        waitForLight(title, over: cardPaper, "The title is lit")
+        let highlight = app.switches["phone-read-highlight"]
+        for (key, name, value) in [(" ", "Space turns it off", "0"), ("\n", "Return turns it on", "1")] {
+            try await openAppearanceByKeys()
+            XCTAssertTrue(highlight.waitForPresence(timeout: 10), app.debugDescription)
+            waitForSteadyTarget(phoneThemeTiles)
+            // Theme holds focus as Appearance opens, with Language under it; the rows from there to the switch depend on
+            // what the device has seen.
+            let rows = ["phone-swipe-to-decide", "phone-fold-split", "phone-pencil-top", "phone-read-cards-aloud"].filter { app.switches[$0].exists }
+            XCTAssertNotEqual(highlight.value as? String, value, "The switch stands as it was left, and on at first")
+            for _ in 0..<(rows.count + 2) { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+            // As PhoneKeys owns, Xcode emits the physical Return for LF, not CR.
+            app.typeKey(key, modifierFlags: [])
+            XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", value), object: highlight, timeout: 10), .completed,
+                           "\(name), past \(rows): \(app.debugDescription)")
+            if value == "1" {
+                bringThemeTileUp(highlight)
+                try await appearances("phone-read-highlight", showing: highlight)
+            }
+            let close = app.buttons["close-phone-settings"]
+            tapOnPhone(close)
+            XCTAssertTrue(close.waitForAbsence(timeout: 10), app.debugDescription)
+            XCTAssertEqual(toggle.label, "Play", "The reading is still there, paused where it was")
+            waitForLight(title, over: cardPaper, shows: value == "1", value == "1" ? "On again, the title is lit" : "Off, nothing is lit")
+        }
+        tapOnPhone(app.buttons["card-reading-stop"])
+        XCTAssertTrue(toggle.waitForAbsence(timeout: 10), "Stop ends the reading")
+    }
+
+    /// The color a place draws under its words before anything in it is lit.
+    private func paper(of element: XCUIElement) throws -> UInt32 {
+        waitForSteadyTarget(element)
+        let image = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage), raster = try XCTUnwrap(SRGBRaster(image))
+        let scale = CGFloat(image.width) / app.frame.width
+        return try XCTUnwrap(raster.paper(in: element.frame.applying(CGAffineTransform(scaleX: scale, y: scale))))
+    }
+
+    /// Waits until `element` draws the reading's light, or draws none of it: the light display's `accentDim`
+    /// (PhoneTheme.generated.swift), a tenth of 0e8fd0, over `paper`. `opening` reads only where its first words start.
+    private func waitForLight(_ element: XCUIElement, over paper: UInt32, opening: Bool = false, shows: Bool = true, _ what: String) {
+        let lit = [16, 8, 0].reduce(UInt32(0)) { color, shift in
+            let channel = Double(paper >> UInt32(shift) & 0xff) * 0.9 + Double(UInt32(0x0e8fd0) >> UInt32(shift) & 0xff) * 0.1
+            return color | UInt32(channel.rounded()) << UInt32(shift)
+        }
+        var drawn = 0
+        let result = waitForPhonePredicate(NSPredicate { _, _ in
+            guard let image = XCUIScreen.main.screenshot().image.cgImage, let raster = SRGBRaster(image) else { return false }
+            let scale = CGFloat(image.width) / self.app.frame.width
+            var place = element.frame
+            if opening { place.size = CGSize(width: 60, height: 14) }
+            drawn = raster.count(lit, in: place.applying(CGAffineTransform(scaleX: scale, y: scale)))
+            return shows ? drawn >= 300 : drawn == 0
+        }, object: nil, timeout: 10)
+        XCTAssertEqual(result, .completed, "\(what): \(drawn) pixels of \(element) draw \(String(lit, radix: 16))")
+    }
+
+    /// The newest answer's sentences, lit one after the other in that message only; the address in the second stays a link.
+    private func verifyMessageLight(_ words: XCUIElement, in back: XCUIElement, link: String) throws {
+        let earlier = back.staticTexts["The chart is ready."].firstMatch, paper = try paper(of: words)
+        let speaker = back.buttons.matching(identifier: "read-aloud-message").allElementsBoundByIndex.last
+        tapOnPhone(try XCTUnwrap(speaker, app.debugDescription))
+        let toggle = app.buttons["card-reading-toggle"]
+        XCTAssertTrue(toggle.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(toggle)
+        // A message's first line says who wrote it, and its second is the words.
+        tapOnPhone(app.buttons["card-reading-forward"])
+        waitForLight(words, over: paper, opening: true, "The message's first sentence is lit")
+        tapOnPhone(toggle)
+        waitForLight(words, over: paper, opening: true, shows: false, "Its light goes as the next is said")
+        tapOnPhone(toggle)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in toggle.label == "Play" }, object: nil, timeout: 10), .completed, "Pause holds the reading")
+        waitForLight(words, over: paper, "The message's second sentence is lit")
+        if earlier.exists { waitForLight(earlier, over: paper, shows: false, "Another message is not lit") }
+        XCTAssertTrue(back.links[link].exists, "The lit address stays a link: \(app.debugDescription)")
+        picture("card-reading-message")
+        tapOnPhone(app.buttons["card-reading-stop"])
+        XCTAssertTrue(toggle.waitForAbsence(timeout: 10), "Stop ends the message's reading")
     }
 
     private func verifyCardMediaAndBody() async throws {
@@ -274,12 +427,17 @@ extension PhoneJourney {
         XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A thread message reads in a strip: \(app.debugDescription)")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends a message's reading")
+        try verifyMessageLight(answerLine, in: back, link: try XCTUnwrap(answered["threadAddress"] as? String))
         // The first mate's reply in the message box has a speaker of its own, with the same strip and Stop; the
         // message box stays beside the thread, so the card stays turned over.
         let replySpeaker = app.buttons["read-aloud-reply"]
         XCTAssertTrue(replySpeaker.waitForPresence(timeout: 10), "The message box's reply has a speaker: \(app.debugDescription)")
+        let replyLine = app.buttons["last-turn-reply"].firstMatch, replyPaper = try paper(of: replyLine), answerPaper = try paper(of: answerLine)
         tapOnPhone(replySpeaker)
         XCTAssertTrue(threadReading.waitForPresence(timeout: 20), "A message box reply reads in a strip: \(app.debugDescription)")
+        waitForLight(replyLine, over: replyPaper, "The reply's sentence is lit in the message box")
+        waitForLight(answerLine, over: answerPaper, shows: false, "No message of the thread is lit with it")
+        picture("card-reading-reply")
         tapOnPhone(app.buttons["card-reading-stop"])
         XCTAssertTrue(threadReading.waitForAbsence(timeout: 10), "Stop ends the reply's reading")
         XCTAssertTrue(back.waitForPresence(timeout: 10), app.debugDescription)

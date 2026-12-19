@@ -477,7 +477,7 @@ extension PhoneJourney {
         XCTAssertEqual(split.value as? String, "0", "The choice survives a relaunch")
     }
 
-    private func openAppearanceByKeys() async throws {
+    func openAppearanceByKeys() async throws {
         try await pressPhoneKey(",", modifiers: .command, in: app)
         let appearance = app.buttons["phone-settings-appearance"]
         XCTAssertTrue(appearance.waitForPresence(timeout: 10), app.debugDescription)
@@ -487,7 +487,7 @@ extension PhoneJourney {
 }
 
 /// A screenshot's pixels in sRGB, the space the themes' colors are written in.
-private struct SRGBRaster {
+struct SRGBRaster {
     let width: Int, height: Int, bytes: [UInt8]
 
     init?(_ image: CGImage) {
@@ -522,5 +522,18 @@ private struct SRGBRaster {
             }
         }
         return matching * step * step
+    }
+    /// The color most pixels inside `frame` (in pixels) draw: the paper under a place's words.
+    func paper(in frame: CGRect) -> UInt32? {
+        let area = frame.integral.intersection(CGRect(x: 0, y: 0, width: width, height: height))
+        guard !area.isNull, !area.isEmpty else { return nil }
+        var counts: [UInt32: Int] = [:]
+        for y in Int(area.minY)..<Int(area.maxY) {
+            for x in Int(area.minX)..<Int(area.maxX) {
+                let at = (y * width + x) * 4
+                counts[UInt32(bytes[at]) << 16 | UInt32(bytes[at + 1]) << 8 | UInt32(bytes[at + 2]), default: 0] += 1
+            }
+        }
+        return counts.max { $0.value < $1.value }?.key
     }
 }

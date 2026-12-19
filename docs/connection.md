@@ -334,8 +334,8 @@ However fast the link, the window never passes half of the 32 MiB `behind` limit
 A piece is a quarter of the window, never smaller than `pieceBytes`.
 The heartbeat's own ping is a mark too, and any pong counts as an answer for the heartbeat.
 
-Frames wait in the order they were sent, with one exception, so a click's answer does not wait behind long reads queued before it.
-The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, or a `result`.
+Frames wait in the order they were sent, except as the next paragraphs say, so a click's answer does not wait behind long reads or queued pushes before it.
+The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result` or a `change-result`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
 A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each older push it covers that is still waiting and has not begun, as a replay does ("Catching up"): that push goes in its own place as the empty push on `inf:replaced` under its own number, so the device's numbering stays whole.
@@ -343,12 +343,11 @@ Results already come in whatever order the answers finish ("Requests"), and a vi
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
 
 The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
-It never passes an earlier change's answer, a frame sent with nothing said of it or a frame already begun, and it lets a long answer be passed by no more than that answer's own length.
+It never passes an earlier short change's answer, a frame sent with nothing said of it or a frame already begun, and it passes a long answer by no more than that answer's own length.
 A read's answer stays behind the pushes queued before it, since a push that landed after it would read as newer than it.
-Before this, "saved" waited behind everything queued: on a link carrying 3.7 MB/s with 32 MiB waiting, about 9 seconds.
 
-What was written to each device is counted by kind of frame (`SentTally`: each push under its channel, and `result`, `live` or `other`), read through `HomeConnection.sentBytes()`.
-A cut for being behind says in its problem line what was waiting and written so far, largest kinds first, so the cause of a backlog is named instead of inferred.
+The outbox counts what it wrote to each device by kind of frame as each piece goes out (`Outbox.sent`, a `SentTally`): each push under its channel, and `result`, `live`, `order` or `other` for the rest.
+A cut for being behind says in its problem line what was waiting and what was written so far, largest kinds first, so the cause of a backlog is named instead of inferred.
 
 So a device on a slow link answers every piece while a long catch-up arrives, instead of only once all of it has, and is not cut while it is still receiving.
 Before the outbox, the home's ping waited behind everything it was sending: at 1 KB/s a catch-up over about 30 to 60 KB was cut 60 seconds in and started over.
@@ -381,7 +380,7 @@ A view whose hello lists `card-deltas` is sent that list once per connection, wh
 Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
 The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
 A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
-A phone, a computer that runs work and a window from before the change are sent the whole list as before.
+A phone and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
 A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
 
 ## Where a device dials

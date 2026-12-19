@@ -323,7 +323,7 @@ export type HomeLinkOptions = {
   now?: () => number;
   /** Waits between attempts while the home is out of reach; the last repeats. */
   retryMs?: readonly number[];
-  /** How often the device pings the home; a ping unanswered by the next one drops it. */
+  /** How often the device pings the home; a link that sent nothing at all since the last ping is dropped. */
   pingMs?: number;
   /** How long the WebSocket upgrade and welcome may take after the pinned TLS dial. */
   welcomeTimeoutMs?: number;
@@ -720,13 +720,9 @@ export class HomeLink {
           socket.terminate();
           return;
         }
-        if (text === undefined) {
-          heard();
-          return;
-        }
+        if (text === undefined) return;
         const frame = parseFrame(text);
         if (!frame) return;
-        heard();
         if (!welcomed) {
           if (frame.t !== "welcome") return;
           // A home left behind by a move: never this device's home again.
@@ -767,7 +763,6 @@ export class HomeLink {
             socket.terminate();
             return;
           }
-          if (this.cursor) this.cursor = { epoch: this.cursor.epoch, seq: frame.seq };
           let channel = ownChannel(frame.channel);
           let payload = frame.payload;
           if (channel === CARDS_DELTA_CHANNEL) {
@@ -781,6 +776,8 @@ export class HomeLink {
             channel = CARDS_CHANNEL;
             payload = whole;
           } else if (channel === CARDS_CHANNEL) cardsHeld.whole(frame.seq, payload);
+          // After a refused delta, which drops the link above, the replay starts from before it.
+          if (this.cursor) this.cursor = { epoch: this.cursor.epoch, seq: frame.seq };
           // A replayed push a later whole list replaced moves the cursor and carries nothing.
           if (channel !== REPLACED_PUSH_CHANNEL) {
             try {

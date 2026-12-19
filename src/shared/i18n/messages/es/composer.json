@@ -14,7 +14,6 @@
     "many": "{count} de líneas",
     "other": "{count} líneas"
   },
-  "composerMaybeSent": "Es posible que ese mensaje haya llegado. Revisa la conversación antes de enviarlo de nuevo.",
   "composerPictureTooBig": "Esa imagen es demasiado grande, así que no se añadió. Cada imagen puede tener hasta {max} MB.",
   "composerPicturesBudget": "Un mensaje lleva hasta {max} MB de imágenes en total.",
   "composerReplacesLast": "Reemplaza tu último mensaje",

@@ -3,6 +3,7 @@ import { REPLACED_PUSH_CHANNEL } from "@shared/connection";
 import { WebSocket } from "ws";
 import { partsHeader } from "./frameParts";
 import { replacedFrame, WHOLE_LISTS } from "./journal";
+import { SentTally } from "./sentTally";
 
 /**
  * What the home writes to one device, paced by the device's own answers
@@ -21,7 +22,8 @@ import { replacedFrame, WHOLE_LISTS } from "./journal";
  * answer of at most one piece goes ahead of longer answers that have not
  * begun (`FrameAbout`), each of which lets at most its own length by, so a
  * click's answer does not wait behind a long read that has not started. A
- * frame already begun always ends whole first.
+ * short answer to a change also goes ahead of every push that has not begun.
+ * A frame already begun always ends whole first.
  */
 export type OutboxOptions = {
   /** The smallest piece, and the least that may go ahead of an answer. */
@@ -65,11 +67,18 @@ const RATE_TRIPS = 10;
 export type PushAbout = { seq: number; channel: string; spelling: Spelling };
 /**
  * What a frame is, as its sender knows it, for the order frames wait in: a
- * numbered push, an answer to a request, or a live frame. A frame sent
+ * numbered push, an answer to a read (`result`) or to a change (`change-result`), or a live frame. A frame sent
  * without one (a welcome, an order) keeps its place, and nothing sent after
  * it goes ahead of it.
  */
 export type FrameAbout = PushAbout | "result" | "change-result" | "live";
+
+/** What a written piece counts under in `Outbox.sent`. */
+function kindOf(about: FrameAbout | undefined, piece: Piece): string {
+  if (typeof about === "object") return about.channel;
+  if (about === "change-result") return "result";
+  return about ?? (piece.order ? "order" : "other");
+}
 
 /** An answer to a request: a read's, or a change's. */
 function isAnswer(about: FrameAbout | undefined): boolean {
@@ -118,6 +127,8 @@ type Mark = {
 };
 
 export class Outbox {
+  /** What was written, by kind of frame, as each piece went out. */
+  readonly sent = new SentTally();
   private readonly queue: Frame[] = [];
   /** What waits to join the queue until everything ahead of it has been written (`whenClear`). */
   private readonly held: (() => void)[] = [];
@@ -290,10 +301,10 @@ export class Outbox {
    * most its own length; anything else goes last. The answer to a change of
    * at most one piece (`change-result`) also goes ahead of every push, live
    * frame and other answer that has not begun: it is what the person waits
-   * on to hear their act was taken, and the pushes it passes still arrive,
-   * in their numbered order, to show what the act did. A read's answer never
+   * on to hear their act was taken, and the pushes it passes arrive after it,
+   * in their numbered order. A read's answer never
    * passes a push, since a push that landed after it would read as newer
-   * than it. A change's answer never passes an earlier change's answer or a frame sent with
+   * than it. A change's answer never passes an earlier short change's answer or a frame sent with
    * nothing said of it, so answers to changes keep their order. So frames
    * that go ahead keep their order among themselves, pushes keep their
    * numbered order, and nothing else goes ahead of a frame that is not a
@@ -479,6 +490,7 @@ export class Outbox {
       this.writingFrom ??= this.now();
       this.ws.send(piece.data, { binary: false, fin: piece.fin }, piece.done);
       this.written += piece.data.length;
+      this.sent.add(kindOf(frame.about, piece), piece.data.length, !frame.pieces.length);
       if (!frame.pieces.length)
         for (const wait of this.awaited)
           if (wait.after === frame) {

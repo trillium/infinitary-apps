@@ -62,7 +62,6 @@ export function viewShell(
     (): HomeConnection => ({
       close: closeConnection,
       runningVersions: () => [],
-      sentBytes: () => [],
       listening: () => [],
       localDoor: () => null,
       settled: async () => {},

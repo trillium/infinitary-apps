@@ -539,11 +539,10 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             if (get().lastSent === sent && askId) set({ lastSent: { ...sent, askId } });
           },
           (caught: unknown) => {
-            // A turn the core never took. An empty composer gets it back; a
-            // newer draft is never overwritten, and the turn waits in the
-            // recall slot instead.
-            // A link cut while the core's answer was awaited says nothing about whether
-            // the core saved the message, so the notice never claims it did not send.
+            // A turn the core refused, or one whose answer a cut link lost: a cut says
+            // nothing about whether the core saved it, so its notice never claims it did
+            // not send. An empty composer gets the words back; a newer draft is never
+            // overwritten, and the turn waits in the recall slot instead.
             const composerNotice =
               caught instanceof Error && caught.message.includes(FRAME_REFUSAL)
                 ? "too-large-for-home"

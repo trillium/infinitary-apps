@@ -1,25 +1,21 @@
 /** What the home wrote to one device under one kind of frame. */
-export type SentKind = { bytes: number; frames: number };
+type SentKind = { bytes: number; frames: number };
 
 /**
- * The bytes the home wrote to one device, by kind of frame: a numbered push
- * under its channel, and `result`, `live` or `other` for the rest. Nothing
+ * The bytes the outbox wrote to one device, by kind of frame: a numbered push
+ * under its channel, and `result`, `live`, `order` or `other` for the rest. Nothing
  * else counted what filled a slow link's backlog, so a cut for being behind
  * could name no cause (docs/connection.md, "Pacing and liveness").
  */
 export class SentTally {
   private readonly kinds = new Map<string, SentKind>();
 
-  add(kind: string, bytes: number): void {
-    const held = this.kinds.get(kind);
-    if (held) {
-      held.bytes += bytes;
-      held.frames += 1;
-    } else this.kinds.set(kind, { bytes, frames: 1 });
-  }
-
-  snapshot(): Record<string, SentKind> {
-    return Object.fromEntries([...this.kinds].map(([kind, held]) => [kind, { ...held }]));
+  /** Counts a written piece of `bytes`; `ends` says it finished its frame, which counts as one frame. */
+  add(kind: string, bytes: number, ends: boolean): void {
+    const held = this.kinds.get(kind) ?? { bytes: 0, frames: 0 };
+    held.bytes += bytes;
+    if (ends) held.frames += 1;
+    this.kinds.set(kind, held);
   }
 
   /** The `count` kinds that took the most bytes, largest first, as one line of words. */

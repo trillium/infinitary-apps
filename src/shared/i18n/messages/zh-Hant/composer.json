@@ -12,7 +12,6 @@
     "plural": "count",
     "other": "{count} 行"
   },
-  "composerMaybeSent": "這則訊息可能已經送達。再次傳送前，請先查看對話。",
   "composerPictureTooBig": "該圖片太大，未新增。每張圖片最大 {max} MB。",
   "composerPicturesBudget": "一則訊息的圖片合計最多 {max} MB。",
   "composerReplacesLast": "取代你的上一則訊息",

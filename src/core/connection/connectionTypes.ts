@@ -16,7 +16,6 @@ import type { LiveToViewArgs } from "./heldAsks";
 import type { HomeSource } from "./homeSource";
 import type { JournalLimits } from "./journal";
 import type { LocalDoorRun } from "./localDoor";
-import type { SentKind } from "./sentTally";
 
 /**
  * A device the pairing seam vouches for (docs/devices.md): a `mac` both
@@ -309,15 +308,7 @@ export type ConnectionOptions = {
 
 export type RunningDeviceVersion = { deviceId: string; role: DeviceRole; version: string | null };
 
-export type SentToDevice = {
-  deviceId: string;
-  role: DeviceRole;
-  kinds: Record<string, SentKind>;
-};
-
 export type HomeConnection = {
-  /** What each connected device was written so far, by kind of frame, largest cause first to read. */
-  sentBytes(): SentToDevice[];
   /** Live hello facts, including views and incompatible work computers; never a cached installation. */
   runningVersions(): RunningDeviceVersion[];
   /** Whether a reachable window can send changes and lists this feature in its hello. */

@@ -1338,7 +1338,7 @@
 "composerHintFeedback" = "%1$@: dem Macher von Infinitary ein Problem oder eine Idee mitteilen";
 "composerHintReplaces" = "ersetzt ·";
 "composerHintSendsAsNew" = "sendet als neue";
-"composerMaybeSent" = "Diese Nachricht ist möglicherweise angekommen. Sieh in der Unterhaltung nach, bevor du sie erneut sendest.";
+"composerMaybeSent" = "That message may have arrived. Check the conversation before sending it again.";
 "composerPictureTooBig" = "Dieses Bild ist zu groß und wurde nicht hinzugefügt. Ein Bild darf höchstens %1$@ MB groß sein.";
 "composerPicturesBudget" = "Eine Nachricht nimmt Bilder bis zu %1$@ MB zusammen auf.";
 "composerReplacesLast" = "Ersetzt deine letzte Nachricht";

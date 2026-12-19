@@ -540,6 +540,30 @@ describe("the device's side of the connection", () => {
       ]);
     });
 
+    it("replays the card list whole when a delta cannot be applied, never leaving the window on the old one", async () => {
+      const at = await home();
+      let tampered = 0;
+      const air = follow(await at.join(), {
+        rewrite: (frame) => {
+          if (frame.channel !== "inf:cards:delta" || tampered++) return frame;
+          return { ...frame, payload: { ...(frame.payload as object), after: 9_999 } };
+        },
+      });
+      air.link.start();
+      await air.until(() => air.link.state().contact === "in-reach");
+      const first = stack();
+      at.events.emit("inf:cards", first);
+      await air.until(() => air.pushes.length === 1);
+      const second = first.slice(1);
+      at.events.emit("inf:cards", second);
+      await air.until(() => air.pushes.length === 2);
+
+      expect(tampered).toBe(1);
+      expect(air.drops).toHaveLength(1);
+      expect(air.pushes[1]?.payload).toEqual(JSON.parse(JSON.stringify(second)));
+      expect(air.catchUps).toEqual(["reload", "replay"]);
+    });
+
     it("is sent whole to a window whose hello does not list the change", async () => {
       const at = await home();
       const air = follow(await at.join(), {

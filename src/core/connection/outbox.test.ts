@@ -484,6 +484,30 @@ describe("the order the outbox writes frames in", () => {
     });
   });
 
+  it("counts what it wrote by kind of frame, as each piece goes out and never what was only queued", () => {
+    const { socket, out } = outbox({ pieceBytes: 64, aheadTrips: 2 });
+    out.parts = true;
+    const cards = push(1, "inf:cards", 300);
+    const newer = push(2, "inf:cards", 10);
+    const read = result(1, 2);
+    const order = JSON.stringify({ t: "invoke", id: 9, padding: "o".repeat(100) });
+    out.send(push(0, "inf:event", 300).text, undefined, push(0, "inf:event", 300).about);
+    // `cards` waits and is replaced by `newer`, so it counts as the empty push it became.
+    out.send(cards.text, undefined, cards.about);
+    out.send(newer.text, undefined, newer.about);
+    out.send(read.text, undefined, read.about);
+    out.sendOrder(order);
+    expect(out.sent.top(9)).not.toContain("inf:cards");
+    socket.answerAll();
+    socket.answerAll();
+    const top = out.sent.top(9);
+    expect(top).toContain("inf:event");
+    expect(top).toMatch(/inf:cards 0\.0 MiB in 1 frames/);
+    expect(top).toContain("inf:replaced");
+    expect(top).toContain("result 0.0 MiB in 1 frames");
+    expect(top).toContain("order 0.0 MiB in 1 frames");
+  });
+
   it("sends a waiting whole list a newer one replaces as the empty push under its number", () => {
     const { socket, out } = outbox({ pieceBytes: 256, aheadTrips: 2 });
     out.parts = true;

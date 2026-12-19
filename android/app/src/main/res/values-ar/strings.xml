@@ -1812,7 +1812,7 @@
         <item quantity="many">%1$s سطرًا</item>
         <item quantity="other">%1$s سطر</item>
     </plurals>
-    <string name="composerMaybeSent">ربما وصلت هذه الرسالة. تحقق من المحادثة قبل إرسالها مرة أخرى.</string>
+    <string name="composerMaybeSent">That message may have arrived. Check the conversation before sending it again.</string>
     <string name="composerPictureTooBig">هذه الصورة كبيرة جدًا، لذا لم تُضف. يمكن أن يصل حجم كل صورة إلى %1$s ميغابايت.</string>
     <string name="composerPicturesBudget">تحمل الرسالة حتى %1$s ميغابايت من الصور معًا.</string>
     <string name="composerReplacesLast">تحل محل آخر رسالة لك</string>

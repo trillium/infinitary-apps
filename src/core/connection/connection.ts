@@ -149,7 +149,6 @@ const LOCAL_DOOR_NAME = "Infinitary local door";
 import { CARD_DELTAS_CHANGE, CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsWritten } from "./cardDeltas";
 import { resultText } from "./heldAnswers";
 import { type FrameAbout, Outbox } from "./outbox";
-import { SentTally } from "./sentTally";
 import { holdStaged, readRequest } from "./stagedText";
 import { actionReadsFor, withoutConnectorMarks, withoutUnreadActions } from "./taskAllow";
 import {
@@ -505,10 +504,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         cut(client, CONNECTION_CLOSE.behind, "behind");
         return;
       }
-      client.sent.add(
-        typeof about === "object" ? about.channel : (about ?? "other"),
-        Buffer.byteLength(frame),
-      );
       client.out.send(frame, undefined, about);
     };
     /**
@@ -1102,7 +1097,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         access: "read",
         closing: false,
         out: new Outbox(ws, pacing),
-        sent: new SentTally(),
         answeredPing: true,
         waitedForHello: false,
         takesWork: false,
@@ -1478,7 +1472,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     // i18n-exempt: a log line for the developer, never shown to a person
     if (code === CONNECTION_CLOSE.behind)
       onProblem(
-        `cut ${client.role ?? "a device"} ${client.device.id} as behind, with ${client.out.waiting} B waiting and ${client.ws.bufferedAmount} B in the socket; written so far: ${client.sent.top(5)}`,
+        `cut ${client.role ?? "a device"} ${client.device.id} as behind, with ${client.out.waiting} B waiting and ${client.ws.bufferedAmount} B in the socket; written so far: ${client.out.sent.top(5)}`,
       );
     const notice = controlOff.noticeFor(code, listsChange(client.changes, REMOVAL_NOTICE_CHANGE));
     if (notice && client.welcomed && client.ws.readyState === WebSocket.OPEN) {
@@ -1566,14 +1560,6 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
   return {
     listening: listeningNow,
     localDoor: () => run?.local?.door.address ?? null,
-    sentBytes: () =>
-      [...(run?.clients ?? [])]
-        .filter((client) => client.welcomed && !client.closing && client.role)
-        .map((client) => ({
-          deviceId: client.device.id,
-          role: client.role as DeviceRole,
-          kinds: client.sent.snapshot(),
-        })),
     runningVersions: () => {
       const versions = new Map<string, RunningDeviceVersion>();
       for (const client of run?.clients ?? []) {

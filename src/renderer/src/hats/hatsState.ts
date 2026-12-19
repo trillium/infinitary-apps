@@ -99,11 +99,19 @@ export function hatReturnField(): HTMLTextAreaElement | HTMLInputElement | null 
   return returnTo;
 }
 
+/** The card or panel frame that had focus when hat mode began: where `bring` writes when the person was in one of its text boxes. */
+let returnFrame: HTMLIFrameElement | null = null;
+
+export function hatReturnFrame(): HTMLIFrameElement | null {
+  return returnFrame;
+}
+
 export function startTaking(): void {
   if (!hatsActive()) return;
   const focused = document.activeElement;
   returnTo =
     focused instanceof HTMLTextAreaElement || focused instanceof HTMLInputElement ? focused : null;
+  returnFrame = focused?.localName === "iframe" ? (focused as HTMLIFrameElement) : null;
   publish({ ...current, taking: { action: "take", typed: "" } });
 }
 

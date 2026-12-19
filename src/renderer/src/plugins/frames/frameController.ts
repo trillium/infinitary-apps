@@ -40,7 +40,7 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
-import { FrameHatsAsk } from "./frameHatsAsk";
+import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
@@ -837,6 +837,10 @@ export class FrameController {
         this.hats.answer(message);
         return;
       }
+      case "hats-moved": {
+        if (message.document === this.documentId) notifyHatsMoved();
+        return;
+      }
       case "found": {
         if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
           this.finding.mark?.(
@@ -1134,37 +1138,31 @@ export class FrameController {
     });
   }
 
-  /**
-   * The lines of words the page shows inside `view`, the part of the frame
-   * that shows in the window (docs/hats.md, "Cards, panels and files");
-   * undefined when the document is not born or does not answer. The next
-   * place and act name this read by its `seq`.
-   */
-  async hatsRead(view: { left: number; top: number; right: number; bottom: number }) {
+  /** Where this frame's hat messages go: nowhere until its document is born, and never after it is gone. */
+  private hatsSend(): HatsSend | undefined {
     if (this.disposed || !this.ready || !this.documentId) return undefined;
-    const seq = this.hats.next();
-    const answer = await this.hats.ask(seq, "hats-lines", () =>
-      this.port.post({ fm: V, type: "hats-read", document: this.documentId!, seq, view }),
-    );
-    return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
+    const document = this.documentId;
+    return (message) => this.port.post({ fm: V, document, ...message } as HostMessage);
   }
 
-  /** Where the hats of a read sit: each `[line, offset]` of that read, answered in order, null where it cannot be measured. */
-  async hatsPlace(seq: number, at: [number, number][]) {
-    if (this.disposed || !this.ready || !this.documentId) return undefined;
-    const answer = await this.hats.ask(seq, "hats-placed", () =>
-      this.port.post({ fm: V, type: "hats-place", document: this.documentId!, seq, at }),
-    );
-    return answer?.points;
+  /** The lines of words the page shows inside `view`, the part of the frame that shows (docs/hats.md, "Cards and panels"). */
+  hatsRead(view: { left: number; top: number; right: number; bottom: number }) {
+    return this.hats.read(this.hatsSend(), view);
+  }
+
+  /** Where the hats of a read sit: each `[line, offset]` of that read, in order, null where it cannot be measured. */
+  hatsPlace(seq: number, at: [number, number][]) {
+    return this.hats.place(this.hatsSend(), seq, at);
   }
 
   /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
-  async hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
-    if (this.disposed || !this.ready || !this.documentId) return undefined;
-    const answer = await this.hats.ask(ask.seq, "hats-acted", () =>
-      this.port.post({ fm: V, type: "hats-act", document: this.documentId!, ...ask }),
-    );
-    return answer?.result;
+  hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
+    return this.hats.act(this.hatsSend(), ask);
+  }
+
+  /** Writes words into the text box the page holds focus in. */
+  hatsInsert(text: string) {
+    return this.hats.insert(this.hatsSend(), text);
   }
 
   /**

@@ -134,3 +134,24 @@ test("a character of a joined line is found in the piece that holds it, so a hat
   expect(at("docs")?.element.localName).toBe("a");
   expect(pointIn(line as never, (line?.text ?? "").length, "end")?.element.localName).toBe("a");
 });
+
+test("a button inside a paragraph splits it into two lines that each keep their own hat identity", () => {
+  mount(
+    `<div style="font:16px monospace"><p>Press <button type="button">Go</button> now</p></div>`,
+  );
+  const scan = scanHatLines();
+  const lines = scan.lines;
+  scan.release();
+  const press = lines.find((line) => line.text.trim() === "Press");
+  const now = lines.find((line) => line.text.trim() === "now");
+  expect(press && now).toBeTruthy();
+  expect(press?.owner).not.toBe(now?.owner);
+});
+
+test("a line break between two words is a space, never one glued word", () => {
+  mount(`<p style="font:16px monospace">one<br>two</p>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["one two"]);
+});

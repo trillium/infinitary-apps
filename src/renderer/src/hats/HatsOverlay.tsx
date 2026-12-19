@@ -16,12 +16,14 @@ import {
   resolveHatKeys,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
+import type { RecordedKey } from "@shared/ipc";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
-import { placeFramedHats, readFrameLines } from "./hatFrames";
-import { hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
-import { scanHatLines } from "./hatTargets";
+import { hasFramePages, placeFramedHats, readFrameLines } from "./hatFrames";
+import { type HatsView, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
+import { type HatLine, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -93,6 +95,10 @@ export function HatsOverlay() {
   const taking = view.taking;
   const takingRef = useRef(taking);
   takingRef.current = taking;
+  /** Hat mode's keys wait here until the freezing read lands, and `handleKey` takes them then. */
+  const frozen = useRef(false);
+  const held = useRef<RecordedKey[]>([]);
+  const handleKey = useRef<((press: RecordedKey) => void) | null>(null);
 
   useEffect(() => {
     if (!active) {
@@ -102,23 +108,18 @@ export function HatsOverlay() {
     }
     let timer: number | undefined;
     let stopped = false;
-    let round = 0;
-    const measure = async () => {
-      timer = undefined;
-      const mine = ++round;
+    let running = false;
+    let again = false;
+    /** The window's own hats over `framed`, measured now: the scan's measuring copies are gone before anything waits. */
+    const place = (framed: HatLine[]) => {
       const focused = document.activeElement?.getBoundingClientRect();
       const at =
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      // The pages of cards answer first: the window's own words are then
-      // measured in one go, and a page that answers late costs only its own hats.
-      const framed = await readFrameLines();
-      if (stopped || mine !== round) return;
       const scan = scanHatLines();
-      let found: ReturnType<typeof placeHats>;
       try {
-        found = placeHats(
+        return placeHats(
           [...scan.lines, ...framed].sort(
             (left, right) => left.top - right.top || left.left - right.left,
           ),
@@ -128,15 +129,46 @@ export function HatsOverlay() {
       } finally {
         scan.release();
       }
+    };
+    // One round at a time: a page that answers late costs only its own hats,
+    // since the window's hats show before any page is waited for.
+    const round = async () => {
+      const pages = hasFramePages() ? readFrameLines() : null;
+      setHats(place([]).placed);
+      if (!pages) return;
+      const framed = await pages;
+      if (stopped) return;
+      const found = place(framed);
       const inPages = await placeFramedHats(found.framed);
-      if (stopped || mine !== round) return;
+      if (stopped) return;
       setHats([...found.placed, ...inPages]);
+    };
+    const measure = async () => {
+      timer = undefined;
+      if (running) {
+        again = true;
+        return;
+      }
+      running = true;
+      try {
+        do {
+          again = false;
+          await round();
+        } while (again && !stopped);
+      } finally {
+        running = false;
+      }
     };
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
-      // delay ago, saw it.
-      void measure();
+      // delay ago, saw it; the keys wait until that read has landed.
+      frozen.current = false;
+      void measure().then(() => {
+        if (stopped) return;
+        frozen.current = true;
+        for (const press of held.current.splice(0)) handleKey.current?.(press);
+      });
       return () => {
         stopped = true;
       };
@@ -149,6 +181,7 @@ export function HatsOverlay() {
       if (!records.every(isOwn)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+    const offMoved = onHatsMoved(soon);
     window.addEventListener("scroll", soon, true);
     window.addEventListener("resize", soon);
     document.addEventListener("input", soon, true);
@@ -158,6 +191,7 @@ export function HatsOverlay() {
     return () => {
       stopped = true;
       observer.disconnect();
+      offMoved();
       window.removeEventListener("scroll", soon, true);
       window.removeEventListener("resize", soon);
       document.removeEventListener("input", soon, true);
@@ -172,15 +206,20 @@ export function HatsOverlay() {
     setNotice(null);
     // Hat mode records every key in the main process, so these arrive before
     // any page, frame or preset window key could take them.
-    const offKeys = window.infinitary.keyboard.onRecorded((press) => {
+    const set = (next: HatsView["taking"]) => {
+      // Keys that arrive in a burst each meet the state the one before left.
+      takingRef.current = next;
+      setTaking(next);
+    };
+    const handle = (press: RecordedKey) => {
       const now = takingRef.current;
       if (!now) return;
       if (press.key === "Escape") {
-        setTaking(null);
+        set(null);
         return;
       }
       if (press.key === "Backspace") {
-        setTaking({ ...now, typed: [...now.typed].slice(0, -1).join("") });
+        set({ ...now, typed: [...now.typed].slice(0, -1).join("") });
         return;
       }
       const key = hatKeyOf(press);
@@ -189,29 +228,36 @@ export function HatsOverlay() {
         const action = HAT_ACTIONS.find(
           (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === key.letter,
         );
-        if (action && now.typed === "") setTaking({ action, typed: "" });
+        if (action && now.typed === "") set({ action, typed: "" });
         return;
       }
       const typed = now.typed + key.char;
       const found = resolveHatKeys(typed, hatsRef.current);
       if (found.kind === "more") {
-        setTaking({ ...now, typed });
+        set({ ...now, typed });
         return;
       }
       if (found.kind === "none") {
         setNotice(m.hatsNoHat({ keys: typed }));
-        setTaking({ ...now, typed: "" });
+        set({ ...now, typed: "" });
         return;
       }
-      setTaking(null);
+      set(null);
       const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
       else outcome.later?.then((failed) => failed && setNotice(failed));
+    };
+    handleKey.current = handle;
+    const offKeys = window.infinitary.keyboard.onRecorded((press) => {
+      if (!frozen.current) held.current.push(press);
+      else handle(press);
     });
     const leave = () => setTaking(null);
     window.addEventListener("blur", leave);
     return () => {
       offKeys();
+      handleKey.current = null;
+      held.current = [];
       window.removeEventListener("blur", leave);
     };
   }, [isTaking]);

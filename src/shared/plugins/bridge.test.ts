@@ -13,6 +13,45 @@ import {
 } from "./bridge";
 import { FRAME_BRIDGE_SCRIPT } from "./frameScript";
 
+describe("the hat messages", () => {
+  const lines = (owner: number) => ({
+    fm: 2,
+    type: "hats-lines",
+    document: "d",
+    seq: 1,
+    lines: [
+      { owner, base: 0, text: "one two", from: 0, to: 7, top: 1, left: 2, font: 16, field: 0 },
+    ],
+    values: [],
+  });
+
+  it("takes a page's lines, a move and a closed answer, and refuses a malformed one", () => {
+    expect(frameMessageSchema.safeParse(lines(3)).success).toBe(true);
+    expect(frameMessageSchema.safeParse(lines(-1)).success).toBe(false);
+    expect(frameMessageSchema.safeParse({ fm: 2, type: "hats-moved", document: "d" }).success).toBe(
+      true,
+    );
+    expect(
+      frameMessageSchema.safeParse({
+        fm: 2,
+        type: "hats-acted",
+        document: "d",
+        seq: 1,
+        result: "done",
+      }).success,
+    ).toBe(true);
+    expect(
+      frameMessageSchema.safeParse({
+        fm: 2,
+        type: "hats-acted",
+        document: "d",
+        seq: 1,
+        result: "x",
+      }).success,
+    ).toBe(false);
+  });
+});
+
 describe("bridge v2", () => {
   it("is version 2 and exposes exactly the verbs of the contract", () => {
     expect(FRAME_BRIDGE_VERSION).toBe(2);

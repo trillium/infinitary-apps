@@ -53,11 +53,11 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 ## Allocation
 
 The allocator is Cursorless's own, vendored from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/hats/engine/` (`README.md` there names what was kept and changed).
-`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node or box changes the slots of the lines after the edit follow their lines (`carried`), so editing an earlier line keeps the hats of the later lines; the words after the edit on the edited line itself may take new hats.
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the run of its paragraph, row or text box it came from (`slotFor`; a button or chip inside a paragraph splits it into runs that each keep their own identity), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node or box changes the slots of the lines after the edit follow their lines (`carried`), so editing an earlier line keeps the hats of the later lines; the words after the edit on the edited line itself may take new hats.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
 A character no key names is left without a hat.
-The allocation is frozen while hat mode is on, so a hat does not move under the keys.
+The allocation is frozen while hat mode is on, so a hat does not move under the keys: hat mode first reads the page as it is now, holds the keys it records until that read lands, then runs them in order against the frozen hats.
 
 ## Hat mode
 
@@ -83,7 +83,12 @@ Take and point both select the word, so they read alike.
 A card's or panel's frame is another page, so its bridge (`src/shared/plugins/frameHatsScript.ts`, spliced into `FRAME_BRIDGE_SCRIPT`) reads its words for the window, as it does for finding.
 The window sends `hats-read` with the part of the frame the person sees, and the bridge answers `hats-lines` with its lines (the same grouping as the window's) and the values of its text boxes, at most `FRAME_HATS_LINES_MAX` lines of `FRAME_HATS_LINE_MAX` characters.
 The window allocates hats over the frame's lines and the window's own as one view, asks `hats-place` for where each hat's character sits, and draws the hat over the frame.
-A hat action goes back as `hats-act`: `take` selects the word in the frame, `follow` clicks its link or button, and `edit` chucks or changes a word in a text box of the card.
+The window draws every hat, never the page, so one allocation, one set of colors and one legend serve the window and its frames; it draws only the points the page answers that fall inside the part of the frame that shows.
+A page that scrolls or changes after a read says so with `hats-moved`, a moment after and only while the window keeps reading, so the window reads again and its hats follow.
+A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, and `edit` chucks or changes a word in a text box of the card, leaving the caret there.
+Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
+A word is acted on only while the page still reads it as it did at the read, so a card that rewrites its text in between gets `moved`.
+The window shows its own hats first and the pages' when they answer, so a page that never answers costs only its own hats.
 The bridge answers `hats-acted` with `done`, `moved` (the page changed since the read), `none` (nothing to follow) or `locked` (read-only text, a read-only or disabled box, or a word outside a text box), and the window says so in words.
 Every message carries the document id and a sequence number, and the window takes an answer only for the sequence it asked.
 A secret field is never read, placed or edited, and a card's page cannot learn more than it already shows.

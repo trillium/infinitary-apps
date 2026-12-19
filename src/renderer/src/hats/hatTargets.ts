@@ -292,6 +292,8 @@ type Run = {
   /** The text box, or the box the run's words belong to. */
   field: Field | null;
   unit: Element;
+  /** Which run of its unit this is: a button or chip inside a paragraph splits it into runs that need their own hat identities. */
+  index: number;
   text: string;
   pre: boolean;
   segments: { node: Text; at: number; length: number; element: Element; clip: DOMRect | null }[];
@@ -404,7 +406,10 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       if (node instanceof Element) {
         if (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"))
           return NodeFilter.FILTER_REJECT;
-        if (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))
+        if (
+          node.tagName === "BR" ||
+          (SKIPPED.has(node.tagName.toUpperCase()) && !(node instanceof SVGElement))
+        )
           return NodeFilter.FILTER_ACCEPT;
         return node instanceof HTMLElement && node.hidden
           ? NodeFilter.FILTER_REJECT
@@ -419,9 +424,14 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
   const inline = new Map<Element, boolean>();
   const inView = new Map<Element, boolean>();
   const runs: Run[] = [];
+  const unitRuns = new Map<Element, number>();
   let run: Run | null = null;
   let counted = 0;
   for (let node = walker.nextNode(); node && counted < HAT_SCAN_LIMIT; node = walker.nextNode()) {
+    if (node instanceof HTMLBRElement) {
+      if (run) run.text += run.pre ? "\n" : " ";
+      continue;
+    }
     if (
       node instanceof HTMLTextAreaElement ||
       (node instanceof HTMLInputElement && node.type === "text")
@@ -435,6 +445,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
       runs.push({
         field,
         unit: field,
+        index: 0,
         text: field.value,
         pre: true,
         segments: [
@@ -467,9 +478,12 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     if (!visible) continue;
     const unit = unitOf(parent, inline);
     if (!run || run.unit !== unit) {
+      const index: number = unitRuns.get(unit) ?? 0;
+      unitRuns.set(unit, index + 1);
       run = {
         field: null,
         unit,
+        index,
         text: "",
         pre: getComputedStyle(unit).whiteSpace.startsWith("pre"),
         segments: [],
@@ -494,7 +508,9 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     run.text += run.pre ? node.data : node.data.replace(/\n/g, " ");
   }
   for (const one of runs)
-    addLines(out, range, one, (start) => ownerOf(one.unit, one.pre ? start : 0));
+    addLines(out, range, one, (start) =>
+      ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
+    );
   out.sort((left, right) => left.top - right.top || left.left - right.left);
   return {
     lines: out,

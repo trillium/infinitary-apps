@@ -1,9 +1,20 @@
-import type { FrameMessage } from "../../../../shared/plugins/bridge";
+import type { FrameMessage, HostMessage } from "../../../../shared/plugins/bridge";
 
 /** How long the window waits for a page's hat answer; the page is then read as silent. */
 export const HATS_ANSWER_TIMEOUT_MS = 1_000;
 
 type HatsKind = "hats-lines" | "hats-placed" | "hats-acted";
+
+type HatsOut = Extract<HostMessage, { type: "hats-read" | "hats-place" | "hats-act" }>;
+/** Posts one hat message to the frame's page, which adds the frame's marker and document. */
+export type HatsSend = (
+  message: HatsOut extends infer M
+    ? M extends unknown
+      ? Omit<M, "fm" | "document">
+      : never
+    : never,
+) => void;
+type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">;
 
 /**
  * The hat messages' round trips for one frame (docs/hats.md, "Cards and
@@ -40,6 +51,41 @@ export class FrameHatsAsk {
     });
   }
 
+  /** The lines of words the page shows inside `view`, with the number the next place and act name this read by. */
+  async read(
+    send: HatsSend | undefined,
+    view: { left: number; top: number; right: number; bottom: number },
+  ) {
+    if (!send) return undefined;
+    const seq = this.next();
+    const answer = await this.ask(seq, "hats-lines", () => send({ type: "hats-read", seq, view }));
+    return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
+  }
+
+  async place(send: HatsSend | undefined, seq: number, at: [number, number][]) {
+    if (!send) return undefined;
+    return (await this.ask(seq, "hats-placed", () => send({ type: "hats-place", seq, at })))
+      ?.points;
+  }
+
+  async act(send: HatsSend | undefined, ask: ActAsk) {
+    if (!send) return undefined;
+    return (await this.ask(ask.seq, "hats-acted", () => send({ type: "hats-act", ...ask })))
+      ?.result;
+  }
+
+  async insert(send: HatsSend | undefined, text: string) {
+    return this.act(send, {
+      seq: this.next(),
+      act: "insert",
+      line: 0,
+      from: 0,
+      to: 0,
+      word: text,
+      text,
+    });
+  }
+
   /** Hands a page's answer to the ask for its sequence number, if one is waiting. */
   answer(message: FrameMessage & { seq: number }): void {
     this.waiting.get(message.seq)?.(message);
@@ -49,4 +95,16 @@ export class FrameHatsAsk {
   clear(): void {
     for (const finish of [...this.waiting.values()]) finish(undefined);
   }
+}
+
+const movers = new Set<() => void>();
+
+/** Calls `heard` whenever a frame's page says it scrolled or changed since the window read its hats; returns the way to stop. */
+export function onHatsMoved(heard: () => void): () => void {
+  movers.add(heard);
+  return () => movers.delete(heard);
+}
+
+export function notifyHatsMoved(): void {
+  for (const heard of [...movers]) heard();
 }

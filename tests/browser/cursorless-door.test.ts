@@ -982,3 +982,65 @@ test("a hat on a word typing joined onto is dropped, not moved to part of anothe
   );
   expect(answer.ran).toBe(false);
 });
+
+test("a hat on a number and a hat on its unit both name their words in a phrase with nothing typed", async () => {
+  mount(`<textarea data-composer-field style="width:400px">wait 1.5s then go</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const number = hatOn("1.5");
+  const unit = hatOn("s");
+  const phrase = await phraseBegins();
+  for (const [target, word] of [
+    [number, "1.5"],
+    [unit, "s"],
+  ] as const) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [inPhrase({ name: "setSelection", target })],
+      noCommands,
+      phrase,
+    );
+    expect(answer.message, word).toBe("Done");
+    expect(box.value.slice(box.selectionStart, box.selectionEnd), word).toBe(word);
+  }
+});
+
+test("a hat on a word keeps its place when a word that begins with it is typed before it", async () => {
+  mount(`<textarea data-composer-field style="width:400px">a test</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("a");
+  const phrase = await phraseBegins();
+  box.value = "and a test";
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect([box.selectionStart, box.selectionEnd]).toEqual([4, 5]);
+});
+
+test("a hat between the two places one command wrote in still names its word in the same phrase", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const alpha = hatOn("alpha");
+  const beta = hatOn("beta");
+  const gamma = hatOn("gamma");
+  const phrase = await phraseBegins();
+  const swapped = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "swapTargets", target1: alpha, target2: gamma })],
+    noCommands,
+    phrase,
+  );
+  expect(swapped.message).toBe("Done");
+  expect(box.value).toBe("gamma beta alpha");
+  const taken = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target: beta })],
+    noCommands,
+    phrase,
+  );
+  expect(taken.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("beta");
+});

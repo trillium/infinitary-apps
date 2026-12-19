@@ -4,6 +4,7 @@ import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGra
 import {
   editorsOver,
   hatsCarriedToNow,
+  hatsPastEdits,
   latestPlacement,
   placementAt,
   textsOf,
@@ -11,7 +12,13 @@ import {
 } from "../hats/hatAllocator";
 import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
-import { actionNameOf, BoxEditor, beginCommand, endCommand } from "../hats/windowEditor";
+import {
+  actionNameOf,
+  BoxEditor,
+  beginCommand,
+  editsOfCommand,
+  endCommand,
+} from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
@@ -46,8 +53,9 @@ export type RequestContext = {
 
 /**
  * The phrase the engine holds hats for: Talon's signal, the placement drawn
- * when it began (null when hats were hidden) and how many times the hats have
- * been named, which the engine reads as a new snapshot each time.
+ * when it began (null when hats were hidden) and the hats as its last command
+ * left them. How many times the hats have been named is `versionsMade`; the
+ * engine reads each as a new snapshot.
  */
 let phraseHeld: {
   signal: string;
@@ -63,12 +71,15 @@ function boxesNow(): BoxEditor[] {
   return windowIde.visibleTextEditors.filter((editor) => editor instanceof BoxEditor);
 }
 
-/** After a command, the hats follow the command's own edit, so the next command starts from the text it left. */
+/** After a command, the hats follow each write the command made, so the next command starts from the text it left. */
 function carryPastCommand(): void {
   const held = phraseHeld?.carried;
   if (!phraseHeld || !held) return;
   const boxes = boxesNow();
-  phraseHeld.carried = { hats: hatsCarriedToNow(held, boxes), texts: textsOf(boxes) };
+  phraseHeld.carried = {
+    hats: hatsPastEdits(held.hats, editsOfCommand()),
+    texts: textsOf(boxes),
+  };
 }
 
 /** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */

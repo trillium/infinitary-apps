@@ -10,9 +10,10 @@ import {
   TokenGraphemeSplitter,
   UNKNOWN,
 } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { HatLine, HatScan } from "./hatTargets";
-import { BoxEditor, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
 
@@ -107,32 +108,74 @@ function differenceOf(before: string, now: string) {
   let suffix = 0;
   while (suffix < shortest && before[before.length - 1 - suffix] === now[now.length - 1 - suffix])
     suffix += 1;
-  return { prefix, suffix, shift: now.length - before.length, beforeLength: before.length, now };
+  let places: Set<string> | undefined;
+  return {
+    prefix,
+    suffix,
+    shift: now.length - before.length,
+    beforeLength: before.length,
+    places: () => {
+      places ??= tokenPlaces(now);
+      return places;
+    },
+  };
 }
 
-const IN_WORD = /[\p{L}\p{N}_]/u;
+/** The places the engine's tokenizer finds words in a text, as "start:end". */
+function tokenPlaces(text: string): Set<string> {
+  const places = tokenize(windowIde, text, "plaintext", (match) => {
+    const start = match.index ?? 0;
+    return `${start}:${start + match[0].length}`;
+  });
+  return new Set(places);
+}
 
 /**
  * Where a hat's word is in the box's text of now, given the text it had when
  * the hat was placed; null when the edit reached the word or typing joined
- * onto it ("beta" typed into "betamax" is another word). A word that ends where
- * a change begins stays.
+ * onto it ("beta" typed into "betamax" is another word). The word may be
+ * known by the place at the unchanged start or the one at the unchanged end;
+ * the one the engine's own tokenizer finds a word at is the word.
  */
 function carriedOffsets(
   offsets: { start: number; end: number },
   change: ReturnType<typeof differenceOf>,
 ): { start: number; end: number } | null {
-  let carriedTo: { start: number; end: number };
-  if (offsets.end <= change.prefix) carriedTo = offsets;
-  else if (offsets.start >= change.beforeLength - change.suffix)
-    carriedTo = { start: offsets.start + change.shift, end: offsets.end + change.shift };
-  else return null;
-  const { now } = change;
-  const joinedBefore =
-    IN_WORD.test(now[carriedTo.start] ?? "") && IN_WORD.test(now[carriedTo.start - 1] ?? "");
-  const joinedAfter =
-    IN_WORD.test(now[carriedTo.end - 1] ?? "") && IN_WORD.test(now[carriedTo.end] ?? "");
-  return joinedBefore || joinedAfter ? null : carriedTo;
+  const candidates: { start: number; end: number }[] = [];
+  if (offsets.end <= change.prefix) candidates.push(offsets);
+  if (offsets.start >= change.beforeLength - change.suffix)
+    candidates.push({ start: offsets.start + change.shift, end: offsets.end + change.shift });
+  if (candidates.length === 0) return null;
+  const places = change.places();
+  return candidates.find((at) => places.has(`${at.start}:${at.end}`)) ?? null;
+}
+
+/**
+ * A box's hats moved over what one command wrote in it, one write at a time:
+ * a word the write reached loses its hat, and one between two writes of a
+ * single command, as in a move or a swap, keeps its own.
+ */
+export function hatsPastEdits(
+  hats: readonly TokenHat[],
+  edits: readonly EditLogEntry[],
+): readonly TokenHat[] {
+  return hats.flatMap((hat) => {
+    const editor = hat.token.editor;
+    if (!(editor instanceof BoxEditor)) return [hat];
+    let { start, end } = hat.token.offsets;
+    for (const entry of edits) {
+      if (entry.box !== editor.id) continue;
+      let shift = 0;
+      for (const span of entry.spans) {
+        if (span.start < end && span.end > start) return [];
+        if (span.start === span.end && span.start > start && span.start < end) return [];
+        if (span.end <= start) shift += span.length - (span.end - span.start);
+      }
+      start += shift;
+      end += shift;
+    }
+    return [{ ...hat, token: { ...hat.token, offsets: { start, end } } }];
+  });
 }
 
 /** The old hats of a box whose text changed, moved by the edit; a word the edit reached loses its hat. */

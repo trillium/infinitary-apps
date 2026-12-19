@@ -45,7 +45,7 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 
 /** The element that held focus when the running command began, set by the door (`runCommandServerRequest`). */
 let commandStart: Element | null = null;
-/** The text box a window command of the running command opened, which keeps the cursor. */
+/** The element a window command of the running command moved focus to (a box, button, card or menu), which keeps it. */
 let openedBox: Element | null = null;
 /** Whether the running command leaves one cursor per target after it edits, which the window cannot hold. */
 let oneCursorCommand = false;
@@ -86,7 +86,17 @@ let startSelection: {
   direction: "forward" | "backward" | "none";
 } | null = null;
 
+/** The spans each message box was written over by the running command, in the box's text before that write. */
+export type EditLogEntry = { box: string; spans: { start: number; end: number; length: number }[] };
+let editLog: EditLogEntry[] = [];
+
+/** What the last command wrote, which hats are carried over one write at a time. */
+export function editsOfCommand(): readonly EditLogEntry[] {
+  return editLog;
+}
+
 export function beginCommand(action: string | null = null): void {
+  editLog = [];
   commandStart = document.activeElement;
   // A checkbox or radio button is a text box to isTextBox but has no selection to give back.
   startSelection =
@@ -139,11 +149,11 @@ export function isMessageBox(field: Field | null): field is HTMLTextAreaElement 
 }
 
 /**
- * A command that opened a box and moved focus into it, such as one that opens
- * a card's note box, keeps the cursor there. Cursorless puts the old
- * selection back after a command it ran for a hat's text, which would move
- * the cursor back to the card; so a selection that is only a restore, one set
- * without asking for focus, is left alone once such a box is open.
+ * A command that moved focus to an element, such as one that opens a card's
+ * note box or takes focus to a button, keeps it there. Cursorless puts the old
+ * selection back after a command it ran for a hat's text, which would pull
+ * focus back to where it began; so a selection that is only a restore, one
+ * set without asking for focus, is left alone once focus has moved.
  */
 function cursorStaysInOpenedBox(opts: SetSelectionsOpts | undefined): boolean {
   return opts?.focusEditor !== true && openedBox?.isConnected === true;
@@ -543,6 +553,10 @@ export class BoxEditor extends WindowEditorBase {
       }))
       // Last edit first, so each earlier range still means what it said.
       .sort((a, b) => b.start - a.start || b.end - a.end);
+    editLog.push({
+      box: this.id,
+      spans: spans.map(({ start, end, text }) => ({ start, end, length: text.length })),
+    });
     for (const span of spans) {
       box.setSelectionRange(span.start, span.end);
       if (!editMessageBox(box, span.text)) throw new Error(READ_ONLY_WORDS);

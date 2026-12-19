@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from "vitest";
-import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { pointIn, scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 
 /**
  * Intent: FORK-25's plan says hats go "only on what is on screen": words cut
@@ -98,4 +98,39 @@ test("a window of thousands of lines measures only the lines that show", () => {
   expect(kept).toBeLessThan(80);
   // Text beyond the window is skipped by one box per element, so only text in view is measured by range.
   expect(measured).toBeLessThan(kept * 8 + 100);
+});
+
+/** Intent: the captain's Dec 17 answer (a): a hat's line is the unit Annotate lights, a paragraph, a bullet or a table row, across bold words and links, not each text node. */
+test("a bullet with a bold word and a link is one line, and so is a table row", () => {
+  mount(`<div style="font:16px monospace">
+    <ul><li>Ship the <b>hat engine</b> with a <a href="#x">docs page</a> today</li></ul>
+    <p>Plain paragraph</p>
+    <table><tr><td>Alpha</td><td>Beta</td><td>Gamma</td></tr></table>
+    <button type="button">Press go</button>
+    <pre>one line
+two line</pre></div>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual([
+    "Ship the hat engine with a docs page today",
+    "Plain paragraph",
+    "Alpha Beta Gamma",
+    "Press go",
+    "one line",
+    "two line",
+  ]);
+});
+
+test("a character of a joined line is found in the piece that holds it, so a hat after a bold word still sits on its own word", () => {
+  mount(`<p style="font:16px monospace">Ship the <b>hat engine</b> with <a href="#x">docs</a></p>`);
+  const scan = scanHatLines();
+  const [line] = scan.lines;
+  scan.release();
+  const at = (word: string) => pointIn(line as never, (line?.text ?? "").indexOf(word), "start");
+  expect(at("Ship")?.node.data).toBe("Ship the ");
+  expect(at("engine")?.node.data).toBe("hat engine");
+  expect(at("engine")?.offset).toBe(4);
+  expect(at("docs")?.element.localName).toBe("a");
+  expect(pointIn(line as never, (line?.text ?? "").length, "end")?.element.localName).toBe("a");
 });

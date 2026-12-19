@@ -55,7 +55,7 @@ int main(int c, char **v) {
 // launchctl's jobs and the stand-in open's window start as plain background processes, never
 // through nohup: in a daemon's session launchd can refuse nohup's detach ("Session adoption is only
 // allowed in user domains"), and nohup then says "can't detach from console" and exits 127 without
-// starting its program, so every switch case would time out waiting for v1's agents.
+// starting its program, so the switch cases that wait for v1's agents time out at ready().
 const FAKE_LAUNCHCTL = `#!/bin/bash
 # A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
 S="$(dirname "$0")/state"

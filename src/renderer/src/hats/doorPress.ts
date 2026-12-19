@@ -22,9 +22,14 @@ export const CONTROLS =
 /** What came of pressing the control that holds a word. */
 export type PressOutcome = "pressed" | "none" | "unavailable";
 
+/** The link or button a word in `element` sits in, which `follow` presses and Cursorless's "link" spans. */
+export function controlAround(element: Element): HTMLElement | null {
+  return element.closest<HTMLElement>(CONTROLS);
+}
+
 /** Presses the control around `element`; a control that is gone or disabled is not pressed. */
 export function pressControlAround(element: Element): PressOutcome {
-  const control = element.closest<HTMLElement>(CONTROLS);
+  const control = controlAround(element);
   if (!control?.isConnected) return "none";
   if (control.matches(":disabled") || control.getAttribute("aria-disabled") === "true")
     return "unavailable";

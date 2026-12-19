@@ -169,6 +169,15 @@ function restoreElsewhere(opts: SetSelectionsOpts | undefined, owner: Field | nu
   return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 
+/** A place between two characters of a text node, where a selection starts or ends. */
+type Point = { node: Text; offset: number };
+
+/** Whether `a` comes before `b` in the page's own order of nodes, which may differ from reading order. */
+function before(a: Point, b: Point): boolean {
+  if (a.node === b.node) return a.offset < b.offset;
+  return (a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+}
+
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
 function rectsIn(node: Text, from: number, to: number, shiftY: number): DOMRect[] {
   const range = document.createRange();
@@ -388,17 +397,32 @@ export class WindowEditor extends WindowEditorBase {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
-    const from = this.lines[first.start.line];
-    const to = this.lines[first.end.line];
+    const { start, end } = first;
+    if (!this.lines[start.line] || !this.lines[end.line]) return;
+    if (this.moved(start.line) || this.moved(end.line)) throw new Error(MOVED_WORDS);
+    // The lines run in reading order and the page's one selection in the order of its nodes,
+    // so it runs from the earliest place one of the lines starts to the latest place one ends.
+    let from: Point | null = null;
+    let to: Point | null = null;
+    for (let at = start.line; at <= end.line; at++) {
+      const line = this.lines[at];
+      // A line between the two ends whose text changed holds no place to start or end at.
+      if (!line || this.moved(at)) continue;
+      const head = {
+        node: line.node,
+        offset: line.base + (at === start.line ? start.character : 0),
+      };
+      const tail = {
+        node: line.node,
+        offset: line.base + (at === end.line ? end.character : line.text.length),
+      };
+      if (!from || before(head, from)) from = head;
+      if (!to || before(to, tail)) to = tail;
+    }
     if (!from || !to) return;
-    // A selection that spans lines holds only when they are one text node.
-    const end = from.node === to.node ? to : from;
-    const startOffset = from.base + first.start.character;
-    const endOffset = end === to ? to.base + first.end.character : from.base + from.text.length;
-    if (this.moved(first.start.line) || this.moved(first.end.line)) throw new Error(MOVED_WORDS);
     const range = document.createRange();
-    range.setStart(from.node, startOffset);
-    range.setEnd(from.node, endOffset);
+    range.setStart(from.node, from.offset);
+    range.setEnd(to.node, to.offset);
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
@@ -415,6 +439,11 @@ export class WindowEditor extends WindowEditorBase {
   }
 
   protected elementOf(line: number): Element | undefined {
+    return this.lines[line]?.element;
+  }
+
+  /** The element a line's words sit in, which the page's own scopes read (`windowScopes.ts`). */
+  lineElement(line: number): Element | undefined {
     return this.lines[line]?.element;
   }
 

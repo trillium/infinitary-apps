@@ -20,7 +20,10 @@ import type { RangeUpdater } from "./core/updateSelections/RangeUpdater";
 import type { LanguageDefinitions } from "./languages/LanguageDefinitions";
 import { TargetPipelineRunner } from "./processTargets";
 import { MarkStageFactoryImpl } from "./processTargets/MarkStageFactoryImpl";
-import { ScopeHandlerFactoryImpl } from "./processTargets/modifiers/scopeHandlers";
+import {
+  type HostScopeHandlers,
+  ScopeHandlerFactoryImpl,
+} from "./processTargets/modifiers/scopeHandlers";
 import { ModifierStageFactoryImpl } from "./processTargets/ModifierStageFactoryImpl";
 
 /**
@@ -47,6 +50,7 @@ export async function runCommand(
   rangeUpdater: RangeUpdater,
   commandRunnerDecorators: CommandRunnerDecorator[],
   command: Command,
+  hostScopeHandlers?: HostScopeHandlers,
   // oxlint-disable-next-line typescript/no-redundant-type-constituents
 ): Promise<CommandResponse | unknown> {
   if (debug.active) {
@@ -70,6 +74,7 @@ export async function runCommand(
     readableHatMap,
     snippets,
     rangeUpdater,
+    hostScopeHandlers,
   );
 
   for (const decorator of commandRunnerDecorators) {
@@ -105,11 +110,12 @@ function createCommandRunner(
   readableHatMap: ReadOnlyHatMap,
   snippets: Snippets,
   rangeUpdater: RangeUpdater,
+  hostScopeHandlers: HostScopeHandlers | undefined,
 ): CommandRunner {
   const modifierStageFactory = new ModifierStageFactoryImpl(
     languageDefinitions,
     storedTargets,
-    new ScopeHandlerFactoryImpl(ide, languageDefinitions),
+    new ScopeHandlerFactoryImpl(ide, languageDefinitions, hostScopeHandlers),
   );
 
   const markStageFactory = new MarkStageFactoryImpl(

@@ -362,6 +362,184 @@ test("follow presses a button that is on, and refuses one that is off or gone", 
   expect(off.message).toContain("cannot be pressed");
 });
 
+/**
+ * Talon's "link" on a hat, as Cursorless's spoken forms write it ("link" is
+ * the scope type url): "follow link air" is followLink on this target.
+ */
+function linkOf(word: string) {
+  return {
+    ...hatOn(word),
+    modifiers: [{ type: "containingScope", scopeType: { type: "url" } }],
+  };
+}
+
+/** A person's presses of each link and button under `root`, by id; the page stays where it is. */
+function pressesUnder(root: HTMLElement): Map<string, number> {
+  const presses = new Map<string, number>();
+  for (const control of root.querySelectorAll<HTMLElement>("a, button")) {
+    presses.set(control.id, 0);
+    control.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (personsClick(event)) presses.set(control.id, (presses.get(control.id) ?? 0) + 1);
+    });
+  }
+  return presses;
+}
+
+/**
+ * Intent (FORK-863, the captain: "follow link air", where the link is the
+ * scope and air is the hat): "link" is the link or button the hat's word sits
+ * in, so a link that shows a name instead of its address is followed and taken
+ * whole, across the bold word inside it.
+ */
+test("follow link on a word of a link's name presses the link, and take link selects its whole name", async () => {
+  const root = mount(
+    `<p>Open <a id="report" href="#report">the <b>weekly</b> report</a> before the review.</p>`,
+  );
+  const presses = pressesUnder(root);
+  const follow = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "followLink", target: linkOf("weekly") })],
+    noCommands,
+  );
+  expect(follow.message).toBe("Done");
+  expect(presses.get("report")).toBe(1);
+  const take = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: linkOf("weekly") })],
+    noCommands,
+  );
+  expect(take.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toBe("the weekly report");
+});
+
+/** Intent (FORK-863's goal): "follow link" works for buttons and for an address with no dot, such as staging:8300. */
+test("follow link presses a button, and a link whose address has no dot", async () => {
+  const root = mount(
+    `<p><button id="approve" type="button">Approve build</button></p>` +
+      `<p>The preview runs at <a id="preview" href="http://staging:8300">staging:8300</a> today.</p>`,
+  );
+  const presses = pressesUnder(root);
+  for (const word of ["Approve", "staging"]) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [command({ name: "followLink", target: linkOf(word) })],
+      noCommands,
+    );
+    expect(answer.message, word).toBe("Done");
+  }
+  expect(Object.fromEntries(presses)).toEqual({ approve: 1, preview: 1 });
+});
+
+/**
+ * Intent (FORK-863's goal, "stay as close to Cursorless as possible"): an
+ * address written out keeps the link Cursorless's own pattern finds, inside a
+ * link, in the page's plain words and in a message box, as in VS Code.
+ */
+test("a written-out web address stays a link in a link, in plain words and in a message box", async () => {
+  const root = mount(
+    `<p>See <a id="site" href="https://alpha.dev/one">https://alpha.dev/one</a> now.</p>` +
+      `<p>Or read https://beta.dev/two later.</p>` +
+      `<textarea data-composer-field style="width:420px">go to https://gamma.dev/three today</textarea>`,
+  );
+  const presses = pressesUnder(root);
+  const follow = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "followLink", target: linkOf("alpha") })],
+    noCommands,
+  );
+  expect(follow.message).toBe("Done");
+  expect(presses.get("site")).toBe(1);
+  const plain = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: linkOf("beta") })],
+    noCommands,
+  );
+  expect(plain.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toBe("https://beta.dev/two");
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  const typed = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: linkOf("gamma") })],
+    noCommands,
+  );
+  expect(typed.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("https://gamma.dev/three");
+});
+
+/** Cursorless's "take file": the document of the editor the cursor is in, with no hat. */
+const takeFile = command({
+  name: "setSelection",
+  target: {
+    type: "primitive",
+    modifiers: [{ type: "containingScope", scopeType: { type: "document" } }],
+  },
+});
+
+/** Intent (FORK-863's goal): take file selected only the first of two paragraphs of the page. */
+test("take file selects every paragraph of the page", async () => {
+  mount(`<p>Alpha beta-gamma. Delta epsilon.</p><p>Zeta eta.</p>`);
+  const answer = await runCommandServerRequest("cursorless.command", [takeFile], noCommands);
+  expect(answer.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toMatch(
+    /^Alpha beta-gamma\. Delta epsilon\.\s+Zeta eta\.$/,
+  );
+});
+
+/**
+ * The page's lines are in reading order and its selection in the order of its
+ * nodes; the window lays some lists out last node first (`column-reverse`).
+ */
+test("take file selects every paragraph when the page draws them in the reverse of their order", async () => {
+  mount(
+    `<div style="display:flex;flex-direction:column-reverse"><p>Second paragraph.</p><p>First paragraph.</p></div>`,
+  );
+  const answer = await runCommandServerRequest("cursorless.command", [takeFile], noCommands);
+  expect(answer.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toMatch(/^Second paragraph\.\s+First paragraph\.$/);
+});
+
+/** Talon's "block" on a hat: Cursorless's paragraph scope around the hat's word. */
+function blockOf(word: string) {
+  return {
+    ...hatOn(word),
+    modifiers: [{ type: "containingScope", scopeType: { type: "paragraph" } }],
+  };
+}
+
+/**
+ * Intent (FORK-863's goal, take file): once a selection may span the page's
+ * lines, "block" must still be the one paragraph or bullet under the hat, as
+ * "take block" was reported to work; a message box keeps Cursorless's blank
+ * lines between paragraphs.
+ */
+test("take block selects the paragraph or bullet under the hat, and a message box's paragraph between blank lines", async () => {
+  const root = mount(
+    `<p>Alpha <b>beta</b> gamma.</p><ul><li>Delta epsilon.</li><li>Zeta <a href="#z">eta</a> theta.</li></ul>` +
+      `<textarea data-composer-field style="width:300px;height:120px">one two\nthree\n\nfour five</textarea>`,
+  );
+  for (const [word, block] of [
+    ["beta", "Alpha beta gamma."],
+    ["eta", "Zeta eta theta."],
+  ] as const) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [command({ name: "setSelection", target: blockOf(word) })],
+      noCommands,
+    );
+    expect(answer.message, word).toBe("Done");
+    expect(window.getSelection()?.toString(), word).toBe(block);
+  }
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: blockOf("five") })],
+    noCommands,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("four five");
+});
+
 const later = () => new Promise<void>((done) => setTimeout(done, 5));
 
 /** Talon's phrase-start signal as the door hands it over: the moment the phrase began. */

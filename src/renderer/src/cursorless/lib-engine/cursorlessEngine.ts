@@ -28,7 +28,10 @@ import { CustomSpokenFormGeneratorImpl } from "./generateSpokenForm/CustomSpoken
 import { KeyboardTargetUpdater } from "./KeyboardTargetUpdater";
 import type { LanguageDefinitions } from "./languages/LanguageDefinitions";
 import { LanguageDefinitionsImpl } from "./languages/LanguageDefinitions";
-import { ScopeHandlerFactoryImpl } from "./processTargets/modifiers/scopeHandlers";
+import {
+  type HostScopeHandlers,
+  ScopeHandlerFactoryImpl,
+} from "./processTargets/modifiers/scopeHandlers";
 import { ModifierStageFactoryImpl } from "./processTargets/ModifierStageFactoryImpl";
 import { runCommand } from "./runCommand";
 import { ScopeInfoProvider } from "./scopeProviders/ScopeInfoProvider";
@@ -46,6 +49,8 @@ export interface EngineProps {
   commandServerApi?: CommandServerApi;
   talonSpokenForms?: TalonSpokenForms;
   snippets?: Snippets;
+  /** Infinitary: the host's own scope handlers, asked before the engine's. */
+  scopeHandlers?: HostScopeHandlers;
 }
 
 export async function createCursorlessEngine({
@@ -56,6 +61,7 @@ export async function createCursorlessEngine({
   commandServerApi = new DisabledCommandServerApi(),
   talonSpokenForms = new DisabledTalonSpokenForms(),
   snippets = new DisabledSnippets(),
+  scopeHandlers,
 }: EngineProps): Promise<CursorlessEngine> {
   const injectedIde = new PassthroughIDE(ide);
 
@@ -126,6 +132,7 @@ export async function createCursorlessEngine({
       rangeUpdater,
       commandRunnerDecorators,
       command,
+      scopeHandlers,
     );
   };
 
@@ -153,6 +160,7 @@ export async function createCursorlessEngine({
       languageDefinitions,
       storedTargets,
       customSpokenFormGenerator,
+      scopeHandlers,
     ),
     customSpokenFormGenerator,
     storedTargets,
@@ -170,10 +178,12 @@ function createScopeProvider(
   languageDefinitions: LanguageDefinitions,
   storedTargets: StoredTargetMap,
   customSpokenFormGenerator: CustomSpokenFormGeneratorImpl,
+  scopeHandlers: HostScopeHandlers | undefined,
 ): ScopeProvider {
   const scopeHandlerFactory = new ScopeHandlerFactoryImpl(
     ide,
     languageDefinitions,
+    scopeHandlers,
   );
 
   const rangeProvider = new ScopeRangeProvider(

@@ -224,6 +224,7 @@ The ledger is empty when every row names a journey, which is the Phase 3 gate.
 | `task-files` | `testTaskFiles` | Phase 2 |
 | `cards-form` | `testCardForm` | Phase 1 |
 | `cards-media` | `testCardMediaAndBody` | Phase 1 |
+| `cards-read-aloud` | `testReadAloudLight` | Phase 1 |
 | `address` | `testJoinByAddress` | Phase 2 |
 | `pick` | `testMenuPickSurvivesAWorkspaceRedraw` | Phase 1 |
 | `cards-revise` | `testRevisionKeepsTheThreadShowing` | Phase 1 |

@@ -68,12 +68,14 @@ extension PhoneJourney {
     /// still, and a tap in the glide only stops it, as on any iPhone: a tap on a body line 5 s after a swipe moved no
     /// reading, since WebKit never made it a click. Each drag runs a quarter of the way in from the leading edge, clear of
     /// the jump-down button that stands centred at a thread's foot once it is scrolled up: a drag that starts on the
-    /// button presses it and scrolls nothing.
+    /// button presses it and scrolls nothing. A scroller's pan starts only once the finger has gone 10 points and moves
+    /// the content by the rest, so the finger goes 10 points further than `distance`: a drag asked for 381 points moved
+    /// a card 371, and one asked for 10 moved it not at all.
     private func slowDrag(_ scroller: XCUIElement, by distance: CGFloat) {
-        let room = phoneCardReadingBounds(scroller, app: app)
+        let room = phoneCardReadingBounds(scroller, app: app), travel = distance + (distance < 0 ? -10 : 10)
         let start = app.coordinate(withNormalizedOffset: .zero)
-            .withOffset(CGVector(dx: room.minX + room.width / 4, dy: room.midY + distance / 2))
-        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)), withVelocity: .slow,
+            .withOffset(CGVector(dx: room.minX + room.width / 4, dy: room.midY + travel / 2))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -travel)), withVelocity: .slow,
                     thenHoldForDuration: 0.3)
     }
 

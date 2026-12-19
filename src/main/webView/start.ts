@@ -7,6 +7,7 @@ import { readHostLog } from "@core/logLinks/hostLog";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
+import { ownBuildContents } from "../buildContents";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
@@ -14,6 +15,7 @@ import type { Shell } from "../shell";
 import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
+import { TailnetName } from "./tailnetName";
 import {
   startWebView,
   type WebView,
@@ -58,6 +60,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
       return { ok: true };
     },
     "inf:update:unsent": none({ ok: true }),
+    "inf:app:build-contents": () => ownBuildContents(),
     "inf:keyboard:keymap": () => shell.keymap.current(),
     "inf:keyboard:reminders": () => keyReminders.current(),
     "inf:keyboard:panels": (args) => shell.keymap.setPanels(args[0] as never),
@@ -77,7 +80,8 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     },
   };
   const logPage: WebViewLogPage = {
-    open: (key) => shell.core()?.services.logLinks.open(key) ?? null,
+    open: (key) => shell.core()?.services.logs.links.open(key) ?? null,
+    swap: (pass) => shell.core()?.services.logs.passes.swap(pass) ?? null,
     conversation: async (query) => {
       const observe = shell.core()?.services.observe;
       return observe?.enabled ? readConversation(observe, query) : null;
@@ -123,6 +127,7 @@ export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
     file: join(options.dataDir, "web-view.json"),
     launchSetting: webViewAsked(asked) ? asked : undefined,
     start: (setting) => begin(options, setting),
+    tailnetName: new TailnetName(),
     log: (line) => console.info(`[infinitary] ${line}`),
   });
 }

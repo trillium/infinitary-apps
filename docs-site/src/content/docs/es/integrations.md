@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "fbc2776fcabd6154"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -424,7 +424,7 @@ Desactívalo, y el comando responde con un error mientras las notas guardadas se
 
 Un programa que habla MCP puede usar Infinitary a través del comando: añade `infinitary-axi mcp --as <name>` a su configuración de MCP, con un nombre corto que elijas.
 Su primera llamada muestra una tarjeta que pregunta si lo permites.
-La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas, ver qué tarjeta muestra cada pantalla y ejecutar los comandos de Infinitary en tus pantallas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
+La tarjeta enumera lo que puede hacer, que es leer, notas, hablar con tu primer oficial, responder tarjetas, ejecutar tareas, ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas y ejecutar los comandos de Infinitary en tus pantallas, y cada consentimiento que puede pulsar, como fusionar o descartar una tarea.
 Cada uno aparece marcado como lo pidió el programa, y lo marcas o lo desmarcas antes de **Permitir**.
 Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene rechazado hasta que lo quites.
 
@@ -449,7 +449,15 @@ Las marcas se guardan en `connector/connector.json`, en la carpeta de datos de I
 Los programas que se conectan con el mismo nombre comparten sus marcas, así que da a cada programa un nombre propio.
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
+También puede pedir las pantallas de una computadora o un teléfono por su nombre y, si puede leer tarjetas, la tarjeta completa que está al frente, en una sola solicitud.
+También puede hacer más grande o más pequeño todo lo que hay en la ventana de Infinitary en una de tus computadoras, incluidas las palabras de las tarjetas, como hace **Tamaño** en Configuración, Apariencia, para que puedas decirle que las palabras son demasiado pequeñas para leerlas.
+Nombra la computadora y pide 80, 90, 100, 110, 125 o 150 %, o un paso más grande o más pequeño.
+**Let programs zoom your windows**, en **Servicios conectados**, impide que cualquier programa lo haga; está activado hasta que lo desactives.
+Un iPhone o iPad mantiene su propio Tamaño del texto, así que ningún programa lo cambia.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
+Un programa con permiso para ver tus pantallas y leer tus tarjetas también puede tomar una imagen de una ventana tal como se ve en este momento, en esta computadora o en una ventana de Mac vinculada.
+El programa mira la imagen por sí mismo o la envía con sus palabras a tu primer oficial o al tripulante de una tarea.
+Un iPhone o un iPad todavía no puede tomarla.
 Un programa con permiso para ejecutar los comandos de Infinitary ejecuta cualquier comando de la búsqueda de comandos en una pantalla que nombra, como lo haría pulsar la tecla del comando allí.
 Un comando que pulsa un botón de una tarjeta, como una opción numerada, solo se ejecuta para un programa que también puede responder tarjetas, y comprueba los mismos consentimientos que sus otras pulsaciones.
 

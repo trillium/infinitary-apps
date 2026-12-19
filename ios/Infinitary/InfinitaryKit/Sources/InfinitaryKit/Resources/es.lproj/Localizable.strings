@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "Escribir o cambiar una automatización";
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
 "panelChangeChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "Presupuesto de gasto de %1$@";
 "settingsBudgetWeek" = "Semana";
 "settingsBudgetWindow" = "Presupuesto";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "Modo preguntar antes";
 "settingsClaudePolicyAutoMode" = "Modo automático";
 "settingsClaudePolicyCrew" = "Tripulantes de Claude";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "Dejar notas en la bandeja de entrada";
 "settingsConnectorAbilityRead" = "Leer tus tarjetas, tareas y conversación";
 "settingsConnectorAbilityRun" = "Iniciar, detener y poner en cola tareas";
-"settingsConnectorAbilityScreens" = "Ver qué tarjeta muestra cada pantalla y traer una al frente";
+"settingsConnectorAbilityScreens" = "Ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas, traer una tarjeta al frente y ampliar o reducir una ventana";
 "settingsConnectorAbilityTalk" = "Hablar con tu primer oficial y tu tripulación";
 "settingsConnectorAnswerBase" = "Dirección pública que llega a este ordenador, si tienes una";
 "settingsConnectorAnswerCopied" = "Enlace copiado";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "Reanudar";
 "settingsConnectorTitle" = "Servicios conectados";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.";
 "settingsControllingCarriedOn" = "%1$@ tiene ahora una sola fila para esta computadora, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.";
 "settingsControllingJoined" = "se unió %2$@ · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "Aún no hay enlaces de log.";
 "settingsLogLinksRead" = "Última lectura %1$@";
 "settingsLogLinksTitle" = "Enlaces de log";
-"settingsLogLinksWebViewOff" = "Activa la vista web en Configuración → General para crear un enlace de log.";
+"settingsLogLinksWebViewOff" = "Activa la vista web en Configuración → General para abrir el log o crear un enlace de log.";
 "settingsLogPageEmpty" = "Aún no hay nada que mostrar.";
 "settingsLogPageFilter" = "Filtro";
 "settingsLogPageKeys" = "Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "Herramienta";
 "settingsLogPageKindUser" = "Tú";
 "settingsLogPageLive" = "En vivo";
-"settingsLogPageNeedsLink" = "Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.";
+"settingsLogPageNeedsLink" = "Esta página necesita un enlace de log. Pídele a tu primer oficial que abra el log en este dispositivo, o crea un enlace en Infinitary, en Configuración → Integraciones → Enlaces de log.";
 "settingsLogPageNoConversation" = "No se pudo leer la conversación. Puede que esta versión no la ofrezca.";
 "settingsLogPageNoFile" = "Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.";
 "settingsLogPageOffline" = "Sin conexión";
 "settingsLogPageOlder" = "Mostrar entradas anteriores";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversación";
 "settingsLogPageTabHost" = "Log del equipo";
 "settingsLogPageTiming" = "Mostrar líneas de tiempo";

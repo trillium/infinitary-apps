@@ -3776,6 +3776,7 @@
     <string name="panelChangeAutomationEdit">Escrever ou alterar uma automação</string>
     <string name="panelChangeAutomationPauseAll">Pausar todas as automações</string>
     <string name="panelChangeAutomationState">Pausar ou retomar uma automação</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Tamanho dos cartões</string>
     <string name="panelChangeChoiceLeavesAtOnce">Ir para o próximo cartão assim que você escolher</string>
     <string name="panelChangeCopyStop">Parar de manter uma cópia em outro computador</string>
@@ -6079,6 +6080,14 @@
     <string name="settingsBudgetTitle">Orçamento de gastos de %1$s</string>
     <string name="settingsBudgetWeek">Semana</string>
     <string name="settingsBudgetWindow">Orçamento</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">Modo perguntar antes</string>
     <string name="settingsClaudePolicyAutoMode">Modo automático</string>
     <string name="settingsClaudePolicyCrew">Tripulantes no Claude</string>
@@ -6144,7 +6153,7 @@
     <string name="settingsConnectorAbilityNotes">Deixar notas na caixa de entrada</string>
     <string name="settingsConnectorAbilityRead">Ler seus cartões, tarefas e conversa</string>
     <string name="settingsConnectorAbilityRun">Iniciar, parar e enfileirar tarefas</string>
-    <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra e trazer um para a frente</string>
+    <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela</string>
     <string name="settingsConnectorAbilityTalk">Falar com seu imediato e sua tripulação</string>
     <string name="settingsConnectorAnswerBase">Endereço público que chega a este computador, se houver</string>
     <string name="settingsConnectorAnswerCopied">Link copiado</string>
@@ -6204,6 +6213,8 @@
     <string name="settingsConnectorResume">Retomar</string>
     <string name="settingsConnectorTitle">Serviços conectados</string>
     <string name="settingsConnectorWaiting">Esperando sua resposta no cartão</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s está fora de alcance, então ele continua listando este computador até você removê-lo lá.</string>
     <string name="settingsControllingCarriedOn">%1$s agora mantém uma só linha para este computador, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.</string>
     <string name="settingsControllingJoined">entrou %2$s · %1$s</string>
@@ -7385,7 +7396,7 @@
     <string name="settingsLogLinksNone">Ainda não há links de log.</string>
     <string name="settingsLogLinksRead">Última leitura %1$s</string>
     <string name="settingsLogLinksTitle">Links de log</string>
-    <string name="settingsLogLinksWebViewOff">Ative a visualização web em Ajustes → Geral para criar um link de log.</string>
+    <string name="settingsLogLinksWebViewOff">Ative a visualização web em Ajustes → Geral para abrir o log ou criar um link de log.</string>
     <string name="settingsLogPageEmpty">Nada para mostrar ainda.</string>
     <string name="settingsLogPageFilter">Filtro</string>
     <string name="settingsLogPageKeys">Teclas: 1 conversa, 2 log do host, / filtro, End mais recente</string>
@@ -7397,11 +7408,12 @@
     <string name="settingsLogPageKindTool">Ferramenta</string>
     <string name="settingsLogPageKindUser">Você</string>
     <string name="settingsLogPageLive">Ao vivo</string>
-    <string name="settingsLogPageNeedsLink">Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.</string>
+    <string name="settingsLogPageNeedsLink">Esta página precisa de um link de log. Peça ao seu imediato para abrir o log neste dispositivo ou crie um link no Infinitary, em Ajustes → Integrações → Links de log.</string>
     <string name="settingsLogPageNoConversation">Não foi possível ler a conversa. Esta versão pode não oferecê-la.</string>
     <string name="settingsLogPageNoFile">Esta execução não grava arquivo de log. A saída vai para o terminal que a iniciou ou para o log de serviço do sistema.</string>
     <string name="settingsLogPageOffline">Offline</string>
     <string name="settingsLogPageOlder">Mostrar entradas mais antigas</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Conversa</string>
     <string name="settingsLogPageTabHost">Log do host</string>
     <string name="settingsLogPageTiming">Mostrar linhas de tempo</string>

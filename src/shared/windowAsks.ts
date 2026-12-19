@@ -6,7 +6,8 @@ import { z } from "zod";
  * update and the key reminder are each computer's own, so a change the
  * captain asks for on a Mac that controls this one, or a key reminder on
  * any computer, is asked of that computer's window over its connection, and
- * the window answers it as its own Settings would.
+ * the window answers it as its own Settings would. A panel pressed in that
+ * window and a connected program's `zoom` ask its look the same way.
  */
 export const WINDOW_CHANNELS = [
   "inf:settings:appearance:get",
@@ -21,6 +22,7 @@ export const WINDOW_CHANNELS = [
   "inf:window:run",
   "inf:window:commands",
   "inf:window:open",
+  "inf:window:picture",
   "inf:devices:local-tailscale:get",
   "inf:devices:local-tailscale:set",
   "inf:devices:local-tailscale:logout",
@@ -41,6 +43,7 @@ export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
   "inf:devices:local-tailscale:logout",
   "inf:devices:reach",
   "inf:window:open",
+  "inf:window:picture",
 ]);
 
 /** The live frame that carries one ask to the window of one computer. */

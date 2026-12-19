@@ -143,6 +143,7 @@ export class LocalWindow {
                 if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
                 return options.windowRuns(askOf(asked, args));
               }
+              if (asked === "inf:window:picture") return this.screens.picture(args);
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
               return answerKeyReminders(options.keyReminders?.(), asked, args);
             },

@@ -66,6 +66,10 @@ describe("isObserveEnabled", () => {
   it("is on for a packaged fork build, stable or alpha, and off for the upstream stable it stands on", () => {
     expect(isObserveEnabled({ packaged: true, version: "0.8.18-fork.5" })).toBe(true);
     expect(isObserveEnabled({ packaged: true, version: "0.8.18-alpha.2.fork.3" })).toBe(true);
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18+20261218.1430" })).toBe(true);
+    expect(isObserveEnabled({ packaged: true, version: "0.8.18-alpha.2+20261218.1430" })).toBe(
+      true,
+    );
     expect(isObserveEnabled({ packaged: true, version: "0.8.18" })).toBe(false);
     expect(isObserveEnabled({ packaged: true, version: "0.8.18-fork" })).toBe(false);
   });

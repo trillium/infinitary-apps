@@ -1,7 +1,7 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c`
 - Upstream change: none
 - Present in the tree: `scripts/limits-fork.ts`
 
@@ -10,6 +10,8 @@
 Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate test lists only test files.
 
 `pnpm check:changed` runs its release-notes step again when the branch's commits are not the ones its kept pass read: its pass keeps the commit HEAD was at as a second parent, so a pass that came before the branch's first commit no longer stands for the commit of the same files.
+
+`docs/testing.md`'s latency check names a run by hand on a quiet Mac that draws on its own graphics card as the way to grade it, and says a `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine; the check's skip reason names the same run by hand.
 
 Under a Node that bundles OpenSSL 4 or newer, the test workers start with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`, so a TLS server lists OpenSSL 3.5's client-certificate signature algorithms and a Mac's own curl can join the tests' home. Node 24, which CI runs, gets no argument.
 
@@ -34,6 +36,8 @@ In phone run 48783585962 backboardd logged the app's new deferring rules, routin
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
+The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
+
 Node 26 bundles OpenSSL 4, whose TLS server lists 33 client-certificate signature algorithms. A Mac's LibreSSL 3.3.6 curl refuses more than 32 with a decode error, so `cardAdds.test.ts` and about 100 TLS and remote-login tests failed on a Mac under Node 26 while passing under Node 24.
 
 ## Where it lives
@@ -49,6 +53,8 @@ tests/helpers/phoneKeyboard.ts (PhoneKeyRegistrations), tests/phone-keyboard.tes
 vitest.config.ts (isolatedUnit, the pure project's exclude), tests/helpers/pureProject.ts, tests/shared-module-mocks.test.ts, docs/test-cohorts.md
 
 tests/helpers/certificateRequest.cnf, vitest.config.ts (`certificateRequest` and `execArgv`), docs/test-cohorts.md, release-notes/changes/test-workers-certificate-request-list.json
+
+docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip reason), release-notes/changes/latency-check-graded-by-hand.json
 
 ## Checked against upstream
 
@@ -66,6 +72,8 @@ Upstream main cffdf54592 has no `execArgv` or OpenSSL configuration in its vites
 
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
+Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
+
 ## For the merge
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
@@ -79,3 +87,5 @@ Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certif
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
+
+Keep the latency check's run by hand in docs/testing.md and its skip reason through a conflict there, unless upstream's change gives the check a Mac runner that draws on its own graphics card.

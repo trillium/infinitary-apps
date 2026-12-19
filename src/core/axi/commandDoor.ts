@@ -649,8 +649,12 @@ export function bindConnector(core: {
   dispatch: CoreDispatch;
   services: { connector?: Connector };
 }): void {
-  core.services.connector?.bind((name, args) =>
-    core.dispatch(name as CoreInvokeChannel, args as never, { kind: "captain" }),
+  // A window's own setting carries the actor a panel's change there does, so the catalog checks it alike.
+  core.services.connector?.bind((name, args, window) =>
+    core.dispatch(name as CoreInvokeChannel, args as never, {
+      kind: "captain",
+      ...(window ? { window } : {}),
+    }),
   );
 }
 

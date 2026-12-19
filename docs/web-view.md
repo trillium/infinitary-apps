@@ -168,24 +168,42 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## The log page
 
-`/log` on the same listener shows the first mate's conversation and the host log to a device the person has made a log link for, so the fork's own log reads in a browser (`docs/dev-observe.md`).
-It answers only while the web view is on, behind the same peer, Host and Origin checks as every other route, and takes `GET` only (`405` otherwise).
+`/log` on the same listener shows the first mate's conversation and the host log to a device whose browser holds a log link, so the fork's own log reads in a browser (`docs/dev-observe.md`).
+It answers only while the web view is on, behind the same peer, Host and Origin checks as every other route.
+The page and its reads take `GET` only, and the swap of a pass `POST` only (`405` otherwise).
 
 - **The link.**
   Settings, Integrations, Log links lists each device with when its link was made and last read, and **End link**; **New log link** names a device (40 characters at most) and copies `http://<computer>:<port>/log#key=<key>` once.
   The computer that keeps the links builds the whole address from its own web view (`HostCapabilities.webViewPage`, `changeLogLinks`), so a link made from any window, a paired view or a home window showing another kept first mate opens on the computer that holds it; with that web view off the section says so and makes no link.
-  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
-  A link comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
+  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times, the id of the paired device whose browser took it from a pass, and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
+  A link copied by hand comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
+- **Opened for the person.**
+  Nobody has to make or copy a link: asked in the person's own words, the first mate's `open-log` (`src/shared/logActions.ts`) opens the log in the browser of the computer they name, or of the one they spoke from, and that browser takes a link of its own.
+  - The address it is handed carries a one-time pass, `http://<computer>:<port>/log#open=<pass>` (`LogPasses`, `src/core/logLinks/passes.ts`).
+    A pass is 192 random bits, works once, for 5 minutes, and lives only in the run's memory by its digest.
+    The page takes it out of the address bar and swaps it at `POST /log/api/open` for a key, which makes the link at that moment, so an address no browser opened leaves no link.
+    It swaps even behind another tab, and reads once, so the list shows the device has read the log.
+  - On the person's words the window on that computer is asked to open the address (`openLogOnWords`, `src/core/logLinks/openLog.ts`), and the act counts only when a browser swapped the pass within 20 seconds; otherwise the pass ends and the card below goes up.
+    The window opens a plain http address only when it is this page's, on a tailnet host, with a pass (`isLogPassAddress`).
+  - A phone opens a page only from a press in its own app, so for one, with no window open on that computer, or with no words cited, a card goes up with **Open the log** (`open-card-page` with the argument `log`).
+    Its press answers the pressing view alone with the address, for that device's browser, and is refused while the web view is off with the card left up.
+    Pressed by the person's words (`card-press`), it opens on the computer they were typed on, whose browser takes the link; typed on a phone they are refused, with the card left up for a press there.
+  - A device opened again replaces the link it had; a link made by hand, or one a web view page's browser took, replaces none.
+  - The pass and the key are in no card, tool answer, Activity line or saved operation.
+- **Its name.**
+  A browser keeps the key for one address, so the address handed out, by hand or with a pass, names the computer as a person types it: the short name MagicDNS gives its tailnet address, once a lookup shows that name leads back to it (`TailnetName`, `src/main/webView/tailnetName.ts`), else the address in numbers.
+  The name is looked up as the web view starts to listen, so the first address handed out carries it, and a later lookup with no answer keeps the name already found.
 - **The page.**
   `/log` is a static page (`src/renderer/src/logPage`, built as `log.html`) with Conversation and Host log tabs, a filter, the newest line at the bottom and a Live dot; keys `1`, `2`, `/` and `End`.
   It keeps the key in that browser's local storage, removes it from the address bar and sends it only as `Authorization: Bearer <key>`; a `401` makes it forget the key.
+  A pass that was used or ran out leaves a key already kept in use, and with none kept the page says how to open the log again.
 - **The reads.**
   `/log/api/conversation` (`before` cursor, `limit` up to 500, 200 by default) answers the newest entries of the first mate's conversation through `ObserveService`'s detail read, with its parsers and redaction, polled every 2 seconds while the tab is visible; the page redraws its rows only when an answer differs from what it shows, so a selection or a find-in-page highlight stays.
   `/log/api/host` (`lines` up to 5,000, `timing` 0 or 1) reads the end of the run's log, at most 2 MiB: the file the login agent names, else the session agent's, else the data folder's `run.log` (`runLogFile`).
   When there is no file, or it cannot be read, the answer says so as a typed note (`no-file`, `unreadable`) and the page draws it in the browser's language.
   Lines are cut at 2,000 characters, `[ticker]` timing lines are hidden unless `timing=1`, and each goes through `redactObserveText` and `redactLogText`.
 - **Refusals.**
-  No key, a wrong key and an ended key all get the same `401`; no response sets a CORS header, and every response is `Cache-Control: no-store`.
+  No key, a wrong key, an ended key and a pass that no longer works all get the same `401`; no response sets a CORS header, and every response is `Cache-Control: no-store`.
 - The redaction hides credentials and the system prompt and keeps the person's own words, card text, task titles and paths, so a link is the privacy boundary: make one only for a device that may read all of it.
   The page never touches Tailscale Serve or Funnel; it is reachable where the web view is.
 

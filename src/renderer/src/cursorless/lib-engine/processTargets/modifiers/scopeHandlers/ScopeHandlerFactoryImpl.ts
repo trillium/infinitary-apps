@@ -36,6 +36,17 @@ import { TokenScopeHandler } from "./TokenScopeHandler";
 import { WordScopeHandler } from "./WordScopeHandler/WordScopeHandler";
 
 /**
+ * Infinitary: scope handlers the host gives for its own editors, asked before
+ * the engine's own; undefined leaves the scope type to the engine. The window
+ * gives its "link" and "block" this way (`src/renderer/src/hats/windowScopes.ts`).
+ */
+export type HostScopeHandlers = (
+  scopeType: ScopeType | ComplexScopeType,
+  languageId: string,
+  scopeHandlerFactory: ScopeHandlerFactory,
+) => ScopeHandler | undefined;
+
+/**
  * Returns a scope handler for the given scope type and language id, or
  * undefined if the given scope type / language id combination is not supported.
  *
@@ -49,6 +60,7 @@ export class ScopeHandlerFactoryImpl implements ScopeHandlerFactory {
   constructor(
     private ide: IDE,
     private languageDefinitions: LanguageDefinitions,
+    private hostScopeHandlers?: HostScopeHandlers,
   ) {
     this.maybeCreate = this.maybeCreate.bind(this);
     this.create = this.create.bind(this);
@@ -58,6 +70,11 @@ export class ScopeHandlerFactoryImpl implements ScopeHandlerFactory {
     scopeType: ScopeType | ComplexScopeType,
     languageId: string,
   ): ScopeHandler | undefined {
+    const hosted = this.hostScopeHandlers?.(scopeType, languageId, this);
+    if (hosted != null) {
+      return hosted;
+    }
+
     switch (scopeType.type) {
       case "character":
         return new CharacterScopeHandler(this.ide, this, scopeType, languageId);

@@ -22,6 +22,10 @@ Changes from upstream, each only to run here:
 - `lib-engine/core/HatTokenMapImpl.ts` has `setTokenHats`, which takes the
   hats the window drew in place of the engine's own allocation
   (`src/renderer/src/hats/hatAllocator.ts`).
+- `lib-engine/cursorlessEngine.ts`, `lib-engine/runCommand.ts` and
+  `ScopeHandlerFactoryImpl.ts` take `scopeHandlers`, the host's own scope
+  handlers, asked before the engine's: the window's "link" and "block" come
+  from the page's elements (`src/renderer/src/hats/windowScopes.ts`).
 - `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
   files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
 

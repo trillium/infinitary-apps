@@ -3776,6 +3776,7 @@
     <string name="panelChangeAutomationEdit">Écrire ou modifier une automatisation</string>
     <string name="panelChangeAutomationPauseAll">Mettre en pause toutes les automatisations</string>
     <string name="panelChangeAutomationState">Mettre en pause ou reprendre une automatisation</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
     <string name="panelChangeChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
@@ -6079,6 +6080,14 @@
     <string name="settingsBudgetTitle">Budget de dépenses pour %1$s</string>
     <string name="settingsBudgetWeek">Semaine</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">Mode demander d’abord</string>
     <string name="settingsClaudePolicyAutoMode">Mode automatique</string>
     <string name="settingsClaudePolicyCrew">Équipiers Claude</string>
@@ -6144,7 +6153,7 @@
     <string name="settingsConnectorAbilityNotes">Déposer des notes dans la boîte de réception</string>
     <string name="settingsConnectorAbilityRead">Lire vos cartes, tâches et conversation</string>
     <string name="settingsConnectorAbilityRun">Démarrer, arrêter et mettre des tâches en file</string>
-    <string name="settingsConnectorAbilityScreens">Voir quelle carte chaque écran affiche et en mettre une au premier plan</string>
+    <string name="settingsConnectorAbilityScreens">Voir quelle carte chaque écran affiche, prendre des images de vos fenêtres, mettre une carte au premier plan et agrandir ou réduire une fenêtre</string>
     <string name="settingsConnectorAbilityTalk">Parler à votre second et à votre équipage</string>
     <string name="settingsConnectorAnswerBase">Adresse publique qui atteint cet ordinateur, si vous en avez une</string>
     <string name="settingsConnectorAnswerCopied">Lien copié</string>
@@ -6204,6 +6213,8 @@
     <string name="settingsConnectorResume">Reprendre</string>
     <string name="settingsConnectorTitle">Services connectés</string>
     <string name="settingsConnectorWaiting">En attente de votre réponse sur sa carte</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s est hors de portée, il liste donc cet ordinateur jusqu’à ce que vous le retiriez là-bas.</string>
     <string name="settingsControllingCarriedOn">%1$s garde désormais une seule ligne pour cet ordinateur, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n\'a changé ici.</string>
     <string name="settingsControllingJoined">a rejoint %2$s · %1$s</string>
@@ -7385,7 +7396,7 @@
     <string name="settingsLogLinksNone">Aucun lien de journal pour l\'instant.</string>
     <string name="settingsLogLinksRead">Dernière lecture %1$s</string>
     <string name="settingsLogLinksTitle">Liens de journal</string>
-    <string name="settingsLogLinksWebViewOff">Activez la vue web dans Réglages → Général pour créer un lien de journal.</string>
+    <string name="settingsLogLinksWebViewOff">Activez la vue web dans Réglages → Général pour ouvrir le journal ou créer un lien de journal.</string>
     <string name="settingsLogPageEmpty">Rien à afficher pour l\'instant.</string>
     <string name="settingsLogPageFilter">Filtre</string>
     <string name="settingsLogPageKeys">Touches : 1 conversation, 2 journal de l\'hôte, / filtre, End le plus récent</string>
@@ -7397,11 +7408,12 @@
     <string name="settingsLogPageKindTool">Outil</string>
     <string name="settingsLogPageKindUser">Vous</string>
     <string name="settingsLogPageLive">En direct</string>
-    <string name="settingsLogPageNeedsLink">Cette page a besoin d\'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.</string>
+    <string name="settingsLogPageNeedsLink">Cette page a besoin d\'un lien de journal. Demandez à votre second d\'ouvrir le journal sur cet appareil, ou créez un lien dans Infinitary, sous Réglages → Intégrations → Liens de journal.</string>
     <string name="settingsLogPageNoConversation">La conversation n\'a pas pu être lue. Cette version ne la propose peut-être pas.</string>
     <string name="settingsLogPageNoFile">Cette exécution n\'écrit aucun fichier de journal. Sa sortie va au terminal qui l\'a lancée ou au journal de service du système.</string>
     <string name="settingsLogPageOffline">Hors ligne</string>
     <string name="settingsLogPageOlder">Afficher les entrées plus anciennes</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Conversation</string>
     <string name="settingsLogPageTabHost">Journal de l\'hôte</string>
     <string name="settingsLogPageTiming">Afficher les lignes de minutage</string>

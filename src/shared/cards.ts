@@ -1180,6 +1180,9 @@ export const shellEffectSchema = z.object({
    * `card-page`: the address of a curated card page, for this device's browser
    * to open (docs/card-pages.md; the contract change `card-pages`). It carries
    * the page's key, so only the press of Open the page is ever answered with it.
+   * The log's address, with its one-time pass, goes the same way to the press
+   * of Open the log, and to the one window the captain's words open it in
+   * (docs/web-view.md, "The log page").
    */
   cardPage: z.object({ address: z.string().min(1).max(2048) }).optional(),
   /**
@@ -1461,6 +1464,14 @@ export const cardActionPayloadSchema = z.strictObject({
   carried: choiceCarriedRecordSchema.optional(),
   /** The app's automatic choice: the Decision cards value, whose it was and the repository (docs/fleet.md). */
   automatic: automaticChoiceRecordSchema.optional(),
+  /** A press the first mate made on the captain's typed words: where they were cited, the ask they belong to and the screen they came from. */
+  fromWords: z
+    .strictObject({
+      from: z.string().max(200),
+      askId: z.string().max(200).optional(),
+      screen: z.string().max(200),
+    })
+    .optional(),
 });
 
 /**

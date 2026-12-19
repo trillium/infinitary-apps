@@ -19,7 +19,11 @@ import { focusOn, pressWindowKey } from "./windowKeys";
  * are real window keys, so no Talon is needed.
  */
 
-/** Two cards on disposable data: one with an Approve button and one with a Merge button, which names a merge effect that has no task to merge. */
+/**
+ * Three cards on disposable data: one with an Approve button, one with a Merge
+ * button, which names a merge effect that has no task to merge, and one whose
+ * button's label is two words.
+ */
 function seedCards(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {
@@ -40,6 +44,14 @@ function seedCards(userDataDir: string): void {
       body: "<p>Merge the change?</p>",
       actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
       priority: 20,
+    } as never);
+    cards.upsert({
+      ...base,
+      id: "card-door-link",
+      title: "Ready to publish",
+      body: "<p>Send it now?</p>",
+      actions: [{ id: "publish", label: "Publish changelog", variant: "primary", default: true }],
+      priority: 10,
     } as never);
   } finally {
     db.close();
@@ -294,6 +306,141 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
           .toBe(label.toLowerCase());
       });
     }
+
+    /** Talon's "link" on a hat: Cursorless's url scope around the hat's word. */
+    const linkOn = (hat: { style: string; char: string }) => ({
+      type: "primitive",
+      mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+      modifiers: [{ type: "containingScope", scopeType: { type: "url" } }],
+    });
+
+    // FORK-863, the captain: "follow link air", where the link is the scope and air is the hat.
+    await test.step("follow link on a word of a link or button presses it, and take link selects its whole name", async () => {
+      await page.evaluate(() => {
+        const panel = document.createElement("div");
+        panel.id = "talon-door-links";
+        panel.style.cssText =
+          "position:fixed;top:80px;left:80px;z-index:50;width:480px;padding:8px;background:var(--bg-1)";
+        panel.innerHTML =
+          `<p>Open <a id="weekly" data-presses="0" href="#weekly">the <b>weekly</b> report</a> before the review.</p>` +
+          `<p>The preview runs at <a id="preview" data-presses="0" href="http://staging:8300">staging:8300</a> today.</p>`;
+        for (const link of panel.querySelectorAll<HTMLElement>("[data-presses]")) {
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+            link.dataset.presses = String(Number(link.dataset.presses) + 1);
+          });
+        }
+        document.body.append(panel);
+      });
+      for (const [word, id] of [
+        ["weekly", "#weekly"],
+        ["staging", "#preview"],
+      ] as const) {
+        const answer = await ask("cursorless.command", [
+          {
+            version: 7,
+            spokenForm: `follow link ${word}`,
+            usePrePhraseSnapshot: false,
+            action: { name: "followLink", target: linkOn(await hatOver(page, word)) },
+          },
+        ]);
+        expect(answer.error, word).toBeNull();
+        await expect(page.locator(id)).toHaveAttribute("data-presses", "1");
+      }
+      const take = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take link weekly",
+          usePrePhraseSnapshot: false,
+          action: { name: "setSelection", target: linkOn(await hatOver(page, "weekly")) },
+        },
+      ]);
+      expect(take.error).toBeNull();
+      expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+        "the weekly report",
+      );
+    });
+
+    await test.step("take block on a word of a link selects the paragraph it sits in, across the link", async () => {
+      const weekly = await hatOver(page, "weekly");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take block weekly",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: weekly.style, character: weekly.char },
+              modifiers: [{ type: "containingScope", scopeType: { type: "paragraph" } }],
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+        "Open the weekly report before the review.",
+      );
+    });
+
+    await test.step("take file with a page button focused selects the page's paragraphs, not only the first", async () => {
+      await page.evaluate(() => {
+        const button = document.createElement("button");
+        button.id = "talon-door-focus";
+        button.textContent = "Focus";
+        document.querySelector("#talon-door-links")?.append(button);
+        button.focus();
+      });
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take file",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              modifiers: [{ type: "containingScope", scopeType: { type: "document" } }],
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      const selected = await page.evaluate(() => window.getSelection()?.toString() ?? "");
+      expect(selected).toContain("the weekly report before the review.");
+      expect(selected).toContain("staging:8300 today.");
+      await page.evaluate(() => {
+        window.getSelection()?.removeAllRanges();
+        document.querySelector("#talon-door-links")?.remove();
+      });
+    });
+
+    await test.step("follow link on a word of a card's two-word button presses it", async () => {
+      await showCard(page, "Ready to publish");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "follow link changelog",
+          usePrePhraseSnapshot: false,
+          action: { name: "followLink", target: linkOn(await hatOver(page, "changelog")) },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          readSavedData(
+            userDataDir,
+            (db) =>
+              db
+                .prepare<[string], { chosen_action: string | null }>(
+                  "SELECT chosen_action FROM cards WHERE id = ?",
+                )
+                .get("card-door-link")?.chosen_action ?? null,
+          ),
+        )
+        .toBe("publish");
+    });
 
     await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {
       await focusOn(promptInput(page));

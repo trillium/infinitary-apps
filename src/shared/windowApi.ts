@@ -19,6 +19,7 @@ import type {
 } from "./automation";
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
+import type { BuildContents } from "./buildContents";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -66,6 +67,7 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { ConnectorTick } from "./connector";
+import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -1305,6 +1307,8 @@ export type FirstmateApi = {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
+    /** What this computer's build adds to its upstream version, newest first; null where it says nothing (docs/alpha.md, "Fork versions"). */
+    buildContents: () => Promise<BuildContents | null>;
   };
   /** Cards shared as links (docs/card-links.md): the first mate's computer builds, seals and sends each copy. */
   cardLinks: {
@@ -1635,6 +1639,9 @@ export type FirstmateApi = {
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
+    /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
+    connectorZoom: () => Promise<ConnectorZoom>;
+    setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (
       name: string,

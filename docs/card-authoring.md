@@ -77,6 +77,7 @@ An `emit_card` action is `{ id, label }` plus optional flags (`cardActionSchema`
 - `effect` says what the host does on the click (captain ruling D2).
   The host dispatches on the effect and on nothing else - an action id is a name, and no id has semantics of its own.
   An action with no effect is a reply: the click returns to its author as the user's choice.
+- A declared action is pressed by the captain's click, or by the first mate on the captain's cited typed words (`card-press`, `primitives/app-actions.md` "Your words"): the same button, effect and consents, with a readback first for a `danger` button or a discard, and no press of a button that needs the card's own typed fields or an administrator's password.
 - `danger: true` renders the destructive variant.
   A `settle discard` is always danger; danger outranks the default's primary.
 

@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "Написать или изменить автоматизацию";
 "panelChangeAutomationPauseAll" = "Поставить на паузу все автоматизации";
 "panelChangeAutomationState" = "Поставить на паузу или возобновить автоматизацию";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "Бюджет расходов для аккаунта %1$@";
 "settingsBudgetWeek" = "Неделя";
 "settingsBudgetWindow" = "Бюджет";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "Режим «сначала спрашивать»";
 "settingsClaudePolicyAutoMode" = "Автоматический режим";
 "settingsClaudePolicyCrew" = "Члены экипажа на Claude";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "Оставлять заметки во входящих";
 "settingsConnectorAbilityRead" = "Читать ваши карточки, задачи и разговор";
 "settingsConnectorAbilityRun" = "Запускать, останавливать и ставить в очередь задачи";
-"settingsConnectorAbilityScreens" = "Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд";
+"settingsConnectorAbilityScreens" = "Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно";
 "settingsConnectorAbilityTalk" = "Говорить с вашим старпомом и экипажем";
 "settingsConnectorAnswerBase" = "Публичный адрес, который ведёт на этот компьютер, если он есть";
 "settingsConnectorAnswerCopied" = "Ссылка скопирована";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "Продолжить";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "Компьютер %1$@ вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.";
 "settingsControllingCarriedOn" = "Теперь на компьютере %1$@ одна строка для этого компьютера — та, что выполняет его работу. Это окно продолжает работать с этой строкой, так что здесь ничего не изменилось.";
 "settingsControllingJoined" = "подключён %2$@ · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "Ссылок на лог пока нет.";
 "settingsLogLinksRead" = "Последнее чтение %1$@";
 "settingsLogLinksTitle" = "Ссылки на лог";
-"settingsLogLinksWebViewOff" = "Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.";
+"settingsLogLinksWebViewOff" = "Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.";
 "settingsLogPageEmpty" = "Пока нечего показать.";
 "settingsLogPageFilter" = "Фильтр";
 "settingsLogPageKeys" = "Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "Инструмент";
 "settingsLogPageKindUser" = "Вы";
 "settingsLogPageLive" = "Онлайн";
-"settingsLogPageNeedsLink" = "Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.";
+"settingsLogPageNeedsLink" = "Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.";
 "settingsLogPageNoConversation" = "Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.";
 "settingsLogPageNoFile" = "Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.";
 "settingsLogPageOffline" = "Не в сети";
 "settingsLogPageOlder" = "Показать более ранние записи";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Разговор";
 "settingsLogPageTabHost" = "Лог хоста";
 "settingsLogPageTiming" = "Показать строки времени";

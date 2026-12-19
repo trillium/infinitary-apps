@@ -34258,7 +34258,7 @@
                           },
                           "minVersion": {
                             "type": "string",
-                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                           }
                         },
                         "required": [
@@ -36157,7 +36157,7 @@
                             },
                             "minVersion": {
                               "type": "string",
-                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                             }
                           },
                           "required": [
@@ -37772,7 +37772,7 @@
                             },
                             "minVersion": {
                               "type": "string",
-                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                             }
                           },
                           "required": [
@@ -41995,7 +41995,7 @@
                             },
                             "minVersion": {
                               "type": "string",
-                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                              "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                             }
                           },
                           "required": [
@@ -44066,7 +44066,7 @@
                         },
                         "minVersion": {
                           "type": "string",
-                          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                         }
                       },
                       "required": [
@@ -62219,6 +62219,52 @@
         "required": [
           "integrations",
           "addable"
+        ]
+      }
+    },
+    "inf:connector:zoom:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:zoom:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
         ]
       }
     },
@@ -93922,7 +93968,7 @@
                                               },
                                               "minVersion": {
                                                 "type": "string",
-                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                               }
                                             },
                                             "required": [
@@ -96350,7 +96396,7 @@
                                         },
                                         "minVersion": {
                                           "type": "string",
-                                          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                          "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                         }
                                       },
                                       "required": [
@@ -98682,7 +98728,7 @@
                                               },
                                               "minVersion": {
                                                 "type": "string",
-                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                               }
                                             },
                                             "required": [
@@ -108730,7 +108776,7 @@
                                           },
                                           "minVersion": {
                                             "type": "string",
-                                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                           }
                                         },
                                         "required": [
@@ -111060,7 +111106,7 @@
                                           },
                                           "minVersion": {
                                             "type": "string",
-                                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                           }
                                         },
                                         "required": [
@@ -115860,6 +115906,9 @@
             "type": "boolean"
           },
           "choiceLeavesAtOnce": {
+            "type": "boolean"
+          },
+          "buildContents": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -128731,6 +128780,9 @@
               "choiceLeavesAtOnce": {
                 "type": "boolean"
               },
+              "buildContents": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -130736,6 +130788,9 @@
             "type": "boolean"
           },
           "choiceLeavesAtOnce": {
+            "type": "boolean"
+          },
+          "buildContents": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -133399,6 +133454,9 @@
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
+              "buildContents": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -155300,6 +155358,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -155995,6 +156054,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -156930,6 +156990,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -160781,7 +160842,7 @@
                                 },
                                 "minVersion": {
                                   "type": "string",
-                                  "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                  "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                 }
                               },
                               "required": [
@@ -164233,7 +164294,7 @@
                                 },
                                 "minVersion": {
                                   "type": "string",
-                                  "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                  "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                 }
                               },
                               "required": [
@@ -165663,7 +165724,7 @@
                                     },
                                     "minVersion": {
                                       "type": "string",
-                                      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                      "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                     }
                                   },
                                   "required": [
@@ -182352,7 +182413,7 @@
                           },
                           "minVersion": {
                             "type": "string",
-                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                            "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                           }
                         },
                         "required": [
@@ -186149,7 +186210,7 @@
                                               },
                                               "minVersion": {
                                                 "type": "string",
-                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                               }
                                             },
                                             "required": [
@@ -188528,7 +188589,7 @@
                                               },
                                               "minVersion": {
                                                 "type": "string",
-                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$"
+                                                "pattern": "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
                                               }
                                             },
                                             "required": [
@@ -190397,6 +190458,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -191092,6 +191154,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -191887,6 +191950,7 @@
                       "side-by-side-views",
                       "new-opens-cards",
                       "choice-leaves-at-once",
+                      "build-contents",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -192395,6 +192459,9 @@
                 "type": "boolean"
               },
               "choiceLeavesAtOnce": {
+                "type": "boolean"
+              },
+              "buildContents": {
                 "type": "boolean"
               },
               "taskKeyNames": {

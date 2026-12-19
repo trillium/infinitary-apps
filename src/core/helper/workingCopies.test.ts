@@ -261,6 +261,27 @@ describe("the working copies a computer that runs work keeps", () => {
     );
   });
 
+  // Two tasks of one project starting together each drop the names a task
+  // saved in the shared clone; the second found a name the first had already
+  // dropped, and its unset failed that start.
+  it("starts two tasks of one clone together after a task saved a name there", async () => {
+    const { origin } = await project();
+    const { copies } = computer();
+    const stray = await copies.prepare("t-stray", { origin });
+    await git(stray.dir, ["config", "user.name", "x"]);
+    await git(stray.dir, ["config", "user.email", "x@x"]);
+
+    const started = await Promise.allSettled([
+      copies.prepare("t-first", { origin }),
+      copies.prepare("t-second", { origin }),
+    ]);
+
+    expect(started.filter((result) => result.status === "rejected")).toEqual([]);
+    expect(
+      await git(stray.dir, ["config", "--local", "--get-regexp", "^user\\."]).catch(() => ""),
+    ).toBe("");
+  });
+
   // INF-4195's plan: the home sends the branch its record holds, and the
   // computer makes, reads and moves the task's work on that name.
   it("makes a task's working copy on the branch the home names, and moves its work on that name", async () => {

@@ -725,9 +725,11 @@ export class ViewBackend {
                     ? options.windowRuns
                       ? options.windowRuns(askOf(asked, args))
                       : Promise.reject(new Error(WINDOW_RUN_WORDS.noPage))
-                    : WINDOW_ONLY_CHANNELS.has(asked)
-                      ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
-                      : this.dispatch(asked as CoreInvokeChannel, [...args]),
+                    : asked === "inf:window:picture"
+                      ? this.screens.picture(args)
+                      : WINDOW_ONLY_CHANNELS.has(asked)
+                        ? Promise.resolve(answerKeyReminders(options.keyReminders?.(), asked, args))
+                        : this.dispatch(asked as CoreInvokeChannel, [...args]),
             (id, answer) => this.link.invoke("inf:view:answer", [id, answer]),
           );
         // A streamed reply piece or a tool's start or end, outside the numbering.

@@ -325,6 +325,8 @@ describe("the Settings buttons that run on the captain's words", () => {
       "connector-allowed",
       "connector-remove",
       "connector-answer-link",
+      // FORK-867: Let programs zoom your windows is the person's, never a program's to turn on.
+      "connector-zoom",
     ])
       expect(
         wordsPassOrigin({ kind: "connector", service: "zapier" }, name, ["app"], holdsAll).ok,
@@ -389,7 +391,7 @@ describe("the Settings buttons that run on the captain's words", () => {
   });
 
   // Intent: an Activity line says what happened, and these handlers answer the whole view either way.
-  it("writes no Activity line for a program or place that was not there or did not change", () => {
+  it("writes no Activity line for a program, place or switch that was not there or did not change", () => {
     const view = {
       connectors: [{ name: "zapier", paused: false, abilities: ["read"], grants: [] }],
       places: [{ integration: "github", action: "read", scope: "repo-1" }],
@@ -401,6 +403,11 @@ describe("the Settings buttons that run on the captain's words", () => {
     });
     expect(trail("connector-pause", ["zapier", false], view)).toBeNull();
     expect(trail("connector-pause", ["gone", true], view)).toBeNull();
+    const zoomLine = wordsSettingsLines["connector-zoom"];
+    expect(zoomLine.trailOf?.([false], { on: false }, { on: true })).toEqual({
+      text: "stopped connected programs zoom Infinitary's windows",
+    });
+    expect(zoomLine.trailOf?.([true], { on: true }, { on: true })).toBeNull();
     const ticked = {
       connectors: [{ name: "zapier", paused: false, abilities: [], grants: [] }],
     };

@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "Viết hoặc sửa một tự động hóa";
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "Ngân sách chi tiêu cho %1$@";
 "settingsBudgetWeek" = "Tuần";
 "settingsBudgetWindow" = "Ngân sách";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "Chế độ hỏi trước";
 "settingsClaudePolicyAutoMode" = "Chế độ tự động";
 "settingsClaudePolicyCrew" = "Thủy thủ Claude";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "Thả ghi chú vào hộp thư đến";
 "settingsConnectorAbilityRead" = "Đọc thẻ, tác vụ và cuộc trò chuyện của bạn";
 "settingsConnectorAbilityRun" = "Bắt đầu, dừng và xếp hàng tác vụ";
-"settingsConnectorAbilityScreens" = "Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước";
+"settingsConnectorAbilityScreens" = "Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ";
 "settingsConnectorAbilityTalk" = "Trò chuyện với thuyền phó và thủy thủ đoàn của bạn";
 "settingsConnectorAnswerBase" = "Địa chỉ công khai dẫn tới máy tính này, nếu có";
 "settingsConnectorAnswerCopied" = "Đã sao chép liên kết";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "Tiếp tục";
 "settingsConnectorTitle" = "Dịch vụ đã kết nối";
 "settingsConnectorWaiting" = "Đang chờ bạn trả lời trên thẻ của nó";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.";
 "settingsControllingCarriedOn" = "%1$@ hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.";
 "settingsControllingJoined" = "đã tham gia %2$@ · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "Chưa có liên kết nhật ký.";
 "settingsLogLinksRead" = "Đọc lần cuối %1$@";
 "settingsLogLinksTitle" = "Liên kết nhật ký";
-"settingsLogLinksWebViewOff" = "Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.";
+"settingsLogLinksWebViewOff" = "Bật chế độ xem web trong Cài đặt → Chung để mở nhật ký hoặc tạo liên kết nhật ký.";
 "settingsLogPageEmpty" = "Chưa có gì để hiển thị.";
 "settingsLogPageFilter" = "Lọc";
 "settingsLogPageKeys" = "Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "Công cụ";
 "settingsLogPageKindUser" = "Bạn";
 "settingsLogPageLive" = "Trực tiếp";
-"settingsLogPageNeedsLink" = "Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.";
+"settingsLogPageNeedsLink" = "Trang này cần một liên kết nhật ký. Hãy nhờ thuyền phó của bạn mở nhật ký trên thiết bị này, hoặc tạo liên kết trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký.";
 "settingsLogPageNoConversation" = "Không thể đọc cuộc trò chuyện. Phiên bản này có thể không cung cấp.";
 "settingsLogPageNoFile" = "Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.";
 "settingsLogPageOffline" = "Ngoại tuyến";
 "settingsLogPageOlder" = "Hiện các mục cũ hơn";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Cuộc trò chuyện";
 "settingsLogPageTabHost" = "Nhật ký máy chủ";
 "settingsLogPageTiming" = "Hiện các dòng thời gian";

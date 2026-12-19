@@ -96,7 +96,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
-  "inf:cards:act": CARD_CLICKS,
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
   "inf:cards:minimize": [
@@ -148,7 +147,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:log-links:change": [
     "credential",
-    "The captain's press in Settings makes or ends a device's log link; a link is a credential that opens the first mate's conversation and the host log, so the first mate has no tool for it",
+    "The captain's press in Settings makes or ends a device's log link; a link is a credential that opens the first mate's conversation and the host log, so the first mate never holds one: its open-log has the device's own browser take a link",
   ],
   "inf:integrations:sign-in-page": [
     "credential",

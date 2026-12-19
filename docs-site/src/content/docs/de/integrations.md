@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "fbc2776fcabd6154"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -424,7 +424,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
-Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
+Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
@@ -449,7 +449,15 @@ Die Häkchen stehen in `connector/connector.json` in Infinitarys Datenordner, un
 Programme, die sich unter demselben Namen verbinden, teilen dessen Häkchen, also gib jedem Programm einen eigenen Namen.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
+Es kann auch nach den Bildschirmen eines Computers oder Telefons mit dessen Namen fragen und, wenn es Karten lesen darf, nach der ganzen Karte vorn, in einer einzigen Anfrage.
+Es kann außerdem alles im Fenster von Infinitary auf einem deiner Computer größer oder kleiner machen, auch die Wörter der Karten, so wie **Größe** unter Einstellungen, Erscheinungsbild, damit du ihm sagen kannst, dass die Wörter zu klein zum Lesen sind.
+Es nennt den Computer und verlangt 80, 90, 100, 110, 125 oder 150 % oder eine Stufe größer oder kleiner.
+**Let programs zoom your windows** unter **Verbundene Dienste** hält jedes Programm davon ab; es ist an, bis du es ausschaltest.
+Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Programm sie.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
+Ein Programm, das deine Bildschirme sehen und deine Karten lesen darf, kann außerdem ein Bild eines Fensters aufnehmen, genau so, wie es gerade aussieht, auf diesem Computer oder in einem verknüpften Mac-Fenster.
+Das Programm sieht sich das Bild selbst an oder schickt es mit seinen Worten an deinen ersten Offizier oder an das Crewmitglied einer Aufgabe.
+Ein iPhone oder iPad kann noch keines aufnehmen.
 Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
 Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.
 

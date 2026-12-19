@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "كتابة أتمتة أو تغييرها";
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "حجم البطاقات";
 "panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "ميزانية الإنفاق لحساب %1$@";
 "settingsBudgetWeek" = "أسبوع";
 "settingsBudgetWindow" = "الميزانية";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "وضع السؤال أولًا";
 "settingsClaudePolicyAutoMode" = "الوضع التلقائي";
 "settingsClaudePolicyCrew" = "أفراد الطاقم على Claude";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "ترك ملاحظات في صندوق الوارد";
 "settingsConnectorAbilityRead" = "قراءة بطاقاتك ومهامك والمحادثة";
 "settingsConnectorAbilityRun" = "بدء المهام وإيقافها ووضعها في الطابور";
-"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة";
+"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها";
 "settingsConnectorAbilityTalk" = "التحدث إلى مساعدك الأول وطاقمك";
 "settingsConnectorAnswerBase" = "العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد";
 "settingsConnectorAnswerCopied" = "تم نسخ الرابط";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "استئناف";
 "settingsConnectorTitle" = "الخدمات المتصلة";
 "settingsConnectorWaiting" = "بانتظار ردك على بطاقته";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.";
 "settingsControllingCarriedOn" = "يحتفظ %1$@ الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.";
 "settingsControllingJoined" = "انضم %2$@ · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "لا توجد روابط سجل التشغيل بعد.";
 "settingsLogLinksRead" = "آخر قراءة %1$@";
 "settingsLogLinksTitle" = "روابط سجل التشغيل";
-"settingsLogLinksWebViewOff" = "فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.";
+"settingsLogLinksWebViewOff" = "فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.";
 "settingsLogPageEmpty" = "لا شيء لعرضه بعد.";
 "settingsLogPageFilter" = "تصفية";
 "settingsLogPageKeys" = "المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "أداة";
 "settingsLogPageKindUser" = "أنت";
 "settingsLogPageLive" = "مباشر";
-"settingsLogPageNeedsLink" = "تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.";
+"settingsLogPageNeedsLink" = "تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.";
 "settingsLogPageNoConversation" = "تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.";
 "settingsLogPageNoFile" = "هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.";
 "settingsLogPageOffline" = "غير متصل";
 "settingsLogPageOlder" = "عرض الإدخالات الأقدم";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "المحادثة";
 "settingsLogPageTabHost" = "سجل التشغيل المضيف";
 "settingsLogPageTiming" = "عرض أسطر التوقيت";

@@ -37,6 +37,7 @@ import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { askedFromTheCommand, throughNow } from "../askedFromTheCommand";
+import { wordsNow } from "../askedOnWords";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
@@ -531,8 +532,10 @@ export class CardActions {
       !(chosen.effect.section === "secrets" && askingViewLists(SECRETS_FROM_A_VIEW))
     )
       throw new Error(m.viewFromHomeOnlyThere());
-    if (chosen.effect?.kind === "host")
+    if (chosen.effect?.kind === "host") {
       this.core.hostOps.checkFseventsdPress(card, chosen.effect, source);
+      this.core.hostOps.checkLogPress(chosen.effect);
+    }
     this.core.hostOps.checkTerminalStep(chosen, source, card.taskId);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
@@ -609,6 +612,7 @@ export class CardActions {
       ...(submission !== undefined ? { submission } : {}),
       ...(valueJson !== undefined ? { frameValue: valueJson } : {}),
       ...(context ? { context } : { contextGap: decisionTaskId ? "task-missing" : "no-task" }),
+      ...(source === "chrome" && wordsNow() ? { fromWords: wordsNow() } : {}),
     };
     const by = source === "chrome" ? "captain" : scriptChooser(card.author);
     // Resolution records the choice and its true source, not operation

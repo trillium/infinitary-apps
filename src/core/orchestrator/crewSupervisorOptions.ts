@@ -128,6 +128,18 @@ export type CardPageHandler = {
   gather: (asker: string | undefined, input: GatherCardsInput) => string;
 };
 
+/** The log card's Open the log (docs/web-view.md, "The log page"). */
+export type LogPageHandler = {
+  /**
+   * Throws, so a press leaves the card up: in the person's words while the web
+   * view serves no page, and in words for the first mate when the press is by
+   * words typed on a phone, where a page opens only from a press.
+   */
+  check: () => void;
+  /** The address with a one-time pass for the pressing device's browser, only for the view that pressed. */
+  open: () => string | undefined;
+};
+
 export type FirstmateHooks = {
   /**
    * Queue an [fm-op] operational message for the Firstmate agent: a typed

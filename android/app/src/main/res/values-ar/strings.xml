@@ -4139,6 +4139,7 @@
     <string name="panelChangeAutomationEdit">كتابة أتمتة أو تغييرها</string>
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
     <string name="panelChangeChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
@@ -6694,6 +6695,14 @@
     <string name="settingsBudgetTitle">ميزانية الإنفاق لحساب %1$s</string>
     <string name="settingsBudgetWeek">أسبوع</string>
     <string name="settingsBudgetWindow">الميزانية</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">وضع السؤال أولًا</string>
     <string name="settingsClaudePolicyAutoMode">الوضع التلقائي</string>
     <string name="settingsClaudePolicyCrew">أفراد الطاقم على Claude</string>
@@ -6759,7 +6768,7 @@
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
-    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة</string>
+    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
     <string name="settingsConnectorAbilityTalk">التحدث إلى مساعدك الأول وطاقمك</string>
     <string name="settingsConnectorAnswerBase">العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد</string>
     <string name="settingsConnectorAnswerCopied">تم نسخ الرابط</string>
@@ -6819,6 +6828,8 @@
     <string name="settingsConnectorResume">استئناف</string>
     <string name="settingsConnectorTitle">الخدمات المتصلة</string>
     <string name="settingsConnectorWaiting">بانتظار ردك على بطاقته</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.</string>
     <string name="settingsControllingCarriedOn">يحتفظ %1$s الآن بصف واحد لهذا الحاسوب، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.</string>
     <string name="settingsControllingJoined">انضم %2$s · %1$s</string>
@@ -8072,7 +8083,7 @@
     <string name="settingsLogLinksNone">لا توجد روابط سجل التشغيل بعد.</string>
     <string name="settingsLogLinksRead">آخر قراءة %1$s</string>
     <string name="settingsLogLinksTitle">روابط سجل التشغيل</string>
-    <string name="settingsLogLinksWebViewOff">فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.</string>
+    <string name="settingsLogLinksWebViewOff">فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.</string>
     <string name="settingsLogPageEmpty">لا شيء لعرضه بعد.</string>
     <string name="settingsLogPageFilter">تصفية</string>
     <string name="settingsLogPageKeys">المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث</string>
@@ -8084,11 +8095,12 @@
     <string name="settingsLogPageKindTool">أداة</string>
     <string name="settingsLogPageKindUser">أنت</string>
     <string name="settingsLogPageLive">مباشر</string>
-    <string name="settingsLogPageNeedsLink">تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.</string>
+    <string name="settingsLogPageNeedsLink">تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.</string>
     <string name="settingsLogPageNoConversation">تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.</string>
     <string name="settingsLogPageNoFile">هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.</string>
     <string name="settingsLogPageOffline">غير متصل</string>
     <string name="settingsLogPageOlder">عرض الإدخالات الأقدم</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">المحادثة</string>
     <string name="settingsLogPageTabHost">سجل التشغيل المضيف</string>
     <string name="settingsLogPageTiming">عرض أسطر التوقيت</string>

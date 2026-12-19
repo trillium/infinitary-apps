@@ -69,6 +69,7 @@
   "src/core/core.boot.projectFiles.test.ts": 4.4,
   "src/core/core.boot.test.ts": 116.3,
   "src/core/core.capture.test.ts": 7.4,
+  "src/core/core.cardPress.test.ts": 2,
   "src/core/core.computersReadingsName.test.ts": 1.5,
   "src/core/core.connection.phonePush.test.ts": 20.7,
   "src/core/core.connection.test.ts": 19,

@@ -23,7 +23,7 @@ Enabled when any of:
 
 - Electron `app.isPackaged === false` (source / `electron-vite` / unpackaged e2e),
 - the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"),
-- the running build is a fork build, `X.Y.Z-fork.N` or `X.Y.Z-alpha.N.fork.M` (`isForkVersion`; FORK-732's conversation_gate answer, so the captain reads the fork's own first mate through Settings, Observe and the web view's log page, `docs/web-view.md`), or
+- the running build is a fork build, `X.Y.Z+YYYYMMDD.HHMM` or one of the other names in `docs/alpha.md`, "Fork versions" (`isForkVersion`; FORK-732's conversation_gate answer, so the captain reads the fork's own first mate through Settings, Observe and the web view's log page, `docs/web-view.md`), or
 - `INFINITARY_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
 
 One predicate decides it, `isObserveEnabled` (`src/core/observe/gate.ts`).

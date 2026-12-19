@@ -152,6 +152,10 @@ export const PANEL_CHANGES = {
   runbook: true,
   "runbook-copy": true,
   "personal-resources": true,
+  "card-press": [
+    "consent",
+    "A card's button is pressed by the captain's click or their own cited words, never by a panel",
+  ],
   "words-act-like-clicks": [
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
@@ -164,6 +168,7 @@ export const PANEL_CHANGES = {
   "side-by-side-views": true,
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
+  "build-contents": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -199,6 +204,7 @@ export const PANEL_CHANGES = {
   "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
   "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
   "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+  "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
   "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,
@@ -309,6 +315,10 @@ export const PANEL_CHANGES = {
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
   "connector-answer-link": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-zoom": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],

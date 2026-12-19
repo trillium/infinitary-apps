@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "自動化を作成・変更";
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "カードのサイズ";
 "panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "%1$@ の支出予算";
 "settingsBudgetWeek" = "週";
 "settingsBudgetWindow" = "予算";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "先に確認モード";
 "settingsClaudePolicyAutoMode" = "自動モード";
 "settingsClaudePolicyCrew" = "Claude の乗組員";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "受信箱にメモを残す";
 "settingsConnectorAbilityRead" = "カード、タスク、会話を読む";
 "settingsConnectorAbilityRun" = "タスクを開始、停止、キュー登録する";
-"settingsConnectorAbilityScreens" = "各画面に表示中のカードを確認し、カードを前面に出す";
+"settingsConnectorAbilityScreens" = "各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する";
 "settingsConnectorAbilityTalk" = "ファーストメイトやクルーと話す";
 "settingsConnectorAnswerBase" = "このコンピューターに届く公開アドレス（ある場合）";
 "settingsConnectorAnswerCopied" = "リンクをコピーしました";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "再開";
 "settingsConnectorTitle" = "接続済みのサービス";
 "settingsConnectorWaiting" = "カードでのあなたの返答を待っています";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。";
 "settingsControllingCarriedOn" = "%1$@ はこのコンピューターを 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。";
 "settingsControllingJoined" = "%2$@ に参加 · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "ログリンクはまだありません。";
 "settingsLogLinksRead" = "最終読み取り %1$@";
 "settingsLogLinksTitle" = "ログリンク";
-"settingsLogLinksWebViewOff" = "ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。";
+"settingsLogLinksWebViewOff" = "ログを開いたりログリンクを作成したりするには、設定 → 一般で Webビュー をオンにしてください。";
 "settingsLogPageEmpty" = "表示できるものはまだありません。";
 "settingsLogPageFilter" = "フィルタ";
 "settingsLogPageKeys" = "キー: 1 会話、2 ホストログ、/ フィルタ、End 最新";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "ツール";
 "settingsLogPageKindUser" = "あなた";
 "settingsLogPageLive" = "最新";
-"settingsLogPageNeedsLink" = "このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。";
+"settingsLogPageNeedsLink" = "このページにはログリンクが必要です。このデバイスでログを開くよう一等航海士に頼むか、Infinitary の設定 → 連携 → ログリンクでリンクを作成してください。";
 "settingsLogPageNoConversation" = "会話を読み取れませんでした。このビルドでは提供されていない可能性があります。";
 "settingsLogPageNoFile" = "この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。";
 "settingsLogPageOffline" = "オフライン";
 "settingsLogPageOlder" = "古い項目を表示";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "会話";
 "settingsLogPageTabHost" = "ホストログ";
 "settingsLogPageTiming" = "タイミング行を表示";

@@ -39,7 +39,7 @@ export function ledgerRepo() {
   git("config", "core.abbrev", "9");
   const base = land("root", { "upstream.txt": "root\n" });
   mkdirSync(join(repo, ".capabilities"));
-  for (const script of ["ledger.mjs", "name-commit.mjs", "name-landed.mjs"])
+  for (const script of ["ledger.mjs", "name-commit.mjs", "name-landed.mjs", "contents.mjs"])
     cpSync(join(LEDGER, script), join(repo, ".capabilities", script));
   land("ledger", {
     ".capabilities/verify.sh": readFileSync(join(LEDGER, "verify.sh"), "utf8").replace(/^BASE=\S+/m, `BASE=${base}`),

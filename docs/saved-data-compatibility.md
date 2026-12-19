@@ -393,6 +393,7 @@ A repository's Decision cards value is the nullable `repos.decision_cards` colum
 A task's own value is an optional `decisionCards` in its shape's live policies, so no migration adds it, and a task saved before it follows its repository.
 A value a newer build saved that this build does not know reads Ask me (`decisionCardsOf`), so an older reader never chooses on a card the newer setting would leave alone.
 An older build ignores the column and the field and asks the captain on every card.
+A press the first mate made on the captain's typed words adds an optional `fromWords` (where the words were cited, the ask and the screen) to the `action` observation; an older build reads that observation as unreadable, because its schema is strict, so the past card reads as ended with no choice there; nothing is rewritten.
 The app's automatic choice saves its card's resolution as `host:<action>` and adds an optional `automatic` to its `action` observation; an older build reads that resolution as an agent's close, as it reads `script:<action>`, and that observation as unreadable, because its schema is strict, so the past card reads as ended with no choice there; nothing is rewritten.
 The format revision therefore stays at 1.
 
@@ -554,6 +555,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## What's in this build
+
+Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
+The appearance it hands a view carries `buildContents` only for a view whose hello lists the `build-contents` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A build's name is no saved format: profiles are told apart by their migration and format counts and builds by their commit, so a build named by its time opens what one named `-fork.N` saved, and that one opens it again.
 
 ## Task keys
 
@@ -1243,6 +1250,13 @@ A service in `connector/connector.json` may carry `everything`, the person's All
 An earlier build drops these fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
 A press card the person left up reads to an earlier build as a card with host operations whose prefixed argument names no service there: a press on it closes the card as answered and changes nothing, so the program stays as it was and asks again on its next refused press only in a build that knows the card.
 This build reads a file with none of these fields as one where the program holds its ticks and no press is asked about.
+The format revision therefore stays at 1.
+
+## A connected program's zoom switch
+
+`connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
+An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
 ## A grant written into the connector's file

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { shellEffectSchema } from "../cards";
+import { shellEffectSchema, turnImageSchema } from "../cards";
 import { COMMAND_RELAY_OPS, commandRelayAnswerSchema } from "../commandRelay";
 import { savedKeymapSchema } from "../keymap";
 import {
@@ -14,6 +14,7 @@ import {
   ownWindowAskedSchema,
   updateAskedSchema,
 } from "../ownWindow";
+import { screenIdSchema } from "../screens";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
 import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -23,6 +24,19 @@ export const runbookFolderRequestSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("personal") }),
   z.strictObject({ kind: z.literal("builtin"), id: z.string().min(1) }),
 ]);
+
+/**
+ * A picture of what one screen draws now (`inf:window:picture`, docs/screens.md,
+ * "A picture of a screen"): base64 without the data: prefix, held to a
+ * message's own picture limit so the same picture can ride a message.
+ */
+export const screenPictureSchema = z.strictObject({
+  mimeType: z.enum(["image/png", "image/jpeg"]),
+  data: turnImageSchema.shape.data,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+export type ScreenPicture = z.infer<typeof screenPictureSchema>;
 
 /** One step of the hold a window keeps on the crew's saved work while it installs an update. */
 export const updateHoldStepSchema = z.enum(["save", "later", "release", "replaced", "status"]);
@@ -119,6 +133,18 @@ export const ownWindowChannels = {
     surface: "host",
     request: z.tuple([shellEffectSchema.nullable()]),
     response: windowRunResultSchema,
+  },
+  /**
+   * A picture of what one of this window's screens draws now, by the screen's
+   * id (docs/screens.md, "A picture of a screen"). Only the core asks it, by
+   * `inf:view:ask`, of the computer that screen is on, when its hello lists
+   * `screen-pictures`; a connected program's `screenshot` sends it.
+   */
+  "inf:window:picture": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([screenIdSchema]),
+    response: screenPictureSchema,
   },
   /** The window came to the front: a stale reading of the plan's allowance is read again. */
   "inf:own-window:focused": {

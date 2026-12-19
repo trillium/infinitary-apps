@@ -81,6 +81,7 @@ A message typed on a paired view is a captain message (the captain's pick on FI3
 `app_change` then takes `from` (`turn`, a card's id, `crewmate-tab`, or `standing` with `task`): the host checks that message the way `heardDirection` does, and runs the line as the captain on a passing citation (`primitives/app-actions.md`, "Your words").
 A crewmate's report that quotes the captain passes nothing: only the cited message's own mark counts.
 On the captain's cited words a sign-in, key or link line runs its card's own arrival in the window they spoke from (this computer's for a phone, a command or a program) and files no card, and an act marked destructive or permanent returns readback words first; with no citation it files its card.
+`card-press` presses a declared button on an open card as the captain's click on the same cited words, with a readback first for a danger or discard button, and refuses what needs the card's own fields or an administrator's password.
 The served text names none of this repository's setup.
 `judgment` is the first mate's at any wake too, on its own judgment: its evidence is its reason, which the change keeps, never the captain's ask.
 `direction` (INF-638, `judgment`) adds, revises and retires one of the captain's standing directions through `inf:knowledge:direction:set`, and lists them as its current value from `inf:knowledge:directions`.
@@ -94,6 +95,7 @@ Panels and plugins gain no change ability.
 The first mate reads its id from `tasks` by key; it has no action to minimize cards itself.
 The existing `inf:cards:show-past` read-only closed-card door remains compatible.
 It is no tool of its own, raises no card and runs no effect; see `docs/card-evidence.md` "The past card".
+`open-log` (`hands`) opens the first mate's log in the browser of one of the captain's computers on their cited words, and otherwise puts up a card whose press opens it on the pressing device; its answer says which happened and never holds a link (`docs/web-view.md`, "The log page").
 `show-whats-new` (FI3-932, `asked`) takes the What's new door, `inf:release-notes:show`: with no value the newest release note that listed changes, or the one for a `version` its current value lists, an open note to the front of the stack and a closed one read-only; it needs no card id (`docs/release-notes.md` "Reading a note again").
 `allowance-reader-offer` (INF-8894's part 3, `judgment`) keeps the first mate's offer to have a crewmate write an account's allowance reader as offered, started or declined, and its line is the one home of the card and what the crewmate is asked; the `quota` section lists each account on Claude Code access or enabled custom connection with a token command and no reader beside that offer and says when to offer, and `show-settings` opens the reader sheet or custom connection Edit dialog with the item `reader:<account id>` (`docs/quota.md`, "Offering a reader").
 `device-invite` and `device-remove` (FI3-679 at 4.72, `hands` since FI3-683) make a pairing link and remove a paired device, and `device-address` still answers and no longer chooses an address.

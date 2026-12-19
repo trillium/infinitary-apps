@@ -3897,6 +3897,7 @@
     <string name="panelChangeAutomationEdit">Написать или изменить автоматизацию</string>
     <string name="panelChangeAutomationPauseAll">Поставить на паузу все автоматизации</string>
     <string name="panelChangeAutomationState">Поставить на паузу или возобновить автоматизацию</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Размер карточек</string>
     <string name="panelChangeChoiceLeavesAtOnce">Сразу переходить к следующей карточке после выбора</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
@@ -6284,6 +6285,14 @@
     <string name="settingsBudgetTitle">Бюджет расходов для аккаунта %1$s</string>
     <string name="settingsBudgetWeek">Неделя</string>
     <string name="settingsBudgetWindow">Бюджет</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">Режим «сначала спрашивать»</string>
     <string name="settingsClaudePolicyAutoMode">Автоматический режим</string>
     <string name="settingsClaudePolicyCrew">Члены экипажа на Claude</string>
@@ -6349,7 +6358,7 @@
     <string name="settingsConnectorAbilityNotes">Оставлять заметки во входящих</string>
     <string name="settingsConnectorAbilityRead">Читать ваши карточки, задачи и разговор</string>
     <string name="settingsConnectorAbilityRun">Запускать, останавливать и ставить в очередь задачи</string>
-    <string name="settingsConnectorAbilityScreens">Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд</string>
+    <string name="settingsConnectorAbilityScreens">Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно</string>
     <string name="settingsConnectorAbilityTalk">Говорить с вашим старпомом и экипажем</string>
     <string name="settingsConnectorAnswerBase">Публичный адрес, который ведёт на этот компьютер, если он есть</string>
     <string name="settingsConnectorAnswerCopied">Ссылка скопирована</string>
@@ -6409,6 +6418,8 @@
     <string name="settingsConnectorResume">Продолжить</string>
     <string name="settingsConnectorTitle">Подключённые программы</string>
     <string name="settingsConnectorWaiting">Ждёт вашего ответа на её карточке</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">Компьютер %1$s вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.</string>
     <string name="settingsControllingCarriedOn">Теперь на компьютере %1$s одна строка для этого компьютера — та, что выполняет его работу. Это окно продолжает работать с этой строкой, так что здесь ничего не изменилось.</string>
     <string name="settingsControllingJoined">подключён %2$s · %1$s</string>
@@ -7614,7 +7625,7 @@
     <string name="settingsLogLinksNone">Ссылок на лог пока нет.</string>
     <string name="settingsLogLinksRead">Последнее чтение %1$s</string>
     <string name="settingsLogLinksTitle">Ссылки на лог</string>
-    <string name="settingsLogLinksWebViewOff">Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.</string>
+    <string name="settingsLogLinksWebViewOff">Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.</string>
     <string name="settingsLogPageEmpty">Пока нечего показать.</string>
     <string name="settingsLogPageFilter">Фильтр</string>
     <string name="settingsLogPageKeys">Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее</string>
@@ -7626,11 +7637,12 @@
     <string name="settingsLogPageKindTool">Инструмент</string>
     <string name="settingsLogPageKindUser">Вы</string>
     <string name="settingsLogPageLive">Онлайн</string>
-    <string name="settingsLogPageNeedsLink">Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.</string>
+    <string name="settingsLogPageNeedsLink">Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.</string>
     <string name="settingsLogPageNoConversation">Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.</string>
     <string name="settingsLogPageNoFile">Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.</string>
     <string name="settingsLogPageOffline">Не в сети</string>
     <string name="settingsLogPageOlder">Показать более ранние записи</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Разговор</string>
     <string name="settingsLogPageTabHost">Лог хоста</string>
     <string name="settingsLogPageTiming">Показать строки времени</string>

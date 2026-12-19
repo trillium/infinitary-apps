@@ -333,6 +333,16 @@ export async function branchOfTask(
   return found?.branch ?? defaultTaskBranch(taskId);
 }
 
+/**
+ * Deletes a task's branch in its turn for `.git/config`: git rewrites the
+ * file to drop the branch's section, taking its lock even when there is no
+ * section, and a deletion that loses the lock still exits 0 and leaves the
+ * section, mark included, behind.
+ */
+export async function deleteTaskBranch(repoDir: string, branch: string): Promise<void> {
+  await withWorktreeFiles(repoDir, () => git(repoDir, ["branch", "-D", branch]));
+}
+
 async function marks(repoDir: string, signal?: AbortSignal): Promise<Map<string, string>> {
   const out = await git(
     repoDir,

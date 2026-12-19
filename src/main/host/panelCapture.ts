@@ -310,7 +310,10 @@ function captureDocumentDir(): Promise<string> {
  * makes the page draw a new frame and copies that frame once it is drawn. It
  * counts itself as a hidden capturer, so the window draws without appearing.
  */
-async function drawnPicture(contents: WebContents, deadline: CaptureDeadline): Promise<Buffer> {
+export async function drawnPicture(
+  contents: WebContents,
+  deadline: CaptureDeadline,
+): Promise<Buffer> {
   contents.debugger.attach("1.3");
   try {
     const shot = (await deadline.step(

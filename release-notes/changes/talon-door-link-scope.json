@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "talon-door-link-scope",
+      "kind": "fix",
+      "title": "Say \"follow link\" on any link or button",
+      "body": "With Cursorless on, \"follow link\" and a hat on one of its words press a link or button even when the link shows a name or an address without a dot, such as staging:8300, and \"take link\" selects the link's whole name. \"Take file\" selects every paragraph instead of only the first, and \"take block\" the whole paragraph or bullet under the hat, across its bold words and links.",
+      "area": "settings",
+      "noPicture": "Talon's commands arrive from outside the window; what they select or press looks as it does when a person does it by hand.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

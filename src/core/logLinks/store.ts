@@ -22,6 +22,8 @@ const savedSchema = z.object({
       made: z.number(),
       lastRead: z.number().nullable(),
       digest: z.string().regex(/^[0-9a-f]{64}$/),
+      /** The computer or phone whose browser took this link from a pass, by its id here (`LogPasses`). */
+      device: z.string().optional(),
     }),
   ),
 });
@@ -34,8 +36,9 @@ function digestOf(key: string): Buffer {
 /**
  * The one writer of `log-links.json` in the data folder (docs/web-view.md,
  * "The log page"). A link keeps only the SHA-256 digest of its key, so the
- * file cannot open the page; the key leaves `make` once, to the press that
- * asked, and is never stored, logged or listed.
+ * file cannot open the page; the key leaves `make` once, to the press in
+ * Settings that asked or the page that swapped a pass, and is never stored,
+ * logged or listed.
  */
 export class LogLinkStore {
   private links: SavedLink[];
@@ -73,16 +76,28 @@ export class LogLinkStore {
     };
   }
 
-  /** Makes a link for a device; answers its key, once. */
-  make(name: string): { id: string; key: string } {
+  /**
+   * Makes a link for a device; answers its key, once. `device`, the id of the
+   * computer or phone whose browser took it, replaces the link that device
+   * took before in the same write, so opening the log there again leaves one.
+   */
+  make(name: string, device?: string): { id: string; key: string } {
     const clean = name.trim().slice(0, LOG_LINK_NAME_MAX);
     if (clean === "") throw new Error("A log link needs a device name.");
     const key = randomBytes(24).toString("base64url");
     const id = randomBytes(6).toString("hex");
     const before = this.links;
+    const replaced = device === undefined ? [] : before.filter((link) => link.device === device);
     this.links = [
-      ...before,
-      { id, name: clean, made: this.now(), lastRead: null, digest: digestOf(key).toString("hex") },
+      ...before.filter((link) => !replaced.includes(link)),
+      {
+        id,
+        name: clean,
+        made: this.now(),
+        lastRead: null,
+        digest: digestOf(key).toString("hex"),
+        ...(device === undefined ? {} : { device }),
+      },
     ];
     try {
       this.write();
@@ -90,6 +105,7 @@ export class LogLinkStore {
       this.links = before;
       throw caught;
     }
+    for (const link of replaced) this.saved.delete(link.id);
     return { id, key };
   }
 

@@ -15,7 +15,7 @@ import {
 import { dirname, isAbsolute, join, normalize, relative, sep } from "node:path";
 import { z } from "zod";
 import { sha256Of } from "./bundles";
-import { git } from "./git";
+import { git, withWorktreeFiles } from "./git";
 
 /**
  * A started task's work, packed to move to another computer (docs/helper.md,
@@ -439,13 +439,16 @@ async function checkOutSubmodules(cwd: string, manifest: MoveManifest): Promise<
   if (!manifest.submodules?.length) return;
   const wanted = manifest.submodules;
   const top = (await gitlinks(cwd)).filter((path) => wanted.includes(path));
-  await git(cwd, ["submodule", "update", "--init", "--recursive", "--", ...top]).catch(
-    (caught: unknown) => {
+  // Initializing writes each submodule's address into the repository's shared
+  // `.git/config`, which other tasks of the repository write too, so it takes
+  // its turn; the update then finds them initialized and writes nothing there.
+  await withWorktreeFiles(cwd, () => git(cwd, ["submodule", "init", "--", ...top]))
+    .then(() => git(cwd, ["submodule", "update", "--init", "--recursive", "--", ...top]))
+    .catch((caught: unknown) => {
       throw new Error(
         `A submodule of the moved work could not be checked out here: ${caught instanceof Error ? caught.message : String(caught)}`,
       );
-    },
-  );
+    });
   const here = await checkedOutSubmodules(cwd);
   const missing = manifest.submodules.find((path) => !here.includes(path));
   if (missing) throw new Error(`The moved work's submodule ${missing} is not checked out here.`);

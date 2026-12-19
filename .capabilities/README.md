@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream main a5f3b9c006 merged in (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in upstream main a5f3b9c006. Release v0.8.17 holds none of these: 64f3a0a2e on the limit-wait row, 202e491df on the Update it row and 0819078be on the catch-up row, which are in v0.8.18 3941e74d6; 7062dd69e on the catch-up row, which is in v0.8.19 ac237236f; and 9194a0b66 on the catch-up row and e8824c959 on the readings-loop row, which are in no release up to v0.8.19. The checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: the fork's main with upstream main a5f3b9c006 merged in (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in upstream main a5f3b9c006. Release v0.8.17 holds none of these: 64f3a0a2e on the limit-wait row, 202e491df on the Update it row and 0819078be on the catch-up row, which are in v0.8.18 3941e74d6; 7062dd69e on the catch-up row, which is in v0.8.19 ac237236f; and 9194a0b66 on the catch-up row, e8824c959 on the readings-loop row and d0e8c437d on the config-writes row, which are in no release up to v0.8.19. The checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -28,8 +28,11 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
 | [The captain's typed words run the Settings acts their click runs](your-words-act-like-clicks.md) | kept | none |
 | [The captain's typed words run the Settings buttons that were their click alone](words-run-settings-buttons.md) | kept | none |
+| [The captain's typed words press a card's button](your-words-press-card-buttons.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
+| [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
+| [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
@@ -79,6 +82,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
+| [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
@@ -86,6 +90,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
+| [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 
 ## How it was checked
 
@@ -102,5 +107,7 @@ When the fork changes a feature, add or edit its entry in the same change. A new
 Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
 
 When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
+
+The release note a change adds is also what people read in Settings under What's in this build: `node .capabilities/contents.mjs` prints the list a build of this checkout would carry, from the entries marked kept here and the changes not named yet.
 
 The scripts' tests: `node --test .capabilities/test/*.test.mjs`.

@@ -8,6 +8,7 @@ import {
   type Frame,
   type Page,
 } from "@playwright/test";
+import type { BuildContents } from "@shared/buildContents";
 import { CONNECTION_PORT } from "@shared/connection";
 import type { PresetId } from "@shared/keyPresets";
 import { withoutAwsEnvironment } from "../../src/shared/awsEnvironment";
@@ -77,7 +78,12 @@ export function builtAppDir(cwd = process.cwd()): string {
  * its menu follow this computer's own desktop (docs/architecture.md,
  * "Desktop platform facts").
  */
-export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version?: string): string {
+export function packagedEntry(
+  appDir = builtAppDir(),
+  devFlavor = false,
+  version?: string,
+  contents?: BuildContents,
+): string {
   let metadataDir = appDir;
   if (devFlavor) {
     metadataDir = scratchDir("infinitary-dev-package-");
@@ -96,6 +102,7 @@ export function packagedEntry(appDir = builtAppDir(), devFlavor = false, version
   // rather than reading Electron's own empty Resources folder.
   const resourcesDir = scratchDir("infinitary-packaged-resources-");
   symlinkSync(appDir, join(resourcesDir, "self-source"), "dir");
+  if (contents) writeFileSync(join(resourcesDir, "self-map.json"), JSON.stringify({ contents }));
   const entry = join(scratchDir("infinitary-packaged-entry-"), "entry.mjs");
   writeFileSync(
     entry,
@@ -182,6 +189,8 @@ export type LaunchOptions = {
    * the product has no setting that changes its version.
    */
   version?: string;
+  /** What an emulated installed build adds to its upstream version (`packaged` only), as its `self-map.json` lists it. */
+  contents?: BuildContents;
   /**
    * Configure an app-scoped mock model provider (models.json + local
    * OpenAI-compatible server) so agent sessions run real Pi pipelines.
@@ -703,7 +712,9 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     // (docs/testing.md, "The runner's microphone access").
     args: [
       options.entry ??
-        (options.packaged ? packagedEntry(appDir, options.devFlavor, options.version) : appDir),
+        (options.packaged
+          ? packagedEntry(appDir, options.devFlavor, options.version, options.contents)
+          : appDir),
       // Chromium honors this before JavaScript. Playwright's electron loader
       // calls `app.whenReady()` before the main script's `setPath`, so the
       // env-only isolated dir is too late: every parallel electron otherwise

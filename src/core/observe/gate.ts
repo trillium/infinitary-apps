@@ -23,7 +23,7 @@ export function isDevObserveEnabled(input: DevObserveGateInput): boolean {
  * INFINITARY_DEV_OBSERVE=1, so an upstream stable release cannot grow a
  * transcript pane. It reads the running build's own version, never the update channel it
  * follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as
- * stable. Every fork build (`X.Y.Z-fork.N` or `X.Y.Z-alpha.N.fork.M`) opens it
+ * stable. Every fork build (docs/alpha.md, "Fork versions") opens it
  * too: the captain reads the fork's own conversation through Settings,
  * Observe and the log page (`docs/web-view.md`, "The log page").
  */

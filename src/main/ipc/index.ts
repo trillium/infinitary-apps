@@ -39,6 +39,7 @@ import {
   type WebContents,
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
+import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
@@ -58,6 +59,7 @@ import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
+import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
@@ -181,6 +183,7 @@ export function registerIpc(options: IpcOptions): void {
         if (!sender.isDestroyed()) sender.send("inf:call:live", live);
       },
       onGone: (listener) => listeners.push(listener),
+      picture: () => windowPicture(sender),
     };
     viewers.set(sender, viewer);
     return viewer;
@@ -497,6 +500,7 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:window:presence", rendererSource, () => presenceWatch().presence());
   // How long this computer went untouched, for a card's seen report (../presence.ts).
   handleInvoke("inf:window:idle", rendererSource, () => presenceWatch().idle());
+  handleInvoke("inf:app:build-contents", rendererSource, () => ownBuildContents());
   // The window's fence: it comes back on the push queue, after the pending
   // announcements and every push sent to this window before it, which an
   // answer on the invoke queue can overtake (docs/architecture.md section 17).

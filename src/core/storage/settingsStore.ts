@@ -791,6 +791,7 @@ export class SettingsStore {
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -828,10 +829,10 @@ export class SettingsStore {
    * and the look keeps `showCrewModelNames` false for Off and true for every
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
-   * while off, as "N new" opening cards is `new-opens-cards` and a choice
-   * leaving at once `choice-leaves-at-once`, and task keys
-   * as project names are `task-key-names`, kept only while on. A look saved
-   * paused, by this
+   * while off, as "N new" opening cards is `new-opens-cards`, a choice
+   * leaving at once `choice-leaves-at-once` and the list of what a build
+   * adds `build-contents`, and task keys as project names are
+   * `task-key-names`, kept only while on. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -871,6 +872,7 @@ export class SettingsStore {
       sideBySideViews,
       newOpensCards,
       choiceLeavesAtOnce,
+      buildContents,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -912,6 +914,8 @@ export class SettingsStore {
     else this.remove("new-opens-cards");
     if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
     else this.remove("choice-leaves-at-once");
+    if (buildContents === false) this.set("build-contents", false);
+    else this.remove("build-contents");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

@@ -4,10 +4,9 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { linkInTab } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT } from "./mockProvider";
-import { promptInput } from "./prompt";
 import { seedQuotaFixture } from "./quotaFixtures";
 import { settingRow } from "./settings";
+import { answered, say } from "./windowWords";
 
 /**
  * FORK-737 part 1, the controlling window's half: words typed in a second
@@ -89,26 +88,6 @@ function seedModelsAccount(userDataDir: string): Record<string, string> {
     },
   );
   return { INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir };
-}
-
-async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
-  const input = promptInput(app.page);
-  await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
-  await input.press("Enter");
-  await expect(input).toHaveValue("", { timeout: 60_000 });
-}
-
-/** The first mate's answer to words that said `text`: the turn has ended, so any act it made has landed. */
-async function answered(home: LaunchedApp, text: string) {
-  await expect
-    .poll(
-      async () => {
-        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
-        return (turn?.you ?? "").includes(text) && turn?.reply?.text === MOCK_FM_DONE_TEXT;
-      },
-      { timeout: 60_000 },
-    )
-    .toBe(true);
 }
 
 test("words typed in a controlling window open the joining link there alone, and the General switch loads, flips and refuses words there", async () => {

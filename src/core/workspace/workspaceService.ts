@@ -53,6 +53,7 @@ import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { readBranchHead, readSince } from "./reviewRevision";
 import {
   branchForWorktree,
+  deleteTaskBranch,
   type MovingTaskBranch,
   markTaskBranch,
   nameTaskBranch,
@@ -404,7 +405,7 @@ export class WorkspaceService {
   ): Promise<{ outcome: "removed" } | { outcome: "kept"; reason: string }> {
     try {
       await this.keepUnlandedWork({ cwd: "", repoDir, branch, taskId });
-      await git(repoDir, ["branch", "-D", branch]);
+      await deleteTaskBranch(repoDir, branch);
       return { outcome: "removed" };
     } catch (caught) {
       return { outcome: "kept", reason: gitFailure(caught) };
@@ -1394,7 +1395,7 @@ export class WorkspaceService {
     if (await this.parkInPool(workspace)) {
       if (options.keepBranch) return;
       try {
-        await git(workspace.repoDir, ["branch", "-D", workspace.branch]);
+        await deleteTaskBranch(workspace.repoDir, workspace.branch);
       } catch {
         // Branch already gone.
       }
@@ -1426,7 +1427,7 @@ export class WorkspaceService {
     }
     if (options.keepBranch) return;
     try {
-      await git(workspace.repoDir, ["branch", "-D", workspace.branch]);
+      await deleteTaskBranch(workspace.repoDir, workspace.branch);
     } catch {
       // Branch already gone.
     }

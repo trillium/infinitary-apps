@@ -64,7 +64,7 @@ A question that needs a structured answer uses the questions in the body ([decis
 
 ## Authority
 
-- A card effect runs through the host, normally on the captain's click on host chrome.
+- A card effect runs through the host, normally on the captain's click on host chrome, or on the captain's cited typed words: `card-press` presses a declared button as their click through `CardActions.act`, with the consents of `consentKindsOf` checked against where the words came from, a readback first for danger and discard, a refusal for a button that needs the window's own fields or an administrator's password, and a `fromWords` fact on the card's evidence (`primitives/app-actions.md`, "Your words").
 - **Screen approval requests** is off by default.
   While the captain has it on, a decision model may pass one otherwise held crewmate request for an ordinary forge add or change in a single project.
   The task must already hold a live **Allow for this task** for adds and changes in one project, granted by the captain’s click on the same connection and action.
@@ -102,6 +102,10 @@ A question that needs a structured answer uses the questions in the body ([decis
 - Containment is the frame's sandbox, its CSP and the host's bridge validation (`docs/live-prototype-security.md`).
 - A crewmate's card reads live app data only through the reads and views its `emit_card` declared (`reads`, `sql`), names a custom panel may use, checked when it is emitted; the window grants them only while the card is open, and the first mate's and the host's cards declare none ([live-reads.md](live-reads.md)).
 - The card lint asks for shape, never a banned-phrase list: it refuses only a typed fact, consent for an effect, a physical limit or a product fact the captain ruled.
+
+### A press from the captain's words
+
+`card-press` presses a declared button as the captain's click on their cited typed words; the consents, readback and refusals are listed under Authority above and in `docs/connector.md`, "Words that press".
 
 ## What a yes covers
 

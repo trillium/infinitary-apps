@@ -9,10 +9,11 @@ import { CONNECTOR_NAME } from "./through";
 
 /**
  * The seven abilities a service asks for on its connect card: its tools'
- * groups. `screens` reads which card each window and phone shows and brings
- * a card to the front of one (docs/screens.md); `commands` lists and runs the
- * window's own commands by id on a screen (docs/keyboard.md, "From outside
- * the window").
+ * groups. `screens` reads which card each window and phone shows, brings
+ * a card to the front of one, zooms a computer's window and, with `read`,
+ * takes a picture of a window as it is drawn now (docs/screens.md);
+ * `commands` lists and runs the window's own commands by id on a screen
+ * (docs/keyboard.md, "From outside the window").
  */
 export const CONNECTOR_ABILITIES = [
   "read",

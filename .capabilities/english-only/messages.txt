@@ -177,6 +177,7 @@ keptCap
 menuExportTrail
 nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
+panelChangeBuildContents
 panelChangeChoiceLeavesAtOnce
 panelChangeCrewSimpleOnly
 panelChangeHats
@@ -223,6 +224,11 @@ settingsAppearanceNewOpensCardsDescription
 settingsAppearanceTaskKeyNames
 settingsAppearanceTaskKeyNamesDescription
 settingsAutomationFilterReleaseRepository
+settingsBuildContentsDescription
+settingsBuildContentsFeature
+settingsBuildContentsFix
+settingsBuildContentsImprovement
+settingsBuildContentsTitle
 settingsClaudeTokensAccountName
 settingsClaudeTokensAdd
 settingsClaudeTokensAddUnavailable
@@ -331,6 +337,8 @@ settingsConnectorRemove
 settingsConnectorResume
 settingsConnectorTitle
 settingsConnectorWaiting
+settingsConnectorZoom
+settingsConnectorZoomNote
 settingsDecisionsLastAnswer
 settingsDevicesTokenGo
 settingsDevicesTokenLink
@@ -405,6 +413,7 @@ settingsLogPageNoConversation
 settingsLogPageNoFile
 settingsLogPageOffline
 settingsLogPageOlder
+settingsLogPagePassUsed
 settingsLogPageTabConversation
 settingsLogPageTabHost
 settingsLogPageTiming

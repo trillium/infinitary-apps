@@ -51,6 +51,11 @@ int main(int c, char **v) {
 }
 `;
 
+// Intent (FORK-874): the cases pass on a Mac whose tests run under a launchd daemon. The stand-in
+// launchctl's jobs and the stand-in open's window start as plain background processes, never
+// through nohup: in a daemon's session launchd can refuse nohup's detach ("Session adoption is only
+// allowed in user domains"), and nohup then says "can't detach from console" and exits 127 without
+// starting its program, so the switch cases that wait for v1's agents time out at ready().
 const FAKE_LAUNCHCTL = `#!/bin/bash
 # A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
 S="$(dirname "$0")/state"
@@ -83,7 +88,7 @@ case "$1" in
     envs=()
     for k in PATH HOME STUB_CHILD; do e="$(get "$plist" "EnvironmentVariables.$k")"; [[ -z "$e" ]] || envs+=("$k=$e"); done
     echo "$plist" >"$S/$label.plist"
-    env "\${envs[@]}" nohup "\${args[@]}" >>"$out" 2>&1 </dev/null &
+    env "\${envs[@]}" "\${args[@]}" >>"$out" 2>&1 </dev/null &
     echo $! >"$S/$label.pid"
     ;;
   *) exit 1 ;;
@@ -91,7 +96,7 @@ esac
 `;
 
 const FAKE_OPEN = `#!/bin/bash
-nohup "$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
+"$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
 `;
 
 const FAKE_CODESIGN = `#!/bin/bash
@@ -375,16 +380,18 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("installs v2 whole beside v1 under its own name and never writes into Infinitary.app", () => {
     const w = world();
     const src = join(w.root, "dist/Infinitary.app");
-    makeBundle(src, "0.8.17-fork.2");
+    makeBundle(src, "0.8.17+20261218.1430");
     const before = treeDigest(join(w.apps, "Infinitary.app"));
 
     const r = sh(w, ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])]);
 
     expect(r.status, r.stderr + r.stdout).toBe(0);
     expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
-    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17+20261218.1430.app"]);
     expect(treeDigest(join(w.apps, "Infinitary.app"))).toBe(before);
-    expect(marker(join(w.side, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
+    expect(marker(join(w.side, "Infinitary-0.8.17+20261218.1430.app"))).toBe(
+      "0.8.17+20261218.1430",
+    );
     expect(r.stdout).toContain("saved data: no change");
     // The hidden staging copy became the bundle by one rename: no .incoming folder remains.
     expect(readdirSync(w.side).filter((n) => n.includes("incoming"))).toEqual([]);
@@ -393,13 +400,13 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("gives a second build of the same version its own name instead of overwriting", () => {
     const w = world();
     const src = join(w.root, "dist/Infinitary.app");
-    makeBundle(src, "0.8.17-fork.2");
+    makeBundle(src, "0.8.17+20261218.1430");
     const args = ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])];
     expect(sh(w, args).status).toBe(0);
     expect(sh(w, args).status).toBe(0);
     expect(bundlesIn(w.side)).toEqual([
-      "Infinitary-0.8.17-fork.2-2.app",
-      "Infinitary-0.8.17-fork.2.app",
+      "Infinitary-0.8.17+20261218.1430-2.app",
+      "Infinitary-0.8.17+20261218.1430.app",
     ]);
   });
 

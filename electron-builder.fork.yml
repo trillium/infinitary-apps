@@ -6,15 +6,16 @@
 # the infinitary data folder. The fork's version is not in this file: the build
 # passes it on the command line, as the release does (docs/alpha.md, "Two
 # version identities"). Run the whole chain of `pnpm package:mac` with this
-# config, the version exported so the self-source step reads it, with <version>
-# the fork's version (e.g. 0.8.16-fork.1) and <core> its numeric core (e.g.
-# 0.8.16):
-#   export INFINITARY_RELEASE_VERSION=<version>
+# config, the version exported so the self-source step reads it. <core> is the
+# upstream version the build stands on (e.g. 0.8.19), and the fork's version is
+# that number with the build's date and 24-hour time (e.g. 0.8.19+20261218.1430;
+# docs/alpha.md, "Fork versions"):
+#   export INFINITARY_RELEASE_VERSION="<core>+$(date +%Y%m%d.%H%M)"
 #   node scripts/generate-messages.ts --compiled && node scripts/build-tailscale.ts \
 #     && electron-vite build && node scripts/generate-self-source.mjs \
 #     && node scripts/release-notes.ts generate --dev --out packaging/generated/release-notes.json \
 #     && electron-builder --mac dir --universal --config electron-builder.fork.yml \
-#       -c.extraMetadata.version=<version> \
+#       -c.extraMetadata.version="$INFINITARY_RELEASE_VERSION" \
 #       -c.mac.bundleShortVersion=<core> -c.mac.bundleVersion=<core> \
 #     && node scripts/verify-local-codesign.mjs --packaged
 # The stamp `infinitaryUpdates: off` makes the build take no update

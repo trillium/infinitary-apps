@@ -330,6 +330,8 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // What this computer's own build adds to its upstream version (docs/alpha.md, "Fork versions").
+      "inf:app:build-contents",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",
@@ -463,6 +465,8 @@ describe("ipc contract", () => {
       "inf:window:idle",
       // What a connected program's press opens, asked only by the core (docs/connector.md, "Consents").
       "inf:window:open",
+      // A picture of what one screen draws now, asked only by the core (docs/screens.md, "A picture of a screen").
+      "inf:window:picture",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
       "inf:window:state",
@@ -627,6 +631,8 @@ describe("ipc contract", () => {
       "inf:connector:answer-link",
       "inf:connector:pause",
       "inf:connector:remove",
+      "inf:connector:zoom:get",
+      "inf:connector:zoom:set",
       "inf:conversation:last-turn",
       "inf:conversation:state",
       "inf:conversation:take-back",

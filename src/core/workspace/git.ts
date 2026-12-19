@@ -169,10 +169,10 @@ async function gitFolderOf(
 }
 
 /**
- * Canonical-common-directory queue for worktree operations, task remote
- * writes and task branch marks: git locks `.git/config` for each write and
- * fails a second writer at once instead of waiting. Never call it from inside
- * a queued `run`, which would wait on itself.
+ * Canonical-common-directory queue for worktree operations and every app
+ * write of the shared `.git/config` of a repository tasks work in: git locks
+ * the file for each write and fails a second writer at once instead of
+ * waiting. Never call it from inside a queued `run`, which would wait on itself.
  */
 export async function withWorktreeFiles<T>(
   repoDir: string,

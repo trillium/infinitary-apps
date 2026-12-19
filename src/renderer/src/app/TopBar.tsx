@@ -236,6 +236,8 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
     <div
       ref={barRef}
       data-topbar=""
+      // Settings' marked region starts below this bar, so its title here is marked too (docs/hats.md).
+      data-hats-only-controls={view === "settings" ? "" : undefined}
       style={
         {
           position: "absolute",

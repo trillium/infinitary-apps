@@ -41,6 +41,9 @@ import {
   WINDOW_VALUE_OF,
   type WindowChannel,
 } from "@shared/windowAsks";
+import { wordsScreenName } from "@shared/wordsAuthority";
+import { asTheCommand } from "../askedFromTheCommand";
+import { onTheWords } from "../askedOnWords";
 import { addedPrivateSite } from "../browser/privateSites";
 import { keepSeveralTimes } from "../connection/automationCompatibility";
 import type { CoreServices } from "../coreServices";
@@ -132,7 +135,8 @@ export function createCatalogDispatch({
     }
     // A window's own request, the first mate asked of that computer's window
     // (docs/view.md, "What the first mate asks of a window"), or a panel
-    // pressed in that window changed; every other is answered here.
+    // pressed in that window or a connected program's `zoom` changed; every
+    // other is answered here.
     const window =
       actor.kind === "captain" || actor.kind === "firstmate" ? actor.window : undefined;
     // The line a window's request is built for.
@@ -167,8 +171,30 @@ export function createCatalogDispatch({
                     keepSeveralTimes(channel, callArgs, actor, (id) =>
                       services.scheduler.saved(id),
                     );
-                  return (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
-                    ...callArgs,
+                  const run = () =>
+                    (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
+                      ...callArgs,
+                    );
+                  // A press on the captain's typed words is recorded as theirs.
+                  if (asked !== "inf:cards:act" || actor.kind !== "firstmate" || !actor.words)
+                    return run();
+                  // Run in the words' own origin, so the record names the program or command
+                  // and the connector gate meets the same ticks again.
+                  const screen = actor.words.screen;
+                  const inOrigin = () =>
+                    screen.kind === "connector"
+                      ? services.connector.as(screen.service, run)
+                      : screen.kind === "command"
+                        ? asTheCommand(run)
+                        : run();
+                  return onTheWords(
+                    {
+                      from: actor.words.from,
+                      ...(actor.words.askId ? { askId: actor.words.askId } : {}),
+                      screen: wordsScreenName(screen, actor.words.place),
+                    },
+                    actor.words.place,
+                    inOrigin,
                   );
                 },
                 { tally: true },
@@ -194,7 +220,7 @@ export function createCatalogDispatch({
         return read.get(current) as Promise<unknown>;
       };
     };
-    // A window's own value is the one the first mate, or the panel, built its request from.
+    // A window's own value is the one the first mate, the panel or `zoom` built its request from.
     const ownCurrent = windowAction ? ACTIONS[windowAction].current : null;
     const readBefore = readOnce(
       window?.read !== undefined && ownCurrent ? [ownCurrent, window.read] : undefined,
@@ -384,7 +410,14 @@ export function createCatalogDispatch({
       if (trailOf) {
         if (ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words)) continue;
         const said = trailOf(args, result, before.get(name));
-        if (said) trail(name, said, actor, ACTIONS[name].settlesAs?.(said));
+        const named = actor?.kind === "firstmate" ? actor.words?.press : undefined;
+        if (said)
+          trail(
+            name,
+            name === "card-press" && named ? { ...said, ...named } : said,
+            actor,
+            ACTIONS[name].settlesAs?.(said),
+          );
         continue;
       }
       // A window's setter answers its whole value, validated, so a change it

@@ -3168,6 +3168,7 @@
 "panelChangeAutomationEdit" = "Write or change an automation";
 "panelChangeAutomationPauseAll" = "Pause every automation";
 "panelChangeAutomationState" = "Pause or resume an automation";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Card size";
 "panelChangeChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
@@ -5051,6 +5052,10 @@
 "settingsBudgetTitle" = "Spending budget for %1$@";
 "settingsBudgetWeek" = "Week";
 "settingsBudgetWindow" = "Budget";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAskFirstMode" = "Ask-first mode";
 "settingsClaudePolicyAutoMode" = "Auto mode";
 "settingsClaudePolicyCrew" = "Claude crewmates";
@@ -5116,7 +5121,7 @@
 "settingsConnectorAbilityNotes" = "Drop notes in the inbox";
 "settingsConnectorAbilityRead" = "Read your cards, tasks and conversation";
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
-"settingsConnectorAbilityScreens" = "See which card each screen shows and bring one to the front";
+"settingsConnectorAbilityScreens" = "See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window";
 "settingsConnectorAbilityTalk" = "Talk to your first mate and your crew";
 "settingsConnectorAnswerBase" = "Public address that reaches this computer, if you have one";
 "settingsConnectorAnswerCopied" = "Link copied";
@@ -5176,6 +5181,8 @@
 "settingsConnectorResume" = "Resume";
 "settingsConnectorTitle" = "Connected services";
 "settingsConnectorWaiting" = "Waiting for your answer on its card";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ is out of reach, so it lists this computer until you remove it there.";
 "settingsControllingCarriedOn" = "%1$@ keeps one row for this computer now, the one that runs its work. This window carries on with that row, so nothing changed here.";
 "settingsControllingJoined" = "joined %2$@ · %1$@";
@@ -6237,7 +6244,7 @@
 "settingsLogLinksNone" = "No log links yet.";
 "settingsLogLinksRead" = "Last read %1$@";
 "settingsLogLinksTitle" = "Log links";
-"settingsLogLinksWebViewOff" = "Turn on the web view in Settings → General to make a log link.";
+"settingsLogLinksWebViewOff" = "Turn on the web view in Settings → General to open the log or make a log link.";
 "settingsLogPageEmpty" = "Nothing to show yet.";
 "settingsLogPageFilter" = "Filter";
 "settingsLogPageKeys" = "Keys: 1 conversation, 2 host log, / filter, End newest";
@@ -6249,11 +6256,12 @@
 "settingsLogPageKindTool" = "Tool";
 "settingsLogPageKindUser" = "You";
 "settingsLogPageLive" = "Live";
-"settingsLogPageNeedsLink" = "This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.";
+"settingsLogPageNeedsLink" = "This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.";
 "settingsLogPageNoConversation" = "The conversation could not be read. This build may not offer it.";
 "settingsLogPageNoFile" = "This run writes no log file. Its output goes to the terminal that started it or to the system's service log.";
 "settingsLogPageOffline" = "Offline";
 "settingsLogPageOlder" = "Show older entries";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversation";
 "settingsLogPageTabHost" = "Host log";
 "settingsLogPageTiming" = "Show timing lines";

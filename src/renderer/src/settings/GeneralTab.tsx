@@ -18,6 +18,7 @@ import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
+import { BuildContentsRow } from "./BuildContentsRow";
 import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
@@ -747,10 +748,12 @@ export function GeneralTab() {
             {/* A first mate's computer from before followers were named: this
                 computer's own row says how it follows, never past that computer. */}
             {thisMac.homeUpdateChecks !== true && <VersionRow />}
+            <BuildContentsRow />
           </>
         ) : (
           <>
             <VersionRow />
+            <BuildContentsRow />
             <UpdateChannelRow />
           </>
         )}

@@ -6,9 +6,12 @@ import {
   LOG_HOST_LINES_DEFAULT,
   LOG_HOST_PATH,
   LOG_LINK_KEY_PARAM,
+  LOG_PASS_PARAM,
+  LOG_PASS_PATH,
   type LogConversationAnswer,
   type LogEntry,
   type LogHostAnswer,
+  type LogPassAnswer,
 } from "@shared/logLinks";
 
 /** Where this browser keeps the key, for this address alone: local storage is per origin. */
@@ -42,6 +45,13 @@ export function takeKey(
     deps.history.replaceState(null, "", deps.location.pathname + deps.location.search);
   }
   return deps.storage.getItem(LOG_KEY_STORAGE);
+}
+
+/** Takes a one-time pass out of the address, so a reload never presents it twice. */
+export function takePass(deps: Pick<LogPageDeps, "history" | "location">): string | null {
+  const given = new URLSearchParams(deps.location.hash.replace(/^#/, "")).get(LOG_PASS_PARAM);
+  if (given) deps.history.replaceState(null, "", deps.location.pathname + deps.location.search);
+  return given;
 }
 
 const KIND_WORDS: Record<string, () => string> = {
@@ -81,7 +91,11 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
   older.textContent = m.settingsLogPageOlder();
   $("log-keys").textContent = m.settingsLogPageKeys();
 
+  let pass = takePass(deps);
   let key = takeKey(deps);
+  /** The one swap under way: a second would find the pass used and end a link just made. */
+  let swapping: Promise<void> | null = null;
+  let passRefused = false;
   let tab: Tab = "conversation";
   let timer: ReturnType<typeof setTimeout> | undefined;
   let stopped = false;
@@ -102,6 +116,25 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
     $("log-live-word").textContent =
       state === "on" ? m.settingsLogPageLive() : m.settingsLogPageOffline();
   };
+
+  /** Trades the pass for this browser's own link, which replaces any it kept; a refused pass leaves that one in use. */
+  async function swap(presented: string): Promise<void> {
+    const response = await deps.fetch(LOG_PASS_PATH, {
+      method: "POST",
+      // i18n-exempt: the HTTP header value, never shown
+      headers: { authorization: `Bearer ${presented}` },
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+    });
+    if (response.status === 401) passRefused = true;
+    // i18n-exempt: an error message no catch shows; the page draws only its catalog words
+    else if (!response.ok) throw new Error(`status ${response.status}`);
+    else {
+      key = ((await response.json()) as LogPassAnswer).key;
+      deps.storage.setItem(LOG_KEY_STORAGE, key);
+    }
+    pass = null;
+  }
 
   async function get<T>(path: string, query: Record<string, string>): Promise<T | null> {
     if (key === null) return null;
@@ -183,7 +216,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
 
   function ended(): void {
     setLive("off");
-    say(m.settingsLogPageNeedsLink());
+    say(passRefused ? m.settingsLogPagePassUsed() : m.settingsLogPageNeedsLink());
     rows.textContent = "";
     drawn = "";
     older.hidden = true;
@@ -191,10 +224,18 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
 
   async function poll(): Promise<void> {
     // A hidden tab asks nothing: each conversation read goes over the whole transcript. Coming back asks at once.
-    if (stopped || doc.hidden) return;
-    if (key === null) return ended();
+    // One that holds a pass still swaps it and reads once, since a browser may open the page behind another tab and the pass soon ends.
+    if (stopped || (doc.hidden && pass === null)) return;
     const mine = ++generation;
     try {
+      if (pass !== null) {
+        swapping ??= swap(pass).finally(() => {
+          swapping = null;
+        });
+        await swapping;
+        if (stopped || mine !== generation) return;
+      }
+      if (key === null) return ended();
       if (tab === "conversation") {
         const answer = await get<LogConversationAnswer>(LOG_CONVERSATION_PATH, {
           limit: String(LOG_CONVERSATION_LIMIT_DEFAULT),
@@ -234,7 +275,7 @@ export function startLogPage(deps: LogPageDeps): { stop: () => void } {
       if (mine !== generation) return;
       // A conversation the build does not offer, or a read that failed: say so and keep asking.
       setLive("error");
-      if (tab === "conversation") say(m.settingsLogPageNoConversation());
+      if (tab === "conversation" && pass === null) say(m.settingsLogPageNoConversation());
     }
     if (!stopped) timer = setTimeout(() => void poll(), LOG_POLL_MS);
   }

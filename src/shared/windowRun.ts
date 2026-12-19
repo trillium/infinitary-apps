@@ -71,6 +71,17 @@ export const WINDOW_PRESS_COMMANDS: readonly string[] = [
 ];
 
 /**
+ * The commands that change the window's Size, which a connected program may
+ * run only while Let programs zoom your windows is on, as its `zoom` tool
+ * (docs/screens.md, "Zoom").
+ */
+export const WINDOW_SIZE_COMMANDS: readonly string[] = [
+  "size.larger",
+  "size.smaller",
+  "size.reset",
+];
+
+/**
  * The contract change that adds screens and targets to a run, and the
  * connector's `commands` ability (`src/shared/contract-changes/window-run-screens.md`).
  */

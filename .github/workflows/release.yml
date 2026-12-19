@@ -426,7 +426,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           REF: ${{ github.ref }}
           RUN_NUMBER: ${{ github.run_number }}
-          # A fork's versions carry its counter after upstream's number
+          # A fork's versions carry the build's time after upstream's number
           # (docs/alpha.md "Fork versions"); the resolver refuses a bare one.
           RELEASE_REPOSITORY: ${{ github.repository }}
         run: scripts/resolve-release.sh
@@ -1373,7 +1373,7 @@ jobs:
         run: node scripts/release-notes.ts verify-package --catalog "dist/mac-universal/$APP_NAME/Contents/Resources/release-notes.json" --version "$VERSION" --source "$SOURCE_COMMIT"
 
       # A fork's release is the fork's own build (docs/alpha.md "Fork
-      # versions"): its version carries the fork's counter, the packaged app
+      # versions"): its version carries the build's time, the packaged app
       # was built from this release's source commit, and that source contains
       # the fork main commit the release was dispatched from, so an upstream
       # installer can never ship under the fork's name. A promotion's source

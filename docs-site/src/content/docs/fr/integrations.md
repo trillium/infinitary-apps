@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "fbc2776fcabd6154"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -424,7 +424,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
 Son premier appel affiche une carte qui demande s'il est autorisé.
-La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche, prendre des images de tes fenêtres et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
@@ -449,7 +449,15 @@ Les cases cochées sont gardées dans `connector/connector.json`, dans le dossie
 Les programmes qui se connectent sous le même nom partagent ses cases, alors donne à chaque programme un nom à lui.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
+Il peut aussi demander les écrans d'un ordinateur ou d'un téléphone par son nom et, s'il peut lire les cartes, la carte entière au premier plan, en une seule demande.
+Il peut aussi agrandir ou réduire tout ce que montre la fenêtre d'Infinitary sur l'un de tes ordinateurs, y compris les mots des cartes, comme le fait **Taille** dans Réglages, Apparence, pour que tu puisses lui dire que les mots sont trop petits pour être lus.
+Il nomme l'ordinateur et demande 80, 90, 100, 110, 125 ou 150 %, ou un cran plus grand ou plus petit.
+**Let programs zoom your windows**, dans **Services connectés**, empêche tout programme de le faire ; il est activé jusqu'à ce que tu le désactives.
+Un iPhone ou un iPad garde sa propre Taille du texte, donc aucun programme n'en change la taille.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
+Un programme autorisé à voir tes écrans et à lire tes cartes peut aussi prendre une image d'une fenêtre telle qu'elle apparaît à cet instant, sur cet ordinateur ou dans une fenêtre Mac liée.
+Le programme regarde l'image lui-même, ou l'envoie avec ses mots à ton second ou à l'équipier d'une tâche.
+Un iPhone ou un iPad ne peut pas encore en prendre.
 Un programme autorisé à exécuter les commandes d'Infinitary exécute n'importe quelle commande de la recherche de commandes sur un écran qu'il nomme, comme le ferait la touche de cette commande à cet endroit.
 Une commande qui presse un bouton d'une carte, comme un choix numéroté, ne s'exécute que pour un programme aussi autorisé à répondre aux cartes, et vérifie les mêmes consentements que ses autres pressions.
 

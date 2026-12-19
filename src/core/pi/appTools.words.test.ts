@@ -1,6 +1,7 @@
-import type { ActionName } from "@shared/actions";
+import type { ActionName, HandoverOffer } from "@shared/actions";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CoreInvokeChannel } from "@shared/ipc";
+import type { LogLinksView } from "@shared/logLinks";
 import { UNMANAGED } from "@shared/managedPolicy";
 import { runComingSoonProviders, setComingSoonProviders } from "@shared/providers";
 import type { WordsPassed } from "@shared/wordsAuthority";
@@ -37,6 +38,8 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     if (channel === "inf:policy:get") return UNMANAGED;
     if (channel === "inf:integrations:list")
       return { integrations: [{ id: "github", secrets: [{ name: "token" }] }, { id: "slack" }] };
+    if (channel === "inf:log-links:list")
+      return { links: [], page: logPage.at } satisfies LogLinksView;
     if (channel === "inf:accounts:list") return [{ id: "acct-1", provider: "openai-codex" }];
     if (channel === "inf:accounts:use-when:read") return { recommendationTool: { kind: "none" } };
     if (channel === "inf:standby:list")
@@ -60,9 +63,10 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     }
     return undefined;
   }) as unknown as CoreDispatch;
+  const logPage = { at: "desk:47624" as string | null };
   const arrived: { action: string; target: string; arrival?: unknown }[] = [];
   const cards: string[] = [];
-  const offers: { title: string; label: string; paragraphs: string[] }[] = [];
+  const offers: HandoverOffer[] = [];
   const window = { opened: true, unknown: false };
   const lastAct = {
     current: undefined as
@@ -98,7 +102,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
   if (!change) throw new Error("Missing app_change");
   const run = async (params: Record<string, unknown>) =>
     (await change.run(params as never)).text as string;
-  return { calls, arrived, cards, offers, lastAct, window, run, workOn: () => workOn };
+  return { calls, arrived, cards, offers, lastAct, logPage, window, run, workOn: () => workOn };
 }
 const turnOff = {
   action: "device-ability" as ActionName,
@@ -338,7 +342,7 @@ describe("app_change on the captain's words", () => {
       evidence: "close it",
       from: "turn",
     });
-    expect(answer).toContain("only the captain's click does");
+    expect(answer).toContain("press it with card-press");
   });
 
   it("takes an act back by putting the replaced value back, not by flipping the current one", async () => {
@@ -485,4 +489,46 @@ describe("readback", () => {
       ).toHaveLength(1);
     },
   );
+});
+
+// Intent: the captain's ask that the log open on their devices without their making links: their
+// words open it, and where words cannot (a phone, a closed window, nothing cited) a card does.
+describe("app_change open-log", () => {
+  const openLog = {
+    action: "open-log" as ActionName,
+    value: { on: "MacBook" },
+    evidence: "find a way to do this for me",
+  };
+
+  it("opens on the cited words, with no card, and answers no address", async () => {
+    const { run, arrived, cards, offers } = setup();
+    const answer = await run({ ...openLog, from: "turn" });
+    expect(arrived.map((one) => one.action)).toEqual(["open-log"]);
+    expect(offers[0]?.opensLog).toEqual({ on: "MacBook" });
+    expect(answer).toContain("in the browser on MacBook");
+    expect(answer).not.toContain("http");
+    expect(cards).toEqual([]);
+  });
+
+  it("puts up the card, and says why, when the words alone could not open it", async () => {
+    const { run, cards, window } = setup();
+    window.opened = false;
+    const answer = await run({ ...openLog, from: "turn" });
+    expect(cards).toEqual(["settings"]);
+    expect(answer).toContain("No window is open on MacBook.");
+  });
+
+  it("puts up the card and asks no window with no words cited", async () => {
+    const { run, arrived, cards } = setup();
+    await run(openLog);
+    expect(arrived).toEqual([]);
+    expect(cards).toEqual(["settings"]);
+  });
+
+  it("opens nothing and offers no card while the web view is off, and says where to turn it on", async () => {
+    const { run, arrived, cards, logPage } = setup();
+    logPage.at = null;
+    expect(await run({ ...openLog, from: "turn" })).toContain("Settings → General → Web view");
+    expect([...arrived, ...cards]).toEqual([]);
+  });
 });

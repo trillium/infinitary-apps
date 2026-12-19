@@ -11,6 +11,8 @@ export type ScreenView = {
   screen: string;
   /** The computer or phone it is on, by the name the person gave it. */
   on: string;
+  /** Its own name, only while the person chose another (`on`): either word names it (`deviceNamed`). */
+  ownName?: string;
   /** A desktop window, or the phone and iPad app. */
   kind: "window" | "phone";
   /** The open card it draws in front; null when it draws none. */
@@ -38,9 +40,11 @@ const SCREENS_PER_CONNECTION = 8;
 
 export type ScreensOptions = {
   /** Every paired device: computers, Macs that control this one, phones. */
-  devices: () => readonly Pick<DeviceView, "id" | "name" | "system">[];
+  devices: () => readonly Pick<DeviceView, "id" | "name" | "ownName" | "system">[];
   /** The first mate's own computer's name; undefined when none could be read. */
   homeName?: () => string | undefined;
+  /** The first mate's own computer's own name, which `homeName` replaces once the person chose one. */
+  ownName?: string;
   now: () => number;
   /** Sends one frame to every view that reads screens. */
   send: (show: ScreenShow) => void;
@@ -121,9 +125,12 @@ export class Screens {
         entry.device === undefined ? undefined : devices.find((one) => one.id === entry.device);
       // A device removed since is no screen to name.
       if (entry.device !== undefined && !device) continue;
+      const on = device?.name ?? this.options.homeName?.() ?? HOME.the;
+      const ownName = device ? device.ownName : this.options.ownName;
       views.push({
         screen: entry.shown.screen,
-        on: device?.name ?? this.options.homeName?.() ?? HOME.the,
+        on,
+        ...(ownName !== undefined && ownName !== on ? { ownName } : {}),
         kind: device && isPhone(device) ? "phone" : "window",
         card: entry.shown.card,
         visible: entry.shown.visible,
@@ -131,6 +138,21 @@ export class Screens {
       });
     }
     return views.sort((a, b) => Number(b.visible) - Number(a.visible) || b.since - a.since);
+  }
+
+  /**
+   * Where `screen` is reached, for what only it can do, such as a picture
+   * (docs/screens.md, "A picture of a screen"): its row as `list` reads it,
+   * the paired device it is on (undefined for this computer's own window)
+   * and the connection or window it said it on. Undefined when it is not up.
+   */
+  reach(
+    screen: string,
+  ): { view: ScreenView; device: string | undefined; viewer: BrowserViewer } | undefined {
+    const view = this.list().find((one) => one.screen === screen);
+    const entry = this.entries.get(screen);
+    if (!view || !entry) return undefined;
+    return { view, device: entry.device, viewer: entry.viewer };
   }
 
   /** Counts each change to what the screens show; a program names it to wait for the next. */

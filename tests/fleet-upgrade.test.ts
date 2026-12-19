@@ -165,7 +165,7 @@ function world(specs: Omit<Machine, "home">[]): World {
   git(root, "clone", "-q", origin, older);
   clones.older = older;
   writeFileSync(join(origin, "file"), "c\n");
-  git(origin, "commit", "-q", "-am", "fork.11");
+  git(origin, "commit", "-q", "-am", "the 2:30 PM build");
   const commitC = git(origin, "rev-parse", "HEAD");
   const newer = join(root, "clone-newer");
   git(root, "clone", "-q", origin, newer);
@@ -271,7 +271,7 @@ const studio = (over: Partial<Machine> = {}): Omit<Machine, "home"> => ({
   name: "studio",
   ip: "100.0.0.1",
   checkout: "newer",
-  live: { version: "0.8.18-fork.11", commit: "" },
+  live: { version: "0.8.18+20261218.1430", commit: "" },
   ...over,
 });
 const macbook = (over: Partial<Machine> = {}): Omit<Machine, "home"> => ({
@@ -283,7 +283,7 @@ const macbook = (over: Partial<Machine> = {}): Omit<Machine, "home"> => ({
   ...over,
 });
 
-/** The fleet's usual shape: this Mac (and the target commit) on fork.11, a laptop on fork.5. */
+/** The fleet's usual shape: this Mac (and the target commit) on the build of 2:30 PM, a laptop on fork.5. */
 function usual(extra: Omit<Machine, "home">[] = [], macbookOver: Partial<Machine> = {}) {
   const w = world([studio(), macbook(macbookOver), ...extra]);
   for (const m of w.machines) {
@@ -304,9 +304,11 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(r.status, r.stderr).toBe(0);
     const out = lines(r.stdout);
     expect(out).toHaveLength(2);
-    expect(out[0]).toBe("studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11");
+    expect(out[0]).toBe(
+      "studio: 0.8.18+20261218.1430 -> 0.8.18+20261218.1430: already on 0.8.18+20261218.1430",
+    );
     expect(out[1]).toMatch(
-      /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: dry run: would build /,
+      /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: dry run: would build /,
     );
     expect(out[1]).toContain(w.commitC.slice(0, 12));
     // Only probes crossed ssh; nothing was built, installed, fetched or switched.
@@ -324,30 +326,28 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(r.status, r.stdout + r.stderr).toBe(0);
     const out = lines(r.stdout);
     expect(out).toEqual([
-      "studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11",
+      "studio: 0.8.18+20261218.1430 -> 0.8.18+20261218.1430: already on 0.8.18+20261218.1430",
       expect.stringMatching(
-        /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched \(installed as Infinitary-0\.8\.18-fork\.11\.app and switched; the old bundle is kept\)$/,
+        /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: switched \(installed as Infinitary-0\.8\.18\+20261218\.1430\.app and switched; the old bundle is kept\)$/,
       ),
     ]);
     const mac = at(w, "macbook");
-    expect(liveVersion(mac)).toBe("0.8.18-fork.11");
+    expect(liveVersion(mac)).toBe("0.8.18+20261218.1430");
     // The old bundle stays in the side folder: nothing was deleted.
     expect(readdirSync(sideFolder(mac)).sort()).toEqual(["Infinitary-0.8.18-fork.5.app"]);
     expect(read(join(mac.home, "app-switch.log"))).toContain("switch ");
     // It was built from the target commit, fetched into the checkout that lacked it, in a worktree.
-    const tree = join(mac.home, "infinitary-builds/0.8.18-fork.11/src");
+    const tree = join(mac.home, "infinitary-builds/0.8.18+20261218.1430/src");
     expect(git(tree, "rev-parse", "HEAD")).toBe(w.commitC);
     expect(read(join(mac.home, "build.log"))).toContain(
-      `version=0.8.18-fork.11 core=0.8.18 head=${w.commitC} cwd=${join(mac.home, "infinitary-builds/0.8.18-fork.11/src")}`,
+      `version=0.8.18+20261218.1430 core=0.8.18 head=${w.commitC} cwd=${join(mac.home, "infinitary-builds/0.8.18+20261218.1430/src")}`,
     );
     // install, then switch to what install named, with that build's own scripts and checkout.
     const switchLog = lines(read(join(mac.home, "app-switch.log")));
     expect(switchLog).toHaveLength(2);
-    expect(switchLog[0]).toMatch(
-      new RegExp(`^install ${tree}/dist/mac-universal/Infinitary.app --repo ${tree}$`),
-    );
+    expect(switchLog[0]).toBe(`install ${tree}/dist/mac-universal/Infinitary.app --repo ${tree}`);
     expect(switchLog[1]).toBe(
-      `switch ${sideFolder(mac)}/Infinitary-0.8.18-fork.11.app --repo ${tree}`,
+      `switch ${sideFolder(mac)}/Infinitary-0.8.18+20261218.1430.app --repo ${tree}`,
     );
   });
 
@@ -363,7 +363,7 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       const r = fleet(w, [name, "--dry-run"]);
       expect(r.status, `${name}: ${r.stderr}`).toBe(0);
       expect(lines(r.stdout)).toHaveLength(1);
-      expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: dry run/);
+      expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: dry run/);
     }
     const unknown = fleet(w, ["nowhere", "--dry-run"]);
     expect(unknown.status).toBe(2);
@@ -394,6 +394,35 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(r.stdout).toContain("mini0: 0.8.17-fork.30 -> 0.8.18-fork.11: dry run");
   });
 
+  it("takes the latest built of the fleet, and any build named by its time above one counted before", () => {
+    const mini0 = (version: string) => ({
+      name: "mini0",
+      ip: "100.0.0.3",
+      peer: true,
+      live: { version, commit: "" },
+    });
+    for (const [older, newest] of [
+      ["0.8.18+20261218.0930", "0.8.18+20261218.1430"],
+      ["0.8.18+20261218.2359", "0.8.18+20270101.0000"],
+      ["0.8.18+20261218.1430", "0.8.19+20261218.0930"],
+      ["0.8.18+20261218.1430", "0.8.19-fork.1"],
+    ] as const) {
+      const w = world([
+        studio({ live: { version: "0.8.18-fork.30", commit: "" } }),
+        macbook({ live: { version: newest, commit: "" } }),
+        mini0(older),
+      ]);
+      selfMap(join(appFolder(at(w, "studio")), "Infinitary.app"), "0.8.18-fork.30", w.commitA);
+      selfMap(join(appFolder(at(w, "macbook")), "Infinitary.app"), newest, w.commitC);
+      selfMap(join(appFolder(at(w, "mini0")), "Infinitary.app"), older, w.commitA);
+      const r = fleet(w, ["--all", "--dry-run"]);
+      expect(r.status, r.stderr).toBe(0);
+      expect(r.stdout).toContain(`studio: 0.8.18-fork.30 -> ${newest}: dry run`);
+      expect(r.stdout).toContain(`macbook: ${newest} -> ${newest}: already on`);
+      expect(r.stdout).toContain(`mini0: ${older} -> ${newest}: dry run`);
+    }
+  });
+
   it("names the target with --version, as a version or as a commit", () => {
     const w = usual();
     const byVersion = fleet(w, ["macbook", "--version", "0.8.18-fork.5", "--dry-run"]);
@@ -402,11 +431,11 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     );
     const byCommit = fleet(w, ["macbook", "--version", w.commitC.slice(0, 10), "--dry-run"]);
     expect(byCommit.status, byCommit.stderr).toBe(0);
-    expect(byCommit.stdout).toContain("macbook: 0.8.18-fork.5 -> 0.8.18-fork.11: dry run");
+    expect(byCommit.stdout).toContain("macbook: 0.8.18-fork.5 -> 0.8.18+20261218.1430: dry run");
     // A version nobody holds has no commit to build; a bare commit nobody holds has no version.
-    const noCommit = fleet(w, ["macbook", "--version", "0.8.18-fork.12", "--dry-run"]);
+    const noCommit = fleet(w, ["macbook", "--version", "0.8.18+20261218.1815", "--dry-run"]);
     expect(noCommit.status).toBe(2);
-    expect(noCommit.stderr).toContain("no machine holds a build of 0.8.18-fork.12");
+    expect(noCommit.stderr).toContain("no machine holds a build of 0.8.18+20261218.1815");
     const noVersion = fleet(w, ["macbook", "--version", "abcdef0123", "--dry-run"]);
     expect(noVersion.status).toBe(2);
     expect(noVersion.stderr).toContain("add --as");
@@ -415,20 +444,20 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       "--version",
       "d".repeat(40),
       "--as",
-      "0.8.18-fork.12",
+      "0.8.18+20261218.1815",
       "--dry-run",
     ]);
     expect(as.status, as.stderr).toBe(0);
-    expect(as.stdout).toContain("macbook: 0.8.18-fork.5 -> 0.8.18-fork.12: dry run");
+    expect(as.stdout).toContain("macbook: 0.8.18-fork.5 -> 0.8.18+20261218.1815: dry run");
     // A commit a machine already holds names its own version, and --as cannot say otherwise.
     const held = fleet(w, ["macbook", "--version", w.commitC, "--dry-run"]);
-    expect(held.stdout).toContain("-> 0.8.18-fork.11: dry run");
+    expect(held.stdout).toContain("-> 0.8.18+20261218.1430: dry run");
     const clash = fleet(w, [
       "macbook",
       "--version",
       w.commitC,
       "--as",
-      "0.8.18-fork.12",
+      "0.8.18+20261218.1815",
       "--dry-run",
     ]);
     expect(clash.status).toBe(2);
@@ -474,8 +503,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(r.status).toBe(1);
     const out = lines(r.stdout);
     expect(out).toEqual([
-      "studio: 0.8.18-fork.11 -> 0.8.18-fork.11: already on 0.8.18-fork.11",
-      expect.stringMatching(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched/),
+      "studio: 0.8.18+20261218.1430 -> 0.8.18+20261218.1430: already on 0.8.18+20261218.1430",
+      expect.stringMatching(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: switched/),
       expect.stringMatching(
         /^mini0: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.5: refused: switch refused: .*under two hours ago.*\(.*mini0\.log\)$/,
       ),
@@ -487,8 +516,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
       "ultra: - -> -: unreachable, skipped (ssh: connect to host 100.0.0.5 port 22: Operation timed out)",
       "sleepy: - -> -: unreachable, skipped (offline in tailscale)",
     ]);
-    // The ones that could be upgraded were: macbook is on fork.11, mini0 stayed.
-    expect(liveVersion(at(w, "macbook"))).toBe("0.8.18-fork.11");
+    // The ones that could be upgraded were: macbook is on the 2:30 PM build, mini0 stayed.
+    expect(liveVersion(at(w, "macbook"))).toBe("0.8.18+20261218.1430");
     expect(liveVersion(at(w, "mini0"))).toBe("0.8.18-fork.5");
     expect(r.stdout).not.toContain("guest");
     expect(r.stdout).not.toContain("lnx");
@@ -509,13 +538,15 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     expect(first.status).toBe(1);
     expect(first.stdout).toContain("refused");
     expect(read(join(mac.home, "build.log")).split("\n").filter(Boolean)).toHaveLength(1);
-    expect(existsSync(join(sideFolder(mac), "Infinitary-0.8.18-fork.11.app"))).toBe(true);
+    expect(existsSync(join(sideFolder(mac), "Infinitary-0.8.18+20261218.1430.app"))).toBe(true);
     execFileSync("rm", [join(mac.home, "refuse-switch")]);
     const second = fleet(w, ["macbook"]);
     expect(second.status, second.stdout + second.stderr).toBe(0);
-    expect(second.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched/);
+    expect(second.stdout).toMatch(
+      /^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: switched/,
+    );
     expect(read(join(mac.home, "build.log")).split("\n").filter(Boolean)).toHaveLength(1);
-    expect(liveVersion(mac)).toBe("0.8.18-fork.11");
+    expect(liveVersion(mac)).toBe("0.8.18+20261218.1430");
     // The first run's own install is the only one: the second went straight to the switch.
     expect(
       lines(read(join(mac.home, "app-switch.log"))).filter((l) => l.startsWith("install")),
@@ -534,8 +565,8 @@ describeMac("scripts/fleet-upgrade.sh", () => {
     }
     const r = fleet(w, ["macbook"]);
     expect(r.status, r.stdout + r.stderr).toBe(0);
-    expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18-fork\.11: switched/);
-    const tree = join(at(w, "macbook").home, "infinitary-builds/0.8.18-fork.11/src");
+    expect(r.stdout).toMatch(/^macbook: 0\.8\.18-fork\.5 -> 0\.8\.18\+20261218\.1430: switched/);
+    const tree = join(at(w, "macbook").home, "infinitary-builds/0.8.18+20261218.1430/src");
     expect(read(join(tree, "vendor/tailscale/darwin-arm64/infinitary-tailscale"))).toBe("helper");
     expect(read(join(tree, "vendor/tailscale/darwin-x64/.infinitary-source")).trim()).toBe(
       "stampS",

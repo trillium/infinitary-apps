@@ -1,13 +1,13 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5`
+- Commits: `9887c66f5` `885b8c99d`
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts`
 
 ## What
 
-Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`). `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
+Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`); in Settings only what a person can press or pick wears one, such as a tab, a button or a theme tile, and a row's title or description wears none. `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
 
 ## Why
 
@@ -15,7 +15,7 @@ A person who works by voice or keys needs to name any word on the screen without
 
 ## Where it lives
 
-src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
+src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, the `data-hats-only-controls` mark on both roots of src/renderer/src/settings/SettingsScreen.tsx and on src/renderer/src/app/TopBar.tsx while Settings shows (hats only on what can be pressed or picked there), src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), tests/browser/hats-settings.test.tsx, and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
 
 ## Checked against upstream
 

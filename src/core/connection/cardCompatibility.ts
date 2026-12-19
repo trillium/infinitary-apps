@@ -62,6 +62,8 @@ export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** The list of what a build adds, in the look (`build-contents.md`). */
+export const BUILD_CONTENTS = contractChange("build-contents");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
@@ -732,6 +734,8 @@ export type CardReads = {
   /** Whether the view reads a put-aside card's `snoozedUntil` (`CARD_SNOOZE`). */
   snooze?: boolean;
   modelEffort?: boolean;
+  /** Whether the view reads a required action's build named by its date and time (`REQUIRED_BUILD_NAMES`). */
+  buildNames?: boolean;
 };
 
 function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
@@ -880,29 +884,39 @@ export function cardPushFor(
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
     const frame = JSON.parse(text);
     const payload = threadAnswerFor(entry.channel, frame.payload, reads, sharedCards);
-    return JSON.stringify({
-      ...frame,
-      payload: reads.fileKinds ? payload : withoutFileKinds(payload),
-    });
+    return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, payload, reads) });
   }
   if (!readsEveryCardField(reads) && entry.channel === "inf:cards") {
     const frame = JSON.parse(text);
-    return JSON.stringify({ ...frame, payload: legacyCardSnapshot(frame.payload, reads) });
+    const payload = legacyCardSnapshot(frame.payload, reads);
+    return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, payload, reads) });
   }
-  if (reads.fileKinds || !carriesFileKinds(entry.channel) || !text.includes('"kind"')) return text;
+  if ((reads.fileKinds && reads.buildNames) || !text.includes('"kind"')) return text;
+  if (!carriesCards(entry.channel)) return text;
   const frame = JSON.parse(text);
-  return JSON.stringify({ ...frame, payload: withoutFileKinds(frame.payload) });
+  return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, frame.payload, reads) });
 }
 
 /** What a card file's bytes said it is (`card-file-kind.md`). */
 export const CARD_FILE_KIND = contractChange("card-file-kind");
 
+/** A required action that waits for a fork build by its date and time (`required-build-names.md`). */
+export const REQUIRED_BUILD_NAMES = contractChange("required-build-names");
+
 /**
- * The requests and pushes whose answers may hold a card's files: a card, a
- * past card, or a task's cards in its detail read for its Files tab.
+ * The requests and pushes whose answers may hold a card's files or a required
+ * action: a card, a past card, a task, or its cards in its detail read for
+ * its Files tab.
  */
-export function carriesFileKinds(channel: string): boolean {
+function carriesCards(channel: string): boolean {
   return channel.startsWith("inf:cards") || channel.startsWith("inf:tasks");
+}
+
+/** An answer or push on `channel` with each card file and required action in it as this view reads them. */
+export function cardPartsFor(channel: string, value: unknown, reads: CardReads): unknown {
+  if (!carriesCards(channel)) return value;
+  const files = reads.fileKinds ? value : withoutFileKinds(value);
+  return reads.buildNames ? files : withoutBuildNames(files);
 }
 
 const isCardFile = (value: Record<string, unknown>): boolean =>
@@ -918,21 +932,45 @@ const isCardFile = (value: Record<string, unknown>): boolean =>
  * Anything without one comes back as the same value.
  */
 export function withoutFileKinds(value: unknown): unknown {
+  return withEachRecord(value, (record) => {
+    if (!("kind" in record && isCardFile(record))) return record;
+    const { kind: _kind, ...file } = record;
+    return file;
+  });
+}
+
+/**
+ * A value as a view without `required-build-names` reads it: a required
+ * action's minimum version without its build's date and time, which such a
+ * view's version pattern refuses and the whole answer with it. No view shows
+ * that version, and the home alone compares it.
+ */
+function withoutBuildNames(value: unknown): unknown {
+  return withEachRecord(value, (record) =>
+    record.kind === "device-version" &&
+    typeof record.minVersion === "string" &&
+    record.minVersion.includes("+")
+      ? { ...record, minVersion: record.minVersion.split("+")[0] }
+      : record,
+  );
+}
+
+/** `value` with `read` over every object in it; the same value when none changed. */
+function withEachRecord(
+  value: unknown,
+  read: (record: Record<string, unknown>) => Record<string, unknown>,
+): unknown {
   if (Array.isArray(value)) {
-    const items = value.map(withoutFileKinds);
+    const items = value.map((item) => withEachRecord(item, read));
     return items.some((item, index) => item !== value[index]) ? items : value;
   }
   if (!value || typeof value !== "object") return value;
-  const record = value as Record<string, unknown>;
-  if ("kind" in record && isCardFile(record)) {
-    const { kind: _kind, ...file } = record;
-    return file;
-  }
-  let changed = false;
+  const record = read(value as Record<string, unknown>);
+  let changed = record !== value;
   const entries = Object.entries(record).map(([field, inner]) => {
-    const read = withoutFileKinds(inner);
-    if (read !== inner) changed = true;
-    return [field, read] as const;
+    const own = withEachRecord(inner, read);
+    if (own !== inner) changed = true;
+    return [field, own] as const;
   });
   return changed ? Object.fromEntries(entries) : value;
 }

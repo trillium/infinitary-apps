@@ -1358,13 +1358,18 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.remove(name);
       return services.integrations.changed();
     },
+    "inf:connector:zoom:get": () => ({ on: services.connector.store.zoomOn() }),
+    "inf:connector:zoom:set": (on) => {
+      services.connector.store.setZoomOn(on);
+      return { on: services.connector.store.zoomOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),
 
-    "inf:log-links:list": () => services.logLinks.view(host.webViewPage?.() ?? null),
+    "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
     "inf:log-links:change": (change) =>
-      changeLogLinks(services.logLinks, host.webViewPage?.() ?? null, change),
+      changeLogLinks(services.logs.links, host.webViewPage?.() ?? null, change),
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 
@@ -1750,8 +1755,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       );
       return result;
     }
-    // A change asked of a paired Mac's window, by the first mate or a panel
-    // pressed there, waits on that connection, so
+    // A change asked of a paired Mac's window, by the first mate, a panel
+    // pressed there or a connected program's `zoom`, waits on that connection, so
     // it holds only that window's other changes, never this computer's.
     const window =
       actor?.kind === "firstmate" || actor?.kind === "captain" ? actor.window : undefined;

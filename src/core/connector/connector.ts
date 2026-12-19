@@ -16,7 +16,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
-import { connectorNow } from "../askedFromTheCommand";
+import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import {
   type ConnectorHost,
   ConnectorTools,
@@ -26,6 +26,7 @@ import {
 } from "./connectorTools";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
+import { PicturedAnswer } from "./screenshotTool";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
 
 /**
@@ -70,7 +71,7 @@ function reply(
 }
 
 export type ConnectorOptions = ConnectorStoreOptions & {
-  host: Omit<ConnectorHost, "dispatch" | "opens">;
+  host: Omit<ConnectorHost, "dispatch" | "opens" | "picture">;
   /** The app's own look, which a client's answer page is drawn in. */
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
@@ -94,6 +95,8 @@ export class Connector {
     why: "closed",
     message: "Infinitary is still starting.",
   });
+  private picturer: NonNullable<ConnectorHost["picture"]> = () =>
+    Promise.reject(new Error("Infinitary is still starting"));
 
   constructor(private readonly options: ConnectorOptions) {
     this.store = new ConnectorStore({
@@ -107,8 +110,9 @@ export class Connector {
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
-      dispatch: (channel, args) => this.dispatcher(channel, args),
+      dispatch: (channel, args, window) => this.dispatcher(channel, args, window),
       opens: (effect) => this.opener(effect),
+      picture: (screen) => this.picturer(screen),
     });
     this.answers = new ConnectorAnswers(this.store, {
       tools: this.tools,
@@ -126,11 +130,32 @@ export class Connector {
     this.opener = opens;
   }
 
+  /** The screens' pictures, bound once the core can ask the windows: `screenshot` is refused until then. */
+  picturesThrough(picture: NonNullable<ConnectorHost["picture"]>): void {
+    this.picturer = picture;
+  }
+
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
   holds(service: string, kind: string): boolean {
+    const found = this.store.get(service);
+    // A program that is paused or was refused answers nothing, as `ConnectorTools.call` has it.
+    if (found?.state !== "connected" || found.paused) return false;
+    // An ability is ticked beside the consents; a program limited to one project holds no consent.
     return (
-      (this.store.get(service)?.grants as readonly string[] | undefined)?.includes(kind) === true
+      (found?.abilities as readonly string[] | undefined)?.includes(kind) === true ||
+      (found?.project === undefined &&
+        (found?.grants as readonly string[] | undefined)?.includes(kind) === true)
     );
+  }
+
+  /**
+   * Runs work as the service asks it, with its own ticks and project limit,
+   * as `ConnectorTools.call` does, so a button pressed on its words meets the
+   * same gate and is recorded as its press.
+   */
+  as<T>(service: string, work: () => T): T {
+    const found = this.store.get(service);
+    return asTheConnector(service, (kind) => this.holds(service, kind), work, found?.project);
   }
 
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
@@ -512,6 +537,19 @@ export class Connector {
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           try {
             const value = await this.tools.call(service, name, params.arguments);
+            if (value instanceof PicturedAnswer)
+              return reply(id, {
+                result: {
+                  content: [
+                    { type: "text", text: JSON.stringify(value.value ?? null) },
+                    ...value.pictures.map((one) => ({
+                      type: "image",
+                      data: one.data,
+                      mimeType: one.mimeType,
+                    })),
+                  ],
+                },
+              });
             return reply(id, {
               result: { content: [{ type: "text", text: JSON.stringify(value ?? null) }] },
             });

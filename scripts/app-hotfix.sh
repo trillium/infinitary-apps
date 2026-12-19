@@ -6,7 +6,7 @@
 # usage: scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>]
 #
 # options: [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
-#   [--version <X.Y.Z-fork.N>]
+#   [--version <X.Y.Z+YYYYMMDD.HHMM>]
 #   rehearsal: [--app-switch <script>] [--build <cmd>] [--verify-release <cmd>]
 #
 # In order it:
@@ -16,7 +16,8 @@
 #      for the builder to resolve and the reviewer to compare;
 #   3. asks app-switch.sh facts (scripts/saved-data-facts.mjs) about the result, before and after the
 #      build, and goes on only when the verdict is "same"; any other verdict stops it (exit 4): the captain must be asked;
-#   4. picks the next unused X.Y.Z-fork.N, builds with the steps in the header of
+#   4. names the build after the running one's upstream version and this computer's date and
+#      24-hour time (0.8.19+20261218.1430), builds with the steps in the header of
 #      electron-builder.fork.yml (signed by the fork's sign hook) and runs verify-fork-release.mjs;
 #   5. installs the bundle beside the running one with scripts/app-switch.sh install;
 #   6. adds the fix to the Mac's kept list (app-switch.sh fix add) under --name, with the
@@ -64,7 +65,7 @@ done
 [[ "$WAIT_IDLE" =~ ^[0-9]+$ ]] || fail "--wait-idle needs a number of seconds" 2
 [[ -z "$APP_DIR" ]] && APP_DIR="$DATA_DIR/work/app"
 [[ -z "$SIDE_DIR" ]] && SIDE_DIR="$DATA_DIR/work/app-side"
-[[ -z "$VERSION" ]] || [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-fork\.[1-9][0-9]*$ ]] || fail "--version needs X.Y.Z-fork.N, not '$VERSION'" 2
+[[ -z "$VERSION" ]] || [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]{8}\.[0-9]{4}$ ]] || fail "--version needs X.Y.Z+YYYYMMDD.HHMM, such as 0.8.19+20261218.1430, not '$VERSION'" 2
 LIVE="$APP_DIR/Infinitary.app"
 [[ -d "$LIVE" ]] || fail "no running bundle at $LIVE" 1
 REPO="$(cd "$REPO" && pwd -P)"
@@ -91,23 +92,28 @@ for c in "${COMMITS[@]}"; do
   FULL+=("$full")
 done
 
-# --- the next unused version -------------------------------------------------
+# --- the build's name --------------------------------------------------------
 
-next_version() {
+# The running build's upstream version and now, in this computer's own time. A live -fork.N build
+# is from before names carried a time, and only its upstream version is read.
+new_version() {
   [[ -z "$VERSION" ]] || { echo "$VERSION"; return; }
-  [[ "$LIVE_VERSION" =~ ^(.*)-fork\.([0-9]+)$ ]] || fail "the running version '$LIVE_VERSION' is not X.Y.Z-fork.N; pass --version" 1
-  local prefix="${BASH_REMATCH[1]}" max="${BASH_REMATCH[2]}" b v n
+  [[ "$LIVE_VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+)(-fork\.[0-9]+|\+[0-9]{8}\.[0-9]{4})$ ]] || fail "the running version '$LIVE_VERSION' is not a fork build's (X.Y.Z+YYYYMMDD.HHMM or the older X.Y.Z-fork.N); pass --version" 1
+  local core="${BASH_REMATCH[1]}" stamp b v
+  stamp="$(date +%Y%m%d.%H%M)"
+  # Names order by their time, so one no later than a build already here would read as older than
+  # it: the clock was set back, or that build was made this same minute.
   for b in "$APP_DIR"/*.app* "$SIDE_DIR"/*.app*; do
     [[ -d "$b" ]] || continue
     v="$(map_get "$b" version)"
-    if [[ "$v" =~ ^${prefix//./\\.}-fork\.([0-9]+)$ ]]; then n="${BASH_REMATCH[1]}"; (( n > max )) && max="$n"; fi
-    v="$(basename "$b")"
-    if [[ "$v" =~ ${prefix//./\\.}-fork\.([0-9]+) ]]; then n="${BASH_REMATCH[1]}"; (( n > max )) && max="$n"; fi
+    if [[ "$v" == "$core+"* && ! "$stamp" > "${v#"$core+"}" ]]; then
+      fail "$core+$stamp would not be newer than $v, which is already in $(dirname "$b"); run this again after that time, or pass --version" 1
+    fi
   done
-  echo "$prefix-fork.$((max + 1))"
+  echo "$core+$stamp"
 }
-NEW_VERSION="$(next_version)"
-CORE="${NEW_VERSION%%-*}"
+NEW_VERSION="$(new_version)"
+CORE="${NEW_VERSION%%+*}"
 say "the build will be $NEW_VERSION"
 
 # --- the temporary worktree -------------------------------------------------

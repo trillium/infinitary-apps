@@ -31,6 +31,29 @@ import {
   withoutFileKinds,
 } from "./cardCompatibility";
 
+/** A view that reads every field a card has had added to it. */
+const EVERY_CARD_FIELD = {
+  updates: true,
+  ended: true,
+  annotations: true,
+  files: true,
+  fileOrigins: true,
+  fileKinds: true,
+  through: true,
+  skipped: true,
+  places: true,
+  liveReads: true,
+  answeredByCrewmate: true,
+  sent: true,
+  sentFiles: true,
+  planSteps: true,
+  fseventsd: true,
+  fseventsdAutomatic: true,
+  askedReplied: true,
+  projects: true,
+  snooze: true,
+};
+
 /** Intent: the approved desktop annotation must not break strict older desktop readers or leave phone replies blank. */
 function thread() {
   const part = cardNavigationParts(ANNOTATION_BODY)[0];
@@ -799,6 +822,50 @@ describe("plan steps compatibility", () => {
       );
       expect(pastCardFor(channel, card, [...every, "plan-steps-in-body"])).toEqual(card);
     }
+  });
+});
+
+/**
+ * The fork's builds are named by the date and time they were made (docs/alpha.md, "Fork versions"),
+ * so a step that waits for a computer to run one names it so. The computer it waits for is the one
+ * still on an older build, and its own window must keep reading the home's cards and tasks.
+ */
+describe("a required action that waits for a build by its date and time", () => {
+  const wait = (minVersion: string) => ({
+    id: "update-shop-pc",
+    target: "the shop PC",
+    title: "Update the shop PC",
+    consequence: "It takes no work until then.",
+    instructions: ["Open Infinitary there and choose Update."],
+    criterion: "The shop PC runs the new build.",
+    prerequisites: [],
+    completion: { kind: "device-version", deviceId: "shop-pc", minVersion },
+  });
+  const named = wait("0.8.19+20261218.1430");
+  /** What an older window's version pattern accepts. */
+  const olderVersion = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+  const pushed = (channel: string, payload: unknown, buildNames: boolean) =>
+    JSON.parse(
+      cardPushFor(
+        { seq: 1, channel, frame: JSON.stringify({ t: "push", seq: 1, channel, payload }) },
+        OWN_SPELLING,
+        { ...EVERY_CARD_FIELD, buildNames },
+      ),
+    ).payload;
+
+  it("reaches an older view in a card or a task by the version alone, and a view with the change whole", () => {
+    const cards = [{ id: "card-1", requiredActions: [named] }];
+    const tasks = {
+      upserts: [{ id: "t1", delivery: { captainAction: { requirements: [{ action: named }] } } }],
+    };
+    const older = wait("0.8.19");
+    expect(older.completion.minVersion).toMatch(olderVersion);
+    expect(pushed("inf:cards", cards, false)).toEqual([{ id: "card-1", requiredActions: [older] }]);
+    expect(pushed("inf:tasks:delta", tasks, false)).toEqual({
+      upserts: [{ id: "t1", delivery: { captainAction: { requirements: [{ action: older }] } } }],
+    });
+    expect(pushed("inf:cards", cards, true)).toEqual(cards);
+    expect(pushed("inf:tasks:delta", tasks, true)).toEqual(tasks);
   });
 });
 

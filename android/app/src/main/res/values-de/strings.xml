@@ -3655,6 +3655,7 @@
     <string name="panelChangeAutomationEdit">Automatisierung schreiben oder ändern</string>
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Kartengröße</string>
     <string name="panelChangeChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
@@ -5874,6 +5875,14 @@
     <string name="settingsBudgetTitle">Ausgabenbudget für %1$s</string>
     <string name="settingsBudgetWeek">Woche</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">Vorher-fragen-Modus</string>
     <string name="settingsClaudePolicyAutoMode">Automatischer Modus</string>
     <string name="settingsClaudePolicyCrew">Claude-Crewmitglieder</string>
@@ -5939,7 +5948,7 @@
     <string name="settingsConnectorAbilityNotes">Notizen im Posteingang ablegen</string>
     <string name="settingsConnectorAbilityRead">Deine Karten, Aufgaben und das Gespräch lesen</string>
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
-    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen</string>
+    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
     <string name="settingsConnectorAnswerBase">Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden</string>
     <string name="settingsConnectorAnswerCopied">Link kopiert</string>
@@ -5999,6 +6008,8 @@
     <string name="settingsConnectorResume">Fortsetzen</string>
     <string name="settingsConnectorTitle">Verbundene Dienste</string>
     <string name="settingsConnectorWaiting">Wartet auf deine Antwort auf seiner Karte</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.</string>
     <string name="settingsControllingCarriedOn">%1$s führt diesen Computer jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.</string>
     <string name="settingsControllingJoined">beigetreten %2$s · %1$s</string>
@@ -7156,7 +7167,7 @@
     <string name="settingsLogLinksNone">Noch keine Log-Links.</string>
     <string name="settingsLogLinksRead">Zuletzt gelesen %1$s</string>
     <string name="settingsLogLinksTitle">Log-Links</string>
-    <string name="settingsLogLinksWebViewOff">Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.</string>
+    <string name="settingsLogLinksWebViewOff">Schalte die Webansicht unter Einstellungen → Allgemein ein, um das Log zu öffnen oder einen Log-Link zu erstellen.</string>
     <string name="settingsLogPageEmpty">Noch nichts anzuzeigen.</string>
     <string name="settingsLogPageFilter">Filter</string>
     <string name="settingsLogPageKeys">Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste</string>
@@ -7168,11 +7179,12 @@
     <string name="settingsLogPageKindTool">Werkzeug</string>
     <string name="settingsLogPageKindUser">Du</string>
     <string name="settingsLogPageLive">Live</string>
-    <string name="settingsLogPageNeedsLink">Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.</string>
+    <string name="settingsLogPageNeedsLink">Diese Seite braucht einen Log-Link. Bitte deinen ersten Offizier, das Log auf diesem Gerät zu öffnen, oder erstelle einen Link in Infinitary unter Einstellungen → Integrationen → Log-Links.</string>
     <string name="settingsLogPageNoConversation">Die Unterhaltung konnte nicht gelesen werden. Diese Version bietet sie möglicherweise nicht an.</string>
     <string name="settingsLogPageNoFile">Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.</string>
     <string name="settingsLogPageOffline">Offline</string>
     <string name="settingsLogPageOlder">Ältere Einträge anzeigen</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Unterhaltung</string>
     <string name="settingsLogPageTabHost">Host-Log</string>
     <string name="settingsLogPageTiming">Zeitzeilen anzeigen</string>

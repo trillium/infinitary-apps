@@ -16,13 +16,12 @@ import type { CoreActor, CoreDispatch } from "../dispatcher";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
 import { automationFor } from "./automationCompatibility";
 import {
-  carriesFileKinds,
+  cardPartsFor,
   decisionsFor,
   legacyCardSnapshot,
   lookFor,
   pastCardFor,
   threadAnswerFor,
-  withoutFileKinds,
 } from "./cardCompatibility";
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
@@ -234,7 +233,7 @@ export async function answerRequest(
     const kinds = phoneNamed(
       client,
       channel,
-      client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read),
+      cardPartsFor(channel, read, client.cardReads),
       homeName(),
     );
     reply({

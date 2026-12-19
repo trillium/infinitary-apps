@@ -3288,6 +3288,7 @@ panelChangeAmbientOwnStyle
 panelChangeAutomationEdit		
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
+panelChangeBuildContents		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
@@ -5255,6 +5256,11 @@ settingsBudgetSpentWeek	amount,spent
 settingsBudgetTitle	account	
 settingsBudgetWeek		
 settingsBudgetWindow		
+settingsBuildContentsDescription	count	count
+settingsBuildContentsFeature		
+settingsBuildContentsFix		
+settingsBuildContentsImprovement		
+settingsBuildContentsTitle		
 settingsClaudePolicyAskFirstMode		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
@@ -5380,6 +5386,8 @@ settingsConnectorRemove
 settingsConnectorResume		
 settingsConnectorTitle		
 settingsConnectorWaiting		
+settingsConnectorZoom		
+settingsConnectorZoomNote		
 settingsControllingAway	name	
 settingsControllingCarriedOn	name	
 settingsControllingJoined	address,when	
@@ -6482,6 +6490,7 @@ settingsLogPageNoConversation
 settingsLogPageNoFile		
 settingsLogPageOffline		
 settingsLogPageOlder		
+settingsLogPagePassUsed		
 settingsLogPageTabConversation		
 settingsLogPageTabHost		
 settingsLogPageTiming		

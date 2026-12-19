@@ -84,6 +84,7 @@ import {
   FSEVENTSD_RESOURCE_READING,
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
+  REQUIRED_BUILD_NAMES,
   SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
@@ -842,6 +843,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
         // An older desktop reads a card strictly; a phone without the change ignores the field.
         snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
+        // An older view reads a required action's version by a pattern that refuses a build's time.
+        buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -1057,6 +1060,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           askedReplied: false,
           projects: false,
           snooze: false,
+          buildNames: false,
         },
         sharedCards: false,
         actionReads: {

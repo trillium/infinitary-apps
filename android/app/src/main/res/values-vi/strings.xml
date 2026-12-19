@@ -3534,6 +3534,7 @@
     <string name="panelChangeAutomationEdit">Viết hoặc sửa một tự động hóa</string>
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -5669,6 +5670,14 @@
     <string name="settingsBudgetTitle">Ngân sách chi tiêu cho %1$s</string>
     <string name="settingsBudgetWeek">Tuần</string>
     <string name="settingsBudgetWindow">Ngân sách</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAskFirstMode">Chế độ hỏi trước</string>
     <string name="settingsClaudePolicyAutoMode">Chế độ tự động</string>
     <string name="settingsClaudePolicyCrew">Thủy thủ Claude</string>
@@ -5734,7 +5743,7 @@
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
-    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước</string>
+    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ</string>
     <string name="settingsConnectorAbilityTalk">Trò chuyện với thuyền phó và thủy thủ đoàn của bạn</string>
     <string name="settingsConnectorAnswerBase">Địa chỉ công khai dẫn tới máy tính này, nếu có</string>
     <string name="settingsConnectorAnswerCopied">Đã sao chép liên kết</string>
@@ -5794,6 +5803,8 @@
     <string name="settingsConnectorResume">Tiếp tục</string>
     <string name="settingsConnectorTitle">Dịch vụ đã kết nối</string>
     <string name="settingsConnectorWaiting">Đang chờ bạn trả lời trên thẻ của nó</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.</string>
     <string name="settingsControllingCarriedOn">%1$s hiện giữ một hàng cho máy tính này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.</string>
     <string name="settingsControllingJoined">đã tham gia %2$s · %1$s</string>
@@ -6927,7 +6938,7 @@
     <string name="settingsLogLinksNone">Chưa có liên kết nhật ký.</string>
     <string name="settingsLogLinksRead">Đọc lần cuối %1$s</string>
     <string name="settingsLogLinksTitle">Liên kết nhật ký</string>
-    <string name="settingsLogLinksWebViewOff">Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.</string>
+    <string name="settingsLogLinksWebViewOff">Bật chế độ xem web trong Cài đặt → Chung để mở nhật ký hoặc tạo liên kết nhật ký.</string>
     <string name="settingsLogPageEmpty">Chưa có gì để hiển thị.</string>
     <string name="settingsLogPageFilter">Lọc</string>
     <string name="settingsLogPageKeys">Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất</string>
@@ -6939,11 +6950,12 @@
     <string name="settingsLogPageKindTool">Công cụ</string>
     <string name="settingsLogPageKindUser">Bạn</string>
     <string name="settingsLogPageLive">Trực tiếp</string>
-    <string name="settingsLogPageNeedsLink">Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.</string>
+    <string name="settingsLogPageNeedsLink">Trang này cần một liên kết nhật ký. Hãy nhờ thuyền phó của bạn mở nhật ký trên thiết bị này, hoặc tạo liên kết trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký.</string>
     <string name="settingsLogPageNoConversation">Không thể đọc cuộc trò chuyện. Phiên bản này có thể không cung cấp.</string>
     <string name="settingsLogPageNoFile">Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.</string>
     <string name="settingsLogPageOffline">Ngoại tuyến</string>
     <string name="settingsLogPageOlder">Hiện các mục cũ hơn</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Cuộc trò chuyện</string>
     <string name="settingsLogPageTabHost">Nhật ký máy chủ</string>
     <string name="settingsLogPageTiming">Hiện các dòng thời gian</string>

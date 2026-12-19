@@ -16,6 +16,7 @@ import {
   washStrengthSchema,
 } from "./preferences";
 import {
+  buildContentsValue,
   choiceLeavesAtOnceValue,
   crewGroupingValue,
   crewLabelsValue,
@@ -153,6 +154,20 @@ export const appearanceLines = {
     readValue: choiceLeavesAtOnceValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
+  },
+  "build-contents": {
+    fields: ["buildContents"],
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "The list of what this build adds, when asked: on (the default) lists under Version in Settings, General each change the installed build adds to Infinitary's own version, with the day it landed; off hides the list and keeps the switch. A build that carries no list shows neither.",
+    toRequest: (v, current) => [{ ...(current as Appearance), buildContents: v.on }],
+    readValue: buildContentsValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `what's in this build ${v.on ? "listed" : "hidden"} in Settings`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

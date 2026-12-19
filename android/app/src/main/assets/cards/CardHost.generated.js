@@ -104671,6 +104671,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pause or resume an automation`;
   }
+  function panelChangeBuildContents() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ'š îñ ţĥîš ƀûîļð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What's in this build‬`;
+    }
+    return `What's in this build`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -146843,6 +146852,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Budget`;
   }
+  function settingsBuildContentsDescription(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çĥáñĝé ţĥîš ƀûîļð áððš ţö Îñƒîñîţáŕý. ~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çĥáñĝéš ţĥîš ƀûîļð áððš ţö Îñƒîñîţáŕý, ñéŵéšţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ change this build adds to Infinitary.‬`;
+          default:
+            return `${count}‮ changes this build adds to Infinitary, newest first.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} change this build adds to Infinitary.`;
+      default:
+        return `${count} changes this build adds to Infinitary, newest first.`;
+    }
+  }
+  function settingsBuildContentsFeature() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· ƒéáţûŕé ~~~]`;
+      case "ar-XB":
+        return `‮· feature‬`;
+    }
+    return `· feature`;
+  }
+  function settingsBuildContentsFix() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· ƒîẋ ~~]`;
+      case "ar-XB":
+        return `‮· fix‬`;
+    }
+    return `· fix`;
+  }
+  function settingsBuildContentsImprovement() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· îɱþŕöṽéɱéñţ ~~~~~]`;
+      case "ar-XB":
+        return `‮· improvement‬`;
+    }
+    return `· improvement`;
+  }
+  function settingsBuildContentsTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ'š îñ ţĥîš ƀûîļð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What's in this build‬`;
+    }
+    return `What's in this build`;
+  }
   function settingsClaudePolicyAskFirstMode() {
     switch (currentLanguage()) {
       case "ar":
@@ -148905,33 +148975,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorAbilityScreens() {
     switch (currentLanguage()) {
       case "ar":
-        return `معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة`;
+        return `معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها`;
       case "de":
-        return `Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen`;
+        return `Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern`;
       case "es":
-        return `Ver qué tarjeta muestra cada pantalla y traer una al frente`;
+        return `Ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas, traer una tarjeta al frente y ampliar o reducir una ventana`;
       case "fr":
-        return `Voir quelle carte chaque écran affiche et en mettre une au premier plan`;
+        return `Voir quelle carte chaque écran affiche, prendre des images de vos fenêtres, mettre une carte au premier plan et agrandir ou réduire une fenêtre`;
       case "ja":
-        return `各画面に表示中のカードを確認し、カードを前面に出す`;
+        return `各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する`;
       case "ko":
-        return `각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기`;
+        return `각 화면에 표시된 카드를 보고, 내 창의 이미지를 찍고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기`;
       case "pt-BR":
-        return `Ver qual cartão cada tela mostra e trazer um para a frente`;
+        return `Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela`;
       case "ru":
-        return `Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд`;
+        return `Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно`;
       case "vi":
-        return `Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước`;
+        return `Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ`;
       case "zh-Hans":
-        return `查看每个屏幕显示的卡片，并将一张卡片调到最前`;
+        return `查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口`;
       case "zh-Hant":
-        return `查看每個螢幕顯示的卡片，並將一張卡片調到最前`;
+        return `查看每個螢幕顯示的卡片，拍下你的視窗的圖片，將一張卡片調到最前，並放大或縮小視窗`;
       case "en-XA":
-        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš áñð ƀŕîñĝ öñé ţö ţĥé ƒŕöñţ ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš, ţáķé þîçţûŕéš öƒ ýöûŕ ŵîñðöŵš, ƀŕîñĝ á çáŕð ţö ţĥé ƒŕöñţ áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮See which card each screen shows and bring one to the front‬`;
+        return `‮See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window‬`;
     }
-    return `See which card each screen shows and bring one to the front`;
+    return `See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window`;
   }
   function settingsConnectorAbilityTalk() {
     switch (currentLanguage()) {
@@ -150777,6 +150847,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting for your answer on its card‬`;
     }
     return `Waiting for your answer on its card`;
+  }
+  function settingsConnectorZoom() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš žööɱ ýöûŕ ŵîñðöŵš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs zoom your windows‬`;
+    }
+    return `Let programs zoom your windows`;
+  }
+  function settingsConnectorZoomNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ɱáķé éṽéŕýţĥîñĝ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ļáŕĝéŕ öŕ šɱáļļéŕ öñ áñý öƒ ýöûŕ çöɱþûţéŕš, çáŕð ţéẋţ îñçļûðéð, áš Šîžé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.‬`;
+    }
+    return `A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.`;
   }
   function settingsControllingAway(input2) {
     const name = input2.name;
@@ -188983,33 +189071,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksWebViewOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.`;
+        return `فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.`;
       case "de":
-        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.`;
+        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um das Log zu öffnen oder einen Log-Link zu erstellen.`;
       case "es":
-        return `Activa la vista web en Configuración → General para crear un enlace de log.`;
+        return `Activa la vista web en Configuración → General para abrir el log o crear un enlace de log.`;
       case "fr":
-        return `Activez la vue web dans Réglages → Général pour créer un lien de journal.`;
+        return `Activez la vue web dans Réglages → Général pour ouvrir le journal ou créer un lien de journal.`;
       case "ja":
-        return `ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。`;
+        return `ログを開いたりログリンクを作成したりするには、設定 → 一般で Webビュー をオンにしてください。`;
       case "ko":
-        return `로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
+        return `로그를 열거나 로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
       case "pt-BR":
-        return `Ative a visualização web em Ajustes → Geral para criar um link de log.`;
+        return `Ative a visualização web em Ajustes → Geral para abrir o log ou criar um link de log.`;
       case "ru":
-        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.`;
+        return `Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.`;
       case "vi":
-        return `Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.`;
+        return `Bật chế độ xem web trong Cài đặt → Chung để mở nhật ký hoặc tạo liên kết nhật ký.`;
       case "zh-Hans":
-        return `在设置 → 通用中打开网页视图，才能生成日志链接。`;
+        return `在设置 → 通用中打开网页视图，才能打开日志或生成日志链接。`;
       case "zh-Hant":
-        return `在設定 → 一般中開啟網頁檢視，才能產生日誌連結。`;
+        return `在設定 → 一般中開啟網頁檢視，才能開啟日誌或產生日誌連結。`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö öþéñ ţĥé ļöĝ öŕ ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on the web view in Settings → General to make a log link.‬`;
+        return `‮Turn on the web view in Settings → General to open the log or make a log link.‬`;
     }
-    return `Turn on the web view in Settings → General to make a log link.`;
+    return `Turn on the web view in Settings → General to open the log or make a log link.`;
   }
   function settingsLogPageEmpty() {
     switch (currentLanguage()) {
@@ -189355,33 +189443,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageNeedsLink() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.`;
+        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.`;
       case "de":
-        return `Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.`;
+        return `Diese Seite braucht einen Log-Link. Bitte deinen ersten Offizier, das Log auf diesem Gerät zu öffnen, oder erstelle einen Link in Infinitary unter Einstellungen → Integrationen → Log-Links.`;
       case "es":
-        return `Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.`;
+        return `Esta página necesita un enlace de log. Pídele a tu primer oficial que abra el log en este dispositivo, o crea un enlace en Infinitary, en Configuración → Integraciones → Enlaces de log.`;
       case "fr":
-        return `Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.`;
+        return `Cette page a besoin d'un lien de journal. Demandez à votre second d'ouvrir le journal sur cet appareil, ou créez un lien dans Infinitary, sous Réglages → Intégrations → Liens de journal.`;
       case "ja":
-        return `このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。`;
+        return `このページにはログリンクが必要です。このデバイスでログを開くよう一等航海士に頼むか、Infinitary の設定 → 連携 → ログリンクでリンクを作成してください。`;
       case "ko":
-        return `이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.`;
+        return `이 페이지에는 로그 링크가 필요합니다. 일등항해사에게 이 기기에서 로그를 열어 달라고 요청하거나, Infinitary의 설정 → 연동 → 로그 링크에서 링크를 만드세요.`;
       case "pt-BR":
-        return `Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.`;
+        return `Esta página precisa de um link de log. Peça ao seu imediato para abrir o log neste dispositivo ou crie um link no Infinitary, em Ajustes → Integrações → Links de log.`;
       case "ru":
-        return `Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.`;
+        return `Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.`;
       case "vi":
-        return `Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.`;
+        return `Trang này cần một liên kết nhật ký. Hãy nhờ thuyền phó của bạn mở nhật ký trên thiết bị này, hoặc tạo liên kết trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký.`;
       case "zh-Hans":
-        return `此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。`;
+        return `此页面需要日志链接。请让你的大副在这台设备上打开日志，或在 Infinitary 的设置 → 集成 → 日志链接中生成链接。`;
       case "zh-Hant":
-        return `此頁面需要日誌連結。請在 Infinitary 的設定 → 整合 → 日誌連結中產生，然後在這裡開啟。`;
+        return `此頁面需要日誌連結。請你的大副在這部裝置上開啟日誌，或在 Infinitary 的設定 → 整合 → 日誌連結中產生連結。`;
       case "en-XA":
-        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Ṁáķé öñé îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš, ţĥéñ öþéñ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö öþéñ ţĥé ļöĝ öñ ţĥîš ðéṽîçé, öŕ ɱáķé á ļîñķ îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.‬`;
+        return `‮This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.‬`;
     }
-    return `This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.`;
+    return `This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.`;
   }
   function settingsLogPageNoConversation() {
     switch (currentLanguage()) {
@@ -189506,6 +189594,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show older entries‬`;
     }
     return `Show older entries`;
+  }
+  function settingsLogPagePassUsed() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš þáĝé öþéñš öñçé ƒöŕ éáçĥ ášķ. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö öþéñ ţĥé ļöĝ áĝáîñ, öŕ ɱáķé á ļöĝ ļîñķ ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.‬`;
+    }
+    return `This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.`;
   }
   function settingsLogPageTabConversation() {
     switch (currentLanguage()) {
@@ -270007,6 +270104,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationEdit,
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
+    panelChangeBuildContents,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
@@ -271132,6 +271230,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsBudgetTitle,
     settingsBudgetWeek,
     settingsBudgetWindow,
+    settingsBuildContentsDescription,
+    settingsBuildContentsFeature,
+    settingsBuildContentsFix,
+    settingsBuildContentsImprovement,
+    settingsBuildContentsTitle,
     settingsClaudePolicyAskFirstMode,
     settingsClaudePolicyAutoMode,
     settingsClaudePolicyCrew,
@@ -271257,6 +271360,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorResume,
     settingsConnectorTitle,
     settingsConnectorWaiting,
+    settingsConnectorZoom,
+    settingsConnectorZoomNote,
     settingsControllingAway,
     settingsControllingCarriedOn,
     settingsControllingJoined,
@@ -272359,6 +272464,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLogPageNoFile,
     settingsLogPageOffline,
     settingsLogPageOlder,
+    settingsLogPagePassUsed,
     settingsLogPageTabConversation,
     settingsLogPageTabHost,
     settingsLogPageTiming,
@@ -277310,6 +277416,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationEdit": [],
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
+    "panelChangeBuildContents": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
@@ -278435,6 +278542,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsBudgetTitle": ["account"],
     "settingsBudgetWeek": [],
     "settingsBudgetWindow": [],
+    "settingsBuildContentsDescription": ["count"],
+    "settingsBuildContentsFeature": [],
+    "settingsBuildContentsFix": [],
+    "settingsBuildContentsImprovement": [],
+    "settingsBuildContentsTitle": [],
     "settingsClaudePolicyAskFirstMode": [],
     "settingsClaudePolicyAutoMode": [],
     "settingsClaudePolicyCrew": [],
@@ -278560,6 +278672,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
+    "settingsConnectorZoom": [],
+    "settingsConnectorZoomNote": [],
     "settingsControllingAway": ["name"],
     "settingsControllingCarriedOn": ["name"],
     "settingsControllingJoined": ["address", "when"],
@@ -279662,6 +279776,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLogPageNoFile": [],
     "settingsLogPageOffline": [],
     "settingsLogPageOlder": [],
+    "settingsLogPagePassUsed": [],
     "settingsLogPageTabConversation": [],
     "settingsLogPageTabHost": [],
     "settingsLogPageTiming": [],
@@ -282731,7 +282846,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       object({
         kind: literal("device-version"),
         deviceId: string().min(1).max(64),
-        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
+        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/)
       }),
       object({ kind: literal("terminal") })
     ]
@@ -283452,6 +283567,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * `card-page`: the address of a curated card page, for this device's browser
      * to open (docs/card-pages.md; the contract change `card-pages`). It carries
      * the page's key, so only the press of Open the page is ever answered with it.
+     * The log's address, with its one-time pass, goes the same way to the press
+     * of Open the log, and to the one window the captain's words open it in
+     * (docs/web-view.md, "The log page").
      */
     cardPage: object({ address: string().min(1).max(2048) }).optional(),
     /**
@@ -283613,7 +283731,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** What else the card's field sent with the choice (`choice-attachments.md`): its notes, files and pictures. */
     carried: choiceCarriedRecordSchema.optional(),
     /** The app's automatic choice: the Decision cards value, whose it was and the repository (docs/fleet.md). */
-    automatic: automaticChoiceRecordSchema.optional()
+    automatic: automaticChoiceRecordSchema.optional(),
+    /** A press the first mate made on the captain's typed words: where they were cited, the ask they belong to and the screen they came from. */
+    fromWords: strictObject({
+      from: string().max(200),
+      askId: string().max(200).optional(),
+      screen: string().max(200)
+    }).optional()
   });
   strictObject({
     messageId: number().int(),
@@ -291266,6 +291390,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     runbook: true,
     "runbook-copy": true,
     "personal-resources": true,
+    "card-press": [
+      "consent",
+      "A card's button is pressed by the captain's click or their own cited words, never by a panel"
+    ],
     "words-act-like-clicks": [
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
@@ -291278,6 +291406,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "side-by-side-views": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
+    "build-contents": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -291313,6 +291442,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
     "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+    "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
     "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
     "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
     "update-channel": true,
@@ -291423,6 +291553,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-answer-link": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-zoom": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],

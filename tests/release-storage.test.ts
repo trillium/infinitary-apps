@@ -244,6 +244,13 @@ describe("R2 release object interface", () => {
     expect(parsePointer(pointer.bytes).files).toHaveLength(total);
   });
 
+  // The fork's releases are named by the date and time they were built (docs/alpha.md, "Fork versions").
+  it("reads a snapshot that names a release by its date and time", () => {
+    const files = ["latest-mac.yml", "versions/0.8.19+20261218.1430.json"];
+    const pointer = { schemaVersion: 1, prefix: `feed-snapshots/${sha256}/`, files };
+    expect(parsePointer(Buffer.from(JSON.stringify(pointer))).files).toEqual(files);
+  });
+
   it("refuses unsafe snapshot paths before reading objects", () => {
     for (const pointer of [
       null,

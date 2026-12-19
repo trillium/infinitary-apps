@@ -5119,6 +5119,8 @@
 "settingsGeneralWebViewCopied" = "Скопировано";
 "settingsGeneralWebViewCopy" = "Скопировать ссылку";
 "settingsGeneralWebViewDescription" = "Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.";
+"settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
+"settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Этот запуск начат с INFINITARY_WEB_VIEW, поэтому веб-вид включается и при каждом запуске Infinitary.";
 "settingsGeneralWebViewLinkFor" = "Ссылка для %1$@";
 "settingsGeneralWebViewLinksNote" = "При каждом включении создаются новые ссылки. Любой, у кого есть ссылка, может открыть веб-вид, поэтому делитесь ею только со своими устройствами.";

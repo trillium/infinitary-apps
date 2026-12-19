@@ -1,16 +1,19 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
+import { networkInterfaces } from "node:os";
 import { join } from "node:path";
 import { readHostLog } from "@core/logLinks/hostLog";
 import { LogPasses } from "@core/logLinks/passes";
 import { LogLinkStore } from "@core/logLinks/store";
 import { phoneCodeModules } from "@shared/phoneCode";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
+import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
 import {
   hostIsOurs,
+  keylessAdmitted,
   linkAnswerWithCode,
   onTailnet,
   peerIsOurs,
@@ -865,5 +868,177 @@ describe("the log page", () => {
     const { web } = await serve();
     expect((await fetch(`http://${web.addresses[0]}/log`)).status).toBe(404);
     expect((await fetch(`http://${web.addresses[0]}/log/api/host`)).status).toBe(404);
+  });
+});
+
+/** The socket's close code, once it closes. */
+const closedWith = (ws: WebSocket) => new Promise<number>((resolve) => ws.on("close", resolve));
+
+// Source: the captain's ask that a page with no key open on tailnet (FORK-738): a keyless hello
+// is let in only from a tailnet peer the check admits; loopback and every refusal keep the key.
+describe("a page with no key", () => {
+  it("never asks the check for loopback, and closes a keyless hello from it with 4401", async () => {
+    const asked = vi.fn(async () => true);
+    const { web } = await serve({}, { reach: "full", keylessPeer: asked });
+    const ws = connect(web);
+    await opened(ws);
+    const code = closedWith(ws);
+    ws.send(JSON.stringify({ kind: "hello" }));
+    expect(await code).toBe(4401);
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  it("still welcomes a keyed hello from loopback, and a wrong key is closed", async () => {
+    const { web } = await serve({}, { reach: "full", keylessPeer: async () => true });
+    const welcomed = connect(web);
+    await opened(welcomed);
+    welcomed.send(JSON.stringify({ kind: "hello", token: "secret-token" }));
+    expect(await next(welcomed)).toEqual({ kind: "welcome" });
+    const wrong = connect(web);
+    await opened(wrong);
+    const code = closedWith(wrong);
+    wrong.send(JSON.stringify({ kind: "hello", token: "not-the-token" }));
+    expect(await code).toBe(4401);
+  });
+
+  // The real socket from this Mac's own Tailscale address, with the real `tailscale` answers.
+  // A device on the tailnet, as the captain's own, is admitted with no key; the check's refusal closes it.
+  const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
+  it.skipIf(tailnet === undefined)(
+    "lets this Mac's own tailnet device in with no key when the owner check admits it",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: ownerCheck() },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await next(ws)).toEqual({ kind: "welcome" });
+      ws.close();
+    },
+  );
+
+  // The Settings switch off: a device the check would admit is still refused with no key.
+  it.skipIf(tailnet === undefined)(
+    "closes a keyless hello from this Mac's tailnet address while the switch is off",
+    async () => {
+      const { web } = await serve(
+        {},
+        {
+          reach: "full",
+          setting: tailnet,
+          keylessPeer: keylessPeerFor(
+            () => false,
+            async () => true,
+          ),
+        },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      const code = closedWith(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await code).toBe(4401);
+    },
+  );
+
+  // Turning the switch off drops a page already let in with no key; a page opened with the key stays.
+  it.skipIf(tailnet === undefined)(
+    "drops a page let in with no key when dropKeyless runs, and keeps a keyed page",
+    async () => {
+      const { web, dispatched } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true },
+      );
+      const keyed = connect(web);
+      await opened(keyed);
+      keyed.send(JSON.stringify({ kind: "hello", token: "secret-token" }));
+      expect(await next(keyed)).toEqual({ kind: "welcome" });
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const dropped = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(dropped);
+      dropped.send(JSON.stringify({ kind: "hello" }));
+      expect(await next(dropped)).toEqual({ kind: "welcome" });
+      const code = closedWith(dropped);
+      web.dropKeyless();
+      // Sent before the close is read: a page that ignores the close must still be served nothing.
+      dropped.send(
+        JSON.stringify({ kind: "invoke", id: 9, channel: "inf:app:healthcheck", args: [] }),
+      );
+      expect(await code).toBe(4401);
+      expect(dispatched).toEqual([]);
+      expect(keyed.readyState).toBe(WebSocket.OPEN);
+    },
+  );
+
+  it.skipIf(tailnet === undefined)(
+    "closes the keyless hello from a tailnet device when the check refuses it",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => false },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const ws = new WebSocket(`ws://${address}/web-view/socket`, {
+        headers: { origin: `http://${address}` },
+      });
+      await opened(ws);
+      const code = closedWith(ws);
+      ws.send(JSON.stringify({ kind: "hello" }));
+      expect(await code).toBe(4401);
+    },
+  );
+});
+
+describe("the keyless decision, without a tailnet", () => {
+  const yes = async () => true;
+
+  it("refuses a keyless hello from a non-tailnet address, and asks no check", async () => {
+    const check = vi.fn(yes);
+    expect(await keylessAdmitted("203.0.113.7", check)).toBe(false);
+    expect(await keylessAdmitted("127.0.0.1", check)).toBe(false);
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("lets a tailnet address in only when the check says yes", async () => {
+    expect(await keylessAdmitted("100.64.0.9", yes)).toBe(true);
+    expect(await keylessAdmitted("100.64.0.9", async () => false)).toBe(false);
+  });
+
+  it("refuses when the check throws", async () => {
+    expect(
+      await keylessAdmitted("100.64.0.9", async () => {
+        throw new Error("the command failed");
+      }),
+    ).toBe(false);
+  });
+
+  it("reads an IPv4-mapped IPv6 tailnet address as the plain address the check names", async () => {
+    const check = vi.fn(yes);
+    expect(await keylessAdmitted("::ffff:100.64.0.9", check)).toBe(true);
+    expect(check).toHaveBeenCalledWith("100.64.0.9");
+  });
+});
+
+describe("stopping the web view", () => {
+  // Source: FORK-804's finding that a socket still on its hello kept the server from finishing its stop.
+  it("closes a socket still on its hello at once, so stopping never waits on it", async () => {
+    const { web } = await serve({}, { reach: "full" });
+    open.splice(open.indexOf(web), 1);
+    const ws = connect(web);
+    await opened(ws);
+    const closed = closedWith(ws);
+    const started = Date.now();
+    await web.close();
+    expect(await closed).toBeDefined();
+    expect(Date.now() - started).toBeLessThan(1000);
   });
 });

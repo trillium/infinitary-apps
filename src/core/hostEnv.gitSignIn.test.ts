@@ -211,7 +211,8 @@ describe("the shipped credential helper", () => {
   const ask = (env: NodeJS.ProcessEnv, action = "get") =>
     execFileSync("sh", [HELPER, action], {
       env: { PATH: process.env.PATH, ...env },
-      input: "protocol=http\nhost=127.0.0.1\n\n",
+      // Only get reads its request: the store action exits first, so writing to it can hit EPIPE.
+      input: action === "get" ? "protocol=http\nhost=127.0.0.1\n\n" : undefined,
       encoding: "utf8",
     });
 

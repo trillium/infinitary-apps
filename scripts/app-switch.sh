@@ -90,10 +90,11 @@ AS_ROLLBACK=0
 NOW_BASE=""
 POS=()
 
-# A refusal inside the one-shot job still writes the result file and unloads the job.
+# A refusal inside the one-shot job, or a switch run by hand with --foreground, still writes the result file;
+# without one, a later rollback would take the run for a switch that was cut off.
 fail() {
   echo "app-switch: $1" >&2
-  if [[ "${FOREGROUND:-0}" -eq 1 && -n "${JOB_LABEL:-}" && -n "${RUN_DIR:-}" ]]; then finish refused "${2:-1}" "$1"; fi
+  if [[ "${FOREGROUND:-0}" -eq 1 && -n "${RUN_DIR:-}" ]]; then finish refused "${2:-1}" "$1"; fi
   exit "${2:-1}"
 }
 say() { echo "app-switch: $1"; }
@@ -525,7 +526,7 @@ hold_file_value() { sed -n "s/^$1=//p" "$SWITCH_DIR/hold" | head -1; }
 
 # Sets HOLD_LEFT to the seconds until the hold ends and returns 0 while the clock is inside the hold
 # or in the 5 minutes before it. A hold file that cannot be read refuses rather than lets a switch by.
-HOLD_FROM="" HOLD_TO="" HOLD_ZONE="" HOLD_LEFT=0
+HOLD_FROM="" HOLD_TO="" HOLD_ZONE="" HOLD_LEFT=0 HOLD_WAITED=0
 hold_active() {
   [[ -f "$SWITCH_DIR/hold" ]] || return 1
   HOLD_FROM="$(hold_file_value from)"; HOLD_TO="$(hold_file_value to)"; HOLD_ZONE="$(hold_file_value zone)"
@@ -547,6 +548,7 @@ hold_active() {
 enforce_hold() {
   local told=0
   while hold_active; do
+    HOLD_WAITED=1
     if [[ "$WAIT_HOLD" -eq 0 ]]; then
       fail "refusing: the hold is $HOLD_FROM to $HOLD_TO $HOLD_ZONE, and a switch does not start from 5 minutes before it until it ends (${HOLD_LEFT}s from now); --wait-hold waits for its end and then starts, and --force never skips the hold" 2
     fi
@@ -741,19 +743,24 @@ engine() { # the switch, in this process
   echo $$ >"$lock/pid"
   trap 'rm -rf "$SWITCH_DIR/lock"' EXIT
 
-  # Before anything is stopped: a load run or its supervisor would outlast the stop and time it out.
-  if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
-    say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
-    wait_for "$WAIT_IDLE" idle "$LIVE" || true
-  fi
-  if ! idle "$LIVE"; then
-    RESULT_PROBE="not tried"
-    finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
-  fi
-
-  # The job re-reads the hold here, after any idle wait and before anything is stopped; the switch
-  # back below never does.
-  enforce_hold
+  # The order matters for --wait-hold: the hold first, since a load run can start or end in hours of
+  # waiting; then the load runs, which would outlast the agents' stop and time it out; then the hold once
+  # more, since the idle wait can run into it. A wait there goes round again, and without --wait-hold
+  # the hold refuses. Nothing is stopped until all three agree.
+  while :; do
+    enforce_hold
+    if [[ "$WAIT_IDLE" -gt 0 ]] && ! idle "$LIVE"; then
+      say "waiting up to ${WAIT_IDLE}s for load runs to finish:"; busy_pids "$LIVE" >&2
+      wait_for "$WAIT_IDLE" idle "$LIVE" || true
+    fi
+    if ! idle "$LIVE"; then
+      RESULT_PROBE="not tried"
+      finish refused 2 "load-supervisor or load-run processes run from Infinitary.app (pid: $(busy_pids "$LIVE" | awk '{ printf "%s ", $1 }')); nothing was stopped; retry when they end, or pass --wait-idle <seconds>"
+    fi
+    HOLD_WAITED=0
+    enforce_hold
+    [[ "$HOLD_WAITED" -eq 1 ]] || break
+  done
 
   v1_version="$(bundle_version "$LIVE")"
   v2_version="$(bundle_version "$target")"

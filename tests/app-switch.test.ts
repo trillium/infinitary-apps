@@ -1200,12 +1200,16 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
 });
 
 /** A load run in v1, as a worker's heavy run is: it lives under the bundle and ignores the agents' stop. */
-function startLoadRun(w: World, seconds: number) {
+function startLoadRun(w: World, seconds: number, startsAfter = 0) {
   const file = join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-run");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `#!/bin/bash\nsleep ${seconds}\n`);
   chmodSync(file, 0o755);
-  const child = spawn(file, [], { detached: true, stdio: "ignore" });
+  // A launcher outside the bundle, so nothing names the load run until it starts.
+  const launcher = join(w.root, `launch-load-run-${Date.now()}.sh`);
+  writeFileSync(launcher, `#!/bin/bash\nsleep ${startsAfter}\nexec "${file}"\n`);
+  chmodSync(launcher, 0o755);
+  const child = spawn(launcher, [], { detached: true, stdio: "ignore" });
   child.unref();
   return child.pid ?? 0;
 }
@@ -1411,6 +1415,62 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
         "utf8",
       );
       expect(v1Log.split("\n").filter(Boolean)).toHaveLength(2);
+    });
+
+    it("--wait-hold waits for the hold first, then for load runs: one that starts during the wait is seen", async () => {
+      const { w, bundle, base } = setup();
+      const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
+      await ready(w, 2);
+      sh(w, [...HOLD, ...base()]);
+      // The load run starts about six seconds in, while the job waits for the hold's end, and outlives
+      // the short idle wait: the job must refuse with nothing stopped, not stop the home under it.
+      startLoadRun(w, 40, 6);
+      const r = sh(w, [
+        "switch",
+        v2,
+        "--wait-hold",
+        ...base([...at("06:29:45"), "--wait-idle", "5"]),
+      ]);
+      expect(r.status, r.stderr + r.stdout).toBe(2);
+      expect(readResult(w.apps).state).toBe("refused");
+      expect(readResult(w.apps).reason).toContain("load-run");
+      expect(live(w)).toBe("0.8.16-fork.3");
+      const v1Log = readFileSync(
+        join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary.log"),
+        "utf8",
+      );
+      expect(v1Log.split("\n").filter(Boolean)).toHaveLength(2);
+    });
+
+    it("--wait-hold does not spend --wait-idle on a load run before the hold has ended", async () => {
+      const { w, bundle, base } = setup();
+      const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
+      await ready(w, 2);
+      sh(w, [...HOLD, ...base()]);
+      startLoadRun(w, 20);
+      const r = sh(w, [
+        "switch",
+        v2,
+        "--wait-hold",
+        ...base([...at("06:29:45"), "--wait-idle", "10"]),
+      ]);
+      expect(r.status, r.stderr + r.stdout).toBe(0);
+      expect(readResult(w.apps).state).toBe("switched");
+    });
+
+    it("a switch run by hand with --foreground and refused by the hold leaves a result, so rollback still works", async () => {
+      const { w, bundle, base } = setup();
+      const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
+      const v3 = bundle("0.8.18-fork.1", "a".repeat(40));
+      await ready(w, 2);
+      expect(sh(w, ["switch", v2, ...base(at("12:00:00"))]).status).toBe(0);
+      sh(w, [...HOLD, ...base()]);
+      const refused = sh(w, ["switch", v3, "--foreground", ...base(at("03:00:00"))]);
+      expect(refused.status, refused.stderr).toBe(2);
+      expect(readResult(w.apps).state).toBe("refused");
+      const back = sh(w, ["rollback", ...base(at("12:00:00"))]);
+      expect(back.status, back.stderr + back.stdout).toBe(0);
+      expect(live(w)).toBe("0.8.16-fork.3");
     });
 
     it("refuses hours that leave less than five minutes of the day free", () => {

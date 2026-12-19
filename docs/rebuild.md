@@ -131,7 +131,7 @@ The verdict is one of:
    A refusal before the job starts exits 1 for an agent running from outside `Infinitary.app`, a bundle that fails verification or a `refuses` or `unknown` saved-data verdict, 1 for a bundle that lacks a kept fix, and 2 for a wrong target, a switch or rollback inside the hold, a switch within `--min-gap`, a shell inside the app or a bad option, such as a `--min-gap` that is not a duration.
    From a shell inside the app, `--detach` starts the job, prints where `switch.log` and `result.json` will be and returns with status 0, so a refusal inside the job reaches that shell only through `result.json`.
    The job writes its result for a refusal too, and unloads itself as its last act.
-3. Before it stops anything, the job refuses while a load run lives in the running bundle: an `infinitary-load-run` or `infinitary-load-supervisor` process started from `Infinitary.app`, as every declared heavy run is (`docs/heavy-runs.md`).
+3. Before it stops anything, and after the hold has ended when `--wait-hold` waited for it ("The hold" below), the job refuses while a load run lives in the running bundle: an `infinitary-load-run` or `infinitary-load-supervisor` process started from `Infinitary.app`, as every declared heavy run is (`docs/heavy-runs.md`).
    A load run outlives the agents' stop, so a switch during one would only time out at the next step.
    It stops nothing and ends `refused`, exit status 2, with a reason that names their pids and `--wait-idle`.
    With `--wait-idle <seconds>` it first waits up to that long for them to end, and is refused the same way if one still runs.
@@ -182,7 +182,7 @@ Leave the run and work agents loaded: launchd restarts an agent whose process is
 A `switch` or a `rollback` started by hand is refused with exit status 2 from 5 minutes before the hold's start until its end, naming the hours and how long is left.
 `--wait-hold` waits for the end instead and starts then: after the shell's own checks pass, the one-shot job does the waiting, so it survives the shell that asked and a crewmate's shell inside the home.
 `--force` never skips the hold: it skips only the gap between switches.
-The one-shot job reads the hold again after its `--wait-idle` wait, before it stops anything, and ends `refused` with nothing stopped when the clock is inside it; the automatic switch back inside a running switch never reads it, so a switch that started outside the hold always returns to v1 when v2 does not answer.
+The one-shot job reads the hold first, then waits for load runs (`--wait-idle`), then reads the hold again before it stops anything: inside it, it ends `refused` with nothing stopped, or with `--wait-hold` waits for the end and goes round again, so a load run that starts or ends during the wait is seen; the automatic switch back inside a running switch never reads it, so a switch that started outside the hold always returns to v1 when v2 does not answer.
 Hours that leave less than 5 minutes of the day free are refused, since the hold would wrap onto itself.
 A hold file that cannot be read refuses the switch rather than letting it by.
 `--now <epoch>` sets the clock the hold reads, advancing in real time from there, and is handed on to the job, for a rehearsal.

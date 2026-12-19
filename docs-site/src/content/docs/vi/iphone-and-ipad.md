@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "31142f48722d4659"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -184,8 +184,8 @@ Khi bạn rời khỏi hoặc quên máy tính đang hiển thị, tiện ích �
 
 ## Đọc to một thẻ {#read-a-card-aloud}
 
-Bật **Đọc to thẻ** trong Cài đặt của điện thoại để nghe một thẻ thay vì đọc nó.
-Công tắc này ban đầu tắt, và khi nó tắt thì không có gì trong số này xuất hiện.
+**Đọc to thẻ** được bật sẵn để bạn nghe một thẻ thay vì đọc nó. Hãy tắt trong Cài đặt của điện thoại nếu bạn không muốn.
+Khi công tắc tắt, không có gì trong số này xuất hiện.
 
 - Một nút loa trên mỗi thẻ, hoặc `⌥⌘S` với bàn phím, đọc thẻ bằng giọng của chính điện thoại bạn: tiêu đề, rồi nội dung như được hiển thị, rồi các lựa chọn, kèm tên lựa chọn mặc định.
 - Một thanh dưới thẻ hiển thị dòng đang đọc, Tạm dừng hoặc Phát, Dừng, dòng trước và dòng sau, và tốc độ. Khi đang đọc, chạm vào một đoạn trong nội dung để nhảy tới đó.
@@ -207,7 +207,7 @@ Infinitary thêm bốn hành động vào ứng dụng Phím tắt, bạn cũng 
   Nếu máy tính của bạn ở ngoài tầm với, nó trả lời bằng những gì Infinitary thấy gần nhất và thời điểm thấy.
   Trong một phím tắt, nó chuyển các con số và các thẻ đang chờ cho hành động tiếp theo.
 - **Mở thẻ đang chờ** mở Infinitary ở thẻ đầu tiên đang chờ, hoặc ở thẻ bạn chọn.
-- **Đọc thẻ của tôi** mở thẻ đang chờ đầu tiên và đọc to thẻ đó. Hành động này cần bật **Đọc to thẻ** trong Cài đặt của điện thoại.
+- **Đọc thẻ của tôi** mở thẻ đang chờ đầu tiên và đọc to thẻ đó. Hành động này dùng được khi **Đọc to thẻ** chưa bị tắt trong Cài đặt của điện thoại.
 
 Khi điện thoại đang khóa, mỗi hành động sẽ yêu cầu Face ID hoặc mật mã của bạn trước.
 Không hành động nào trả lời thẻ hay thay đổi công việc của bạn.

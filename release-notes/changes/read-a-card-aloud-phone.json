@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Have a card read aloud on iPhone and iPad",
-      "body": "Turn on Read cards aloud in Settings and each card gets a speaker button. It reads the card's title, its body and its choices in your phone's own voice, and a strip lets you pause, step between lines and change the speed. Tap a paragraph to jump there. A speaker button beside a first mate reply or a message in a card's thread reads just that one. You can also ask Siri to read your Infinitary card.",
+      "body": "Each card gets a speaker button, with Read cards aloud on in Settings unless you turn it off. It reads the card's title, its body and its choices in your phone's own voice, and a strip lets you pause, step between lines and change the speed. Tap a paragraph to jump there. A speaker button beside a first mate reply or a message in a card's thread reads just that one. You can also ask Siri to read your Infinitary card.",
       "docsSite": [
         "iphone-and-ipad"
       ],

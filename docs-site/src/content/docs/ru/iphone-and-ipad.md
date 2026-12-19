@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "31142f48722d4659"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":

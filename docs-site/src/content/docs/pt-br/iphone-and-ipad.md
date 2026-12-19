@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "31142f48722d4659"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -184,8 +184,8 @@ Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede
 
 ## Ouvir um cartão em voz alta {#read-a-card-aloud}
 
-Ative **Ler cartões em voz alta** nos ajustes do celular para ouvir um cartão em vez de lê-lo.
-Ele começa desligado e, enquanto estiver desligado, nada disto aparece.
+**Ler cartões em voz alta** vem ativado para você ouvir um cartão em vez de lê-lo. Desative nos ajustes do celular se preferir.
+Enquanto estiver desligado, nada disto aparece.
 
 - Um botão de alto-falante em cada cartão, ou `⌥⌘S` com teclado, lê o cartão com a voz do seu celular: o título, depois o corpo como está desenhado e depois as opções, dizendo qual é a padrão.
 - Uma barra sob o cartão mostra a linha, Pausar ou Reproduzir, Parar, a linha anterior e a seguinte e a velocidade. Enquanto lê, toque em um parágrafo do corpo para pular até ele.
@@ -207,7 +207,7 @@ O Infinitary adiciona quatro ações ao app Atalhos, que você também pode exec
   Se seu computador estiver fora de alcance, ela responde com o que o Infinitary viu por último, e quando.
   Em um atalho, ela passa as contagens e os cartões em espera para a próxima ação.
 - **Abrir um cartão aguardando** abre o Infinitary no primeiro cartão em espera, ou em um que você escolher.
-- **Ler meu cartão** abre o primeiro cartão em espera e o lê em voz alta. Exige que **Ler cartões em voz alta** esteja ativado nos Ajustes do celular.
+- **Ler meu cartão** abre o primeiro cartão em espera e o lê em voz alta. Funciona enquanto **Ler cartões em voz alta** não estiver desativado nos Ajustes do celular.
 
 Quando seu celular está bloqueado, cada ação pede primeiro o Face ID ou seu código.
 Nenhuma ação responde a um cartão ou muda seu trabalho.

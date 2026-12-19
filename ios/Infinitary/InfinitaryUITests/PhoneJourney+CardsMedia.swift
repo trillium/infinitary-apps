@@ -9,7 +9,7 @@ extension PhoneJourney {
         // The check's simulators have no sound device, so a clip keeps its time on the app's stand-in clock.
         app.launchEnvironment["INFINITARY_TEST_SOUND_CLOCK"] = "1"
         // Reading a card aloud has no sound device on the check's simulators either: its lines run on the stand-in clock,
-        // and the device's own Read cards aloud switch starts on, as a person turns it on in Settings.
+        // and the device's own Read cards aloud switch is on, as it is until a person turns it off in Settings.
         // A line takes four seconds at speed 1, so a check pauses the reading before the next line comes.
         app.launchEnvironment["INFINITARY_TEST_SPEECH_CLOCK"] = "4"
         app.launchArguments += ["-phone.readCardsAloud", "YES"]

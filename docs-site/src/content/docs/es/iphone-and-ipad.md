@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "31142f48722d4659"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -184,8 +184,8 @@ Cuando dejas u olvidas la computadora mostrada, el widget se vacía y te pide ab
 
 ## Leer una tarjeta en voz alta {#read-a-card-aloud}
 
-Activa **Leer tarjetas en voz alta** en los ajustes del teléfono para escuchar una tarjeta en vez de leerla.
-Empieza desactivado y, mientras lo esté, nada de esto aparece.
+**Leer tarjetas en voz alta** viene activado para que puedas escuchar una tarjeta en vez de leerla. Desactívalo en los ajustes del teléfono si prefieres no usarlo.
+Mientras esté desactivado, nada de esto aparece.
 
 - Un botón de altavoz en cada tarjeta, o `⌥⌘S` con teclado, lee la tarjeta con la voz de tu teléfono: su título, luego su cuerpo tal como se ve y luego sus opciones, indicando la predeterminada.
 - Una barra bajo la tarjeta muestra la línea, Pausa o Reproducir, Detener, la línea anterior y la siguiente, y la velocidad. Mientras lee, toca un párrafo del cuerpo para saltar allí.
@@ -207,7 +207,7 @@ Infinitary añade cuatro acciones a la app Atajos, que también puedes ejecutar 
   Si tu computadora está fuera de alcance, responde con lo último que vio Infinitary y cuándo.
   En un atajo, pasa los recuentos y las tarjetas en espera a la siguiente acción.
 - **Abrir una tarjeta que espera** abre Infinitary en la primera tarjeta en espera, o en una que elijas.
-- **Leer mi tarjeta** abre la primera tarjeta en espera y la lee en voz alta. Necesita que **Leer tarjetas en voz alta** esté activado en los Ajustes del teléfono.
+- **Leer mi tarjeta** abre la primera tarjeta en espera y la lee en voz alta. Funciona mientras **Leer tarjetas en voz alta** no esté desactivado en los Ajustes del teléfono.
 
 Cuando tu teléfono está bloqueado, cada acción pide primero Face ID o tu código.
 Ninguna acción responde una tarjeta ni cambia tu trabajo.

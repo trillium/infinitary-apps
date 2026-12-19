@@ -11,6 +11,7 @@ import XCTest
 extension PhoneJourney {
     func testNewCardsWalk() async throws {
         app.launchEnvironment["INFINITARY_TEST_CARD_ROW_PROBE"] = "1"
+        app.launchArguments += ["-phone.readCardsAloud", "NO"]
         try await launchJoined()
         let fresh = app.buttons["card-new"]
         let pager = app.descendants(matching: .any).matching(identifier: "card-pager").firstMatch
@@ -19,7 +20,7 @@ extension PhoneJourney {
         XCTAssertEqual(fresh.label, "3 new")
         try await pressNew(taken, counts: ["2 new", "1 new", nil], fresh: fresh)
         XCTAssertEqual(pager.label, "4 of 4")
-        // This part keeps Read cards aloud off, its start: the card shown has no speaker button.
+        // This part turns Read cards aloud off with a launch argument: the card shown has no speaker button.
         XCTAssertTrue(app.buttons["put-aside-card"].exists, "A card is shown")
         XCTAssertFalse(app.buttons["read-aloud-card"].exists, "With Read cards aloud off a card has no speaker button")
         try await waitForSeen(Set(taken), "The computer took every sighting")

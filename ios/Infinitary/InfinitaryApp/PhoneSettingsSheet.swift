@@ -31,7 +31,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
     /// This device's own Read cards aloud switch, off at first (docs/ios.md, "Reading a card aloud").
-    @AppStorage(CardReader.enabledKey) private var readCardsAloud = false
+    @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var groupingFocused: Bool
     /// Which General link the keyboard rings; none until Tab is pressed.
     @State private var generalRing: String?

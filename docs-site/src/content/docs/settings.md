@@ -94,6 +94,8 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 Activity shows each change with your words, where they came from and what changed, and an undo where the change can be put back.
 A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
 Words that came through a connected program only do what you ticked for that program.
+Your words also press the buttons that asked for your click, such as updating a computer, moving your first mate, pausing or removing a connected program, choosing where searches go and removing kept files.
+Typing a key, a password or a code, and Reset's system confirmation, stay yours.
 It is on by default, and your words can turn it off.
 
 ## Appearance

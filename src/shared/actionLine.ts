@@ -86,6 +86,12 @@ export type ActionLine = {
      */
     here: { platform: string; also?: unknown },
   ) => HandoverOffer;
+  /** What an act that cannot be undone reads back before it runs on words (`WORDS_DANGER`), from the value, the line's `current` read and its `offerReads`. */
+  says?: (value: Record<string, unknown>, current: unknown, also?: unknown) => string;
+  /** Runs beside the catalog's one-at-a-time queue, as the button did: a Cancel must not wait behind the work it stops. */
+  unqueued?: boolean;
+  /** Writes its trail for the first mate's act on cited words only; the captain's own press leaves what the handler wrote. */
+  trailOnWords?: boolean;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
   current: CoreInvokeChannel | "inf:keyboard:reminders" | null;

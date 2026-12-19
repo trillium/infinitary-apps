@@ -71,29 +71,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "The captain's ticks on a bring card the app drew, sent with its one-time pass; it carries no value and is never a first mate operation",
   ],
-  "inf:accounts:allowance-reader": [
-    "consent",
-    "Sets the command Infinitary runs every five minutes; only the person's own Save after seeing the whole command sets it, and the first mate may only open the sheet",
-  ],
-  "inf:settings:hooks:change": [
-    "consent",
-    "Turns a person's hook on to run at every crewmate call, or writes one; only the person's own Turn on after seeing the exact command and files sets it, and the first mate never turns one on",
-  ],
-  "inf:accounts:allowance-reader-check": [
-    "consent",
-    "Runs a command the person typed, once, on their Check now; the first mate never runs one",
-  ],
   "inf:quota:opened": [
     "not-a-setting",
     "The person opening Subscriptions, which reads an allowance read only on a press; the asked refresh-usage reads it all",
-  ],
-  "inf:retention:kept-files:remove": [
-    "destructive",
-    "Deletes every kept working file for good, on the captain's Remove in Settings → General",
-  ],
-  "inf:automation:kept-forget": [
-    "destructive",
-    "Takes a kept job whose remove did not finish off the list on the captain's click in Settings, running nothing",
   ],
   "inf:settings:usage-connection:save": [
     "credential",
@@ -105,41 +85,16 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Adds a search service with the key the person typed into Settings, kept in Secrets; never a first mate operation, since no key may pass through an agent",
   ],
-  "inf:settings:web-search:remove": [
-    "destructive",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Removes a search service and forgets its kept key on the captain's click in Settings",
-  ],
-  "inf:settings:usage-connection:remove": [
-    "destructive",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Stops reporting and forgets the connection's kept headers on the captain's click in Settings",
-  ],
-  "inf:settings:claude-tokens:change": [
-    "destructive",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Makes an open Claude setup-token file private on the captain's click in Settings; no token value passes through",
-  ],
   "inf:settings:claude-tokens:mint": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
     "Starts a real Claude sign-in for a new setup token on the captain's click in Settings; never a first mate operation, since the sign-in is the captain's own",
-  ],
-  "inf:devices:tailscale:logout": [
-    "consent",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Signs this computer's built-in Tailscale device out on the captain's click in Settings -> Devices",
   ],
   "inf:converse": ["not-a-setting", "Conversation, not an app setting"],
   "inf:conversation:take-back": ["not-a-setting", "Conversation, not an app setting"],
   "inf:projects:suggest-tags": [
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
-  ],
-  "inf:repos:offer-folder": [
-    "consent",
-    // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "A folder the captain dropped on the message box puts up the project setup card; nothing is added until their Add project click there",
   ],
   "inf:cards:act": CARD_CLICKS,
   "inf:cards:close": CARD_CLICKS,
@@ -184,59 +139,16 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
   ],
-  "inf:task:interrupt": [
-    "consent",
-    "The captain's own key or click in a task's Crewmate tab; nothing is set",
-  ],
-  "inf:task:switch-model": [
-    "consent",
-    "The captain's own pick or Keep on a task record; the first mate switches with update_task",
-  ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
-  "inf:auth:cancel": ["credential", "Sign-in cancellation"],
-  "inf:accounts:recommendation-tool": [
-    "consent",
-    "Names a program the app runs as the captain, or an address that receives the allowed accounts' names; the captain's own choice",
-  ],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
-  "inf:accounts:custom:check": ["credential", "Sign-in check"],
-  "inf:accounts:custom:recheck": ["credential", "Sign-in check"],
-  "inf:accounts:custom:discover": ["credential", "Sign-in discovery"],
-  "inf:accounts:custom:cancel": ["credential", "Sign-in cancellation"],
-  "inf:forges:cancel": ["credential", "Sign-in cancellation"],
   "inf:integrations:sign-in-again": [
     "credential",
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
   ],
-  "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
-  "inf:integrations:command-crew:set": [
-    "consent",
-    "Lets the crew's programs run the captain's own command to read, watch and leave notes; the captain's consent, given by their click in Settings",
-  ],
-  "inf:connector:pause": [
-    "consent",
-    "The captain stops a connected service in Settings; a service never pauses or resumes itself, and the first mate has no tool for it",
-  ],
-  "inf:connector:allowed": [
-    "consent",
-    "The captain ticks or clears a connected service's abilities and grants, or turns its Allow everything on or off, in Settings or with their own command, or lets an admin program do it by its connector consent; the first mate has no tool for it",
-  ],
-  "inf:connector:remove": [
-    "consent",
-    "The captain removes a connected service and its grants in Settings; never a first mate operation",
-  ],
-  "inf:connector:answer-link": [
-    "consent",
-    "The captain makes, copies or ends a client's answer page address in Settings; the key opens that client's cards to whoever holds it, so a service never makes its own and the first mate has no tool for it",
-  ],
   "inf:log-links:change": [
     "credential",
     "The captain's press in Settings makes or ends a device's log link; a link is a credential that opens the first mate's conversation and the host log, so the first mate has no tool for it",
-  ],
-  "inf:integrations:forget-place": [
-    "consent",
-    "The captain's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",
   ],
   "inf:integrations:sign-in-page": [
     "credential",
@@ -259,11 +171,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A Mac's own window folds its second row into the one its work keeps, proved by that row's key; never a first mate operation",
   ],
-  "inf:devices:carry-on": [
-    "consent",
-    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The captain's own Carry its tasks on in Settings -> Devices, after its one question; the first mate moves a task off a computer out of reach with move_task's leave_behind on the captain's yes",
-  ],
   "inf:devices:add": [
     "credential",
     `Adds a ${COMPUTER.one} over Remote Login on the captain's click in Settings; device-invite only offers the card, and the feed says each step`,
@@ -276,10 +183,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     `Sets the first mate up on another ${COMPUTER.one} over the person's own SSH from the welcome screen, on their click, with their password once`,
   ],
-  "inf:devices:home-at-cancel": [
-    "consent",
-    "The person's own Cancel on the welcome screen's setup on another computer",
-  ],
   "inf:home-reset:start": [
     "destructive",
     "Resets this computer when a computer that controls its first mate asks, after the captain's click and that computer's own system confirmation; asked only by that computer's program, never a page, a phone or a command",
@@ -291,10 +194,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:devices:update": [
     "credential",
     `Updates Infinitary on a ${COMPUTER.one} added by its address on the captain's click; device-update only offers the card, and the feed says each step`,
-  ],
-  "inf:devices:update-later": [
-    "consent",
-    `The captain's own Update later on a ${COMPUTER.one}'s row while its work is saved, which lets its update go; a model cannot choose it`,
   ],
   "inf:view:answer": [
     "window",
@@ -309,23 +208,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     `The app open on another ${COMPUTER.one} telling its home how it catches up with the home's version; nothing is set`,
   ],
-  "inf:devices:update-app": [
-    "consent",
-    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    `The captain's own Update app in Settings, asking the app open on another ${COMPUTER.one} to update to this one's version and start again; a model cannot grant it`,
-  ],
-  "inf:devices:change-address": [
-    "consent",
-    `Reaches a ${COMPUTER.one} added by its address at another address on the captain's click in Settings, once a look there finds the same computer`,
-  ],
-  "inf:home-move:start": [
-    "destructive",
-    `Moves the first mate to a ${COMPUTER.one} on the captain's Move now in Settings; the Ready list says each step`,
-  ],
-  "inf:standby:keep-home": [
-    "destructive",
-    `Keeps one of two homes that answer with one number on the captain's click in Settings; the other steps down to a ${COMPUTER.one} that keeps a copy`,
-  ],
   "inf:standby:other-home": [
     "other-computer",
     `A window that hears another home with this one's number tells this home, which holds every act that cannot be undone and asks the captain to keep one in Settings`,
@@ -333,14 +215,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:standby:keep-secrets": [
     "credential",
     `Asks a ${COMPUTER.one} that keeps a copy to keep the Secrets sealed with its own lock, on the captain's click in Settings; nothing is kept until the captain confirms there`,
-  ],
-  "inf:home-move:look-for-space": [
-    "consent",
-    `The captain's Look for space to free under the move's space line, their yes to a read-only look on that ${COMPUTER.one} on their plan's allowance; it tells the first mate, and a model cannot grant it`,
-  ],
-  "inf:home-move:start-here": [
-    "destructive",
-    "Starts the first mate here again on the captain's confirmed click, after the computer it moved to stayed out of reach",
   ],
   "inf:devices:sign-in": [
     "credential",
@@ -350,7 +224,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in interaction: what the captain typed goes to that computer once and is kept nowhere",
   ],
-  "inf:devices:sign-in:cancel": ["credential", "Sign-in cancellation"],
   "inf:devices:sign-out": ["credential", "Signs a computer that runs work out of its own account"],
   "inf:devices:forge-sign-in": [
     "credential",
@@ -376,14 +249,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in preparation: the key, headers or token command go to that computer once; the command runs there and its output stays private",
   ],
-  "inf:devices:custom:check": ["credential", "Sign-in check on a computer that runs work"],
-  "inf:devices:custom:discover": ["credential", "Sign-in discovery on a computer that runs work"],
-  "inf:devices:custom:cancel": ["credential", "Sign-in cancellation"],
   "inf:devices:custom:save": [
     "credential",
     "Saves a custom API connection on a computer that runs work",
   ],
-  "inf:devices:custom:recheck": ["credential", "Sign-in check on a computer that runs work"],
   "inf:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
   "inf:tasks:opened": ["not-a-setting", "View stamp"],
   "inf:task:pin": [
@@ -397,10 +266,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:browser:stop": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:reopen": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:take": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:browser:ask": [
-    "consent",
-    "The captain's Allow once, Use passkey, Not now or Show Chrome window in a task's browser view, for that page until they return control; nothing is set",
-  ],
   "inf:browser:return": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:size": [
     "window",
@@ -409,38 +274,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:browser:input": [
     "window",
     "The captain's own presses and typing in a task's browser while they have control; nothing is set",
-  ],
-  "inf:update:install": [
-    "consent",
-    "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
-  ],
-  "inf:update:password-free-off": [
-    "consent",
-    "The captain's own Turn off of updates with no password on the Version row; a model cannot choose it",
-  ],
-  "inf:update:later": [
-    "consent",
-    "The captain's own Update later in the update panel, which lets an update go; a model cannot choose it",
-  ],
-  "inf:home-update:install": [
-    "consent",
-    "The captain's own Update of the first mate's computer from a paired phone or Mac, after its confirmation; a model cannot grant it",
-  ],
-  "inf:home-update:later": [
-    "consent",
-    "The captain's own Update later of the first mate's computer from a paired phone or Mac; a model cannot choose it",
-  ],
-  "inf:home-update:check": [
-    "consent",
-    "The captain's own Check for updates of the first mate's computer from another computer, the first step of its Update; a model cannot press it",
-  ],
-  "inf:home-update:channel": [
-    "consent",
-    "The captain's own Update channel choice for the first mate's computer from another computer, which every computer then follows; a model cannot choose it",
-  ],
-  "inf:browser:sign-ins:automatic": [
-    "consent",
-    "The captain's separate grant or revocation of saved website account access; the first mate never changes it",
   ],
   "inf:browser:sign-ins:remove": [
     "credential",
@@ -476,14 +309,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:plugins:update": [
     "crew-only",
     "The captain's Update panel on a panel whose background work the app refused; it tells the first mate, which starts the update, and nothing is set",
-  ],
-  "inf:settings:runbooks:remove": [
-    "destructive",
-    "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",
-  ],
-  "inf:plugins:remove": [
-    "destructive",
-    "The captain's own Remove of a panel after its question deletes its files and saved data; the first mate removes one through personalize",
   ],
   "inf:plugins:ask-firstmate": [
     "crew-only",
@@ -555,14 +380,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:keys:set": [
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
-  ],
-  "inf:settings:web-search:set": [
-    "consent",
-    "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
-  ],
-  "inf:settings:image-generation:set": [
-    "consent",
-    "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
   ],
   "inf:runbooks:folder": [
     "window",

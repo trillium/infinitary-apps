@@ -162,7 +162,7 @@ While it is on, a connected service holds every ability and every consent, kinds
 The ticks the captain gave stay in the file (`ticked`), and Allow everything keeps the connection, the chats and those ticks.
 Settings, Integrations draws it as a switch per connected program with no project limit, the first row under the project limit, when the home lists `connector-allow-everything` (`contract-changes/connector-allow-everything.md`): it is the `{ everything }` tick of `inf:connector:allowed` (`Connector.tick`, `ConnectorStore.allowEverything` and `endEverything`) and the view's `everything` field, which is `true` only while it is on.
 On, the single ticks show as covered and the switch says so; off, the program holds the ticks kept beside it again, exactly as they were.
-Like the other consents it is the captain's, classed `consent` in `actionCoverage`, and the crew and the first mate have no tool for it; an admin program changes ticks with `allow_program` but sends no `{ everything }` tick, so it can turn the switch on only by pressing a card's Allow everything button, which it may as it may any connect card.
+Like the other consents it is the captain's, and the crew have no tool for it: the first mate ticks it only on the captain's cited typed words (`connector-allowed`), never on words that came through a connected program; an admin program changes ticks with `allow_program` but sends no `{ everything }` tick, so it can turn the switch on only by pressing a card's Allow everything button, which it may as it may any connect card.
 It ends when the captain changes any tick in Settings, on or off, and the change applies to the ticks kept beside it, so the program holds those ticks again with that one changed.
 It also ends when an admin or the command takes something away through `Connector.grant`, which starts from the kept ticks too; one that only adds leaves it on.
 A short list in the file does not end it: an edit takes `everything` as the file says it, and ends it only when the file says it is not on.
@@ -206,6 +206,7 @@ The program has one such card, which a later refusal revises in place, and its m
 A message that arrives through a connector carries the mark `connector:<name>`.
 When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
 It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
+Nor does it pause, retick, remove or end the answer page of any program (`WORDS_ABOUT_PROGRAMS`), its own included.
 
 ## An admin program
 

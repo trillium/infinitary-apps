@@ -14,7 +14,8 @@ Presentation preferences (theme, size, wash, default card size, rails and panels
 Add a catalog line when a new feature has a setting or an act either actor may run; claim each field of a claimed request object with `fields`, or name it in `ACTION_FIELD_EXCEPTIONS` with its ground.
 Do not add a private IPC setter, a panel-only write path, or a first mate tool that writes one setting: that is the parallel system the catalog replaced, and the parity check refuses it.
 Do not keep a presentation preference in `localStorage` or the shell store alone: presentation preferences live in the core (`src/shared/preferences.ts`), never in `localStorage` or the shell store alone.
-Conversation, card clicks, sign-in interaction and a crewmate's own work are not settings; they stay outside the table as named `ACTION_EXCEPTIONS` in `src/shared/actionCoverage.ts` (see "What stays outside the catalog").
+Conversation, card clicks, sign-in interaction and a crewmate's own work are not settings; a consent or destructive button is a line that runs on the captain's words (see "Your words").
+The rest stay outside the table as named `ACTION_EXCEPTIONS` in `src/shared/actionCoverage.ts` (see "What stays outside the catalog").
 Task, card and panel-removal abilities keep their own execution paths ([tasks.md](tasks.md), [cards-and-consent.md](cards-and-consent.md), [panels.md](panels.md)).
 Panels and plugins gain no change ability through the catalog.
 A panel reads a line only through its panel value (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`, served as `settings.current`, [live-reads.md](live-reads.md)); a new line names its panel value or a ground for having none, or the catalog does not compile.
@@ -105,6 +106,19 @@ The captain's typed words carry their click's authority (`src/shared/wordsAuthor
 - Each act is one operation and one Activity line, "On your words (“...”, from the window on MacBook): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
   `undo` reads the latest such act from its saved operation, restores the value it replaced when the line has a `reverse`, and refuses when the action it names is not the latest.
   A refusal by the channel reads as "Nothing changed" and records no undo.
+- The consent and destructive buttons that `ACTION_EXCEPTIONS` used to excuse are `yours` lines in [`src/shared/wordsSettingsActions.ts`](../src/shared/wordsSettingsActions.ts), each the button's own request: its value is `{ args: [...] }`, the channel's own argument list, so a line never accepts what the button would not.
+  They cover updating a computer's app, installing or putting off an update, moving the first mate, keeping one of two, a computer's address, Tailscale sign-out, web search choices and removals, the usage connection, Claude token files, kept files and kept jobs, an allowance reader, the captain's hooks, the plans pictures are made on, updates with no password, the Infinitary command switch, a task browser's questions, and a connected program's pause, ticks, removal and answer link.
+  A line that was offered as a card before (a computer's address, moving the first mate, keeping one of two, forgetting a kept job) carries its change on its own `hands` line in `handoverActions.ts` and keeps the card's refusals.
+  Every one in `WORDS_DANGER` reads back its `says` first, from the value and the line's `current` read so it names the computer, job or program, and an allowance reader's command or a recommendation tool's program or address whole; `offerReads` adds a second read the words may use (an account on another computer is named from the computers' sign-ins).
+  The ids a line takes come from a read the first mate has: a running sign-in's id from the cancel line's own value, and a task browser's handle and question number from the `tasks.browser` read.
+  A connected program's pause, tick, removal and answer page key and a saved place's forgetting write their Activity line only when the row before differs from the answer, since their handlers answer the whole view either way.
+  Each runs beside the catalog's one-at-a-time queue (`unqueued`), as its button did, so a Cancel or Update later never waits behind the sign-in or install it stops.
+  Its trail is written for the first mate's act on cited words only (`trailOnWords`): the captain's own press leaves the Activity line it left before, and an answer that says nothing was done (`asked: false`, `false`, a refusal) leaves none.
+  Words that came through any connected program never run a line in `WORDS_ABOUT_PROGRAMS` (a program's pause, ticks, removal and answer page), so a program cannot change its own place; the answer-page line runs only to end it, since making or copying one puts its key in a message.
+  The check, cancel and discover steps of a sign-in the captain started are lines too and carry no key, code or password; starting a sign-in and answering its prompt stay outside as credentials.
+  These stay in `ACTION_EXCEPTIONS` with their ground: `inf:secrets:decide` (a device's signature), `inf:update:hold` (the window's own hold), `inf:app:reset-prepare` and `inf:home-reset:start` (the system's confirmation), `inf:local-yes:answer` and `inf:local-yes:end` (the person at that computer), the four `inf:card-links:*` changes (a card anyone with its link opens) and `inf:settings:live-voice:set` (its approval screen and test call).
+  Removing an added runbook and switching a task to another model are claimed by the `panel-remove` and `task-actions` lines, since `install_plugin` and `update_task` already do them.
+  A card's own buttons are outside this table (`inf:cards:act`).
 - Settings > General has the switch `words-act-like-clicks` (`inf:settings:words-act:get/set`, on by default, shown in every window that reaches a home with the contract change `words-act-switch`).
   Words change it, and a program's words never turn it on or widen the service's own ticks.
 

@@ -92,6 +92,7 @@ import { themeLines } from "./themeActions";
 import { withOptional } from "./withOptional";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
+import { wordsSettingsLines } from "./wordsSettingsActions";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
 export type { ActionLine, ActionTier, HandoverOffer };
@@ -867,13 +868,14 @@ const actionLines = {
   "panel-remove": guidance(
     "panels",
     "own-words",
-    "Use personalize to remove a panel, only on the captain's own words.",
+    "Use personalize to remove a panel, and install_plugin's remove to remove an added runbook, only on the captain's own words.",
+    ["inf:plugins:remove", "inf:settings:runbooks:remove"],
   ),
   "task-actions": guidance(
     "general",
     "asked",
-    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue and drop, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move"],
+    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue, drop and a switch to another model, and move_task to move started work to another computer.",
+    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move", "inf:task:switch-model"],
   ),
   settle: guidance(
     "general",
@@ -1502,6 +1504,7 @@ const actionLines = {
   ...crewSimpleOnlyLines,
   ...keptFilesLines,
   ...settingsActs,
+  ...wordsSettingsLines,
 } as const satisfies Record<string, ActionLine>;
 export type ActionName = keyof typeof actionLines;
 

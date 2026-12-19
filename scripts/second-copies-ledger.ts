@@ -208,6 +208,7 @@ export const LEDGER: Ledger = {
     ],
     "src/shared/settingsActs.ts": [stands("link", DEVICES, 1)],
     "src/shared/taskWaits.ts": [stands("link", OUT_OF_REACH, 1)],
+    "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
   },
 

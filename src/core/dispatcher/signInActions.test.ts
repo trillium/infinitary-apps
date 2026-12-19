@@ -72,7 +72,12 @@ const HOME_FORGES: ForgesView = {
   githubCli: false,
 };
 
-function makeDeviceSignIns(changes: string[], inReach = true, reportsVersion = true) {
+function makeDeviceSignIns(
+  changes: string[],
+  inReach = true,
+  reportsVersion = true,
+  holdCheck?: Promise<void>,
+) {
   const asked: Array<{ deviceId: string; channel: string; args: unknown[] }> = [];
   const events: DeviceSignInEvent[] = [];
   const signIns = new DeviceSignIns({
@@ -89,7 +94,10 @@ function makeDeviceSignIns(changes: string[], inReach = true, reportsVersion = t
         if (channel === "inf:sign-ins:custom-review")
           return { destination: "https://api.acme.example/v1", certificates: [] };
         if (channel === "inf:sign-ins:custom-connect") return { view: CUSTOM_VIEW, listed: [] };
-        if (channel === "inf:sign-ins:custom-check") return CUSTOM_VIEW;
+        if (channel === "inf:sign-ins:custom-check") {
+          await holdCheck;
+          return CUSTOM_VIEW;
+        }
         if (channel === "inf:sign-ins:custom-discover") return [];
         if (channel === "inf:sign-ins:custom-cancel") return { ok: true };
         if (channel === "inf:sign-ins:custom-save") return CUSTOM_VIEW;
@@ -199,6 +207,8 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
   };
   const services = {
     deviceSignIns,
+    // The words line for a computer's custom connection names the computer it acts on.
+    computers: { list: () => [MINI] },
     vault,
     forges,
     slots: { reconcile: () => {} },
@@ -694,6 +704,56 @@ describe("unified sign-in channels", () => {
       ["acct-agy", false],
       ["acct-agy", true],
     ]);
+  });
+
+  // Intent: FORK-737 part 2 - a Cancel runs beside the work it stops, as the button did before it was a words line.
+  it("lets a custom connection's Cancel through while its Check is still running", async () => {
+    let release: () => void = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const { signIns } = makeDeviceSignIns(["computer-forge-servers"], true, true, held);
+    await signIns.refresh("mini");
+    const { services } = makeServices(signIns);
+    const dispatch = createCoreDispatcher({
+      services,
+      host: {
+        app: { version: "1.0.0", platform: "darwin" },
+        openExternal: async () => {},
+      } as never,
+      emit: () => {},
+    });
+    const checking = dispatch("inf:devices:custom:check", ["mini", "d1", "m1"]);
+    await expect(dispatch("inf:devices:custom:cancel", ["mini", "d1"])).resolves.toEqual({
+      ok: true,
+    });
+    release();
+    await expect(checking).resolves.toEqual(CUSTOM_VIEW);
+  });
+
+  // Intent: FORK-737 part 2 - a click waits on no read that only the words record uses.
+  it("answers a computer's Cancel by click without reading the computers list first", async () => {
+    const { signIns } = makeDeviceSignIns(["computer-forge-servers"]);
+    await signIns.refresh("mini");
+    const { services } = makeServices(signIns);
+    const dispatch = createCoreDispatcher({
+      services: {
+        ...services,
+        computers: {
+          list: () => {
+            throw new Error("the computers list was read for a click");
+          },
+        },
+      },
+      host: {
+        app: { version: "1.0.0", platform: "darwin" },
+        openExternal: async () => {},
+      } as never,
+      emit: () => {},
+    } as never);
+    await expect(dispatch("inf:devices:custom:cancel", ["mini", "d1"])).resolves.toEqual({
+      ok: true,
+    });
   });
 
   it("routes all 18 inf:devices:* aliases through CoreDispatcher to the unified handlers", async () => {

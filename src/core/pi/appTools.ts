@@ -520,6 +520,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
           }
           if (words && action in WORDS_STAY_YOURS)
             return { text: seatWords(`${WORDS_STAY_YOURS[action]} ${line.line}`) };
+          // A line that offered a card before it ran on words keeps the card's own
+          // refusals (out of reach, another version, not by address): they throw
+          // from the offer, so a computer the card would refuse is never acted on.
+          if (words && line.tier === "hands" && line.change && line.offer)
+            await handoverOffer(delegate.dispatch, action, value, delegate.platform);
           // A readback names what will run and waits for a yes typed after it.
           if (words && needsReadback(action)) {
             const held = params.readback ? readbacks.get(params.readback) : undefined;
@@ -532,7 +537,15 @@ export function createAppTools(delegate: AppToolsDelegate) {
             if (!answered) {
               // The card's own words name the computer and the effect.
               let says = action === "purge" ? PURGE_SAYS : "";
-              if (line.offer) {
+              if (line.says) {
+                const read = line.current
+                  ? await delegate.dispatch(line.current as CoreInvokeChannel, []).catch(() => null)
+                  : null;
+                const also = line.offerReads
+                  ? await delegate.dispatch(line.offerReads, []).catch(() => null)
+                  : undefined;
+                says = line.says((value ?? {}) as Record<string, unknown>, read, also);
+              } else if (line.offer) {
                 const offer = await handoverOffer(
                   delegate.dispatch,
                   action,
@@ -620,7 +633,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             }
             return { text: seatWords(`${refusal} ${line.line}`) };
           }
-          if (!line.change || !line.current) return { text: seatWords(line.line) };
+          if (!line.change) return { text: seatWords(line.line) };
           // A window's request is built from one reading of its value, which
           // the change carries so the window changes only what it changes.
           const read = window ? await asked(line.current as CoreInvokeChannel, []) : undefined;
@@ -634,7 +647,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // What puts the act back is worked out before it runs, from the
           // value as read then, and rides the words into its one record.
           if (words) {
-            const was = actionValue(action, await asked(line.current as CoreInvokeChannel, []));
+            const was = line.current
+              ? actionValue(action, await asked(line.current as CoreInvokeChannel, []))
+              : {};
             const parsed = line.value.safeParse(value);
             words = {
               ...words,
@@ -672,7 +687,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
-            window || action === "integration-settings"
+            window || action === "integration-settings" || !line.current
               ? answer
               : await asked(line.current as CoreInvokeChannel, []);
           // The notice is the answer's first field, before the long list of
@@ -684,7 +699,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
               action,
               ...(words ? { onYourWords: true } : {}),
               ...(line.answers ? { answer: line.answers(answer) } : {}),
-              ...(action === "integration-settings" && (result as IntegrationsView).refreshPending
+              ...((action === "integration-settings" &&
+                (result as IntegrationsView).refreshPending) ||
+              !line.current
                 ? {}
                 : { current: actionValue(action, result) }),
             }),

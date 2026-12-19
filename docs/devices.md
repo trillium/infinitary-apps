@@ -1020,7 +1020,7 @@ A move leaves them behind with the old home, since they name the old computer (b
 ## Moving the first mate
 
 The captain can move the first mate, while it runs, to a paired computer that runs work, as from a MacBook to a Mac mini.
-Only the captain's click starts a move: turning Runs your first mate on in that computer's row in Settings -> Devices, or choosing that computer when turning Runs, Can run or Can control off on this computer's row asks where the first mate moves (above, "Can run and Runs your first mate"); nothing moves the first mate by itself, and the first mate has no tool for it.
+Only the captain starts a move, by their click or by typed words the first mate cites with the `home-move` line, which reads back the computer and moves after their yes: turning Runs your first mate on in that computer's row in Settings -> Devices, or choosing that computer when turning Runs, Can run or Can control off on this computer's row asks where the first mate moves (above, "Can run and Runs your first mate"); nothing moves the first mate by itself.
 Move now stays off while that computer is out of reach, on another version or being updated, a computer being removed is never offered (design skill `components/devices/DevicesTab`, "Moving your first mate"), and the switches show only where the first mate lives, never in a window of another computer.
 The old home runs the move (`OutgoingHomeMove`, `src/core/homeMove/outgoing.ts`) and the computer it moves to answers its orders (`IncomingHomeMove`, `src/core/homeMove/arriving.ts`), over the connection that computer already keeps with it, under the contract change `home-move` (`src/shared/contract-changes/home-move.md`).
 Pairing and its key checks are left as they are: the new home shows the same key, so every device that trusted the old one trusts it.
@@ -1636,7 +1636,7 @@ Nothing reads a process number that may be another's now.
 
 ### Changing its address
 
-The captain may reach a computer at another address: Change address on its row, or `inf:devices:change-address`.
+The captain may reach a computer at another address: Change address on its row, or `inf:devices:change-address`, which the first mate also sends from the `device-change-address` line on the captain's cited typed words giving the new address.
 One look there (`RemoteLogin.changeAddress`) must find a Mac whose Infinitary runs work for this home with this computer's id; anything else changes nothing and says why in two lines - another first mate's (`already-joined`), this first mate's as another computer (`another-computer`), none (`not-set-up`), or one SSH could not reach.
 Found, `DevicePairing.setSshAddress` keeps the new address, the feed says "This computer reaches Mac mini at sam@studio.local now.", and the connection is made there.
 No address is ever guessed, and no key is ever trusted anew.
@@ -2114,11 +2114,11 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 | `inf:devices:invite` | views | `device-invite`, tier `hands` |
 | `inf:devices:remove` | views | `device-remove`, tier `hands`, reads back on cited words first; a computer that runs work out of reach takes `when-back` or `now` |
 | `inf:devices:fold` | views | none: only a Mac's own window folds its entry into the one its work keeps ("One computer, one entry") |
-| `inf:devices:carry-on` | views | none: the captain's yes under Carry its tasks on moves an entry out of reach's tasks and projects to another computer, then removes it ("Joined again") |
+| `inf:devices:carry-on` | views | `device-carry-on`: the captain's yes under Carry its tasks on, or typed words after a readback naming both computers, moves an entry out of reach's tasks and projects to another computer, then removes it ("Joined again") |
 | `inf:devices:set-ability` | views | `device-ability`, tier `hands`: the captain's click, or their cited typed words, turns a device's Can control or Can take work (above, "What a computer can do") |
 | `inf:devices:keep` | views | none: it takes back the captain's own wait to remove a computer once it is back |
 | `inf:devices:try-again` | views | none: the captain's Try again, or the `devices.try-again` command, tries this Mac's own SSH connection once more and sets nothing |
-| `inf:devices:change-address` | views | none: the captain's Change address reaches a computer added by its address somewhere else, once a look there finds the same computer |
+| `inf:devices:change-address` | views | `device-change-address`: the captain's Change address, or typed words giving the new address, reaches a computer added by its address somewhere else, once a look there finds the same computer |
 | `inf:devices:add` | views | none: the captain's click adds the Mac at an address over Remote Login; `device-invite` with `how: "address"`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window |
 | `inf:devices:update` | views | none: the captain's click updates Infinitary on a computer that runs work, over Remote Login or the connection; `device-update`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window |
 | `inf:devices:shown` | views | none: whether Devices is offered here; every build's home answers `{ shown: true }`, to its own window and to a computer that controls it |
@@ -2129,7 +2129,7 @@ A computer that runs work never loses work that never merged to a removal (`Comp
 | `inf:devices:sign-ins` | views | the current value of `device-sign-in` |
 | `inf:devices:sign-in` | views | none: alias of `inf:accounts:add` and `inf:accounts:sign-in` with a `deviceId`; `device-sign-in`, tier `hands`, offers the card, and on the captain's cited words opens its arrival in one window (`docs/helper.md`, "Its own sign-ins") |
 | `inf:devices:sign-in:answer` | views | none: alias of `inf:auth:prompt-reply` with a `signInId`; what the captain typed goes to that computer once and is kept nowhere here |
-| `inf:devices:sign-in:cancel` | views | none: alias of `inf:auth:cancel` with a `signInId` |
+| `inf:devices:sign-in:cancel` | views | `device-sign-in-cancel`: alias of `inf:auth:cancel` with a `signInId` |
 | `inf:devices:sign-out` | views | none: alias of `inf:accounts:remove` with a `deviceId` |
 | `inf:devices:forge-sign-in` | views | none: alias of `inf:forges:sign-in` with a `deviceId`, which Settings -> Integrations uses to start that computer's own GitHub sign-in there (`docs/forge.md`, "A computer's own sign-in") |
 | `inf:devices:forge-sign-out` | views | none: alias of `inf:forges:sign-out` with a `deviceId` |

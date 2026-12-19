@@ -1,6 +1,7 @@
 import { rmSync } from "node:fs";
 import type { ActionName } from "@shared/actions";
 import type { Through } from "@shared/through";
+import type { WebSearchView } from "@shared/webSearch";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -56,15 +57,17 @@ describe("the captain's words run the acts their click runs, driven through the 
           { typedWordsFor: () => ({ ok: false, text: "no saved words here" }) },
           switchOn,
         ),
+      lastWordsAct: () => latestWordsAct(core.services.tasks),
     }).find((each) => each.name === "app_change");
     if (!found) throw new Error("Missing app_change");
-    return async (action: ActionName, value: Record<string, unknown>, from?: string) =>
+    return async (action: ActionName, value: Record<string, unknown>, from?: string, undo?: true) =>
       (
         await found.run({
           action,
           value,
-          evidence: "turn diagnostics on",
+          evidence: undo ? "undo that" : "turn diagnostics on",
           ...(from ? { from } : {}),
+          ...(undo ? { undo } : {}),
         })
       ).text;
   };
@@ -121,6 +124,52 @@ describe("the captain's words run the acts their click runs, driven through the 
     const holding = await change(["connector:zapier"], ["app"]);
     await holding("diagnostics", { args: ["diagnostics", !before] }, "turn");
     expect(await diagnostics()).toBe(!before);
+  });
+
+  // Intent: FORK-737 part 2 - a button that was the captain's click alone runs on cited words, with its own undo.
+  it("chooses where web searches go on a citation and undoes it from its saved operation", async () => {
+    const rows = async () =>
+      ((await core.dispatch("inf:settings:web-search:get", [])) as WebSearchView).rows;
+    const first = (await rows())[0];
+    if (!first) throw new Error("The Web search list has no row");
+    const run = await change(["command"]);
+    const answer = JSON.parse(
+      await run("web-search-set", { args: [first.id, !first.allowed] }, "turn"),
+    );
+    expect(answer.onYourWords).toBe(true);
+    expect((await rows()).find((row) => row.id === first.id)?.allowed).toBe(!first.allowed);
+    expect(latestWordsAct(core.services.tasks)).toEqual({
+      action: "web-search-set",
+      reverse: { args: [first.id, first.allowed] },
+    });
+    // "Undo that" runs through the first mate's tool and puts the saved value back.
+    const undone = JSON.parse(await run("web-search-set", {}, "turn", true));
+    expect(undone.onYourWords).toBe(true);
+    expect((await rows()).find((row) => row.id === first.id)?.allowed).toBe(first.allowed);
+  });
+
+  // Intent: FORK-737 part 2 - the captain's own press on a former click-only button leaves what it left before.
+  it("writes no Activity operation for the captain's own press of a button that words also run", async () => {
+    const rows = ((await core.dispatch("inf:settings:web-search:get", [])) as WebSearchView).rows;
+    const first = rows[0];
+    if (!first) throw new Error("The Web search list has no row");
+    const operations = () =>
+      core.services.tasks.list().filter((task) => task.kind === "operation").length;
+    const before = operations();
+    await core.dispatch("inf:settings:web-search:set", [first.id, !first.allowed], {
+      kind: "captain",
+    });
+    await core.dispatch("inf:settings:web-search:set", [first.id, first.allowed], {
+      kind: "captain",
+    });
+    expect(operations()).toBe(before);
+  });
+
+  it("refuses a program's words for the switch of a program, whatever it ticked", async () => {
+    const run = await change(["connector:zapier"], ["app", "danger"]);
+    expect(await run("connector-pause", { args: ["zapier", true] }, "turn")).toContain(
+      "never change a connected program",
+    );
   });
 
   it("holds nothing when the switch is off and runs again when it is back on", async () => {

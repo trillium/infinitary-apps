@@ -1,19 +1,23 @@
-import { lookup, lookupService } from "node:dns/promises";
+import { lookup, Resolver } from "node:dns/promises";
 
 /** The longest a found name is used before the next ask looks it up again. */
 const NAME_LIFE_MS = 10 * 60_000;
 
 type Lookups = {
-  /** The whole name the computer's own resolver gives an address. */
-  nameOf: (ip: string, port: number) => Promise<string>;
+  /** The whole name MagicDNS gives an address. */
+  nameOf: (ip: string) => Promise<string>;
   /** Every address a name resolves to here. */
   addressesOf: (name: string) => Promise<readonly string[]>;
   now: () => number;
 };
 
 const systemLookups: Lookups = {
-  // `lookupService` asks the system's resolver, where MagicDNS answers; `reverse` asks the name servers alone, which on macOS do not know it.
-  nameOf: async (ip, port) => (await lookupService(ip, port)).hostname,
+  // MagicDNS is asked at the one address every tailnet gives it. On macOS the name servers a resolver starts with do not know tailnet names, and inside Electron `lookupService` finds none either, after 35 seconds, though it does in Node.
+  nameOf: async (ip) => {
+    const magicDns = new Resolver({ timeout: 2_000, tries: 2 });
+    magicDns.setServers(["100.100.100.100"]);
+    return (await magicDns.reverse(ip))[0] ?? "";
+  },
   addressesOf: async (name) => (await lookup(name, { all: true })).map((one) => one.address),
   now: Date.now,
 };
@@ -50,13 +54,13 @@ export class TailnetName {
     return this.asking;
   }
 
-  /** The address under its name, as numbers when that name leads elsewhere, or null when the resolver had no name to give. */
+  /** The address under its name, as numbers when that name leads elsewhere, or null when MagicDNS had no name to give. */
   private async ask(address: string): Promise<string | null> {
     const tailnet = /^(100\.\d+\.\d+\.\d+):(\d+)$/.exec(address);
     if (!tailnet?.[1]) return address;
     const [, ip, port] = tailnet;
-    const label = (await this.lookups.nameOf(ip, Number(port))).split(".")[0]?.toLowerCase() ?? "";
-    // Asked for an address it has no name for, the resolver answers the number itself.
+    const label = (await this.lookups.nameOf(ip)).split(".")[0]?.toLowerCase() ?? "";
+    // A browser reads a host of digits alone as a numbered address.
     if (!/^[a-z0-9-]*[a-z][a-z0-9-]*$/.test(label)) return null;
     return (await this.lookups.addressesOf(label)).includes(ip) ? `${label}:${port}` : address;
   }

@@ -9,8 +9,8 @@ function setup(answers: { name?: string; leadsTo?: readonly string[] }) {
   const clock = { now: 0 };
   const asked: string[] = [];
   const name = new TailnetName({
-    nameOf: async (ip, port) => {
-      asked.push(`${ip} ${port}`);
+    nameOf: async (ip) => {
+      asked.push(ip);
       if (answers.name === undefined) throw new Error("ENOTFOUND");
       return answers.name;
     },
@@ -27,7 +27,7 @@ describe("TailnetName", () => {
       leadsTo: ["fd7a:115c:a1e0::1", "100.101.102.103"],
     });
     expect(name.named(ADDRESS)).toBe(ADDRESS);
-    expect(asked).toEqual(["100.101.102.103 47624"]);
+    expect(asked).toEqual(["100.101.102.103"]);
     expect(name.named(ADDRESS)).toBe(ADDRESS);
     await name.find(ADDRESS);
     expect(name.named(ADDRESS)).toBe("desk:47624");
@@ -38,8 +38,8 @@ describe("TailnetName", () => {
     ["the lookup fails", {}],
     ["the name leads to another computer", { name: "desk.lan", leadsTo: ["192.168.1.12"] }],
     [
-      "the resolver answers the number again",
-      { name: "100.101.102.103", leadsTo: ["100.101.102.103"] },
+      "the name is digits alone, which a browser reads as an address",
+      { name: "2026.tail1234.ts.net", leadsTo: ["100.101.102.103"] },
     ],
   ])("keeps the numbers when %s", async (_why, answers) => {
     const { name } = setup(answers);
@@ -65,27 +65,21 @@ describe("TailnetName", () => {
   });
 
   // A device opened again replaces its link, so numbers handed out after one bad lookup would end the link at the short name.
-  it.each([
-    ["fails", undefined],
-    ["answers the number", "100.101.102.103"],
-  ])(
-    "keeps the name it has when a later lookup %s, and takes a new one once found",
-    async (_how, answer) => {
-      const { answers, asked, clock, name } = setup({
-        name: "desk.tail1234.ts.net",
-        leadsTo: ["100.101.102.103"],
-      });
-      await name.find(ADDRESS);
-      answers.name = answer;
-      clock.now += 11 * 60_000;
-      expect(name.named(ADDRESS)).toBe("desk:47624");
-      expect(asked).toHaveLength(2);
-      await name.find(ADDRESS);
-      answers.name = "studio.tail1234.ts.net";
-      expect(name.named(ADDRESS)).toBe("desk:47624");
-      expect(asked).toHaveLength(3);
-      await name.find(ADDRESS);
-      expect(name.named(ADDRESS)).toBe("studio:47624");
-    },
-  );
+  it("keeps the name it has when a later lookup fails, and takes a new one once found", async () => {
+    const { answers, asked, clock, name } = setup({
+      name: "desk.tail1234.ts.net",
+      leadsTo: ["100.101.102.103"],
+    });
+    await name.find(ADDRESS);
+    answers.name = undefined;
+    clock.now += 11 * 60_000;
+    expect(name.named(ADDRESS)).toBe("desk:47624");
+    expect(asked).toHaveLength(2);
+    await name.find(ADDRESS);
+    answers.name = "studio.tail1234.ts.net";
+    expect(name.named(ADDRESS)).toBe("desk:47624");
+    expect(asked).toHaveLength(3);
+    await name.find(ADDRESS);
+    expect(name.named(ADDRESS)).toBe("studio:47624");
+  });
 });

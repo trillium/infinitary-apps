@@ -46,6 +46,7 @@ accountsAntigravityWarningTitle
 accountsArrivalAway	computer	
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
+accountsClaudeClientUnrunnable	path	
 accountsClaudeInstallFirst		
 accountsClaudeLoginUnfinished	here	
 accountsClaudeLoginUnreadable	here	

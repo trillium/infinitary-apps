@@ -47,6 +47,7 @@
 "accountsArrivalAway" = "%1$@ خارج المتناول. يبدأ تسجيل الدخول عند عودته.";
 "accountsArrivalReconnecting" = "%1$@ يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.";
 "accountsClaudeAlreadyConnected" = "حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
 "accountsClaudeInstallFirst" = "ثبّت Claude Code أولًا";
 "accountsClaudeLoginUnfinished" = "تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$@ بالإنترنت، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnreadable" = "تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$@، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.";

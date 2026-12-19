@@ -49,6 +49,7 @@
     <string name="accountsArrivalAway">%1$s đang ngoài tầm với. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.</string>
     <string name="accountsArrivalReconnecting">%1$s đang kết nối lại. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.</string>
     <string name="accountsClaudeAlreadyConnected">Tài khoản Claude này đã được kết nối. Để thêm tài khoản khác, hãy đăng nhập vào một tài khoản Claude khác.</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall it or run \"claude update\".</string>
     <string name="accountsClaudeInstallFirst">hãy cài đặt Claude Code trước</string>
     <string name="accountsClaudeLoginUnfinished">Không thể đăng nhập Claude. Hãy kiểm tra kết nối mạng trên %1$s, rồi thử lại.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary không đọc được tài khoản đăng nhập Claude trên %1$s, nên đã không bắt đầu đăng nhập mới đè lên. Hãy thử lại – nếu vẫn tiếp diễn, hãy thoát Infinitary và mở lại từ Dock.</string>

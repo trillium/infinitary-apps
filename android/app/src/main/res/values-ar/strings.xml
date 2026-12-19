@@ -49,6 +49,7 @@
     <string name="accountsArrivalAway">%1$s خارج المتناول. يبدأ تسجيل الدخول عند عودته.</string>
     <string name="accountsArrivalReconnecting">%1$s يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.</string>
     <string name="accountsClaudeAlreadyConnected">حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall it or run \"claude update\".</string>
     <string name="accountsClaudeInstallFirst">ثبّت Claude Code أولًا</string>
     <string name="accountsClaudeLoginUnfinished">تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$s بالإنترنت، ثم حاول مرة أخرى.</string>
     <string name="accountsClaudeLoginUnreadable">تعذّر على Infinitary قراءة تسجيل دخول Claude على %1$s، لذا لم يبدأ تسجيل دخول جديدًا فوقه. حاول مرة أخرى، وإذا تكرر ذلك، فأغلق Infinitary وافتحه من شريط Dock.</string>

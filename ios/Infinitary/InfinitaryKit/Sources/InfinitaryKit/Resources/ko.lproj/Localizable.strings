@@ -47,6 +47,7 @@
 "accountsArrivalAway" = "%1$@와(과) 연락이 닿지 않아요. 돌아오면 로그인을 시작해요.";
 "accountsArrivalReconnecting" = "%1$@이(가) 다시 연결하는 중이에요. 돌아오면 로그인을 시작해요.";
 "accountsClaudeAlreadyConnected" = "이 Claude 계정은 이미 연결되어 있습니다. 다른 계정을 추가하려면 다른 Claude 계정으로 로그인하세요.";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
 "accountsClaudeInstallFirst" = "먼저 Claude Code 설치";
 "accountsClaudeLoginUnfinished" = "Claude 로그인에 실패했어요. %1$@의 인터넷 연결을 확인한 다음 다시 시도해 주세요.";
 "accountsClaudeLoginUnreadable" = "Infinitary가 %1$@의 Claude 로그인을 읽지 못해서 그 위에 새 로그인을 시작하지 않았어요. 다시 시도해 주세요. 계속 이러면 Infinitary를 종료하고 Dock에서 다시 열어 주세요.";

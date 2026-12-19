@@ -228845,7 +228845,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       object({
         kind: literal("device-version"),
         deviceId: string().min(1).max(64),
-        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
+        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/)
       })
     ]
   );

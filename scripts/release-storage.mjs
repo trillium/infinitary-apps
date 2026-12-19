@@ -350,7 +350,7 @@ export async function publishSnapshot(storage, files, previous, verify) {
 export function parsePointer(bytes) {
   const pointer = JSON.parse(bytes.toString("utf8"));
   if (!pointer || typeof pointer !== "object" || pointer.schemaVersion !== 1 || !/^feed-snapshots\/[a-f0-9]{64}\/$/.test(pointer.prefix) ||
-      !Array.isArray(pointer.files) || !pointer.files.every(name => /^(?:[A-Za-z0-9][A-Za-z0-9._-]*|versions\/[A-Za-z0-9][A-Za-z0-9._-]*\.json)$/.test(name)) ||
+      !Array.isArray(pointer.files) || !pointer.files.every(name => /^(?:[A-Za-z0-9][A-Za-z0-9._+-]*|versions\/[A-Za-z0-9][A-Za-z0-9._+-]*\.json)$/.test(name)) ||
       new Set(pointer.files).size !== pointer.files.length) throw new Error("Invalid current feed snapshot");
   return pointer;
 }

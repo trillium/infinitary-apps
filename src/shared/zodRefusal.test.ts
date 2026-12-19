@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
+import { requiredActionSchema } from "./requiredActions";
 import { formatZodPath, parseWithZodRefusal, zodRefusal } from "./zodRefusal";
 
 function escapeRegExp(text: string): string {
@@ -41,6 +42,18 @@ describe("zodRefusal", () => {
     expect(text).toContain("tags has 3 items, and at most 2 items pass.");
     expect(text).toContain("retries is 9, and at most 5 pass.");
     expect(text).not.toContain('{"code"');
+  });
+
+  it("says what a version a computer must reach looks like", () => {
+    const schema = requiredActionSchema.pick({ completion: true });
+    const input = {
+      completion: { kind: "device-version", deviceId: "shop-pc", minVersion: "new" },
+    };
+    const parsed = schema.safeParse(input);
+    if (parsed.success) throw new Error("expected parse failure");
+    expect(zodRefusal(parsed.error, { input })).toContain(
+      'completion.minVersion is "new", and it must be a semantic version, such as "1.4.0".',
+    );
   });
 
   it("reports missing required fields and wrong types cleanly", () => {

@@ -99,6 +99,30 @@ describe("public release feeds without cask publication", () => {
     }
   });
 
+  // The fork's releases are named by the date and time they were built (docs/alpha.md, "Fork versions").
+  it("publishes a release named by its date and time, then the later one of that upstream version", () => {
+    const first = next("0.5.0+20261218.0905", {}, { windows: true }).files;
+    const later = { ...first, ...next("0.5.0+20261218.1430", first, { windows: true }).files };
+    const targets = parseUpdateTargets(
+      JSON.parse(later[PUBLIC_RELEASE_NAMES.targetsFile] ?? "null"),
+      PUBLIC_RELEASE_NAMES,
+    );
+    expect(targets?.targets.stable?.version).toBe("0.5.0+20261218.1430");
+    expect(targets?.targets.stable?.downloadUrl).toContain(
+      "/Infinitary-0.5.0+20261218.1430-universal.zip",
+    );
+    const builds = parseBuilds(
+      JSON.parse(later[PUBLIC_RELEASE_NAMES.buildsFile] ?? "null"),
+      PUBLIC_RELEASE_NAMES,
+    );
+    expect(builds?.channels.stable?.systems.windows?.x64?.exe?.url).toContain(
+      "/Infinitary-0.5.0+20261218.1430-windows-x64-setup.exe",
+    );
+    expect(() => next("0.5.0+20261218.0905", later, { windows: true })).toThrow(
+      "never moves backwards",
+    );
+  });
+
   it("keeps a newer alpha when a stable is published", () => {
     const first = next("0.5.1-alpha.11").files;
     const stable = next("0.5.0", first);

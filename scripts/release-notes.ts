@@ -124,7 +124,7 @@ import {
   validateLedger,
   verifyCatalog,
 } from "../src/core/releaseNotes/catalog.ts";
-import { compareSemver, isAlphaVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
+import { compareSemver, isAlphaVersion, isForkVersion, isStableVersion, parseSemver } from "../src/shared/semver.ts";
 import { isRegenerated } from "./batch-regenerate.ts";
 import { isDesktopPath, signedInstallerChanges } from "./desktop-build.ts";
 
@@ -296,7 +296,8 @@ class Repo {
     for (const tag of this.git("tag", "--list", "v*").split("\n").filter(Boolean)) {
       const version = tag.slice(1);
       const parsed = parseSemver(version);
-      if (!parsed || parsed.build.length > 0) continue;
+      // Build metadata names no release of its own, but for a fork build's date and time.
+      if (!parsed || (parsed.build.length > 0 && !isForkVersion(version))) continue;
       out.push({ version, commit: this.resolve(tag) });
     }
     this.tagCache = out;

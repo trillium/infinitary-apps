@@ -414,8 +414,10 @@ export class WindowEditor extends WindowEditorBase {
       if (!line || this.moved(at)) continue;
       const wanted = at === start.line ? start.character : 0;
       const last = at === end.line ? end.character : line.text.length;
-      const head = pointIn(line, wanted, "start") ?? pointIn(line, wanted, "end") ?? edgeIn(line, "start");
-      const tail = pointIn(line, last, "end") ?? pointIn(line, last, "start") ?? edgeIn(line, "end");
+      const head =
+        pointIn(line, wanted, "start") ?? pointIn(line, wanted, "end") ?? edgeIn(line, "start");
+      const tail =
+        pointIn(line, last, "end") ?? pointIn(line, last, "start") ?? edgeIn(line, "end");
       if (!head || !tail) continue;
       if (!from || before(head, from)) from = head;
       if (!to || before(to, tail)) to = tail;
@@ -473,7 +475,8 @@ export class WindowEditor extends WindowEditorBase {
         const length = piece.to - piece.from;
         const a = Math.max(from, piece.at);
         const b = Math.min(to, piece.at + length);
-        if (b > a) out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
+        if (b > a)
+          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
       }
     }
     return out;

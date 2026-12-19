@@ -1044,3 +1044,84 @@ test("a hat between the two places one command wrote in still names its word in 
   expect(taken.message).toBe("Done");
   expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("beta");
 });
+
+test("a spoken snippet insert and a snippet wrap go through the engine into the message box", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const inserted = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "insertSnippet",
+        snippetDescription: { type: "custom", body: "<${1:tag}>" },
+        destination: { type: "primitive", insertionMode: "after", target: hatOn("beta") },
+      }),
+    ],
+    noCommands,
+  );
+  expect(inserted.message).toBe("Done");
+  expect(box.value).toBe("alpha beta <tag> gamma");
+  const wrapped = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "wrapWithSnippet",
+        snippetDescription: {
+          type: "custom",
+          body: "(${TM_SELECTED_TEXT})",
+          variableName: "TM_SELECTED_TEXT",
+        },
+        target: hatOn("gamma"),
+      }),
+    ],
+    noCommands,
+  );
+  expect(wrapped.message).toBe("Done");
+  expect(box.value).toBe("alpha beta <tag> (gamma)");
+});
+
+test("a spoken snippet insert at two targets is refused before any text changes", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "insertSnippet",
+        snippetDescription: { type: "custom", body: "<$1>" },
+        destination: {
+          type: "list",
+          destinations: [
+            { type: "primitive", insertionMode: "after", target: hatOn("alpha") },
+            { type: "primitive", insertionMode: "after", target: hatOn("gamma") },
+          ],
+        },
+      }),
+    ],
+    noCommands,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toContain("one selection");
+  expect(box.value).toBe("alpha beta gamma");
+});
+
+test("a phrase that began before any hats were drawn is refused in words", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma</textarea>`);
+  const phrase = await phraseBegins();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      inPhrase({
+        name: "setSelection",
+        target: {
+          type: "primitive",
+          mark: { type: "decoratedSymbol", symbolColor: "default", character: "e" },
+        },
+      }),
+    ],
+    noCommands,
+    phrase,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toBe("Infinitary had drawn no hats when you began speaking; say it again");
+});

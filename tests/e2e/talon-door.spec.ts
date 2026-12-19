@@ -1,10 +1,14 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
+import { readSavedData } from "./savedData";
+import { showCard } from "./stack";
 import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -14,6 +18,33 @@ import { focusOn, pressWindowKey } from "./windowKeys";
  * writes response.json. The folder is in a scratch temp folder, and the keys
  * are real window keys, so no Talon is needed.
  */
+
+/** Two cards on disposable data: one with an Approve button and one with a Merge button, which names a merge effect that has no task to merge. */
+function seedCards(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const base = { author: "firstmate", meta: "firstmate", status: "ready", createdAt: Date.now() };
+    cards.upsert({
+      ...base,
+      id: "card-door-approve",
+      title: "Ready to ship",
+      body: "<p>Ship the change?</p>",
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 30,
+    } as never);
+    cards.upsert({
+      ...base,
+      id: "card-door-merge",
+      title: "Ready to merge",
+      body: "<p>Merge the change?</p>",
+      actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
+      priority: 20,
+    } as never);
+  } finally {
+    db.close();
+  }
+}
 
 const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
 
@@ -43,6 +74,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
   test.setTimeout(180_000);
   const userDataDir = scratchDir("infinitary-talon-door-");
   const temp = scratchDir("infinitary-talon-door-tmp-");
+  seedCards(userDataDir);
   const folder = communicationDir({ TMPDIR: temp });
   const { app, page, close } = await launchApp({
     userDataDir,
@@ -222,6 +254,81 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBeNull();
       await expect(page.locator("#talon-door-probe")).toHaveAttribute("data-presses", "1");
       await page.evaluate(() => document.querySelector("#talon-door-probe")?.remove());
+    });
+
+    for (const [title, label, id] of [
+      ["Ready to ship", "Approve", "card-door-approve"],
+      ["Ready to merge", "Merge", "card-door-merge"],
+    ] as const) {
+      await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
+        await showCard(page, title);
+        const hat = await hatOver(page, label);
+        const answer = await ask("cursorless.command", [
+          {
+            version: 7,
+            spokenForm: `follow ${label}`,
+            usePrePhraseSnapshot: false,
+            action: {
+              name: "followLink",
+              target: {
+                type: "primitive",
+                mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+              },
+            },
+          },
+        ]);
+        expect(answer.error).toBeNull();
+        // The card's saved choice is the button's own action run, as a click on it records.
+        await expect
+          .poll(() =>
+            readSavedData(
+              userDataDir,
+              (db) =>
+                db
+                  .prepare<[string], { chosen_action: string | null }>(
+                    "SELECT chosen_action FROM cards WHERE id = ?",
+                  )
+                  .get(id)?.chosen_action ?? null,
+            ),
+          )
+          .toBe(label.toLowerCase());
+      });
+    }
+
+    await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {
+      await focusOn(promptInput(page));
+      await promptInput(page).fill("alpha beta gamma");
+      const before = await hatOver(page, "beta");
+      // Talon's client touches this file as a phrase begins; its time is the phrase's start.
+      writeFileSync(join(folder, "signals", "prePhrase"), "");
+      await promptInput(page).fill("now alpha beta gamma");
+      await hatOver(page, "now");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take beta",
+          usePrePhraseSnapshot: true,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: before.style, character: before.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((field) => {
+            const input = field as HTMLTextAreaElement;
+            return [
+              input.value.slice(input.selectionStart, input.selectionEnd),
+              input.selectionStart,
+            ];
+          }),
+        )
+        .toEqual(["beta", 10]);
     });
 
     await test.step("toggleDecorations false hides the hats and true shows them again", async () => {

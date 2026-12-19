@@ -1,13 +1,16 @@
+import { cpSync } from "node:fs";
+import { join } from "node:path";
 import { type ElectronApplication, expect, type Page, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { HAT_COLOR_KEYS, HAT_SHAPE_KEYS, parseHatStyle } from "../../src/shared/hats";
 import { scratchDir } from "../helpers/scratchDirs";
-import { cardBody, cardBodyElement, cardBodySelector } from "./frames";
+import { cardBody, cardBodyElement, cardBodySelector, frameSelectorIn, panelBody } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
+import { ADD_PANEL_PROMPT_MARKER, installPanel } from "./scenarios/installPanel";
 import { showCard } from "./stack";
-import { commandSearch, pressWindowKey, typeInto } from "./windowKeys";
+import { commandSearch, focusOn, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
  * Cursorless hats inside a card's page (docs/hats.md, "Cards and panels";
@@ -59,11 +62,14 @@ async function runCommand(
 async function hatInFrame(
   page: Page,
   word: string,
+  frameSelector: string | null = cardBodySelector(CARD_TITLE),
 ): Promise<{ style: string; char: string } | null> {
   const found = await page.evaluate(
     ({ word, selector }) => {
-      const frame = document.querySelector<HTMLElement>(selector);
-      const box = frame?.getBoundingClientRect();
+      const frame = selector ? document.querySelector<HTMLElement>(selector) : null;
+      const box = selector
+        ? frame?.getBoundingClientRect()
+        : { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
       if (!box) return "";
       for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
         if (hat.dataset.hatWord !== word) continue;
@@ -78,15 +84,22 @@ async function hatInFrame(
       }
       return "";
     },
-    { word, selector: cardBodySelector(CARD_TITLE) },
+    { word, selector: frameSelector },
   );
   const split = found.lastIndexOf("-");
   return split < 1 ? null : { style: found.slice(0, split), char: found.slice(split + 1) };
 }
 
-async function pressHatOf(app: ElectronApplication, page: Page, word: string): Promise<void> {
-  await expect.poll(async () => (await hatInFrame(page, word))?.char ?? "").not.toBe("");
-  const hat = await hatInFrame(page, word);
+async function pressHatOf(
+  app: ElectronApplication,
+  page: Page,
+  word: string,
+  frameSelector: string | null = cardBodySelector(CARD_TITLE),
+): Promise<void> {
+  await expect
+    .poll(async () => (await hatInFrame(page, word, frameSelector))?.char ?? "")
+    .not.toBe("");
+  const hat = await hatInFrame(page, word, frameSelector);
   const style = hat ? parseHatStyle(hat.style) : null;
   if (!hat || !style) throw new Error(`no hat over ${word}`);
   if (style.color !== "default") await pressWindowKey(app, HAT_COLOR_KEYS[style.color], ["shift"]);
@@ -156,6 +169,71 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
       await pressHatOf(app, page, "word");
       await typeInto(cardBody(page, CARD_TITLE).getByLabel("File name"), "ok");
       await expect(cardBody(page, CARD_TITLE).getByLabel("File name")).toHaveValue("remove ok");
+    });
+
+    await test.step("a bring writes a word of the card, and a word of the window, into the card's box the caret is in", async () => {
+      const box = cardBody(page, CARD_TITLE).getByLabel("File name");
+      await focusOn(box);
+      // The chord, not command search: the search takes the window's focus, and a bring writes where the focus was when hat mode began.
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "b", ["control"]);
+      await pressHatOf(app, page, "launch");
+      await expect(box).toHaveValue(/launch/);
+      await focusOn(box);
+      // The chord, not command search: the search takes the window's focus, and a bring writes where the focus was when hat mode began.
+      await pressWindowKey(app, "h", ["control", "meta"]);
+      await pressWindowKey(app, "b", ["control"]);
+      await pressHatOf(app, page, "export", null);
+      await expect(box).toHaveValue(/export/);
+    });
+  } finally {
+    await close();
+  }
+});
+
+const PANEL_ID = "hats-list";
+const PANEL_FRAME = frameSelectorIn(`[data-side-panel="${PANEL_ID}"]`);
+
+test("hats sit over a panel's words, follow a scroll inside the panel, and take a word there", async () => {
+  test.setTimeout(180_000);
+  const source = join(scratchDir("infinitary-panel-hats-source-"), "hats-list");
+  cpSync(join(process.cwd(), "tests/fixtures/frame-realm/hats"), source, { recursive: true });
+  const { app, page, close } = await launchApp({
+    scenarios: [installPanel],
+    withMockProvider: true,
+    hats: true,
+  });
+  try {
+    const input = promptInput(page);
+    await input.fill(`${ADD_PANEL_PROMPT_MARKER}${source}`);
+    await input.press("Enter");
+    await page.getByRole("button", { name: "Add it", exact: true }).click({ timeout: 30_000 });
+    const frame = panelBody(page, PANEL_ID);
+    await expect(frame.locator("[data-hats-list]")).toBeVisible({ timeout: 30_000 });
+
+    await test.step("the panel's first rows wear hats and a row past the fold does not", async () => {
+      await expect
+        .poll(async () => (await hatInFrame(page, "apricot", PANEL_FRAME))?.char ?? "")
+        .not.toBe("");
+      expect(await hatInFrame(page, "zucchini", PANEL_FRAME)).toBeNull();
+    });
+
+    await test.step("a scroll inside the panel moves the hats to the words now showing", async () => {
+      await frame.locator("[data-hats-list]").evaluate((list) => {
+        list.scrollTop = list.scrollHeight;
+      });
+      await expect
+        .poll(async () => (await hatInFrame(page, "zucchini", PANEL_FRAME))?.char ?? "")
+        .not.toBe("");
+      expect(await hatInFrame(page, "apricot", PANEL_FRAME)).toBeNull();
+    });
+
+    await test.step("a word of the panel is taken by its hat and selected in the panel", async () => {
+      await runCommand(app, page, ...TAKE);
+      await pressHatOf(app, page, "zucchini", PANEL_FRAME);
+      await expect
+        .poll(() => frame.locator("body").evaluate(() => String(getSelection())))
+        .toBe("zucchini");
     });
   } finally {
     await close();

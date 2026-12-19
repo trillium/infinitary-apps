@@ -185,9 +185,11 @@ test("move Activity to the right changes its rail without changing collapse or o
       placements: before.placements,
       activity: { x: "right", y: "top" },
     });
-  await expect(page.locator('[data-rail="right"] [data-side-panel="activity"]')).toBeVisible();
-  // The message brought the conversation up; closed, nothing stands behind it.
+  // The message brought the conversation up, which folds the rails out of
+  // sight once their slide ends; closed, Activity shows on its new rail and
+  // nothing stands behind it.
   await leaveConversation(page);
+  await expect(page.locator('[data-rail="right"] [data-side-panel="activity"]')).toBeVisible();
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("panel-moved.png") });
 });
@@ -236,6 +238,9 @@ test("a panel instruction is a standing direction for the personal workspace", a
     );
   const before = savePointCount(workspace);
   await say(page, PERSONALIZE_INSTRUCTION_PROMPT_MARKER);
+  // The message brought the conversation up, which can fold the rails that
+  // hold Activity since the move above; closed, its line is in sight.
+  await leaveConversation(page);
   await expect(
     feedLine(page, ACTIONS.direction.done({ op: "add", text: MOCK_STANDING_INSTRUCTION })),
   ).toBeVisible({ timeout: 30_000 });
@@ -249,8 +254,6 @@ test("a panel instruction is a standing direction for the personal workspace", a
   expect(saved).toMatchObject({ scopeName: PERSONAL_WORKSPACE_NAME, authority: "instruction" });
   expect(existsSync(join(workspace, OLD_PANEL_INSTRUCTIONS_PATH))).toBe(false);
   expect(savePointCount(workspace)).toBe(before);
-  // The message brought the conversation up; closed, nothing stands behind it.
-  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await runFromSearch(app, page, OPEN_KNOWLEDGE);
   await pressKey(tab(page, "directions"), "Enter");

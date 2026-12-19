@@ -182,11 +182,23 @@ describe("the keyless switch under the web view", () => {
     expect(JSON.parse(readFileSync(file, "utf8"))).toEqual({ on: true, keyless: false });
   });
 
-  it("keeps the links when it is turned off, since only the check changes", async () => {
-    const { control } = make();
+  it("keeps the running web view and its links when it is turned off, since only the check changes", async () => {
+    const file = join(scratchDir("web-view-control-"), "web-view.json");
+    const started: ReturnType<typeof fakeWeb>[] = [];
+    const control = createWebViewControl({
+      file,
+      launchSetting: undefined,
+      start: async (setting) => {
+        const web = fakeWeb(setting);
+        started.push(web);
+        return web;
+      },
+    });
     await control.set(true);
     const before = control.state().links;
     await control.setKeyless(false);
+    expect(started).toHaveLength(1);
+    expect(started[0]?.closed).toBe(false);
     expect(control.state().links).toEqual(before);
   });
 

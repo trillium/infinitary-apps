@@ -477,10 +477,12 @@ export const wordsSettingsLines = {
     readValue: accountsValue,
     did: (args, _result, before) =>
       // Only this computer's accounts are read before, so another's is named by its place.
+      // i18n-exempt: an Activity line, written in the project's own language
       `${args[1] === null ? "cleared" : "set"} the allowance reader of ${args[2] === undefined ? accountLabel(before, args[0]) : "an account on another computer"}`,
     says: (value, current, also) => {
       const account = readerAccount(current, also, argAt(value, 2), argAt(value, 0));
       const computer = readerComputer(also, argAt(value, 2));
+      // i18n-exempt: a readback served to the first mate, written in the project's own language
       return argAt(value, 1) === null
         ? `This stops the command that reads the allowance of ${account} on ${computer}.`
         : `This runs the command ${JSON.stringify(argAt(value, 1))} every five minutes on ${computer} to read the allowance of ${account}.`;
@@ -512,6 +514,7 @@ export const wordsSettingsLines = {
     // or already stood so, so Activity says it only for a program that changed.
     did: (args, _result, before) => {
       const row = connectorRow(before, args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
       return row !== undefined && (row.paused === true) !== (args[1] === true)
         ? `${args[1] === true ? "paused" : "resumed"} the connected program ${asName(args[0])}`
         : null;
@@ -526,6 +529,7 @@ export const wordsSettingsLines = {
     did: (args, result, before) => {
       const was = connectorRow(before, args[0]);
       const now = connectorRow(result, args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
       return was && now && JSON.stringify(was) !== JSON.stringify(now)
         ? `changed what the connected program ${asName(args[0])} may do`
         : null;
@@ -624,6 +628,7 @@ export const wordsSettingsLines = {
       const flow = (before as DeviceSignIns[] | null)
         ?.flatMap((device) => (device.flows ?? []).map((flow) => ({ device, flow })))
         .find(({ flow }) => flow.signInId === args[0]);
+      // i18n-exempt: an Activity line, written in the project's own language
       return flow
         ? `cancelled a sign-in on ${signInPlace(flow.device).label}`
         : "cancelled a sign-in on a computer";

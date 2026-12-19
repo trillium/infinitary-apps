@@ -6,7 +6,6 @@ import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtu
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { promptInput } from "./prompt";
 import {
   CREWMATE_QUOTE_MARKER,
   type CrewmateQuoteSeen,
@@ -31,7 +30,11 @@ async function operations(app: LaunchedApp): Promise<string[]> {
 
 async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
   // Waits for the whole answer so the next typed ask is not sent into a busy turn.
-  await askFirstmate(app.page, `${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`, 90_000);
+  await askFirstmate(
+    app.page,
+    `${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`,
+    90_000,
+  );
 }
 
 // Settings opens over the message box, so a person closes it before typing

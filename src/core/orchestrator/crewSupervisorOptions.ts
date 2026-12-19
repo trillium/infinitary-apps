@@ -110,7 +110,7 @@ export type ProjectSetupHandler = {
   decline: (offer: string | undefined) => void;
 };
 
-/** The connect card's two host ops (docs/connector.md): the service is the argument, the ticks the answers. */
+/** The connect and press cards' two host ops (docs/connector.md): the service, prefixed `press:` or `everything:` on a press card, is the argument, the ticks the answers. */
 export type ConnectorConsentHandler = {
   allow: (service: string, answers?: readonly CardAnswer[]) => void;
   decline: (service: string) => void;

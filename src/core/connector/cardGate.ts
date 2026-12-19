@@ -1,5 +1,5 @@
 import type { Card, CardAction } from "@shared/cards";
-import type { ConsentKind } from "@shared/connector";
+import { type ConsentKind, PRESS_CARD_PREFIX } from "@shared/connector";
 import { connectorNow } from "../askedFromTheCommand";
 import { associatedTaskOf } from "../orchestrator/reviewCard";
 import { decliningAction, parseRunCardArg, type RunCards } from "../orchestrator/runCards";
@@ -108,6 +108,8 @@ export function connectorCardGate(
       chosen.id,
       chosen.label,
       service.project !== undefined,
+      false,
+      card.title,
     );
 }
 
@@ -123,3 +125,6 @@ export function cardHolds(core: GateRecord, cardId: string): CardHolds {
       .filter(([, hold]) => hold.windowOnly || hold.lacks),
   );
 }
+
+/** A press card's id, which a refused press raises and a later one draws again (docs/connector.md, "Asking when a press is refused"). */
+export const isPressCard = (id: string) => id.startsWith(PRESS_CARD_PREFIX);

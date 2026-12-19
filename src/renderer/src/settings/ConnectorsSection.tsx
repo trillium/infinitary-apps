@@ -72,6 +72,7 @@ export function ConnectorsSection(props: {
       homeTakesTicks={homeChanges.includes("connector-allowed")}
       projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
       answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
+      askSwitch={homeChanges.includes(ASK_ON_REFUSAL_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
       kinds={kindsToTick(homeChanges)}
     />
@@ -83,6 +84,9 @@ const CLIENT_PROJECT_CHANGE = "connector-client-project";
 
 /** The contract change a home lists once it keeps a client's answer page (`connector-answer-page.md`). */
 const ANSWER_PAGE_CHANGE = "connector-answer-page";
+
+/** The contract change a home lists once it takes the switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
+const ASK_ON_REFUSAL_CHANGE = "connector-ask-on-refusal";
 
 /**
  * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
@@ -116,6 +120,7 @@ export function ConnectorsSectionView({
   kinds,
   projects,
   answerPage = false,
+  askSwitch = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -126,6 +131,8 @@ export function ConnectorsSectionView({
   projects?: readonly Pick<ProjectView, "id" | "name">[];
   /** The home keeps an answer page for a client. */
   answerPage?: boolean;
+  /** The home takes the switch for the card a refused press raises. */
+  askSwitch?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -231,6 +238,16 @@ export function ConnectorsSectionView({
                   </label>
                 ))}
               </fieldset>
+              {askSwitch && (
+                <label className="fm-connector-tick" data-connector-asks="">
+                  <input
+                    type="checkbox"
+                    checked={service.asks !== false}
+                    onChange={(event) => onTick(service.name, { asks: event.target.checked })}
+                  />
+                  <span>{m.settingsConnectorAsks()}</span>
+                </label>
+              )}
             </>
           )}
           {service.state === "connected" && (

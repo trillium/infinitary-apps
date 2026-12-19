@@ -2167,6 +2167,8 @@
     <string name="feedComputerSignedIn">%2$s fez login em %1$s.</string>
     <string name="feedComputerWorkOff">%1$s não aceita trabalho novo.%2$s</string>
     <string name="feedComputerWorkOn">%1$s pode aceitar trabalho de novo.%2$s</string>
+    <string name="feedConnectorAllowedEverything">%1$s autorizado a fazer tudo, inclusive os tipos adicionados depois</string>
+    <string name="feedConnectorAllowedKinds">%2$s autorizado a pressionar %1$s</string>
     <string name="feedContainerFinished">Concluída: tudo o que está dentro dela terminou</string>
     <string name="feedContainerStopped">Parada: nada dentro dela foi adiante</string>
     <string name="feedCrewActionsAskFirst">“Ações da tripulação” está em “Perguntar antes”, então este tripulante não pode rodar comandos nem editar arquivos até que “Ações da tripulação” esteja em “Acesso total” ou “Revisão automática”</string>
@@ -5373,6 +5375,7 @@
     <string name="settingsConnectorAnswerNew">Novo link</string>
     <string name="settingsConnectorAnswerNote">Quem tiver o link vê os cartões abertos deste projeto e pode apertar os botões deles. Um novo link encerra o anterior.</string>
     <string name="settingsConnectorAnswerPage">Página de respostas</string>
+    <string name="settingsConnectorAsks">Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar</string>
     <string name="settingsConnectorCardAllow">Permitir</string>
     <string name="settingsConnectorCardFrom">As mudanças dele aparecem como De %1$s. Ajustes, Integrações o lista, com Pausar e Remover.</string>
     <string name="settingsConnectorCardIntro">Um programa deste computador chamado %1$s pediu para se conectar pelo comando MCP. Cada item abaixo só é permitido enquanto estiver marcado.</string>
@@ -5381,6 +5384,8 @@
     <string name="settingsConnectorCardPress">Ele pode apertar, por conta própria</string>
     <string name="settingsConnectorCardTitle">Permitir que %1$s use o Infinitary?</string>
     <string name="settingsConnectorClientOf">Cliente de %1$s: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De %2$s. Não pressiona consentimentos.</string>
+    <string name="settingsConnectorEverything">Permitir tudo</string>
+    <string name="settingsConnectorEverythingNote">Permitir tudo deixa %1$s, e todo programa que se conectar com esse nome, pressionar qualquer botão, inclusive Mesclar e gastos, e deixar outros programas entrarem, também nos tipos adicionados depois. Desmarcar uma opção em Configurações, Integrações encerra isso.</string>
     <string name="settingsConnectorGrants">Pode apertar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.</string>
     <string name="settingsConnectorKindAccount">Trocar de conta ou entrar nela de novo</string>
@@ -5406,6 +5411,11 @@
     <string name="settingsConnectorPause">Pausar</string>
     <string name="settingsConnectorPaused">Em pausa</string>
     <string name="settingsConnectorPick">Quis apertar %2$s, que precisa da permissão %1$s</string>
+    <string name="settingsConnectorPressAllowKind">Permitir este tipo</string>
+    <string name="settingsConnectorPressIntro">%3$s tentou pressionar %1$s em %2$s e foi recusado, porque não tem permissão para isso.</string>
+    <string name="settingsConnectorPressMissing">Falta o consentimento para pressionar:</string>
+    <string name="settingsConnectorPressRepeat">Nada foi pressionado. Assim que você permitir, %1$s pressiona o botão de novo por conta própria.</string>
+    <string name="settingsConnectorPressTitle">Deixar %2$s pressionar %1$s?</string>
     <string name="settingsConnectorProject">Limitar a um projeto</string>
     <string name="settingsConnectorProjectNone">Sem limite</string>
     <string name="settingsConnectorRefused">Não permitido</string>

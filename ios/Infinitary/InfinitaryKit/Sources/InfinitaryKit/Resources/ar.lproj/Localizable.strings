@@ -1825,6 +1825,8 @@
 "feedComputerSignedIn" = "%2$@ مسجّل الدخول إلى %1$@.";
 "feedComputerWorkOff" = "لا يأخذ %1$@ عملًا جديدًا.%2$@";
 "feedComputerWorkOn" = "يمكن لـ %1$@ أخذ العمل مجددًا.%2$@";
+"feedConnectorAllowedEverything" = "تم السماح لـ %1$@ بكل شيء، بما فيه الأنواع المضافة لاحقًا";
+"feedConnectorAllowedKinds" = "تم السماح لـ %2$@ بالضغط على %1$@";
 "feedContainerFinished" = "اكتملت: انتهى كل ما تحتها";
 "feedContainerStopped" = "توقفت: لم يمضِ شيء مما تحتها";
 "feedCrewActionsAskFirst" = "«إجراءات الطاقم» مضبوطة على «السؤال أولًا»، لذا لا يستطيع فرد الطاقم هذا تشغيل الأوامر أو تعديل الملفات حتى تُضبط «إجراءات الطاقم» على «وصول كامل» أو «مراجعة تلقائية»";
@@ -4451,6 +4453,7 @@
 "settingsConnectorAnswerNew" = "رابط جديد";
 "settingsConnectorAnswerNote" = "كل من لديه الرابط يرى بطاقات هذا المشروع المفتوحة ويمكنه الضغط على أزرارها. الرابط الجديد ينهي القديم.";
 "settingsConnectorAnswerPage" = "صفحة الإجابات";
+"settingsConnectorAsks" = "اسألني على بطاقة عندما يضغط هذا البرنامج زرًا غير مسموح له";
 "settingsConnectorCardAllow" = "سماح";
 "settingsConnectorCardFrom" = "تظهر تغييراته بعبارة من %1$@. تعرضه التكاملات في الإعدادات مع إيقاف مؤقت وإزالة.";
 "settingsConnectorCardIntro" = "طلب برنامج على هذا الكمبيوتر اسمه %1$@ الاتصال عبر أمر MCP. كل بند أدناه مسموح فقط ما دام محددًا.";
@@ -4459,6 +4462,8 @@
 "settingsConnectorCardPress" = "يمكنه الضغط من تلقاء نفسه";
 "settingsConnectorCardTitle" = "هل تسمح لـ %1$@ باستخدام Infinitary؟";
 "settingsConnectorClientOf" = "عميل %1$@: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من %2$@. لا يضغط أي موافقة.";
+"settingsConnectorEverything" = "السماح بكل شيء";
+"settingsConnectorEverythingNote" = "السماح بكل شيء يتيح لـ %1$@ ولكل برنامج يتصل بهذا الاسم الضغط على أي زر، بما فيه الدمج والإنفاق، وإدخال برامج أخرى، حتى للأنواع المضافة لاحقًا. إلغاء علامة في الإعدادات، التكاملات ينهي ذلك.";
 "settingsConnectorGrants" = "يمكنه الضغط على: %1$@";
 "settingsConnectorIntro" = "برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط ما دامت محددة.";
 "settingsConnectorKindAccount" = "تبديل حساب أو تسجيل الدخول إليه من جديد";
@@ -4484,6 +4489,11 @@
 "settingsConnectorPause" = "إيقاف مؤقت";
 "settingsConnectorPaused" = "متوقف مؤقتًا";
 "settingsConnectorPick" = "أراد الضغط على %2$@، وهذا يحتاج إلى إذن %1$@";
+"settingsConnectorPressAllowKind" = "السماح بهذا النوع";
+"settingsConnectorPressIntro" = "حاول %3$@ الضغط على %1$@ في %2$@ فرُفض لأنه لا يملك إذنًا بذلك.";
+"settingsConnectorPressMissing" = "تنقصه الموافقة على الضغط على:";
+"settingsConnectorPressRepeat" = "لم يُضغط على شيء. بمجرد أن تسمح، يضغط %1$@ الزر مرة أخرى بنفسه.";
+"settingsConnectorPressTitle" = "السماح لـ %2$@ بالضغط على %1$@؟";
 "settingsConnectorProject" = "تقييد بمشروع واحد";
 "settingsConnectorProjectNone" = "بلا تقييد";
 "settingsConnectorRefused" = "غير مسموح";

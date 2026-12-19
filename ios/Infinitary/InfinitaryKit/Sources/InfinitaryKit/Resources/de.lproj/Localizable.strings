@@ -1825,6 +1825,8 @@
 "feedComputerSignedIn" = "%2$@ ist bei %1$@ angemeldet.";
 "feedComputerWorkOff" = "%1$@ übernimmt keine neue Arbeit.%2$@";
 "feedComputerWorkOn" = "%1$@ kann wieder Arbeit übernehmen.%2$@";
+"feedConnectorAllowedEverything" = "%1$@ erlaubt, alles zu tun, auch später hinzugekommene Arten";
+"feedConnectorAllowedKinds" = "%2$@ erlaubt, %1$@ zu drücken";
 "feedContainerFinished" = "Erledigt: Alles darunter ist abgeschlossen";
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
 "feedCrewActionsAskFirst" = "„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht";
@@ -4451,6 +4453,7 @@
 "settingsConnectorAnswerNew" = "Neuer Link";
 "settingsConnectorAnswerNote" = "Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.";
 "settingsConnectorAnswerPage" = "Antwortseite";
+"settingsConnectorAsks" = "Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf";
 "settingsConnectorCardAllow" = "Erlauben";
 "settingsConnectorCardFrom" = "Seine Änderungen erscheinen als Von %1$@. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.";
 "settingsConnectorCardIntro" = "Ein Programm auf diesem Computer namens %1$@ möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.";
@@ -4459,6 +4462,8 @@
 "settingsConnectorCardPress" = "Es darf auf eigenes Wort drücken";
 "settingsConnectorCardTitle" = "%1$@ die Nutzung von Infinitary erlauben?";
 "settingsConnectorClientOf" = "Client von %1$@: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$@. Drückt keine Zustimmungen.";
+"settingsConnectorEverything" = "Alles erlauben";
+"settingsConnectorEverythingNote" = "Alles erlauben lässt %1$@ und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.";
 "settingsConnectorGrants" = "Darf bestätigen: %1$@";
 "settingsConnectorIntro" = "Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.";
 "settingsConnectorKindAccount" = "Ein Konto wechseln oder erneut anmelden";
@@ -4484,6 +4489,11 @@
 "settingsConnectorPause" = "Pausieren";
 "settingsConnectorPaused" = "Pausiert";
 "settingsConnectorPick" = "Wollte %2$@ drücken, was die Freigabe %1$@ braucht";
+"settingsConnectorPressAllowKind" = "Diese Art erlauben";
+"settingsConnectorPressIntro" = "%3$@ wollte %1$@ auf %2$@ drücken und wurde abgewiesen, weil es dafür keine Erlaubnis hat.";
+"settingsConnectorPressMissing" = "Es fehlt die Zustimmung zum Drücken von:";
+"settingsConnectorPressRepeat" = "Es wurde nichts gedrückt. Sobald du es erlaubst, drückt %1$@ den Button selbst erneut.";
+"settingsConnectorPressTitle" = "%2$@ das Drücken von %1$@ erlauben?";
 "settingsConnectorProject" = "Auf ein Projekt beschränken";
 "settingsConnectorProjectNone" = "Keine Beschränkung";
 "settingsConnectorRefused" = "Nicht erlaubt";

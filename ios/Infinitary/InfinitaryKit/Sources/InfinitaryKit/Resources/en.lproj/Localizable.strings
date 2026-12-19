@@ -1825,6 +1825,8 @@
 "feedComputerSignedIn" = "%2$@ is signed in to %1$@.";
 "feedComputerWorkOff" = "%1$@ takes no new work.%2$@";
 "feedComputerWorkOn" = "%1$@ can take work again.%2$@";
+"feedConnectorAllowedEverything" = "Allowed %1$@ to do everything, kinds added later included";
+"feedConnectorAllowedKinds" = "Allowed %2$@ to press %1$@";
 "feedContainerFinished" = "Done: everything under it is finished";
 "feedContainerStopped" = "Stopped: nothing under it went ahead";
 "feedCrewActionsAskFirst" = "Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review";
@@ -4451,6 +4453,7 @@
 "settingsConnectorAnswerNew" = "New link";
 "settingsConnectorAnswerNote" = "Anyone with the link sees this project's open cards and can press their buttons. A new link ends the old one.";
 "settingsConnectorAnswerPage" = "Answer page";
+"settingsConnectorAsks" = "Ask me on a card when this program presses a button it may not";
 "settingsConnectorCardAllow" = "Allow";
 "settingsConnectorCardFrom" = "Changes it makes read From %1$@. Settings, Integrations lists it, with Pause and Remove.";
 "settingsConnectorCardIntro" = "A program on this computer called %1$@ asked to connect through the MCP command. Each thing below is allowed only while it is ticked.";
@@ -4459,6 +4462,8 @@
 "settingsConnectorCardPress" = "It may press, on its own word";
 "settingsConnectorCardTitle" = "Allow %1$@ to use Infinitary?";
 "settingsConnectorClientOf" = "Client of %1$@: sees and presses every open card of that project's tasks at once, marked From %2$@. Presses no consents.";
+"settingsConnectorEverything" = "Allow everything";
+"settingsConnectorEverythingNote" = "Allow everything lets %1$@, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.";
 "settingsConnectorGrants" = "May press: %1$@";
 "settingsConnectorIntro" = "Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.";
 "settingsConnectorKindAccount" = "Switch an account or sign it in again";
@@ -4484,6 +4489,11 @@
 "settingsConnectorPause" = "Pause";
 "settingsConnectorPaused" = "Paused";
 "settingsConnectorPick" = "Wanted to press %2$@, which needs the %1$@ grant";
+"settingsConnectorPressAllowKind" = "Allow this kind";
+"settingsConnectorPressIntro" = "%3$@ tried to press %1$@ on %2$@ and was refused, because it holds no grant for it.";
+"settingsConnectorPressMissing" = "It lacks the consent to press:";
+"settingsConnectorPressRepeat" = "Nothing was pressed. Once you allow it, %1$@ presses the button again itself.";
+"settingsConnectorPressTitle" = "Let %2$@ press %1$@?";
 "settingsConnectorProject" = "Limit to a project";
 "settingsConnectorProjectNone" = "No limit";
 "settingsConnectorRefused" = "Not allowed";

@@ -209,7 +209,10 @@ const any = (words: readonly string[]) =>
 const all = (words: readonly string[]) =>
   new Intl.ListFormat(SERVED_LOCALE, { type: "conjunction" }).format(words);
 
-/** A press the service's grants do not cover: kept as its pick, never run. */
+/** What the refusal tells the program about asking the captain. */
+export type RefusalAsk = "asks" | "answered" | "off" | "limited";
+
+/** A press the service's grants do not cover: kept as its pick, never run, and asked of the captain on a card. */
 export class ConnectorGrantRefused extends Error {
   constructor(
     readonly service: string,
@@ -219,17 +222,39 @@ export class ConnectorGrantRefused extends Error {
     readonly action: string,
     readonly label: string,
     /** A service limited to one project holds no consent until the limit is lifted. */
-    limited = false,
+    readonly limited = false,
+    /** True for a refusal that raises no card, so its words promise none. */
+    readonly quiet = false,
+    /** The card's title, which the captain reads beside the button; absent for a task's button. */
+    readonly cardTitle?: string,
   ) {
-    const allow = limited
-      ? // i18n-exempt: the refusal goes back to the connected program in English
-        `${service} is limited to one project there, and a limited program holds no consent.`
-      : // i18n-exempt: the refusal goes back to the connected program in English
-        `To let ${service} press such a button itself, tick ${all(lacks.map((kind) => `"${KIND_WORDS[kind]()}"`))} for it there.`;
-    // i18n-exempt: the refusal goes back to the connected program in English
     super(
-      `${service} holds no ${any(lacks)} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for your own click. ${allow}`,
+      ConnectorGrantRefused.words(
+        { service, lacks, card, action, limited },
+        limited ? "limited" : quiet ? "off" : "asks",
+      ),
     );
+  }
+
+  /** The refusal's words, which promise a card only when one is raised. */
+  static words(
+    refused: Pick<ConnectorGrantRefused, "service" | "lacks" | "card" | "action" | "limited">,
+    ask: RefusalAsk,
+  ): string {
+    const { service, lacks, card, action } = refused;
+    const ticks = all(lacks.map((kind) => `"${KIND_WORDS[kind]()}"`));
+    const how = {
+      // i18n-exempt: the refusal goes back to the connected program in English
+      limited: `${service} is limited to one project there, and a limited program holds no consent.`,
+      // i18n-exempt: the refusal goes back to the connected program in English
+      off: `To let ${service} press such a button itself, tick ${ticks} for it there.`,
+      // i18n-exempt: the refusal goes back to the connected program in English
+      answered: `The captain answered Not now to this press, so it asks no more. They can still tick ${ticks} for ${service} there, in Settings, Integrations.`,
+      // i18n-exempt: the refusal goes back to the connected program in English
+      asks: `Pressing it asks the captain on a card, and the press is not repeated: press again once they have allowed it. They can also tick ${ticks} for it there, in Settings, Integrations.`,
+    }[ask];
+    // i18n-exempt: the refusal goes back to the connected program in English
+    return `${service} holds no ${any(lacks)} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for the captain's own click. ${how}`;
   }
 }
 

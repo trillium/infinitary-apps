@@ -2099,6 +2099,8 @@
     <string name="feedComputerSignedIn">%2$s ist bei %1$s angemeldet.</string>
     <string name="feedComputerWorkOff">%1$s übernimmt keine neue Arbeit.%2$s</string>
     <string name="feedComputerWorkOn">%1$s kann wieder Arbeit übernehmen.%2$s</string>
+    <string name="feedConnectorAllowedEverything">%1$s erlaubt, alles zu tun, auch später hinzugekommene Arten</string>
+    <string name="feedConnectorAllowedKinds">%2$s erlaubt, %1$s zu drücken</string>
     <string name="feedContainerFinished">Erledigt: Alles darunter ist abgeschlossen</string>
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
     <string name="feedCrewActionsAskFirst">„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht</string>
@@ -5189,6 +5191,7 @@
     <string name="settingsConnectorAnswerNew">Neuer Link</string>
     <string name="settingsConnectorAnswerNote">Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.</string>
     <string name="settingsConnectorAnswerPage">Antwortseite</string>
+    <string name="settingsConnectorAsks">Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf</string>
     <string name="settingsConnectorCardAllow">Erlauben</string>
     <string name="settingsConnectorCardFrom">Seine Änderungen erscheinen als Von %1$s. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.</string>
     <string name="settingsConnectorCardIntro">Ein Programm auf diesem Computer namens %1$s möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.</string>
@@ -5197,6 +5200,8 @@
     <string name="settingsConnectorCardPress">Es darf auf eigenes Wort drücken</string>
     <string name="settingsConnectorCardTitle">%1$s die Nutzung von Infinitary erlauben?</string>
     <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
+    <string name="settingsConnectorEverything">Alles erlauben</string>
+    <string name="settingsConnectorEverythingNote">Alles erlauben lässt %1$s und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
     <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.</string>
     <string name="settingsConnectorKindAccount">Ein Konto wechseln oder erneut anmelden</string>
@@ -5222,6 +5227,11 @@
     <string name="settingsConnectorPause">Pausieren</string>
     <string name="settingsConnectorPaused">Pausiert</string>
     <string name="settingsConnectorPick">Wollte %2$s drücken, was die Freigabe %1$s braucht</string>
+    <string name="settingsConnectorPressAllowKind">Diese Art erlauben</string>
+    <string name="settingsConnectorPressIntro">%3$s wollte %1$s auf %2$s drücken und wurde abgewiesen, weil es dafür keine Erlaubnis hat.</string>
+    <string name="settingsConnectorPressMissing">Es fehlt die Zustimmung zum Drücken von:</string>
+    <string name="settingsConnectorPressRepeat">Es wurde nichts gedrückt. Sobald du es erlaubst, drückt %1$s den Button selbst erneut.</string>
+    <string name="settingsConnectorPressTitle">%2$s das Drücken von %1$s erlauben?</string>
     <string name="settingsConnectorProject">Auf ein Projekt beschränken</string>
     <string name="settingsConnectorProjectNone">Keine Beschränkung</string>
     <string name="settingsConnectorRefused">Nicht erlaubt</string>

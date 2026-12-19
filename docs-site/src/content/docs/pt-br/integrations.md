@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "33fe90bb13f0c543"
+    "5965e6afc95bdb4b"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -375,6 +375,8 @@ Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidad
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
+O Infinitary também pergunta em um cartão quando um botão é recusado a um programa: **Permitir este tipo** adiciona os consentimentos que faltam, **Permitir tudo** deixa o programa pressionar todo botão, agora e depois, inclusive Mesclar e gastos, e **Agora não** não muda nada e não pergunta de novo sobre esse botão. O programa pressiona de novo quando você permite.
+Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
 Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
 **Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
 Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.

@@ -2031,6 +2031,8 @@
     <string name="feedComputerSignedIn">%2$s は %1$s にサインインしています。</string>
     <string name="feedComputerWorkOff">%1$s は新しい作業を引き受けません。%2$s</string>
     <string name="feedComputerWorkOn">%1$s が再び作業を引き受けられるようになりました。%2$s</string>
+    <string name="feedConnectorAllowedEverything">%1$s にすべてを許可しました(あとから追加される種類を含む)</string>
+    <string name="feedConnectorAllowedKinds">%2$s に %1$s を押すことを許可しました</string>
     <string name="feedContainerFinished">完了：配下の作業はすべて終わりました</string>
     <string name="feedContainerStopped">停止：配下の作業はどれも進みませんでした</string>
     <string name="feedCrewActionsAskFirst">「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません</string>
@@ -5005,6 +5007,7 @@
     <string name="settingsConnectorAnswerNew">新しいリンク</string>
     <string name="settingsConnectorAnswerNote">リンクを知っている人は、このプロジェクトの未処理カードを見て、そのボタンを押せます。新しいリンクを作ると古いリンクは無効になります。</string>
     <string name="settingsConnectorAnswerPage">回答ページ</string>
+    <string name="settingsConnectorAsks">このプログラムが許可のないボタンを押したら、カードで確認する</string>
     <string name="settingsConnectorCardAllow">許可</string>
     <string name="settingsConnectorCardFrom">その変更は「%1$s から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。</string>
     <string name="settingsConnectorCardIntro">このコンピュータの %1$s というプログラムが、MCP コマンドでの接続を求めています。下の項目は、チェックされている間だけ許可されます。</string>
@@ -5013,6 +5016,8 @@
     <string name="settingsConnectorCardPress">自分の判断で押せるもの</string>
     <string name="settingsConnectorCardTitle">%1$s に Infinitary の使用を許可しますか？</string>
     <string name="settingsConnectorClientOf">%1$s のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$s からと表示されます。同意は押しません。</string>
+    <string name="settingsConnectorEverything">すべて許可</string>
+    <string name="settingsConnectorEverythingNote">すべて許可すると、%1$s と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。</string>
     <string name="settingsConnectorGrants">押せる同意: %1$s</string>
     <string name="settingsConnectorIntro">MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。</string>
     <string name="settingsConnectorKindAccount">アカウントを切り替える、またはサインインし直す</string>
@@ -5038,6 +5043,11 @@
     <string name="settingsConnectorPause">一時停止</string>
     <string name="settingsConnectorPaused">一時停止中</string>
     <string name="settingsConnectorPick">%2$s を押そうとしましたが、%1$s の許可が必要です</string>
+    <string name="settingsConnectorPressAllowKind">この種類を許可</string>
+    <string name="settingsConnectorPressIntro">%3$s が %2$s の %1$s を押そうとしましたが、その許可がないため断られました。</string>
+    <string name="settingsConnectorPressMissing">次の操作を押す同意が足りません:</string>
+    <string name="settingsConnectorPressRepeat">何も押されていません。許可すると、%1$s が自分でもう一度ボタンを押します。</string>
+    <string name="settingsConnectorPressTitle">%2$s に %1$s を押すことを許可しますか?</string>
     <string name="settingsConnectorProject">プロジェクトに限定</string>
     <string name="settingsConnectorProjectNone">制限なし</string>
     <string name="settingsConnectorRefused">許可されていません</string>

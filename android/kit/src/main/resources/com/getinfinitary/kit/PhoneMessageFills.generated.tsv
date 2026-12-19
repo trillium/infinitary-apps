@@ -1892,6 +1892,8 @@ feedComputerOutOfReach	here,name,projects
 feedComputerSignedIn	provider,who	
 feedComputerWorkOff	name,where	
 feedComputerWorkOn	name,where	
+feedConnectorAllowedEverything	service	
+feedConnectorAllowedKinds	kinds,service	
 feedContainerFinished		
 feedContainerStopped		
 feedCrewActionsAskFirst		
@@ -4634,6 +4636,7 @@ settingsConnectorAnswerMake
 settingsConnectorAnswerNew		
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
+settingsConnectorAsks		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -4642,6 +4645,8 @@ settingsConnectorCardNotNow
 settingsConnectorCardPress		
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
+settingsConnectorEverything		
+settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
 settingsConnectorKindAccount		
@@ -4667,6 +4672,11 @@ settingsConnectorNoGrants
 settingsConnectorPause		
 settingsConnectorPaused		
 settingsConnectorPick	kind,label	
+settingsConnectorPressAllowKind		
+settingsConnectorPressIntro	button,card,service	
+settingsConnectorPressMissing		
+settingsConnectorPressRepeat	service	
+settingsConnectorPressTitle	button,service	
 settingsConnectorProject		
 settingsConnectorProjectNone		
 settingsConnectorRefused		

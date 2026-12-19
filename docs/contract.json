@@ -53384,6 +53384,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54163,6 +54167,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -54402,6 +54410,18 @@
                 "required": [
                   "add",
                   "remove"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "asks": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "asks"
                 ],
                 "additionalProperties": false
               }
@@ -55099,6 +55119,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -55875,6 +55899,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -56948,6 +56976,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -57735,6 +57767,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -58859,6 +58895,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -59634,6 +59674,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -60427,6 +60471,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -61216,6 +61264,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -62053,6 +62105,10 @@
                       "minimum": 0,
                       "maximum": 9007199254740991
                     },
+                    "asks": {
+                      "type": "boolean",
+                      "const": false
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -62834,6 +62890,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -63619,6 +63679,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -64424,6 +64488,10 @@
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 9007199254740991
+                    },
+                    "asks": {
+                      "type": "boolean",
+                      "const": false
                     },
                     "picks": {
                       "maxItems": 20,
@@ -65266,6 +65334,10 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -66034,6 +66106,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,
@@ -175641,6 +175717,10 @@
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 9007199254740991
+                },
+                "asks": {
+                  "type": "boolean",
+                  "const": false
                 },
                 "picks": {
                   "maxItems": 20,

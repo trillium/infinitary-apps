@@ -31,3 +31,24 @@ export const KIND_WORDS: Record<ConsentKind, () => string> = {
   install: () => m.settingsConnectorKindInstall(),
   stop: () => m.settingsConnectorKindStop(),
 };
+
+/** The catalog message that words each consent, by name, for a saved fact that lists them (`saidList`). */
+export const KIND_MESSAGE = {
+  merge: "settingsConnectorKindMerge",
+  discard: "settingsConnectorKindDiscard",
+  request_write: "settingsConnectorKindRequestWrite",
+  allows: "settingsConnectorKindAllows",
+  validation: "settingsConnectorKindValidation",
+  required_action: "settingsConnectorKindRequiredAction",
+  browser: "settingsConnectorKindBrowser",
+  integration: "settingsConnectorKindIntegration",
+  danger: "settingsConnectorKindDanger",
+  standing: "settingsConnectorKindStanding",
+  app: "settingsConnectorKindApp",
+  secrets: "settingsConnectorKindSecrets",
+  connector: "settingsConnectorKindConnector",
+  spend: "settingsConnectorKindSpend",
+  account: "settingsConnectorKindAccount",
+  install: "settingsConnectorKindInstall",
+  stop: "settingsConnectorKindStop",
+} as const satisfies Record<ConsentKind, string>;

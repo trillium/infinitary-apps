@@ -199,7 +199,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       const card = core.services.supervisor.cards
         .snapshot()
         .find((one) => one.id === "card-connector-scripted-chat");
-      expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "not-now"]);
+      expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "allow-everything", "not-now"]);
 
       allowOnCard("scripted-chat", []);
       const listed = await mcp.call("tools/list");

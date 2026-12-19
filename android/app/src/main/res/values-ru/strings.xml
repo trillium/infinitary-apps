@@ -2235,6 +2235,8 @@
     <string name="feedComputerSignedIn">%2$s: выполнен вход в %1$s.</string>
     <string name="feedComputerWorkOff">Компьютер %1$s больше не берёт новые задачи.%2$s</string>
     <string name="feedComputerWorkOn">Компьютер %1$s снова может брать задачи.%2$s</string>
+    <string name="feedConnectorAllowedEverything">%1$s разрешено всё, включая виды, добавленные позже</string>
+    <string name="feedConnectorAllowedKinds">%2$s разрешено нажимать: %1$s</string>
     <string name="feedContainerFinished">Готово: всё, что в неё входит, завершено</string>
     <string name="feedContainerStopped">Остановлена: ничего из того, что в неё входит, не выполнено</string>
     <string name="feedCrewActionsAskFirst">Для «Действия экипажа» выбрано «Сначала спрашивать», поэтому этот член экипажа не может выполнять команды и изменять файлы, пока для «Действия экипажа» не выбрано «Полный доступ» или «Автоматическое ревью»</string>
@@ -5557,6 +5559,7 @@
     <string name="settingsConnectorAnswerNew">Новая ссылка</string>
     <string name="settingsConnectorAnswerNote">Каждый, у кого есть ссылка, видит открытые карточки этого проекта и может нажимать их кнопки. Новая ссылка закрывает прежнюю.</string>
     <string name="settingsConnectorAnswerPage">Страница ответов</string>
+    <string name="settingsConnectorAsks">Спрашивать меня на карточке, когда эта программа нажимает кнопку, которую ей нельзя нажимать</string>
     <string name="settingsConnectorCardAllow">Разрешить</string>
     <string name="settingsConnectorCardFrom">Изменения, которые она вносит, подписаны «От %1$s». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».</string>
     <string name="settingsConnectorCardIntro">Программа %1$s на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.</string>
@@ -5565,6 +5568,8 @@
     <string name="settingsConnectorCardPress">Она может нажимать сама</string>
     <string name="settingsConnectorCardTitle">Разрешить программе %1$s использовать Infinitary?</string>
     <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
+    <string name="settingsConnectorEverything">Разрешить всё</string>
+    <string name="settingsConnectorEverythingNote">«Разрешить всё» позволяет %1$s и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
     <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.</string>
     <string name="settingsConnectorKindAccount">Сменить аккаунт или войти в него заново</string>
@@ -5590,6 +5595,11 @@
     <string name="settingsConnectorPause">Пауза</string>
     <string name="settingsConnectorPaused">На паузе</string>
     <string name="settingsConnectorPick">Хотела нажать «%2$s», для этого нужно разрешение «%1$s»</string>
+    <string name="settingsConnectorPressAllowKind">Разрешить этот вид</string>
+    <string name="settingsConnectorPressIntro">%3$s попытался нажать «%1$s» в %2$s, но получил отказ: у него нет на это разрешения.</string>
+    <string name="settingsConnectorPressMissing">Ему не хватает согласия на нажатие:</string>
+    <string name="settingsConnectorPressRepeat">Ничего не нажато. Как только вы разрешите, %1$s сам нажмёт кнопку снова.</string>
+    <string name="settingsConnectorPressTitle">Разрешить %2$s нажимать «%1$s»?</string>
     <string name="settingsConnectorProject">Ограничить проектом</string>
     <string name="settingsConnectorProjectNone">Без ограничений</string>
     <string name="settingsConnectorRefused">Не разрешено</string>

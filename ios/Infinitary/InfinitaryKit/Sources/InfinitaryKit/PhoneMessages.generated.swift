@@ -1898,6 +1898,8 @@ public enum PhoneMessages {
     public static func `feedComputerSignedIn`(`provider`: String, `who`: String) -> String { PhoneWords.format("feedComputerSignedIn", [`provider`, `who`]) }
     public static func `feedComputerWorkOff`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOff", [`name`, `where`]) }
     public static func `feedComputerWorkOn`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOn", [`name`, `where`]) }
+    public static func `feedConnectorAllowedEverything`(`service`: String) -> String { PhoneWords.format("feedConnectorAllowedEverything", [`service`]) }
+    public static func `feedConnectorAllowedKinds`(`kinds`: String, `service`: String) -> String { PhoneWords.format("feedConnectorAllowedKinds", [`kinds`, `service`]) }
     public static func `feedContainerFinished`() -> String { PhoneWords.format("feedContainerFinished", []) }
     public static func `feedContainerStopped`() -> String { PhoneWords.format("feedContainerStopped", []) }
     public static func `feedCrewActionsAskFirst`() -> String { PhoneWords.format("feedCrewActionsAskFirst", []) }
@@ -4640,6 +4642,7 @@ public enum PhoneMessages {
     public static func `settingsConnectorAnswerNew`() -> String { PhoneWords.format("settingsConnectorAnswerNew", []) }
     public static func `settingsConnectorAnswerNote`() -> String { PhoneWords.format("settingsConnectorAnswerNote", []) }
     public static func `settingsConnectorAnswerPage`() -> String { PhoneWords.format("settingsConnectorAnswerPage", []) }
+    public static func `settingsConnectorAsks`() -> String { PhoneWords.format("settingsConnectorAsks", []) }
     public static func `settingsConnectorCardAllow`() -> String { PhoneWords.format("settingsConnectorCardAllow", []) }
     public static func `settingsConnectorCardFrom`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardFrom", [`service`]) }
     public static func `settingsConnectorCardIntro`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntro", [`service`]) }
@@ -4648,6 +4651,8 @@ public enum PhoneMessages {
     public static func `settingsConnectorCardPress`() -> String { PhoneWords.format("settingsConnectorCardPress", []) }
     public static func `settingsConnectorCardTitle`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardTitle", [`service`]) }
     public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
+    public static func `settingsConnectorEverything`() -> String { PhoneWords.format("settingsConnectorEverything", []) }
+    public static func `settingsConnectorEverythingNote`(`service`: String) -> String { PhoneWords.format("settingsConnectorEverythingNote", [`service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
     public static func `settingsConnectorKindAccount`() -> String { PhoneWords.format("settingsConnectorKindAccount", []) }
@@ -4673,6 +4678,11 @@ public enum PhoneMessages {
     public static func `settingsConnectorPause`() -> String { PhoneWords.format("settingsConnectorPause", []) }
     public static func `settingsConnectorPaused`() -> String { PhoneWords.format("settingsConnectorPaused", []) }
     public static func `settingsConnectorPick`(`kind`: String, `label`: String) -> String { PhoneWords.format("settingsConnectorPick", [`kind`, `label`]) }
+    public static func `settingsConnectorPressAllowKind`() -> String { PhoneWords.format("settingsConnectorPressAllowKind", []) }
+    public static func `settingsConnectorPressIntro`(`button`: String, `card`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorPressIntro", [`button`, `card`, `service`]) }
+    public static func `settingsConnectorPressMissing`() -> String { PhoneWords.format("settingsConnectorPressMissing", []) }
+    public static func `settingsConnectorPressRepeat`(`service`: String) -> String { PhoneWords.format("settingsConnectorPressRepeat", [`service`]) }
+    public static func `settingsConnectorPressTitle`(`button`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorPressTitle", [`button`, `service`]) }
     public static func `settingsConnectorProject`() -> String { PhoneWords.format("settingsConnectorProject", []) }
     public static func `settingsConnectorProjectNone`() -> String { PhoneWords.format("settingsConnectorProjectNone", []) }
     public static func `settingsConnectorRefused`() -> String { PhoneWords.format("settingsConnectorRefused", []) }
@@ -9325,6 +9335,8 @@ extension PhoneWords {
         "feedComputerSignedIn": ["provider", "who"],
         "feedComputerWorkOff": ["name", "where"],
         "feedComputerWorkOn": ["name", "where"],
+        "feedConnectorAllowedEverything": ["service"],
+        "feedConnectorAllowedKinds": ["kinds", "service"],
         "feedContainerFinished": [],
         "feedContainerStopped": [],
         "feedCrewActionsAskFirst": [],
@@ -12067,6 +12079,7 @@ extension PhoneWords {
         "settingsConnectorAnswerNew": [],
         "settingsConnectorAnswerNote": [],
         "settingsConnectorAnswerPage": [],
+        "settingsConnectorAsks": [],
         "settingsConnectorCardAllow": [],
         "settingsConnectorCardFrom": ["service"],
         "settingsConnectorCardIntro": ["service"],
@@ -12075,6 +12088,8 @@ extension PhoneWords {
         "settingsConnectorCardPress": [],
         "settingsConnectorCardTitle": ["service"],
         "settingsConnectorClientOf": ["project", "service"],
+        "settingsConnectorEverything": [],
+        "settingsConnectorEverythingNote": ["service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
         "settingsConnectorKindAccount": [],
@@ -12100,6 +12115,11 @@ extension PhoneWords {
         "settingsConnectorPause": [],
         "settingsConnectorPaused": [],
         "settingsConnectorPick": ["kind", "label"],
+        "settingsConnectorPressAllowKind": [],
+        "settingsConnectorPressIntro": ["button", "card", "service"],
+        "settingsConnectorPressMissing": [],
+        "settingsConnectorPressRepeat": ["service"],
+        "settingsConnectorPressTitle": ["button", "service"],
         "settingsConnectorProject": [],
         "settingsConnectorProjectNone": [],
         "settingsConnectorRefused": [],

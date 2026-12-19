@@ -87,7 +87,7 @@ export function didNothing(result: unknown): boolean {
 
 /** A computer as Settings names it; `this-mac` is the first mate's own. */
 export function computerName(devices: unknown, id: unknown): string {
-  if (id === RUNS_ON_THIS_MAC || id === "here") return HERE.this;
+  if (id === undefined || id === RUNS_ON_THIS_MAC || id === "here") return HERE.this;
   const device = Array.isArray(devices)
     ? (devices as DeviceView[]).find((candidate) => candidate.id === id)
     : undefined;
@@ -115,8 +115,9 @@ type WordsLineSpec = {
   /** The Activity line from the request, the answer and the line's value read before; null when the act did not happen. */
   did: (args: readonly unknown[], result: unknown, before: unknown) => string | null;
   /** The readback for an act that cannot be undone, from the value as the first mate passed it and the line's current read. */
-  says?: (value: Record<string, unknown>, current: unknown) => string;
+  says?: (value: Record<string, unknown>, current: unknown, also?: unknown) => string;
   value?: ActionLine["value"];
+  offerReads?: CoreInvokeChannel;
   readValue?: ActionLine["readValue"];
   reverse?: ActionLine["reverse"];
   refuses?: ActionLine["refuses"];
@@ -142,6 +143,7 @@ function wordsLine(channel: CoreInvokeChannel, spec: WordsLineSpec): ActionLine 
     answers: plainAnswer,
     done: (v) => String(v.text),
     ...(spec.says ? { says: spec.says } : {}),
+    ...(spec.offerReads ? { offerReads: spec.offerReads } : {}),
     ...(spec.reverse ? { reverse: spec.reverse } : {}),
     ...(spec.refuses ? { refuses: spec.refuses } : {}),
   };
@@ -231,12 +233,17 @@ function connectorTickReverse(value: Record<string, unknown>, before: Record<str
   if (!was || !tick) return null;
   const has = (word: unknown) =>
     was.abilities.includes(String(word)) || was.grants.includes(String(word));
+  // A tick that ends Allow everything is put back by turning it on again; one
+  // {project} tick replaces the abilities and clears the grants, which no single
+  // tick restores, so it keeps no undo.
+  if (was.everything && !("everything" in tick) && !("asks" in tick))
+    return { args: [name, { everything: true }] };
+  if ("project" in tick) return null;
   let back: Record<string, unknown> | null = null;
   if ("ability" in tick)
     back = { ability: tick.ability, on: was.abilities.includes(String(tick.ability)) };
   else if ("grant" in tick)
     back = { grant: tick.grant, on: was.grants.includes(String(tick.grant)) };
-  else if ("project" in tick) back = { project: was.project ?? null };
   else if ("asks" in tick) back = { asks: was.asks };
   else if ("everything" in tick) back = { everything: was.everything };
   else if ("add" in tick || "remove" in tick) {
@@ -292,7 +299,7 @@ export const wordsSettingsLines = {
   "device-carry-on": wordsLine("inf:devices:carry-on", {
     area: "general",
     current: "inf:devices:list",
-    line: "Carry a removed computer's tasks on another computer, as Settings → Devices' Carry on does: the computer it leaves is removed, and work not yet saved from it stays behind. args is [fromDeviceId, toDeviceId], ids from this value's computers.",
+    line: "Carry the tasks of a computer that is out of reach on another computer, as Settings → Devices' Carry on does: the act removes the computer it leaves, and work not yet saved from it stays behind. args is [fromDeviceId, toDeviceId], ids from this value's computers.",
     readValue: computersOf,
     did: (args, result, before) => {
       const moving = (result as { moving?: number }).moving ?? 0;
@@ -314,9 +321,9 @@ export const wordsSettingsLines = {
     line: "Sign a computer out of Tailscale, as its Sign out does, which ends the private-network access it gave. args is [] for this computer or [{deviceId}] for another, an id from this value's computers.",
     readValue: computersOf,
     did: (args, _result, before) =>
-      `signed ${computerName(before, (args[0] as { deviceId?: string } | undefined)?.deviceId ?? RUNS_ON_THIS_MAC)} out of Tailscale`,
+      `signed ${computerName(before, (args[0] as { deviceId?: string } | undefined)?.deviceId)} out of Tailscale`,
     says: (value, current) =>
-      `This signs ${computerName(current, (argAt(value, 0) as { deviceId?: string } | undefined)?.deviceId ?? RUNS_ON_THIS_MAC)} out of Tailscale and ends the access it gave.`,
+      `This signs ${computerName(current, (argAt(value, 0) as { deviceId?: string } | undefined)?.deviceId)} out of Tailscale and ends the access it gave.`,
   }),
   "home-move-start-here": wordsLine("inf:home-move:start-here", {
     area: "general",
@@ -401,13 +408,13 @@ export const wordsSettingsLines = {
   "task-interrupt": wordsLine("inf:task:interrupt", {
     area: "projects",
     current: "inf:repos:list",
-    line: "Interrupt a crewmate's running turn, as the task record's Interrupt does. args is [taskId], the task's key or id from app_state.",
+    line: "Interrupt a crewmate's running turn, as the task record's Interrupt does. args is [task], the task's key or id from the tasks tool; a task whose turn is not running answers so.",
     did: (args) => `interrupted task ${asName(args[0])}`,
   }),
   "browser-ask-answer": wordsLine("inf:browser:ask", {
     area: "integrations",
     current: "inf:browser:sign-ins",
-    line: "Answer a task browser's question, as its Allow or Not now does. args is [taskId, handle, askNumber, answer]: the handle and the ask number are the open browser's and its ask's own, from that task's browser fact in app_state while the captain holds it.",
+    line: "Answer a task browser's question, as its Allow or Not now does. args is [taskId, handle, askNumber, answer]: the handle and the ask number are the open browser's and its ask's own, from that task's browser field in the tasks tool's key read (session and generation make the handle; ask.id is the ask number) while the captain holds it.",
     did: (args) => `answered a task browser's question on task ${asName(args[0])}`,
   }),
   "browser-sign-ins-automatic": wordsLine("inf:browser:sign-ins:automatic", {
@@ -456,27 +463,28 @@ export const wordsSettingsLines = {
   }),
   "allowance-reader-set": wordsLine("inf:accounts:allowance-reader", {
     area: "intelligence",
-    current: "inf:devices:list",
-    line: "Set the command Infinitary runs every five minutes to read an account's allowance, as its Save does, or clear it with null. args is [accountId, command | null] (a deviceId from this value's computers may follow). It runs a program on that computer, so the captain's words must give the command whole.",
-    readValue: computersOf,
+    current: "inf:accounts:list",
+    offerReads: "inf:devices:list",
+    line: "Set the command Infinitary runs every five minutes to read an account's allowance, as its Save does, or clear it with null. args is [accountId, command | null] (a deviceId from device-update-app's computers may follow), with accountId from this value's accounts. It runs a program on that computer, so the captain's words must give the command whole.",
+    readValue: accountsValue,
     did: (args, _result, before) =>
       args[1] === null
-        ? `cleared the allowance reader of account ${asName(args[0])}`
-        : `set the allowance reader of account ${asName(args[0])} on ${computerName(before, args[2] ?? RUNS_ON_THIS_MAC)}`,
-    says: (value, current) =>
+        ? `cleared the allowance reader of ${accountLabel(before, args[0])}`
+        : `set the allowance reader of ${accountLabel(before, args[0])}`,
+    says: (value, current, also) =>
       argAt(value, 1) === null
-        ? `This stops the command that reads the allowance of account ${asName(argAt(value, 0))}.`
-        : `This runs the command ${JSON.stringify(argAt(value, 1))} every five minutes on ${computerName(current, argAt(value, 2) ?? RUNS_ON_THIS_MAC)}.`,
+        ? `This stops the command that reads the allowance of ${accountLabel(current, argAt(value, 0))}.`
+        : `This runs the command ${JSON.stringify(argAt(value, 1))} every five minutes on ${computerName(also, argAt(value, 2))} to read the allowance of ${accountLabel(current, argAt(value, 0))}.`,
   }),
   "allowance-reader-check": wordsLine("inf:accounts:allowance-reader-check", {
     area: "intelligence",
     current: "inf:devices:list",
-    line: "Run an allowance reader's command once and say what it read, as Check now does; it saves nothing. args is [command] (a deviceId from this value's computers may follow).",
+    line: "Run an allowance reader's command once and say what it read, as Check now does; it saves nothing. args is [command] (a deviceId from device-update-app's computers may follow).",
     readValue: computersOf,
     did: (args, _result, before) =>
-      `checked an allowance reader on ${computerName(before, args[1] ?? RUNS_ON_THIS_MAC)}`,
+      `checked an allowance reader on ${computerName(before, args[1])}`,
     says: (value, current) =>
-      `This runs the command ${JSON.stringify(argAt(value, 0))} once on ${computerName(current, argAt(value, 1) ?? RUNS_ON_THIS_MAC)}.`,
+      `This runs the command ${JSON.stringify(argAt(value, 0))} once on ${computerName(current, argAt(value, 1))}.`,
   }),
   "connector-pause": wordsLine("inf:connector:pause", {
     area: "integrations",
@@ -520,8 +528,9 @@ export const wordsSettingsLines = {
   }),
   "integration-forget-place": wordsLine("inf:integrations:forget-place", {
     area: "integrations",
-    current: "inf:integrations:list",
-    line: "Forget a place an integration action was allowed to reach, as its Forget does. args is [integration, action, scope].",
+    current: "inf:integrations:places",
+    line: "Forget a place an integration action was allowed to reach, as its Forget does. args is [integration, action, scope], each from this value's places.",
+    readValue: placesValue,
     did: (args) => `forgot a place for ${asName(args[0])}`,
   }),
   // The check, cancel and discover steps of a sign-in the captain started: each
@@ -578,7 +587,7 @@ export const wordsSettingsLines = {
   "device-sign-in-cancel": wordsLine("inf:devices:sign-in:cancel", {
     area: "intelligence",
     current: null,
-    line: "Cancel an account sign-in the captain started on a computer that runs work, as its Cancel does. args is [signInId].",
+    line: "Cancel an account sign-in the captain started on a computer that runs work, as its Cancel does. args is [signInId], the id the sign-in's own start gave; no list of them is served, so ask the captain's screen if you do not hold it.",
     did: () => "cancelled a sign-in on a computer",
   }),
   "device-custom-connection-check": wordsLine("inf:devices:custom:check", {
@@ -614,6 +623,38 @@ export const wordsSettingsLines = {
       `cancelled a custom connection on ${computerName(before, args[0])}`,
   }),
 } as const satisfies Record<string, ActionLine>;
+
+/** The accounts by the id a request takes. */
+function accountsValue(current: unknown): Record<string, unknown> {
+  return {
+    accounts: (Array.isArray(current) ? (current as { id: string; label: string }[]) : []).map(
+      ({ id, label }) => ({ id, label }),
+    ),
+  };
+}
+
+function accountLabel(current: unknown, id: unknown): string {
+  const row = Array.isArray(current)
+    ? (current as { id: string; label: string }[]).find((entry) => entry.id === id)
+    : undefined;
+  // i18n-exempt: a readback served to the first mate, written in the project's own language
+  return row ? row.label : "an account I could not name";
+}
+
+/** Each saved place, by the three parts a Forget sends back. */
+function placesValue(current: unknown): Record<string, unknown> {
+  const places = (
+    current as { places?: { integration: string; action: string; scope: string; words: string }[] }
+  ).places;
+  return {
+    places: (places ?? []).map(({ integration, action, scope, words }) => ({
+      integration,
+      action,
+      scope,
+      words,
+    })),
+  };
+}
 
 /** The saved connections and drafts, by the id each request takes. */
 function customConnectionsValue(current: unknown): Record<string, unknown> {

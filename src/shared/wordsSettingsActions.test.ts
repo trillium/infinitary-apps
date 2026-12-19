@@ -39,10 +39,15 @@ describe("the Settings buttons that run on the captain's words", () => {
 
   // The captain hears these words before they say yes, so each names what it acts on.
   it("reads back each act by the name of the computer, job, program or command it acts on", () => {
-    const say = (name: string, value: Record<string, unknown>, current: unknown = null) => {
+    const say = (
+      name: string,
+      value: Record<string, unknown>,
+      current: unknown = null,
+      also?: unknown,
+    ) => {
       const line = ACTIONS[name as ActionName];
       expect(line.says, name).toBeDefined();
-      return line.says?.(value, current) ?? "";
+      return line.says?.(value, current, also) ?? "";
     };
     expect(say("device-carry-on", { args: [MINI.id, STUDIO.id] }, devices)).toBe(
       "This removes Mac mini and carries its started tasks on Mac Studio. Work not yet saved from the removed one stays behind.",
@@ -68,8 +73,15 @@ describe("the Settings buttons that run on the captain's words", () => {
       "This takes the kept job dev server on Mac mini off the list without removing it, so it may still run there.",
     );
     expect(
-      say("allowance-reader-set", { args: ["acct", "/usr/bin/reader", STUDIO.id] }, devices),
-    ).toBe('This runs the command "/usr/bin/reader" every five minutes on Mac Studio.');
+      say(
+        "allowance-reader-set",
+        { args: ["acct", "/usr/bin/reader", STUDIO.id] },
+        [{ id: "acct", label: "Work Claude" }],
+        devices,
+      ),
+    ).toBe(
+      'This runs the command "/usr/bin/reader" every five minutes on Mac Studio to read the allowance of Work Claude.',
+    );
     expect(
       say("recommendation-tool-set", { args: [{ kind: "command", path: "/opt/pick" }] }),
     ).toContain('"/opt/pick"');
@@ -214,5 +226,34 @@ describe("the Settings buttons that run on the captain's words", () => {
         wordsPassOrigin({ kind: "connector", service: "zapier" }, name, ["app"], holdsAll).ok,
         name,
       ).toBe(false);
+  });
+
+  // Intent: the approved plan says undo restores what stood before.
+  it("undoes a program's tick to what stood, or offers no undo", () => {
+    const line = wordsSettingsLines["connector-allowed"];
+    const before = (over: Record<string, unknown>) =>
+      line.readValue?.({
+        connectors: [{ name: "zapier", paused: false, abilities: ["read"], grants: [], ...over }],
+      }) ?? {};
+    expect(
+      line.reverse?.(
+        { args: ["zapier", { ability: "read", on: false }] },
+        before({ everything: true }),
+      ),
+    ).toEqual({ args: ["zapier", { everything: true }] });
+    expect(
+      line.reverse?.({ args: ["zapier", { project: "p1" }] }, before({ project: "p0" })),
+    ).toBeNull();
+  });
+
+  it("names the account and the computer when an allowance reader is read back", () => {
+    const line = wordsSettingsLines["allowance-reader-set"];
+    const accounts = [{ id: "a1", label: "Work Claude" }];
+    expect(line.says?.({ args: ["a1", null] }, accounts)).toBe(
+      "This stops the command that reads the allowance of Work Claude.",
+    );
+    expect(line.says?.({ args: ["a1", "/usr/bin/r", MINI.id] }, accounts, devices)).toBe(
+      'This runs the command "/usr/bin/r" every five minutes on Mac mini to read the allowance of Work Claude.',
+    );
   });
 });

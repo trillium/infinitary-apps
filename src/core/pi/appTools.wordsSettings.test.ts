@@ -169,4 +169,22 @@ describe("Settings buttons on the captain's words", () => {
     const set = calls.find((call) => call.channel === "inf:settings:web-search:set");
     expect(set?.actorWords?.reverse).toEqual({ args: ["exa", true] });
   });
+
+  // Intent: the approved task says the cancel steps of a sign-in run on words, and four of the five have no value to read.
+  it("runs every cancel step that reads nothing, sending the button's own request", async () => {
+    const { run, calls } = setup();
+    for (const [action, channel, args] of [
+      ["sign-in-cancel", "inf:auth:cancel", []],
+      ["forge-sign-in-cancel", "inf:forges:cancel", []],
+      ["integration-sign-in-cancel", "inf:integrations:sign-in-cancel", []],
+      ["device-sign-in-cancel", "inf:devices:sign-in:cancel", ["si-1"]],
+      ["device-home-at-cancel", "inf:devices:home-at-cancel", ["mini.local"]],
+    ] as const) {
+      const answer = JSON.parse(
+        await run({ action, value: { args }, evidence: "cancel that", from: "turn" }),
+      );
+      expect(answer.onYourWords, action).toBe(true);
+      expect(calls.find((call) => call.channel === channel)?.args, action).toEqual(args);
+    }
+  });
 });

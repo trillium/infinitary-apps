@@ -120,7 +120,13 @@ export const handoverLines = {
     line: `Change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the captain asks: app_change offers the captain one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. On the captain's own typed words (cite them with from) give the new address as address: ${HERE.this} looks there first and keeps it only if the same ${COMPUTER.one} answers. Name it by its id from app_state.`,
     unqueued: true,
     trailOnWords: true,
-    toRequest: (v) => [v.deviceId, v.address ?? ""],
+    toRequest: (v) => {
+      if (v.address === undefined)
+        throw new Error(
+          `Give the new address ${COMPUTER.one} answers at now: address is what its row's Change address takes.`,
+        );
+      return [v.deviceId, v.address];
+    },
     // i18n-exempt: an Activity line or a readback the first mate reads out, written in the project's own language
     trailOf: (args, result, before) =>
       didNothing(result)

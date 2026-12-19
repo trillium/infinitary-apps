@@ -679,6 +679,31 @@ describe("unified sign-in channels", () => {
     await expect(checking).resolves.toEqual(CUSTOM_VIEW);
   });
 
+  // Intent: FORK-737 part 2 - a click waits on no read that only the words record uses.
+  it("answers a computer's Cancel by click without reading the computers list first", async () => {
+    const { signIns } = makeDeviceSignIns(["computer-forge-servers"]);
+    await signIns.refresh("mini");
+    const { services } = makeServices(signIns);
+    const dispatch = createCoreDispatcher({
+      services: {
+        ...services,
+        computers: {
+          list: () => {
+            throw new Error("the computers list was read for a click");
+          },
+        },
+      },
+      host: {
+        app: { version: "1.0.0", platform: "darwin" },
+        openExternal: async () => {},
+      } as never,
+      emit: () => {},
+    } as never);
+    await expect(dispatch("inf:devices:custom:cancel", ["mini", "d1"])).resolves.toEqual({
+      ok: true,
+    });
+  });
+
   it("routes all 18 inf:devices:* aliases through CoreDispatcher to the unified handlers", async () => {
     const { signIns, asked } = makeDeviceSignIns(["computer-forge-servers"]);
     await signIns.refresh("mini");

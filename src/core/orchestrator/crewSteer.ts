@@ -1575,7 +1575,8 @@ export class CrewSteer {
    * the crewmate's running turn, on the path Firstmate's interrupt takes;
    * the task stays steerable. With no turn running it refuses in words.
    */
-  async interruptFromCrewmateTab(taskId: string): Promise<CrewSendResult> {
+  async interruptFromCrewmateTab(ref: string): Promise<CrewSendResult> {
+    const taskId = this.core.options.tasks.resolve(ref)?.id ?? ref;
     const task = this.core.tasks.get(taskId);
     if (!task || !task.turn.busy) {
       return { ok: false, text: "Its turn is not running." };

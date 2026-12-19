@@ -6,7 +6,7 @@
 
 ## What
 
-Each consent and destructive channel that `ACTION_EXCEPTIONS` excused as the captain's click is a `yours` catalog line in `src/shared/wordsSettingsActions.ts`, run by the first mate on the captain's cited typed words: updating the app on a computer, installing or putting off an update, moving the first mate, keeping one of two first mates, pausing, removing or reticking a connected program, choosing where web searches go, removing kept files, a kept job, the usage connection or a search service, and the rest of the 34. A line's value is the button's own request list, read by that channel's own schema.
+Each consent and destructive channel that `ACTION_EXCEPTIONS` excused as the captain's click is a `yours` catalog line in `src/shared/wordsSettingsActions.ts`, or, for changing a computer's address, moving the first mate, keeping one of two first mates and forgetting a kept job, the change of the existing card line in `src/shared/handoverActions.ts`, run by the first mate on the captain's cited typed words: updating the app on a computer, installing or putting off an update, moving the first mate, keeping one of two first mates, pausing, removing or reticking a connected program, choosing where web searches go, removing kept files, a kept job, the usage connection or a search service, and the rest. A line in `wordsSettingsActions.ts` has a value that is the button's own request list, read by that channel's own schema.
 
 Acts that cannot be undone read back first (`WORDS_DANGER`, `ActionLine.says`). Words that came through any connected program never pause, retick, remove or end the answer page of a program, so a program cannot change its own place; for the other lines it runs only what the program ticked (`wordsConsentKinds`). A client's answer link runs only to end it, since making or copying one puts its key in a message, and an allowance reader's command is read back whole.
 
@@ -18,9 +18,9 @@ The captain works by voice and finds the Settings buttons hard to reach: what th
 
 ## Where it lives
 
-src/shared/wordsSettingsActions.ts, src/shared/wordsAuthority.ts (`WORDS_DANGER`, `WORDS_ABOUT_PROGRAMS`, `wordsConsentKinds`), src/shared/actionCoverage.ts, src/shared/actions.ts (`ActionLine.says`), src/shared/panelChanges.ts, src/shared/panelSettings.ts, src/core/pi/appTools.ts (the readback), primitives/app-actions.md, docs/orchestrator-contract.md, docs/connector.md
+src/shared/wordsSettingsActions.ts, src/shared/wordsAuthority.ts (`WORDS_DANGER`, `WORDS_ABOUT_PROGRAMS`, `wordsConsentKinds`), src/shared/actionCoverage.ts, src/shared/actions.ts (`ActionLine.says`), src/shared/panelChanges.ts, src/shared/panelSettings.ts, src/core/pi/appTools.ts (the readback), src/shared/handoverActions.ts, src/core/dispatcher.ts (`unqueued`), src/core/dispatcher/catalogDispatch.ts (`trailOnWords`), primitives/app-actions.md, docs/orchestrator-contract.md, docs/connector.md
 
-It edits files shared with upstream: src/shared/actionCoverage.ts, src/shared/actions.ts, src/shared/panelChanges.ts, src/shared/panelSettings.ts, src/core/pi/appTools.ts.
+It edits files shared with upstream: src/shared/actionCoverage.ts, src/shared/actions.ts, src/shared/panelChanges.ts, src/shared/panelSettings.ts, src/shared/handoverActions.ts, src/core/dispatcher.ts, src/core/dispatcher/catalogDispatch.ts, src/core/pi/appTools.ts.
 
 ## Checked against upstream
 

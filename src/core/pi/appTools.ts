@@ -486,7 +486,10 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 const read = line.current
                   ? await delegate.dispatch(line.current as CoreInvokeChannel, []).catch(() => null)
                   : null;
-                says = line.says((value ?? {}) as Record<string, unknown>, read);
+                const also = line.offerReads
+                  ? await delegate.dispatch(line.offerReads, []).catch(() => null)
+                  : undefined;
+                says = line.says((value ?? {}) as Record<string, unknown>, read, also);
               } else if (line.offer) {
                 const offer = await handoverOffer(
                   delegate.dispatch,
@@ -575,7 +578,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             }
             return { text: `${refusal} ${line.line}` };
           }
-          if (!line.change || !line.current) return { text: line.line };
+          if (!line.change) return { text: line.line };
           // A window's request is built from one reading of its value, which
           // the change carries so the window changes only what it changes.
           const read = window ? await asked(line.current as CoreInvokeChannel, []) : undefined;
@@ -589,7 +592,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // What puts the act back is worked out before it runs, from the
           // value as read then, and rides the words into its one record.
           if (words) {
-            const was = actionValue(action, await asked(line.current as CoreInvokeChannel, []));
+            const was = line.current
+              ? actionValue(action, await asked(line.current as CoreInvokeChannel, []))
+              : {};
             const parsed = line.value.safeParse(value);
             words = {
               ...words,
@@ -627,7 +632,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
-            window || action === "integration-settings"
+            window || action === "integration-settings" || !line.current
               ? answer
               : await asked(line.current as CoreInvokeChannel, []);
           // The notice is the answer's first field, before the long list of
@@ -639,7 +644,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
               action,
               ...(words ? { onYourWords: true } : {}),
               ...(line.answers ? { answer: line.answers(answer) } : {}),
-              ...(action === "integration-settings" && (result as IntegrationsView).refreshPending
+              ...((action === "integration-settings" &&
+                (result as IntegrationsView).refreshPending) ||
+              !line.current
                 ? {}
                 : { current: actionValue(action, result) }),
             }),

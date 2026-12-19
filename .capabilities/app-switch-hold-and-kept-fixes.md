@@ -1,7 +1,7 @@
 # The app switch keeps a hold and the fixes a Mac must keep
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `4214646a0`
 - Upstream change: none
 - Present in the tree: `scripts/app-switch.sh` `docs/rebuild.md` `tests/app-switch.test.ts`
 

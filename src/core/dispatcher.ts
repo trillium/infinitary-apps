@@ -1408,9 +1408,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       address: await services.connector.answers.link(name, how, base),
     }),
 
-    "inf:log-links:list": () => services.logLinks.view(host.webViewPage?.() ?? null),
+    "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
     "inf:log-links:change": (change) =>
-      changeLogLinks(services.logLinks, host.webViewPage?.() ?? null, change),
+      changeLogLinks(services.logs.links, host.webViewPage?.() ?? null, change),
 
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 

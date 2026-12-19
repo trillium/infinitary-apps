@@ -139,7 +139,7 @@ body {
   border-radius: var(--radius-m);
 }
 
-.log-older {
+.log-older:not([hidden]) {
   display: block;
   width: 100%;
   min-height: 36px;

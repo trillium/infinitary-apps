@@ -29,8 +29,7 @@ export async function arriveOnWords(
 > {
   const place = facts.words.place;
   // i18n-exempt: names this computer in a line served to the first mate and Activity
-  const own = { deviceId: LOCAL_CLIENT, name: "this computer" };
-  const device = place?.deviceId ? { deviceId: place.deviceId, name: place.name } : own;
+  const device = spokenFrom(place, "this computer");
   const result = await host.openWindow?.(device, { kind: "open", target, ...offer.arrival });
   if (!result?.ran)
     return {
@@ -39,13 +38,37 @@ export async function arriveOnWords(
       message: result?.message ?? "No window is connected.",
       ...(result?.unsure ? { unknown: true } : {}),
     };
-  const screen = wordsScreenName(facts.words.screen, place);
-  const line = onWordsLine({
-    words: facts.words.words,
-    screen,
-    // i18n-exempt: activity trail words beside its sibling lines
-    done: `opened ${offer.title} on ${device.name}`,
-  });
+  // i18n-exempt: activity trail words beside its sibling lines
+  fileOnWords(host, facts, `opened ${offer.title} on ${device.name}`);
+  // i18n-exempt: an answer served to the first mate's tool, never shown
+  const note = place?.phone
+    ? `a phone opens nothing itself, so this computer's window did; they spoke from ${place.name}`
+    : place
+      ? undefined
+      : "the record keeps no screen for those words, so this computer's";
+  return { opened: true, device: device.name, ...(note ? { note } : {}) };
+}
+
+/** The device whose window the words came from, else this computer, called `ownName`. */
+export function spokenFrom(
+  place: WordsPassed["place"],
+  ownName: string,
+): { deviceId: string; name: string } {
+  if (place?.deviceId) return { deviceId: place.deviceId, name: place.name };
+  return { deviceId: LOCAL_CLIENT, name: ownName };
+}
+
+/** Files one act the captain's words opened: its operation and its Activity line. */
+export function fileOnWords(
+  host: {
+    tasks: Pick<TaskService, "capture">;
+    broadcast: (event: FmEvent) => void;
+  },
+  facts: { action: ActionName; words: WordsPassed },
+  done: string,
+): void {
+  const screen = wordsScreenName(facts.words.screen, facts.words.place);
+  const line = onWordsLine({ words: facts.words.words, screen, done });
   host.tasks.capture.fileOperation({
     id: randomUUID().slice(0, 8),
     title: line,
@@ -65,11 +88,4 @@ export async function arriveOnWords(
   });
   // Activity lists the line the app broadcasts; the operation alone is only the record.
   host.broadcast({ type: "personalized", text: line, actor: "firstmate" });
-  // i18n-exempt: an answer served to the first mate's tool, never shown
-  const note = place?.phone
-    ? `a phone opens nothing itself, so this computer's window did; they spoke from ${place.name}`
-    : place
-      ? undefined
-      : "the record keeps no screen for those words, so this computer's";
-  return { opened: true, device: device.name, ...(note ? { note } : {}) };
 }

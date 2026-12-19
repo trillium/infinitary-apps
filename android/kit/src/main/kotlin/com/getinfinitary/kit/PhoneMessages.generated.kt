@@ -5566,6 +5566,7 @@ object PhoneMessages {
     fun `settingsLogPageNoFile`(): String = PhoneWords.format("settingsLogPageNoFile", listOf())
     fun `settingsLogPageOffline`(): String = PhoneWords.format("settingsLogPageOffline", listOf())
     fun `settingsLogPageOlder`(): String = PhoneWords.format("settingsLogPageOlder", listOf())
+    fun `settingsLogPagePassUsed`(): String = PhoneWords.format("settingsLogPagePassUsed", listOf())
     fun `settingsLogPageTabConversation`(): String = PhoneWords.format("settingsLogPageTabConversation", listOf())
     fun `settingsLogPageTabHost`(): String = PhoneWords.format("settingsLogPageTabHost", listOf())
     fun `settingsLogPageTiming`(): String = PhoneWords.format("settingsLogPageTiming", listOf())

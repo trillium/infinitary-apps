@@ -19,8 +19,10 @@ import {
   LOG_CONVERSATION_PATH,
   LOG_HOST_PATH,
   LOG_PAGE_PATH,
+  LOG_PASS_PATH,
   type LogConversationAnswer,
   type LogHostAnswer,
+  type LogPassAnswer,
 } from "@shared/logLinks";
 import { phoneCodeModules } from "@shared/phoneCode";
 import {
@@ -119,6 +121,9 @@ const NOT_IN_A_BROWSER =
   // i18n-exempt: an answer's error on the wire, logged by the page
   "This is not available in the web view. Use Infinitary on the computer that serves it.";
 
+// i18n-exempt: an HTTP body a tool gets, not the app's own window
+const LOG_KEY_NEEDED = "A log link's key is needed.";
+
 /** What a change asked of a page that only watches is told. */
 const WATCH_ONLY =
   // i18n-exempt: an answer's error on the wire, logged by the page
@@ -143,6 +148,8 @@ export type WebViewLocalAnswer = (
 export type WebViewLogPage = {
   /** The link a presented key opens, noting that it read now; null for any other key. */
   open: (key: string) => { id: string } | null;
+  /** Swaps a one-time pass for the link its device keeps; null for any other pass (`LogPasses`). */
+  swap: (pass: string) => LogPassAnswer | null;
   /** The conversation's newest entries, or older ones before a cursor; null while its gate is closed. */
   conversation: (query: {
     before?: string;
@@ -337,6 +344,10 @@ export function hostIsOurs(header: string | undefined): boolean {
   return host.endsWith(".ts.net");
 }
 
+function bearerOf(request: IncomingMessage): string | undefined {
+  return /^Bearer (\S+)$/.exec(request.headers.authorization ?? "")?.[1];
+}
+
 function digest(value: string): Buffer {
   return createHash("sha256").update(value).digest();
 }
@@ -491,6 +502,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       linkPath = undefined;
     }
     if (linkPath === WEB_VIEW_LINK_PATH) return showLink(request, plain);
+    if (options.logPage && linkPath === LOG_PASS_PATH)
+      return void (await swapLogPass(options.logPage, request, response, plain));
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
     if (request.method !== "GET" && request.method !== "HEAD") return plain(405, "GET only.");
     let pathname: string;
@@ -627,10 +640,9 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       }
       return;
     }
-    const presented = /^Bearer (\S+)$/.exec(request.headers.authorization ?? "")?.[1];
+    const presented = bearerOf(request);
     const opened = presented ? page.open(presented) : null;
-    // i18n-exempt: an HTTP body a tool gets, not the app's own window
-    if (!opened) return plain(401, "A log link's key is needed.");
+    if (!opened) return plain(401, LOG_KEY_NEEDED);
     const query = new URL(request.url ?? "/", "http://web-view.invalid").searchParams;
     const number = (name: string): number | undefined => {
       const value = query.get(name);
@@ -661,6 +673,37 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       // i18n-exempt: an HTTP body a tool gets, not the app's own window
       plain(500, "Could not read.");
     }
+  }
+
+  /**
+   * The log page's swap of the one-time pass its address carried for the key
+   * its browser keeps. A POST, so no link or preload spends a pass, and every
+   * refusal is the reads' own 401.
+   */
+  async function swapLogPass(
+    page: WebViewLogPage,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ): Promise<void> {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "POST") return plain(405, "POST only.");
+    const presented = bearerOf(request);
+    let swapped: LogPassAnswer | null;
+    try {
+      swapped = presented ? page.swap(presented) : null;
+    } catch {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(500, "Could not make the link.");
+    }
+    if (!swapped) return plain(401, LOG_KEY_NEEDED);
+    response.writeHead(200, {
+      // i18n-exempt: a content type, not shown
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    });
+    response.end(JSON.stringify(swapped));
   }
 
   /**

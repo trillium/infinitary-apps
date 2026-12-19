@@ -6544,7 +6544,7 @@
     <string name="settingsLogLinksNone">Ссылок на лог пока нет.</string>
     <string name="settingsLogLinksRead">Последнее чтение %1$s</string>
     <string name="settingsLogLinksTitle">Ссылки на лог</string>
-    <string name="settingsLogLinksWebViewOff">Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.</string>
+    <string name="settingsLogLinksWebViewOff">Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.</string>
     <string name="settingsLogPageEmpty">Пока нечего показать.</string>
     <string name="settingsLogPageFilter">Фильтр</string>
     <string name="settingsLogPageKeys">Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее</string>
@@ -6556,11 +6556,12 @@
     <string name="settingsLogPageKindTool">Инструмент</string>
     <string name="settingsLogPageKindUser">Вы</string>
     <string name="settingsLogPageLive">Онлайн</string>
-    <string name="settingsLogPageNeedsLink">Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.</string>
+    <string name="settingsLogPageNeedsLink">Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.</string>
     <string name="settingsLogPageNoConversation">Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.</string>
     <string name="settingsLogPageNoFile">Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.</string>
     <string name="settingsLogPageOffline">Не в сети</string>
     <string name="settingsLogPageOlder">Показать более ранние записи</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Разговор</string>
     <string name="settingsLogPageTabHost">Лог хоста</string>
     <string name="settingsLogPageTiming">Показать строки времени</string>

@@ -5344,7 +5344,7 @@
 "settingsLogLinksNone" = "Ainda não há links de log.";
 "settingsLogLinksRead" = "Última leitura %1$@";
 "settingsLogLinksTitle" = "Links de log";
-"settingsLogLinksWebViewOff" = "Ative a visualização web em Ajustes → Geral para criar um link de log.";
+"settingsLogLinksWebViewOff" = "Ative a visualização web em Ajustes → Geral para abrir o log ou criar um link de log.";
 "settingsLogPageEmpty" = "Nada para mostrar ainda.";
 "settingsLogPageFilter" = "Filtro";
 "settingsLogPageKeys" = "Teclas: 1 conversa, 2 log do host, / filtro, End mais recente";
@@ -5356,11 +5356,12 @@
 "settingsLogPageKindTool" = "Ferramenta";
 "settingsLogPageKindUser" = "Você";
 "settingsLogPageLive" = "Ao vivo";
-"settingsLogPageNeedsLink" = "Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.";
+"settingsLogPageNeedsLink" = "Esta página precisa de um link de log. Peça ao seu imediato para abrir o log neste dispositivo ou crie um link no Infinitary, em Ajustes → Integrações → Links de log.";
 "settingsLogPageNoConversation" = "Não foi possível ler a conversa. Esta versão pode não oferecê-la.";
 "settingsLogPageNoFile" = "Esta execução não grava arquivo de log. A saída vai para o terminal que a iniciou ou para o log de serviço do sistema.";
 "settingsLogPageOffline" = "Offline";
 "settingsLogPageOlder" = "Mostrar entradas mais antigas";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversa";
 "settingsLogPageTabHost" = "Log do host";
 "settingsLogPageTiming" = "Mostrar linhas de tempo";

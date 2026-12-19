@@ -7,6 +7,7 @@ import { cardBody, frameGesturesDecided } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
 import { pressPointer } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { opened, recordOpens } from "./openedAddresses";
 import { promptInput } from "./prompt";
 import {
   LOCAL_LINK_CARD_TITLES,
@@ -24,18 +25,6 @@ import { focusOn, pressKey } from "./windowKeys";
  * Enter on it, never from the body's own script (docs/keyboard.md, "Cards
  * and frames"). The system browser is a recorder here.
  */
-
-const recordOpens = (launched: LaunchedApp) =>
-  launched.app.evaluate(({ shell }) => {
-    const recorded: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = recorded;
-    shell.openExternal = async (url: string) => {
-      recorded.push(url);
-    };
-  });
-
-const opened = (launched: LaunchedApp) =>
-  launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
 
 test("local-subdomain links in notes, decisions and scripted cards reach the host opener", async () => {
   const launched = await launchApp({ withMockProvider: true, scenarios: [localLinkCards] });

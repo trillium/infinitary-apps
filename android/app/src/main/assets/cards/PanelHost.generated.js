@@ -6582,6 +6582,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
     "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+    "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
     "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
     "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
     "update-channel": true,
@@ -150606,33 +150607,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogLinksWebViewOff() {
     switch (currentLanguage()) {
       case "ar":
-        return `فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.`;
+        return `فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.`;
       case "de":
-        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.`;
+        return `Schalte die Webansicht unter Einstellungen → Allgemein ein, um das Log zu öffnen oder einen Log-Link zu erstellen.`;
       case "es":
-        return `Activa la vista web en Configuración → General para crear un enlace de log.`;
+        return `Activa la vista web en Configuración → General para abrir el log o crear un enlace de log.`;
       case "fr":
-        return `Activez la vue web dans Réglages → Général pour créer un lien de journal.`;
+        return `Activez la vue web dans Réglages → Général pour ouvrir le journal ou créer un lien de journal.`;
       case "ja":
-        return `ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。`;
+        return `ログを開いたりログリンクを作成したりするには、設定 → 一般で Webビュー をオンにしてください。`;
       case "ko":
-        return `로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
+        return `로그를 열거나 로그 링크를 만들려면 설정 → 일반에서 웹 보기를 켜세요.`;
       case "pt-BR":
-        return `Ative a visualização web em Ajustes → Geral para criar um link de log.`;
+        return `Ative a visualização web em Ajustes → Geral para abrir o log ou criar um link de log.`;
       case "ru":
-        return `Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.`;
+        return `Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.`;
       case "vi":
-        return `Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.`;
+        return `Bật chế độ xem web trong Cài đặt → Chung để mở nhật ký hoặc tạo liên kết nhật ký.`;
       case "zh-Hans":
-        return `在设置 → 通用中打开网页视图，才能生成日志链接。`;
+        return `在设置 → 通用中打开网页视图，才能打开日志或生成日志链接。`;
       case "zh-Hant":
-        return `在設定 → 一般中開啟網頁檢視，才能產生日誌連結。`;
+        return `在設定 → 一般中開啟網頁檢視，才能開啟日誌或產生日誌連結。`;
       case "en-XA":
-        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţûŕñ öñ ţĥé ŵéƀ ṽîéŵ îñ Šéţţîñĝš → Ĝéñéŕáļ ţö öþéñ ţĥé ļöĝ öŕ ɱáķé á ļöĝ ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Turn on the web view in Settings → General to make a log link.‬`;
+        return `‮Turn on the web view in Settings → General to open the log or make a log link.‬`;
     }
-    return `Turn on the web view in Settings → General to make a log link.`;
+    return `Turn on the web view in Settings → General to open the log or make a log link.`;
   }
   function settingsLogPageEmpty() {
     switch (currentLanguage()) {
@@ -150978,33 +150979,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsLogPageNeedsLink() {
     switch (currentLanguage()) {
       case "ar":
-        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.`;
+        return `تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.`;
       case "de":
-        return `Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.`;
+        return `Diese Seite braucht einen Log-Link. Bitte deinen ersten Offizier, das Log auf diesem Gerät zu öffnen, oder erstelle einen Link in Infinitary unter Einstellungen → Integrationen → Log-Links.`;
       case "es":
-        return `Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.`;
+        return `Esta página necesita un enlace de log. Pídele a tu primer oficial que abra el log en este dispositivo, o crea un enlace en Infinitary, en Configuración → Integraciones → Enlaces de log.`;
       case "fr":
-        return `Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.`;
+        return `Cette page a besoin d'un lien de journal. Demandez à votre second d'ouvrir le journal sur cet appareil, ou créez un lien dans Infinitary, sous Réglages → Intégrations → Liens de journal.`;
       case "ja":
-        return `このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。`;
+        return `このページにはログリンクが必要です。このデバイスでログを開くよう一等航海士に頼むか、Infinitary の設定 → 連携 → ログリンクでリンクを作成してください。`;
       case "ko":
-        return `이 페이지에는 로그 링크가 필요합니다. Infinitary의 설정 → 연동 → 로그 링크에서 만든 뒤 여기서 여세요.`;
+        return `이 페이지에는 로그 링크가 필요합니다. 일등항해사에게 이 기기에서 로그를 열어 달라고 요청하거나, Infinitary의 설정 → 연동 → 로그 링크에서 링크를 만드세요.`;
       case "pt-BR":
-        return `Esta página precisa de um link de log. Crie um no Infinitary, em Ajustes → Integrações → Links de log, e abra-o aqui.`;
+        return `Esta página precisa de um link de log. Peça ao seu imediato para abrir o log neste dispositivo ou crie um link no Infinitary, em Ajustes → Integrações → Links de log.`;
       case "ru":
-        return `Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.`;
+        return `Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.`;
       case "vi":
-        return `Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.`;
+        return `Trang này cần một liên kết nhật ký. Hãy nhờ thuyền phó của bạn mở nhật ký trên thiết bị này, hoặc tạo liên kết trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký.`;
       case "zh-Hans":
-        return `此页面需要日志链接。请在 Infinitary 的设置 → 集成 → 日志链接中生成，然后在这里打开。`;
+        return `此页面需要日志链接。请让你的大副在这台设备上打开日志，或在 Infinitary 的设置 → 集成 → 日志链接中生成链接。`;
       case "zh-Hant":
-        return `此頁面需要日誌連結。請在 Infinitary 的設定 → 整合 → 日誌連結中產生，然後在這裡開啟。`;
+        return `此頁面需要日誌連結。請你的大副在這部裝置上開啟日誌，或在 Infinitary 的設定 → 整合 → 日誌連結中產生連結。`;
       case "en-XA":
-        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Ṁáķé öñé îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš, ţĥéñ öþéñ îţ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥîš þáĝé ñééðš á ļöĝ ļîñķ. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö öþéñ ţĥé ļöĝ öñ ţĥîš ðéṽîçé, öŕ ɱáķé á ļîñķ îñ Îñƒîñîţáŕý ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.‬`;
+        return `‮This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.‬`;
     }
-    return `This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.`;
+    return `This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.`;
   }
   function settingsLogPageNoConversation() {
     switch (currentLanguage()) {
@@ -151129,6 +151130,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show older entries‬`;
     }
     return `Show older entries`;
+  }
+  function settingsLogPagePassUsed() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš þáĝé öþéñš öñçé ƒöŕ éáçĥ ášķ. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö öþéñ ţĥé ļöĝ áĝáîñ, öŕ ɱáķé á ļöĝ ļîñķ ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.‬`;
+    }
+    return `This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.`;
   }
   function settingsLogPageTabConversation() {
     switch (currentLanguage()) {
@@ -217954,6 +217964,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLogPageNoFile,
     settingsLogPageOffline,
     settingsLogPageOlder,
+    settingsLogPagePassUsed,
     settingsLogPageTabConversation,
     settingsLogPageTabHost,
     settingsLogPageTiming,
@@ -224116,6 +224127,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLogPageNoFile": [],
     "settingsLogPageOffline": [],
     "settingsLogPageOlder": [],
+    "settingsLogPagePassUsed": [],
     "settingsLogPageTabConversation": [],
     "settingsLogPageTabHost": [],
     "settingsLogPageTiming": [],
@@ -229661,6 +229673,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * `card-page`: the address of a curated card page, for this device's browser
      * to open (docs/card-pages.md; the contract change `card-pages`). It carries
      * the page's key, so only the press of Open the page is ever answered with it.
+     * The log's address, with its one-time pass, goes the same way to the press
+     * of Open the log, and to the one window the captain's words open it in
+     * (docs/web-view.md, "The log page").
      */
     cardPage: object({ address: string().min(1).max(2048) }).optional(),
     /**

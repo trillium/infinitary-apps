@@ -156,6 +156,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "device-custom-connection-discover": { unreadable: "act" },
   "device-custom-connection-cancel": { unreadable: "act" },
   "secrets-page": { unreadable: "act" },
+  "open-log": { unreadable: "act" },
   "show-whats-new": { unreadable: "home" },
   direction: { unreadable: "names" },
   "start-at-login": { unreadable: "home" },

@@ -540,6 +540,7 @@ export class CardActions {
         throw new CardChoiceUnavailableError("undeclared");
       this.core.hostOps.checkFseventsdOff(card.id);
     }
+    if (chosen.effect?.kind === "host") this.core.hostOps.checkLogPress(chosen.effect);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;

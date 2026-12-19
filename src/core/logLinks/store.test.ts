@@ -45,6 +45,24 @@ describe("LogLinkStore", () => {
     expect(Object.keys(view.links[0] ?? {}).sort()).toEqual(["id", "lastRead", "made", "name"]);
   });
 
+  // Intent: the captain's ask to open the log on each device: opening it there again leaves one link for it, not a pile.
+  it("replaces a device's own earlier link, and no link of another device or one made by hand", () => {
+    const store = new LogLinkStore(dir);
+    const byHand = store.make("MacBook");
+    const first = store.make("MacBook", "mb-1");
+    const other = store.make("Mac mini", "mini-7");
+    const second = new LogLinkStore(dir).make("MacBook", "mb-1");
+    const after = new LogLinkStore(dir);
+    expect(after.open(first.key)).toBeNull();
+    for (const kept of [byHand, other, second]) expect(after.open(kept.key)?.id).toBe(kept.id);
+    expect(Object.keys(after.view().links[0] ?? {}).sort()).toEqual([
+      "id",
+      "lastRead",
+      "made",
+      "name",
+    ]);
+  });
+
   it("keeps its links across a restart and records the first read at once", () => {
     let at = 1_000;
     const first = new LogLinkStore(dir, () => at);

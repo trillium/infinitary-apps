@@ -6146,7 +6146,7 @@
     <string name="settingsLogLinksNone">No log links yet.</string>
     <string name="settingsLogLinksRead">Last read %1$s</string>
     <string name="settingsLogLinksTitle">Log links</string>
-    <string name="settingsLogLinksWebViewOff">Turn on the web view in Settings → General to make a log link.</string>
+    <string name="settingsLogLinksWebViewOff">Turn on the web view in Settings → General to open the log or make a log link.</string>
     <string name="settingsLogPageEmpty">Nothing to show yet.</string>
     <string name="settingsLogPageFilter">Filter</string>
     <string name="settingsLogPageKeys">Keys: 1 conversation, 2 host log, / filter, End newest</string>
@@ -6158,11 +6158,12 @@
     <string name="settingsLogPageKindTool">Tool</string>
     <string name="settingsLogPageKindUser">You</string>
     <string name="settingsLogPageLive">Live</string>
-    <string name="settingsLogPageNeedsLink">This page needs a log link. Make one in Infinitary under Settings → Integrations → Log links, then open it here.</string>
+    <string name="settingsLogPageNeedsLink">This page needs a log link. Ask your first mate to open the log on this device, or make a link in Infinitary under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageNoConversation">The conversation could not be read. This build may not offer it.</string>
     <string name="settingsLogPageNoFile">This run writes no log file. Its output goes to the terminal that started it or to the system\'s service log.</string>
     <string name="settingsLogPageOffline">Offline</string>
     <string name="settingsLogPageOlder">Show older entries</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Conversation</string>
     <string name="settingsLogPageTabHost">Host log</string>
     <string name="settingsLogPageTiming">Show timing lines</string>

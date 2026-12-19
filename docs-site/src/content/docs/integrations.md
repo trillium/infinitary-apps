@@ -379,6 +379,13 @@ The page shows the first mate's conversation and the host log, newest at the bot
 **End link** stops that device at once, and a device whose link has ended is asked for nothing more.
 Credentials are hidden, but your own words, cards and paths are shown, so make a link only for a device you trust.
 
+## Ask for the log
+
+Ask your first mate for its log, such as "open your log on my MacBook", and it opens in that computer's browser, with no link to make or copy.
+On a phone, press **Open the log** on the card your first mate puts up; the same card comes up when no window is open on the computer you named.
+That browser keeps a link of its own, listed under **Log links**, which replaces the one that computer or phone had.
+The device is on your tailnet, and the web view is turned on.
+
 ## Private sites
 
 The **Private sites** box lists sites on your office, home or VPN network that task browsers may open.

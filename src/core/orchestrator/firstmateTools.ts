@@ -9,7 +9,6 @@ import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
-import { LOCAL_CLIENT } from "../connection/connection";
 import { readCardPress } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import {
@@ -17,6 +16,7 @@ import {
   knowledgeBinding,
   RECORD_KNOWLEDGE_TOOL,
 } from "../knowledge/knowledgeTools";
+import { openLogCard, openLogOnWords } from "../logLinks/openLog";
 import { createAppTools } from "../pi/appTools";
 import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
@@ -54,7 +54,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
-import { arriveOnWords } from "./arriveOnWords";
+import { arriveOnWords, spokenFrom } from "./arriveOnWords";
 import { withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
@@ -860,17 +860,18 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
             ? `This button may have opened ${effect.target} in the window on ${device.name}: ${result.message} Ask the captain to look before pressing again.`
             : `This button also opens ${effect.target}, and no window took it: ${result?.message ?? "No window is connected."} The captain opens it there.`;
       },
-      arrive: (target, offer, facts) =>
-        arriveOnWords(
-          {
-            openWindow: host.options.openWindow,
-            tasks: host.options.tasks,
-            broadcast: host.options.broadcastEvent,
-          },
-          target,
-          offer,
-          facts,
-        ),
+      arrive: async (target, offer, facts) => {
+        const words = {
+          openWindow: host.options.openWindow,
+          tasks: host.options.tasks,
+          broadcast: host.options.broadcastEvent,
+        };
+        if (!offer.opensLog) return arriveOnWords(words, target, offer, facts);
+        const { logs } = host.options;
+        // i18n-exempt: an answer served to the first mate's tool, never shown
+        if (!logs) return { opened: false, message: "No log page is connected." };
+        return openLogOnWords({ ...words, ...logs }, offer.opensLog.on, facts);
+      },
       // The newest act run on their words, read from its saved operation, so
       // "undo that" survives a new session and a restart.
       lastWordsAct: () => latestWordsAct(host.options.tasks),
@@ -885,6 +886,19 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
       // Firstmate, so its button does what its words say (docs/devices.md,
       // "Asking the first mate").
       handover: (target, offer) => {
+        if (offer.opensLog) {
+          // The host's own card, since only its press asks this computer for the pressing device's address.
+          supervisor.cards.hostCards.raiseHostCard(openLogCard(offer));
+          const row = host.options.tasks.capture.openCardTaskFor(offer.cardId);
+          if (row) host.asks.attach(row.id, "app_change");
+          host.noteDelivery({
+            outcome: "action",
+            kind: "card",
+            tool: "app_change",
+            ref: offer.cardId,
+          });
+          return `Open the log offered on ${offer.cardId}: it opens on the device that presses it.`;
+        }
         // The app's own card for a computer behind is the one card.
         const standing = deviceUpdateCardOfOffer(offer.cardId);
         if (standing && supervisor.cards.has(standing))
@@ -1266,11 +1280,8 @@ function stringParam(value: unknown): string | undefined {
 
 /** The one window the captain's words came from, or this computer's when the record keeps none. */
 function windowOf(words: WordsPassed): { deviceId: string; name: string } {
-  const place = words.place;
-  return place?.deviceId
-    ? { deviceId: place.deviceId, name: place.name }
-    : // i18n-exempt: names this computer in an answer served to the first mate
-      { deviceId: LOCAL_CLIENT, name: "this computer" };
+  // i18n-exempt: names this computer in an answer served to the first mate
+  return spokenFrom(words.place, "this computer");
 }
 
 /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */

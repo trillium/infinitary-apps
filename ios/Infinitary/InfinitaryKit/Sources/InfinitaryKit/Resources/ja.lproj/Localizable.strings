@@ -5344,7 +5344,7 @@
 "settingsLogLinksNone" = "ログリンクはまだありません。";
 "settingsLogLinksRead" = "最終読み取り %1$@";
 "settingsLogLinksTitle" = "ログリンク";
-"settingsLogLinksWebViewOff" = "ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。";
+"settingsLogLinksWebViewOff" = "ログを開いたりログリンクを作成したりするには、設定 → 一般で Webビュー をオンにしてください。";
 "settingsLogPageEmpty" = "表示できるものはまだありません。";
 "settingsLogPageFilter" = "フィルタ";
 "settingsLogPageKeys" = "キー: 1 会話、2 ホストログ、/ フィルタ、End 最新";
@@ -5356,11 +5356,12 @@
 "settingsLogPageKindTool" = "ツール";
 "settingsLogPageKindUser" = "あなた";
 "settingsLogPageLive" = "最新";
-"settingsLogPageNeedsLink" = "このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。";
+"settingsLogPageNeedsLink" = "このページにはログリンクが必要です。このデバイスでログを開くよう一等航海士に頼むか、Infinitary の設定 → 連携 → ログリンクでリンクを作成してください。";
 "settingsLogPageNoConversation" = "会話を読み取れませんでした。このビルドでは提供されていない可能性があります。";
 "settingsLogPageNoFile" = "この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。";
 "settingsLogPageOffline" = "オフライン";
 "settingsLogPageOlder" = "古い項目を表示";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "会話";
 "settingsLogPageTabHost" = "ホストログ";
 "settingsLogPageTiming" = "タイミング行を表示";

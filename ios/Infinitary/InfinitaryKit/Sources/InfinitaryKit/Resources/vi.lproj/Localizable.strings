@@ -5344,7 +5344,7 @@
 "settingsLogLinksNone" = "Chưa có liên kết nhật ký.";
 "settingsLogLinksRead" = "Đọc lần cuối %1$@";
 "settingsLogLinksTitle" = "Liên kết nhật ký";
-"settingsLogLinksWebViewOff" = "Bật chế độ xem web trong Cài đặt → Chung để tạo liên kết nhật ký.";
+"settingsLogLinksWebViewOff" = "Bật chế độ xem web trong Cài đặt → Chung để mở nhật ký hoặc tạo liên kết nhật ký.";
 "settingsLogPageEmpty" = "Chưa có gì để hiển thị.";
 "settingsLogPageFilter" = "Lọc";
 "settingsLogPageKeys" = "Phím: 1 cuộc trò chuyện, 2 nhật ký máy chủ, / lọc, End mới nhất";
@@ -5356,11 +5356,12 @@
 "settingsLogPageKindTool" = "Công cụ";
 "settingsLogPageKindUser" = "Bạn";
 "settingsLogPageLive" = "Trực tiếp";
-"settingsLogPageNeedsLink" = "Trang này cần một liên kết nhật ký. Hãy tạo trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký, rồi mở tại đây.";
+"settingsLogPageNeedsLink" = "Trang này cần một liên kết nhật ký. Hãy nhờ thuyền phó của bạn mở nhật ký trên thiết bị này, hoặc tạo liên kết trong Infinitary ở Cài đặt → Tích hợp → Liên kết nhật ký.";
 "settingsLogPageNoConversation" = "Không thể đọc cuộc trò chuyện. Phiên bản này có thể không cung cấp.";
 "settingsLogPageNoFile" = "Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.";
 "settingsLogPageOffline" = "Ngoại tuyến";
 "settingsLogPageOlder" = "Hiện các mục cũ hơn";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Cuộc trò chuyện";
 "settingsLogPageTabHost" = "Nhật ký máy chủ";
 "settingsLogPageTiming" = "Hiện các dòng thời gian";

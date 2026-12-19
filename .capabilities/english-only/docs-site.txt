@@ -3,6 +3,7 @@
 # A change that adds a page or section only this fork has adds it here.
 cards-and-decisions.md#snoozing-a-card
 get-help.md#show-what-a-press-did
+integrations.md#ask-for-the-log
 integrations.md#connect-a-program-as-a-service
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks

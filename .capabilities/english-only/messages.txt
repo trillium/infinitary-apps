@@ -294,6 +294,7 @@ settingsLevelsSimpleOnly
 settingsLevelsSimpleOnlyLabel
 settingsLevelsSimpleOnlyNote
 settingsLevelsSimpleOnlyRefusal
+settingsLogPagePassUsed
 settingsProjectsFolderPickerWebView
 settingsRecToolAddressLabel
 settingsRecToolCommandHint

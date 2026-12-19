@@ -6942,7 +6942,7 @@
     <string name="settingsLogLinksNone">لا توجد روابط سجل التشغيل بعد.</string>
     <string name="settingsLogLinksRead">آخر قراءة %1$s</string>
     <string name="settingsLogLinksTitle">روابط سجل التشغيل</string>
-    <string name="settingsLogLinksWebViewOff">فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.</string>
+    <string name="settingsLogLinksWebViewOff">فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.</string>
     <string name="settingsLogPageEmpty">لا شيء لعرضه بعد.</string>
     <string name="settingsLogPageFilter">تصفية</string>
     <string name="settingsLogPageKeys">المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث</string>
@@ -6954,11 +6954,12 @@
     <string name="settingsLogPageKindTool">أداة</string>
     <string name="settingsLogPageKindUser">أنت</string>
     <string name="settingsLogPageLive">مباشر</string>
-    <string name="settingsLogPageNeedsLink">تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.</string>
+    <string name="settingsLogPageNeedsLink">تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.</string>
     <string name="settingsLogPageNoConversation">تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.</string>
     <string name="settingsLogPageNoFile">هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.</string>
     <string name="settingsLogPageOffline">غير متصل</string>
     <string name="settingsLogPageOlder">عرض الإدخالات الأقدم</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">المحادثة</string>
     <string name="settingsLogPageTabHost">سجل التشغيل المضيف</string>
     <string name="settingsLogPageTiming">عرض أسطر التوقيت</string>

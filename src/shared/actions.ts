@@ -278,6 +278,8 @@ export type HandoverOffer = {
     | { privateSite: string }
     | { signIn: string }
     | { signInOn: { deviceId: string; providerId: string } };
+  /** Opens the log page instead of Settings (docs/web-view.md, "The log page"): on words, in the browser of the device `on` names or the one they came from; by the button, in the browser of the device that presses it. */
+  opensLog?: { on?: string };
 };
 
 /** An integration as the catalog reads it back: its settings, without its actions' words. */

@@ -5344,7 +5344,7 @@
 "settingsLogLinksNone" = "Ссылок на лог пока нет.";
 "settingsLogLinksRead" = "Последнее чтение %1$@";
 "settingsLogLinksTitle" = "Ссылки на лог";
-"settingsLogLinksWebViewOff" = "Включите веб-вид в разделе Настройки → Основные, чтобы создать ссылку на лог.";
+"settingsLogLinksWebViewOff" = "Включите веб-вид в разделе Настройки → Основные, чтобы открыть лог или создать ссылку на него.";
 "settingsLogPageEmpty" = "Пока нечего показать.";
 "settingsLogPageFilter" = "Фильтр";
 "settingsLogPageKeys" = "Клавиши: 1 разговор, 2 лог хоста, / фильтр, End последнее";
@@ -5356,11 +5356,12 @@
 "settingsLogPageKindTool" = "Инструмент";
 "settingsLogPageKindUser" = "Вы";
 "settingsLogPageLive" = "Онлайн";
-"settingsLogPageNeedsLink" = "Этой странице нужна ссылка на лог. Создайте её в Infinitary: Настройки → Интеграции → Ссылки на лог, и откройте здесь.";
+"settingsLogPageNeedsLink" = "Этой странице нужна ссылка на лог. Попросите старпома открыть лог на этом устройстве или создайте ссылку в Infinitary: Настройки → Интеграции → Ссылки на лог.";
 "settingsLogPageNoConversation" = "Не удалось прочитать разговор. Возможно, эта сборка его не предоставляет.";
 "settingsLogPageNoFile" = "Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.";
 "settingsLogPageOffline" = "Не в сети";
 "settingsLogPageOlder" = "Показать более ранние записи";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Разговор";
 "settingsLogPageTabHost" = "Лог хоста";
 "settingsLogPageTiming" = "Показать строки времени";

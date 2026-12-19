@@ -22,7 +22,7 @@ Ending a page deletes its key, so an address that was shared stays dead.
 ## The note
 
 `CardPages` raises one host note per page, `card-page-<page id>`, listing the card titles with a closed mark beside each closed card.
-Its two buttons are host operations, `open-card-page` and `end-card-page`, whose argument is the page's id.
+Its two buttons are host operations, `open-card-page` and `end-card-page`, whose argument is the page's id; the log page's card uses the first with the argument `log` (`docs/web-view.md`, "The log page").
 The same task naming the same ids again revises the note's title and why in place and keeps its page and key.
 A card closing redraws the note once, from the card stack's change hook, so the closed marks follow.
 A restart keeps each live note, which the stack restores with its other cards, and sweeps the pages once.

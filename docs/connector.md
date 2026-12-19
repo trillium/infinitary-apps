@@ -62,6 +62,7 @@ Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrup
 With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_commands` and `window_run` drive any screen by command id (`docs/keyboard.md`, "From outside the window"): `screen` is `here`, a computer's name, `iphone`, `phone:<name>` or `browser`, and `target` names where a go-to command goes.
 `window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
+`window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 

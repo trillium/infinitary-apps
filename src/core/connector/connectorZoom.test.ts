@@ -49,6 +49,7 @@ function open(): Connector {
   connector.bind(async (channel, args, window) => {
     asked.push({ channel, args, ...(window ? { window } : {}) });
     if (channel === "inf:devices:list") return DEVICES;
+    if (channel === "inf:window:run") return { ran: true };
     const where = window?.deviceId ?? "home";
     if (channel === "inf:settings:appearance:get") return looks.get(where);
     if (channel === "inf:settings:appearance:set") {
@@ -73,9 +74,9 @@ async function connected(abilities: ConnectorAbility[] = ["screens"]): Promise<C
   return connector;
 }
 
-async function zoom(connector: Connector, args: unknown) {
+async function call(connector: Connector, name: string, args: unknown) {
   const out = JSON.parse(
-    await connector.handle("kiosk", rpc(2, "tools/call", { name: "zoom", arguments: args })),
+    await connector.handle("kiosk", rpc(2, "tools/call", { name, arguments: args })),
   );
   const result = out.result ?? out.error;
   const text = String(result.content?.[0]?.text ?? result.message);
@@ -83,6 +84,8 @@ async function zoom(connector: Connector, args: unknown) {
     ? { refused: text }
     : (JSON.parse(text) as Record<string, unknown>);
 }
+
+const zoom = (connector: Connector, args: unknown) => call(connector, "zoom", args);
 
 const sets = () => asked.filter((one) => one.channel === "inf:settings:appearance:set");
 
@@ -218,6 +221,20 @@ describe("Let programs zoom your windows", () => {
         "Letting programs zoom Infinitary's windows is off in Settings, Integrations, Connected services: Let programs zoom your windows. Only the person turns it on.",
     });
     expect(asked).toEqual([]);
+  });
+
+  // The review of FORK-867: the switch stops every program's zoom, the size keys' window commands included.
+  it("refuses window_run's size commands while off, in the zoom tool's words, and runs them while on", async () => {
+    const connector = await connected(["screens", "commands"]);
+    connector.store.setZoomOn(false);
+    const off = await zoom(connector, { machine: "MacBook Air" });
+    for (const command of ["size.larger", "size.smaller", "size.reset"])
+      expect(await call(connector, "window_run", { command, screen: "MacBook Air" })).toEqual(off);
+    expect(asked).toEqual([]);
+    connector.store.setZoomOn(true);
+    const larger = { command: "size.larger", screen: "MacBook Air" };
+    expect(await call(connector, "window_run", larger)).toEqual({ ...larger, ran: "yes" });
+    expect(asked.map((one) => one.channel)).toEqual(["inf:window:run"]);
   });
 
   it("is on for a file from before the switch, and an edit to the file turns it", async () => {

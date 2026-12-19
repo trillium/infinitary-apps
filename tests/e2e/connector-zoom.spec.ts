@@ -27,8 +27,9 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   percent and back to 100 on the second computer zoom only that window, and
  *   its own Size says so; a percent on the first mate's own computer zooms
  *   only its own; Let programs zoom your windows, turned off in Settings,
- *   refuses the next zoom in words and zooms nothing, and on again zooms with
- *   no restart; a window that has closed is refused at once in words.
+ *   refuses the next zoom and the size keys' window command in words and
+ *   zooms nothing, and on again zooms with no restart; a window that has
+ *   closed is refused at once in words.
  * - Not walked here: that the whole window and its cards follow Size
  *   (`window-size.spec.ts`), and the refusals of a phone, a computer that
  *   only runs work and an unknown name (src/core/connector/connectorZoom.test.ts).
@@ -86,9 +87,9 @@ async function rpc(line: string, method: string, params: object): Promise<Record
   return JSON.parse(await run(line, ["mcp-call", SERVICE, `'${sent}'`]));
 }
 
-/** What `zoom` answered: its value, or its refusal's words. */
-async function zoom(line: string, args: object): Promise<Record<string, unknown>> {
-  const out = await rpc(line, "tools/call", { name: "zoom", arguments: args });
+/** What a tool answered: its value, or its refusal's words. */
+async function tool(line: string, name: string, args: object): Promise<Record<string, unknown>> {
+  const out = await rpc(line, "tools/call", { name, arguments: args });
   const result = out.result as { isError?: boolean; content: { text: string }[] };
   const text = result.content[0]?.text ?? "";
   return result.isError ? { refused: text } : JSON.parse(text);
@@ -100,6 +101,8 @@ function zoomOf(app: ElectronApplication, page: Page): Promise<number> {
     (await app.browserWindow(page)).evaluate((shown) => shown.webContents.getZoomFactor()),
   );
 }
+
+const zoom = (line: string, args: object) => tool(line, "zoom", args);
 
 let launched: LaunchedApp[] = [];
 test.afterEach(async () => {
@@ -185,12 +188,13 @@ test("a program zooms the window on the computer it names, until Settings turns 
     was: 110,
   });
   await expect.poll(() => zoomOf(air.app, air.page)).toBe(1.5);
-  // The window's own Size, which its Settings, Appearance picker shows.
-  expect(
-    await air.page.evaluate(
-      async () => (await window.infinitary.settings.getPreferences()).appearance.size,
-    ),
-  ).toBe(150);
+  // The window's own Size, as its Settings, Appearance picker shows it.
+  await runFromSearch(air.app, air.page, "settings.open");
+  const appearance = air.page.getByRole("tab", { name: "Appearance", exact: true });
+  await focusOn(appearance);
+  await pressKey(appearance, "Enter");
+  await expect(air.page.getByRole("radio", { name: "150%", exact: true })).toBeChecked();
+  await air.page.keyboard.press("Escape");
   expect(await zoom(line, { machine: AIR, zoom: "reset" })).toEqual({
     machine: AIR,
     zoom: 100,
@@ -217,6 +221,8 @@ test("a program zooms the window on the computer it names, until Settings turns 
   await expect(off).not.toBeChecked();
   const refused = await zoom(line, { machine: AIR, zoom: 150 });
   expect(refused.refused).toContain(m.settingsConnectorZoom());
+  // The size keys' window command is the same zoom, so the switch refuses it too.
+  expect(await tool(line, "window_run", { command: "size.larger", screen: AIR })).toEqual(refused);
   expect(await zoomOf(air.app, air.page)).toBe(1);
 
   // On again, the next zoom works with no restart.

@@ -27,6 +27,7 @@ import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
 import {
   WINDOW_PRESS_COMMANDS,
+  WINDOW_SIZE_COMMANDS,
   type WindowCommands,
   type WindowRunResult,
 } from "@shared/windowRun";
@@ -46,7 +47,7 @@ import {
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
-import { type ConnectorWindow, zoomTool } from "./zoomTool";
+import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
  * The 28 tools a connected service calls (docs/connector.md, "The tools").
@@ -1644,6 +1645,8 @@ export class ConnectorTools {
               input.target,
               ...(dry ? [true] : []),
             ])) as WindowRunResult;
+          if (WINDOW_SIZE_COMMANDS.includes(input.command) && !this.store.zoomOn())
+            throw new ToolRefused(ZOOM_WORDS.off);
           if (WINDOW_PRESS_COMMANDS.includes(input.command)) {
             if (!this.store.get(caller.service)?.abilities.includes("answer"))
               throw new ToolRefused(

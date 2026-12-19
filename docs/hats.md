@@ -84,7 +84,8 @@ A card's or panel's frame is another page, so its bridge (`src/shared/plugins/fr
 The window sends `hats-read` with the part of the frame the person sees, and the bridge answers `hats-lines` with its lines (the same grouping as the window's) and the values of its text boxes, at most `FRAME_HATS_LINES_MAX` lines of `FRAME_HATS_LINE_MAX` characters.
 The window allocates hats over the frame's lines and the window's own as one view, asks `hats-place` for where each hat's character sits, and draws the hat over the frame.
 The window draws every hat, never the page, so one allocation, one set of colors and one legend serve the window and its frames; it draws only the points the page answers that fall inside the part of the frame that shows.
-Each read arms one `hats-moved` in the page: the first scroll or change after it says so, a moment later and with no time limit, and the window's next read arms it again, so the window reads again and its hats follow.
+Each read arms one `hats-moved` in the page: the first scroll or change after it says so, a moment later and with no time limit, and the window's next read arms it again, so the window reads again and its hats follow; a page born after a read (a card body rebuilt, a panel that finishes loading) says so when it is ready, and the hats of a card that closes go with it.
+A line is in view as a whole when its paragraph, bullet or row shows, so a link or bold word scrolled out of view keeps its characters in the line and the hats after it stay put; words in a closed `<details>` other than its summary wear no hat.
 A hat action goes back as `hats-act` after the window gives the frame its focus, since a page may click or edit only while its frame holds focus: `take` selects the word in the frame, `follow` clicks its link or button, and `edit` chucks or changes a word in a text box of the card, leaving the caret there.
 Bring from a text box of a card sends `insert`, which writes the word into the box the page holds focus in, never a secret one.
 A word is acted on only while the page still reads it as it did at the read, so a card that rewrites its text in between gets `moved`.
@@ -107,6 +108,10 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
+`tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, and Escape leaves at once.
+`tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
+`src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
+`src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, and finds none over a password box.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.

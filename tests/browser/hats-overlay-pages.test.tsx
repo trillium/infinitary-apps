@@ -105,6 +105,17 @@ test("a card's hat stays drawn and keeps its letter while the page is read again
   expect(hatOf("card")?.dataset.hat).toBe(before);
 });
 
+test("a card's hats go when its frame closes, and the window's own stay", async () => {
+  await settle();
+  await act(async () => reads.at(-1)?.resolve(answer(1)));
+  await settle();
+  expect(hatOf("card")).toBeTruthy();
+  await act(async () => document.querySelector("iframe")?.remove());
+  await settle();
+  expect(hatOf("card")).toBeUndefined();
+  expect(hatOf("alpha")).toBeTruthy();
+});
+
 test("hat mode runs keys sent before the page answered against the hats of its fresh read, and Escape leaves at once", async () => {
   await settle();
   await act(async () => reads.at(-1)?.resolve(answer(1)));

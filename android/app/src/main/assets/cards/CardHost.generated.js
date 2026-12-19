@@ -229929,7 +229929,7 @@ ${FRAME_TAG_SCRIPT}
       acceptNode: function (node) {
         if (node.nodeType !== 1) return NodeFilter.FILTER_ACCEPT;
         if (node.matches(HATS_REJECT)) return NodeFilter.FILTER_REJECT;
-        // A closed details shows only its summary; the rest has no box to hit or select.
+        // A closed details shows only its summary; its other elements are not read.
         if (node.parentElement && node.parentElement.localName === "details" && !node.parentElement.open && node.localName !== "summary") return NodeFilter.FILTER_REJECT;
         return node.localName === "textarea" || node.localName === "input" || node.localName === "br" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       }
@@ -229947,8 +229947,12 @@ ${FRAME_TAG_SCRIPT}
         continue;
       }
       var element = node.parentElement;
-      if (!element || !node.data || element.localName === "textarea" || !inView(element) || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
+      if (!element || !node.data || element.localName === "textarea" || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
+      // Bare text of a closed details has no box; only its summary shows.
+      if (element.localName === "details" && !element.open) continue;
       var unit = hatsUnit(element, inlineMemo);
+      // In view is the unit's judgment, not the piece's: a link scrolled out of a showing paragraph keeps its characters in the line, so offsets never shift.
+      if (!inView(unit)) continue;
       // White space only keeps the words of an open run apart; it never opens a run or counts toward the budget.
       if (!/\\S/.test(node.data) && (!run || run.unit !== unit)) continue;
       if (!run || run.unit !== unit) {
@@ -232748,7 +232752,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-PBurchU+GjK7YPaN4eFF0VhDWnwdD9ZSziI3jOsRQNA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-Aqalk8R+AqS4eSr8L5uhXNLoQphVyjmaQc7VFg5iMCs=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

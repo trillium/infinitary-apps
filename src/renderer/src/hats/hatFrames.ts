@@ -43,6 +43,13 @@ export function hasFramePages(): boolean {
   return framesWithBridge().length > 0;
 }
 
+/** Whether a line's page still has a bridge, so a closed card's lines and hats are let go. */
+export function pageIsLive(line: HatLine): boolean {
+  return (
+    !line.inFrame || (line.inFrame.frame.isConnected && controllerOf(line.inFrame.frame) !== null)
+  );
+}
+
 /** The lines of every frame that shows, in the window's own pixels. */
 export async function readFrameLines(): Promise<HatLine[]> {
   const frames = framesWithBridge();

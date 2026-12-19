@@ -3,6 +3,7 @@ import type { CursorlessEngine } from "../cursorless/lib-engine/api/CursorlessEn
 import type { HatTokenMapImpl } from "../cursorless/lib-engine/core/HatTokenMapImpl";
 import { createCursorlessEngine } from "../cursorless/lib-engine/cursorlessEngine";
 import { windowIde } from "../hats/hatAllocator";
+import { windowScopeHandlers } from "../hats/windowLinkScope";
 
 const noDisposal = { dispose: () => {} };
 
@@ -40,7 +41,12 @@ let engine: Promise<CursorlessEngine> | undefined;
 
 /** The Cursorless engine over the window, started on the first spoken command. */
 export function cursorlessEngine(): Promise<CursorlessEngine> {
-  engine ??= createCursorlessEngine({ ide: windowIde, hats: overlayHats, commandServerApi });
+  engine ??= createCursorlessEngine({
+    ide: windowIde,
+    hats: overlayHats,
+    commandServerApi,
+    scopeHandlers: windowScopeHandlers,
+  });
   return engine;
 }
 

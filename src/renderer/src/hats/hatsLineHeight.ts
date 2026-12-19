@@ -18,6 +18,7 @@ function textBoxShare(): number {
     const probe = document.createElement("span");
     probe.setAttribute("data-hats-mirror", "");
     probe.style.cssText = `position:fixed;left:0;top:0;visibility:hidden;white-space:pre;font-size:100px;font-family:var(${face})`;
+    // i18n-exempt: a hidden probe measured and removed at once, never read
     probe.textContent = "Hg";
     document.body.append(probe);
     const range = document.createRange();

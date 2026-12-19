@@ -6489,6 +6489,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "ruling",
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
+    "hats-line-height": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -44542,6 +44543,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Go to the main message‬`;
     }
     return `Go to the main message`;
+  }
+  function commandHatsLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţûŕñ ļîñé ĥéîĝĥţ ƒöŕ ĥáţš öñ öŕ öƒƒ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turn line height for hats on or off‬`;
+    }
+    return `Turn line height for hats on or off`;
+  }
+  function commandHatsLineHeightWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çûŕšöŕļéšš, ĥáţš, ļîñé, ĥéîĝĥţ, šþáçîñĝ, ļéáðîñĝ, ŕööɱ, öñ, öƒƒ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cursorless, hats, line, height, spacing, leading, room, on, off‬`;
+    }
+    return `cursorless, hats, line, height, spacing, leading, room, on, off`;
   }
   function commandHatsTake() {
     switch (currentLanguage()) {
@@ -146281,6 +146300,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How far the hats rise above their letters, in percent of the text size.`;
   }
+  function settingsKeyboardCursorlessLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ĥéîĝĥţ ƒöŕ ĥáţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Line height for hats‬`;
+    }
+    return `Line height for hats`;
+  }
+  function settingsKeyboardCursorlessLineHeightDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥîļé ĥáţš šĥöŵ, šþáçé ļîñéš áþáŕţ šö éáçĥ ĥáţ šîţš áƀöṽé îţš ŵöŕð, ñöţ öṽéŕ ţĥé ļîñé áƀöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
+    }
+    return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
       case "ar":
@@ -214952,6 +214989,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusCardReply,
     commandFocusCardReplyWords,
     commandFocusMainMessage,
+    commandHatsLineHeight,
+    commandHatsLineHeightWords,
     commandHatsTake,
     commandHatsTakeWords,
     commandHatsToggle,
@@ -217985,6 +218024,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessDescription,
     settingsKeyboardCursorlessHeight,
     settingsKeyboardCursorlessHeightDescription,
+    settingsKeyboardCursorlessLineHeight,
+    settingsKeyboardCursorlessLineHeightDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
@@ -221126,6 +221167,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusCardReply": [],
     "commandFocusCardReplyWords": [],
     "commandFocusMainMessage": [],
+    "commandHatsLineHeight": [],
+    "commandHatsLineHeightWords": [],
     "commandHatsTake": [],
     "commandHatsTakeWords": [],
     "commandHatsToggle": [],
@@ -224159,6 +224202,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessDescription": ["take", "toggle"],
     "settingsKeyboardCursorlessHeight": [],
     "settingsKeyboardCursorlessHeightDescription": [],
+    "settingsKeyboardCursorlessLineHeight": [],
+    "settingsKeyboardCursorlessLineHeightDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
@@ -226224,6 +226269,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     risk: "view",
     keys: [{ key: "h", ctrl: true, alt: true }]
   };
+  const HATS_LINE_HEIGHT = {
+    get label() {
+      return commandHatsLineHeight();
+    },
+    get searchWords() {
+      return searchWords(commandHatsLineHeightWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: []
+  };
   const HATS_TAKE = {
     get label() {
       return commandHatsTake();
@@ -226892,6 +226950,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     },
     "hats.toggle": HATS_TOGGLE,
     "hats.take": HATS_TAKE,
+    "hats.line-height": HATS_LINE_HEIGHT,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {

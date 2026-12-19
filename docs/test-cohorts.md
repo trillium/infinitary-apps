@@ -392,6 +392,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.wordsAuthority.test.ts` | the whole core: a booted core and the first mate's app tools driven on cited words | 60 s on its boot |
 | `src/core/core.cardPress.test.ts` | the whole core: a card's button pressed on cited words, its version, readback and evidence | 60 s on its boot |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
+| `src/core/core.settingsParity.forkSwitches.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projectAccountChoices.integration.test.ts` | real project setup and account storage, with disposable local Git repositories | 60 s, including boot |
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |

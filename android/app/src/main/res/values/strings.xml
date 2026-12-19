@@ -6154,6 +6154,7 @@
     <string name="settingsLogPageNoFile">This run writes no log file. Its output goes to the terminal that started it or to the system\'s service log.</string>
     <string name="settingsLogPageOffline">Offline</string>
     <string name="settingsLogPageOlder">Show older entries</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Conversation</string>
     <string name="settingsLogPageTabHost">Host log</string>
     <string name="settingsLogPageTiming">Show timing lines</string>

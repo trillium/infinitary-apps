@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.";
 "settingsLogPageOffline" = "Sin conexión";
 "settingsLogPageOlder" = "Mostrar entradas anteriores";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversación";
 "settingsLogPageTabHost" = "Log del equipo";
 "settingsLogPageTiming" = "Mostrar líneas de tiempo";

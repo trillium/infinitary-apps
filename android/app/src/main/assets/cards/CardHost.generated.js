@@ -150646,6 +150646,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show older entries`;
   }
+  function settingsLogPagePassUsed() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš þáĝé öþéñš öñçé ƒöŕ éáçĥ ášķ. Åšķ ýöûŕ ƒîŕšţ ɱáţé ţö öþéñ ţĥé ļöĝ áĝáîñ, öŕ ɱáķé á ļöĝ ļîñķ ûñðéŕ Šéţţîñĝš → Îñţéĝŕáţîöñš → Ļöĝ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.‬`;
+    }
+    return `This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.`;
+  }
   function settingsLogPageTabConversation() {
     switch (currentLanguage()) {
       case "ar":
@@ -217464,6 +217473,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLogPageNoFile,
     settingsLogPageOffline,
     settingsLogPageOlder,
+    settingsLogPagePassUsed,
     settingsLogPageTabConversation,
     settingsLogPageTabHost,
     settingsLogPageTiming,
@@ -223620,6 +223630,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLogPageNoFile": [],
     "settingsLogPageOffline": [],
     "settingsLogPageOlder": [],
+    "settingsLogPagePassUsed": [],
     "settingsLogPageTabConversation": [],
     "settingsLogPageTabHost": [],
     "settingsLogPageTiming": [],
@@ -226876,6 +226887,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * `card-page`: the address of a curated card page, for this device's browser
      * to open (docs/card-pages.md; the contract change `card-pages`). It carries
      * the page's key, so only the press of Open the page is ever answered with it.
+     * The log's address, with its one-time pass, goes the same way to the press
+     * of Open the log, and to the one window the captain's words open it in
+     * (docs/web-view.md, "The log page").
      */
     cardPage: object({ address: string().min(1).max(2048) }).optional(),
     /**
@@ -234523,6 +234537,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
     "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
     "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+    "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
     "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
     "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
     "update-channel": true,

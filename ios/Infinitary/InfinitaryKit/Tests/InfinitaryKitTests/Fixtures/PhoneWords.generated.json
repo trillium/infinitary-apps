@@ -4651,6 +4651,7 @@
   {"said":{"m":"settingsLogPageNoFile"},"words":"This run writes no log file. Its output goes to the terminal that started it or to the system's service log."},
   {"said":{"m":"settingsLogPageOffline"},"words":"Offline"},
   {"said":{"m":"settingsLogPageOlder"},"words":"Show older entries"},
+  {"said":{"m":"settingsLogPagePassUsed"},"words":"This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links."},
   {"said":{"m":"settingsLogPageTabConversation"},"words":"Conversation"},
   {"said":{"m":"settingsLogPageTabHost"},"words":"Host log"},
   {"said":{"m":"settingsLogPageTiming"},"words":"Show timing lines"},

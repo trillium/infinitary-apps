@@ -5955,6 +5955,7 @@
     <string name="settingsLogPageNoFile">此次執行不寫日誌檔。它的輸出會進入啟動它的終端機，或系統的服務日誌。</string>
     <string name="settingsLogPageOffline">離線</string>
     <string name="settingsLogPageOlder">顯示較早的項目</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">對話</string>
     <string name="settingsLogPageTabHost">主機日誌</string>
     <string name="settingsLogPageTiming">顯示計時行</string>

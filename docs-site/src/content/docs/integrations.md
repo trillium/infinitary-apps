@@ -373,13 +373,18 @@ Anyone with the link sees that project's open cards and can press their buttons,
 
 ## Log links
 
-**Log links**, in the same list, let another device read your first mate's log in a browser, on your tailnet and with the web view turned on.
-Ask your first mate for it, such as "open your log on my MacBook": the log opens in that computer's browser, which keeps its own link.
-On a phone, press **Open the log** on the card your first mate puts up.
-To make one by hand, press **New log link** and name the device; the link is copied once, to open on that device.
+**Log links**, in the same list, let another device read your first mate's log in a browser.
+Press **New log link**, name the device, and the link is copied once: open it on that device, on your tailnet, with the web view turned on.
 The page shows the first mate's conversation and the host log, newest at the bottom, with a filter; press `1` or `2` to switch, `/` to filter and `End` to jump to the newest line.
 **End link** stops that device at once, and a device whose link has ended is asked for nothing more.
 Credentials are hidden, but your own words, cards and paths are shown, so make a link only for a device you trust.
+
+## Ask for the log
+
+Ask your first mate for its log, such as "open your log on my MacBook", and it opens in that computer's browser, with no link to make or copy.
+On a phone, press **Open the log** on the card your first mate puts up; the same card comes up when no window is open on the computer you named.
+That browser keeps a link of its own, listed under **Log links**, which replaces the one that computer or phone had.
+The device is on your tailnet, and the web view is turned on.
 
 ## Private sites
 

@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.";
 "settingsLogPageOffline" = "Ngoại tuyến";
 "settingsLogPageOlder" = "Hiện các mục cũ hơn";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Cuộc trò chuyện";
 "settingsLogPageTabHost" = "Nhật ký máy chủ";
 "settingsLogPageTiming" = "Hiện các dòng thời gian";

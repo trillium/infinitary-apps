@@ -1,15 +1,17 @@
 import { join } from "node:path";
 import { type Browser, chromium, expect, type Page, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
+import { OPEN_LOG_CARD } from "@shared/logActions";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT } from "./mockProvider";
-import { promptInput } from "./prompt";
+import { opened, recordOpens } from "./openedAddresses";
+import { windowShot } from "./pictures";
 import { expectNoCard, showCard } from "./stack";
 import { seedRunLog } from "./transcriptFixtures";
 import { focusOn, pressKey } from "./windowKeys";
+import { answered, say } from "./windowWords";
 
 /**
  * The captain's ask that log links be made for them: their words open the log
@@ -32,39 +34,8 @@ test.afterEach(async () => {
   for (const app of apps.splice(0).reverse()) await app.close().catch(() => {});
 });
 
-const CARD = "Open the log on this device";
+const CARD = OPEN_LOG_CARD.title;
 const PASS = /#open=([A-Za-z0-9_-]{32})$/;
-
-async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
-  const input = promptInput(app.page);
-  await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
-  await input.press("Enter");
-  await expect(input).toHaveValue("", { timeout: 60_000 });
-}
-
-/** The first mate's turn on words that said `text` has ended, so any act it made has landed. */
-async function answered(home: LaunchedApp, text: string) {
-  await expect
-    .poll(
-      async () => {
-        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
-        return (turn?.you ?? "").includes(text) && turn?.reply?.text === MOCK_FM_DONE_TEXT;
-      },
-      { timeout: 60_000 },
-    )
-    .toBe(true);
-}
-
-const recordOpens = (launched: LaunchedApp) =>
-  launched.app.evaluate(({ shell }) => {
-    const recorded: string[] = [];
-    (globalThis as { __fmOpened?: string[] }).__fmOpened = recorded;
-    shell.openExternal = async (url: string) => {
-      recorded.push(url);
-    };
-  });
-const opened = (launched: LaunchedApp) =>
-  launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
 
 const links = (home: LaunchedApp) =>
   home.page.evaluate(async () =>
@@ -182,11 +153,13 @@ test("words open the log in the browser of the computer they came from, one pres
     expect(await opened(studio)).toHaveLength(1);
     await showCard(home.page, CARD);
     await expect(cardBody(home.page, CARD).getByText("read-only link")).toBeVisible();
-    if (process.env.INFINITARY_TASK_EVIDENCE_DIR)
-      await home.page.screenshot({
-        path: join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "open-log-card.png"),
-      });
-    const press = home.page.getByRole("button", { name: "Open the log", exact: true });
+    if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
+      await windowShot(
+        home.page,
+        join(process.env.INFINITARY_TASK_EVIDENCE_DIR, "open-log-card.png"),
+      );
+    }
+    const press = home.page.getByRole("button", { name: OPEN_LOG_CARD.label, exact: true });
     await focusOn(press);
     await pressKey(press, "Enter");
     await expect.poll(() => opened(home), { timeout: 30_000 }).toHaveLength(1);

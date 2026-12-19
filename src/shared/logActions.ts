@@ -2,6 +2,14 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { LogLinksView } from "./logLinks";
 
+/** The words of the card whose one press opens the log. */
+export const OPEN_LOG_CARD = {
+  // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
+  title: "Open the log on this device",
+  // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
+  label: "Open the log",
+};
+
 /**
  * Opening the log page (docs/web-view.md, "The log page") on the captain's
  * words or press. The line never takes or answers a link: the browser that
@@ -35,16 +43,14 @@ export const logLines = {
         );
       return {
         cardId: "app-open-log",
-        // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
-        title: "Open the log on this device",
+        title: OPEN_LOG_CARD.title,
         paragraphs: [
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           "Press Open the log on the device you want to read it on. It opens in that device's browser, with your conversation and this computer's log.",
           // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
           "That browser keeps its own read-only link, which you can end in Settings → Integrations → Log links.",
         ],
-        // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
-        label: "Open the log",
+        label: OPEN_LOG_CARD.label,
         // i18n-exempt: words only this fork has, which stay English (docs/i18n.md, "Translating")
         decline: "Not now",
         opensLog: typeof value.on === "string" ? { on: value.on } : {},

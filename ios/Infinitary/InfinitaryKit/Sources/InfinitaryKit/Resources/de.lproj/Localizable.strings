@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.";
 "settingsLogPageOffline" = "Offline";
 "settingsLogPageOlder" = "Ältere Einträge anzeigen";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Unterhaltung";
 "settingsLogPageTabHost" = "Host-Log";
 "settingsLogPageTiming" = "Zeitzeilen anzeigen";

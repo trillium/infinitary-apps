@@ -1116,12 +1116,7 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
-  const { logLinks, logPasses, logDevices } = startHomeLog({
-    dataDir: paths.userData,
-    page: () => host.webViewPage?.() ?? null,
-    devices: { list: () => devices.list(), homeName },
-    hostOps: supervisor.hostOps,
-  });
+  const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
   // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
@@ -1324,15 +1319,13 @@ export async function createServices(
     personal,
     pluginInstaller,
     panelMounts,
-    logs: { passes: logPasses, devices: logDevices },
+    logs,
     projectSetups,
     projectChanges,
   });
   firstmateForSeat = firstmate;
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
-  homePersonal.attachFirstmate((wake) => {
-    firstmate.notifyOp(wake, "agent");
-  });
+  homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
   homeDevices.cardAdds.attach((wake) => firstmate.notifyOp(wake, "agent"));
   const observeFseventsd = startHomeFseventsd({
     homeName,
@@ -1746,8 +1739,7 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
-    logLinks,
-    logPasses,
+    logs,
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

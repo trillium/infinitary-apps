@@ -89,47 +89,44 @@ function targetOf(
   place: WordsPassed["place"],
   devices: LogDevices,
 ): { id: string; name: string; phone?: true } {
-  const home = { id: LOCAL_CLIENT, name: devices.homeName() };
+  const home: ScreenDevice = { id: LOCAL_CLIENT, name: devices.homeName() };
   if (on === undefined) {
     if (place?.phone) return { id: "", name: place.name, phone: true };
     return place?.deviceId ? { id: place.deviceId, name: place.name } : home;
   }
-  const screen = resolveScreen(on, devices.list(), devices.homeName());
+  const screen = resolveScreen(on, devices.list(), home.name);
   // A web view's page is a window of this home in some browser, not a device with one of its own.
   if (screen.forwardTo) throw new UnknownScreen(WINDOW_RUN_WORDS.noScreen(on));
   const { deviceId, name } = screen.device;
-  if (deviceId === LOCAL_CLIENT) return home;
-  const device = devices.list().find((one) => one.id === deviceId);
-  return {
-    id: deviceId,
-    name,
-    ...(!device || isPhoneSystem(device.system) ? { phone: true as const } : {}),
-  };
+  const device = [home, ...devices.list()].find((one) => one.id === deviceId);
+  // `iphone` with none paired names no device, and is still a phone.
+  if (!device || isPhoneSystem(device.system)) return { id: deviceId, name, phone: true };
+  return { id: deviceId, name: device.name };
 }
 
 /** The log's links and passes at this computer, with Open the log's press answered: the pressing device's own address, for the view that pressed alone. */
-export function startHomeLog({
-  dataDir,
-  page,
-  devices,
-  hostOps,
-}: {
-  dataDir: string;
-  /** Where the web view serves the page now, or null while it is off. */
-  page: () => string | null;
-  devices: LogDevices;
-  hostOps: { setLogPage(handler: LogPageHandler): void };
+export function startHomeLog(options: {
+  paths: { userData: string };
+  host: { webViewPage?: () => string | null };
+  devices: Pick<LogDevices, "list">;
+  homeName: LogDevices["homeName"];
+  supervisor: { hostOps: { setLogPage(handler: LogPageHandler): void } };
 }) {
-  const logLinks = new LogLinkStore(dataDir);
-  const logPasses = new LogPasses({ links: logLinks, page });
-  hostOps.setLogPage({
+  /** Where the web view serves the page now, or null while it is off. */
+  const page = () => options.host.webViewPage?.() ?? null;
+  const devices: LogDevices = { list: () => options.devices.list(), homeName: options.homeName };
+  const links = new LogLinkStore(options.paths.userData);
+  const passes = new LogPasses({ links, page });
+  options.supervisor.hostOps.setLogPage({
     check: () => {
       if (page() === null) throw new Error(m.settingsLogLinksWebViewOff());
     },
-    open: () => logPasses.make(pressingDevice(devices))?.address,
+    open: () => passes.make(pressingDevice(devices))?.address,
   });
-  return { logLinks, logPasses, logDevices: devices };
+  return { links, passes, devices };
 }
+
+export type HomeLog = ReturnType<typeof startHomeLog>;
 
 /** The card whose button opens the log on the device that presses it. It holds no address: the press is answered with one. */
 export function openLogCard(

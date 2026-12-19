@@ -1,4 +1,5 @@
 import type { GatherCardsInput } from "@shared/cardPages";
+import { OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import type {
   CardAnswer,
   DropTaskReview,
@@ -273,8 +274,8 @@ export class HostOps {
   }
 
   /** Refuses a press of Open the log while the web view serves no page, before the press closes its card. */
-  checkLogPage(): void {
-    this.logPage?.check();
+  checkLogPress(effect: { op: string; arg?: string }): void {
+    if (effect.op === OPEN_CARD_PAGE_OP && effect.arg === LOG_PAGE_CARD_ARG) this.logPage?.check();
   }
 
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */

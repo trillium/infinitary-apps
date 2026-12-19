@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "此次執行不寫日誌檔。它的輸出會進入啟動它的終端機，或系統的服務日誌。";
 "settingsLogPageOffline" = "離線";
 "settingsLogPageOlder" = "顯示較早的項目";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "對話";
 "settingsLogPageTabHost" = "主機日誌";
 "settingsLogPageTiming" = "顯示計時行";

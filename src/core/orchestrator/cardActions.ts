@@ -2,7 +2,6 @@ import { randomUUID } from "node:crypto";
 import { attachmentWords } from "@shared/attachments";
 import { replyWithSettings } from "@shared/cardAnswerLines";
 import { type CardNote, cardNotesSchema, noteTexts } from "@shared/cardNotes";
-import { OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import {
   anythingElseOf,
   CARD_ANSWERS_MAX_BYTES,
@@ -34,7 +33,6 @@ import * as m from "@shared/i18n/messages.generated";
 import { notAllowedAsks, unreadableRowAnswers } from "@shared/integrations";
 import type { InvokeRequest } from "@shared/ipc";
 import { VALIDATION_GAPS_FIELD } from "@shared/liveValidation";
-import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { heldMerges } from "@shared/mergeHeld";
 import { isTurnReferencedFile, type TurnFile } from "@shared/pictureSets";
 import { unknownOpenCardRefusal } from "@shared/refusalList";
@@ -542,12 +540,7 @@ export class CardActions {
         throw new CardChoiceUnavailableError("undeclared");
       this.core.hostOps.checkFseventsdOff(card.id);
     }
-    if (
-      chosen.effect?.kind === "host" &&
-      chosen.effect.op === OPEN_CARD_PAGE_OP &&
-      chosen.effect.arg === LOG_PAGE_CARD_ARG
-    )
-      this.core.hostOps.checkLogPage();
+    if (chosen.effect?.kind === "host") this.core.hostOps.checkLogPress(chosen.effect);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;

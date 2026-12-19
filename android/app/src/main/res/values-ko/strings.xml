@@ -5955,6 +5955,7 @@
     <string name="settingsLogPageNoFile">이 실행은 로그 파일을 쓰지 않습니다. 출력은 시작한 터미널이나 시스템의 서비스 로그로 갑니다.</string>
     <string name="settingsLogPageOffline">오프라인</string>
     <string name="settingsLogPageOlder">이전 항목 보기</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">대화</string>
     <string name="settingsLogPageTabHost">호스트 로그</string>
     <string name="settingsLogPageTiming">타이밍 줄 표시</string>

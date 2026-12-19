@@ -6552,6 +6552,7 @@
     <string name="settingsLogPageNoFile">Этот запуск не пишет файл лога. Его вывод идёт в терминал, который его запустил, или в служебный лог системы.</string>
     <string name="settingsLogPageOffline">Не в сети</string>
     <string name="settingsLogPageOlder">Показать более ранние записи</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Разговор</string>
     <string name="settingsLogPageTabHost">Лог хоста</string>
     <string name="settingsLogPageTiming">Показать строки времени</string>

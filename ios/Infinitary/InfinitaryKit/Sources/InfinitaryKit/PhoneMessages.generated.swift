@@ -5560,6 +5560,7 @@ public enum PhoneMessages {
     public static func `settingsLogPageNoFile`() -> String { PhoneWords.format("settingsLogPageNoFile", []) }
     public static func `settingsLogPageOffline`() -> String { PhoneWords.format("settingsLogPageOffline", []) }
     public static func `settingsLogPageOlder`() -> String { PhoneWords.format("settingsLogPageOlder", []) }
+    public static func `settingsLogPagePassUsed`() -> String { PhoneWords.format("settingsLogPagePassUsed", []) }
     public static func `settingsLogPageTabConversation`() -> String { PhoneWords.format("settingsLogPageTabConversation", []) }
     public static func `settingsLogPageTabHost`() -> String { PhoneWords.format("settingsLogPageTabHost", []) }
     public static func `settingsLogPageTiming`() -> String { PhoneWords.format("settingsLogPageTiming", []) }
@@ -13007,6 +13008,7 @@ extension PhoneWords {
         "settingsLogPageNoFile": [],
         "settingsLogPageOffline": [],
         "settingsLogPageOlder": [],
+        "settingsLogPagePassUsed": [],
         "settingsLogPageTabConversation": [],
         "settingsLogPageTabHost": [],
         "settingsLogPageTiming": [],

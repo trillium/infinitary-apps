@@ -5955,6 +5955,7 @@
     <string name="settingsLogPageNoFile">Lần chạy này không ghi tệp nhật ký. Đầu ra của nó đi tới terminal đã khởi động nó hoặc tới nhật ký dịch vụ của hệ thống.</string>
     <string name="settingsLogPageOffline">Ngoại tuyến</string>
     <string name="settingsLogPageOlder">Hiện các mục cũ hơn</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Cuộc trò chuyện</string>
     <string name="settingsLogPageTabHost">Nhật ký máy chủ</string>
     <string name="settingsLogPageTiming">Hiện các dòng thời gian</string>

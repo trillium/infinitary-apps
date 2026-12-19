@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。";
 "settingsLogPageOffline" = "オフライン";
 "settingsLogPageOlder" = "古い項目を表示";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "会話";
 "settingsLogPageTabHost" = "ホストログ";
 "settingsLogPageTiming" = "タイミング行を表示";

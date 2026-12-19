@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "此次运行不写日志文件。它的输出会进入启动它的终端，或系统的服务日志。";
 "settingsLogPageOffline" = "离线";
 "settingsLogPageOlder" = "显示更早的条目";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "对话";
 "settingsLogPageTabHost" = "主机日志";
 "settingsLogPageTiming" = "显示计时行";

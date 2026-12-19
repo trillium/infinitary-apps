@@ -6353,6 +6353,7 @@
     <string name="settingsLogPageNoFile">Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.</string>
     <string name="settingsLogPageOffline">Sin conexión</string>
     <string name="settingsLogPageOlder">Mostrar entradas anteriores</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">Conversación</string>
     <string name="settingsLogPageTabHost">Log del equipo</string>
     <string name="settingsLogPageTiming">Mostrar líneas de tiempo</string>

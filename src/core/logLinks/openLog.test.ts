@@ -40,10 +40,11 @@ const passOf = (effect: unknown) =>
 function home(page: { at: string | null } = { at: "desk:47624" }) {
   const h = setup(fakeCrewmate());
   const log = startHomeLog({
-    dataDir: scratchDir("open-log-"),
-    page: () => page.at,
+    paths: { userData: scratchDir("open-log-") },
+    host: { webViewPage: () => page.at },
     devices,
-    hostOps: h.supervisor.hostOps,
+    homeName: devices.homeName,
+    supervisor: h.supervisor,
   });
   const asked: { deviceId: string; effect: ShellEffect | null }[] = [];
   const filed: { title: string }[] = [];
@@ -51,14 +52,14 @@ function home(page: { at: string | null } = { at: "desk:47624" }) {
   const window = { answer: { ran: true, message: "ran" }, loads: true };
   const openWindow = (async (device, effect) => {
     asked.push({ deviceId: device.deviceId, effect });
-    if (window.answer.ran && window.loads) log.logPasses.swap(passOf(effect));
+    if (window.answer.ran && window.loads) log.passes.swap(passOf(effect));
     return window.answer;
   }) as OpenWindow;
   const open = (on: string | undefined, place?: WordsPassed["place"]) =>
     openLogOnWords(
       {
         openWindow,
-        passes: log.logPasses,
+        passes: log.passes,
         devices,
         tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
         broadcast: () => {},
@@ -66,7 +67,7 @@ function home(page: { at: string | null } = { at: "desk:47624" }) {
       on,
       words(place),
     );
-  const names = () => log.logLinks.view().links.map((link) => link.name);
+  const names = () => log.links.view().links.map((link) => link.name);
   return { h, log, page, asked, filed, window, open, names };
 }
 
@@ -113,11 +114,11 @@ describe("openLogOnWords", () => {
   it("replaces the link the same computer had, and leaves another's", async () => {
     const { log, names, open } = home();
     await open("macbook");
-    const first = log.logLinks.view().links[0]?.id;
+    const first = log.links.view().links[0]?.id;
     await open("studio");
     await open("macbook");
     expect(names().sort()).toEqual(["MacBook", "Studio"]);
-    expect(log.logLinks.view().links.map((link) => link.id)).not.toContain(first);
+    expect(log.links.view().links.map((link) => link.id)).not.toContain(first);
   });
 
   it.each([
@@ -143,7 +144,7 @@ describe("openLogOnWords", () => {
       opened: false,
       message: expect.stringContaining("no browser there loaded the page"),
     });
-    expect(log.logPasses.swap(passOf(asked[0]?.effect))).toBeNull();
+    expect(log.passes.swap(passOf(asked[0]?.effect))).toBeNull();
     expect(names()).toEqual([]);
     expect(filed).toEqual([]);
   });
@@ -155,7 +156,7 @@ describe("openLogOnWords", () => {
       opened: false,
       message: "Infinitary is not open on MacBook.",
     });
-    expect(log.logPasses.swap(passOf(asked[0]?.effect))).toBeNull();
+    expect(log.passes.swap(passOf(asked[0]?.effect))).toBeNull();
   });
 
   it("refuses a name no connected device has, and a browser, which is no device", async () => {
@@ -180,7 +181,7 @@ describe("the card's Open the log", () => {
     });
     const pass = passOf(pressed.effect);
     expect(pass).toHaveLength(32);
-    const key = log.logPasses.swap(pass)?.key ?? "";
+    const key = log.passes.swap(pass)?.key ?? "";
     expect(names()).toEqual(["iPhone"]);
     await new Promise((turned) => setImmediate(turned));
     h.supervisor.cards.flushBroadcast();

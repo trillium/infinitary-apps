@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "Cette exécution n'écrit aucun fichier de journal. Sa sortie va au terminal qui l'a lancée ou au journal de service du système.";
 "settingsLogPageOffline" = "Hors ligne";
 "settingsLogPageOlder" = "Afficher les entrées plus anciennes";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversation";
 "settingsLogPageTabHost" = "Journal de l'hôte";
 "settingsLogPageTiming" = "Afficher les lignes de minutage";

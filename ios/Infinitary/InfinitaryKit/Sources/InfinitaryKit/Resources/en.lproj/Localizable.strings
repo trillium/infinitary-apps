@@ -5356,6 +5356,7 @@
 "settingsLogPageNoFile" = "This run writes no log file. Its output goes to the terminal that started it or to the system's service log.";
 "settingsLogPageOffline" = "Offline";
 "settingsLogPageOlder" = "Show older entries";
+"settingsLogPagePassUsed" = "This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.";
 "settingsLogPageTabConversation" = "Conversation";
 "settingsLogPageTabHost" = "Host log";
 "settingsLogPageTiming" = "Show timing lines";

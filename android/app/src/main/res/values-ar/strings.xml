@@ -6950,6 +6950,7 @@
     <string name="settingsLogPageNoFile">هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.</string>
     <string name="settingsLogPageOffline">غير متصل</string>
     <string name="settingsLogPageOlder">عرض الإدخالات الأقدم</string>
+    <string name="settingsLogPagePassUsed">This page opens once for each ask. Ask your first mate to open the log again, or make a log link under Settings → Integrations → Log links.</string>
     <string name="settingsLogPageTabConversation">المحادثة</string>
     <string name="settingsLogPageTabHost">سجل التشغيل المضيف</string>
     <string name="settingsLogPageTiming">عرض أسطر التوقيت</string>

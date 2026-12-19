@@ -332,7 +332,7 @@ describe("app_change on the captain's words", () => {
       evidence: "close it",
       from: "turn",
     });
-    expect(answer).toContain("only the captain's click does");
+    expect(answer).toContain("press it with card-press");
   });
 
   it("takes an act back by putting the replaced value back, not by flipping the current one", async () => {

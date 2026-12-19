@@ -14,7 +14,8 @@ import {
   providerSignInNote,
 } from "@shared/providers";
 import type React from "react";
-import { Fragment, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
 import { useFirstMatePlace } from "../devices/useFirstMatePlace";
@@ -189,6 +190,20 @@ export function ProviderChips({
   custom,
 }: ProviderChipsProps) {
   const [customOpen, setCustomOpen] = useState(false);
+  // The first mate's words asking to enter a custom connection (`settingsItem`
+  // "custom-connection"): this computer's form opens, once, in one list.
+  const customArrival = useShellStore(
+    (s) =>
+      place === "here" &&
+      s.settingsItem?.section === "subscriptions" &&
+      s.settingsItem.item === "custom-connection",
+  );
+  useEffect(() => {
+    if (!customArrival) return;
+    if (useShellStore.getState().settingsItem?.item !== "custom-connection") return;
+    useShellStore.getState().clearSettingsItem();
+    setCustomOpen(true);
+  }, [customArrival]);
   const home = useFirstMatePlace();
   const groups = groupProviders(providers);
   const connected = new Map<string, AccountView>();

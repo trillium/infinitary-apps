@@ -2497,9 +2497,12 @@
     <string name="feedComputerWorkOn">%1$s can take work again.%2$s</string>
     <string name="feedConnectorAllowedEverything">Allowed %1$s to do everything, kinds added later included</string>
     <string name="feedConnectorAllowedKinds">Allowed %2$s to press %1$s</string>
+    <string name="feedConnectorEverythingOff">Ended Allow everything for %1$s; its own ticks count again</string>
+    <string name="feedConnectorGave">Gave %2$s: %1$s</string>
+    <string name="feedConnectorGaveTook">Gave %3$s: %1$s. Took from it: %2$s</string>
+    <string name="feedConnectorTook">Took from %2$s: %1$s</string>
     <string name="feedContainerFinished">Done: everything under it is finished</string>
     <string name="feedContainerStopped">Stopped: nothing under it went ahead</string>
-    <string name="feedCrewActionsAskFirst">Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review</string>
     <string name="feedCrewMemoryHeld">Slowed %1$s: memory limit reached</string>
     <string name="feedCrewMemoryHeldAny">Slowed this task\'s programs: memory limit reached</string>
     <string name="feedCrewMemoryRefused">Refused more memory to %1$s: memory limit reached</string>
@@ -5884,7 +5887,6 @@
     <string name="settingsClaudePolicyCrew">Claude crewmates</string>
     <string name="settingsClaudePolicyCrewAskFirst">They work in Claude Code\'s ask-first mode, because the policy turns off both permission bypass and auto mode. Reads and edits inside the working copy run; every other action runs only after your yes on a card, whatever your Crew actions setting.</string>
     <string name="settingsClaudePolicyCrewAuto">They work in Claude Code\'s auto mode, because the policy turns off permission bypass. Claude Code\'s own reviewer checks each action in place of Infinitary\'s, and an action it holds runs only after your yes on a card.</string>
-    <string name="settingsClaudePolicyCrewStopped">They cannot run commands or edit files, because the policy turns off both permission bypass and auto mode. Ask its administrator to allow one of them, or choose a model that is not Claude.</string>
     <string name="settingsClaudePolicyFirstMate">Claude first mate</string>
     <string name="settingsClaudePolicyFirstMateStopped">Its tools are refused, because the policy also accepts only its own permission rules. Ask its administrator to allow auto mode, or choose a model that is not Claude.</string>
     <string name="settingsClaudePolicyHeading">Claude Code policy</string>
@@ -5966,6 +5968,7 @@
     <string name="settingsConnectorCardTitle">Allow %1$s to use Infinitary?</string>
     <string name="settingsConnectorClientOf">Client of %1$s: sees and presses every open card of that project\'s tasks at once, marked From %2$s. Presses no consents.</string>
     <string name="settingsConnectorEverything">Allow everything</string>
+    <string name="settingsConnectorEverythingCovered">Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.</string>
     <string name="settingsConnectorEverythingNote">Allow everything lets %1$s, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.</string>
     <string name="settingsConnectorGrants">May press: %1$s</string>
     <string name="settingsConnectorIntro">Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.</string>
@@ -6745,6 +6748,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Listening at %1$s. A page only watches.</string>
     <string name="settingsGeneralWebViewNoTailnet">This computer has no Tailscale address, so only this computer can open it.</string>
     <string name="settingsGeneralWebViewProblem">The web view did not start: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Your panels</string>
     <string name="settingsGeneralYourPanelsOn">The panels your first mate built for you and the ones you added. Off takes them all down until you turn them back on.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Turned off after the app closed twice just after starting. Turn them back on when you are ready.</string>
@@ -7048,8 +7053,6 @@
     <string name="settingsLevelsAlwaysUseLabel">Try %1$s first</string>
     <string name="settingsLevelsAlwaysUseNote">When you don’t name a model for the task, Infinitary tries pinned models before choosing by level.</string>
     <string name="settingsLevelsBoardHint">Drag a model to another level to move it. Hold %1$s as you drop to use it at both. Or choose it to pick its levels.</string>
-    <string name="settingsLevelsCrewActionsHint">Crew actions is %1$s, so only Claude models take crew work. The dashed models stay placed but are not used.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Not used for crew work while Crew actions is %1$s: only Claude runs crewmates outside Full access.</string>
     <string name="settingsLevelsDefaultReasoning">Default reasoning · %1$s</string>
     <string name="settingsLevelsDropAlready">Already takes %1$s</string>
     <string name="settingsLevelsDropAlso">Also use for %1$s</string>

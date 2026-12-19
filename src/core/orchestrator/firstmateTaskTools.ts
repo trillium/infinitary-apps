@@ -778,8 +778,12 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           ...(cited.direction ? { direction: cited.direction } : {}),
         };
         host.asks.attach(record.id, "update_task", undefined, "tie");
+        const origin = from?.startsWith("d:")
+          ? undefined
+          : supervisor.overrides.originOfCited(record.id, input.from, host.turn.throughs?.() ?? []);
         const declared = supervisor.overrides.declareOverride(record.id, {
           ...said,
+          ...(origin ? { origin } : {}),
           holds: input.holds,
           until: input.until,
         });

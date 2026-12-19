@@ -52,3 +52,14 @@ export const KIND_MESSAGE = {
   install: "settingsConnectorKindInstall",
   stop: "settingsConnectorKindStop",
 } as const satisfies Record<ConsentKind, string>;
+
+/** The catalog message that words each ability, by name, for a saved fact that lists them (`saidList`). */
+export const ABILITY_MESSAGE = {
+  read: "settingsConnectorAbilityRead",
+  notes: "settingsConnectorAbilityNotes",
+  talk: "settingsConnectorAbilityTalk",
+  answer: "settingsConnectorAbilityAnswer",
+  run: "settingsConnectorAbilityRun",
+  screens: "settingsConnectorAbilityScreens",
+  commands: "settingsConnectorAbilityCommands",
+} as const satisfies Record<ConnectorAbility, string>;

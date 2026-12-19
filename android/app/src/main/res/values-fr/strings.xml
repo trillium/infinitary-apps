@@ -2581,9 +2581,12 @@
     <string name="feedComputerWorkOn">%1$s peut de nouveau prendre du travail.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s autorisé à tout faire, y compris les types ajoutés plus tard</string>
     <string name="feedConnectorAllowedKinds">%2$s autorisé à appuyer sur %1$s</string>
+    <string name="feedConnectorEverythingOff">Tout autoriser terminé pour %1$s ; ses propres cases comptent de nouveau</string>
+    <string name="feedConnectorGave">%2$s a reçu : %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s a reçu : %1$s. Retiré : %2$s</string>
+    <string name="feedConnectorTook">%2$s a perdu : %1$s</string>
     <string name="feedContainerFinished">Terminée : tout ce qu’elle contient est fini</string>
     <string name="feedContainerStopped">Arrêtée : rien de ce qu’elle contient n’a abouti</string>
-    <string name="feedCrewActionsAskFirst">« Actions de l’équipage » est réglé sur « Demander d’abord » : cet équipier ne peut ni exécuter de commandes ni modifier de fichiers tant que « Actions de l’équipage » n’est pas réglé sur « Accès complet » ou « Revue automatique »</string>
     <string name="feedCrewMemoryHeld">%1$s ralenti : limite de mémoire atteinte</string>
     <string name="feedCrewMemoryHeldAny">Programmes de cette tâche ralentis : limite de mémoire atteinte</string>
     <string name="feedCrewMemoryRefused">Plus de mémoire refusée à %1$s : limite de mémoire atteinte</string>
@@ -6089,7 +6092,6 @@
     <string name="settingsClaudePolicyCrew">Équipiers Claude</string>
     <string name="settingsClaudePolicyCrewAskFirst">Ils travaillent dans le mode « demander d’abord » de Claude Code, car la politique désactive à la fois le contournement des autorisations et le mode automatique. Les lectures et les modifications dans la copie de travail s’exécutent ; toute autre action ne s’exécute qu’après votre oui sur une carte, quel que soit votre réglage Actions de l’équipage.</string>
     <string name="settingsClaudePolicyCrewAuto">Ils travaillent dans le mode automatique de Claude Code, car la politique désactive le contournement des autorisations. Le propre vérificateur de Claude Code contrôle chaque action à la place de celui d’Infinitary, et une action qu’il retient ne s’exécute qu’après votre oui sur une carte.</string>
-    <string name="settingsClaudePolicyCrewStopped">Ils ne peuvent ni exécuter de commandes ni modifier de fichiers, car la politique désactive à la fois le contournement des autorisations et le mode automatique. Demandez à son administrateur d’autoriser l’un des deux, ou choisissez un modèle qui n’est pas Claude.</string>
     <string name="settingsClaudePolicyFirstMate">Second sur Claude</string>
     <string name="settingsClaudePolicyFirstMateStopped">Ses outils sont refusés, car la politique n’accepte en outre que ses propres règles d’autorisation. Demandez à son administrateur d’autoriser le mode automatique, ou choisissez un modèle qui n’est pas Claude.</string>
     <string name="settingsClaudePolicyHeading">Politique Claude Code</string>
@@ -6171,6 +6173,7 @@
     <string name="settingsConnectorCardTitle">Autoriser %1$s à utiliser Infinitary ?</string>
     <string name="settingsConnectorClientOf">Client de %1$s : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De %2$s. N\'appuie sur aucun consentement.</string>
     <string name="settingsConnectorEverything">Tout autoriser</string>
+    <string name="settingsConnectorEverythingCovered">En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.</string>
     <string name="settingsConnectorEverythingNote">Tout autoriser permet à %1$s, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.</string>
     <string name="settingsConnectorGrants">Peut appuyer sur : %1$s</string>
     <string name="settingsConnectorIntro">Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n\'appuie sur un consentement que s\'il est coché.</string>
@@ -6966,6 +6969,8 @@
     <string name="settingsGeneralWebViewListeningWatch">À l’écoute sur %1$s. Une page ne fait que regarder.</string>
     <string name="settingsGeneralWebViewNoTailnet">Cet ordinateur n’a pas d’adresse Tailscale : lui seul peut l’ouvrir.</string>
     <string name="settingsGeneralWebViewProblem">La vue web n’a pas démarré : %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Vos panneaux</string>
     <string name="settingsGeneralYourPanelsOn">Les panneaux que votre second a créés pour vous et ceux que vous avez ajoutés. Désactivé, ils sont tous retirés jusqu’à ce que vous les réactiviez.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Désactivés car l’app s’est fermée deux fois juste après son démarrage. Réactivez-les quand vous le souhaitez.</string>
@@ -7277,8 +7282,6 @@
     <string name="settingsLevelsAlwaysUseLabel">Essayer %1$s en priorité</string>
     <string name="settingsLevelsAlwaysUseNote">Sans modèle indiqué pour la tâche, Infinitary essaie les modèles épinglés avant de choisir par niveau.</string>
     <string name="settingsLevelsBoardHint">Faites glisser un modèle vers un autre niveau pour le déplacer. Maintenez %1$s en le déposant pour l’utiliser dans les deux. Ou choisissez-le pour sélectionner ses niveaux.</string>
-    <string name="settingsLevelsCrewActionsHint">« Actions de l’équipage » est réglé sur « %1$s » : seuls les modèles Claude prennent le travail de l’équipage. Les modèles en pointillés restent placés mais ne sont pas utilisés.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Pas utilisé pour le travail de l’équipage tant que « Actions de l’équipage » est réglé sur « %1$s » : hors « Accès complet », seul Claude fait tourner les équipiers.</string>
     <string name="settingsLevelsDefaultReasoning">Raisonnement par défaut · %1$s</string>
     <string name="settingsLevelsDropAlready">Prend déjà en charge %1$s</string>
     <string name="settingsLevelsDropAlso">Utiliser aussi pour %1$s</string>

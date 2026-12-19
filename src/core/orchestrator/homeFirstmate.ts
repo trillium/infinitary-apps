@@ -72,6 +72,7 @@ export function startHomeFirstmate({
   inbox,
   ticker,
   settings,
+  connectorHolds,
   onCaptainTurnAccepted,
   sayOnCall,
   forges,
@@ -128,6 +129,8 @@ export function startHomeFirstmate({
   inbox: InboxStore;
   ticker: Pick<Ticker, "now">;
   settings: SettingsStore;
+  /** Whether a connected program holds a consent's tick, for the captain's words that came through it. */
+  connectorHolds: (service: string, kind: string) => boolean;
   /** Late-bound: the first launch is built after the first mate. */
   onCaptainTurnAccepted: () => void;
   /** Late-bound: calls are built after the first mate (`Calls.say`). */
@@ -308,6 +311,8 @@ export function startHomeFirstmate({
       mounts: () => panelMounts.current(),
     },
     installPlugin: (request) => pluginInstaller.install(request),
+    wordsActOn: () => settings.getWordsActLikeClicks(),
+    connectorHolds,
     proposeProject: (value) => projectSetups.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });

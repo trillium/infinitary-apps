@@ -114,6 +114,79 @@ describe("what a task change re-sends", () => {
   });
 });
 
+// FORK-657: the home's own process froze after a day of heavy runs. A run that
+// started or ended while a round was asking its line changed its task inside
+// that round, and each such change left one more two-second loop behind.
+describe("a task change heard while a round is running", () => {
+  it("leaves one loop, however many heavy runs come and go", async () => {
+    vi.useFakeTimers();
+    let worked = () => {};
+    let runs: LoadRun[] = [];
+    let queued = 20;
+    let sent = 0;
+    const asked: (string | null)[] = [];
+    const run: LoadRun = {
+      id: "9b2f4c1e-6a3d-4e8b-9f17-2c5d8a0e4b61",
+      taskId: "eed0fad6",
+      demand: { cpu: 10, memoryBytes: 2 * 1024 ** 3 },
+      state: "running",
+      ahead: 0,
+    };
+    const feed = new ComputerResourceFeed({
+      resources: {
+        read: () => ({ status: "unknown", reason: "missing" }),
+        refresh: async (computerId) => {
+          asked.push(computerId);
+          return { status: "unknown", reason: "missing" };
+        },
+        sampledAt: () => undefined,
+      },
+      computers: () => [
+        { computerId: null, label: "This computer" },
+        { computerId: "4c1f", label: "Mac mini" },
+      ],
+      onComputers: () => () => {},
+      onWork: (listener) => {
+        worked = listener;
+        return () => {};
+      },
+      onContact: () => () => {},
+      working: () => true,
+      load: () => ({ status: "fresh", runs }),
+      // This computer's line, as `ComputerLoads.refresh(null)` asks it: it
+      // starts the next run or lets one go, and the task record says so at once.
+      refreshLoad: async (computerId) => {
+        if (computerId !== null || queued === 0) return;
+        queued--;
+        runs = runs.length > 0 ? [] : [run];
+        worked();
+      },
+      emit: () => {
+        sent++;
+      },
+      now: () => Date.now(),
+    });
+    try {
+      // The feed's first round is one of the twenty: demand itself can begin with a run's start.
+      await vi.advanceTimersByTimeAsync(0);
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS * 20);
+      expect(queued).toBe(0);
+
+      // A quiet round sends its ages once and each computer's completed reading once.
+      sent = 0;
+      await vi.advanceTimersByTimeAsync(RESOURCE_REFRESH_MS);
+      expect(sent).toBe(3);
+
+      // Twenty-two rounds in all, each reading each computer once.
+      expect(asked.filter((computerId) => computerId === null)).toHaveLength(22);
+      expect(asked.filter((computerId) => computerId === "4c1f")).toHaveLength(22);
+    } finally {
+      feed.dispose();
+      vi.useRealTimers();
+    }
+  });
+});
+
 it("polls disk only while idle and returns to full sampling when work starts", async () => {
   // The disk-watch review keeps idle checks separate from CPU, memory and load demand.
   vi.useFakeTimers();

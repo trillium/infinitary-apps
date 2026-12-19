@@ -2158,9 +2158,12 @@
 "feedComputerWorkOn" = "%1$@ puede volver a aceptar trabajo.%2$@";
 "feedConnectorAllowedEverything" = "Se permitió a %1$@ hacerlo todo, también los tipos que se añadan después";
 "feedConnectorAllowedKinds" = "Se permitió a %2$@ pulsar %1$@";
+"feedConnectorEverythingOff" = "Se terminó Permitir todo para %1$@; sus propias marcas vuelven a contar";
+"feedConnectorGave" = "Se dio a %2$@: %1$@";
+"feedConnectorGaveTook" = "Se dio a %3$@: %1$@. Se le quitó: %2$@";
+"feedConnectorTook" = "Se quitó a %2$@: %1$@";
 "feedContainerFinished" = "Hecho: todo lo que contiene está terminado";
 "feedContainerStopped" = "Detenida: nada de lo que contiene siguió adelante";
-"feedCrewActionsAskFirst" = "«Acciones de la tripulación» está en «Preguntar antes», así que este tripulante no puede ejecutar comandos ni editar archivos hasta que «Acciones de la tripulación» esté en «Acceso total» o «Revisión automática»";
 "feedCrewMemoryHeld" = "%1$@ ralentizado: límite de memoria alcanzado";
 "feedCrewMemoryHeldAny" = "Programas de esta tarea ralentizados: límite de memoria alcanzado";
 "feedCrewMemoryRefused" = "Se negó más memoria a %1$@: límite de memoria alcanzado";
@@ -5061,7 +5064,6 @@
 "settingsClaudePolicyCrew" = "Tripulantes de Claude";
 "settingsClaudePolicyCrewAskFirst" = "Trabajan en el modo de preguntar antes de Claude Code, porque la política desactiva tanto la omisión de permisos como el modo automático. Las lecturas y las ediciones dentro de la copia de trabajo se ejecutan; cualquier otra acción se ejecuta solo después de tu sí en una tarjeta, sea cual sea tu ajuste de Acciones de la tripulación.";
 "settingsClaudePolicyCrewAuto" = "Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción en lugar del de Infinitary, y una acción que retiene se ejecuta solo después de tu sí en una tarjeta.";
-"settingsClaudePolicyCrewStopped" = "No pueden ejecutar comandos ni editar archivos, porque la política desactiva tanto la omisión de permisos como el modo automático. Pide a su administrador que permita uno de ellos, o elige un modelo que no sea Claude.";
 "settingsClaudePolicyFirstMate" = "Primer oficial en Claude";
 "settingsClaudePolicyFirstMateStopped" = "Sus herramientas se rechazan, porque la política además solo acepta sus propias reglas de permisos. Pide a su administrador que permita el modo automático, o elige un modelo que no sea Claude.";
 "settingsClaudePolicyHeading" = "Política de Claude Code";
@@ -5143,6 +5145,7 @@
 "settingsConnectorCardTitle" = "¿Permitir que %1$@ use Infinitary?";
 "settingsConnectorClientOf" = "Cliente de %1$@: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De %2$@. No pulsa consentimientos.";
 "settingsConnectorEverything" = "Permitir todo";
+"settingsConnectorEverythingCovered" = "Al desactivarlo, o al quitar una marca, vuelven tus propias marcas. Mientras está activado, cada marca de abajo cuenta como permitida.";
 "settingsConnectorEverythingNote" = "Permitir todo deja que %1$@, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.";
 "settingsConnectorGrants" = "Puede pulsar: %1$@";
 "settingsConnectorIntro" = "Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo mientras esté marcado.";
@@ -5858,6 +5861,8 @@
 "settingsGeneralWebViewListeningWatch" = "Escuchando en %1$@. Una página solo observa.";
 "settingsGeneralWebViewNoTailnet" = "Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.";
 "settingsGeneralWebViewProblem" = "La vista web no se inició: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Tus paneles";
 "settingsGeneralYourPanelsOn" = "Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.";
 "settingsGeneralYourPanelsSafeMode" = "Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.";
@@ -6129,8 +6134,6 @@
 "settingsLevelsAlwaysUseLabel" = "Probar %1$@ primero";
 "settingsLevelsAlwaysUseNote" = "Si no indicas un modelo para la tarea, Infinitary prueba los modelos fijados antes de elegir por nivel.";
 "settingsLevelsBoardHint" = "Arrastra un modelo a otro nivel para moverlo. Mantén %1$@ al soltarlo para usarlo en ambos. O elígelo para escoger sus niveles.";
-"settingsLevelsCrewActionsHint" = "«Acciones de la tripulación» está en «%1$@», así que solo los modelos de Claude toman el trabajo de la tripulación. Los modelos con línea discontinua siguen ubicados, pero no se usan.";
-"settingsLevelsCrewActionsLeftOut" = "No se usa para el trabajo de la tripulación mientras «Acciones de la tripulación» esté en «%1$@»: fuera de «Acceso total», solo Claude ejecuta a los tripulantes.";
 "settingsLevelsDefaultReasoning" = "Razonamiento predeterminado · %1$@";
 "settingsLevelsDropAlready" = "Ya realiza %1$@";
 "settingsLevelsDropAlso" = "Usar también para %1$@";

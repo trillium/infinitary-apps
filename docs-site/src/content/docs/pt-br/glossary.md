@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "66596510fae22bc4"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -353,7 +353,7 @@ Veja [O que você pode pedir](/pt-br/what-you-can-ask-for/#a-plan-before-buildin
 ### Sites privados {#private-sites}
 
 Sites da rede do seu escritório, da sua casa ou da sua VPN que você listou, para que o navegador de uma tarefa possa abri-los.
-Seu imediato nunca adiciona um por conta própria: ele pergunta a você em um cartão.
+Seu imediato só adiciona um com o seu próprio clique ou as suas próprias palavras; senão, ele pergunta a você em um cartão.
 Veja [O navegador da tripulação](/pt-br/the-crews-browser/#private-sites).
 
 ### Projeto {#project}

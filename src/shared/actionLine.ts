@@ -35,6 +35,15 @@ export type ActionLine = {
    * the first mate asks of a window"). Absent, every one of `fields`.
    */
   sets?: (value: Record<string, unknown>) => string[];
+  /**
+   * The value that takes this act back, from the value it ran with and the
+   * line's value as read before; null when it has none. "Undo that" on the
+   * captain's words runs it (docs/orchestrator-contract.md, "Your words").
+   */
+  reverse?: (
+    value: Record<string, unknown>,
+    before: Record<string, unknown>,
+  ) => Record<string, unknown> | null;
   area:
     | "projects"
     | "appearance"
@@ -157,6 +166,8 @@ export type HandoverOffer = {
   danger?: boolean;
   /** The button that closes the card and does nothing. */
   decline: string;
+  /** What the step leaves undone, said to the first mate, when the page can only open. */
+  note?: string;
   /**
    * The facts its title, paragraphs and buttons were worded from, when they
    * are the app's catalog words: the card keeps them (`cardWordsMark`,
@@ -178,6 +189,10 @@ export type HandoverOffer = {
     | { fromHome: true }
     | { forgeSignInOn: { deviceId: string; host: string } }
     | { remove: string }
+    | { section: string }
+    | { addAccount: string }
+    | { restoreAccountId: string }
+    | Record<string, never>
     | { add: string }
     | { addressForm: true }
     | { addFormCan: "control" | "work" }

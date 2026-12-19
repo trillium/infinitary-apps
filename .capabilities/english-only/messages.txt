@@ -140,6 +140,10 @@ dialogTrailSavedDetail
 dialogTrailSavedWithoutFirstMate
 feedConnectorAllowedEverything
 feedConnectorAllowedKinds
+feedConnectorEverythingOff
+feedConnectorGave
+feedConnectorGaveTook
+feedConnectorTook
 feedModelFreeLimitSpent
 feedProviderRefusedSignIn
 hatsActionBring
@@ -296,6 +300,7 @@ settingsConnectorCardPress
 settingsConnectorCardTitle
 settingsConnectorClientOf
 settingsConnectorEverything
+settingsConnectorEverythingCovered
 settingsConnectorEverythingNote
 settingsConnectorGrants
 settingsConnectorIntro
@@ -357,6 +362,8 @@ settingsGeneralWebViewListeningFull
 settingsGeneralWebViewListeningWatch
 settingsGeneralWebViewNoTailnet
 settingsGeneralWebViewProblem
+settingsGeneralWordsAct
+settingsGeneralWordsActDescription
 settingsIntegrationsCommandCrew
 settingsIntegrationsCommandCrewNote
 settingsKeyboardCursorless

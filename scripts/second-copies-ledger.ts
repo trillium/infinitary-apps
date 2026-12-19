@@ -26,6 +26,7 @@ const SETTINGS_ROWS = "Settings and the channels it reads draw the home's own ro
 const OWN_WIRING = "the home's own wiring hands its own store to the part that serves it, before the shape is built from it";
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
+const WORDS_WINDOW = "an arrival on the captain's words opens the page in the one window they spoke from, which a paired computer's window reaches over the connection";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
@@ -33,6 +34,7 @@ const JOIN_HERE = "a first mate started beside its own computer's work service t
 
 export const LEDGER: Ledger = {
   branches: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/homeMove/joinHere.ts": [stands("link", JOIN_HERE, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
@@ -359,6 +361,7 @@ export const LEDGER: Ledger = {
   },
 
   flags: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 3)],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 10)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],

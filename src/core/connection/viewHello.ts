@@ -1,6 +1,8 @@
 import { type FoldedInto16, hasSince16 } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import {
+  ALLOW_EVERYTHING_CHANGE,
+  ALLOW_EVERYTHING_UNREAD,
   AMBIENT_AWAY,
   AMBIENT_MUSIC,
   AMBIENT_OWN_STYLES,
@@ -205,6 +207,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
     // A service's switch for the press card, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, ASK_ON_REFUSAL_CHANGE) ? [] : [ASK_ON_REFUSAL_UNREAD]),
+    // A service's Allow everything switch, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

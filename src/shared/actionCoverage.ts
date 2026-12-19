@@ -220,7 +220,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:connector:allowed": [
     "consent",
-    "The captain ticks or clears a connected service's abilities and grants in Settings or with their own command, or lets an admin program do it by its connector consent; the first mate has no tool for it",
+    "The captain ticks or clears a connected service's abilities and grants, or turns its Allow everything on or off, in Settings or with their own command, or lets an admin program do it by its connector consent; the first mate has no tool for it",
   ],
   "inf:connector:remove": [
     "consent",
@@ -928,7 +928,7 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:keyboard:record": ["window", "Keyboard settings recording the person's own presses"],
   "inf:window:open": [
     "window",
-    "Does in the window what a connected program's press opens, as the captain's own click would; only that press asks it",
+    "Does in the window what a connected program's press opens, as the captain's own click would; a connected program's press asks it, and so does an arrival on the captain's words",
   ],
   "inf:window:control": ["window", "The window's own minimize, maximize and close buttons"],
   "inf:window:browser-menu": [

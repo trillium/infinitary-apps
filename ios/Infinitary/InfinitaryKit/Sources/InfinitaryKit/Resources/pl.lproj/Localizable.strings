@@ -2158,9 +2158,12 @@
 "feedComputerWorkOn" = "Komputer %1$@ może znów przyjmować pracę.%2$@";
 "feedConnectorAllowedEverything" = "Allowed %1$@ to do everything, kinds added later included";
 "feedConnectorAllowedKinds" = "Allowed %2$@ to press %1$@";
+"feedConnectorEverythingOff" = "Ended Allow everything for %1$@; its own ticks count again";
+"feedConnectorGave" = "Gave %2$@: %1$@";
+"feedConnectorGaveTook" = "Gave %3$@: %1$@. Took from it: %2$@";
+"feedConnectorTook" = "Took from %2$@: %1$@";
 "feedContainerFinished" = "Gotowe: wszystko pod nim ukończono";
 "feedContainerStopped" = "Zatrzymane: nic pod nim nie ruszyło dalej";
-"feedCrewActionsAskFirst" = "Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review";
 "feedCrewMemoryHeld" = "Spowolniono %1$@: osiągnięto limit pamięci";
 "feedCrewMemoryHeldAny" = "Spowolniono programy tego zadania: osiągnięto limit pamięci";
 "feedCrewMemoryRefused" = "Odmówiono %1$@ więcej pamięci: osiągnięto limit pamięci";
@@ -5061,7 +5064,6 @@
 "settingsClaudePolicyCrew" = "Członkowie załogi Claude";
 "settingsClaudePolicyCrewAskFirst" = "Pracują w trybie „najpierw pytaj” Claude Code, ponieważ zasady wyłączają zarówno pomijanie uprawnień, jak i tryb automatyczny. Odczyty i edycje w kopii roboczej są wykonywane; każde inne działanie jest wykonywane dopiero po twojej zgodzie na karcie, niezależnie od ustawienia „Działania załogi”.";
 "settingsClaudePolicyCrewAuto" = "Pracują w trybie automatycznym Claude Code, ponieważ zasady wyłączają pomijanie uprawnień. Każde działanie sprawdza własny recenzent Claude Code zamiast recenzenta Infinitary, a działanie, które wstrzyma, zostanie wykonane dopiero po twojej zgodzie na karcie.";
-"settingsClaudePolicyCrewStopped" = "They cannot run commands or edit files, because the policy turns off both permission bypass and auto mode. Ask its administrator to allow one of them, or choose a model that is not Claude.";
 "settingsClaudePolicyFirstMate" = "Pierwszy oficer Claude";
 "settingsClaudePolicyFirstMateStopped" = "Jego narzędzia są odrzucane, ponieważ zasady dopuszczają też wyłącznie własne reguły uprawnień. Poproś administratora o zezwolenie na tryb automatyczny albo wybierz model inny niż Claude.";
 "settingsClaudePolicyHeading" = "Zasady Claude Code";
@@ -5143,6 +5145,7 @@
 "settingsConnectorCardTitle" = "Allow %1$@ to use Infinitary?";
 "settingsConnectorClientOf" = "Client of %1$@: sees and presses every open card of that project's tasks at once, marked From %2$@. Presses no consents.";
 "settingsConnectorEverything" = "Allow everything";
+"settingsConnectorEverythingCovered" = "Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.";
 "settingsConnectorEverythingNote" = "Allow everything lets %1$@, and every program that connects under that name, press every button, Merge and spending included, and let other programs in, kinds added later too. Clearing a tick in Settings, Integrations ends it.";
 "settingsConnectorGrants" = "May press: %1$@";
 "settingsConnectorIntro" = "Programs you let use Infinitary through its MCP command. Each presses a consent only while it is ticked.";
@@ -5858,6 +5861,8 @@
 "settingsGeneralWebViewListeningWatch" = "Listening at %1$@. A page only watches.";
 "settingsGeneralWebViewNoTailnet" = "This computer has no Tailscale address, so only this computer can open it.";
 "settingsGeneralWebViewProblem" = "The web view did not start: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Twoje panele";
 "settingsGeneralYourPanelsOn" = "Panele zbudowane dla ciebie przez pierwszego oficera oraz te dodane przez ciebie. Wyłączenie chowa je wszystkie, dopóki nie włączysz ich ponownie.";
 "settingsGeneralYourPanelsSafeMode" = "Wyłączone, bo aplikacja dwa razy zamknęła się tuż po uruchomieniu. Włącz je ponownie, gdy uznasz, że to dobry moment.";
@@ -6129,8 +6134,6 @@
 "settingsLevelsAlwaysUseLabel" = "Próbuj najpierw modelu %1$@";
 "settingsLevelsAlwaysUseNote" = "Gdy nie wskażesz modelu dla zadania, Infinitary próbuje przypiętych modeli, zanim wybierze według poziomu.";
 "settingsLevelsBoardHint" = "Przeciągnij model na inny poziom, aby go przenieść. Przytrzymaj %1$@ przy upuszczaniu, aby używać go na obu. Możesz też go wybrać i wskazać jego poziomy.";
-"settingsLevelsCrewActionsHint" = "Crew actions is %1$@, so only Claude models take crew work. The dashed models stay placed but are not used.";
-"settingsLevelsCrewActionsLeftOut" = "Not used for crew work while Crew actions is %1$@: only Claude runs crewmates outside Full access.";
 "settingsLevelsDefaultReasoning" = "Domyślne rozumowanie · %1$@";
 "settingsLevelsDropAlready" = "Już obsługuje: %1$@";
 "settingsLevelsDropAlso" = "Używaj też do: %1$@";

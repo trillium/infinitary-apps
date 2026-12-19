@@ -717,7 +717,6 @@ export async function createServices(
     ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
   };
   const source = () => readSelfSource(sourceLocation);
-  const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     tasks,
@@ -798,7 +797,7 @@ export async function createServices(
     store: personalStore,
     repos,
     knowledge,
-    skillsSourceDir: selfSourceDir,
+    skillsSourceDir: runbookSource,
     enabled: personalPanelsEnabled,
     tasks,
     preferences,
@@ -1280,6 +1279,7 @@ export async function createServices(
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     decisions,
@@ -1320,7 +1320,7 @@ export async function createServices(
     knowledge,
     scheduler,
     keptJobs: placed.keptJobs,
-    selfSourceDir,
+    selfSourceDir: runbookSource,
     source,
     sourceLocation,
     noteCutOff,

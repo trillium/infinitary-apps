@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
+import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
+import { WORDS_SWITCH_ACTIONS } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import type { CoreDispatch } from "../dispatcher";
@@ -54,6 +56,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
+import { arriveOnWords } from "./arriveOnWords";
 import { withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
@@ -62,7 +65,12 @@ import {
   moveTaskAsked,
   writeCancelledLines,
 } from "./cancelledOnCard";
-import { captainWordsIn, heardDirection, OVERRIDE_REFUSED } from "./captainOverrides";
+import {
+  captainWordsIn,
+  citedWordsForAct,
+  heardDirection,
+  OVERRIDE_REFUSED,
+} from "./captainOverrides";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
@@ -971,6 +979,36 @@ export function buildFirstmateTools(
         return appDispatch(channel, args, actor);
       },
       heard: (change) => heardDirection(host.authority(), change, supervisor.overrides),
+      words: (cite, action) =>
+        citedWordsForAct(
+          {
+            ...host.authority(),
+            seq: host.turn.seq,
+            throughs: host.turn.throughs,
+            askId: () =>
+              host.asks.namedAsks().find((id) => host.holdsWords(id)) ?? host.turn.askId?.(),
+            place: host.turn.place,
+          },
+          cite,
+          supervisor.overrides,
+          WORDS_SWITCH_ACTIONS.has(action) || (host.options.wordsActOn?.() ?? true),
+        ),
+      ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
+      wordsSeq: () => host.turn.seq,
+      arrive: (target, offer, facts) =>
+        arriveOnWords(
+          {
+            openWindow: host.options.openWindow,
+            tasks: host.options.tasks,
+            broadcast: host.options.broadcastEvent,
+          },
+          target,
+          offer,
+          facts,
+        ),
+      // The newest act run on their words, read from its saved operation, so
+      // "undo that" survives a new session and a restart.
+      lastWordsAct: () => latestWordsAct(host.options.tasks),
       unheard: (change) =>
         unheardDirectionNotice(
           host.authority(),
@@ -1362,4 +1400,21 @@ function personalizeTitle(params: Record<string, unknown>): string {
 
 function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
+export function latestWordsAct(
+  tasks: Pick<FirstmateToolHost["options"]["tasks"], "list" | "timeline">,
+): { action: ActionName; reverse: Record<string, unknown> | null } | undefined {
+  const newest = tasks
+    .list()
+    .filter((task) => task.kind === "operation")
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 50);
+  for (const row of newest) {
+    const kept = tasks.timeline(row.id).find((event) => event.data?.onWords !== undefined)?.data
+      ?.onWords as { action?: ActionName; reverse?: Record<string, unknown> | null } | undefined;
+    if (kept?.action) return { action: kept.action, reverse: kept.reverse ?? null };
+  }
+  return undefined;
 }

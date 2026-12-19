@@ -2158,9 +2158,12 @@
 "feedComputerWorkOn" = "%1$@ が再び作業を引き受けられるようになりました。%2$@";
 "feedConnectorAllowedEverything" = "%1$@ にすべてを許可しました(あとから追加される種類を含む)";
 "feedConnectorAllowedKinds" = "%2$@ に %1$@ を押すことを許可しました";
+"feedConnectorEverythingOff" = "%1$@ のすべて許可を終了しました。個別のチェックが再び有効です";
+"feedConnectorGave" = "%2$@ に許可しました: %1$@";
+"feedConnectorGaveTook" = "%3$@ に許可しました: %1$@。外したもの: %2$@";
+"feedConnectorTook" = "%2$@ から外しました: %1$@";
 "feedContainerFinished" = "完了：配下の作業はすべて終わりました";
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
-"feedCrewActionsAskFirst" = "「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません";
 "feedCrewMemoryHeld" = "%1$@ を減速：メモリの上限に達しました";
 "feedCrewMemoryHeldAny" = "このタスクのプログラムを減速：メモリの上限に達しました";
 "feedCrewMemoryRefused" = "%1$@ のメモリ追加を拒否：メモリの上限に達しました";
@@ -5061,7 +5064,6 @@
 "settingsClaudePolicyCrew" = "Claude の乗組員";
 "settingsClaudePolicyCrewAskFirst" = "ポリシーが権限のバイパスと自動モードの両方をオフにしているため、Claude Code の先に確認モードで作業します。読み取りと作業コピー内の編集は実行されます。それ以外の操作は、「乗組員の操作」の設定にかかわらず、カードであなたが承認してから実行されます。";
 "settingsClaudePolicyCrewAuto" = "ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Infinitary のレビュアーに代わって Claude Code 自身のレビュアーが各操作を確認し、保留された操作はカードであなたが承認してから実行されます。";
-"settingsClaudePolicyCrewStopped" = "ポリシーが権限のバイパスと自動モードの両方をオフにしているため、コマンドの実行もファイルの編集もできません。管理者にどちらかを許可してもらうか、Claude 以外のモデルを選んでください。";
 "settingsClaudePolicyFirstMate" = "Claude の一等航海士";
 "settingsClaudePolicyFirstMateStopped" = "ポリシーが独自の権限ルールしか受け付けないため、ツールが拒否されます。管理者に自動モードを許可してもらうか、Claude 以外のモデルを選んでください。";
 "settingsClaudePolicyHeading" = "Claude Code のポリシー";
@@ -5143,6 +5145,7 @@
 "settingsConnectorCardTitle" = "%1$@ に Infinitary の使用を許可しますか？";
 "settingsConnectorClientOf" = "%1$@ のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$@ からと表示されます。同意は押しません。";
 "settingsConnectorEverything" = "すべて許可";
+"settingsConnectorEverythingCovered" = "オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。";
 "settingsConnectorEverythingNote" = "すべて許可すると、%1$@ と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。";
 "settingsConnectorGrants" = "押せる同意: %1$@";
 "settingsConnectorIntro" = "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。";
@@ -5858,6 +5861,8 @@
 "settingsGeneralWebViewListeningWatch" = "%1$@で待ち受け中です。ページは見るだけです。";
 "settingsGeneralWebViewNoTailnet" = "このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。";
 "settingsGeneralWebViewProblem" = "Webビューを開始できませんでした: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "あなたのパネル";
 "settingsGeneralYourPanelsOn" = "一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。";
 "settingsGeneralYourPanelsSafeMode" = "起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。";
@@ -6129,8 +6134,6 @@
 "settingsLevelsAlwaysUseLabel" = "%1$@ を優先して試す";
 "settingsLevelsAlwaysUseNote" = "タスクにモデルを指定しない場合、Infinitary はレベルで選ぶ前に固定したモデルを試します。";
 "settingsLevelsBoardHint" = "モデルを別のレベルへドラッグすると移動します。%1$@ を押しながらドロップすると両方で使えます。モデルを選んでレベルを選ぶこともできます。";
-"settingsLevelsCrewActionsHint" = "「乗組員の操作」が「%1$@」のため、乗組員の作業は Claude のモデルだけが引き受けます。破線のモデルは配置されたままですが、使われません。";
-"settingsLevelsCrewActionsLeftOut" = "「乗組員の操作」が「%1$@」の間は乗組員の作業に使われません。「フルアクセス」以外では Claude だけが乗組員を動かします。";
 "settingsLevelsDefaultReasoning" = "標準の推論 · %1$@";
 "settingsLevelsDropAlready" = "すでに%1$@を担当";
 "settingsLevelsDropAlso" = "%1$@にも使う";

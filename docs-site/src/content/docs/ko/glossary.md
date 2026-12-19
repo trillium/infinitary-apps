@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "66596510fae22bc4"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -353,7 +353,7 @@ GitHub, Gmail, MCP 서버처럼 프로젝트 밖에 있는 것과의 연결로, 
 ### 비공개 사이트 {#private-sites}
 
 작업의 브라우저가 열 수 있도록 선장님이 등록한, 사무실, 집, VPN 네트워크에 있는 사이트예요.
-일등항해사는 절대 직접 추가하지 않고, 카드로 선장님께 물어요.
+일등항해사는 선장님이 직접 누르거나 말씀하신 경우에만 추가하고, 그렇지 않으면 카드로 선장님께 물어요.
 [선원들의 브라우저](/ko/the-crews-browser/#private-sites)를 보세요.
 
 ### 프로젝트 {#project}

@@ -89,7 +89,7 @@ source:
   "#plan":
     "0dc05d8fac256c31"
   "#private-sites":
-    "d242df58a8ef70b9"
+    "66596510fae22bc4"
   "#project":
     "7b6ff2df7e14b465"
   "#project-files":
@@ -353,7 +353,7 @@ description: Infinitary 賦予特定意思的詞語，每一個用一兩句話�
 ### 私人網站（Private sites） {#private-sites}
 
 你列出的、位於公司、家中或 VPN 網路上的網站，讓任務的瀏覽器可以打開它們。
-大副絕不會自己新增網站：它會用卡片問你。
+大副只會在你自己點按或說話時才新增網站，否則會用卡片問你。
 請看 [船員的瀏覽器](/zh-hant/the-crews-browser/#private-sites)。
 
 ### 專案（Project） {#project}

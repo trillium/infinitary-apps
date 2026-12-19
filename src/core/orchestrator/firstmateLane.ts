@@ -272,6 +272,7 @@ export class FirstmateLane {
     this.host.delivery.adopt(batch);
     this.host.takeBacks.serving(batch);
     this.host.turn.aboutCardId = aboutCardId;
+    this.host.turn.servedPlace = captainPlace;
     void this.host.runTurn(
       admitted,
       input,

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "one-readings-loop",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Your computers stay connected through a long run of heavy work",
+      "body": "On a computer that had run many heavy runs since Infinitary started, the app sent your computers' readings to every window more and more often. With a web view page open in a sleeping computer or a frozen tab, Infinitary could then use gigabytes of memory and stop answering for minutes, and every computer that runs work dropped out of reach. The readings now go out every two seconds however many heavy runs there were, and a page that stops reading is disconnected and reloads when it is back.",
+      "noPicture": "The fix is that computers stay in reach; no screen looks different.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

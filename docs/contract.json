@@ -59446,6 +59446,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -60282,6 +60286,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -60533,6 +60541,18 @@
                 },
                 "required": [
                   "asks"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "everything": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "everything"
                 ],
                 "additionalProperties": false
               }
@@ -61287,6 +61307,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -62120,6 +62144,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -63250,6 +63278,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -64094,6 +64126,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -65331,6 +65367,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -66163,6 +66203,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -67013,6 +67057,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -67859,6 +67907,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -68770,6 +68822,10 @@
                       "type": "boolean",
                       "const": false
                     },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "picks": {
                       "maxItems": 20,
                       "type": "array",
@@ -69608,6 +69664,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -70450,6 +70510,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -71312,6 +71376,10 @@
                     "asks": {
                       "type": "boolean",
                       "const": false
+                    },
+                    "everything": {
+                      "type": "boolean",
+                      "const": true
                     },
                     "picks": {
                       "maxItems": 20,
@@ -72211,6 +72279,10 @@
                   "type": "boolean",
                   "const": false
                 },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "picks": {
                   "maxItems": 20,
                   "type": "array",
@@ -73036,6 +73108,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,
@@ -140476,6 +140552,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:words-act:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:words-act:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:secrets:approvals": {
       "effect": "read",
       "reach": "views",
@@ -195665,6 +195771,10 @@
                 "asks": {
                   "type": "boolean",
                   "const": false
+                },
+                "everything": {
+                  "type": "boolean",
+                  "const": true
                 },
                 "picks": {
                   "maxItems": 20,

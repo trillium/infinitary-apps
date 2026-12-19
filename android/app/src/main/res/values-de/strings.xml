@@ -2497,9 +2497,12 @@
     <string name="feedComputerWorkOn">%1$s kann wieder Arbeit übernehmen.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s erlaubt, alles zu tun, auch später hinzugekommene Arten</string>
     <string name="feedConnectorAllowedKinds">%2$s erlaubt, %1$s zu drücken</string>
+    <string name="feedConnectorEverythingOff">Alles erlauben für %1$s beendet; seine eigenen Haken gelten wieder</string>
+    <string name="feedConnectorGave">%2$s gegeben: %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s gegeben: %1$s. Entzogen: %2$s</string>
+    <string name="feedConnectorTook">%2$s entzogen: %1$s</string>
     <string name="feedContainerFinished">Erledigt: Alles darunter ist abgeschlossen</string>
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
-    <string name="feedCrewActionsAskFirst">„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht</string>
     <string name="feedCrewMemoryHeld">%1$s verlangsamt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryHeldAny">Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryRefused">Mehr Speicher für %1$s abgelehnt: Speichergrenze erreicht</string>
@@ -5884,7 +5887,6 @@
     <string name="settingsClaudePolicyCrew">Claude-Crewmitglieder</string>
     <string name="settingsClaudePolicyCrewAskFirst">Sie arbeiten im Vorher-fragen-Modus von Claude Code, weil die Richtlinie sowohl das Umgehen von Berechtigungen als auch den automatischen Modus ausschaltet. Lesen und Bearbeitungen in der Arbeitskopie laufen; jede andere Aktion läuft erst nach deinem Ja auf einer Karte, egal wie deine Einstellung für Crew-Aktionen ist.</string>
     <string name="settingsClaudePolicyCrewAuto">Sie arbeiten im automatischen Modus von Claude Code, weil die Richtlinie das Umgehen von Berechtigungen ausschaltet. Der eigene Prüfer von Claude Code prüft jede Aktion anstelle des Prüfers von Infinitary, und eine Aktion, die er zurückhält, läuft erst nach deinem Ja auf einer Karte.</string>
-    <string name="settingsClaudePolicyCrewStopped">Sie können keine Befehle ausführen und keine Dateien bearbeiten, weil die Richtlinie sowohl das Umgehen von Berechtigungen als auch den automatischen Modus ausschaltet. Bitte ihren Administrator, eines davon zu erlauben, oder wähle ein Modell, das nicht Claude ist.</string>
     <string name="settingsClaudePolicyFirstMate">Erster Offizier auf Claude</string>
     <string name="settingsClaudePolicyFirstMateStopped">Seine Werkzeuge werden abgelehnt, weil die Richtlinie außerdem nur ihre eigenen Berechtigungsregeln akzeptiert. Bitte ihren Administrator, den automatischen Modus zu erlauben, oder wähle ein Modell, das nicht Claude ist.</string>
     <string name="settingsClaudePolicyHeading">Claude-Code-Richtlinie</string>
@@ -5966,6 +5968,7 @@
     <string name="settingsConnectorCardTitle">%1$s die Nutzung von Infinitary erlauben?</string>
     <string name="settingsConnectorClientOf">Client von %1$s: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von %2$s. Drückt keine Zustimmungen.</string>
     <string name="settingsConnectorEverything">Alles erlauben</string>
+    <string name="settingsConnectorEverythingCovered">Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.</string>
     <string name="settingsConnectorEverythingNote">Alles erlauben lässt %1$s und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.</string>
     <string name="settingsConnectorGrants">Darf bestätigen: %1$s</string>
     <string name="settingsConnectorIntro">Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.</string>
@@ -6745,6 +6748,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Hört auf %1$s. Eine Seite sieht nur zu.</string>
     <string name="settingsGeneralWebViewNoTailnet">Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.</string>
     <string name="settingsGeneralWebViewProblem">Die Webansicht wurde nicht gestartet: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Deine Panels</string>
     <string name="settingsGeneralYourPanelsOn">Die Panels, die dein erster Offizier für dich gebaut hat, und die, die du hinzugefügt hast. Aus blendet sie alle aus, bis du sie wieder einschaltest.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Ausgeschaltet, weil die App zweimal direkt nach dem Start geschlossen wurde. Schalte sie wieder ein, wenn du so weit bist.</string>
@@ -7048,8 +7053,6 @@
     <string name="settingsLevelsAlwaysUseLabel">%1$s zuerst versuchen</string>
     <string name="settingsLevelsAlwaysUseNote">Ohne Modellvorgabe versucht Infinitary zuerst angeheftete Modelle, dann Modelle nach Stufe.</string>
     <string name="settingsLevelsBoardHint">Zieh ein Modell in eine andere Stufe, um es zu verschieben. Halte beim Loslassen %1$s gedrückt, um es in beiden zu verwenden. Oder wähl es aus, um seine Stufen festzulegen.</string>
-    <string name="settingsLevelsCrewActionsHint">„Crew-Aktionen“ steht auf „%1$s“, daher übernehmen nur Claude-Modelle Crew-Arbeit. Die gestrichelten Modelle bleiben eingeordnet, werden aber nicht genutzt.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Nicht für Crew-Arbeit genutzt, solange „Crew-Aktionen“ auf „%1$s“ steht: Außerhalb von „Voller Zugriff“ führt nur Claude Crewmitglieder aus.</string>
     <string name="settingsLevelsDefaultReasoning">Standard-Denkaufwand · %1$s</string>
     <string name="settingsLevelsDropAlready">Übernimmt bereits %1$s</string>
     <string name="settingsLevelsDropAlso">Auch für %1$s verwenden</string>

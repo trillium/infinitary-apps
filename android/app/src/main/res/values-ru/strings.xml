@@ -2665,9 +2665,12 @@
     <string name="feedComputerWorkOn">Компьютер %1$s снова может брать задачи.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s разрешено всё, включая виды, добавленные позже</string>
     <string name="feedConnectorAllowedKinds">%2$s разрешено нажимать: %1$s</string>
+    <string name="feedConnectorEverythingOff">«Разрешить всё» для %1$s отключено; его собственные галочки снова действуют</string>
+    <string name="feedConnectorGave">%2$s получил: %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s получил: %1$s. Убрано: %2$s</string>
+    <string name="feedConnectorTook">У %2$s убрано: %1$s</string>
     <string name="feedContainerFinished">Готово: всё, что в неё входит, завершено</string>
     <string name="feedContainerStopped">Остановлена: ничего из того, что в неё входит, не выполнено</string>
-    <string name="feedCrewActionsAskFirst">Для «Действия экипажа» выбрано «Сначала спрашивать», поэтому этот член экипажа не может выполнять команды и изменять файлы, пока для «Действия экипажа» не выбрано «Полный доступ» или «Автоматическое ревью»</string>
     <string name="feedCrewMemoryHeld">%1$s замедлена: достигнут предел памяти</string>
     <string name="feedCrewMemoryHeldAny">Программы этой задачи замедлены: достигнут предел памяти</string>
     <string name="feedCrewMemoryRefused">%1$s отказано в памяти: достигнут предел памяти</string>
@@ -6294,7 +6297,6 @@
     <string name="settingsClaudePolicyCrew">Члены экипажа на Claude</string>
     <string name="settingsClaudePolicyCrewAskFirst">Они работают в режиме «сначала спрашивать» Claude Code, потому что политика отключает и обход разрешений, и автоматический режим. Чтение и правки внутри рабочей копии выполняются; любое другое действие выполняется только после вашего согласия на карточке, какой бы ни была ваша настройка действий экипажа.</string>
     <string name="settingsClaudePolicyCrewAuto">Они работают в автоматическом режиме Claude Code, потому что политика отключает обход разрешений. Собственный проверяющий Claude Code оценивает каждое действие вместо проверяющего Infinitary, а задержанное им действие выполняется только после вашего согласия на карточке.</string>
-    <string name="settingsClaudePolicyCrewStopped">Они не могут выполнять команды и редактировать файлы, потому что политика отключает и обход разрешений, и автоматический режим. Попросите её администратора разрешить одно из них или выберите модель, отличную от Claude.</string>
     <string name="settingsClaudePolicyFirstMate">Старпом на Claude</string>
     <string name="settingsClaudePolicyFirstMateStopped">Его инструменты отклоняются, потому что политика к тому же принимает только собственные правила разрешений. Попросите её администратора разрешить автоматический режим или выберите модель, отличную от Claude.</string>
     <string name="settingsClaudePolicyHeading">Политика Claude Code</string>
@@ -6376,6 +6378,7 @@
     <string name="settingsConnectorCardTitle">Разрешить программе %1$s использовать Infinitary?</string>
     <string name="settingsConnectorClientOf">Клиент проекта %1$s: видит и сразу нажимает каждую открытую карточку задач этого проекта, с пометкой От %2$s. Не нажимает согласий.</string>
     <string name="settingsConnectorEverything">Разрешить всё</string>
+    <string name="settingsConnectorEverythingCovered">Если выключить или снять галочку, ваши собственные галочки вернутся. Пока включено, каждая галочка ниже считается разрешённой.</string>
     <string name="settingsConnectorEverythingNote">«Разрешить всё» позволяет %1$s и любой программе, подключающейся под этим именем, нажимать любые кнопки, включая слияние и траты, и впускать другие программы, в том числе для видов, добавленных позже. Снятая галочка в Настройках, Интеграциях это отменяет.</string>
     <string name="settingsConnectorGrants">Может нажимать: %1$s</string>
     <string name="settingsConnectorIntro">Программы, которым вы разрешили использовать Infinitary через его команду MCP. Каждая даёт согласие, только пока оно отмечено.</string>
@@ -7187,6 +7190,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Слушает на %1$s. Страница только наблюдает.</string>
     <string name="settingsGeneralWebViewNoTailnet">У этого компьютера нет адреса Tailscale, поэтому открыть его можно только на нём.</string>
     <string name="settingsGeneralWebViewProblem">Веб-вид не включился: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Ваши панели</string>
     <string name="settingsGeneralYourPanelsOn">Панели, которые ваш старпом сделал для вас, и те, что вы добавили. Если выключить, все они убираются, пока вы не включите их снова.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Выключены, потому что приложение дважды закрылось сразу после запуска. Включите их снова, когда будете готовы.</string>
@@ -7506,8 +7511,6 @@
     <string name="settingsLevelsAlwaysUseLabel">Пробовать %1$s первой</string>
     <string name="settingsLevelsAlwaysUseNote">Если вы не указали модель для задачи, Infinitary пробует закреплённые модели, прежде чем выбирать по уровню.</string>
     <string name="settingsLevelsBoardHint">Перетащите модель на другой уровень, чтобы переместить её. Удерживайте %1$s, когда отпускаете, чтобы использовать её на обоих. Или выберите модель, чтобы указать её уровни.</string>
-    <string name="settingsLevelsCrewActionsHint">Для «Действия экипажа» выбрано «%1$s», поэтому работу экипажа берут только модели Claude. Модели с пунктирной рамкой остаются на своих местах, но не используются.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Не используется для работы экипажа, пока для «Действия экипажа» выбрано «%1$s»: если выбран не «Полный доступ», членов экипажа запускает только Claude.</string>
     <string name="settingsLevelsDefaultReasoning">Рассуждения по умолчанию · %1$s</string>
     <string name="settingsLevelsDropAlready">Уже берёт %1$s</string>
     <string name="settingsLevelsDropAlso">Брать также %1$s</string>

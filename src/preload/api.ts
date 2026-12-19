@@ -697,6 +697,11 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getWordsAct: () => invoke("inf:settings:words-act:get"),
+      setWordsAct: (enabled) =>
+        readableRequest("inf:settings:words-act:set", () =>
+          invoke("inf:settings:words-act:set", enabled),
+        ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("inf:settings:notifications:set", () =>

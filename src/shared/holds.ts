@@ -1,4 +1,5 @@
 import { sameRequestLink } from "./forge.ts";
+import type { Through } from "./through.ts";
 
 /**
  * Every hold the app places on work, in one list, each with its level
@@ -208,6 +209,13 @@ export type HoldOverride = {
    * captain's own words replace it but never the other way round.
    */
   direction?: { id: string; revision: number };
+  /**
+   * How the captain's typed words reached the app when the first mate
+   * recorded them: the window, the command or a connected program's mark.
+   * Absent when the record does not say, which the words tier refuses to
+   * read as the window's (`typedWordsFor`).
+   */
+  origin?: "window" | Through;
   at: number;
 };
 

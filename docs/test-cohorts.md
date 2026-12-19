@@ -457,6 +457,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.settings.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.settings.trail.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 20 s on adding three MCP servers (Linux fastest 3.567 s, three child starts) |
 | `src/core/integrations/sameWorkYes.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 30 s on its case (one MCP server added) |
+| `src/core/core.wordsAuthority.test.ts` | the whole core: a booted core and the first mate's app tools driven on cited words | 60 s on its boot |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
 | `src/core/core.settingsParity.windows.test.ts` | the whole core: a named computer's own window answers the first mate's Settings changes and reads them back | 60 s on its boot |
 | `src/core/core.intelligence.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
@@ -502,6 +503,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/personal/workspace.test.ts` | real git, at the run's own priority | 5 s default |
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
 | `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
+| `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
 | `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |
 | `tests/saved-data-facts.test.ts` | node, git and better-sqlite3 on a scratch repository and data folder | 5 s default |
 | `tests/mockClaudeClient.test.ts` | the e2e Claude stub and a recording client, a shell | 5 s default |

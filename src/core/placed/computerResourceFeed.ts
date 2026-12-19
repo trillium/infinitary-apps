@@ -21,6 +21,13 @@ export class ComputerResourceFeed {
   private demandedUntil = 0;
   private stopIdle?: () => void;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /**
+   * A round is running, so no timer is set although the loop is. A round can
+   * itself change a task (its line starts a waiting run, or an ended run is
+   * kept on its task) and hear that change before it returns; without this it
+   * would start a second loop that nothing ever stops.
+   */
+  private ticking = false;
   private readonly refreshing = new Map<string | null, Promise<void>>();
   private readonly started = new Map<string | null, number>();
   private readonly sampling = new Set<() => void>();
@@ -66,11 +73,11 @@ export class ComputerResourceFeed {
       // Publish missing/out-of-reach immediately, never retain an old connection's value.
       this.publish();
       this.refresh();
-      if (!this.timer) this.tick();
+      if (!this.looping) this.tick();
     };
     const worked = () => {
       if (!this.demanded()) return;
-      if (!this.timer) return this.tick();
+      if (!this.looping) return this.tick();
       if (workKey(this.snapshot()) !== this.published) this.publish();
       this.refresh();
     };
@@ -100,7 +107,7 @@ export class ComputerResourceFeed {
   read(): ComputerResourcesView {
     if (!this.stopped) {
       this.demandedUntil = this.now() + RESOURCE_DEMAND_LEASE_MS;
-      if (!this.timer) this.tick();
+      if (!this.looping) this.tick();
     }
     return this.snapshot();
   }
@@ -168,22 +175,29 @@ export class ComputerResourceFeed {
     for (const stop of this.stop) stop();
   }
 
+  private get looping(): boolean {
+    return this.ticking || this.timer !== undefined;
+  }
+
   private tick(): void {
     this.timer = undefined;
     if (!this.demanded()) return;
-    // The next round is set before this one pushes and refreshes: a task
-    // change heard inside them, such as an ended heavy run's note the refresh
-    // keeps, reaches `worked` at once, and with a round already waiting it
-    // joins this one. Set after, that change started a second loop that
-    // nothing ever cleared, one more for every such note (INF-13791).
+    this.ticking = true;
+    try {
+      // Re-publish ages even when a silent peer's request is still held single-flight.
+      this.publish();
+      this.refresh();
+    } finally {
+      this.ticking = false;
+    }
+    // After `refresh`, which notes when each reading started: a timer set
+    // before it would find every computer a moment short of due, and read each
+    // only every other round.
     this.timer = setTimeout(
       () => this.step("resource-feed", () => this.tick(), { tally: true }),
       RESOURCE_REFRESH_MS,
     );
     this.timer.unref();
-    // Re-publish ages even when a silent peer's request is still held single-flight.
-    this.publish();
-    this.refresh();
   }
 
   private step(name: string, run: () => void, options: { tally: true }): void {
@@ -209,6 +223,8 @@ export class ComputerResourceFeed {
     if (due.length === 0) return;
     for (const listener of this.sampling) listener();
     for (const { computerId } of due) {
+      // Starting a reading can change a task, and hearing that change starts the rest of these.
+      if (this.refreshing.has(computerId)) continue;
       this.started.set(computerId, now);
       const waiting = this.awaiting.get(computerId) ?? [];
       this.awaiting.delete(computerId);

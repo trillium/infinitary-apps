@@ -428,6 +428,7 @@
   "settingsConnectorCardTitle": "هل تسمح لـ {service} باستخدام Infinitary؟",
   "settingsConnectorClientOf": "عميل {project}: يرى كل بطاقة مفتوحة لمهام ذلك المشروع ويضغط عليها فورًا، وتُعلَّم من {service}. لا يضغط أي موافقة.",
   "settingsConnectorEverything": "السماح بكل شيء",
+  "settingsConnectorEverythingCovered": "إيقافه أو إلغاء علامة يعيد علاماتك الخاصة. وما دام قيد التشغيل، تُعدّ كل علامة أدناه مسموحًا بها.",
   "settingsConnectorEverythingNote": "السماح بكل شيء يتيح لـ {service} ولكل برنامج يتصل بهذا الاسم الضغط على أي زر، بما فيه الدمج والإنفاق، وإدخال برامج أخرى، حتى للأنواع المضافة لاحقًا. إلغاء علامة في الإعدادات، التكاملات ينهي ذلك.",
   "settingsConnectorGrants": "يمكنه الضغط على: {kinds}",
   "settingsConnectorIntro": "برامج سمحت لها باستخدام Infinitary عبر أمر MCP. يضغط كل برنامج على موافقة فقط ما دامت محددة.",

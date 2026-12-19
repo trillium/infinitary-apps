@@ -61,6 +61,16 @@ import { terminalCode } from "../linkCommand";
 const HELLO_MS = 10_000;
 const MAX_CLIENTS = 8;
 const MAX_FRAME_BYTES = 8 * 1024 * 1024;
+/**
+ * The most that may wait in pushes for one page, as for a device on the home's
+ * connection (`maxBufferedBytes`). A page that stopped reading, in a computer
+ * gone to sleep or a tab the browser froze, stays connected until its network
+ * gives up, and every push meanwhile waits in this process: each short frame
+ * keeps a whole 64 KiB allocation shared with other views' frames, so what
+ * waits weighs several times its own length. Answers are not counted: a page
+ * asks for each, and the pictures sent with one message can pass this alone.
+ */
+const MAX_WAITING_BYTES = 32 * 1024 * 1024;
 /** The lines the host keeps, across every page, for the read endpoint. */
 const KEPT_LOG_LINES = 500;
 /** What one page may report: this many lines in each window, then a count of the rest. */
@@ -387,6 +397,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   const clients = new Set<WebSocket>();
   // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
   const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
+  /** The bytes of the pushes each page's socket has not yet taken. */
+  const waiting = new WeakMap<WebSocket, number>();
   const kept: ClientLogLine[] = [];
   const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_FRAME_BYTES });
 
@@ -728,8 +740,23 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
 
   function send(ws: WebSocket, frame: WebViewReplyFrame): void {
     if (ws.readyState !== WebSocket.OPEN) return;
+    const behind = waiting.get(ws) ?? 0;
+    if (behind > MAX_WAITING_BYTES) {
+      // i18n-exempt: a log line
+      log("web view: closed a page that stopped reading; it reloads when it is back");
+      // Not a close: its frame would wait behind everything the page is not reading.
+      ws.terminate();
+      return;
+    }
     try {
-      ws.send(JSON.stringify(frame));
+      const text = JSON.stringify(frame);
+      if (frame.kind !== "push") {
+        ws.send(text);
+        return;
+      }
+      const bytes = Buffer.byteLength(text);
+      waiting.set(ws, behind + bytes);
+      ws.send(text, () => waiting.set(ws, (waiting.get(ws) ?? 0) - bytes));
     } catch (caught) {
       log(
         // i18n-exempt: a log line

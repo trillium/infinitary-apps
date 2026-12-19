@@ -2158,9 +2158,12 @@
 "feedComputerWorkOn" = "%1$@ 컴퓨터가 다시 작업을 맡을 수 있어요.%2$@";
 "feedConnectorAllowedEverything" = "%1$@이(가) 모든 일을 하도록 허용했습니다(나중에 추가되는 종류 포함)";
 "feedConnectorAllowedKinds" = "%2$@이(가) %1$@을(를) 누르도록 허용했습니다";
+"feedConnectorEverythingOff" = "%1$@의 모두 허용을 끝냈습니다. 개별 체크가 다시 적용됩니다";
+"feedConnectorGave" = "%2$@에 허용함: %1$@";
+"feedConnectorGaveTook" = "%3$@에 허용함: %1$@. 뺀 것: %2$@";
+"feedConnectorTook" = "%2$@에서 뺌: %1$@";
 "feedContainerFinished" = "완료: 하위 작업이 모두 끝났어요";
 "feedContainerStopped" = "중지: 하위 작업이 하나도 진행되지 않았어요";
-"feedCrewActionsAskFirst" = "‘선원들의 동작’이 ‘먼저 묻기’라서, ‘선원들의 동작’을 ‘전체 권한’이나 ‘자동 검토’로 바꿀 때까지 이 선원은 명령을 실행하거나 파일을 편집할 수 없어요";
 "feedCrewMemoryHeld" = "%1$@ 속도 줄임: 메모리 한도 도달";
 "feedCrewMemoryHeldAny" = "이 작업의 프로그램 속도 줄임: 메모리 한도 도달";
 "feedCrewMemoryRefused" = "%1$@의 메모리 추가 요청 거부: 메모리 한도 도달";
@@ -5061,7 +5064,6 @@
 "settingsClaudePolicyCrew" = "Claude 선원";
 "settingsClaudePolicyCrewAskFirst" = "정책이 권한 우회와 자동 모드를 모두 꺼 두었기 때문에 Claude Code의 먼저 묻기 모드에서 작업합니다. 읽기와 작업 사본 안의 편집은 실행됩니다. 그 밖의 작업은 ‘선원들의 동작’ 설정과 관계없이 카드에서 내가 허락한 뒤에만 실행됩니다.";
 "settingsClaudePolicyCrewAuto" = "정책이 권한 우회를 꺼 두었기 때문에 Claude Code의 자동 모드에서 작업합니다. Infinitary의 검토자 대신 Claude Code 자체 검토자가 각 작업을 확인하며, 보류된 작업은 카드에서 내가 허락한 뒤에만 실행됩니다.";
-"settingsClaudePolicyCrewStopped" = "정책이 권한 우회와 자동 모드를 모두 꺼 두었기 때문에 명령을 실행하거나 파일을 편집할 수 없습니다. 관리자에게 둘 중 하나를 허용해 달라고 요청하거나 Claude가 아닌 모델을 선택하세요.";
 "settingsClaudePolicyFirstMate" = "Claude 일등항해사";
 "settingsClaudePolicyFirstMateStopped" = "정책이 자체 권한 규칙만 받아들이기 때문에 도구가 거부됩니다. 관리자에게 자동 모드를 허용해 달라고 요청하거나 Claude가 아닌 모델을 선택하세요.";
 "settingsClaudePolicyHeading" = "Claude Code 정책";
@@ -5143,6 +5145,7 @@
 "settingsConnectorCardTitle" = "%1$@에 Infinitary 사용을 허용할까요?";
 "settingsConnectorClientOf" = "%1$@의 클라이언트: 그 프로젝트 작업의 열린 카드를 모두 보고 즉시 누릅니다. %2$@에서 보낸 것으로 표시됩니다. 동의는 누르지 않습니다.";
 "settingsConnectorEverything" = "모두 허용";
+"settingsConnectorEverythingCovered" = "끄거나 체크를 해제하면 직접 지정한 체크가 돌아옵니다. 켜져 있는 동안에는 아래의 모든 체크가 허용된 것으로 간주됩니다.";
 "settingsConnectorEverythingNote" = "모두 허용하면 %1$@과(와) 그 이름으로 연결하는 모든 프로그램이 병합과 지출을 포함한 모든 버튼을 누르고, 나중에 추가되는 종류까지 포함해 다른 프로그램을 들일 수 있습니다. 설정, 통합에서 체크를 해제하면 끝납니다.";
 "settingsConnectorGrants" = "누를 수 있는 동의: %1$@";
 "settingsConnectorIntro" = "MCP 명령으로 Infinitary를 쓰게 허락한 프로그램입니다. 각 프로그램은 체크된 동안만 동의를 누를 수 있어요.";
@@ -5858,6 +5861,8 @@
 "settingsGeneralWebViewListeningWatch" = "%1$@에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.";
 "settingsGeneralWebViewNoTailnet" = "이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.";
 "settingsGeneralWebViewProblem" = "웹 보기를 시작하지 못했습니다: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "내 패널";
 "settingsGeneralYourPanelsOn" = "일등항해사가 만들어 준 패널과 직접 추가한 패널이에요. 끄면 다시 켤 때까지 모두 내려가요.";
 "settingsGeneralYourPanelsSafeMode" = "앱이 시작 직후 두 번 닫혀서 꺼졌어요. 준비되면 다시 켜세요.";
@@ -6129,8 +6134,6 @@
 "settingsLevelsAlwaysUseLabel" = "%1$@ 먼저 시도";
 "settingsLevelsAlwaysUseNote" = "작업에 모델을 지정하지 않으면 Infinitary가 수준에 따라 선택하기 전에 고정된 모델을 시도해요.";
 "settingsLevelsBoardHint" = "모델을 다른 수준으로 끌어 옮기세요. 놓을 때 %1$@을(를) 누르고 있으면 두 곳에서 모두 사용해요. 모델을 골라서 수준을 정할 수도 있어요.";
-"settingsLevelsCrewActionsHint" = "‘선원들의 동작’이 ‘%1$@’라서 Claude 모델만 선원들의 작업을 맡아요. 점선으로 표시된 모델은 자리에 남아 있지만 쓰이지 않아요.";
-"settingsLevelsCrewActionsLeftOut" = "‘선원들의 동작’이 ‘%1$@’인 동안 선원들의 작업에 쓰이지 않아요. ‘전체 권한’이 아니면 Claude만 선원을 실행해요.";
 "settingsLevelsDefaultReasoning" = "기본 추론 · %1$@";
 "settingsLevelsDropAlready" = "이미 %1$@ 담당";
 "settingsLevelsDropAlso" = "%1$@에도 사용";

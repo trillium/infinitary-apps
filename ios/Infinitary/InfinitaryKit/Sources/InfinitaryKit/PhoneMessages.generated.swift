@@ -2247,9 +2247,12 @@ public enum PhoneMessages {
     public static func `feedComputerWorkOn`(`name`: String, `where`: String) -> String { PhoneWords.format("feedComputerWorkOn", [`name`, `where`]) }
     public static func `feedConnectorAllowedEverything`(`service`: String) -> String { PhoneWords.format("feedConnectorAllowedEverything", [`service`]) }
     public static func `feedConnectorAllowedKinds`(`kinds`: String, `service`: String) -> String { PhoneWords.format("feedConnectorAllowedKinds", [`kinds`, `service`]) }
+    public static func `feedConnectorEverythingOff`(`service`: String) -> String { PhoneWords.format("feedConnectorEverythingOff", [`service`]) }
+    public static func `feedConnectorGave`(`names`: String, `service`: String) -> String { PhoneWords.format("feedConnectorGave", [`names`, `service`]) }
+    public static func `feedConnectorGaveTook`(`added`: String, `removed`: String, `service`: String) -> String { PhoneWords.format("feedConnectorGaveTook", [`added`, `removed`, `service`]) }
+    public static func `feedConnectorTook`(`names`: String, `service`: String) -> String { PhoneWords.format("feedConnectorTook", [`names`, `service`]) }
     public static func `feedContainerFinished`() -> String { PhoneWords.format("feedContainerFinished", []) }
     public static func `feedContainerStopped`() -> String { PhoneWords.format("feedContainerStopped", []) }
-    public static func `feedCrewActionsAskFirst`() -> String { PhoneWords.format("feedCrewActionsAskFirst", []) }
     public static func `feedCrewMemoryHeld`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryHeld", [`program`]) }
     public static func `feedCrewMemoryHeldAny`() -> String { PhoneWords.format("feedCrewMemoryHeldAny", []) }
     public static func `feedCrewMemoryRefused`(`program`: String) -> String { PhoneWords.format("feedCrewMemoryRefused", [`program`]) }
@@ -5271,7 +5274,6 @@ public enum PhoneMessages {
     public static func `settingsClaudePolicyCrew`() -> String { PhoneWords.format("settingsClaudePolicyCrew", []) }
     public static func `settingsClaudePolicyCrewAskFirst`() -> String { PhoneWords.format("settingsClaudePolicyCrewAskFirst", []) }
     public static func `settingsClaudePolicyCrewAuto`() -> String { PhoneWords.format("settingsClaudePolicyCrewAuto", []) }
-    public static func `settingsClaudePolicyCrewStopped`() -> String { PhoneWords.format("settingsClaudePolicyCrewStopped", []) }
     public static func `settingsClaudePolicyFirstMate`() -> String { PhoneWords.format("settingsClaudePolicyFirstMate", []) }
     public static func `settingsClaudePolicyFirstMateStopped`() -> String { PhoneWords.format("settingsClaudePolicyFirstMateStopped", []) }
     public static func `settingsClaudePolicyHeading`() -> String { PhoneWords.format("settingsClaudePolicyHeading", []) }
@@ -5353,6 +5355,7 @@ public enum PhoneMessages {
     public static func `settingsConnectorCardTitle`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardTitle", [`service`]) }
     public static func `settingsConnectorClientOf`(`project`: String, `service`: String) -> String { PhoneWords.format("settingsConnectorClientOf", [`project`, `service`]) }
     public static func `settingsConnectorEverything`() -> String { PhoneWords.format("settingsConnectorEverything", []) }
+    public static func `settingsConnectorEverythingCovered`() -> String { PhoneWords.format("settingsConnectorEverythingCovered", []) }
     public static func `settingsConnectorEverythingNote`(`service`: String) -> String { PhoneWords.format("settingsConnectorEverythingNote", [`service`]) }
     public static func `settingsConnectorGrants`(`kinds`: String) -> String { PhoneWords.format("settingsConnectorGrants", [`kinds`]) }
     public static func `settingsConnectorIntro`() -> String { PhoneWords.format("settingsConnectorIntro", []) }
@@ -6084,6 +6087,8 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewListeningWatch`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningWatch", [`addresses`]) }
     public static func `settingsGeneralWebViewNoTailnet`() -> String { PhoneWords.format("settingsGeneralWebViewNoTailnet", []) }
     public static func `settingsGeneralWebViewProblem`(`reason`: String) -> String { PhoneWords.format("settingsGeneralWebViewProblem", [`reason`]) }
+    public static func `settingsGeneralWordsAct`() -> String { PhoneWords.format("settingsGeneralWordsAct", []) }
+    public static func `settingsGeneralWordsActDescription`() -> String { PhoneWords.format("settingsGeneralWordsActDescription", []) }
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
     public static func `settingsGeneralYourPanelsOn`() -> String { PhoneWords.format("settingsGeneralYourPanelsOn", []) }
     public static func `settingsGeneralYourPanelsSafeMode`() -> String { PhoneWords.format("settingsGeneralYourPanelsSafeMode", []) }
@@ -6363,8 +6368,6 @@ public enum PhoneMessages {
     public static func `settingsLevelsAlwaysUseLabel`(`model`: String) -> String { PhoneWords.format("settingsLevelsAlwaysUseLabel", [`model`]) }
     public static func `settingsLevelsAlwaysUseNote`() -> String { PhoneWords.format("settingsLevelsAlwaysUseNote", []) }
     public static func `settingsLevelsBoardHint`(`key`: String) -> String { PhoneWords.format("settingsLevelsBoardHint", [`key`]) }
-    public static func `settingsLevelsCrewActionsHint`(`mode`: String) -> String { PhoneWords.format("settingsLevelsCrewActionsHint", [`mode`]) }
-    public static func `settingsLevelsCrewActionsLeftOut`(`mode`: String) -> String { PhoneWords.format("settingsLevelsCrewActionsLeftOut", [`mode`]) }
     public static func `settingsLevelsDefaultReasoning`(`reasoning`: String) -> String { PhoneWords.format("settingsLevelsDefaultReasoning", [`reasoning`]) }
     public static func `settingsLevelsDropAlready`(`level`: String) -> String { PhoneWords.format("settingsLevelsDropAlready", [`level`]) }
     public static func `settingsLevelsDropAlso`(`level`: String) -> String { PhoneWords.format("settingsLevelsDropAlso", [`level`]) }
@@ -10949,9 +10952,12 @@ extension PhoneWords {
         "feedComputerWorkOn": ["name", "where"],
         "feedConnectorAllowedEverything": ["service"],
         "feedConnectorAllowedKinds": ["kinds", "service"],
+        "feedConnectorEverythingOff": ["service"],
+        "feedConnectorGave": ["names", "service"],
+        "feedConnectorGaveTook": ["added", "removed", "service"],
+        "feedConnectorTook": ["names", "service"],
         "feedContainerFinished": [],
         "feedContainerStopped": [],
-        "feedCrewActionsAskFirst": [],
         "feedCrewMemoryHeld": ["program"],
         "feedCrewMemoryHeldAny": [],
         "feedCrewMemoryRefused": ["program"],
@@ -13973,7 +13979,6 @@ extension PhoneWords {
         "settingsClaudePolicyCrew": [],
         "settingsClaudePolicyCrewAskFirst": [],
         "settingsClaudePolicyCrewAuto": [],
-        "settingsClaudePolicyCrewStopped": [],
         "settingsClaudePolicyFirstMate": [],
         "settingsClaudePolicyFirstMateStopped": [],
         "settingsClaudePolicyHeading": [],
@@ -14055,6 +14060,7 @@ extension PhoneWords {
         "settingsConnectorCardTitle": ["service"],
         "settingsConnectorClientOf": ["project", "service"],
         "settingsConnectorEverything": [],
+        "settingsConnectorEverythingCovered": [],
         "settingsConnectorEverythingNote": ["service"],
         "settingsConnectorGrants": ["kinds"],
         "settingsConnectorIntro": [],
@@ -14786,6 +14792,8 @@ extension PhoneWords {
         "settingsGeneralWebViewListeningWatch": ["addresses"],
         "settingsGeneralWebViewNoTailnet": [],
         "settingsGeneralWebViewProblem": ["reason"],
+        "settingsGeneralWordsAct": [],
+        "settingsGeneralWordsActDescription": [],
         "settingsGeneralYourPanels": [],
         "settingsGeneralYourPanelsOn": [],
         "settingsGeneralYourPanelsSafeMode": [],
@@ -15065,8 +15073,6 @@ extension PhoneWords {
         "settingsLevelsAlwaysUseLabel": ["model"],
         "settingsLevelsAlwaysUseNote": [],
         "settingsLevelsBoardHint": ["key"],
-        "settingsLevelsCrewActionsHint": ["mode"],
-        "settingsLevelsCrewActionsLeftOut": ["mode"],
         "settingsLevelsDefaultReasoning": ["reasoning"],
         "settingsLevelsDropAlready": ["level"],
         "settingsLevelsDropAlso": ["level"],

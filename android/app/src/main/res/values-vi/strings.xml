@@ -2413,9 +2413,12 @@
     <string name="feedComputerWorkOn">%1$s có thể nhận công việc trở lại.%2$s</string>
     <string name="feedConnectorAllowedEverything">Đã cho %1$s làm mọi việc, kể cả các loại thêm về sau</string>
     <string name="feedConnectorAllowedKinds">Đã cho %2$s nhấn %1$s</string>
+    <string name="feedConnectorEverythingOff">Đã kết thúc Cho phép tất cả cho %1$s; các ô riêng của nó có hiệu lực trở lại</string>
+    <string name="feedConnectorGave">Đã cấp cho %2$s: %1$s</string>
+    <string name="feedConnectorGaveTook">Đã cấp cho %3$s: %1$s. Đã gỡ: %2$s</string>
+    <string name="feedConnectorTook">Đã gỡ khỏi %2$s: %1$s</string>
     <string name="feedContainerFinished">Xong: mọi mục bên dưới đã hoàn tất</string>
     <string name="feedContainerStopped">Đã dừng: không có mục nào bên dưới tiếp tục</string>
-    <string name="feedCrewActionsAskFirst">“Thao tác của thủy thủ đoàn” đang là “Hỏi trước”, nên thủy thủ này không thể chạy lệnh hay sửa tệp cho đến khi “Thao tác của thủy thủ đoàn” là “Toàn quyền” hoặc “Rà soát tự động”</string>
     <string name="feedCrewMemoryHeld">Đã làm chậm %1$s: chạm giới hạn bộ nhớ</string>
     <string name="feedCrewMemoryHeldAny">Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ</string>
     <string name="feedCrewMemoryRefused">Đã từ chối thêm bộ nhớ cho %1$s: chạm giới hạn bộ nhớ</string>
@@ -5679,7 +5682,6 @@
     <string name="settingsClaudePolicyCrew">Thủy thủ Claude</string>
     <string name="settingsClaudePolicyCrewAskFirst">Họ làm việc ở chế độ hỏi trước của Claude Code, vì chính sách tắt cả chế độ bỏ qua xác nhận quyền lẫn chế độ tự động. Việc đọc và chỉnh sửa bên trong bản làm việc vẫn chạy; mọi thao tác khác chỉ chạy sau khi bạn đồng ý trên một thẻ, dù cài đặt thao tác của thủy thủ đoàn của bạn là gì.</string>
     <string name="settingsClaudePolicyCrewAuto">Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác thay cho trình của Infinitary, và thao tác nào bị giữ lại chỉ chạy sau khi bạn đồng ý trên một thẻ.</string>
-    <string name="settingsClaudePolicyCrewStopped">Họ không thể chạy lệnh hay sửa tệp, vì chính sách tắt cả chế độ bỏ qua xác nhận quyền lẫn chế độ tự động. Hãy nhờ quản trị viên của chính sách cho phép một trong hai, hoặc chọn một mô hình không phải Claude.</string>
     <string name="settingsClaudePolicyFirstMate">Thuyền phó dùng Claude</string>
     <string name="settingsClaudePolicyFirstMateStopped">Các công cụ của thuyền phó bị từ chối, vì chính sách còn chỉ chấp nhận quy tắc quyền của riêng nó. Hãy nhờ quản trị viên của chính sách cho phép chế độ tự động, hoặc chọn một mô hình không phải Claude.</string>
     <string name="settingsClaudePolicyHeading">Chính sách Claude Code</string>
@@ -5761,6 +5763,7 @@
     <string name="settingsConnectorCardTitle">Cho phép %1$s dùng Infinitary?</string>
     <string name="settingsConnectorClientOf">Máy khách của %1$s: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$s. Không bấm sự đồng ý nào.</string>
     <string name="settingsConnectorEverything">Cho phép tất cả</string>
+    <string name="settingsConnectorEverythingCovered">Tắt đi, hoặc bỏ chọn một ô, sẽ đưa các ô bạn đã chọn trở lại. Khi đang bật, mọi ô bên dưới được tính là đã cho phép.</string>
     <string name="settingsConnectorEverythingNote">Cho phép tất cả để %1$s, và mọi chương trình kết nối dưới tên đó, nhấn mọi nút, kể cả Hợp nhất và chi tiêu, và cho chương trình khác vào, kể cả các loại thêm về sau. Bỏ chọn một ô trong Cài đặt, Tích hợp sẽ kết thúc việc này.</string>
     <string name="settingsConnectorGrants">Có thể bấm: %1$s</string>
     <string name="settingsConnectorIntro">Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.</string>
@@ -6524,6 +6527,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Đang lắng nghe tại %1$s. Một trang chỉ được xem.</string>
     <string name="settingsGeneralWebViewNoTailnet">Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.</string>
     <string name="settingsGeneralWebViewProblem">Chế độ xem web không bật được: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Bảng của bạn</string>
     <string name="settingsGeneralYourPanelsOn">Các bảng thuyền phó đã xây dựng cho bạn và những bảng bạn tự thêm. Tắt sẽ hạ tất cả xuống cho đến khi bạn bật lại.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Đã tự tắt sau khi ứng dụng đóng hai lần ngay sau khi khởi chạy. Hãy bật lại khi bạn sẵn sàng.</string>
@@ -6819,8 +6824,6 @@
     <string name="settingsLevelsAlwaysUseLabel">Thử %1$s trước</string>
     <string name="settingsLevelsAlwaysUseNote">Khi bạn không chỉ định mô hình cho tác vụ, Infinitary sẽ thử các mô hình đã ghim trước khi chọn theo mức.</string>
     <string name="settingsLevelsBoardHint">Kéo một mô hình sang mức khác để di chuyển. Giữ %1$s khi thả để dùng ở cả hai mức. Hoặc chọn mô hình để chọn các mức của nó.</string>
-    <string name="settingsLevelsCrewActionsHint">“Thao tác của thủy thủ đoàn” đang là “%1$s”, nên chỉ mô hình Claude nhận việc của thủy thủ đoàn. Các mô hình viền nét đứt vẫn nằm trong mức nhưng không được dùng.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Không dùng cho việc của thủy thủ đoàn khi “Thao tác của thủy thủ đoàn” là “%1$s”: ngoài “Toàn quyền”, chỉ Claude chạy thủy thủ.</string>
     <string name="settingsLevelsDefaultReasoning">Suy luận mặc định · %1$s</string>
     <string name="settingsLevelsDropAlready">Đã dùng cho mức %1$s</string>
     <string name="settingsLevelsDropAlso">Cũng dùng cho mức %1$s</string>

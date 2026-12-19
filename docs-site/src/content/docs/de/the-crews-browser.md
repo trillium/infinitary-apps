@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#private-sites":
-    "06be0830f254c7a1"
+    "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -185,7 +185,7 @@ Hat eine gespeicherte Anmeldung die Seite nicht angemeldet, steht auf der nächs
 
 Eine Website in deinem Büro-, Heim- oder VPN-Netzwerk ist nur erreichbar, wenn du sie einträgst.
 Braucht ein Crewmitglied eine, fragt dich dein erster Offizier auf einer Karte, etwa „Let task browsers reach wiki.corp.example?“.
-Drück **Erlauben**, um sie hinzuzufügen, oder **Nicht jetzt**; dein erster Offizier trägt nie selbst eine ein.
+Drück **Erlauben**, um sie hinzuzufügen, oder **Nicht jetzt**; dein erster Offizier trägt nur auf deinen eigenen Klick oder deine eigenen Worte eine ein.
 
 Die Liste steht unter **Private Websites** in den Einstellungen → **Integrationen** und gilt auf allen deinen Computern.
 

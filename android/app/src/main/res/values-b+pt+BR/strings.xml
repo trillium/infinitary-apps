@@ -2581,9 +2581,12 @@
     <string name="feedComputerWorkOn">%1$s pode aceitar trabalho de novo.%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s autorizado a fazer tudo, inclusive os tipos adicionados depois</string>
     <string name="feedConnectorAllowedKinds">%2$s autorizado a pressionar %1$s</string>
+    <string name="feedConnectorEverythingOff">Permitir tudo encerrado para %1$s; as marcas dele voltam a valer</string>
+    <string name="feedConnectorGave">Concedido a %2$s: %1$s</string>
+    <string name="feedConnectorGaveTook">Concedido a %3$s: %1$s. Retirado dele: %2$s</string>
+    <string name="feedConnectorTook">Retirado de %2$s: %1$s</string>
     <string name="feedContainerFinished">Concluída: tudo o que está dentro dela terminou</string>
     <string name="feedContainerStopped">Parada: nada dentro dela foi adiante</string>
-    <string name="feedCrewActionsAskFirst">“Ações da tripulação” está em “Perguntar antes”, então este tripulante não pode rodar comandos nem editar arquivos até que “Ações da tripulação” esteja em “Acesso total” ou “Revisão automática”</string>
     <string name="feedCrewMemoryHeld">%1$s desacelerado: limite de memória atingido</string>
     <string name="feedCrewMemoryHeldAny">Programas desta tarefa desacelerados: limite de memória atingido</string>
     <string name="feedCrewMemoryRefused">Mais memória negada a %1$s: limite de memória atingido</string>
@@ -6089,7 +6092,6 @@
     <string name="settingsClaudePolicyCrew">Tripulantes no Claude</string>
     <string name="settingsClaudePolicyCrewAskFirst">Eles trabalham no modo de perguntar antes do Claude Code, porque a política desativa tanto o bypass de permissões quanto o modo automático. Leituras e edições dentro da cópia de trabalho são executadas; qualquer outra ação só é executada depois do seu sim em um cartão, seja qual for a sua configuração de Ações da tripulação.</string>
     <string name="settingsClaudePolicyCrewAuto">Eles trabalham no modo automático do Claude Code, porque a política desativa o bypass de permissões. O próprio revisor do Claude Code verifica cada ação no lugar do revisor do Infinitary, e uma ação que ele retém só é executada depois do seu sim em um cartão.</string>
-    <string name="settingsClaudePolicyCrewStopped">Eles não conseguem executar comandos nem editar arquivos, porque a política desativa tanto o bypass de permissões quanto o modo automático. Peça ao administrador dela para permitir um dos dois, ou escolha um modelo que não seja o Claude.</string>
     <string name="settingsClaudePolicyFirstMate">Imediato no Claude</string>
     <string name="settingsClaudePolicyFirstMateStopped">As ferramentas dele são recusadas, porque a política também aceita apenas as próprias regras de permissão. Peça ao administrador dela para permitir o modo automático, ou escolha um modelo que não seja o Claude.</string>
     <string name="settingsClaudePolicyHeading">Política do Claude Code</string>
@@ -6171,6 +6173,7 @@
     <string name="settingsConnectorCardTitle">Permitir que %1$s use o Infinitary?</string>
     <string name="settingsConnectorClientOf">Cliente de %1$s: vê e pressiona na hora cada cartão aberto das tarefas desse projeto, marcado De %2$s. Não pressiona consentimentos.</string>
     <string name="settingsConnectorEverything">Permitir tudo</string>
+    <string name="settingsConnectorEverythingCovered">Ao desativar, ou ao desmarcar uma opção, suas próprias marcas voltam. Enquanto está ativado, cada marca abaixo conta como permitida.</string>
     <string name="settingsConnectorEverythingNote">Permitir tudo deixa %1$s, e todo programa que se conectar com esse nome, pressionar qualquer botão, inclusive Mesclar e gastos, e deixar outros programas entrarem, também nos tipos adicionados depois. Desmarcar uma opção em Configurações, Integrações encerra isso.</string>
     <string name="settingsConnectorGrants">Pode apertar: %1$s</string>
     <string name="settingsConnectorIntro">Programas que você deixa usar o Infinitary pelo comando MCP. Cada um só aperta um consentimento enquanto ele estiver marcado.</string>
@@ -6966,6 +6969,8 @@
     <string name="settingsGeneralWebViewListeningWatch">Ouvindo em %1$s. Uma página só observa.</string>
     <string name="settingsGeneralWebViewNoTailnet">Este computador não tem endereço Tailscale, então só ele pode abrir.</string>
     <string name="settingsGeneralWebViewProblem">A visualização web não iniciou: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Seus painéis</string>
     <string name="settingsGeneralYourPanelsOn">Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.</string>
     <string name="settingsGeneralYourPanelsSafeMode">Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.</string>
@@ -7277,8 +7282,6 @@
     <string name="settingsLevelsAlwaysUseLabel">Tentar %1$s primeiro</string>
     <string name="settingsLevelsAlwaysUseNote">Se você não indicar um modelo para a tarefa, o Infinitary tenta os modelos fixados antes de escolher por nível.</string>
     <string name="settingsLevelsBoardHint">Arraste um modelo para outro nível para movê-lo. Segure %1$s ao soltar para usá-lo nos dois. Ou escolha o modelo para definir os níveis dele.</string>
-    <string name="settingsLevelsCrewActionsHint">“Ações da tripulação” está em “%1$s”, então só modelos do Claude assumem o trabalho da tripulação. Os modelos tracejados continuam posicionados, mas não são usados.</string>
-    <string name="settingsLevelsCrewActionsLeftOut">Não usado no trabalho da tripulação enquanto “Ações da tripulação” estiver em “%1$s”: fora de “Acesso total”, só o Claude roda tripulantes.</string>
     <string name="settingsLevelsDefaultReasoning">Raciocínio padrão · %1$s</string>
     <string name="settingsLevelsDropAlready">Já executa %1$s</string>
     <string name="settingsLevelsDropAlso">Usar também para %1$s</string>

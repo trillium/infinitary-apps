@@ -408,6 +408,7 @@
   "settingsConnectorCardTitle": "{service} die Nutzung von Infinitary erlauben?",
   "settingsConnectorClientOf": "Client von {project}: sieht und drückt sofort jede offene Karte der Aufgaben dieses Projekts, gekennzeichnet Von {service}. Drückt keine Zustimmungen.",
   "settingsConnectorEverything": "Alles erlauben",
+  "settingsConnectorEverythingCovered": "Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.",
   "settingsConnectorEverythingNote": "Alles erlauben lässt {service} und jedes Programm, das sich unter diesem Namen verbindet, jeden Button drücken, auch Zusammenführen und Ausgaben, und andere Programme zulassen, auch später hinzugekommene Arten. Das Abwählen eines Hakens in Einstellungen, Integrationen beendet es.",
   "settingsConnectorGrants": "Darf bestätigen: {kinds}",
   "settingsConnectorIntro": "Programme, die du Infinitary über seinen MCP-Befehl nutzen lässt. Jedes bestätigt eine Einwilligung nur, solange sie angehakt ist.",

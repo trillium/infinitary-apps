@@ -2241,9 +2241,12 @@ feedComputerWorkOff	name,where
 feedComputerWorkOn	name,where	
 feedConnectorAllowedEverything	service	
 feedConnectorAllowedKinds	kinds,service	
+feedConnectorEverythingOff	service	
+feedConnectorGave	names,service	
+feedConnectorGaveTook	added,removed,service	
+feedConnectorTook	names,service	
 feedContainerFinished		
 feedContainerStopped		
-feedCrewActionsAskFirst		
 feedCrewMemoryHeld	program	
 feedCrewMemoryHeldAny		
 feedCrewMemoryRefused	program	
@@ -5265,7 +5268,6 @@ settingsClaudePolicyAutoMode
 settingsClaudePolicyCrew		
 settingsClaudePolicyCrewAskFirst		
 settingsClaudePolicyCrewAuto		
-settingsClaudePolicyCrewStopped		
 settingsClaudePolicyFirstMate		
 settingsClaudePolicyFirstMateStopped		
 settingsClaudePolicyHeading		
@@ -5347,6 +5349,7 @@ settingsConnectorCardPress
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
 settingsConnectorEverything		
+settingsConnectorEverythingCovered		
 settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
@@ -6078,6 +6081,8 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWordsAct		
+settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		
@@ -6357,8 +6362,6 @@ settingsLevelsAlwaysUseBannerTwo	first,second
 settingsLevelsAlwaysUseLabel	model	
 settingsLevelsAlwaysUseNote		
 settingsLevelsBoardHint	key	
-settingsLevelsCrewActionsHint	mode	
-settingsLevelsCrewActionsLeftOut	mode	
 settingsLevelsDefaultReasoning	reasoning	
 settingsLevelsDropAlready	level	
 settingsLevelsDropAlso	level	

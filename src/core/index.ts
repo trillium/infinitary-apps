@@ -30,7 +30,7 @@ import { type Standbys, standbyCopies } from "./standby/wiring";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { homeViewWindows } from "./viewWindows";
-import { openHere } from "./windowRunChannels";
+import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
 import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
@@ -176,6 +176,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
   services.connector.opensThrough(openHere(viewWindows));
+  services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(
         services,

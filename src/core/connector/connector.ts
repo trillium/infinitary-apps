@@ -11,7 +11,7 @@ import {
   type ConsentKind,
   PRESS_CARD_PREFIX,
 } from "@shared/connector";
-import { ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
+import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
@@ -124,6 +124,13 @@ export class Connector {
   /** The window on this computer, bound once the core can ask it: a press that opens a page is refused until then. */
   opensThrough(opens: ConnectorHost["opens"]): void {
     this.opener = opens;
+  }
+
+  /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
+  holds(service: string, kind: string): boolean {
+    return (
+      (this.store.get(service)?.grants as readonly string[] | undefined)?.includes(kind) === true
+    );
   }
 
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
@@ -310,16 +317,70 @@ export class Connector {
     return this.store.pause(service, paused);
   }
 
-  /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
+  /**
+   * Settings' tick on a connected service: its next call reads the new lists, with no new connect card.
+   * Settings, the command and an admin program all come here, so each change of an ability, a
+   * consent or Allow everything writes its one Activity line from what the service held before
+   * and after, whoever made it.
+   */
   tick(service: string, tick: ConnectorTick): boolean {
-    if ("add" in tick) {
-      this.grant(service, tick);
+    if ("asks" in tick) return this.store.setAsking(service, tick.asks);
+    // A project limit replaces the lists rather than bringing the kept ticks back, so it is
+    // compared with what the program held, which with Allow everything on is every ability and consent.
+    const limit = "project" in tick;
+    const held = limit ? this.store.get(service) : this.store.ticked(service);
+    const before = held && { abilities: [...held.abilities], grants: [...held.grants] };
+    const wasEverything = !limit && this.store.get(service)?.everything === true;
+    let done = true;
+    // A refused grant throws before it changes anything, so it writes no line.
+    if ("add" in tick) this.grant(service, tick);
+    else if ("everything" in tick) done = this.setEverything(service, tick.everything);
+    else done = this.store.tick(service, tick);
+    if (done) this.saidChange(service, before, wasEverything);
+    return done;
+  }
+
+  /** The switch: on keeps the connection, chats and ticks; off brings the ticks kept beside it back. */
+  private setEverything(service: string, on: boolean): boolean {
+    if (!on) {
+      this.store.endEverything(service);
       return true;
     }
-    if ("asks" in tick) {
-      return this.store.setAsking(service, tick.asks);
+    return this.store.get(service)?.state === "connected" && this.store.allowEverything(service);
+  }
+
+  /** Up to two Activity lines for what a change did to a service's abilities, consents and Allow everything. */
+  private saidChange(
+    service: string,
+    before: { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined,
+    wasEverything: boolean,
+  ): void {
+    const after = this.store.ticked(service);
+    const nowEverything = this.store.get(service)?.everything === true;
+    const names = (was: readonly string[], now: readonly string[]) => [
+      ...CONNECTOR_ABILITIES.filter((one) => now.includes(one) && !was.includes(one)).map(
+        (one) => ABILITY_MESSAGE[one],
+      ),
+      ...CONSENT_KINDS.filter((one) => now.includes(one) && !was.includes(one)).map(
+        (one) => KIND_MESSAGE[one],
+      ),
+    ];
+    const heldBefore = [...(before?.abilities ?? []), ...(before?.grants ?? [])];
+    const heldAfter = [...(after?.abilities ?? []), ...(after?.grants ?? [])];
+    const gave = names(heldBefore, heldAfter);
+    const took = names(heldAfter, heldBefore);
+    const list = (one: readonly string[]) => saidList(one as [never, ...never[]]);
+    const say = (line: Said) => this.options.activity?.(line);
+    if (!wasEverything && nowEverything) {
+      say(said("feedConnectorAllowedEverything", { service }));
+      return;
     }
-    return this.store.tick(service, tick);
+    // Taking a kept tick away while it is on also ends it, which is a change of its own.
+    if (wasEverything && !nowEverything) say(said("feedConnectorEverythingOff", { service }));
+    if (gave.length > 0 && took.length > 0)
+      say(said("feedConnectorGaveTook", { service, added: list(gave), removed: list(took) }));
+    else if (gave.length > 0) say(said("feedConnectorGave", { service, names: list(gave) }));
+    else if (took.length > 0) say(said("feedConnectorTook", { service, names: list(took) }));
   }
 
   /**

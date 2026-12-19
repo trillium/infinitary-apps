@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f`
 - Upstream change: none
 
 ## What
@@ -73,6 +73,8 @@ The press card was compared with the same: neither has a card raised for a conne
 The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
 
 The card search was compared with upstream main d89de8d2b: its cardSearchRows.ts finds open cards by their words in the window's command search, which the fork carries too, and nothing there searches ended cards, reads a filter or answers a program outside the window.
+
+Connected services is the first box in Settings, Integrations while any program is recorded. Each connected program with no project limit has an Allow everything switch, one more tick of `inf:connector:allowed` (`{ everything }`) behind the `connector-allow-everything` contract change, classed `consent` in `actionCoverage`, with no tool for the crew or the first mate. On, the single ticks show as covered; off, they count again as they were. Every change of an ability, a consent or the switch, from Settings, an admin program, the command or the press card, writes one Activity line naming the program and the permission (`Connector.tick`). Neither exists upstream, which has no connector.
 
 ## For the merge
 

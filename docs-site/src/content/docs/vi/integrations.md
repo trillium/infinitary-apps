@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "5965e6afc95bdb4b"
+    "de67d075fc8d28fd"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -431,12 +431,13 @@ Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ c
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
 Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
 Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút cần chính bạn có mặt.
-Trong **Dịch vụ đã kết nối** ở cùng ô đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
+Khi một chương trình đã kết nối, **Dịch vụ đã kết nối** là ô đầu tiên của trang. Ở đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
 Infinitary cũng hỏi bạn trên một thẻ khi một chương trình bị từ chối nút: **Cho phép loại này** thêm các sự đồng ý còn thiếu, **Cho phép tất cả** để chương trình nhấn mọi nút, bây giờ và về sau, kể cả Hợp nhất và chi tiêu, còn **Để sau** không đổi gì và không hỏi lại về nút đó. Chương trình nhấn lại khi bạn cho phép.
 Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép**, trong Cài đặt, Tích hợp. Công tắc bật cho đến khi bạn tắt; khi tắt, một nút bị từ chối không hỏi gì và chờ lượt bấm của chính bạn ở đó.
+Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
 **Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
 Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.

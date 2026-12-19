@@ -73,6 +73,7 @@ export function ConnectorsSection(props: {
       projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
       answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
       askSwitch={homeChanges.includes(ASK_ON_REFUSAL_CHANGE)}
+      everythingSwitch={homeChanges.includes(ALLOW_EVERYTHING_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
       kinds={kindsToTick(homeChanges)}
     />
@@ -87,6 +88,9 @@ const ANSWER_PAGE_CHANGE = "connector-answer-page";
 
 /** The contract change a home lists once it takes the switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
 const ASK_ON_REFUSAL_CHANGE = "connector-ask-on-refusal";
+
+/** The contract change a home lists once it takes the Allow everything tick (`connector-allow-everything.md`). */
+const ALLOW_EVERYTHING_CHANGE = "connector-allow-everything";
 
 /**
  * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
@@ -121,6 +125,7 @@ export function ConnectorsSectionView({
   projects,
   answerPage = false,
   askSwitch = false,
+  everythingSwitch = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -133,6 +138,8 @@ export function ConnectorsSectionView({
   answerPage?: boolean;
   /** The home takes the switch for the card a refused press raises. */
   askSwitch?: boolean;
+  /** The home takes the Allow everything tick. */
+  everythingSwitch?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -202,6 +209,25 @@ export function ConnectorsSectionView({
           )}
           {service.state === "connected" && homeTakesTicks && service.project === undefined && (
             <>
+              {everythingSwitch && (
+                <>
+                  <label className="fm-connector-tick" data-connector-everything="">
+                    <input
+                      type="checkbox"
+                      checked={service.everything === true}
+                      onChange={(event) =>
+                        onTick(service.name, { everything: event.target.checked })
+                      }
+                    />
+                    <span>{m.settingsConnectorEverything()}</span>
+                  </label>
+                  {service.everything === true && (
+                    <p className="fm-integrations-door-note" data-connector-covered="">
+                      {m.settingsConnectorEverythingCovered()}
+                    </p>
+                  )}
+                </>
+              )}
               <fieldset className="fm-connector-ticks" data-connector-abilities="">
                 <legend className="fm-integrations-door-note">
                   {m.settingsConnectorCardMay()}

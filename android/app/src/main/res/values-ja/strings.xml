@@ -2413,9 +2413,12 @@
     <string name="feedComputerWorkOn">%1$s が再び作業を引き受けられるようになりました。%2$s</string>
     <string name="feedConnectorAllowedEverything">%1$s にすべてを許可しました(あとから追加される種類を含む)</string>
     <string name="feedConnectorAllowedKinds">%2$s に %1$s を押すことを許可しました</string>
+    <string name="feedConnectorEverythingOff">%1$s のすべて許可を終了しました。個別のチェックが再び有効です</string>
+    <string name="feedConnectorGave">%2$s に許可しました: %1$s</string>
+    <string name="feedConnectorGaveTook">%3$s に許可しました: %1$s。外したもの: %2$s</string>
+    <string name="feedConnectorTook">%2$s から外しました: %1$s</string>
     <string name="feedContainerFinished">完了：配下の作業はすべて終わりました</string>
     <string name="feedContainerStopped">停止：配下の作業はどれも進みませんでした</string>
-    <string name="feedCrewActionsAskFirst">「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません</string>
     <string name="feedCrewMemoryHeld">%1$s を減速：メモリの上限に達しました</string>
     <string name="feedCrewMemoryHeldAny">このタスクのプログラムを減速：メモリの上限に達しました</string>
     <string name="feedCrewMemoryRefused">%1$s のメモリ追加を拒否：メモリの上限に達しました</string>
@@ -5679,7 +5682,6 @@
     <string name="settingsClaudePolicyCrew">Claude の乗組員</string>
     <string name="settingsClaudePolicyCrewAskFirst">ポリシーが権限のバイパスと自動モードの両方をオフにしているため、Claude Code の先に確認モードで作業します。読み取りと作業コピー内の編集は実行されます。それ以外の操作は、「乗組員の操作」の設定にかかわらず、カードであなたが承認してから実行されます。</string>
     <string name="settingsClaudePolicyCrewAuto">ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Infinitary のレビュアーに代わって Claude Code 自身のレビュアーが各操作を確認し、保留された操作はカードであなたが承認してから実行されます。</string>
-    <string name="settingsClaudePolicyCrewStopped">ポリシーが権限のバイパスと自動モードの両方をオフにしているため、コマンドの実行もファイルの編集もできません。管理者にどちらかを許可してもらうか、Claude 以外のモデルを選んでください。</string>
     <string name="settingsClaudePolicyFirstMate">Claude の一等航海士</string>
     <string name="settingsClaudePolicyFirstMateStopped">ポリシーが独自の権限ルールしか受け付けないため、ツールが拒否されます。管理者に自動モードを許可してもらうか、Claude 以外のモデルを選んでください。</string>
     <string name="settingsClaudePolicyHeading">Claude Code のポリシー</string>
@@ -5761,6 +5763,7 @@
     <string name="settingsConnectorCardTitle">%1$s に Infinitary の使用を許可しますか？</string>
     <string name="settingsConnectorClientOf">%1$s のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$s からと表示されます。同意は押しません。</string>
     <string name="settingsConnectorEverything">すべて許可</string>
+    <string name="settingsConnectorEverythingCovered">オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。</string>
     <string name="settingsConnectorEverythingNote">すべて許可すると、%1$s と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。</string>
     <string name="settingsConnectorGrants">押せる同意: %1$s</string>
     <string name="settingsConnectorIntro">MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。</string>
@@ -6524,6 +6527,8 @@
     <string name="settingsGeneralWebViewListeningWatch">%1$sで待ち受け中です。ページは見るだけです。</string>
     <string name="settingsGeneralWebViewNoTailnet">このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。</string>
     <string name="settingsGeneralWebViewProblem">Webビューを開始できませんでした: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">あなたのパネル</string>
     <string name="settingsGeneralYourPanelsOn">一等航海士があなたのために作ったパネルと、あなたが追加したパネルです。オフにすると、オンに戻すまですべて取り下げられます。</string>
     <string name="settingsGeneralYourPanelsSafeMode">起動直後にアプリが2回閉じたため、オフにしました。準備ができたらオンに戻してください。</string>
@@ -6819,8 +6824,6 @@
     <string name="settingsLevelsAlwaysUseLabel">%1$s を優先して試す</string>
     <string name="settingsLevelsAlwaysUseNote">タスクにモデルを指定しない場合、Infinitary はレベルで選ぶ前に固定したモデルを試します。</string>
     <string name="settingsLevelsBoardHint">モデルを別のレベルへドラッグすると移動します。%1$s を押しながらドロップすると両方で使えます。モデルを選んでレベルを選ぶこともできます。</string>
-    <string name="settingsLevelsCrewActionsHint">「乗組員の操作」が「%1$s」のため、乗組員の作業は Claude のモデルだけが引き受けます。破線のモデルは配置されたままですが、使われません。</string>
-    <string name="settingsLevelsCrewActionsLeftOut">「乗組員の操作」が「%1$s」の間は乗組員の作業に使われません。「フルアクセス」以外では Claude だけが乗組員を動かします。</string>
     <string name="settingsLevelsDefaultReasoning">標準の推論 · %1$s</string>
     <string name="settingsLevelsDropAlready">すでに%1$sを担当</string>
     <string name="settingsLevelsDropAlso">%1$sにも使う</string>

@@ -31,6 +31,7 @@ import { modelNames } from "@shared/modelDisplayName";
 import type { ModelSlotsView } from "@shared/modelSlots";
 import { offeringKey } from "@shared/modelSlots";
 import { useEffect, useState } from "react";
+import { useShellStore } from "../app/store";
 import { Button, Input, RowMenu, type RowMenuItem, StatusDot, type StatusDotTone } from "../design";
 import { ConsentDialog } from "../design/core/ConsentDialog";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -291,6 +292,21 @@ export function DecisionsGroup({
     onSetDecisionUse({ id: use.id, on: true });
   };
 
+  // The first mate's words asking to enter a decision model's key
+  // (`settingsItem` "decision-key:<model id>"): its key box opens, empty.
+  const keyArrival = useShellStore((s) =>
+    s.settingsItem?.section === "subscriptions" && s.settingsItem.item.startsWith("decision-key:")
+      ? s.settingsItem.item.slice("decision-key:".length)
+      : null,
+  );
+  useEffect(() => {
+    if (!keyArrival) return;
+    const row = offeredDecisionModels(decisions.natives).find((entry) => entry.id === keyArrival);
+    if (!row) return;
+    useShellStore.getState().clearSettingsItem();
+    setConsent({ kind: "native", id: row.id });
+  }, [keyArrival, decisions.natives]);
+
   const closeConsent = () => {
     setKeyDraft("");
     setConsent(null);
@@ -332,6 +348,7 @@ export function DecisionsGroup({
               // this component can make ever returns a stored key.
               type="password"
               mono
+              autoFocus
               autoComplete="off"
               aria-label={m.settingsDecisionsKeyLabel({ model: row.name })}
               placeholder={m.settingsDecisionsKeyPlaceholder({ vendor: row.vendor })}

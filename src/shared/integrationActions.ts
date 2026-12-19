@@ -340,8 +340,17 @@ export const integrationLines = {
       action: integrationActionNameSchema,
       allowed: z.boolean(),
     }),
-    line: "Only the captain changes action allowances, in Settings or on approval cards.",
+    line: "The captain changes action allowances in Settings or on approval cards, or by their own typed words (cite them with from).",
     toRequest: (v) => [v.id, v.action, v.allowed],
+    // Only a rule this change can set again: allow or ask; a switched-off action is not its to restore.
+    reverse: (v, before) => {
+      const rule = (
+        before.integrations as { id: string; rules: { name: string; rule: string }[] }[]
+      )
+        .find((row) => row.id === v.id)
+        ?.rules.find((each) => each.name === v.action)?.rule;
+      return rule === "allow" || rule === "ask" ? { ...v, allowed: rule === "allow" } : null;
+    },
     // Never what an MCP server runs or the inbox's door: Settings alone shows them (INF-5339).
     readValue: (c) => ({
       integrations: (c as IntegrationsView).integrations.map((row) => ({

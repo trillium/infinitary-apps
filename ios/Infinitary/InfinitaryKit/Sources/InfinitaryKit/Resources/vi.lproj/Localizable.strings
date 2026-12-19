@@ -1338,6 +1338,7 @@
 "composerHintFeedback" = "%1$@: báo cho người tạo Infinitary về một vấn đề hoặc ý tưởng";
 "composerHintReplaces" = "thay thế ·";
 "composerHintSendsAsNew" = "gửi như tin mới";
+"composerMaybeSent" = "Tin nhắn đó có thể đã đến nơi. Hãy xem lại cuộc trò chuyện trước khi gửi lại.";
 "composerPictureTooBig" = "Ảnh đó quá lớn nên chưa được thêm. Mỗi ảnh tối đa %1$@ MB.";
 "composerPicturesBudget" = "Một tin nhắn chứa tối đa tổng cộng %1$@ MB ảnh.";
 "composerReplacesLast" = "Thay thế tin nhắn gần nhất của bạn";

@@ -12,6 +12,7 @@
     "plural": "count",
     "other": "{count} dòng"
   },
+  "composerMaybeSent": "Tin nhắn đó có thể đã đến nơi. Hãy xem lại cuộc trò chuyện trước khi gửi lại.",
   "composerPictureTooBig": "Ảnh đó quá lớn nên chưa được thêm. Mỗi ảnh tối đa {max} MB.",
   "composerPicturesBudget": "Một tin nhắn chứa tối đa tổng cộng {max} MB ảnh.",
   "composerReplacesLast": "Thay thế tin nhắn gần nhất của bạn",

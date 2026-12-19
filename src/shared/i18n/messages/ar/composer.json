@@ -17,6 +17,7 @@
     "many": "{count} سطرًا",
     "other": "{count} سطر"
   },
+  "composerMaybeSent": "ربما وصلت هذه الرسالة. تحقق من المحادثة قبل إرسالها مرة أخرى.",
   "composerPictureTooBig": "هذه الصورة كبيرة جدًا، لذا لم تُضف. يمكن أن يصل حجم كل صورة إلى {max} ميغابايت.",
   "composerPicturesBudget": "تحمل الرسالة حتى {max} ميغابايت من الصور معًا.",
   "composerReplacesLast": "تحل محل آخر رسالة لك",

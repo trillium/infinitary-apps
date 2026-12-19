@@ -6,7 +6,7 @@ import {
   type PastedText,
   pasteRefusal,
 } from "@shared/composer";
-import { CONNECTION_MAX_FRAME_BYTES, FRAME_REFUSAL } from "@shared/connection";
+import { CONNECTION_MAX_FRAME_BYTES, FRAME_REFUSAL, MID_REQUEST_REFUSAL } from "@shared/connection";
 import * as m from "@shared/i18n/messages.generated";
 import {
   messagePicturesGo,
@@ -542,10 +542,14 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
             // A turn the core never took. An empty composer gets it back; a
             // newer draft is never overwritten, and the turn waits in the
             // recall slot instead.
+            // A link cut while the core's answer was awaited says nothing about whether
+            // the core saved the message, so the notice never claims it did not send.
             const composerNotice =
               caught instanceof Error && caught.message.includes(FRAME_REFUSAL)
                 ? "too-large-for-home"
-                : "not-sent";
+                : caught instanceof Error && caught.message.includes(MID_REQUEST_REFUSAL)
+                  ? "maybe-sent"
+                  : "not-sent";
             const now = get();
             if (
               !now.inputText.trim() &&

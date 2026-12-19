@@ -1385,6 +1385,7 @@
   {"said":{"m":"composerLines","a":{"count":1}},"words":"1 line"},
   {"said":{"m":"composerLines","a":{"count":2}},"words":"2 lines"},
   {"said":{"m":"composerLines","a":{"count":1234}},"words":"1,234 lines"},
+  {"said":{"m":"composerMaybeSent"},"words":"That message may have arrived. Check the conversation before sending it again."},
   {"said":{"m":"composerPictureTooBig","a":{"max":"‹max›"}},"words":"That picture is too large, so it was not added. Each picture can be up to ‹max› MB."},
   {"said":{"m":"composerPicturesBudget","a":{"max":"‹max›"}},"words":"A message takes up to ‹max› MB of pictures together."},
   {"said":{"m":"composerReplacesLast"},"words":"Replaces your last message"},

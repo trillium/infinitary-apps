@@ -1576,6 +1576,7 @@
         <item quantity="one">%1$s Zeile</item>
         <item quantity="other">%1$s Zeilen</item>
     </plurals>
+    <string name="composerMaybeSent">Diese Nachricht ist möglicherweise angekommen. Sieh in der Unterhaltung nach, bevor du sie erneut sendest.</string>
     <string name="composerPictureTooBig">Dieses Bild ist zu groß und wurde nicht hinzugefügt. Ein Bild darf höchstens %1$s MB groß sein.</string>
     <string name="composerPicturesBudget">Eine Nachricht nimmt Bilder bis zu %1$s MB zusammen auf.</string>
     <string name="composerReplacesLast">Ersetzt deine letzte Nachricht</string>

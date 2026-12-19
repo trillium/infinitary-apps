@@ -17,6 +17,7 @@ import {
   homeFrameSchema,
   invokeArgs,
   listedChanges,
+  MID_REQUEST_REFUSAL,
   OWN_ABILITIES_LIVE,
   type OwnAbilities,
   ownAbilitiesSchema,
@@ -698,15 +699,16 @@ export class HomeLink {
           }),
         );
       });
+      // Any data from the home proves the link is alive. A busy link can hold a pong behind a
+      // long queue of pushes, so waiting for the pong alone cut links that were carrying data.
       const heard = () => {
+        answered = true;
         this.lastHeard = this.now();
       };
-      socket.on("pong", () => {
-        answered = true;
-        heard();
-      });
+      socket.on("pong", heard);
       socket.on("ping", heard);
       socket.on("message", (raw: unknown, isBinary: boolean) => {
+        heard();
         if (isBinary || holed) return;
         let text: string | undefined;
         try {
@@ -1271,7 +1273,9 @@ export class HomeLink {
     this.pending.clear();
     for (const entry of pending)
       entry.reject(
-        new HomeOutOfReachError(`The connection to the other ${COMPUTER.one} went mid-request.`),
+        new HomeOutOfReachError(
+          `The connection to the other ${COMPUTER.one} ${MID_REQUEST_REFUSAL}.`,
+        ),
       );
   }
 

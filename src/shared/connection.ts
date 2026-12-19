@@ -308,6 +308,13 @@ export const CONNECTION_MAX_FRAME_BYTES = 64 * 1024 * 1024;
 export const FRAME_REFUSAL =
   "This message is too long to send to the other computer at once, so nothing was sent. Send fewer pictures or shorter files with it, or update Infinitary there.";
 
+/**
+ * What the window's link says when it is cut while a request waits for its answer. The home may
+ * already have done the request, so the window words it as unconfirmed, never as unsent.
+ */
+// i18n-exempt: a connection refusal, as every other refusal the link answers is English
+export const MID_REQUEST_REFUSAL = "went mid-request";
+
 const versionSchema = z.string().regex(/^\d+\.\d+\.\d+$/);
 
 /**

@@ -1338,6 +1338,7 @@
 "composerHintFeedback" = "%1$@ : signalez un problème ou une idée au créateur d’Infinitary";
 "composerHintReplaces" = "remplace ·";
 "composerHintSendsAsNew" = "envoie comme nouveau";
+"composerMaybeSent" = "Ce message est peut-être bien arrivé. Vérifiez la conversation avant de le renvoyer.";
 "composerPictureTooBig" = "Cette image est trop volumineuse, elle n’a donc pas été ajoutée. Chaque image peut faire jusqu’à %1$@ Mo.";
 "composerPicturesBudget" = "Un message porte jusqu’à %1$@ Mo d’images au total.";
 "composerReplacesLast" = "Remplace votre dernier message";

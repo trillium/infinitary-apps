@@ -12,6 +12,7 @@
     "plural": "count",
     "other": "{count} 行"
   },
+  "composerMaybeSent": "这条消息可能已经送达。再次发送前，请先查看对话。",
   "composerPictureTooBig": "该图片太大，未添加。每张图片最大 {max} MB。",
   "composerPicturesBudget": "一条消息的图片合计最多 {max} MB。",
   "composerReplacesLast": "替换你的上一条消息",

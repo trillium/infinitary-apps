@@ -1694,6 +1694,7 @@
         <item quantity="many">%1$s строк</item>
         <item quantity="other">%1$s строки</item>
     </plurals>
+    <string name="composerMaybeSent">Это сообщение, возможно, дошло. Проверьте беседу, прежде чем отправлять его снова.</string>
     <string name="composerPictureTooBig">Это изображение слишком большое, поэтому оно не добавлено. Каждое изображение может занимать до %1$s МБ.</string>
     <string name="composerPicturesBudget">В одном сообщении можно отправить изображения общим объёмом до %1$s МБ.</string>
     <string name="composerReplacesLast">Заменяет ваше последнее сообщение</string>

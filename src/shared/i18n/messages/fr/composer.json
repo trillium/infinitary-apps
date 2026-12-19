@@ -14,6 +14,7 @@
     "many": "{count} lignes",
     "other": "{count} lignes"
   },
+  "composerMaybeSent": "Ce message est peut-être bien arrivé. Vérifiez la conversation avant de le renvoyer.",
   "composerPictureTooBig": "Cette image est trop volumineuse, elle n’a donc pas été ajoutée. Chaque image peut faire jusqu’à {max} Mo.",
   "composerPicturesBudget": "Un message porte jusqu’à {max} Mo d’images au total.",
   "composerReplacesLast": "Remplace votre dernier message",

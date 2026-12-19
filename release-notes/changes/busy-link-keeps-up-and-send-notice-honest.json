@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "busy-link-keeps-up-and-send-notice-honest",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A busy connection no longer drops, and a cut send no longer says it failed",
+      "body": "When your other computer was sending a lot, a window controlling it could cut its own connection while it was still receiving data. The window now treats any data as proof the connection is alive. If a connection is cut while your message is on its way, the box now says the message may have arrived and asks you to check the conversation, instead of saying it did not send.",
+      "noPicture": "The change is a rare notice's wording and when a connection is cut; there is no steady view to photograph.",
+      "noDocsSite": "No docs site page describes the connection check or this notice.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

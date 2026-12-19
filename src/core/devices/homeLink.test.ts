@@ -471,6 +471,32 @@ describe("the device's side of the connection", () => {
     expect(at.asked.filter((asked) => asked.channel === "inf:cards:close")).toEqual([]);
   });
 
+  // SCR-1887: a busy link held the pong behind queued pushes, and the link check cut a link that
+  // was carrying data. A removed pong listener stands in for a pong stuck in the home's queue.
+  it("keeps a link that carries data but whose pong is held back", async () => {
+    const at = await home();
+    const air = follow(await at.join(), { pingMs: 60 });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "in-reach");
+    air.sockets.at(-1)?.removeAllListeners("pong");
+    for (let n = 0; n < 30; n++) {
+      at.events.emit("inf:models:changed", { ok: true });
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    }
+    expect(air.sockets).toHaveLength(1);
+    expect(air.drops).toEqual([]);
+    expect(air.pushes).toHaveLength(30);
+  });
+
+  it("still cuts a link that is silent and answers no ping", async () => {
+    const at = await home();
+    const air = follow(await at.join(), { pingMs: 60 });
+    air.link.start();
+    await air.until(() => air.link.state().contact === "in-reach");
+    air.sockets.at(-1)?.removeAllListeners("pong");
+    await air.until(() => air.drops.length === 1);
+  });
+
   it("catches up exactly what it missed after a drop, in order", async () => {
     const at = await home();
     const air = follow(await at.join());

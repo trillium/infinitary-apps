@@ -1517,6 +1517,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s 行</item>
     </plurals>
+    <string name="composerMaybeSent">這則訊息可能已經送達。再次傳送前，請先查看對話。</string>
     <string name="composerPictureTooBig">該圖片太大，未新增。每張圖片最大 %1$s MB。</string>
     <string name="composerPicturesBudget">一則訊息的圖片合計最多 %1$s MB。</string>
     <string name="composerReplacesLast">取代你的上一則訊息</string>

@@ -1635,6 +1635,7 @@
         <item quantity="many">%1$s linhas</item>
         <item quantity="other">%1$s linhas</item>
     </plurals>
+    <string name="composerMaybeSent">Essa mensagem pode ter chegado. Confira a conversa antes de enviá-la de novo.</string>
     <string name="composerPictureTooBig">Essa imagem é grande demais, então não foi adicionada. Cada imagem pode ter até %1$s MB.</string>
     <string name="composerPicturesBudget">Uma mensagem leva até %1$s MB de imagens no total.</string>
     <string name="composerReplacesLast">Substitui sua última mensagem</string>

@@ -1517,6 +1517,7 @@
     <plurals name="composerLines">
         <item quantity="other">%1$s行</item>
     </plurals>
+    <string name="composerMaybeSent">このメッセージは届いている可能性があります。もう一度送る前に、会話を確認してください。</string>
     <string name="composerPictureTooBig">この画像は大きすぎるため、追加されませんでした。画像は 1 枚 %1$s MB までです。</string>
     <string name="composerPicturesBudget">1 件のメッセージに付けられる画像は合計 %1$s MB までです。</string>
     <string name="composerReplacesLast">最後のメッセージを置き換えます</string>

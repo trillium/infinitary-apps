@@ -188,11 +188,16 @@ function answerWords(
 ): string {
   const prompts = new Map(askedOf(body).map((one) => [one.name, one.prompt]));
   const said = answers
-    .filter((one) => prompts.has(one.name) && (one.values.length > 0 || one.written))
+    .filter(
+      (one) =>
+        (one.name === ANYTHING_ELSE_ANSWER || prompts.has(one.name)) &&
+        (one.values.length > 0 || one.written),
+    )
     .map((one) => {
       const given = [...(one.labels ?? one.values), ...(one.written ? [one.written] : [])];
       const prompt = prompts.get(one.name);
-      return `${prompt ? `${prompt}: ` : ""}${given.join(", ")}`;
+      // The card's own words field has no prompt of its own.
+      return `${one.name === ANYTHING_ELSE_ANSWER ? "your words: " : prompt ? `${prompt}: ` : ""}${given.join(", ")}`;
     });
   // i18n-exempt: host-written readback, served to the first mate to read out
   return said.length > 0 ? ` With ${said.join("; ")}.` : "";

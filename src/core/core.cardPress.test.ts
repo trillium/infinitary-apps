@@ -1,5 +1,5 @@
 import { rmSync } from "node:fs";
-import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
+import { ANYTHING_ELSE_ANSWER, type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import type { Through } from "@shared/through";
 import type { WordsPassed } from "@shared/wordsAuthority";
@@ -345,12 +345,16 @@ describe("the captain's words press a card's button, driven through the whole co
         card: "fake",
         version: "o/l",
         button: "toss",
-        answers: [{ name: "why", values: ["t-91ab"] }],
+        answers: [
+          { name: "why", values: ["t-91ab"] },
+          { name: ANYTHING_ELSE_ANSWER, values: ["try the simpler way"] },
+        ],
       },
-      wordsOf(),
+      { ...wordsOf(), words: "discard it, and try the simpler way" },
     );
     expect(read).toMatchObject({ ok: true, readback: expect.stringContaining("Why?: Too slow") });
     const said = (read as { readback: string }).readback;
+    expect(said).toContain("your words: try the simpler way");
     expect(said).not.toContain("t-91ab");
     expect(said).not.toContain("x-77");
   });
@@ -482,7 +486,8 @@ describe("the captain's words press a card's button, driven through the whole co
     expect(store.resolutionOf(id)?.through).toBe("connector:zapier");
     // The press asked the host to settle task ship by merge; the stand-in keeps the test off its real repository.
     expect(settled).toHaveBeenCalledTimes(1);
-    expect(settled.mock.calls[0]?.[0]).toBe("ship");
+    // A local-only task merges by landing; a discard would pass "discard" here.
+    expect(settled.mock.calls[0]?.slice(0, 2)).toEqual(["ship", "land"]);
     delivery.mockRestore();
     settled.mockRestore();
   });

@@ -122014,8 +122014,8 @@
             "type": "boolean"
           },
           "typeAtCursor": {
-            "default": true,
-            "type": "boolean"
+            "type": "boolean",
+            "const": false
           },
           "colors": {
             "type": "object",
@@ -122121,7 +122121,6 @@
         "required": [
           "enabled",
           "showOnStart",
-          "typeAtCursor",
           "colors",
           "shapes",
           "sizeAdjustment",
@@ -122145,8 +122144,8 @@
                 "type": "boolean"
               },
               "typeAtCursor": {
-                "default": true,
-                "type": "boolean"
+                "type": "boolean",
+                "const": false
               },
               "colors": {
                 "type": "object",
@@ -122274,8 +122273,8 @@
             "type": "boolean"
           },
           "typeAtCursor": {
-            "default": true,
-            "type": "boolean"
+            "type": "boolean",
+            "const": false
           },
           "colors": {
             "type": "object",
@@ -122381,7 +122380,6 @@
         "required": [
           "enabled",
           "showOnStart",
-          "typeAtCursor",
           "colors",
           "shapes",
           "sizeAdjustment",
@@ -172453,8 +172451,8 @@
             "type": "boolean"
           },
           "typeAtCursor": {
-            "default": true,
-            "type": "boolean"
+            "type": "boolean",
+            "const": false
           },
           "colors": {
             "type": "object",
@@ -172560,7 +172558,6 @@
         "required": [
           "enabled",
           "showOnStart",
-          "typeAtCursor",
           "colors",
           "shapes",
           "sizeAdjustment",

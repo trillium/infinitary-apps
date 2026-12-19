@@ -4,6 +4,8 @@ import {
   type HatColor,
   type HatShape,
   type HatsSettings,
+  typesAtCursor,
+  withTypeAtCursor,
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
@@ -193,9 +195,9 @@ export function CursorlessRows() {
         control={
           <Switch
             aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
-            checked={settings.typeAtCursor}
+            checked={typesAtCursor(settings)}
             disabled={off}
-            onChange={(typeAtCursor) => write({ ...settings, typeAtCursor })}
+            onChange={(on) => write(withTypeAtCursor(settings, on))}
           />
         }
       />

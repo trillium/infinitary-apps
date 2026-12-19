@@ -88,10 +88,12 @@ export const hatsSettingsSchema = z.strictObject({
   /**
    * Infinitary's own: while the cursor sits in an input box other than a
    * message box, a command that would write at the cursor, such as "bring cap",
-   * is handed back to Talon to type there (docs/talon-door.md). A row saved
-   * before this switch existed reads as on.
+   * is handed back to Talon to type there (docs/talon-door.md). The key is
+   * written only while the switch is off, so a row of a person who never
+   * turned it off is the row an older build reads strictly; see
+   * `typesAtCursor` and `withTypeAtCursor`.
    */
-  typeAtCursor: z.boolean().default(true),
+  typeAtCursor: z.literal(false).optional(),
   colors: colorSwitches,
   shapes: shapeSwitches,
   /** Percent added to a hat's size; VS Code's own span is wider than anyone needs. */
@@ -100,6 +102,17 @@ export const hatsSettingsSchema = z.strictObject({
   verticalOffset: z.number().int().min(-100).max(100),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
+
+/** Whether commands type at the cursor in an input box; a row without the key has it on. */
+export function typesAtCursor(settings: HatsSettings): boolean {
+  return settings.typeAtCursor !== false;
+}
+
+/** The row with the switch set, leaving no key behind while it is on. */
+export function withTypeAtCursor(settings: HatsSettings, on: boolean): HatsSettings {
+  const { typeAtCursor: _was, ...rest } = settings;
+  return on ? rest : { ...rest, typeAtCursor: false };
+}
 
 /**
  * VS Code's defaults, kept as they are: five colours on and every extra shape
@@ -110,7 +123,6 @@ export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 export const DEFAULT_HATS: HatsSettings = {
   enabled: true,
   showOnStart: true,
-  typeAtCursor: true,
   colors: {
     blue: true,
     green: true,

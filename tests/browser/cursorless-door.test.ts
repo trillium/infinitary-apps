@@ -1,5 +1,6 @@
-import { DEFAULT_HATS } from "@shared/hats";
+import { DEFAULT_HATS, withTypeAtCursor } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
@@ -1307,8 +1308,9 @@ test("a phrase that began before any hats were drawn is refused in words", async
 /**
  * Intent (FORK-860 part 1): with the cursor in an input box other than a
  * message box, "bring" and "paste" come back to Talon as a fallback that types
- * there, nothing is written to any other box, a password box never takes
- * typed words, and the setting turns it off.
+ * there (also on the task browser's page), nothing is written to any other
+ * box, a password box never takes typed words, and the setting turns it off;
+ * "scout" opens the card find with the hat's word.
  */
 function bringHat(hat: { style: string; grapheme: string } | undefined) {
   return {
@@ -1338,20 +1340,84 @@ test("bring with the cursor in a card's find box hands the word to Talon and wri
   expect(find.value).toBe("");
 });
 
-test("bring with the cursor in a password box is never handed to Talon", async () => {
-  mount(`<p>alpha beta gamma</p><input id="key" type="password" style="width:200px">`);
+test("bring with the cursor in a password box writes nothing, in the box or in a message box nearby", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="key" type="password" style="width:200px">`,
+  );
   const beta = drawHats().find((hat) => hat.word === "beta");
   (document.getElementById("key") as HTMLInputElement).focus();
   const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.ran).toBe(false);
   expect(answer.value).toBeUndefined();
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
   expect((document.getElementById("key") as HTMLInputElement).value).toBe("");
 });
 
-test("bring with the setting off types nothing for Talon", async () => {
-  mount(`<p>alpha beta gamma</p><input id="find" style="width:200px">`);
+test("bring with the setting off writes into no box and types nothing for Talon", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
+  );
   const beta = drawHats().find((hat) => hat.word === "beta");
   (document.getElementById("find") as HTMLInputElement).focus();
-  applyHats({ ...DEFAULT_HATS, typeAtCursor: false });
+  applyHats(withTypeAtCursor(DEFAULT_HATS, false));
   const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.ran).toBe(false);
   expect(answer.value).toBeUndefined();
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+});
+
+test("bring with the task browser's page held hands the word to Talon", async () => {
+  mount(
+    `<p>alpha beta gamma</p><div id="page" tabindex="0" data-browser-input="captain">page</div>`,
+  );
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("page") as HTMLElement).focus();
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.value).toEqual({ fallback: TYPE_BETA });
+});
+
+test("paste with the cursor in a card's find box has Talon paste there", async () => {
+  mount(`<p>alpha beta</p><input id="find" style="width:200px">`);
+  drawHats();
+  (document.getElementById("find") as HTMLInputElement).focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      {
+        version: 7,
+        spokenForm: "paste",
+        usePrePhraseSnapshot: false,
+        action: { name: "pasteFromClipboard", destination: { type: "implicit" } },
+      },
+    ],
+    noCommands,
+  );
+  expect(answer.value).toEqual({ fallback: { action: "pasteFromClipboard", modifiers: [] } });
+});
+
+test("scout opens the card find with the hat's word, and says so when no card is shown", async () => {
+  mount(`<p>alpha beta gamma</p>`);
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  const scout = {
+    version: 7,
+    spokenForm: "scout beta",
+    usePrePhraseSnapshot: false,
+    action: { name: "findInDocument", target: takeHatTarget(beta) },
+  };
+  const asked: string[] = [];
+  const shown = await runCommandServerRequest("cursorless.command", [scout], async (id) => {
+    asked.push(id);
+    return { ran: true, message: "Done" };
+  });
+  expect(shown.ran).toBe(true);
+  expect(asked).toEqual(["cards.find"]);
+  expect(useCardFind.getState().words).toBe("beta");
+
+  useCardFind.setState({ words: "" });
+  const none = await runCommandServerRequest("cursorless.command", [scout], async () => ({
+    ran: false,
+    message: "No card is shown",
+  }));
+  expect(none).toMatchObject({ ran: false, message: "No card is shown" });
+  expect(useCardFind.getState().words).toBe("");
 });

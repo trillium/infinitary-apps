@@ -15,18 +15,21 @@ const NO_TEXT = new Set([
   "submit",
 ]);
 
+/** The task browser's page while the person holds it: it forwards keys to a page the engine cannot read. */
+const BROWSER_PAGE = '[data-browser-input="captain"]';
+
 /**
  * What the Cursorless engine is told the focus is, as VS Code's command server
  * tells it from its key bindings. `textEditor` is a place the engine edits
- * itself, or a place with no box to type in. `other` is a box it does not edit
- * (a card's find box, a note, a frame): the engine then hands a command that
- * would write at the cursor back to Talon as a fallback, which types it
- * there, and no other box can be written meanwhile.
+ * itself, or one with no box to type in. `other` is a place it does not edit
+ * (a card's find box, a note, a frame, the task browser's page): the engine
+ * then hands a command that would write at the cursor back to Talon as a
+ * fallback, which types it there.
  *
- * A secret box (a password input) is `textEditor` whatever the setting says:
- * the engine reads and writes none of it, so it keeps refusing, and no word is
- * ever handed to Talon to type into it. With the setting off the answer is
- * undefined, as before this existed.
+ * A password box is `textEditor`: it is no editor of the engine's, and
+ * nothing is handed to Talon to type into it. With the setting off the answer
+ * is undefined, as before the setting existed. `WindowIde.activeTextEditor`
+ * keeps the engine from writing into some other box in either case.
  */
 export function focusedElementType(
   focused: Element | null,
@@ -39,5 +42,6 @@ export function focusedElementType(
     if (focused.type === "password" || NO_TEXT.has(focused.type)) return "textEditor";
     return "other";
   }
+  if (focused?.closest?.(BROWSER_PAGE)) return "other";
   return "textEditor";
 }

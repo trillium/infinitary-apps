@@ -17,6 +17,12 @@ The destination may also read `ask`, the project's Ask on each change (`docs/for
 A change's own answer is its task's `contribution`, which never carries `ask`, and the first mate's suggestion waits in the same record as `contributionPick` with its optional one-line `reason`, which an older build ignores.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
+## Cursorless hats row: type at the cursor
+
+The hats row (`settings.hats`) gains the key `typeAtCursor`, written only as `false` while Settings → Keyboard's "Type at the cursor in input boxes" is off and left out otherwise.
+A build from before it reads the row strictly, so once a person turns the switch off, that build reads the whole row as the defaults (hats on, the default colors and shapes) until the switch is turned on again, which removes the key.
+A person who never turns it off has a row every build reads as before.
+
 ## Snoozed cards
 
 `cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.

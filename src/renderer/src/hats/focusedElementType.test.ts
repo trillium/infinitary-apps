@@ -18,6 +18,12 @@ class FakeInput extends FakeBox {
   }
 }
 class FakeFrame {}
+class FakePage {
+  constructor(private readonly held: boolean) {}
+  closest(selector: string) {
+    return this.held && selector.includes("data-browser-input") ? this : null;
+  }
+}
 
 describe("the focus the engine is told", () => {
   beforeEach(() => {
@@ -40,6 +46,11 @@ describe("the focus the engine is told", () => {
     ["a card's frame", new FakeFrame()],
   ])("hands %s back to Talon", (_name, element) => {
     expect(ask(element)).toBe("other");
+  });
+
+  it("hands the task browser's page to Talon only while the person holds it", () => {
+    expect(ask(new FakePage(true))).toBe("other");
+    expect(ask(new FakePage(false))).toBe("textEditor");
   });
 
   it("never hands a password box to Talon", () => {

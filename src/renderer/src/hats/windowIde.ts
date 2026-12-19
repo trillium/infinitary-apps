@@ -1,3 +1,4 @@
+import { setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
@@ -11,6 +12,7 @@ import {
 } from "../cursorless/lib-common/index";
 import {
   BoxEditor,
+  isTextBox,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -41,6 +43,7 @@ export class WindowIde extends FakeIDE {
   private editors: WindowEditors | undefined;
   private runner: CommandRunner | undefined;
   private clipboardText = "";
+  private noEditor: WindowEditor | undefined;
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
 
   constructor() {
@@ -65,11 +68,12 @@ export class WindowIde extends FakeIDE {
   get activeTextEditor(): TextEditor | undefined {
     const all = this.visibleTextEditors;
     const focused = typeof document === "undefined" ? null : document.activeElement;
-    return (
-      all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused) ??
-      this.editors?.nearest ??
-      all[0]
-    );
+    const own = all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused);
+    if (own) return own;
+    // A box the window makes no editor of, such as a find box or a password box, writes nothing
+    // and takes no other box's place: the empty editor refuses in words.
+    if (isTextBox(focused)) return (this.noEditor ??= new WindowEditor([], [], 0));
+    return this.editors?.nearest ?? all[0];
   }
 
   get activeEditableTextEditor(): EditableTextEditor | undefined {
@@ -122,6 +126,15 @@ export class WindowIde extends FakeIDE {
           : ranges.flatMap((range) => rectsOf(editor, range)),
       );
     }
+  }
+
+  /**
+   * "Scout air": the card find field opens on the shown card with the words.
+   * Where no card is shown the window command refuses, and its words reach the person.
+   */
+  async findInDocument(query: string): Promise<void> {
+    await this.executeCommand("cards.find");
+    setCardFindWords(query);
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */

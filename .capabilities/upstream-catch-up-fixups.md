@@ -1,7 +1,7 @@
 # Upstream catch-up and its fix-ups
 
 - Status: partly superseded (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `b8b2af24e` `b8f6e5b21` `8ff2dca61` `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `fcb562a40` `9f895439e` `0721cf5e2` `f343a2938` `5d6eb54af` `127f2b208` `e2b2ac548` `e1a8f567e`
+- Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` none yet (named once it lands on the fork's main)
 - Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
@@ -51,4 +51,4 @@ c8823ea9c also keeps four merged files under the 1,800-line warning line. It cha
 
 Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change.
 
-Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. e2b2ac548 takes out one the merge of a5f3b9c006 had kept, upstream's own old rule that only Claude runs a crewmate outside Full access.
+Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.

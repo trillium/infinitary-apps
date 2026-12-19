@@ -1,7 +1,7 @@
 # The phone presses a computer's Update it
 
 - Status: partly superseded (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `9b772c663` `cedfb0c51` `aaa0b49b0`
+- Commits: `9b772c663`
 - Upstream change: `202e491df`
 - Absent from the tree: `tests/browser/letGoCard.ts` `tests/helpers/letGoCardTrace.ts`
 - Present in the tree: `src/shared/contract-changes/update-computer.md` `tests/e2e/phone-update-card.spec.ts`

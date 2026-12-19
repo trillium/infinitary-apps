@@ -48,6 +48,7 @@ import {
   screensArguments,
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
+import { type TalkHints, talkAndWait } from "./talkTool";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
@@ -840,66 +841,22 @@ export class ConnectorTools {
     return read.answers;
   }
 
-  /**
-   * Says words to the first mate, as `talk_to_first_mate` does, and waits up
-   * to `seconds` for its reply line and any new card.
-   */
-  private async talk(
-    caller: Caller,
-    input: {
-      words: string;
-      card?: string;
-      task?: string;
-      project?: string;
-      files?: unknown;
-      images?: unknown;
-    },
-    seconds: number,
-  ): Promise<Record<string, unknown>> {
-    const before = new Map((await this.cards(caller.service)).map((one) => [one.id, one.offerId]));
-    type Turn = {
-      you: string;
-      words?: string;
-      askId?: string;
-      reply: { text: string; words?: string; problem?: boolean } | null;
-    } | null;
-    const lastTurn = async () =>
-      (await this.host.dispatch("inf:conversation:last-turn", [])) as Turn;
-    // inf:converse answers only ok, so the message's id is the newest round's askId once the
-    // round carrying these words appears; the round before this send is the one to tell apart.
-    const prior = (await lastTurn())?.askId;
-    await this.say(input.words, input);
-    const deadline = this.now() + seconds * 1000;
-    // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
-    const mine = (turn: Turn) =>
-      turn !== null &&
-      turn.askId !== undefined &&
-      turn.askId !== prior &&
-      (turn.words ?? turn.you).trim() === input.words.trim();
-    let last: Turn = null;
-    for (;;) {
-      last = await lastTurn();
-      if ((mine(last) && last?.reply) || this.now() >= deadline) break;
-      await new Promise((resolve) => setTimeout(resolve, 500));
-    }
-    const reply = mine(last) ? (last?.reply ?? null) : null;
-    const messageId = mine(last) ? last?.askId : undefined;
-    const shown = (await this.cards(caller.service)).filter(
-      (one) => one.author === "firstmate" && before.get(one.id) !== one.offerId,
+  /** Says words to the first mate, as `talk_to_first_mate` does, and waits up to `seconds` for its reply. */
+  private talk(caller: Caller, input: TalkHints & { words: string }, seconds: number) {
+    return talkAndWait(
+      {
+        cards: () => this.cards(caller.service),
+        lastTurn: () => this.host.dispatch("inf:conversation:last-turn", []),
+        say: (words, hints) => this.say(words, hints),
+        now: this.now,
+        row: (card) => this.rowOf(card),
+      },
+      input,
+      seconds,
     );
-    return {
-      sent: "yes",
-      ...(messageId ? { message: messageId } : {}),
-      reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
-      ...(reply?.problem ? { problem: true } : {}),
-      cards: shown.map((one) => this.rowOf(one)),
-    };
   }
 
-  private async say(
-    words: string,
-    hints: { card?: string; task?: string; project?: string; files?: unknown; images?: unknown },
-  ): Promise<void> {
+  private async say(words: string, hints: TalkHints): Promise<void> {
     const taskId = hints.task ? (await this.taskOf(hints.task)).id : undefined;
     let projectId: string | undefined;
     if (hints.project) {

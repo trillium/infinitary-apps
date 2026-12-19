@@ -15,7 +15,7 @@ The captain asked for a picture of the card being viewed on the MacBook, as rend
 
 ## Where it lives
 
-src/core/connector/screenshotTool.ts (`screenshot`, `PicturedAnswer`), src/core/connector/connectorTools.ts (the tool's entry), src/core/connector/connector.ts (image content), src/core/devices/screenPictures.ts, src/core/devices/screens.ts (`reach`), src/main/view/windowPicture.ts, src/main/view/windowScreens.ts (`picture`), src/main/view/localWindow.ts, src/main/view/viewBackend.ts, src/main/ipc/index.ts, src/shared/channels/ownWindow.ts, src/shared/windowAsks.ts, tests/e2e/connector-screens.spec.ts, docs/screens.md, docs/connector.md, docs/view.md
+src/core/connector/screenshotTool.ts (`screenshot`, `PicturedAnswer`), src/core/connector/connectorTools.ts (the tool's entry), src/core/connector/talkTool.ts (words with the picture, as `talk_to_first_mate` sends them), src/core/connector/connector.ts (image content), src/core/devices/screenPictures.ts, src/core/devices/screens.ts (`reach`), src/main/view/windowPicture.ts, src/main/view/windowScreens.ts (`picture`), src/main/view/localWindow.ts, src/main/view/viewBackend.ts, src/main/ipc/index.ts, src/shared/channels/ownWindow.ts, src/shared/windowAsks.ts, tests/e2e/connector-screens.spec.ts, docs/screens.md, docs/connector.md, docs/view.md
 
 ## Checked against upstream
 

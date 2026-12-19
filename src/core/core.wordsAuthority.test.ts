@@ -57,15 +57,17 @@ describe("the captain's words run the acts their click runs, driven through the 
           { typedWordsFor: () => ({ ok: false, text: "no saved words here" }) },
           switchOn,
         ),
+      lastWordsAct: () => latestWordsAct(core.services.tasks),
     }).find((each) => each.name === "app_change");
     if (!found) throw new Error("Missing app_change");
-    return async (action: ActionName, value: Record<string, unknown>, from?: string) =>
+    return async (action: ActionName, value: Record<string, unknown>, from?: string, undo?: true) =>
       (
         await found.run({
           action,
           value,
-          evidence: "turn diagnostics on",
+          evidence: undo ? "undo that" : "turn diagnostics on",
           ...(from ? { from } : {}),
+          ...(undo ? { undo } : {}),
         })
       ).text;
   };
@@ -140,7 +142,10 @@ describe("the captain's words run the acts their click runs, driven through the 
       action: "web-search-set",
       reverse: { args: [first.id, first.allowed] },
     });
-    await core.dispatch("inf:settings:web-search:set", [first.id, first.allowed]);
+    // "Undo that" runs through the first mate's tool and puts the saved value back.
+    const undone = JSON.parse(await run("web-search-set", {}, "turn", true));
+    expect(undone.onYourWords).toBe(true);
+    expect((await rows()).find((row) => row.id === first.id)?.allowed).toBe(first.allowed);
   });
 
   // Intent: FORK-737 part 2 - the captain's own press on a former click-only button leaves what it left before.

@@ -36,6 +36,20 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
     if (channel === "inf:integrations:list")
       return { integrations: [{ id: "github", secrets: [{ name: "token" }] }, { id: "slack" }] };
     if (channel === "inf:accounts:list") return [{ id: "acct-1", provider: "openai-codex" }];
+    if (channel === "inf:accounts:use-when:read") return { recommendationTool: { kind: "none" } };
+    if (channel === "inf:standby:list")
+      return { standbys: [], twoHomes: { deviceId: "mini", name: "Mac mini" } };
+    if (channel === "inf:automation:kept")
+      return {
+        jobs: [
+          {
+            id: "job-1",
+            label: "dev server",
+            computerName: "Mac mini",
+            removeFailed: { outcome: "timed out" },
+          },
+        ],
+      };
     if (channel === "inf:devices:list")
       return [device(), { ...device(), id: "air", name: "Air", otherVersion: "0.8.1" }];
     if (channel === "inf:devices:set-ability") {
@@ -436,4 +450,33 @@ describe("readback", () => {
     // The id is used up: the next call reads back again.
     expect(JSON.parse(await run({ ...remove, readback })).readback).toBeDefined();
   });
+
+  // Intent: the approved plan reads back every act that cannot be undone, and runs it only on a yes typed after the readback.
+  it.each([
+    ["home-move", { deviceId: "mini" }, "inf:home-move:start"],
+    ["device-carry-on", { args: ["mini", "air"] }, "inf:devices:carry-on"],
+    ["keep-home", { keep: "other" }, "inf:standby:keep-home"],
+    ["kept-job-forget", { id: "job-1" }, "inf:automation:kept-forget"],
+    [
+      "recommendation-tool-set",
+      { args: [{ kind: "command", path: "/opt/pick" }] },
+      "inf:accounts:recommendation-tool",
+    ],
+  ] as const)(
+    "reads %s back, sends nothing, and runs once on a newer yes",
+    async (action, value, channel) => {
+      let typed = 5;
+      const { run, calls } = setup({ now: 5 }, () => words({ seq: typed }));
+      const ask = { action: action as ActionName, value, evidence: "do it", from: "turn" };
+      const { readback } = JSON.parse(await run(ask));
+      expect(readback).toMatch(/^rb-/);
+      expect(calls.some((call) => call.channel === channel)).toBe(false);
+      typed = 6;
+      const answer = await run({ ...ask, readback });
+      expect(
+        calls.filter((call) => call.channel === channel),
+        answer,
+      ).toHaveLength(1);
+    },
+  );
 });

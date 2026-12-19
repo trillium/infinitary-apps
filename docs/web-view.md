@@ -62,6 +62,10 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.
   The socket's upgrade must carry an `Origin` equal to `http://<its own Host>`; any other request that carries an `Origin` must carry that one.
 - **At most eight pages** at once.
+- **A page that stops reading is let go.**
+  A page in a computer gone to sleep, or in a tab the browser froze, stays connected while everything sent to it waits in this Mac's own process.
+  Once more than 32 MiB of pushes wait for one page, the server drops its connection, as the home's connection does for a device (`docs/connection.md`, close code 4408); the page reloads when it is back ("How it is built").
+  Answers do not count, so a page on a slow link keeps its connection while it reads the large pictures sent with a message.
 - **What a page may ask.**
   A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.

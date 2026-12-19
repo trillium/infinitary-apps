@@ -39,12 +39,16 @@ import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
-import { type ScreenshotAsk, screenshot, screenshotDescription } from "./screenshotTool";
 import {
-  noScreenOn,
-  onMachine,
+  PicturedAnswer,
+  type ScreenshotAsk,
+  screenshot,
+  screenshotDescription,
+} from "./screenshotTool";
+import {
   SCREENS_DESCRIPTION,
   type ScreensAsked,
+  screensAnswer,
   screensArguments,
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
@@ -430,58 +434,6 @@ export class ConnectorTools {
   private screensKept(): NonNullable<ConnectorHost["screens"]> {
     if (!this.host.screens) throw new ToolRefused("This first mate keeps no screens");
     return this.host.screens;
-  }
-
-  /**
-   * Every screen and the card it shows: the card's title, version, buttons
-   * and questions only for a service also allowed to read cards, or the
-   * card's whole contents when it asked for them. `machine` keeps the
-   * screens on one computer or phone, by either of its names.
-   */
-  private async screenRows(
-    service: string,
-    asked: { machine?: string; card?: boolean },
-  ): Promise<Record<string, unknown>> {
-    const screens = this.screensKept();
-    const reads = this.readsCards(service);
-    const cards = reads ? await this.cards(service) : [];
-    const every = screens.list();
-    const shown = onMachine(every, asked.machine);
-    const notes = [
-      ...(reads
-        ? []
-        : [
-            "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
-          ]),
-      ...(asked.machine !== undefined && shown.length === 0
-        ? [noScreenOn(asked.machine, every)]
-        : []),
-    ];
-    return {
-      revision: screens.revision(),
-      screens: shown.map((one) => {
-        const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
-        return {
-          screen: one.screen,
-          on: one.on,
-          kind: one.kind,
-          visible: one.visible,
-          since: new Date(one.since).toISOString(),
-          card: card
-            ? asked.card
-              ? this.detailOf(card, service, true)
-              : {
-                  id: card.id,
-                  title: card.title,
-                  version: versionOf(card),
-                  actions: buttonsOf(card, this.host.holds(card.id)),
-                  questions: questionsAskedOf(card),
-                }
-            : one.card,
-        };
-      }),
-      ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
-    };
   }
 
   private readsCards(service: string): boolean {
@@ -1538,16 +1490,37 @@ export class ConnectorTools {
         }),
         run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
           const card = input.include?.card === true;
-          if (card && !this.readsCards(caller.service))
+          const pictured = input.include?.screenshot === true;
+          // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
+          if ((card || pictured) && !this.readsCards(caller.service))
             throw new ToolRefused(
-              `${caller.service} was not allowed to read cards, which include card needs; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
+              `${caller.service} was not allowed to read cards, which include ${pictured ? `${card ? "card and screenshot need" : "screenshot needs"}, since a picture shows every word a screen draws` : "card needs"}; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
             );
+          if (pictured && !this.host.picture)
+            throw new ToolRefused("This first mate takes no pictures of its screens");
+          const screens = this.screensKept();
           if (input.after !== undefined && input.wait_seconds)
-            await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
-          return this.screenRows(caller.service, {
-            ...(input.machine !== undefined ? { machine: input.machine } : {}),
-            card,
-          });
+            await screens.changedAfter(input.after, input.wait_seconds * 1000);
+          const { answer, images } = await screensAnswer(
+            { ...(input.machine !== undefined ? { machine: input.machine } : {}), pictured },
+            {
+              screens,
+              cards: this.readsCards(caller.service) ? () => this.cards(caller.service) : undefined,
+              cardRow: (open) =>
+                card
+                  ? this.detailOf(open, caller.service, true)
+                  : {
+                      id: open.id,
+                      title: open.title,
+                      version: versionOf(open),
+                      actions: buttonsOf(open, this.host.holds(open.id)),
+                      questions: questionsAskedOf(open),
+                    },
+              picture: this.host.picture,
+              now: this.now,
+            },
+          );
+          return images ? new PicturedAnswer(answer, images) : answer;
         },
       }),
       t({

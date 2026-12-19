@@ -3,13 +3,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ConnectorAbility } from "@shared/connector";
 import { PRESS_SHOWN_MS, type ScreenShow } from "@shared/screens";
+import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { solidPng } from "../../../tests/helpers/images";
 import type { BrowserViewer } from "../browser/browserViews";
-import { screenPictures } from "../devices/screenPictures";
+import { SCREEN_PICTURE_WORDS, screenPictures } from "../devices/screenPictures";
 import { Screens } from "../devices/screens";
-import type { ViewWindows } from "../viewWindows";
+import { NoWindow, type ViewWindows } from "../viewWindows";
 import { cardHolds } from "./cardGate";
 import { Connector } from "./connector";
 import { ConnectorGrantRefused } from "./grants";
@@ -77,11 +78,11 @@ const home = viewer();
 const DRAWN = { ...solidPng(30, 120, 200), width: 1600, height: 1000 };
 
 /** A window on the first mate's own computer that reports to it in process: it takes its own picture. */
-const ownWindow = (): BrowserViewer => ({
+const ownWindow = (drawn = DRAWN): BrowserViewer => ({
   ...viewer(),
   picture: async () => {
     log.push("picture taken");
-    return DRAWN;
+    return drawn;
   },
 });
 
@@ -118,9 +119,10 @@ function open(): Connector {
     raiseCard: () => {},
     withdrawCard: () => {},
   });
-  // Every screen here reports in process, so no window is asked over a connection.
+  // Every window here reports in process and takes its own picture; the paired phone keeps no
+  // connection that takes window asks, so ViewWindows refuses it as it refuses every phone.
   const noConnection: Pick<ViewWindows, "ask"> = {
-    ask: () => Promise.reject(new Error("no window is asked over a connection here")),
+    ask: (device) => Promise.reject(new NoWindow(WINDOW_ASK_WORDS.noWindow(device.name))),
   };
   connector.picturesThrough(screenPictures(screens, noConnection));
   connector.bind(async (channel, args) => {
@@ -184,9 +186,9 @@ async function call(connector: Connector, name: string, args: unknown) {
 let said: string | undefined;
 
 /** A call's whole answer: its text, read as JSON, and each picture beside it. */
-async function pictured(connector: Connector, args: unknown) {
+async function pictured(connector: Connector, args: unknown, name = "screenshot") {
   const out = JSON.parse(
-    await connector.handle("kiosk", rpc(2, "tools/call", { name: "screenshot", arguments: args })),
+    await connector.handle("kiosk", rpc(2, "tools/call", { name, arguments: args })),
   );
   const content = out.result.content as { type: string; text?: string }[];
   return {
@@ -537,6 +539,145 @@ describe("a picture of what a screen draws now", () => {
       to: "FORK-99",
     });
     expect(unknown.error).toBe(true);
+    expect(log).toEqual([]);
+  });
+});
+
+/**
+ * Filed when FORK-862 merged: screens takes include {"screenshot": true} and
+ * answers each screen's picture in the same call as its card, the captain's
+ * "one single call that has a bit of flexibility".
+ */
+describe("each screen's picture in the same screens call as its card", () => {
+  /** The second window's drawing, its own colour, so a picture answered for the wrong row shows. */
+  const BACK = { ...solidPng(200, 60, 30), width: 1200, height: 800 };
+  const screensWith = (connector: Connector, args: unknown) => pictured(connector, args, "screens");
+
+  it("answers every picture after the list, each row naming its own image, and says why a phone has none", async () => {
+    const connector = await connected(["screens", "read"]);
+    screens.shown(ownWindow(), undefined, {
+      screen: "window-front",
+      card: "card-release",
+      visible: true,
+    });
+    screens.shown(ownWindow(BACK), undefined, {
+      screen: "window-back",
+      card: "card-migration",
+      visible: false,
+    });
+    screens.shown(phone, "dev-phone", { screen: "phone-a", card: "card-release", visible: true });
+
+    const answer = await screensWith(connector, { include: { screenshot: true } });
+
+    expect(answer.error).toBe(false);
+    const rows = JSON.parse(answer.text).screens as {
+      screen: string;
+      picture: { image?: number; not_taken?: string };
+    }[];
+    const imageOf = (screen: string) => {
+      const at = rows.find((row) => row.screen === screen)?.picture.image;
+      return at === undefined ? undefined : answer.images[at - 1];
+    };
+    expect(imageOf("window-front")).toEqual({
+      type: "image",
+      data: DRAWN.data,
+      mimeType: "image/png",
+    });
+    expect(imageOf("window-back")).toEqual({
+      type: "image",
+      data: BACK.data,
+      mimeType: "image/png",
+    });
+    expect(rows.find((row) => row.screen === "window-back")?.picture).toEqual({
+      image: expect.any(Number),
+      mime_type: "image/png",
+      width: 1200,
+      height: 800,
+      taken_at: new Date(1_797_000_000_000).toISOString(),
+    });
+    expect(rows.find((row) => row.screen === "phone-a")?.picture).toEqual({
+      not_taken: SCREEN_PICTURE_WORDS.phone("Field iPhone"),
+    });
+    expect(answer.images).toHaveLength(2);
+  });
+
+  it("answers one computer's screen, its whole card and its picture alone in one call", async () => {
+    const connector = await connected(["screens", "read"]);
+    screens.shown(ownWindow(), undefined, {
+      screen: "window-a",
+      card: "card-migration",
+      visible: true,
+    });
+    screens.shown(phone, "dev-phone", { screen: "phone-a", card: "card-release", visible: true });
+
+    const answer = await screensWith(connector, {
+      machine: "office mac mini",
+      include: { card: true, screenshot: true },
+    });
+
+    const [row, ...others] = JSON.parse(answer.text).screens;
+    expect(others).toEqual([]);
+    expect(row.screen).toBe("window-a");
+    expect(row.card).toMatchObject({ id: "card-migration", words: PLAN_WORDS });
+    expect(row.picture).toEqual({
+      image: 1,
+      mime_type: "image/png",
+      width: 1600,
+      height: 1000,
+      taken_at: new Date(1_797_000_000_000).toISOString(),
+    });
+    expect(answer.images).toEqual([{ type: "image", data: DRAWN.data, mimeType: "image/png" }]);
+  });
+
+  // The review of this change: a picture waits up to 10 seconds, and a revision read after it
+  // would mark a change made meanwhile as read, so a program's next after would never hear it.
+  it("answers the revision its list was read at, so a screen that changes while its picture is taken is heard after it", async () => {
+    const connector = await connected(["screens", "read"]);
+    const turning: BrowserViewer = {
+      ...viewer(),
+      picture: async () => {
+        screens.shown(turning, undefined, {
+          screen: "window-a",
+          card: "card-deploy",
+          visible: true,
+        });
+        return DRAWN;
+      },
+    };
+    screens.shown(turning, undefined, { screen: "window-a", card: "card-release", visible: true });
+    const listed = screens.revision();
+
+    const read = JSON.parse((await screensWith(connector, { include: { screenshot: true } })).text);
+
+    expect(read.screens[0].card.id).toBe("card-release");
+    expect(read.revision).toBe(listed);
+    expect(screens.revision()).toBeGreaterThan(listed);
+  });
+
+  it("takes no picture for a program not allowed to read cards", async () => {
+    const connector = await connected(["screens"]);
+    screens.shown(ownWindow(), undefined, { screen: "window-a", card: null, visible: true });
+
+    const refused = await screensWith(connector, { include: { screenshot: true } });
+
+    expect(refused).toMatchObject({ error: true, images: [] });
+    expect(refused.text).toContain("kiosk was not allowed to read cards, which include screenshot");
+    expect(log).toEqual([]);
+  });
+
+  it("takes no picture and adds none to the answer when the call does not ask for one", async () => {
+    const connector = await connected(["screens", "read"]);
+    screens.shown(ownWindow(), undefined, {
+      screen: "window-a",
+      card: "card-migration",
+      visible: true,
+    });
+
+    for (const args of [{}, { include: { card: true } }]) {
+      const answer = await screensWith(connector, args);
+      expect(answer.images).toEqual([]);
+      expect(JSON.parse(answer.text).screens[0]).not.toHaveProperty("picture");
+    }
     expect(log).toEqual([]);
   });
 });

@@ -26,6 +26,7 @@ import {
   type FrameEntryRef,
   type FrameError,
   type FrameLog,
+  type FrameMessage,
   type FramePicture,
   type FrameQuestioned,
   type FrameRequest,
@@ -39,6 +40,7 @@ import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fet
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
+import { FrameHatsAsk } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
 import { type FrameReadRefusal, FrameSubscriptions } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
@@ -511,6 +513,7 @@ export class FrameController {
   };
   private findSeq = 0;
   private findMarks = 0;
+  private readonly hats = new FrameHatsAsk();
   private finding?: {
     seq: number;
     read?: (text: string | undefined) => void;
@@ -826,6 +829,14 @@ export class FrameController {
         if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
         return;
       }
+      case "hats-lines":
+      case "hats-placed":
+      case "hats-acted": {
+        // Each answer is taken once, for the read, place or act the window asked, so a forged one changes nothing else.
+        if (message.document !== this.documentId) return;
+        this.hats.answer(message);
+        return;
+      }
       case "found": {
         if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
           this.finding.mark?.(
@@ -1124,6 +1135,39 @@ export class FrameController {
   }
 
   /**
+   * The lines of words the page shows inside `view`, the part of the frame
+   * that shows in the window (docs/hats.md, "Cards, panels and files");
+   * undefined when the document is not born or does not answer. The next
+   * place and act name this read by its `seq`.
+   */
+  async hatsRead(view: { left: number; top: number; right: number; bottom: number }) {
+    if (this.disposed || !this.ready || !this.documentId) return undefined;
+    const seq = this.hats.next();
+    const answer = await this.hats.ask(seq, "hats-lines", () =>
+      this.port.post({ fm: V, type: "hats-read", document: this.documentId!, seq, view }),
+    );
+    return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;
+  }
+
+  /** Where the hats of a read sit: each `[line, offset]` of that read, answered in order, null where it cannot be measured. */
+  async hatsPlace(seq: number, at: [number, number][]) {
+    if (this.disposed || !this.ready || !this.documentId) return undefined;
+    const answer = await this.hats.ask(seq, "hats-placed", () =>
+      this.port.post({ fm: V, type: "hats-place", document: this.documentId!, seq, at }),
+    );
+    return answer?.points;
+  }
+
+  /** Acts on a word of a read; the closed word the page answered, or undefined when it did not. */
+  async hatsAct(ask: Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">) {
+    if (this.disposed || !this.ready || !this.documentId) return undefined;
+    const answer = await this.hats.ask(ask.seq, "hats-acted", () =>
+      this.port.post({ fm: V, type: "hats-act", document: this.documentId!, ...ask }),
+    );
+    return answer?.result;
+  }
+
+  /**
    * A step through a card body's questions (docs/keyboard.md, "Moving
    * between a card's questions"): where it landed, `end` past the last one,
    * an empty answer when the body asks no question it can go to, and
@@ -1301,6 +1345,7 @@ export class FrameController {
     this.questioning?.resolve(undefined);
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
+    this.hats.clear();
     for (const heard of this.hearing.values()) heard();
     this.disarmWatchdog();
     this.dropSubscriptions();

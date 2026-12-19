@@ -4,20 +4,21 @@ import type { TokenHat } from "../cursorless/lib-common/index";
 import { allocateOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
-/** Read-only lines as the scan makes them; `owner` stands for the text node the line is measured in. */
+/** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
 function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): HatLine[] {
   return texts.map((text, at) => ({
     text,
-    base: 0,
-    node: owners[at] as Text,
+    owner: owners[at] as object,
+    ownerText: text,
+    ownerBase: 0,
+    segments: [],
     field: null,
-    element: {} as Element,
+    inFrame: null,
     fontPx: 16,
     shown: { from: 0, to: text.length },
     top: at * 20,
     left: 0,
     yShift: 0,
-    clip: null,
   }));
 }
 
@@ -86,7 +87,8 @@ describe("hats while the text above them is edited", () => {
     let base = 0;
     return owner.data.split("\n").map((text, at) => {
       const line = linesOf([text], [owner])[0] as HatLine;
-      line.base = base;
+      line.ownerText = owner.data;
+      line.ownerBase = base;
       line.top = at * 20;
       base += text.length + 1;
       return line;

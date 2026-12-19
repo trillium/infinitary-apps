@@ -16,6 +16,7 @@ import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_EXPAND_SCRIPT } from "./frameExpandScript";
 import { FRAME_FIND_SCRIPT } from "./frameFindScript";
 import { FRAME_FORM_SCRIPT } from "./frameFormScript";
+import { FRAME_HATS_SCRIPT } from "./frameHatsScript";
 import { FRAME_HOLD_SCRIPT } from "./frameHoldScript";
 import { FRAME_KEYBOARD_SCRIPT } from "./frameKeyboardScript";
 import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
@@ -208,6 +209,7 @@ export const FRAME_BRIDGE_SCRIPT = `(function () {
   var WRITTEN_MAX = ${CARD_WRITTEN_MAX};
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
+  ${FRAME_HATS_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -623,6 +625,11 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
+    } else if (data.type === "hats-read" || data.type === "hats-place" || data.type === "hats-act") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      if (data.type === "hats-read") hatsRead(data);
+      else if (data.type === "hats-place") hatsPlace(data);
+      else hatsAct(data);
     } else if (data.type === "question") {
       if (!Number.isSafeInteger(data.seq) || data.seq < 1) return;
       stepQuestion(data.step === -1 ? -1 : 1, data.unpicked === true, data.wrap === true, data.restart === true, data.keyboard === true, data.seq);
@@ -1003,4 +1010,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-UoZAzxcMUy/lHkmV4axaBoMpR8CvtCTDXWBoE3RTXnM=";
+export const FRAME_BRIDGE_SHA256 = "sha256-F8ub2nv8cqRPj5ZwqhaXFovxI3dYaODJMRGdqa/lCN8=";

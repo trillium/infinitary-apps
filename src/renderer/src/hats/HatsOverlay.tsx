@@ -19,7 +19,8 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
-import { followRescan, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
+import { placeFramedHats, readFrameLines } from "./hatFrames";
+import { hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
 import { scanHatLines } from "./hatTargets";
 import "./hats.css";
 
@@ -100,32 +101,50 @@ export function HatsOverlay() {
       return;
     }
     let timer: number | undefined;
-    const measure = () => {
+    let stopped = false;
+    let round = 0;
+    const measure = async () => {
       timer = undefined;
+      const mine = ++round;
       const focused = document.activeElement?.getBoundingClientRect();
       const at =
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+      // The pages of cards answer first: the window's own words are then
+      // measured in one go, and a page that answers late costs only its own hats.
+      const framed = await readFrameLines();
+      if (stopped || mine !== round) return;
       const scan = scanHatLines();
+      let found: ReturnType<typeof placeHats>;
       try {
-        setHats(placeHats(scan, view.settings, at));
+        found = placeHats(
+          [...scan.lines, ...framed].sort(
+            (left, right) => left.top - right.top || left.left - right.left,
+          ),
+          view.settings,
+          at,
+        );
       } finally {
         scan.release();
       }
+      const inPages = await placeFramedHats(found.framed);
+      if (stopped || mine !== round) return;
+      setHats([...found.placed, ...inPages]);
     };
-    followRescan(measure);
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
       // delay ago, saw it.
-      measure();
-      return () => followRescan(null);
+      void measure();
+      return () => {
+        stopped = true;
+      };
     }
     const soon = () => {
-      if (timer === undefined) timer = window.setTimeout(measure, RESCAN_MS);
+      if (timer === undefined) timer = window.setTimeout(() => void measure(), RESCAN_MS);
     };
-    measure();
+    void measure();
     const observer = new MutationObserver((records) => {
       if (!records.every(isOwn)) soon();
     });
@@ -137,7 +156,7 @@ export function HatsOverlay() {
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
     return () => {
-      followRescan(null);
+      stopped = true;
       observer.disconnect();
       window.removeEventListener("scroll", soon, true);
       window.removeEventListener("resize", soon);
@@ -187,7 +206,7 @@ export function HatsOverlay() {
       setTaking(null);
       const outcome = runHatAction(now.action, found.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
-      else outcome.copying?.then((failed) => failed && setNotice(failed));
+      else outcome.later?.then((failed) => failed && setNotice(failed));
     });
     const leave = () => setTaking(null);
     window.addEventListener("blur", leave);

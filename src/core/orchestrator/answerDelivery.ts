@@ -130,6 +130,12 @@ export function parseDeliveryFacts(json: string | null | undefined): DeliveryFac
  * Firstmate meant to show something and could not.
  */
 export function actionTookEffect(entries: readonly DeliveryEntry[]): boolean {
+  return toolsThatTookEffect(entries).length > 0;
+}
+
+/** The tools of the actions that took effect for the message, by `actionTookEffect`'s rule, each once. */
+export function toolsThatTookEffect(entries: readonly DeliveryEntry[]): string[] {
+  const tools: string[] = [];
   let cardRefused = false;
   for (const entry of entries) {
     if (entry.outcome === "refused") {
@@ -137,9 +143,9 @@ export function actionTookEffect(entries: readonly DeliveryEntry[]): boolean {
       continue;
     }
     if (entry.kind === "reaction" && cardRefused) continue;
-    return true;
+    if (!tools.includes(entry.tool)) tools.push(entry.tool);
   }
-  return false;
+  return tools;
 }
 
 /** What the check does with a message after a turn that read it. */

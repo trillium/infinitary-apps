@@ -12,6 +12,7 @@ import {
   noticeCardId,
   refusalOf,
   shownCardOf,
+  toolsThatTookEffect,
 } from "./answerDelivery";
 import type { AskEnding, AskThread } from "./askEnding";
 import { answerMissingWake } from "./captainWakes";
@@ -455,6 +456,9 @@ export class AnswerDeliveryCheck {
     const ran = thread
       ? this.host.ending.ownWork(thread).filter((task) => task.startedAt !== null)
       : [];
+    // A followed message is retried after acts that took effect but answer
+    // nothing, such as an applied app_change: the wake names them, never "nothing".
+    const tookEffect = toolsThatTookEffect(ask.deliveryFacts.entries);
     const queued = this.host.inbox.enqueueWake(
       FIRSTMATE_RECIPIENT,
       answerMissingWake({
@@ -476,6 +480,7 @@ export class AnswerDeliveryCheck {
         ...(ran.length > 0
           ? { workEnded: ran.map((task) => ({ id: task.id, title: task.title })) }
           : {}),
+        ...(tookEffect.length > 0 ? { tookEffect } : {}),
       }),
       "agent",
       ANSWER_MISSING_REF,

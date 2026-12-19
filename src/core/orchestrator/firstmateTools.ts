@@ -116,6 +116,8 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
   /** The app's catalog dispatch, once the window has bound it. */
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
+  /** A change the first mate made, counted for the captain's message as the catalog counts one. */
+  appActionRecorded(operationId: string, action: ActionName): void;
   sessionFile(): string | null;
 };
 
@@ -1030,6 +1032,7 @@ export function buildFirstmateTools(
           openWindow: host.options.openWindow,
           tasks: host.options.tasks,
           broadcast: host.options.broadcastEvent,
+          recorded: (id: string, action: ActionName) => host.appActionRecorded(id, action),
         };
         if (!offer.opensLog) return arriveOnWords(words, target, offer, facts);
         const { logs } = host.options;

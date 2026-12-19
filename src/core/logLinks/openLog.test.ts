@@ -47,7 +47,8 @@ function home(page: { at: string | null } = { at: "desk:47624" }) {
     supervisor: h.supervisor,
   });
   const asked: { deviceId: string; effect: ShellEffect | null }[] = [];
-  const filed: { title: string }[] = [];
+  const filed: { id: string; title: string }[] = [];
+  const recorded: [string, string][] = [];
   /** What the named window does with the address: a browser that loads the page swaps its pass. */
   const window = { answer: { ran: true, message: "ran" }, loads: true };
   const openWindow = (async (device, effect) => {
@@ -61,14 +62,22 @@ function home(page: { at: string | null } = { at: "desk:47624" }) {
         openWindow,
         passes: log.passes,
         devices,
-        tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
+        tasks: {
+          capture: {
+            fileOperation: (op: { id: string; title: string }) => {
+              filed.push(op);
+              return { id: op.id };
+            },
+          },
+        } as never,
         broadcast: () => {},
+        recorded: (id: string, action: string) => recorded.push([id, action]),
       },
       on,
       words(place),
     );
   const names = () => log.links.view().links.map((link) => link.name);
-  return { h, log, page, asked, filed, window, open, names };
+  return { h, log, page, asked, filed, recorded, window, open, names };
 }
 
 describe("openLogOnWords", () => {
@@ -111,6 +120,15 @@ describe("openLogOnWords", () => {
     },
   );
 
+  // Intent: FORK-894 - the log opened on the captain's words counts for their
+  // message, so the answer check never reads it as nothing done after them.
+  it("counts the opened log for the message by the operation it filed", async () => {
+    const { filed, recorded, open } = home();
+    await open("macbook");
+    expect(filed).toHaveLength(1);
+    expect(recorded).toEqual([[filed[0]?.id, "open-log"]]);
+  });
+
   it("replaces the link the same computer had, and leaves another's", async () => {
     const { log, names, open } = home();
     await open("macbook");
@@ -136,7 +154,7 @@ describe("openLogOnWords", () => {
   });
 
   it("says no browser loaded the page, and that address then opens nothing", async () => {
-    const { asked, filed, log, names, open, window } = home();
+    const { asked, filed, log, names, open, recorded, window } = home();
     window.loads = false;
     const waiting = open("macbook");
     await vi.advanceTimersByTimeAsync(LOG_TAKE_WAIT_MS);
@@ -147,6 +165,7 @@ describe("openLogOnWords", () => {
     expect(log.passes.swap(passOf(asked[0]?.effect))).toBeNull();
     expect(names()).toEqual([]);
     expect(filed).toEqual([]);
+    expect(recorded).toEqual([]);
   });
 
   it("passes on why a window did not take it, and that address then opens nothing", async () => {

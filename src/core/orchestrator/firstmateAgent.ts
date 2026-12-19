@@ -1309,6 +1309,7 @@ export class FirstmateAgent {
       besideSources: () => this.besideSources(),
       authority: () => this.authority(),
       replyEmote: (emote) => this.replyEmote(emote),
+      appActionRecorded: (id, action) => this.appActionRecorded(id, action),
       sessionFile: () => this.sessionFile(),
     };
   }

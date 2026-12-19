@@ -8,6 +8,7 @@ import {
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { HatLine, HatScan } from "./hatTargets";
 import { BoxEditor, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
 
 /** A word wearing a hat, placed in the window and ready to be taken (docs/hats.md). */
@@ -35,13 +36,13 @@ const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenFor
 let previous: readonly TokenHat[] = [];
 
 /**
- * Each line's offsets start at a slot that belongs to the line itself, the
- * text node or text box it came from plus where in it the line starts, never
- * to its place among the lines in view. The engine recognises a word's old hat
- * by the word's offsets, so scrolling, or text above changing, must not move
- * them. A text box is keyed by the box, since its measuring mirror is new on
- * every scan, and when its text changes the slots of the lines after the edit
- * follow their lines to their new starts (`carried`).
+ * Each page line's offsets start at a slot that belongs to the line itself,
+ * the text node it came from plus where in it the line starts, never to its
+ * place among the lines in view. The engine recognises a word's old hat by the
+ * word's offsets, so scrolling, or text above changing, must not move them;
+ * when a node's text changes the slots of the lines after the edit follow
+ * their lines to their new starts (`carried`). A text box is its own document
+ * with plain offsets, and its old hats move by its edit (`movedByEdit`).
  */
 type Kept = { text: string; slots: Map<number, number> };
 let kept = new WeakMap<object, Kept>();
@@ -52,6 +53,9 @@ export function forgetHats(): void {
   latest = null;
   kept = new WeakMap();
   slots = 0;
+  history = [];
+  boxTexts = new Map();
+  forgetHighlights();
 }
 
 /** The slots of an earlier text, moved to where their lines start in the new one. */
@@ -82,9 +86,43 @@ function carried(before: Kept, text: string): Map<number, number> {
   return moved;
 }
 
+/** The text of each box when its hats were last allocated, to find where an edit has since been. */
+let boxTexts = new Map<string, string>();
+
+/** The old hats of a box whose text changed, moved by the edit; a word the edit reached loses its hat. */
+function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): readonly TokenHat[] {
+  let hats = old;
+  for (const box of boxes) {
+    const before = boxTexts.get(box.id);
+    const now = box.document.text;
+    boxTexts.set(box.id, now);
+    if (before === undefined || before === now) continue;
+    let prefix = 0;
+    while (prefix < before.length && prefix < now.length && before[prefix] === now[prefix])
+      prefix += 1;
+    let suffix = 0;
+    while (
+      suffix < before.length - prefix &&
+      suffix < now.length - prefix &&
+      before[before.length - 1 - suffix] === now[now.length - 1 - suffix]
+    )
+      suffix += 1;
+    const shift = now.length - before.length;
+    hats = hats.flatMap((hat) => {
+      if (hat.token.editor.id !== box.id) return [hat];
+      const { start, end } = hat.token.offsets;
+      if (end < prefix) return [hat];
+      if (start < before.length - suffix) return [];
+      const offsets = { start: start + shift, end: end + shift };
+      return [{ ...hat, token: { ...hat.token, offsets } }];
+    });
+  }
+  return hats;
+}
+
 function slotFor(line: HatLine, round: Set<object>): number {
-  const owner = line.field ?? line.node;
-  const text = line.field ? line.field.value : line.node.data;
+  const owner = line.node;
+  const text = line.node.data;
   let held = kept.get(owner);
   if (!held) {
     held = { text, slots: new Map() };
@@ -169,11 +207,34 @@ function goLive(editors: WindowEditors): void {
   for (const box of editors.boxes) box.goLive();
 }
 
-/** The editors and hats the last allocation made, which a spoken command names (`latestPlacement`). */
-let latest: { editors: WindowEditors; hats: readonly TokenHat[] } | null = null;
+type Placement = { editors: WindowEditors; hats: readonly TokenHat[] };
 
-export function latestPlacement(): { editors: WindowEditors; hats: readonly TokenHat[] } | null {
+/** The editors and hats the last allocation made, which a spoken command names (`latestPlacement`). */
+let latest: Placement | null = null;
+/** How long a placement stays after a newer one, for a phrase that began before it was drawn over. */
+const HISTORY_MS = 30_000;
+let history: { at: number; placement: Placement }[] = [];
+
+export function latestPlacement(): Placement | null {
   return latest;
+}
+
+/** What the overlay had drawn at a moment: the last placement drawn at or before it, null when it had drawn none. */
+export function placementAt(time: number): Placement | null {
+  let found: Placement | null = null;
+  for (const entry of history) if (entry.at <= time) found = entry.placement;
+  return found;
+}
+
+function remember(placement: Placement | null): void {
+  latest = placement;
+  if (!placement) return;
+  const now = Date.now();
+  history.push({ at: now, placement });
+  // The newest placement older than the window stays: nothing has been drawn since.
+  const recent = history.filter((entry) => entry.at >= now - HISTORY_MS);
+  const older = history.filter((entry) => entry.at < now - HISTORY_MS).slice(-1);
+  history = [...older, ...recent];
 }
 
 /**
@@ -187,7 +248,7 @@ export function allocateOver(
 ): readonly TokenHat[] {
   if (lines.length === 0) {
     previous = [];
-    latest = null;
+    remember(null);
     return previous;
   }
   const editors = editorsOf(lines, at);
@@ -198,13 +259,14 @@ export function allocateOver(
     tokenGraphemeSplitter: splitter,
     enabledHatStyles: hatStyleMap(settings),
     forceTokenHats: undefined,
-    oldTokenHats: previous,
+    oldTokenHats: movedByEdit(previous, editors.boxes),
     hatStability: HatStability.balanced,
     activeTextEditor: editors.nearest,
     visibleTextEditors: visible,
   });
   goLive(editors);
-  latest = { editors, hats: previous };
+  remember({ editors, hats: previous });
+  redrawHighlights();
   return previous;
 }
 

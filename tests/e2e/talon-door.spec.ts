@@ -5,7 +5,7 @@ import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
-import { pressWindowKey } from "./windowKeys";
+import { focusOn, pressWindowKey } from "./windowKeys";
 
 /**
  * The Talon door (docs/talon-door.md; FORK-25's approved part talon-door):
@@ -192,6 +192,35 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       await expect.poll(() => hats(page).count()).toBe(0);
       expect((await ask("cursorless.toggleDecorations", [true])).error).toBeNull();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+    });
+
+    await test.step("a command that opens the command search from the message keeps the cursor in that box", async () => {
+      await focusOn(promptInput(page));
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "search beta",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "executeCommand",
+            commandId: "commands.search",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(promptInput(page)).not.toBeFocused();
+      expect(
+        await page.evaluate(() => {
+          const active = document.activeElement;
+          return active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement;
+        }),
+      ).toBe(true);
+      await page.keyboard.press("Escape");
+      await focusOn(promptInput(page));
     });
   } finally {
     await close();

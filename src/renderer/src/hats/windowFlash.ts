@@ -53,11 +53,37 @@ function removeAll(boxes: readonly HTMLElement[]): void {
   for (const box of boxes) box.remove();
 }
 
-/** Shows a highlight until the next one with the same id replaces it. */
-export function highlight(id: string, rects: readonly DOMRect[]): void {
-  for (const old of document.querySelectorAll(
-    `[data-cursorless-range="highlight:${CSS.escape(id)}"]`,
-  ))
-    old.remove();
-  draw(rects, "highlight", `highlight:${id}`);
+type Held = { measure: () => DOMRect[]; boxes: HTMLElement[] };
+const held = new Map<string, Held>();
+
+/**
+ * Shows a highlight until the next one with the same id and editor replaces it.
+ * It is measured again with each scan of the window (`redrawHighlights`), so it
+ * stays on its words as the page scrolls.
+ */
+export function highlight(id: string, editorId: string, measure: () => DOMRect[]): void {
+  const key = `${editorId}\u0000${id}`;
+  const old = held.get(key);
+  if (old) removeAll(old.boxes);
+  held.set(key, { measure, boxes: draw(measure(), "highlight", "highlight") });
+}
+
+export function clearHighlight(id: string, editorId: string): void {
+  const key = `${editorId}\u0000${id}`;
+  const old = held.get(key);
+  if (old) removeAll(old.boxes);
+  held.delete(key);
+}
+
+/** Draws every highlight again where its words are now. */
+export function redrawHighlights(): void {
+  for (const one of held.values()) {
+    removeAll(one.boxes);
+    one.boxes = draw(one.measure(), "highlight", "highlight");
+  }
+}
+
+export function forgetHighlights(): void {
+  for (const one of held.values()) removeAll(one.boxes);
+  held.clear();
 }

@@ -45,6 +45,19 @@ async function takeResponse(io: CommandServerIo, waitMs: number): Promise<void> 
   }
 }
 
+/** The longest clipboard a paste carries to the page; a longer one is refused, never cut. */
+const CLIPBOARD_MAX_CHARS = 100_000;
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
+const CLIPBOARD_TOO_LONG = `The clipboard holds more than ${CLIPBOARD_MAX_CHARS} characters, too many to paste`;
+
+/** Whether a Cursorless command's action is a paste from the clipboard. */
+function pastesFromClipboard(commandId: string, args: readonly unknown[]): boolean {
+  if (commandId !== "cursorless.command") return false;
+  const action = (args[0] as { action?: unknown } | undefined)?.action;
+  const name = typeof action === "string" ? action : (action as { name?: unknown } | null)?.name;
+  return name === "pasteFromClipboard";
+}
+
 /**
  * Answers one request of Talon's command client (docs/talon-door.md). The
  * window page runs the command, because only it knows what the window shows;
@@ -72,11 +85,19 @@ export async function serveCommandServerRequest(
   }
   const { uuid, commandId, args } = request;
   try {
+    // Only a paste reads the clipboard, so a copied secret is never sent to the page for any other command.
+    const pasted = pastesFromClipboard(commandId, args);
+    const clipboard = pasted ? readClipboard() : undefined;
+    if (clipboard !== undefined && clipboard.length > CLIPBOARD_MAX_CHARS) {
+      await io.writeResponse({ uuid, error: CLIPBOARD_TOO_LONG, warnings: [] });
+      await io.closeResponse();
+      return;
+    }
     const answer = await ask({
       kind: "command-server",
       commandId,
       args,
-      clipboard: readClipboard().slice(0, 100_000),
+      ...(clipboard === undefined ? {} : { clipboard }),
       prePhrase: await io.prePhraseVersion(),
     });
     if (!("ran" in answer)) throw new Error("The window answered with a list of commands"); // i18n-exempt: written for Talon's log

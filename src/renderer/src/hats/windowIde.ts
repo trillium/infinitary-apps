@@ -16,7 +16,7 @@ import {
   noteBoxOpened,
   WindowEditor,
 } from "./windowEditor";
-import { flash, highlight } from "./windowFlash";
+import { clearHighlight, flash, highlight } from "./windowFlash";
 
 /** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */
 export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: string }>;
@@ -39,6 +39,8 @@ export type WindowEditors = {
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
   private editors: WindowEditors | undefined;
+  /** The editors the phrase's hats were named in, which its later commands still reach after the window is measured again. */
+  private named: readonly TextEditor[] = [];
   private runner: CommandRunner | undefined;
   private clipboardText = "";
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
@@ -87,6 +89,11 @@ export class WindowIde extends FakeIDE {
     this.editors = editors;
   }
 
+  /** The editors of the hats a phrase named, kept apart from the editors the window shows now. */
+  setNamedEditors(editors: WindowEditors | null): void {
+    this.named = editors ? [...(editors.page ? [editors.page] : []), ...editors.boxes] : [];
+  }
+
   setCommandRunner(runner: CommandRunner): void {
     this.runner = runner;
   }
@@ -97,7 +104,8 @@ export class WindowIde extends FakeIDE {
   }
 
   getEditableTextEditor(editor: TextEditor): EditableTextEditor {
-    if (this.visibleTextEditors.includes(editor)) return editor as EditableTextEditor;
+    if (this.visibleTextEditors.includes(editor) || this.named.includes(editor))
+      return editor as EditableTextEditor;
     throw new Error(NOT_IN_WINDOW("That editor"));
   }
 
@@ -110,10 +118,8 @@ export class WindowIde extends FakeIDE {
     editor: TextEditor,
     ranges: GeneralizedRange[],
   ): Promise<void> {
-    highlight(
-      id ?? "",
-      ranges.flatMap((range) => rectsOf(editor, range)),
-    );
+    if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
+    else highlight(id ?? "", editor.id, () => ranges.flatMap((range) => rectsOf(editor, range)));
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */

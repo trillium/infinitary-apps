@@ -74,7 +74,6 @@ describe("the request file", () => {
         kind: "command-server",
         commandId: "cursorless.command",
         args: REQUEST.args,
-        clipboard: "",
         prePhrase: null,
       },
     ]);
@@ -130,22 +129,43 @@ describe("the request file", () => {
     });
   });
 
-  it("hands the window what Talon's phrase-start signal and the clipboard held", async () => {
-    writeRequest(REQUEST);
+  const PASTE = {
+    ...REQUEST,
+    args: [{ version: 7, action: { name: "pasteFromClipboard" }, usePrePhraseSnapshot: false }],
+  };
+
+  it("hands the window what Talon's phrase-start signal held, and the clipboard only for a paste", async () => {
+    writeRequest(PASTE);
     mkdirSync(join(dir, "signals"));
     const signal = join(dir, "signals", "prePhrase");
     writeFileSync(signal, "");
     utimesSync(signal, new Date(1_700_000_000_000), new Date(1_700_000_000_000));
     const asked: WindowRunAsk[] = [];
+    const answer = async (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
+      asked.push(ask);
+      return { ran: true, message: "Done" };
+    };
+    await serveCommandServerRequest(new CommandServerIo(dir), answer, () => "copied words");
+    expect(asked[0]).toMatchObject({ clipboard: "copied words", prePhrase: "1700000000000" });
+    rmSync(join(dir, "response.json"));
+    writeRequest(REQUEST);
+    await serveCommandServerRequest(new CommandServerIo(dir), answer, () => "a copied password");
+    expect(asked[1]).not.toHaveProperty("clipboard");
+  });
+
+  it("refuses a paste of a clipboard too long to carry, in words, and runs nothing", async () => {
+    writeRequest(PASTE);
+    let ran = false;
     await serveCommandServerRequest(
       new CommandServerIo(dir),
-      async (ask) => {
-        asked.push(ask);
+      async () => {
+        ran = true;
         return { ran: true, message: "Done" };
       },
-      () => "copied words",
+      () => "x".repeat(100_001),
     );
-    expect(asked[0]).toMatchObject({ clipboard: "copied words", prePhrase: "1700000000000" });
+    expect(ran).toBe(false);
+    expect(String((await responseOf()).json.error)).toContain("too many to paste");
   });
 
   it("does not write over a response Talon has not read yet", async () => {

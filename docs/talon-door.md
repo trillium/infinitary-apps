@@ -44,13 +44,17 @@ Selecting, copying, scrolling and following work on any text a hat names.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
 Edits work only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, the command is refused in words.
-Paste inserts what the clipboard held when the request began, which the main process reads; the page never reads the clipboard itself.
-A snippet inserts its text with each placeholder's default.
-Flash and highlight draw over the words they name.
-The window has one selection, so "append", "append pre", "append post" and a take of two targets are refused in words.
+Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
+The page never reads the clipboard itself, and drops what it was sent when the command ends.
+A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
+Flash and highlight draw over the words they name; a highlight is measured again with each scan, so it stays on its words as the page scrolls.
+The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour" and "drink" on two targets are refused in words before any text changes.
+An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
 Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
 Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
-A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay drew when the phrase began, read from the signal Talon touches; the engine keeps them for the phrase, and a command whose word has moved since is refused in words, so a hat never presses another button than the one it named.
+A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
+The engine keeps them for the phrase, and every command of the phrase measures the window's text again, so words dictated a moment ago are there for a command that names no hat.
+A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
 
 ## A command that opens a box
 
@@ -68,5 +72,5 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, the phrase's hats, flash, hiding hats, and the cursor staying in a box a command opened.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, the phrase's hats, flash, highlight, snippets, hiding hats, and the cursor staying in a box a command opened.
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit and the toggles.

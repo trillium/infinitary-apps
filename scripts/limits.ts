@@ -61,6 +61,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a request file older than 3 seconds is answered with its uuid and the reason, and nothing runs; Talon sends the command again, which writes a fresh file",
     ),
   },
+  "src/main/commandServer/commandServerDoor.ts": {
+    CLIPBOARD_MAX_CHARS: physical(
+      "a paste of a longer clipboard is answered with words saying it is too long, and nothing is pasted; the ask the page answers holds at most this many characters",
+    ),
+  },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
   // disk, what one record holds, and what an export carries.
   "src/core/interactionTrail/trailLog.ts": {

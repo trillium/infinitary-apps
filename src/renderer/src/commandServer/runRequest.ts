@@ -1,8 +1,8 @@
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
-import { editorsOver, latestPlacement, windowIde } from "../hats/hatAllocator";
+import { editorsOver, latestPlacement, placementAt, windowIde } from "../hats/hatAllocator";
 import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
-import { beginCommand, endCommand } from "../hats/windowEditor";
+import { actionNameOf, beginCommand, endCommand } from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
@@ -13,6 +13,7 @@ const WORDS = {
   webView: "Cursorless does not run in a browser's page",
   unknown: (id: string) => `Infinitary does not answer ${id}`,
   done: "Done",
+  noHats: "Infinitary had drawn no hats when you began speaking; say it again",
 };
 
 /**
@@ -37,34 +38,8 @@ export type RequestContext = {
 /** The phrase-start signal whose hats the engine already holds. */
 let phraseNamed: string | null = null;
 
-/**
- * The window's text as the engine will read it. A command that asks for the
- * phrase-start hats reads what the overlay drew when the phrase began, never
- * what the window shows by the time the person has finished speaking: the
- * phrase's first command names those hats to the engine, which keeps them for
- * the rest of the phrase. Any other command reads the window measured again now.
- */
-async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promise<void> {
-  const phrase = wantsPhraseStart && signal !== null;
-  // The engine keeps the hats it holds when it first sees a new signal, so it sees it only after they are named.
-  setPrePhraseVersion(phraseNamed);
-  if (phrase && signal === phraseNamed) return;
-  const view = hatsView();
-  if (hatsActive(view)) {
-    // Hat mode freezes the hats a person is reading, so a spoken command names those.
-    if (view.taking === null && !phrase) rescanHats();
-    const placement = latestPlacement();
-    if (placement) {
-      windowIde.setEditors(placement.editors);
-      await nameHats(placement.hats.filter((hat) => hat.grapheme !== "[unk]"));
-      if (phrase) {
-        phraseNamed = signal;
-        setPrePhraseVersion(signal);
-      }
-      return;
-    }
-  }
-  // Hats hidden: scopes still work and a hat's name does not, as in VS Code.
+/** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */
+function measureEditors(): void {
   const scan = scanHatLines();
   try {
     const focused = document.activeElement?.getBoundingClientRect();
@@ -77,6 +52,51 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
   } finally {
     scan.release();
   }
+}
+
+/**
+ * The window's text as the engine will read it. The hats a command names are
+ * the ones the overlay had drawn when the phrase began: the last placement
+ * drawn at or before Talon's phrase-start signal, named to the engine by the
+ * phrase's first command and kept by it for the rest of the phrase. Any other
+ * command names the hats as they are now. Every command reads the window's
+ * text measured again now, so words dictated a moment ago are there.
+ */
+async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promise<void> {
+  const phrase = wantsPhraseStart && signal !== null;
+  // The engine keeps the hats it holds when it first sees a new signal, so it sees it only after they are named.
+  setPrePhraseVersion(phraseNamed);
+  if (phrase && signal === phraseNamed) {
+    measureEditors();
+    return;
+  }
+  const view = hatsView();
+  if (hatsActive(view)) {
+    let placement: ReturnType<typeof latestPlacement>;
+    if (phrase) {
+      placement = placementAt(Number(signal));
+      if (!placement) throw new Error(WORDS.noHats);
+      measureEditors();
+      windowIde.setNamedEditors(placement.editors);
+    } else {
+      // Hat mode freezes the hats a person is reading, so a spoken command names those.
+      if (view.taking === null) rescanHats();
+      placement = latestPlacement();
+      windowIde.setNamedEditors(null);
+      if (placement) windowIde.setEditors(placement.editors);
+    }
+    if (placement) {
+      await nameHats(placement.hats.filter((hat) => hat.grapheme !== "[unk]"));
+      if (phrase) {
+        phraseNamed = signal;
+        setPrePhraseVersion(signal);
+      }
+      return;
+    }
+  }
+  // Hats hidden: scopes still work and a hat's name does not, as in VS Code.
+  measureEditors();
+  windowIde.setNamedEditors(null);
   await nameHats([]);
   if (phrase) {
     phraseNamed = signal;
@@ -115,7 +135,7 @@ export async function runCommandServerRequest(
       rescanHats();
       return { ran: true, message: WORDS.done };
     case "cursorless.command": {
-      beginCommand();
+      beginCommand(actionNameOf(args[0]));
       try {
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
@@ -132,6 +152,7 @@ export async function runCommandServerRequest(
         };
       } finally {
         endCommand();
+        windowIde.setClipboard("");
       }
     }
     default:

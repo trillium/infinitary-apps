@@ -15,6 +15,10 @@ import {
   type TextEditor,
   type TextLine,
 } from "../cursorless/lib-common/index";
+import {
+  Placeholder,
+  SnippetParser,
+} from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { pressControlAround } from "./doorPress";
 import { type HatLine, mirrorOf } from "./hatTargets";
@@ -42,15 +46,34 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 let commandStart: Element | null = null;
 /** The text box a window command of the running command opened, which keeps the cursor. */
 let openedBox: Element | null = null;
+/** Whether the running command leaves one cursor per target after it edits, which the window cannot hold. */
+let oneCursorCommand = false;
 
-export function beginCommand(): void {
+/** The actions that edit and then place one cursor on each target (`Clear`, `EditNew`). */
+const CURSOR_PER_TARGET = new Set([
+  "clearAndSetSelection",
+  "editNewLineAfter",
+  "editNewLineBefore",
+]);
+
+/** The name of the action a Cursorless command asks for, in any version of its shape. */
+export function actionNameOf(command: unknown): string | null {
+  const action = (command as { action?: unknown } | null)?.action;
+  if (typeof action === "string") return action;
+  const name = (action as { name?: unknown } | null)?.name;
+  return typeof name === "string" ? name : null;
+}
+
+export function beginCommand(action: string | null = null): void {
   commandStart = document.activeElement;
   openedBox = null;
+  oneCursorCommand = action !== null && CURSOR_PER_TARGET.has(action);
 }
 
 export function endCommand(): void {
   commandStart = null;
   openedBox = null;
+  oneCursorCommand = false;
 }
 
 /** Said by the window command that moved focus into a text box: that box keeps the cursor. */
@@ -75,6 +98,16 @@ export function isMessageBox(field: Field | null): field is HTMLTextAreaElement 
  */
 function cursorStaysInOpenedBox(opts: SetSelectionsOpts | undefined): boolean {
   return opts?.focusEditor !== true && openedBox?.isConnected === true;
+}
+
+/**
+ * Cursorless puts the old selection back after an action. The window holds
+ * one selection, so a put-back reaches only the editor the command began in;
+ * another editor's would move the cursor out of it.
+ */
+function restoreElsewhere(opts: SetSelectionsOpts | undefined, owner: Field | null): boolean {
+  if (opts?.focusEditor === true || commandStart === null) return false;
+  return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
@@ -103,6 +136,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
   protected abstract elementOf(line: number): Element | undefined;
   /** Where the characters of a range are drawn now, for the flash and highlight. */
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
+  /** Whether the text a line named is no longer what the window shows there. */
+  protected abstract moved(line: number): boolean;
 
   isEqual(other: TextEditor): boolean {
     return other.id === this.id;
@@ -134,6 +169,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async openLink(range: Range): Promise<void> {
+    if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
     const element = this.elementOf(range.start.line);
     const outcome = element ? pressControlAround(element) : "none";
     if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW);
@@ -292,7 +328,7 @@ export class WindowEditor extends WindowEditorBase {
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
     const [first] = selections;
-    if (!first || cursorStaysInOpenedBox(opts)) return;
+    if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
     const from = this.lines[first.start.line];
     const to = this.lines[first.end.line];
     if (!from || !to) return;
@@ -300,7 +336,7 @@ export class WindowEditor extends WindowEditorBase {
     const end = from.node === to.node ? to : from;
     const startOffset = from.base + first.start.character;
     const endOffset = end === to ? to.base + first.end.character : from.base + from.text.length;
-    if (!from.node.isConnected || endOffset > from.node.data.length) throw new Error(MOVED_WORDS);
+    if (this.moved(first.start.line) || this.moved(first.end.line)) throw new Error(MOVED_WORDS);
     const range = document.createRange();
     range.setStart(from.node, startOffset);
     range.setEnd(from.node, endOffset);
@@ -321,6 +357,15 @@ export class WindowEditor extends WindowEditorBase {
 
   protected elementOf(line: number): Element | undefined {
     return this.lines[line]?.element;
+  }
+
+  /** A button or word React relabelled in place no longer says what the hat named. */
+  protected moved(line: number): boolean {
+    const held = this.lines[line];
+    return (
+      !held?.node.isConnected ||
+      held.node.data.slice(held.base, held.base + held.text.length) !== held.text
+    );
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
@@ -388,7 +433,10 @@ export class BoxEditor extends WindowEditorBase {
           const at = this.document.positionAt(line.base).line;
           return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
         })
-      : [this.document.range];
+      : // A box with text and no line in view is covered or scrolled away: no hat names its words.
+        this.document.text === ""
+        ? [this.document.range]
+        : [];
   }
 
   goLive(): void {
@@ -415,7 +463,7 @@ export class BoxEditor extends WindowEditorBase {
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
     if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
     const [first] = selections;
-    if (!first || cursorStaysInOpenedBox(opts)) return;
+    if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, this.field)) return;
     if (!this.field.isConnected) throw new Error(MOVED_WORDS);
     // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
     if (opts?.focusEditor === true || this.field === commandStart) this.field.focus();
@@ -433,7 +481,11 @@ export class BoxEditor extends WindowEditorBase {
     if (edits.length === 0) return true;
     if (!isMessageBox(this.field)) throw new Error(READ_ONLY_WORDS);
     if (!this.current) throw new Error(MOVED_WORDS);
+    // Before any text changes: one cursor per target cannot be left afterwards.
+    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS);
     const box = this.field;
+    // The message box's edit focuses the box it writes in; the cursor goes back to where it was.
+    const returnTo = commandStart ?? document.activeElement;
     const spans = edits
       .map((edit) => ({
         start: this.document.offsetAt(edit.range.start),
@@ -448,21 +500,53 @@ export class BoxEditor extends WindowEditorBase {
     }
     const changes = this.document.edit(edits);
     this.changed({ document: this.document, contentChanges: changes });
+    if (
+      returnTo instanceof HTMLElement &&
+      returnTo !== box &&
+      returnTo.isConnected &&
+      openedBox === null
+    )
+      returnTo.focus();
     return true;
   }
 
-  /** A snippet's text, with each placeholder's default in place of it, replaces each range. */
+  /**
+   * Each range is replaced by the snippet's text: its selected-text variable
+   * holds the words the range had, each placeholder shows its default, and the
+   * cursor goes to the first placeholder of the first range.
+   */
   async insertSnippet(snippet: string, ranges?: Range[]): Promise<void> {
-    const text = snippet
-      .replace(/\$\{\d+:([^}]*)\}/gu, "$1")
-      .replace(/\$\{\d+\}|\$\d+|\$0/gu, "")
-      .replace(/\\([$}\\])/gu, "$1");
-    const where = ranges ?? this.selections.map((selection) => selection as Range);
-    await this.edit(where.map((range) => ({ range, text })));
+    const where = [...(ranges ?? this.selections.map((selection) => selection as Range))].sort(
+      (a, b) => this.document.offsetAt(a.start) - this.document.offsetAt(b.start),
+    );
+    const filled = where.map((range) => {
+      const parsed = new SnippetParser().parse(snippet);
+      const selected = this.document.getText(range);
+      parsed.resolveVariables({
+        resolve: (variable) => (variable.name === "TM_SELECTED_TEXT" ? selected : undefined),
+      });
+      const [first] = [...parsed.placeholders].sort(Placeholder.compareByIndex);
+      return {
+        range,
+        text: parsed.toString(),
+        cursor: first ? { at: parsed.offset(first), length: parsed.fullLen(first) } : null,
+      };
+    });
+    await this.edit(filled.map(({ range, text }) => ({ range, text })));
+    const [head] = filled;
+    if (!head || !isMessageBox(this.field)) return;
+    const base = this.document.offsetAt(head.range.start);
+    const at = base + (head.cursor?.at ?? head.text.length);
+    this.field.focus();
+    this.field.setSelectionRange(at, at + (head.cursor?.length ?? 0));
   }
 
   protected elementOf(): Element | undefined {
     return this.field;
+  }
+
+  protected moved(): boolean {
+    return !this.current;
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {

@@ -47,7 +47,6 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [First mate tool fixes: card-less answer and flat review_of](first-mate-tool-refusals.md) | kept | none |
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
-<<<<<<< HEAD
 | [An older desktop window keeps its cards when first mate cards name projects](older-desktop-card-projects.md) | kept | none |
 | [Going back from a run from source deletes the record files first](source-run-way-back.md) | kept | none |
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
@@ -87,10 +86,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
-=======
 | [Talon voice commands generated from the Vim preset](talon-vim-commands.md) | kept | none |
-| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
->>>>>>> 721c620521 (docs(fork): name the Talon voice commands change in .capabilities)
 
 ## How it was checked
 

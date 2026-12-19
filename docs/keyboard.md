@@ -834,8 +834,8 @@ Copy both into one folder under `~/.talon/user/`.
   The action's name differs from the `user.infinitary_choice` a hand-made Infinitary folder may declare, since Talon refuses an action two modules declare.
   The catch-all is the community's "please <words>", which opens command search with the words typed (`tag(): user.command_search`, whose action `infinitary.py` gives the app: ⌘K, then the text).
 - **Detecting the window.**
-  Talon matches the frontmost app by its macOS bundle id (`app.bundle`), so the context both files hold is `/^com\.getinfinitary\.infinitary(\.dev)?$/`: the release build, and the `.dev` id the fork's installed builds report.
-  It reads the app, not one window, so every Infinitary window takes the commands; no command fires in another app, and the file is for a Mac (`os: mac`).
+  Both generated files match `app: infinitary`, the one definition `talon/infinitary_app.py` holds (docs/talon-door.md, "Talon's side"): the release and fork Mac bundle ids (`com.getinfinitary.infinitary` and the `.dev` id the fork's installed builds report) and the Windows and Linux executable names.
+  It reads the app, not one window, so every Infinitary window takes the commands and no command fires in another app.
 - **When not typing.**
   Talon cannot see whether a text field has focus, so the file never sends a key that works only when not typing.
   A command with a key that works anywhere presses it (⌘ and ⌃ keys of the Vim preset included), and a movement command presses its own arrow, Home, End or page key where focus is (`MOVE_KEYS`), as the window does.

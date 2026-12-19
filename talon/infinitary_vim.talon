@@ -12,16 +12,10 @@
 #   Cancel (cancel): Talon's own `escape` presses Escape, which cancels
 #   Press the note's Done or Got it (cards.done): it takes no spoken words, so only a numbered choice answers a card by voice
 #   End the card with none of its choices (cards.decline): it takes no spoken words, so only a numbered choice answers a card by voice
-#   Take or return browser control (browser.control): `window run` refuses it, and no key of it works while typing
-#   Update later (updates.later): `window run` refuses it, and no key of it works while typing
-#   Update now (updates.now): `window run` refuses it, and no key of it works while typing
-#   Revert your last message (message.take-back): `window run` refuses it, and no key of it works while typing
-#   Pause all automations (automation.pause-all): `window run` refuses it, and no key of it works while typing
 #   Make everything larger (size.larger): community's `zoom in` presses it
 #   Make everything smaller (size.smaller): community's `zoom out` presses it
 #   Return to the usual size (size.reset): community's `zoom reset` presses it
-app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
-os: mac
+app: infinitary
 -
 tag(): user.command_search
 
@@ -126,6 +120,18 @@ card aside:
 card aside all:
     key(alt-shift-cmd-m)
 
+card snooze:
+    key(shift-cmd-s)
+
+card snooze hour:
+    user.command_search("Snooze card for 1 hour")
+
+card snooze tonight:
+    user.command_search("Snooze card until tonight")
+
+card snooze tomorrow:
+    user.command_search("Snooze card until tomorrow")
+
 card full:
     user.command_search("Maximize or restore card")
 
@@ -142,6 +148,12 @@ match previous:
 
 card search:
     user.command_search("Find in this card or a task")
+
+hat toggle:
+    key(ctrl-alt-h)
+
+hat mode:
+    key(ctrl-cmd-h)
 
 card cursor:
     user.command_search("Move a cursor in the card")
@@ -190,6 +202,9 @@ tab activity:
 
 tab crewmate:
     user.command_search("Show Crewmate")
+
+browser control:
+    user.command_search("Take or return browser control")
 
 browser address [<user.text>]:
     key(alt-cmd-l)
@@ -273,6 +288,12 @@ panel arrange:
 update show:
     user.command_search("Show available update")
 
+update later:
+    user.command_search("Update later")
+
+update now:
+    user.command_search("Update now")
+
 update check:
     user.command_search("Check for updates")
 
@@ -285,8 +306,14 @@ news show:
 feedback send:
     user.command_search("Send feedback")
 
+trail export:
+    user.command_search("Export interaction trail")
+
 conversation open:
     user.command_search("Open the conversation")
+
+message revert:
+    user.command_search("Revert your last message")
 
 runbooks open:
     user.command_search("Open Runbooks")
@@ -305,6 +332,9 @@ integrations open:
 
 setup migrate:
     user.command_search("Migrate a kunchenguid/firstmate setup")
+
+automation pause:
+    user.command_search("Pause all automations")
 
 music toggle:
     key(alt-cmd-p)
@@ -335,3 +365,9 @@ model check:
 
 card pick:
     user.command_search("Go to a card")
+
+task jump:
+    user.command_search("Go to a task")
+
+panel jump:
+    user.command_search("Go to a panel")

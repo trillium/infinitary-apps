@@ -12,8 +12,7 @@ class Actions:
 
 ctx = Context()
 ctx.matches = r"""
-app.bundle: /^com\.getinfinitary\.infinitary(\.dev)?$/
-os: mac
+app: infinitary
 """
 
 

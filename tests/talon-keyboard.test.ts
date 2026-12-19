@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { type KeyboardModules, ownPanelCommands } from "../scripts/docs-site-keyboard.ts";
 import {
-  BUNDLE_PATTERN,
+  APP_NAME,
   SPOKEN,
   spokenProblem,
   TALON_FILE,
@@ -23,26 +23,23 @@ const extra = { windowRun } as unknown as Parameters<typeof talonFile>[1];
 const ROOT = join(import.meta.dirname, "..");
 
 describe("the Talon scope: only inside the Infinitary app", () => {
-  const matches = (bundle: string) => new RegExp(BUNDLE_PATTERN.slice(1, -1)).test(bundle);
-
-  it("matches the release build's bundle id and the fork build's, and no other app", () => {
-    expect(matches("com.getinfinitary.infinitary")).toBe(true);
-    expect(matches("com.getinfinitary.infinitary.dev")).toBe(true);
-    expect(matches("com.getinfinitary.infinitaryx")).toBe(false);
-    expect(matches("com.getinfinitary.infinitary.dev.helper")).toBe(false);
-    expect(matches("xcom.getinfinitary.infinitary")).toBe(false);
+  it("matches the app name that talon/infinitary_app.py declares, so no file holds a pattern of its own", () => {
+    expect(readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8")).toContain(
+      `mod.apps.${APP_NAME} =`,
+    );
+    expect(talonFile(modules, extra)).not.toContain("app.bundle");
   });
 
   it("puts the app context above the dash of the .talon file, so every command is inside it", () => {
     const [header, body] = talonFile(modules, extra).split(/^-$/m);
     const context = header?.split("\n").filter((line) => !line.startsWith("#") && line !== "");
-    expect(context).toEqual([`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"]);
+    expect(context).toEqual([`app: ${APP_NAME}`]);
     expect(body).toContain("message focus:");
-    expect(body).not.toContain("app.bundle");
+    expect(body).not.toContain("app:");
   });
 
   it("puts the same context on the Python action, so the search action is not live in other apps", () => {
-    expect(talonPython(modules, extra)).toContain(`app.bundle: ${BUNDLE_PATTERN}\nos: mac\n`);
+    expect(talonPython(modules, extra)).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\n"""`);
   });
 
   it("is the committed file", () => {
@@ -141,7 +138,7 @@ describe("the Vim preset as Talon commands", () => {
     expect(outside).toMatch(
       /@mod\.action_class\nclass Actions:\n {4}def infinitary_card_choice\(number: int\):\n {8}"""[^"\n]+"""\n\n/,
     );
-    expect(outside).toContain(`ctx.matches = r"""\napp.bundle: ${BUNDLE_PATTERN}\nos: mac\n"""`);
+    expect(outside).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\n"""`);
     expect(inside).toContain(
       '    def infinitary_card_choice(number: int):\n        keys = {1: "cmd-1", 2: "cmd-2", 3: "cmd-3", 4: "cmd-4"}\n        if number in keys:\n            actions.key(keys[number])\n',
     );
@@ -159,11 +156,11 @@ describe("the Vim preset as Talon commands", () => {
     expect(() => talonCommands(lost, extra)).toThrow("cards.choice-3");
   });
 
-  it("never speaks Done, Decline or a command window run refuses", () => {
-    for (const id of ["cards.done", "cards.decline", "updates.now", "size.larger"]) {
+  it("never speaks Done, Decline or a command the community already presses", () => {
+    for (const id of ["cards.done", "cards.decline", "size.larger"]) {
       expect(byId.has(id)).toBe(false);
       expect(skipped.map((s) => s.id)).toContain(id);
     }
-    expect(skipped.find((s) => s.id === "cards.done")?.why).toContain("card's button");
+    expect(skipped.find((s) => s.id === "cards.done")?.why).toContain("no spoken words");
   });
 });

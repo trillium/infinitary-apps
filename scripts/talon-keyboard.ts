@@ -21,12 +21,11 @@ export const TALON_PYTHON = "talon/infinitary.py";
 const PRESET = "vim";
 
 /**
- * Talon matches the frontmost app by its macOS bundle id. The release build
- * is `com.getinfinitary.infinitary` and the fork's packaged build adds
- * `.dev`, so the pattern holds both and nothing
- * longer such as `com.getinfinitary.infinitaryx`.
+ * `talon/infinitary_app.py` declares the one app named `infinitary` (the Mac
+ * bundle ids of the release and fork builds, the Windows and Linux names), so
+ * every generated file matches it by that name and holds no pattern of its own.
  */
-export const BUNDLE_PATTERN = String.raw`/^com\.getinfinitary\.infinitary(\.dev)?$/`;
+export const APP_NAME = "infinitary";
 
 type Chord = { key: string; meta?: boolean; ctrl?: boolean; alt?: boolean; shift?: boolean };
 
@@ -118,6 +117,15 @@ export const SPOKEN: Readonly<Record<string, { words: string; phrase?: true }>> 
   "views.right": { words: "view right" },
   "cards.minimize": { words: "card aside" },
   "cards.minimize-all": { words: "card aside all" },
+  "hats.toggle": { words: "hat toggle" },
+  "hats.take": { words: "hat mode" },
+  "trail.export": { words: "trail export" },
+  "tasks.go-to": { words: "task jump" },
+  "panels.go-to": { words: "panel jump" },
+  "cards.snooze": { words: "card snooze" },
+  "cards.snooze-hour": { words: "card snooze hour" },
+  "cards.snooze-tonight": { words: "card snooze tonight" },
+  "cards.snooze-tomorrow": { words: "card snooze tomorrow" },
   "cards.done": { words: "card done" },
   "cards.decline": { words: "card decline" },
   "cards.maximize": { words: "card full" },
@@ -340,7 +348,7 @@ export function talonCommands(
 }
 
 /** The context both generated files hold, so no command or action fires outside the app. */
-const CONTEXT_LINES = [`app.bundle: ${BUNDLE_PATTERN}`, "os: mac"];
+const CONTEXT_LINES = [`app: ${APP_NAME}`];
 
 /**
  * The action `choice <number_small>` calls. Its name is not the

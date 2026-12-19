@@ -99,29 +99,6 @@ remote_test() {
   return 2
 }
 
-# A shell function for the target: app_pids FOLDER prints the process number of each process
-# whose command line holds FOLDER, as pgrep -f finds them. It reads ps, never pgrep or pkill:
-# macOS's pgrep and pkill ask the sysmond daemon for the process list, which a shell in
-# launchd's system domain (one a launchd daemon started) cannot reach, and their "Cannot get
-# process list" with exit 3 reads as no process at all. The asking shell's own script names
-# FOLDER, so the shell is left out with its ancestors, as pgrep leaves them out, and with its
-# children: its $(...) subshells, and this pipeline's ps and awk until they exec. FOLDER
-# reaches awk through its environment, so awk's command line never holds it.
-# shellcheck disable=SC2016 # the target's shell expands this text, not this one
-app_pids_sh='app_pids() {
-  ps -axo pid=,ppid=,command= | F="$1" S="$$" awk '"'"'
-    { up[$1] = $2; c = $0; sub(/^ *[0-9]+ +[0-9]+ /, "", c); if (index(c, ENVIRON["F"]) > 0) hit[$1] = 1 }
-    END {
-      s = ENVIRON["S"] + 0
-      for (p = s; p > 1 && !(p in mine); p = up[p] + 0) mine[p] = 1
-      for (p in hit) {
-        if (p in mine) continue
-        for (q = up[p] + 0; q > 1 && q != s; q = up[q] + 0) ;
-        if (q != s) print p
-      }
-    }'"'"'
-}'
-
 # --- Tokens file: check it here, name the lines that are wrong, never show a value.
 names=()
 if [ -n "$tokens" ]; then
@@ -274,7 +251,6 @@ say "copied"
 # --- 4 and 5. Install, keep the old one as .bak, clear quarantine.
 step "4. Install into $apps_dir"
 install_out="$(remote "
-$app_pids_sh
 set -eu
 conf=$(sq "$conf"); apps=$(sq "$apps_dir"); quit=$quit_running; name=$(sq "$app_name")
 if [ -z \"\$name\" ]; then
@@ -291,11 +267,11 @@ if [ -d \"\$dest\" ] && cmp -s \"\$src/Contents/Info.plist\" \"\$dest/Contents/I
   echo \"SAME \$dest\"
   rm -rf \"\$src\"
 else
-  if [ -n \"\$(app_pids \"\$dest/Contents/MacOS/\")\" ]; then
+  if pgrep -f \"\$dest/Contents/MacOS/\" >/dev/null 2>&1; then
     if [ \"\$quit\" = 1 ]; then
-      kill -TERM \$(app_pids \"\$dest/Contents/MacOS/\") 2>/dev/null || true
-      i=0; while [ -n \"\$(app_pids \"\$dest/Contents/MacOS/\")\" ] && [ \$i -lt 20 ]; do sleep 1; i=\$((i+1)); done
-      [ -z \"\$(app_pids \"\$dest/Contents/MacOS/\")\" ] || { echo 'FAIL the running copy did not quit'; exit 1; }
+      pkill -TERM -f \"\$dest/Contents/MacOS/\" || true
+      i=0; while pgrep -f \"\$dest/Contents/MacOS/\" >/dev/null 2>&1 && [ \$i -lt 20 ]; do sleep 1; i=\$((i+1)); done
+      pgrep -f \"\$dest/Contents/MacOS/\" >/dev/null 2>&1 && { echo 'FAIL the running copy did not quit'; exit 1; }
       echo 'QUIT a running copy'
     else
       echo 'FAIL a copy is running there; quit it or pass --quit-running'; exit 1
@@ -431,8 +407,7 @@ running=0
 answered=0
 for _ in 1 2 3 4 5 6 7 8 9 10; do
   answer=0
-  remote_test "$app_pids_sh
-[ -n \"\$(app_pids $(sq "$dest/Contents/MacOS/"))\" ]" || answer=$?
+  remote_test "pgrep -f $(sq "$dest/Contents/MacOS/") >/dev/null 2>&1" || answer=$?
   case "$answer" in
     0) running=1; break ;;
     1) answered=1 ;;

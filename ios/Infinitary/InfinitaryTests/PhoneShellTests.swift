@@ -280,6 +280,37 @@ import XCTest
         }
     }
 
+    /// Review of this change: a picture a program asked for while a sent picture or a card's file stood open was set under
+    /// that viewer and said to show. The viewer counts as open over the card, closes as the program asks, and only once it
+    /// has left does the card's body stand clear for the picture; one that a sheet still covers never does.
+    func testAProgramsPictureWaitsForTheViewerOverTheCardToLeave() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        defer { window.isHidden = true; window.rootViewController = nil }
+        let context = PhoneMessageContext(), sent = OverCardProbe.Sent()
+        window.rootViewController = UIHostingController(rootView: OverCardProbe(sent: sent).environment(context))
+        window.makeKeyAndVisible()
+        let body = try XCTUnwrap(window.rootViewController?.view)
+        let atRest = await body.uncovered(within: .seconds(10))
+        XCTAssertTrue(atRest, "Nothing is open yet")
+
+        sent.open = true
+        var opening = PhoneWaitDeadline(10)
+        while window.rootViewController?.isCovered != true {
+            if opening.expired() { return XCTFail("The sent picture's viewer never opened") }
+            try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+        }
+        XCTAssertEqual(Array(context.over.values), ["picture"])
+        let covered = await body.uncovered(within: .milliseconds(200))
+        XCTAssertFalse(covered, "The viewer still stands over the card")
+
+        context.overCloses += 1
+        let left = await body.uncovered(within: .seconds(10))
+        XCTAssertTrue(left, "The viewer closed as the program asked, and has left")
+        XCTAssertFalse(sent.open)
+        XCTAssertTrue(context.over.isEmpty, "\(context.over)")
+    }
+
     /// INF-1208's direction A: the probe's own readings of the notices iOS posts when a Duo turns or folds, beside a real
     /// keyboard's. Only a keyboard with height, for something that takes text, brings Done into Settings' place.
     func testOnlyAKeyboardWithHeightArrives() {
@@ -450,5 +481,17 @@ private struct TabStripBar: View {
             }
         }
         .font(PhoneFont.body).tint(PhoneTheme.accent).foregroundStyle(PhoneTheme.text)
+    }
+}
+
+/// A card with a viewer opened from outside its body, as a sent picture's row opens its own (`PhoneSentPictureRow`).
+private struct OverCardProbe: View {
+    @MainActor @Observable final class Sent { var open = false }
+    @Bindable var sent: Sent
+
+    var body: some View {
+        PhoneTheme.background
+            .phoneOverCard("picture", shows: sent.open) { sent.open = false }
+            .sheet(isPresented: $sent.open) { PhoneTheme.background }
     }
 }

@@ -158520,11 +158520,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorScreensNote() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å þŕöĝŕáɱ ýöû ļéţ šéé ýöûŕ šçŕééñš ŕéáðš ŵĥîçĥ çáŕð éáçĥ ŵîñðöŵ áñð þĥöñé šĥöŵš, îţš šîžé, ĥöŵ ƒáŕ ðöŵñ îţ îš áñð áñý þîçţûŕé öþéñéð, áñð çáñ çĥáñĝé ţĥéɱ. Öƒƒ, ñöñé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Å þŕöĝŕáɱ ýöû ļéţ šéé ýöûŕ šçŕééñš ŕéáðš ŵĥîçĥ çáŕð éáçĥ ŵîñðöŵ áñð þĥöñé šĥöŵš, îţš šîžé, ĥöŵ ƒáŕ ðöŵñ îţ îš áñð áñý þîçţûŕé öþéñéð, áñð çáñ çĥáñĝé ţĥéɱ. Öƒƒ, ñöñé çáñ ţĥîš ŵáý, ƀûţ öñé ţîçķéð ţö ŕûñ Îñƒîñîţáŕý'š çöɱɱáñðš öñ ýöûŕ šçŕééñš šţîļļ ŕûñš ţĥöšé, šûçĥ áš ĝöîñĝ ţö á çáŕð öŕ ɱáẋîɱîžîñĝ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.‬`;
+        return `‮A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none can this way, but one ticked to run Infinitary's commands on your screens still runs those, such as going to a card or maximizing it.‬`;
     }
-    return `A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.`;
+    return `A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none can this way, but one ticked to run Infinitary's commands on your screens still runs those, such as going to a card or maximizing it.`;
   }
   function settingsConnectorTitle() {
     switch (currentLanguage()) {

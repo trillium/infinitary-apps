@@ -66,6 +66,9 @@ extension EnvironmentValues {
     var cardSizeOffered = false
     /// The size a program gave the shown card (docs/screens.md): that visit's alone, never the choice this device keeps.
     var askedSize: PhoneAskedSize?
+    /// A draft, or the message box itself, was asked for, so a size that took the box's room ends. A restore stays: without
+    /// it this device's own kept Maximize would take the room again.
+    func showMessageBox() { askedSize = askedSize?.leavingMessageBox }
     /// The shown card is drawn maximized now, by the captain's choice or a program's ask.
     var cardMaximized = false
     /// Viewers open over the card from outside its body, such as a picture sent with a reply, by what they show; each
@@ -186,11 +189,6 @@ enum PhoneTab: CaseIterable {
         case .panels: "4"
         }
     }
-}
-
-struct PhoneAskedSize: Equatable {
-    let card: String
-    let maximized: Bool
 }
 
 struct PhoneScreenFront: Equatable {
@@ -497,7 +495,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .onChange(of: messageContext.restoring) { _, id in if id != nil { selection = .home } }
         .onChange(of: messageContext.showOnHome) { _, id in if id != nil { selection = .home } }
         // A panel's draft starts the message on Home, whose message box takes the words once it shows.
-        .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home; messageContext.askedSize = nil } }
+        .onChange(of: messageContext.draft) { _, draft in if draft != nil { selection = .home; messageContext.showMessageBox() } }
         .onChange(of: messageContext.openSettings) { _, place in
             guard let place else { return }
             messageContext.openSettings = nil
@@ -513,7 +511,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             opening.taken()
             switch opening.place {
             case .task(let id): messageContext.pointTask = .init(id: id, record: true)
-            case .message: selection = .home; messageContext.askedSize = nil; messageContext.focusComposer = true
+            case .message: selection = .home; messageContext.showMessageBox(); messageContext.focusComposer = true
             case .home: selection = .home
             }
         }

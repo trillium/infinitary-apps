@@ -3,6 +3,7 @@ import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
 import { type CardView, type CardViewAsk, viewsAs } from "@shared/screens";
 import { HARBOUR_LEGS, harbourChart } from "./harbourChart";
+import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { clearPhoneCards } from "./phoneCrewCards";
 
 /** The program the part connects, as a kiosk would through `infinitary-axi mcp`. */
@@ -26,6 +27,12 @@ export const PHONE_SCREENS_SECOND = {
     { id: "later", label: "Ask again later" },
     { id: "book", label: "Book the crane", default: true },
   ],
+};
+
+/** The chart's button that puts words in the message box. */
+const CHART_DRAFT = {
+  label: "Ask for the tide readings",
+  words: "Ask the harbour office for the tide readings behind this chart.",
 };
 
 type ScreenRow = {
@@ -112,26 +119,42 @@ export function phoneScreensControls(core: Core) {
         read = (await call("screens", { after: read.revision, wait_seconds: 5 })) as typeof read;
       }
     },
-    /** Puts up the long survey card with its three pictures. */
+    /** Puts up the long survey card with its three pictures, a file and a button that drafts a message. */
     chart(_body: string, { folder, task }: { folder: string; task: string }) {
+      const chart = harbourChart(folder, task);
       return {
-        ...raise({ id: "phone-screens-chart", ...harbourChart(folder, task) }),
+        ...raise({
+          id: "phone-screens-chart",
+          ...chart,
+          body: `${chart.body}<p><button type="button" data-inf-draft="${CHART_DRAFT.words}">${CHART_DRAFT.label}</button></p>`,
+          files: keepHarbourCardFiles(core.paths, task).slice(0, 1),
+        }),
         pictures: HARBOUR_LEGS.length,
+        draft: CHART_DRAFT,
       };
     },
     /**
-     * Waits until the program reads the phone viewing its front card as `view` says, `open` null for nothing open, and
-     * answers that view.
+     * Waits until the program reads the phone viewing its front card as `view` says, `open` a picture's number, a kind
+     * or null for nothing open, and answers that view.
      */
     async view(body: string) {
-      const { open, ...ask } = JSON.parse(body) as CardViewAsk & { open?: null | number };
-      const want: CardViewAsk = { ...ask, ...(open === undefined ? {} : { picture: open }) };
+      const { open, ...ask } = JSON.parse(body) as CardViewAsk & { open?: null | number | string };
+      const kind = typeof open === "string" ? open : undefined;
+      const want: CardViewAsk = {
+        ...ask,
+        ...(open === undefined || typeof open === "string" ? {} : { picture: open }),
+      };
       const until = Date.now() + 20_000;
       let read = (await call("screens", {})) as { revision: number; screens: ScreenRow[] };
       for (;;) {
         const view = read.screens.find((one) => one.kind === "phone")?.view;
         // A card that fits whole is at every place to a program, which is not what a part that scrolled one waits for.
-        if (view && viewsAs(view, want) && (want.scroll === undefined || view.scroll !== null))
+        if (
+          view &&
+          viewsAs(view, want) &&
+          (want.scroll === undefined || view.scroll !== null) &&
+          (kind === undefined || view.open?.kind === kind)
+        )
           return { view };
         if (Date.now() > until)
           throw new Error(

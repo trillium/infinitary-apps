@@ -361,24 +361,23 @@ export type ReadClientVersion = (
   executable: string,
 ) => Promise<string | undefined | UnrunnableClient>;
 
-const SHORTAGE_CODES = new Set(["EAGAIN", "EMFILE", "ENFILE", "ENOMEM"]);
-
 export const readClaudeClientVersion: ReadClientVersion = (executable) =>
   new Promise((resolve) => {
     // A client that starts and then exits non-zero or times out reads as "no
     // version" and stays ready (`checkClaudeClient`); only a refusal to start
-    // the file at all is unrunnable. Node reports that either by throwing from
-    // execFile (macOS ENOEXEC, a program for another processor, EFTYPE) or
-    // through the callback as a spawn error (Linux ENOEXEC, EACCES, ENOENT).
-    // A shortage of processes or descriptors says nothing about the file.
+    // the file is unrunnable. Node throws most refusals from execFile itself
+    // (macOS ENOEXEC, a program for another processor, EFTYPE) and sends only
+    // EACCES and ENOENT through the callback. On Linux the C library hands a
+    // file with no shebang to /bin/sh, which exits 126 or 127 for a command it
+    // cannot run, so those two exit codes count as a refusal too.
     try {
       execFile(
         executable,
         ["--version"],
         { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
         (error, stdout) => {
-          const refused = error as NodeJS.ErrnoException | null;
-          if (refused?.syscall?.startsWith("spawn") && !SHORTAGE_CODES.has(String(refused.code))) {
+          const code = (error as NodeJS.ErrnoException | null)?.code as string | number | undefined;
+          if (code === "EACCES" || code === "ENOENT" || code === 126 || code === 127) {
             resolve({ unrunnable: true });
           } else resolve(error ? undefined : parseClaudeVersion(String(stdout)));
         },

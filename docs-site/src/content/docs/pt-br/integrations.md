@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "fbc2776fcabd6154"
+    "56b9f2d0f7215d9a"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -457,6 +457,7 @@ Um iPhone ou iPad mantém o próprio Tamanho do Texto, então nenhum programa o 
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
 Um programa com permissão para ver suas telas e ler seus cartões também pode tirar uma imagem de uma janela exatamente como ela aparece agora, neste computador ou em uma janela vinculada de um Mac.
 O programa olha a imagem ele mesmo ou a envia com as palavras dele para o seu imediato ou para o tripulante de uma tarefa.
+Ele também pode pedir uma imagem de cada tela, ou só das telas de um computador, no mesmo pedido que lê os cartões delas.
 Um iPhone ou iPad ainda não consegue tirar uma.
 Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
 Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.

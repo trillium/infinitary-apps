@@ -418,6 +418,7 @@ An iPhone or iPad keeps its own Text Size, so no program zooms it.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to see your screens and read your cards can also take a picture of one window as it looks right now, on this computer or on a Mac that controls your first mate from elsewhere.
 The program looks at the picture itself, or sends it with its words to your first mate or to a task's crewmate.
+It can also ask for a picture of every screen, or of one computer's alone, in the same request that reads their cards.
 An iPhone or iPad cannot take one yet.
 A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
 A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.

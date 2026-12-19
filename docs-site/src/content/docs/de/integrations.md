@@ -31,7 +31,7 @@ source:
   "#the-infinitary-command":
     "6eaabe058c93f5cd"
   "#connect-a-program-as-a-service":
-    "fbc2776fcabd6154"
+    "56b9f2d0f7215d9a"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -457,6 +457,7 @@ Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Progra
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
 Ein Programm, das deine Bildschirme sehen und deine Karten lesen darf, kann außerdem ein Bild eines Fensters aufnehmen, genau so, wie es gerade aussieht, auf diesem Computer oder in einem verknüpften Mac-Fenster.
 Das Programm sieht sich das Bild selbst an oder schickt es mit seinen Worten an deinen ersten Offizier oder an das Crewmitglied einer Aufgabe.
+Es kann auch Bilder aller Bildschirme oder nur der eines Computers in derselben Anfrage verlangen, in der es ihre Karten liest.
 Ein iPhone oder iPad kann noch keines aufnehmen.
 Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
 Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.

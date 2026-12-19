@@ -1,6 +1,7 @@
 import { deviceNamed } from "@shared/devices";
 import { z } from "zod";
-import type { ScreenView } from "../devices/screens";
+import type { ScreenPictureTaken } from "../devices/screenPictures";
+import type { Screens, ScreenView } from "../devices/screens";
 
 /**
  * The `screens` tool's own arguments and words (docs/screens.md, "What a
@@ -22,12 +23,16 @@ export const screensArguments = {
         .boolean()
         .optional()
         .describe("Each front card's whole contents, as card reads them with full"),
+      screenshot: z
+        .boolean()
+        .optional()
+        .describe("Each screen's picture as it is drawn now, as screenshot takes one"),
     })
     .optional()
     .describe("What to add to each screen"),
 };
 
-export type ScreensAsked = { machine?: string; include?: { card?: boolean } };
+export type ScreensAsked = { machine?: string; include?: { card?: boolean; screenshot?: boolean } };
 
 // i18n-exempt: read by the connected program, never shown to a person
 export const SCREENS_DESCRIPTION = [
@@ -35,7 +40,8 @@ export const SCREENS_DESCRIPTION = [
   "Every argument is optional; with none it lists every screen.",
   'machine keeps the screens on one computer or phone, by the name on shows or its own name, in any case: {"machine": "macbook"}.',
   'include adds to each screen: {"include": {"card": true}} gives each front card\'s whole contents (words, buttons, questions, version, pictures and files), as card reads them with full, for a program allowed to read cards.',
-  'Together, {"machine": "macbook", "include": {"card": true}} reads what one computer shows in one call.',
+  '{"include": {"screenshot": true}} gives each screen\'s picture as it is drawn now, as screenshot takes one, for a program allowed to read cards: the pictures follow the list as images, and each screen\'s picture names its image by number, counted from 1, with its type, size and when it was taken, or says why that screen has none, such as a phone.',
+  'Together, {"machine": "macbook", "include": {"card": true, "screenshot": true}} reads what one computer shows, and a picture of it, in one call.',
   'To wait for the next change on any screen, name the revision it answered as after, with wait_seconds up to 50: {"after": 12, "wait_seconds": 30}.',
 ].join(" ");
 
@@ -52,4 +58,102 @@ export function noScreenOn(machine: string, every: readonly { on: string }[]): s
   return where.length === 0
     ? `No screen is up on ${machine}, and none is up anywhere now.`
     : `No screen is up on ${machine}; screens are up on ${where.join(", ")}.`;
+}
+
+/** A screen's picture as its row names it: its place among the answer's images, or why it has none. */
+export type ScreenPictureRow =
+  | { image: number; mime_type: string; width: number; height: number; taken_at: string }
+  | { not_taken: string };
+
+/**
+ * Each screen's picture for `include` `screenshot`, all asked at once, so
+ * one window that does not answer holds the call no longer than its own
+ * wait. `rows` follows `shown`, and `images` holds the pictures in that
+ * order, each row's `image` its place among them counted from 1. A screen
+ * that cannot take one, such as a phone, says why in its own row instead
+ * of refusing the call, so every other screen's picture still answers.
+ */
+export async function picturesOf(
+  shown: readonly ScreenView[],
+  picture: (screen: string) => Promise<ScreenPictureTaken>,
+  now: () => number,
+): Promise<{ rows: ScreenPictureRow[]; images: { mimeType: string; data: string }[] }> {
+  const taken = await Promise.all(
+    shown.map((one) =>
+      picture(one.screen).then(
+        ({ picture: drawn }) => ({ drawn, at: now() }),
+        (error: unknown) => ({ why: error instanceof Error ? error.message : String(error) }),
+      ),
+    ),
+  );
+  const images: { mimeType: string; data: string }[] = [];
+  const rows = taken.map((one): ScreenPictureRow => {
+    if ("why" in one) return { not_taken: one.why };
+    images.push({ mimeType: one.drawn.mimeType, data: one.drawn.data });
+    return {
+      image: images.length,
+      mime_type: one.drawn.mimeType,
+      width: one.drawn.width,
+      height: one.drawn.height,
+      taken_at: new Date(one.at).toISOString(),
+    };
+  });
+  return { rows, images };
+}
+
+/** What `screens` reaches of the connector for one caller. */
+export type ScreensReach<C extends { id: string }> = {
+  screens: Pick<Screens, "list" | "revision">;
+  /** The open cards the caller reads; undefined for one not allowed to read cards, which gets each front card's id alone. */
+  cards: (() => Promise<C[]>) | undefined;
+  /** A front card as its screen's row carries it. */
+  cardRow: (card: C) => unknown;
+  picture: ((screen: string) => Promise<ScreenPictureTaken>) | undefined;
+  now: () => number;
+};
+
+/**
+ * `screens`' answer: every screen, or those on the machine named, each with
+ * its front card, and with `pictured` each screen's picture as `images`,
+ * which the connector serves beside the list.
+ */
+export async function screensAnswer<C extends { id: string }>(
+  asked: { machine?: string; pictured?: boolean },
+  reach: ScreensReach<C>,
+): Promise<{ answer: Record<string, unknown>; images?: { mimeType: string; data: string }[] }> {
+  const cards = reach.cards ? await reach.cards() : [];
+  const every = reach.screens.list();
+  // Read with the list, so a screen that changes while the pictures are taken shows after this revision.
+  const revision = reach.screens.revision();
+  const shown = onMachine(every, asked.machine);
+  const notes = [
+    ...(reach.cards
+      ? []
+      : [
+          // i18n-exempt: read by the connected program, never shown to a person
+          "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
+        ]),
+    ...(asked.machine !== undefined && shown.length === 0
+      ? [noScreenOn(asked.machine, every)]
+      : []),
+  ];
+  const pictures =
+    asked.pictured && reach.picture ? await picturesOf(shown, reach.picture, reach.now) : undefined;
+  const answer = {
+    revision,
+    screens: shown.map((one, at) => {
+      const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
+      return {
+        screen: one.screen,
+        on: one.on,
+        kind: one.kind,
+        visible: one.visible,
+        since: new Date(one.since).toISOString(),
+        card: card ? reach.cardRow(card) : one.card,
+        ...(pictures ? { picture: pictures.rows[at] } : {}),
+      };
+    }),
+    ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
+  };
+  return pictures ? { answer, images: pictures.images } : { answer };
 }

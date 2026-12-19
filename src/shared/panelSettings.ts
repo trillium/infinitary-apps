@@ -130,6 +130,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "integration-forget-place": { unreadable: "act" },
   "connector-pause": { unreadable: "act" },
   "connector-allowed": { unreadable: "act" },
+  "connector-screens": { unreadable: "home" },
   "connector-answer-link": { unreadable: "act" },
   "connector-zoom": { unreadable: "act" },
   "allowance-reader-check": { unreadable: "act" },

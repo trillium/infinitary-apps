@@ -1,7 +1,7 @@
 # Every app write of a repository's git config waits its turn
 
 - Status: partly superseded (compared with upstream main bbaf6e999)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `fa94e3477`
 - Upstream change: `d0e8c437d`
 
 ## What

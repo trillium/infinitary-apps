@@ -2,7 +2,7 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { runHatAction } from "../../src/renderer/src/hats/hatActions";
-import { placeHats } from "../../src/renderer/src/hats/hatAllocator";
+import { placeAllHats } from "../../src/renderer/src/hats/hatAllocator";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { NOTE_COMMENT_LABEL } from "../../src/shared/cardNotes";
 import { ANNOTATION_RANGE, ANNOTATION_TITLE } from "../fixtures/cardAnnotations";
@@ -47,7 +47,7 @@ test("a word typed in Annotate's note box is chucked by its hat, and the note's 
   await expect.element(note).toHaveValue("explore the upstream lift");
 
   const scan = scanHatLines();
-  const { placed } = placeHats(scan.lines, DEFAULT_HATS, { x: 0, y: 0 });
+  const { placed } = placeAllHats(scan.lines, DEFAULT_HATS, { x: 0, y: 0 });
   scan.release();
   const hat = placed.find((one) => one.word === "upstream" && one.line.field === note.element());
   if (!hat) throw new Error("no hat over upstream in the note box");

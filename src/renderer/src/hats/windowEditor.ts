@@ -22,7 +22,15 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { pressControlAround } from "./doorPress";
-import { type HatLine, mirrorOf } from "./hatTargets";
+import {
+  edgeIn,
+  elementAt,
+  type HatLine,
+  lineMoved,
+  mirrorOf,
+  offsetIn,
+  pointIn,
+} from "./hatTargets";
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
@@ -201,7 +209,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
   abstract edit(edits: Edit[]): Promise<boolean>;
   abstract insertSnippet(snippet: string, ranges?: Range[]): Promise<void>;
   /** The element a line sits in, which a reveal scrolls to and `follow` looks in for a link or a button. */
-  protected abstract elementOf(line: number): Element | undefined;
+  protected abstract elementOf(line: number, character?: number): Element | undefined;
   /** Where the characters of a range are drawn now, for the flash and highlight. */
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
   /** Whether the text a line named is no longer what the window shows there. */
@@ -238,7 +246,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   async openLink(range: Range): Promise<void> {
     if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
-    const element = this.elementOf(range.start.line);
+    const element = this.elementOf(range.start.line, range.start.character);
     const outcome = element ? pressControlAround(element) : "none";
     if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW);
     if (outcome === "unavailable") throw new Error(NOT_AVAILABLE);
@@ -378,17 +386,13 @@ export class WindowEditor extends WindowEditorBase {
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed && selection.rangeCount > 0) {
       const range = selection.getRangeAt(0);
-      const found = this.lines.findIndex((line) => line.node === range.startContainer);
+      const found = this.lines.findIndex(
+        (line) => offsetIn(line, range.startContainer, range.startOffset) !== null,
+      );
       const line = this.lines[found];
-      if (line && range.endContainer === range.startContainer)
-        return [
-          new Selection(
-            found,
-            Math.max(range.startOffset - line.base, 0),
-            found,
-            Math.max(range.endOffset - line.base, 0),
-          ),
-        ];
+      const start = line ? offsetIn(line, range.startContainer, range.startOffset) : null;
+      const end = line ? offsetIn(line, range.endContainer, range.endOffset) : null;
+      if (start !== null && end !== null) return [new Selection(found, start, found, end)];
     }
     return [new Selection(this.nearest, 0, this.nearest, 0)];
   }
@@ -408,14 +412,11 @@ export class WindowEditor extends WindowEditorBase {
       const line = this.lines[at];
       // A line between the two ends whose text changed holds no place to start or end at.
       if (!line || this.moved(at)) continue;
-      const head = {
-        node: line.node,
-        offset: line.base + (at === start.line ? start.character : 0),
-      };
-      const tail = {
-        node: line.node,
-        offset: line.base + (at === end.line ? end.character : line.text.length),
-      };
+      const wanted = at === start.line ? start.character : 0;
+      const last = at === end.line ? end.character : line.text.length;
+      const head = pointIn(line, wanted, "start") ?? pointIn(line, wanted, "end") ?? edgeIn(line, "start");
+      const tail = pointIn(line, last, "end") ?? pointIn(line, last, "start") ?? edgeIn(line, "end");
+      if (!head || !tail) continue;
       if (!from || before(head, from)) from = head;
       if (!to || before(to, tail)) to = tail;
     }
@@ -438,22 +439,24 @@ export class WindowEditor extends WindowEditorBase {
     throw new Error(READ_ONLY_WORDS);
   }
 
-  protected elementOf(line: number): Element | undefined {
-    return this.lines[line]?.element;
+  protected elementOf(line: number, character = 0): Element | undefined {
+    const held = this.lines[line];
+    return (held && (elementAt(held, character) ?? elementAt(held, 0))) ?? undefined;
   }
 
-  /** The element a line's words sit in, which the page's own scopes read (`windowScopes.ts`). */
-  lineElement(line: number): Element | undefined {
-    return this.lines[line]?.element;
+  /** The pieces of a line and the element each sits in, which the page's own scopes read (`windowScopes.ts`); none for a card's page line. */
+  linePieces(line: number): { at: number; length: number; element: Element }[] {
+    return (this.lines[line]?.segments ?? []).map((piece) => ({
+      at: piece.at,
+      length: piece.to - piece.from,
+      element: piece.element,
+    }));
   }
 
   /** A button or word React relabelled in place no longer says what the hat named. */
   protected moved(line: number): boolean {
     const held = this.lines[line];
-    return (
-      !held?.node.isConnected ||
-      held.node.data.slice(held.base, held.base + held.text.length) !== held.text
-    );
+    return !held || lineMoved(held);
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
@@ -466,7 +469,12 @@ export class WindowEditor extends WindowEditorBase {
       if (!line || this.moved(at)) continue;
       const from = range.type === "character" && at === first ? range.start.character : 0;
       const to = range.type === "character" && at === last ? range.end.character : line.text.length;
-      out.push(...rectsIn(line.node, line.base + from, line.base + to, 0));
+      for (const piece of line.segments) {
+        const length = piece.to - piece.from;
+        const a = Math.max(from, piece.at);
+        const b = Math.min(to, piece.at + length);
+        if (b > a) out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
+      }
     }
     return out;
   }
@@ -519,7 +527,7 @@ export class BoxEditor extends WindowEditorBase {
     this.live = false;
     this.visibleRanges = scan.length
       ? scan.map((line) => {
-          const at = this.document.positionAt(line.base).line;
+          const at = this.document.positionAt(line.ownerBase).line;
           return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
         })
       : [this.document.range];
@@ -532,7 +540,7 @@ export class BoxEditor extends WindowEditorBase {
   /** The scanned line that starts at this line of the document, which a hat's place is measured in. */
   hatLine(line: number): HatLine | undefined {
     const base = this.document.offsetAt(new Position(line, 0));
-    return this.scan.find((candidate) => candidate.base === base);
+    return this.scan.find((candidate) => candidate.ownerBase === base);
   }
 
   get selections(): Selection[] {

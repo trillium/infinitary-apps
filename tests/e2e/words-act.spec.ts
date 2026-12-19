@@ -30,9 +30,8 @@ async function operations(app: LaunchedApp): Promise<string[]> {
 }
 
 async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
-  const input = promptInput(app.page);
-  await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
-  await input.press("Enter");
+  // Waits for the whole answer so the next typed ask is not sent into a busy turn.
+  await askFirstmate(app.page, `${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`, 90_000);
 }
 
 // Settings opens over the message box, so a person closes it before typing
@@ -88,13 +87,15 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
   await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "turn" });
   await expect
     .poll(
-      async () =>
-        (await showSwitch(home, deviceId))
-          .getAttribute("aria-checked")
-          .finally(() => home.page.keyboard.press("Escape")),
+      async () => {
+        const list = await home.page.evaluate(() => window.infinitary.devices.list());
+        return list.find((device) => device.id === deviceId)?.abilities?.work.on;
+      },
       { timeout: 60_000 },
     )
-    .toBe("false");
+    .toBe(false);
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "false");
+  await home.page.keyboard.press("Escape");
   await expect
     .poll(() => operations(home), { timeout: 60_000 })
     .toEqual([

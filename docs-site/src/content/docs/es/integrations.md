@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "5965e6afc95bdb4b"
+    "de67d075fc8d28fd"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -371,12 +371,13 @@ Hasta que respondas, cada llamada suya se rechaza, y **Ahora no** lo mantiene re
 Una vez permitido, lo que cambia aparece marcado con **De** y su nombre, en la ventana y ante tu primer oficial.
 Un programa al que permites responder tarjetas pulsa los botones de una tarjeta y responde sus preguntas como lo haría tu clic en la ventana: el botón predeterminado espera cada respuesta obligatoria, y una tarjeta que cambió desde que el programa la leyó se rechaza, y el rechazo trae la tarjeta tal como está ahora.
 A un programa se le dice qué elecciones no puede hacer y por qué: una tarjeta que no puede responder, un consentimiento que no marcaste o un botón que te necesita en persona.
-En **Servicios conectados**, en el mismo cuadro, cada programa muestra sus capacidades y consentimientos como casillas y cuándo preguntó por última vez, con **Pausar** y **Quitar**.
+En cuanto un programa se conecta, **Servicios conectados** es el primer cuadro de la página. Allí, cada programa muestra sus capacidades y consentimientos como casillas y cuándo preguntó por última vez, con **Pausar** y **Quitar**.
 Marcas o desmarcas cualquiera de ellas ahí en cualquier momento, sin quitar el programa.
 Desmarcar una se aplica en la siguiente llamada del programa, y las herramientas de una capacidad recién marcada aparecen cuando el programa vuelve a listar sus herramientas, por ejemplo al reiniciarse.
 Un consentimiento que no marcaste se rechaza a ese programa y queda para tu propio clic.
 Infinitary también te pregunta en una tarjeta cuando se le rechaza un botón a un programa: **Permitir este tipo** añade los consentimientos que faltan, **Permitir todo** deja que el programa pulse cualquier botón ahora y después, Fusionar y los gastos incluidos, y **Ahora no** no cambia nada y no vuelve a preguntar por ese botón. El programa vuelve a pulsar cuando lo permites.
 Cada programa tiene un interruptor, **Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar**, en Ajustes, Integraciones. Está activado hasta que lo desactivas; desactivado, un botón rechazado no pregunta nada y queda para tu propio clic allí.
+Cada programa tiene además un interruptor **Permitir todo**. Activado, cada capacidad y consentimiento cuenta como permitido, también los tipos que se añadan después, y las casillas sueltas aparecen cubiertas; desactivado, tus propias marcas vuelven a contar tal como las dejaste. Cada cambio que tú o un programa administrador hagáis en una capacidad, un consentimiento o el interruptor deja una línea en Actividad con el nombre del programa y lo que cambió.
 Cada tipo de botón tiene uno, desde una fusión hasta una aprobación de Secretos, así que un programa con todos marcados pulsa los botones que pulsas tú.
 **Permitir o rechazar otros programas y decidir qué puede hacer cada uno** convierte a un programa en administrador: deja entrar a otros programas sin tarjeta, decide qué puede hacer cada uno y puede hacer administrador a otro.
 Un programa al que respondiste **Ahora no**, o que limitaste a un proyecto, se queda como lo dejaste.

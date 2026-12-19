@@ -65788,6 +65788,138 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Allowed ${service} to press ${kinds}`;
   }
+  function feedConnectorEverythingOff(input2) {
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهى السماح بكل شيء لـ ${service}؛ وتعود علاماته الخاصة للعمل`;
+      case "de":
+        return `Alles erlauben für ${service} beendet; seine eigenen Haken gelten wieder`;
+      case "es":
+        return `Se terminó Permitir todo para ${service}; sus propias marcas vuelven a contar`;
+      case "fr":
+        return `Tout autoriser terminé pour ${service} ; ses propres cases comptent de nouveau`;
+      case "ja":
+        return `${service} のすべて許可を終了しました。個別のチェックが再び有効です`;
+      case "ko":
+        return `${service}의 모두 허용을 끝냈습니다. 개별 체크가 다시 적용됩니다`;
+      case "pt-BR":
+        return `Permitir tudo encerrado para ${service}; as marcas dele voltam a valer`;
+      case "ru":
+        return `«Разрешить всё» для ${service} отключено; его собственные галочки снова действуют`;
+      case "vi":
+        return `Đã kết thúc Cho phép tất cả cho ${service}; các ô riêng của nó có hiệu lực trở lại`;
+      case "zh-Hans":
+        return `已结束 ${service} 的“全部允许”;它自己的勾选重新生效`;
+      case "zh-Hant":
+        return `已結束 ${service} 的「全部允許」;它自己的勾選重新生效`;
+      case "en-XA":
+        return `[Éñðéð Åļļöŵ éṽéŕýţĥîñĝ ƒöŕ ${service}; îţš öŵñ ţîçķš çöûñţ áĝáîñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ended Allow everything for ‬${service}‮; its own ticks count again‬`;
+    }
+    return `Ended Allow everything for ${service}; its own ticks count again`;
+  }
+  function feedConnectorGave(input2) {
+    const names = input2.names;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعطي ${service}: ${names}`;
+      case "de":
+        return `${service} gegeben: ${names}`;
+      case "es":
+        return `Se dio a ${service}: ${names}`;
+      case "fr":
+        return `${service} a reçu : ${names}`;
+      case "ja":
+        return `${service} に許可しました: ${names}`;
+      case "ko":
+        return `${service}에 허용함: ${names}`;
+      case "pt-BR":
+        return `Concedido a ${service}: ${names}`;
+      case "ru":
+        return `${service} получил: ${names}`;
+      case "vi":
+        return `Đã cấp cho ${service}: ${names}`;
+      case "zh-Hans":
+        return `已给 ${service}:${names}`;
+      case "zh-Hant":
+        return `已給 ${service}:${names}`;
+      case "en-XA":
+        return `[Ĝáṽé ${service}: ${names} ~~~]`;
+      case "ar-XB":
+        return `‮Gave ‬${service}‮: ‬${names}`;
+    }
+    return `Gave ${service}: ${names}`;
+  }
+  function feedConnectorGaveTook(input2) {
+    const added = input2.added;
+    const removed = input2.removed;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُعطي ${service}: ${added}. سُحب منه: ${removed}`;
+      case "de":
+        return `${service} gegeben: ${added}. Entzogen: ${removed}`;
+      case "es":
+        return `Se dio a ${service}: ${added}. Se le quitó: ${removed}`;
+      case "fr":
+        return `${service} a reçu : ${added}. Retiré : ${removed}`;
+      case "ja":
+        return `${service} に許可しました: ${added}。外したもの: ${removed}`;
+      case "ko":
+        return `${service}에 허용함: ${added}. 뺀 것: ${removed}`;
+      case "pt-BR":
+        return `Concedido a ${service}: ${added}. Retirado dele: ${removed}`;
+      case "ru":
+        return `${service} получил: ${added}. Убрано: ${removed}`;
+      case "vi":
+        return `Đã cấp cho ${service}: ${added}. Đã gỡ: ${removed}`;
+      case "zh-Hans":
+        return `已给 ${service}:${added}。已收回:${removed}`;
+      case "zh-Hant":
+        return `已給 ${service}:${added}。已收回:${removed}`;
+      case "en-XA":
+        return `[Ĝáṽé ${service}: ${added}. Ţööķ ƒŕöɱ îţ: ${removed} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Gave ‬${service}‮: ‬${added}‮. Took from it: ‬${removed}`;
+    }
+    return `Gave ${service}: ${added}. Took from it: ${removed}`;
+  }
+  function feedConnectorTook(input2) {
+    const names = input2.names;
+    const service = input2.service;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب من ${service}: ${names}`;
+      case "de":
+        return `${service} entzogen: ${names}`;
+      case "es":
+        return `Se quitó a ${service}: ${names}`;
+      case "fr":
+        return `${service} a perdu : ${names}`;
+      case "ja":
+        return `${service} から外しました: ${names}`;
+      case "ko":
+        return `${service}에서 뺌: ${names}`;
+      case "pt-BR":
+        return `Retirado de ${service}: ${names}`;
+      case "ru":
+        return `У ${service} убрано: ${names}`;
+      case "vi":
+        return `Đã gỡ khỏi ${service}: ${names}`;
+      case "zh-Hans":
+        return `已从 ${service} 收回:${names}`;
+      case "zh-Hant":
+        return `已從 ${service} 收回:${names}`;
+      case "en-XA":
+        return `[Ţööķ ƒŕöɱ ${service}: ${names} ~~~~]`;
+      case "ar-XB":
+        return `‮Took from ‬${service}‮: ‬${names}`;
+    }
+    return `Took from ${service}: ${names}`;
+  }
   function feedContainerFinished() {
     switch (currentLanguage()) {
       case "ar":
@@ -121036,6 +121168,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Allow everything‬`;
     }
     return `Allow everything`;
+  }
+  function settingsConnectorEverythingCovered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إيقافه أو إلغاء علامة يعيد علاماتك الخاصة. وما دام قيد التشغيل، تُعدّ كل علامة أدناه مسموحًا بها.`;
+      case "de":
+        return `Beim Ausschalten oder Abwählen eines Hakens kehren Ihre eigenen Haken zurück. Solange es an ist, gilt jeder Haken unten als erlaubt.`;
+      case "es":
+        return `Al desactivarlo, o al quitar una marca, vuelven tus propias marcas. Mientras está activado, cada marca de abajo cuenta como permitida.`;
+      case "fr":
+        return `En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.`;
+      case "ja":
+        return `オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。`;
+      case "ko":
+        return `끄거나 체크를 해제하면 직접 지정한 체크가 돌아옵니다. 켜져 있는 동안에는 아래의 모든 체크가 허용된 것으로 간주됩니다.`;
+      case "pt-BR":
+        return `Ao desativar, ou ao desmarcar uma opção, suas próprias marcas voltam. Enquanto está ativado, cada marca abaixo conta como permitida.`;
+      case "ru":
+        return `Если выключить или снять галочку, ваши собственные галочки вернутся. Пока включено, каждая галочка ниже считается разрешённой.`;
+      case "vi":
+        return `Tắt đi, hoặc bỏ chọn một ô, sẽ đưa các ô bạn đã chọn trở lại. Khi đang bật, mọi ô bên dưới được tính là đã cho phép.`;
+      case "zh-Hans":
+        return `关闭它或取消一个勾选,你自己的勾选就会恢复。开启期间,下面每个勾选都视为已允许。`;
+      case "zh-Hant":
+        return `關閉它或取消一個勾選,你自己的勾選就會恢復。開啟期間,下面每個勾選都視為已允許。`;
+      case "en-XA":
+        return `[Ţûŕñîñĝ îţ öƒƒ, öŕ çļéáŕîñĝ á ţîçķ, ƀŕîñĝš ýöûŕ öŵñ ţîçķš ƀáçķ. Ŵĥîļé îţ îš öñ, éṽéŕý ţîçķ ƀéļöŵ çöûñţš áš áļļöŵéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.‬`;
+    }
+    return `Turning it off, or clearing a tick, brings your own ticks back. While it is on, every tick below counts as allowed.`;
   }
   function settingsConnectorEverythingNote(input2) {
     const service = input2.service;
@@ -214739,6 +214902,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedComputerWorkOn,
     feedConnectorAllowedEverything,
     feedConnectorAllowedKinds,
+    feedConnectorEverythingOff,
+    feedConnectorGave,
+    feedConnectorGaveTook,
+    feedConnectorTook,
     feedContainerFinished,
     feedContainerStopped,
     feedCrewActionsAskFirst,
@@ -216347,6 +216514,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorCardTitle,
     settingsConnectorClientOf,
     settingsConnectorEverything,
+    settingsConnectorEverythingCovered,
     settingsConnectorEverythingNote,
     settingsConnectorGrants,
     settingsConnectorIntro,
@@ -220885,6 +221053,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedComputerWorkOn": ["name", "where"],
     "feedConnectorAllowedEverything": ["service"],
     "feedConnectorAllowedKinds": ["kinds", "service"],
+    "feedConnectorEverythingOff": ["service"],
+    "feedConnectorGave": ["names", "service"],
+    "feedConnectorGaveTook": ["added", "removed", "service"],
+    "feedConnectorTook": ["names", "service"],
     "feedContainerFinished": [],
     "feedContainerStopped": [],
     "feedCrewActionsAskFirst": [],
@@ -222493,6 +222665,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorCardTitle": ["service"],
     "settingsConnectorClientOf": ["project", "service"],
     "settingsConnectorEverything": [],
+    "settingsConnectorEverythingCovered": [],
     "settingsConnectorEverythingNote": ["service"],
     "settingsConnectorGrants": ["kinds"],
     "settingsConnectorIntro": [],

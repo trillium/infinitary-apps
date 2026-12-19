@@ -54,9 +54,8 @@ export function spokenFrom(
   place: WordsPassed["place"],
   ownName: string,
 ): { deviceId: string; name: string } {
-  return place?.deviceId
-    ? { deviceId: place.deviceId, name: place.name }
-    : { deviceId: LOCAL_CLIENT, name: ownName };
+  if (place?.deviceId) return { deviceId: place.deviceId, name: place.name };
+  return { deviceId: LOCAL_CLIENT, name: ownName };
 }
 
 /** Files one act the captain's words opened: its operation and its Activity line. */

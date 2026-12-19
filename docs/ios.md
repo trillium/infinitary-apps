@@ -2617,7 +2617,7 @@ Tab or the down arrow from the row above reaches it, as it does Read cards aloud
   Each title, message and choice is lit through a view that leaves the screen with it, so whether it shows is judged from where it stood in its scroller.
   Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut, as is the one that takes a thread from its foot.
   The reading strip stands under the card's body in the same scroller, so a press on it on a card longer than the screen leaves the card at the strip, where the sentence may be out of view.
-- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-media part all of it on the screen's own pixels.
+- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-read-aloud part all of it on the screen's own pixels.
 
 ## Google in Settings
 
@@ -3334,6 +3334,10 @@ one change per typing pause,
 a pick made out of reach sent on return,
 and a question asked again starting with the ended card's pick until Clear,
 INF-5445),
+`cards-read-aloud` (the sentence being read aloud lit in a card,
+its thread and the message box,
+kept in view,
+and turned off and on by keys),
 `cards-run` (an automation rule's run card drawn with its rows,
 a pick kept on its row when an earlier row leaves and cleared when its row's own card changes,
 and Send my picks answering each row's own card,
@@ -3686,15 +3690,18 @@ Only with it on a simulator, each web view a card's picture viewer draws in name
 In that mode `INFINITARY_TEST_NEARBY_SSH` (`name|host|port`) names the one stand-in computer Join by its address lists, and `INFINITARY_TEST_SWEEP` (`host:port`, comma-separated) the only addresses its sweep tries.
 `INFINITARY_TEST_SOUND_CLOCK` (`1`) keeps a played clip's time on a clock in place of the sound output, because the phone check's simulators run on machines with no sound device, where starting any sound waits minutes on the system's sound service; the clip is still fetched and read for its kind and length by the system player, which is never prepared for the output, and the cards-media part sets it.
 `INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) swaps the speech output for a clock the same way,
-and the cards-media part sets it with the `-phone.readCardsAloud YES` launch argument that keeps the Read cards aloud switch on (it starts on;
+and the cards-media and cards-read-aloud parts set it with the `-phone.readCardsAloud YES` launch argument that keeps the Read cards aloud switch on (it starts on;
 the new-cards part passes `NO`);
-its reading steps read a card aloud and stop it with Stop,
-look for the light on the title, the body's sentences, a choice and a thread message,
-focus the message box and read its reply while it is still the box's newest round and look for its light,
-turn the light off and on by keys,
+cards-media's reading steps read a card aloud and stop it with Stop,
+focus the message box and read its reply while it is still the box's newest round,
 read a thread message and stop it,
 stop a reading by answering,
-and start and stop one with Option-Command-S.
+and start and stop one with Option-Command-S,
+and cards-read-aloud looks for the light on the title,
+the body's sentences,
+a choice,
+a thread's title and messages and the message box's reply,
+and turns it off and on by keys.
 `INFINITARY_TEST_CAPTURE_DEVICES` (`1`), read by a debug build alone, has WebKit open its own stand-in camera and microphone for a card,
 because a simulator has no camera and hears the microphone of the computer it runs on;
 the cards-capture part sets it.

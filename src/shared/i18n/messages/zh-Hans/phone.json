@@ -304,6 +304,8 @@
   "phoneReadAloud": "朗读",
   "phoneReadChoices": "选项",
   "phoneReadDefault": "{label}，默认选项",
+  "phoneReadHighlight": "高亮每个句子",
+  "phoneReadHighlightHint": "朗读时高亮当前句子，并让它保持在可见范围内。",
   "phoneReadLines": "第 {current} 行，共 {count} 行",
   "phoneReadNext": "下一行",
   "phoneReadNone": "没有等待朗读的卡片。",

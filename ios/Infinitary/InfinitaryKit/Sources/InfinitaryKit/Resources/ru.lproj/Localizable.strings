@@ -3012,6 +3012,8 @@
 "phoneReadAloud" = "Прочитать вслух";
 "phoneReadChoices" = "Варианты";
 "phoneReadDefault" = "%1$@, вариант по умолчанию";
+"phoneReadHighlight" = "Выделять каждое предложение";
+"phoneReadHighlightHint" = "Выделяет каждое предложение во время чтения и удерживает его на экране.";
 "phoneReadLines" = "Строка %2$@ из %1$@";
 "phoneReadNext" = "Следующая строка";
 "phoneReadNone" = "Нет ожидающей карточки для чтения.";

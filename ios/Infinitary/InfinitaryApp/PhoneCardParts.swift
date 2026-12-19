@@ -236,7 +236,7 @@ struct PhoneCardThread: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space3) {
             ForEach(Array(messages.enumerated()), id: \.offset) { index, message in
-                PhoneThreadMessage(message: message, card: card, onNote: onNote).id(index)
+                PhoneThreadMessage(message: message, index: index, card: card, onNote: onNote).id(index)
             }
             if working {
                 HStack(spacing: PhoneTheme.space2) {
@@ -283,6 +283,8 @@ struct PhoneThreadScroller: View {
         ScrollViewReader { scroller in
             ScrollView {
                 PhoneCardThread(messages: messages, working: working, card: card, onNote: onNote)
+                    // A reading that moves the thread to a message leaves its foot, as the captain's own scroll up does.
+                    .environment(\.phoneReadMoves, PhoneReadMoves(scroller: card) { follows = false; opening = nil })
                     .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)
@@ -409,6 +411,8 @@ private struct ThreadFoot: Equatable {
 
 private struct PhoneThreadMessage: View {
     let message: PhoneJSON
+    /// The message's place in the thread, which a reading names it by.
+    let index: Int
     let card: String
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
     @State private var settingsOpen = false
@@ -423,7 +427,7 @@ private struct PhoneThreadMessage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
-                Text(PhoneCardWords.threadWho[who] ?? who).font(PhoneFont.mono).foregroundStyle(color)
+                PhoneReadWords(PhoneCardWords.threadWho[who] ?? who, card: card, place: .who(index)).font(PhoneFont.mono).foregroundStyle(color)
                 // INF-2553: a reply the computer has not carried yet is marked sending where its time will be.
                 if message["sending"].flag {
                     Text(PhoneMessages.phoneCommonSendingEllipsis()).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-sending")
@@ -432,14 +436,14 @@ private struct PhoneThreadMessage: View {
                 }
                 Spacer(minLength: 0)
                 // A button, not a long-press menu: the words below keep their own long-press for selecting text.
-                ReadAloudButton(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]),
+                ReadAloudButton(lines: CardReadingPlan.lines(message: .init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message)), at: index),
                                 card: card)
             }
             let sent = who == "captain" ? PhoneSentPictures(message["sent"]) : nil
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
             let words = PhoneSentLine.words(message)
             if !words.isEmpty || (message["notes"].list.isEmpty && sent == nil && files.isEmpty) {
-                Text(Self.linkedWords(words)).textSelection(.enabled)
+                PhoneReadWords(Self.linkedWords(words), card: card, place: .words(index)).textSelection(.enabled)
                     .foregroundStyle(who == "host" ? PhoneTheme.secondary : PhoneTheme.text)
             }
             if !message["notes"].list.isEmpty { PhoneThreadNotes(notes: message["notes"].list, onReveal: onNote) }

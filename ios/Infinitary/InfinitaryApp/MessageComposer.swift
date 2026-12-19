@@ -268,11 +268,11 @@ struct MessageComposer: View {
                     MateMark(working: busy, still: reduceMotion).frame(width: 16, height: 16)
                     if let reply = round.reply {
                         Button(action: open) {
-                            WholeWordsLine(words: reply.shown).foregroundStyle(reply.problem == true ? PhoneTheme.danger : PhoneTheme.secondary)
+                            SaidReplyLine(words: reply.shown, round: round.id).foregroundStyle(reply.problem == true ? PhoneTheme.danger : PhoneTheme.secondary)
                                 .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading).contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityHint(PhoneMessages.phoneComposerConversationHint())
                             .accessibilityIdentifier("\(id)-reply")
-                        ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply")
+                        ReadAloudButton(lines: [.init(text: reply.shown, place: .message(round.id))], identifier: "read-aloud-reply")
                     } else if newest && session.messageSending {
                         // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
                         Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)
@@ -502,14 +502,35 @@ struct CardMark: Shape {
 /// iOS 26 the text's own font is out of reach, so the line keeps the text's own cut.
 private struct WholeWordsLine: View {
     let words: String
+    /// The same words as they are drawn, when that is not plainly.
+    var drawn: Text?
     @Environment(\.font) private var font
     @Environment(\.fontResolutionContext) private var fontContext
 
     var body: some View {
         if #available(iOS 26, *) {
-            WholeWordsFit(words: words, font: (font ?? .body).resolve(in: fontContext)) { Text(words) }
+            WholeWordsFit(words: words, font: (font ?? .body).resolve(in: fontContext)) { drawn ?? Text(words) }
         } else {
-            Text(words)
+            drawn ?? Text(words)
+        }
+    }
+}
+
+/// The first mate's reply in its one line. While it is read aloud with the light on, the line starts at the sentence being
+/// said, lit (docs/ios.md, "The sentence being said"): the reply's own first words would hide every sentence after them.
+private struct SaidReplyLine: View {
+    let words: String
+    let round: String
+
+    var body: some View {
+        if let light = CardReader.shared.light(CardReader.messageID), light.line.place == .message(round),
+           let said = ReadSentences.range(of: light.sentence, in: light.line.text, shownAs: words) {
+            let left = AttributedString(words[said.lowerBound...]), lit = AttributedString(words[said])
+            WholeWordsLine(words: String(left.characters),
+                           drawn: PhoneReadWords.text(left, lit: left.startIndex..<left.index(left.startIndex, offsetByCharacters: lit.characters.count)))
+                .accessibilityLabel(words)
+        } else {
+            WholeWordsLine(words: words)
         }
     }
 }

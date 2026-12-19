@@ -4,8 +4,14 @@ import JavaScriptCore
 
 /// Words and sound for one line, as `TinyVocaSpeech` asks them: a seam so the speech rules are tested with no model.
 protocol TinyVocaSynthesizing: AnyObject, Sendable {
-    /// 24 kHz mono samples for `line` in the speaker's voice at `speed`. Called on one queue only.
-    func samples(for line: String, speaker: Int, speed: Float) throws -> [Float]
+    /// 24 kHz mono samples for a line's sentences in the speaker's voice at `speed`. Called on one queue only.
+    func line(of sentences: [String], speaker: Int, speed: Float) throws -> TinyVocaLine
+}
+
+/// A line made into sound, and the sample each of its sentences begins at.
+struct TinyVocaLine: Equatable, Sendable {
+    var samples: [Float] = []
+    var starts: [Int] = []
 }
 
 enum TinyVocaFailure: Error { case silence, notReady(String) }
@@ -22,7 +28,7 @@ final class TinyVocaEngine: TinyVocaSynthesizing, @unchecked Sendable {
         let model = try await TinyVoca(modelsDirectory: folder)
         let engine = try TinyVocaEngine(folder: folder, script: script, model: model)
         try model.preload()
-        _ = try engine.samples(for: "Ready.", speaker: 0, speed: 1)  // i18n-exempt: warm-up text made into sound that is thrown away, never shown
+        _ = try engine.line(of: ["Ready."], speaker: 0, speed: 1)  // i18n-exempt: warm-up text made into sound that is thrown away, never shown
         return engine
     }
 
@@ -50,16 +56,22 @@ final class TinyVocaEngine: TinyVocaSynthesizing, @unchecked Sendable {
         }
     }
 
-    func samples(for line: String, speaker: Int, speed: Float) throws -> [Float] {
-        guard let json = context.objectForKeyedSubscript("__tvIds").call(withArguments: [line])?.toString(),
-              let utterances = try? JSONDecoder().decode([Utterance].self, from: Data(json.utf8))
-        else { throw TinyVocaFailure.notReady("the phonemizer gave no answer") }  // i18n-exempt: a developer's error text, never shown
-        var audio: [Float] = []
-        for (n, utterance) in utterances.enumerated() {
-            audio += try model.synthesize(tokens: utterance.ids, stress: utterance.stress, voice: speaker, speed: speed, seed: UInt64(n))
+    func line(of sentences: [String], speaker: Int, speed: Float) throws -> TinyVocaLine {
+        var line = TinyVocaLine(), seed: UInt64 = 0
+        for sentence in sentences {
+            guard let json = context.objectForKeyedSubscript("__tvIds").call(withArguments: [sentence])?.toString(),
+                  let utterances = try? JSONDecoder().decode([Utterance].self, from: Data(json.utf8))
+            else { throw TinyVocaFailure.notReady("the phonemizer gave no answer") }  // i18n-exempt: a developer's error text, never shown
+            line.starts.append(line.samples.count)
+            for utterance in utterances {
+                line.samples += try model.synthesize(tokens: utterance.ids, stress: utterance.stress, voice: speaker, speed: speed, seed: seed)
+                seed += 1
+            }
         }
-        // The model's sound can peak above full scale.
-        return Host.limitPeak(audio)
+        // The model's sound can peak above full scale. The whole line is brought down together, so its sentences stay as
+        // loud as each other.
+        line.samples = Host.limitPeak(line.samples)
+        return line
     }
 
     private struct Utterance: Decodable { let ids: [Int]; let stress: [Int] }

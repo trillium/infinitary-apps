@@ -216,7 +216,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/CardAssets/CardRead.generated.js",
     "ios/Infinitary/InfinitaryApp/CardReader.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardRead.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneReadLight.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/CardReading.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadSentences.swift",
     // The tiny-voca voice a card can be read in (docs/ios.md, "The tiny-voca voice"): the Settings row's choice, the
     // download, the engine and the script it bundles.
     "ios/Infinitary/CardRuntime/tinyVoca/phonemizer.js",

@@ -3012,6 +3012,8 @@
 "phoneReadAloud" = "読み上げる";
 "phoneReadChoices" = "選択肢";
 "phoneReadDefault" = "%1$@、既定の選択肢";
+"phoneReadHighlight" = "文ごとにハイライト";
+"phoneReadHighlightHint" = "読み上げている文をハイライトし、画面内に表示し続けます。";
 "phoneReadLines" = "%1$@ 行中 %2$@ 行目";
 "phoneReadNext" = "次の行";
 "phoneReadNone" = "読み上げる待機中のカードはありません。";

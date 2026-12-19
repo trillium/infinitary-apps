@@ -3128,6 +3128,8 @@ public enum PhoneMessages {
     public static func `phoneReadAloud`() -> String { PhoneWords.format("phoneReadAloud", []) }
     public static func `phoneReadChoices`() -> String { PhoneWords.format("phoneReadChoices", []) }
     public static func `phoneReadDefault`(`label`: String) -> String { PhoneWords.format("phoneReadDefault", [`label`]) }
+    public static func `phoneReadHighlight`() -> String { PhoneWords.format("phoneReadHighlight", []) }
+    public static func `phoneReadHighlightHint`() -> String { PhoneWords.format("phoneReadHighlightHint", []) }
     public static func `phoneReadLines`(`count`: String, `current`: String) -> String { PhoneWords.format("phoneReadLines", [`count`, `current`]) }
     public static func `phoneReadNext`() -> String { PhoneWords.format("phoneReadNext", []) }
     public static func `phoneReadNone`() -> String { PhoneWords.format("phoneReadNone", []) }
@@ -10332,6 +10334,8 @@ extension PhoneWords {
         "phoneReadAloud": [],
         "phoneReadChoices": [],
         "phoneReadDefault": ["label"],
+        "phoneReadHighlight": [],
+        "phoneReadHighlightHint": [],
         "phoneReadLines": ["count", "current"],
         "phoneReadNext": [],
         "phoneReadNone": [],

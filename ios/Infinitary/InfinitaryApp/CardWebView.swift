@@ -64,6 +64,8 @@ import SwiftUI
     var onSound: ((PhoneJSON) -> Void)?
     /// Reading a card aloud: the body's frame, once it has said it is there, and the line a tap named while reading.
     var readFrame: WKFrameInfo?
+    /// The sentence the body lights now, so an answer for one already left moves nothing.
+    @ObservationIgnored fileprivate var lit: CardReading.Light?
     var onReadJump: ((Int) -> Void)?
     /// INF-3296's phone piece: a part or selected words to note, in the body view's points, which the card's popover
     /// opens on; the frame went back to how the card's notes stand; Point at ended in the body.
@@ -747,27 +749,8 @@ final class CardBodyView: WKWebView {
     /// top when it is taller than the room. The scroller is moved directly, as for the caret above, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
-        guard let window, let scroller = enclosingScroller() else { return }
-        let box = convert(place, to: window)
-        let frame = scroller.convert(scroller.bounds, to: window)
-        let inset = scroller.adjustedContentInset
-        let top = max(frame.minY + inset.top, window.bounds.minY)
-        var foot = frame.maxY - inset.bottom
-        if let keyboardFrame {
-            let keys = window.convert(keyboardFrame, from: window.screen.coordinateSpace)
-            if keys.minY < window.bounds.maxY - 1 { foot = min(foot, keys.minY) }
-        }
-        guard foot > top else { return }
-        let move = box.height <= foot - top ? box.midY - (top + foot) / 2 : box.minY - top
-        let lowest = max(-inset.top, scroller.contentSize.height + inset.bottom - scroller.bounds.height)
-        let y = min(max(scroller.contentOffset.y + move, -inset.top), lowest)
-        guard abs(y - scroller.contentOffset.y) > 0.5 else { return }
-        scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: animated)
-    }
-    private func enclosingScroller() -> UIScrollView? {
-        var parent = superview
-        while let view = parent { if let scroller = view as? UIScrollView { return scroller }; parent = view.superview }
-        return nil
+        guard let room = scrollerRoom(keyboard: keyboardFrame) else { return }
+        reveal(place, in: room, animated: animated)
     }
     /// INF-3110: where the body's own sideways controls sit, in the view's points, as its frame last reported them.
     var claimed: [CGRect] = []
@@ -1021,5 +1004,24 @@ extension CardWebHost {
     func readingOn(_ on: Bool) {
         guard let view, let frame = readFrame else { return }
         view.callAsyncJavaScript("window.infRead?.reading(on)", arguments: ["on": on], in: frame, in: CardReadScript.world, completionHandler: nil)
+    }
+
+    /// Lights the sentence being said in the body and keeps it in view, or puts the body's light out for nil and for a
+    /// sentence that stands elsewhere.
+    func light(_ light: CardReading.Light?) {
+        guard light != lit, let view, let frame = readFrame else { return }
+        guard let light, case .body(let line) = light.line.place else {
+            lit = nil
+            view.callAsyncJavaScript("window.infRead?.unlight()", arguments: [:], in: frame, in: CardReadScript.world, completionHandler: nil)
+            return
+        }
+        lit = light
+        view.callAsyncJavaScript("return window.infRead ? window.infRead.light(line, from, to) : null",
+                                 arguments: ["line": line, "from": light.sentence.lowerBound, "to": light.sentence.upperBound],
+                                 in: frame, in: CardReadScript.world) { [weak self] result in
+            guard let self, self.lit == light, let view = self.view, case .success(let answer) = result, let value = try? PhoneJSON.read(answer),
+                  let top = value["top"].numeric, let height = value["height"].numeric else { return }
+            PhoneReadFollow.shared.lit(light, at: CGRect(x: 0, y: top, width: 1, height: height), in: view)
+        }
     }
 }

@@ -4,36 +4,42 @@ import XCTest
 
 /// FORK-718's spec for tiny-voca as an optional read-aloud voice: the phone's own voice speaks any line tiny-voca cannot
 /// make, a stop or a newer line lets an old line go, and only the finished line calls `done`. The voice choice's own
-/// rules are `TinyVocaVoiceTests`' (InfinitaryKit); the real model is the phone check's.
+/// rules are `TinyVocaVoiceTests`' (InfinitaryKit); the real model is the phone check's. A line also tells the place of each
+/// sentence as it is heard, for the captain's ask, "The read aloud should highlight the section being read, sentence per
+/// sentence".
 final class TinyVocaSpeechTests: XCTestCase {
-    /// Stands in for the model: the samples it was asked for, or a failure.
+    /// Stands in for the model: the same samples for each sentence it was asked for, or a failure.
     final class Synth: TinyVocaSynthesizing, @unchecked Sendable {
         let lock = NSLock()
-        private var asked: [(line: String, speaker: Int, speed: Float)] = []
+        private var asked: [(sentences: [String], speaker: Int, speed: Float)] = []
         var result: Result<[Float], Error> = .success([0.1, 0.2, 0.3])
         var delay: TimeInterval = 0
-        var requests: [(line: String, speaker: Int, speed: Float)] { lock.withLock { asked } }
-        func samples(for line: String, speaker: Int, speed: Float) throws -> [Float] {
-            lock.withLock { asked.append((line, speaker, speed)) }
+        var requests: [(sentences: [String], speaker: Int, speed: Float)] { lock.withLock { asked } }
+        func line(of sentences: [String], speaker: Int, speed: Float) throws -> TinyVocaLine {
+            lock.withLock { asked.append((sentences, speaker, speed)) }
             if delay > 0 { Thread.sleep(forTimeInterval: delay) }
-            return try result.get()
+            let samples = try result.get()
+            return TinyVocaLine(samples: sentences.flatMap { _ in samples }, starts: sentences.indices.map { $0 * samples.count })
         }
     }
 
-    /// Stands in for the speaker: records what plays, and finishes it only when told.
+    /// Stands in for the speaker: records what plays, and comes to a sentence or finishes only when told.
     final class Sound: TinyVocaSound, @unchecked Sendable {
         let lock = NSLock()
         private var played: [Int] = []
         private var finish: [@Sendable (Bool) -> Void] = []
+        private var begin: [@Sendable (Int) -> Void] = []
         private var stops: [Bool] = []
         var failsToPlay = false
         var plays: [Int] { lock.withLock { played } }
         /// Each stop, true when it also gave the sound session back.
         var stopped: [Bool] { lock.withLock { stops } }
-        func play(_ samples: [Float], sampleRate: Double, done: @escaping @Sendable (Bool) -> Void) {
+        func play(_ line: TinyVocaLine, sampleRate: Double, reached: @escaping @Sendable (Int) -> Void, done: @escaping @Sendable (Bool) -> Void) {
             if lock.withLock({ failsToPlay }) { done(false); return }
-            lock.withLock { played.append(samples.count); finish.append(done) }
+            lock.withLock { played.append(line.samples.count); finish.append(done); begin.append(reached) }
         }
+        /// The line played at this place in the order comes to one of its sentences.
+        func line(_ line: Int, comesTo sentence: Int) { lock.withLock { begin[line] }(sentence) }
         func stop(releasingSession: Bool) { lock.withLock { stops.append(releasingSession) } }
         func endAll() { let all = lock.withLock { let all = finish; finish = []; return all }; all.forEach { $0(true) } }
     }
@@ -43,8 +49,11 @@ final class TinyVocaSpeechTests: XCTestCase {
         let lock = NSLock()
         private var spoken: [String] = []
         var lines: [String] { lock.withLock { spoken } }
-        func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
-            lock.withLock { spoken.append(line) }
+        private var begin: (@Sendable (Int) -> Void)?
+        func comes(to place: Int) { lock.withLock { begin }?(place) }
+        func speak(_ line: String, language: String?, speed: Double, reached: @escaping @Sendable (Int) -> Void,
+                   done: @escaping @Sendable () -> Void) {
+            lock.withLock { spoken.append(line); begin = reached }
             if !lock.withLock({ speaksUntilHalted }) { done() }
         }
         /// A line that goes on speaking, so the next one finds it still there.
@@ -52,6 +61,14 @@ final class TinyVocaSpeechTests: XCTestCase {
         private var halts = 0
         var haltCount: Int { lock.withLock { halts } }
         func halt() { lock.withLock { halts += 1 } }
+    }
+
+    /// The places a line told, in the order it told them.
+    final class Places: @unchecked Sendable {
+        private let lock = NSLock()
+        private var told: [Int] = []
+        var all: [Int] { lock.withLock { told } }
+        func tell(_ place: Int) { lock.withLock { told.append(place) } }
     }
 
     private func wait(_ ok: @autoclosure () -> Bool, _ what: String) {
@@ -66,8 +83,8 @@ final class TinyVocaSpeechTests: XCTestCase {
     }
 
     private func say(_ speech: TinyVocaSpeech, _ synth: Synth, _ line: String, speaker: Int = 1, speed: Double = 1,
-                     done: @escaping @Sendable () -> Void) {
-        speech.speak(line, speaker: speaker, synthesizer: synth, language: "en", speed: speed, done: done)
+                     reached: @escaping @Sendable (Int) -> Void = { _ in }, done: @escaping @Sendable () -> Void) {
+        speech.speak(line, speaker: speaker, synthesizer: synth, language: "en", speed: speed, reached: reached, done: done)
     }
 
     func testALineIsMadeInTheChosenVoiceAtTheStripsSpeedAndSaysDoneWhenPlayed() {
@@ -75,7 +92,7 @@ final class TinyVocaSpeechTests: XCTestCase {
         let done = expectation(description: "done")
         say(speech, synth, "Infinitary α", speaker: 1, speed: 1.5) { done.fulfill() }
         wait(sound.plays == [3], "the made samples play")
-        XCTAssertEqual(synth.requests.map(\.line), ["Infinitary alpha"])
+        XCTAssertEqual(synth.requests.map(\.sentences), [["Infinitary alpha"]])
         XCTAssertEqual(synth.requests.map(\.speaker), [1])
         XCTAssertEqual(synth.requests.map(\.speed), [1.5])
         XCTAssertTrue(phone.lines.isEmpty)
@@ -159,10 +176,10 @@ final class TinyVocaSpeechTests: XCTestCase {
     func testTheOtherSpeakersLineAfterAStopOrNewLineNeverPlaysTheOldOne() {
         let (speech, synth, sound, _) = make()
         synth.delay = 0.3
-        speech.speak("Old", speaker: 0, synthesizer: synth, language: "en", speed: 1) { XCTFail("an old line says done") }
+        say(speech, synth, "Old", speaker: 0) { XCTFail("an old line says done") }
         wait(synth.requests.count == 1, "the old line is being made")
         synth.delay = 0
-        speech.speak("New", speaker: 1, synthesizer: synth, language: "en", speed: 1) {}
+        say(speech, synth, "New", speaker: 1) {}
         wait(sound.plays.count >= 1, "the new line plays")
         Thread.sleep(forTimeInterval: 0.5)
         XCTAssertEqual(sound.plays.count, 1)
@@ -178,5 +195,48 @@ final class TinyVocaSpeechTests: XCTestCase {
         say(speech, synth, "Two") {}
         wait(sound.plays.count == 1, "the second plays")
         XCTAssertEqual(phone.haltCount, 1)
+    }
+
+    // MARK: Each sentence's place in the line
+
+    /// "α" is said as "alpha", so a sentence's place must be the line's own, not the said words'.
+    private let moved = "The α footer moved. Nothing else did."
+
+    func testEachSentenceTellsItsPlaceInTheLineAsItIsHeard() {
+        let (speech, synth, sound, _) = make()
+        let places = Places()
+        say(speech, synth, moved, reached: places.tell) {}
+        wait(sound.plays == [6], "both sentences play as one line")
+        XCTAssertEqual(synth.requests.map(\.sentences), [["The alpha footer moved.", "Nothing else did."]])
+        XCTAssertEqual(places.all, [], "nothing is told before it is heard")
+        sound.line(0, comesTo: 0)
+        XCTAssertEqual(places.all, [0])
+        sound.line(0, comesTo: 1)
+        XCTAssertEqual(places.all, [0, 20])
+    }
+
+    func testALineThePhonesOwnVoiceTakesOverTellsItsPlacesToo() {
+        let (speech, synth, _, phone) = make()
+        synth.result = .failure(TinyVocaFailure.silence)
+        phone.speaksUntilHalted = true
+        let places = Places()
+        say(speech, synth, moved, reached: places.tell) {}
+        wait(phone.lines == [moved], "the phone speaks the line")
+        phone.comes(to: 20)
+        XCTAssertEqual(places.all, [20])
+    }
+
+    func testASentenceOfALineAlreadyReplacedOrStoppedIsNotTold() {
+        let (speech, synth, sound, _) = make()
+        let places = Places()
+        say(speech, synth, moved, reached: places.tell) {}
+        wait(sound.plays.count == 1, "the first plays")
+        say(speech, synth, "Merge it?", reached: places.tell) {}
+        wait(sound.plays.count == 2, "the second plays")
+        sound.line(0, comesTo: 1)
+        XCTAssertEqual(places.all, [])
+        speech.halt(releasingSession: true)
+        sound.line(1, comesTo: 0)
+        XCTAssertEqual(places.all, [])
     }
 }

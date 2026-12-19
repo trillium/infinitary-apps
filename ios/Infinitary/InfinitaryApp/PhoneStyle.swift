@@ -205,9 +205,11 @@ struct PhoneChoiceStyle: ButtonStyle {
     let kind: Kind
     /// INF-1524: on a past card, the choice that was made keeps full contrast with an accent edge, as on the Mac.
     var chosen = false
+    /// A reading aloud is saying this choice: it is lit as Point at lights a part of the body.
+    var lit = false
     @Environment(\.isEnabled) private var enabled
 
-    init(_ kind: Kind, chosen: Bool = false) { self.kind = kind; self.chosen = chosen }
+    init(_ kind: Kind, chosen: Bool = false, lit: Bool = false) { self.kind = kind; self.chosen = chosen; self.lit = lit }
     init(primary: Bool, danger: Bool = false) { kind = primary ? .primary : danger ? .danger : .secondary }
 
     func makeBody(configuration: Configuration) -> some View {
@@ -217,8 +219,12 @@ struct PhoneChoiceStyle: ButtonStyle {
             .foregroundStyle(kind == .primary ? PhoneTheme.onAccent : kind == .danger ? PhoneTheme.danger : kind == .muted ? PhoneTheme.muted : PhoneTheme.text)
             .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
             .frame(minHeight: PhoneChoiceRow.drawnHeight)
-            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } }
+            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } else if lit { shape.fill(PhoneTheme.accentDim) } }
             .overlay {
+                if lit {
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 3, style: .continuous).strokeBorder(PhoneTheme.accentDim, lineWidth: 3).padding(-3)
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous).strokeBorder(PhoneTheme.lineStrong).padding(-4)
+                }
                 if chosen { shape.strokeBorder(PhoneTheme.accent, lineWidth: 1.5) }
                 else if kind != .primary { shape.strokeBorder(kind == .danger ? PhoneTheme.danger : PhoneTheme.line) }
             }

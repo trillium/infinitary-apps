@@ -11,10 +11,17 @@ import SwiftUI
     /// Settings' Read cards aloud switch, this device's own, off at first.
     static let enabledKey = "phone.readCardsAloud"
     static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    /// Settings' switch for lighting the sentence being said, this device's own, on at first.
+    static let highlightKey = "phone.readHighlight"
+    static func savedHighlight(_ defaults: UserDefaults = .standard) -> Bool { defaults.object(forKey: highlightKey) as? Bool ?? true }
     /// The reading's own id for words that belong to no card, such as a first mate reply.
     static let messageID = "message"
 
     private(set) var reading = CardReading()
+    /// Whether the sentence being said is lit. Turned off while reading, its light goes at once and the reading goes on.
+    var highlights = CardReader.savedHighlight() {
+        didSet { UserDefaults.standard.set(highlights, forKey: Self.highlightKey) }
+    }
     /// The card Siri asked to read, until its body has drawn and it starts, and when it asked.
     private(set) var waiting: (card: String, at: Date)?
     /// Whether the reading is of a card's body, whose lines a tap on the body can name.
@@ -47,20 +54,27 @@ import SwiftUI
     var isReading: Bool { reading.phase != .idle }
     func isReading(_ card: String) -> Bool { isReading && reading.card == card }
 
+    /// The sentence of `card` being said, while the switch lights it; `card` is `messageID` for words that belong to none.
+    func light(_ card: String) -> CardReading.Light? {
+        guard highlights, let light = reading.light, light.card == card else { return nil }
+        return light
+    }
+
     // MARK: Starting
 
     /// Reads `lines` as the card's, from the first, in place of any reading and any clip.
-    func start(card: String, lines: [String], body: Bool = false) {
+    func start(card: String, lines: [CardReadingPlan.Line], body: Bool = false) {
         waiting = nil
         readsBody = body
         CardSound.shared.stop()
-        language = CardVoice.language(of: lines.joined(separator: " "))
+        PhoneReadFollow.shared.began()
+        language = CardVoice.language(of: lines.map(\.text).joined(separator: " "))
         perform(reading.start(card: card, lines: lines, enabled: Self.enabled))
     }
 
     /// Words that are one message's: a thread message of `card`, which the card's own reading stops follow, or, with no
     /// card, a first mate reply.
-    func read(words lines: [String], card: String = messageID) { start(card: card, lines: lines) }
+    func read(words lines: [CardReadingPlan.Line], card: String = messageID) { start(card: card, lines: lines) }
 
     /// Siri's ask: the card starts reading once its body has drawn.
     func read(onceDrawn card: String) { waiting = (card, Date()) }
@@ -94,7 +108,11 @@ import SwiftUI
     func toggle() { perform(reading.phase == .paused ? reading.play() : reading.pause()) }
     func back() { perform(reading.back()) }
     func forward() { perform(reading.forward()) }
-    func jump(to line: Int) { perform(reading.jump(to: line)) }
+    /// The body's own line a tap named, by its place in the body script's answer.
+    func jump(toBody line: Int) {
+        guard let at = reading.lines.firstIndex(where: { $0.place == .body(line) }) else { return }
+        perform(reading.jump(to: at))
+    }
     func cycleSpeed() { perform(reading.cycleSpeed()) }
 
     // MARK: Speaking
@@ -108,10 +126,20 @@ import SwiftUI
         case .speak(let line):
             turn += 1
             let turn = turn
-            speech.speak(reading.lines[line], language: language, speed: reading.speed) { [weak self] in
+            speech.speak(reading.lines[line].text, language: language, speed: reading.speed) { [weak self] offset in
+                Task { @MainActor in self?.reached(line, at: offset, turn: turn) }
+            } done: { [weak self] in
                 Task { @MainActor in self?.spoke(line, turn: turn) }
             }
         }
+    }
+
+    private func reached(_ line: Int, at offset: Int, turn: Int) {
+        guard turn == self.turn else { return }
+        // Asked word by word; only a change of sentence redraws what reads the reading.
+        var next = reading
+        next.heard(line, at: offset)
+        if next != reading { reading = next }
     }
 
     private func spoke(_ line: Int, turn: Int) {
@@ -124,8 +152,10 @@ import SwiftUI
 /// in the phone check, a clock. The reading rules above never change for the voice.
 protocol CardSpeech: AnyObject, Sendable {
     /// Speaks `line`, replacing anything now speaking, and calls `done` once, off the main thread, when it has been
-    /// spoken whole. A line stopped or replaced never calls it.
-    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void)
+    /// spoken whole. On the way it calls `reached` with the place in the line it comes to, in UTF-16 units, at least as
+    /// each sentence (`ReadSentences`) begins. A line stopped or replaced calls neither.
+    func speak(_ line: String, language: String?, speed: Double, reached: @escaping @Sendable (Int) -> Void,
+               done: @escaping @Sendable () -> Void)
     /// Stops what speaks and gives the sound session back.
     func halt()
 }
@@ -144,10 +174,11 @@ enum CardSpeechFactory {
 final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unchecked Sendable {
     private let queue = CardSound.Output.queue
     private var synthesizer: AVSpeechSynthesizer?
-    private var pending: [ObjectIdentifier: @Sendable () -> Void] = [:]
+    private var pending: [ObjectIdentifier: (reached: @Sendable (Int) -> Void, done: @Sendable () -> Void)] = [:]
     private var picked: [String: String?] = [:]
 
-    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
+    func speak(_ line: String, language: String?, speed: Double, reached: @escaping @Sendable (Int) -> Void,
+               done: @escaping @Sendable () -> Void) {
         queue.async {
             let synthesizer = self.synthesizer ?? { let made = AVSpeechSynthesizer(); made.delegate = self; return made }()
             self.synthesizer = synthesizer
@@ -160,7 +191,7 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
             let utterance = AVSpeechUtterance(string: line)
             utterance.voice = self.voice(for: language)
             utterance.rate = min(AVSpeechUtteranceMaximumSpeechRate, AVSpeechUtteranceDefaultSpeechRate * Float(speed))
-            self.pending[ObjectIdentifier(utterance)] = done
+            self.pending[ObjectIdentifier(utterance)] = (reached, done)
             synthesizer.speak(utterance)
         }
     }
@@ -186,14 +217,20 @@ final class PhoneSpeech: NSObject, CardSpeech, AVSpeechSynthesizerDelegate, @unc
         return id.flatMap { AVSpeechSynthesisVoice(identifier: $0) }
     }
 
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString range: NSRange, utterance: AVSpeechUtterance) {
+        nonisolated(unsafe) let speaking = utterance
+        queue.async { self.pending[ObjectIdentifier(speaking)]?.reached(range.location) }
+    }
+
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         // Held strongly until the block runs, so a freed address cannot match a later line's key.
         nonisolated(unsafe) let finished = utterance
-        queue.async { self.pending.removeValue(forKey: ObjectIdentifier(finished))?() }
+        queue.async { self.pending.removeValue(forKey: ObjectIdentifier(finished))?.done() }
     }
 }
 
-/// The phone check's stand-in: each line takes a fixed time, shorter at a higher speed, with no sound device.
+/// The phone check's stand-in: each line takes a fixed time, shorter at a higher speed, with no sound device, and its
+/// sentences share that time evenly.
 final class ClockSpeech: CardSpeech, @unchecked Sendable {
     private let queue = DispatchQueue(label: "infinitary.card-reading-clock")
     private var current = 0
@@ -201,11 +238,18 @@ final class ClockSpeech: CardSpeech, @unchecked Sendable {
 
     init(lineSeconds: Double) { self.lineSeconds = lineSeconds }
 
-    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
+    func speak(_ line: String, language: String?, speed: Double, reached: @escaping @Sendable (Int) -> Void,
+               done: @escaping @Sendable () -> Void) {
         queue.async {
             self.current += 1
-            let mine = self.current
-            self.queue.asyncAfter(deadline: .now() + self.lineSeconds / speed) { if mine == self.current { done() } }
+            let mine = self.current, start = DispatchTime.now(), whole = self.lineSeconds / speed
+            let sentences = ReadSentences.ranges(in: line)
+            for (index, sentence) in sentences.enumerated() {
+                self.queue.asyncAfter(deadline: start + whole * Double(index) / Double(sentences.count)) {
+                    if mine == self.current { reached(sentence.lowerBound) }
+                }
+            }
+            self.queue.asyncAfter(deadline: start + whole) { if mine == self.current { done() } }
         }
     }
 
@@ -266,7 +310,7 @@ struct CardReadingStrip: View {
 /// A message's Read aloud, only while Read cards aloud is on. `card` is the card whose thread the message is from, so its
 /// reading stops and shows its strip with that card; a first mate reply belongs to none.
 struct ReadAloudButton: View {
-    let lines: [String]
+    let lines: [CardReadingPlan.Line]
     var card: String = CardReader.messageID
     var identifier = "read-aloud-message"
     @AppStorage(CardReader.enabledKey) private var enabled = false

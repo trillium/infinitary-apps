@@ -3680,6 +3680,8 @@
     <string name="phoneReadAloud">Прочитать вслух</string>
     <string name="phoneReadChoices">Варианты</string>
     <string name="phoneReadDefault">%1$s, вариант по умолчанию</string>
+    <string name="phoneReadHighlight">Выделять каждое предложение</string>
+    <string name="phoneReadHighlightHint">Выделяет каждое предложение во время чтения и удерживает его на экране.</string>
     <string name="phoneReadLines">Строка %2$s из %1$s</string>
     <string name="phoneReadNext">Следующая строка</string>
     <string name="phoneReadNone">Нет ожидающей карточки для чтения.</string>

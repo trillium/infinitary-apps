@@ -316,6 +316,8 @@
   "phoneReadAloud": "Ler em voz alta",
   "phoneReadChoices": "Opções",
   "phoneReadDefault": "{label}, a opção padrão",
+  "phoneReadHighlight": "Destacar cada frase",
+  "phoneReadHighlightHint": "Destaca cada frase enquanto é lida e a mantém à vista.",
   "phoneReadLines": "Linha {current} de {count}",
   "phoneReadNext": "Próxima linha",
   "phoneReadNone": "Não há nenhum cartão em espera para ler.",

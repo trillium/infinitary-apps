@@ -3128,6 +3128,8 @@ object PhoneMessages {
     fun `phoneReadAloud`(): String = PhoneWords.format("phoneReadAloud", listOf())
     fun `phoneReadChoices`(): String = PhoneWords.format("phoneReadChoices", listOf())
     fun `phoneReadDefault`(`label`: String): String = PhoneWords.format("phoneReadDefault", listOf(`label`))
+    fun `phoneReadHighlight`(): String = PhoneWords.format("phoneReadHighlight", listOf())
+    fun `phoneReadHighlightHint`(): String = PhoneWords.format("phoneReadHighlightHint", listOf())
     fun `phoneReadLines`(`count`: String, `current`: String): String = PhoneWords.format("phoneReadLines", listOf(`count`, `current`))
     fun `phoneReadNext`(): String = PhoneWords.format("phoneReadNext", listOf())
     fun `phoneReadNone`(): String = PhoneWords.format("phoneReadNone", listOf())

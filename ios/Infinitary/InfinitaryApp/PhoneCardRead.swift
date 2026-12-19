@@ -33,13 +33,13 @@ extension PhoneCardPane {
         let back = showsBack
         let id = card.id
         Task {
-            let lines: [String]
+            let lines: [CardReadingPlan.Line]
             if back {
                 let thread = messages.map {
                     CardReadingPlan.Message(who: PhoneCardWords.threadWho[$0["who"].text ?? "host"] ?? ($0["who"].text ?? ""),
                                             words: PhoneSentLine.words($0))
                 }
-                lines = [card.title] + CardReadingPlan.lines(thread: thread)
+                lines = CardReadingPlan.lines(title: card.title, thread: thread)
             } else {
                 let body = await host.readLines() ?? []
                 let choices = footerOrder.map { CardReadingPlan.Choice(label: card.label(of: $0) ?? "", isDefault: $0["default"].flag) }
@@ -63,8 +63,15 @@ extension PhoneCardPane {
     func connectReading() {
         host.onReadJump = { line in
             guard CardReader.shared.isReading(card.id), CardReader.shared.readsBody, !showsBack else { return }
-            CardReader.shared.jump(to: 1 + line)
+            CardReader.shared.jump(toBody: line)
         }
+    }
+
+    /// The reading's light while it says this choice, which it names by its place among the choices it read.
+    func light(on action: PhoneJSON) -> CardReading.Light? {
+        guard let light = CardReader.shared.light(card.id), case .choice(let at) = light.line.place,
+              footerOrder.indices.contains(at), footerOrder[at]["id"] == action["id"] else { return nil }
+        return light
     }
 }
 
@@ -91,5 +98,6 @@ struct PhoneCardReadingFollows: ViewModifier {
             // A Siri ask made while this card already shows and has drawn starts here; one made earlier starts as it draws.
             .onChange(of: CardReader.shared.waiting?.card) { _, _ in start() }
             .onChange(of: CardReader.shared.isReading(card.id)) { _, reading in host.readingOn(reading) }
+            .onChange(of: CardReader.shared.light(card.id)) { _, light in host.light(light) }
     }
 }

@@ -30,6 +30,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var foldFocused: Bool
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
+    @FocusState private var highlightFocused: Bool
     /// This device's own Read cards aloud switch, off at first (docs/ios.md, "Reading a card aloud").
     @AppStorage(CardReader.enabledKey) private var readCardsAloud = false
     @FocusState private var groupingFocused: Bool
@@ -516,8 +517,11 @@ struct PhoneSettingsSheet: View {
             swipeToDecide(appearance)
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
-            readCardsAloudRow
-            if readCardsAloud { ReadVoiceRow() }
+            readCardsAloudRow(appearance)
+            if readCardsAloud {
+                ReadHighlightRow(focused: $highlightFocused) { readFocused = true }
+                ReadVoiceRow()
+            }
             if groupingShown { crewGrouping }
         }
     }
@@ -592,8 +596,8 @@ struct PhoneSettingsSheet: View {
                     .onKeyPress(.space) { appearance.splitAtFold.toggle(); return .handled }
                     .onKeyPress(.upArrow) { swipeFocused = true; return .handled }
                     .onKeyPress(.downArrow) {
-                        guard appearance.pencilSeen else { return .ignored }
-                        pencilFocused = true; return .handled
+                        if appearance.pencilSeen { pencilFocused = true } else { readFocused = true }
+                        return .handled
                     }
                     .overlay { if foldFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-fold-split")
@@ -605,8 +609,9 @@ struct PhoneSettingsSheet: View {
     }
 
     /// Read cards aloud: this device's own switch, off at first. While it is off the card shows no speaker button, ⌥⌘S does
-    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
-    private var readCardsAloudRow: some View {
+    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Tab, or the down arrow from the row
+    /// above, reaches it; Return or Space turns it.
+    private func readCardsAloudRow(_ appearance: PhoneAppearance) -> some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             HStack(spacing: PhoneTheme.space3) {
                 Text(PhoneMessages.phoneReadSetting()).font(PhoneFont.headline)
@@ -616,6 +621,14 @@ struct PhoneSettingsSheet: View {
                     .focusable().focused($readFocused)
                     .onKeyPress(.return) { readCardsAloud.toggle(); return .handled }
                     .onKeyPress(.space) { readCardsAloud.toggle(); return .handled }
+                    .onKeyPress(.upArrow) {
+                        if appearance.pencilSeen { pencilFocused = true } else if appearance.foldSeen { foldFocused = true } else { swipeFocused = true }
+                        return .handled
+                    }
+                    .onKeyPress(.downArrow) {
+                        guard readCardsAloud else { return .ignored }
+                        highlightFocused = true; return .handled
+                    }
                     .overlay { if readFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-read-cards-aloud")
                     // The switch's one writer stops a reading itself: a reply or thread message read with no card pane mounted has no pane to hear it go off.
@@ -646,6 +659,7 @@ struct PhoneSettingsSheet: View {
                         if appearance.foldSeen { foldFocused = true } else { swipeFocused = true }
                         return .handled
                     }
+                    .onKeyPress(.downArrow) { readFocused = true; return .handled }
                     .overlay { if pencilFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-pencil-top")
             }
@@ -698,8 +712,8 @@ struct PhoneSettingsSheet: View {
                     .onKeyPress(.upArrow) { languageFocused = true; return .handled }
                     .onKeyPress(.downArrow) {
                         if appearance.foldSeen { foldFocused = true; return .handled }
-                        guard appearance.pencilSeen else { return .ignored }
-                        pencilFocused = true; return .handled
+                        if appearance.pencilSeen { pencilFocused = true } else { readFocused = true }
+                        return .handled
                     }
                     .overlay { if swipeFocused { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
                     .accessibilityIdentifier("phone-swipe-to-decide")

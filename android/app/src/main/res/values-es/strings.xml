@@ -3569,6 +3569,8 @@
     <string name="phoneReadAloud">Leer en voz alta</string>
     <string name="phoneReadChoices">Opciones</string>
     <string name="phoneReadDefault">%1$s, la opción predeterminada</string>
+    <string name="phoneReadHighlight">Resaltar cada frase</string>
+    <string name="phoneReadHighlightHint">Resalta cada frase mientras se lee y la mantiene a la vista.</string>
     <string name="phoneReadLines">Línea %2$s de %1$s</string>
     <string name="phoneReadNext">Línea siguiente</string>
     <string name="phoneReadNone">No hay ninguna tarjeta en espera para leer.</string>

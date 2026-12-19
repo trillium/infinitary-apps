@@ -3012,6 +3012,8 @@
 "phoneReadAloud" = "Read aloud";
 "phoneReadChoices" = "Choices";
 "phoneReadDefault" = "%1$@, the default";
+"phoneReadHighlight" = "Highlight each sentence";
+"phoneReadHighlightHint" = "Lights up each sentence as it is read and keeps it in view.";
 "phoneReadLines" = "Line %2$@ of %1$@";
 "phoneReadNext" = "Next line";
 "phoneReadNone" = "There is no waiting card to read.";

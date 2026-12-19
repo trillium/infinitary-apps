@@ -11,17 +11,31 @@ final class TinyVocaPlayer: TinyVocaSound, @unchecked Sendable {
     private var finish: (@Sendable (Bool) -> Void)?
     private lazy var listener = Listener(self)
 
-    func play(_ samples: [Float], sampleRate: Double, done: @escaping @Sendable (Bool) -> Void) {
+    func play(_ line: TinyVocaLine, sampleRate: Double, reached: @escaping @Sendable (Int) -> Void, done: @escaping @Sendable (Bool) -> Void) {
         queue.async { [self] in
             teardown()
             let session = AVAudioSession.sharedInstance()
             try? session.setCategory(.playback, mode: .spokenAudio)
             try? session.setActive(true)
-            guard let made = try? AVAudioPlayer(data: TinyVocaWave.data(samples, sampleRate: Int(sampleRate))), made.play() else {
+            guard let made = try? AVAudioPlayer(data: TinyVocaWave.data(line.samples, sampleRate: Int(sampleRate))), made.play() else {
                 done(false); return
             }
             made.delegate = listener
             player = made; finish = done
+            follow(made, from: 0, of: line.starts.map { Double($0) / sampleRate }, reached)
+        }
+    }
+
+    /// Calls `reached` for each sentence once the player's own clock is at its start, so sound that starts late or stalls
+    /// carries the sentences with it. On the queue.
+    private func follow(_ playing: AVAudioPlayer, from first: Int, of starts: [TimeInterval], _ reached: @escaping @Sendable (Int) -> Void) {
+        guard player === playing else { return }
+        var next = first
+        while next < starts.count, starts[next] <= playing.currentTime { reached(next); next += 1 }
+        guard next < starts.count else { return }
+        let sentence = next
+        queue.asyncAfter(deadline: .now() + max(starts[next] - playing.currentTime, 0.02)) { [self] in
+            follow(playing, from: sentence, of: starts, reached)
         }
     }
 

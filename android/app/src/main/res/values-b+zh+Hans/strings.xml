@@ -3347,6 +3347,8 @@
     <string name="phoneReadAloud">朗读</string>
     <string name="phoneReadChoices">选项</string>
     <string name="phoneReadDefault">%1$s，默认选项</string>
+    <string name="phoneReadHighlight">高亮每个句子</string>
+    <string name="phoneReadHighlightHint">朗读时高亮当前句子，并让它保持在可见范围内。</string>
     <string name="phoneReadLines">第 %2$s 行，共 %1$s 行</string>
     <string name="phoneReadNext">下一行</string>
     <string name="phoneReadNone">没有等待朗读的卡片。</string>

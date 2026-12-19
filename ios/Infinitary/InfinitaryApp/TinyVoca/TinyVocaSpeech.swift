@@ -1,10 +1,11 @@
 import Foundation
 import InfinitaryKit
 
-/// Plays samples. A line stopped or replaced never calls its `done`.
+/// Plays a line. One stopped or replaced never calls its `done`, nor `reached` again.
 protocol TinyVocaSound: AnyObject, Sendable {
-    /// Plays the samples and calls `done(true)` when they have played whole; `done(false)` when they could not be played.
-    func play(_ samples: [Float], sampleRate: Double, done: @escaping @Sendable (Bool) -> Void)
+    /// Plays the line and calls `done(true)` when it has played whole; `done(false)` when it could not be played. On the
+    /// way it calls `reached` with each sentence's place in the line's order as that sentence begins.
+    func play(_ line: TinyVocaLine, sampleRate: Double, reached: @escaping @Sendable (Int) -> Void, done: @escaping @Sendable (Bool) -> Void)
     /// Ends what plays. `releasingSession` also gives the sound session back, which only a real stop does: a line
     /// replaced by the next keeps it, so music the reading interrupted is not told to resume between lines.
     func stop(releasingSession: Bool)
@@ -32,24 +33,29 @@ final class TinyVocaSpeech: @unchecked Sendable {
     }
 
     func speak(_ line: String, speaker: Int, synthesizer: TinyVocaSynthesizing, language: String?, speed: Double,
-               done: @escaping @Sendable () -> Void) {
+               reached: @escaping @Sendable (Int) -> Void, done: @escaping @Sendable () -> Void) {
         let (mine, fellBack) = lock.withLock { turn += 1; let was = fallbackSpeaking; fallbackSpeaking = false; return (turn, was) }
         if fellBack { fallback.halt() }
         sound.stop(releasingSession: false)
         Self.queue.async { [self] in
             guard lock.withLock({ turn == mine }) else { return }
-            let samples: [Float]
+            let sentences = ReadSentences.ranges(in: line), units = Array(line.utf16)
+            let made: TinyVocaLine
             do {
-                samples = try synthesizer.samples(for: CardSpokenText.forTinyVoca(line), speaker: speaker, speed: Float(speed))
-                guard !samples.isEmpty else { throw TinyVocaFailure.silence }
+                // Each sentence is made on its own, so where it begins in the sound is known, not guessed.
+                made = try synthesizer.line(of: sentences.map { CardSpokenText.forTinyVoca(String(decoding: units[$0], as: UTF16.self)) },
+                                            speaker: speaker, speed: Float(speed))
+                guard !made.samples.isEmpty else { throw TinyVocaFailure.silence }
             } catch {
-                speakByFallback(line, language, speed, mine, done)
+                speakByFallback(line, language, speed, mine, reached, done)
                 return
             }
             lock.withLock {
                 guard turn == mine else { return }
-                sound.play(samples, sampleRate: Self.sampleRate) { [self] played in
-                    if played { if lock.withLock({ turn == mine }) { done() } } else { speakByFallback(line, language, speed, mine, done) }
+                sound.play(made, sampleRate: Self.sampleRate) { [self] sentence in
+                    if sentences.indices.contains(sentence), lock.withLock({ turn == mine }) { reached(sentences[sentence].lowerBound) }
+                } done: { [self] played in
+                    if played { if lock.withLock({ turn == mine }) { done() } } else { speakByFallback(line, language, speed, mine, reached, done) }
                 }
             }
         }
@@ -62,11 +68,12 @@ final class TinyVocaSpeech: @unchecked Sendable {
         sound.stop(releasingSession: releasingSession)
     }
 
-    private func speakByFallback(_ line: String, _ language: String?, _ speed: Double, _ mine: Int, _ done: @escaping @Sendable () -> Void) {
+    private func speakByFallback(_ line: String, _ language: String?, _ speed: Double, _ mine: Int,
+                                 _ reached: @escaping @Sendable (Int) -> Void, _ done: @escaping @Sendable () -> Void) {
         lock.withLock {
             guard turn == mine else { return }
             fallbackSpeaking = true
-            fallback.speak(line, language: language, speed: speed) { [self] in
+            fallback.speak(line, language: language, speed: speed, reached: reached) { [self] in
                 lock.withLock { if turn == mine { fallbackSpeaking = false } }
                 done()
             }

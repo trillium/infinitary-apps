@@ -3347,6 +3347,8 @@
     <string name="phoneReadAloud">Đọc to</string>
     <string name="phoneReadChoices">Lựa chọn</string>
     <string name="phoneReadDefault">%1$s, lựa chọn mặc định</string>
+    <string name="phoneReadHighlight">Tô sáng từng câu</string>
+    <string name="phoneReadHighlightHint">Tô sáng từng câu khi đang đọc và giữ câu đó trong tầm nhìn.</string>
     <string name="phoneReadLines">Dòng %2$s trên %1$s</string>
     <string name="phoneReadNext">Dòng sau</string>
     <string name="phoneReadNone">Không có thẻ nào đang chờ để đọc.</string>

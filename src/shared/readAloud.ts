@@ -6,8 +6,18 @@
  */
 export type ReadLine = { text: string; recommended?: true };
 
-/** What a tap on the body names: the line it belongs to, found from the element the tap landed in. */
-export type ReadMap = { lines: ReadLine[]; owners: Element[] };
+/** Where one character of a line shows: the text node that holds it and its place there, or the element it names. */
+type Spot = { node: Node; offset: number };
+/** Words as the body holds them, and the node they come from. A break between words comes from none. */
+type Run = { text: string; node?: Node };
+/** Words as they are said, with the spot of each UTF-16 unit, so a part of them can be lit where it shows. */
+type Said = { text: string; spots: (Spot | undefined)[] };
+
+/**
+ * What a tap on the body names: the line it belongs to, found from the element the tap landed in. `spots` holds, for
+ * each line, where each of its UTF-16 units shows.
+ */
+export type ReadMap = { lines: ReadLine[]; owners: Element[]; spots: Said["spots"][] };
 
 const INLINE = new Set([
   "a",
@@ -82,8 +92,32 @@ const BLOCK_TEXT = new Set([
 ]);
 const OPTION_INPUTS = "input[type=radio], input[type=checkbox]";
 
-const squash = (text: string | null | undefined): string =>
-  (text ?? "").replace(/\s+/g, " ").trim();
+/** The runs as one line: each stretch of spaces and breaks is one space, with none at the ends. */
+function say(runs: readonly Run[]): Said {
+  const said: Said = { text: "", spots: [] };
+  let gap: { spot: Spot | undefined } | undefined;
+  for (const { text, node } of runs) {
+    for (let offset = 0; offset < text.length; offset++) {
+      const spot = node && { node, offset };
+      if (/\s/.test(text.charAt(offset))) {
+        gap ??= { spot };
+        continue;
+      }
+      if (gap && said.text) {
+        said.text += " ";
+        said.spots.push(gap.spot);
+      }
+      gap = undefined;
+      said.text += text.charAt(offset);
+      said.spots.push(spot);
+    }
+  }
+  return said;
+}
+
+const named = (element: Element, attribute: string): Run[] => [
+  { text: element.getAttribute(attribute) ?? "", node: element },
+];
 
 function hidden(element: Element): boolean {
   if (element.hasAttribute("hidden") || element.getAttribute("aria-hidden") === "true") return true;
@@ -92,14 +126,14 @@ function hidden(element: Element): boolean {
 }
 
 /** The words an inline run holds: its text nodes and inline elements, never a drawing's labels or a control's. */
-function words(node: Node): string {
-  if (node.nodeType === 3) return node.textContent ?? "";
-  if (!(node instanceof Element) || hidden(node)) return "";
+function words(node: Node): Run[] {
+  if (node.nodeType === 3) return [{ text: node.textContent ?? "", node }];
+  if (!(node instanceof Element) || hidden(node)) return [];
   const name = node.localName;
-  if (SKIPPED.has(name)) return "";
-  if (name === "br") return " ";
-  if (name === "img") return node.getAttribute("alt") ?? "";
-  return Array.from(node.childNodes, words).join("");
+  if (SKIPPED.has(name)) return [];
+  if (name === "br") return [{ text: " " }];
+  if (name === "img") return named(node, "alt");
+  return Array.from(node.childNodes).flatMap(words);
 }
 
 function hasBlock(element: Element): boolean {
@@ -111,23 +145,26 @@ function hasBlock(element: Element): boolean {
 }
 
 /** An option's label: the label that wraps its input, or the one that names it, or the option's own text. */
-function optionWords(input: Element): string {
+function optionWords(input: Element): Run[] {
   const own = input.closest("label");
-  if (own) return squash(words(own));
+  if (own) return words(own);
   const id = input.getAttribute("id");
-  const named = id ? input.ownerDocument.querySelector(`label[for="${CSS.escape(id)}"]`) : null;
-  return squash(named ? words(named) : input.getAttribute("aria-label"));
+  const label = id ? input.ownerDocument.querySelector(`label[for="${CSS.escape(id)}"]`) : null;
+  return label ? words(label) : named(input, "aria-label");
 }
 
 export function readBody(root: Element): ReadMap {
   const lines: ReadLine[] = [];
   const owners: Element[] = [];
-  const say = (text: string, owner: Element, extra: Partial<ReadLine> = {}) => {
-    const spoken = squash(text);
-    if (!spoken) return;
-    lines.push({ text: spoken, ...extra });
+  const spots: ReadMap["spots"] = [];
+  const add = (said: Said, owner: Element, extra: Partial<ReadLine> = {}) => {
+    if (!said.text) return;
+    lines.push({ text: said.text, ...extra });
     owners.push(owner);
+    spots.push(said.spots);
   };
+  const read = (runs: readonly Run[], owner: Element, extra?: Partial<ReadLine>) =>
+    add(say(runs), owner, extra);
 
   function walk(element: Element): void {
     if (element.localName === "select") {
@@ -145,22 +182,22 @@ export function readBody(root: Element): ReadMap {
     else if (name === "details") details(element);
     else if (name === "fieldset") fieldset(element);
     else if (name === "table") table(element);
-    else if (name === "img") say(element.getAttribute("alt") ?? "", element);
+    else if (name === "img") read(named(element, "alt"), element);
     else if (BLOCK_TEXT.has(name) && !hasBlock(element)) {
-      say(words(element), element);
+      read(words(element), element);
       chooseWithin(element);
     } else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
-      say(words(element), element);
+      read(words(element), element);
       chooseWithin(element);
     } else run(element);
   }
 
   /** A container's children in order: each block child its own lines, the inline text between them one line. */
   function run(element: Element): void {
-    let pending = "";
+    let pending: Run[] = [];
     const flush = () => {
-      say(pending, element);
-      pending = "";
+      read(pending, element);
+      pending = [];
     };
     for (const child of Array.from(element.childNodes)) {
       if (child instanceof Element && !INLINE.has(child.localName) && child.localName !== "img") {
@@ -170,7 +207,7 @@ export function readBody(root: Element): ReadMap {
         flush();
         walk(child);
       } else {
-        pending += words(child);
+        pending.push(...words(child));
         // A select inside inline text (a label wrapping one) is read after the words that name it.
         if (child instanceof Element && !hidden(child)) {
           if (child.querySelector("select")) {
@@ -185,13 +222,13 @@ export function readBody(root: Element): ReadMap {
 
   /** A figure's label, then what it holds apart from the drawing, then its caption. */
   function figure(element: Element): void {
-    say(element.getAttribute("aria-label") ?? "", element);
+    read(named(element, "aria-label"), element);
     for (const child of Array.from(element.children)) {
       if (child.localName === "figcaption") continue;
       walk(child);
     }
     const caption = element.querySelector(":scope > figcaption");
-    if (caption && !hidden(caption)) say(words(caption), caption);
+    if (caption && !hidden(caption)) read(words(caption), caption);
   }
 
   /**
@@ -204,7 +241,7 @@ export function readBody(root: Element): ReadMap {
       for (const child of Array.from(element.children)) if (child !== summary) walk(child);
       return;
     }
-    if (summary) say(words(summary), summary);
+    if (summary) read(words(summary), summary);
     if (!element.hasAttribute("open")) return;
     for (const child of Array.from(element.children)) if (child !== summary) walk(child);
   }
@@ -212,7 +249,7 @@ export function readBody(root: Element): ReadMap {
   /** A question: its legend, then each option's label in order, recommended ones marked, and what else it holds. */
   function fieldset(element: Element): void {
     for (const child of Array.from(element.children)) {
-      if (child.localName === "legend") say(words(child), child);
+      if (child.localName === "legend") read(words(child), child);
       else if (
         child.matches(OPTION_INPUTS) ||
         child.localName === "label" ||
@@ -232,7 +269,7 @@ export function readBody(root: Element): ReadMap {
       const label = input.closest("label");
       const marked =
         input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
-      say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
+      read(optionWords(input), label ?? input, marked ? { recommended: true } : {});
     }
     chooseWithin(box);
   }
@@ -246,8 +283,9 @@ export function readBody(root: Element): ReadMap {
     for (let up: Element | null = select; up; up = up.parentElement) if (hidden(up)) return;
     for (const option of Array.from(select.querySelectorAll("option"))) {
       if (option.getAttribute("value") === "" || hidden(option)) continue;
-      say(
-        option.textContent ?? "",
+      // A closed select shows none of its options where they stand, so the select itself is what is lit.
+      read(
+        [{ text: option.textContent ?? "", node: select }],
         option,
         option.hasAttribute("data-inf-recommended") ? { recommended: true } : {},
       );
@@ -258,13 +296,81 @@ export function readBody(root: Element): ReadMap {
   function table(element: Element): void {
     for (const row of Array.from(element.querySelectorAll("tr"))) {
       if (hidden(row)) continue;
-      const cells = Array.from(row.children)
-        .map((cell) => squash(words(cell)))
-        .filter(Boolean);
-      say(cells.join(", "), row);
+      const line: Said = { text: "", spots: [] };
+      for (const cell of Array.from(row.children)) {
+        const said = say(words(cell));
+        if (!said.text) continue;
+        if (line.text) {
+          line.text += ", ";
+          line.spots.push(undefined, undefined);
+        }
+        line.text += said.text;
+        line.spots.push(...said.spots);
+      }
+      add(line, row);
     }
   }
 
   run(root);
-  return { lines, owners };
+  return { lines, owners, spots };
+}
+
+/**
+ * Words the body keeps out of view show as something else: a charted option, and its row in the folded table, as the
+ * option's mark on the tradeoff chart; that table's headings as the whole chart; and words folded away since the reading
+ * began as their section's name. Undefined for words that show where they stand.
+ */
+function standIn(node: Node): Element | undefined {
+  const at = node instanceof Element ? node : node.parentElement;
+  if (!at) return undefined;
+  const option = at.closest("label[data-inf-tradeoff-charted]");
+  const fold = at.closest("details:not([open])");
+  if (option || fold?.hasAttribute("data-inf-tradeoff-table")) {
+    const value =
+      option?.querySelector("input")?.value ??
+      at.closest("[data-inf-option]")?.getAttribute("data-inf-option");
+    const scope = at.closest("fieldset") ?? at.ownerDocument;
+    return (
+      Array.from(scope.querySelectorAll("[data-inf-tradeoff-pick]")).find(
+        (mark) => mark.getAttribute("data-inf-tradeoff-pick") === value,
+      ) ??
+      scope.querySelector("[data-inf-tradeoff-chart]") ??
+      undefined
+    );
+  }
+  const name = fold?.querySelector(":scope > summary");
+  return name && !name.contains(at) ? name : undefined;
+}
+
+/**
+ * Where a stretch of a line shows, `from` up to `to` in UTF-16 units of the line: a range for each text node its words
+ * stand in, and each element they name or stand for. What is no longer in the body, or no longer holds those words, is
+ * left out; the phone adds words of its own after some lines, so a stretch may run past the line's end.
+ */
+export function shownWords(spots: Said["spots"], from: number, to: number): (Range | Element)[] {
+  const shown = new Set<Range | Element>();
+  let first: Spot | undefined;
+  let last: Spot | undefined;
+  const close = () => {
+    if (!first || !last || !first.node.isConnected) return;
+    const instead = standIn(first.node);
+    if (instead) shown.add(instead);
+    else if (first.node instanceof Element) shown.add(first.node);
+    else if (last.offset < (first.node.textContent ?? "").length) {
+      const range = document.createRange();
+      range.setStart(first.node, first.offset);
+      range.setEnd(last.node, last.offset + 1);
+      shown.add(range);
+    }
+  };
+  for (const spot of spots.slice(from, to)) {
+    if (!spot) continue;
+    if (first?.node !== spot.node) {
+      close();
+      first = spot;
+    }
+    last = spot;
+  }
+  close();
+  return Array.from(shown);
 }

@@ -310,6 +310,8 @@
   "phoneReadAloud": "Vorlesen",
   "phoneReadChoices": "Auswahl",
   "phoneReadDefault": "{label}, die Voreinstellung",
+  "phoneReadHighlight": "Jeden Satz hervorheben",
+  "phoneReadHighlightHint": "Hebt jeden Satz beim Vorlesen hervor und hält ihn im Blick.",
   "phoneReadLines": "Zeile {current} von {count}",
   "phoneReadNext": "Nächste Zeile",
   "phoneReadNone": "Es wartet keine Karte zum Vorlesen.",

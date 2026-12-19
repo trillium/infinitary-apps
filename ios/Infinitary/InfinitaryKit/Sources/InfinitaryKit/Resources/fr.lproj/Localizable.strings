@@ -3012,6 +3012,8 @@
 "phoneReadAloud" = "Lire à voix haute";
 "phoneReadChoices" = "Choix";
 "phoneReadDefault" = "%1$@, le choix par défaut";
+"phoneReadHighlight" = "Surligner chaque phrase";
+"phoneReadHighlightHint" = "Surligne chaque phrase pendant sa lecture et la garde visible.";
 "phoneReadLines" = "Ligne %2$@ sur %1$@";
 "phoneReadNext" = "Ligne suivante";
 "phoneReadNone" = "Aucune carte en attente à lire.";

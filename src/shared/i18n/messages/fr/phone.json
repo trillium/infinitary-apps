@@ -316,6 +316,8 @@
   "phoneReadAloud": "Lire à voix haute",
   "phoneReadChoices": "Choix",
   "phoneReadDefault": "{label}, le choix par défaut",
+  "phoneReadHighlight": "Surligner chaque phrase",
+  "phoneReadHighlightHint": "Surligne chaque phrase pendant sa lecture et la garde visible.",
   "phoneReadLines": "Ligne {current} sur {count}",
   "phoneReadNext": "Ligne suivante",
   "phoneReadNone": "Aucune carte en attente à lire.",

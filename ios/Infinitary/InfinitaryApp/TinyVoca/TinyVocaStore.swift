@@ -238,7 +238,8 @@ final class CardSpeechRouter: CardSpeech, @unchecked Sendable {
         tiny = TinyVocaSpeech(sound: TinyVocaPlayer(), fallback: phone)
     }
 
-    func speak(_ line: String, language: String?, speed: Double, done: @escaping @Sendable () -> Void) {
+    func speak(_ line: String, language: String?, speed: Double, reached: @escaping @Sendable (Int) -> Void,
+               done: @escaping @Sendable () -> Void) {
         let choice = CardVoiceChoice.saved()
         let engine = TinyVocaStore.engine
         if choice != .phone, engine == nil { Task { @MainActor in TinyVocaStore.shared.warm() } }
@@ -247,10 +248,10 @@ final class CardSpeechRouter: CardSpeech, @unchecked Sendable {
             lock.withLock { phoneSpoke = true }
             // The sound session stays with the reading between lines: only the line's own sound ends.
             tiny.halt(releasingSession: false)
-            phone.speak(line, language: language, speed: speed, done: done)
+            phone.speak(line, language: language, speed: speed, reached: reached, done: done)
         case .tinyVoca(let speaker):
             if lock.withLock({ let was = phoneSpoke; phoneSpoke = false; return was }) { phone.halt() }
-            tiny.speak(line, speaker: speaker, synthesizer: engine!, language: language, speed: speed, done: done)
+            tiny.speak(line, speaker: speaker, synthesizer: engine!, language: language, speed: speed, reached: reached, done: done)
         }
     }
 

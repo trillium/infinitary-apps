@@ -3902,6 +3902,8 @@
     <string name="phoneReadAloud">قراءة بصوت عالٍ</string>
     <string name="phoneReadChoices">الخيارات</string>
     <string name="phoneReadDefault">%1$s، الخيار الافتراضي</string>
+    <string name="phoneReadHighlight">تمييز كل جملة</string>
+    <string name="phoneReadHighlightHint">يضيء كل جملة أثناء قراءتها ويُبقيها ظاهرة على الشاشة.</string>
     <string name="phoneReadLines">السطر %2$s من %1$s</string>
     <string name="phoneReadNext">السطر التالي</string>
     <string name="phoneReadNone">لا توجد بطاقة منتظرة للقراءة.</string>

@@ -3012,6 +3012,8 @@
 "phoneReadAloud" = "قراءة بصوت عالٍ";
 "phoneReadChoices" = "الخيارات";
 "phoneReadDefault" = "%1$@، الخيار الافتراضي";
+"phoneReadHighlight" = "تمييز كل جملة";
+"phoneReadHighlightHint" = "يضيء كل جملة أثناء قراءتها ويُبقيها ظاهرة على الشاشة.";
 "phoneReadLines" = "السطر %2$@ من %1$@";
 "phoneReadNext" = "السطر التالي";
 "phoneReadNone" = "لا توجد بطاقة منتظرة للقراءة.";

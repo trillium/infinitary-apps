@@ -81,8 +81,11 @@ scripts/app-switch.sh facts <bundle.app>
 scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--min-gap <duration>] [--force]
 scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>]
 scripts/app-switch.sh status
+scripts/app-switch.sh hold set <from> <to> <zone> [--frozen-ok] | show | clear
+scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
 ```
 
+`--repo` is resolved to its physical path, so a linked checkout runs `verify-local-codesign.mjs` and `saved-data-facts.mjs` as a real one does: both helpers compare real paths before running their main, and `verify` fails a signing helper that exits without printing a result for the bundle, since a check that ran nothing proves nothing (FORK-658).
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` name the folder holding `Infinitary.app`, the folder holding every other bundle, the data folder and the checkout whose scripts verify a bundle; they default to this Mac's real ones.
 The other options (`--run-label`, `--work-label`, `--launchctl`, `--open`, `--codesign`, `--verify-codesign`, `--facts`, `--probe` and the timeouts) exist for a rehearsal on stand-ins, which is how `tests/app-switch.test.ts` runs it, under a scratch home with stand-in agent labels.
 Every switch stops the running app, so `switch` is for one batch of work at a time, not every build: `install` and `verify` touch nothing that runs and can run as often as needed, while `switch` is refused during a load run ("Switch", step 3) and within `--min-gap` of the last switch ("The gap between switches").
@@ -120,7 +123,7 @@ The verdict is one of:
 `switch <bundle>` runs, in order:
 
 1. It refuses unless every loaded agent's `program` (from `launchctl print`) lies inside `Infinitary.app/`.
-   A `switch` within `--min-gap` of the last finished one is refused next, before anything is verified, so a `--dry-run` there is refused too; `--force` skips that check ("The gap between switches" below).
+   A `switch` or `rollback` inside the hold ("The hold" below), and a `switch` within `--min-gap` of the last finished one, are refused next, before anything is verified, so a `--dry-run` there is refused too; `--force` skips the gap check and never the hold ("The gap between switches" below).
    Then it verifies the bundle and prints the saved-data sentence and the plan (`--dry-run` stops here).
 2. It refuses to run inside the app's own process tree, which it stops: a shell that descends from a process of any bundle in the app or side folder exits with status 2.
    Every switch and rollback then runs as its own one-shot launchd job, `com.getinfinitary.infinitary.app-switch.<time>-<pid>`, from a copy of the script, with this shell's `PATH`, so it outlives the shell that asked.
@@ -171,6 +174,30 @@ Only `rollback` skips the gap: `switch` back to the older bundle within `--min-g
 The command a `failed` switch prints for going back, and the one a refused `rollback` prints, already carry it.
 When a switch ends `failed` with v2 still live, first end by process id what still runs from `Infinitary.app` (that run's `switch.log` lists what did not stop); otherwise `switch` and `rollback` wait for the same processes again and end `failed` with nothing renamed.
 Leave the run and work agents loaded: launchd restarts an agent whose process is ended, both commands stop the loaded agents themselves, and neither starts an agent it did not find loaded, so after a `launchctl bootout` by hand the older build never answers.
+
+### The hold
+
+`.switch/hold` in the app folder holds the daily hours in which no switch starts and the time zone they are read in; no file means no hold.
+`hold set <from> <to> <zone>` writes it (`hold set 01:00 06:30 America/Los_Angeles`; the zone must be one the Mac knows), `hold show` prints it and `hold clear` removes it.
+A `switch` or a `rollback` started by hand is refused with exit status 2 from 5 minutes before the hold's start until its end, naming the hours and how long is left.
+`--wait-hold` waits for the end instead and starts then.
+`--force` never skips the hold: it skips only the gap between switches.
+The one-shot job and the automatic switch back inside a running switch never read the hold, so a switch that started outside it always returns to v1 when v2 does not answer.
+`hold set ... --frozen-ok` records the captain's answer that a ready fix may start in the hold while the home does not answer: then the shell runs the script's own answer check (the one the switch ends with) against `Infinitary.app` and starts only while it fails.
+Without the flag the hold has no such exception.
+A hold file that cannot be read refuses the switch rather than letting it by.
+`--now <epoch>` sets the clock the hold reads, advancing in real time from there, for a rehearsal.
+
+### Fixes the Mac must keep
+
+`.switch/fixes` lists each fix the Mac must keep, one line `<name>: <commit> <commit>...`, written by `fix add <name> <commit>...` (a name already kept gains the commits, which is how the squash commit on fork main joins the hotfix build's commit once the fix merges), `fix remove <name>` and `fix list`.
+`switch` reads the commit named in the bundle's `Resources/self-map.json` and refuses, with exit status 1 and the fix's name, a bundle whose commit descends from none of a fix's commits (`git merge-base --is-ancestor` in the checkout, equal counting as descended).
+A commit of a fix that the checkout does not know is skipped, so a squash commit recorded before it was fetched never refuses a bundle that carries the fix by another commit.
+A bundle's own commit that the checkout does not know, or a bundle that names none, is refused too, since it cannot be shown to carry the fixes; fetch the commit into `--repo` first.
+With no fix kept there is no check.
+`--force` does not skip it.
+`rollback` is exempt, and says which fix goes away with the bundle it returns to.
+Going back to an older bundle by name with `switch` is not exempt.
 
 ### Restoring the copy
 

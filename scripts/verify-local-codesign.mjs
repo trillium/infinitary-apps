@@ -20,7 +20,7 @@
 // has never run `pnpm dev` can still package.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -122,7 +122,8 @@ function main(argv) {
   return failed > 0 ? 1 : 0;
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+// Compared by real path: started through a linked folder, argv[1] is the link and import.meta.url the target.
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1]);
 if (isMain) {
   process.exit(main(process.argv.slice(2)));
 }

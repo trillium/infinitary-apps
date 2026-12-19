@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-hold-and-kept-fixes",
+      "reason": "Repo rule for the fork only: scripts/app-switch.sh refuses a switch inside a Mac's quiet hours and a build that drops a fix the Mac keeps, and runs its signing and saved-data checks through a linked --repo; it changes nothing in the app a person opens."
+    }
+  ]
+}

@@ -63,3 +63,4 @@ A token pool in a run settings file comes before that computer's folder of setup
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
 `tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, with an `--ssh-option` value holding a space, and with `--ssh-option` values for `ConnectTimeout`, `ServerAliveInterval` and `BatchMode`, read back for every call through `ssh -G`.
+Its stand-ins start the app as a plain background process, not through `nohup`, which cannot detach from the console in a launchd daemon's session and exits 127 there, as on a Mac whose test runs a daemon starts.

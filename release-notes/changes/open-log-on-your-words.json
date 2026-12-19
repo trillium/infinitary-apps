@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "open-log-on-your-words",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Ask for your first mate's log and it opens on your device",
+      "body": "Ask your first mate to open its log on a computer and it opens in that computer's browser, with no link to make or copy. On a phone, press Open the log on the card it puts up. Each device keeps its own read-only link, which you can end in Settings → Integrations → Log links.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

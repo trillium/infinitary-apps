@@ -16,6 +16,7 @@ import {
 } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
+import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {
@@ -51,6 +52,7 @@ import type { InterruptSource } from "./crewRuntime";
 import type {
   CardPageHandler,
   ConnectorConsentHandler,
+  LogPageHandler,
   PluginConsentHandler,
   ProjectSetupHandler,
 } from "./crewSupervisorOptions";
@@ -246,6 +248,7 @@ export class HostOps {
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
   private cardPages: CardPageHandler | null = null;
+  private logPage: LogPageHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -262,6 +265,16 @@ export class HostOps {
   /** The curated pages answer their note's two host ops (docs/card-pages.md). */
   setCardPages(handler: CardPageHandler): void {
     this.cardPages = handler;
+  }
+
+  /** The log page answers its card's Open the log, which is `open-card-page` with `LOG_PAGE_CARD_ARG`. */
+  setLogPage(handler: LogPageHandler): void {
+    this.logPage = handler;
+  }
+
+  /** Refuses a press of Open the log while the web view serves no page, before the press closes its card. */
+  checkLogPage(): void {
+    this.logPage?.check();
   }
 
   /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */
@@ -394,7 +407,12 @@ export class HostOps {
         return {};
       case "open-card-page": {
         // The address goes to the pressing view alone, in this answer.
-        const address = effect.arg ? this.cardPages?.open(effect.arg) : undefined;
+        const address =
+          effect.arg === LOG_PAGE_CARD_ARG
+            ? this.logPage?.open()
+            : effect.arg
+              ? this.cardPages?.open(effect.arg)
+              : undefined;
         return address
           ? { effect: { kind: "open", target: "card-page", cardPage: { address } } }
           : {};

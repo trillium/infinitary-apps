@@ -1,6 +1,7 @@
 import {
   LOG_CONVERSATION_PATH,
   LOG_HOST_PATH,
+  LOG_PASS_PATH,
   type LogConversationAnswer,
   type LogHostAnswer,
 } from "@shared/logLinks";
@@ -192,6 +193,111 @@ describe("the log page", () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "1" }));
     await settle();
     expect(document.querySelector("#tab-conversation")?.getAttribute("aria-selected")).toBe("true");
+  });
+
+  // Intent: the captain's ask that a device get its own log link with nothing to copy: the page
+  // swaps the one-time pass its address carried, and its browser keeps the key.
+  describe("opened with a one-time pass", () => {
+    const PASS = "p".repeat(32);
+    const opened = (
+      answerPass: () => Response | Promise<Response>,
+      initial: Record<string, string> = {},
+    ) => {
+      const storage = store(initial);
+      const asked: { path: string; method: string; auth: string | null }[] = [];
+      const replaced = start({
+        storage,
+        hash: `#open=${PASS}`,
+        fetch: async (url, init) => {
+          const path = url.split("?")[0] ?? "";
+          asked.push({
+            path,
+            method: init.method ?? "GET",
+            auth: new Headers(init.headers).get("authorization"),
+          });
+          return path === LOG_PASS_PATH ? answerPass() : respond(200, answer(2));
+        },
+      });
+      return { storage, asked, replaced };
+    };
+    const message = () => document.querySelector<HTMLElement>("#log-message");
+    let hidden = false;
+    beforeEach(() => {
+      hidden = false;
+      Object.defineProperty(document, "hidden", { configurable: true, get: () => hidden });
+    });
+    afterEach(() => {
+      Reflect.deleteProperty(document, "hidden");
+    });
+
+    it("takes the pass out of the address, keeps the key it swapped it for and reads the log", async () => {
+      const { storage, asked, replaced } = opened(() => respond(200, { key: KEY }));
+      await settle();
+      expect(replaced).toEqual(["/log"]);
+      expect(asked.slice(0, 2)).toEqual([
+        { path: LOG_PASS_PATH, method: "POST", auth: `Bearer ${PASS}` },
+        { path: LOG_CONVERSATION_PATH, method: "GET", auth: `Bearer ${KEY}` },
+      ]);
+      expect([...storage.held]).toEqual([[LOG_KEY_STORAGE, KEY]]);
+      expect(rows()).toHaveLength(2);
+    });
+
+    it("swaps and reads once behind another tab, then waits to be looked at", async () => {
+      hidden = true;
+      const { storage, asked } = opened(() => respond(200, { key: KEY }));
+      await settle();
+      await later(LOG_POLL_MS * 3);
+      expect(storage.held.get(LOG_KEY_STORAGE)).toBe(KEY);
+      expect(asked.map((one) => one.path)).toEqual([LOG_PASS_PATH, LOG_CONVERSATION_PATH]);
+    });
+
+    it("presents the pass once when the tab is shown while the swap is under way", async () => {
+      let release = (_: Response) => {};
+      const { asked } = opened(
+        () =>
+          new Promise<Response>((resolve) => {
+            release = resolve;
+          }),
+      );
+      await settle();
+      document.dispatchEvent(new Event("visibilitychange"));
+      await settle();
+      release(respond(200, { key: KEY }));
+      await settle();
+      expect(asked.filter((one) => one.path === LOG_PASS_PATH)).toHaveLength(1);
+      expect(rows()).toHaveLength(2);
+    });
+
+    it("tries again after a lost connection", async () => {
+      let tries = 0;
+      const { storage } = opened(() => {
+        tries++;
+        if (tries === 1) throw new TypeError("Failed to fetch");
+        return respond(200, { key: KEY });
+      });
+      await settle();
+      expect(message()?.hidden).toBe(true);
+      await later(LOG_POLL_MS);
+      expect(storage.held.get(LOG_KEY_STORAGE)).toBe(KEY);
+      expect(rows()).toHaveLength(2);
+    });
+
+    it("says a used pass opens nothing, and how to open the log again", async () => {
+      const { storage, asked } = opened(() => respond(401));
+      await settle();
+      expect(message()?.hidden).toBe(false);
+      expect(message()?.textContent).toContain("Ask your first mate to open the log again");
+      expect(storage.held.size).toBe(0);
+      await later(LOG_POLL_MS * 3);
+      expect(asked).toHaveLength(1);
+    });
+
+    it("reads on with the link this browser already has when the pass was used", async () => {
+      const { storage } = opened(() => respond(401), { [LOG_KEY_STORAGE]: KEY });
+      await settle();
+      expect(storage.held.get(LOG_KEY_STORAGE)).toBe(KEY);
+      expect(rows()).toHaveLength(2);
+    });
   });
 
   it("jumps to the newest with End", async () => {

@@ -58,6 +58,7 @@ import type { StepRunner } from "./freeze/passSteps";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
+import type { LogPasses } from "./logLinks/passes";
 import type { LogLinkStore } from "./logLinks/store";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
@@ -211,6 +212,8 @@ export type CoreServices = {
   observe: ObserveService;
   /** The devices that hold a log link to the first mate's conversation and host log (docs/web-view.md, "The log page"). */
   logLinks: LogLinkStore;
+  /** The one-time passes a device's browser swaps for its own log link. */
+  logPasses: LogPasses;
   /** What each crewmate is writing in its running turn, for its Crewmate tab. */
   crewLive: CrewLiveText;
   /** Settings → Usage (docs/usage.md): the ledger summed by period, work, day, model and place, and its recent tasks. */

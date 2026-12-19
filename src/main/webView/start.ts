@@ -78,6 +78,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
   };
   const logPage: WebViewLogPage = {
     open: (key) => shell.core()?.services.logLinks.open(key) ?? null,
+    swap: (pass) => shell.core()?.services.logPasses.swap(pass) ?? null,
     conversation: async (query) => {
       const observe = shell.core()?.services.observe;
       return observe?.enabled ? readConversation(observe, query) : null;

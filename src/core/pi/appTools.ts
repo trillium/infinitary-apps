@@ -574,6 +574,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
             // ask for the same step twice; the card only stands in where no
             // window took the step.
             const arrived = await delegate.arrive?.(line.handover, offer, { action, words });
+            if (arrived?.opened && offer.opensLog)
+              return {
+                // i18n-exempt: an answer served to the first mate's tool, never shown
+                text: `Opened the log on the captain's words, in the browser on ${arrived.device}: its page loaded and that browser now keeps its own read-only link.`,
+              };
             if (arrived?.opened) {
               return {
                 // i18n-exempt: an answer served to the first mate's tool, never shown
@@ -587,7 +592,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 // i18n-exempt: an answer served to the first mate's tool, never shown
                 text: `I cannot tell whether it opened: ${arrived.message} Ask the captain to look before asking again.`,
               };
-            const why = arrived ? ` No window took it: ${arrived.message}` : "";
+            const why = !arrived
+              ? ""
+              : ` ${offer.opensLog ? "Not opened on the words alone" : "No window took it"}: ${arrived.message}`;
             return {
               text: `${delegate.handover ? delegate.handover(line.handover, offer) : line.line}${why}${offer.note ? ` ${offer.note}` : ""}`,
             };

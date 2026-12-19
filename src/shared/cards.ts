@@ -1188,6 +1188,9 @@ export const shellEffectSchema = z.object({
    * `card-page`: the address of a curated card page, for this device's browser
    * to open (docs/card-pages.md; the contract change `card-pages`). It carries
    * the page's key, so only the press of Open the page is ever answered with it.
+   * The log's address, with its one-time pass, goes the same way to the press
+   * of Open the log, and to the one window the captain's words open it in
+   * (docs/web-view.md, "The log page").
    */
   cardPage: z.object({ address: z.string().min(1).max(2048) }).optional(),
   /**

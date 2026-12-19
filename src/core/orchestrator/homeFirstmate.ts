@@ -107,6 +107,7 @@ export function startHomeFirstmate({
   panelMounts,
   projectSetups,
   projectChanges,
+  logs,
 }: {
   corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
   workDevices: Pick<WorkDevices, "runningVersions">;
@@ -171,6 +172,7 @@ export function startHomeFirstmate({
   panelMounts: HomePersonal["panelMounts"];
   projectSetups: Pick<ProjectSetups, "propose">;
   projectChanges: Pick<ProjectChanges, "request">;
+  logs: NonNullable<FirstmateAgentOptions["logs"]>;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
 }): FirstmateAgent {
@@ -300,6 +302,7 @@ export function startHomeFirstmate({
     installPlugin: (request) => pluginInstaller.install(request),
     wordsActOn: () => settings.getWordsActLikeClicks(),
     connectorHolds,
+    logs,
     proposeProject: (value) => projectSetups.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });

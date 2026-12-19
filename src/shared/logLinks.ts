@@ -12,10 +12,20 @@ export const LOG_LINK_NAME_MAX = 40;
 /** The fragment key the link carries, which the page takes out of the address. */
 export const LOG_LINK_KEY_PARAM = "key";
 
-/** The page, and the two reads it makes, on the web view's own listener. */
+/** The fragment a one-time pass rides in, which the page swaps for a link of its own. */
+export const LOG_PASS_PARAM = "open";
+
+/** The page, the swap of a pass and the two reads it makes, on the web view's own listener. */
 export const LOG_PAGE_PATH = "/log";
+export const LOG_PASS_PATH = "/log/api/open";
 export const LOG_CONVERSATION_PATH = "/log/api/conversation";
 export const LOG_HOST_PATH = "/log/api/host";
+
+/** How long a pass waits for a browser to swap it: long enough to turn a phone's tailnet on and reload. */
+export const LOG_PASS_LIFE_MS = 5 * 60_000;
+
+/** What the card's Open the log button passes to `open-card-page`: no page's id, which starts with `pg-`. */
+export const LOG_PAGE_CARD_ARG = "log";
 
 /** The most the conversation read answers at once, and what it answers by default. */
 export const LOG_CONVERSATION_LIMIT_MAX = 500;
@@ -87,6 +97,9 @@ export type LogConversationAnswer = {
   live: boolean;
 };
 
+/** What a swapped pass answers: the link's key, which that browser keeps. */
+export type LogPassAnswer = { key: string };
+
 export type LogHostAnswer = {
   lines: string[];
   /** Why there are no lines to read, or null when they came from the run's file. */
@@ -103,4 +116,38 @@ export function logPageAddress(web: { on: boolean; addresses: readonly string[] 
   if (!web.on) return null;
   const away = web.addresses.find((one) => !/^(127\.|localhost|\[::1\])/.test(one));
   return away ?? web.addresses[0] ?? null;
+}
+
+const PASS_FRAGMENT = new RegExp(`^#${LOG_PASS_PARAM}=[A-Za-z0-9_-]{32}$`);
+
+/** Whether a URL's host is one the web view serves a tailnet device at: a Tailscale address, a one-label name or a `.ts.net` name. */
+function tailnetHost(host: string): boolean {
+  const v4 = /^100\.(\d+)\.\d+\.\d+$/.exec(host);
+  if (v4) return Number(v4[1]) >= 64 && Number(v4[1]) <= 127;
+  if (host.startsWith("[")) return host.startsWith("[fd7a:115c:a1e0:");
+  return /^[a-z0-9-]*[a-z][a-z0-9-]*$/.test(host) || host.endsWith(".ts.net");
+}
+
+/**
+ * Whether an address is the one a pass opens the log page at: plain http,
+ * which the tailnet encrypts, to exactly this page with a pass and nothing
+ * else. A window's browser opener refuses every other plain http address off
+ * this computer (`isAllowedOpenExternalUrl`).
+ */
+export function isLogPassAddress(value: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return (
+    url.protocol === "http:" &&
+    url.username === "" &&
+    url.password === "" &&
+    url.pathname === LOG_PAGE_PATH &&
+    url.search === "" &&
+    PASS_FRAGMENT.test(url.hash) &&
+    tailnetHost(url.hostname)
+  );
 }

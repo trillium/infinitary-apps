@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { join } from "node:path";
 import { readHostLog } from "@core/logLinks/hostLog";
+import { LogPasses } from "@core/logLinks/passes";
 import { LogLinkStore } from "@core/logLinks/store";
 import { phoneCodeModules } from "@shared/phoneCode";
 import { afterEach, describe, expect, it } from "vitest";
@@ -697,6 +698,7 @@ describe("the log page", () => {
   async function withLinks() {
     const dataDir = scratchDir("log-page-");
     const links = new LogLinkStore(dataDir);
+    const passes = new LogPasses({ links, page: () => "desk:47624" });
     const file = join(dataDir, "run.log");
     writeFileSync(
       file,
@@ -715,6 +717,7 @@ describe("the log page", () => {
         reach: "watch",
         logPage: {
           open: (key) => links.open(key),
+          swap: (pass) => passes.swap(pass),
           conversation: async (query) => {
             asked.push(query);
             return { entries: [], cursor: null, total: 0, live: false };
@@ -724,10 +727,32 @@ describe("the log page", () => {
       },
     );
     writeFileSync(join(served.dir, "log.html"), "<p>log page</p>");
-    return { ...served, links, asked, base: `http://${served.web.addresses[0]}` };
+    return { ...served, links, passes, asked, base: `http://${served.web.addresses[0]}` };
   }
 
   const bearer = (key: string) => ({ headers: { authorization: `Bearer ${key}` } });
+
+  // Intent: the captain's ask that a device's browser take its own link: a pass works once, only as a POST's bearer.
+  it("swaps a pass once for a key that reads the log, and answers no other request with one", async () => {
+    const { base, links, passes } = await withLinks();
+    const pass = passes.make({ name: "MacBook" })?.address.split("#open=")[1] ?? "";
+    const opened = (init: RequestInit) => fetch(`${base}/log/api/open`, init);
+    expect((await opened(bearer(pass))).status).toBe(405);
+    expect((await opened({ method: "POST" })).status).toBe(401);
+    expect((await opened({ method: "POST", ...bearer("x".repeat(32)) })).status).toBe(401);
+    expect((await fetch(`${base}/log/api/open?open=${pass}`, { method: "POST" })).status).toBe(401);
+    expect(links.view().links).toEqual([]);
+
+    const answer = await opened({ method: "POST", ...bearer(pass) });
+    expect(answer.status).toBe(200);
+    expect(answer.headers.get("cache-control")).toBe("no-store");
+    expect(answer.headers.get("access-control-allow-origin")).toBeNull();
+    const { key } = (await answer.json()) as { key: string };
+    expect((await fetch(`${base}/log/api/conversation`, bearer(key))).status).toBe(200);
+    expect((await fetch(`${base}/log/api/conversation`, bearer(pass))).status).toBe(401);
+    expect((await opened({ method: "POST", ...bearer(pass) })).status).toBe(401);
+    expect(links.view().links).toHaveLength(1);
+  });
 
   it("serves its static page to anyone, and nothing of the log", async () => {
     const { base } = await withLinks();

@@ -56,7 +56,7 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
-import { LogLinkStore } from "./logLinks/store";
+import { startHomeLog } from "./logLinks/openLog";
 import { CATALOG_REFRESH_EVERY_MS, SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
@@ -1116,6 +1116,12 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
+  const { logLinks, logPasses, logDevices } = startHomeLog({
+    dataDir: paths.userData,
+    page: () => host.webViewPage?.() ?? null,
+    devices: { list: () => devices.list(), homeName },
+    hostOps: supervisor.hostOps,
+  });
   // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
@@ -1318,6 +1324,7 @@ export async function createServices(
     personal,
     pluginInstaller,
     panelMounts,
+    logs: { passes: logPasses, devices: logDevices },
     projectSetups,
     projectChanges,
   });
@@ -1739,7 +1746,8 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
-    logLinks: new LogLinkStore(paths.userData),
+    logLinks,
+    logPasses,
     commandRelay: new CommandRelay(),
     secrets,
     secretBrings,

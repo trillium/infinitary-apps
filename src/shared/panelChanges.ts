@@ -201,6 +201,7 @@ export const PANEL_CHANGES = {
   "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
   "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
   "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+  "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
   "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,

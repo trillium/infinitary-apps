@@ -143,6 +143,7 @@ import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { webViewControlFor } from "./webView/start";
+import { TailnetName } from "./webView/tailnetName";
 import { WindowDoor } from "./windowDoor";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
@@ -836,8 +837,12 @@ export async function startApp(
         });
       // The web view's switch is made further down; the log page's address reads it when asked.
       let webViewSwitch: ReturnType<typeof webViewControlFor> | null = null;
+      const tailnetName = new TailnetName();
       const host = createElectronHost({
-        webViewPage: () => (webViewSwitch ? logPageAddress(webViewSwitch.state()) : null),
+        webViewPage: () => {
+          const address = webViewSwitch ? logPageAddress(webViewSwitch.state()) : null;
+          return address === null ? null : tailnetName.named(address);
+        },
         resetForController: resets.forController,
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.

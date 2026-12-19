@@ -45,7 +45,9 @@
  * (`arg` = the service's name, and its press card's are `press:<name>` or
  * `everything:<name>`, the ask number being in the card's button ids; docs/connector.md). A curated card page's note
  * opens the page with `open-card-page` and ends it with `end-card-page` (`arg` =
- * the page's id; docs/card-pages.md). `plan-queue`
+ * the page's id; docs/card-pages.md); the log's card opens it with the same
+ * `open-card-page` (`arg` = `LOG_PAGE_CARD_ARG`; docs/web-view.md, "The log
+ * page"). `plan-queue`
  * and `keep-delivery` are retired: a card saved by an earlier version may
  * still carry one, and it does nothing. An effect is
  * never declared to a body's frame, so only the captain's click on the

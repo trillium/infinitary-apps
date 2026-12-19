@@ -39,13 +39,28 @@ export async function arriveOnWords(
       message: result?.message ?? "No window is connected.",
       ...(result?.unsure ? { unknown: true } : {}),
     };
-  const screen = wordsScreenName(facts.words.screen, place);
-  const line = onWordsLine({
-    words: facts.words.words,
-    screen,
-    // i18n-exempt: activity trail words beside its sibling lines
-    done: `opened ${offer.title} on ${device.name}`,
-  });
+  // i18n-exempt: activity trail words beside its sibling lines
+  fileOnWords(host, facts, `opened ${offer.title} on ${device.name}`);
+  // i18n-exempt: an answer served to the first mate's tool, never shown
+  const note = place?.phone
+    ? `a phone opens nothing itself, so this computer's window did; they spoke from ${place.name}`
+    : place
+      ? undefined
+      : "the record keeps no screen for those words, so this computer's";
+  return { opened: true, device: device.name, ...(note ? { note } : {}) };
+}
+
+/** Files one act the captain's words opened: its operation and its Activity line. */
+export function fileOnWords(
+  host: {
+    tasks: Pick<TaskService, "capture">;
+    broadcast: (event: FmEvent) => void;
+  },
+  facts: { action: ActionName; words: WordsPassed },
+  done: string,
+): void {
+  const screen = wordsScreenName(facts.words.screen, facts.words.place);
+  const line = onWordsLine({ words: facts.words.words, screen, done });
   host.tasks.capture.fileOperation({
     id: randomUUID().slice(0, 8),
     title: line,
@@ -65,11 +80,4 @@ export async function arriveOnWords(
   });
   // Activity lists the line the app broadcasts; the operation alone is only the record.
   host.broadcast({ type: "personalized", text: line, actor: "firstmate" });
-  // i18n-exempt: an answer served to the first mate's tool, never shown
-  const note = place?.phone
-    ? `a phone opens nothing itself, so this computer's window did; they spoke from ${place.name}`
-    : place
-      ? undefined
-      : "the record keeps no screen for those words, so this computer's";
-  return { opened: true, device: device.name, ...(note ? { note } : {}) };
 }

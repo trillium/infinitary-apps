@@ -25,7 +25,12 @@ test("a point outside the frame's visible part draws no hat, and one inside draw
     const line = { fontPx: 16, inFrame: { frame, seq: 1, index: 0, scale: 1, writable: 0 } };
     const hat = {
       hatRange: { start: { character: 0 } },
-      token: { text: "word", offsets: { start: 0, end: 4 }, range: { start: { character: 0 } } },
+      token: {
+        editor: { id: "window" },
+        text: "word",
+        offsets: { start: 0, end: 4 },
+        range: { start: { character: 0 } },
+      },
       hatStyle: "default",
       grapheme: { text: "w" },
     };

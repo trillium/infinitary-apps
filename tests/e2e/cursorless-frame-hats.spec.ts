@@ -4,6 +4,7 @@ import { type ElectronApplication, expect, type Page, test } from "@playwright/t
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { HAT_COLOR_KEYS, HAT_SHAPE_KEYS, parseHatStyle } from "../../src/shared/hats";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody, cardBodyElement, cardBodySelector, frameSelectorIn, panelBody } from "./frames";
 import { launchApp } from "./launch";
@@ -198,7 +199,7 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
   }
 });
 
-test("with hats turned off a card's words wear none, and taking a word by its hat says nothing started", async () => {
+test("with hats turned off a card's words wear none, and the take command is refused with the reason", async () => {
   test.setTimeout(120_000);
   const userDataDir = scratchDir("infinitary-frame-hats-off-");
   seedCard(userDataDir);
@@ -211,9 +212,11 @@ test("with hats turned off a card's words wear none, and taking a word by its ha
     await pressWindowKey(app, "k", ["meta"]);
     await search.field.fill(TAKE[1]);
     await expect(search.row(TAKE[0])).toHaveAttribute("aria-selected", "true");
-    await pressWindowKey(app, "Enter");
-    await expect(page.locator("[data-hats-status]")).toHaveCount(0);
-    if (await search.dialog.count()) await pressWindowKey(app, "Escape");
+    await expect(search.row(TAKE[0])).toHaveAttribute("aria-disabled", "true");
+    await expect(search.row(TAKE[0]).locator("[data-command-refusal]")).toHaveText(
+      m.refuseCursorlessIsOff(),
+    );
+    await pressWindowKey(app, "Escape");
     await expect(search.dialog).toHaveCount(0);
     await expect(page.locator("[data-hats-overlay] [data-hat]")).toHaveCount(0);
   } finally {

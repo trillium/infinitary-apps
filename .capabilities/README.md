@@ -77,6 +77,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
+| [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
@@ -100,5 +101,7 @@ When the fork changes a feature, add or edit its entry in the same change. A new
 Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
 
 When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
+
+The release note a change adds is also what people read in Settings under What's in this build: `node .capabilities/contents.mjs` prints the list a build of this checkout would carry, from the entries marked kept here and the changes not named yet.
 
 The scripts' tests: `node --test .capabilities/test/*.test.mjs`.

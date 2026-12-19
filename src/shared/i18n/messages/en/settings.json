@@ -300,6 +300,15 @@
   "settingsBudgetTitle": "Spending budget for {account}",
   "settingsBudgetWeek": "Week",
   "settingsBudgetWindow": "Budget",
+  "settingsBuildContentsDescription": {
+    "plural": "count",
+    "one": "{count} change this build adds to Infinitary.",
+    "other": "{count} changes this build adds to Infinitary, newest first."
+  },
+  "settingsBuildContentsFeature": "· feature",
+  "settingsBuildContentsFix": "· fix",
+  "settingsBuildContentsImprovement": "· improvement",
+  "settingsBuildContentsTitle": "What's in this build",
   "settingsClaudePolicyAutoMode": "Auto mode",
   "settingsClaudePolicyCrew": "Claude crewmates",
   "settingsClaudePolicyCrewAuto": "They work in Claude Code's auto mode, because the policy turns off permission bypass. Claude Code's own reviewer checks each action, and an action it holds for a yes does not run.",

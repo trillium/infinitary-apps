@@ -3509,6 +3509,7 @@
     <string name="panelChangeAutomationEdit">كتابة أتمتة أو تغييرها</string>
     <string name="panelChangeAutomationPauseAll">إيقاف كل الأتمتة مؤقتًا</string>
     <string name="panelChangeAutomationState">إيقاف أتمتة مؤقتًا أو استئنافها</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
     <string name="panelChangeChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
@@ -5856,6 +5857,14 @@
     <string name="settingsBudgetTitle">ميزانية الإنفاق لحساب %1$s</string>
     <string name="settingsBudgetWeek">أسبوع</string>
     <string name="settingsBudgetWindow">الميزانية</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">الوضع التلقائي</string>
     <string name="settingsClaudePolicyCrew">أفراد الطاقم على Claude</string>
     <string name="settingsClaudePolicyCrewAuto">يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء، ولا يُنفَّذ الإجراء الذي يوقفه بانتظار الموافقة.</string>

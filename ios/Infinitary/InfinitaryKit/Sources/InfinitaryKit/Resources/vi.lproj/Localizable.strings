@@ -2683,6 +2683,7 @@
 "panelChangeAutomationEdit" = "Viết hoặc sửa một tự động hóa";
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -4382,6 +4383,10 @@
 "settingsBudgetTitle" = "Ngân sách chi tiêu cho %1$@";
 "settingsBudgetWeek" = "Tuần";
 "settingsBudgetWindow" = "Ngân sách";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "Chế độ tự động";
 "settingsClaudePolicyCrew" = "Thủy thủ Claude";
 "settingsClaudePolicyCrewAuto" = "Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.";

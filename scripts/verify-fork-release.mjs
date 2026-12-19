@@ -5,9 +5,10 @@
 // runner after pnpm install, against the packaged app.
 //
 //   verify-fork-release.mjs version <version>
-//     The version carries the fork's counter after upstream's number:
-//     X.Y.Z-fork.N or X.Y.Z-alpha.R.fork.N. A bare upstream-looking number,
-//     such as 0.8.16 or 0.8.14-alpha.113-1, is refused.
+//     The version carries the build's date and 24-hour time after upstream's
+//     number: X.Y.Z+YYYYMMDD.HHMM or X.Y.Z-alpha.R+YYYYMMDD.HHMM. A bare
+//     upstream-looking number, such as 0.8.16 or 0.8.14-alpha.113-1, and the
+//     X.Y.Z-fork.N builds were named by before are refused.
 //
 //   verify-fork-release.mjs artifact <app> --version <v> --source <sha> [--main <sha>]
 //     The packaged app is this fork's own build: its package.json version is
@@ -26,7 +27,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const FORK_VERSION =
-  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-fork|-alpha\.[1-9]\d*\.fork)\.[1-9]\d*$/;
+  /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-alpha\.[1-9]\d*)?\+\d{4}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\.([01]\d|2[0-3])[0-5]\d$/;
 const COMMIT = /^[0-9a-f]{40}$/;
 
 /** The reasons a version is not a fork's; none when it is. */
@@ -34,7 +35,7 @@ export function forkVersionProblems(version) {
   return FORK_VERSION.test(version)
     ? []
     : [
-        `${version} does not carry the fork's counter after upstream's number (X.Y.Z-fork.N or X.Y.Z-alpha.R.fork.N): a fork never releases under a number that looks like upstream's`,
+        `${version} does not carry its build's date and 24-hour time after upstream's number (X.Y.Z+YYYYMMDD.HHMM or X.Y.Z-alpha.R+YYYYMMDD.HHMM): a fork never releases under a number that looks like upstream's`,
       ];
 }
 

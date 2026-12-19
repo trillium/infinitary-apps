@@ -18,6 +18,7 @@ import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
+import { BuildContentsRow } from "./BuildContentsRow";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -729,6 +730,7 @@ export function GeneralTab() {
       <LocalSeatSection />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
         <VersionRow />
+        <BuildContentsRow />
         <UpdateChannelRow />
         {/* The first mate's computer's own update, where it answers it from here. */}
         {remote && thisMac.homeUpdates && <HomeUpdateRow mac={thisMac} />}

@@ -93,7 +93,7 @@ Every switch stops the running app, so `switch` is for one batch of work at a ti
 ### Install
 
 `install` verifies the source, copies it with `ditto` to a hidden `.Infinitary-<version>.app.incoming-<time>` in the side folder, verifies the copy, then renames it to `Infinitary-<version>.app` there (`-2`, `-3` when that name is taken) in one step, so a bundle under its own name is always complete.
-`<version>` is the full build version from the bundle's `self-map.json` (`0.8.17-fork.2`), or Info.plist's numeric one without it.
+`<version>` is the full build version from the bundle's `self-map.json` (`0.8.19+20261218.1430`), or Info.plist's numeric one without it.
 It never writes into `Infinitary.app` or the app folder and refuses to install the running bundle onto itself.
 
 ### Verify
@@ -251,7 +251,7 @@ The packaging run signs with this Mac's real material (`docs/local-code-signing.
 ### The script
 
 ```
-scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>] [--version <X.Y.Z-fork.N>]
+scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>] [--version <X.Y.Z+YYYYMMDD.HHMM>]
 ```
 
 It reads the running bundle's commit and version from `Contents/Resources/self-map.json`, makes a temporary worktree at that commit and cherry-picks each named commit onto it (`-x`, in the order given).
@@ -261,7 +261,8 @@ A commit already in the running bundle's history, or a merge commit, is refused,
 It then asks `scripts/app-switch.sh facts` (which runs `scripts/saved-data-facts.mjs`) about the result before it builds, and again about the built bundle, and goes on only for `same`.
 Any other verdict stops it with exit status 4 and says the captain must be asked: a fix that changes saved data is not built by this lane.
 
-It builds the next unused `X.Y.Z-fork.N` (one past the highest number among the running bundle and every bundle in the app and side folders with the same `X.Y.Z`; `--version` names one), with the steps in the header of `electron-builder.fork.yml` and the fork's sign hook, stopping at the first step that fails, runs `scripts/verify-fork-release.mjs artifact` on the packaged bundle, and installs it with `scripts/app-switch.sh install`.
+It names the build `X.Y.Z+YYYYMMDD.HHMM`, the running bundle's upstream version and this computer's date and 24-hour time (`docs/alpha.md`, "Fork versions"; `--version` names one), and refuses a name that would not be newer than a build of that upstream version already in the app or side folder.
+It builds it with the steps in the header of `electron-builder.fork.yml` and the fork's sign hook, stopping at the first step that fails, runs `scripts/verify-fork-release.mjs artifact` on the packaged bundle, and installs it with `scripts/app-switch.sh install`.
 If the header at the running commit no longer names the packaging step, it stops and the build is followed by hand.
 The tree's last commit is then added to the Mac's kept list under `--name`: a bundle carries the fix only when it descends from that commit, and the commit sits under `refs/hotfix/<fix>-<version>` in the checkout so the switch can read it.
 Last it prints the switch command, the `fix remove` line for a rejected proof and the `fix add` line for after the merge, each quoted to run as printed with every folder named, and exits; it never switches.
@@ -286,9 +287,10 @@ scripts/fleet-upgrade.sh <machine> [--version <fork version or commit>] [--dry-r
 `--checkout`, `--remote` and `--user` name the source checkout on each Mac (default `$HOME/infinitary-apps`), the git remote a missing commit is fetched from (default `origin`) and the ssh user; `--force` and `--wait-idle` go to `app-switch.sh switch` ("The gap between switches", "Switch" step 3).
 The rehearsal options (`--ssh`, `--tailscale`, `--build-cmd`, `--stamp-cmd`, `--go`, `--app-switch`) put stand-ins in the place of the real ones, which is how `tests/fleet-upgrade.test.ts` runs it.
 
-The target is the newest fork build any Mac of the fleet runs, read from each live bundle's `Contents/Resources/self-map.json` (its version and the commit it was built from, never Info.plist's).
+The target is the newest fork build any Mac of the fleet runs, the highest upstream version and then the latest built, read from each live bundle's `Contents/Resources/self-map.json` (its version and the commit it was built from, never Info.plist's).
 `--version` names another: a fork version a machine holds, or a commit, which takes `--as <version>` when no machine holds a bundle of it.
 A Mac already on the target is skipped.
+Every Mac that builds the target keeps its one name, so the same name is the same commit on each.
 
 On each Mac that is not, the script sends itself over ssh and runs there, in order:
 

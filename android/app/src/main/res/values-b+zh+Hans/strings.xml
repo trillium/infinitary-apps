@@ -2994,6 +2994,7 @@
     <string name="panelChangeAutomationEdit">编写或修改自动化</string>
     <string name="panelChangeAutomationPauseAll">暂停所有自动化</string>
     <string name="panelChangeAutomationState">暂停或恢复自动化</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">选择后立即转到下一张卡片</string>
     <string name="panelChangeCopyStop">停止在另一台电脑上保留副本</string>
@@ -4936,6 +4937,14 @@
     <string name="settingsBudgetTitle">%1$s 的支出预算</string>
     <string name="settingsBudgetWeek">每周</string>
     <string name="settingsBudgetWindow">预算</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">自动模式</string>
     <string name="settingsClaudePolicyCrew">Claude 船员</string>
     <string name="settingsClaudePolicyCrewAuto">由于该策略关闭了权限绕过，它们在 Claude Code 的自动模式下工作。Claude Code 自己的审查器会检查每个操作，被它扣下等待同意的操作不会运行。</string>

@@ -2683,6 +2683,7 @@
 "panelChangeAutomationEdit" = "Escribir o cambiar una automatización";
 "panelChangeAutomationPauseAll" = "Pausar todas las automatizaciones";
 "panelChangeAutomationState" = "Pausar o reanudar una automatización";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Tamaño de las tarjetas";
 "panelChangeChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
@@ -4382,6 +4383,10 @@
 "settingsBudgetTitle" = "Presupuesto de gasto de %1$@";
 "settingsBudgetWeek" = "Semana";
 "settingsBudgetWindow" = "Presupuesto";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "Modo automático";
 "settingsClaudePolicyCrew" = "Tripulantes de Claude";
 "settingsClaudePolicyCrewAuto" = "Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción, y una acción que retiene a la espera de un sí no se ejecuta.";

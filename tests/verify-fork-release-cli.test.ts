@@ -32,12 +32,12 @@ async function packedApp(version: string): Promise<string> {
 // packed fork build and leaves that folder as it was.
 describe("the fork gate's command line on a packed app", () => {
   it("reads the version from app.asar and writes nothing where it runs", async () => {
-    const app = await packedApp("0.8.17-fork.1");
+    const app = await packedApp("0.8.17+20261218.1430");
     const cwd = scratchDir("fork-gate-cwd-");
 
     const result = spawnSync(
       process.execPath,
-      [GATE, "artifact", app, "--version", "0.8.17-fork.1", "--source", SOURCE],
+      [GATE, "artifact", app, "--version", "0.8.17+20261218.1430", "--source", SOURCE],
       { cwd, encoding: "utf8" },
     );
 

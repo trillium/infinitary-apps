@@ -74,6 +74,8 @@ export type AppearanceSlice = {
    * up while it is sent (docs/card-threads.md, "A choice leaves at once").
    */
   choiceLeavesAtOnce: boolean;
+  /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
+  buildContents: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -126,6 +128,7 @@ export type AppearanceSlice = {
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
+  setBuildContents: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -160,6 +163,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
+    buildContents: appearance.buildContents ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -255,6 +259,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
+        buildContents: s.buildContents,
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -288,6 +293,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sideBySideViews: true,
     newOpensCards: true,
     choiceLeavesAtOnce: true,
+    buildContents: true,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -391,6 +397,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setChoiceLeavesAtOnce: (choiceLeavesAtOnce) => {
       set({ choiceLeavesAtOnce });
       saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
+    },
+    setBuildContents: (buildContents) => {
+      set({ buildContents });
+      saveAppearance("buildContents", { buildContents });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

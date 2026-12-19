@@ -988,10 +988,26 @@ The build that showed a given card is in that card's observations (`card_observa
 ### Fork versions
 
 A fork never releases under a number that looks like upstream's.
-A repository outside `infinitary-labs` that runs the release workflow is a fork (the resolver reads `RELEASE_REPOSITORY`, the workflow's `github.repository`), and its versions carry the fork's counter after upstream's number: a stable is `X.Y.Z-fork.N` and an alpha `X.Y.Z-alpha.R.fork.N`, both valid SemVer, with R the fork's own run number.
-N is one above the highest fork tag already on that core, so it counts the fork's releases on one upstream core and starts again at 1 when the core changes; a stable promoted from a fork alpha keeps that alpha's N. `scripts/resolve-release.sh` refuses any other number from a fork, and refuses to promote an alpha of the other kind.
-`src/shared/semver.ts` reads both shapes (`parseForkVersion`): the update reader keeps a fork stable on the stable channel and a fork alpha on the alpha channel, orders them by counter, and sorts them below upstream's own release of the same core, so an upstream number never reads as the fork's update.
-Settings → General → Version shows a fork build by its full version, so the counter and the upstream core it stands on are both read there.
+A fork's build is named by the upstream version it stands on and when it was built, as a SemVer build stamp of the date and the 24-hour time, year first: `0.8.19+20261218.1430` is upstream 0.8.19 built on December 18, 2026 at 2:30 PM, in the time of the computer that built it.
+The name holds no commit: the build's `self-map.json` carries that.
+A repository outside `infinitary-labs` that runs the release workflow is a fork (the resolver reads `RELEASE_REPOSITORY`, the workflow's `github.repository`): its stable is `X.Y.Z+YYYYMMDD.HHMM` and its alpha `X.Y.Z-alpha.R+YYYYMMDD.HHMM`, with R the fork's own run number.
+A stable promoted from a fork alpha keeps that alpha's stamp, so a repeated promotion finds the same version.
+`scripts/resolve-release.sh` refuses any other number from a fork, and refuses to promote an alpha of the other kind.
+
+SemVer gives build metadata no order, so `compareSemver` in `src/shared/semver.ts` adds one for a stamp and for nothing else: of two builds of one upstream version the later one is newer, and a stamped build is newer than the bare number it stands on, so upstream's release of that same number never reads as an update over it, and its next number does.
+`parseForkVersion` also reads the names fork builds had before they carried the time, `X.Y.Z-fork.N` and `X.Y.Z-alpha.R.fork.N`, since such builds stay installed and kept: every one is older than every stamped build of its upstream version and than upstream's own release of it.
+An app from before this naming reads a stamp as no difference, so it ranks a stamped build above its own `-fork.N` and calls two stamped builds of one upstream version equal.
+The update reader keeps a fork stable on the stable channel and a fork alpha on the alpha channel.
+Settings → General → Version shows a fork build by its full version.
+
+**What's in this build.**
+Settings → General lists, under Version, what the running build adds to the upstream version it stands on: the title of each feature, improvement and fix with the day it landed, newest first, three visible until Show more (`src/renderer/src/settings/BuildContentsRow.tsx`).
+The titles are the release notes of the fork's own changes.
+`.capabilities/contents.mjs` picks them out: a note file counts when the commit that added it is named in a ledger entry the fork still keeps, or is on the branch itself and not named yet, as a change that has just landed or a hotfix's commits are.
+A note added by an entry marked superseded, or by a catch-up with upstream, is left out, and one whose file is gone is not listed.
+`scripts/generate-self-source.mjs` writes the list as `contents` at the end of `self-map.json`, so it is read from any bundle without starting it, and the window's own program answers it (`inf:app:build-contents`): a window that controls another computer lists its own build.
+A build made where the history does not reach back to where the fork began, as in a shallow clone, carries no list, since part of it would read as all of it; that build, upstream's own and a run from source show no row.
+The row's switch is on by default and hides the list (`build-contents` in `docs/saved-data-compatibility.md`).
 
 The release's signing job also runs `scripts/verify-fork-release.mjs artifact` on the packaged app before it is verified or notarized.
 It refuses an app whose version is not the release's fork version, whose `self-map.json` names a commit other than the release's source (an upstream installer carries upstream's), or, for a release that is not a promotion, whose source does not contain the fork main commit the release was dispatched from.

@@ -3200,6 +3200,7 @@
     <string name="panelChangeAutomationEdit">Escribir o cambiar una automatización</string>
     <string name="panelChangeAutomationPauseAll">Pausar todas las automatizaciones</string>
     <string name="panelChangeAutomationState">Pausar o reanudar una automatización</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Tamaño de las tarjetas</string>
     <string name="panelChangeChoiceLeavesAtOnce">Pasar a la siguiente tarjeta en cuanto eliges</string>
     <string name="panelChangeCopyStop">Dejar de guardar una copia en otra computadora</string>
@@ -5304,6 +5305,14 @@
     <string name="settingsBudgetTitle">Presupuesto de gasto de %1$s</string>
     <string name="settingsBudgetWeek">Semana</string>
     <string name="settingsBudgetWindow">Presupuesto</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">Modo automático</string>
     <string name="settingsClaudePolicyCrew">Tripulantes de Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Trabajan en el modo automático de Claude Code, porque la política desactiva la omisión de permisos. El propio revisor de Claude Code comprueba cada acción, y una acción que retiene a la espera de un sí no se ejecuta.</string>

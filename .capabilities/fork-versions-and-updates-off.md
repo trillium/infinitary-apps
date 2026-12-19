@@ -6,7 +6,7 @@
 
 ## What
 
-A build made from the fork is versioned as <upstream>-<fork> and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
+A build made from the fork is named by the upstream version it stands on and its build time (builds-named-by-time.md) and fork releases are gated by a verify script; a fork build takes no upstream updates, and as a home it sends every computer it adds or updates its own copy, never a published release's; the fork has its own electron-builder file. A rebuild script snapshots the profile, checks its config survives and puts back only lost settings. A second script installs a new build beside the running one, verifies it and switches between the two by renaming outside the app's process tree; its rollback goes back to the bundle the last switch replaced, also when that switch failed with the new build still live, and refuses when a newer switch was cut off before it recorded a result.
 
 ## Why
 

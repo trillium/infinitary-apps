@@ -7,26 +7,35 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 const SOURCE = "a".repeat(40);
 const MAIN = "b".repeat(40);
 const good = {
-  version: "0.8.16-fork.2",
+  version: "0.8.16+20261218.1430",
   source: SOURCE,
   main: MAIN,
-  packaged: { version: "0.8.16-fork.2" },
+  packaged: { version: "0.8.16+20261218.1430" },
   selfMap: { commit: SOURCE },
   contains: () => true,
 };
 
 describe("fork release gates", () => {
   it("accepts a fork stable and a fork alpha", () => {
-    expect(forkVersionProblems("0.8.16-fork.2")).toEqual([]);
-    expect(forkVersionProblems("0.8.16-alpha.113.fork.1")).toEqual([]);
+    expect(forkVersionProblems("0.8.16+20261218.1430")).toEqual([]);
+    expect(forkVersionProblems("0.8.16-alpha.113+20261218.0005")).toEqual([]);
   });
 
-  it.each(["0.8.16", "0.8.16-alpha.113", "0.8.14-alpha.113-1", "0.8.16-fork", "0.8.16-fork.0"])(
-    "refuses the upstream-looking version %s",
-    (version) => {
-      expect(forkVersionProblems(version)).toHaveLength(1);
-    },
-  );
+  // A fork build is named by upstream's version and its own date and 24-hour time: an
+  // upstream-looking number, the older counted name and a time that cannot be are refused.
+  it.each([
+    "0.8.16",
+    "0.8.16-alpha.113",
+    "0.8.14-alpha.113-1",
+    "0.8.16-fork",
+    "0.8.16-fork.2",
+    "0.8.16-alpha.113.fork.1",
+    "0.8.16+20261318.1430",
+    "0.8.16+20261218.2430",
+    "0.8.16+20261218.1430.4df0843cc",
+  ])("refuses the version %s", (version) => {
+    expect(forkVersionProblems(version)).toHaveLength(1);
+  });
 
   it("passes a fork's own build of its source", () => {
     expect(forkArtifactProblems(good)).toEqual([]);
@@ -61,9 +70,14 @@ describe("the fork gate on an app.asar it cannot read", () => {
     mkdirSync(resources, { recursive: true });
     writeFileSync(join(resources, "app.asar"), "not an archive");
 
-    const problems = run(["artifact", app, "--version", "0.8.17-fork.1", "--source", SOURCE]).join(
-      "\n",
-    );
+    const problems = run([
+      "artifact",
+      app,
+      "--version",
+      "0.8.17+20261218.1430",
+      "--source",
+      SOURCE,
+    ]).join("\n");
 
     expect(problems).toMatch(/packaged app's version is unreadable/);
     expect(problems).toMatch(/package\.json could not be read from app\.asar: \S/);

@@ -50,6 +50,8 @@ export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** The list of what a build adds, in the look (`build-contents.md`). */
+export const BUILD_CONTENTS = contractChange("build-contents");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

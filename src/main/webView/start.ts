@@ -7,6 +7,7 @@ import { readHostLog } from "@core/logLinks/hostLog";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
+import { ownBuildContents } from "../buildContents";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
@@ -58,6 +59,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
       return { ok: true };
     },
     "inf:update:unsent": none({ ok: true }),
+    "inf:app:build-contents": () => ownBuildContents(),
     "inf:keyboard:keymap": () => shell.keymap.current(),
     "inf:keyboard:reminders": () => keyReminders.current(),
     "inf:keyboard:panels": (args) => shell.keymap.setPanels(args[0] as never),

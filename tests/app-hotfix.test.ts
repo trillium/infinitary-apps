@@ -131,7 +131,7 @@ function world() {
   mkdirSync(w.side, { recursive: true });
   mkdirSync(w.data, { recursive: true });
   makeBundle(join(w.apps, "Infinitary.app"), "0.8.18-fork.5", base);
-  makeBundle(join(w.side, "Infinitary-0.8.18-fork.7.app"), "0.8.18-fork.7", base);
+  makeBundle(join(w.side, "Infinitary-0.8.18+20261218.0900.app"), "0.8.18+20261218.0900", base);
   makeBundle(join(root, "template.app"), "x", base);
   // The real install, with the signature checks stood in for.
   // The tool folder has a space in its name, as a crewmate's working copy under Application Support does.
@@ -144,10 +144,21 @@ function world() {
     join(root, "build.sh"),
     `touch "${w.marker}"; mkdir -p dist/mac-universal; cp -R "${join(root, "template.app")}" dist/mac-universal/Infinitary.app; printf '{"version":"%s","commit":"%s"}' "$HOTFIX_VERSION" "$HOTFIX_COMMIT" > dist/mac-universal/Infinitary.app/Contents/Resources/self-map.json`,
   );
+  // The computer's clock stands at 2:30 PM for the one question the script asks it.
+  mkdirSync(join(root, "clock"));
+  sh(
+    join(root, "clock/date"),
+    `[ "$*" = "+%Y%m%d.%H%M" ] && echo "\${AT:-20261218.1430}" || exec /bin/date "$@"`,
+  );
   return w;
 }
 
-function hotfix(w: ReturnType<typeof world>, commits: string[], extra: string[] = []) {
+function hotfix(
+  w: ReturnType<typeof world>,
+  commits: string[],
+  extra: string[] = [],
+  env: Record<string, string> = {},
+) {
   return spawnSync(
     script,
     [
@@ -170,25 +181,35 @@ function hotfix(w: ReturnType<typeof world>, commits: string[], extra: string[] 
       "true",
       ...extra,
     ],
-    { encoding: "utf8", env: { ...GIT_ENV, HOME: w.root }, timeout: 45_000, killSignal: "SIGKILL" },
+    {
+      encoding: "utf8",
+      env: {
+        ...GIT_ENV,
+        HOME: w.root,
+        PATH: `${join(w.root, "clock")}:${process.env.PATH}`,
+        ...env,
+      },
+      timeout: 45_000,
+      killSignal: "SIGKILL",
+    },
   );
 }
 
 describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
-  it("builds the running commit plus the fix, installs it beside as the next unused version, keeps the fix and never switches", () => {
+  it("builds the running commit plus the fix, installs it beside named by its date and time, keeps the fix and never switches", () => {
     const w = world();
     const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
     w.edit("later main work", "app.txt", "ONE\ntwo\nthree\n"); // main has moved on; the build must not carry it
     const r = hotfix(w, [fix]);
     expect(r.status, r.stderr + r.stdout).toBe(0);
 
-    // fork.5 runs and fork.7 is already installed beside it, so the next unused number is 8.
-    const installed = join(w.side, "Infinitary-0.8.18-fork.8.app");
+    // fork.5, named before names carried the time, runs; the build takes its upstream version.
+    const installed = join(w.side, "Infinitary-0.8.18+20261218.1430.app");
     expect(existsSync(installed)).toBe(true);
     const map = JSON.parse(
       readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8"),
     );
-    expect(map.version).toBe("0.8.18-fork.8");
+    expect(map.version).toBe("0.8.18+20261218.1430");
     // The built commit is the running commit plus the fix, not main.
     expect(git(w.repo, "rev-parse", `${map.commit}^`)).toBe(w.base);
     expect(git(w.repo, "show", `${map.commit}:app.txt`)).toBe("one\ntwo\nthree fixed");
@@ -204,10 +225,24 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
 
     // It prints the switch with all four flags and runs nothing.
     expect(r.stdout).toMatch(
-      /switch \S*Infinitary-0\.8\.18-fork\.8\.app --detach --wait-idle \d+ --wait-hold --force/,
+      /switch \S*Infinitary-0\.8\.18\+20261218\.1430\.app --detach --wait-idle \d+ --wait-hold --force/,
     );
     // The temporary worktree is gone.
     expect(readdirSync(join(w.data, "work/hotfix"))).toEqual([]);
+  });
+
+  it("refuses a name that would not read as newer than a build already there", () => {
+    const w = world();
+    const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
+    for (const at of ["20261218.0900", "20261217.2300"]) {
+      const r = hotfix(w, [fix], [], { AT: at });
+      expect(r.status).toBe(1);
+      expect(r.stderr).toContain(`0.8.18+${at} would not be newer than 0.8.18+20261218.0900`);
+    }
+    const old = hotfix(w, [fix], ["--version", "0.8.18-fork.8"]);
+    expect(old.status).toBe(2);
+    expect(old.stderr).toContain("--version needs X.Y.Z+YYYYMMDD.HHMM");
+    expect(existsSync(w.marker)).toBe(false);
   });
 
   it("stops at a commit that does not apply cleanly, naming its files, and builds nothing", () => {
@@ -219,7 +254,7 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     expect(r.stderr).toContain(b);
     expect(r.stderr).toContain("app.txt");
     expect(existsSync(w.marker)).toBe(false);
-    expect(readdirSync(w.side)).toEqual(["Infinitary-0.8.18-fork.7.app"]);
+    expect(readdirSync(w.side)).toEqual(["Infinitary-0.8.18+20261218.0900.app"]);
   });
 
   it("stops before building when the fix changes the saved data, and says the captain must be asked", () => {
@@ -280,7 +315,7 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     );
     expect(r.status, r.stderr + r.stdout).toBe(1);
     expect(r.stderr).toContain("the build failed");
-    expect(readdirSync(w.side)).toEqual(["Infinitary-0.8.18-fork.7.app"]);
+    expect(readdirSync(w.side)).toEqual(["Infinitary-0.8.18+20261218.0900.app"]);
     expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
   });
 

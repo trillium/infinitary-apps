@@ -504,6 +504,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## What's in this build
+
+Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
+The appearance it hands a view carries `buildContents` only for a view whose hello lists the `build-contents` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A build's name is no saved format: profiles are told apart by their migration and format counts and builds by their commit, so a build named by its time opens what one named `-fork.N` saved, and that one opens it again.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

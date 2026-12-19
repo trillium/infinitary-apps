@@ -208,6 +208,13 @@ export const appearanceSchema = z.strictObject({
    */
   choiceLeavesAtOnce: z.boolean().optional(),
   /**
+   * Whether Settings lists what this build adds to the upstream version it
+   * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  buildContents: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

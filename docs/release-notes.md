@@ -290,6 +290,7 @@ The captain's FI3-932 plan, direction B: a note the app showed can be read again
   Show more reveals every remaining note, still newest first, and moves focus to the first newly revealed row.
   This limits only the initial display; the saved list stays complete.
   The list is one Tab stop that ↑, ↓, Home and End move through; Enter or a click goes home and opens that version's note through the door.
+  A fork's build lists what it adds to upstream in the row under it (`docs/alpha.md`, "Fork versions").
 - **The first mate.**
   The asked catalog action `show-whats-new` takes the same door, with an optional `version` read from `app_state` (`docs/orchestrator-contract.md`); it needs no card id, makes no card and leaves one feed line.
 

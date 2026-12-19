@@ -375,16 +375,18 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("installs v2 whole beside v1 under its own name and never writes into Infinitary.app", () => {
     const w = world();
     const src = join(w.root, "dist/Infinitary.app");
-    makeBundle(src, "0.8.17-fork.2");
+    makeBundle(src, "0.8.17+20261218.1430");
     const before = treeDigest(join(w.apps, "Infinitary.app"));
 
     const r = sh(w, ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])]);
 
     expect(r.status, r.stderr + r.stdout).toBe(0);
     expect(bundlesIn(w.apps)).toEqual(["Infinitary.app"]);
-    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17-fork.2.app"]);
+    expect(bundlesIn(w.side)).toEqual(["Infinitary-0.8.17+20261218.1430.app"]);
     expect(treeDigest(join(w.apps, "Infinitary.app"))).toBe(before);
-    expect(marker(join(w.side, "Infinitary-0.8.17-fork.2.app"))).toBe("0.8.17-fork.2");
+    expect(marker(join(w.side, "Infinitary-0.8.17+20261218.1430.app"))).toBe(
+      "0.8.17+20261218.1430",
+    );
     expect(r.stdout).toContain("saved data: no change");
     // The hidden staging copy became the bundle by one rename: no .incoming folder remains.
     expect(readdirSync(w.side).filter((n) => n.includes("incoming"))).toEqual([]);
@@ -393,13 +395,13 @@ describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("gives a second build of the same version its own name instead of overwriting", () => {
     const w = world();
     const src = join(w.root, "dist/Infinitary.app");
-    makeBundle(src, "0.8.17-fork.2");
+    makeBundle(src, "0.8.17+20261218.1430");
     const args = ["install", src, ...options(w, ["--facts", factsFile("same", "no change")])];
     expect(sh(w, args).status).toBe(0);
     expect(sh(w, args).status).toBe(0);
     expect(bundlesIn(w.side)).toEqual([
-      "Infinitary-0.8.17-fork.2-2.app",
-      "Infinitary-0.8.17-fork.2.app",
+      "Infinitary-0.8.17+20261218.1430-2.app",
+      "Infinitary-0.8.17+20261218.1430.app",
     ]);
   });
 

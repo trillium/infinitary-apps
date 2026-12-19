@@ -3097,6 +3097,7 @@
     <string name="panelChangeAutomationEdit">Write or change an automation</string>
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Card size</string>
     <string name="panelChangeChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
@@ -5120,6 +5121,14 @@
     <string name="settingsBudgetTitle">Spending budget for %1$s</string>
     <string name="settingsBudgetWeek">Week</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">Auto mode</string>
     <string name="settingsClaudePolicyCrew">Claude crewmates</string>
     <string name="settingsClaudePolicyCrewAuto">They work in Claude Code\'s auto mode, because the policy turns off permission bypass. Claude Code\'s own reviewer checks each action, and an action it holds for a yes does not run.</string>

@@ -181,13 +181,13 @@ abs() { # an existing directory's physical path, without a trailing slash
 }
 
 # The bundle's own version: the fork build's self-map names the full one
-# (0.8.17-fork.2); a bundle without it has only Info.plist's numeric core.
+# (0.8.19+20261218.1430); a bundle without it has only Info.plist's numeric core.
 bundle_version() {
   local v=""
   [[ -f "$1/Contents/Resources/self-map.json" ]] && v="$(plist_get "$1/Contents/Resources/self-map.json" version)"
   [[ -n "$v" ]] || v="$(plist_get "$1/Contents/Info.plist" CFBundleShortVersionString)"
   [[ -n "$v" ]] || v="unknown"
-  echo "$v" | tr -c 'A-Za-z0-9._\n-' '_'
+  echo "$v" | tr -c 'A-Za-z0-9._+\n-' '_'
 }
 
 bundle_exe() { plist_get "$1/Contents/Info.plist" CFBundleExecutable; }

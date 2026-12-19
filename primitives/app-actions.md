@@ -14,7 +14,8 @@ Presentation preferences (theme, size, wash, default card size, rails and panels
 Add a catalog line when a new feature has a setting or an act either actor may run; claim each field of a claimed request object with `fields`, or name it in `ACTION_FIELD_EXCEPTIONS` with its ground.
 Do not add a private IPC setter, a panel-only write path, or a first mate tool that writes one setting: that is the parallel system the catalog replaced, and the parity check refuses it.
 Do not keep a presentation preference in `localStorage` or the shell store alone: presentation preferences live in the core (`src/shared/preferences.ts`), never in `localStorage` or the shell store alone.
-Conversation, card clicks, sign-in interaction and a crewmate's own work are not settings; a consent or destructive button is a line that runs on the captain's words (see "Your words"). The rest stay outside the table as named `ACTION_EXCEPTIONS` in `src/shared/actionCoverage.ts` (see "What stays outside the catalog").
+Conversation, card clicks, sign-in interaction and a crewmate's own work are not settings; a consent or destructive button is a line that runs on the captain's words (see "Your words").
+The rest stay outside the table as named `ACTION_EXCEPTIONS` in `src/shared/actionCoverage.ts` (see "What stays outside the catalog").
 Task, card and panel-removal abilities keep their own execution paths ([tasks.md](tasks.md), [cards-and-consent.md](cards-and-consent.md), [panels.md](panels.md)).
 Panels and plugins gain no change ability through the catalog.
 A panel reads a line only through its panel value (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`, served as `settings.current`, [live-reads.md](live-reads.md)); a new line names its panel value or a ground for having none, or the catalog does not compile.

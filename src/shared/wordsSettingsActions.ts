@@ -75,9 +75,9 @@ const argAt = (value: Record<string, unknown>, index: number): unknown =>
 
 /** The only acts on a client's answer page the first mate runs: ending it, since making or copying one puts its key in a message. */
 function answerLinkRefusal(args: readonly unknown[]): string | null {
-  return args[1] === "remove"
-    ? null
-    : "A client's answer link carries its key in its address, which never passes through a message: make or copy it in Settings → Integrations. Only remove runs on words.";
+  if (args[1] === "remove") return null;
+  // i18n-exempt: a refusal served to the first mate, a model, never shown
+  return "A client's answer link carries its key in its address, which never passes through a message: make or copy it in Settings → Integrations. Only remove runs on words.";
 }
 
 // i18n-exempt: served to the first mate, a model, never shown

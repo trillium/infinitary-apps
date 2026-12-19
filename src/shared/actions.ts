@@ -49,7 +49,6 @@ import {
 } from "./integrations";
 import { type CoreInvokeChannel, invokeContract } from "./ipc";
 import { keptFilesLines } from "./keptFilesActions";
-import { wordsSettingsLines } from "./wordsSettingsActions";
 import type { KeptJobsView } from "./keptJobs";
 import {
   type KnowledgeDirectionChanged,
@@ -92,6 +91,7 @@ import { themeLines } from "./themeActions";
 import { withOptional } from "./withOptional";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
+import { wordsSettingsLines } from "./wordsSettingsActions";
 import { signInsUnansweredInEnglish, workSetupWordsInEnglish } from "./workSetupWords";
 
 /**

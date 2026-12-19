@@ -27,9 +27,9 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "f86648d46ab1ae60"
+    "2ce2a60cbf4c19ef"
   "#shortcuts-and-siri":
-    "31142f48722d4659"
+    "433e58fd1774c87e"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -184,8 +184,8 @@ Quand vous quittez ou oubliez l’ordinateur affiché, le widget se vide et vous
 
 ## Lire une carte à voix haute {#read-a-card-aloud}
 
-Activez **Lire les cartes à voix haute** dans les réglages du téléphone pour écouter une carte au lieu de la lire.
-Le réglage est d’abord désactivé, et tant qu’il l’est, rien de ceci n’apparaît.
+**Lire les cartes à voix haute** est activé par défaut, pour écouter une carte au lieu de la lire. Désactivez-le dans les réglages du téléphone si vous préférez.
+Tant qu’il est désactivé, rien de ceci n’apparaît.
 
 - Un bouton haut-parleur sur chaque carte, ou `⌥⌘S` avec un clavier, lit la carte avec la voix de votre téléphone : son titre, puis son corps tel qu’il est dessiné, puis ses choix, en nommant celui par défaut.
 - Une barre sous la carte montre la ligne, Pause ou Lecture, Arrêter, la ligne précédente et la suivante, et la vitesse. Pendant la lecture, touchez un paragraphe du corps pour y sauter.
@@ -207,7 +207,7 @@ Infinitary ajoute quatre actions à l’app Raccourcis, que vous pouvez aussi la
   Si votre ordinateur est hors de portée, elle répond avec ce qu’Infinitary a vu en dernier, et quand.
   Dans un raccourci, elle transmet les nombres et les cartes en attente à l’action suivante.
 - **Ouvrir une carte en attente** ouvre Infinitary sur la première carte en attente, ou sur celle que vous choisissez.
-- **Lire ma carte** ouvre la première carte en attente et la lit à voix haute. Elle demande que **Lire les cartes à voix haute** soit activé dans les Réglages du téléphone.
+- **Lire ma carte** ouvre la première carte en attente et la lit à voix haute. Elle fonctionne tant que **Lire les cartes à voix haute** n’est pas désactivé dans les Réglages du téléphone.
 
 Quand votre téléphone est verrouillé, chaque action demande d’abord Face ID ou votre code.
 Aucune action ne répond à une carte ni ne change votre travail.

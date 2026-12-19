@@ -8,9 +8,10 @@ import SwiftUI
 /// app's one sound with `CardSound`: a clip or demo stops it, and it stops a clip.
 @MainActor @Observable final class CardReader: NSObject {
     static let shared = CardReader()
-    /// Settings' Read cards aloud switch, this device's own, off at first.
+    /// Settings' Read cards aloud switch, this device's own, on until a person turns it off. A key never set reads as on,
+    /// so the Siri path and the `@AppStorage` rows agree.
     static let enabledKey = "phone.readCardsAloud"
-    static var enabled: Bool { UserDefaults.standard.bool(forKey: enabledKey) }
+    static var enabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
     /// The reading's own id for words that belong to no card, such as a first mate reply.
     static let messageID = "message"
 
@@ -269,7 +270,7 @@ struct ReadAloudButton: View {
     let lines: [String]
     var card: String = CardReader.messageID
     var identifier = "read-aloud-message"
-    @AppStorage(CardReader.enabledKey) private var enabled = false
+    @AppStorage(CardReader.enabledKey) private var enabled = true
 
     var body: some View {
         if enabled && !lines.isEmpty {

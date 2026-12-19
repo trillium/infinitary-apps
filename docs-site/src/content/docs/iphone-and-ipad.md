@@ -145,8 +145,8 @@ When you leave or forget the computer shown, the widget clears and asks you to o
 
 ## Read a card aloud
 
-Turn on **Read cards aloud** in the phone's Settings to hear a card instead of reading it.
-It starts off, and while it is off none of this appears.
+**Read cards aloud** is on by default, so you can hear a card instead of reading it. Turn it off in the phone's Settings if you would rather not.
+While it is off, none of this appears.
 
 - A speaker button on each card, or `⌥⌘S` with a keyboard, reads the card in your phone's own voice: its title, then its body as drawn, then its choices, naming the default.
 - A strip under the card shows the line, Pause or Play, Stop, the previous and next line and the speed. While it reads, tap a paragraph in the body to jump there.
@@ -169,7 +169,7 @@ Infinitary adds four actions to the Shortcuts app, which you can also run from S
   If your computer is out of reach, it answers with what Infinitary last saw and when.
   In a shortcut, it hands the counts and the waiting cards to the next action.
 - **Open a waiting card** opens Infinitary on the first waiting card, or on one you pick.
-- **Read my card** opens the first waiting card and reads it aloud, once **Read cards aloud** is on in the phone's Settings.
+- **Read my card** opens the first waiting card and reads it aloud, unless **Read cards aloud** is turned off in the phone's Settings.
 
 When your phone is locked, each action asks for Face ID or your passcode first.
 No action answers a card or changes your work.

@@ -98,7 +98,8 @@
     "iphone": 84495
   },
   "screens": {
-    "iphone": 75000
+    "iphone": 180000,
+    "ipad": 210000
   },
   "cards-run": {
     "iphone": 80941

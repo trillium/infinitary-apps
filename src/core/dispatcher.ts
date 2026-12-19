@@ -1404,6 +1404,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.store.setZoomOn(on);
       return { on: services.connector.store.zoomOn() };
     },
+    "inf:connector:screens:get": () => ({ on: services.connector.store.screensOn() }),
+    "inf:connector:screens:set": (on) => {
+      services.connector.store.setScreensOn(on);
+      return { on: services.connector.store.screensOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),

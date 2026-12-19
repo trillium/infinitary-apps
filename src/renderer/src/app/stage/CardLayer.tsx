@@ -1,9 +1,6 @@
 import { cardCornerOf } from "@shared/cardLeave";
-import { placeKey } from "@shared/cardNotes";
-import { isDrawingSource, withDrawingFaces } from "@shared/cardPictures";
 import { type Card, cardTakesReplies } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import type { FramePicture } from "@shared/plugins/bridge";
 import type { DefaultCardSize } from "@shared/preferences";
 import {
   type CSSProperties,
@@ -14,9 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
-import { CardPictureViewer } from "../../cards/CardPictureViewer";
 import { closeCardFind, openCardFind, useCardFind, useCardFindStage } from "../../cards/cardFind";
 import { CARD_DRAG_MIN, CARD_SIZES, cardPlacement, shownCardSize } from "../../cards/cardGeometry";
 import {
@@ -28,11 +23,8 @@ import {
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
-import { ExpandedPart } from "../../cards/ExpandedPart";
 import { ExpandPartContext } from "../../cards/expandPart";
 import { usePastCard } from "../../cards/PastCard";
-import type { ExpandRequest } from "../../cards/PrototypeBody";
-import { setDemoSounding, stopAnyCardSound } from "../../cards/playingSound";
 import { StageEntry, scrollCardBody } from "../../cards/SurfaceReveal";
 import {
   markStage,
@@ -62,9 +54,6 @@ import { CardStack } from "../../design";
 import { type CardFind, CardFindContext } from "../../design/cards/CardFind";
 import { type CardSize, CardSizeContext } from "../../design/cards/CardSize";
 import { CardPeeks, type CardViewSwitch } from "../../design/cards/CardStack";
-import { cardFace } from "../../design/cards/drawingFaces";
-import { LogReader, type ViewerLog } from "../../design/cards/LogReader";
-import type { ViewerDemo } from "../../design/cards/PictureViewer";
 import { CARD_MAX_HEIGHT } from "../../design/cards/ResponseCard";
 import { focusWithRing } from "../../design/focus";
 import { isCardOverlayPage } from "../../overlay/overlayPage";
@@ -72,7 +61,7 @@ import {
   FRAME_WATCHDOG_INTERVAL_MS,
   FRAME_WATCHDOG_MISSES,
 } from "../../plugins/frames/frameController";
-import { giveFocusBack, takeFocusFromFrame } from "../../plugins/frames/frameFocus";
+import { takeFocusFromFrame } from "../../plugins/frames/frameFocus";
 import { ConversationCard } from "../ConversationCard";
 import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
@@ -107,6 +96,7 @@ import { useAtRest } from "./atRest";
 import { CardEdges, FocusEdge, FoldedRailTabs } from "./CardEdges";
 import { CardList } from "./CardList";
 import { listOrder, steppedRow } from "./cardListGroups";
+import { useCardViewers } from "./cardViewers";
 import { COLUMN_ATTRIBUTE, lastColumn } from "./columnFocus";
 import { EntrySurface } from "./EntrySurface";
 import {
@@ -122,6 +112,7 @@ import { entryCrewmateWorking, entryWorking } from "./entryWorking";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
+import { useShownCardView } from "./useShownCardView";
 import {
   CARD_COLUMN,
   CONVERSATION_COLUMN,
@@ -308,11 +299,6 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // while Keep cards maximized is on: every entry comes forward maximized.
   const opensMaximized = defaultCardSize === "maximized" || (keepCardsMaximized && cardsMaximized);
   const dragCard = useShellStore((s) => s.dragCard);
-  // The picture viewer (card pictures, phase 3) belongs to the card that
-  // opened it: renderer-only, and gone with that card from the stage.
-  const [viewer, setViewer] = useState<OpenPictures | null>(null);
-  // A part of the shown card's body full screen (docs/card-authoring.md, "A part full screen").
-  const [expanded, setExpanded] = useState<OpenPart | null>(null);
 
   const records = useShellStore((s) => s.records);
   const closeRecord = useShellStore((s) => s.closeRecord);
@@ -1016,15 +1002,6 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     useShellStore.setState({ cardFocusTarget: null });
   }, [cardFocusTarget, cardFocusRequest, stage.revealed, cardId]);
 
-  const viewing = viewer !== null && viewer.cardId === cardId ? viewer : null;
-  useEffect(() => {
-    if (viewer && viewer.cardId !== cardId) setViewer(null);
-  }, [viewer, cardId]);
-  const expanding = expanded !== null && expanded.cardId === cardId ? expanded : null;
-  useEffect(() => {
-    if (expanded && expanded.cardId !== cardId) setExpanded(null);
-  }, [expanded, cardId]);
-
   // The arrows and the close, lent to the window's card commands (../cardStage).
   const lentStage = useRef<CardStage | null>(null);
   useLayoutEffect(() => lendCardStage(() => lentStage.current), []);
@@ -1053,8 +1030,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // entry stays mounted, its body, answers and reply with it; only its room
   // changes, at once, and the reading place in its body holds.
   const sizeFocus = useRef(false);
+  const placeHold = useRef<(() => void) | null>(null);
   const sizeAnchor = useRef<{ body: HTMLElement; anchor: ReadingAnchor } | null>(null);
-  const toggleSize = (byKey = false) => {
+  // A program's ask (`asked`) sizes this visit alone, and may name the place its body ends at.
+  const toggleSize = (byKey = false, asked?: { place: number | undefined }) => {
     if (!cardId) return;
     const body = shellRef.current?.querySelector<HTMLElement>(
       ':scope > [data-stage-entry="shown"] [data-card-body]',
@@ -1062,11 +1041,14 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     sizeAnchor.current = body
       ? {
           body,
-          anchor: readingAnchor({
-            top: body.scrollTop,
-            height: body.clientHeight,
-            scrollHeight: body.scrollHeight,
-          }),
+          anchor:
+            asked?.place !== undefined
+              ? { at: "place", place: asked.place }
+              : readingAnchor({
+                  top: body.scrollTop,
+                  height: body.clientHeight,
+                  scrollHeight: body.scrollHeight,
+                }),
         }
       : null;
     sizeFocus.current = byKey;
@@ -1081,7 +1063,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           },
     });
     // Every card follows this one from now on, until the next maximize or restore.
-    if (keepCardsMaximized) setCardsMaximized(!maximized);
+    if (keepCardsMaximized && !asked) setCardsMaximized(!maximized);
   };
   const sized = useRef(maximized);
   // The drawing a size changes in moves at once: the stage's lift does not ease it.
@@ -1091,7 +1073,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     sized.current = maximized;
     const held = sizeAnchor.current;
     sizeAnchor.current = null;
-    const release = held?.body.isConnected ? holdReadingAnchor(held.body, held.anchor) : undefined;
+    placeHold.current?.();
+    placeHold.current = held?.body.isConnected ? holdReadingAnchor(held.body, held.anchor) : null;
     // From a key, focus goes to the size control, as a click leaves it there.
     if (sizeFocus.current) {
       sizeFocus.current = false;
@@ -1104,7 +1087,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     const frame = requestAnimationFrame(() => redraw((n) => n + 1));
     return () => {
       cancelAnimationFrame(frame);
-      release?.();
+      placeHold.current?.();
     };
   }, [maximized]);
   // The shown entry's one way aside, for its corner and for the commands:
@@ -1172,6 +1155,29 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       useShellStore.setState({ cardColumnShift: cardShift });
   }, [cardShift]);
 
+  // A held record or past card reads its title rather than carrying it on the stack entry.
+  const shownTitle = (recordTitle?: string) =>
+    card?.recordTaskId
+      ? (recordTitle ?? m.shellCardTaskRecord())
+      : pastRead?.state === "ready"
+        ? pastRead.card.title
+        : card?.title;
+  const { openPart, openPictures, viewers, ...opened } = useCardViewers(
+    card && cardId,
+    theme,
+    shownTitle,
+  );
+  useShownCardView({
+    shell: shellRef,
+    cardId: stage.revealed && !listing && card && !isHeldEntry(card) ? cardId : undefined,
+    maximized,
+    viewers: { ...opened, openPictures },
+    hold: placeHold,
+    resize: (to, place) => {
+      if (to !== maximized) toggleSize(false, { place });
+    },
+  });
+
   // The drawing a stack that just emptied is still dropping away, if any.
   const exit = card ? undefined : stage.outgoing?.view;
   const layerCard = card ?? exit?.entry;
@@ -1191,48 +1197,6 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       ? actOnCard(cardId, actionId, source, value, collect, mounted, input)
       : Promise.resolve();
 
-  // A held record or past card reads its title rather than carrying it on the stack entry.
-  const shownTitle = (recordTitle?: string) =>
-    card?.recordTaskId
-      ? (recordTitle ?? m.shellCardTaskRecord())
-      : pastRead?.state === "ready"
-        ? pastRead.card.title
-        : card?.title;
-  const openPart = (open: ExpandRequest, opener: HTMLIFrameElement | null) => {
-    if (!card || !cardId) return;
-    setExpanded({ cardId, title: shownTitle() ?? "", ...open, opener });
-  };
-  const openPictures = (
-    {
-      cardId: noteCardId,
-      ...set
-    }: {
-      index: number;
-      pictures: FramePicture[];
-      demo?: ViewerDemo;
-      log?: ViewerLog;
-      cardId?: string | undefined;
-      mark?: PictureMark | undefined;
-    },
-    opener: HTMLElement | null,
-    recordTitle?: string,
-  ) => {
-    const title = shownTitle(recordTitle);
-    if (!card || !cardId) return;
-    if (!set.pictures.some((picture) => isDrawingSource(picture.src))) {
-      setViewer({ cardId, title: title ?? "", ...set, noteCardId, opener });
-      return;
-    }
-    // A diagram takes the card's typefaces inside it before it opens (INF-3107).
-    void Promise.all(
-      set.pictures.map(async (picture) => ({
-        ...picture,
-        src: await withDrawingFaces(picture.src, cardFace),
-      })),
-    ).then((pictures) =>
-      setViewer({ cardId, title: title ?? "", ...set, pictures, noteCardId, opener }),
-    );
-  };
   // Paging remembers which way the arrow went, for the slide (../../cards/stageMoves),
   // and the page number slides the same way, going round included (INF-4541).
   const page = (dir: 1 | -1) => {
@@ -1725,70 +1689,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           </CardSizeContext.Provider>
         </div>
       )}
-      {viewing?.log && (
-        <LogReader
-          title={viewing.title}
-          log={viewing.log}
-          onClose={() => {
-            setViewer(null);
-            giveFocusBack(viewing.opener);
-          }}
-        />
-      )}
-      {expanding && (
-        <ExpandedPart
-          title={expanding.title}
-          body={expanding.body}
-          index={expanding.index}
-          state={expanding.state}
-          theme={theme}
-          onClose={(state) => {
-            setExpanded(null);
-            // The part in the card goes where the copy was, and focus back to it.
-            expanding.handBack(state);
-            giveFocusBack(expanding.opener);
-          }}
-        />
-      )}
-      {viewing && !viewing.log && (
-        <CardPictureViewer
-          // A note's mark opens the viewer again at its own picture.
-          key={viewing.mark ? `${viewing.index}-${placeKey(viewing.mark.note.place)}` : "pictures"}
-          title={viewing.title}
-          pictures={viewing.pictures}
-          index={viewing.index}
-          demo={viewing.demo}
-          noteCardId={viewing.noteCardId}
-          lit={viewing.mark}
-          onSound={stopAnyCardSound}
-          onSounding={setDemoSounding}
-          onClose={() => {
-            setViewer(null);
-            giveFocusBack(viewing.opener);
-          }}
-        />
-      )}
+      {viewers}
     </>
   );
 }
-
-/** A part open full screen: the card it came from, the part's request, and the frame to return focus to. */
-type OpenPart = ExpandRequest & { cardId: string; title: string; opener: HTMLIFrameElement | null };
-
-/** An open picture viewer: the card it came from, its set, and the frame to return focus to. */
-type OpenPictures = {
-  cardId: string;
-  title: string;
-  index: number;
-  pictures: FramePicture[];
-  /** A demo the viewer plays over its poster, the set's one picture. */
-  demo?: ViewerDemo;
-  /** A proof log, read in the log reader instead of the viewer; the set has no pictures. */
-  log?: ViewerLog;
-  /** The card whose body the pictures are in, where a place marked in one joins its notes. */
-  noteCardId?: string | undefined;
-  /** The note whose mark the viewer opened at. */
-  mark?: PictureMark | undefined;
-  /** Where focus returns when the viewer closes: the body frame, or a record's Files thumbnail. */
-  opener: HTMLElement | null;
-};

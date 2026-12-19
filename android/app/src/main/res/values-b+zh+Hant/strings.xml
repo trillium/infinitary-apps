@@ -5001,7 +5001,7 @@
     <string name="settingsConnectorAbilityNotes">在收件匣留下備註</string>
     <string name="settingsConnectorAbilityRead">讀取你的卡片、任務和對話</string>
     <string name="settingsConnectorAbilityRun">啟動、停止和排入任務</string>
-    <string name="settingsConnectorAbilityScreens">查看每個螢幕顯示的卡片，將一張卡片調到最前，並放大或縮小視窗</string>
+    <string name="settingsConnectorAbilityScreens">查看並引導每個螢幕顯示的卡片，並放大或縮小視窗</string>
     <string name="settingsConnectorAbilityTalk">與你的大副和船員交談</string>
     <string name="settingsConnectorAnswerBase">能連到這台電腦的公開位址（如有）</string>
     <string name="settingsConnectorAnswerCopied">已複製連結</string>
@@ -5059,6 +5059,8 @@
     <string name="settingsConnectorRefused">不允許</string>
     <string name="settingsConnectorRemove">移除</string>
     <string name="settingsConnectorResume">繼續</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">已連線的服務</string>
     <string name="settingsConnectorWaiting">正在卡片上等你回答</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

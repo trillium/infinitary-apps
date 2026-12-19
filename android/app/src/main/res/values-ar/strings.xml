@@ -5921,7 +5921,7 @@
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
-    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
+    <string name="settingsConnectorAbilityScreens">رؤية البطاقة التي تعرضها كل شاشة وتغيير طريقة عرضها، وتكبير نافذة أو تصغيرها</string>
     <string name="settingsConnectorAbilityTalk">التحدث إلى مساعدك الأول وطاقمك</string>
     <string name="settingsConnectorAnswerBase">العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد</string>
     <string name="settingsConnectorAnswerCopied">تم نسخ الرابط</string>
@@ -5979,6 +5979,8 @@
     <string name="settingsConnectorRefused">غير مسموح</string>
     <string name="settingsConnectorRemove">إزالة</string>
     <string name="settingsConnectorResume">استئناف</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">الخدمات المتصلة</string>
     <string name="settingsConnectorWaiting">بانتظار ردك على بطاقته</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

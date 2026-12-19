@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "ترك ملاحظات في صندوق الوارد";
 "settingsConnectorAbilityRead" = "قراءة بطاقاتك ومهامك والمحادثة";
 "settingsConnectorAbilityRun" = "بدء المهام وإيقافها ووضعها في الطابور";
-"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها";
+"settingsConnectorAbilityScreens" = "رؤية البطاقة التي تعرضها كل شاشة وتغيير طريقة عرضها، وتكبير نافذة أو تصغيرها";
 "settingsConnectorAbilityTalk" = "التحدث إلى مساعدك الأول وطاقمك";
 "settingsConnectorAnswerBase" = "العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد";
 "settingsConnectorAnswerCopied" = "تم نسخ الرابط";
@@ -4505,6 +4505,8 @@
 "settingsConnectorRefused" = "غير مسموح";
 "settingsConnectorRemove" = "إزالة";
 "settingsConnectorResume" = "استئناف";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "الخدمات المتصلة";
 "settingsConnectorWaiting" = "بانتظار ردك على بطاقته";
 "settingsConnectorZoom" = "Let programs zoom your windows";

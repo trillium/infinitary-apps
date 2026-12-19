@@ -22,7 +22,7 @@ import {
   FSEVENTSD_RESTART_OP,
 } from "@shared/hostOps";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
-import { SCREENS } from "@shared/screens";
+import { SCREEN_VIEW, SCREENS } from "@shared/screens";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
@@ -151,6 +151,9 @@ export const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
 
 /** Which card each screen shows, and what a program asks of the screens (`screens.md`). */
 export const SCREENS_CHANGE = contractChange(SCREENS);
+
+/** How each screen views its front card, read and asked for (`screen-view.md`). */
+export const SCREEN_VIEW_CHANGE = contractChange(SCREEN_VIEW);
 
 /** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
 export const SCREENS_ABILITY_UNREAD = "screensAbility";

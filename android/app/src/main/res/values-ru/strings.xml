@@ -5553,7 +5553,7 @@
     <string name="settingsConnectorAbilityNotes">Оставлять заметки во входящих</string>
     <string name="settingsConnectorAbilityRead">Читать ваши карточки, задачи и разговор</string>
     <string name="settingsConnectorAbilityRun">Запускать, останавливать и ставить в очередь задачи</string>
-    <string name="settingsConnectorAbilityScreens">Видеть, какую карточку показывает каждый экран, выводить карточку вперёд и увеличивать или уменьшать окно</string>
+    <string name="settingsConnectorAbilityScreens">Видеть, как каждый экран показывает карточку, менять это и увеличивать или уменьшать окно</string>
     <string name="settingsConnectorAbilityTalk">Говорить с вашим старпомом и экипажем</string>
     <string name="settingsConnectorAnswerBase">Публичный адрес, который ведёт на этот компьютер, если он есть</string>
     <string name="settingsConnectorAnswerCopied">Ссылка скопирована</string>
@@ -5611,6 +5611,8 @@
     <string name="settingsConnectorRefused">Не разрешено</string>
     <string name="settingsConnectorRemove">Удалить</string>
     <string name="settingsConnectorResume">Продолжить</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">Подключённые программы</string>
     <string name="settingsConnectorWaiting">Ждёт вашего ответа на её карточке</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

@@ -607,6 +607,8 @@ describe("ipc contract", () => {
       "inf:connector:answer-link",
       "inf:connector:pause",
       "inf:connector:remove",
+      "inf:connector:screens:get",
+      "inf:connector:screens:set",
       "inf:connector:zoom:get",
       "inf:connector:zoom:set",
       "inf:conversation:last-turn",

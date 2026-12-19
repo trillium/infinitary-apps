@@ -4,11 +4,12 @@ import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { homeTakesChoiceAttachments } from "@shared/choiceCarried";
 import { hasSince16, readsSeenUpdate } from "@shared/contractFeatures";
 import type { ThisMac } from "@shared/devices";
-import { SCREENS } from "@shared/screens";
+import { SCREEN_VIEW, SCREENS } from "@shared/screens";
 import { CREWMATE_TAB_FILES } from "./crewmateTabFiles";
 
 const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
 const SCREENS_CHANGE = contractChange(SCREENS);
+const SCREEN_VIEW_CHANGE = contractChange(SCREEN_VIEW);
 
 /** What a view's cards ask of the first mate there, as `ThisMac` carries it (docs/view.md, "What the cards there read"). */
 export type HomeCardReads = Pick<
@@ -20,6 +21,7 @@ export type HomeCardReads = Pick<
   | "seenUpdates"
   | "cardDrafts"
   | "screens"
+  | "screenView"
   | "cardSnooze"
 >;
 
@@ -41,6 +43,7 @@ export function homeCardReads(
     ...(readsSeenUpdate(version ?? undefined, changes ?? undefined) ? { seenUpdates: true } : {}),
     ...(listsChange(changes, CARD_DRAFTS_CHANGE) ? { cardDrafts: true } : {}),
     ...(listsChange(changes, SCREENS_CHANGE) ? { screens: true } : {}),
+    ...(listsChange(changes, SCREEN_VIEW_CHANGE) ? { screenView: true } : {}),
     ...(listsChange(changes, CARD_SNOOZE) ? { cardSnooze: true } : {}),
   };
 }

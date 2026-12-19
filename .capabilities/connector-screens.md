@@ -9,13 +9,15 @@
 
 Each desktop window, iPhone and iPad tells the first mate which open card it shows in front. A connected service with the new screens ability reads every screen with its front card and choices (`screens`), and brings an open card to the front of one screen (`show_card`). `screens` takes optional arguments: `machine` keeps the screens on one computer or phone by either of its names, and `include` with `card` gives each front card's whole contents, so one call reads what one computer shows; with none it answers as before. A service's press on a card is drawn on every screen that shows it before the card leaves. Views and phones that do not list the `screens` contract change get no frame and read services without the ability.
 
+Each screen also says how it views that card: maximized or not, how far down it is, and the picture, diagram, recording, log, part or file open over it. `show_card` sets the size, the place and the picture by its number in the body, for that visit only. A switch at the top of Connected services, Let programs see and guide your screens, is on by default and, off, refuses both tools to every service. The `screen-view` contract change carries both to paired devices.
+
 ## Why
 
-A program driving the card flow, with a phone or a window as what the captain watches, needs to know what is on screen, put the next card there, and have its presses seen.
+A program driving the card flow, with a phone or a window as what the captain watches, needs to know what is on screen, put the next card there, and have its presses seen. A phone beside the person is a side viewer such a program guides, so it needs to see and set where in the card the person is.
 
 ## Where it lives
 
-src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/core/connector/screensTool.ts (the screens tool's arguments and words), src/core/connector/homeConnector.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift, tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
+src/core/devices/screens.ts, src/shared/screens.ts, src/core/connector/connectorTools.ts, src/core/connector/screensTool.ts (the screens tool's arguments and words), src/core/connector/homeConnector.ts, src/renderer/src/app/screenReport.ts, src/renderer/src/app/shownCardView.ts, src/renderer/src/app/stage/useShownCardView.ts, src/renderer/src/app/stage/cardViewers.tsx (the viewers moved out of CardLayer.tsx), src/renderer/src/cards/numberedPictures.ts, src/renderer/src/settings/ConnectorScreensRow.tsx (the switch), src/shared/plugins/framePictureScript.ts and frameScript.ts (a picture's number; both are in the frame script's pinned hash), src/renderer/src/app/stage/StackedCard.tsx, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift (the phone's report and press), ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift, ios/Infinitary/InfinitaryApp/PhoneCardViewing.swift and CardWebView.swift (how the phone views its card), ios/Infinitary/CardRuntime/cardHost.ts, tests/e2e/connector-screens.spec.ts, ios/Infinitary/InfinitaryUITests/PhoneJourney+Screens.swift, docs/screens.md, docs/connector.md
 
 ## Checked against upstream
 

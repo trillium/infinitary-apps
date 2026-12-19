@@ -86,7 +86,34 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
       members = members.slice(start, start + MAX_PICTURES);
       index -= start;
     }
-    return { index: index, pictures: members.map(describePicture) };
+    var all = numberedPictures();
+    return { index: index, pictures: members.map(function (member) { return describePicture(member, all); }) };
+  }
+  // Every picture and diagram a press opens, in the order the body draws
+  // them: a program names one by its place here (docs/screens.md, "A
+  // picture's number"), and the viewer says which of them is open.
+  function numberedPictures() {
+    var drawings = document.querySelectorAll("svg");
+    var all = bodyPictures();
+    for (var i = 0; i < drawings.length; i++) {
+      if (outermostDrawing(drawings[i]) === drawings[i] && isDiagram(drawings[i])) all.push(drawings[i]);
+    }
+    return all.sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+  }
+  function withNumber(element, described, all) {
+    var at = all.indexOf(element);
+    if (at >= 0) {
+      described.number = at + 1;
+      described.count = all.length;
+    }
+    return described;
+  }
+  function numberedSet(number) {
+    var picture = numberedPictures()[number - 1];
+    if (!picture) return null;
+    return picture.tagName === "IMG" ? pictureSet(picture) : { index: 0, pictures: [drawingPicture(picture)] };
   }
   var WHERE_MAX = ${FRAME_PICTURE_WHERE_MAX};
   function wordsOf(element) {
@@ -119,7 +146,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     }
     return nearest.slice(0, WHERE_MAX);
   }
-  function describePicture(picture) {
+  function describePicture(picture, all) {
     var described = {
       src: picture.currentSrc || picture.src,
       alt: picture.getAttribute("alt") || "",
@@ -128,7 +155,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     };
     var where = whereOf(picture);
     if (where) described.where = where;
-    return withPart(picture, described);
+    return withPart(picture, withNumber(picture, described, all));
   }
   // The set a note's mark is shown in: the picture its place names in its part.
   function partPictureSet(holder, of) {
@@ -302,12 +329,12 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
     var figure = drawing.closest("figure");
     var caption = figure ? figure.querySelector("figcaption") : null;
     var words = caption ? caption.textContent : (figure && figure.getAttribute("aria-label")) || drawing.getAttribute("aria-label") || "";
-    return withPart(drawing, {
+    return withPart(drawing, withNumber(drawing, {
       src: ${JSON.stringify(DRAWING_SOURCE_PREFIX)} + encodeURIComponent(new XMLSerializer().serializeToString(copy)),
       alt: (words || "").replace(/\\s+/g, " ").trim().slice(0, ${FRAME_PICTURE_ALT_MAX}),
       width: Math.max(1, Math.round(width)),
       height: Math.max(1, Math.round(height))
-    });
+    }, numberedPictures()));
   }
   function openDrawing(drawing) {
     post({ type: "image", index: 0, pictures: [drawingPicture(drawing)] });

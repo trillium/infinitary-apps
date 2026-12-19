@@ -26,6 +26,7 @@ public enum PhoneContract {
     public static let removalNotice = "removal-notice"
     public static let draftQuietMs = 400
     public static let screens = "screens"
+    public static let screenView = "screen-view"
     public static let pressShownMs = 700
     public static let phonePush = "phone-push"
     public static let phonePushWithdraw = "phone-push-withdraw"

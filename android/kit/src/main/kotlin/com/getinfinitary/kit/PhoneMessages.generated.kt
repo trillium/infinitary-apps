@@ -4694,6 +4694,8 @@ object PhoneMessages {
     fun `settingsConnectorRefused`(): String = PhoneWords.format("settingsConnectorRefused", listOf())
     fun `settingsConnectorRemove`(): String = PhoneWords.format("settingsConnectorRemove", listOf())
     fun `settingsConnectorResume`(): String = PhoneWords.format("settingsConnectorResume", listOf())
+    fun `settingsConnectorScreens`(): String = PhoneWords.format("settingsConnectorScreens", listOf())
+    fun `settingsConnectorScreensNote`(): String = PhoneWords.format("settingsConnectorScreensNote", listOf())
     fun `settingsConnectorTitle`(): String = PhoneWords.format("settingsConnectorTitle", listOf())
     fun `settingsConnectorWaiting`(): String = PhoneWords.format("settingsConnectorWaiting", listOf())
     fun `settingsConnectorZoom`(): String = PhoneWords.format("settingsConnectorZoom", listOf())

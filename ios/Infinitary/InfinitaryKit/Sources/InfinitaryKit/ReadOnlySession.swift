@@ -151,6 +151,7 @@ import Observation
     /// this screen: a card brought to the front, a press drawn before the card leaves (docs/screens.md).
     @ObservationIgnored public private(set) var screens: PhoneScreens!
     @ObservationIgnored private var homeKeepsScreens = false
+    @ObservationIgnored private var homeKeepsScreenViews = false
     /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
     @ObservationIgnored private var frontWaiting: String?
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
@@ -968,7 +969,8 @@ import Observation
                 guard let self else { throw PhoneError.unavailable }
                 _ = try await self.ask(.screenShown, [shown])
             },
-            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true })
+            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true },
+            keepsViews: { [weak self] in self?.homeKeepsScreenViews == true })
         // An initializer's own writes run no observers, so the saved focus holds from the start (`PhoneProjectFocus.held`).
         settleHome()
     }
@@ -1006,7 +1008,7 @@ import Observation
         PhoneContract.removalNotice,
         PhoneContract.crewGrouping, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
-        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails, PhoneContract.screens,
+        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails, PhoneContract.screens, PhoneContract.screenView,
         PhoneContract.cardPages,
     ]
 
@@ -1441,6 +1443,7 @@ import Observation
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
+            homeKeepsScreenViews = homeChanges.contains(PhoneContract.screenView)
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)

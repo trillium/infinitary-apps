@@ -1,8 +1,16 @@
 import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
-import { SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
+import {
+  type CardView,
+  type CardViewAsk,
+  SCREEN_VIEW,
+  SCREENS,
+  type ScreenShow,
+  type ScreenShown,
+} from "@shared/screens";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followScreenShow, frontCardOf, startScreenReport } from "./screenReport";
+import { cardViewMoved, lendShownCardView } from "./shownCardView";
 import { useShellStore } from "./store";
 import { card, resetShell, settle } from "./storeTestKit";
 
@@ -165,6 +173,81 @@ describe("a window's report of its front card", () => {
     useShellStore.setState({ thisMac: { ...HOME, linkBack: 1 } as ThisMac });
     await settle();
     expect(state().programPresses).toEqual({});
+  });
+
+  /** The stage as the card layer lends it: the card it has drawn at rest, how it views it, and each ask it was given. */
+  function stage() {
+    const at: { drawn: string | null; view: CardView; asks: [string, CardViewAsk][] } = {
+      drawn: null,
+      view: { maximized: false, scroll: 0, open: null },
+      asks: [],
+    };
+    const takeBack = lendShownCardView(() => {
+      const cardId = at.drawn;
+      return cardId === null
+        ? null
+        : { cardId, read: () => at.view, view: (ask) => void at.asks.push([cardId, ask]) };
+    });
+    return { at, takeBack };
+  }
+
+  // Intent (FORK-844, the captain's ask): a program reads whether the card is maximized, how far down it is and the
+  // picture opened, and sets them.
+  it("says how it views its front card each time that moves, and nothing of it to a first mate that cannot read it", async () => {
+    const { at, takeBack } = stage();
+    try {
+      const { reported } = windowOver([SCREENS, SCREEN_VIEW]);
+      await settle();
+      const front = { screen: "window-kept", card: "card-release", visible: true };
+      // Not drawn at rest yet: no view is known.
+      expect(reported).toEqual([{ ...front, view: null }]);
+      at.drawn = "card-release";
+      cardViewMoved();
+      expect(reported.at(-1)).toEqual({ ...front, view: at.view });
+      const sent = reported.length;
+      cardViewMoved();
+      expect(reported).toHaveLength(sent);
+      at.view = { maximized: true, scroll: 0.5, open: { kind: "picture", number: 2, of: 3 } };
+      cardViewMoved();
+      expect(reported.at(-1)).toEqual({ ...front, view: at.view });
+      stop?.();
+
+      const older = windowOver([SCREENS]);
+      await settle();
+      cardViewMoved();
+      expect(older.reported).toEqual([front]);
+    } finally {
+      takeBack();
+    }
+  });
+
+  it("views the card as asked once the stage has drawn it, and drops an ask another card came before", async () => {
+    const { at, takeBack } = stage();
+    try {
+      const { hear } = windowOver([SCREENS, SCREEN_VIEW]);
+      await settle();
+      at.drawn = "card-release";
+      const half: CardViewAsk = { maximized: true, scroll: 0.5 };
+      hear({ card: "card-deploy", screen: "window-kept", view: half });
+      await settle();
+      expect(frontCardOf(state())).toBe("card-deploy");
+      expect(at.asks).toEqual([]);
+      at.drawn = "card-deploy";
+      cardViewMoved();
+      expect(at.asks).toEqual([["card-deploy", half]]);
+
+      at.drawn = null;
+      hear({ card: "card-release", screen: "window-kept", view: { picture: 1 } });
+      await settle();
+      state().focusCard("card-deploy");
+      at.drawn = "card-deploy";
+      cardViewMoved();
+      at.drawn = "card-release";
+      cardViewMoved();
+      expect(at.asks).toHaveLength(1);
+    } finally {
+      takeBack();
+    }
   });
 
   it("tells a first mate that keeps no screens nothing", async () => {

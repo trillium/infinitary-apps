@@ -7,6 +7,7 @@ import {
 } from "@shared/attachments";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useRef, useState } from "react";
+import { useOpenOver } from "../app/shownCardView";
 import { PictureViewer, type ViewerPicture } from "../design/cards/PictureViewer";
 import "./sentRows.css";
 
@@ -164,6 +165,11 @@ export function SentPictureRow({ sent }: { sent: SentPictures }) {
     one.state === "ready" ? [{ index, src: one.src }] : [],
   );
   const showing = open === null ? -1 : ready.findIndex((entry) => entry.index === open);
+  const close = () => {
+    setOpen(null);
+    opener.current?.focus();
+  };
+  useOpenOver(showing >= 0 ? "picture" : null, close);
   const viewerPictures: ViewerPicture[] = ready.map(({ index, src }) => ({
     src,
     alt: nameOf(pictures[index]?.name),
@@ -219,10 +225,7 @@ export function SentPictureRow({ sent }: { sent: SentPictures }) {
             const shownNow = ready[at];
             if (shownNow) setOpen(shownNow.index);
           }}
-          onClose={() => {
-            setOpen(null);
-            opener.current?.focus();
-          }}
+          onClose={close}
         />
       )}
     </div>

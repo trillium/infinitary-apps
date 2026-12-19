@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "Оставлять заметки во входящих";
 "settingsConnectorAbilityRead" = "Читать ваши карточки, задачи и разговор";
 "settingsConnectorAbilityRun" = "Запускать, останавливать и ставить в очередь задачи";
-"settingsConnectorAbilityScreens" = "Видеть, какую карточку показывает каждый экран, выводить карточку вперёд и увеличивать или уменьшать окно";
+"settingsConnectorAbilityScreens" = "Видеть, как каждый экран показывает карточку, менять это и увеличивать или уменьшать окно";
 "settingsConnectorAbilityTalk" = "Говорить с вашим старпомом и экипажем";
 "settingsConnectorAnswerBase" = "Публичный адрес, который ведёт на этот компьютер, если он есть";
 "settingsConnectorAnswerCopied" = "Ссылка скопирована";
@@ -4505,6 +4505,8 @@
 "settingsConnectorRefused" = "Не разрешено";
 "settingsConnectorRemove" = "Удалить";
 "settingsConnectorResume" = "Продолжить";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
 "settingsConnectorZoom" = "Let programs zoom your windows";

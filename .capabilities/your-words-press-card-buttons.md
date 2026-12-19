@@ -1,7 +1,7 @@
 # The captain's typed words press a card's button
 
 - Status: kept (upstream main 7fdd090c2 and release v0.8.17 have no catalog line that presses a card's button for the first mate)
-- Commits: none yet (named after landing)
+- Commits: `64bf14b62`
 - Upstream change: none
 
 ## What

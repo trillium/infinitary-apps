@@ -66,13 +66,13 @@ extension PhoneJourney {
         // This short card fits whole, so it has no place to say.
         let whole = try await screensView(["maximized": false, "open": NSNull()])
         XCTAssertTrue(whole["scroll"] is NSNull, "\(whole)")
-        try await verifyScreensView()
+        try await verifyScreensView(next: firstID)
     }
 
     /// docs/screens.md, "How a screen views its card", and the ask: "is it maximized? Is it not maximized? ... are you 50%
     /// down the card? Are you looking at the card and have a image maximized?", "the ability to like control the position of
     /// the card on the screen", so "the mobile application can be like a little side viewer where we can guide it".
-    private func verifyScreensView() async throws {
+    private func verifyScreensView(next: String) async throws {
         let survey = try await home("screens-chart")
         let id = try XCTUnwrap(survey["cardId"] as? String)
         let title = try XCTUnwrap(survey["title"] as? String)
@@ -172,13 +172,13 @@ extension PhoneJourney {
         XCTAssertEqual(left.shown, "yes", "\(left.view)")
         XCTAssertTrue(viewer.waitForAbsence(timeout: 10), app.debugDescription)
         if UIDevice.current.userInterfaceIdiom == .pad {
-            try await verifyScreensKeptSize(id, title: title, draft: try XCTUnwrap(survey["draft"] as? [String: String]))
+            try await verifyScreensKeptSize(id, title: title, draft: try XCTUnwrap(survey["draft"] as? [String: String]), next: next)
         }
     }
 
     /// An iPad on its side keeps the person's own Maximize from card to card (`PhoneCardMaximized`): a program's is that
-    /// visit's alone, so the next card shows at the size the person chose.
-    private func verifyScreensKeptSize(_ id: String, title: String, draft: [String: String]) async throws {
+    /// visit's alone, so the `next` card, one still waiting on Home, shows at the size the person chose.
+    private func verifyScreensKeptSize(_ id: String, title: String, draft: [String: String], next: String) async throws {
         XCUIDevice.shared.orientation = .landscapeLeft
         addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
         let window = app.windows.firstMatch
@@ -209,11 +209,9 @@ extension PhoneJourney {
         XCTAssertEqual(asked["shown"] as? String, "yes", "\(asked)")
         XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Restore card")
         picture("screens-ipad-guided-maximized")
-        let next = try await home("screens-second")
-        let nextID = try XCTUnwrap(next["cardId"] as? String)
-        let shown = try await home("screens-show", body: Self.json(["card": nextID]))
+        let shown = try await home("screens-show", body: Self.json(["card": next]))
         XCTAssertEqual(shown["shown"] as? String, "yes", "\(shown)")
-        try await screensWait(nextID)
+        try await screensWait(next)
         _ = try await screensView(["maximized": false])
         XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Maximize card")
     }

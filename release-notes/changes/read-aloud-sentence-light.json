@@ -9,7 +9,11 @@
       "docsSite": [
         "iphone-and-ipad"
       ],
-      "noPicture": "The light shows only while a phone is reading, and this change was built on a Mac with no iPhone simulator to photograph it.",
+      "picture": {
+        "dark": "read-aloud-sentence-light-dark.webp",
+        "light": "read-aloud-sentence-light-light.webp",
+        "alt": "A card being read aloud on an iPhone, its first sentence, The survey is ready for your reply, lit under the card's title"
+      },
       "provenance": {
         "origin": "change"
       }

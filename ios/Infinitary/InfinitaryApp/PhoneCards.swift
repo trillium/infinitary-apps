@@ -1197,10 +1197,10 @@ struct PhoneCardPane: View {
         return min(max(min(overflow, field.minY), field.maxY + PhoneTyping.margin - paneHeight, 0), overflow)
     }
 
-    func followCaret() { if replyFocus == .face { replyGrew += 1 } }
+    func followCaret() { if replyFocus == .face { host.releasePlace(); replyGrew += 1 } }
 
     /// INF-3746, the captain: "pay attention to keeping the focused text input in viewport not scrolled away".
-    func followNote() { if pick != nil && shown { noteGrew += 1 } }
+    func followNote() { if pick != nil && shown { host.releasePlace(); noteGrew += 1 } }
 
     /// The captain's direction B falls back to the card's foot on an iPhone on its side, where the keyboard leaves no
     /// room for a panel under the part.

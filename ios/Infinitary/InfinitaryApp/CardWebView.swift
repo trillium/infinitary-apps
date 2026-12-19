@@ -455,7 +455,7 @@ import SwiftUI
     /// Puts the card's scroller at a program's place and keeps it there while the card settles at the size that came with
     /// the ask (`CardBodyView.hold`).
     func hold(_ place: Double) { (view as? CardBodyView)?.hold(place) }
-    /// A finger scrolled the card, so its place is the person's again.
+    /// The person moved the card, by a finger or by a step the card scrolls for, so its place is theirs again.
     func releasePlace() { (view as? CardBodyView)?.releasePlace() }
     private static func questionStep(_ value: PhoneJSON?) -> QuestionStep {
         guard let value else { return .none }
@@ -769,7 +769,8 @@ final class CardBodyView: WKWebView {
         guard room >= 1, abs(scroller.contentOffset.y - y) >= 0.5 else { return }
         scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: false)
     }
-    /// The display link keeps its target until it stops, so the hold stops it as it ends.
+    /// Ends the hold: its time ran out, the body left the window, or the person moved the card, as a press or key ends the
+    /// Mac's. The display link keeps its target until it stops, so the hold stops it here.
     func releasePlace() {
         heldPlace = nil
         placeTicks?.invalidate()
@@ -823,6 +824,8 @@ final class CardBodyView: WKWebView {
     /// top when it is taller than the room. The scroller is moved directly, as for the caret above, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
+        // A step to a question is the person's move, as a key is on the Mac.
+        releasePlace()
         guard let window, let scroller = enclosingScroller() else { return }
         let box = convert(place, to: window)
         let frame = scroller.convert(scroller.bounds, to: window)

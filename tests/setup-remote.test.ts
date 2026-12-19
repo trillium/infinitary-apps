@@ -55,8 +55,12 @@ status=$?
 exit $status
 `;
 
+// Intent (FORK-849): the cases pass on a Mac whose test runs a launchd daemon starts. The stand-ins
+// start the app as a plain background process, never through nohup: in a daemon's session nohup
+// cannot detach from the console, says "can't detach from console" and exits 127, so the app would
+// never start and every case that reaches step 8 would end "its process is not running yet".
 const STANDIN_OPEN = `#!/bin/bash
-nohup "$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
+"$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
 `;
 
 // The app's executable. start-at-boot logs its arguments and answers with
@@ -70,7 +74,7 @@ if [ "\${1:-}" = start-at-boot ]; then
     tail -n +2 "$contents/start-at-boot" >&2
     exit "$(head -1 "$contents/start-at-boot")"
   fi
-  nohup "$0" >/dev/null 2>&1 </dev/null &
+  "$0" >/dev/null 2>&1 </dev/null &
   exit 0
 fi
 trap 'kill "$child" 2>/dev/null; exit 0' TERM

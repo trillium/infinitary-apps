@@ -131,7 +131,7 @@ Always allow here's places live apart, in `place-approvals.json`, keyed by conne
 Remove in Settings, turning the action off, changing its rule, removing or replacing the connection, signing in again or changing the action ends a place, and an ended place is forgotten.
 Settings shows an action's state as a keyboard-reachable choice between Asks you and Always allowed, beside its independent Off switch; on a connection whose place asks itself, Always allowed reads as that place asking, such as Google asks, under a line over the actions saying Infinitary does not ask there (`IntegrationRule.tsx`).
 Under each action it lists the places Always allow here keeps, each with a Remove button, and under the actions each open task's Allow for this task, by task (`inf:integrations:places`, `inf:integrations:forget-place`, `IntegrationPlaces.tsx`).
-The rule choice is a captain-only catalog action; the first mate cannot grant itself access by changing Settings.
+The rule choice is the captain's: their click, or their own typed words cited with `from` and read by the host as theirs, change it, and the first mate cannot grant itself access by changing Settings on its own judgment.
 An unknown outcome after a request left is never retried (`IntegrationOutcomeUnknown`); a kept ask is consumed even on refusal or failure.
 A paused integration answers nobody.
 Each call that reaches a rule's decision, with the yes that let it run and how it ended, goes on the audit stream where an administrator's managed setup takes logs (`docs/audit-stream.md`).

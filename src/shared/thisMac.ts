@@ -159,6 +159,12 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      */
     homeResets: z.literal(true).optional(),
     /**
+     * The first mate's computer holds the switch Your words act like your
+     * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+     * change), so Settings → General offers that row on this Mac too.
+     */
+    wordsActs: z.literal(true).optional(),
+    /**
      * The first mate takes a whole set of pictures in one message (the
      * `message-picture-sets` contract change), so a message from this Mac may
      * carry more than four (docs/composer.md, "Paste and limits").

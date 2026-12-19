@@ -5115,6 +5115,8 @@
 "settingsGeneralWebViewListeningWatch" = "Ouvindo em %1$@. Uma página só observa.";
 "settingsGeneralWebViewNoTailnet" = "Este computador não tem endereço Tailscale, então só ele pode abrir.";
 "settingsGeneralWebViewProblem" = "A visualização web não iniciou: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Seus painéis";
 "settingsGeneralYourPanelsOn" = "Os painéis que seu imediato criou para você e os que você adicionou. Desligado, todos saem até você ligá-los de novo.";
 "settingsGeneralYourPanelsSafeMode" = "Desligados porque o app fechou duas vezes logo depois de abrir. Ligue-os de novo quando quiser.";

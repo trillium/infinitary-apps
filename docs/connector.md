@@ -201,6 +201,12 @@ The program has one such card, which a later refusal revises in place, and its m
 - Its buttons use `connector-allow` and `connector-decline` with an argument that names the kind: `press:<name>` for the card's Allow this kind and Not now, `everything:<name>` for Allow everything, and the bare name for the connect card's own, so a computer on an older build presses the new card too.
 - A program named `press-<other>` shares the card id of `<other>`'s press card, so the two cards and their withdrawals cannot be told apart by id.
 
+## Words through a connector
+
+A message that arrives through a connector carries the mark `connector:<name>`.
+When the captain cites it with `from` on `app_change`, it runs a `hands` or `yours` line only if that service holds every consent kind the act's own click needs: `app`, `danger` too for a destructive or permanent act, and the act's own kind where it has one, such as `integration`, `install`, `account` or `secrets` (`wordsConsentKinds`, `wordsPassOrigin` in `src/shared/wordsAuthority.ts`; `holds` in `connector.ts`).
+It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
+
 ## An admin program
 
 A connected service holding `connector` is an admin: it lets other programs in and says what each may do, `connector` included, so an admin makes other admins.

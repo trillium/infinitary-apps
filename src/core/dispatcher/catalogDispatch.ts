@@ -52,6 +52,7 @@ import type { ViewWindows } from "../viewWindows";
 import { CHANGES_THERE } from "./accountHandlers";
 import { accountTrail } from "./accountTrail";
 import type { createActionTrail } from "./actionTrail";
+import { changedPart } from "./changedValue";
 
 /** Each core request's handler, by channel, as `createCoreDispatcher` builds them. */
 export type CoreHandlers = {
@@ -88,7 +89,7 @@ export function createCatalogDispatch({
   services,
   handlers,
   runOf,
-  trail,
+  trail: trailBase,
   automation,
   viewWindows,
 }: {
@@ -240,8 +241,13 @@ export function createCatalogDispatch({
       // applies only those fields over its own value, so its other fields,
       // edited there since the read, are never compared here.
       const fields = ACTIONS[actor.action].fields;
+      // The sharing channels are named by the request itself: a line changes
+      // only the one it claims (diagnostics, contribution).
+      if (channel === "inf:settings:sharing:set" && fields && args[0] !== fields[0])
+        throw new Error(`${actor.action} changes only ${fields[0]}.`);
       if (
         fields &&
+        channel !== "inf:settings:sharing:set" &&
         !window &&
         (channel === "inf:settings:decisions:set" ||
           ACTION_NAMES.filter((name) => ACTIONS[name].change === channel).length > 1)
@@ -341,6 +347,25 @@ export function createCatalogDispatch({
     // an edit made there since the first mate read it is no line of its own.
     if (windowBefore !== undefined) for (const name of names) before.set(name, windowBefore);
     const readAfter = readOnce();
+    // An act on the captain's words keeps the values before and after, and the
+    // one that puts it back when the line's own value takes it.
+    const onWords = new Map<ActionName, { before: unknown; after: unknown; reverse: unknown }>();
+    if (actor.kind === "firstmate" && actor.words)
+      for (const name of names) {
+        const line = ACTIONS[name];
+        if (!line.current || reads) continue;
+        const changed = changedPart(
+          actionValue(name, before.get(name)),
+          actionValue(name, await readAfter(line.current as string)),
+        );
+        onWords.set(name, {
+          before: changed?.before ?? null,
+          after: changed?.after ?? null,
+          reverse: actor.words.reverse ?? null,
+        });
+      }
+    const trail: typeof trailBase = (name, value, trailActor, step) =>
+      trailBase(name, value, trailActor, step, onWords.get(name));
     for (const name of names) {
       // An act's trail is what it did, read from its request and answer.
       const trailOf = ACTIONS[name].trailOf;

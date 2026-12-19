@@ -126,6 +126,13 @@ export class Connector {
     this.opener = opens;
   }
 
+  /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
+  holds(service: string, kind: string): boolean {
+    return (
+      (this.store.get(service)?.grants as readonly string[] | undefined)?.includes(kind) === true
+    );
+  }
+
   /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
   asked(): { abilities: ConnectorAbility[]; grants: ConsentKind[] } {
     return { abilities: [...CONNECTOR_ABILITIES], grants: [] };

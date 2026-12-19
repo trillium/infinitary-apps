@@ -734,7 +734,6 @@ export async function createServices(
     ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
   };
   const source = () => readSelfSource(sourceLocation);
-  const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     tasks,
@@ -819,7 +818,7 @@ export async function createServices(
     repos,
     namingRule,
     knowledge,
-    skillsSourceDir: selfSourceDir,
+    skillsSourceDir: runbookSource,
     enabled: personalPanelsEnabled,
     tasks,
     preferences,
@@ -1270,6 +1269,7 @@ export async function createServices(
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     workDevices,
@@ -1308,7 +1308,7 @@ export async function createServices(
     knowledge,
     scheduler,
     keptJobs: placed.keptJobs,
-    selfSourceDir,
+    selfSourceDir: runbookSource,
     source,
     sourceLocation,
     noteCutOff,

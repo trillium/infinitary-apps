@@ -102,29 +102,47 @@ function notReached(error: unknown, screen: Screen): string | null {
 }
 
 /**
- * Hands what a connected program's press opens to the window on this
- * computer, or with null asks whether one is there to take it. Every failure
- * is an answer in words, since by the time an effect is handed on its press
- * has run and cannot be refused.
+ * What handing an effect to one window came to. `unsure` marks a window that
+ * was there but whose answer never came (or came broken), so the effect may
+ * have run: a caller must not repeat it or file a card that would.
  */
-export function openHere(viewWindows: ViewWindows) {
-  return async (effect: ShellEffect | null): Promise<WindowRunResult> => {
-    const screen = { device: THIS_WINDOW, label: THIS_WINDOW.name };
+export type OpenedWindow = WindowRunResult & { unsure?: true };
+
+/** Hands an effect to one window: the answer says whether a window took it. */
+export type OpenWindow = (
+  device: { deviceId: string; name: string },
+  effect: ShellEffect | null,
+) => Promise<OpenedWindow>;
+
+/**
+ * Asks one window to open what a button would, or with a null effect whether
+ * one is there to take it. Every failure is an answer in words, since by the
+ * time an effect is handed on its press has run and cannot be refused.
+ */
+export function openWindowOn(viewWindows: ViewWindows): OpenWindow {
+  return async (device, effect) => {
+    const screen = { device, label: device.name };
     try {
-      const { result } = await viewWindows.ask(
-        screen.device,
-        "inf:window:open",
-        [effect],
-        undefined,
-        { change: PRESS_OPENS },
-      );
+      const { result } = await viewWindows.ask(device, "inf:window:open", [effect], undefined, {
+        change: PRESS_OPENS,
+      });
       return windowRunResultSchema.parse(result);
     } catch (error) {
       const words = notReached(error, screen);
       if (words !== null) return { ran: false, why: "closed", message: words };
-      return { ran: false, message: error instanceof Error ? error.message : String(error) };
+      return {
+        ran: false,
+        unsure: true,
+        message: error instanceof Error ? error.message : String(error),
+      };
     }
   };
+}
+
+/** What a connected program's press opens, handed to the window on this computer. */
+export function openHere(viewWindows: ViewWindows) {
+  const open = openWindowOn(viewWindows);
+  return (effect: ShellEffect | null) => open(THIS_WINDOW, effect);
 }
 
 /**

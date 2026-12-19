@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#private-sites":
-    "06be0830f254c7a1"
+    "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -183,7 +183,7 @@ Se um login guardado não fez o login na página, o próximo cartão traz primei
 
 Um site da rede do seu escritório, da sua casa ou da sua VPN só é alcançado depois que você o inclui na lista.
 Quando um tripulante precisa de um, seu imediato pergunta a você em um cartão, como “Permitir que os navegadores das tarefas alcancem wiki.corp.example?”.
-Aperte **Permitir** para adicioná-lo, ou **Agora não**; seu imediato nunca adiciona um por conta própria.
+Aperte **Permitir** para adicioná-lo, ou **Agora não**; seu imediato só adiciona um com o seu próprio clique ou as suas próprias palavras.
 
 A lista fica em **Sites privados**, em Ajustes → **Integrações**, e vale em todos os seus computadores.
 

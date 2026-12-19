@@ -5318,6 +5318,8 @@ object PhoneMessages {
     fun `settingsGeneralWebViewListeningWatch`(`addresses`: String): String = PhoneWords.format("settingsGeneralWebViewListeningWatch", listOf(`addresses`))
     fun `settingsGeneralWebViewNoTailnet`(): String = PhoneWords.format("settingsGeneralWebViewNoTailnet", listOf())
     fun `settingsGeneralWebViewProblem`(`reason`: String): String = PhoneWords.format("settingsGeneralWebViewProblem", listOf(`reason`))
+    fun `settingsGeneralWordsAct`(): String = PhoneWords.format("settingsGeneralWordsAct", listOf())
+    fun `settingsGeneralWordsActDescription`(): String = PhoneWords.format("settingsGeneralWordsActDescription", listOf())
     fun `settingsGeneralYourPanels`(): String = PhoneWords.format("settingsGeneralYourPanels", listOf())
     fun `settingsGeneralYourPanelsOn`(): String = PhoneWords.format("settingsGeneralYourPanelsOn", listOf())
     fun `settingsGeneralYourPanelsSafeMode`(): String = PhoneWords.format("settingsGeneralYourPanelsSafeMode", listOf())

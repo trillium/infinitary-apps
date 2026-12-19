@@ -5115,6 +5115,8 @@
 "settingsGeneralWebViewListeningWatch" = "يستمع على %1$@. تكتفي الصفحة بالمشاهدة.";
 "settingsGeneralWebViewNoTailnet" = "لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.";
 "settingsGeneralWebViewProblem" = "لم يبدأ عرض الويب: %1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "لوحاتك";
 "settingsGeneralYourPanelsOn" = "اللوحات التي صنعها لك نائب القبطان والتي أضفتها بنفسك. الإيقاف يزيلها كلها حتى تعيد تشغيلها.";
 "settingsGeneralYourPanelsSafeMode" = "أُوقفت بعد أن أُغلق التطبيق مرتين بُعيد بدئه. أعد تشغيلها عندما تكون مستعدًا.";

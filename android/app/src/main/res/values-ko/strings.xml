@@ -5711,6 +5711,8 @@
     <string name="settingsGeneralWebViewListeningWatch">%1$s에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.</string>
     <string name="settingsGeneralWebViewNoTailnet">이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.</string>
     <string name="settingsGeneralWebViewProblem">웹 보기를 시작하지 못했습니다: %1$s</string>
+    <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
+    <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">내 패널</string>
     <string name="settingsGeneralYourPanelsOn">일등항해사가 만들어 준 패널과 직접 추가한 패널이에요. 끄면 다시 켤 때까지 모두 내려가요.</string>
     <string name="settingsGeneralYourPanelsSafeMode">앱이 시작 직후 두 번 닫혀서 꺼졌어요. 준비되면 다시 켜세요.</string>

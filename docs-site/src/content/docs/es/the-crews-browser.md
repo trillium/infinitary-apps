@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#private-sites":
-    "06be0830f254c7a1"
+    "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -183,7 +183,7 @@ Si una sesión guardada no inició la sesión en la página, la siguiente tarjet
 
 Un sitio de la red de tu oficina, de tu casa o de tu VPN solo se alcanza una vez que lo agregas a la lista.
 Cuando un tripulante necesita uno, tu primer oficial te pregunta en una tarjeta, como «¿Permitir que los navegadores de las tareas lleguen a wiki.corp.example?».
-Presiona **Permitir** para agregarlo, o **Ahora no**; tu primer oficial nunca agrega uno por su cuenta.
+Presiona **Permitir** para agregarlo, o **Ahora no**; tu primer oficial solo agrega uno con tu propio clic o tus propias palabras.
 
 La lista está en **Sitios privados**, en Configuración → **Integraciones**, y se aplica en todas tus computadoras.
 

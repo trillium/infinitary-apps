@@ -4,7 +4,7 @@ import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { NoWindow, type ViewWindows } from "./viewWindows";
-import { openHere, resolveScreen, windowRunChannels } from "./windowRunChannels";
+import { openHere, openWindowOn, resolveScreen, windowRunChannels } from "./windowRunChannels";
 
 /**
  * `window run --on` reaches the screen it names (the approved plan for
@@ -230,7 +230,39 @@ describe("opening what a connected program's press opens", () => {
     });
     expect(await failing(new Error("The page was refused."))(effect)).toEqual({
       ran: false,
+      unsure: true,
       message: "The page was refused.",
+    });
+  });
+});
+
+// FORK-737 part 1: a step the captain asked for in words opens in the one
+// window they spoke from, never in every window.
+describe("opening an arrival on the captain's words", () => {
+  const effect: ShellEffect = { kind: "open", target: "devices", section: "devices" };
+
+  it("asks the one named computer's window and no other", async () => {
+    const asked: { window: unknown; channel: unknown }[] = [];
+    const open = openWindowOn({
+      ask: async (window: unknown, channel: unknown) => {
+        asked.push({ window, channel });
+        return { result: { ran: true, message: "ran" } };
+      },
+    } as unknown as ViewWindows);
+    expect(await open({ deviceId: "mini", name: "Mini" }, effect)).toMatchObject({ ran: true });
+    expect(asked).toEqual([
+      { window: { deviceId: "mini", name: "Mini" }, channel: "inf:window:open" },
+    ]);
+  });
+
+  it("reports a window that was not there, so the answer never says Opened", async () => {
+    const open = openWindowOn({
+      ask: () => Promise.reject(new NoWindow(WINDOW_ASK_WORDS.noWindow("Mini"))),
+    } as unknown as ViewWindows);
+    expect(await open({ deviceId: "mini", name: "Mini" }, effect)).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("Mini"),
     });
   });
 });

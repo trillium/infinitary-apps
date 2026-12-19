@@ -143079,6 +143079,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The web view did not start: ${reason}`;
   }
+  function settingsGeneralWordsAct() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ ŵöŕðš áçţ ļîķé ýöûŕ çļîçķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your words act like your clicks‬`;
+    }
+    return `Your words act like your clicks`;
+  }
+  function settingsGeneralWordsActDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ ýöû ţýþé öŕ ðîçţáţé ţö ýöûŕ ƒîŕšţ ɱáţé çáñ çĥáñĝé ţĥé šéţţîñĝš áñð ðéṽîçéš ýöûŕ çļîçķ ŵöûļð, áñð Åçţîṽîţý šĥöŵš éáçĥ çĥáñĝé ŵîţĥ ýöûŕ ŵöŕðš. Ŵöŕðš ţĥáţ çáɱé ţĥŕöûĝĥ á çöññéçţéð þŕöĝŕáɱ öñļý ðö ŵĥáţ ýöû ţîçķéð ƒöŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.‬`;
+    }
+    return `What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.`;
+  }
   function settingsGeneralYourPanels() {
     switch (currentLanguage()) {
       case "ar":
@@ -217176,6 +217194,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewListeningWatch,
     settingsGeneralWebViewNoTailnet,
     settingsGeneralWebViewProblem,
+    settingsGeneralWordsAct,
+    settingsGeneralWordsActDescription,
     settingsGeneralYourPanels,
     settingsGeneralYourPanelsOn,
     settingsGeneralYourPanelsSafeMode,
@@ -223327,6 +223347,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewListeningWatch": ["addresses"],
     "settingsGeneralWebViewNoTailnet": [],
     "settingsGeneralWebViewProblem": ["reason"],
+    "settingsGeneralWordsAct": [],
+    "settingsGeneralWordsActDescription": [],
     "settingsGeneralYourPanels": [],
     "settingsGeneralYourPanelsOn": [],
     "settingsGeneralYourPanelsSafeMode": [],
@@ -234411,6 +234433,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     runbook: true,
     "runbook-copy": true,
     "personal-resources": true,
+    "words-act-like-clicks": [
+      "consent",
+      "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
+    ],
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
@@ -240428,6 +240454,12 @@ ${startersHtml()}`;
        * change), so Settings → General offers that row (docs/reset.md).
        */
       homeResets: literal(true).optional(),
+      /**
+       * The first mate's computer holds the switch Your words act like your
+       * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      wordsActs: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may

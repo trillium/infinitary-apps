@@ -837,6 +837,8 @@ describe("ipc contract", () => {
       "inf:settings:web-search:get",
       "inf:settings:web-search:remove",
       "inf:settings:web-search:set",
+      "inf:settings:words-act:get",
+      "inf:settings:words-act:set",
       "inf:shell:preferences",
       "inf:sql:query",
       "inf:standby:keep-home",

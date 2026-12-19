@@ -5115,6 +5115,8 @@
 "settingsGeneralWebViewListeningWatch" = "正在監聽 %1$@。網頁只能檢視。";
 "settingsGeneralWebViewNoTailnet" = "這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。";
 "settingsGeneralWebViewProblem" = "網頁檢視未能啟動：%1$@";
+"settingsGeneralWordsAct" = "Your words act like your clicks";
+"settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "你的面板";
 "settingsGeneralYourPanelsOn" = "你的大副為你製作的面板，以及你加入的面板。關閉後會把它們全部撤下，直到你重新開啟。";
 "settingsGeneralYourPanelsSafeMode" = "程式兩次在啟動後不久就關閉，所以已將它們關閉。準備好時再重新開啟。";

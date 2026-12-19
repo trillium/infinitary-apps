@@ -362,18 +362,27 @@ export class WorkingCopies {
   private async forgetSavedNames(repoDir: string): Promise<void> {
     const within = relative(await realpath(this.reposDir), await realpath(repoDir));
     if (!within || within.startsWith("..") || isAbsolute(within)) return;
-    const saved = await git(repoDir, [
-      "config",
-      "--local",
-      "--name-only",
-      "--get-regexp",
-      "^(user|author|committer)\\.(name|email)$",
-    ]).catch(() => "");
-    const keys = new Set(saved.split("\n").filter(Boolean));
-    if (!keys.size) return;
-    // Another task of this clone may be starting and marking its branch now.
+    const saved = async () =>
+      new Set(
+        (
+          await git(repoDir, [
+            "config",
+            "--local",
+            "--name-only",
+            "--get-regexp",
+            "^(user|author|committer)\\.(name|email)$",
+          ]).catch(() => "")
+        )
+          .split("\n")
+          .filter(Boolean),
+      );
+    if (!(await saved()).size) return;
+    // Another task of this clone may be starting beside this one, marking its
+    // branch or dropping these same names first, so the names are read again
+    // in this turn: an unset of a name already gone fails.
     await withWorktreeFiles(repoDir, async () => {
-      for (const key of keys) await git(repoDir, ["config", "--local", "--unset-all", key]);
+      for (const key of await saved())
+        await git(repoDir, ["config", "--local", "--unset-all", key]);
     });
   }
 

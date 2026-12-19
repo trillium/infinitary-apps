@@ -81,9 +81,9 @@ export async function git(
 
 /**
  * Canonical-common-directory queue for worktree operations and every app
- * write of the repository's shared `.git/config`: git locks the file for each
- * write and fails a second writer at once instead of waiting. Never call it
- * from inside a queued `run`, which would wait on itself.
+ * write of the shared `.git/config` of a repository tasks work in: git locks
+ * the file for each write and fails a second writer at once instead of
+ * waiting. Never call it from inside a queued `run`, which would wait on itself.
  */
 export async function withWorktreeFiles<T>(
   repoDir: string,

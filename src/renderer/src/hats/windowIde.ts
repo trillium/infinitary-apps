@@ -11,7 +11,6 @@ import {
 } from "../cursorless/lib-common/index";
 import {
   BoxEditor,
-  isTextBox,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -40,8 +39,6 @@ export type WindowEditors = {
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
   private editors: WindowEditors | undefined;
-  /** The editors the phrase's hats were named in, which its later commands still reach after the window is measured again. */
-  private named: readonly TextEditor[] = [];
   private runner: CommandRunner | undefined;
   private clipboardText = "";
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
@@ -120,7 +117,9 @@ export class WindowIde extends FakeIDE {
       const said = editor instanceof BoxEditor ? editor.document.text : null;
       highlight(id ?? "", editor.id, () =>
         // Words the text no longer holds where the range named them are not highlighted.
-        editorSays(editor, said) ? ranges.flatMap((range) => rectsOf(editor, range)) : [],
+        editor instanceof BoxEditor && editor.document.text !== said
+          ? []
+          : ranges.flatMap((range) => rectsOf(editor, range)),
       );
     }
   }
@@ -134,15 +133,12 @@ export class WindowIde extends FakeIDE {
     // restores the old selection once this returns, so wait for that draw.
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));
     const after = document.activeElement;
-    if (after && after !== before && isTextBox(after)) noteBoxOpened(after);
+    const movedFocus = after !== null && after !== before && after !== document.body;
+    // Focus a command took to a box, a button, a card or a menu stays there, as the put-back Cursorless asks for next is skipped; a command that left focus alone gives the cursor back.
+    if (movedFocus) noteBoxOpened(after);
     else returnCursorToStart();
     return undefined;
   }
-}
-
-function editorSays(editor: TextEditor, said: string | null): boolean {
-  if (!(editor instanceof WindowEditor || editor instanceof BoxEditor)) return false;
-  return editor.intact() && (!(editor instanceof BoxEditor) || editor.document.text === said);
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

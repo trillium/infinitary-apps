@@ -47,13 +47,13 @@ Edits work only in a message box (`data-composer-field`), through the box's own 
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
 The page never reads the clipboard itself, and drops what it was sent when the command ends.
 A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
-Flash and highlight draw over the words they name; a highlight is measured again with each scan and as the page scrolls, and it is dropped when the text under it changed, so it never sits on other words.
+Flash and highlight draw over the words they name; a highlight is measured again with each scan and as the page scrolls, and a line of the page that changed draws nothing, and the other lines still do, so it never sits on other words and a ticking line elsewhere does not remove it.
 The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
 An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
 Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
 Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
 A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
-Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since, and is dropped when the typing reached its word.
+Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since the phrase's last command, and is dropped when the typing reached its word or joined onto it (typing "max" after "beta" makes another word).
 The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
 
@@ -61,7 +61,7 @@ A command whose word has moved or been relabelled since is refused in words, so 
 
 Cursorless's `executeCommand` action runs an id and then puts the old selection back.
 The id here is a window command's, run as command search runs it, so a command such as Annotate can open a box and focus it.
-A selection put back after that is left alone when the window command itself moved focus into a text box (`noteBoxOpened`), so the cursor stays in the box the command opened.
+A selection put back after that is left alone when the window command itself moved focus to a text box, a button, a card or a menu (`noteBoxOpened`), so focus stays where the command put it.
 An edit that focuses the message box it writes in is not such a command, and a selection put back when no box was opened returns the cursor to the box it was in, as Cursorless does in VS Code.
 
 ## Pressing buttons

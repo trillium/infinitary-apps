@@ -88,13 +88,15 @@ let startSelection: {
 
 export function beginCommand(action: string | null = null): void {
   commandStart = document.activeElement;
-  startSelection = isTextBox(commandStart)
-    ? {
-        start: commandStart.selectionStart ?? 0,
-        end: commandStart.selectionEnd ?? 0,
-        direction: commandStart.selectionDirection ?? "none",
-      }
-    : null;
+  // A checkbox or radio button is a text box to isTextBox but has no selection to give back.
+  startSelection =
+    isTextBox(commandStart) && commandStart.selectionStart !== null
+      ? {
+          start: commandStart.selectionStart ?? 0,
+          end: commandStart.selectionEnd ?? 0,
+          direction: commandStart.selectionDirection ?? "none",
+        }
+      : null;
   openedBox = null;
   oneCursorCommand = action !== null && CURSOR_PER_TARGET.has(action);
 }
@@ -123,7 +125,7 @@ export function endCommand(): void {
   oneCursorCommand = false;
 }
 
-/** Said by the window command that moved focus into a text box: that box keeps the cursor. */
+/** Said by the window command that moved focus to an element, a text box included: it keeps focus. */
 export function noteBoxOpened(box: Element): void {
   openedBox = box;
 }
@@ -185,8 +187,6 @@ abstract class WindowEditorBase implements EditableTextEditor {
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
-  /** Whether every word this editor named is still where it named it. */
-  abstract intact(): boolean;
 
   isEqual(other: TextEditor): boolean {
     return other.id === this.id;
@@ -408,10 +408,6 @@ export class WindowEditor extends WindowEditorBase {
     return this.lines[line]?.element;
   }
 
-  intact(): boolean {
-    return this.lines.every((_, line) => !this.moved(line));
-  }
-
   /** A button or word React relabelled in place no longer says what the hat named. */
   protected moved(line: number): boolean {
     const held = this.lines[line];
@@ -427,7 +423,8 @@ export class WindowEditor extends WindowEditorBase {
     const out: DOMRect[] = [];
     for (let at = first; at <= last; at++) {
       const line = this.lines[at];
-      if (!line?.node.isConnected) continue;
+      // A line whose text changed since the range named it draws nothing; the other lines still do.
+      if (!line || this.moved(at)) continue;
       const from = range.type === "character" && at === first ? range.start.character : 0;
       const to = range.type === "character" && at === last ? range.end.character : line.text.length;
       out.push(...rectsIn(line.node, line.base + from, line.base + to, 0));
@@ -601,17 +598,13 @@ export class BoxEditor extends WindowEditorBase {
     return !this.current;
   }
 
-  intact(): boolean {
-    return this.current;
-  }
-
   /** A box that holds text and shows none of it, because a card covers it or it is scrolled away. */
   get hidden(): boolean {
     return this.scan.length === 0 && this.document.text !== "";
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
-    if (!this.field.isConnected) return [];
+    if (!this.current) return [];
     const mirror = mirrorOf(this.field);
     document.body.append(mirror);
     try {

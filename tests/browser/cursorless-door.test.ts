@@ -459,6 +459,26 @@ test("follow refuses a button the page relabelled between the hat and the press"
   expect(pressed).toBe(0);
 });
 
+test("follow refuses a button relabelled with a shorter word, in words, before the flash", async () => {
+  const root = mount(`<button id="go">Discard</button>`);
+  let pressed = 0;
+  root.querySelector("#go")?.addEventListener("click", () => {
+    pressed += 1;
+  });
+  const target = hatOn("Discard");
+  const phrase = await phraseBegins();
+  ((root.querySelector("#go") as HTMLElement).firstChild as Text).data = "Keep";
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "followLink", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toContain("moved");
+  expect(pressed).toBe(0);
+});
+
 test("follow refuses a button that is gone, in words", async () => {
   const root = mount(`<button id="go">Save</button><p>after</p>`);
   const target = hatOn("Save");
@@ -840,8 +860,8 @@ test("center line in a message box that shows none of its text is answered in wo
     [command({ name: "scrollToCenter", target: lineScope })],
     noCommands,
   );
-  expect(answer.message).not.toContain("undefined");
-  expect(answer.message).not.toContain("TypeError");
+  expect(answer.ran).toBe(true);
+  expect(answer.message).toBe("Done");
 });
 
 test("a hat on the word right before text typed after it still names it in its phrase", async () => {
@@ -858,4 +878,107 @@ test("a hat on the word right before text typed after it still names it in its p
   );
   expect(answer.message).toBe("Done");
   expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("beta");
+});
+
+test("a highlight stays on its words while another line of the page changes", async () => {
+  mount(`<p id="a">alpha beta gamma</p><p id="clock">10:01</p>`);
+  drawHats();
+  const editor = latestPlacement()?.editors.page;
+  await windowIde.setHighlightRanges("find", editor as never, [
+    {
+      type: "character",
+      start: { line: 0, character: 6 },
+      end: { line: 0, character: 10 },
+    } as never,
+  ]);
+  const drawn = document.querySelectorAll("[data-cursorless-range]").length;
+  expect(drawn).toBeGreaterThan(0);
+  ((document.querySelector("#clock") as HTMLElement).firstChild as Text).data = "10:02";
+  drawHats();
+  expect(document.querySelectorAll("[data-cursorless-range]").length).toBe(drawn);
+});
+
+test("a command that takes focus to a button leaves it there", async () => {
+  const root = mount(
+    `<p>alpha beta</p><textarea data-composer-field>draft</textarea><button id="menu">Menu</button>`,
+  );
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [customCommand(hatOn("beta"))],
+    async () => {
+      root.querySelector<HTMLElement>("#menu")?.focus();
+      return { ran: true, message: "ok" };
+    },
+  );
+  expect(answer.ran).toBe(true);
+  expect(document.activeElement?.id).toBe("menu");
+});
+
+test("a command that begins on a checkbox and moves nothing answers Done", async () => {
+  const root = mount(`<p>alpha beta</p><input id="tick" type="checkbox" />`);
+  root.querySelector<HTMLElement>("#tick")?.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [customCommand(hatOn("beta"))],
+    opensNothing,
+  );
+  expect(answer.message).toBe("Done");
+});
+
+test("a hat on a word whose next word starts with the same letters keeps naming it in its phrase", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha apple pear</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("apple");
+  const phrase = await phraseBegins();
+  box.value = "apple pear";
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("apple");
+});
+
+test("a hat on a word typed around on both sides over two commands of one phrase still names it", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const alpha = hatOn("alpha");
+  const beta = hatOn("beta");
+  const phrase = await phraseBegins();
+  box.value = "new alpha beta gamma";
+  const first = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target: alpha })],
+    noCommands,
+    phrase,
+  );
+  expect(first.message).toBe("Done");
+  box.value = "new alpha beta gamma end";
+  const second = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target: beta })],
+    noCommands,
+    phrase,
+  );
+  expect(second.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("beta");
+});
+
+test("a hat on a word typing joined onto is dropped, not moved to part of another word", async () => {
+  mount(`<textarea data-composer-field style="width:400px">beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("beta");
+  const phrase = await phraseBegins();
+  box.value = "betamax gamma";
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.ran).toBe(false);
 });

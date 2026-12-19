@@ -6,6 +6,7 @@ import {
   hatsCarriedToNow,
   latestPlacement,
   placementAt,
+  textsOf,
   windowIde,
 } from "../hats/hatAllocator";
 import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
@@ -48,10 +49,27 @@ export type RequestContext = {
  * when it began (null when hats were hidden) and how many times the hats have
  * been named, which the engine reads as a new snapshot each time.
  */
-let phraseHeld: { signal: string; placement: ReturnType<typeof latestPlacement> } | null = null;
+let phraseHeld: {
+  signal: string;
+  placement: ReturnType<typeof latestPlacement>;
+  /** The hats as the last command of the phrase left them, with the box texts they were carried to. */
+  carried: { hats: readonly TokenHat[]; texts: ReadonlyMap<string, string> } | null;
+} | null = null;
 /** The version the engine saw last; it takes a new snapshot of the named hats when this changes. */
 let versionSeen: string | null = null;
 let versionsMade = 0;
+
+function boxesNow(): BoxEditor[] {
+  return windowIde.visibleTextEditors.filter((editor) => editor instanceof BoxEditor);
+}
+
+/** After a command, the hats follow the command's own edit, so the next command starts from the text it left. */
+function carryPastCommand(): void {
+  const held = phraseHeld?.carried;
+  if (!phraseHeld || !held) return;
+  const boxes = boxesNow();
+  phraseHeld.carried = { hats: hatsCarriedToNow(held, boxes), texts: textsOf(boxes) };
+}
 
 /** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */
 function measureEditors(): void {
@@ -86,12 +104,17 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
     if (phraseHeld?.signal !== signal) {
       const placement = hatsActive(view) ? placementAt(Number(signal)) : null;
       if (hatsActive(view) && !placement) throw new Error(WORDS.noHats);
-      phraseHeld = { signal, placement };
+      phraseHeld = { signal, placement, carried: null };
     }
     measureEditors();
     const { placement } = phraseHeld;
-    const boxes = windowIde.visibleTextEditors.filter((editor) => editor instanceof BoxEditor);
-    if (placement) hats = hatsCarriedToNow(placement, boxes);
+    const boxes = boxesNow();
+    // Each command carries the hats over what changed since the one before it, never over the whole phrase at once.
+    const from = phraseHeld.carried ?? placement;
+    if (from) {
+      hats = hatsCarriedToNow(from, boxes);
+      phraseHeld.carried = { hats, texts: textsOf(boxes) };
+    }
     // The engine keeps the hats it holds when it first sees a new version, so it sees it only after they are named.
     setPrePhraseVersion(versionSeen);
     await nameHats(hats.filter((hat) => hat.grapheme !== UNKNOWN));
@@ -164,6 +187,7 @@ export async function runCommandServerRequest(
         };
       } finally {
         endCommand();
+        carryPastCommand();
         windowIde.setClipboard("");
       }
     }

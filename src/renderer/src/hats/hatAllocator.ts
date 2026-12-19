@@ -94,34 +94,45 @@ function carried(before: Kept, text: string): Map<number, number> {
 /** The text of each box when its hats were last allocated, to find where an edit has since been. */
 let boxTexts = new Map<string, string>();
 
-/** What changed between two texts of one box: the unchanged start and end, and how much the length moved. */
+/**
+ * What changed between two texts of one box: the unchanged start and end, how
+ * much the length moved, and the text now. The end is measured without
+ * stopping at the start, so a word that moved as a whole, as when a new word is
+ * typed before it, is inside the unchanged end even when the two edges overlap.
+ */
 function differenceOf(before: string, now: string) {
+  const shortest = Math.min(before.length, now.length);
   let prefix = 0;
-  while (prefix < before.length && prefix < now.length && before[prefix] === now[prefix])
-    prefix += 1;
+  while (prefix < shortest && before[prefix] === now[prefix]) prefix += 1;
   let suffix = 0;
-  while (
-    suffix < before.length - prefix &&
-    suffix < now.length - prefix &&
-    before[before.length - 1 - suffix] === now[now.length - 1 - suffix]
-  )
+  while (suffix < shortest && before[before.length - 1 - suffix] === now[now.length - 1 - suffix])
     suffix += 1;
-  return { prefix, suffix, shift: now.length - before.length, beforeLength: before.length };
+  return { prefix, suffix, shift: now.length - before.length, beforeLength: before.length, now };
 }
+
+const IN_WORD = /[\p{L}\p{N}_]/u;
 
 /**
  * Where a hat's word is in the box's text of now, given the text it had when
- * the hat was placed; null when the edit reached the word. A word that ends
- * where the change begins stays: a word that grew has other offsets and
- * matches no old hat.
+ * the hat was placed; null when the edit reached the word or typing joined
+ * onto it ("beta" typed into "betamax" is another word). A word that ends where
+ * a change begins stays.
  */
 function carriedOffsets(
   offsets: { start: number; end: number },
   change: ReturnType<typeof differenceOf>,
 ): { start: number; end: number } | null {
-  if (offsets.end <= change.prefix) return offsets;
-  if (offsets.start < change.beforeLength - change.suffix) return null;
-  return { start: offsets.start + change.shift, end: offsets.end + change.shift };
+  let carriedTo: { start: number; end: number };
+  if (offsets.end <= change.prefix) carriedTo = offsets;
+  else if (offsets.start >= change.beforeLength - change.suffix)
+    carriedTo = { start: offsets.start + change.shift, end: offsets.end + change.shift };
+  else return null;
+  const { now } = change;
+  const joinedBefore =
+    IN_WORD.test(now[carriedTo.start] ?? "") && IN_WORD.test(now[carriedTo.start - 1] ?? "");
+  const joinedAfter =
+    IN_WORD.test(now[carriedTo.end - 1] ?? "") && IN_WORD.test(now[carriedTo.end] ?? "");
+  return joinedBefore || joinedAfter ? null : carriedTo;
 }
 
 /** The old hats of a box whose text changed, moved by the edit; a word the edit reached loses its hat. */
@@ -142,6 +153,11 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
   return hats;
 }
 
+/** The text of each box now, which a later command carries hats from. */
+export function textsOf(boxes: readonly BoxEditor[]): ReadonlyMap<string, string> {
+  return new Map(boxes.map((box) => [box.id, box.document.text]));
+}
+
 /**
  * A placement's hats as the window's text reads now: a hat in a message box
  * moves with the box's text since the placement was drawn, onto the box's
@@ -149,7 +165,7 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
  * stay as they are; their editor refuses a word that moved.
  */
 export function hatsCarriedToNow(
-  placement: Placement,
+  placement: Pick<Placement, "hats" | "texts">,
   boxes: readonly BoxEditor[],
 ): readonly TokenHat[] {
   const byId = new Map(boxes.map((box) => [box.id, box]));

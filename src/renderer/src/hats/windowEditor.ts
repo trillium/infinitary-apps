@@ -46,6 +46,9 @@ export const READ_ONLY_WORDS = "That text is read-only; only the message boxes c
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const MOVED_WORDS = "That text moved before the command ran; say it again";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const CARD_PAGE_WORDS =
+  "That text is in a card's own page, which a Talon command cannot act on yet";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
 
 /** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
@@ -330,6 +333,10 @@ abstract class WindowEditorBase implements EditableTextEditor {
   protected abstract elementOf(line: number, character?: number): Element | undefined;
   /** Where the characters of a range are drawn now, for the flash and highlight. */
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
+  /** Whether a line is a card's own page, which the window holds the words of but cannot select, scroll or follow. */
+  protected cardPage(_line: number): boolean {
+    return false;
+  }
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
 
@@ -363,6 +370,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async openLink(range: Range): Promise<void> {
+    if (this.cardPage(range.start.line)) throw new Error(CARD_PAGE_WORDS);
     if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
     const element = this.elementOf(range.start.line, range.start.character);
     const outcome = element ? pressControlAround(element) : "none";
@@ -521,7 +529,11 @@ export class WindowEditor extends WindowEditorBase {
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
     const { start, end } = first;
     if (!this.lines[start.line] || !this.lines[end.line]) return;
-    if (this.moved(start.line) || this.moved(end.line)) throw new Error(MOVED_WORDS);
+    let reachable = false;
+    for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
+    if (!reachable) throw new Error(CARD_PAGE_WORDS);
+    const ends = [start.line, end.line].filter((at) => !this.lines[at]?.inFrame);
+    if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS);
     // The lines run in reading order and the page's one selection in the order of its nodes,
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
@@ -529,7 +541,7 @@ export class WindowEditor extends WindowEditorBase {
     for (let at = start.line; at <= end.line; at++) {
       const line = this.lines[at];
       // A line between the two ends whose text changed holds no place to start or end at.
-      if (!line || this.moved(at)) continue;
+      if (!line || line.inFrame || this.moved(at)) continue;
       const wanted = at === start.line ? start.character : 0;
       const last = at === end.line ? end.character : line.text.length;
       const head =
@@ -573,10 +585,14 @@ export class WindowEditor extends WindowEditorBase {
     }));
   }
 
+  protected override cardPage(line: number): boolean {
+    return Boolean(this.lines[line]?.inFrame);
+  }
+
   /** A button or word React relabelled in place no longer says what the hat named. */
   protected moved(line: number): boolean {
     const held = this.lines[line];
-    return !held || lineMoved(held);
+    return !held || (!held.inFrame && lineMoved(held));
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {

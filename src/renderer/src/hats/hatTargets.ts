@@ -94,7 +94,6 @@ export function offsetIn(line: HatLine, node: Node, offset: number): number | nu
 
 /** Whether the line's words are no longer what the page holds, because a piece was removed or relabelled in place. */
 export function lineMoved(line: HatLine): boolean {
-  if (line.segments.length === 0) return true;
   return !line.segments.every((piece) => {
     if (!piece.node.isConnected) return false;
     const live = piece.node.data.slice(piece.from, piece.to);

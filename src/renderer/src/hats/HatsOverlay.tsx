@@ -146,14 +146,17 @@ export function HatsOverlay() {
     };
     // One round at a time: a page that answers late costs only its own hats,
     // since the window's hats show before any page is waited for.
-    const round = async () => {
-      const pages = hasFramePages() ? readFrameLines() : null;
-      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
+    const showKept = () => {
       const kept = {
         lines: pagesRef.current.lines.filter(pageIsLive),
         hats: pagesRef.current.hats.filter((hat) => pageIsLive(hat.line)),
       };
       setHats([...place(kept.lines).placed, ...kept.hats]);
+    };
+    const round = async () => {
+      const pages = hasFramePages() ? readFrameLines() : null;
+      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
+      showKept();
       if (!pages) {
         pagesRef.current = { lines: [], hats: [] };
         return;
@@ -182,7 +185,13 @@ export function HatsOverlay() {
         running = false;
       }
     };
-    followRescan(() => void measure());
+    // A command that asks for the hats now gets the window's own words measured now, even while a page round waits.
+    followRescan(() => {
+      if (running) {
+        again = true;
+        showKept();
+      } else void measure();
+    });
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan

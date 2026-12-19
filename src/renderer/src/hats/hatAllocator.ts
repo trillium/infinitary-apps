@@ -49,10 +49,10 @@ let previous: readonly TokenHat[] = [];
 
 /**
  * Each page line's offsets start at a slot that belongs to the line itself,
- * the text node it came from plus where in it the line starts, never to its
+ * the run of a paragraph, bullet or row it came from (or a card page's own numbering) plus where in it the line starts, never to its
  * place among the lines in view. The engine recognises a word's old hat by the
  * word's offsets, so scrolling, or text above changing, must not move them;
- * when a node's text changes the slots of the lines after the edit follow
+ * when the owner's text changes the slots of the lines after the edit follow
  * their lines to their new starts (`carried`). A text box is its own document
  * with plain offsets, and its old hats move by its edit (`movedByEdit`).
  */
@@ -282,11 +282,12 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
-  const nearestPage = pageLines.reduce(
-    (best, line, index) =>
-      distanceTo(line) < distanceTo(pageLines[best] as HatLine) ? index : best,
-    0,
-  );
+  // The cursor sits on a line of the window's own text: a card's page cannot be selected in.
+  const nearestPage = pageLines.reduce((best, line, index) => {
+    if (line.inFrame) return best;
+    const held = pageLines[best];
+    return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
+  }, 0);
   const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
   const byBox = new Map<Field, HatLine[]>();
   for (const line of lines)

@@ -2,7 +2,7 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { Range } from "../../src/renderer/src/cursorless/lib-common/index";
+import { Range, Selection } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
 import {
   forgetHats,
@@ -11,8 +11,13 @@ import {
   windowIde,
 } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
-import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
+import {
+  actionNameOf,
+  CARD_PAGE_WORDS,
+  WindowEditor,
+} from "../../src/renderer/src/hats/windowEditor";
 
 /**
  * Intent (FORK-25, approved part talon-door): a spoken Cursorless command that
@@ -467,6 +472,47 @@ test("a written-out web address stays a link in a link, in plain words and in a 
   );
   expect(typed.message).toBe("Done");
   expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("https://gamma.dev/three");
+});
+
+/**
+ * Intent (the review of FORK-57, restoring FORK-863's documented behaviour): a
+ * written-out address in a paragraph that also holds a link keeps Cursorless's
+ * own address scope, since only the link's own words are held by the link.
+ */
+test("a written-out address beside a link in one paragraph stays a link", async () => {
+  mount(
+    `<p>Open <a id="guide" href="#guide">the guide</a> or read https://beta.dev/two later.</p>`,
+  );
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: linkOf("beta") })],
+    noCommands,
+  );
+  expect(answer.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toBe("https://beta.dev/two");
+});
+
+/**
+ * Intent (the review of FORK-57): the words of a card's own page wear hats but
+ * a Talon command cannot select them; the refusal says so, and a selection
+ * across them and the window's words keeps the window's.
+ */
+test("a card page's line is refused in true words, and left out of a range over window text", async () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: {},
+  } as unknown as HatLine;
+  const editor = new WindowEditor([windowLine, cardLine], [0, 2 ** 24], 0);
+  editor.goLive();
+  await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(CARD_PAGE_WORDS);
+  await editor.setSelections([new Selection(0, 0, 1, 4)]);
+  expect(window.getSelection()?.toString()).toBe("Window words here.");
+  scan.release();
 });
 
 /** Cursorless's "take file": the document of the editor the cursor is in, with no hat. */

@@ -1,7 +1,7 @@
-import { join } from "node:path";
 import { bindConnector } from "@core/axi/commandDoor";
 import type { Core } from "@core/index";
 import { type CardView, type CardViewAsk, viewsAs } from "@shared/screens";
+import { seedCardMediaDirectory } from "../e2e/cardFixtures";
 import { HARBOUR_LEGS, harbourChart } from "./harbourChart";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { clearPhoneCards } from "./phoneCrewCards";
@@ -120,8 +120,8 @@ export function phoneScreensControls(core: Core) {
       }
     },
     /** Puts up the long survey card with its three pictures, a file and a button that drafts a message. */
-    chart(_body: string, { folder, task }: { folder: string; task: string }) {
-      const chart = harbourChart(folder, task);
+    chart(_body: string, { userData, task }: { userData: string; task: string }) {
+      const chart = harbourChart(seedCardMediaDirectory(userData, task), task);
       return {
         ...raise({
           id: "phone-screens-chart",
@@ -199,8 +199,7 @@ export function phoneScreensControls(core: Core) {
     ): Promise<unknown> {
       const name = key.replace(/^POST screens-/, "");
       if (name === key || !Object.hasOwn(steps, name)) return undefined;
-      const folder = join(userData, "crewmates", task, "cards");
-      return steps[name as keyof typeof steps](await body(), { folder, task });
+      return steps[name as keyof typeof steps](await body(), { userData, task });
     },
   };
 }

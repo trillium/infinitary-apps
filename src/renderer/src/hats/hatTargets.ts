@@ -472,15 +472,17 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     if (!(node instanceof Text) || !node.data) continue;
     const parent = node.parentElement;
     if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
-    // A text node whose element is out of view adds no piece, so the long thread
-    // above the screen costs one box per element, not a measure per line.
+    // Bare text of a closed details has no box; only its summary shows.
+    if (parent instanceof HTMLDetailsElement && !parent.open) continue;
+    const unit = unitOf(parent, inline);
+    // In view is the unit's judgment, not the piece's: a link scrolled out of a showing
+    // paragraph keeps its characters in the line, so the offsets after it never shift.
     let visible = inView.get(parent);
     if (visible === undefined) {
-      visible = visibleBox(parent.getBoundingClientRect()) && seen(parent, shown);
+      visible = visibleBox(unit.getBoundingClientRect()) && seen(parent, shown);
       inView.set(parent, visible);
     }
     if (!visible) continue;
-    const unit = unitOf(parent, inline);
     if (!run || run.unit !== unit) {
       const index: number = unitRuns.get(unit) ?? 0;
       unitRuns.set(unit, index + 1);

@@ -21,7 +21,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
-import { hasFramePages, placeFramedHats, readFrameLines } from "./hatFrames";
+import { hasFramePages, pageIsLive, placeFramedHats, readFrameLines } from "./hatFrames";
 import { type HatsView, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
 import { type HatLine, scanHatLines } from "./hatTargets";
 import "./hats.css";
@@ -141,8 +141,11 @@ export function HatsOverlay() {
     // since the window's hats show before any page is waited for.
     const round = async () => {
       const pages = hasFramePages() ? readFrameLines() : null;
-      const kept = pagesRef.current;
-      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter.
+      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
+      const kept = {
+        lines: pagesRef.current.lines.filter(pageIsLive),
+        hats: pagesRef.current.hats.filter((hat) => pageIsLive(hat.line)),
+      };
       setHats([...place(kept.lines).placed, ...kept.hats]);
       if (!pages) {
         pagesRef.current = { lines: [], hats: [] };

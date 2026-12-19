@@ -365,6 +365,26 @@ test("white space between blocks opens no run of its own, so the text after it k
   expect(tail?.base).toBe(0);
 });
 
+test("bare words inside a closed details are not read", async () => {
+  const host = await mounted(
+    `<details style="font:16px monospace"><summary>Summary</summary>plain words</details>`,
+    "",
+  );
+  expect((await read(host, 1)).map((line) => line.text)).toEqual(["Summary"]);
+});
+
+test("a link scrolled out of a showing paragraph leaves the line's text whole", async () => {
+  const host = await mounted(
+    `<p style="margin:0;font:16px/20px monospace;width:160px"><a href="#x">first link</a> and then the rest of the paragraph goes on</p><div style="height:3000px"></div>`,
+    "",
+  );
+  const whole = (await read(host, 1)).map((line) => line.text);
+  await inFrame(() => window.scrollTo(0, 40), null);
+  const scrolled = (await read(host, 2)).map((line) => line.text);
+  expect(scrolled).toEqual(whole);
+  expect(whole.join(" ")).toContain("first link and then");
+});
+
 test("a frame that reports more lines than the limit sends the limit, in a message the window's schema takes", async () => {
   const cells = Array.from(
     { length: FRAME_HATS_LINES_MAX + 200 },

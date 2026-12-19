@@ -165,3 +165,26 @@ test("words inside a closed details wear no hat, and its summary does", () => {
   scan.release();
   expect(texts).toEqual(["Summary"]);
 });
+
+test("bare words inside a closed details wear no hat", () => {
+  mount(`<details style="font:16px monospace"><summary>Summary</summary>plain words</details>`);
+  const scan = scanHatLines();
+  const texts = scan.lines.map((line) => line.text);
+  scan.release();
+  expect(texts).toEqual(["Summary"]);
+});
+
+test("a link scrolled out of a showing paragraph leaves the words after it where they were", () => {
+  mount(
+    `<div id="box" style="font:16px/20px monospace;width:200px;height:40px;overflow:auto"><p style="margin:0;width:200px"><a href="#x">first link text here</a> and then the rest of the paragraph</p></div>`,
+  );
+  const first = scanHatLines();
+  const whole = first.lines.map((line) => line.text);
+  first.release();
+  (document.getElementById("box") as HTMLElement).scrollTop = 20;
+  const next = scanHatLines();
+  const after = next.lines.map((line) => line.text);
+  next.release();
+  expect(after).toEqual(whole);
+  expect(whole.join(" ")).toContain("first link text here and then");
+});

@@ -434,3 +434,15 @@ test("each read arms one move message: the next scroll or change sends it, and a
   }, null);
   await expect.poll(moved).toBe(2);
 });
+
+test("typing in a text box after a read sends one move message, though no node changed", async () => {
+  const host = await mounted(`<input id="box" type="text" value="first">`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => {
+    const box = document.getElementById("box") as HTMLInputElement;
+    box.value = "first second";
+    box.dispatchEvent(new Event("input", { bubbles: true }));
+  }, null);
+  await expect.poll(moved).toBe(1);
+});

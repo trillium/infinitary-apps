@@ -1368,8 +1368,6 @@
 "commandCrewGroupingToggleWords" = "crew, animation, orbit, project, computer, group";
 "commandDevicesTryAgain" = "Try again to reach your computers";
 "commandDevicesTryAgainWords" = "devices, ssh, reconnect, connect, macs";
-"commandDevicesUpdateNow" = "Update a let-go computer now";
-"commandDevicesUpdateNowWords" = "devices, update, now, let go, computers";
 "commandFeedbackStart" = "Send feedback";
 "commandFeedbackStartWords" = "feedback, report, problem, bug, idea, suggestion, issue";
 "commandFirstMatesGroup" = "First mates";
@@ -2038,12 +2036,6 @@
 "devicesUpdateLaterFailed" = "Could not let the update go.";
 "devicesUpdateLaterNamed" = "Update %1$@ later";
 "devicesUpdateLetGo" = "%1$@ was not updated, since you chose Update later. Its work carries on.";
-"devicesUpdateLetGoLimit" = "%1$@ was not updated: %3$@ still ran after %2$@ minutes. Its work carries on, and Update now on its row in Devices updates it without waiting.";
-"devicesUpdateLetGoLimitUnnamed" = "%1$@ was not updated: saving its work had not finished after %2$@ minutes. Its work carries on, and Update now on its row in Devices updates it without waiting.";
-"devicesUpdateLetGoRow" = "The update was let go: %2$@ still ran after %1$@ minutes. Update now stops that work and updates; it carries on after.";
-"devicesUpdateLetGoRowUnnamed" = "The update was let go: saving the work there had not finished after %1$@ minutes. Update now stops any work there and updates; it carries on after.";
-"devicesUpdateNow" = "Update now";
-"devicesUpdateNowNamed" = "Update %1$@ now";
 "devicesUpdateResuming" = "%1$@ is resuming work the update paused.";
 "devicesUpdateSaving" = "Saving work on %1$@.";
 "devicesUpdateSavingUntil" = "If work still runs at %1$@, it is stopped then and carries on after the update.";
@@ -4501,7 +4493,6 @@
 "refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
 "refuseNoUpdateIsAvailable" = "No update is available";
 "refuseNoUpdateIsSavingWorkNow" = "No update is saving work now";
-"refuseNoUpdateWasLetGo" = "No update was let go";
 "refuseNothingIsBeingFound" = "Nothing is being found in this card";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Only one first mate is kept here";
@@ -8233,15 +8224,10 @@
 "updateDownloadStopped" = "The download stopped before it finished. Try again.";
 "updateDownloadUnreachable" = "Infinitary could not reach the download. Check your connection and try again.";
 "updateInstallerNoStart" = "The installer could not start, so nothing was installed.";
-"updateLetGoFeed" = "Infinitary was not updated: %2$@ still ran after %1$@ minutes. Your work carries on, and Update now in the update panel updates without waiting.";
-"updateLetGoFeedUnnamed" = "Infinitary was not updated: work still ran after %1$@ minutes. Your work carries on, and Update now in the update panel updates without waiting.";
-"updateLetGoLimit" = "The update was let go: %2$@ still ran after %1$@ minutes, and your work carries on. Update now stops that work and updates; it carries on after the restart.";
-"updateLetGoLimitUnnamed" = "The update was let go: work still ran after %1$@ minutes, and it carries on. Update now stops that work and updates; it carries on after the restart.";
 "updateLinuxInstallerNeeds" = "The system's installer stopped, so nothing changed. It could not install what this version needs: %1$@.";
 "updateMacNotStaged" = "The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.";
 "updateNotFollowed" = "This app no longer follows that version, so nothing was installed.";
 "updateNotInstalled" = "The update could not be installed, so nothing changed.";
-"updateNow" = "Update now";
 "updateOffByBuild" = "Updates are off in this build. Infinitary changes only when you rebuild it and install it yourself.";
 "updatePasswordFreeAsk" = "From now on, install updates with no password";
 "updatePasswordFreeAskHint" = "Your password is asked this once. It lets this account run Infinitary's own updater, which installs only a newer package Infinitary published.";

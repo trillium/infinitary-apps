@@ -1,7 +1,8 @@
 import type { ActionName } from "@shared/actions";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import type { CoreInvokeChannel } from "@shared/ipc";
-import { runComingSoonProviders } from "@shared/providers";
+import { UNMANAGED } from "@shared/managedPolicy";
+import { runComingSoonProviders, setComingSoonProviders } from "@shared/providers";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { describe, expect, it } from "vitest";
 import type { CoreDispatch } from "../dispatcher";
@@ -33,6 +34,7 @@ function setup(seq = { now: 1 }, passed: () => WordsPassed | { text: string } = 
       args,
       actorWords: (actor as { words?: WordsPassed } | undefined)?.words,
     });
+    if (channel === "inf:policy:get") return UNMANAGED;
     if (channel === "inf:integrations:list")
       return { integrations: [{ id: "github", secrets: [{ name: "token" }] }, { id: "slack" }] };
     if (channel === "inf:accounts:list") return [{ id: "acct-1", provider: "openai-codex" }];
@@ -225,13 +227,17 @@ describe("app_change on the captain's words", () => {
       from: "turn",
     });
     expect(unknownAccount).toContain("is not one of the captain's accounts");
+    setComingSoonProviders([ANTIGRAVITY_PROVIDER_ID]);
     runComingSoonProviders(false);
     const comingSoon = await run({
       action: "account-sign-in",
       value: { provider: ANTIGRAVITY_PROVIDER_ID },
       evidence: "sign in to Antigravity",
       from: "turn",
-    }).finally(() => runComingSoonProviders(true));
+    }).finally(() => {
+      setComingSoonProviders([]);
+      runComingSoonProviders(true);
+    });
     expect(comingSoon).toContain("not a provider the app offers");
     expect(arrived).toHaveLength(1);
   });

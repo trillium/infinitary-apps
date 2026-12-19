@@ -8,7 +8,7 @@ import type {
   TaskLifecycleOp,
   TaskMoveFrom,
 } from "@shared/cards";
-import { parseUpdateComputerArg } from "@shared/deviceUpdateNudge";
+import { updateComputerOf } from "@shared/deviceUpdateNudge";
 import { softHoldWords } from "@shared/holds";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -259,10 +259,10 @@ export class HostOps {
     this.fseventsdOff.check(id);
   }
 
-  private updateComputer: ((deviceId: string, now: boolean) => boolean) | undefined;
+  private updateComputer: ((deviceId: string) => boolean) | undefined;
 
-  /** The computers' update card answers its Update it, Update now and Match here (docs/devices.md, "From any view"). */
-  setUpdateComputer(run: (deviceId: string, now: boolean) => boolean): void {
+  /** The computers' update card answers its Update it and Match here (docs/devices.md, "From any view"). */
+  setUpdateComputer(run: (deviceId: string) => boolean): void {
     this.updateComputer = run;
   }
 
@@ -370,8 +370,8 @@ export class HostOps {
         return {};
       case "update-computer": {
         if (!effect.arg) return {};
-        const { deviceId, now } = parseUpdateComputerArg(effect.arg);
-        this.updateComputer?.(deviceId, now);
+        const deviceId = updateComputerOf(effect.arg);
+        this.updateComputer?.(deviceId);
         // A Mac window opens Devices on the row, where the update shows; a phone has no such page and ignores it.
         return { effect: { kind: "open", target: "devices", item: deviceId } };
       }

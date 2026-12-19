@@ -309,9 +309,9 @@ export async function world(
       devices: () => computers.list(),
       homeApp: () => HOME_APP,
       failedHere: (deviceId) => computers.failedHere(deviceId),
-      update: (deviceId, updateOptions, how) => {
+      update: (deviceId, updateOptions) => {
         nudged.updates.push(deviceId);
-        return computers.update(deviceId, updateOptions, how);
+        return computers.update(deviceId, updateOptions);
       },
       allowSource: (deviceId) => computers.allowSource(deviceId),
       cards: options.cards ?? {

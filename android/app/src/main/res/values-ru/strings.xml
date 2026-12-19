@@ -1791,8 +1791,6 @@
     <string name="commandCrewGroupingToggleWords">экипаж, анимация, орбита, проект, компьютер, группа</string>
     <string name="commandDevicesTryAgain">Снова попробовать связаться с вашими компьютерами</string>
     <string name="commandDevicesTryAgainWords">устройства, ssh, переподключиться, подключиться, mac</string>
-    <string name="commandDevicesUpdateNow">Обновить сейчас компьютер с отменённым обновлением</string>
-    <string name="commandDevicesUpdateNowWords">устройства, обновить, сейчас, прервано, компьютеры</string>
     <string name="commandFeedbackStart">Отправить отзыв</string>
     <string name="commandFeedbackStartWords">отзыв, сообщить, проблема, ошибка, идея, предложение, issue</string>
     <string name="commandFirstMatesGroup">Старпомы</string>
@@ -2527,12 +2525,6 @@
     <string name="devicesUpdateLaterFailed">Не удалось отменить обновление.</string>
     <string name="devicesUpdateLaterNamed">Обновить компьютер %1$s позже</string>
     <string name="devicesUpdateLetGo">Компьютер %1$s не обновлён: вы выбрали «Обновить позже». Его работа продолжается.</string>
-    <string name="devicesUpdateLetGoLimit">Компьютер %1$s не обновлён: через %2$s мин ещё выполнялись задачи %3$s. Его работа продолжается, а кнопка «Обновить сейчас» в его строке в разделе «Устройства» обновит его без ожидания.</string>
-    <string name="devicesUpdateLetGoLimitUnnamed">Компьютер %1$s не обновлён: через %2$s мин сохранение его работы ещё не закончилось. Его работа продолжается, а кнопка «Обновить сейчас» в его строке в разделе «Устройства» обновит его без ожидания.</string>
-    <string name="devicesUpdateLetGoRow">Обновление прервано: через %1$s мин ещё выполнялись задачи %2$s. «Обновить сейчас» остановит эту работу и обновит компьютер; потом работа продолжится.</string>
-    <string name="devicesUpdateLetGoRowUnnamed">Обновление прервано: через %1$s мин сохранение работы там ещё не закончилось. «Обновить сейчас» остановит всю работу там и обновит компьютер; потом работа продолжится.</string>
-    <string name="devicesUpdateNow">Обновить сейчас</string>
-    <string name="devicesUpdateNowNamed">Обновить компьютер %1$s сейчас</string>
     <string name="devicesUpdateResuming">Компьютер %1$s возобновляет работу, приостановленную обновлением.</string>
     <string name="devicesUpdateSaving">Сохранение работы на компьютере %1$s.</string>
     <string name="devicesUpdateSavingUntil">Если в %1$s работа ещё будет идти, она будет остановлена и продолжится после обновления.</string>
@@ -5632,7 +5624,6 @@
     <string name="refuseNoTrailInABrowser">Историю действий ведёт только окно Infinitary</string>
     <string name="refuseNoUpdateIsAvailable">Обновлений нет</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Сейчас никакое обновление не сохраняет работу</string>
-    <string name="refuseNoUpdateWasLetGo">Нет прерванного обновления</string>
     <string name="refuseNothingIsBeingFound">Поиск в этой карточке не идёт</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Отложить можно только открытую карточку</string>
     <string name="refuseOnlyOneFirstMate">Здесь хранится только один старпом</string>
@@ -9910,15 +9901,10 @@
     <string name="updateDownloadStopped">Загрузка остановилась, не завершившись. Попробуйте снова.</string>
     <string name="updateDownloadUnreachable">Infinitary не удалось получить доступ к загрузке. Проверьте подключение и попробуйте снова.</string>
     <string name="updateInstallerNoStart">Не удалось запустить установщик, поэтому ничего не установлено.</string>
-    <string name="updateLetGoFeed">Обновление Infinitary не выполнено: спустя %1$s мин всё ещё шла работа (%2$s). Ваша работа продолжается, а «Обновить сейчас» в панели обновления обновит приложение без ожидания.</string>
-    <string name="updateLetGoFeedUnnamed">Обновление Infinitary не выполнено: спустя %1$s мин всё ещё шла работа. Ваша работа продолжается, а «Обновить сейчас» в панели обновления обновит приложение без ожидания.</string>
-    <string name="updateLetGoLimit">Обновление прервано: спустя %1$s мин всё ещё шла работа (%2$s), и она продолжается. «Обновить сейчас» остановит эту работу и обновит приложение; после перезапуска работа продолжится.</string>
-    <string name="updateLetGoLimitUnnamed">Обновление прервано: спустя %1$s мин всё ещё шла работа, и она продолжается. «Обновить сейчас» остановит эту работу и обновит приложение; после перезапуска работа продолжится.</string>
     <string name="updateLinuxInstallerNeeds">Системный установщик остановился, поэтому ничего не изменилось. Ему не удалось установить то, что нужно этой версии: %1$s.</string>
     <string name="updateMacNotStaged">Обновление загружено, но его не удалось подготовить к замене этой копии, поэтому ничего не изменилось. Попробуйте снова или скачайте образ диска со страницы выпусков.</string>
     <string name="updateNotFollowed">Это приложение больше не следует за этой версией, поэтому ничего не установлено.</string>
     <string name="updateNotInstalled">Не удалось установить обновление, поэтому ничего не изменилось.</string>
-    <string name="updateNow">Обновить сейчас</string>
     <string name="updateOffByBuild">В этой сборке обновления выключены. Infinitary меняется, только когда вы сами пересобираете и устанавливаете его.</string>
     <string name="updatePasswordFreeAsk">Отныне устанавливать обновления без пароля</string>
     <string name="updatePasswordFreeAskHint">Пароль запрашивается только в этот раз. После этого учётная запись может запускать собственную программу обновления Infinitary, которая устанавливает только более новый пакет, опубликованный Infinitary.</string>

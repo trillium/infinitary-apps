@@ -1,6 +1,6 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
-import { parseUpdateComputerArg } from "@shared/deviceUpdateNudge";
+import { updateComputerOf } from "@shared/deviceUpdateNudge";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
 import { contractChange, listsChange } from "./contractChanges";
 
@@ -236,7 +236,7 @@ export interface ActionReads {
   setupTokenChoice?: boolean;
   /** Use a setup token that makes the token (`readsSetupTokenMint`); absent reads as true. */
   setupTokenMint?: boolean;
-  /** Update it, Update now and Match as `update-computer` (`readsUpdateComputer`); absent reads as true. */
+  /** Update it and Match as `update-computer` (`readsUpdateComputer`); absent reads as true. */
   updateComputer?: boolean;
   /** A card page's Open the page and End the page (`readsCardPages`); absent reads as true. */
   cardPages?: boolean;
@@ -360,14 +360,9 @@ function updateComputerAsOpen(action: unknown, reads: ActionReads): unknown {
   const effect = effectOf(action) as { kind?: unknown; op?: unknown; arg?: unknown };
   if (effect.kind !== "host" || effect.op !== "update-computer" || typeof effect.arg !== "string")
     return action;
-  const { deviceId, now } = parseUpdateComputerArg(effect.arg);
   return {
     ...(action as Record<string, unknown>),
-    effect: {
-      kind: "open",
-      target: "devices",
-      ...(now ? { updateNow: deviceId } : { update: deviceId }),
-    },
+    effect: { kind: "open", target: "devices", update: updateComputerOf(effect.arg) },
   };
 }
 

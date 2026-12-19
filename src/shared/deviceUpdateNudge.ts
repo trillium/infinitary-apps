@@ -12,11 +12,9 @@ import {
   installItThereWords,
   userDisplayName,
 } from "./devices";
-import { formatList } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, type Said, said, saidMark } from "./i18n/said";
 import { remoteLoginWords } from "./remoteLogin";
-import { UPDATE_SAVE_LIMIT_MS } from "./workUpdate.ts";
 
 /**
  * The card that nudges the captain to update a computer on an older Firstmate
@@ -49,12 +47,6 @@ export type DeviceUpdateNudgeFacts = {
   homeApp?: string | undefined;
   /** What a refused update said, once one was: each line, as a saved fact where the app's catalog words it. */
   refusal?: readonly DeviceUpdateRefusalLine[] | undefined;
-  /**
-   * The update by itself was let go when its save passed its limit, naming
-   * the tasks still running there then (`DeviceView.updateLetGo`): the card
-   * offers Update now, which waits for none of them.
-   */
-  letGo?: readonly string[] | undefined;
   /**
    * The update the captain's click ran met a question only this computer can
    * answer (a password, a changed host, an update address): the card comes
@@ -104,19 +96,13 @@ export function deviceUpdateCardOfOffer(offerCardId: string): string | undefined
     : undefined;
 }
 
-/** What an Update now press of `update-computer` puts in front of the computer's id. */
-const UPDATE_NOW_PREFIX = "now:";
-
-/** The `update-computer` host op's argument: the computer's id, with Update now in front when it waits for no running work. */
-export function updateComputerArg(deviceId: string, now: boolean): string {
-  return now ? `${UPDATE_NOW_PREFIX}${deviceId}` : deviceId;
-}
-
-/** The computer and whether it is Update now, from an `update-computer` argument. */
-export function parseUpdateComputerArg(arg: string): { deviceId: string; now: boolean } {
-  return arg.startsWith(UPDATE_NOW_PREFIX)
-    ? { deviceId: arg.slice(UPDATE_NOW_PREFIX.length), now: true }
-    : { deviceId: arg, now: false };
+/**
+ * The computer an `update-computer` host op names: its argument is the
+ * computer's id. A card saved while the fork offered Update now put `now:`
+ * in front of it, and updates as Update it does.
+ */
+export function updateComputerOf(arg: string): string {
+  return arg.startsWith("now:") ? arg.slice("now:".length) : arg;
 }
 
 /**
@@ -303,16 +289,6 @@ export function deviceUpdateBody(facts: DeviceUpdateNudgeFacts): string {
     paragraphs.push(
       bodyHtml([UPDATE_REFUSED_HEAD, ...facts.refusal.map((line) => line.said ?? line.text)]),
     );
-  if (facts.letGo) {
-    const minutes = String(UPDATE_SAVE_LIMIT_MS / 60_000);
-    paragraphs.push(
-      bodyHtml([
-        facts.letGo.length > 0
-          ? said("devicesUpdateLetGoRow", { tasks: formatList(facts.letGo), minutes })
-          : said("devicesUpdateLetGoRowUnnamed", { minutes }),
-      ]),
-    );
-  }
   if (facts.askedHere)
     paragraphs.push(
       bodyHtml([
@@ -338,23 +314,16 @@ export function deviceUpdateActions(facts: DeviceUpdateNudgeFacts): CardAction[]
   return [
     {
       id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.update, gap),
-      label: command ? "Make the command" : facts.letGo ? m.devicesUpdateNow() : "Update it",
+      label: command ? "Make the command" : "Update it",
       default: true,
       effect: updatesOverConnection(facts)
-        ? {
-            kind: "host",
-            op: "update-computer",
-            arg: updateComputerArg(facts.deviceId, facts.letGo !== undefined),
-          }
+        ? { kind: "host", op: "update-computer", arg: facts.deviceId }
         : {
             kind: "open",
             target: "devices",
             ...(command
               ? { make: hereAsUser ? ("user-command" as const) : ("command" as const) }
-              : // An update by itself its save let go: Update now cuts the work it waited for.
-                facts.letGo
-                ? { updateNow: facts.deviceId }
-                : { update: facts.deviceId }),
+              : { update: facts.deviceId }),
           },
     },
     {
@@ -482,11 +451,6 @@ export type SourceMatchCardFacts = {
    * it again without asking for the yes it already has.
    */
   allowed?: boolean | undefined;
-  /**
-   * Its match by itself was let go at the save's limit, naming the tasks
-   * still running then: the card says so and offers Update now.
-   */
-  letGo?: readonly string[] | undefined;
   /** The click's update met a question only this computer answers (`DeviceUpdateNudgeFacts.askedHere`). */
   askedHere?: boolean | undefined;
 };
@@ -517,14 +481,6 @@ export function sourceMatchCard(facts: SourceMatchCardFacts): {
     paragraphs.push(m.devicesSourceCardRefused({ why: facts.refusal.join(" ") }));
   if (facts.askedHere)
     paragraphs.push(m.devicesUpdateAskedHere({ device: facts.device, home: HERE.this }));
-  if (facts.letGo) {
-    const minutes = String(UPDATE_SAVE_LIMIT_MS / 60_000);
-    paragraphs.push(
-      facts.letGo.length > 0
-        ? m.devicesUpdateLetGoRow({ tasks: formatList(facts.letGo), minutes })
-        : m.devicesUpdateLetGoRowUnnamed({ minutes }),
-    );
-  }
   return {
     title: again
       ? m.devicesSourceCardAgainTitle({ device: facts.device })
@@ -534,24 +490,12 @@ export function sourceMatchCard(facts: SourceMatchCardFacts): {
     actions: [
       {
         id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.update, gap),
-        label: facts.letGo
-          ? m.devicesUpdateNow()
-          : again
-            ? m.devicesSourceCardMatchAgain()
-            : m.devicesSourceCardMatch(),
+        label: again ? m.devicesSourceCardMatchAgain() : m.devicesSourceCardMatch(),
         default: true,
         // A match builds over the connection whichever way the computer was added.
         effect: facts.askedHere
-          ? {
-              kind: "open",
-              target: "devices",
-              ...(facts.letGo ? { updateNow: facts.deviceId } : { update: facts.deviceId }),
-            }
-          : {
-              kind: "host",
-              op: "update-computer",
-              arg: updateComputerArg(facts.deviceId, facts.letGo !== undefined),
-            },
+          ? { kind: "open", target: "devices", update: facts.deviceId }
+          : { kind: "host", op: "update-computer", arg: facts.deviceId },
       },
       {
         id: deviceUpdateActionId(DEVICE_UPDATE_ACTIONS.notNow, gap),

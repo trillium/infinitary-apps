@@ -1,5 +1,4 @@
 import { APP_UPDATE_LIVE } from "@shared/appFollow";
-import type { CardAction } from "@shared/cards";
 import {
   computerPresenceOf,
   type DeviceKind,
@@ -8,7 +7,6 @@ import {
   deviceLabel,
   parsePairingLink,
 } from "@shared/devices";
-import { updateComputerArg } from "@shared/deviceUpdateNudge";
 import * as m from "@shared/i18n/messages.generated";
 import { englishOf, type Said, said } from "@shared/i18n/said";
 import { PROTOCOL_VERSION } from "@shared/ipc";
@@ -1017,84 +1015,6 @@ describe("matching a computer to this Mac's source", () => {
     await vi.waitFor(() => expect(orders).toContain(WORK_SOURCE_ORDER));
     expect(cuts).toEqual([true]);
     expect(computers.list().find((device) => device.id === deviceId)?.updateLetGo).toBeUndefined();
-  });
-
-  // INF-7992's approved plan: a match the home starts by itself is never cut.
-  // Its save's limit lets it go, its card offers Update now, and the update that
-  // card's action asks for, for the computer it names, cuts with no wait and builds.
-  // The press itself, from the card through Devices to the match with no wait, is
-  // tests/browser/devices-tab-let-go-source-card.test.tsx.
-  it("lets a match it started by itself go at its save's limit, and its card offers Update now", async () => {
-    const limits: (() => void)[] = [];
-    const asked: (boolean | undefined)[] = [];
-    let at: ReturnType<typeof homeAt> | undefined;
-    at = homeAt(
-      "192.168.65.2",
-      { contract: PROTOCOL_VERSION, build: { commit: HOME, source: true } },
-      {
-        schedule: (ms, run) => {
-          if (ms !== UPDATE_SAVE_LIMIT_MS) return at?.clock.schedule(ms, run) ?? (() => {});
-          limits.push(run);
-          return () => {};
-        },
-        pauseTasks: async (_deviceId, { signal, waiting, now }) => {
-          asked.push(now);
-          waiting(["Fix the footer"]);
-          return new Promise((resolve) =>
-            signal.addEventListener("abort", () => resolve("withdrawn"), { once: true }),
-          );
-        },
-      },
-    );
-    const { connection, computers, deviceId } = at;
-    connection.tell({ deviceId, contact: "in-reach" });
-    const orders: unknown[] = [];
-    connection.link.ask = async (_deviceId, channel, args) => {
-      orders.push({ channel, args });
-      return {};
-    };
-    const raised: { id: string; actions: readonly CardAction[] }[] = [];
-    const matches: Promise<unknown>[] = [];
-    const nudge = new DeviceUpdateNudge({
-      devices: () => computers.list(),
-      homeApp: () => undefined,
-      sourceAllowed: (id) => computers.sourceAllowed(id),
-      failedHere: (id) => computers.failedHere(id),
-      // As homeDevices.ts wires it: the nudge marks the update it runs by itself.
-      update: (id, options, how) => {
-        const matching = computers.update(id, options, how);
-        matches.push(matching);
-        return matching;
-      },
-      cards: {
-        raise: (card) => void raised.push({ id: card.id, actions: card.actions ?? [] }),
-        withdraw: () => {},
-        has: (id) => raised.some((card) => card.id === id),
-        chosenAction: () => undefined,
-      },
-      broadcastEvent: () => undefined,
-    });
-    connection.tellVersion(deviceId, hello({ commit: OTHER, source: true }));
-    // The captain's earlier Match let it run this Mac's source: it is matched by itself.
-    computers.allowSource(deviceId);
-    expect(computers.sourceAllowed(deviceId)).toBe(true);
-    nudge.refresh(deviceId);
-
-    // The match by itself waits on the running work, and is let go at its limit with nothing cut.
-    await vi.waitFor(() => expect(limits).toHaveLength(1));
-    expect(matches).toHaveLength(1);
-    limits[0]?.();
-    await matches[0];
-    expect(asked).toEqual([undefined]);
-    expect(orders).toEqual([]);
-    expect(computers.list().find((device) => device.id === deviceId)?.updateLetGo).toEqual({
-      tasks: ["Fix the footer"],
-    });
-    await vi.waitFor(() => expect(raised).toHaveLength(1));
-    expect(raised[0]?.actions.find((action) => action.default)).toMatchObject({
-      label: "Update now",
-      effect: { kind: "host", op: "update-computer", arg: updateComputerArg(deviceId, true) },
-    });
   });
 
   it("refuses a computer too old to build source, sending it nothing", async () => {

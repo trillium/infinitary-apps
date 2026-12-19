@@ -335,10 +335,11 @@ export function cardStylesheet(): string {
  * the root `data-inf-canvas` (`phone` or `mac` words) and
  * `data-inf-canvas-pictures` (`own` or `mac`) and sets the width and zoom.
  *
- * The phone's tables scroll sideways inside the body (the frame stylesheet's
- * touch-device rule); on a canvas the page itself pans, so a table keeps its
- * own width. A picture at its own size reaches past the Mac's cells, so a
- * table, a group of pictures and every thumbnail size to their pictures.
+ * A table scrolls sideways inside the body (CARD_TABLE_STYLE); on a canvas
+ * the page itself pans, so a table keeps its own width, without the caption
+ * that rule adds: with no size container to read, it is as wide as the phone.
+ * A picture at its own size reaches past the Mac's cells, so a table, a group
+ * of pictures and every thumbnail size to their pictures.
  */
 export const CARD_CANVAS_STYLE = `
   html[data-inf-canvas] { overflow: auto; touch-action: pan-x pan-y pinch-zoom; }
@@ -348,7 +349,8 @@ export const CARD_CANVAS_STYLE = `
     transform: scale(var(--inf-canvas-zoom, 1)); transform-origin: 0 0;
   }
   html[data-inf-canvas] img, html[data-inf-canvas] svg[data-inf-picture] { cursor: default; }
-  html[data-inf-canvas] table { display: table; max-width: none; overflow: visible; }
+  html[data-inf-canvas] table { display: table; max-width: none; overflow: visible; container-type: normal; }
+  html[data-inf-canvas] table::before { content: none; }
   html[data-inf-canvas="phone"] :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, figcaption, summary) {
     max-width: ${CANVAS_PHONE_TEXT_WIDTH}px;
   }

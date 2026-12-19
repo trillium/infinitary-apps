@@ -1581,8 +1581,6 @@
     <string name="commandCrewGroupingToggleWords">thủy thủ đoàn, hình động, quỹ đạo, dự án, máy tính, nhóm</string>
     <string name="commandDevicesTryAgain">Thử liên lạc lại với các máy tính của bạn</string>
     <string name="commandDevicesTryAgainWords">thiết bị, ssh, kết nối lại, kết nối, máy mac</string>
-    <string name="commandDevicesUpdateNow">Cập nhật ngay một máy tính đã hoãn cập nhật</string>
-    <string name="commandDevicesUpdateNowWords">thiết bị, cập nhật, ngay, hoãn, máy tính</string>
     <string name="commandFeedbackStart">Gửi phản hồi</string>
     <string name="commandFeedbackStartWords">phản hồi, báo cáo, sự cố, ý tưởng, đề xuất, vấn đề</string>
     <string name="commandFirstMatesGroup">Thuyền phó</string>
@@ -2284,12 +2282,6 @@
     <string name="devicesUpdateLaterFailed">Không thể bỏ qua đợt cập nhật này.</string>
     <string name="devicesUpdateLaterNamed">Cập nhật %1$s sau</string>
     <string name="devicesUpdateLetGo">%1$s chưa được cập nhật vì bạn đã chọn Cập nhật sau. Công việc ở đó vẫn tiếp tục.</string>
-    <string name="devicesUpdateLetGoLimit">%1$s chưa được cập nhật: %3$s vẫn đang chạy sau %2$s phút. Công việc ở đó vẫn tiếp tục, và chọn Cập nhật ngay ở dòng của máy trong Thiết bị sẽ cập nhật mà không chờ đợi.</string>
-    <string name="devicesUpdateLetGoLimitUnnamed">%1$s chưa được cập nhật: việc lưu công việc ở đó vẫn chưa xong sau %2$s phút. Công việc ở đó vẫn tiếp tục, và chọn Cập nhật ngay ở dòng của máy trong Thiết bị sẽ cập nhật mà không chờ đợi.</string>
-    <string name="devicesUpdateLetGoRow">Đã hoãn cập nhật: %2$s vẫn đang chạy sau %1$s phút. Chọn Cập nhật ngay sẽ dừng công việc đó để cập nhật; công việc sẽ tiếp tục sau đó.</string>
-    <string name="devicesUpdateLetGoRowUnnamed">Đã hoãn cập nhật: việc lưu công việc ở đó vẫn chưa xong sau %1$s phút. Chọn Cập nhật ngay sẽ dừng mọi công việc ở đó để cập nhật; công việc sẽ tiếp tục sau đó.</string>
-    <string name="devicesUpdateNow">Cập nhật ngay</string>
-    <string name="devicesUpdateNowNamed">Cập nhật %1$s ngay</string>
     <string name="devicesUpdateResuming">%1$s đang tiếp tục công việc đã tạm dừng để cập nhật.</string>
     <string name="devicesUpdateSaving">Đang lưu công việc trên %1$s.</string>
     <string name="devicesUpdateSavingUntil">Nếu công việc vẫn đang chạy vào lúc %1$s, nó sẽ được dừng lúc đó và tiếp tục sau đợt cập nhật.</string>
@@ -5068,7 +5060,6 @@
     <string name="refuseNoTrailInABrowser">Chỉ cửa sổ Infinitary mới lưu lịch sử thao tác</string>
     <string name="refuseNoUpdateIsAvailable">Không có bản cập nhật nào</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Hiện không có bản cập nhật nào đang lưu công việc</string>
-    <string name="refuseNoUpdateWasLetGo">Không có bản cập nhật nào bị bỏ qua</string>
     <string name="refuseNothingIsBeingFound">Không có nội dung nào đang được tìm trong thẻ này</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Chỉ có thể hoãn thẻ đang mở</string>
     <string name="refuseOnlyOneFirstMate">Ở đây chỉ giữ một thuyền phó</string>
@@ -9073,15 +9064,10 @@
     <string name="updateDownloadStopped">Bản tải xuống đã dừng trước khi hoàn tất. Hãy thử lại.</string>
     <string name="updateDownloadUnreachable">Infinitary không thể liên lạc với bản tải xuống. Hãy kiểm tra kết nối của bạn rồi thử lại.</string>
     <string name="updateInstallerNoStart">Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.</string>
-    <string name="updateLetGoFeed">Infinitary chưa được cập nhật: %2$s vẫn đang chạy sau %1$s phút. Công việc của bạn vẫn tiếp tục, và nút Cập nhật ngay trong bảng cập nhật sẽ cập nhật mà không chờ.</string>
-    <string name="updateLetGoFeedUnnamed">Infinitary chưa được cập nhật: công việc vẫn đang chạy sau %1$s phút. Công việc của bạn vẫn tiếp tục, và nút Cập nhật ngay trong bảng cập nhật sẽ cập nhật mà không chờ.</string>
-    <string name="updateLetGoLimit">Bản cập nhật đã được tạm gác: %2$s vẫn đang chạy sau %1$s phút, và công việc của bạn vẫn tiếp tục. Cập nhật ngay sẽ dừng công việc đó để cập nhật; công việc sẽ tiếp tục sau khi khởi động lại.</string>
-    <string name="updateLetGoLimitUnnamed">Bản cập nhật đã được tạm gác: công việc vẫn đang chạy sau %1$s phút và vẫn tiếp tục. Cập nhật ngay sẽ dừng công việc đó để cập nhật; công việc sẽ tiếp tục sau khi khởi động lại.</string>
     <string name="updateLinuxInstallerNeeds">Trình cài đặt của hệ thống đã dừng nên không có gì thay đổi. Nó không cài được những gì phiên bản này cần: %1$s.</string>
     <string name="updateMacNotStaged">Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.</string>
     <string name="updateNotFollowed">Ứng dụng này không còn theo phiên bản đó nữa, nên không có gì được cài đặt.</string>
     <string name="updateNotInstalled">Không cài được bản cập nhật, nên không có gì thay đổi.</string>
-    <string name="updateNow">Cập nhật ngay</string>
     <string name="updateOffByBuild">Cập nhật đã tắt trong bản dựng này. Infinitary chỉ thay đổi khi bạn tự dựng lại và cài đặt nó.</string>
     <string name="updatePasswordFreeAsk">Từ nay, cài đặt bản cập nhật không cần mật khẩu</string>
     <string name="updatePasswordFreeAskHint">Mật khẩu chỉ được hỏi lần này. Tài khoản này sẽ được chạy trình cập nhật riêng của Infinitary, vốn chỉ cài gói mới hơn do Infinitary công bố.</string>

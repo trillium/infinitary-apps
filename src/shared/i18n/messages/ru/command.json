@@ -112,8 +112,6 @@
   "commandCrewGroupingToggleWords": "экипаж, анимация, орбита, проект, компьютер, группа",
   "commandDevicesTryAgain": "Снова попробовать связаться с вашими компьютерами",
   "commandDevicesTryAgainWords": "устройства, ssh, переподключиться, подключиться, mac",
-  "commandDevicesUpdateNow": "Обновить сейчас компьютер с отменённым обновлением",
-  "commandDevicesUpdateNowWords": "устройства, обновить, сейчас, прервано, компьютеры",
   "commandFeedbackStart": "Отправить отзыв",
   "commandFeedbackStartWords": "отзыв, сообщить, проблема, ошибка, идея, предложение, issue",
   "commandFirstMatesGroup": "Старпомы",

@@ -1721,8 +1721,6 @@
     <string name="commandCrewGroupingToggleWords">tripulación, animación, órbita, proyecto, computadora, agrupar</string>
     <string name="commandDevicesTryAgain">Volver a intentar llegar a tus computadoras</string>
     <string name="commandDevicesTryAgainWords">dispositivos, reconectar, conectar, computadoras</string>
-    <string name="commandDevicesUpdateNow">Actualizar ahora una computadora con la actualización dejada</string>
-    <string name="commandDevicesUpdateNowWords">dispositivos, actualizar, ahora, computadoras</string>
     <string name="commandFeedbackStart">Enviar comentarios</string>
     <string name="commandFeedbackStartWords">comentarios, informe, problema, error, idea, sugerencia, incidencia</string>
     <string name="commandFirstMatesGroup">Primeros oficiales</string>
@@ -2446,12 +2444,6 @@
     <string name="devicesUpdateLaterFailed">No se pudo dejar la actualización para más tarde.</string>
     <string name="devicesUpdateLaterNamed">Actualizar %1$s más tarde</string>
     <string name="devicesUpdateLetGo">%1$s no se actualizó porque elegiste Actualizar más tarde. Su trabajo continúa.</string>
-    <string name="devicesUpdateLetGoLimit">%1$s no se actualizó: %3$s seguía ejecutándose después de %2$s minutos. Su trabajo continúa, y Actualizar ahora en su fila de Dispositivos lo actualiza sin esperar.</string>
-    <string name="devicesUpdateLetGoLimitUnnamed">%1$s no se actualizó: el guardado de su trabajo no había terminado después de %2$s minutos. Su trabajo continúa, y Actualizar ahora en su fila de Dispositivos lo actualiza sin esperar.</string>
-    <string name="devicesUpdateLetGoRow">La actualización se dejó pasar: %2$s seguía ejecutándose después de %1$s minutos. Actualizar ahora detiene ese trabajo y actualiza; después continúa.</string>
-    <string name="devicesUpdateLetGoRowUnnamed">La actualización se dejó pasar: el guardado del trabajo allí no había terminado después de %1$s minutos. Actualizar ahora detiene cualquier trabajo allí y actualiza; después continúa.</string>
-    <string name="devicesUpdateNow">Actualizar ahora</string>
-    <string name="devicesUpdateNowNamed">Actualizar %1$s ahora</string>
     <string name="devicesUpdateResuming">%1$s está reanudando el trabajo que pausó la actualización.</string>
     <string name="devicesUpdateSaving">Guardando el trabajo en %1$s.</string>
     <string name="devicesUpdateSavingUntil">Si a las %1$s sigue habiendo trabajo en curso, se detiene entonces y continúa después de la actualización.</string>
@@ -5444,7 +5436,6 @@
     <string name="refuseNoTrailInABrowser">Solo la ventana de Infinitary guarda un historial de interacciones</string>
     <string name="refuseNoUpdateIsAvailable">No hay ninguna actualización disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Ninguna actualización está guardando trabajo ahora</string>
-    <string name="refuseNoUpdateWasLetGo">No se dejó pasar ninguna actualización</string>
     <string name="refuseNothingIsBeingFound">No se está buscando nada en esta tarjeta</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Solo se puede posponer una tarjeta abierta</string>
     <string name="refuseOnlyOneFirstMate">Aquí solo hay un primer oficial</string>
@@ -9631,15 +9622,10 @@
     <string name="updateDownloadStopped">La descarga se detuvo antes de terminar. Inténtalo de nuevo.</string>
     <string name="updateDownloadUnreachable">Infinitary no pudo acceder a la descarga. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="updateInstallerNoStart">El instalador no pudo iniciarse, así que no se instaló nada.</string>
-    <string name="updateLetGoFeed">Infinitary no se actualizó: %2$s seguía ejecutándose después de %1$s minutos. Tu trabajo continúa, y Actualizar ahora en el panel de actualización actualiza sin esperar.</string>
-    <string name="updateLetGoFeedUnnamed">Infinitary no se actualizó: había trabajo en curso después de %1$s minutos. Tu trabajo continúa, y Actualizar ahora en el panel de actualización actualiza sin esperar.</string>
-    <string name="updateLetGoLimit">La actualización se dejó pasar: %2$s seguía ejecutándose después de %1$s minutos, y tu trabajo continúa. Actualizar ahora detiene ese trabajo y actualiza; continúa después del reinicio.</string>
-    <string name="updateLetGoLimitUnnamed">La actualización se dejó pasar: había trabajo en curso después de %1$s minutos, y continúa. Actualizar ahora detiene ese trabajo y actualiza; continúa después del reinicio.</string>
     <string name="updateLinuxInstallerNeeds">El instalador del sistema se detuvo, así que nada cambió. No pudo instalar lo que necesita esta versión: %1$s.</string>
     <string name="updateMacNotStaged">La actualización se descargó, pero no se pudo preparar para reemplazar esta copia, así que no cambió nada. Inténtalo de nuevo o descarga la imagen de disco desde la página de versiones.</string>
     <string name="updateNotFollowed">Esta app ya no sigue esa versión, así que no se instaló nada.</string>
     <string name="updateNotInstalled">No se pudo instalar la actualización, así que no cambió nada.</string>
-    <string name="updateNow">Actualizar ahora</string>
     <string name="updateOffByBuild">Las actualizaciones están desactivadas en esta compilación. Infinitary solo cambia cuando la recompilas y la instalas tú.</string>
     <string name="updatePasswordFreeAsk">Desde ahora, instalar las actualizaciones sin contraseña</string>
     <string name="updatePasswordFreeAskHint">Se pide tu contraseña esta única vez. Permite que esta cuenta ejecute el actualizador propio de Infinitary, que solo instala un paquete más nuevo publicado por Infinitary.</string>

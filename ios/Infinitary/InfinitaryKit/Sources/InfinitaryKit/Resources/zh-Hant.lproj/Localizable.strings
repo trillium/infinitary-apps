@@ -1368,8 +1368,6 @@
 "commandCrewGroupingToggleWords" = "船員, 動畫, 軌道, 專案, 電腦, 分組";
 "commandDevicesTryAgain" = "再次嘗試連絡你的電腦";
 "commandDevicesTryAgainWords" = "裝置, 重新連線, 連線, 電腦";
-"commandDevicesUpdateNow" = "立即更新一台已放棄更新的電腦";
-"commandDevicesUpdateNowWords" = "裝置, 更新, 立即, 電腦";
 "commandFeedbackStart" = "傳送意見回饋";
 "commandFeedbackStartWords" = "意見回饋, 回報, 問題, 錯誤, 想法, 建議, 議題";
 "commandFirstMatesGroup" = "大副";
@@ -2038,12 +2036,6 @@
 "devicesUpdateLaterFailed" = "無法延後此次更新。";
 "devicesUpdateLaterNamed" = "稍後更新 %1$@";
 "devicesUpdateLetGo" = "你選擇了稍後更新，因此 %1$@ 沒有更新。它的工作會繼續。";
-"devicesUpdateLetGoLimit" = "%1$@ 沒有更新：%2$@ 分鐘後 %3$@ 仍在執行。它的工作會繼續，在「裝置」中它那一列的「立即更新」可以不等待直接更新。";
-"devicesUpdateLetGoLimitUnnamed" = "%1$@ 沒有更新：%2$@ 分鐘後它的工作仍未儲存完。工作會繼續，在「裝置」中它那一列的「立即更新」可以不等待直接更新。";
-"devicesUpdateLetGoRow" = "已放棄這次更新：%1$@ 分鐘後 %2$@ 仍在執行。「立即更新」會停下這些工作並更新，之後工作會繼續。";
-"devicesUpdateLetGoRowUnnamed" = "已放棄這次更新：%1$@ 分鐘後那裡的工作仍未儲存完。「立即更新」會停下那裡的工作並更新，之後工作會繼續。";
-"devicesUpdateNow" = "立即更新";
-"devicesUpdateNowNamed" = "立即更新 %1$@";
 "devicesUpdateResuming" = "%1$@ 正在恢復更新暫停的工作。";
 "devicesUpdateSaving" = "正在 %1$@ 上儲存工作。";
 "devicesUpdateSavingUntil" = "如果到 %1$@ 仍有工作在執行，屆時會停下，並在更新後繼續。";
@@ -4501,7 +4493,6 @@
 "refuseNoTrailInABrowser" = "只有 Infinitary 的視窗會保留操作軌跡";
 "refuseNoUpdateIsAvailable" = "沒有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前沒有更新正在儲存工作";
-"refuseNoUpdateWasLetGo" = "沒有被放棄的更新";
 "refuseNothingIsBeingFound" = "這張卡片中沒有正在尋找的內容";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能延後未結束的卡片";
 "refuseOnlyOneFirstMate" = "這裡只有一位大副";
@@ -8233,15 +8224,10 @@
 "updateDownloadStopped" = "下載在完成前中斷。請再試一次。";
 "updateDownloadUnreachable" = "Infinitary 無法連線到下載位址。請檢查網路連線後再試一次。";
 "updateInstallerNoStart" = "安裝程式無法啟動，因此未安裝任何內容。";
-"updateLetGoFeed" = "Infinitary 沒有更新：%1$@ 分鐘後 %2$@ 仍在執行。你的工作會繼續，更新面板裡的「立即更新」可以不等待直接更新。";
-"updateLetGoFeedUnnamed" = "Infinitary 沒有更新：%1$@ 分鐘後仍有工作在執行。你的工作會繼續，更新面板裡的「立即更新」可以不等待直接更新。";
-"updateLetGoLimit" = "已放棄這次更新：%1$@ 分鐘後 %2$@ 仍在執行，你的工作會繼續。「立即更新」會停下這些工作並更新，重新啟動後工作會繼續。";
-"updateLetGoLimitUnnamed" = "已放棄這次更新：%1$@ 分鐘後仍有工作在執行，工作會繼續。「立即更新」會停下這些工作並更新，重新啟動後工作會繼續。";
 "updateLinuxInstallerNeeds" = "系統的安裝程式已停止，所以沒有任何變更。它無法安裝此版本需要的以下項目：%1$@。";
 "updateMacNotStaged" = "更新已下載，但無法準備好取代這份副本，所以沒有任何變化。請再試一次，或從發行頁面下載磁碟映像檔。";
 "updateNotFollowed" = "此 App 不再跟隨該版本，所以沒有安裝任何內容。";
 "updateNotInstalled" = "無法安裝更新，所以沒有任何變化。";
-"updateNow" = "立即更新";
 "updateOffByBuild" = "此版本已關閉更新。只有當你自己重新建置並安裝時，Infinitary 才會改變。";
 "updatePasswordFreeAsk" = "從現在起，安裝更新時不再需要密碼";
 "updatePasswordFreeAskHint" = "只有這一次需要你的密碼。之後這個帳號可以執行 Infinitary 自帶的更新程式，它只會安裝 Infinitary 發布的較新版本套件。";

@@ -1,5 +1,3 @@
-import type { Card } from "@shared/cards";
-import type { DeviceView } from "@shared/devices";
 import type { PushPayload } from "@shared/ipc";
 import type { SecretsView } from "@shared/secrets";
 import type { TaskBoard } from "@shared/tasks";
@@ -182,35 +180,5 @@ declare module "vitest/browser" {
     readerApprovalCardBody(asks: WriteAsk[], joined: string[]): Promise<string>;
     secretUseCardBody(card: SecretUseCard, offers?: "once" | "none"): Promise<string>;
     clientCopyPage(cards: ClientCopyCard[]): Promise<string>;
-    letGoCardTrace(
-      op: "start",
-      kind: "release" | "source",
-    ): Promise<{ deviceId: string; card: Card }>;
-    letGoCardTrace(op: "act", ...args: unknown[]): Promise<unknown>;
-    letGoCardTrace(op: "devices"): Promise<DeviceView[]>;
-    letGoCardTrace(op: "update", ...args: unknown[]): Promise<unknown>;
-    letGoCardTrace(op: "observed"): Promise<{
-      saves: (boolean | null)[];
-      given: string | string[] | null;
-      behind: boolean;
-      cardUp: boolean;
-    }>;
-    letGoCardTrace(op: "end"): Promise<void>;
-    ubuntuNowTrace(op: "start"): Promise<{ deviceId: string; password: string }>;
-    ubuntuNowTrace(op: "devices"): Promise<DeviceView[]>;
-    ubuntuNowTrace(op: "events"): Promise<unknown[]>;
-    ubuntuNowTrace(op: "update", ...args: unknown[]): Promise<unknown>;
-    ubuntuNowTrace(op: "limit" | "drop" | "release" | "end"): Promise<void>;
-    ubuntuNowTrace(op: "observed"): Promise<{
-      orders: number;
-      saveOrders: number;
-      installed: boolean;
-      app: string | null;
-      requests: number;
-      rows: string[];
-      outcome: string | null;
-      carriedOn: boolean;
-      holding: boolean;
-    }>;
   }
 }

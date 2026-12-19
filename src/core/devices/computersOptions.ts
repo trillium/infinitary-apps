@@ -54,9 +54,8 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    * once `signal` aborts first (Update later). Aborting `cut` (the save's
    * limit passed) cuts each turn still running there from here, as for a
    * computer that does not save its own work, and it resolves `saved` once they ended or a
-   * quit's settle time passed. With `now` (Update now) its turns are cut
-   * from here at once, as for a computer that does not save its own work.
-   * `resumeTasks` carries it on once the update is over, whatever came of it.
+   * quit's settle time passed. `resumeTasks` carries it on once the update
+   * is over, whatever came of it.
    */
   pauseTasks?: (
     deviceId: string,
@@ -65,7 +64,6 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
       waiting: (tasks: string[]) => void;
       caughtUp?: () => boolean;
       cut?: AbortSignal;
-      now?: boolean;
     },
   ) => Promise<"saved" | "withdrawn">;
   resumeTasks?: (deviceId: string) => void;

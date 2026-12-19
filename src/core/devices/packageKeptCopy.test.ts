@@ -212,7 +212,7 @@ it("asks a password instead of repeating the refusal when a click meets a refuse
   expect(at.nudged.updates).toEqual([]);
   const nudge = at.nudge;
   if (!nudge) throw new Error("the world has no nudge");
-  expect(nudge.clicked(at.deviceId, false)).toBe(true);
+  expect(nudge.clicked(at.deviceId)).toBe(true);
   await expect.poll(() => at.nudged.raised.at(-1)?.body ?? "").toContain("can only be given on");
   const card = at.nudged.raised.at(-1);
   expect(card?.body).not.toContain("The last update was refused.");

@@ -1721,8 +1721,6 @@
     <string name="commandCrewGroupingToggleWords">équipage, animation, orbite, projet, ordinateur, grouper</string>
     <string name="commandDevicesTryAgain">Réessayer de joindre vos ordinateurs</string>
     <string name="commandDevicesTryAgainWords">appareils, ssh, reconnecter, connecter, ordinateurs</string>
-    <string name="commandDevicesUpdateNow">Mettre à jour maintenant un ordinateur dont la mise à jour a été laissée</string>
-    <string name="commandDevicesUpdateNowWords">appareils, mise à jour, maintenant, ordinateurs</string>
     <string name="commandFeedbackStart">Envoyer un avis</string>
     <string name="commandFeedbackStartWords">avis, signaler, problème, bug, idée, suggestion, ticket</string>
     <string name="commandFirstMatesGroup">Seconds</string>
@@ -2446,12 +2444,6 @@
     <string name="devicesUpdateLaterFailed">Impossible de reporter la mise à jour.</string>
     <string name="devicesUpdateLaterNamed">Mettre à jour %1$s plus tard</string>
     <string name="devicesUpdateLetGo">%1$s n’a pas été mis à jour, car vous avez choisi Mettre à jour plus tard. Son travail continue.</string>
-    <string name="devicesUpdateLetGoLimit">%1$s n’a pas été mis à jour : %3$s tournait encore après %2$s minutes. Son travail continue, et Mettre à jour maintenant sur sa ligne dans Appareils le met à jour sans attendre.</string>
-    <string name="devicesUpdateLetGoLimitUnnamed">%1$s n’a pas été mis à jour : l’enregistrement de son travail n’était pas terminé après %2$s minutes. Son travail continue, et Mettre à jour maintenant sur sa ligne dans Appareils le met à jour sans attendre.</string>
-    <string name="devicesUpdateLetGoRow">La mise à jour a été abandonnée : %2$s tournait encore après %1$s minutes. Mettre à jour maintenant arrête ce travail et met à jour ; il reprend ensuite.</string>
-    <string name="devicesUpdateLetGoRowUnnamed">La mise à jour a été abandonnée : l’enregistrement du travail n’y était pas terminé après %1$s minutes. Mettre à jour maintenant arrête tout travail en cours et met à jour ; il reprend ensuite.</string>
-    <string name="devicesUpdateNow">Mettre à jour maintenant</string>
-    <string name="devicesUpdateNowNamed">Mettre à jour %1$s maintenant</string>
     <string name="devicesUpdateResuming">%1$s reprend le travail que la mise à jour a mis en pause.</string>
     <string name="devicesUpdateSaving">Enregistrement du travail sur %1$s.</string>
     <string name="devicesUpdateSavingUntil">Si du travail tourne encore à %1$s, il est alors arrêté et reprend après la mise à jour.</string>
@@ -5444,7 +5436,6 @@
     <string name="refuseNoTrailInABrowser">Seule la fenêtre d’Infinitary garde un historique des interactions</string>
     <string name="refuseNoUpdateIsAvailable">Aucune mise à jour n’est disponible</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Aucune mise à jour n’enregistre de travail en ce moment</string>
-    <string name="refuseNoUpdateWasLetGo">Aucune mise à jour n’a été abandonnée</string>
     <string name="refuseNothingIsBeingFound">Aucune recherche n’est en cours dans cette carte</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
@@ -9631,15 +9622,10 @@
     <string name="updateDownloadStopped">Le téléchargement s’est arrêté avant la fin. Réessayez.</string>
     <string name="updateDownloadUnreachable">Infinitary n’a pas pu accéder au téléchargement. Vérifiez votre connexion et réessayez.</string>
     <string name="updateInstallerNoStart">Le programme d’installation n’a pas pu démarrer ; rien n’a donc été installé.</string>
-    <string name="updateLetGoFeed">Infinitary n’a pas été mis à jour : %2$s tournait encore après %1$s minutes. Votre travail continue, et Mettre à jour maintenant dans le panneau de mise à jour met à jour sans attendre.</string>
-    <string name="updateLetGoFeedUnnamed">Infinitary n’a pas été mis à jour : du travail tournait encore après %1$s minutes. Votre travail continue, et Mettre à jour maintenant dans le panneau de mise à jour met à jour sans attendre.</string>
-    <string name="updateLetGoLimit">La mise à jour a été abandonnée : %2$s tournait encore après %1$s minutes, et votre travail continue. Mettre à jour maintenant arrête ce travail et met à jour ; il reprend après le redémarrage.</string>
-    <string name="updateLetGoLimitUnnamed">La mise à jour a été abandonnée : du travail tournait encore après %1$s minutes, et il continue. Mettre à jour maintenant arrête ce travail et met à jour ; il reprend après le redémarrage.</string>
     <string name="updateLinuxInstallerNeeds">L’installateur du système s’est arrêté, donc rien n’a changé. Il n’a pas pu installer ce dont cette version a besoin : %1$s.</string>
     <string name="updateMacNotStaged">La mise à jour a été téléchargée, mais elle n’a pas pu être préparée pour remplacer cette copie : rien n’a changé. Réessayez, ou téléchargez l’image disque depuis la page des versions.</string>
     <string name="updateNotFollowed">Cette app ne suit plus cette version : rien n’a été installé.</string>
     <string name="updateNotInstalled">La mise à jour n’a pas pu être installée : rien n’a changé.</string>
-    <string name="updateNow">Mettre à jour maintenant</string>
     <string name="updateOffByBuild">Les mises à jour sont désactivées dans cette version. Infinitary ne change que lorsque vous la recompilez et l’installez vous-même.</string>
     <string name="updatePasswordFreeAsk">Désormais, installer les mises à jour sans mot de passe</string>
     <string name="updatePasswordFreeAskHint">Votre mot de passe est demandé cette seule fois. Ce compte peut alors lancer le programme de mise à jour d’Infinitary, qui n’installe qu’un paquet plus récent publié par Infinitary.</string>

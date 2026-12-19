@@ -89,14 +89,11 @@ export type DeviceUpdateNudgeOptions = {
    * Update, as the captain's click asks it (`Computers.update`): it answers
    * the computer on the list once it is back, a question asked there (a
    * password, a changed host to confirm, an update address), or rejects
-   * with what refused it. `byItself` marks the update the app runs by
-   * itself, which its save's limit lets go rather than cut, so its card
-   * offers Update now (docs/devices.md, "Saving work before an update").
+   * with what refused it.
    */
   update: (
     deviceId: string,
-    options?: Pick<RemoteLoginUpdateOptions, "now" | "packageFallback" | "connection">,
-    how?: { byItself?: boolean },
+    options?: Pick<RemoteLoginUpdateOptions, "packageFallback" | "connection">,
   ) => Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -239,7 +236,6 @@ export class DeviceUpdateNudge {
       packageLine: device.packageLine,
       packageLineUbuntu: device.packageLineUbuntu,
       refusal: this.refusals.get(deviceId),
-      letGo: device.updateLetGo?.tasks,
       askedHere: this.askedHere.has(deviceId),
     };
     const gap = deviceUpdateGap(facts);
@@ -266,7 +262,6 @@ export class DeviceUpdateNudge {
       facts.packageLine,
       facts.packageLineUbuntu,
       facts.refusal ?? [],
-      facts.letGo ?? null,
       facts.askedHere,
     ]);
     if (!forced && (this.raised.get(deviceId) === signature || this.remembered(id, gap, deviceId)))
@@ -314,7 +309,6 @@ export class DeviceUpdateNudge {
       commit,
       refusal: this.refusals.get(deviceId)?.map((line) => line.text),
       allowed,
-      letGo: device.updateLetGo?.tasks,
       askedHere: this.askedHere.has(deviceId),
     };
     const gap = sourceMatchGap(facts);
@@ -325,13 +319,7 @@ export class DeviceUpdateNudge {
       return;
     }
     // An allowed computer's card comes back only to offer a match that did not go through again.
-    const signature = JSON.stringify([
-      gap,
-      allowed,
-      facts.refusal ?? [],
-      facts.letGo ?? null,
-      facts.askedHere,
-    ]);
+    const signature = JSON.stringify([gap, allowed, facts.refusal ?? [], facts.askedHere]);
     if (!forced && (this.raised.get(deviceId) === signature || this.remembered(id, gap, deviceId)))
       return;
     const first = this.gaps.get(deviceId) !== gap;
@@ -375,17 +363,16 @@ export class DeviceUpdateNudge {
   }
 
   /**
-   * The captain's click on Update it, Update now or Match, from any view
+   * The captain's click on Update it or Match, from any view
    * (`update-computer`): the update the app runs by itself, plus the package
    * route a Devices press asks, started now, with its card down while it
    * goes. A refusal puts the card up again with what refused it; a question
    * only this computer can answer (a password, a changed host, an update
    * address) puts it up again in the form that opens Devices on the row.
-   * Update now waits for no running work.
    * Answers whether it started: a computer already being updated, or one
    * the list no longer holds, starts nothing.
    */
-  clicked(deviceId: string, now: boolean): boolean {
+  clicked(deviceId: string): boolean {
     if (this.updating.has(deviceId)) return false;
     const device = this.options.devices().find((entry) => entry.id === deviceId);
     const other = device?.otherVersion;
@@ -400,19 +387,14 @@ export class DeviceUpdateNudge {
     // The update by itself leaves the package route out. A click passes it, or a
     // joined Linux computer whose copy this connection cannot replace repeats
     // that refusal. Computers.update ignores these options otherwise.
-    this.run(
-      deviceId,
-      gap,
-      { packageFallback: true, connection: true, ...(now ? { now: true } : {}) },
-      true,
-    );
+    this.run(deviceId, gap, { packageFallback: true, connection: true }, true);
     return true;
   }
 
   private run(
     deviceId: string,
     gap: string,
-    options: Pick<RemoteLoginUpdateOptions, "now" | "packageFallback" | "connection"> | undefined,
+    options: Pick<RemoteLoginUpdateOptions, "packageFallback" | "connection"> | undefined,
     clicked = false,
   ): void {
     this.tried.set(deviceId, gap);
@@ -430,14 +412,9 @@ export class DeviceUpdateNudge {
         );
       if (asked) this.askedHere.add(deviceId);
       // A click's card is already answered, so only a forced card comes back after it.
-      // A click on a computer still holding an update whose save its limit let go
-      // leaves it behind with nothing to press but this card's Update now, so that comes back too.
-      const letGo = clicked
-        ? this.options.devices().find((entry) => entry.id === deviceId)?.updateLetGo
-        : undefined;
-      this.refresh(deviceId, refusal !== undefined || asked || letGo !== undefined);
+      this.refresh(deviceId, refusal !== undefined || asked);
     };
-    this.options.update(deviceId, options, clicked ? {} : { byItself: true }).then(
+    this.options.update(deviceId, options).then(
       (answer) => settled(undefined, clicked && "asks" in answer),
       (error: unknown) =>
         settled(

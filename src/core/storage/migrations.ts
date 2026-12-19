@@ -33,7 +33,6 @@ import { migrateGpt6Slots, migrateModelSlots } from "./migrateModelSlots";
 import { migrateOngoingWork } from "./migrateOngoingWork";
 import { addNotesCarried } from "./notesCarriedMigration";
 import { stampPlanChainTicks } from "./planChainTicks";
-import { addPluginKind } from "./pluginKindMigration";
 import { addProjectFileRuleColumns } from "./projectFileMigration";
 import { addProjectFileSettingsColumn } from "./projectFileSettingsMigration";
 import { addQuietLookFacts } from "./quietLookMigration";
@@ -43,6 +42,7 @@ import { retireKeepOpen } from "./retireKeepOpen";
 import { addReviewGateColumn } from "./reviewGateMigration";
 import {
   addHousekeepingIndexes,
+  addPluginKind,
   migrateDecisionLedger,
   migrateRepoForge,
   migrateRepoKind,

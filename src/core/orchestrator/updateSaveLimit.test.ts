@@ -14,7 +14,6 @@ import {
   deviceUpdateMeta,
   deviceUpdateTitle,
 } from "@shared/deviceUpdateNudge";
-import * as m from "@shared/i18n/messages.generated";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -174,15 +173,13 @@ describe("an update whose save waits on a call that never ends", () => {
     await h.supervisor.disposeAll();
   });
 
-  // INF-7992's approved plan: a computer's update by itself its save let go
-  // offers Update now on its card; the captain's ask (FORK-182) is that any
-  // view's press runs it, so the host runs it with no wait and replies with
-  // Devices' row for a window.
-  it("runs Update now pressed on a let-go update card for that computer, and points a window at its row", async () => {
+  // FORK-182: any view's press on a computer's update card runs that
+  // computer's update on the host, which replies with Devices' row for a window.
+  it("runs Update it pressed on an update card for that computer, and points a window at its row", async () => {
     const h = setup(fakeCrewmate());
-    const ran: [string, boolean][] = [];
-    h.supervisor.hostOps.setUpdateComputer((deviceId, now) => {
-      ran.push([deviceId, now]);
+    const ran: string[] = [];
+    h.supervisor.hostOps.setUpdateComputer((deviceId) => {
+      ran.push(deviceId);
       return true;
     });
     const facts: DeviceUpdateNudgeFacts = {
@@ -190,7 +187,6 @@ describe("an update whose save waits on a call that never ends", () => {
       name: "Mac mini",
       other: { app: "0.1.20", takesWork: true, updateBy: "connection" },
       homeApp: "0.1.21",
-      letGo: ["Fix the footer"],
     };
     const actions = deviceUpdateActions(facts);
     h.supervisor.cards.hostCards.raiseHostCard({
@@ -201,14 +197,13 @@ describe("an update whose save waits on a call that never ends", () => {
       actions,
     });
     const press = actions.find((action) => action.default);
-    expect(press?.label).toBe(m.devicesUpdateNow());
+    expect(press?.label).toBe("Update it");
     const chosen = h.supervisor.cardActions.act(
       deviceUpdateCardId("mac-mini"),
       String(press?.id),
       "chrome",
     );
-    expect(press?.effect).toEqual({ kind: "host", op: "update-computer", arg: "now:mac-mini" });
-    expect(ran).toEqual([["mac-mini", true]]);
+    expect(ran).toEqual(["mac-mini"]);
     expect(chosen.effect).toEqual({ kind: "open", target: "devices", item: "mac-mini" });
     await h.supervisor.disposeAll();
   });

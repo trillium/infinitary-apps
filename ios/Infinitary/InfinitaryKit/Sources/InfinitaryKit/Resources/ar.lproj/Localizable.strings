@@ -1368,8 +1368,6 @@
 "commandCrewGroupingToggleWords" = "طاقم, رسوم متحركة, مدار, مشروع, حاسوب, تجميع";
 "commandDevicesTryAgain" = "محاولة الوصول إلى حواسيبك مجددًا";
 "commandDevicesTryAgainWords" = "أجهزة, إعادة الاتصال, اتصال, حواسيب";
-"commandDevicesUpdateNow" = "تحديث حاسوب تُرك تحديثه الآن";
-"commandDevicesUpdateNowWords" = "أجهزة, تحديث, الآن, حواسيب";
 "commandFeedbackStart" = "إرسال ملاحظات";
 "commandFeedbackStartWords" = "ملاحظات, إبلاغ, مشكلة, خطأ, فكرة, اقتراح, بلاغ";
 "commandFirstMatesGroup" = "نواب القبطان";
@@ -2038,12 +2036,6 @@
 "devicesUpdateLaterFailed" = "تعذّر إلغاء التحديث.";
 "devicesUpdateLaterNamed" = "تحديث %1$@ لاحقًا";
 "devicesUpdateLetGo" = "لم يُحدَّث %1$@، لأنك اخترت التحديث لاحقًا. يستمر عمله.";
-"devicesUpdateLetGoLimit" = "لم يُحدَّث %1$@: كانت %3$@ لا تزال تعمل بعد %2$@ دقيقة. يستمر عمله، ويحدّثه «التحديث الآن» في صفه ضمن الأجهزة دون انتظار.";
-"devicesUpdateLetGoLimitUnnamed" = "لم يُحدَّث %1$@: لم ينتهِ حفظ عمله بعد %2$@ دقيقة. يستمر عمله، ويحدّثه «التحديث الآن» في صفه ضمن الأجهزة دون انتظار.";
-"devicesUpdateLetGoRow" = "تُرك التحديث: كانت %2$@ لا تزال تعمل بعد %1$@ دقيقة. يوقف «التحديث الآن» هذا العمل ويحدّث، ثم يستمر العمل بعده.";
-"devicesUpdateLetGoRowUnnamed" = "تُرك التحديث: لم ينتهِ حفظ العمل هناك بعد %1$@ دقيقة. يوقف «التحديث الآن» أي عمل هناك ويحدّث، ثم يستمر العمل بعده.";
-"devicesUpdateNow" = "التحديث الآن";
-"devicesUpdateNowNamed" = "تحديث %1$@ الآن";
 "devicesUpdateResuming" = "يستأنف %1$@ العمل الذي أوقفه التحديث مؤقتًا.";
 "devicesUpdateSaving" = "جارٍ حفظ العمل على %1$@.";
 "devicesUpdateSavingUntil" = "إن بقي عمل يعمل عند %1$@، يُوقَف حينها ويُكمل بعد التحديث.";
@@ -4501,7 +4493,6 @@
 "refuseNoTrailInABrowser" = "نافذة Infinitary وحدها تحتفظ بسجل التفاعلات";
 "refuseNoUpdateIsAvailable" = "لا يوجد تحديث متاح";
 "refuseNoUpdateIsSavingWorkNow" = "لا يوجد تحديث يحفظ العمل الآن";
-"refuseNoUpdateWasLetGo" = "لم يُترك أي تحديث";
 "refuseNothingIsBeingFound" = "لا يجري البحث عن شيء في هذه البطاقة";
 "refuseOnlyAnOpenCardCanBeSnoozed" = "لا يمكن تأجيل إلا بطاقة مفتوحة";
 "refuseOnlyOneFirstMate" = "لا يوجد هنا سوى نائب قبطان واحد";
@@ -8233,15 +8224,10 @@
 "updateDownloadStopped" = "توقّف التنزيل قبل أن يكتمل. حاول مرة أخرى.";
 "updateDownloadUnreachable" = "تعذّر على Infinitary الوصول إلى التنزيل. تحقّق من اتصالك وحاول مرة أخرى.";
 "updateInstallerNoStart" = "تعذّر بدء المثبّت، لذا لم يُثبَّت شيء.";
-"updateLetGoFeed" = "لم يُحدَّث Infinitary: كانت %2$@ لا تزال تعمل بعد %1$@ دقيقة. يستمر عملك، ويحدّث «التحديث الآن» في لوحة التحديث دون انتظار.";
-"updateLetGoFeedUnnamed" = "لم يُحدَّث Infinitary: كان عمل لا يزال يعمل بعد %1$@ دقيقة. يستمر عملك، ويحدّث «التحديث الآن» في لوحة التحديث دون انتظار.";
-"updateLetGoLimit" = "تُرك التحديث: كانت %2$@ لا تزال تعمل بعد %1$@ دقيقة، ويستمر عملك. يوقف «التحديث الآن» هذا العمل ويحدّث، ثم يستمر بعد إعادة التشغيل.";
-"updateLetGoLimitUnnamed" = "تُرك التحديث: كان عمل لا يزال يعمل بعد %1$@ دقيقة، ويستمر. يوقف «التحديث الآن» هذا العمل ويحدّث، ثم يستمر بعد إعادة التشغيل.";
 "updateLinuxInstallerNeeds" = "توقف مثبّت النظام، فلم يتغير شيء. لم يتمكن من تثبيت ما يحتاجه هذا الإصدار: %1$@.";
 "updateMacNotStaged" = "نُزّل التحديث، لكن تعذّر تجهيزه ليحلّ محلّ هذه النسخة، لذا لم يتغير شيء. حاول مرة أخرى، أو نزّل صورة القرص من صفحة الإصدارات.";
 "updateNotFollowed" = "لم يعد هذا التطبيق يتبع ذلك الإصدار، لذا لم يُثبَّت شيء.";
 "updateNotInstalled" = "تعذّر تثبيت التحديث، لذا لم يتغير شيء.";
-"updateNow" = "التحديث الآن";
 "updateOffByBuild" = "التحديثات متوقفة في هذا الإصدار. لا يتغيّر Infinitary إلا عندما تعيد بناءه وتثبّته بنفسك.";
 "updatePasswordFreeAsk" = "من الآن، ثبّت التحديثات دون كلمة مرور";
 "updatePasswordFreeAskHint" = "تُطلب كلمة مرورك هذه المرة فقط. يسمح ذلك لهذا الحساب بتشغيل برنامج التحديث الخاص بـ Infinitary، الذي لا يثبّت إلا حزمة أحدث نشرتها Infinitary.";

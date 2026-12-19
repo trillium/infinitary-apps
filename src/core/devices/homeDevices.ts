@@ -1035,7 +1035,7 @@ export async function startHomeDevices(options: {
         failedHere: (deviceId) => list.failedHere(deviceId),
         sourceAllowed: (deviceId) => list.sourceAllowed(deviceId),
         allowSource: (deviceId) => list.allowSource(deviceId),
-        update: (deviceId, options, how) => list.update(deviceId, options, how),
+        update: (deviceId, options) => list.update(deviceId, options),
         cards: {
           raise: (card) => supervisor.cards.hostCards.raiseHostCard(card),
           withdraw: (id, reason) => supervisor.cards.hostCards.withdrawHostCard(id, reason),
@@ -1045,7 +1045,7 @@ export async function startHomeDevices(options: {
         broadcastEvent,
       });
       updateNudge = nudge;
-      supervisor.hostOps.setUpdateComputer((deviceId, now) => nudge.clicked(deviceId, now));
+      supervisor.hostOps.setUpdateComputer((deviceId) => nudge.clicked(deviceId));
       // Every version a computer reports reaches this listener, one the
       // connection welcomed before it attached too (`WorkDevices.attach`
       // replays it), since the connection attaches only after the crew.

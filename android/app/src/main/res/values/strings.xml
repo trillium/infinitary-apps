@@ -1651,8 +1651,6 @@
     <string name="commandCrewGroupingToggleWords">crew, animation, orbit, project, computer, group</string>
     <string name="commandDevicesTryAgain">Try again to reach your computers</string>
     <string name="commandDevicesTryAgainWords">devices, ssh, reconnect, connect, macs</string>
-    <string name="commandDevicesUpdateNow">Update a let-go computer now</string>
-    <string name="commandDevicesUpdateNowWords">devices, update, now, let go, computers</string>
     <string name="commandFeedbackStart">Send feedback</string>
     <string name="commandFeedbackStartWords">feedback, report, problem, bug, idea, suggestion, issue</string>
     <string name="commandFirstMatesGroup">First mates</string>
@@ -2365,12 +2363,6 @@
     <string name="devicesUpdateLaterFailed">Could not let the update go.</string>
     <string name="devicesUpdateLaterNamed">Update %1$s later</string>
     <string name="devicesUpdateLetGo">%1$s was not updated, since you chose Update later. Its work carries on.</string>
-    <string name="devicesUpdateLetGoLimit">%1$s was not updated: %3$s still ran after %2$s minutes. Its work carries on, and Update now on its row in Devices updates it without waiting.</string>
-    <string name="devicesUpdateLetGoLimitUnnamed">%1$s was not updated: saving its work had not finished after %2$s minutes. Its work carries on, and Update now on its row in Devices updates it without waiting.</string>
-    <string name="devicesUpdateLetGoRow">The update was let go: %2$s still ran after %1$s minutes. Update now stops that work and updates; it carries on after.</string>
-    <string name="devicesUpdateLetGoRowUnnamed">The update was let go: saving the work there had not finished after %1$s minutes. Update now stops any work there and updates; it carries on after.</string>
-    <string name="devicesUpdateNow">Update now</string>
-    <string name="devicesUpdateNowNamed">Update %1$s now</string>
     <string name="devicesUpdateResuming">%1$s is resuming work the update paused.</string>
     <string name="devicesUpdateSaving">Saving work on %1$s.</string>
     <string name="devicesUpdateSavingUntil">If work still runs at %1$s, it is stopped then and carries on after the update.</string>
@@ -5256,7 +5248,6 @@
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>
-    <string name="refuseNoUpdateWasLetGo">No update was let go</string>
     <string name="refuseNothingIsBeingFound">Nothing is being found in this card</string>
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
@@ -9352,15 +9343,10 @@
     <string name="updateDownloadStopped">The download stopped before it finished. Try again.</string>
     <string name="updateDownloadUnreachable">Infinitary could not reach the download. Check your connection and try again.</string>
     <string name="updateInstallerNoStart">The installer could not start, so nothing was installed.</string>
-    <string name="updateLetGoFeed">Infinitary was not updated: %2$s still ran after %1$s minutes. Your work carries on, and Update now in the update panel updates without waiting.</string>
-    <string name="updateLetGoFeedUnnamed">Infinitary was not updated: work still ran after %1$s minutes. Your work carries on, and Update now in the update panel updates without waiting.</string>
-    <string name="updateLetGoLimit">The update was let go: %2$s still ran after %1$s minutes, and your work carries on. Update now stops that work and updates; it carries on after the restart.</string>
-    <string name="updateLetGoLimitUnnamed">The update was let go: work still ran after %1$s minutes, and it carries on. Update now stops that work and updates; it carries on after the restart.</string>
     <string name="updateLinuxInstallerNeeds">The system\'s installer stopped, so nothing changed. It could not install what this version needs: %1$s.</string>
     <string name="updateMacNotStaged">The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.</string>
     <string name="updateNotFollowed">This app no longer follows that version, so nothing was installed.</string>
     <string name="updateNotInstalled">The update could not be installed, so nothing changed.</string>
-    <string name="updateNow">Update now</string>
     <string name="updateOffByBuild">Updates are off in this build. Infinitary changes only when you rebuild it and install it yourself.</string>
     <string name="updatePasswordFreeAsk">From now on, install updates with no password</string>
     <string name="updatePasswordFreeAskHint">Your password is asked this once. It lets this account run Infinitary\'s own updater, which installs only a newer package Infinitary published.</string>

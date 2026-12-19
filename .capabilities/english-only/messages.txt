@@ -92,8 +92,6 @@ commandCardsSnoozeTonight
 commandCardsSnoozeWords
 commandCrewGroupingToggle
 commandCrewGroupingToggleWords
-commandDevicesUpdateNow
-commandDevicesUpdateNowWords
 commandHatsTake
 commandHatsTakeWords
 commandHatsToggle
@@ -126,12 +124,6 @@ devicesRemoteLineControlling
 devicesRemoteLineLive
 devicesRemoteLineReadingAgain
 devicesUpdateAskedHere
-devicesUpdateLetGoLimit
-devicesUpdateLetGoLimitUnnamed
-devicesUpdateLetGoRow
-devicesUpdateLetGoRowUnnamed
-devicesUpdateNow
-devicesUpdateNowNamed
 dialogOk
 dialogShowInFolder
 dialogTrailNotSaved
@@ -214,7 +206,6 @@ refuseNoKeyForCommand
 refuseNoMessageFieldFocused
 refuseNoPanelsToGoTo
 refuseNoTrailInABrowser
-refuseNoUpdateWasLetGo
 refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
 refuseTonightIsOfferedUntil8
@@ -555,11 +546,6 @@ uiSnoozeMenuLabel
 uiSnoozeTomorrow
 uiSnoozeTonight
 uiTaskFactsModelSkipped
-updateLetGoFeed
-updateLetGoFeedUnnamed
-updateLetGoLimit
-updateLetGoLimitUnnamed
-updateNow
 updateOffByBuild
 viewHatsUpdateThere
 viewHomeUpdateConfirmTasksNow

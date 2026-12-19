@@ -342,10 +342,7 @@ export class Computers {
           ? { carriesOn: movable }
           : {}),
         ...(carrying ? { carrying } : {}),
-        ...this.workSaves.workOf(device.id, resuming, {
-          behind: version ? !!otherVersion : undefined,
-          target: this.homeTarget(),
-        }),
+        ...this.workSaves.workOf(device.id, resuming),
         ...(ssh ? { ssh } : {}),
         // A Mac that also controls this Firstmate says so while Firstmate is open there.
         ...(deviceControls(device.kind) ? { controlling: work.controlling(device.id) } : {}),
@@ -403,7 +400,6 @@ export class Computers {
   async update(
     deviceId: string,
     options?: RemoteLoginUpdateOptions,
-    how: { byItself?: boolean } = {},
   ): Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -444,22 +440,13 @@ export class Computers {
     const doing = this.restarts.has(deviceId) ? "restarted" : "updated";
     if (this.updating.has(deviceId) || this.restarts.has(deviceId))
       throw new Error(`${deviceLabel(device)} is being ${doing} already.`);
-    // Update now: its save, past every question this update asks first, cuts the
-    // running turns only for the target whose save its limit let go (`ComputerWorkSaves.save`).
-    const target = this.homeTarget();
-    const now = options?.now === true;
-    // An update by itself is let go at its save's limit, and its card offers Update now;
-    // any other update cuts what still runs there then (`ComputerWorkSaves.save`).
-    const byItself = how.byItself === true;
-    const atLimit = byItself ? { atLimit: "let-go" as const } : {};
     // This Mac's commit, built there from its source over the connection (docs/devices.md,
     // "Matching the home's build"), whichever way it was added: a home run from source has
     // no release for Remote Login. Only an address the order names takes that route.
     if (!options?.address) {
       const version = this.options.work.version(deviceId);
       const other = version ? compareOtherVersion(device, version, this.options) : undefined;
-      if (other?.source)
-        return this.updates.matchSource(device, other.source.commit, now, byItself);
+      if (other?.source) return this.updates.matchSource(device, other.source.commit);
     }
     if (device.remoteLogin || options?.address) {
       const update = this.options.updateOverRemoteLogin;
@@ -480,19 +467,11 @@ export class Computers {
         needed();
         paused = true;
         this.follow(deviceId);
-        const saved = await this.workSaves.save(device, lost, {
-          caughtUp: onRelease,
-          now,
-          target,
-          ...atLimit,
-        });
+        const saved = await this.workSaves.save(device, lost, { caughtUp: onRelease });
         if (saved !== "saved") throw new UpdateLetGo(saved);
         needed();
       };
-      // A save that cut its turns from here holds nothing there to ask again.
-      const stillSaving = () => {
-        if (!this.workSaves.cutTurns(deviceId)) askSaveAgain(this.options.work, deviceId);
-      };
+      const stillSaving = () => askSaveAgain(this.options.work, deviceId);
       const back = oneTime ? this.updates.backOnThisVersion(device, true) : null;
       this.updating.add(deviceId);
       try {
@@ -510,7 +489,7 @@ export class Computers {
             return this.updates.ranThisVersion(device);
           if (!(caught instanceof UpdateLetGo)) throw caught;
           if (caught.why === "caught-up") return this.updates.ranThisVersion(device);
-          this.workSaves.sayLetGo(device, caught.why);
+          this.workSaves.sayLetGo(device);
           return this.viewOf(deviceId) ?? device;
         }
         if ("asks" in updated) return updated;
@@ -530,19 +509,17 @@ export class Computers {
       options?.connection &&
       takesPackageOrder(device, this.options.work.version(deviceId), !!options.password)
     )
-      return this.packageOverConnection(device, options.password, now, options.continues);
+      return this.packageOverConnection(device, options.password);
     const packageWorker = mayKeepNoCopy(device, this.options.work.version(deviceId));
     const fallback = options?.packageFallback === true && packageWorker;
     const answer = await this.updates.updateOverConnection(device, {
       fallback,
       packageWorker,
-      now,
-      byItself,
     });
     if (answer !== "package-address") return answer;
     // The probe can change after the hello. Only an explicit update can ask for a password.
     if (options?.connection && takesPackageOrder(device, this.options.work.version(deviceId), true))
-      return this.packageOverConnection(device, options.password, now, options.continues);
+      return this.packageOverConnection(device, options.password);
     const peer = this.options.pairing.packageUpdatePeer(deviceId);
     const address =
       device.packageUpdateAt ??
@@ -553,7 +530,7 @@ export class Computers {
     const line = known ? { line: known.line, ...(known.ubuntu ? { lineUbuntu: true } : {}) } : {};
     if (!address) return { asks: "package-address", ...line };
     try {
-      return await this.update(deviceId, { address, ...(now ? { now: true } : {}) }, how);
+      return await this.update(deviceId, { address });
     } catch (error) {
       // Any refusal of the address tried on its own - unreachable, or another
       // account, worker or package there - opens it prefilled with why, to correct.
@@ -570,12 +547,7 @@ export class Computers {
   }
 
   /** The package route over the connection, on this list's own steps (`installPackageOverConnection`). */
-  private packageOverConnection(
-    device: DeviceView,
-    password: string | undefined,
-    now: boolean,
-    continues: string | undefined,
-  ) {
+  private packageOverConnection(device: DeviceView, password: string | undefined) {
     const current = () => this.updates.runsThisVersion(device);
     return installPackageOverConnection(
       {
@@ -598,15 +570,8 @@ export class Computers {
           this.updating.add(device.id);
           this.follow(device.id);
         },
-        saveWork: (lost) =>
-          this.workSaves.save(device, lost, {
-            caughtUp: current,
-            now,
-            target: this.homeTarget(),
-            answering: continues,
-          }),
-        sayLetGo: (why) => this.workSaves.sayLetGo(device, why),
-        askAgain: () => this.workSaves.askAgain(device.id),
+        saveWork: (lost) => this.workSaves.save(device, lost, { caughtUp: current }),
+        sayLetGo: () => this.workSaves.sayLetGo(device),
         end: (paused) => {
           this.updating.delete(device.id);
           this.unfollow(device.id);

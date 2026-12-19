@@ -97,12 +97,7 @@ export class ComputerConnectionUpdates {
    */
   async updateOverConnection(
     device: DeviceView,
-    {
-      fallback,
-      packageWorker,
-      now,
-      byItself = false,
-    }: { fallback: boolean; packageWorker: boolean; now: boolean; byItself?: boolean },
+    { fallback, packageWorker }: { fallback: boolean; packageWorker: boolean },
   ): Promise<DeviceView | "package-address"> {
     const { work } = this.options;
     const label = deviceLabel(device);
@@ -144,8 +139,7 @@ export class ComputerConnectionUpdates {
     if (!version) return refuse("out-of-reach");
     if (!compareOtherVersion(device, version, this.options)) return refuse("current");
     if (!takesUpdate(version.contract)) return refuse("not-updatable");
-    // Refuse before pausing if the worker needs a package install. An update the app
-    // starts by itself waits for its save instead, and its limit lets it go (the fork's rule).
+    // Refuse before pausing if the worker needs a package install.
     const keptCopyRoute = packageWorker && version.systemPackage && canKeepOwnCopy(version);
     const packageAfterSave = (): "package-address" => {
       // The kept-copy attempt has already saved work; it cannot ask for a password now.
@@ -153,7 +147,7 @@ export class ComputerConnectionUpdates {
         return packageMissing(takesPackageOrder(device, work.version(device.id), true));
       return fallback ? "package-address" : packageMissing();
     };
-    if (packageWorker && version.systemPackage && !keptCopyRoute && !byItself) {
+    if (packageWorker && version.systemPackage && !keptCopyRoute) {
       if (fallback) return "package-address";
       return packageMissing();
     }
@@ -217,12 +211,9 @@ export class ComputerConnectionUpdates {
       const caughtUp = () => this.runsThisVersion(device);
       const saved = await this.host.workSaves.save(device, () => refuse("out-of-reach"), {
         caughtUp,
-        now,
-        target: this.host.homeTarget(),
-        ...(byItself ? { atLimit: "let-go" as const } : {}),
       });
       if (saved !== "saved") {
-        this.host.workSaves.sayLetGo(device, saved);
+        this.host.workSaves.sayLetGo(device);
         return this.host.viewOf(device.id) ?? device;
       }
       if (this.runsThisVersion(device)) return this.ranThisVersion(device);
@@ -338,12 +329,7 @@ export class ComputerConnectionUpdates {
    * there and is said with its own words. Answers it on the list once it
    * runs this Mac's commit, or rejects with the refusal's two lines.
    */
-  async matchSource(
-    device: DeviceView,
-    commit: string,
-    now = false,
-    byItself = false,
-  ): Promise<DeviceView> {
+  async matchSource(device: DeviceView, commit: string): Promise<DeviceView> {
     const { work } = this.options;
     const label = deviceLabel(device);
     const shown = wordedDeviceLabel(device);
@@ -419,14 +405,9 @@ export class ComputerConnectionUpdates {
       // save there it waited for too - it needs no build, and nothing there is cut.
       const caughtUp = () => this.runsThisVersion(device);
       if (caughtUp()) return this.ranThisVersion(device);
-      const saved = await this.host.workSaves.save(device, lost, {
-        caughtUp,
-        now,
-        target: this.host.homeTarget(),
-        ...(byItself ? { atLimit: "let-go" as const } : {}),
-      });
+      const saved = await this.host.workSaves.save(device, lost, { caughtUp });
       if (saved !== "saved") {
-        this.host.workSaves.sayLetGo(device, saved);
+        this.host.workSaves.sayLetGo(device);
         return this.host.viewOf(device.id) ?? device;
       }
       if (caughtUp()) return this.ranThisVersion(device);

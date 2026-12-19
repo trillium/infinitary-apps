@@ -17,7 +17,7 @@ import {
 } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
@@ -87,11 +87,17 @@ function isOwn(record: MutationRecord): boolean {
 export function HatsOverlay() {
   const view = useHats();
   const active = hatsActive(view);
-  const [hats, setHats] = useState<PlacedHat[]>([]);
+  const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const isTaking = view.taking !== null;
-  const hatsRef = useRef(hats);
-  hatsRef.current = hats;
+  const hatsRef = useRef<PlacedHat[]>([]);
+  /** The page lines and hats of the last round that landed, kept on screen and in the allocation while the next round waits for the pages. */
+  const pagesRef = useRef<{ lines: HatLine[]; hats: PlacedHat[] }>({ lines: [], hats: [] });
+  /** Sets the hats drawn, and the ones the keys resolve against, in one step: the keys never wait for a render. */
+  const setHats = useCallback((next: PlacedHat[]) => {
+    hatsRef.current = next;
+    setHatsState(next);
+  }, []);
   const taking = view.taking;
   const takingRef = useRef(taking);
   takingRef.current = taking;
@@ -103,6 +109,7 @@ export function HatsOverlay() {
   useEffect(() => {
     if (!active) {
       forgetHats();
+      pagesRef.current = { lines: [], hats: [] };
       setHats([]);
       return;
     }
@@ -134,13 +141,19 @@ export function HatsOverlay() {
     // since the window's hats show before any page is waited for.
     const round = async () => {
       const pages = hasFramePages() ? readFrameLines() : null;
-      setHats(place([]).placed);
-      if (!pages) return;
+      const kept = pagesRef.current;
+      // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter.
+      setHats([...place(kept.lines).placed, ...kept.hats]);
+      if (!pages) {
+        pagesRef.current = { lines: [], hats: [] };
+        return;
+      }
       const framed = await pages;
       if (stopped) return;
       const found = place(framed);
       const inPages = await placeFramedHats(found.framed);
       if (stopped) return;
+      pagesRef.current = { lines: framed, hats: inPages };
       setHats([...found.placed, ...inPages]);
     };
     const measure = async () => {
@@ -164,11 +177,12 @@ export function HatsOverlay() {
       // freezes the page as it is now, not as the last scan, up to a rescan
       // delay ago, saw it; the keys wait until that read has landed.
       frozen.current = false;
-      void measure().then(() => {
+      const release = () => {
         if (stopped) return;
         frozen.current = true;
         for (const press of held.current.splice(0)) handleKey.current?.(press);
-      });
+      };
+      void measure().then(release, release);
       return () => {
         stopped = true;
       };
@@ -199,7 +213,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking]);
+  }, [active, view.settings, isTaking, setHats]);
 
   useEffect(() => {
     if (!isTaking) return;
@@ -249,7 +263,9 @@ export function HatsOverlay() {
     };
     handleKey.current = handle;
     const offKeys = window.infinitary.keyboard.onRecorded((press) => {
-      if (!frozen.current) held.current.push(press);
+      // Escape leaves at once, however long a page takes to answer.
+      if (press.key === "Escape") held.current = [];
+      if (!frozen.current && press.key !== "Escape") held.current.push(press);
       else handle(press);
     });
     const leave = () => setTaking(null);

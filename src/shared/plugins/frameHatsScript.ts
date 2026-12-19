@@ -27,7 +27,7 @@ export const FRAME_HATS_SCRIPT = `
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
-  var hatsHost = null, hatsShadow = null, hatsWatching = 0, hatsMovedAt = 0, hatsTimer = 0;
+  var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
@@ -151,11 +151,12 @@ export const FRAME_HATS_SCRIPT = `
     });
     return from < 0 ? null : { from: from, to: to, first: first };
   }
-  // While the window keeps asking, tell it when the page scrolls or changes, a moment after, so its hats follow.
+  // Each read arms one message: the first scroll or change after it tells the window, a moment later, so its hats follow; the window's next read arms it again.
   function hatsTellMoved() {
-    if (!hatsWatching || Date.now() - hatsWatching > 10000 || hatsTimer) return;
+    if (!hatsArmed || hatsTimer) return;
     hatsTimer = setTimeout(function () {
       hatsTimer = 0;
+      hatsArmed = false;
       post({ type: "hats-moved", document: documentId });
     }, 150);
   }
@@ -163,7 +164,7 @@ export const FRAME_HATS_SCRIPT = `
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
   function hatsRead(data) {
-    hatsWatching = Date.now();
+    hatsArmed = true;
     var view = data.view;
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
@@ -180,6 +181,8 @@ export const FRAME_HATS_SCRIPT = `
       acceptNode: function (node) {
         if (node.nodeType !== 1) return NodeFilter.FILTER_ACCEPT;
         if (node.matches(HATS_REJECT)) return NodeFilter.FILTER_REJECT;
+        // A closed details shows only its summary; the rest has no box to hit or select.
+        if (node.parentElement && node.parentElement.localName === "details" && !node.parentElement.open && node.localName !== "summary") return NodeFilter.FILTER_REJECT;
         return node.localName === "textarea" || node.localName === "input" || node.localName === "br" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       }
     });
@@ -196,8 +199,10 @@ export const FRAME_HATS_SCRIPT = `
         continue;
       }
       var element = node.parentElement;
-      if (!element || !/\\S/.test(node.data) || element.localName === "textarea" || !inView(element) || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
+      if (!element || !node.data || element.localName === "textarea" || !inView(element) || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
       var unit = hatsUnit(element, inlineMemo);
+      // White space only keeps the words of an open run apart; it never opens a run or counts toward the budget.
+      if (!/\\S/.test(node.data) && (!run || run.unit !== unit)) continue;
       if (!run || run.unit !== unit) {
         var index = unitRuns.get(unit) || 0;
         unitRuns.set(unit, index + 1);

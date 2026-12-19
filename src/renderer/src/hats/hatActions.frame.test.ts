@@ -38,6 +38,18 @@ function hatInFrame(): PlacedHat {
 }
 
 describe("hat actions in a card's frame", () => {
+  it("brings a word of the window itself into the card's text box the person was in", async () => {
+    returnFrame = frame;
+    const windowHat = {
+      word: "alpha",
+      line: { field: null, inFrame: null, segments: [] },
+    } as unknown as PlacedHat;
+    const outcome = runHatAction("bring", windowHat, null);
+    if (!("later" in outcome)) throw new Error("expected a later outcome");
+    expect(await outcome.later).toBeNull();
+    expect(controller.hatsInsert).toHaveBeenCalledWith("alpha");
+  });
+
   beforeEach(() => {
     order.length = 0;
     returnFrame = null;

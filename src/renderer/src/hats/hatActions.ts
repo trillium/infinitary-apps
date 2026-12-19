@@ -140,6 +140,7 @@ export function runHatAction(
         ),
       };
     case "bring": {
+      if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
       if (!returnTo?.isConnected || !isMessageBox(returnTo)) return { refused: m.hatsNoTextBox() };
       return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
     }

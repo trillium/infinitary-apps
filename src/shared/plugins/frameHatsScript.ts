@@ -160,7 +160,8 @@ export const FRAME_HATS_SCRIPT = `
       post({ type: "hats-moved", document: documentId });
     }, 150);
   }
-  window.addEventListener("scroll", hatsTellMoved, true);
+  // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll.
+  ["scroll", "input", "transitionend", "animationend", "load"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
   function hatsRead(data) {
@@ -200,7 +201,7 @@ export const FRAME_HATS_SCRIPT = `
       }
       var element = node.parentElement;
       if (!element || !node.data || element.localName === "textarea" || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
-      // Bare text of a closed details has no box; only its summary shows.
+      // The hidden text of a closed details still measures, so its state decides: only its summary shows.
       if (element.localName === "details" && !element.open) continue;
       var unit = hatsUnit(element, inlineMemo);
       // In view is the unit's judgment, not the piece's: a link scrolled out of a showing paragraph keeps its characters in the line, so offsets never shift.

@@ -472,7 +472,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     if (!(node instanceof Text) || !node.data) continue;
     const parent = node.parentElement;
     if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
-    // Bare text of a closed details has no box; only its summary shows.
+    // The hidden text of a closed details still measures, so its state decides: only its summary shows.
     if (parent instanceof HTMLDetailsElement && !parent.open) continue;
     const unit = unitOf(parent, inline);
     // In view is the unit's judgment, not the piece's: a link scrolled out of a showing

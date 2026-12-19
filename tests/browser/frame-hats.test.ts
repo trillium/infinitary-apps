@@ -335,11 +335,20 @@ test("an edit goes into the box the hat names even when another box holds focus,
       null,
     );
   expect(await values()).toEqual(["remove word", "other box"]);
-  await inFrame(() => (document.getElementById("b") as HTMLTextAreaElement).focus(), null);
+  await inFrame(() => {
+    const box = document.getElementById("b") as HTMLTextAreaElement;
+    (window as unknown as { inputs: number }).inputs = 0;
+    box.addEventListener("input", () => {
+      (window as unknown as { inputs: number }).inputs += 1;
+    });
+    box.focus();
+    box.setSelectionRange(5, 5);
+  }, null);
   expect(await act(host, 2, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
     "done",
   );
-  expect((await values())[1]).toContain("X");
+  expect((await values())[1]).toBe("otherX box");
+  expect(await inFrame(() => (window as unknown as { inputs: number }).inputs, null)).toBe(1);
   await inFrame(() => (document.getElementById("s") as HTMLInputElement).focus(), null);
   expect(await act(host, 3, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
     "none",

@@ -329,7 +329,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows, take pictures of your windows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 

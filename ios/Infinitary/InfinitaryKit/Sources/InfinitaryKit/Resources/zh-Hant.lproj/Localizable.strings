@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "在收件匣留下備註";
 "settingsConnectorAbilityRead" = "讀取你的卡片、任務和對話";
 "settingsConnectorAbilityRun" = "啟動、停止和排入任務";
-"settingsConnectorAbilityScreens" = "查看每個螢幕顯示的卡片，將一張卡片調到最前，並放大或縮小視窗";
+"settingsConnectorAbilityScreens" = "查看每個螢幕顯示的卡片，拍下你的視窗的圖片，將一張卡片調到最前，並放大或縮小視窗";
 "settingsConnectorAbilityTalk" = "與你的大副和船員交談";
 "settingsConnectorAnswerBase" = "能連到這台電腦的公開位址（如有）";
 "settingsConnectorAnswerCopied" = "已複製連結";

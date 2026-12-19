@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "efae6de497a6cf38"
+    "ac628582cde97f57"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -364,7 +364,7 @@ Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn 
 
 Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
 Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
-Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ, xem mỗi màn hình đang hiện thẻ nào và chạy lệnh Infinitary trên các màn hình của bạn, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
+Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ, xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn và chạy lệnh Infinitary trên các màn hình của bạn, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
 Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
 Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
 

@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "在收件箱留下备注";
 "settingsConnectorAbilityRead" = "读取你的卡片、任务和对话";
 "settingsConnectorAbilityRun" = "启动、停止和排队任务";
-"settingsConnectorAbilityScreens" = "查看每个屏幕显示的卡片，将一张卡片调到最前，并放大或缩小窗口";
+"settingsConnectorAbilityScreens" = "查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口";
 "settingsConnectorAbilityTalk" = "与你的大副和船员交谈";
 "settingsConnectorAnswerBase" = "能访问这台电脑的公开地址（如有）";
 "settingsConnectorAnswerCopied" = "已复制链接";

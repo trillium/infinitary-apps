@@ -3682,7 +3682,7 @@
   {"said":{"m":"settingsConnectorAbilityNotes"},"words":"Drop notes in the inbox"},
   {"said":{"m":"settingsConnectorAbilityRead"},"words":"Read your cards, tasks and conversation"},
   {"said":{"m":"settingsConnectorAbilityRun"},"words":"Start, stop and queue tasks"},
-  {"said":{"m":"settingsConnectorAbilityScreens"},"words":"See which card each screen shows, bring one to the front and zoom a window"},
+  {"said":{"m":"settingsConnectorAbilityScreens"},"words":"See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window"},
   {"said":{"m":"settingsConnectorAbilityTalk"},"words":"Talk to your first mate and your crew"},
   {"said":{"m":"settingsConnectorAnswerBase"},"words":"Public address that reaches this computer, if you have one"},
   {"said":{"m":"settingsConnectorAnswerCopied"},"words":"Link copied"},

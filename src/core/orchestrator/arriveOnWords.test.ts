@@ -24,19 +24,35 @@ const words = (place?: WordsPassed["place"]): WordsPassed => ({
   ...(place ? { place } : {}),
 });
 
+type Filed = { id: string; title: string };
+
+/** A capture that keeps what it files and answers with the row it made, as the real one does. */
+function capture(filed: Filed[]) {
+  return {
+    capture: {
+      fileOperation: (op: Filed) => {
+        filed.push(op);
+        return { id: op.id };
+      },
+    },
+  } as never;
+}
+
 function setup(answer: Awaited<ReturnType<OpenWindow>>) {
   const asked: { deviceId: string; name: string }[] = [];
-  const filed: { title: string }[] = [];
+  const filed: Filed[] = [];
   const said: { type: string; text?: string }[] = [];
+  const recorded: [string, string][] = [];
   const host = {
     broadcast: (event: { type: string; text?: string }) => said.push(event),
     openWindow: (async (device) => {
       asked.push(device);
       return answer;
     }) as OpenWindow,
-    tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
+    tasks: capture(filed),
+    recorded: (id: string, action: string) => recorded.push([id, action]),
   };
-  return { asked, filed, said, host };
+  return { asked, filed, said, recorded, host };
 }
 const took = { ran: true, message: "ran" };
 const facts = (place?: WordsPassed["place"]) => ({
@@ -62,6 +78,15 @@ describe("arriveOnWords", () => {
     expect(said).toEqual([{ type: "personalized", text: filed[0]?.title, actor: "firstmate" }]);
   });
 
+  // Intent: FORK-894 - a window opened on the captain's words counts for their
+  // message, so the answer check never reads it as nothing done after them.
+  it("counts the opened window for the message by the operation it filed", async () => {
+    const { filed, recorded, host } = setup(took);
+    await arriveOnWords(host, "devices", offer, facts({ name: "Mac mini", deviceId: "mini-7" }));
+    expect(filed).toHaveLength(1);
+    expect(recorded).toEqual([[filed[0]?.id, "device-invite"]]);
+  });
+
   it("opens this computer's window for a phone and says the phone opened nothing", async () => {
     const { asked, filed, host } = setup(took);
     const done = await arriveOnWords(
@@ -82,13 +107,14 @@ describe("arriveOnWords", () => {
     expect(done.opened && done.note).toContain("keeps no screen");
   });
 
-  it("files nothing when no window was there", async () => {
-    const { filed, host } = setup({ ran: false, why: "closed", message: "Not open." });
+  it("files and counts nothing when no window was there", async () => {
+    const { filed, recorded, host } = setup({ ran: false, why: "closed", message: "Not open." });
     expect(await arriveOnWords(host, "devices", offer, facts())).toEqual({
       opened: false,
       message: "Not open.",
     });
     expect(filed).toEqual([]);
+    expect(recorded).toEqual([]);
   });
 
   it.each([
@@ -96,19 +122,22 @@ describe("arriveOnWords", () => {
     ["the 30-second ask limit", WINDOW_ASK_WORDS.noAnswer("this computer")],
     ["an answer the window sent broken", WINDOW_ASK_WORDS.badAnswer("this computer")],
   ])("marks %s as unknown through the real window ask, and files no card", async (_name, words) => {
-    const filed: { title: string }[] = [];
+    const filed: Filed[] = [];
+    const recorded: string[] = [];
     const host = {
       openWindow: openWindowOn({
         ask: () => Promise.reject(new Error(words)),
       } as unknown as ViewWindows),
-      tasks: { capture: { fileOperation: (op: { title: string }) => filed.push(op) } } as never,
+      tasks: capture(filed),
       broadcast: () => {},
+      recorded: (id: string) => recorded.push(id),
     };
     expect(await arriveOnWords(host, "devices", offer, facts())).toMatchObject({
       opened: false,
       unknown: true,
     });
     expect(filed).toEqual([]);
+    expect(recorded).toEqual([]);
   });
 
   it("reports a window's own refusal as nothing run", async () => {
@@ -119,7 +148,7 @@ describe("arriveOnWords", () => {
 
   it("says no window is connected when the seat has none to ask", async () => {
     const done = await arriveOnWords(
-      { tasks: { capture: { fileOperation: () => {} } } as never, broadcast: () => {} },
+      { tasks: capture([]), broadcast: () => {}, recorded: () => {} },
       "devices",
       offer,
       facts(),

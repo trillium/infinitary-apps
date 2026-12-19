@@ -1056,6 +1056,7 @@ export class FirstmateAgent {
       holdsWords: (askId) => this.holdsWords(askId),
       unreadSteers: () => this.unreadSteers(),
       replyEmote: (emote) => this.replyEmote(emote),
+      appActionRecorded: (id, action) => this.appActionRecorded(id, action),
       sessionFile: () => this.sessionFile(),
     };
   }

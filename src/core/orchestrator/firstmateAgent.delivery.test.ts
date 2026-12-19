@@ -364,6 +364,48 @@ describe("FirstmateAgent answer delivery", () => {
     expect(f.session.prompts[2]).not.toContain(ANSWER_MISSING_OPENING);
   });
 
+  // Intent: FORK-894 - a window opened on the captain's words counts for their
+  // message as any change the first mate made does, and the one retry says it took effect.
+  it("counts a window opened on the captain's words for their message, and the retry names it", async () => {
+    const f = setup({ silent: true });
+    f.agent.bindAppDispatch(
+      async (channel) => (channel === "inf:devices:list" ? [] : true) as never,
+    );
+    const opened: string[] = [];
+    f.agent.openWindowsThrough(async (device) => {
+      opened.push(device.name);
+      return { ran: true, message: "ran" };
+    });
+    await f.agent.converse("make me a link to add my laptop");
+    const answer = await toolsOf(f.specs).get("app_change")?.execute("a1", {
+      action: "device-invite",
+      value: {},
+      evidence: "make me a link to add my laptop",
+      from: "turn",
+    });
+    expect(answer?.content[0]?.text).toMatch(/^Opened /);
+    expect(opened).toHaveLength(1);
+    await finish(f);
+    const operation = f.tasks.list().find((task) => task.kind === "operation");
+    const [ask] = f.tasks.capture.listAsks();
+    expect(ask?.deliveryFacts.entries).toMatchObject([
+      { outcome: "action", kind: "record", tool: "app_change", ref: operation?.id },
+    ]);
+    expect(ask?.taskId).toBe(operation?.id);
+    expect(f.events).toContainEqual(
+      expect.objectContaining({ type: "firstmate_emote", emote: "tick", automatic: true }),
+    );
+    // An applied change ends no message (docs/task-capture.md "How a message ends"):
+    // the retry still asks for the answer, naming what took effect.
+    expect(states(f)).toEqual(["retrying"]);
+    await drained(f.session, 2);
+    const retry = new InboxStore(f.db)
+      .inFlight(FIRSTMATE_RECIPIENT)
+      .find((row) => row.facts?.kind === "answer-missing");
+    expect(retry?.facts).toMatchObject({ askId: ask?.id, tookEffect: ["app_change"] });
+    expect(retries(f)).toHaveLength(1);
+  });
+
   it("does not count a refused card or a reaction after it, names the card that owns the work, and raises one notice when the retry fails too", async () => {
     const f = setup({
       silent: true,

@@ -15,11 +15,7 @@ import type { OpenWindow } from "../windowRunChannels";
  * no card. The act is one operation like any other on their words.
  */
 export async function arriveOnWords(
-  host: {
-    openWindow?: OpenWindow;
-    tasks: Pick<TaskService, "capture">;
-    broadcast: (event: FmEvent) => void;
-  },
+  host: WordsActHost & { openWindow?: OpenWindow },
   target: NonNullable<ActionLine["handover"]>,
   offer: HandoverOffer,
   facts: { action: ActionName; words: WordsPassed },
@@ -58,18 +54,27 @@ export function spokenFrom(
   return { deviceId: LOCAL_CLIENT, name: ownName };
 }
 
-/** Files one act the captain's words opened: its operation and its Activity line. */
+/** Where an act the captain's words opened is filed, and who counts it for their message. */
+export type WordsActHost = {
+  tasks: Pick<TaskService, "capture">;
+  broadcast: (event: FmEvent) => void;
+  /**
+   * The act's operation, counted for the message the way a catalog change
+   * the first mate made is (`actionTrail.ts`): an act that took effect on
+   * their words is never read as nothing done after them.
+   */
+  recorded: (operationId: string, action: ActionName) => void;
+};
+
+/** Files one act the captain's words opened: its operation, its Activity line and its count for the message. */
 export function fileOnWords(
-  host: {
-    tasks: Pick<TaskService, "capture">;
-    broadcast: (event: FmEvent) => void;
-  },
+  host: WordsActHost,
   facts: { action: ActionName; words: WordsPassed },
   done: string,
 ): void {
   const screen = wordsScreenName(facts.words.screen, facts.words.place);
   const line = onWordsLine({ words: facts.words.words, screen, done });
-  host.tasks.capture.fileOperation({
+  const row = host.tasks.capture.fileOperation({
     id: randomUUID().slice(0, 8),
     title: line,
     outcome: line,
@@ -88,4 +93,5 @@ export function fileOnWords(
   });
   // Activity lists the line the app broadcasts; the operation alone is only the record.
   host.broadcast({ type: "personalized", text: line, actor: "firstmate" });
+  host.recorded(row.id, facts.action);
 }

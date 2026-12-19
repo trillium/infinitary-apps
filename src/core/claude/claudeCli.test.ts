@@ -353,6 +353,10 @@ describe("checkClaudeClient", () => {
     expect(await readClaudeClientVersion("/not\0runnable")).toEqual({ unrunnable: true });
   });
 
+  it("reads a start refusal Node reports through the callback (Linux ENOEXEC arrives this way) as unrunnable", async () => {
+    expect(await readClaudeClientVersion("/nonexistent/claude")).toEqual({ unrunnable: true });
+  });
+
   it("takes a client that reports no version as ready: the floor guards known drift, it does not refuse", async () => {
     const home = tree();
     const executable = join(home, ".local", "bin", "claude");

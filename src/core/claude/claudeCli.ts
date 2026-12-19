@@ -361,22 +361,26 @@ export type ReadClientVersion = (
   executable: string,
 ) => Promise<string | undefined | UnrunnableClient>;
 
+const SHORTAGE_CODES = new Set(["EAGAIN", "EMFILE", "ENFILE", "ENOMEM"]);
+
 export const readClaudeClientVersion: ReadClientVersion = (executable) =>
   new Promise((resolve) => {
     // A client that starts and then exits non-zero or times out reads as "no
     // version" and stays ready (`checkClaudeClient`); only a refusal to start
-    // the file at all is unrunnable. Node throws most of those from execFile
-    // itself (ENOEXEC, a program for another processor, EFTYPE) and reports
-    // EACCES and ENOENT through the callback.
+    // the file at all is unrunnable. Node reports that either by throwing from
+    // execFile (macOS ENOEXEC, a program for another processor, EFTYPE) or
+    // through the callback as a spawn error (Linux ENOEXEC, EACCES, ENOENT).
+    // A shortage of processes or descriptors says nothing about the file.
     try {
       execFile(
         executable,
         ["--version"],
         { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
         (error, stdout) => {
-          const code = (error as NodeJS.ErrnoException | null)?.code;
-          if (code === "EACCES" || code === "ENOENT") resolve({ unrunnable: true });
-          else resolve(error ? undefined : parseClaudeVersion(String(stdout)));
+          const refused = error as NodeJS.ErrnoException | null;
+          if (refused?.syscall?.startsWith("spawn") && !SHORTAGE_CODES.has(String(refused.code))) {
+            resolve({ unrunnable: true });
+          } else resolve(error ? undefined : parseClaudeVersion(String(stdout)));
         },
       );
     } catch {

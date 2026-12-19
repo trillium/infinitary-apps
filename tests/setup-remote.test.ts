@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import {
   chmodSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -88,7 +89,16 @@ const INFO_PLIST = `<?xml version="1.0" encoding="UTF-8"?>
 </dict></plist>
 `;
 
+// pgrep and pkill as macOS's own answer when they cannot reach the sysmond daemon, which they ask
+// for the process list instead of reading the kernel as ps does: these words, then exit 3.
+const NO_PROCESS_LIST = `#!/bin/bash
+echo "sysmon request failed with error: sysmond service not found" >&2
+echo "\${0##*/}: Cannot get process list" >&2
+exit 3
+`;
+
 let tools = "";
+let noProcessList = "";
 
 beforeAll(() => {
   if (!onMac) return;
@@ -100,7 +110,16 @@ beforeAll(() => {
     writeFileSync(join(tools, name), body);
     chmodSync(join(tools, name), 0o755);
   }
+  noProcessList = scratchDir("setup-remote-no-process-list-");
+  for (const name of ["pgrep", "pkill"]) {
+    writeFileSync(join(noProcessList, name), NO_PROCESS_LIST);
+    chmodSync(join(noProcessList, name), 0o755);
+  }
 });
+
+/** The PATH the stand-in ssh gives the target's shell, with any folders a case puts first. */
+const targetPath = (...first: string[]) =>
+  [...first, tools, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":");
 
 type Target = { root: string; build: string; apps: string; conf: string; settings: string };
 const targets: Target[] = [];
@@ -165,7 +184,7 @@ function setUp(
       env: {
         ...process.env,
         PATH: `${tools}:${process.env.PATH ?? "/usr/bin:/bin"}`,
-        SSH_STANDIN_PATH: `${tools}:/usr/bin:/bin:/usr/sbin:/sbin`,
+        SSH_STANDIN_PATH: targetPath(),
         ...env,
       },
     },
@@ -177,6 +196,32 @@ const startAtBootRuns = (t: Target) =>
   existsSync(installed(t, "start-at-boot.log"))
     ? readFileSync(installed(t, "start-at-boot.log"), "utf8")
     : "";
+
+/**
+ * Puts an older stand-in build where the script installs and starts it detached, as open does, so
+ * a copy runs there before the script starts. Returns the copy's pid.
+ */
+function runningCopy(t: Target): number {
+  const bundle = join(t.apps, "Infinitary.app");
+  cpSync(t.build, bundle, { recursive: true });
+  writeFileSync(join(bundle, "Contents", "Resources", "app.asar"), "an older stand-in");
+  const started = spawnSync(
+    "bash",
+    [
+      "-c",
+      'nohup "$0" >/dev/null 2>&1 </dev/null & echo $!',
+      join(bundle, "Contents", "MacOS", "Infinitary"),
+    ],
+    { encoding: "utf8" },
+  );
+  return Number(started.stdout.trim());
+}
+
+/** Whether pid is still a process running from the installed bundle's Contents/MacOS folder. */
+const runsFromInstalled = (t: Target, pid: number) =>
+  spawnSync("ps", ["-o", "command=", "-p", String(pid)], { encoding: "utf8" }).stdout.includes(
+    `${join(t.apps, "Infinitary.app", "Contents", "MacOS")}/`,
+  );
 
 /** Stops each stand-in app a run started; its own stop ends its sleep too. */
 afterEach(() => {
@@ -349,5 +394,67 @@ describe.skipIf(!onMac)("--ssh-option values for options the script sets itself"
       expect(resolved).toMatch(/^batchmode yes$/m);
     }
     expect(run.status).toBe(0);
+  });
+});
+
+// Intent (FORK-849): the script reads the target's processes where pgrep cannot. macOS's pgrep and
+// pkill ask the sysmond daemon for the process list, and where it does not answer they say "Cannot
+// get process list" and exit 3. On one Mac every run then ended "its process is not running yet"
+// with exit 3 although the app ran, and the running-copy check before the install would have found
+// no copy running.
+describe.skipIf(!onMac)("a target whose pgrep and pkill cannot get the process list", () => {
+  const blind = () => ({ SSH_STANDIN_PATH: targetPath(noProcessList) });
+
+  it("finds the app it opened and ends Done", () => {
+    const t = target();
+
+    const run = setUp(t, blind());
+
+    expect(run.stdout).toContain("opened the app");
+    expect(run.stdout).toContain("Done: Infinitary 0.0.1 is installed and running on target.");
+    expect(run.status).toBe(0);
+  });
+
+  it("refuses to replace a copy that is running", () => {
+    const t = target();
+    const copy = runningCopy(t);
+
+    const run = setUp(t, blind());
+
+    expect(run.stderr).toContain("a copy is running there; quit it or pass --quit-running");
+    expect(run.status).toBe(1);
+    expect(existsSync(join(t.apps, "Infinitary.app.bak"))).toBe(false);
+    expect(runsFromInstalled(t, copy)).toBe(true);
+  });
+
+  it("quits a running copy with --quit-running before replacing it", () => {
+    const t = target();
+    const copy = runningCopy(t);
+
+    const run = setUp(t, blind(), t.conf, ["--quit-running"]);
+
+    expect(run.stdout).toContain("quit the running copy first");
+    expect(runsFromInstalled(t, copy)).toBe(false);
+    expect(readFileSync(installed(t, "Resources/app.asar"), "utf8")).toBe("stand-in");
+    expect(run.stdout).toContain("Done: Infinitary 0.0.1 is installed and running on target.");
+    expect(run.status).toBe(0);
+  });
+});
+
+// Intent (FORK-288, FORK-849): step 8 reports an app whose process is not there as not running.
+// The check never counts its own shell, whose script names the app's folder, as the app.
+describe.skipIf(!onMac)("an app whose process has not started", () => {
+  it("is installed but not running, with exit 3", () => {
+    const t = target();
+    writeFileSync(t.settings, `${JSON.stringify({ path: ["/usr/bin", "/bin"] })}\n`);
+    // start-at-boot succeeds and starts nothing yet, as on a Mac where nobody is logged in.
+    writeFileSync(join(t.build, "Contents", "start-at-boot"), "0\n");
+
+    const run = setUp(t, {});
+
+    expect(startAtBootRuns(t)).toBe(`start-at-boot --settings ${t.settings}\n`);
+    expect(run.stderr).toContain("Installed 0.0.1 on target, but its process is not running yet.");
+    expect(run.stdout).not.toContain("Done");
+    expect(run.status).toBe(3);
   });
 });

@@ -83,7 +83,8 @@ function bringIntoFrame(word: string): Promise<string | null> {
   const frame = hatReturnFrame();
   const controller = frame?.isConnected ? controllerOf(frame) : null;
   if (!frame || !controller) return Promise.resolve(m.hatsNoTextBox());
-  focusFrame(frame);
+  // A frame that still holds focus keeps its focused box: focusFrame blurs and refocuses the frame, which clears the box the word goes into.
+  if (globalThis.document?.activeElement !== frame) focusFrame(frame);
   return controller
     .hatsInsert(word)
     .then((result) =>

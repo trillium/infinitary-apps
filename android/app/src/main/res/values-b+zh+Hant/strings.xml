@@ -49,6 +49,7 @@
     <string name="accountsArrivalAway">%1$s 連絡不上。它恢復後會開始登入。</string>
     <string name="accountsArrivalReconnecting">%1$s 正在重新連線。它恢復後會開始登入。</string>
     <string name="accountsClaudeAlreadyConnected">此 Claude 帳號已連接。若要新增另一個，請登入其他 Claude 帳號。</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">請先安裝 Claude Code</string>
     <string name="accountsClaudeLoginUnfinished">Claude 登入失敗。請檢查 %1$s 的網路連線，然後再試一次。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary 無法讀取 %1$s 上的 Claude 登入，因此沒有在它之上開始新的登入。請再試一次；如果持續發生，請結束 Infinitary，然後從 Dock 開啟它。</string>

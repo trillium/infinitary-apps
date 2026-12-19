@@ -2,6 +2,7 @@
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
 # A change that adds a message only this fork has adds its id here.
 accountsAntigravitySeatNotIsolated
+accountsClaudeClientUnrunnable
 accountsClaudeSetupTokenAllowance
 accountsClaudeSetupTokenCard
 accountsClaudeSetupTokenInUse

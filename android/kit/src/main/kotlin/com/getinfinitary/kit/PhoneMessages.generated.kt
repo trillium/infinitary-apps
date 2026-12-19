@@ -52,6 +52,7 @@ object PhoneMessages {
     fun `accountsArrivalAway`(`computer`: String): String = PhoneWords.format("accountsArrivalAway", listOf(`computer`))
     fun `accountsArrivalReconnecting`(`computer`: String): String = PhoneWords.format("accountsArrivalReconnecting", listOf(`computer`))
     fun `accountsClaudeAlreadyConnected`(): String = PhoneWords.format("accountsClaudeAlreadyConnected", listOf())
+    fun `accountsClaudeClientUnrunnable`(`path`: String): String = PhoneWords.format("accountsClaudeClientUnrunnable", listOf(`path`))
     fun `accountsClaudeInstallFirst`(): String = PhoneWords.format("accountsClaudeInstallFirst", listOf())
     fun `accountsClaudeLoginUnfinished`(`here`: String): String = PhoneWords.format("accountsClaudeLoginUnfinished", listOf(`here`))
     fun `accountsClaudeLoginUnreadable`(`here`: String): String = PhoneWords.format("accountsClaudeLoginUnreadable", listOf(`here`))

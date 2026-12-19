@@ -52,6 +52,7 @@ public enum PhoneMessages {
     public static func `accountsArrivalAway`(`computer`: String) -> String { PhoneWords.format("accountsArrivalAway", [`computer`]) }
     public static func `accountsArrivalReconnecting`(`computer`: String) -> String { PhoneWords.format("accountsArrivalReconnecting", [`computer`]) }
     public static func `accountsClaudeAlreadyConnected`() -> String { PhoneWords.format("accountsClaudeAlreadyConnected", []) }
+    public static func `accountsClaudeClientUnrunnable`(`path`: String) -> String { PhoneWords.format("accountsClaudeClientUnrunnable", [`path`]) }
     public static func `accountsClaudeInstallFirst`() -> String { PhoneWords.format("accountsClaudeInstallFirst", []) }
     public static func `accountsClaudeLoginUnfinished`(`here`: String) -> String { PhoneWords.format("accountsClaudeLoginUnfinished", [`here`]) }
     public static func `accountsClaudeLoginUnreadable`(`here`: String) -> String { PhoneWords.format("accountsClaudeLoginUnreadable", [`here`]) }
@@ -7496,6 +7497,7 @@ extension PhoneWords {
         "accountsArrivalAway": ["computer"],
         "accountsArrivalReconnecting": ["computer"],
         "accountsClaudeAlreadyConnected": [],
+        "accountsClaudeClientUnrunnable": ["path"],
         "accountsClaudeInstallFirst": [],
         "accountsClaudeLoginUnfinished": ["here"],
         "accountsClaudeLoginUnreadable": ["here"],

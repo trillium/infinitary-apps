@@ -47,6 +47,7 @@
 "accountsArrivalAway" = "%1$@ está fuera de alcance. El inicio de sesión empezará cuando vuelva.";
 "accountsArrivalReconnecting" = "%1$@ se está reconectando. El inicio de sesión empezará cuando vuelva.";
 "accountsClaudeAlreadyConnected" = "Esta cuenta de Claude ya está conectada. Para añadir otra, inicia sesión en una cuenta de Claude distinta.";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "instala Claude Code primero";
 "accountsClaudeLoginUnfinished" = "Claude no pudo iniciar sesión. Comprueba la conexión a internet en %1$@ y vuelve a intentarlo.";
 "accountsClaudeLoginUnreadable" = "Infinitary no pudo leer el inicio de sesión de Claude en %1$@, así que no inició una nueva sesión encima. Vuelve a intentarlo; si sigue pasando, cierra Infinitary y ábrelo desde el Dock.";

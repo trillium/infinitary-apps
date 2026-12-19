@@ -49,6 +49,7 @@
     <string name="accountsArrivalAway">%1$s ist außer Reichweite. Die Anmeldung beginnt, sobald es wieder da ist.</string>
     <string name="accountsArrivalReconnecting">%1$s verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.</string>
     <string name="accountsClaudeAlreadyConnected">Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">zuerst Claude Code installieren</string>
     <string name="accountsClaudeLoginUnfinished">Claude konnte sich nicht anmelden. Prüf die Internetverbindung auf %1$s und versuch es dann noch einmal.</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary konnte die Claude-Anmeldung auf %1$s nicht lesen und hat deshalb keine neue Anmeldung darüber gestartet. Versuch es noch einmal – wenn es weiter passiert, beende Infinitary und öffne es über das Dock.</string>

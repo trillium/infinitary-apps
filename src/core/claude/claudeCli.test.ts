@@ -17,6 +17,7 @@ import { writeLoginShellStub } from "../loginShellStub";
 import {
   checkClaudeClient,
   claudeClientFloor,
+  claudeClientIssueReason,
   claudeClientIssueText,
   claudeEnvFor,
   compareVersions,
@@ -328,6 +329,40 @@ describe("checkClaudeClient", () => {
     expect(claudeClientIssueText(check)).toBe(claudeClientOutdatedText("2.1.100", "2.1.234"));
     expect(claudeClientIssueText(check)).toContain("2.1.100");
     expect(claudeClientIssueText(check)).toContain("2.1.234");
+  });
+
+  it("is unrunnable for an executable text placeholder with no shebang (an interrupted update), never a raw spawn error", async () => {
+    const home = tree();
+    const executable = join(home, ".local", "bin", "claude");
+    mkdirSync(join(executable, ".."), { recursive: true });
+    writeFileSync(executable, "This file is replaced by the installer.\n");
+    chmodSync(executable, 0o755);
+    const check = await checkClaudeClient(hermetic(home), {
+      homes: [join(home, ".local", "bin")],
+      floor: "2.1.234",
+    });
+    expect(check).toEqual({ state: "unrunnable", executable });
+    expect(claudeClientIssueReason(check)).toBe("client_missing");
+    expect(claudeClientIssueText(check)).toBe(
+      `Claude Code at ${executable} can't run, so it can't be used. Reinstall Claude Code.`,
+    );
+  });
+
+  it("reads a start refusal Node throws outside the common codes as unrunnable, not as no version", async () => {
+    // Anything execFile throws is a refusal to start; an argument error (a NUL byte in the path) stands in for a program built for another processor.
+    expect(await readClaudeClientVersion("/not\0runnable")).toEqual({ unrunnable: true });
+  });
+
+  it("reads a file the shell cannot run (exit 126, how Linux reports a placeholder) as unrunnable, and exit 1 as a client with no version", async () => {
+    const dir = tree();
+    const refused = join(dir, "refused");
+    const failing = join(dir, "failing");
+    writeFileSync(refused, "#!/bin/sh\nexit 126\n");
+    writeFileSync(failing, "#!/bin/sh\nexit 1\n");
+    chmodSync(refused, 0o755);
+    chmodSync(failing, 0o755);
+    expect(await readClaudeClientVersion(refused)).toEqual({ unrunnable: true });
+    expect(await readClaudeClientVersion(failing)).toBeUndefined();
   });
 
   it("takes a client that reports no version as ready: the floor guards known drift, it does not refuse", async () => {

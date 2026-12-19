@@ -49,6 +49,7 @@
     <string name="accountsArrivalAway">%1$s está fora de alcance. O login começa quando ele voltar.</string>
     <string name="accountsArrivalReconnecting">%1$s está se reconectando. O login começa quando ele voltar.</string>
     <string name="accountsClaudeAlreadyConnected">Esta conta do Claude já está conectada. Para adicionar outra, entre em uma conta do Claude diferente.</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">instale o Claude Code primeiro</string>
     <string name="accountsClaudeLoginUnfinished">O Claude não conseguiu fazer login. Verifique se %1$s está conectado à internet e tente de novo.</string>
     <string name="accountsClaudeLoginUnreadable">O Infinitary não conseguiu ler o login do Claude em %1$s, então não iniciou um novo login por cima dele. Tente de novo; se continuar acontecendo, encerre o Infinitary e abra-o pelo Dock.</string>

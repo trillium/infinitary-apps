@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-one-readings-loop-910c876aa",
+      "reason": "Names a landed commit in the fork's .capabilities/one-readings-loop.md; it changes no code a person runs."
+    }
+  ]
+}

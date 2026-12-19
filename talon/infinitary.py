@@ -13,6 +13,7 @@ class Actions:
 ctx = Context()
 ctx.matches = r"""
 app: infinitary
+os: mac
 """
 
 

@@ -822,7 +822,7 @@ A main-process command chosen there (a size step) is asked of the main process b
 ## Talon voice commands
 
 This fork generates Talon voice commands for the Vim preset from the same command list and resolver the docs site's Keyboard page reads (`scripts/talon-keyboard.ts`, which loads the modules `scripts/docs-site-keyboard.ts` does); `node scripts/talon-keyboard.ts` writes `talon/infinitary_vim.talon` and `talon/infinitary.py`, `--check` (a step of `pnpm check`) fails when they are out of step, and nothing here goes upstream.
-Copy both into one folder under `~/.talon/user/`.
+Copy both, and `talon/infinitary_app.py` beside them, into one folder under `~/.talon/user/`; they load only beside Talon's community package.
 
 - **Spoken words.**
   A table keyed by command id (`SPOKEN`) gives each command two or three lowercase words, the thing it acts on first and then the verb or state: "card next", "region down", "tab info".
@@ -834,14 +834,15 @@ Copy both into one folder under `~/.talon/user/`.
   The action's name differs from the `user.infinitary_choice` a hand-made Infinitary folder may declare, since Talon refuses an action two modules declare.
   The catch-all is the community's "please <words>", which opens command search with the words typed (`tag(): user.command_search`, whose action `infinitary.py` gives the app: ⌘K, then the text).
 - **Detecting the window.**
-  Both generated files match `app: infinitary`, the one definition `talon/infinitary_app.py` holds (docs/talon-door.md, "Talon's side"): the release and fork Mac bundle ids (`com.getinfinitary.infinitary` and the `.dev` id the fork's installed builds report) and the Windows and Linux executable names.
+  Both generated files match `app: infinitary` on a Mac (`os: mac`), the one definition `talon/infinitary_app.py` holds (docs/talon-door.md, "Talon's side"): the release and fork bundle ids, `com.getinfinitary.infinitary` and the `.dev` id the fork's installed builds report.
+  Every key in them is the Mac's chord (⌘L would lock a Windows computer), so they stay on a Mac although the app definition also names the Windows and Linux executables.
   It reads the app, not one window, so every Infinitary window takes the commands and no command fires in another app.
 - **When not typing.**
   Talon cannot see whether a text field has focus, so the file never sends a key that works only when not typing.
   A command with a key that works anywhere presses it (⌘ and ⌃ keys of the Vim preset included), and a movement command presses its own arrow, Home, End or page key where focus is (`MOVE_KEYS`), as the window does.
   One without opens command search and types its label, and the person picks the row; nothing is sent after the label, so a search that did not open never sends a message.
 - **Left out.**
-  Done and Decline (they take no spoken words, so only a numbered choice answers a card by voice), the commands `infinitary-axi window run` refuses when they have no key that works while typing, the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
+  Done and Decline (they take no spoken words, so only a numbered choice answers a card by voice), the size commands, which the community's zoom words already press, and Cancel, which Talon's own "escape" presses.
   The file's header lists each one.
 - **Language.**
   Command search also finds a command by its English words, so the by-name commands work in every language the app is set to.

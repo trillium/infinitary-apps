@@ -239,10 +239,6 @@ export type TalonCommand = {
 
 export type Skipped = { id: string; label: string; why: string };
 
-type Extra = {
-  windowRun: { windowRunRefusal: (id: string, panels?: readonly unknown[]) => string | null };
-};
-
 /** Done and Decline take no spoken words, so only a numbered choice answers a card by voice. */
 const CARD_BUTTONS = new Set(["cards.done", "cards.decline"]);
 /** Commands Talon already has words for: community's zoom words press the same Mac keys. */
@@ -268,7 +264,6 @@ const COMMUNITY_HAS = new Map([
  */
 export function talonCommands(
   modules: KeyboardModules,
-  extra: Extra,
 ): { commands: TalonCommand[]; skipped: Skipped[]; searchKeys: string; choiceKeys: Record<number, string> } {
   const panels = ownPanelCommands(modules);
   const saved = modules.keymap.presetKeymap(PRESET);
@@ -314,15 +309,9 @@ export function talonCommands(
       skipped.push({ id, label, why: "it takes no spoken words, so only a numbered choice answers a card by voice" });
       continue;
     }
-    // The refusal `infinitary-axi window run` gives bars only the by-name route below: a command with a key that works while typing is pressed as a person would press it.
-    const refusal = extra.windowRun.windowRunRefusal(id, panels);
     // A movement command only presses one of the arrows, Home, End or a page key where focus is (MOVE_KEYS), so it needs no command search.
     const moveKey = Object.hasOwn(MOVE_KEYS, id) ? talonKey(MOVE_KEYS[id] ?? "") : null;
     const keys = moveKey ?? typingSafe(id);
-    if (keys === null && refusal !== null) {
-      skipped.push({ id, label, why: "`window run` refuses it, and no key of it works while typing" });
-      continue;
-    }
     const spoken = SPOKEN[id];
     if (spoken === undefined) throw new Error(`${id} has no spoken words: add it to SPOKEN in scripts/talon-keyboard.ts`);
     const problem = spokenProblem(spoken.words);
@@ -348,7 +337,8 @@ export function talonCommands(
 }
 
 /** The context both generated files hold, so no command or action fires outside the app. */
-const CONTEXT_LINES = [`app: ${APP_NAME}`];
+// The app name matches on every system, but every key here is the Mac's chord (cmd-l is Windows' lock key).
+const CONTEXT_LINES = [`app: ${APP_NAME}`, "os: mac"];
 
 /**
  * The action `choice <number_small>` calls. Its name is not the
@@ -359,11 +349,11 @@ const CONTEXT_LINES = [`app: ${APP_NAME}`];
 const CHOICE_ACTION = "infinitary_card_choice";
 
 /** The .talon file. */
-export function talonFile(modules: KeyboardModules, extra: Extra): string {
-  const { commands, skipped } = talonCommands(modules, extra);
+export function talonFile(modules: KeyboardModules): string {
+  const { commands, skipped } = talonCommands(modules);
   const lines = [
     "# Written by node scripts/talon-keyboard.ts from the app's own command list and the Vim preset. Do not edit by hand.",
-    '# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file and infinitary.py into ~/.talon/user/infinitary/.',
+    '# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file, infinitary.py and infinitary_app.py into ~/.talon/user/infinitary/.',
     "#",
     "# Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.",
     "# A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.",
@@ -397,8 +387,8 @@ export function talonFile(modules: KeyboardModules, extra: Extra): string {
  * choice key for `choice <number_small>`. The choice action is declared with
  * no body of its own, so outside the app it does nothing.
  */
-export function talonPython(modules: KeyboardModules, extra: Extra): string {
-  const { searchKeys, choiceKeys } = talonCommands(modules, extra);
+export function talonPython(modules: KeyboardModules): string {
+  const { searchKeys, choiceKeys } = talonCommands(modules);
   return [
     "# Written by node scripts/talon-keyboard.ts. Do not edit by hand. Fork only (docs/keyboard.md, \"Talon voice commands\").",
     "from talon import Context, Module, actions",
@@ -434,27 +424,11 @@ export function talonPython(modules: KeyboardModules, extra: Extra): string {
   ].join("\n");
 }
 
-/** Loads what the generator reads beyond the Keyboard page's own modules. */
-export async function loadExtra(): Promise<{ modules: KeyboardModules; extra: Extra; close: () => Promise<void> }> {
-  const { openModuleRunner } = await import("./moduleRunner.ts");
-  const { modules, close } = await loadKeyboardModules();
-  const runner = await openModuleRunner();
-  const extra = { windowRun: await runner.import<Extra["windowRun"]>("/src/shared/windowRun.ts") };
-  return {
-    modules,
-    extra,
-    close: async () => {
-      await runner.close();
-      await close();
-    },
-  };
-}
-
 if (process.argv[1]?.endsWith("talon-keyboard.ts")) {
-  const { modules, extra, close } = await loadExtra();
+  const { modules, close } = await loadKeyboardModules();
   const files = [
-    { path: TALON_FILE, text: talonFile(modules, extra) },
-    { path: TALON_PYTHON, text: talonPython(modules, extra) },
+    { path: TALON_FILE, text: talonFile(modules) },
+    { path: TALON_PYTHON, text: talonPython(modules) },
   ];
   await close();
   for (const { path, text } of files) {

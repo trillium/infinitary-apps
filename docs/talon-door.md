@@ -28,6 +28,7 @@ They need Talon's community command client and cursorless-talon, as Cursorless i
 - `talon/infinitary_app.py` declares the app `infinitary` once, and every Talon file for Infinitary matches `app: infinitary`.
   On a Mac it matches the release id `com.getinfinitary.infinitary` and the dev id `com.getinfinitary.infinitary.dev` that local and fork builds keep; on Windows `Infinitary.exe` and on Linux `infinitary`, the executable names the Windows and Linux packages give.
   Talon adds a person's own declaration of `infinitary` to this one, so both match.
+- `talon/infinitary_vim.talon` and `talon/infinitary.py` are generated from the Vim preset's keys and need only Talon's community package, not the command client or cursorless-talon (docs/keyboard.md, "Talon voice commands"); the folder holds `infinitary_app.py` beside them.
 - `talon/infinitary_cursorless.py` turns on the tags `user.cursorless` and `user.command_client` while Infinitary's window is in front and names the folder `infinitary-command-server`, as cursorless-talon's and the command client's own files do for VS Code.
   Every Cursorless command Talon knows, such as "take air", "chuck air" and "follow air", then goes to the Infinitary window in front.
 

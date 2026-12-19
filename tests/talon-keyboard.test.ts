@@ -16,35 +16,47 @@ import * as keyboard from "../src/shared/keyboard";
 import * as keymap from "../src/shared/keymap";
 import * as presets from "../src/shared/keyPresets";
 import * as panelCards from "../src/shared/plugins/panelCards";
-import * as windowRun from "../src/shared/windowRun";
 
 const modules = { keyboard, keymap, presets, panelCards } as unknown as KeyboardModules;
-const extra = { windowRun } as unknown as Parameters<typeof talonFile>[1];
 const ROOT = join(import.meta.dirname, "..");
 
 describe("the Talon scope: only inside the Infinitary app", () => {
-  it("matches the app name that talon/infinitary_app.py declares, so no file holds a pattern of its own", () => {
-    expect(readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8")).toContain(
-      `mod.apps.${APP_NAME} =`,
-    );
-    expect(talonFile(modules, extra)).not.toContain("app.bundle");
+  // The release and fork bundle ids are the captain's own requirement (the fork's installed builds report the .dev id).
+  const macPattern = () => {
+    const python = readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8");
+    const source = /os: mac\s+and app\.bundle: \/(.+)\//.exec(python)?.[1] ?? "";
+    return new RegExp(source);
+  };
+
+  it("matches the release build's bundle id and the fork's .dev id in the shared app definition, and no other app", () => {
+    const matches = (id: string) => macPattern().test(id);
+    expect(matches("com.getinfinitary.infinitary")).toBe(true);
+    expect(matches("com.getinfinitary.infinitary.dev")).toBe(true);
+    expect(matches("com.getinfinitary.infinitaryx")).toBe(false);
+    expect(matches("com.getinfinitary.infinitary.dev.helper")).toBe(false);
+    expect(matches("xcom.getinfinitary.infinitary")).toBe(false);
+  });
+
+  it("matches the app by the name that definition declares, so no file holds a pattern of its own", () => {
+    expect(readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8")).toContain(`mod.apps.${APP_NAME} =`);
+    expect(talonFile(modules)).not.toContain("app.bundle");
   });
 
   it("puts the app context above the dash of the .talon file, so every command is inside it", () => {
-    const [header, body] = talonFile(modules, extra).split(/^-$/m);
+    const [header, body] = talonFile(modules).split(/^-$/m);
     const context = header?.split("\n").filter((line) => !line.startsWith("#") && line !== "");
-    expect(context).toEqual([`app: ${APP_NAME}`]);
+    expect(context).toEqual([`app: ${APP_NAME}`, "os: mac"]);
     expect(body).toContain("message focus:");
     expect(body).not.toContain("app:");
   });
 
   it("puts the same context on the Python action, so the search action is not live in other apps", () => {
-    expect(talonPython(modules, extra)).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\n"""`);
+    expect(talonPython(modules)).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\nos: mac\n"""`);
   });
 
   it("is the committed file", () => {
-    expect(readFileSync(join(ROOT, TALON_FILE), "utf8")).toBe(talonFile(modules, extra));
-    expect(readFileSync(join(ROOT, TALON_PYTHON), "utf8")).toBe(talonPython(modules, extra));
+    expect(readFileSync(join(ROOT, TALON_FILE), "utf8")).toBe(talonFile(modules));
+    expect(readFileSync(join(ROOT, TALON_PYTHON), "utf8")).toBe(talonPython(modules));
   });
 });
 
@@ -78,7 +90,7 @@ describe("the spoken words: the noun first, then the verb", () => {
 });
 
 describe("the Vim preset as Talon commands", () => {
-  const { commands, skipped } = talonCommands(modules, extra);
+  const { commands, skipped } = talonCommands(modules);
   const byId = new Map(commands.map((c) => [c.id, c]));
 
   it("presses a key that works while typing when the command has one", () => {
@@ -96,7 +108,7 @@ describe("the Vim preset as Talon commands", () => {
       label: "Go to the part of the window on the left",
       spoken: "region left",
     });
-    const file = talonFile(modules, extra);
+    const file = talonFile(modules);
     expect(file).toContain(
       'region left:\n    user.command_search("Go to the part of the window on the left")',
     );
@@ -107,16 +119,16 @@ describe("the Vim preset as Talon commands", () => {
     expect(byId.get("move.left")).toMatchObject({ how: "keys", keys: "left", spoken: "item left" });
     expect(byId.get("move.last")).toMatchObject({ how: "keys", keys: "end" });
     expect(byId.get("move.page-down")).toMatchObject({ how: "keys", keys: "pagedown" });
-    expect(talonFile(modules, extra)).toContain("item left:\n    key(left)\n");
+    expect(talonFile(modules)).toContain("item left:\n    key(left)\n");
   });
 
   it("never sends Enter after a by-name label", () => {
-    expect(talonFile(modules, extra)).not.toContain("key(enter)");
-    expect(talonPython(modules, extra)).not.toContain("enter");
+    expect(talonFile(modules)).not.toContain("key(enter)");
+    expect(talonPython(modules)).not.toContain("enter");
   });
 
   it("types the words said after a command that opens a field", () => {
-    expect(talonFile(modules, extra)).toContain(
+    expect(talonFile(modules)).toContain(
       'card find [<user.text>]:\n    key(cmd-f)\n    sleep(200ms)\n    insert(user.text or "")',
     );
   });
@@ -125,20 +137,20 @@ describe("the Vim preset as Talon commands", () => {
   // the focused app, pressing cmd-1 to cmd-4, which are cards.choice-1 to cards.choice-4.
   it("speaks the four choice keys as one choice <number_small> rule inside the app, and no choose words", () => {
     expect(byId.has("cards.choice-1")).toBe(false);
-    const [, body] = talonFile(modules, extra).split(/^-$/m);
+    const [, body] = talonFile(modules).split(/^-$/m);
     expect(body).toContain(
       "\nchoice <number_small>:\n    user.infinitary_card_choice(number_small)\n",
     );
     expect(body).not.toContain("choose <");
-    expect(talonPython(modules, extra)).not.toContain("def choose(");
+    expect(talonPython(modules)).not.toContain("def choose(");
   });
 
   it("presses cmd-1 to cmd-4 for choice one to four only inside the app, and declares the action with no body of its own", () => {
-    const [outside, inside] = talonPython(modules, extra).split('@ctx.action_class("user")');
+    const [outside, inside] = talonPython(modules).split('@ctx.action_class("user")');
     expect(outside).toMatch(
       /@mod\.action_class\nclass Actions:\n {4}def infinitary_card_choice\(number: int\):\n {8}"""[^"\n]+"""\n\n/,
     );
-    expect(outside).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\n"""`);
+    expect(outside).toContain(`ctx.matches = r"""\napp: ${APP_NAME}\nos: mac\n"""`);
     expect(inside).toContain(
       '    def infinitary_card_choice(number: int):\n        keys = {1: "cmd-1", 2: "cmd-2", 3: "cmd-3", 4: "cmd-4"}\n        if number in keys:\n            actions.key(keys[number])\n',
     );
@@ -153,7 +165,7 @@ describe("the Vim preset as Talon commands", () => {
           id === "cards.choice-3" ? [] : modules.keyboard.keysOf(bindings, id),
       },
     };
-    expect(() => talonCommands(lost, extra)).toThrow("cards.choice-3");
+    expect(() => talonCommands(lost)).toThrow("cards.choice-3");
   });
 
   it("never speaks Done, Decline or a command the community already presses", () => {

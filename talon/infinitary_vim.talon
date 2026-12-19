@@ -1,5 +1,5 @@
 # Written by node scripts/talon-keyboard.ts from the app's own command list and the Vim preset. Do not edit by hand.
-# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file and infinitary.py into ~/.talon/user/infinitary/.
+# Fork only (docs/keyboard.md, "Talon voice commands"). Install: copy this file, infinitary.py and infinitary_app.py into ~/.talon/user/infinitary/.
 #
 # Every command here is scoped to the Infinitary app by the context above the dash, so none fires in another app.
 # A key that works only when not typing is never sent, since Talon cannot see whether a text field has focus.
@@ -16,6 +16,7 @@
 #   Make everything smaller (size.smaller): community's `zoom out` presses it
 #   Return to the usual size (size.reset): community's `zoom reset` presses it
 app: infinitary
+os: mac
 -
 tag(): user.command_search
 

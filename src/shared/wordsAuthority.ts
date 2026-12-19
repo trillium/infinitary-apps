@@ -140,6 +140,8 @@ export type PendingReadback = {
   value: string;
   seq: number;
   at: number;
+  /** The words the readback was given for, which a press's quoted answers are still checked against. */
+  said?: string;
 };
 
 /** The host-written readback: what will happen, in the words of the line's own card when it has one. */

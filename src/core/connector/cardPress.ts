@@ -44,6 +44,16 @@ export type CardPressHost = {
   windowTakes(words: WordsPassed): Promise<{ ran: boolean; message: string }>;
 };
 
+/** The control kinds whose answer is prose rather than a pick or a typed fact. */
+const FREE_TEXT: ReadonlySet<string> = new Set([
+  "text",
+  "textarea",
+  "search",
+  "email",
+  "url",
+  "tel",
+]);
+
 /** The captain's words as they are compared with an answer written in them: case and spacing do not matter. */
 const squash = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -98,17 +108,20 @@ export async function readCardPress(
       }. I brought the card to the front; nothing was pressed.`,
     );
   }
-  // An answer in words is the captain's own, quoted from the cited words and never composed here.
-  const offered = new Map(
-    askedOf(card.body).map((one) => [one.name, new Set(one.options.map((option) => option.value))]),
+  const read = windowAnswers(card, (given ?? []) as GivenAnswer[], undefined);
+  if ("refusal" in read) return refuse(read.refusal);
+  // Prose the captain's words stand for is quoted from them and never composed here: a Something else
+  // row, anything_else and a free-text field. A pick among options, a number or a date is a typed fact.
+  const prose = new Set(
+    askedOf(card.body)
+      .filter((one) => FREE_TEXT.has(one.kind))
+      .map((one) => one.name),
   );
   const spoken = squash(words.words);
   for (const one of given ?? []) {
     const typed = [
       ...(one.written ? [one.written] : []),
-      ...one.values.filter(
-        (value) => one.name === ANYTHING_ELSE_ANSWER || !offered.get(one.name)?.has(value),
-      ),
+      ...(one.name === ANYTHING_ELSE_ANSWER || prose.has(one.name) ? one.values : []),
     ];
     const unspoken = typed.find((text) => text.trim() !== "" && !spoken.includes(squash(text)));
     if (unspoken !== undefined)
@@ -117,8 +130,6 @@ export async function readCardPress(
         `An answer in words must be quoted from the captain's cited words, and "${unspoken}" is not in them; nothing was pressed.`,
       );
   }
-  const read = windowAnswers(card, (given ?? []) as GivenAnswer[], undefined);
-  if ("refusal" in read) return refuse(read.refusal);
   if (button.default && read.missing.length > 0)
     return refuse(
       // i18n-exempt: served to the first mate, a model, never shown
@@ -164,8 +175,21 @@ export async function readCardPress(
     ...(kinds.includes("danger") || kinds.includes("discard")
       ? {
           // i18n-exempt: host-written readback, served to the first mate to read out
-          readback: `Press "${button.label}" on the card "${card.title}": ${cutText(plainWords(card.body), 400)}`,
+          readback: `Press "${button.label}" on the card "${card.title}": ${cutText(plainWords(card.body), 400)}${answerWords(read.answers)}`,
         }
       : {}),
   };
+}
+
+/** The answers the press sends, named so the captain hears what goes with it. */
+function answerWords(
+  answers: readonly { name: string; values: string[]; written?: string }[],
+): string {
+  const said = answers
+    .filter((one) => one.values.length > 0 || one.written)
+    .map(
+      (one) => `${one.name}: ${[...one.values, ...(one.written ? [one.written] : [])].join(", ")}`,
+    );
+  // i18n-exempt: host-written readback, served to the first mate to read out
+  return said.length > 0 ? ` With ${said.join("; ")}.` : "";
 }

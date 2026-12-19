@@ -129,6 +129,8 @@ export class Connector {
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
   holds(service: string, kind: string): boolean {
     const found = this.store.get(service);
+    // A program that is paused or was refused answers nothing, as `ConnectorTools.call` has it.
+    if (found?.state !== "connected" || found.paused) return false;
     // An ability is ticked beside the consents; a program limited to one project holds no consent.
     return (
       (found?.abilities as readonly string[] | undefined)?.includes(kind) === true ||

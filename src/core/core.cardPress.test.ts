@@ -1,10 +1,11 @@
 import { rmSync } from "node:fs";
-import type { Card } from "@shared/cards";
+import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import type { Through } from "@shared/through";
 import type { WordsPassed } from "@shared/wordsAuthority";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
+import { SETTLE_MERGE } from "../../tests/helpers/crewHarness";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { readCardPress } from "./connector/cardPress";
 import { type Core, startCore } from "./index";
@@ -12,6 +13,7 @@ import { citedWordsForAct } from "./orchestrator/captainOverrides";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
 import type { CardStore } from "./storage/cardStore";
+import { seedTask } from "./tasks/seedTask";
 
 /**
  * FORK-737 part 3, whole core: the captain's cited words press a declared
@@ -23,6 +25,7 @@ describe("the captain's words press a card's button, driven through the whole co
   let userDataDir: string;
   let core: Core;
   let seq = 1;
+  let spoken = "yes, press it";
 
   beforeAll(async () => {
     userDataDir = scratchDir("infinitary-card-press-");
@@ -59,7 +62,7 @@ describe("the captain's words press a card's button, driven through the whole co
         citedWordsForAct(
           {
             canCreate: false,
-            asked: ["yes, press it"],
+            asked: [spoken],
             typed: true,
             seq,
             throughs: () => [mark],
@@ -331,7 +334,7 @@ describe("the captain's words press a card's button, driven through the whole co
     expect(there).toMatchObject({ ok: true });
   });
 
-  it("reads a discard back and refuses a program's press of a connector consent", async () => {
+  it("reads a discard back, naming the answers it sends", async () => {
     const { host } = fake([
       { id: "toss", label: "Discard", effect: { kind: "settle", mode: "discard" } },
     ]);
@@ -341,5 +344,113 @@ describe("the captain's words press a card's button, driven through the whole co
       wordsOf(),
     );
     expect(read).toMatchObject({ ok: true, readback: expect.stringContaining('Press "Discard"') });
+  });
+
+  it("refuses a connected program's press of a button that sets what a program may do", async () => {
+    const { host } = fake([
+      {
+        id: "allow",
+        label: "Allow",
+        effect: { kind: "host", op: "connector-allow", arg: "zapier" },
+      },
+    ]);
+    const read = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "allow" },
+      wordsOf({ kind: "connector", service: "zapier" }),
+    );
+    expect(read).toMatchObject({
+      ok: false,
+      text: expect.stringContaining("never press a button that sets"),
+    });
+  });
+
+  it("checks a typed answer against the words it was read back for, and lets a number stay a number", async () => {
+    const body =
+      '<label for="why">Why</label><input id="why" name="why"><label for="n">How many</label><input id="n" name="n" type="number">';
+    const id = put({
+      id: "press-readback-answers",
+      title: "Drop it?",
+      body,
+      actions: [{ id: "drop", label: "Drop", danger: true }],
+    });
+    const run = tool();
+    const value = {
+      card: id,
+      version: versionOf(id),
+      button: "drop",
+      answers: [
+        { name: "why", values: ["too slow"] },
+        { name: "n", values: ["5"] },
+      ],
+    };
+    seq = 30;
+    spoken = "drop it, why: too slow";
+    const first = JSON.parse(await run(value));
+    expect(first.say).toContain("why: too slow");
+    // The yes quotes none of the answer; the readback's own words do.
+    seq = 31;
+    spoken = "yes";
+    const done = JSON.parse(await run(value, { readback: first.readback }));
+    expect(done.pressed).toBe("Drop");
+    spoken = "yes, press it";
+  });
+
+  it("presses a merge by words, and a program's press is kept as the program's", async () => {
+    const delivery = vi
+      .spyOn(core.services.supervisor.facts, "taskDelivery")
+      .mockReturnValue("local-only");
+    seedTask(core.services.tasks, {
+      id: "ship",
+      title: "Ship it",
+      status: "idle",
+      worktreeDir: "/ship",
+    });
+    const id = put({
+      id: "press-merge",
+      title: "Merge it?",
+      taskId: "ship",
+      actions: [{ id: "go", label: "Merge", default: true, effect: SETTLE_MERGE }],
+    });
+    ticks(["answer"], []);
+    const value = { card: id, version: versionOf(id), button: "go" };
+    expect(await tool("connector:zapier", ["answer"])(value)).toContain("holds no");
+    expect(cards().shown(id)).toBeDefined();
+    ticks(["answer"], ["merge"]);
+    const pressed = JSON.parse(await tool("connector:zapier", ["answer", "merge"])(value));
+    expect(pressed.pressed).toBe("Merge");
+    expect(observed(id).at(-1)?.payload).toMatchObject({
+      actionId: "go",
+      fromWords: { screen: "connector zapier" },
+    });
+    // The card's resolution names the program that spoke, not a click in the window.
+    const store = (cards() as unknown as { host: { cardStore: CardStore } }).host.cardStore;
+    expect(store.resolutionOf(id)?.through).toBe("connector:zapier");
+    delivery.mockRestore();
+  });
+
+  it("presses a Secrets approval by words into the home's own confirmation and no further", async () => {
+    // The stand-in declines where the real system prompt would ask; what stays unproven is that prompt itself.
+    const decide = vi.fn(async () => {});
+    core.services.supervisor.hostOps.setSecretsDecision(decide);
+    const cardId = "card-secrets-by-words";
+    core.services.supervisor.cards.hostCards.raiseHostCard({
+      id: cardId,
+      title: "Allow this use of your secrets?",
+      body: "<p>Give the staging key to the checked recipient once?</p>",
+      meta: FIRSTMATE_CARD_META,
+      actions: [
+        {
+          id: "allow",
+          label: "Allow once",
+          effect: { kind: "host", op: "secrets-decision", arg: "offer-1" },
+        },
+      ],
+    });
+    const pressed = JSON.parse(
+      await tool()({ card: cardId, version: versionOf(cardId), button: "allow" }),
+    );
+    expect(pressed.pressed).toBe("Allow once");
+    expect(decide).toHaveBeenCalledExactlyOnceWith("offer-1", undefined);
   });
 });

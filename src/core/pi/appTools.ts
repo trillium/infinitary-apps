@@ -489,7 +489,12 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 text: "Words refused: nothing ran. card-press runs only on the captain's typed words; cite them with from (turn, a card's id, crewmate-tab or standing with task).",
               };
             if (!delegate.press) return { text: "This seat cannot press a card." };
-            const read = await delegate.press(value, words);
+            // The yes that follows a readback quotes nothing: answers are checked against the words they were read back for too.
+            const earlier = params.readback ? readbacks.get(params.readback)?.said : undefined;
+            const read = await delegate.press(
+              value,
+              earlier ? { ...words, words: `${earlier}\n${words.words}` } : words,
+            );
             if (!read.ok) return { text: read.text };
             value = read.value;
             pressSays = read.readback;
@@ -531,6 +536,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 value: wording,
                 seq: delegate.wordsSeq?.() ?? words.seq ?? 0,
                 at: Date.now(),
+                said: words.words,
               });
               return {
                 text: JSON.stringify({

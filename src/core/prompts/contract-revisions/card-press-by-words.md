@@ -1,6 +1,6 @@
 # The first mate presses a card's button on the captain's words
 
-The captain, who works by voice, asked that what they type or say act like their clicks.
+A person who works by voice asked that what they type or say act like their clicks.
 Part one let their cited words run settings acts; this part lets the first mate press a declared button on an open card.
 
 What changed for the first mate:
@@ -10,7 +10,7 @@ What changed for the first mate:
 - A danger or discard button reads back first and presses only on a later call citing a newer typed message.
 - A button that needs the card's own typed fields or an administrator's password refuses and the host brings the card to the front.
 - A connected program's words press only with its `answer` ability and the ticks the button's consents need.
-- Written answers must appear in the cited words.
+- An answer written in words (a Something else row, `anything_else` or a free-text field) must be quoted from the cited words, and a readback names the answers it will send.
 
-The line text grows by about 190 tokens of fixed context (characters / 4).
+The line text grows by about 220 tokens of fixed context (characters / 4).
 Homes: `src/shared/cardPressActions.ts` (the line) and `src/core/connector/cardPress.ts` (the refusals).

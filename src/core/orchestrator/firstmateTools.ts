@@ -1264,7 +1264,6 @@ function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
-/** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
 /** The one window the captain's words came from, or this computer's when the record keeps none. */
 function windowOf(words: WordsPassed): { deviceId: string; name: string } {
   const place = words.place;
@@ -1274,6 +1273,7 @@ function windowOf(words: WordsPassed): { deviceId: string; name: string } {
       { deviceId: LOCAL_CLIENT, name: "this computer" };
 }
 
+/** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
 export function latestWordsAct(
   tasks: Pick<FirstmateToolHost["options"]["tasks"], "list" | "timeline">,
 ): { action: ActionName; reverse: Record<string, unknown> | null } | undefined {

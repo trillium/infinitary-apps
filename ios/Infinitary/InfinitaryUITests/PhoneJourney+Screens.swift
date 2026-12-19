@@ -114,6 +114,7 @@ extension PhoneJourney {
         XCTAssertEqual(open(guided.view)["number"] as? Int, 2, "\(guided.view)")
         XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["Survey of the outer buoy"].waitForPresence(timeout: 10), app.debugDescription)
+        waitForDrawnChart()
         waitForSteadyTarget(app.buttons["Done"])
         picture("screens-guided-picture")
         // A number the card does not have opens nothing, and the one open stays.
@@ -165,6 +166,7 @@ extension PhoneJourney {
         XCTAssertTrue(fileClose.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["Survey of the outer buoy"].waitForPresence(timeout: 10), app.debugDescription)
+        waitForDrawnChart()
         picture("screens-picture-after-file")
         let left = try await show(["picture": NSNull()])
         XCTAssertEqual(left.shown, "yes", "\(left.view)")
@@ -214,6 +216,18 @@ extension PhoneJourney {
         try await screensWait(nextID)
         _ = try await screensView(["maximized": false])
         XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Maximize card")
+    }
+
+    /// Waits until the viewer draws the chart's picture: its caption and count stand from the moment it opens, before its
+    /// page has loaded. The page names every picture alike, so a drawn one shows in its own shape, 480 by 300
+    /// (tests/helpers/harbourChart.ts).
+    private func waitForDrawnChart() {
+        let drawn = app.webViews["card-picture"].images["Card picture"]
+        let shape = 480.0 / 300
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in
+            guard drawn.exists, drawn.frame.width > 0, drawn.frame.height > 0 else { return false }
+            return abs(drawn.frame.width / drawn.frame.height - shape) < 0.03 * shape
+        }, object: nil, timeout: 20), .completed, "The viewer draws no picture\n\(app.debugDescription)")
     }
 
     /// Waits until the program reads the phone viewing its front card as `want` says - `open` a picture's number, a kind

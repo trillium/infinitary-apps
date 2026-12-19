@@ -108,6 +108,22 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         .filter((call) => !call.check)
         .every((call) => call.model === BEDROCK_MODEL && call.signed),
     ).toBe(true);
+    // The stand-in's plain reply takes no action, so the host serves the
+    // message once more and then raises its notice (docs/task-capture.md,
+    // "Answer delivery"). The notice arrives on the empty stage and takes it
+    // from the conversation. Waiting for it settles the stage: each later
+    // message brings the conversation up over a card, and a card arriving
+    // then waits behind it (docs/composer.md, "The conversation").
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () =>
+            (await window.infinitary.cards.list()).map((card) => card.title),
+          ),
+        { timeout: 30_000 },
+      )
+      .toContain(m.cardAskNoticeTitle());
+    await showCard(page, m.cardAskNoticeTitle());
     const account = (await page.evaluate(() => window.infinitary.accounts.list())).find(
       (row) => row.providerId === BEDROCK_PROVIDER_ID,
     );
@@ -208,8 +224,8 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
           { timeout: 5_000 + retrying },
         )
         .toContain(error);
-      // The message brought the conversation up, in front of the failure card
-      // the stack already holds; closed, the stack shows the card.
+      // The message brought the conversation up over the cards the stack
+      // holds; the failure card waits behind it until Esc closes it.
       await leaveConversation(page);
       await showCard(page, FIRSTMATE_FAILURE_TITLE);
       await expect(

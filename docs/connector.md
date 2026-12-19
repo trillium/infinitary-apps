@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 27 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 28 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -21,7 +21,7 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 27 tools
+## The 28 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -30,11 +30,11 @@ A program is let in with no card when an admin program, the captain's command or
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` |
 | notes | `note` |
-| screens | `screens`, `show_card` |
+| screens | `screens`, `show_card`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 25 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 26 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).

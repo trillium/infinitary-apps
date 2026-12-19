@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "Reanudar";
 "settingsConnectorTitle" = "Servicios conectados";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.";
 "settingsControllingCarriedOn" = "%1$@ tiene ahora una sola fila para este Mac, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.";
 "settingsControllingJoined" = "se unió %2$@ · %1$@";

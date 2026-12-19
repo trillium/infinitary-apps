@@ -107,7 +107,7 @@ export class Connector {
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
-      dispatch: (channel, args) => this.dispatcher(channel, args),
+      dispatch: (channel, args, window) => this.dispatcher(channel, args, window),
       opens: (effect) => this.opener(effect),
     });
     this.answers = new ConnectorAnswers(this.store, {

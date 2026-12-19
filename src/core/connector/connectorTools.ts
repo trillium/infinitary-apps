@@ -46,18 +46,22 @@ import {
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
+import { type ConnectorWindow, zoomTool } from "./zoomTool";
 
 /**
- * The 27 tools a connected service calls (docs/connector.md, "The tools").
+ * The 28 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 25 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 26 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
 
 export type ConnectorHost = {
-  /** One request of the published contract, as the captain's command asks it. Bound once the core is up. */
-  dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
+  /**
+   * One request of the published contract, as the captain's command asks it,
+   * or with `window` as the captain asks that computer's window. Bound once the core is up.
+   */
+  dispatch: (channel: string, args: unknown[], window?: ConnectorWindow) => Promise<unknown>;
   /** The buttons of an open card the asking service cannot press, read by the press's own gate (`cardHolds`). */
   holds: (card: string) => CardHolds;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
@@ -72,6 +76,8 @@ export type ConnectorHost = {
   /** Waits `ms` milliseconds; a press waits `PRESS_SHOWN_MS` this way while the screens draw it. */
   wait?: (ms: number) => Promise<void>;
   now?: () => number;
+  /** This computer, the first mate's: the name every place shows and its own; absent, `zoom` names no window here. */
+  home?: () => { name: string; ownName?: string };
 };
 
 export class ToolRefused extends Error {}
@@ -1594,6 +1600,7 @@ export class ConnectorTools {
               };
         },
       }),
+      t(zoomTool(this.host, () => this.store.zoomOn())),
       t({
         name: "window_commands",
         ability: "commands",

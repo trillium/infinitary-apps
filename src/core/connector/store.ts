@@ -164,7 +164,12 @@ const pressKey = (card: string, action: string) => `${card}\u0000${action}`;
 
 type KeptService = Service & { clientAbilities?: ConnectorAbility[]; everyButtonPicks?: Pick[] };
 
-type Kept = { version: 1; services: KeptService[] };
+type Kept = {
+  version: 1;
+  services: KeptService[];
+  /** Written only when the person turned it off, so a file from before the switch reads as on. */
+  zoomOff?: boolean;
+};
 
 /**
  * A service as the file holds it. A client's own abilities go under
@@ -292,6 +297,7 @@ export class ConnectorStore {
   private readonly file: string;
   private readonly now: () => number;
   private services: Service[] = [];
+  private zoomOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -309,7 +315,9 @@ export class ConnectorStore {
     if (!existsSync(this.file)) return;
     this.seen = versionOfFile(this.file);
     // With no earlier list to fall back on, nothing is connected until the file reads again.
-    this.services = this.readFile() ?? [];
+    const kept = this.readFile();
+    this.services = kept?.services ?? [];
+    this.zoomOff = kept?.zoomOff === true;
     this.settleCards();
     this.settlePress();
   }
@@ -328,15 +336,32 @@ export class ConnectorStore {
     return true;
   }
 
+  /** Whether connected programs may zoom Infinitary's windows; on until the person turns it off (docs/screens.md, "Zoom"). */
+  zoomOn(): boolean {
+    this.takeEdits();
+    return !this.zoomOff;
+  }
+
+  setZoomOn(on: boolean): void {
+    this.takeEdits();
+    if (this.zoomOff !== on) return;
+    this.zoomOff = !on;
+    this.save();
+  }
+
   /**
-   * The services the file holds, or undefined when it cannot be read whole, as
+   * What the file holds, or undefined when it cannot be read whole, as
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
-  private readFile(): Service[] | undefined {
+  private readFile(): { services: Service[]; zoomOff: boolean } | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
-      if (Array.isArray(kept.services)) return kept.services.flatMap((raw) => serviceOf(raw) ?? []);
+      if (Array.isArray(kept.services))
+        return {
+          services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
+          zoomOff: kept.zoomOff === true,
+        };
     } catch {
       // Not JSON, which is kept like a file that holds no list of services.
     }
@@ -364,7 +389,9 @@ export class ConnectorStore {
     const version = versionOfFile(this.file);
     if (version === undefined || version === this.seen) return;
     this.seen = version;
-    for (const edited of this.readFile() ?? []) {
+    const file = this.readFile();
+    this.zoomOff = file?.zoomOff ?? this.zoomOff;
+    for (const edited of file?.services ?? []) {
       const held = this.services.find((one) => one.name === edited.name);
       if (held?.project) continue;
       if (!held) this.services.push(edited);
@@ -434,7 +461,11 @@ export class ConnectorStore {
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
       temp,
-      `${JSON.stringify({ version: 1, services: this.services.map(keptOf) } satisfies Kept)}\n`,
+      `${JSON.stringify({
+        version: 1,
+        services: this.services.map(keptOf),
+        ...(this.zoomOff ? { zoomOff: true } : {}),
+      } satisfies Kept)}\n`,
       {
         mode: 0o600,
       },

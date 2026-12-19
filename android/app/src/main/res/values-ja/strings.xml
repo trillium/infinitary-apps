@@ -5061,6 +5061,8 @@
     <string name="settingsConnectorResume">再開</string>
     <string name="settingsConnectorTitle">接続済みのサービス</string>
     <string name="settingsConnectorWaiting">カードでのあなたの返答を待っています</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。</string>
     <string name="settingsControllingCarriedOn">%1$s はこの Mac を 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。</string>
     <string name="settingsControllingJoined">%2$s に参加 · %1$s</string>

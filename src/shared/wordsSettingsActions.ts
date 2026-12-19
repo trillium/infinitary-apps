@@ -544,6 +544,19 @@ export const wordsSettingsLines = {
     says: (value) =>
       `This removes the connected program ${asName(argAt(value, 0))} and what you ticked for it.`,
   }),
+  "connector-zoom": wordsLine("inf:connector:zoom:set", {
+    area: "integrations",
+    current: "inf:connector:zoom:get",
+    line: "Let connected programs zoom Infinitary's windows, or stop them, as Let programs zoom your windows does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    // The handler answers the switch whether or not it moved, so Activity says it only when it did.
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} connected programs zoom Infinitary's windows`,
+  }),
   "connector-answer-link": wordsLine("inf:connector:answer-link", {
     area: "integrations",
     current: "inf:integrations:list",

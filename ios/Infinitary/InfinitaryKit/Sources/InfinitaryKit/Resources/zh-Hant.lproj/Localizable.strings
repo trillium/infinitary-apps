@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "繼續";
 "settingsConnectorTitle" = "已連線的服務";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。";
 "settingsControllingCarriedOn" = "%1$@ 現在只為此 Mac 保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。";
 "settingsControllingJoined" = "%2$@ 加入 · %1$@";

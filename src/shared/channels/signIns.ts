@@ -16,6 +16,7 @@ import {
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
+import { connectorZoomSchema } from "../connectorZoom";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -571,6 +572,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([connectorNameSchema]),
     response: integrationsViewSchema,
+  },
+  // Whether connected programs may zoom Infinitary's windows (docs/screens.md, "Zoom").
+  "inf:connector:zoom:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorZoomSchema,
+  },
+  "inf:connector:zoom:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorZoomSchema,
   },
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.

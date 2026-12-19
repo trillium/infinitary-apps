@@ -1096,6 +1096,13 @@ A press card the person left up reads to an earlier build as a card with host op
 This build reads a file with none of these fields as one where the program holds its ticks and no press is asked about.
 The format revision therefore stays at 1.
 
+## A connected program's zoom switch
+
+`connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
+An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

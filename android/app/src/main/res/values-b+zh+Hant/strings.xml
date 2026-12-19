@@ -5061,6 +5061,8 @@
     <string name="settingsConnectorResume">繼續</string>
     <string name="settingsConnectorTitle">已連線的服務</string>
     <string name="settingsConnectorWaiting">正在卡片上等你回答</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。</string>
     <string name="settingsControllingCarriedOn">%1$s 現在只為此 Mac 保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。</string>
     <string name="settingsControllingJoined">%2$s 加入 · %1$s</string>

@@ -5429,6 +5429,8 @@
     <string name="settingsConnectorResume">Retomar</string>
     <string name="settingsConnectorTitle">Serviços conectados</string>
     <string name="settingsConnectorWaiting">Esperando sua resposta no cartão</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s está fora de alcance, então ele continua listando este computador até você removê-lo lá.</string>
     <string name="settingsControllingCarriedOn">%1$s agora mantém uma só linha para este Mac, a que faz o trabalho dele. Esta janela continua com essa linha, então nada mudou aqui.</string>
     <string name="settingsControllingJoined">entrou %2$s · %1$s</string>

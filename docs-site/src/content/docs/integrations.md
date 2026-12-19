@@ -355,6 +355,10 @@ Programs that connect under the same name share its ticks, so give each program 
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
 It can also ask for the screens of one computer or phone by its name, and, when it may read cards, for the whole card in front, in a single request.
+It can also make everything in Infinitary's window on one of your computers larger or smaller, cards' words included, as **Size** in Settings, Appearance does, so you can tell it the words are too small to read.
+It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step larger or smaller.
+**Let programs zoom your windows**, in **Connected services**, stops every program from doing that; it is on until you turn it off.
+An iPhone or iPad keeps its own Text Size, so no program zooms it.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
 A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.

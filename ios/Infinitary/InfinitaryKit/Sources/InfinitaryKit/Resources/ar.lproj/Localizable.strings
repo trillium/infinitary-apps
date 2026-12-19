@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "استئناف";
 "settingsConnectorTitle" = "الخدمات المتصلة";
 "settingsConnectorWaiting" = "بانتظار ردك على بطاقته";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.";
 "settingsControllingCarriedOn" = "يحتفظ %1$@ الآن بصف واحد لهذا الـ Mac، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.";
 "settingsControllingJoined" = "انضم %2$@ · %1$@";

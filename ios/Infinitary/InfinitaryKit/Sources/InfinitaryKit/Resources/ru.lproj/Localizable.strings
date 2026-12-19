@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "Продолжить";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "Компьютер %1$@ вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.";
 "settingsControllingCarriedOn" = "Теперь на компьютере %1$@ одна строка для этого компьютера — та, что выполняет его работу. Это окно продолжает работать с этой строкой, так что здесь ничего не изменилось.";
 "settingsControllingJoined" = "подключён %2$@ · %1$@";

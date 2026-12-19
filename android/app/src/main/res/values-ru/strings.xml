@@ -5613,6 +5613,8 @@
     <string name="settingsConnectorResume">Продолжить</string>
     <string name="settingsConnectorTitle">Подключённые программы</string>
     <string name="settingsConnectorWaiting">Ждёт вашего ответа на её карточке</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">Компьютер %1$s вне досягаемости, поэтому этот компьютер останется в его списке, пока вы не удалите его там.</string>
     <string name="settingsControllingCarriedOn">Теперь на компьютере %1$s одна строка для этого компьютера — та, что выполняет его работу. Это окно продолжает работать с этой строкой, так что здесь ничего не изменилось.</string>
     <string name="settingsControllingJoined">подключён %2$s · %1$s</string>

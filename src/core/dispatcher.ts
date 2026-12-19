@@ -1399,6 +1399,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.remove(name);
       return services.integrations.changed();
     },
+    "inf:connector:zoom:get": () => ({ on: services.connector.store.zoomOn() }),
+    "inf:connector:zoom:set": (on) => {
+      services.connector.store.setZoomOn(on);
+      return { on: services.connector.store.zoomOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),

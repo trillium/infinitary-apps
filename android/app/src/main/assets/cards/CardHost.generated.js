@@ -122399,6 +122399,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting for your answer on its card`;
   }
+  function settingsConnectorZoom() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš žööɱ ýöûŕ ŵîñðöŵš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs zoom your windows‬`;
+    }
+    return `Let programs zoom your windows`;
+  }
+  function settingsConnectorZoomNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ɱáķé éṽéŕýţĥîñĝ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ļáŕĝéŕ öŕ šɱáļļéŕ öñ áñý öƒ ýöûŕ çöɱþûţéŕš, çáŕð ţéẋţ îñçļûðéð, áš Šîžé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.‬`;
+    }
+    return `A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.`;
+  }
   function settingsControllingAway(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -216582,6 +216600,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorResume,
     settingsConnectorTitle,
     settingsConnectorWaiting,
+    settingsConnectorZoom,
+    settingsConnectorZoomNote,
     settingsControllingAway,
     settingsControllingCarriedOn,
     settingsControllingJoined,
@@ -222736,6 +222756,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
+    "settingsConnectorZoom": [],
+    "settingsConnectorZoomNote": [],
     "settingsControllingAway": ["name"],
     "settingsControllingCarriedOn": ["name"],
     "settingsControllingJoined": ["address", "when"],
@@ -234581,6 +234603,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-answer-link": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-zoom": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],

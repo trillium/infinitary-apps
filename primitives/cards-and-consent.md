@@ -64,7 +64,7 @@ A question that needs a structured answer uses the questions in the body ([decis
 
 ## Authority
 
-- A card effect runs through the host, normally on the captain's click on host chrome.
+- A card effect runs through the host, normally on the captain's click on host chrome, or on the captain's cited typed words: `card-press` presses a declared button as their click through `CardActions.act`, with the consents of `consentKindsOf` checked against where the words came from, a readback first for danger and discard, a refusal for a button that needs the window's own fields or an administrator's password, and a `fromWords` fact on the card's evidence (`primitives/app-actions.md`, "Your words").
 - **Screen approval requests** is off by default.
   While the captain has it on, a decision model may pass one otherwise held crewmate request for an ordinary forge add or change in a single project.
   The task must already hold a live **Allow for this task** for adds and changes in one project, granted by the captain’s click on the same connection and action.

@@ -74,6 +74,7 @@ A removal or another change that cannot be taken back is read back to you first,
 Words that came through a connected program only do what you ticked for that program.
 Your words also press the buttons that asked for your click, such as updating a computer, moving your first mate, pausing or removing a connected program, choosing where searches go and removing kept files.
 Typing a key, a password or a code, and Reset's system confirmation, stay yours.
+Your words also press the button on a card that you would click, such as allowing an integration for a task, merging or discarding; a discard or danger button is read back first, and a button that needs you to type a secret or an administrator password stays on the card.
 It is on by default, and your words can turn it off.
 
 ## Appearance

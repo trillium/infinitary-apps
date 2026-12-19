@@ -41,6 +41,8 @@ import {
   WINDOW_VALUE_OF,
   type WindowChannel,
 } from "@shared/windowAsks";
+import { wordsScreenName } from "@shared/wordsAuthority";
+import { onTheWords } from "../askedOnWords";
 import { addedPrivateSite } from "../browser/privateSites";
 import { keepSeveralTimes } from "../connection/automationCompatibility";
 import type { CoreServices } from "../coreServices";
@@ -167,9 +169,21 @@ export function createCatalogDispatch({
                     keepSeveralTimes(channel, callArgs, actor, (id) =>
                       services.scheduler.saved(id),
                     );
-                  return (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
-                    ...callArgs,
-                  );
+                  const run = () =>
+                    (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
+                      ...callArgs,
+                    );
+                  // A press on the captain's typed words is recorded as theirs.
+                  return asked === "inf:cards:act" && actor.kind === "firstmate" && actor.words
+                    ? onTheWords(
+                        {
+                          from: actor.words.from,
+                          ...(actor.words.askId ? { askId: actor.words.askId } : {}),
+                          screen: wordsScreenName(actor.words.screen, actor.words.place),
+                        },
+                        run,
+                      )
+                    : run();
                 },
                 { tally: true },
               ),

@@ -89,6 +89,7 @@ import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
 import { withOptional } from "./withOptional";
+import { cardPressLines } from "./cardPressActions";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
 import { wordsSettingsLines } from "./wordsSettingsActions";
@@ -419,6 +420,7 @@ const actionLines = {
   ...projectMoveLines,
   ...modelPinLines,
   ...wordsActLines,
+  ...cardPressLines,
   "project-setup": {
     area: "projects",
     tier: "hands",

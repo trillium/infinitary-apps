@@ -27,7 +27,7 @@ export type Hold = { windowOnly?: WindowOnlyReason; lacks?: ConsentKind[] };
 export type CardHolds = ReadonlyMap<string, Hold>;
 
 /** Every consent a press asks for: the button's own, and for a run card those of the rows it answers. */
-function consentsAsked(
+export function consentsAsked(
   core: GateRecord,
   card: Card,
   action: CardAction,

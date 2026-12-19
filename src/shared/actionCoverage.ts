@@ -96,7 +96,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "Conversation: the captain's Suggest tags press asks the first mate for tags, not an app setting",
   ],
-  "inf:cards:act": CARD_CLICKS,
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
   "inf:cards:minimize": [

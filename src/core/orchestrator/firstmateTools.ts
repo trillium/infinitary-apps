@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
+import type { ShellEffect } from "@shared/cards";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
@@ -8,6 +9,8 @@ import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
+import { LOCAL_CLIENT } from "../connection/connection";
+import { readCardPress } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import {
   KNOWLEDGE_TOOL,
@@ -830,6 +833,28 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
         ),
       ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
       wordsSeq: () => host.turn.seq,
+      press: (value, words) =>
+        readCardPress(
+          {
+            gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
+            showOpenCard: (id) => supervisor.cards.showOpenCard(id),
+            holds: host.options.connectorHolds ?? (() => false),
+          },
+          value,
+          words,
+        ),
+      openPressed: async (effect, words) => {
+        const place = words.place;
+        const device = place?.deviceId
+          ? { deviceId: place.deviceId, name: place.name }
+          : // i18n-exempt: names this computer in an answer served to the first mate
+            { deviceId: LOCAL_CLIENT, name: "this computer" };
+        const result = await host.options.openWindow?.(device, effect as ShellEffect);
+        // i18n-exempt: an answer served to the first mate's tool, never shown
+        return result?.ran
+          ? `This button opened ${effect.target} in the window on ${device.name}.`
+          : `This button also opens ${effect.target}, and no window took it: ${result?.message ?? "No window is connected."} The captain opens it there.`;
+      },
       arrive: (target, offer, facts) =>
         arriveOnWords(
           {

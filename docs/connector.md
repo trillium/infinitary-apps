@@ -208,6 +208,9 @@ When the captain cites it with `from` on `app_change`, it runs a `hands` or `you
 It never runs the switch Your words act like your clicks, and never a `connector` consent, so a program's words never widen its own ticks.
 Nor does it pause, retick, remove or end the answer page of any program (`WORDS_ABOUT_PROGRAMS`), its own included.
 
+`card-press` (`app_change`, `src/core/connector/cardPress.ts`) presses a button on an open card on cited words.
+Its consents are the button's own, read by `consentKindsOf` (`consentsAsked` in `cardGate.ts`) and held against the service the cited message came through, so a program's words press a merge, discard, kept write, allow, validation approval, required action, integration approval or danger button only with that tick; a window-only button refuses for any origin.
+
 ## An admin program
 
 A connected service holding `connector` is an admin: it lets other programs in and says what each may do, `connector` included, so an admin makes other admins.

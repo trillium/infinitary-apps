@@ -1468,6 +1468,14 @@ export const cardActionPayloadSchema = z.strictObject({
   carried: choiceCarriedRecordSchema.optional(),
   /** The app's automatic choice: the Decision cards value, whose it was and the repository (docs/fleet.md). */
   automatic: automaticChoiceRecordSchema.optional(),
+  /** A press the first mate made on the captain's typed words: where they were cited, the ask they belong to and the screen they came from. */
+  fromWords: z
+    .strictObject({
+      from: z.string().max(200),
+      askId: z.string().max(200).optional(),
+      screen: z.string().max(200),
+    })
+    .optional(),
 });
 
 /**

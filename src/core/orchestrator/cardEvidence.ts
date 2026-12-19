@@ -55,6 +55,8 @@ export type CardInteractionEvidence = {
   carried?: ChoiceCarriedRecord;
   /** The setting and repository behind an automatic choice (`source` `host`). */
   automatic?: CardObservationPayload<"action">["automatic"];
+  /** The captain's typed words a first mate's press stood for. */
+  fromWords?: CardObservationPayload<"action">["fromWords"];
 };
 
 /** Why an offer came to exist, as its observation says. */
@@ -330,6 +332,7 @@ export class CardEvidence {
         ...(submission?.input ? { input: submission.input } : {}),
         ...(evidence?.carried ? { carried: evidence.carried } : {}),
         ...(evidence?.automatic ? { automatic: evidence.automatic } : {}),
+        ...(evidence?.fromWords ? { fromWords: evidence.fromWords } : {}),
       },
     });
     return kept ? id : undefined;

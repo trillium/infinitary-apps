@@ -250,7 +250,7 @@ function mediaNamesOf(body: string): { pictures: string[]; recordings: string[] 
   };
 }
 
-function cardDetail(
+export function cardDetail(
   card: Card,
   holds: CardHolds,
   full: boolean,

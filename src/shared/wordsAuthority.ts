@@ -192,6 +192,8 @@ const WORDS_EXTRA_KINDS: Readonly<Record<string, readonly string[]>> = {
 };
 
 export function wordsConsentKinds(action: string): string[] {
+  // A press reads its consents from the button it presses (`consentKindsOf`), not from the line.
+  if (action === "card-press") return [];
   return [
     "app",
     ...(WORDS_DANGER.has(action) ? ["danger"] : []),

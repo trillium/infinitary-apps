@@ -151,6 +151,10 @@ export const PANEL_CHANGES = {
   runbook: true,
   "runbook-copy": true,
   "personal-resources": true,
+  "card-press": [
+    "consent",
+    "A card's button is pressed by the captain's click or their own cited words, never by a panel",
+  ],
   "words-act-like-clicks": [
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",

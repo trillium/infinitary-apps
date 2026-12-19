@@ -73,6 +73,7 @@
   "src/core/core.settings.trail.test.ts": 5.4,
   "src/core/core.settingsParity.test.ts": 2,
   "src/core/core.wordsAuthority.test.ts": 2,
+  "src/core/core.cardPress.test.ts": 2,
   "src/core/core.wiring.test.ts": 4.6,
   "src/core/devices/farHome.test.ts": 0.1,
   "src/core/devices/farSystems.test.ts": 29.4,

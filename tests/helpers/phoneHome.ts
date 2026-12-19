@@ -130,7 +130,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
+import { raiseConversationCard, SURVEY_DAYS, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -2508,6 +2508,16 @@ export async function startPhoneHome(
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
           result = { ok: true, ...words };
+          break;
+        }
+        // The chart's thread, made longer than the screen, so a reading of the whole of it has to be followed.
+        case "POST thread-survey": {
+          const { cards } = core.services.supervisor;
+          for (const day of SURVEY_DAYS) cards.addMessage(cardIDs.conversation, "firstmate", day);
+          cards.closeOut({ kind: "firstmate" }, "turn-end");
+          cards.flushBroadcast();
+          const { messages } = cards.thread(cardIDs.conversation);
+          result = { count: messages.length, first: messages[0]?.text, last: SURVEY_DAYS.at(-1) };
           break;
         }
         case "POST show-past":

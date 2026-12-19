@@ -159,11 +159,6 @@ class PhoneTypingWebView: WKWebView {
         guard drawn.minY > window.bounds.minY, drawn.minY < window.bounds.maxY - 1 else { return nil }
         return drawn.minY
     }
-    func enclosingScroller() -> UIScrollView? {
-        var parent = superview
-        while let view = parent { if let scroller = view as? UIScrollView { return scroller }; parent = view.superview }
-        return nil
-    }
 }
 
 /// INF-3468: the page's focused text box, read in a content world of its own from every frame of the page, as

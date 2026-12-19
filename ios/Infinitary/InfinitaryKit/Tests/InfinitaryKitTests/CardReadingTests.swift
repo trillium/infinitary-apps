@@ -50,7 +50,7 @@ struct CardReadingTests {
             choices: [.init(label: "", isDefault: false), .init(label: "Merge", isDefault: true)])
         #expect(card.map(\.place) == [.title, .body(0), .body(2), .unwritten, .choice(1)])
         let thread = CardReadingPlan.lines(title: "Merge the footer fix", thread: [.init(who: "You", words: " "), .init(who: "First mate", words: "Done.")])
-        #expect(thread.map(\.place) == [.title, .who(0), .who(1), .words(1)])
+        #expect(thread.map(\.place) == [.threadTitle, .who(0), .who(1), .words(1)])
         #expect(CardReadingPlan.lines(message: .init(who: "First mate", words: "Done."), at: 4).map(\.place) == [.who(4), .words(4)])
     }
 

@@ -20,7 +20,8 @@ public enum CardReadingPlan {
     }
     /// Where a line's words stand on the screen, so the sentence being said can be lit there.
     public enum Place: Equatable, Sendable {
-        case title
+        /// The card's title on its face, and the same title over its thread: the face stays drawn behind the thread.
+        case title, threadTitle
         /// A line of the drawn body, by its place in the body script's own answer.
         case body(Int)
         /// A choice, by its place among the choices the lines were made from.
@@ -68,7 +69,7 @@ public enum CardReadingPlan {
 
     /// A card's thread: its title, then who wrote each message and its words.
     public static func lines(title: String, thread: [Message]) -> [Line] {
-        ([Line(text: squash(title), place: .title)] + thread.enumerated().flatMap { lines(message: $0.element, at: $0.offset) })
+        ([Line(text: squash(title), place: .threadTitle)] + thread.enumerated().flatMap { lines(message: $0.element, at: $0.offset) })
             .filter { !$0.text.isEmpty }
     }
 

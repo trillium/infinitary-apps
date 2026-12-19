@@ -10,6 +10,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { DEFAULT_APPEARANCE } from "../../src/shared/preferences";
 import { seedReplyReading } from "../helpers/replyReading";
 import { scratchDir } from "../helpers/scratchDirs";
+import { waitForFirstmateIdle } from "./crew";
 import {
   askFirstmate,
   bubbleWords,
@@ -339,7 +340,9 @@ test("under reduced motion a turn still shows working, then the reply, while the
   // With Appearance's "Open the conversation when you send a message" off,
   // the message brings no conversation over the still, so the still stays in
   // sight for the whole turn: a still covered mid-turn is drawn again at the
-  // turn's end, which is a state change this test would read.
+  // turn's end, which is a state change this test would read. For the same
+  // reason the turn starts from a still reading idle: one drawn during the
+  // opening greet is drawn again when the greet ends, which can fall mid-turn.
   const userDataDir = scratchDir("infinitary-still-turn-");
   const db = openDatabase(userDataDir);
   new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, sendOpensConversation: false });
@@ -352,6 +355,7 @@ test("under reduced motion a turn still shows working, then the reply, while the
   const { page } = launched;
   await recordOnPage(page);
   await settleReducedMotion(page);
+  await waitForFirstmateIdle(page);
   const from = await say(page, `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`);
   await expect.poll(() => launched.mockProvider?.heldThreadAnswers()).toBe(1);
   await expect(mateBubble(page)).toHaveAttribute("data-state", "working");

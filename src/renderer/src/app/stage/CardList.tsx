@@ -386,9 +386,12 @@ export function CardList({
             {asideOpen && (
               <div
                 data-card-list-aside-rows=""
+                // Only the rows scroll. A date that spills a few pixels past a narrowed box
+                // under a classic vertical bar (Linux) must not draw a sideways bar that takes height.
                 style={{
                   ...ROWS_OF_COLUMNS,
                   maxHeight: ASIDE_ROWS_SHOWN * ROW_HEIGHT,
+                  overflowX: "hidden",
                   overflowY: "auto",
                 }}
               >

@@ -187,6 +187,43 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       expect(answer.error).toBe("Infinitary does not answer workbench.action.quickOpen");
     });
 
+    await test.step("follow on a hat over a button presses it, as a person's click does", async () => {
+      // A button of the running window, added here so that pressing it has an effect nothing else shares.
+      await page.evaluate(() => {
+        const button = document.createElement("button");
+        button.id = "talon-door-probe";
+        button.textContent = "Archive";
+        button.dataset.presses = "0";
+        button.style.cssText = "position:fixed;top:80px;left:80px;z-index:50";
+        button.addEventListener("click", () => {
+          button.dataset.presses = String(Number(button.dataset.presses) + 1);
+        });
+        document.body.append(button);
+      });
+      const archive = await hatOver(page, "Archive");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "follow archive",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "followLink",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: archive.style,
+                character: archive.char,
+              },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(page.locator("#talon-door-probe")).toHaveAttribute("data-presses", "1");
+      await page.evaluate(() => document.querySelector("#talon-door-probe")?.remove());
+    });
+
     await test.step("toggleDecorations false hides the hats and true shows them again", async () => {
       expect((await ask("cursorless.toggleDecorations", [false])).error).toBeNull();
       await expect.poll(() => hats(page).count()).toBe(0);

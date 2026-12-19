@@ -8269,6 +8269,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Checking Claude Code...`;
   }
+  function accountsClaudeClientUnrunnable(input2) {
+    const path = input2.path;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çļáûðé Çöðé áţ ${path} çáñ'ţ ŕûñ, šö îţ çáñ'ţ ƀé ûšéð. Ŕéîñšţáļļ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Claude Code at ‬${path}‮ can't run, so it can't be used. Reinstall Claude Code.‬`;
+    }
+    return `Claude Code at ${path} can't run, so it can't be used. Reinstall Claude Code.`;
+  }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {
       case "ar":
@@ -267304,6 +267314,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsArrivalReconnecting,
     accountsClaudeAlreadyConnected,
     accountsClaudeChecking,
+    accountsClaudeClientUnrunnable,
     accountsClaudeInstallFirst,
     accountsClaudeLoginSilent,
     accountsClaudeLoginUnfinished,
@@ -274606,6 +274617,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsArrivalReconnecting": ["computer"],
     "accountsClaudeAlreadyConnected": [],
     "accountsClaudeChecking": [],
+    "accountsClaudeClientUnrunnable": ["path"],
     "accountsClaudeInstallFirst": [],
     "accountsClaudeLoginSilent": [],
     "accountsClaudeLoginUnfinished": ["here"],

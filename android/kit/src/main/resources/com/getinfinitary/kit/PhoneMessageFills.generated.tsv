@@ -51,6 +51,7 @@ accountsArrivalAway	computer
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
 accountsClaudeChecking		
+accountsClaudeClientUnrunnable	path	
 accountsClaudeInstallFirst		
 accountsClaudeLoginSilent		
 accountsClaudeLoginUnfinished	here	

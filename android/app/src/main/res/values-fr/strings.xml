@@ -55,6 +55,7 @@
     <string name="accountsArrivalReconnecting">%1$s se reconnecte. La connexion commencera à son retour.</string>
     <string name="accountsClaudeAlreadyConnected">Ce compte Claude est déjà connecté. Pour en ajouter un autre, connectez-vous à un autre compte Claude.</string>
     <string name="accountsClaudeChecking">Vérification de Claude Code...</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">installez d’abord Claude Code</string>
     <string name="accountsClaudeLoginSilent">Claude Code n’a pas ouvert sa page de connexion en moins d’une demi-minute, la connexion s’est donc arrêtée. Mettez à jour Claude Code, puis réessayez.</string>
     <string name="accountsClaudeLoginUnfinished">Claude n’a pas pu se connecter. Vérifiez la connexion Internet de %1$s, puis réessayez.</string>

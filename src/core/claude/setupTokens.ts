@@ -50,7 +50,7 @@ export function clientReadsTokenDescriptor(version: string | undefined): boolean
 /** The installed client's version, or none when it is missing or did not say. */
 export async function installedClientVersion(): Promise<string | undefined> {
   const check = await checkClaudeClient();
-  return check.state === "missing" ? undefined : check.version;
+  return "version" in check ? check.version : undefined;
 }
 
 export function sameTokenEmail(left: string | undefined, right: string): boolean {

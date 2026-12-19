@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-unrunnable-claude-client-459b213b8",
+      "reason": "Names a landed commit in the fork's .capabilities/unrunnable-claude-client.md; it changes no code a person runs."
+    }
+  ]
+}

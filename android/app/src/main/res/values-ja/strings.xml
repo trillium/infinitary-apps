@@ -55,6 +55,7 @@
     <string name="accountsArrivalReconnecting">%1$s は再接続中です。戻りしだいサインインを始めます。</string>
     <string name="accountsClaudeAlreadyConnected">この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。</string>
     <string name="accountsClaudeChecking">Claude Code を確認しています...</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">先に Claude Code をインストール</string>
     <string name="accountsClaudeLoginSilent">Claude Code が 30 秒以内にサインインページを開かなかったため、サインインを中止しました。Claude Code を更新してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnfinished">Claude のサインインに失敗しました。%1$s のインターネット接続を確認してから、もう一度お試しください。</string>

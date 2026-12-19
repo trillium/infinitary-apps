@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ đang kết nối lại. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.";
 "accountsClaudeAlreadyConnected" = "Tài khoản Claude này đã được kết nối. Để thêm tài khoản khác, hãy đăng nhập vào một tài khoản Claude khác.";
 "accountsClaudeChecking" = "Đang kiểm tra Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "hãy cài đặt Claude Code trước";
 "accountsClaudeLoginSilent" = "Claude Code không mở trang đăng nhập trong nửa phút, nên việc đăng nhập đã dừng. Hãy cập nhật Claude Code, rồi thử lại.";
 "accountsClaudeLoginUnfinished" = "Không thể đăng nhập Claude. Hãy kiểm tra kết nối mạng trên %1$@, rồi thử lại.";

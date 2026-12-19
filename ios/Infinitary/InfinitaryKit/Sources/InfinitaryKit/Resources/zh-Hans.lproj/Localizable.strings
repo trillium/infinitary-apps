@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ 正在重新连接。它恢复后会开始登录。";
 "accountsClaudeAlreadyConnected" = "此 Claude 账户已连接。要添加另一个，请登录其他 Claude 账户。";
 "accountsClaudeChecking" = "正在检查 Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "请先安装 Claude Code";
 "accountsClaudeLoginSilent" = "Claude Code 在半分钟内没有打开登录页面，因此登录已停止。请更新 Claude Code，然后再试一次。";
 "accountsClaudeLoginUnfinished" = "Claude 登录失败。请检查 %1$@ 的网络连接，然后再试一次。";

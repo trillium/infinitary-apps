@@ -4,6 +4,7 @@
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
+accountsClaudeClientUnrunnable
 accountsClaudeSetupTokenAllowance
 accountsClaudeSetupTokenCard
 accountsClaudeSetupTokenInUse

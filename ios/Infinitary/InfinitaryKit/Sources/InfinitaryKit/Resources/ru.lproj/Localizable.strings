@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "Компьютер %1$@ переподключается. Вход начнётся, когда он вернётся.";
 "accountsClaudeAlreadyConnected" = "Этот аккаунт Claude уже подключён. Чтобы добавить ещё один, войдите в другой аккаунт Claude.";
 "accountsClaudeChecking" = "Проверка Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "сначала установите Claude Code";
 "accountsClaudeLoginSilent" = "Claude Code не открыл страницу входа за полминуты, поэтому вход остановлен. Обновите Claude Code, затем попробуйте снова.";
 "accountsClaudeLoginUnfinished" = "Не удалось войти в Claude. Проверьте подключение к интернету на %1$@, затем попробуйте снова.";

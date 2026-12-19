@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ は再接続中です。戻りしだいサインインを始めます。";
 "accountsClaudeAlreadyConnected" = "この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。";
 "accountsClaudeChecking" = "Claude Code を確認しています...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "先に Claude Code をインストール";
 "accountsClaudeLoginSilent" = "Claude Code が 30 秒以内にサインインページを開かなかったため、サインインを中止しました。Claude Code を更新してから、もう一度お試しください。";
 "accountsClaudeLoginUnfinished" = "Claude のサインインに失敗しました。%1$@ のインターネット接続を確認してから、もう一度お試しください。";

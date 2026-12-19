@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "Komputer %1$@ łączy się ponownie. Logowanie zacznie się, gdy wróci.";
 "accountsClaudeAlreadyConnected" = "To konto Claude jest już połączone. Aby dodać kolejne, zaloguj się na inne konto Claude.";
 "accountsClaudeChecking" = "Sprawdzanie Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "najpierw zainstaluj Claude Code";
 "accountsClaudeLoginSilent" = "Claude Code nie otworzył swojej strony logowania w ciągu pół minuty, więc logowanie zostało zatrzymane. Zaktualizuj Claude Code, a potem spróbuj ponownie.";
 "accountsClaudeLoginUnfinished" = "Claude nie zdołał się zalogować. Sprawdź połączenie z internetem na %1$@, a potem spróbuj ponownie.";

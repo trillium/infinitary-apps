@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.";
 "accountsClaudeAlreadyConnected" = "Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.";
 "accountsClaudeChecking" = "Claude Code wird geprüft...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "zuerst Claude Code installieren";
 "accountsClaudeLoginSilent" = "Claude Code hat seine Anmeldeseite nicht innerhalb einer halben Minute geöffnet, daher wurde die Anmeldung beendet. Aktualisiere Claude Code und versuch es dann noch einmal.";
 "accountsClaudeLoginUnfinished" = "Claude konnte sich nicht anmelden. Prüf die Internetverbindung auf %1$@ und versuch es dann noch einmal.";

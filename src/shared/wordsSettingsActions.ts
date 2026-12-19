@@ -866,52 +866,54 @@ function hooksValue(current: unknown): Record<string, unknown> {
 
 type HookShown = { event: string; matcher: string; command: string; files?: { path: string }[] };
 
-/** A hook as a readback says it: the whole command, when it runs and the files it names. */
-function hookWords({ event, matcher, command, files = [] }: HookShown): string {
-  const when = event === "PreToolUse" ? "before" : "after";
-  const calls = matcher ? `crewmate call matching ${JSON.stringify(matcher)}` : "crewmate call";
-  const named = files.map((file) => file.path).join(", ");
-  // i18n-exempt: a readback served to the first mate, written in the project's own language
-  return `the command ${JSON.stringify(command)} ${when} every ${calls}${named ? `, with the files ${named}` : ""}`;
-}
+// i18n-exempt: readbacks and Activity lines served to the first mate, written in the project's own language
+const HOOK_WORDS = {
+  /** The whole command, when it runs and the files it names. */
+  runs: ({ event, matcher, command, files = [] }: HookShown) =>
+    `the command ${JSON.stringify(command)} ${event === "PreToolUse" ? "before" : "after"} every crewmate call${
+      matcher ? ` matching ${JSON.stringify(matcher)}` : ""
+    }${files.length > 0 ? `, with the files ${files.map((file) => file.path).join(", ")}` : ""}`,
+  none: "This names no change to your hooks.",
+  gone: "This names a hook that is gone or changed since it was read, so nothing would run.",
+  enable: "This turns Hooks on, so each hook you turned on runs at the crewmate calls it matches.",
+  disable: "This turns Hooks off, so none of your hooks runs at a crewmate call.",
+  write: (runs: string) => `This writes a hook, off until you turn it on, that runs ${runs}.`,
+  on: (runs: string) => `This runs ${runs}.`,
+  off: (runs: string) => `This stops running ${runs}.`,
+  unwrite: (runs: string) => `This deletes the hook you wrote, which runs ${runs}.`,
+  did: {
+    enable: "turned Hooks on",
+    disable: "turned Hooks off",
+    write: "wrote a hook",
+    on: "turned on a hook",
+    off: "turned off a hook",
+    unwrite: "deleted a hook",
+  },
+  that: (command: string) => ` that runs ${JSON.stringify(command)}`,
+};
 
 /** The row a change names. A hook to turn on is the one at that fingerprint, since the home refuses any other. */
 function hookNamed(change: HooksChange, current: unknown): HookShown | undefined {
   const view = current as HooksView | null;
   if (change.kind === "unwrite") return view?.written.find((hook) => hook.id === change.id);
-  if (change.kind !== "on" && change.kind !== "off") return undefined;
+  if (change.kind === "write") return change.hook;
+  if (change.kind === "enabled") return undefined;
   const row = view?.rows.find(({ hook }) => hook.id === change.id);
   if (change.kind === "on")
     return row?.hook.fingerprint === change.fingerprint ? row.hook : undefined;
   return row?.approved ?? row?.hook;
 }
 
-// i18n-exempt: a readback served to the first mate, written in the project's own language
 function hookSays(change: HooksChange | undefined, current: unknown): string {
-  if (change === undefined) return "This names no change to your hooks.";
-  if (change.kind === "enabled")
-    return change.enabled
-      ? "This turns Hooks on, so each hook you turned on runs at the crewmate calls it matches."
-      : "This turns Hooks off, so none of your hooks runs at a crewmate call.";
-  if (change.kind === "write")
-    return `This writes a hook, off until you turn it on, that runs ${hookWords(change.hook)}.`;
+  if (change === undefined) return HOOK_WORDS.none;
+  if (change.kind === "enabled") return change.enabled ? HOOK_WORDS.enable : HOOK_WORDS.disable;
   const hook = hookNamed(change, current);
-  if (!hook)
-    return "This names a hook that is gone or changed since it was read, so nothing would run.";
-  if (change.kind === "on") return `This runs ${hookWords(hook)}.`;
-  return change.kind === "off"
-    ? `This stops running ${hookWords(hook)}.`
-    : `This deletes the hook you wrote, which runs ${hookWords(hook)}.`;
+  return hook ? HOOK_WORDS[change.kind](HOOK_WORDS.runs(hook)) : HOOK_WORDS.gone;
 }
 
-// i18n-exempt: an Activity line, written in the project's own language
 function hookDid(change: HooksChange, before: unknown): string {
-  if (change.kind === "enabled") return `turned Hooks ${change.enabled ? "on" : "off"}`;
-  const command =
-    change.kind === "write" ? change.hook.command : hookNamed(change, before)?.command;
-  const named = command === undefined ? "" : ` that runs ${JSON.stringify(command)}`;
-  const act = { on: "turned on", off: "turned off", write: "wrote", unwrite: "deleted" }[
-    change.kind
-  ];
-  return `${act} a hook${named}`;
+  if (change.kind === "enabled")
+    return change.enabled ? HOOK_WORDS.did.enable : HOOK_WORDS.did.disable;
+  const hook = hookNamed(change, before);
+  return `${HOOK_WORDS.did[change.kind]}${hook ? HOOK_WORDS.that(hook.command) : ""}`;
 }

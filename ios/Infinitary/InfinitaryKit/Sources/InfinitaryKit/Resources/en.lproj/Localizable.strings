@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ is reconnecting. Signing in starts when it is back.";
 "accountsClaudeAlreadyConnected" = "This Claude account is already connected. To add another, sign in to a different Claude account.";
 "accountsClaudeChecking" = "Checking Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "install Claude Code first";
 "accountsClaudeLoginSilent" = "Claude Code didn't open its sign-in page within half a minute, so the sign-in stopped. Update Claude Code, then try again.";
 "accountsClaudeLoginUnfinished" = "Claude failed to sign in. Check the internet connection on %1$@, then try again.";

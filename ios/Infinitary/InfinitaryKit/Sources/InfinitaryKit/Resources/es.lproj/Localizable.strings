@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ se está reconectando. El inicio de sesión empezará cuando vuelva.";
 "accountsClaudeAlreadyConnected" = "Esta cuenta de Claude ya está conectada. Para añadir otra, inicia sesión en una cuenta de Claude distinta.";
 "accountsClaudeChecking" = "Comprobando Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "instala Claude Code primero";
 "accountsClaudeLoginSilent" = "Claude Code no abrió su página de inicio de sesión en medio minuto, así que el inicio de sesión se detuvo. Actualiza Claude Code y vuelve a intentarlo.";
 "accountsClaudeLoginUnfinished" = "Claude no pudo iniciar sesión. Comprueba la conexión a internet en %1$@ y vuelve a intentarlo.";

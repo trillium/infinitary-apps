@@ -52,6 +52,7 @@
 "accountsArrivalReconnecting" = "%1$@ يعيد الاتصال. يبدأ تسجيل الدخول عند عودته.";
 "accountsClaudeAlreadyConnected" = "حساب Claude هذا متصل بالفعل. لإضافة حساب آخر، سجّل الدخول إلى حساب Claude مختلف.";
 "accountsClaudeChecking" = "جارٍ التحقق من Claude Code...";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "ثبّت Claude Code أولًا";
 "accountsClaudeLoginSilent" = "لم يفتح Claude Code صفحة تسجيل الدخول خلال نصف دقيقة، لذا توقّف تسجيل الدخول. حدّث Claude Code، ثم حاول مرة أخرى.";
 "accountsClaudeLoginUnfinished" = "تعذّر على Claude تسجيل الدخول. تحقّق من اتصال %1$@ بالإنترنت، ثم حاول مرة أخرى.";

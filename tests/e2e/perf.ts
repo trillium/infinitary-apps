@@ -13,6 +13,9 @@ import { GRADES_BUDGETS } from "../helpers/budgets";
  * prints and annotates each duration, and only a perf run grades it: the
  * spec files holding a test tagged PERF_TAG, run whole on a quiet host with
  * INFINITARY_PERF_BUDGETS=1, which is `verify.yml`'s on-demand `perf` input.
+ * The latency check is the exception: its bar holds only on a quiet Mac that
+ * draws on its own graphics card, which no CI Mac is, so it is graded by hand
+ * (docs/testing.md, "The latency check").
  * The Biome plugin `tests/lint/e2e-no-ms-budgets.grit` refuses a
  * `toBeLessThan(X_MS)` anywhere else in tests/e2e.
  */

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "latency-check-graded-by-hand",
+      "reason": "Docs-only repo rule: docs/testing.md and the latency check's skip reason name a run by hand on a quiet Mac as the way to grade it, not a journeys.yml or verify.yml perf request, whose Mac job grades on a virtual or shared runner; it changes nothing in the app a person opens."
+    }
+  ]
+}

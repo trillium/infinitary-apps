@@ -84,11 +84,11 @@ extension View {
     }
 }
 
-/// What a scroller with a resting place of its own, such as a thread's foot, does before a reading moves it. Equal for
-/// one scroller, so handing it down redraws nothing.
+/// What a scroller with a resting place of its own, such as a thread's foot, does before a reading moves it, and whether
+/// it was resting there. Equal for one scroller, so handing it down redraws nothing.
 struct PhoneReadMoves: Equatable {
     let scroller: String
-    let leave: @MainActor () -> Void
+    let leave: @MainActor () -> Bool
     static func == (one: Self, other: Self) -> Bool { one.scroller == other.scroller }
 }
 
@@ -106,6 +106,10 @@ extension EnvironmentValues {
     private var light: CardReading.Light?
     private weak var view: UIView?
     private var box = CGRect.zero
+    /// The scroller of the words lit last, none for words outside one, and where in its content they stood. Each title,
+    /// message and choice lights through a view of its own, which has left the screen by the time the next one is lit.
+    private weak var scroller: UIScrollView?
+    private var stood = CGRect.zero
     private var follows = true
     private var arrives = Date.distantPast
     private let animates: @MainActor () -> Bool
@@ -115,32 +119,36 @@ extension EnvironmentValues {
     func began() { light = nil }
 
     func lit(_ light: CardReading.Light, at box: CGRect, in view: UIView, moves: PhoneReadMoves? = nil) {
+        guard view.window != nil else { return }
         if light == self.light {
             guard view !== self.view || box != self.box else { return }
         } else {
             follows = self.light == nil || Date() < arrives || shows
         }
         self.light = light; self.view = view; self.box = box
-        guard follows, let room = view.scrollerRoom() else { return }
+        scroller = view.enclosingScroller()
+        if let scroller { stood = view.convert(box, to: scroller) }
+        guard follows, let room = scroller?.room() else { return }
         let place = view.convert(box, to: nil), tall = place.height > room.foot - room.top
         // One too tall for the room needs only its first line in view.
         if place.minY >= room.top - 1, tall ? place.minY < room.foot : place.maxY <= room.foot + 1 { return }
-        moves?.leave()
-        let animated = animates()
+        // The first frames of an animated scroll are still at a thread's foot, which would take the thread back there.
+        let rested = moves?.leave() ?? false, animated = !rested && animates()
         if animated { arrives = Date().addingTimeInterval(Self.scroll) }
         view.reveal(box, in: room, animated: animated)
     }
 
-    /// Whether any of the sentence lit last shows. Words in no scroller always do.
+    /// Whether any of the sentence lit last shows. Words outside a scroller always do, and a scroller that has left the
+    /// screen, such as a thread's once its card is turned back, took with it wherever someone had scrolled it.
     private var shows: Bool {
-        guard let view, view.window != nil else { return false }
-        guard let room = view.scrollerRoom() else { return true }
-        let place = view.convert(box, to: nil)
+        guard let scroller, let room = scroller.room() else { return true }
+        let here = view.flatMap { $0.window == nil ? nil : $0.convert(box, to: scroller) }
+        let place = scroller.convert(here ?? stood, to: nil)
         return place.maxY > room.top && place.minY < room.foot
     }
 }
 
-/// The scroller a view sits in, and the top and foot, in the window, of the room it shows.
+/// A scroller, and the top and foot, in the window, of the room it shows.
 struct PhoneScrollerRoom { let scroller: UIScrollView, top: CGFloat, foot: CGFloat }
 
 extension UIView {
@@ -148,20 +156,6 @@ extension UIView {
         var parent = superview
         while let view = parent { if let scroller = view as? UIScrollView { return scroller }; parent = view.superview }
         return nil
-    }
-
-    /// The room the enclosing scroller shows: inside its insets, such as the bar's, and above the keyboard's last frame on
-    /// the screen when one is given.
-    func scrollerRoom(keyboard: CGRect? = nil) -> PhoneScrollerRoom? {
-        guard let window, let scroller = enclosingScroller() else { return nil }
-        let frame = scroller.convert(scroller.bounds, to: window), inset = scroller.adjustedContentInset
-        let top = max(frame.minY + inset.top, window.bounds.minY)
-        var foot = min(frame.maxY - inset.bottom, window.bounds.maxY)
-        if let keyboard {
-            let keys = window.convert(keyboard, from: window.screen.coordinateSpace)
-            if keys.minY < window.bounds.maxY - 1 { foot = min(foot, keys.minY) }
-        }
-        return foot > top ? PhoneScrollerRoom(scroller: scroller, top: top, foot: foot) : nil
     }
 
     /// A place in this view comes to the middle of the room, or to its top when it is taller than the room, within the
@@ -173,5 +167,21 @@ extension UIView {
         let y = min(max(scroller.contentOffset.y + move, -inset.top), lowest)
         guard abs(y - scroller.contentOffset.y) > 0.5 else { return }
         scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: animated)
+    }
+}
+
+extension UIScrollView {
+    /// The room it shows: inside its insets, such as the bar's, and above the keyboard's last frame on the screen when one
+    /// is given.
+    func room(keyboard: CGRect? = nil) -> PhoneScrollerRoom? {
+        guard let window else { return nil }
+        let frame = convert(bounds, to: window), inset = adjustedContentInset
+        let top = max(frame.minY + inset.top, window.bounds.minY)
+        var foot = min(frame.maxY - inset.bottom, window.bounds.maxY)
+        if let keyboard {
+            let keys = window.convert(keyboard, from: window.screen.coordinateSpace)
+            if keys.minY < window.bounds.maxY - 1 { foot = min(foot, keys.minY) }
+        }
+        return foot > top ? PhoneScrollerRoom(scroller: self, top: top, foot: foot) : nil
     }
 }

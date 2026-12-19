@@ -1422,7 +1422,7 @@ struct PhoneCardPane: View {
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
-                PhoneReadWords(card.title, card: card.id, place: .title)
+                PhoneReadWords(card.title, card: card.id, place: .threadTitle)
                     .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .padding(.bottom, PhoneTheme.space2).accessibilityIdentifier("thread-title")
             }

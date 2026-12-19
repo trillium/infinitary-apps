@@ -1108,18 +1108,21 @@ The captain's ask: "The read aloud should highlight the section being read, sent
 While a reading is on, the sentence being said is lit where it stands, and the light moves to the next sentence as the voice begins it; a paused reading keeps its sentence lit, and Stop, the end and whatever else stops the reading take the light away.
 Highlight each sentence is the switch, this device's own (`phone.readHighlight`, `CardReader.highlights`), on at first and shown on the Appearance page under Read cards aloud while that is on.
 Turned off during a reading, the light goes at once and the reading goes on.
+Tab or the down arrow from the row above reaches it, as it does Read cards aloud, Return or Space turns it, and the up arrow goes back.
 
 - **Which sentence** (`CardReading.light`, `ReadSentences`): a line is cut into sentences by the system's own tokenizer, and a line with no sentence end in it, such as a heading or a table row, is one sentence.
   The voice says where in the line it is (`CardSpeech`'s `reached`), and the last sentence starting at or before that place is the one lit.
   The phone's own voice tells each word as it begins it; tiny-voca tells each sentence ("The tiny-voca voice" below).
-  Each line carries its place on the screen (`CardReadingPlan.Place`), so nothing is searched for by its words; the word "Choices", which the screen does not show, lights nothing.
-- **In the card's body** the read script lights the words (`infRead.light`, `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API, as a `mark` is lit, so the body's markup does not change and its scripts see nothing.
+  Each line carries its place on the screen (`CardReadingPlan.Place`), so nothing is searched for by its words, and the title over a thread is a place of its own, so reading a thread moves nothing on the card's face behind it; the word "Choices", which the screen does not show, lights nothing.
+- **In the card's body** the read script lights the words (`infRead.light`, `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API, as a `mark` is lit, so the words' own markup is left as it is.
+  It adds one style element to the body's page, an attribute to a part it lights whole and one named highlight to the page's list.
   A picture, a figure's label and a closed select are lit whole, as Point at lights a part; an option on a tradeoff chart is lit as its mark on the chart, and words folded away since the reading began as their section's name.
 - **On the app's own words** (`PhoneReadWords`), which are the title, a thread message, its writer's name and a reply in the Conversation, the words are lit the same way, and a choice is lit as its whole button (`PhoneChoiceStyle`).
   The first mate's reply beside the message box shows one line, so while it is read that line starts at the sentence being said.
 - **Kept in view** (`PhoneReadFollow`): a reading's first sentence is scrolled into view, and each next one is while the one before it still shows.
   A sentence already in view moves nothing, and one taller than the screen shows from its first line.
-  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut.
+  Each title, message and choice is lit through a view that leaves the screen with it, so whether it shows is judged from where it stood in its scroller.
+  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut, as is the one that takes a thread from its foot.
 - `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-media part all of it on the screen's own pixels.
 
 ## The tiny-voca voice

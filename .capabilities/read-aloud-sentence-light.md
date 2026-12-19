@@ -7,7 +7,7 @@
 
 ## What
 
-While the phone reads a card, a thread message or a reply aloud, the sentence being said is lit on screen and kept in view, in the title, the body, the choices and the messages. A picture, or a choice's row, is lit whole. Someone who scrolls away keeps their place until the next reading or a press on the reading strip. Highlight each sentence, under Read cards aloud in Settings, turns the light off; it is on at first. Both voices drive it: the phone's own voice by the word it reports, tiny-voca by the sentence its sound has reached.
+While the phone reads a card, a thread message or a reply aloud, the sentence being said is lit on screen and kept in view, in the title, the body, the choices and the messages. A picture, or a choice's row, is lit whole. Someone who scrolls away keeps their place until the sentence shows again or a new reading starts. Highlight each sentence, under Read cards aloud in Settings, turns the light off; it is on at first. Both voices drive it: the phone's own voice by the word it reports, tiny-voca by the sentence its sound has reached.
 
 ## Why
 

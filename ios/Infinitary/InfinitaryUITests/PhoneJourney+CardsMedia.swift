@@ -270,6 +270,57 @@ extension PhoneJourney {
         XCTAssertTrue(toggle.waitForAbsence(timeout: 10), "Stop ends the message's reading")
     }
 
+    /// The same ask for a whole thread, longer than the screen, read from its title: the title over it is lit and the
+    /// thread stays at its foot; the first message is brought in from there, and the last once the reading reaches it.
+    /// The card's face behind the thread stands where it was left when the card is turned back.
+    private func verifyThreadLight(cue: XCUIElement, back: XCUIElement) async throws {
+        let survey = try await home("thread-survey")
+        let count = try XCTUnwrap(survey["count"] as? Int)
+        let words = { (key: String) -> XCUIElement in
+            // XCTest refuses a query string past 128 characters, which these messages are, so the label is matched instead.
+            back.staticTexts.matching(NSPredicate(format: "label == %@", survey[key] as? String ?? key)).firstMatch
+        }
+        let face = app.scrollViews["card-scroll"], title = app.staticTexts["card-title"].firstMatch
+        let body = app.webViews.matching(identifier: "card-body").firstMatch
+        face.swipeUp(); reveal(cue); waitForSteadyTarget(body)
+        XCTAssertFalse(phoneCardReadingBounds(face, app: app).intersects(title.frame), "The face's own title is scrolled away: \(title.frame)")
+        let left = body.frame.minY
+        tapOnPhone(cue)
+        let first = words("first"), last = words("last"), thread = app.scrollViews["card-thread"]
+        XCTAssertTrue(last.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(last)
+        /// The start of a message's words, whose first sentence is the one lit as it is reached.
+        func opens(_ line: XCUIElement) -> Bool {
+            phoneCardReadingBounds(thread, app: app).contains(CGRect(origin: line.frame.origin, size: CGSize(width: 60, height: 14)))
+        }
+        XCTAssertFalse(opens(first), "The thread is longer than the screen: \(first.frame) in \(thread.frame)")
+        let heading = back.staticTexts["thread-title"], paper = try paper(of: heading)
+        tapOnPhone(back.buttons["read-aloud-thread"])
+        let toggle = app.buttons["card-reading-toggle"], forward = app.buttons["card-reading-forward"]
+        XCTAssertTrue(toggle.waitForPresence(timeout: 20), app.debugDescription)
+        tapOnPhone(toggle)
+        waitForLight(heading, over: paper, "The title over the thread is lit")
+        XCTAssertFalse(app.buttons["thread-jump"].exists, "The title moves nothing, so the thread is still at its foot")
+        // Each message is two lines: who wrote it, then its words.
+        for _ in 0..<2 { tapOnPhone(forward) }
+        waitForLight(first, over: paper, "The thread's first message is lit")
+        waitForSteadyTarget(first)
+        XCTAssertTrue(opens(first), "It is brought into view from the thread's foot: \(first.frame) in \(thread.frame)")
+        XCTAssertFalse(opens(last), "The last message is off the screen: \(last.frame) in \(thread.frame)")
+        picture("card-reading-thread-first")
+        for _ in 0..<(2 * (count - 1)) { tapOnPhone(forward) }
+        waitForLight(last, over: paper, "The thread's last message is lit")
+        waitForSteadyTarget(last)
+        XCTAssertTrue(opens(last), "The thread is followed from message to message: \(last.frame) in \(thread.frame)")
+        picture("card-reading-thread-last")
+        tapOnPhone(app.buttons["thread-return"])
+        XCTAssertTrue(back.waitForAbsence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(body)
+        XCTAssertEqual(body.frame.minY, left, accuracy: 1, "Reading the thread left the card's face where it was")
+        tapOnPhone(app.buttons["card-reading-stop"])
+        XCTAssertTrue(toggle.waitForAbsence(timeout: 10), "Stop ends the thread's reading")
+    }
+
     private func verifyCardMediaAndBody() async throws {
         let fixture = try await home("cards-fixture")
         let choice = try XCTUnwrap(fixture["choice"] as? String)
@@ -457,6 +508,7 @@ extension PhoneJourney {
         try await pressPhoneKey("\\", modifiers: .command, in: app)
         XCTAssertTrue(waitForPhonePredicate(NSPredicate { _, _ in cue.value as? String == "\(sent.count + 1) messages" }, object: cue, timeout: 10) == .completed,
                       app.debugDescription)
+        try await verifyThreadLight(cue: cue, back: back)
         let browser = app.buttons["card-action-browser"]
         reveal(browser); tapOnPhone(browser)
         XCTAssertTrue(app.staticTexts["Do this on Test Mac mini."].waitForPresence(timeout: 10))

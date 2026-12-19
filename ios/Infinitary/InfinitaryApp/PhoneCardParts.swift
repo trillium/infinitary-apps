@@ -284,7 +284,10 @@ struct PhoneThreadScroller: View {
             ScrollView {
                 PhoneCardThread(messages: messages, working: working, card: card, onNote: onNote)
                     // A reading that moves the thread to a message leaves its foot, as the captain's own scroll up does.
-                    .environment(\.phoneReadMoves, PhoneReadMoves(scroller: card) { follows = false; opening = nil })
+                    .environment(\.phoneReadMoves, PhoneReadMoves(scroller: card) {
+                        defer { follows = false; opening = nil }
+                        return follows
+                    })
                     .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)

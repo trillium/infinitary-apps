@@ -340,6 +340,8 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
 
     await test.step("a command that opens the command search from the message keeps the cursor in that box", async () => {
       await focusOn(promptInput(page));
+      // The message was typed again since the first hat was read, so its hats may have moved.
+      const searched = await hatOver(page, "beta");
       const answer = await ask("cursorless.command", [
         {
           version: 7,
@@ -350,7 +352,7 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
             commandId: "commands.search",
             target: {
               type: "primitive",
-              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+              mark: { type: "decoratedSymbol", symbolColor: searched.style, character: searched.char },
             },
           },
         },

@@ -11,6 +11,8 @@ class FakeField {
   selectionStart = 0;
   selectionEnd = 0;
   isConnected = true;
+  // An edit asks the page for a frame to scroll its caret into view; none is drawn here.
+  ownerDocument = { defaultView: { requestAnimationFrame: () => 0 } };
   disabled = false;
   readOnly = false;
   constructor(value: string, attributes: string[]) {

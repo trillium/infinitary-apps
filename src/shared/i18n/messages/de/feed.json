@@ -90,6 +90,8 @@
   "feedComputerSignedIn": "{who} ist bei {provider} angemeldet.",
   "feedComputerWorkOff": "{name} übernimmt keine neue Arbeit.{where}",
   "feedComputerWorkOn": "{name} kann wieder Arbeit übernehmen.{where}",
+  "feedConnectorAllowedEverything": "{service} erlaubt, alles zu tun, auch später hinzugekommene Arten",
+  "feedConnectorAllowedKinds": "{service} erlaubt, {kinds} zu drücken",
   "feedContainerFinished": "Erledigt: Alles darunter ist abgeschlossen",
   "feedContainerStopped": "Gestoppt: Nichts darunter wurde weitergeführt",
   "feedCrewActionsAskFirst": "„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht",

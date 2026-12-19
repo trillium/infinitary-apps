@@ -16,6 +16,7 @@
       "!.claude",
       "!.lavish",
       "!src/core/runbooks/parts/map.js",
+      "!src/renderer/src/hats/engine",
       "!src/core/runbooks/parts/map.*.js",
       "!src/shared/glimmervoidLayout/vendor",
       "!tests/share-page/cards"

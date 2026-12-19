@@ -833,6 +833,8 @@ describe("ipc contract", () => {
       "inf:settings:hooks:get",
       "inf:settings:image-generation:get",
       "inf:settings:image-generation:set",
+      "inf:settings:hats:get",
+      "inf:settings:hats:set",
       "inf:settings:layout:get",
       "inf:settings:live-voice",
       "inf:settings:live-voice:set",

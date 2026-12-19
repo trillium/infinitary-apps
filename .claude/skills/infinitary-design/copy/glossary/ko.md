@@ -107,7 +107,8 @@ Particles after a filled value are avoided by word order, or written in the pair
 | Group Policy (Windows) | 그룹 정책 | Windows's own Korean name. |
 | guest (an anonymous viewer of a shared card) | 게스트 | "게스트 3". |
 | harness (what the first mate and crew run in) | 하네스 | The administrator guide's word, as Claude Code and Codex docs say it in Korean. |
-| header (a request header) | 헤더 | In the custom API form and the usage reporting form, where the person types header names, and in Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | 모자 | The Cursorless mark over a word. |
+| header (a request header) | 헤더 | Only in the custom API form and the usage reporting form, where the person types header names |
 | heartbeat (a computer's periodic report) | 하트비트 | Plain loanword, as monitoring tools say. |
 | held (a batch that stopped) | 보류 | 보류됨, 보류 중; 일시 정지 stays for what a person pauses |
 | hold (on a task) | 보류 | "once its hold ends" is 보류가 풀리면 |

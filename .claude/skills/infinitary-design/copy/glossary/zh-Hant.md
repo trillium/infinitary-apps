@@ -108,6 +108,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
 | guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
 | harness (what the first mate and crew run in) | 執行環境 | Infinitary itself, as against the programs it runs models through. |
+| Hat (a Cursorless hat) | 帽子 | The Cursorless mark over a word. |
 | header (an extra request header) | 標頭 | Microsoft Taiwan's word. |
 | heartbeat (the metric a computer sends its collector) | 心跳 | The same word as the Heartbeat runbook. |
 | held (a batch that stopped) | 暫緩 | 暫停 stays for what a person pauses. |

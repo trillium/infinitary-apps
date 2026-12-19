@@ -1,9 +1,11 @@
 import type { Card, CardMessage } from "@shared/cards";
+import { DEFAULT_HATS } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { panelCommandId } from "@shared/keyboard";
 import type { TaskView } from "@shared/tasks";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { lendTaskTabs, taskTabsOf } from "../cards/taskTabs";
+import { applyHats, hatsView, resetHats } from "../hats/hatsState";
 import { cardReadyForCommands } from "./cardStage";
 import { commandRefusal, type RefusalState, type WindowFacts } from "./commandRefusals";
 import { newKey } from "./stack";
@@ -857,5 +859,27 @@ describe("why a panel's command cannot run now", () => {
     expect(commandRefusal(id, HOME, { ...CLEAR, dialogOpen: true })).toBe(
       "Close the open dialog first",
     );
+  });
+});
+
+/** Intent: reviewer finding refused-words-not-observed (FORK-754): a window whose first mate cannot serve the hats row says why in the hats commands, and counts the row as off. */
+describe("the hats commands while the hats row is not read", () => {
+  const words = "Update Infinitary on the Mac mini to read its hats.";
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("refuse as off before the row is read, and with the first mate's words after a refused read", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        keyboard: { record: async () => {} },
+        settings: { onHats: () => () => {}, getHats: () => Promise.reject(new Error(words)) },
+      },
+    });
+    resetHats();
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
+    await vi.waitFor(() => expect(hatsView().refused).toBe(words));
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBe(words);
+    expect(commandRefusal("hats.take", HOME, CLEAR)).toBe(words);
+    applyHats({ ...DEFAULT_HATS, enabled: true });
+    expect(commandRefusal("hats.toggle", HOME, CLEAR)).toBeNull();
   });
 });

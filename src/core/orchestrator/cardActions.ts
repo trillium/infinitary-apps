@@ -41,7 +41,7 @@ import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
 import { CARD_DRAFTS_CHANGE } from "../connection/cardCompatibility";
-import { connectorCardGate } from "../connector/cardGate";
+import { connectorCardGate, isPressCard } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -502,7 +502,8 @@ export class CardActions {
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
       // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
       // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
-      if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
+      // A press card's button ids carry its ask, so one drawn for a newer ask does the same.
+      if (card.author === "host" && (card.id.startsWith(SECRET_USE_CARD) || isPressCard(card.id))) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }

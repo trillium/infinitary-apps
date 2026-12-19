@@ -116,6 +116,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   // section subscribes directly.
   "inf:settings:dictation": (_channel, listener) =>
     window.infinitary.settings.onDictation(listener),
+  // Settings → Keyboard's Cursorless rows: the hats follower subscribes directly.
+  "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),

@@ -249,6 +249,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a longer list is refused in words naming the bound; All projects covers every project",
     ),
   },
+  "src/shared/hats.ts": {
+    HAT_SCAN_LIMIT: physical(
+      "a window showing more lines of text than this leaves the later lines bare; scroll or open a smaller view",
+    ),
+  },
   "src/shared/zodRefusal.ts": {
     MAX_ENUM_LISTED: physical(
       "lists above 12 enum values print the total count and the first 8 values so a tool refusal stays readable",

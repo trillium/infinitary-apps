@@ -547,8 +547,8 @@ Acknowledgement or an unreleased revision does not redraw it, and neither does a
 An unanswered reply keeps its send-time visibility across restart; restart releases close-out.
 These release and durable-gate policies are unchanged.
 
-Other thrown action/reply refusals keep their reason, but the preload removes Electron's remote-method wrapper and error-class prefix before the shell or an embedded card receives them (`src/preload/readableRequest.ts`, shared with Settings' directly displayed request failures).
-A failure with no usable reason gets a short choice/reply-specific fallback.
+Other thrown refusals of a choice, a note's own button or a reply keep their reason, but the preload removes Electron's remote-method wrapper and error-class prefix before the shell or an embedded card receives them (`src/preload/readableRequest.ts`, shared with Settings' directly displayed request failures).
+A failure with no usable reason gets a short fallback: one for a choice or a note's own button, another for a reply.
 This does not change acceptance receipts, the wire contract, or the shell's refusal recovery: a refused choice's card comes back, and replies return with their unsent words and pictures kept.
 
 A hidden or associated closed-task card refuses an action before resolution, author guidance or an effect.
@@ -571,7 +571,7 @@ A refused or failed choice draws the owner's last list again, and its card comes
 It takes the keys only when nothing was pressed since; while the captain types in the card now shown or reads the conversation, it waits behind as a new card.
 A note's own button, Got it, Done or an ended card's Close, leaves the same way, as a `close` intent.
 A choice that opens something in this window, an `open` effect or a host op that opens Subscriptions or Devices, waits on its card for its answer as before (`waitsForAnswer` in `src/shared/cardShellClicks.ts`), and so does a button in the card's body.
-Open the page on a card page's note hands its address to the device's own browser, outside this window, so it leaves at once like any other choice (`docs/card-pages.md`).
+Open the page on a card page's note hands its address to the device's own browser, outside this window, so it leaves at once like any other choice, and a browser that cannot open it brings the note back with the reason (`docs/card-pages.md`).
 The card overlay keeps its panel until the last card's choice is accepted (`stackEmptied` in `src/renderer/src/app/stack.ts`), so a refusal there still has a card to come back to.
 The phone predicts a choice the same way (`docs/ios.md`, "Changes show at the tap").
 The window's draft of the card stays while its choice is on its way (`src/renderer/src/app/cardDrafts.ts`), so words not yet sent to the first mate's computer come back with it.

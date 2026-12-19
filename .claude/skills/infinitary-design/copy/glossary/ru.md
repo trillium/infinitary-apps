@@ -124,7 +124,8 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Group Policy (Windows) | групповая политика | Windows' own Russian word. |
 | guest (an anonymous viewer of a shared card) | гость | "Гость 3". |
 | harness (the program the crew runs in, which enforces its rules) | среда выполнения | "Infinitary — собственная среда выполнения". |
-| header (a request header) | заголовок | In the custom API form, the usage reporting form, Settings → General's organization rows for the crew's browser and the administrator guide. |
+| Hat (a Cursorless hat) | шляпа | The Cursorless mark over a word; plural шляпы. |
+| header (a request header) | заголовок | Only in the custom API form and the usage reporting form. |
 | heartbeat (a computer's regular report to the collector) | пульс | As Azure Monitor's Russian names it. |
 | held (a batch that stopped) | приостановлен | "Пакет приостановлен", "Приостановлен с {since}"; "на паузе" stays for what a person pauses. |
 | hold (on a task) | задерживать, задержка | "как только её перестанут задерживать". |

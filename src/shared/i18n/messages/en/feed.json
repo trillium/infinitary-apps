@@ -90,6 +90,8 @@
   "feedComputerSignedIn": "{who} is signed in to {provider}.",
   "feedComputerWorkOff": "{name} takes no new work.{where}",
   "feedComputerWorkOn": "{name} can take work again.{where}",
+  "feedConnectorAllowedEverything": "Allowed {service} to do everything, kinds added later included",
+  "feedConnectorAllowedKinds": "Allowed {service} to press {kinds}",
   "feedContainerFinished": "Done: everything under it is finished",
   "feedContainerStopped": "Stopped: nothing under it went ahead",
   "feedCrewActionsAskFirst": "Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review",

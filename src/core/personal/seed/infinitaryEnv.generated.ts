@@ -1547,6 +1547,7 @@ declare module "@infinitary/contracts" {
     | "firstmate-account"
     | "firstmate-model"
     | "font"
+    | "hats"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"

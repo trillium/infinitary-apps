@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4`
 - Upstream change: none
 
 ## What
@@ -36,6 +36,8 @@ Before the card answers, `choose` sent the answers as the program gave them rath
 
 Before the admin programs, only a tick in Settings or a connect card said what a program may do, so the captain could not have one program authorize another, nor have an agent write a grant: the running app wrote over an edit of the file. The app's own choices also shared one consent, so allowing a program to stop a task allowed it to spend and to switch accounts.
 
+Before the press card, a refused press of a program was kept only as a line in Settings, so the captain learned of it by opening Settings and ticking the consent, with no way to say yes for one button or for everything; and a captain who wanted a program to do anything it asked had to tick every consent one by one, with each later consent unticked again.
+
 Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
 
 Before the card search, a program reached a past card only by its id or through its task, so it could not ask which cards ended last week or which ones name a word.
@@ -50,6 +52,8 @@ The card answers add src/core/connector/windowAnswers.ts and change src/core/con
 
 The admin programs change `Connector.grant` and `withdrawCard`'s reason in src/core/connector/connector.ts, `takeEdits` and `settleCards` in store.ts, `served`, `programs` and `allow_program` in connectorTools.ts and `HOST_OP_PLACE` and `lacksToEnd` in grants.ts; they add the `program` command to upstream's src/core/axi/captainCommands.ts, the `{ add, remove }` shape of `connectorTickSchema` in src/shared/connector.ts and src/shared/contract-changes/connector-admin.md, and read `lacksToEnd` in upstream's src/core/orchestrator/hostOps.ts, with the older windows' reading beside the one above. Their tests are in src/core/connector/connector.test.ts, connectorClient.test.ts and grants.test.ts, src/core/orchestrator/cardActions.connector.test.ts, src/core/axi/captainCommands.test.ts and connectorLauncher.test.ts.
 
+The press card adds `askPress` and the ask number in src/core/connector/connector.ts, `PressAsk`, `everything`, `noAsk`, `settlePress` and `addGrants` in store.ts, `ConnectorGrantRefused.words` in grants.ts, the `{ asks }` tick in src/shared/connector.ts, src/shared/contract-changes/connector-ask-on-refusal.md with the older windows' reading in cardCompatibility.ts and viewHello.ts, `readsConnectorButtons` in src/core/connection/taskAllow.ts, the refusal of an older button's id in upstream's src/core/orchestrator/cardActions.ts; the two new file fields `everything` and `noAsk`, and `pressAsk`, are dropped by an older build, and the host operations `connector-allow` and `connector-decline` take the arguments `press:<name>` and `everything:<name>`. Its tests are in src/core/orchestrator/cardActions.connectorAsk.test.ts and src/core/connection/taskAllow.test.ts.
+
 The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
 
 The card search adds src/shared/cardSearch.ts, src/core/storage/cardFilter.ts and cardSelection.ts, src/core/orchestrator/cardSearch.ts, src/core/connector/cardSearchTool.ts and src/shared/contract-changes/card-search.md, and the `inf:cards:search` channel in upstream's src/shared/channels/cards.ts and src/core/dispatcher.ts. It adds the `cards` read to upstream's src/core/recordReads, the `cards_ended_order` index to upstream's src/core/storage/queryIndexes.ts, `cardSearch` to upstream's services.ts and coreServices.ts, and its two limits files to scripts/limits.ts. It also adds an optional `listed` to upstream's `inf:cards:list` (src/shared/channels/cards.ts, src/core/dispatcher.ts and `EndedCards.stack` in src/core/orchestrator/endedCards.ts), so a program opens a card an automation's run card lists in its place. Its tests are beside those files, in src/core/connector/connector.test.ts and src/core/axi/connectorLauncher.test.ts, and one in upstream's src/core/storage/hotReads.test.ts.
@@ -63,6 +67,8 @@ Upstream main e217a3e23 and v0.8.18 still have no src/core/connector, no `inf:co
 The card answers, the marks and the consents for every button were compared with the same two: neither has src/core/connector or `questionReadings`. Upstream's own way to answer a card from outside the window is `infinitary-axi card act` (docs/axi-commands.md), run from the person's own shell with the window's authority; it has no grants, no marks and no held-back choices, which belong to the fork's connector. Upstream's `recommendedAnswers` in cardLint.ts still reads the questions itself; v0.8.18's one change to cardLint.ts leaves a ready plan's Critique button out of a decision's button count.
 
 The admin programs were compared with upstream main e217a3e23 and v0.8.18: neither has a `program` command, a consent or a saved grant, so nothing there overlaps.
+
+The press card was compared with the same: neither has a card raised for a connected program's refused press, an Allow everything, nor a switch for either.
 
 The task search was compared with upstream main e217a3e23: it has no src/core/connector, and its own `task search` command in src/core/axi/captainCommands.ts already reads the board and the closed history together, which the connector's search now matches and extends with the key index.
 

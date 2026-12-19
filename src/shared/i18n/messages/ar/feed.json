@@ -102,6 +102,8 @@
   "feedComputerSignedIn": "{who} مسجّل الدخول إلى {provider}.",
   "feedComputerWorkOff": "لا يأخذ {name} عملًا جديدًا.{where}",
   "feedComputerWorkOn": "يمكن لـ {name} أخذ العمل مجددًا.{where}",
+  "feedConnectorAllowedEverything": "تم السماح لـ {service} بكل شيء، بما فيه الأنواع المضافة لاحقًا",
+  "feedConnectorAllowedKinds": "تم السماح لـ {service} بالضغط على {kinds}",
   "feedContainerFinished": "اكتملت: انتهى كل ما تحتها",
   "feedContainerStopped": "توقفت: لم يمضِ شيء مما تحتها",
   "feedCrewActionsAskFirst": "«إجراءات الطاقم» مضبوطة على «السؤال أولًا»، لذا لا يستطيع فرد الطاقم هذا تشغيل الأوامر أو تعديل الملفات حتى تُضبط «إجراءات الطاقم» على «وصول كامل» أو «مراجعة تلقائية»",

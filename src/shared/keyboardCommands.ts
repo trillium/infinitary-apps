@@ -1,3 +1,4 @@
+import { HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
 import { type KeyboardCommand, searchWords } from "./keyboardCommandShape.ts";
 
@@ -687,6 +688,8 @@ export const KEYBOARD_COMMANDS = {
     risk: "navigate",
     keys: [],
   },
+  "hats.toggle": HATS_TOGGLE,
+  "hats.take": HATS_TAKE,
   // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
   "cards.cursor": {
     get label() {

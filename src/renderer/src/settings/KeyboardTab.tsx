@@ -50,6 +50,7 @@ import { markWindowKeys } from "../app/windowKeysMark";
 import { Badge, Button, GroupedPills, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
+import { CursorlessRows } from "./CursorlessRows";
 import {
   keysAfterPress,
   recorderKey,
@@ -319,6 +320,7 @@ export function KeyboardTab() {
         <KeyReminderRow />
         <TypingMarkRow />
       </div>
+      <CursorlessRows />
       <CardOverlayRow
         recording={overlayRecording}
         pressTo={overlayPress}

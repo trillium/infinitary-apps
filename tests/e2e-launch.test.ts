@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { QUOTA_PROVIDERS } from "../src/core/quota/auth";
@@ -7,8 +7,12 @@ import { createQuotaHttp, QuotaTransportError } from "../src/core/quota/http";
 import { CLAUDE_USAGE_URL } from "../src/core/quota/providers/claude";
 import { copilotUsageUrl } from "../src/core/quota/providers/copilot";
 import { readStandIns } from "../src/core/standIns";
+import { openDatabase } from "../src/core/storage/db";
+import { SettingsStore } from "../src/core/storage/settingsStore";
+import { DEFAULT_HATS } from "../src/shared/hats";
 import { PHONE_PUSH_RELAY } from "../src/shared/phonePush";
 import { CLOSED_ORIGIN, closedProvidersScript } from "./e2e/closedProviders";
+import { seedHatsOff } from "./e2e/hatsOff";
 import { builtAppDir, hermeticEnv } from "./e2e/launch";
 import { scratchDir } from "./helpers/scratchDirs";
 
@@ -187,4 +191,68 @@ describe("a packaged launch's entry", () => {
       expect(asked).toEqual([CLOSED_ORIGIN]);
     },
   );
+});
+
+describe("the launcher's hats-off seed", () => {
+  // A journey counts the task board's rows, and the app's own settings request
+  // files a finished task for the captain's change (task-board.spec.ts).
+  it("saves the row off in a fresh home and files no task", () => {
+    const home = temporaryCheckout();
+
+    expect(seedHatsOff(home)).toBe("seeded");
+
+    const db = openDatabase(home);
+    try {
+      expect(new SettingsStore(db).getHats().enabled).toBe(false);
+      expect((db.prepare("SELECT COUNT(*) AS n FROM tasks").get() as { n: number }).n).toBe(0);
+    } finally {
+      db.close();
+    }
+  });
+
+  it("keeps a row the journey saved", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: true });
+    db.close();
+
+    expect(seedHatsOff(home)).toBe("kept");
+
+    const again = openDatabase(home);
+    try {
+      expect(new SettingsStore(again).getHats().enabled).toBe(true);
+    } finally {
+      again.close();
+    }
+  });
+
+  it("reads a saved row without opening the folder for writing, as a running first mate holds it", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    db.close();
+    const opened = vi.fn(openDatabase);
+
+    expect(seedHatsOff(home, opened)).toBe("kept");
+    expect(opened).not.toHaveBeenCalled();
+  });
+
+  it("leaves no file beside a database it only reads", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    db.close();
+    const before = readdirSync(home).sort();
+
+    expect(seedHatsOff(home)).toBe("kept");
+
+    expect(readdirSync(home).sort()).toEqual(before);
+  });
+
+  it("leaves a home seeded at an older schema unopened", () => {
+    const home = temporaryCheckout();
+    openDatabase(home, 1).close();
+
+    expect(seedHatsOff(home)).toBe("ask");
+  });
 });

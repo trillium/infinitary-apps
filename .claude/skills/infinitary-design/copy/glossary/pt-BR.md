@@ -105,6 +105,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Group Policy (Windows) | Política de Grupo | Windows' own Brazilian word. |
 | guest (an anonymous viewer of a shared card) | convidado | "Convidado 3"; masculine default. |
 | harness (what the first mate and crew run in) | harness | Kept in English, as Brazilian developer writing about agents keeps it; masculine ("o harness"). |
+| Hat (a Cursorless hat) | chapéu | The Cursorless mark over a word; plural chapéus. |
 | header (a request's) | cabeçalho | |
 | heartbeat (a computer's regular report to the collector) | sinal de vida | |
 | held (a batch that stopped) | retido | "Lote retido", "Retido desde as {since}"; the same verb as "a retém" on a merge a rule holds. |

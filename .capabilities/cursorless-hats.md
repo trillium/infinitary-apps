@@ -1,0 +1,26 @@
+# Cursorless hats over the window's words
+
+- Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
+- Commits: `9887c66f5`
+- Upstream change: none
+- Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts`
+
+## What
+
+Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/hats/engine/`). `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
+
+## Why
+
+A person who works by voice or keys needs to name any word on the screen without a mouse, as Cursorless does in VS Code.
+
+## Where it lives
+
+src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
+
+## Checked against upstream
+
+Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind (git grep -i cursorless over the whole tree finds nothing outside the fork's files).
+
+## For the merge
+
+Keep. Upstream v0.8.18 asks every Settings row for a place, so the six Cursorless rows need theirs in `src/shared/settingsPlaces.ts`, as commit 3b252fd6e3 on the build-line branch does. Regenerate the phone contract and `docs/contract.json` after the merge.

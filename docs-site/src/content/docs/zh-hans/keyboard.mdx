@@ -46,6 +46,15 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 设置会拒绝 macOS 自身快捷键使用的按键，例如截屏按键。也请选择其他应用都没有使用的按键：两个应用使用同一个按键时，只有最后设置它的应用能收到。
 在 Windows 上，设置会拒绝 Windows 自身使用的按键（例如 Alt+Tab）或其他应用已经使用的按键。在独占全屏的游戏上方，按键不会打开任何内容：请把游戏设为无边框或窗口模式。
 
+## Cursorless 帽子 {#cursorless-hats}
+
+在**设置**的**键盘**下，**Cursorless** 组默认开启，窗口里每个单词的一个字母上会戴一顶帽子。
+在那里关闭后就不会绘制帽子。
+**通过帽子选取单词** 进入帽子模式：输入灰色帽子下的字符即可指定它的单词，或先按住 <kbd>⇧</kbd> (<kbd>Shift</kbd>) 加颜色的字母，例如蓝色用 <kbd>⇧B</kbd>。
+按住 <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) 加 <kbd>C</kbd> 复制，加 <kbd>B</kbd> 把单词带到你刚才所在的消息框，加 <kbd>O</kbd> 打开链接或按钮，加 <kbd>X</kbd> 丢弃，加 <kbd>G</kbd> 更改。
+Backspace 撤回一个按键，Escape 退出。
+**显示或隐藏帽子** 只隐藏帽子，不关闭 Cursorless。
+
 ## 每个命令及其按键 {#every-command-and-its-keys}
 
 短横线表示该命令还没有按键：从命令搜索中运行它，或者给它一个你自己的按键。
@@ -108,6 +117,8 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
+| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
+| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
@@ -263,6 +274,8 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>F3</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Shift+F3</kbd>, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
+| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |
@@ -418,6 +431,8 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
+| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | <kbd>F7</kbd> | <kbd>F7</kbd> |
@@ -573,6 +588,8 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 查找下一个匹配 | <kbd>N</kbd> 不在打字时, <kbd>⌘G</kbd> | <kbd>N</kbd> 不在打字时, <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧N</kbd> 不在打字时, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> 不在打字时, <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | <kbd>&#47;</kbd> 不在打字时 | <kbd>&#47;</kbd> 不在打字时 |
+| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
+| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
 | 在卡片中移动光标 | <kbd>⌃B &#91;</kbd> | <kbd>Ctrl+B &#91;</kbd> |
 | 选择卡片中的文字 | <kbd>V</kbd> 不在打字时 | <kbd>V</kbd> 不在打字时 |
 | 前往下一处修改过的区域 | <kbd>&#93; C</kbd> 不在打字时 | <kbd>&#93; C</kbd> 不在打字时 |
@@ -728,6 +745,8 @@ Infinitary 自带几套按键，称为预设：Vim、Emacs、VS Code、Tmux、Le
 | 查找下一个匹配 | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | 查找上一个匹配 | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | 在此卡片中查找或查找任务 | — | — |
+| 显示或隐藏帽子 | <kbd>⌃⌥H</kbd> | — |
+| 通过帽子选取单词 | <kbd>⌃⌘H</kbd> | — |
 | 在卡片中移动光标 | — | — |
 | 选择卡片中的文字 | — | — |
 | 前往下一处修改过的区域 | — | — |

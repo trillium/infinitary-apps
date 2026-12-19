@@ -120,7 +120,8 @@ function connectorDropRefusal(taskId: string, what: "stop" | "drop"): string | u
   if (!lacks) return undefined;
   // i18n-exempt: the refusal goes back to the connected program in English
   const label = what === "stop" ? "Stop task" : "Drop task";
-  return new ConnectorGrantRefused(service.service, [lacks], taskId, what, label).message;
+  return new ConnectorGrantRefused(service.service, [lacks], taskId, what, label, false, true)
+    .message;
 }
 
 /**

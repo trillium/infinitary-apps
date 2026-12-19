@@ -1161,6 +1161,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:dictation", services.settings.getDictation());
       return services.settings.getDictation();
     },
+    // Settings → Keyboard's Cursorless group: the switch and its hat rows are
+    // pushed whole, so every window draws the same hats at once (docs/hats.md).
+    "inf:settings:hats:get": () => services.settings.getHats(),
+    "inf:settings:hats:set": (setting) => {
+      services.settings.setHats(setting);
+      emit("inf:settings:hats", services.settings.getHats());
+      return services.settings.getHats();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 

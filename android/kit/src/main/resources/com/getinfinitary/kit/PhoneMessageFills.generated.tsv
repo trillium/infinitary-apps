@@ -1452,6 +1452,10 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsTake		
+commandHatsTakeWords		
+commandHatsToggle		
+commandHatsToggleWords		
 commandHomeUpdate		
 commandHomeUpdateWords		
 commandMessageDeleteToLineEnd		
@@ -2235,6 +2239,8 @@ feedComputerOutOfReach	here,name,projects
 feedComputerSignedIn	provider,who	
 feedComputerWorkOff	name,where	
 feedComputerWorkOn	name,where	
+feedConnectorAllowedEverything	service	
+feedConnectorAllowedKinds	kinds,service	
 feedContainerFinished		
 feedContainerStopped		
 feedCrewActionsAskFirst		
@@ -2427,6 +2433,39 @@ handoverStoppingText	from,to
 handoverStoppingTitle	from	
 handoverWontStopText	to	
 handoverWontStopTitle	from	
+hatsActionBring		
+hatsActionChange		
+hatsActionChuck		
+hatsActionCopy		
+hatsActionFollow		
+hatsActionPoint		
+hatsActionTake		
+hatsColorBlue		
+hatsColorGreen		
+hatsColorPink		
+hatsColorRed		
+hatsColorUserColor1		
+hatsColorUserColor2		
+hatsColorUserColor3		
+hatsColorUserColor4		
+hatsColorYellow		
+hatsCopyFailed		
+hatsModeLine	action	
+hatsNoHat	keys	
+hatsNoTextBox		
+hatsNotEditable		
+hatsNothingToFollow		
+hatsShapeBolt		
+hatsShapeCrosshairs		
+hatsShapeCurve		
+hatsShapeEx		
+hatsShapeEye		
+hatsShapeFox		
+hatsShapeFrame		
+hatsShapeHole		
+hatsShapePlay		
+hatsShapeWing		
+hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	
 integrationsAheadExample		
@@ -3276,6 +3315,7 @@ panelChangeDictation
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
+panelChangeHats		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -4620,11 +4660,14 @@ refuseCallsAreNotInThisBuild
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
+refuseCursorlessIsOff		
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
+refuseHatsAreHidden		
+refuseHatsInBrowserPage		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCallIsOn		
 refuseNoCardIsNew		
@@ -5295,6 +5338,7 @@ settingsConnectorAnswerMake
 settingsConnectorAnswerNew		
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
+settingsConnectorAsks		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -5303,6 +5347,8 @@ settingsConnectorCardNotNow
 settingsConnectorCardPress		
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
+settingsConnectorEverything		
+settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
 settingsConnectorKindAccount		
@@ -5328,6 +5374,11 @@ settingsConnectorNoGrants
 settingsConnectorPause		
 settingsConnectorPaused		
 settingsConnectorPick	kind,label	
+settingsConnectorPressAllowKind		
+settingsConnectorPressIntro	button,card,service	
+settingsConnectorPressMissing		
+settingsConnectorPressRepeat	service	
+settingsConnectorPressTitle	button,service	
 settingsConnectorProject		
 settingsConnectorProjectNone		
 settingsConnectorRefused		
@@ -6229,6 +6280,18 @@ settingsKeyboardCardOverlayTaken	key,system
 settingsKeyboardChanged		
 settingsKeyboardClashMovesKeeps	clash,command	
 settingsKeyboardClashMovesNoKey	clash,command	
+settingsKeyboardCursorless		
+settingsKeyboardCursorlessColors		
+settingsKeyboardCursorlessColorsDescription		
+settingsKeyboardCursorlessDescription	take,toggle	
+settingsKeyboardCursorlessHeight		
+settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessShapes		
+settingsKeyboardCursorlessShapesDescription		
+settingsKeyboardCursorlessShowOnStart		
+settingsKeyboardCursorlessShowOnStartDescription		
+settingsKeyboardCursorlessSize		
+settingsKeyboardCursorlessSizeDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobSwitchesWorkspaces		
@@ -8502,6 +8565,7 @@ viewDevicesAddAbilitiesUpdateThere	mac
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
 viewGoogleUpdateThere	mac	
+viewHatsUpdateThere	mac	
 viewHomeUpdateAskedFrom	name	
 viewHomeUpdateAsksPassword		
 viewHomeUpdateAtComputer		

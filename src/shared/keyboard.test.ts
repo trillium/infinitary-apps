@@ -223,6 +223,9 @@ describe("the command catalog", () => {
       "cards.find-next",
       "cards.find-previous",
       "cards.find-or-task",
+      // FORK-25's approved plan: Cursorless hats behind a Settings switch (docs/hats.md).
+      "hats.toggle",
+      "hats.take",
       // INF-9440's approved plan: moving a cursor in the shown card before selecting.
       "cards.cursor",
       // INF-9001's approved plan: picking words in the shown card by keys.

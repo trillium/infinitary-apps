@@ -2,6 +2,7 @@ import { join, resolve } from "node:path";
 import { deviceLabel } from "@shared/devices";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
+import { saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/providers";
@@ -1102,14 +1103,14 @@ export async function createServices(
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
   const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
-  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
-  // screens they read: which card each window and phone shows in front (docs/screens.md).
+  // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
+    activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
     integrations,
     consent: supervisor.hostOps,
     emit,

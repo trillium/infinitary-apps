@@ -1,0 +1,94 @@
+# Cursorless hats
+
+Settings → Keyboard has a Cursorless group.
+Its switch is on by default in every home and a person turns it off in Settings: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
+Turned on, a hat sits over one letter of each word the window shows, and a person names a word by its hat, as in Cursorless for VS Code.
+The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c77c47, `packages/app-vscode/package.json`).
+
+## The setting
+
+`src/shared/hats.ts` owns the model and the saved row (`hatsSettingsSchema`).
+The row is `settings.hats`, read and written through `inf:settings:hats:get` and `inf:settings:hats:set`, and pushed whole on `inf:settings:hats` after every write, so every window agrees.
+A window that views another Mac's first mate reads and saves the same row, asked of a first mate that lists `hats-settings` (`docs/view.md`).
+The first mate reaches it through the `hats` line of the action catalog (`src/shared/actions.ts`), with the value `{ enabled?, showOnStart? }`; a panel cannot read it yet (`PANEL_SETTINGS.hats`).
+A row an older or newer build wrote that this build cannot read is the defaults, which have the switch on.
+
+| Row | VS Code's setting | Default |
+| --- | --- | --- |
+| Cursorless switch | none: Infinitary's own | on |
+| Show hats at start | `cursorless.showOnStart` | on |
+| Hat colors | `cursorless.hatEnablement.colors` | blue, green, red, pink, yellow |
+| Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
+| Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
+| Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+
+VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
+
+## Show or hide hats
+
+`hats.toggle` is VS Code's `cursorless.toggleDecorations`.
+It hides the hats and leaves Cursorless on, so hat mode refuses while they are hidden and the Settings switch stays on.
+Turning the switch on shows the hats when Show hats at start is on.
+It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; it refuses in words while the switch is off.
+`window run` runs it, since it only changes how the window looks.
+
+## What wears a hat
+
+`src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text: each visible text node, and each text box's value, which a hidden mirror lays out as the box does.
+A line that is partly scrolled out of view keeps only its visible span.
+Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
+Text in a card's or panel's frame is another page, so it wears no hat yet.
+A text node whose element is out of view is skipped before any line of it is measured.
+A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
+A change the overlay itself makes (its hats, its mirror) never starts a scan.
+
+## Where hats are left out
+
+A browser's web-view page draws no hats and refuses `hats.toggle` and `hats.take` in words: the web view answers the key recording with a bare answer and never sends the keys back, so no hat could be named and Escape could not leave hat mode (`docs/web-view.md`).
+The Cursorless group still shows in that page's Settings, since the row is saved for the whole home.
+The Cursorless engine loads only once the switch is on: the overlay is a lazy chunk the window fetches when the saved row reads on.
+
+## Allocation
+
+The allocator is Cursorless's own, vendored from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/hats/engine/` (`README.md` there names what was kept and changed).
+`src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one virtual text editor, puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node or box changes the slots of the lines after the edit follow their lines (`carried`), so editing an earlier line keeps the hats of the later lines; the words after the edit on the edited line itself may take new hats.
+A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
+The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.
+A character no key names is left without a hat.
+The allocation is frozen while hat mode is on, so a hat does not move under the keys.
+
+## Hat mode
+
+`hats.take` starts it, from ⌃⌘H on a Mac or from command search anywhere.
+It records the window's keys (`window.infinitary.keyboard.record`), so no key reaches the control under it and focus does not move, and it stops recording when the mode ends.
+
+1. Type the character a grey hat sits over.
+   On a layout without Latin letters a letter is the physical key's, as for every key (`docs/keyboard.md`), and a symbol typed with Option or AltGr names the hat over that symbol (`hatKeyOf`).
+   For a coloured hat, first hold ⇧ with the colour's letter (`HAT_COLOR_KEYS`), then for a shaped hat ⇧ with the shape's letter (`HAT_SHAPE_KEYS`), then the character.
+   The two letter sets never share a letter, and the legend under the status line names each colour and shape that is on.
+2. Hold ⌃ with an action's letter first to change what the hat does (`HAT_ACTION_KEYS`): the default takes the word, ⌃C copies it, ⌃B brings it into the message box that had focus, ⌃P points at it, ⌃O follows it by clicking its link or button, ⌃X chucks it and ⌃G changes it.
+3. Backspace takes back a key and Escape leaves.
+
+Chuck, change and bring write, so they work only in a message box (`data-composer-field`) that can be edited, and refuse in words in any other field, in a read-only or disabled box, in read-only text, or when the word is no longer where its hat was drawn (`runHatAction`).
+The writes go through the message box's own edit (`editMessageBox`), so undo and the field's draft see them as typing.
+Copy uses the clipboard helper and says so in the status line when the write is refused.
+A hat with no match, or an action that cannot run, says so in the status line and keeps nothing selected.
+Take and point both select the word, so they read alike.
+
+## Hat colors
+
+The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/colors.css`, one for grey and one for each of VS Code's nine colours, in the dark and the light theme.
+
+## Tests
+
+`src/shared/hats.test.ts` holds the model and the key resolution.
+`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
+`src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
+`src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
+`tests/browser/hats-scan.test.ts` scans a real layout: clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
+`tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
+A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
+A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
+A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.
+`tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
+It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

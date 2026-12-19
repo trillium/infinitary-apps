@@ -25,6 +25,17 @@
   --hot-glow: rgba(255, 148, 66, 0.35);
   --warn: #ffa257; /* attention, pace behind — ember */
   --warn-dim: rgba(255, 162, 87, 0.14);
+  /* Cursorless hats (docs/hats.md): one colour per hat colour, apart from the two chromatic families above because a hat is told from its neighbours by hue alone. */
+  --hat-default: #9aa3b5;
+  --hat-blue: #4f8cff;
+  --hat-green: #3fb950;
+  --hat-red: #f2564b;
+  --hat-pink: #e873c0;
+  --hat-yellow: #e6b422;
+  --hat-userColor1: #7a5cff;
+  --hat-userColor2: #1fb8b0;
+  --hat-userColor3: #ff8a3d;
+  --hat-userColor4: #c0a07a;
   --danger: #ff6b52; /* lava — errors, exhausted quota (hot family, redder) */
   --danger-dim: rgba(255, 107, 82, 0.12);
   --captain: #b99aff; /* violet — the captain's own activity */
@@ -68,6 +79,16 @@
   --on-accent: #05070d;
   --ok: #0e8fd0;
   --ok-dim: rgba(14, 143, 208, 0.1);
+  --hat-default: #5d6677;
+  --hat-blue: #1f5fd6;
+  --hat-green: #1f8a35;
+  --hat-red: #cf2f25;
+  --hat-pink: #c2379a;
+  --hat-yellow: #a87d00;
+  --hat-userColor1: #5638d6;
+  --hat-userColor2: #0c8a84;
+  --hat-userColor3: #c25d12;
+  --hat-userColor4: #8a6b45;
   --hot: #d97a1f;
   --hot-dim: rgba(217, 122, 31, 0.12);
   --hot-glow: rgba(217, 122, 31, 0.28);

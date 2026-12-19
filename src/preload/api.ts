@@ -487,9 +487,11 @@ export function createApi(
       snooze: (cardId, request) => invoke("inf:cards:snooze", cardId, request),
       close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
-        value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
+        readableRequest("inf:cards:note-done", () =>
+          value
+            ? invoke("inf:cards:note-done", cardId, submission, value)
+            : invoke("inf:cards:note-done", cardId, submission),
+        ),
       onCards: (listener) => subscribe("inf:cards", listener),
       seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
@@ -648,6 +650,11 @@ export function createApi(
         readableRequest("inf:settings:dictation:set", () =>
           invoke("inf:settings:dictation:set", setting),
         ),
+      onHats: (listener) => subscribe("inf:settings:hats", listener),
+      getHats: () =>
+        readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
+      setHats: (setting) =>
+        readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

@@ -10,6 +10,8 @@ import {
   ANDROID_SYSTEM,
   ANSWER_PAGE_CHANGE,
   ANSWER_PAGE_UNREAD,
+  ASK_ON_REFUSAL_CHANGE,
+  ASK_ON_REFUSAL_UNREAD,
   CARD_VIEW,
   CHOICE_LEAVES_AT_ONCE,
   CLIENT_PROJECT_CHANGE,
@@ -201,6 +203,8 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, MCP_OWN_APP_TOKEN_HOST) ? [] : ["signInTokenHost"]),
     // X's credits line, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
+    // A service's switch for the press card, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ASK_ON_REFUSAL_CHANGE) ? [] : [ASK_ON_REFUSAL_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.
     ...(listsChange(hello.changes, ANDROID_SYSTEM) ? [] : ["androidSystem"]),
     // A switch's policy reason, which an older view's strict device list cannot read.

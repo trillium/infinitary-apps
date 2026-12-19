@@ -99,7 +99,7 @@ The captain's typed words carry their click's authority (`src/shared/wordsAuthor
   No typed value goes through the first mate, and a device's joining link shows only in Settings > Devices.
 - An act in `WORDS_DANGER` that is destructive or permanent first returns host-written readback words, taken from the line's own offer, and an id; it runs only on a later call citing a typed message newer than the readback.
 - Each act is one operation and one Activity line, "On your words (“...”, from the window on MacBook): ...", keeping the words, the ask id, the screen, only the values that changed and the reverse value.
-  An arrival counts for the captain's message as any applied `app_change` does once a window opened it (`fileOnWords`, `src/core/orchestrator/arriveOnWords.ts`); one no window took, or that may have opened, counts nothing.
+  An arrival counts for the captain's message as any applied `app_change` does once a window opened it (`fileOnWords`, `src/core/orchestrator/arriveOnWords.ts`); when no window took it, the card filed in its place counts as a card, and one that may have opened counts nothing.
   `undo` reads the latest such act from its saved operation, restores the value it replaced when the line has a `reverse`, and refuses when the action it names is not the latest.
   A refusal by the channel reads as "Nothing changed" and records no undo.
 - The consent and destructive buttons that `ACTION_EXCEPTIONS` used to excuse are `yours` lines in [`src/shared/wordsSettingsActions.ts`](../src/shared/wordsSettingsActions.ts), each the button's own request: its value is `{ args: [...] }`, the channel's own argument list, so a line never accepts what the button would not.

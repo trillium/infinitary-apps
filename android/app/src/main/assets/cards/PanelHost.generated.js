@@ -6626,10 +6626,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
-    "device-address-change": [
-      "consent",
-      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
-    ],
     "device-home-at-cancel": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
@@ -6690,15 +6686,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "destructive",
       "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
     ],
-    "home-move-start": [
-      "destructive",
-      "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
-    ],
     "home-move-start-here": [
-      "destructive",
-      "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
-    ],
-    "keep-home-choose": [
       "destructive",
       "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
     ],
@@ -6715,10 +6703,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
     ],
     "kept-files-remove": [
-      "destructive",
-      "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
-    ],
-    "kept-job-forget-now": [
       "destructive",
       "Cannot be undone, or moves or ends running work; the captain's click or typed words only"
     ],

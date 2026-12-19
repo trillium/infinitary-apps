@@ -142,6 +142,9 @@ extension EnvironmentValues {
         guard view.window != nil else { return }
         if light == self.light {
             guard view !== self.view || box != self.box else { return }
+            // The lit words tell where they stand again each time their view is updated, so someone who has scrolled them
+            // away since is left there too: on an iPhone, a thread dragged away from the message being read went back to it.
+            follows = follows && (Date() < arrives || shows)
         } else {
             follows = self.light == nil || Date() < arrives || shows
         }

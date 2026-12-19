@@ -272,7 +272,8 @@ extension PhoneJourney {
 
     /// The same ask for a whole thread, longer than the screen, read from its title: the title over it is lit and the
     /// thread stays at its foot; the first message is brought in from there, and the last once the reading reaches it.
-    /// The card's face behind the thread stands where it was left when the card is turned back.
+    /// Someone who scrolls away between them is left there. The card's face behind the thread stands where it was left
+    /// when the card is turned back.
     private func verifyThreadLight(cue: XCUIElement, back: XCUIElement) async throws {
         let survey = try await home("thread-survey")
         let count = try XCTUnwrap(survey["count"] as? Int)
@@ -308,7 +309,17 @@ extension PhoneJourney {
         XCTAssertTrue(opens(first), "It is brought into view from the thread's foot: \(first.frame) in \(thread.frame)")
         XCTAssertFalse(opens(last), "The last message is off the screen: \(last.frame) in \(thread.frame)")
         picture("card-reading-thread-first")
-        for _ in 0..<(2 * (count - 1)) { tapOnPhone(forward) }
+        // Someone who scrolls the message away is left there as the reading goes on to the next writer, and back at it the
+        // reading is followed again.
+        thread.swipeUp(); waitForSteadyTarget(first)
+        XCTAssertFalse(opens(first), "The swipe took the message out of view: \(first.frame) in \(thread.frame)")
+        let place = first.frame.minY
+        tapOnPhone(forward)
+        XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in abs(first.frame.minY - place) > 1 }, object: nil, for: 1.5),
+                      "A reading scrolled away from leaves the thread where it is: \(first.frame.minY), was \(place)")
+        for _ in 0..<4 where !opens(first) { thread.swipeDown(); waitForSteadyTarget(first) }
+        XCTAssertTrue(opens(first), "The swipe back shows the message: \(first.frame) in \(thread.frame)")
+        for _ in 0..<(2 * (count - 1) - 1) { tapOnPhone(forward) }
         waitForLight(last, over: paper, "The thread's last message is lit")
         waitForSteadyTarget(last)
         XCTAssertTrue(opens(last), "The thread is followed from message to message: \(last.frame) in \(thread.frame)")

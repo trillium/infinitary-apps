@@ -54,6 +54,7 @@ const FONT_ROW_PREFIX = "font-";
 // A null family has no individually named places; the section owns any arrivals.
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
+  "cursorless-": null,
   "image-generation-": null,
   "policy-": null,
   "runbook-": null,
@@ -260,6 +261,14 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "keyboard-reminders", title: m.settingsKeyboardReminders },
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
+  { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
+  {
+    section: "keyboard",
+    item: "cursorless-show-on-start",
+    title: m.settingsKeyboardCursorlessShowOnStart,
+  },
+  { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
+  { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
     section: "keyboard",

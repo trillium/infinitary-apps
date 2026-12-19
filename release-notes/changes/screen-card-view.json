@@ -9,7 +9,7 @@
       "picture": {
         "dark": "screen-card-view-dark.webp",
         "light": "screen-card-view-light.webp",
-        "alt": "Connected services in Settings, with the switch Let programs see and guide your screens turned on above a connected program's ticks"
+        "alt": "Connected services in Settings, with the switch Let programs see and guide your screens turned on above a connected program"
       },
       "docsSite": [
         "integrations"

@@ -1763,8 +1763,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       );
       return result;
     }
-    // A change asked of a paired Mac's window, by the first mate or a panel
-    // pressed there, waits on that connection, so
+    // A change asked of a paired Mac's window, by the first mate, a panel
+    // pressed there or a connected program's `zoom`, waits on that connection, so
     // it holds only that window's other changes, never this computer's.
     const window =
       actor?.kind === "firstmate" || actor?.kind === "captain" ? actor.window : undefined;

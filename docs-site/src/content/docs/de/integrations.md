@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "9412882654871089"
+    "52cf9f08909dbc6c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -390,6 +390,10 @@ Programme, die sich unter demselben Namen verbinden, teilen dessen Häkchen, als
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
 Es kann auch nach den Bildschirmen eines Computers oder Telefons mit dessen Namen fragen und, wenn es Karten lesen darf, nach der ganzen Karte vorn, in einer einzigen Anfrage.
+Es kann außerdem alles im Fenster von Infinitary auf einem deiner Computer größer oder kleiner machen, auch die Wörter der Karten, so wie **Größe** unter Einstellungen, Erscheinungsbild, damit du ihm sagen kannst, dass die Wörter zu klein zum Lesen sind.
+Es nennt den Computer und verlangt 80, 90, 100, 110, 125 oder 150 % oder eine Stufe größer oder kleiner.
+**Let programs zoom your windows** unter **Verbundene Dienste** hält jedes Programm davon ab; es ist an, bis du es ausschaltest.
+Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Programm sie.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
 Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
 Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.

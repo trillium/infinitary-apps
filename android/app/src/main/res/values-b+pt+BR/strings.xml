@@ -5369,7 +5369,7 @@
     <string name="settingsConnectorAbilityNotes">Deixar notas na caixa de entrada</string>
     <string name="settingsConnectorAbilityRead">Ler seus cartões, tarefas e conversa</string>
     <string name="settingsConnectorAbilityRun">Iniciar, parar e enfileirar tarefas</string>
-    <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra e trazer um para a frente</string>
+    <string name="settingsConnectorAbilityScreens">Ver qual cartão cada tela mostra, trazer um para a frente e ampliar ou reduzir uma janela</string>
     <string name="settingsConnectorAbilityTalk">Falar com seu imediato e sua tripulação</string>
     <string name="settingsConnectorAnswerBase">Endereço público que chega a este computador, se houver</string>
     <string name="settingsConnectorAnswerCopied">Link copiado</string>

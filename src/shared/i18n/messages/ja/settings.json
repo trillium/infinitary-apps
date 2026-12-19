@@ -359,7 +359,7 @@
   "settingsConnectorAbilityNotes": "受信箱にメモを残す",
   "settingsConnectorAbilityRead": "カード、タスク、会話を読む",
   "settingsConnectorAbilityRun": "タスクを開始、停止、キュー登録する",
-  "settingsConnectorAbilityScreens": "各画面に表示中のカードを確認し、カードを前面に出す",
+  "settingsConnectorAbilityScreens": "各画面に表示中のカードを確認し、カードを前面に出し、ウィンドウを拡大・縮小する",
   "settingsConnectorAbilityTalk": "ファーストメイトやクルーと話す",
   "settingsConnectorAnswerBase": "このコンピューターに届く公開アドレス（ある場合）",
   "settingsConnectorAnswerCopied": "リンクをコピーしました",

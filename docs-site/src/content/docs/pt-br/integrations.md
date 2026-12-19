@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "ce2c8d9905d440f0"
+    "aaa19d657103e7eb"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -379,7 +379,7 @@ O Infinitary também pergunta em um cartão quando um botão é recusado a um pr
 Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
 Cada programa também tem um interruptor **Permitir tudo**. Ligado, cada capacidade e consentimento conta como permitido, inclusive os tipos adicionados depois, e as marcas avulsas aparecem cobertas; desligado, suas próprias marcas voltam a valer como você as deixou. Cada mudança que você ou um programa administrador fizer numa capacidade, num consentimento ou no interruptor deixa uma linha em Atividade com o nome do programa e o que mudou.
 Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
-Um programa com a caixa **Ver e guiar o cartão que cada tela mostra** marcada lê qual cartão está na frente em cada tela, traz um para a frente e lê como cada janela, iPhone e iPad mostra o seu cartão: se está maximizado, até onde foi rolado e qual imagem está aberta. Ele também pode ajustar o mesmo: maximizar ou restaurar um cartão, rolá-lo até um ponto e abrir ou fechar uma das imagens dele. Um cartão que ele maximizou volta ao seu próprio tamanho quando outro cartão aparece.
+Um programa com a caixa **Ver e guiar o cartão que cada tela mostra e ampliar ou reduzir uma janela** marcada lê qual cartão está na frente em cada tela, traz um para a frente e lê como cada janela, iPhone e iPad mostra o seu cartão: se está maximizado, até onde foi rolado e qual imagem está aberta. Ele também pode ajustar o mesmo: maximizar ou restaurar um cartão, rolá-lo até um ponto e abrir ou fechar uma das imagens dele. Um cartão que ele maximizou volta ao seu próprio tamanho quando outro cartão aparece.
 **Let programs see and guide your screens**, no topo de **Serviços conectados**, fica ativado até você desativar. Desativado, nenhum programa lê suas telas nem as guia desta forma, seja qual for a caixa marcada. Um programa com a caixa **Executar os comandos do Infinitary nas suas telas** marcada continua executando esses comandos, como ir para um cartão ou maximizá-lo.
 **Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
 Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.

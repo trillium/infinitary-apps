@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "52cf9f08909dbc6c"
+    "efae6de497a6cf38"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -395,6 +395,9 @@ Ele nomeia o computador e pede 80, 90, 100, 110, 125 ou 150%, ou um passo maior 
 **Let programs zoom your windows**, em **Serviços conectados**, impede qualquer programa de fazer isso; fica ligado até você desligar.
 Um iPhone ou iPad mantém o próprio Tamanho do Texto, então nenhum programa o muda.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
+Um programa com permissão para ver suas telas e ler seus cartões também pode tirar uma imagem de uma janela exatamente como ela aparece agora, neste computador ou em uma janela vinculada de um Mac.
+O programa olha a imagem ele mesmo ou a envia com as palavras dele para o seu imediato ou para o tripulante de uma tarefa.
+Um iPhone ou iPad ainda não consegue tirar uma.
 Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
 Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.
 

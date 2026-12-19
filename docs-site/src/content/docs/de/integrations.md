@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "52cf9f08909dbc6c"
+    "efae6de497a6cf38"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -395,6 +395,9 @@ Es nennt den Computer und verlangt 80, 90, 100, 110, 125 oder 150 % oder eine St
 **Let programs zoom your windows** unter **Verbundene Dienste** hält jedes Programm davon ab; es ist an, bis du es ausschaltest.
 Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Programm sie.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
+Ein Programm, das deine Bildschirme sehen und deine Karten lesen darf, kann außerdem ein Bild eines Fensters aufnehmen, genau so, wie es gerade aussieht, auf diesem Computer oder in einem verknüpften Mac-Fenster.
+Das Programm sieht sich das Bild selbst an oder schickt es mit seinen Worten an deinen ersten Offizier oder an das Crewmitglied einer Aufgabe.
+Ein iPhone oder iPad kann noch keines aufnehmen.
 Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
 Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.
 

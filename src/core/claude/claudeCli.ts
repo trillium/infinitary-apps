@@ -4,7 +4,11 @@ import { createRequire } from "node:module";
 import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { withoutAwsEnvironment } from "@shared/awsEnvironment";
-import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/claudeClient";
+import {
+  CLAUDE_CLIENT_MISSING_TEXT,
+  claudeClientOutdatedText,
+  claudeClientUnrunnableText,
+} from "@shared/claudeClient";
 import { settingFrom } from "@shared/envSettings";
 import { returnsToLoopback } from "@shared/signIns";
 import { hostEnv, loginPathCapture } from "../hostEnv";
@@ -350,18 +354,41 @@ function readSdkManifestVersion(): string | undefined {
   }
 }
 
-export type ReadClientVersion = (executable: string) => Promise<string | undefined>;
+/** The file is marked executable but the system refuses to start it (a text placeholder an interrupted update left, a bad interpreter). */
+export type UnrunnableClient = { unrunnable: string };
+
+export type ReadClientVersion = (
+  executable: string,
+) => Promise<string | undefined | UnrunnableClient>;
+
+/**
+ * Only an error from the system's own refusal to start the file counts as
+ * unrunnable; a client that starts and exits non-zero or times out still
+ * reads as "no version" and stays ready (see `checkClaudeClient`).
+ */
+const UNRUNNABLE_CODES = new Set(["ENOEXEC", "EACCES", "ENOENT", "ENOTDIR", "EISDIR"]);
 
 export const readClaudeClientVersion: ReadClientVersion = (executable) =>
   new Promise((resolve) => {
-    execFile(
-      executable,
-      ["--version"],
-      { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
-      (error, stdout) => {
-        resolve(error ? undefined : parseClaudeVersion(String(stdout)));
-      },
-    );
+    const settle = (error: unknown, stdout = ""): void => {
+      const code = (error as NodeJS.ErrnoException | null)?.code;
+      if (typeof code === "string" && UNRUNNABLE_CODES.has(code)) {
+        resolve({ unrunnable: code });
+        return;
+      }
+      resolve(error ? undefined : parseClaudeVersion(stdout));
+    };
+    // Node throws ENOEXEC from execFile itself instead of calling back, so a placeholder file must be caught here.
+    try {
+      execFile(
+        executable,
+        ["--version"],
+        { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
+        (error, stdout) => settle(error, String(stdout)),
+      );
+    } catch (error) {
+      settle(error);
+    }
   });
 
 /**
@@ -374,11 +401,19 @@ export async function claudeClientVersion(
   executable: string,
   read: ReadClientVersion = readClaudeClientVersion,
 ): Promise<string | undefined> {
+  const version = await readCachedVersion(executable, read);
+  return typeof version === "string" ? version : undefined;
+}
+
+async function readCachedVersion(
+  executable: string,
+  read: ReadClientVersion,
+): Promise<string | undefined | UnrunnableClient> {
   const key = fileIdentity(executable);
   const cached = versionCache.get(executable);
   if (cached && cached.key === key) return cached.version;
   const version = await read(executable);
-  if (version !== undefined) versionCache.set(executable, { key, version });
+  if (typeof version === "string") versionCache.set(executable, { key, version });
   return version;
 }
 
@@ -394,6 +429,7 @@ function fileIdentity(path: string): string {
 export type ClaudeClientCheck =
   | { state: "ready"; executable: string; version?: string }
   | { state: "missing" }
+  | { state: "unrunnable"; executable: string }
   | { state: "outdated"; executable: string; version: string; floor: string };
 
 export type CheckClaudeClientOptions = ResolveClaudeOptions & {
@@ -418,7 +454,9 @@ export async function checkClaudeClient(
       ? await primeClaudeExecutable(env)
       : resolveClaudeExecutable(env, { homes: options.homes });
   if (executable === undefined) return { state: "missing" };
-  const version = await claudeClientVersion(executable, options.read);
+  const read = await readCachedVersion(executable, options.read ?? readClaudeClientVersion);
+  if (typeof read === "object") return { state: "unrunnable", executable };
+  const version = read;
   const floor = options.floor ?? claudeClientFloor();
   if (version !== undefined && floor !== undefined && compareVersions(version, floor) < 0) {
     return { state: "outdated", executable, version, floor };
@@ -430,7 +468,7 @@ export async function checkClaudeClient(
 export function claudeClientIssueReason(
   check: ClaudeClientCheck,
 ): "client_missing" | "client_outdated" | undefined {
-  if (check.state === "missing") return "client_missing";
+  if (check.state === "missing" || check.state === "unrunnable") return "client_missing";
   if (check.state === "outdated") return "client_outdated";
   return undefined;
 }
@@ -438,6 +476,7 @@ export function claudeClientIssueReason(
 /** The one sentence a surface shows for a check that cannot serve. */
 export function claudeClientIssueText(check: ClaudeClientCheck): string | undefined {
   if (check.state === "missing") return CLAUDE_CLIENT_MISSING_TEXT;
+  if (check.state === "unrunnable") return claudeClientUnrunnableText(check.executable);
   if (check.state === "outdated") return claudeClientOutdatedText(check.version, check.floor);
   return undefined;
 }

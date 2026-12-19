@@ -9,7 +9,11 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/claudeClient";
+import {
+  CLAUDE_CLIENT_MISSING_TEXT,
+  claudeClientOutdatedText,
+  claudeClientUnrunnableText,
+} from "@shared/claudeClient";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { configureSettingsPath, resetLoginPathForTests } from "../hostEnv";
@@ -17,6 +21,7 @@ import { writeLoginShellStub } from "../loginShellStub";
 import {
   checkClaudeClient,
   claudeClientFloor,
+  claudeClientIssueReason,
   claudeClientIssueText,
   claudeEnvFor,
   compareVersions,
@@ -328,6 +333,22 @@ describe("checkClaudeClient", () => {
     expect(claudeClientIssueText(check)).toBe(claudeClientOutdatedText("2.1.100", "2.1.234"));
     expect(claudeClientIssueText(check)).toContain("2.1.100");
     expect(claudeClientIssueText(check)).toContain("2.1.234");
+  });
+
+  it("is unrunnable for an executable text placeholder with no shebang (an interrupted update), never a raw spawn error", async () => {
+    const home = tree();
+    const executable = join(home, ".local", "bin", "claude");
+    mkdirSync(join(executable, ".."), { recursive: true });
+    writeFileSync(executable, "This file is replaced by the installer.\n");
+    chmodSync(executable, 0o755);
+    const check = await checkClaudeClient(hermetic(home), {
+      homes: [join(home, ".local", "bin")],
+      floor: "2.1.234",
+    });
+    expect(check).toEqual({ state: "unrunnable", executable });
+    expect(claudeClientIssueReason(check)).toBe("client_missing");
+    expect(claudeClientIssueText(check)).toBe(claudeClientUnrunnableText(executable));
+    expect(claudeClientIssueText(check)).not.toContain("ENOEXEC");
   });
 
   it("takes a client that reports no version as ready: the floor guards known drift, it does not refuse", async () => {

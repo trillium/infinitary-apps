@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "unrunnable-claude-file",
+      "kind": "fix",
+      "area": "accounts",
+      "title": "A Claude Code file that cannot run is now named plainly",
+      "body": "When the Claude Code file on your computer cannot start, for example after an update was cut short and left a placeholder, the Claude account now says Claude Code at that location can't run and to reinstall it or run \"claude update\". Before, starting a task failed with a raw \"spawn ENOEXEC\" message.",
+      "noPicture": "The change is one sentence on the existing Claude account row, shown only on a computer whose Claude Code file is broken.",
+      "noDocsSite": "No docs site page describes the Claude Code check's wording.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

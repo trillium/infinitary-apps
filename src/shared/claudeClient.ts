@@ -27,6 +27,10 @@ export function isClientIssueReason(reason: string | undefined): boolean {
 
 export const CLAUDE_CLIENT_MISSING_TEXT = `Claude Code isn't installed on ${HERE.this}. Install it to use Claude here.`;
 
+export function claudeClientUnrunnableText(executable: string): string {
+  return `Claude Code at ${executable} can't run, so it can't be used. Reinstall it or run "claude update".`;
+}
+
 export function claudeClientOutdatedText(version: string, floor: string): string {
   return `Claude Code ${version} is installed; ${floor} or newer is needed. Run "claude update".`;
 }

@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "c8a11ac84fcfb0d9"
+    "f74cad560019cd2c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -467,7 +467,7 @@ Infinitary te demande aussi sur une carte quand un bouton est refusé à un prog
 Chaque programme a un interrupteur, **Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit**, dans Réglages, Intégrations. Il est activé jusqu'à ce que tu le désactives ; désactivé, un bouton refusé ne demande rien et reste là pour ton propre clic.
 Chaque programme a aussi un interrupteur **Tout autoriser**. Activé, chaque capacité et chaque consentement compte comme autorisé, y compris les types ajoutés plus tard, et les cases isolées apparaissent couvertes ; désactivé, vos propres cases comptent de nouveau comme vous les avez laissées. Chaque changement que vous ou un programme administrateur faites à une capacité, un consentement ou l’interrupteur laisse une ligne dans Activité, avec le nom du programme et ce qui a changé.
 Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
-Un programme dont la case **Voir et guider la carte affichée sur chaque écran** est cochée lit quelle carte est au premier plan sur chaque écran, en met une au premier plan et lit comment chaque fenêtre, iPhone et iPad affiche sa carte : si elle est agrandie, jusqu'où elle a défilé et quelle image est ouverte. Il peut aussi régler tout cela : agrandir ou rétablir une carte, la faire défiler jusqu'à un endroit, et ouvrir ou fermer l'une de ses images. Une carte qu'il a agrandie reprend ta propre taille dès qu'une autre carte s'affiche.
+Un programme dont la case **Voir et guider la carte affichée sur chaque écran, prendre des images de vos fenêtres et agrandir ou réduire une fenêtre** est cochée lit quelle carte est au premier plan sur chaque écran, en met une au premier plan et lit comment chaque fenêtre, iPhone et iPad affiche sa carte : si elle est agrandie, jusqu'où elle a défilé et quelle image est ouverte. Il peut aussi régler tout cela : agrandir ou rétablir une carte, la faire défiler jusqu'à un endroit, et ouvrir ou fermer l'une de ses images. Une carte qu'il a agrandie reprend ta propre taille dès qu'une autre carte s'affiche.
 **Let programs see and guide your screens**, en haut de **Services connectés**, est activé jusqu'à ce que tu le désactives. Désactivé, aucun programme ne lit tes écrans ni ne les guide de cette façon, quelles que soient ses cases cochées. Un programme dont la case **Exécuter les commandes d'Infinitary sur vos écrans** est cochée exécute toujours ces commandes, comme aller à une carte ou l'agrandir.
 **Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
 Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.

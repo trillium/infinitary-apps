@@ -84,6 +84,7 @@ The captain's ruling made it the first mate's judgment rather than a tier of the
 Its line names the three scopes and who reads each: everywhere (Everywhere, the first mate and every crewmate, for how work is done), captain (First mate only, for how the first mate runs the work, such as routing, merges and starts) and a project; a revise may move a direction's scope, and widening one to everywhere needs the captain's words cited with `from` (`docs/knowledge.md`, "Collections and who reads them").
 A direction is a setting like the rest, not a second store of its own: each change leaves the same feed line and operation, and `record_knowledge` refuses one (`docs/knowledge.md`, "Directions are the first mate's to keep").
 Sharing switches and purge run on the captain's cited words, and purge reads back first.
+So do the consent and destructive Settings buttons (`src/shared/wordsSettingsActions.ts`, `primitives/app-actions.md`, "Your words"): updating a computer, moving or keeping the first mate, removing kept files, and pausing, removing or reticking a connected program, with a readback first for each that cannot be undone; a program's own words never change a program, and a device's signed secret decision, the window's update hold and the two resets stay outside.
 Panels and plugins gain no change ability.
 `show-card` (`asked`) brings a card forward when the captain asks: `inf:cards:show` restores an open minimized card or shows a closed card read-only.
 The first mate reads its id from `tasks` by key; it has no action to minimize cards itself.

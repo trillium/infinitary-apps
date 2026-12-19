@@ -477,7 +477,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
             if (!answered) {
               // The card's own words name the computer and the effect.
               let says = action === "purge" ? PURGE_SAYS : "";
-              if (line.offer) {
+              if (line.says) {
+                says = line.says((value ?? {}) as Record<string, unknown>);
+              } else if (line.offer) {
                 const offer = await handoverOffer(
                   delegate.dispatch,
                   action,

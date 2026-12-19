@@ -49,6 +49,7 @@ import {
 } from "./integrations";
 import { type CoreInvokeChannel, invokeContract } from "./ipc";
 import { keptFilesLines } from "./keptFilesActions";
+import { wordsSettingsLines } from "./wordsSettingsActions";
 import type { KeptJobsView } from "./keptJobs";
 import {
   type KnowledgeDirectionChanged,
@@ -163,6 +164,13 @@ export type ActionLine = {
      */
     here: { platform: string; also?: unknown },
   ) => HandoverOffer;
+  /**
+   * What an act that cannot be undone says before it runs on the captain's
+   * words, from the value the first mate passed: the host reads it back and
+   * runs only on their later yes (`WORDS_DANGER`). A line with an `offer`
+   * reads back that card's words instead.
+   */
+  says?: (value: Record<string, unknown>) => string;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
   current: CoreInvokeChannel | "inf:keyboard:reminders" | null;
@@ -1041,6 +1049,7 @@ const actionLines = {
     "panels",
     "own-words",
     "Use personalize to remove a panel, only on the captain's own words.",
+    ["inf:plugins:remove"],
   ),
   "task-actions": guidance(
     "general",
@@ -1663,6 +1672,7 @@ const actionLines = {
   ...crewSimpleOnlyLines,
   ...keptFilesLines,
   ...settingsActs,
+  ...wordsSettingsLines,
 } as const satisfies Record<string, ActionLine>;
 export type ActionName = keyof typeof actionLines;
 

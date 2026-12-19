@@ -86,6 +86,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
+| [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 
 ## How it was checked
 

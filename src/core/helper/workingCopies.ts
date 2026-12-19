@@ -34,6 +34,7 @@ import {
   inheritWorktreeRemotes,
   renamedFrom,
   unpushedPast,
+  withWorktreeFiles,
 } from "../workspace/git";
 import { branchOfTask, defaultTaskBranch } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
@@ -368,8 +369,12 @@ export class WorkingCopies {
       "--get-regexp",
       "^(user|author|committer)\\.(name|email)$",
     ]).catch(() => "");
-    for (const key of new Set(saved.split("\n").filter(Boolean)))
-      await git(repoDir, ["config", "--local", "--unset-all", key]);
+    const keys = new Set(saved.split("\n").filter(Boolean));
+    if (!keys.size) return;
+    // Another task of this clone may be starting and marking its branch now.
+    await withWorktreeFiles(repoDir, async () => {
+      for (const key of keys) await git(repoDir, ["config", "--local", "--unset-all", key]);
+    });
   }
 
   /**

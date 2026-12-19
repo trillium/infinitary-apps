@@ -79,8 +79,13 @@ export async function git(
   return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
 }
 
-/** Canonical-common-directory queue for worktree operations and task remote writes. */
-async function withWorktreeFiles<T>(
+/**
+ * Canonical-common-directory queue for worktree operations and every app
+ * write of the repository's shared `.git/config`: git locks the file for each
+ * write and fails a second writer at once instead of waiting. Never call it
+ * from inside a queued `run`, which would wait on itself.
+ */
+export async function withWorktreeFiles<T>(
   repoDir: string,
   run: () => Promise<T>,
   options: NonNullable<Parameters<typeof git>[2]> = {},

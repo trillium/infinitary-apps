@@ -47,13 +47,14 @@ Edits work only in a message box (`data-composer-field`), through the box's own 
 Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
 The page never reads the clipboard itself, and drops what it was sent when the command ends.
 A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
-Flash and highlight draw over the words they name; a highlight is measured again with each scan, so it stays on its words as the page scrolls.
-The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour" and "drink" on two targets are refused in words before any text changes.
+Flash and highlight draw over the words they name; a highlight is measured again with each scan and as the page scrolls, and it is dropped when the text under it changed, so it never sits on other words.
+The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
 An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
 Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
 Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
 A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
-The engine keeps them for the phrase, and every command of the phrase measures the window's text again, so words dictated a moment ago are there for a command that names no hat.
+Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since, and is dropped when the typing reached its word.
+The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
 A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
 
 ## A command that opens a box
@@ -72,5 +73,5 @@ The captain's answer for this feature is that every button may be pressed this w
 ## Tests
 
 `src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
-`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, the phrase's hats, flash, highlight, snippets, hiding hats, and the cursor staying in a box a command opened.
-`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit and the toggles.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, and highlights that outlive a change of text.
+`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, the toggles, and a real window command, command search, that opens a box from the message.

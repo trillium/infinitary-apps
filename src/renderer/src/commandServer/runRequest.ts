@@ -1,8 +1,16 @@
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
-import { editorsOver, latestPlacement, placementAt, windowIde } from "../hats/hatAllocator";
+import type { TokenHat } from "../cursorless/lib-common/index";
+import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import {
+  editorsOver,
+  hatsCarriedToNow,
+  latestPlacement,
+  placementAt,
+  windowIde,
+} from "../hats/hatAllocator";
 import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
-import { actionNameOf, beginCommand, endCommand } from "../hats/windowEditor";
+import { actionNameOf, BoxEditor, beginCommand, endCommand } from "../hats/windowEditor";
 import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
@@ -35,8 +43,15 @@ export type RequestContext = {
   prePhrase: string | null;
 };
 
-/** The phrase-start signal whose hats the engine already holds. */
-let phraseNamed: string | null = null;
+/**
+ * The phrase the engine holds hats for: Talon's signal, the placement drawn
+ * when it began (null when hats were hidden) and how many times the hats have
+ * been named, which the engine reads as a new snapshot each time.
+ */
+let phraseHeld: { signal: string; placement: ReturnType<typeof latestPlacement> } | null = null;
+/** The version the engine saw last; it takes a new snapshot of the named hats when this changes. */
+let versionSeen: string | null = null;
+let versionsMade = 0;
 
 /** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */
 function measureEditors(): void {
@@ -55,53 +70,50 @@ function measureEditors(): void {
 }
 
 /**
- * The window's text as the engine will read it. The hats a command names are
- * the ones the overlay had drawn when the phrase began: the last placement
- * drawn at or before Talon's phrase-start signal, named to the engine by the
- * phrase's first command and kept by it for the rest of the phrase. Any other
- * command names the hats as they are now. Every command reads the window's
- * text measured again now, so words dictated a moment ago are there.
+ * The window's text as the engine will read it. The hats a phrase's command
+ * names are the ones the overlay had drawn when the phrase began: the last
+ * placement drawn at or before Talon's phrase-start signal, carried over what
+ * has been typed since, so a hat still names its own word. They are named
+ * again for each command, as a new snapshot, because the text may have changed
+ * since the last one. Any other command names the hats as they are now. Every
+ * command reads the window's text measured again now.
  */
 async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promise<void> {
   const phrase = wantsPhraseStart && signal !== null;
-  // The engine keeps the hats it holds when it first sees a new signal, so it sees it only after they are named.
-  setPrePhraseVersion(phraseNamed);
-  if (phrase && signal === phraseNamed) {
+  const view = hatsView();
+  let hats: readonly TokenHat[] = [];
+  if (phrase) {
+    if (phraseHeld?.signal !== signal) {
+      const placement = hatsActive(view) ? placementAt(Number(signal)) : null;
+      if (hatsActive(view) && !placement) throw new Error(WORDS.noHats);
+      phraseHeld = { signal, placement };
+    }
     measureEditors();
+    const { placement } = phraseHeld;
+    const boxes = windowIde.visibleTextEditors.filter((editor) => editor instanceof BoxEditor);
+    if (placement) hats = hatsCarriedToNow(placement, boxes);
+    // The engine keeps the hats it holds when it first sees a new version, so it sees it only after they are named.
+    setPrePhraseVersion(versionSeen);
+    await nameHats(hats.filter((hat) => hat.grapheme !== UNKNOWN));
+    versionsMade += 1;
+    versionSeen = `${signal}#${versionsMade}`;
+    setPrePhraseVersion(versionSeen);
     return;
   }
-  const view = hatsView();
+  setPrePhraseVersion(versionSeen);
   if (hatsActive(view)) {
-    let placement: ReturnType<typeof latestPlacement>;
-    if (phrase) {
-      placement = placementAt(Number(signal));
-      if (!placement) throw new Error(WORDS.noHats);
-      measureEditors();
-      windowIde.setNamedEditors(placement.editors);
-    } else {
-      // Hat mode freezes the hats a person is reading, so a spoken command names those.
-      if (view.taking === null) rescanHats();
-      placement = latestPlacement();
-      windowIde.setNamedEditors(null);
-      if (placement) windowIde.setEditors(placement.editors);
-    }
+    // Hat mode freezes the hats a person is reading, so a spoken command names those.
+    if (view.taking === null) rescanHats();
+    const placement = latestPlacement();
     if (placement) {
-      await nameHats(placement.hats.filter((hat) => hat.grapheme !== "[unk]"));
-      if (phrase) {
-        phraseNamed = signal;
-        setPrePhraseVersion(signal);
-      }
+      windowIde.setEditors(placement.editors);
+      await nameHats(placement.hats.filter((hat) => hat.grapheme !== UNKNOWN));
       return;
     }
   }
   // Hats hidden: scopes still work and a hat's name does not, as in VS Code.
   measureEditors();
-  windowIde.setNamedEditors(null);
   await nameHats([]);
-  if (phrase) {
-    phraseNamed = signal;
-    setPrePhraseVersion(signal);
-  }
 }
 
 /** Whether the command's first argument asks for the hats of the phrase's start. */

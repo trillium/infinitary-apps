@@ -1,5 +1,10 @@
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
-import { HatStability, type TextEditor, type TokenHat } from "../cursorless/lib-common/index";
+import {
+  HatStability,
+  Range,
+  type TextEditor,
+  type TokenHat,
+} from "../cursorless/lib-common/index";
 import { DisabledTalonSpokenForms } from "../cursorless/lib-engine/disabledComponents/DisabledTalonSpokenForms";
 import {
   TokenGraphemeSplitter,
@@ -89,6 +94,36 @@ function carried(before: Kept, text: string): Map<number, number> {
 /** The text of each box when its hats were last allocated, to find where an edit has since been. */
 let boxTexts = new Map<string, string>();
 
+/** What changed between two texts of one box: the unchanged start and end, and how much the length moved. */
+function differenceOf(before: string, now: string) {
+  let prefix = 0;
+  while (prefix < before.length && prefix < now.length && before[prefix] === now[prefix])
+    prefix += 1;
+  let suffix = 0;
+  while (
+    suffix < before.length - prefix &&
+    suffix < now.length - prefix &&
+    before[before.length - 1 - suffix] === now[now.length - 1 - suffix]
+  )
+    suffix += 1;
+  return { prefix, suffix, shift: now.length - before.length, beforeLength: before.length };
+}
+
+/**
+ * Where a hat's word is in the box's text of now, given the text it had when
+ * the hat was placed; null when the edit reached the word. A word that ends
+ * where the change begins stays: a word that grew has other offsets and
+ * matches no old hat.
+ */
+function carriedOffsets(
+  offsets: { start: number; end: number },
+  change: ReturnType<typeof differenceOf>,
+): { start: number; end: number } | null {
+  if (offsets.end <= change.prefix) return offsets;
+  if (offsets.start < change.beforeLength - change.suffix) return null;
+  return { start: offsets.start + change.shift, end: offsets.end + change.shift };
+}
+
 /** The old hats of a box whose text changed, moved by the edit; a word the edit reached loses its hat. */
 function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): readonly TokenHat[] {
   let hats = old;
@@ -97,27 +132,52 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
     const now = box.document.text;
     boxTexts.set(box.id, now);
     if (before === undefined || before === now) continue;
-    let prefix = 0;
-    while (prefix < before.length && prefix < now.length && before[prefix] === now[prefix])
-      prefix += 1;
-    let suffix = 0;
-    while (
-      suffix < before.length - prefix &&
-      suffix < now.length - prefix &&
-      before[before.length - 1 - suffix] === now[now.length - 1 - suffix]
-    )
-      suffix += 1;
-    const shift = now.length - before.length;
+    const change = differenceOf(before, now);
     hats = hats.flatMap((hat) => {
       if (hat.token.editor.id !== box.id) return [hat];
-      const { start, end } = hat.token.offsets;
-      if (end < prefix) return [hat];
-      if (start < before.length - suffix) return [];
-      const offsets = { start: start + shift, end: end + shift };
-      return [{ ...hat, token: { ...hat.token, offsets } }];
+      const offsets = carriedOffsets(hat.token.offsets, change);
+      return offsets ? [{ ...hat, token: { ...hat.token, offsets } }] : [];
     });
   }
   return hats;
+}
+
+/**
+ * A placement's hats as the window's text reads now: a hat in a message box
+ * moves with the box's text since the placement was drawn, onto the box's
+ * editor of now, and a hat whose word the change reached is dropped. Page hats
+ * stay as they are; their editor refuses a word that moved.
+ */
+export function hatsCarriedToNow(
+  placement: Placement,
+  boxes: readonly BoxEditor[],
+): readonly TokenHat[] {
+  const byId = new Map(boxes.map((box) => [box.id, box]));
+  return placement.hats.flatMap((hat) => {
+    const old = hat.token.editor;
+    if (!(old instanceof BoxEditor)) return [hat];
+    const box = byId.get(old.id);
+    const before = placement.texts.get(old.id);
+    if (!box || before === undefined) return [];
+    const offsets = carriedOffsets(hat.token.offsets, differenceOf(before, box.document.text));
+    if (!offsets) return [];
+    const start = box.document.positionAt(offsets.start);
+    const end = box.document.positionAt(offsets.end);
+    const inWord = hat.hatRange.start.character - hat.token.range.start.character;
+    const width = hat.hatRange.end.character - hat.hatRange.start.character;
+    return [
+      {
+        ...hat,
+        token: { ...hat.token, editor: box, offsets, range: new Range(start, end) },
+        hatRange: new Range(
+          start.line,
+          start.character + inWord,
+          start.line,
+          start.character + inWord + width,
+        ),
+      },
+    ];
+  });
 }
 
 function slotFor(line: HatLine, round: Set<object>): number {
@@ -207,7 +267,12 @@ function goLive(editors: WindowEditors): void {
   for (const box of editors.boxes) box.goLive();
 }
 
-type Placement = { editors: WindowEditors; hats: readonly TokenHat[] };
+type Placement = {
+  editors: WindowEditors;
+  hats: readonly TokenHat[];
+  /** Each box's text when the placement was drawn, which its hats' offsets are in. */
+  texts: ReadonlyMap<string, string>;
+};
 
 /** The editors and hats the last allocation made, which a spoken command names (`latestPlacement`). */
 let latest: Placement | null = null;
@@ -253,7 +318,10 @@ export function allocateOver(
   }
   const editors = editorsOf(lines, at);
   windowIde.setEditors(editors);
-  const visible = windowIde.visibleTextEditors;
+  // A box that holds text and shows none of it is an editor a command can write in, with no hats.
+  const visible = windowIde.visibleTextEditors.filter(
+    (editor) => !(editor instanceof BoxEditor && editor.hidden),
+  );
   previous = allocateHats({
     ide: windowIde,
     tokenGraphemeSplitter: splitter,
@@ -265,7 +333,11 @@ export function allocateOver(
     visibleTextEditors: visible,
   });
   goLive(editors);
-  remember({ editors, hats: previous });
+  remember({
+    editors,
+    hats: previous,
+    texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
+  });
   redrawHighlights();
   return previous;
 }

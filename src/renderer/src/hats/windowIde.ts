@@ -10,10 +10,11 @@ import {
   type TextEditor,
 } from "../cursorless/lib-common/index";
 import {
-  type BoxEditor,
+  BoxEditor,
   isTextBox,
   NOT_IN_WINDOW,
   noteBoxOpened,
+  returnCursorToStart,
   WindowEditor,
 } from "./windowEditor";
 import { clearHighlight, flash, highlight } from "./windowFlash";
@@ -89,11 +90,6 @@ export class WindowIde extends FakeIDE {
     this.editors = editors;
   }
 
-  /** The editors of the hats a phrase named, kept apart from the editors the window shows now. */
-  setNamedEditors(editors: WindowEditors | null): void {
-    this.named = editors ? [...(editors.page ? [editors.page] : []), ...editors.boxes] : [];
-  }
-
   setCommandRunner(runner: CommandRunner): void {
     this.runner = runner;
   }
@@ -104,7 +100,8 @@ export class WindowIde extends FakeIDE {
   }
 
   getEditableTextEditor(editor: TextEditor): EditableTextEditor {
-    if (this.visibleTextEditors.includes(editor) || this.named.includes(editor))
+    // Any editor the window made: an older one refuses text that moved, in words, by itself.
+    if (editor instanceof WindowEditor || editor instanceof BoxEditor)
       return editor as EditableTextEditor;
     throw new Error(NOT_IN_WINDOW("That editor"));
   }
@@ -119,7 +116,13 @@ export class WindowIde extends FakeIDE {
     ranges: GeneralizedRange[],
   ): Promise<void> {
     if (ranges.length === 0) clearHighlight(id ?? "", editor.id);
-    else highlight(id ?? "", editor.id, () => ranges.flatMap((range) => rectsOf(editor, range)));
+    else {
+      const said = editor instanceof BoxEditor ? editor.document.text : null;
+      highlight(id ?? "", editor.id, () =>
+        // Words the text no longer holds where the range named them are not highlighted.
+        editorSays(editor, said) ? ranges.flatMap((range) => rectsOf(editor, range)) : [],
+      );
+    }
   }
 
   /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
@@ -132,8 +135,14 @@ export class WindowIde extends FakeIDE {
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));
     const after = document.activeElement;
     if (after && after !== before && isTextBox(after)) noteBoxOpened(after);
+    else returnCursorToStart();
     return undefined;
   }
+}
+
+function editorSays(editor: TextEditor, said: string | null): boolean {
+  if (!(editor instanceof WindowEditor || editor instanceof BoxEditor)) return false;
+  return editor.intact() && (!(editor instanceof BoxEditor) || editor.document.text === said);
 }
 
 function rectsOf(editor: TextEditor, range: GeneralizedRange): DOMRect[] {

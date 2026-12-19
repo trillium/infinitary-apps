@@ -65,7 +65,8 @@ export function highlight(id: string, editorId: string, measure: () => DOMRect[]
   const key = `${editorId}\u0000${id}`;
   const old = held.get(key);
   if (old) removeAll(old.boxes);
-  held.set(key, { measure, boxes: draw(measure(), "highlight", "highlight") });
+  held.set(key, { measure, boxes: draw(measureSafely(measure), "highlight", "highlight") });
+  followScrolling();
 }
 
 export function clearHighlight(id: string, editorId: string): void {
@@ -75,12 +76,29 @@ export function clearHighlight(id: string, editorId: string): void {
   held.delete(key);
 }
 
+/** A highlight that cannot be measured is drawn nowhere; it never stops the scan that draws it again. */
+function measureSafely(measure: () => DOMRect[]): DOMRect[] {
+  try {
+    return measure();
+  } catch {
+    return [];
+  }
+}
+
 /** Draws every highlight again where its words are now. */
 export function redrawHighlights(): void {
   for (const one of held.values()) {
     removeAll(one.boxes);
-    one.boxes = draw(one.measure(), "highlight", "highlight");
+    one.boxes = draw(measureSafely(one.measure), "highlight", "highlight");
   }
+}
+
+/** Scrolling moves words with no scan while hats are hidden, so a highlight follows it itself. */
+let following = false;
+function followScrolling(): void {
+  if (following || typeof window === "undefined") return;
+  following = true;
+  window.addEventListener("scroll", redrawHighlights, { capture: true, passive: true });
 }
 
 export function forgetHighlights(): void {

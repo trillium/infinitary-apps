@@ -15,6 +15,7 @@ import {
   type TextEditor,
   type TextLine,
 } from "../cursorless/lib-common/index";
+import { parseAndFillOutAction } from "../cursorless/lib-engine/customCommandGrammar/parseAndFillOutAction";
 import {
   Placeholder,
   SnippetParser,
@@ -49,11 +50,13 @@ let openedBox: Element | null = null;
 /** Whether the running command leaves one cursor per target after it edits, which the window cannot hold. */
 let oneCursorCommand = false;
 
-/** The actions that edit and then place one cursor on each target (`Clear`, `EditNew`). */
+/** The actions that edit and then place one cursor on each target (`Clear`, `EditNew`, and `InsertSnippet`, which runs `EditNew`). */
 const CURSOR_PER_TARGET = new Set([
   "clearAndSetSelection",
+  "editNew",
   "editNewLineAfter",
   "editNewLineBefore",
+  "insertSnippet",
 ]);
 
 /** The name of the action a Cursorless command asks for, in any version of its shape. */
@@ -61,17 +64,61 @@ export function actionNameOf(command: unknown): string | null {
   const action = (command as { action?: unknown } | null)?.action;
   if (typeof action === "string") return action;
   const name = (action as { name?: unknown } | null)?.name;
+  if (name === "parsed") {
+    // A custom command's action is written out as text, which names the action it runs.
+    const { content, arguments: filled } = action as { content: string; arguments: unknown[] };
+    try {
+      // The grammar leaves the action's name as the token it read it from.
+      const named: unknown = parseAndFillOutAction(content, filled).name;
+      const word = (named as { value?: unknown } | null)?.value ?? named;
+      return typeof word === "string" ? word : null;
+    } catch {
+      return null;
+    }
+  }
   return typeof name === "string" ? name : null;
 }
 
+/** The selection of the text box the running command began in, which a command that opens no box leaves it with. */
+let startSelection: {
+  start: number;
+  end: number;
+  direction: "forward" | "backward" | "none";
+} | null = null;
+
 export function beginCommand(action: string | null = null): void {
   commandStart = document.activeElement;
+  startSelection = isTextBox(commandStart)
+    ? {
+        start: commandStart.selectionStart ?? 0,
+        end: commandStart.selectionEnd ?? 0,
+        direction: commandStart.selectionDirection ?? "none",
+      }
+    : null;
   openedBox = null;
   oneCursorCommand = action !== null && CURSOR_PER_TARGET.has(action);
 }
 
+/**
+ * Gives the cursor back to the box the command began in, as the put-back
+ * Cursorless asks for does when it reaches that box. A selection of another
+ * editor focused another box or the page first, and that put-back is skipped.
+ */
+export function returnCursorToStart(): void {
+  if (!(commandStart instanceof HTMLElement) || !commandStart.isConnected) return;
+  if (openedBox !== null) return;
+  if (document.activeElement !== commandStart) commandStart.focus();
+  if (isTextBox(commandStart) && startSelection)
+    commandStart.setSelectionRange(
+      startSelection.start,
+      startSelection.end,
+      startSelection.direction,
+    );
+}
+
 export function endCommand(): void {
   commandStart = null;
+  startSelection = null;
   openedBox = null;
   oneCursorCommand = false;
 }
@@ -138,6 +185,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
+  /** Whether every word this editor named is still where it named it. */
+  abstract intact(): boolean;
 
   isEqual(other: TextEditor): boolean {
     return other.id === this.id;
@@ -359,6 +408,10 @@ export class WindowEditor extends WindowEditorBase {
     return this.lines[line]?.element;
   }
 
+  intact(): boolean {
+    return this.lines.every((_, line) => !this.moved(line));
+  }
+
   /** A button or word React relabelled in place no longer says what the hat named. */
   protected moved(line: number): boolean {
     const held = this.lines[line];
@@ -433,10 +486,7 @@ export class BoxEditor extends WindowEditorBase {
           const at = this.document.positionAt(line.base).line;
           return new Range(at, line.shown?.from ?? 0, at, line.shown?.to ?? 0);
         })
-      : // A box with text and no line in view is covered or scrolled away: no hat names its words.
-        this.document.text === ""
-        ? [this.document.range]
-        : [];
+      : [this.document.range];
   }
 
   goLive(): void {
@@ -465,6 +515,8 @@ export class BoxEditor extends WindowEditorBase {
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, this.field)) return;
     if (!this.field.isConnected) throw new Error(MOVED_WORDS);
+    // Offsets of an older text name other characters than the hat did.
+    if (opts?.focusEditor === true && !this.current) throw new Error(MOVED_WORDS);
     // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
     if (opts?.focusEditor === true || this.field === commandStart) this.field.focus();
     const start = this.document.offsetAt(first.start);
@@ -547,6 +599,15 @@ export class BoxEditor extends WindowEditorBase {
 
   protected moved(): boolean {
     return !this.current;
+  }
+
+  intact(): boolean {
+    return this.current;
+  }
+
+  /** A box that holds text and shows none of it, because a card covers it or it is scrolled away. */
+  get hidden(): boolean {
+    return this.scan.length === 0 && this.document.text !== "";
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {

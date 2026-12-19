@@ -11,6 +11,7 @@ import {
 } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import { actionNameOf } from "../../src/renderer/src/hats/windowEditor";
 
 /**
  * Intent (FORK-25, approved part talon-door): a spoken Cursorless command that
@@ -249,14 +250,14 @@ test("chuck line acts on the line the cursor is on, in a message of several line
   mount(`<textarea data-composer-field style="width:300px;height:90px">one\ntwo\nthree</textarea>`);
   const box = document.querySelector("textarea") as HTMLTextAreaElement;
   box.focus();
-  box.setSelectionRange(9, 9);
+  box.setSelectionRange(1, 1);
   const answer = await runCommandServerRequest(
     "cursorless.command",
     [command({ name: "remove", target: lineScope })],
     noCommands,
   );
   expect(answer.ran).toBe(true);
-  expect(box.value).toBe("one\ntwo");
+  expect(box.value).toBe("two\nthree");
 });
 
 test("chuck line empties a message of one line", async () => {
@@ -459,16 +460,18 @@ test("follow refuses a button the page relabelled between the hat and the press"
 });
 
 test("follow refuses a button that is gone, in words", async () => {
-  const root = mount(`<button id="go">Save</button>`);
+  const root = mount(`<button id="go">Save</button><p>after</p>`);
   const target = hatOn("Save");
+  const phrase = await phraseBegins();
   root.querySelector("#go")?.remove();
   const answer = await runCommandServerRequest(
     "cursorless.command",
-    [command({ name: "followLink", target })],
+    [inPhrase({ name: "followLink", target })],
     noCommands,
+    phrase,
   );
   expect(answer.ran).toBe(false);
-  expect(answer.message.length).toBeGreaterThan(0);
+  expect(answer.message).toContain("moved");
 });
 
 test("a flash draws over a word and goes", async () => {
@@ -641,4 +644,218 @@ test("a message box that shows none of its text wears no hats but is still an ed
   expect(
     placement?.hats.filter((hat) => hat.token.editor.id === placement.editors.boxes[0]?.id),
   ).toHaveLength(0);
+});
+
+test("take on a hat in a message box names its own word after words were dictated earlier in the box", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("gamma");
+  const phrase = await phraseBegins();
+  box.value = `zero one ${box.value}`;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("gamma");
+});
+
+test("chuck on a hat in a message box removes its own word after words were dictated earlier in the box", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("gamma");
+  const phrase = await phraseBegins();
+  box.value = `zero one ${box.value}`;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "remove", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.trim()).toBe("zero one alpha beta");
+});
+
+test("a phrase that begins after a door edit names the hats of the placement it began with", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const gamma = hatOn("gamma");
+  const alpha = hatOn("alpha");
+  const first = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "remove", target: alpha })],
+    noCommands,
+  );
+  expect(first.ran).toBe(true);
+  const phrase = await phraseBegins();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target: gamma })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("gamma");
+});
+
+test("shortening highlighted text on the page does not stop the hats", async () => {
+  mount(`<p id="t">alpha beta gamma</p>`);
+  drawHats();
+  const editor = latestPlacement()?.editors.page;
+  await windowIde.setHighlightRanges("find", editor as never, [
+    {
+      type: "character",
+      start: { line: 0, character: 11 },
+      end: { line: 0, character: 16 },
+    } as never,
+  ]);
+  expect(document.querySelectorAll("[data-cursorless-range]").length).toBeGreaterThan(0);
+  ((document.querySelector("#t") as HTMLElement).firstChild as Text).data = "alpha";
+  expect(drawHats().length).toBeGreaterThan(0);
+  expect(document.querySelectorAll("[data-cursorless-range]").length).toBe(0);
+});
+
+test("shortening highlighted text in a message box does not stop the hats", async () => {
+  mount(`<p>page</p><textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  drawHats();
+  const editor = latestPlacement()?.editors.boxes[0];
+  await windowIde.setHighlightRanges("find", editor as never, [
+    {
+      type: "character",
+      start: { line: 0, character: 11 },
+      end: { line: 0, character: 16 },
+    } as never,
+  ]);
+  expect(document.querySelectorAll("[data-cursorless-range]").length).toBeGreaterThan(0);
+  box.value = "alpha";
+  expect(drawHats().length).toBeGreaterThan(0);
+  expect(document.querySelectorAll("[data-cursorless-range]").length).toBe(0);
+});
+
+const opensNothing = async () => ({ ran: true, message: "ok" });
+const customCommand = (target: unknown) =>
+  command({ name: "executeCommand", commandId: "anything", target });
+
+test("a command that opens no box leaves the cursor in the message box it began in, whatever its hat sits in", async () => {
+  mount(
+    `<p>page words</p><textarea id="main" data-composer-field style="width:300px">draft text</textarea>` +
+      `<textarea id="reply" data-composer-field style="width:300px">other words</textarea>`,
+  );
+  const main = document.querySelector("#main") as HTMLTextAreaElement;
+  main.focus();
+  main.setSelectionRange(2, 5);
+  for (const word of ["words", "other"]) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [customCommand(hatOn(word))],
+      opensNothing,
+    );
+    expect(answer.ran, word).toBe(true);
+    expect(document.activeElement, word).toBe(main);
+    expect([main.selectionStart, main.selectionEnd], word).toEqual([2, 5]);
+  }
+});
+
+test("a command that edits at two targets and leaves a cursor on each is refused before any text changes", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const destination = {
+    type: "list",
+    destinations: [
+      { type: "primitive", insertionMode: "to", target: hatOn("alpha") },
+      { type: "primitive", insertionMode: "to", target: hatOn("gamma") },
+    ],
+  };
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "editNew", destination })],
+    noCommands,
+  );
+  expect(answer.ran).toBe(false);
+  expect(answer.message).toContain("one selection");
+  expect(box.value).toBe("alpha beta gamma");
+});
+
+test("the action of a custom command is read from its text", () => {
+  expect(actionNameOf(command({ name: "insertSnippet" }))).toBe("insertSnippet");
+  expect(
+    actionNameOf(
+      command({
+        name: "parsed",
+        content: "change <target1>",
+        arguments: [{ type: "primitive", mark: { type: "that" } }],
+      }),
+    ),
+  ).toBe("clearAndSetSelection");
+});
+
+test("take that on page text works in a later phrase, after the overlay drew again", async () => {
+  mount(`<p>alpha beta gamma</p>`);
+  const first = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: hatOn("beta") })],
+    noCommands,
+  );
+  expect(first.ran).toBe(true);
+  drawHats();
+  const that = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      command({
+        name: "setSelection",
+        target: { type: "primitive", mark: { type: "that" } },
+      }),
+    ],
+    noCommands,
+  );
+  expect(that.message).toBe("Done");
+  expect(window.getSelection()?.toString()).toBe("beta");
+});
+
+test("a word right before typed text keeps its hat", async () => {
+  mount(`<textarea data-composer-field style="width:400px">alpha beta gamma delta</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const hatsOf = () =>
+    new Map(drawHats().map((placed) => [placed.word, `${placed.style}:${placed.grapheme}`]));
+  const before = hatsOf();
+  box.value = "alpha beta\n gamma delta";
+  const after = hatsOf();
+  for (const word of ["alpha", "beta", "gamma", "delta"])
+    expect(after.get(word), word).toBe(before.get(word));
+});
+
+test("center line in a message box that shows none of its text is answered in words, not an error", async () => {
+  mount(
+    `<p>page</p><div style="position:relative"><textarea data-composer-field style="width:300px">alpha beta</textarea>` +
+      `<div style="position:absolute;inset:0;background:white"></div></div>`,
+  );
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  drawHats();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "scrollToCenter", target: lineScope })],
+    noCommands,
+  );
+  expect(answer.message).not.toContain("undefined");
+  expect(answer.message).not.toContain("TypeError");
+});
+
+test("a hat on the word right before text typed after it still names it in its phrase", async () => {
+  mount(`<textarea data-composer-field style="width:300px">alpha beta gamma</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  const target = hatOn("beta");
+  const phrase = await phraseBegins();
+  box.value = "alpha beta\n gamma";
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [inPhrase({ name: "setSelection", target })],
+    noCommands,
+    phrase,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("beta");
 });

@@ -1,14 +1,19 @@
 import { rmSync } from "node:fs";
+import type { HandoverOffer } from "@shared/actions";
 import { ANYTHING_ELSE_ANSWER, type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
+import { logLines } from "@shared/logActions";
 import type { Through } from "@shared/through";
 import type { WordsPassed } from "@shared/wordsAuthority";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { SETTLE_MERGE } from "../../tests/helpers/crewHarness";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
+import { LOCAL_CLIENT } from "./connection/connection";
 import { readCardPress } from "./connector/cardPress";
+import type { CaptainInputPlace } from "./devices/captainPlaces";
 import { type Core, startCore } from "./index";
+import { openLogCard } from "./logLinks/openLog";
 import { citedWordsForAct } from "./orchestrator/captainOverrides";
 import { createAppTools } from "./pi/appTools";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -26,12 +31,16 @@ describe("the captain's words press a card's button, driven through the whole co
   let core: Core;
   let seq = 1;
   let spoken = "yes, press it";
+  /** The computer or phone the words are typed on, as the first mate's turn keeps it. */
+  let place: CaptainInputPlace | undefined;
+  /** What a pressed button asked the captain's window to open. */
+  let opened: { target?: string }[] = [];
 
   beforeAll(async () => {
     userDataDir = scratchDir("infinitary-card-press-");
     process.env.PI_OFFLINE = "1";
     quotaFixture("infinitary-card-press-quota-", []);
-    core = await startCore({ ...fakeHost(userDataDir).host });
+    core = await startCore({ ...fakeHost(userDataDir).host, webViewPage: () => "desk:47624" });
   }, 60_000);
 
   afterAll(async () => {
@@ -66,6 +75,7 @@ describe("the captain's words press a card's button, driven through the whole co
             typed: true,
             seq,
             throughs: () => [mark],
+            place: () => place,
           },
           cite,
           { typedWordsFor: () => ({ ok: false, text: "no saved words here" }) },
@@ -85,6 +95,10 @@ describe("the captain's words press a card's button, driven through the whole co
           value,
           words,
         ),
+      openPressed: async (effect) => {
+        opened.push(effect);
+        return "opened";
+      },
     }).find((each) => each.name === "app_change");
     if (!found) throw new Error("Missing app_change");
     return async (value: Record<string, unknown>, extra: Record<string, unknown> = {}) =>
@@ -516,6 +530,49 @@ describe("the captain's words press a card's button, driven through the whole co
     );
     expect(pressed.pressed).toBe("Allow once");
     expect(decide).toHaveBeenCalledExactlyOnceWith("offer-1", undefined);
+  });
+
+  // Intent: the captain's ask that the log open on each device they read from with no link made by
+  // hand. A press by words reaches the host from the first mate, so without the words' own device the
+  // link would be filed as this computer's and replace the one it had.
+  describe("Open the log, pressed by words", () => {
+    const raise = () => {
+      const offer = logLines["open-log"].offer({}, { links: [], page: "desk:47624" });
+      const card = openLogCard(offer as HandoverOffer);
+      cards().hostCards.raiseHostCard(card);
+      return card.id;
+    };
+    const press = (card: string) => tool()({ card, version: versionOf(card), button: "open-log" });
+    const named = () => core.services.logs.links.view().links.map((link) => link.name);
+    beforeEach(() => {
+      opened = [];
+    });
+    afterEach(() => {
+      place = undefined;
+    });
+
+    it("makes the link of the computer the words were typed on, and leaves this computer's", async () => {
+      const { links, passes } = core.services.logs;
+      links.make("Studio", LOCAL_CLIENT);
+      place = { kind: "computer", id: "mb-1", name: "MacBook" };
+      const answer = await press(raise());
+      expect(JSON.parse(answer)).toMatchObject({ pressed: "Open the log", window: "opened" });
+      const { address } = (opened[0] as { cardPage: { address: string } }).cardPage;
+      const pass = address.split("#open=")[1] ?? "";
+      expect(passes.swap(pass)).not.toBeNull();
+      expect(named().sort()).toEqual(["MacBook", "Studio"]);
+      expect(answer).not.toContain(pass);
+    });
+
+    it("refuses words typed on a phone, which opens a page only from its own press, and stays up", async () => {
+      const before = named();
+      place = { kind: "phone", name: "iPhone" };
+      const id = raise();
+      expect(await press(id)).toContain("presses Open the log there once");
+      expect(cards().shown(id)).toBeDefined();
+      expect(opened).toEqual([]);
+      expect(named()).toEqual(before);
+    });
   });
 
   it("counts a paused program as holding no tick", () => {

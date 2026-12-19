@@ -187,6 +187,7 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
     The window opens a plain http address only when it is this page's, on a tailnet host, with a pass (`isLogPassAddress`).
   - A phone opens a page only from a press in its own app, so for one, with no window open on that computer, or with no words cited, a card goes up with **Open the log** (`open-card-page` with the argument `log`).
     Its press answers the pressing view alone with the address, for that device's browser, and is refused while the web view is off with the card left up.
+    Pressed by the person's words (`card-press`), it opens on the computer they were typed on, whose browser takes the link; typed on a phone they are refused, with the card left up for a press there.
   - A device opened again replaces the link it had; a link made by hand, or one a web view page's browser took, replaces none.
   - The pass and the key are in no card, tool answer, Activity line or saved operation.
 - **Its name.**

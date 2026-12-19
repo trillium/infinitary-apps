@@ -57,7 +57,6 @@ import {
   type KnowledgeDirections,
   knowledgeDirectionChangeSchema,
 } from "./knowledge";
-import { logLines } from "./logActions";
 import { modelPinLines } from "./modelPinActions";
 import { reasoningChoiceSchema, slotSchema } from "./modelSlots";
 import { panelLines } from "./panelActions";
@@ -1671,7 +1670,6 @@ const actionLines = {
   ...accountUseWhenLines,
   ...handoverLines,
   ...showLines,
-  ...logLines,
   ...summaryPointLines,
   ...crewActionsLines,
   ...crewSimpleOnlyLines,

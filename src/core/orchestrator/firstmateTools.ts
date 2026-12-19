@@ -9,7 +9,6 @@ import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
 import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
-import { LOCAL_CLIENT } from "../connection/connection";
 import { readCardPress } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import {
@@ -55,7 +54,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
-import { arriveOnWords } from "./arriveOnWords";
+import { arriveOnWords, spokenFrom } from "./arriveOnWords";
 import { withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
@@ -1281,11 +1280,8 @@ function stringParam(value: unknown): string | undefined {
 
 /** The one window the captain's words came from, or this computer's when the record keeps none. */
 function windowOf(words: WordsPassed): { deviceId: string; name: string } {
-  const place = words.place;
-  return place?.deviceId
-    ? { deviceId: place.deviceId, name: place.name }
-    : // i18n-exempt: names this computer in an answer served to the first mate
-      { deviceId: LOCAL_CLIENT, name: "this computer" };
+  // i18n-exempt: names this computer in an answer served to the first mate
+  return spokenFrom(words.place, "this computer");
 }
 
 /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */

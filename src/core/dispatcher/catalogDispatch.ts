@@ -193,6 +193,7 @@ export function createCatalogDispatch({
                       ...(actor.words.askId ? { askId: actor.words.askId } : {}),
                       screen: wordsScreenName(screen, actor.words.place),
                     },
+                    actor.words.place,
                     inOrigin,
                   );
                 },

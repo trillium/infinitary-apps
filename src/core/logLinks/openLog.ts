@@ -8,6 +8,7 @@ import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { askedFromAView, askedFromAWebPage, askingView } from "../askedFromAView";
+import { pressedOnWords } from "../askedOnWords";
 import { LOCAL_CLIENT } from "../connection/connection";
 import { fileOnWords, spokenFrom } from "../orchestrator/arriveOnWords";
 import { escapeCardText } from "../orchestrator/cardText";
@@ -54,12 +55,7 @@ export async function openLogOnWords(
   facts: { action: ActionName; words: WordsPassed },
 ): Promise<Opened> {
   const target = targetOf(on, facts.words.place, host.devices);
-  if (target.phone)
-    return {
-      opened: false,
-      // i18n-exempt: an answer served to the first mate's tool, never shown
-      message: `${target.name} opens a page only from a press in its own app, so the captain presses Open the log there once.`,
-    };
+  if (target.phone) return { opened: false, message: pressItThere(target.name) };
   const pass = host.passes.make({ id: target.id, name: target.name });
   // i18n-exempt: an answer served to the first mate's tool, never shown
   if (!pass) return { opened: false, message: "The web view went off before the log could open." };
@@ -82,6 +78,10 @@ export async function openLogOnWords(
   fileOnWords(host, facts, `opened the log in the browser on ${target.name}`);
   return { opened: true, device: target.name };
 }
+
+// i18n-exempt: an answer served to the first mate's tool, never shown
+const pressItThere = (phone: string) =>
+  `${phone} opens a page only from a press in its own app, so the captain presses Open the log there once.`;
 
 /** The device the log opens on: the one named, else the screen the words came from, else this computer. */
 function targetOf(
@@ -121,6 +121,8 @@ export function startHomeLog(options: {
   options.supervisor.hostOps.setLogPage({
     check: () => {
       if (page() === null) throw new Error(m.settingsLogLinksWebViewOff());
+      const place = pressedOnWords()?.place;
+      if (place?.phone) throw new Error(pressItThere(place.name));
     },
     open: () => passes.make(pressingDevice(devices))?.address,
   });
@@ -153,6 +155,11 @@ export function openLogCard(
 
 /** The device whose press this is. A web view's page, or a view no longer paired by that id, is some browser, so its link replaces no device's. */
 function pressingDevice(devices: LogDevices): LogDevice {
+  const words = pressedOnWords();
+  if (words) {
+    const from = spokenFrom(words.place, devices.homeName());
+    return { id: from.deviceId, name: from.name };
+  }
   const view = askingView();
   if (view !== undefined) {
     const device = devices.list().find((one) => one.id === view);

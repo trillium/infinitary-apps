@@ -2,10 +2,10 @@ import { join } from "node:path";
 import { joinHome } from "@core/helper/join";
 import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
-import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
+import { abilitySwitch, BUILDER, linkInTab, openDevices, selectDevice } from "./deviceFixtures";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
-import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import {
   CREWMATE_QUOTE_MARKER,
   type CrewmateQuoteSeen,
@@ -14,9 +14,9 @@ import {
 
 /**
  * FORK-737 part 1: the captain's typed words run the Settings act their click
- * runs. A typed ask that cites its words turns a computer's Can take work off
- * and Activity shows the words on that act; the same ask citing words the
- * record does not hold changes nothing.
+ * runs. A typed ask that cites its words opens the joining link and Activity
+ * shows the words on that act; the same ask citing words the record does not
+ * hold changes nothing. A crewmate's report quoting the captain is refused.
  */
 const apps: LaunchedApp[] = [];
 test.afterEach(async () => {
@@ -59,7 +59,7 @@ async function joinComputer(home: LaunchedApp): Promise<string> {
   return joined.grant.deviceId;
 }
 
-test("a typed ask turns a computer's Can take work off and Activity shows the words; a citation the record lacks changes nothing", async () => {
+test("a typed ask opens the joining link and Activity shows the words; a citation the record lacks changes nothing", async () => {
   test.setTimeout(180_000);
   const home = await launchApp({
     userDataDir: scratchDir("infinitary-words-act-home-"),
@@ -67,43 +67,19 @@ test("a typed ask turns a computer's Can take work off and Activity shows the wo
     env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   apps.push(home);
-  const deviceId = await joinComputer(home);
 
-  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
-  await home.page.keyboard.press("Escape");
-
-  const turnOff = { action: "device-ability", value: { deviceId, ability: "work", on: false } };
-  await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "no-such-card" });
-  await expect
-    .poll(
-      async () => {
-        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
-        return turn?.reply?.text === MOCK_FM_DONE_TEXT;
-      },
-      { timeout: 60_000 },
-    )
-    .toBe(true);
+  const invite = { action: "device-invite", value: {} };
+  await say(home, "make me a link to add my laptop", { ...invite, from: "no-such-card" });
   expect(await operations(home)).toEqual([]);
-  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
-  await home.page.keyboard.press("Escape");
+  await expect(home.page.locator("[data-device-link]")).toHaveCount(0);
 
-  await say(home, "turn off Can take work on the Mac mini", { ...turnOff, from: "turn" });
-  await expect
-    .poll(
-      async () => {
-        const list = await home.page.evaluate(() => window.infinitary.devices.list());
-        return list.find((device) => device.id === deviceId)?.abilities?.work.on;
-      },
-      { timeout: 60_000 },
-    )
-    .toBe(false);
-  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "false");
-  await home.page.keyboard.press("Escape");
+  await say(home, "make me a link to add my laptop", { ...invite, from: "turn" });
+  await expect(linkInTab(home.page)).toBeVisible({ timeout: 60_000 });
   await expect
     .poll(() => operations(home), { timeout: 60_000 })
     .toEqual([
       expect.stringMatching(
-        /On your words \(“turn off Can take work on the Mac mini[^”]*”, from [^)]+\): .*Was .*, now /,
+        /On your words \(“make me a link to add my laptop[^”]*”, from [^)]+\): opened /,
       ),
     ]);
 });

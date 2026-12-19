@@ -1,7 +1,7 @@
 # A read-only log page for the first mate
 
 - Status: kept (nothing in upstream main or release v0.8.18 serves the first mate's conversation or the host log to a browser)
-- Commits: `1c80dd652`
+- Commits: `1c80dd652`, none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What

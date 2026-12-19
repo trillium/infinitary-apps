@@ -9,10 +9,7 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
-import {
-  CLAUDE_CLIENT_MISSING_TEXT,
-  claudeClientOutdatedText,
-} from "@shared/claudeClient";
+import { CLAUDE_CLIENT_MISSING_TEXT, claudeClientOutdatedText } from "@shared/claudeClient";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { configureSettingsPath, resetLoginPathForTests } from "../hostEnv";

@@ -43,6 +43,9 @@ describe("the feed and a task's record as a panel reads them", () => {
   it("names each Claude account without its sign-in email for a panel, and keeps it for the app's own", async () => {
     vi.stubEnv("PI_OFFLINE", "1");
     userDataDir = scratchDir("core-panel-reads-");
+    // These accounts have no folder of their own, so the app reads the computer's Claude folder,
+    // whose real sign-in would rename both of them.
+    vi.stubEnv("CLAUDE_CONFIG_DIR", join(userDataDir, "claude"));
     const { accountsDir } = appPathsFor(userDataDir);
     const accounts = [
       { id: "acct-claude-home", label: HOME },

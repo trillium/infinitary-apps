@@ -176,15 +176,24 @@ it("ends a nearly full seat's turn as the context limit when its reply is cut fo
       return { text: CUT_WORDS, stop: "length", output: asked };
     return { text: "Aye.", stop: "complete" };
   }, "seat");
-  // Filled in updates of 10,000 tokens, past where the size check summarizes, until a reply is
-  // trimmed while the message still fits the window's measure.
+  // A reply is trimmed by the request's whole size, each message's own wrapping included, while a
+  // message goes or is refused by the size of its text. So the stretch where a trimmed reply's
+  // message still goes is as wide as the wrapping of every message so far: short exchanges widen
+  // it first, then updates of 10,000 tokens fill the window, and small ones step through its end.
+  for (let turn = 0; turn < 100; turn++) await seat.session.prompt(rows(50));
   const trimmed = (sent: { requests: CodexRequest[] }) =>
     sent.requests.some(
       (request) => !request.summary && (request.maxOutputTokens ?? 0) < FIRSTMATE_MAX_OUTPUT_TOKENS,
     );
+  // Pi checks the size itself before a message too, unless the turn before was cut: the turn read
+  // is the one after the first cut.
+  let cut = false;
   let sent = await promptOnce(seat, rows(10_000));
-  for (let turn = 0; turn < 60 && !trimmed(sent); turn++)
-    sent = await promptOnce(seat, rows(10_000));
+  for (let turn = 0; turn < 120 && !(cut && trimmed(sent)); turn++) {
+    cut = trimmed(sent);
+    const full = service?.requests.at(-1)?.inputTokens ?? 0;
+    sent = await promptOnce(seat, rows(full < 400_000 ? 10_000 : 2_500));
+  }
   const { events, requests } = sent;
   // The size check's summary failed and the message went anyway; Pi's clamp trimmed the reply,
   // which the service cut, and Pi's own summary after it was rejected too.

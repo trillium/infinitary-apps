@@ -4,7 +4,7 @@
       "id": "screen-card-view",
       "kind": "feature",
       "title": "A connected program can guide how your screens show a card",
-      "body": "A program you let see your screens now also reads how each window, iPhone and iPad shows its card: whether it is maximized, how far down it is, and which of its pictures is open over the screen. It can set the same, so a phone beside you can follow along while a program walks you through a card. A card it maximized goes back to your own size once another card shows. Let programs see and guide your screens, at the top of Connected services in Settings, Integrations, is on until you turn it off; off, no program reads or guides a screen this way, while one you ticked to run Infinitary's commands on your screens still runs those.",
+      "body": "A program you let see your screens now also reads how each window, iPhone and iPad shows its card: its size, how far down it is, and which of its pictures is open over the screen. It can set the same, so a phone beside you can follow along while a program walks you through a card. A card it maximized goes back to your own size once another card shows. Let programs see and guide your screens, in Settings, Integrations, is on until you turn it off. Off, no program does either, though one you ticked to run Infinitary's commands on your screens still runs those.",
       "area": "cards",
       "picture": {
         "dark": "screen-card-view-dark.webp",

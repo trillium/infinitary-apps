@@ -21,23 +21,50 @@ export const REPLY_READING_QUESTION =
  * words, which the thread links, and an older public http page, which the opener refuses and the thread keeps as words.
  */
 const THREAD_ADDRESS = "https://www.charts.noaa.gov/ChartCatalog/";
-export const THREAD_WORDS = {
+const THREAD_WORDS = {
   threadAnswer: `I kept your harbour reply with this chart. Its survey is at ${THREAD_ADDRESS}, and the older copy at http://www.charts.noaa.gov/old.`,
   threadAddress: THREAD_ADDRESS,
 };
 
 /** The harbour chart's survey, a message a day: with the thread's first lines, longer than an iPad's screen. */
-export const SURVEY_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(
-  (day, index) =>
-    [
-      `${day} is day ${index + 1} of the survey.`,
-      "The boat leaves the inner quay at first light.",
-      "It sounds the channel from the outer buoy to the north entrance.",
-      "Two divers look at the old wreck while the tide is slack.",
-      "Nobody ties up at the quay until the boat is back.",
-      "The new depths go on this chart the same evening.",
-    ].join("\n"),
+const SURVEY_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day, index) =>
+  [
+    `${day} is day ${index + 1} of the survey.`,
+    "The boat leaves the inner quay at first light.",
+    "It sounds the channel from the outer buoy to the north entrance.",
+    "Two divers look at the old wreck while the tide is slack.",
+    "Nobody ties up at the quay until the boat is back.",
+    "The new depths go on this chart the same evening.",
+  ].join("\n"),
 );
+
+/** The answer names the captain's reply on the chart's thread; its closing words before it left that reply open. */
+export function answerHarbourThread(core: Core, cardID: string) {
+  const { cards } = core.services.supervisor;
+  const harbourReply = cards.thread(cardID).messages.findLast((line) => line.who === "captain")?.id;
+  cards.addMessage(
+    cardID,
+    "firstmate",
+    THREAD_WORDS.threadAnswer,
+    undefined,
+    undefined,
+    undefined,
+    false,
+    harbourReply !== undefined ? { answersMessage: harbourReply } : {},
+  );
+  cards.closeOut({ kind: "firstmate" }, "turn-end");
+  return { ok: true, ...THREAD_WORDS };
+}
+
+/** Puts the survey on the chart's thread, so a reading of the whole of it has to be followed. */
+export function lengthenHarbourThread(core: Core, cardID: string) {
+  const { cards } = core.services.supervisor;
+  for (const day of SURVEY_DAYS) cards.addMessage(cardID, "firstmate", day);
+  cards.closeOut({ kind: "firstmate" }, "turn-end");
+  cards.flushBroadcast();
+  const { messages } = cards.thread(cardID);
+  return { count: messages.length, first: messages[0]?.text, last: SURVEY_DAYS.at(-1) };
+}
 
 /** Real saved-round shapes through the task owner, not a replacement reply store or renderer hook. */
 export function seedReplyReading(tasks: TaskService) {

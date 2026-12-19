@@ -246,7 +246,7 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
    If the home stops answering during the hold, a ready fix switches in at 6:30 AM, when the hold ends, not before.
    The nightly install runs at 6:30 AM, outside the hold, not at 2:00 AM.
 
-The packaging run signs with this Mac's real material (`docs/local-code-signing.md`), so the script runs only where the captain's standing direction for that Mac covers fork builds and installs, and asks first elsewhere.
+The packaging run signs with this Mac's real material (`docs/local-code-signing.md`), so whoever runs the script, the script itself checks nothing here, runs it only where the captain's standing direction for that Mac covers fork builds and installs, and asks first elsewhere.
 
 ### The script
 

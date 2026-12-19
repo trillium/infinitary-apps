@@ -824,8 +824,7 @@ final class CardBodyView: WKWebView {
     /// top when it is taller than the room. The scroller is moved directly, as for the caret above, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
-        // A step to a question is the person's move, as a key is on the Mac.
-        releasePlace()
+        // BREAK for a broken-code run: a step to a question leaves a program's held place standing.
         guard let window, let scroller = enclosingScroller() else { return }
         let box = convert(place, to: window)
         let frame = scroller.convert(scroller.bounds, to: window)

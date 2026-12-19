@@ -117,7 +117,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
-`tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, and finds none over a password box.
+`tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.

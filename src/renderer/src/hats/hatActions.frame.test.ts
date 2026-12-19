@@ -22,6 +22,7 @@ let returnFrame: unknown = null;
 vi.mock("../plugins/frames/frameFocus", () => ({
   controllerOf: () => controller,
   focusFrame: () => order.push("focus"),
+  giveFocusBack: () => order.push("giveBack"),
 }));
 vi.mock("./hatsState", () => ({ hatReturnFrame: () => returnFrame }));
 
@@ -72,7 +73,7 @@ describe("hat actions in a card's frame", () => {
     if (!("later" in outcome)) throw new Error("expected a later outcome");
     expect(await outcome.later).toBeNull();
     expect(controller.hatsInsert).toHaveBeenCalledWith("docs");
-    expect(order).toEqual(["focus", "insert"]);
+    expect(order).toEqual(["giveBack", "insert"]);
 
     controller.hatsInsert.mockResolvedValueOnce("none");
     const noBox = runHatAction("bring", hatInFrame(), null);

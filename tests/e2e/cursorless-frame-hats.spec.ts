@@ -90,6 +90,14 @@ async function hatInFrame(
   return split < 1 ? null : { style: found.slice(0, split), char: found.slice(split + 1) };
 }
 
+/** How many hats the overlay draws for a word anywhere in the window, in or out of a frame's box. */
+function hatsOfWord(page: Page, word: string): Promise<number> {
+  return page.evaluate(
+    (w) => document.querySelectorAll(`[data-hats-overlay] [data-hat][data-hat-word="${w}"]`).length,
+    word,
+  );
+}
+
 async function pressHatOf(
   app: ElectronApplication,
   page: Page,
@@ -173,18 +181,17 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
 
     await test.step("a bring writes a word of the card, and a word of the window, into the card's box the caret is in", async () => {
       const box = cardBody(page, CARD_TITLE).getByLabel("File name");
-      await focusOn(box);
-      // The chord, not command search: the search takes the window's focus, and a bring writes where the focus was when hat mode began.
-      await pressWindowKey(app, "h", ["control", "meta"]);
-      await pressWindowKey(app, "b", ["control"]);
-      await pressHatOf(app, page, "launch");
-      await expect(box).toHaveValue(/launch/);
-      await focusOn(box);
-      // The chord, not command search: the search takes the window's focus, and a bring writes where the focus was when hat mode began.
-      await pressWindowKey(app, "h", ["control", "meta"]);
-      await pressWindowKey(app, "b", ["control"]);
-      await pressHatOf(app, page, "export", null);
-      await expect(box).toHaveValue(/export/);
+      for (const [word, frameSelector] of [
+        ["launch", cardBodySelector(CARD_TITLE)],
+        ["export", null],
+      ] as const) {
+        await box.fill("");
+        await focusOn(box);
+        await runCommand(app, page, ...TAKE);
+        await pressWindowKey(app, "b", ["control"]);
+        await pressHatOf(app, page, word, frameSelector);
+        await expect(box).toHaveValue(word);
+      }
     });
   } finally {
     await close();
@@ -215,7 +222,7 @@ test("hats sit over a panel's words, follow a scroll inside the panel, and take 
       await expect
         .poll(async () => (await hatInFrame(page, "apricot", PANEL_FRAME))?.char ?? "")
         .not.toBe("");
-      expect(await hatInFrame(page, "zucchini", PANEL_FRAME)).toBeNull();
+      expect(await hatsOfWord(page, "zucchini")).toBe(0);
     });
 
     await test.step("a scroll inside the panel moves the hats to the words now showing", async () => {
@@ -225,7 +232,7 @@ test("hats sit over a panel's words, follow a scroll inside the panel, and take 
       await expect
         .poll(async () => (await hatInFrame(page, "zucchini", PANEL_FRAME))?.char ?? "")
         .not.toBe("");
-      expect(await hatInFrame(page, "apricot", PANEL_FRAME)).toBeNull();
+      expect(await hatsOfWord(page, "apricot")).toBe(0);
     });
 
     await test.step("a word of the panel is taken by its hat and selected in the panel", async () => {

@@ -2,7 +2,7 @@ import { type HatAction, hatWrites } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";
+import { controllerOf, focusFrame, giveFocusBack } from "../plugins/frames/frameFocus";
 import type { PlacedHat } from "./hatAllocator";
 import { hatReturnFrame } from "./hatsState";
 import { elementAt, pointIn } from "./hatTargets";
@@ -83,8 +83,8 @@ function bringIntoFrame(word: string): Promise<string | null> {
   const frame = hatReturnFrame();
   const controller = frame?.isConnected ? controllerOf(frame) : null;
   if (!frame || !controller) return Promise.resolve(m.hatsNoTextBox());
-  // A frame that still holds focus keeps its focused box: focusFrame blurs and refocuses the frame, which clears the box the word goes into.
-  if (globalThis.document?.activeElement !== frame) focusFrame(frame);
+  // focusFrame would clear the card's focused box; giveFocusBack has the page refocus the box it last held, caret included.
+  giveFocusBack(frame);
   return controller
     .hatsInsert(word)
     .then((result) =>

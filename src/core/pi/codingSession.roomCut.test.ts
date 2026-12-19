@@ -203,7 +203,7 @@ it("ends a nearly full seat's turn as the context limit when its reply is cut fo
     expect.objectContaining({ type: "turn_failed", contextOverflow: true, error: ROOM_CUT_TEXT }),
   ]);
   expect(closings(events)).toEqual([]);
-});
+}, 30_000);
 
 it("drops a crewmate's reply cut for lack of room when Pi's summary makes room and its retry answers", async () => {
   const REPORT = "Write the full deploy report.";

@@ -6313,8 +6313,8 @@
     <string name="settingsGeneralWebViewCopied">Скопировано</string>
     <string name="settingsGeneralWebViewCopy">Скопировать ссылку</string>
     <string name="settingsGeneralWebViewDescription">Откройте Infinitary в браузере на этом компьютере или на другом устройстве вашей сети Tailscale. Веб-вид включается и выключается здесь, пока приложение продолжает работать.</string>
-    <string name="settingsGeneralWebViewKeyless">Открывать без ссылки с ваших устройств</string>
-    <string name="settingsGeneralWebViewKeylessDescription">Устройство, вошедшее в Tailscale под вашей учётной записью и без тегов, открывает адрес веб-просмотра без ссылки. Остальным устройствам по-прежнему нужна ссылка.</string>
+    <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
+    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Этот запуск начат с INFINITARY_WEB_VIEW, поэтому веб-вид включается и при каждом запуске Infinitary.</string>
     <string name="settingsGeneralWebViewLinkFor">Ссылка для %1$s</string>
     <string name="settingsGeneralWebViewLinksNote">При каждом включении создаются новые ссылки. Любой, у кого есть ссылка, может открыть веб-вид, поэтому делитесь ею только со своими устройствами.</string>

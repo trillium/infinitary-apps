@@ -5719,8 +5719,8 @@
     <string name="settingsGeneralWebViewCopied">コピーしました</string>
     <string name="settingsGeneralWebViewCopy">リンクをコピー</string>
     <string name="settingsGeneralWebViewDescription">このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。</string>
-    <string name="settingsGeneralWebViewKeyless">自分のデバイスからはリンクなしで開く</string>
-    <string name="settingsGeneralWebViewKeylessDescription">あなたの Tailscale アカウントでサインインし、タグのないデバイスは、リンクなしで Web ビューのアドレスを開けます。ほかのデバイスはリンクが必要です。</string>
+    <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
+    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。</string>
     <string name="settingsGeneralWebViewLinkFor">%1$sのリンク</string>
     <string name="settingsGeneralWebViewLinksNote">起動のたびに新しいリンクになります。リンクを持つ人は誰でもWebビューを開けるので、自分のデバイスだけで共有してください。</string>

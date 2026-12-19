@@ -143051,28 +143051,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsGeneralWebViewKeyless() {
     switch (currentLanguage()) {
-      case "ar":
-        return `الفتح بلا رابط من أجهزتك الخاصة`;
-      case "de":
-        return `Ohne Link von deinen eigenen Geräten öffnen`;
-      case "es":
-        return `Abrir sin enlace desde tus propios dispositivos`;
-      case "fr":
-        return `Ouvrir sans lien depuis vos propres appareils`;
-      case "ja":
-        return `自分のデバイスからはリンクなしで開く`;
-      case "ko":
-        return `내 기기에서는 링크 없이 열기`;
-      case "pt-BR":
-        return `Abrir sem link a partir dos seus próprios dispositivos`;
-      case "ru":
-        return `Открывать без ссылки с ваших устройств`;
-      case "vi":
-        return `Mở không cần liên kết từ các thiết bị của bạn`;
-      case "zh-Hans":
-        return `从你自己的设备无需链接打开`;
-      case "zh-Hant":
-        return `從你自己的裝置無需連結開啟`;
       case "en-XA":
         return `[Öþéñ ŵîţĥ ñö ļîñķ ƒŕöɱ ýöûŕ öŵñ ðéṽîçéš ~~~~~~~~~~~~~]`;
       case "ar-XB":
@@ -143082,28 +143060,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsGeneralWebViewKeylessDescription() {
     switch (currentLanguage()) {
-      case "ar":
-        return `يمكن لجهاز مسجَّل في Tailscale باسمك، وبلا وسوم، فتح عنوان عرض الويب دون رابط. ما زالت الأجهزة الأخرى تحتاج إلى الرابط.`;
-      case "de":
-        return `Ein Gerät, auf dem du bei Tailscale mit deinem Konto angemeldet bist und das keine Tags hat, öffnet die Adresse der Web-Ansicht ohne Link. Andere Geräte brauchen weiterhin den Link.`;
-      case "es":
-        return `Un dispositivo con tu sesión de Tailscale y sin etiquetas abre la dirección de la vista web sin enlace. Los demás dispositivos siguen necesitando el enlace.`;
-      case "fr":
-        return `Un appareil connecté à Tailscale avec votre compte, sans balise, ouvre l'adresse de la vue web sans lien. Les autres appareils ont toujours besoin du lien.`;
-      case "ja":
-        return `あなたの Tailscale アカウントでサインインし、タグのないデバイスは、リンクなしで Web ビューのアドレスを開けます。ほかのデバイスはリンクが必要です。`;
-      case "ko":
-        return `내 Tailscale 계정으로 로그인하고 태그가 없는 기기는 링크 없이 웹 보기 주소를 열 수 있습니다. 다른 기기는 여전히 링크가 필요합니다.`;
-      case "pt-BR":
-        return `Um dispositivo com o seu login no Tailscale e sem tags abre o endereço da visualização web sem link. Os outros dispositivos ainda precisam do link.`;
-      case "ru":
-        return `Устройство, вошедшее в Tailscale под вашей учётной записью и без тегов, открывает адрес веб-просмотра без ссылки. Остальным устройствам по-прежнему нужна ссылка.`;
-      case "vi":
-        return `Thiết bị đăng nhập Tailscale bằng tài khoản của bạn và không có thẻ thì mở được địa chỉ chế độ web mà không cần liên kết. Các thiết bị khác vẫn cần liên kết.`;
-      case "zh-Hans":
-        return `以你的身份登录 Tailscale 且没有标签的设备，无需链接即可打开网页视图的地址。其他设备仍需要链接。`;
-      case "zh-Hant":
-        return `以你的身分登入 Tailscale 且沒有標籤的裝置，無需連結即可開啟網頁檢視的位址。其他裝置仍需要連結。`;
       case "en-XA":
         return `[Å ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":

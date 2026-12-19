@@ -231,18 +231,18 @@ describe("the Settings buttons that run on the captain's words", () => {
   // Intent: the approved plan says undo restores what stood before.
   it("undoes a program's tick to what stood, or offers no undo", () => {
     const line = wordsSettingsLines["connector-allowed"];
-    const before = (over: Record<string, unknown>) =>
+    const reading = (over: Record<string, unknown>) =>
       line.readValue?.({
         connectors: [{ name: "zapier", paused: false, abilities: ["read"], grants: [], ...over }],
       }) ?? {};
     expect(
       line.reverse?.(
         { args: ["zapier", { ability: "read", on: false }] },
-        before({ everything: true }),
+        reading({ everything: true }),
       ),
     ).toEqual({ args: ["zapier", { everything: true }] });
     expect(
-      line.reverse?.({ args: ["zapier", { project: "p1" }] }, before({ project: "p0" })),
+      line.reverse?.({ args: ["zapier", { project: "p1" }] }, reading({ project: "p0" })),
     ).toBeNull();
   });
 

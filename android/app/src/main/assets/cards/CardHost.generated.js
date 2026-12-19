@@ -230045,6 +230045,8 @@ ${FRAME_TAG_SCRIPT}
   }
   // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll.
   ["scroll", "input", "transitionend", "animationend", "load"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
+  // The window hears only its own load; an element's load stops at the document.
+  document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
   function hatsRead(data) {
@@ -232888,7 +232890,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-MKUgb377LjNlFAwxaC9lr/R6AcXjuoT1ElGbTKSXt/k=";
+  const FRAME_BRIDGE_SHA256 = "sha256-/bGvHi6D0sMzbMsNANsWCcCCjAIExrggBjcMrHfeKlM=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

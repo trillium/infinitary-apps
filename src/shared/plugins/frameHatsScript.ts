@@ -162,6 +162,8 @@ export const FRAME_HATS_SCRIPT = `
   }
   // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll.
   ["scroll", "input", "transitionend", "animationend", "load"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
+  // The window hears only its own load; an element's load stops at the document.
+  document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
   hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
   function hatsRead(data) {

@@ -446,3 +446,13 @@ test("typing in a text box after a read sends one move message, though no node c
   }, null);
   await expect.poll(moved).toBe(1);
 });
+
+test("a picture that finishes loading after a read sends one move message", async () => {
+  const host = await mounted(`<p>Words</p><img id="pic" alt="" width="10" height="10">`, "");
+  const moved = () => host.heard.filter((m) => m.type === "hats-moved").length;
+  await read(host, 1);
+  await inFrame(() => {
+    (document.getElementById("pic") as HTMLElement).dispatchEvent(new Event("load"));
+  }, null);
+  await expect.poll(moved).toBe(1);
+});

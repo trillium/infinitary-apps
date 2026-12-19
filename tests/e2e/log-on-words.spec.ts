@@ -223,7 +223,9 @@ test("words open the log in the browser of the computer they came from, one pres
     await expect
       .poll(async () => {
         const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
-        return [turn?.previous?.you, turn?.you].map((you) => you?.split(` ${APP_CATALOG_PROMPT_MARKER}`)[0]);
+        return [turn?.previous?.you, turn?.you].map(
+          (you) => you?.split(` ${APP_CATALOG_PROMPT_MARKER}`)[0],
+        );
       })
       .toEqual([HOME_TURN_HELD_ASK, "press Open the log for me"]);
     home.mockProvider?.releaseThreadAnswer();

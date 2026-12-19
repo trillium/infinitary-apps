@@ -322,21 +322,17 @@ export class Connector {
     const before = held && { abilities: [...held.abilities], grants: [...held.grants] };
     const wasEverything = this.store.get(service)?.everything === true;
     let done = true;
-    try {
-      if ("add" in tick) this.grant(service, tick);
-      else if ("everything" in tick) done = this.setEverything(service, tick.everything);
-      else done = this.store.tick(service, tick);
-    } finally {
-      // A refused grant throws after changing nothing, so the lists still read as before.
-      if (done) this.saidChange(service, before, wasEverything);
-    }
+    // A refused grant throws before it changes anything, so it writes no line.
+    if ("add" in tick) this.grant(service, tick);
+    else if ("everything" in tick) done = this.setEverything(service, tick.everything);
+    else done = this.store.tick(service, tick);
+    if (done) this.saidChange(service, before, wasEverything, !("project" in tick));
     return done;
   }
 
   /** The switch: on keeps the connection, chats and ticks; off brings the ticks kept beside it back. */
   private setEverything(service: string, on: boolean): boolean {
     if (!on) {
-      if (this.store.get(service)?.everything !== true) return true;
       this.store.endEverything(service);
       return true;
     }
@@ -348,6 +344,8 @@ export class Connector {
     service: string,
     before: { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined,
     wasEverything: boolean,
+    /** False for a project limit, which replaces the kept ticks rather than bringing them back. */
+    ticksBack: boolean,
   ): void {
     const after = this.store.ticked(service);
     const nowEverything = this.store.get(service)?.everything === true;
@@ -364,18 +362,18 @@ export class Connector {
     const gave = names(heldBefore, heldAfter);
     const took = names(heldAfter, heldBefore);
     const list = (one: readonly string[]) => saidList(one as [never, ...never[]]);
-    if (!wasEverything && nowEverything)
-      this.options.activity?.(said("feedConnectorAllowedEverything", { service }));
-    else if (wasEverything && !nowEverything && gave.length === 0 && took.length === 0)
-      this.options.activity?.(said("feedConnectorEverythingOff", { service }));
-    else if (gave.length > 0 && took.length > 0)
-      this.options.activity?.(
-        said("feedConnectorGaveTook", { service, added: list(gave), removed: list(took) }),
-      );
-    else if (gave.length > 0)
-      this.options.activity?.(said("feedConnectorGave", { service, names: list(gave) }));
-    else if (took.length > 0)
-      this.options.activity?.(said("feedConnectorTook", { service, names: list(took) }));
+    const say = (line: Said) => this.options.activity?.(line);
+    if (!wasEverything && nowEverything) {
+      say(said("feedConnectorAllowedEverything", { service }));
+      return;
+    }
+    // Taking a kept tick away while it is on also ends it, which is a change of its own.
+    if (wasEverything && !nowEverything && ticksBack)
+      say(said("feedConnectorEverythingOff", { service }));
+    if (gave.length > 0 && took.length > 0)
+      say(said("feedConnectorGaveTook", { service, added: list(gave), removed: list(took) }));
+    else if (gave.length > 0) say(said("feedConnectorGave", { service, names: list(gave) }));
+    else if (took.length > 0) say(said("feedConnectorTook", { service, names: list(took) }));
   }
 
   /**

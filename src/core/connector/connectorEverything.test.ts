@@ -59,6 +59,7 @@ describe("the Allow everything switch", () => {
     const connector = open();
     expect(connector.tick("nobody", { everything: true })).toBe(false);
     connector.store.tick("duet", { project: "repo-1" });
+    lines.length = 0;
     expect(connector.tick("duet", { everything: true })).toBe(false);
     expect(lines).toEqual([]);
   });
@@ -100,5 +101,26 @@ describe("one Activity line for each change of an ability or a consent", () => {
       ),
     ).toThrow(/holds no connector grant/);
     expect(lines).toEqual([]);
+  });
+
+  it("writes the end of Allow everything beside the line for a kept tick taken away while it is on", () => {
+    const connector = open();
+    connector.tick("duet", { everything: true });
+    lines.length = 0;
+    connector.tick("duet", { grant: "merge", on: false });
+    expect(lines).toEqual([
+      "Ended Allow everything for duet; its own ticks count again",
+      "Took from duet: Merge",
+    ]);
+  });
+
+  it("writes the limit's line when a program is limited to one project, and does not say its own ticks count again", () => {
+    const connector = open();
+    connector.tick("duet", { everything: true });
+    lines.length = 0;
+    connector.tick("duet", { project: "repo-1" });
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^Gave duet: .*\. Took from it: .*Merge/);
+    expect(lines[0]).not.toContain("count again");
   });
 });

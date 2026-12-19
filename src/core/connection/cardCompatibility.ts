@@ -537,7 +537,7 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
  * The connected services as a view before `screens.md`, `window-run-screens.md`,
  * `connector-client-project.md`, `connector-answer-page.md`,
  * `connector-every-button.md` or `connector-admin.md` reads them: with no
- * `screens` or `commands` ability, no `project`, no `answerLink`, and no newer
+ * `screens` or `commands` ability, no `project`, no `answerLink`, no `asks`, no `everything`, and no newer
  * consent or kept pick of one, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(

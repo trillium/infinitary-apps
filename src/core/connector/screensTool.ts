@@ -1,13 +1,15 @@
 import { deviceNamed } from "@shared/devices";
+import { type CardViewAsk, viewsAs } from "@shared/screens";
 import { z } from "zod";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens, ScreenView } from "../devices/screens";
 
 /**
- * The `screens` tool's own arguments and words (docs/screens.md, "What a
- * program does with them"). Every argument is optional: with none, the
- * answer lists every screen and adds nothing, so a program that sends no
- * arguments reads the same answer it always did (FORK-862).
+ * The `screens` tool's own arguments, words and answer, and `show_card`'s
+ * words and wait (docs/screens.md, "What a program does with them"). Every argument
+ * `screens` takes is optional: with none, the answer lists every screen and
+ * adds nothing, so a program that sends no arguments reads the same answer it
+ * always did (FORK-862).
  */
 
 export const screensArguments = {
@@ -158,4 +160,46 @@ export async function screensAnswer<C extends { id: string }>(
     ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
   };
   return pictures ? { answer, images: pictures.images } : { answer };
+}
+
+export const SHOW_CARD_DESCRIPTION =
+  // i18n-exempt: read by the connected program, never shown to a person
+  "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it. It also sets how the screen shows the card: maximized true or false, scroll from 0 at the card's top to 1 at its end, and picture, the number of a picture or diagram to open over the whole screen, counted in the order the card draws them, or null to close what is open. What you leave out stays as it is; the answer's view is what the screen says after.";
+
+/** How long show_card waits for the screen to say it shows the card, in milliseconds. */
+const SHOWN_WAIT_MS = 5_000;
+
+/**
+ * Brings `card` to the front of the screen that is up as `screen`, viewed as
+ * `ask` asks, and answers once that screen says so or the wait is over.
+ */
+export async function showOn(
+  screens: Pick<Screens, "list" | "front" | "revision" | "changedAfter">,
+  screen: string,
+  card: string,
+  ask: CardViewAsk | undefined,
+): Promise<Record<string, unknown>> {
+  const target = () => screens.list().find((one) => one.screen === screen);
+  const asAsked = () => {
+    const now = target();
+    return now?.card === card && (!ask || (!!now.view && viewsAs(now.view, ask)));
+  };
+  const answer = (shown: "already" | "yes" | "not yet") => {
+    const seen = target()?.view;
+    return { screen, card, shown, ...(ask && seen !== undefined ? { view: seen } : {}) };
+  };
+  if (asAsked()) return answer("already");
+  screens.front(screen, card, ask);
+  // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
+  const until = Date.now() + SHOWN_WAIT_MS;
+  while (!asAsked() && Date.now() < until)
+    await screens.changedAfter(screens.revision(), until - Date.now());
+  if (asAsked()) return answer("yes");
+  // i18n-exempt: read by the connected program, never shown to a person
+  const note =
+    target()?.card === card
+      ? "The screen shows the card but has not said it views it as asked; view is how it views it now. A picture number the card does not have opens nothing."
+      : "The screen was asked but has not said it shows the card; screens says what it shows now.";
+  // i18n-exempt: an answer's closed word, read by the connected program
+  return { ...answer("not yet"), note };
 }

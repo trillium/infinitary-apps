@@ -22,7 +22,7 @@ import {
 } from "@shared/connector";
 import * as m from "@shared/i18n/messages.generated";
 import type { InvokeResponse } from "@shared/ipc";
-import { type CardViewAsk, cardViewAskSchema, PRESS_SHOWN_MS, viewsAs } from "@shared/screens";
+import { type CardViewAsk, cardViewAskSchema, PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
@@ -50,8 +50,10 @@ import {
 import {
   SCREENS_DESCRIPTION,
   type ScreensAsked,
+  SHOW_CARD_DESCRIPTION,
   screensAnswer,
   screensArguments,
+  showOn,
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
@@ -155,8 +157,6 @@ function taskLine(task: TaskRow): Record<string, unknown> {
 }
 /** The longest a firstmate or screens call waits for something new before it answers, in seconds. */
 const CALL_WAIT_SECONDS = 50;
-/** How long show_card waits for the screen to say it shows the card, in milliseconds. */
-const SHOWN_WAIT_MS = 5_000;
 
 const text = (max = 20_000) => z.string().min(1).max(max);
 const answer = z.strictObject({
@@ -1530,16 +1530,14 @@ export class ConnectorTools {
       t({
         name: "show_card",
         ability: "screens",
-        description:
-          "Brings an open card to the front of one screen that screens lists, and answers once that screen says it shows it. It also sets how the screen shows the card: maximized true or false, scroll from 0 at the card's top to 1 at its end, and picture, the number of a picture or diagram to open over the whole screen, counted in the order the card draws them, or null to close what is open. What you leave out stays as it is; the answer's view is what the screen says after.",
+        description: SHOW_CARD_DESCRIPTION,
         input: z.strictObject({ screen: text(64), card: text(256), ...cardViewAskSchema.shape }),
         run: async (
           { screen, card, ...view }: { screen: string; card: string } & CardViewAsk,
           caller,
         ) => {
           const screens = this.screensKept();
-          const target = () => screens.list().find((one) => one.screen === screen);
-          const there = target();
+          const there = screens.list().find((one) => one.screen === screen);
           if (!there)
             throw new ToolRefused(`No screen ${screen}; screens lists the screens up now`);
           const ask = Object.values(view).some((one) => one !== undefined) ? view : undefined;
@@ -1549,28 +1547,7 @@ export class ConnectorTools {
             );
           // A screen draws a card a run card lists only on the run card.
           await this.openCard(card, caller.service, {});
-          const asAsked = () => {
-            const now = target();
-            return now?.card === card && (!ask || (!!now.view && viewsAs(now.view, ask)));
-          };
-          const answer = (shown: "already" | "yes" | "not yet") => {
-            const seen = target()?.view;
-            return { screen, card, shown, ...(ask && seen !== undefined ? { view: seen } : {}) };
-          };
-          if (asAsked()) return answer("already");
-          screens.front(screen, card, ask);
-          // A real clock, not the service's own (`ConnectorHost.now`): the wait is for the screen.
-          const until = Date.now() + SHOWN_WAIT_MS;
-          while (!asAsked() && Date.now() < until)
-            await screens.changedAfter(screens.revision(), until - Date.now());
-          if (asAsked()) return answer("yes");
-          return {
-            ...answer("not yet"),
-            note:
-              target()?.card === card
-                ? "The screen shows the card but has not said it views it as asked; view is how it views it now. A picture number the card does not have opens nothing."
-                : "The screen was asked but has not said it shows the card; screens says what it shows now.",
-          };
+          return showOn(screens, screen, card, ask);
         },
       }),
       t(zoomTool(this.host, () => this.store.zoomOn())),

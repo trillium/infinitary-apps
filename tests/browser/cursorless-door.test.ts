@@ -2,9 +2,10 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { useCardFind } from "../../src/renderer/src/cards/cardFind";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { Range, Selection } from "../../src/renderer/src/cursorless/lib-common/index";
+import { Range, RevealLineAt, Selection } from "../../src/renderer/src/cursorless/lib-common/index";
 import { personsClick } from "../../src/renderer/src/hats/doorPress";
 import {
+  editorsOver,
   forgetHats,
   latestPlacement,
   placeHats,
@@ -512,6 +513,28 @@ test("a card page's line is refused in true words, and left out of a range over 
   await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(CARD_PAGE_WORDS);
   await editor.setSelections([new Selection(0, 0, 1, 4)]);
   expect(window.getSelection()?.toString()).toBe("Window words here.");
+  await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(CARD_PAGE_WORDS);
+  await expect(editor.revealRange(new Range(1, 0, 1, 4))).rejects.toThrow(CARD_PAGE_WORDS);
+  await expect(editor.revealLine(1, RevealLineAt.top)).rejects.toThrow(CARD_PAGE_WORDS);
+  scan.release();
+});
+
+/** Intent (the review of FORK-57): with a card focused, the cursor hats are ranked from stays on a line of the window's own text. */
+test("the reference cursor stays off a card page's line even when it is the nearest", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: {},
+    left: windowLine.left + 400,
+    top: windowLine.top + 400,
+  } as unknown as HatLine;
+  window.getSelection()?.removeAllRanges();
+  const { page } = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
+  expect(page?.selections[0]?.active.line).toBe(1);
   scan.release();
 });
 

@@ -349,10 +349,12 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async revealRange(range: Range): Promise<void> {
+    if (this.cardPage(range.start.line)) throw new Error(CARD_PAGE_WORDS);
     this.reveal(range.start.line, "nearest");
   }
 
   async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
+    if (this.cardPage(lineNumber)) throw new Error(CARD_PAGE_WORDS);
     this.reveal(lineNumber, at === "top" ? "start" : at === "bottom" ? "end" : "center");
   }
 
@@ -470,8 +472,9 @@ export class WindowDocument implements TextDocument {
 /**
  * The window's read-only text, which no text box holds, as one text editor
  * Cursorless's engine runs commands on (docs/talon-door.md). Selecting,
- * scrolling and copying work on any text a hat names; every edit refuses in
- * words, since only a message box can be edited (`BoxEditor`).
+ * scrolling and copying work on the window's own text a hat names, and copying
+ * works on a card page's words too; selecting, scrolling to or following a
+ * card page's words is refused in words, and every edit refuses in words, since only a message box can be edited (`BoxEditor`).
  */
 export class WindowEditor extends WindowEditorBase {
   readonly id = "window";

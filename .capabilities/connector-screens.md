@@ -9,7 +9,7 @@
 
 Each desktop window, iPhone and iPad tells the first mate which open card it shows in front. A connected service with the new screens ability reads every screen with its front card and choices (`screens`), and brings an open card to the front of one screen (`show_card`). `screens` takes optional arguments: `machine` keeps the screens on one computer or phone by either of its names, and `include` with `card` gives each front card's whole contents, so one call reads what one computer shows; with none it answers as before. A service's press on a card is drawn on every screen that shows it before the card leaves. Views and phones that do not list the `screens` contract change get no frame and read services without the ability.
 
-Each screen also says how it views that card: maximized or not, how far down it is, and the picture, diagram, recording, log, part or file open over it. `show_card` sets the size, the place and the picture by its number in the body, for that visit only. A switch at the top of Connected services, Let programs see and guide your screens, is on by default and, off, refuses both tools to every service. The `screen-view` contract change carries both to paired devices.
+Each screen also says how it views that card: maximized or not, how far down it is, and the picture, diagram, recording, log, part or file open over it. `show_card` sets the size, the place and the picture by its number in the body, for that visit only. A switch at the top of Connected services, Let programs see and guide your screens, is on by default and, off, refuses both tools to every service; a service ticked for commands still runs those through `window_run`. The `screen-view` contract change carries both to paired devices.
 
 ## Why
 

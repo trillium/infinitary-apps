@@ -392,7 +392,16 @@ test("a program reads and sets how the window views its card, until the person t
   expect(await refusal("show_card", { screen, card: CHART_ID })).toContain(off);
   await pressKey(screensSwitch(), "Space");
   await expect(screensSwitch()).toBeChecked();
-  expect(await show({ card: CHART_ID, scroll: 0 })).toMatchObject({ shown: "yes" });
+  // Review of this change: asked while the window shows Settings, the card comes back with its place and its picture,
+  // which wait for the body to be drawn.
+  expect((await row()).card).toBeNull();
+  expect(await show({ card: CHART_ID, scroll: 0.5, picture: 2 })).toMatchObject({
+    card: CHART_ID,
+    shown: "yes",
+    view: { maximized: false, scroll: 0.5, open: { kind: "picture", number: 2, of: 3 } },
+  });
+  await expect(opened().locator("[data-picture-caption]")).toContainText(harbourPicture(2));
+  expect(await show({ card: CHART_ID, picture: null })).toMatchObject({ shown: "yes" });
   await runFromSearch(app, page, "settings.integrations");
   await focusOn(screensSwitch());
   await pressKey(screensSwitch(), "Space");

@@ -191,6 +191,14 @@ import Testing
         #expect(home.screens.ask == nil)
     }
 
+    /// Review of this change: on an iPad that keeps Maximize, a draft let go of a program's restore, so the kept choice
+    /// maximized the card again over the message box the draft was for. A card a program maximized gives the box its room.
+    @Test func askingForTheMessageBoxEndsOnlyAMaximizedSize() {
+        let restored = PhoneAskedSize(card: "card-harbour-chart", maximized: false)
+        #expect(restored.leavingMessageBox == restored)
+        #expect(PhoneAskedSize(card: "card-harbour-chart", maximized: true).leavingMessageBox == nil)
+    }
+
     @Test func keepsOneScreenIdAcrossStarts() throws {
         let suite = "PhoneScreensTests-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))

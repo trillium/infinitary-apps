@@ -22,8 +22,6 @@ import SwiftUI
     /// Counts the times a program closed what this card opened; the part's cover closes itself on one, so the place the
     /// part went to still comes back to the card.
     private(set) var closes = 0
-    /// A program's picture waiting for a sheet or another cover to leave: SwiftUI presents nothing while one is leaving.
-    @ObservationIgnored private var waiting: PhoneJSON?
     @ObservationIgnored private var pictureAsks = 0
     /// In a cover, where its part last said it stands, which Done hands back to the card.
     private(set) var place: PhoneJSON?
@@ -383,9 +381,11 @@ import SwiftUI
                          number: picture["number"].numeric.map { Int($0) }, of: picture["count"].numeric.map { Int($0) })
         }
     }
-    /// A program's picture by its number in the body: it replaces what the card has open, and a number the body does not
-    /// have opens nothing.
-    func openPicture(_ number: Int) async {
+    /// A program's picture by its number in the body: it replaces what stands open over the card, `closeOver` closing
+    /// what was opened from outside the body, and a number the body does not have opens nothing. SwiftUI presents nothing
+    /// while something else is up or still leaving, so the picture waits for that to have left; one that a sheet of the
+    /// app's own still covers opens nothing, then or later.
+    func openPicture(_ number: Int, closeOver: () -> Void) async {
         pictureAsks += 1
         let asked = pictureAsks
         guard drawn, failure == nil, let view else { return }
@@ -393,22 +393,19 @@ import SwiftUI
                                                          in: nil, contentWorld: .page)
         guard asked == pictureAsks, case .object(var picture)? = try? PhoneJSON.read(result as Any) else { return }
         picture["type"] = .string("image"); picture["asked"] = .number(Double(asked))
-        if open == nil || (expansion == nil && presentation?["type"].text == "image") { presentation = .object(picture); return }
-        closeOpen()
-        waiting = .object(picture)
+        if expansion == nil, presentation?["type"].text == "image" { presentation = .object(picture); return }
+        closeOpen(); closeOver()
+        let turn = pictureAsks
+        guard await view.uncovered(within: PhoneScreens.askPatience), turn == pictureAsks else { return }
+        presentation = .object(picture)
     }
+    /// The card left the front, so a picture still on its way opens over no other card.
+    func dropPicture() { pictureAsks += 1 }
     /// Closes what the card has open over the screen, for a program.
     func closeOpen() {
         pictureAsks += 1
-        waiting = nil
         presentation = nil
         closes += 1
-    }
-    /// A sheet or cover of this card left the screen.
-    func openWaiting() {
-        guard let waiting else { return }
-        self.waiting = nil
-        presentation = waiting
     }
     /// The selection menu's Annotate: the frame reads the words selected now.
     func annotateSelection() {

@@ -44,6 +44,7 @@ private struct PhoneCardFileList: View {
         .quickLookPreview(Binding(
             get: { [weak opening] in opening?.shown },
             set: { [weak opening] in opening?.shown = $0 }))
+        .phoneOverCard("file", shows: opening.shown != nil) { opening.shown = nil }
     }
 
     private func row(_ file: PhoneCardFile) -> some View {

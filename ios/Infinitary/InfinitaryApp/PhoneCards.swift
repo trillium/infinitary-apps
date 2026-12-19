@@ -1122,7 +1122,7 @@ struct PhoneCardPane: View {
         // INF-3107: a picture or diagram opens full screen, where it can be read at its own size; a recording keeps its sheet.
         // INF-3887: a proof log opens in its reader, a sheet as a recording's is.
         .sheet(isPresented: Binding(get: { ["demo", "log"].contains(host.presentation?["type"].text ?? "") },
-                                    set: { if !$0 { host.presentation = nil } }), onDismiss: host.openWaiting) {
+                                    set: { if !$0 { host.presentation = nil } })) {
             if let presentation = host.presentation {
                 if presentation["type"].text == "log" { CardLogView(presentation: presentation, session: session) }
                 else { CardMediaView(presentation: presentation, session: session) }
@@ -1136,7 +1136,7 @@ struct PhoneCardPane: View {
             }
         }
         // INF-3881: a part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
-        .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } }), onDismiss: host.openWaiting) {
+        .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
             if let request = host.expansion { CardDiagramCover(host: host, request: request, session: session) }
         }
         .photosPicker(isPresented: $libraryOpen, selection: $photoSelection,

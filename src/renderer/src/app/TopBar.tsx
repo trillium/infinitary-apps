@@ -220,8 +220,15 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
     const { left, width } = bar.getBoundingClientRect();
     const { direction, paddingLeft, paddingRight } = getComputedStyle(bar);
     const span = (from: number, to: number) => ({ left: from - left, right: to - left });
+    // While this computer's line says it controls another, the open row covers the bar: the line and
+    // the buttons step aside with it (docs/project-focus.md, "Opening and closing the row").
+    const controlling = startRef.current?.querySelector("[data-remote-control]") !== null;
     return {
-      beside: direction === "rtl" ? span(end.right, start.left) : span(start.right, end.left),
+      beside: controlling
+        ? span(start.right, start.right)
+        : direction === "rtl"
+          ? span(end.right, start.left)
+          : span(start.right, end.left),
       whole: { left: parseFloat(paddingLeft), right: width - parseFloat(paddingRight) },
     };
   }, []);

@@ -129,7 +129,7 @@ export function rowMark(working: boolean, unread: boolean): RowMark {
   return "none";
 }
 
-function WorkingDot({ id }: { id: string }) {
+function WorkingDot({ id, twoLines }: { id: string; twoLines: boolean }) {
   const label = m.uiCardListWorking();
   const rest = useRestLabel(label, { fact: true });
   return (
@@ -138,7 +138,7 @@ function WorkingDot({ id }: { id: string }) {
       data-list-row-dot="working"
       {...rest}
       style={{
-        ...DOT_CELL,
+        ...dotCell(twoLines),
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
@@ -576,7 +576,13 @@ const ROWS_OF_COLUMNS: React.CSSProperties = {
 };
 
 /** A row's dot sits after the start track. */
-const DOT_CELL: React.CSSProperties = { gridColumnStart: 2 };
+/**
+ * The dot's cell: the second track of a row that takes the surface's columns (after the 4 px start),
+ * or the first of a two-line row, which has no start track of its own.
+ */
+const dotCell = (twoLines: boolean): React.CSSProperties => ({
+  gridColumnStart: twoLines ? 1 : 2,
+});
 
 const rowGrid: React.CSSProperties = {
   ...ROWS_OF_COLUMNS,
@@ -795,13 +801,13 @@ function ListRow({
       style={twoLines ? twoLineRowGrid : rowGrid}
     >
       {mark === "working" ? (
-        <WorkingDot id={workingId} />
+        <WorkingDot id={workingId} twoLines={twoLines} />
       ) : (
         <span
           aria-hidden="true"
           data-list-row-dot={mark === "unread" ? "unread" : undefined}
           style={{
-            ...DOT_CELL,
+            ...dotCell(twoLines),
             width: 6,
             height: 6,
             borderRadius: "50%",
@@ -942,7 +948,11 @@ export function AsideRow({
         ...(twoLines ? twoLineRowGrid : rowGrid),
       }}
     >
-      {working ? <WorkingDot id={workingId} /> : <span style={DOT_CELL} />}
+      {working ? (
+        <WorkingDot id={workingId} twoLines={twoLines} />
+      ) : (
+        <span style={dotCell(twoLines)} />
+      )}
       <span style={{ display: "inline-flex" }}>
         <Badge tone={row.chip.tone} dot>
           {row.chip.label}

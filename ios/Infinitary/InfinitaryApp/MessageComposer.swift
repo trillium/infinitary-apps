@@ -272,6 +272,7 @@ struct MessageComposer: View {
                                 .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading).contentShape(Rectangle())
                         }.buttonStyle(.plain).accessibilityHint(PhoneMessages.phoneComposerConversationHint())
                             .accessibilityIdentifier("\(id)-reply")
+                        ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply")
                     } else if newest && session.messageSending {
                         // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
                         Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)
@@ -281,6 +282,7 @@ struct MessageComposer: View {
                             .frame(minHeight: 24).accessibilityElement(children: .combine).accessibilityIdentifier("\(id)-reply")
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).opacity(strength)
+                if newest { MessageReadingStrip() }
             } else if round.card == nil {
                 Text(verbatim: " ").frame(minHeight: 24).accessibilityHidden(true)
             }

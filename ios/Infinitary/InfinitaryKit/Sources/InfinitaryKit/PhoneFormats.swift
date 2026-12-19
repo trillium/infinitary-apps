@@ -15,8 +15,13 @@ public enum PhoneFormats {
     }
 
     /// A whole number with no grouping, as the Mac writes one inside an age or a duration.
-    static func whole(_ number: Int, locale: Locale) -> String {
+    public static func whole(_ number: Int, locale: Locale = locale) -> String {
         number.formatted(.number.locale(locale).grouping(.never))
+    }
+
+    /// A number with up to two decimals and no grouping, in the phone's own decimal mark: `1.25` is `1,25` on a German phone.
+    public static func decimal(_ number: Double, locale: Locale = locale) -> String {
+        number.formatted(.number.locale(locale).grouping(.never).precision(.fractionLength(0...2)))
     }
 
     /// A short age beside a fact, as the feed writes it: `now`, `5m`, `2h`, `3d` (`feedRelativeAge`, src/shared/relativeAge.ts).

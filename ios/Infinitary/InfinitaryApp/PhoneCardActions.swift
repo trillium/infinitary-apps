@@ -186,6 +186,8 @@ extension PhoneCardPane {
     func perform(_ operation: @escaping @MainActor () async throws -> Void) {
         let activeHost = host
         guard activeHost.beginChange() else { return }
+        // An answer, a close or a put-away ends this card's reading.
+        CardReader.shared.handle(.answered(card: card.id))
         problem = nil
         side.refused = nil
         Task {
@@ -196,7 +198,8 @@ extension PhoneCardPane {
     func connectHost() {
         atRest.visible = visible
         bindDeckBridge()
-        host.onDrawn = { markSeen(); syncNotes() }
+        host.onDrawn = { markSeen(); syncNotes(); startWaitingReading() }
+        connectReading()
         host.annotates = takesNotes && shown
         host.onAnnotate = { note, box in
             guard takesNotes, shown, !host.changing else { syncNotes(); return }

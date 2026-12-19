@@ -26,8 +26,10 @@ source:
     "06967864c42e18e7"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
+  "#read-a-card-aloud":
+    "f86648d46ab1ae60"
   "#shortcuts-and-siri":
-    "87b7285fd69ba52f"
+    "31142f48722d4659"
   "#settings-on-the-phone":
     "7ff5290fa5aced0a"
   "#when-your-computer-is-out-of-reach":
@@ -180,9 +182,24 @@ Il se met à jour tant qu’Infinitary est ouvert sur votre téléphone ; quand 
 Les noms des cartes et des tâches s’affichent tant que votre téléphone est déverrouillé.
 Quand vous quittez ou oubliez l’ordinateur affiché, le widget se vide et vous invite à ouvrir Infinitary.
 
+## Lire une carte à voix haute {#read-a-card-aloud}
+
+Activez **Lire les cartes à voix haute** dans les réglages du téléphone pour écouter une carte au lieu de la lire.
+Le réglage est d’abord désactivé, et tant qu’il l’est, rien de ceci n’apparaît.
+
+- Un bouton haut-parleur sur chaque carte, ou `⌥⌘S` avec un clavier, lit la carte avec la voix de votre téléphone : son titre, puis son corps tel qu’il est dessiné, puis ses choix, en nommant celui par défaut.
+- Une barre sous la carte montre la ligne, Pause ou Lecture, Arrêter, la ligne précédente et la suivante, et la vitesse. Pendant la lecture, touchez un paragraphe du corps pour y sauter.
+- Touchez le bouton haut-parleur à côté d’une réponse du premier maître ou d’un message du fil d’une carte pour n’écouter que celui-ci. Arrêter met fin à la lecture.
+- Dites à Siri « Lis ma carte Infinitary » pour lire la première carte en attente. Votre téléphone demande d’abord de le déverrouiller.
+
+Vous pouvez ajouter d’autres voix dans Réglages > Accessibilité > Contenu énoncé > Voix d’iOS.
+La lecture s’arrête quand vous appuyez sur Arrêter, arrivez à la fin, répondez à la carte ou la fermez, ouvrez une autre carte, lancez un clip sonore ou que la carte est révisée.
+Un appel, des écouteurs débranchés, le verrouillage du téléphone ou la sortie d’Infinitary la mettent en pause.
+La lecture ne marque jamais une carte comme vue.
+
 ## Raccourcis et Siri {#shortcuts-and-siri}
 
-Infinitary ajoute trois actions à l’app Raccourcis, que vous pouvez aussi lancer depuis Siri ou Spotlight.
+Infinitary ajoute quatre actions à l’app Raccourcis, que vous pouvez aussi lancer depuis Siri ou Spotlight.
 
 - **Écrire à votre second** envoie un message au second de l’ordinateur que montre votre téléphone, sans ouvrir Infinitary.
   Elle ne dit l’avoir envoyé qu’une fois le message reçu par votre ordinateur ; si votre ordinateur reste hors de portée pendant 15 secondes, elle dit que rien n’a été envoyé et ne réessaie pas.
@@ -190,6 +207,7 @@ Infinitary ajoute trois actions à l’app Raccourcis, que vous pouvez aussi lan
   Si votre ordinateur est hors de portée, elle répond avec ce qu’Infinitary a vu en dernier, et quand.
   Dans un raccourci, elle transmet les nombres et les cartes en attente à l’action suivante.
 - **Ouvrir une carte en attente** ouvre Infinitary sur la première carte en attente, ou sur celle que vous choisissez.
+- **Lire ma carte** ouvre la première carte en attente et la lit à voix haute. Elle demande que **Lire les cartes à voix haute** soit activé dans les Réglages du téléphone.
 
 Quand votre téléphone est verrouillé, chaque action demande d’abord Face ID ou votre code.
 Aucune action ne répond à une carte ni ne change votre travail.

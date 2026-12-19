@@ -203,7 +203,12 @@ export function createCatalogDispatch({
     for (const name of names)
       before.set(
         name,
-        ACTIONS[name].current && !reads ? await readBefore(ACTIONS[name].current as string) : null,
+        ACTIONS[name].current &&
+          !reads &&
+          // A click's handler waits on no read that only the words record uses.
+          !(ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words))
+          ? await readBefore(ACTIONS[name].current as string)
+          : null,
       );
     // A change to a computer that runs work's own account or project sign-in
     // is read from what that computer says, not this Mac's.
@@ -370,6 +375,7 @@ export function createCatalogDispatch({
       // An act's trail is what it did, read from its request and answer.
       const trailOf = ACTIONS[name].trailOf;
       if (trailOf) {
+        if (ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words)) continue;
         const said = trailOf(args, result, before.get(name));
         if (said) trail(name, said, actor);
         continue;

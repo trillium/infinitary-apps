@@ -114,6 +114,7 @@ const ownStyleArgs = z.strictObject({ name: z.string().min(1).max(40) });
 const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(80) });
 const guideArgs = z.strictObject({ name: z.string().min(1).max(80) });
 const ruleArgs = z.strictObject({ id: z.string().min(1).max(200) });
+const taskArgs = z.strictObject({ id: z.string().min(1).max(64) });
 const offeredArgs = z.strictObject({ text: z.string().min(1).max(80).optional() });
 /** A provider can offer hundreds of models by name; past this the answer asks for words. */
 const OFFERED_ROWS = 100;
@@ -286,6 +287,27 @@ export const APP_READS = {
       "Each keyboard command's keys as Keyboard settings shows them and whether the captain changed them; source saved means no window installed them, so a panel's key may differ. Read only: the keys are the captain's to change.",
     args: z.strictObject({}),
     run: (dispatch, _args, host) => keyboardKeys(dispatch, host),
+  },
+  "tasks.browser": {
+    // i18n-exempt: served to the first mate, a model, never shown
+    about:
+      "A task's open browser by the task's id: its state, who holds it, its handle (session and generation) and the question its page asks now (ask.id is the ask number), which browser-ask-answer takes. Never its page text.",
+    args: taskArgs,
+    run: async (dispatch, args) => {
+      const { id } = taskArgs.parse(args);
+      const fact = (await dispatch("inf:tasks:detail", [id])).browser;
+      if (!fact) return { browser: null };
+      return {
+        browser: {
+          state: fact.state,
+          site: fact.site,
+          ...(fact.session !== undefined ? { session: fact.session } : {}),
+          ...(fact.generation !== undefined ? { generation: fact.generation } : {}),
+          ...(fact.state === "open" && fact.control ? { control: fact.control } : {}),
+          ...(fact.state === "open" && fact.ask ? { ask: fact.ask } : {}),
+        },
+      };
+    },
   },
   "devices.copies": overChannel(
     "Where each computer's copy of the record stands, and another first mate answering with this one's number.",

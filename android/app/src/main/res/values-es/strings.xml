@@ -5428,7 +5428,7 @@
     <string name="settingsConnectorRemove">Quitar</string>
     <string name="settingsConnectorResume">Reanudar</string>
     <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
-    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none can this way, but one ticked to run Infinitary\'s commands on your screens still runs those, such as going to a card or maximizing it.</string>
     <string name="settingsConnectorTitle">Servicios conectados</string>
     <string name="settingsConnectorWaiting">Esperando tu respuesta en su tarjeta</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

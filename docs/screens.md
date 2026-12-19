@@ -23,20 +23,22 @@ With the card in front, a screen says how it views it (`cardViewSchema`): `maxim
 `view` is null while no card is in front or the card is not drawn yet, and absent from a screen built before `screen-view`.
 A place is said once the card has rested for 250 ms, so one scroll is one word.
 
-- A window reads its shown card's own scroller and viewers (`useShownCardView`, `useCardViewers`), lent to its screen's report through `shownCardView.ts`.
+- A window reads its shown card's own scroller and viewers (`useShownCardView`, `useCardViewers`), lent to its screen's report through `shownCardView.ts` from the body's first drawing on the stage.
   A file or a sent picture opened from outside the card's body counts through `useOpenOver`.
 - A phone's pane reads its face's scroller and what `CardWebHost` has open (`PhoneCardViewing.swift`).
+  A file or a sent picture opened from outside the card's body counts through `phoneOverCard`.
 
 `show_card` takes the same three, `maximized`, `scroll` and `picture`, and the frame carries them as `view` (`cardViewAskSchema`); what a program leaves out stays as it is.
 The screen follows an ask once it has drawn the card: it closes what the program asked closed, sizes the card, then puts it at the place and keeps it there while its content settles at the new size, then opens the picture.
 `picture: null` closes whatever is open over the card, a recording, log, part or file included.
 A picture number the card does not have opens nothing: what is open stays, and the tool answers `not yet` with the screen's own view.
+A phone opens a picture only once the card stands clear (`uncovered`): what the card or its rows had open is closed and has left first, and under a sheet of the app's own, such as Settings, the picture opens neither then nor later, so the tool answers `not yet`.
 A card that fits whole is at every place, so a scroll ask on it is met.
 An ask whose card another card replaced, or which no card took within the tool's five seconds, is dropped, so it never moves a card later.
 
 A program's size lasts that visit and is never kept: the window's Keep cards maximized and a device's own kept size (`PhoneCardMaximized`) stay as the person left them, and the next card opens at the person's size.
 On an iPhone or an upright iPad, whose card has no size control, a maximized card takes the message box's room, the pager stays, and the card carries Restore card until it is restored or leaves.
-Asking for the message box, by its key or a draft, restores the card.
+Asking a phone for the message box, from its widget or with a draft, ends a program's maximized size; a program's restore stays, or an iPad's own kept size would take the box's room again.
 
 ## A picture's number
 
@@ -50,6 +52,7 @@ The host asks a body for one with the bridge's `picture` message and the body an
 Settings, Integrations has **Let programs see and guide your screens** at the top of Connected services, on until the person turns it off.
 It is the home's, so it holds for every window and phone and every connected service at once, beside the per-service `screens` ability.
 Off, `screens` and `show_card` are refused with the setting's name, at once and for every service; nothing is asked of any screen.
+It does not reach the window's commands, which are an ability of their own: a service ticked for `commands` still runs `cards.go-to` or `cards.maximize` through `window_run`, and the setting's note says so.
 `zoom` has a switch of its own ("Zoom" below), and this one leaves it alone.
 Screens keep reporting, so turning it on again needs no restart, and a `choose` press is still drawn on them, since that shows the person what a program pressed.
 It is kept as `screensOff` in `connector/connector.json`, written only when it is off (`docs/saved-data-compatibility.md`, "The switch over the screens"); `inf:connector:screens:get` and `set` read and set it, and a window shows it only when the home lists `screen-view`.

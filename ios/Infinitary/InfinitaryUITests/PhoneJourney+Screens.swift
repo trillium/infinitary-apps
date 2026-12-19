@@ -151,17 +151,57 @@ extension PhoneJourney {
         XCTAssertEqual(restored.shown, "yes", "\(restored.view)")
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in composer.isHittable }, object: nil, timeout: 10), .completed,
                        app.debugDescription)
-        if UIDevice.current.userInterfaceIdiom == .pad { try await verifyScreensKeptSize(id) }
+
+        // Review of this change: the card's file open in the system viewer counts as open over the card, and a picture
+        // asked for then takes its place once the viewer has left, never under it.
+        let file = app.buttons["card-file-open"].firstMatch
+        reveal(file); tapOnPhone(file)
+        // Quick Look's own close button, named as `testCardFiles` found it.
+        let fileClose = app.buttons.matching(NSPredicate(format: "identifier == 'close' OR label == 'close'")).firstMatch
+        XCTAssertTrue(fileClose.waitForPresence(timeout: 30), app.debugDescription)
+        _ = try await screensView(["open": "file"])
+        let over = try await show(["picture": 2])
+        XCTAssertEqual(over.shown, "yes", "\(over.view)")
+        XCTAssertTrue(fileClose.waitForAbsence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(viewer.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Survey of the outer buoy"].waitForPresence(timeout: 10), app.debugDescription)
+        picture("screens-picture-after-file")
+        let left = try await show(["picture": NSNull()])
+        XCTAssertEqual(left.shown, "yes", "\(left.view)")
+        XCTAssertTrue(viewer.waitForAbsence(timeout: 10), app.debugDescription)
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            try await verifyScreensKeptSize(id, title: title, draft: try XCTUnwrap(survey["draft"] as? [String: String]))
+        }
     }
 
     /// An iPad on its side keeps the person's own Maximize from card to card (`PhoneCardMaximized`): a program's is that
     /// visit's alone, so the next card shows at the size the person chose.
-    private func verifyScreensKeptSize(_ id: String) async throws {
+    private func verifyScreensKeptSize(_ id: String, title: String, draft: [String: String]) async throws {
         XCUIDevice.shared.orientation = .landscapeLeft
         addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
         let window = app.windows.firstMatch
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in window.frame.width > window.frame.height }, object: nil, timeout: 15),
                        .completed, "The iPad turned onto its side")
+        _ = try await screensView(["maximized": false])
+        // Review of this change: with the person's own Maximize kept, a card a program restored stays restored as a draft
+        // asks for the message box, which the kept size would cover.
+        let size = app.buttons["card-size"].firstMatch
+        reveal(cardHeading(title)); tapOnPhone(size)
+        _ = try await screensView(["maximized": true])
+        let restored = try await home("screens-show", body: Self.json(["card": id, "maximized": false, "scroll": 1]))
+        XCTAssertEqual(restored["shown"] as? String, "yes", "\(restored)")
+        let drafting = app.webViews.buttons[try XCTUnwrap(draft["label"])].firstMatch
+        XCTAssertTrue(drafting.waitForPresence(timeout: 10), app.debugDescription)
+        reveal(drafting); tapOnPhone(drafting)
+        let box = keyboardInput("message-box"), words = try XCTUnwrap(draft["words"])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (box.value as? String)?.contains(words) == true }, object: nil, timeout: 10),
+                       .completed, "The draft reached no message box\n\(app.debugDescription)")
+        _ = try await screensView(["maximized": false])
+        try await dismissKeyboardForProbe()
+        // The kept size is the person's again at the control, whose second press gives it up.
+        reveal(cardHeading(title)); tapOnPhone(size)
+        _ = try await screensView(["maximized": true])
+        tapOnPhone(size)
         _ = try await screensView(["maximized": false])
         let asked = try await home("screens-show", body: Self.json(["card": id, "maximized": true]))
         XCTAssertEqual(asked["shown"] as? String, "yes", "\(asked)")
@@ -176,8 +216,8 @@ extension PhoneJourney {
         XCTAssertEqual(app.buttons["card-size"].firstMatch.label, "Maximize card")
     }
 
-    /// Waits until the program reads the phone viewing its front card as `want` says - `open` a picture's number, or null
-    /// for nothing open - and answers the view it read.
+    /// Waits until the program reads the phone viewing its front card as `want` says - `open` a picture's number, a kind
+    /// such as `file`, or null for nothing open - and answers the view it read.
     private func screensView(_ want: [String: Any]) async throws -> [String: Any] {
         let answer = try await home("screens-view", body: Self.json(want))
         return try XCTUnwrap(answer["view"] as? [String: Any])

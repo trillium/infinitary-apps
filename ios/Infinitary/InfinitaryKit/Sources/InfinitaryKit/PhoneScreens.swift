@@ -59,6 +59,16 @@ public struct PhoneCardViewAsk: Equatable, Sendable {
     }
 }
 
+/// The size a program gave the card it names, for that visit alone.
+public struct PhoneAskedSize: Equatable, Sendable {
+    public let card: String
+    public let maximized: Bool
+    public init(card: String, maximized: Bool) { self.card = card; self.maximized = maximized }
+
+    /// What is left of it once the message box is asked for: nothing of a maximized card, which takes the box's room.
+    public var leavingMessageBox: PhoneAskedSize? { maximized ? nil : self }
+}
+
 /// What this phone or iPad says to its computer about the card Home shows in front, and what a program the captain
 /// allowed asks of it (docs/screens.md): the computer names this screen by an id kept on this device, brings a card to
 /// its front, sizes, scrolls or opens a picture of it, and has a program's press drawn on the button before the card leaves. A computer whose welcome does not
@@ -72,7 +82,7 @@ public struct PhoneCardViewAsk: Equatable, Sendable {
     /// How a program asked the shown card to be viewed, until its pane takes the ask; one no pane took in `askPatience`,
     /// the computer's own wait for the answer, is let go, so a card shown later never moves on an old ask.
     public private(set) var ask: PhoneCardViewAsk?
-    static let askPatience: Duration = .seconds(5)
+    public static let askPatience: Duration = .seconds(5)
     @ObservationIgnored private var asks = 0
     @ObservationIgnored private var front: Front?
     @ObservationIgnored private var viewed: (card: String, view: PhoneCardView?)?

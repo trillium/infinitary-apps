@@ -1167,9 +1167,13 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     theme,
     shownTitle,
   );
+  // Lent from the body's first drawing: before it there is no picture to open and no height to say a place in. A later
+  // drawing at another width keeps it lent, so an ask that sizes the card still reaches its place and picture.
+  const drewHere = shownKey !== undefined && drawn.current.has(shownKey);
   useShownCardView({
     shell: shellRef,
-    cardId: stage.revealed && !listing && card && !isHeldEntry(card) ? cardId : undefined,
+    cardId:
+      drewHere && stage.revealed && !listing && card && !isHeldEntry(card) ? cardId : undefined,
     maximized,
     viewers: { ...opened, openPictures },
     hold: placeHold,

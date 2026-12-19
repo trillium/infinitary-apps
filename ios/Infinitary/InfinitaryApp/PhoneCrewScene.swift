@@ -406,15 +406,11 @@ struct PhoneBrowsingKeys: UIViewRepresentable {
             if yieldsToTextInput, let window, Self.hasTextFirstResponder(window) { return false }
             guard yieldsToPresentations else { return true }
             guard let window, window.isKeyWindow, let root = window.rootViewController else { return false }
-            return !Self.hasPresentation(root)
+            return !root.isCovered
         }
         private static func hasTextFirstResponder(_ view: UIView) -> Bool {
             if view.isFirstResponder, view is UITextInput { return true }
             return view.subviews.contains { hasTextFirstResponder($0) }
-        }
-        // A card or sidebar can present from a child controller, not just the window root.
-        private static func hasPresentation(_ controller: UIViewController) -> Bool {
-            controller.presentedViewController != nil || controller.children.contains { hasPresentation($0) }
         }
         // UIKit can restore the active responder after a sheet; sync still never claims it behind one.
         override var canBecomeFirstResponder: Bool { active }

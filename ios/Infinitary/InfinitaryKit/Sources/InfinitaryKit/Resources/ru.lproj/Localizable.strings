@@ -4506,7 +4506,7 @@
 "settingsConnectorRemove" = "Удалить";
 "settingsConnectorResume" = "Продолжить";
 "settingsConnectorScreens" = "Let programs see and guide your screens";
-"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none can this way, but one ticked to run Infinitary's commands on your screens still runs those, such as going to a card or maximizing it.";
 "settingsConnectorTitle" = "Подключённые программы";
 "settingsConnectorWaiting" = "Ждёт вашего ответа на её карточке";
 "settingsConnectorZoom" = "Let programs zoom your windows";

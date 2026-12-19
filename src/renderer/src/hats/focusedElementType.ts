@@ -1,5 +1,5 @@
 import type { FocusedElementType } from "../cursorless/lib-common/index";
-import { isMessageBox } from "./windowEditor";
+import { isMessageBox, isTextBox } from "./windowEditor";
 
 /** Input types that hold no typed text, so a word has nowhere to go. */
 const NO_TEXT = new Set([
@@ -28,9 +28,22 @@ const BROWSER_PAGE = '[data-browser-input="captain"]';
  *
  * A password box is `textEditor`: it is no editor of the engine's, and
  * nothing is handed to Talon to type into it. With the setting off the answer
- * is undefined, as before the setting existed. `WindowIde.activeTextEditor`
- * keeps the engine from writing into some other box in either case.
+ * is undefined, as before the setting existed.
  */
+/**
+ * Whether focus is where the engine has no editor: a text box it does not
+ * edit, a frame or the task browser's page. `WindowIde.activeTextEditor`
+ * answers an editor that refuses there, whatever the setting says, so no other
+ * box is written meanwhile.
+ */
+export function beyondTheEngine(focused: Element | null): boolean {
+  return (
+    focused instanceof HTMLIFrameElement ||
+    isTextBox(focused) ||
+    focused?.closest?.(BROWSER_PAGE) != null
+  );
+}
+
 export function focusedElementType(
   focused: Element | null,
   typeAtCursor: boolean,

@@ -41,6 +41,17 @@ export const hatsLines = {
       typeAtCursor: typesAtCursor(c as HatsSettings),
     }),
     // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `Cursorless hats ${v.enabled === false ? "off" : v.enabled ? "on" : "unchanged"}`,
+    done: (v) => {
+      const said = [
+        v.enabled === undefined ? null : `Cursorless hats ${v.enabled ? "on" : "off"}`,
+        v.showOnStart === undefined
+          ? null
+          : `hats ${v.showOnStart ? "show" : "stay hidden"} when Cursorless turns on`,
+        v.typeAtCursor === undefined
+          ? null
+          : `type at the cursor in input boxes ${v.typeAtCursor ? "on" : "off"}`,
+      ].filter((line) => line !== null);
+      return said.length > 0 ? said.join("; ") : "Cursorless hats unchanged";
+    },
   },
 } as const satisfies Record<string, ActionLine>;

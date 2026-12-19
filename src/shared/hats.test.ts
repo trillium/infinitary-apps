@@ -6,9 +6,13 @@ import {
   hatSize,
   hatStyleKeys,
   hatStyleMap,
+  hatsSettingsSchema,
   parseHatStyle,
   resolveHatKeys,
+  typesAtCursor,
+  withTypeAtCursor,
 } from "./hats";
+import { hatsLines } from "./hatsActions";
 
 /** Intent: the hats copy VS Code's Cursorless settings (FORK-25 plan card, FORK-70 review): a grey default hat at penalty 0, the colours on by default at 1, each shape one more. */
 describe("the hat style map", () => {
@@ -149,5 +153,37 @@ describe("the key a press is in hat mode", () => {
     expect(hatKeyOf(press({ alt: true }))).toBeNull();
     expect(hatKeyOf(press({ meta: true }))).toBeNull();
     expect(hatKeyOf(press({ key: "Dead", code: "Quote" }))).toBeNull();
+  });
+});
+
+/** Intent: FORK-860 part 1 and the captain's standing direction (d:d-3c69tv): type at the cursor ships on, the saved row carries its key only while it is off, and the first mate can switch it. */
+describe("the type-at-cursor switch", () => {
+  it("is on in the defaults and in a row without the key", () => {
+    expect(typesAtCursor(DEFAULT_HATS)).toBe(true);
+    expect(hatsSettingsSchema.parse(DEFAULT_HATS).typeAtCursor).toBeUndefined();
+  });
+
+  it("leaves a key only while off, and a row that never had it reads as before", () => {
+    const off = withTypeAtCursor(DEFAULT_HATS, false);
+    expect(off.typeAtCursor).toBe(false);
+    expect(typesAtCursor(hatsSettingsSchema.parse(off))).toBe(false);
+    expect("typeAtCursor" in withTypeAtCursor(off, true)).toBe(false);
+  });
+
+  it("refuses a saved true, which no build writes", () => {
+    expect(hatsSettingsSchema.safeParse({ ...DEFAULT_HATS, typeAtCursor: true }).success).toBe(
+      false,
+    );
+  });
+
+  it("is set by the first mate's line, which keeps the other fields and names what changed", () => {
+    const line = hatsLines.hats;
+    const [row] = line.toRequest({ typeAtCursor: false }, DEFAULT_HATS) as [typeof DEFAULT_HATS];
+    expect(row).toEqual({ ...DEFAULT_HATS, typeAtCursor: false });
+    expect(line.readValue(row)).toMatchObject({ enabled: true, typeAtCursor: false });
+    expect(line.done({ typeAtCursor: false })).toBe("type at the cursor in input boxes off");
+    expect(line.done({ enabled: false, typeAtCursor: true })).toBe(
+      "Cursorless hats off; type at the cursor in input boxes on",
+    );
   });
 });

@@ -1366,6 +1366,31 @@ test("bring with the setting off writes into no box and types nothing for Talon"
   expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
 });
 
+test.each([
+  ["a card's frame", `<iframe id="spot" style="width:200px;height:40px"></iframe>`],
+  [
+    "the task browser's page",
+    `<div id="spot" tabindex="0" data-browser-input="captain">page</div>`,
+  ],
+])(
+  "bring with the setting off and the cursor in %s writes into no message box",
+  async (_name, spot) => {
+    mount(
+      `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p>${spot}`,
+    );
+    const beta = drawHats().find((hat) => hat.word === "beta");
+    (document.getElementById("spot") as HTMLElement).focus();
+    applyHats(withTypeAtCursor(DEFAULT_HATS, false));
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [bringHat(beta)],
+      noCommands,
+    );
+    expect(answer.ran).toBe(false);
+    expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+  },
+);
+
 test("bring with the task browser's page held hands the word to Talon", async () => {
   mount(
     `<p>alpha beta gamma</p><div id="page" tabindex="0" data-browser-input="captain">page</div>`,

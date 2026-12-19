@@ -10,9 +10,9 @@ import {
   type TextDocumentChangeEvent,
   type TextEditor,
 } from "../cursorless/lib-common/index";
+import { beyondTheEngine } from "./focusedElementType";
 import {
   BoxEditor,
-  isTextBox,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
@@ -70,9 +70,9 @@ export class WindowIde extends FakeIDE {
     const focused = typeof document === "undefined" ? null : document.activeElement;
     const own = all.find((editor) => "field" in editor && (editor as BoxEditor).field === focused);
     if (own) return own;
-    // A box the window makes no editor of, such as a find box or a password box, writes nothing
-    // and takes no other box's place: the empty editor refuses in words.
-    if (isTextBox(focused)) {
+    // Focus where the window makes no editor (a find box, a password box, a frame, the
+    // browser page) writes nothing and takes no other box's place: the empty editor refuses in words.
+    if (beyondTheEngine(focused)) {
       this.noEditor ??= new WindowEditor([], [], 0);
       return this.noEditor;
     }

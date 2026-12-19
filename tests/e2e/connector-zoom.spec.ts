@@ -23,10 +23,12 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  * connected through the command calls `zoom` from a shell as an MCP client
  * would.
  *
- * - Promised result: `zoom` names each window's Size; one step larger on the
- *   second computer zooms only that window, and a percent on the first mate's
- *   own computer zooms only its own; turning Let programs zoom your windows
- *   off in Settings refuses the next zoom in words and zooms nothing.
+ * - Promised result: `zoom` names each window's Size; a step larger, a
+ *   percent and back to 100 on the second computer zoom only that window, and
+ *   its own Size says so; a percent on the first mate's own computer zooms
+ *   only its own; Let programs zoom your windows, turned off in Settings,
+ *   refuses the next zoom in words and zooms nothing, and on again zooms with
+ *   no restart; a window that has closed is refused at once in words.
  * - Not walked here: that the whole window and its cards follow Size
  *   (`window-size.spec.ts`), and the refusals of a phone, a computer that
  *   only runs work and an unknown name (src/core/connector/connectorZoom.test.ts).
@@ -177,6 +179,24 @@ test("a program zooms the window on the computer it names, until Settings turns 
   });
   await expect.poll(() => zoomOf(air.app, air.page)).toBe(1.1);
   expect(await zoomOf(pro.app, pro.page)).toBe(1);
+  expect(await zoom(line, { machine: AIR, zoom: 150 })).toEqual({
+    machine: AIR,
+    zoom: 150,
+    was: 110,
+  });
+  await expect.poll(() => zoomOf(air.app, air.page)).toBe(1.5);
+  // The window's own Size, which its Settings, Appearance picker shows.
+  expect(
+    await air.page.evaluate(
+      async () => (await window.infinitary.settings.getPreferences()).appearance.size,
+    ),
+  ).toBe(150);
+  expect(await zoom(line, { machine: AIR, zoom: "reset" })).toEqual({
+    machine: AIR,
+    zoom: 100,
+    was: 150,
+  });
+  await expect.poll(() => zoomOf(air.app, air.page)).toBe(1);
 
   expect(await zoom(line, { machine: PRO, zoom: 125 })).toEqual({
     machine: PRO,
@@ -184,7 +204,7 @@ test("a program zooms the window on the computer it names, until Settings turns 
     was: 100,
   });
   await expect.poll(() => zoomOf(pro.app, pro.page)).toBe(1.25);
-  expect(await zoomOf(air.app, air.page)).toBe(1.1);
+  expect(await zoomOf(air.app, air.page)).toBe(1);
 
   // The person turns Let programs zoom your windows off; the next zoom is refused and zooms nothing.
   await runFromSearch(pro.app, pro.page, "settings.integrations");
@@ -197,5 +217,30 @@ test("a program zooms the window on the computer it names, until Settings turns 
   await expect(off).not.toBeChecked();
   const refused = await zoom(line, { machine: AIR, zoom: 150 });
   expect(refused.refused).toContain(m.settingsConnectorZoom());
-  expect(await zoomOf(air.app, air.page)).toBe(1.1);
+  expect(await zoomOf(air.app, air.page)).toBe(1);
+
+  // On again, the next zoom works with no restart.
+  await pressKey(off, "Space");
+  await expect(off).toBeChecked();
+  expect(await zoom(line, { machine: AIR, zoom: "larger" })).toEqual({
+    machine: AIR,
+    zoom: 110,
+    was: 100,
+  });
+  await expect.poll(() => zoomOf(air.app, air.page)).toBe(1.1);
+
+  // A window that has closed is refused at once, well inside the window ask's thirty seconds.
+  await air.close();
+  launched = launched.filter((one) => one !== air);
+  await expect
+    .poll(async () => {
+      const devices = await pro.page.evaluate(() => window.infinitary.devices.list());
+      return devices.find((one) => one.name === AIR)?.inReach === true;
+    })
+    .toBe(false);
+  const started = Date.now();
+  expect(await zoom(line, { machine: AIR })).toEqual({
+    refused: `Infinitary's window on ${AIR} is not connected now, or is from before it could be asked this. Open it there, then ask again.`,
+  });
+  expect(Date.now() - started).toBeLessThan(10_000);
 });

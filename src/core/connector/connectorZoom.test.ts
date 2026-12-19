@@ -97,10 +97,14 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("the zoom tool", () => {
-  it("is served with the screens tools, and describes each argument with an example", async () => {
+  it("is served and runs only with the screens ability, and describes each argument with an example", async () => {
     const without = await connected(["read"]);
     const plain = JSON.parse(await without.handle("kiosk", rpc(3, "tools/list")));
     expect(plain.result.tools.map((one: { name: string }) => one.name)).not.toContain("zoom");
+    expect(await zoom(without, { machine: "MacBook Air", zoom: 150 })).toEqual({
+      refused: "kiosk was not allowed to screens; zoom is in that ability",
+    });
+    expect(asked).toEqual([]);
     const connector = await connected();
     const listed = JSON.parse(await connector.handle("kiosk", rpc(3, "tools/list")));
     const tool = listed.result.tools.find((one: { name: string }) => one.name === "zoom");

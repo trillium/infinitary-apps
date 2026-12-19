@@ -54,6 +54,8 @@ export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
 export const BUILD_CONTENTS = contractChange("build-contents");
 /** A sent message opening the conversation, in the look (`send-opens-conversation.md`). */
 export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation");
+/** The line height for Cursorless hats, in the look (`hats-line-height.md`). */
+export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

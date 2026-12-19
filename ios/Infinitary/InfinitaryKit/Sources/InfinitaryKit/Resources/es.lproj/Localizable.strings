@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "Ir a la respuesta de la tarjeta";
 "commandFocusCardReplyWords" = "algo que agregar, comentario";
 "commandFocusMainMessage" = "Ir al mensaje principal";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "Tomar una palabra por su sombrero";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Mostrar u ocultar sombreros";
@@ -5258,6 +5260,8 @@
 "settingsKeyboardCursorlessDescription" = "Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son %2$@ y %1$@.";
 "settingsKeyboardCursorlessHeight" = "Altura del sombrero";
 "settingsKeyboardCursorlessHeightDescription" = "Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "Formas de sombrero";
 "settingsKeyboardCursorlessShapesDescription" = "Cada forma añade otro sombrero por color. La forma simple siempre está activa.";
 "settingsKeyboardCursorlessShowOnStart" = "Mostrar sombreros al inicio";

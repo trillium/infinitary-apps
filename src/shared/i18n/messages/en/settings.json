@@ -1203,6 +1203,8 @@
   "settingsKeyboardCursorlessDescription": "Put a colored hat over the words the window shows, and name a word by its hat. Its commands are {toggle} and {take}.",
   "settingsKeyboardCursorlessHeight": "Hat height",
   "settingsKeyboardCursorlessHeightDescription": "How far the hats rise above their letters, in percent of the text size.",
+  "settingsKeyboardCursorlessLineHeight": "Line height for hats",
+  "settingsKeyboardCursorlessLineHeightDescription": "While hats show, space lines apart so each hat sits above its word, not over the line above.",
   "settingsKeyboardCursorlessShapes": "Hat shapes",
   "settingsKeyboardCursorlessShapesDescription": "Each shape adds another hat per color. The plain shape is always on.",
   "settingsKeyboardCursorlessShowOnStart": "Show hats at start",

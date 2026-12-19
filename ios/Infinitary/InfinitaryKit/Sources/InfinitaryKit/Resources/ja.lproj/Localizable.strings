@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "カードの返信欄へ移動";
 "commandFocusCardReplyWords" = "追記, コメント, 返信";
 "commandFocusMainMessage" = "メインのメッセージ欄へ移動";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "帽子で単語を選ぶ";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "帽子を表示または非表示";
@@ -5258,6 +5260,8 @@
 "settingsKeyboardCursorlessDescription" = "ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは %2$@ と %1$@ です。";
 "settingsKeyboardCursorlessHeight" = "帽子の高さ";
 "settingsKeyboardCursorlessHeightDescription" = "帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "帽子の形";
 "settingsKeyboardCursorlessShapesDescription" = "形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。";
 "settingsKeyboardCursorlessShowOnStart" = "起動時に帽子を表示";

@@ -1468,6 +1468,8 @@
     <string name="commandFocusCardReply">Ir a la respuesta de la tarjeta</string>
     <string name="commandFocusCardReplyWords">algo que agregar, comentario</string>
     <string name="commandFocusMainMessage">Ir al mensaje principal</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Tomar una palabra por su sombrero</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Mostrar u ocultar sombreros</string>
@@ -6263,6 +6265,8 @@
     <string name="settingsKeyboardCursorlessDescription">Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son %2$s y %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Altura del sombrero</string>
     <string name="settingsKeyboardCursorlessHeightDescription">Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Formas de sombrero</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Cada forma añade otro sombrero por color. La forma simple siempre está activa.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Mostrar sombreros al inicio</string>

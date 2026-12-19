@@ -216,6 +216,25 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(on.lines).toEqual(["sending opens the conversation"]);
   });
 
+  // FORK-910, the captain's "a line height toggle inside Infinitary to make it so that the hats
+  // sit outside of the text", reached by typed words: the first mate reads it on in a fresh home
+  // and turns it off and on as its Settings switch does.
+  it("reads the line height for hats on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "hats-line-height",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("hats-line-height", { on: false });
+    expect(await appearance()).toEqual({ ...was, hatsLineHeight: false });
+    expect(off.lines).toEqual(["line height for hats off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("hats-line-height", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["line height for hats on"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.

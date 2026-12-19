@@ -1233,6 +1233,8 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsLineHeight		
+commandHatsLineHeightWords		
 commandHatsTake		
 commandHatsTakeWords		
 commandHatsToggle		
@@ -5458,6 +5460,8 @@ settingsKeyboardCursorlessColorsDescription
 settingsKeyboardCursorlessDescription	take,toggle	
 settingsKeyboardCursorlessHeight		
 settingsKeyboardCursorlessHeightDescription		
+settingsKeyboardCursorlessLineHeight		
+settingsKeyboardCursorlessLineHeightDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		

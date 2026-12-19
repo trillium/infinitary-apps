@@ -1176,6 +1176,8 @@
 "commandFocusCardReply" = "前往卡片的回复框";
 "commandFocusCardReplyWords" = "补充, 评论, 回复";
 "commandFocusMainMessage" = "前往主消息框";
+"commandHatsLineHeight" = "Turn line height for hats on or off";
+"commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
 "commandHatsTake" = "通过帽子选取单词";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "显示或隐藏帽子";
@@ -5258,6 +5260,8 @@
 "settingsKeyboardCursorlessDescription" = "在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 %2$@ 和 %1$@。";
 "settingsKeyboardCursorlessHeight" = "帽子高度";
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比计。";
+"settingsKeyboardCursorlessLineHeight" = "Line height for hats";
+"settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
 "settingsKeyboardCursorlessShapes" = "帽子形状";
 "settingsKeyboardCursorlessShapesDescription" = "每种形状为每种颜色多增加一顶帽子。普通形状始终开启。";
 "settingsKeyboardCursorlessShowOnStart" = "启动时显示帽子";

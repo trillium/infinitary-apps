@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">Đi tới phần trả lời của thẻ</string>
     <string name="commandFocusCardReplyWords">thêm ý kiến, bình luận</string>
     <string name="commandFocusMainMessage">Đi tới tin nhắn chính</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">Lấy một từ bằng mũ của nó</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Hiện hoặc ẩn mũ</string>
@@ -5865,6 +5867,8 @@
     <string name="settingsKeyboardCursorlessDescription">Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là %2$s và %1$s.</string>
     <string name="settingsKeyboardCursorlessHeight">Độ cao mũ</string>
     <string name="settingsKeyboardCursorlessHeightDescription">Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">Hình dạng mũ</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hiện mũ khi bắt đầu</string>

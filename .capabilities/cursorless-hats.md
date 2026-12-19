@@ -7,7 +7,7 @@
 
 ## What
 
-Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`); in Settings only what a person can press or pick wears one, such as a tab, a button or a theme tile, and a row's title or description wears none. `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
+Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`); in Settings only what a person can press or pick wears one, such as a tab, a button or a theme tile, and a row's title or description wears none. Line height for hats, on by default, spaces the window's lines apart while hats show so each hat sits above its word rather than over the line above; it is part of the look (`hatsLineHeight`, the `hats-line-height` row, written only while off), turned from its switch, the `hats.line-height` command or the first mate's `hats-line-height` line. `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
 
 ## Why
 
@@ -15,7 +15,7 @@ A person who works by voice or keys needs to name any word on the screen without
 
 ## Where it lives
 
-src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, the `data-hats-only-controls` mark on both roots of src/renderer/src/settings/SettingsScreen.tsx and on src/renderer/src/app/TopBar.tsx while Settings shows (hats only on what can be pressed or picked there), src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), tests/browser/hats-settings.test.tsx, and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
+src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, src/renderer/src/hats/hatsLineHeight.ts with hats.css (line height for hats), the `data-hats-only-controls` mark on both roots of src/renderer/src/settings/SettingsScreen.tsx and on src/renderer/src/app/TopBar.tsx while Settings shows (hats only on what can be pressed or picked there), src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language (Line height for hats's words English only, listed in `.capabilities/english-only/messages.txt`), tests/e2e/hatsOff.ts (the test launcher saves the row off), tests/browser/hats-settings.test.tsx, tests/browser/hats-line-height.test.tsx, and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
 
 ## Checked against upstream
 
@@ -23,6 +23,6 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind (git 
 
 ## For the merge
 
-Keep. Upstream v0.8.18 asks every Settings row for a place, so the six Cursorless rows need theirs in `src/shared/settingsPlaces.ts`, as commit 3b252fd6e3 on the build-line branch does. Regenerate the phone contract and `docs/contract.json` after the merge.
+Keep. Upstream v0.8.18 asks every Settings row for a place, so the seven Cursorless rows (Line height for hats among them) need theirs in `src/shared/settingsPlaces.ts`, as commit 3b252fd6e3 on the build-line branch does. Regenerate the phone contract and `docs/contract.json` after the merge.
 
 Hats also sit over the words inside a card's frame through the frame bridge's `hats-*` messages, a hat's line is a paragraph, bullet or table row, and chuck and change work in Annotate's note box and in a card's text boxes, never in a secret box; Talon commands act on a card's words the same way through the page's bridge, including caret placement and flash.

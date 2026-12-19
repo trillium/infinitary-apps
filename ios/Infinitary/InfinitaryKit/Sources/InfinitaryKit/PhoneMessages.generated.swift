@@ -1239,6 +1239,8 @@ public enum PhoneMessages {
     public static func `commandFocusCardReply`() -> String { PhoneWords.format("commandFocusCardReply", []) }
     public static func `commandFocusCardReplyWords`() -> String { PhoneWords.format("commandFocusCardReplyWords", []) }
     public static func `commandFocusMainMessage`() -> String { PhoneWords.format("commandFocusMainMessage", []) }
+    public static func `commandHatsLineHeight`() -> String { PhoneWords.format("commandHatsLineHeight", []) }
+    public static func `commandHatsLineHeightWords`() -> String { PhoneWords.format("commandHatsLineHeightWords", []) }
     public static func `commandHatsTake`() -> String { PhoneWords.format("commandHatsTake", []) }
     public static func `commandHatsTakeWords`() -> String { PhoneWords.format("commandHatsTakeWords", []) }
     public static func `commandHatsToggle`() -> String { PhoneWords.format("commandHatsToggle", []) }
@@ -5464,6 +5466,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessDescription`(`take`: String, `toggle`: String) -> String { PhoneWords.format("settingsKeyboardCursorlessDescription", [`take`, `toggle`]) }
     public static func `settingsKeyboardCursorlessHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeight", []) }
     public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessLineHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeight", []) }
+    public static func `settingsKeyboardCursorlessLineHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeightDescription", []) }
     public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
     public static func `settingsKeyboardCursorlessShapesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapesDescription", []) }
     public static func `settingsKeyboardCursorlessShowOnStart`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStart", []) }
@@ -8752,6 +8756,8 @@ extension PhoneWords {
         "commandFocusCardReply": [],
         "commandFocusCardReplyWords": [],
         "commandFocusMainMessage": [],
+        "commandHatsLineHeight": [],
+        "commandHatsLineHeightWords": [],
         "commandHatsTake": [],
         "commandHatsTakeWords": [],
         "commandHatsToggle": [],
@@ -12977,6 +12983,8 @@ extension PhoneWords {
         "settingsKeyboardCursorlessDescription": ["take", "toggle"],
         "settingsKeyboardCursorlessHeight": [],
         "settingsKeyboardCursorlessHeightDescription": [],
+        "settingsKeyboardCursorlessLineHeight": [],
+        "settingsKeyboardCursorlessLineHeightDescription": [],
         "settingsKeyboardCursorlessShapes": [],
         "settingsKeyboardCursorlessShapesDescription": [],
         "settingsKeyboardCursorlessShowOnStart": [],

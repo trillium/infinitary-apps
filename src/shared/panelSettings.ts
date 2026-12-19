@@ -181,6 +181,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "kept-files": { unreadable: "later" },
   dictation: { unreadable: "home" },
   "cursorless-cheatsheet": { unreadable: "later" },
+  "hats-line-height": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },
   "own-theme": { unreadable: "own" },
   "firstmate-model": { unreadable: "unchecked" },

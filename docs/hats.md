@@ -22,6 +22,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+| Line height for hats | none: Infinitary's own, this Mac's look | on |
 
 VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
 
@@ -32,6 +33,23 @@ It hides the hats and leaves Cursorless on, so hat mode refuses while they are h
 Turning the switch on shows the hats when Show hats at start is on.
 It has a key on a Mac (⌃⌥H) and none on Linux and Windows, where command search runs it; it refuses in words while the switch is off.
 `window run` runs it, since it only changes how the window looks.
+
+## Line height for hats
+
+A hat sits on the top edge of its word's text box, the font's ascent and descent, so where lines are set closer than the text box and a hat, it covers the descenders of the line above, and on a card's tight title the letters themselves.
+Line height for hats, on by default in every home, spaces the window's lines apart while hats show, so each hat sits between its word and the line above.
+It lives in the Cursorless group but is part of this Mac's look (`hatsLineHeight` in `src/shared/preferences.ts`, `docs/saved-data-compatibility.md`), not of the hats row, so an older build or a view that does not list `hats-line-height` never meets it.
+The core keeps it in a row of its own, `hats-line-height`, written only while it is off.
+
+While Cursorless is on, hats show and the setting is on, the overlay (`src/renderer/src/hats/hatsLineHeight.ts`) measures the text box of each type face the window sets words in (`--font-ui`, `--font-text`, `--font-mono`, which a person may change, `docs/fonts.md`) before every scan, and sets `--hats-leading` on the document's root with the mark `data-hats-line-height`.
+`hatLineHeight` in `src/shared/hats.ts` works it out as a multiple of each line's font size: the tallest text box, the hat's size at Hat size (never less than a usual hat, so lines never draw closer), the Hat height lift when it is raised, and a tenth of the font size for the whole pixels the overlay rounds the hat to.
+`hats.css` then sets every element of the window's own document to that line height, and the type tokens `--leading-body` and `--leading-tight` with it; an element whose own style fixes its line height, such as a button's or a key cap's, keeps it, so a control's size does not change.
+Hidden hats, Cursorless off or the setting off remove the mark, and the window has its own spacing again.
+The lines inside a card's or a panel's frame are the page's own document, which the window's style does not reach, so they keep the page's spacing and a hat there sits where the bridge places it ("Cards and panels").
+
+The Settings switch sits under Show hats at start and is greyed while Cursorless is off.
+`hats.line-height`, Turn line height for hats on or off, flips it from command search or `infinitary-axi window run`, which a voice program can call (`docs/keyboard.md`, "From outside the window"); it has no default key, and refuses in words where `hats.toggle` does.
+The first mate turns it with the `hats-line-height` line of the action catalog, `{ on }`.
 
 ## What wears a hat
 
@@ -146,6 +164,7 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
+`tests/browser/hats-line-height.test.tsx` draws the real window with a card whose title wraps: each hat over its second line sits below the letters of the first while the setting is on, and the command, hidden hats, Cursorless off and the Settings switch by keys each give the title its own spacing back.
 `tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
@@ -161,5 +180,5 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 A window started again reads the row once more when its first mate answers (`rereadHats`, held by `hatsState.test.ts` and, through the store's return to reach, `store.reconnect.test.ts`).
 A journey's launch (`launchApp`) saves the hats row off in the launched folder before the app starts, unless the journey passes `hats: true` or already saved a row, so a journey that does not test hats keeps its pixels and hit tests and the board counts no task.
 A folder seeded at another schema is left unopened and its row is turned off through the app; a journey that starts a first mate on a folder before launching a window on it saves the row first, and a window joined to another first mate leaves that first mate's row alone.
-`tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
+`tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.

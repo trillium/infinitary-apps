@@ -233,6 +233,14 @@ export const appearanceSchema = z.strictObject({
    */
   sendOpensConversation: z.boolean().optional(),
   /**
+   * Whether the window spaces its lines apart while Cursorless hats show, so
+   * each hat sits above its word rather than over the line above (docs/hats.md,
+   * "Line height for hats"). Missing means on, on a fresh install and an older
+   * one. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  hatsLineHeight: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

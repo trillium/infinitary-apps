@@ -4,6 +4,7 @@ import {
   HAT_COLOR_KEYS,
   HAT_COLORS,
   HAT_DEFAULT_SHAPE,
+  HAT_FONT_SHARE,
   HAT_SHAPE_KEYS,
   HAT_SHAPES,
   type HatAction,
@@ -18,15 +19,18 @@ import {
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import { hasFramePages, pageIsLive, placeFramedHats, readFrameLines } from "./hatFrames";
+import { spaceLinesForHats } from "./hatsLineHeight";
 import {
   followRescan,
   type HatsView,
   hatReturnField,
   hatsActive,
+  rescanHats,
   setTaking,
   useHats,
 } from "./hatsState";
@@ -94,6 +98,7 @@ function isOwn(record: MutationRecord): boolean {
 export function HatsOverlay() {
   const view = useHats();
   const active = hatsActive(view);
+  const spaced = useShellStore((s) => s.hatsLineHeight);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
   const isTaking = view.taking !== null;
@@ -124,6 +129,12 @@ export function HatsOverlay() {
     let stopped = false;
     let running = false;
     let again = false;
+    // The lines are spaced before each round reads them, so a hat is measured
+    // where it is drawn. A face that finishes loading measures again without
+    // holding the rounds, as a command's read would.
+    const spacing = spaced
+      ? spaceLinesForHats(view.settings, () => void rescanHats(false))
+      : null;
     /** The window's own hats over `framed`, measured now: the scan's measuring copies are gone before anything waits. */
     const place = (framed: HatLine[]) => {
       const focused = document.activeElement?.getBoundingClientRect();
@@ -154,6 +165,7 @@ export function HatsOverlay() {
       setHats([...place(kept.lines).placed, ...kept.hats]);
     };
     const round = async () => {
+      spacing?.measure();
       const pages = hasFramePages() ? readFrameLines() : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
@@ -236,6 +248,7 @@ export function HatsOverlay() {
       void measure().then(release, release);
       return () => {
         followRescan(null, null);
+        spacing?.end();
         stopped = true;
         for (const done of waiters.splice(0)) done();
       };
@@ -257,6 +270,7 @@ export function HatsOverlay() {
     document.addEventListener("animationend", soon, true);
     return () => {
       followRescan(null, null);
+      spacing?.end();
       stopped = true;
       for (const done of waiters.splice(0)) done();
       observer.disconnect();
@@ -268,7 +282,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking, setHats]);
+  }, [active, view.settings, isTaking, setHats, spaced]);
 
   useEffect(() => {
     if (!isTaking) return;
@@ -362,7 +376,7 @@ export function HatsOverlay() {
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
-        const size = hatSize(hat.fontPx * 0.45, sizeAdjustment);
+        const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);
         const lift = hatLift(hat.fontPx, verticalOffset);
         return (
           <span

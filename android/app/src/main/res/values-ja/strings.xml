@@ -1352,6 +1352,8 @@
     <string name="commandFocusCardReply">カードの返信欄へ移動</string>
     <string name="commandFocusCardReplyWords">追記, コメント, 返信</string>
     <string name="commandFocusMainMessage">メインのメッセージ欄へ移動</string>
+    <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
+    <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
     <string name="commandHatsTake">帽子で単語を選ぶ</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">帽子を表示または非表示</string>
@@ -5865,6 +5867,8 @@
     <string name="settingsKeyboardCursorlessDescription">ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは %2$s と %1$s です。</string>
     <string name="settingsKeyboardCursorlessHeight">帽子の高さ</string>
     <string name="settingsKeyboardCursorlessHeightDescription">帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。</string>
+    <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
+    <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子の形</string>
     <string name="settingsKeyboardCursorlessShapesDescription">形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">起動時に帽子を表示</string>

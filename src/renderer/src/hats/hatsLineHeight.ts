@@ -1,0 +1,64 @@
+import { HATS_LINE_HEIGHT_MARK, type HatsSettings, hatLineHeight } from "@shared/hats";
+
+/** The line height hats.css spaces the lines to, a multiple of each line's font size. */
+const LINE_HEIGHT_TOKEN = "--hats-leading";
+
+/** The type tokens the window's words are set in (tokens/typography.css). */
+const FACES = ["--font-ui", "--font-text", "--font-mono"] as const;
+
+/**
+ * The tallest text box of the window's faces, in ems. A hat sits on the top
+ * edge of its word's text box, the font's ascent and descent, which is what a
+ * range over the text measures, whatever the line height. The faces are the
+ * person's choice (docs/fonts.md), so each is measured, never assumed.
+ */
+function textBoxShare(): number {
+  let tallest = 0;
+  for (const face of FACES) {
+    const probe = document.createElement("span");
+    probe.setAttribute("data-hats-mirror", "");
+    probe.style.cssText = `position:fixed;left:0;top:0;visibility:hidden;white-space:pre;font-size:100px;font-family:var(${face})`;
+    probe.textContent = "Hg";
+    document.body.append(probe);
+    const range = document.createRange();
+    range.selectNodeContents(probe);
+    tallest = Math.max(tallest, range.getBoundingClientRect().height / 100);
+    probe.remove();
+  }
+  return tallest;
+}
+
+export type LineSpacing = {
+  /** Measures the faces again and sets the line height they need; before every scan. */
+  measure: () => void;
+  /** Gives the window back its own line heights. */
+  end: () => void;
+};
+
+/**
+ * Line height for hats (docs/hats.md): while it runs, every line of the
+ * window's own text is spaced so a hat fits between it and the line above.
+ * A face that finishes loading changes the text boxes, so it asks for a scan,
+ * which measures again before it reads the words.
+ */
+export function spaceLinesForHats(
+  settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+  rescan: () => void,
+): LineSpacing {
+  const root = document.documentElement;
+  const measure = () => {
+    const height = String(hatLineHeight(textBoxShare(), settings));
+    if (root.style.getPropertyValue(LINE_HEIGHT_TOKEN) !== height)
+      root.style.setProperty(LINE_HEIGHT_TOKEN, height);
+    root.setAttribute(HATS_LINE_HEIGHT_MARK, "");
+  };
+  document.fonts?.addEventListener("loadingdone", rescan);
+  return {
+    measure,
+    end: () => {
+      document.fonts?.removeEventListener("loadingdone", rescan);
+      root.removeAttribute(HATS_LINE_HEIGHT_MARK);
+      root.style.removeProperty(LINE_HEIGHT_TOKEN);
+    },
+  };
+}

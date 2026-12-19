@@ -20,13 +20,13 @@ import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import {
   type ConnectorHost,
   ConnectorTools,
-  PicturedAnswer,
   served,
   ToolConflict,
   ToolRefused,
 } from "./connectorTools";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
+import { PicturedAnswer } from "./screenshotTool";
 import { ConnectorStore, type ConnectorStoreOptions } from "./store";
 
 /**

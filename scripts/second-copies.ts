@@ -97,6 +97,7 @@ const POINTER = '(docs/helper.md, "A new feature")';
 
 /** Non-test TypeScript under src, the code the ledger reads. */
 export function readsFile(path: string): boolean {
+  if (path.startsWith("src/renderer/src/cursorless/")) return false;
   return /^src\/.*\.tsx?$/.test(path) && !/\.(test|spec)\.tsx?$/.test(path) && !/\.d\.ts$/.test(path);
 }
 

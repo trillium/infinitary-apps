@@ -1,0 +1,26 @@
+# Talon's command client drives Cursorless in the window
+
+- Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+- Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `docs/talon-door.md` `tests/browser/cursorless-door.test.ts` `tests/e2e/talon-door.spec.ts`
+
+## What
+
+With Cursorless on, Talon's command client can send Cursorless commands to Infinitary the way it sends them to VS Code: a request file in the command server's folder and Command-Shift-F17. The window runs `cursorless.command` through Cursorless's own engine, bundled at the commit the hats part pinned, on the hats a person sees; `cursorless.toggleDecorations` shows or hides the hats. Each text box is its own editor, and edits work only in the message boxes and are refused in words elsewhere; paste, snippets, flash and highlight work, and a spoken hat presses the button it sits on. A command that opens a box, such as Annotate, keeps the cursor in that box instead of Cursorless putting the old selection back.
+
+## Why
+
+A person who works by voice names any word or button on the screen with Cursorless's own speech, not only with keys.
+
+## Where it lives
+
+src/main/commandServer (the files and the key), src/main/windowRuns.ts and src/shared/windowRun.ts (the `command-server` ask), src/renderer/src/commandServer (the engine and the requests it answers), src/renderer/src/cursorless (the vendored engine), src/renderer/src/hats/windowEditor.ts and windowIde.ts, docs/talon-door.md.
+
+## Checked against upstream
+
+Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
+
+## For the merge
+
+Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter and @cursorless/talon-tools) come with the vendored engine.

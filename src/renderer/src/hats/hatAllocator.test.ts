@@ -1,6 +1,6 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { describe, expect, it } from "vitest";
-import type { TokenHat } from "./engine/common";
+import type { TokenHat } from "../cursorless/lib-common/index";
 import { allocateOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 

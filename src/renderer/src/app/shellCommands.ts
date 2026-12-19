@@ -15,6 +15,7 @@ import {
   type WindowCommandId,
 } from "@shared/keyboard";
 import {
+  CURSORLESS_OFF_WORDS,
   WINDOW_PRESS_COMMANDS,
   WINDOW_RUN_WORDS,
   type WindowCommands,
@@ -49,7 +50,7 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
-import { startTaking, toggleHats } from "../hats/hatsState";
+import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -1075,6 +1076,21 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   if (ask.kind === "open") {
     if (ask.effect) await useShellStore.getState().openEffect(ask.effect);
     return { ran: true, message: WINDOW_RUN_WORDS.ran };
+  }
+  // Talon's command client: the engine loads only now, never with the window.
+  if (ask.kind === "command-server") {
+    // With the Cursorless switch off nothing loads the engine, whoever asks.
+    if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
+    const { runCommandServerRequest } = await import("../commandServer/runRequest");
+    return runCommandServerRequest(
+      ask.commandId,
+      ask.args,
+      async (command) => {
+        const answer = await answerWindowRun({ kind: "run", command });
+        return "ran" in answer ? answer : { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
+      },
+      { clipboard: ask.clipboard ?? "", prePhrase: ask.prePhrase ?? null },
+    );
   }
   const { panels, bindings } = installedKeymap();
   const s = useShellStore.getState();

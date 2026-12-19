@@ -1,0 +1,378 @@
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { communicationDir } from "../../src/main/commandServer/commandServerIo";
+import { scratchDir } from "../helpers/scratchDirs";
+import { launchApp } from "./launch";
+import { promptInput } from "./prompt";
+import { readSavedData } from "./savedData";
+import { showCard } from "./stack";
+import { focusOn, pressWindowKey } from "./windowKeys";
+
+/**
+ * The Talon door (docs/talon-door.md; FORK-25's approved part talon-door):
+ * Talon's command client writes request.json in the command server's folder
+ * and presses Command-Shift-F17; the app runs the command in the window and
+ * writes response.json. The folder is in a scratch temp folder, and the keys
+ * are real window keys, so no Talon is needed.
+ */
+
+/** Two cards on disposable data: one with an Approve button and one with a Merge button, which names a merge effect that has no task to merge. */
+function seedCards(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const base = { author: "firstmate", meta: "firstmate", status: "ready", createdAt: Date.now() };
+    cards.upsert({
+      ...base,
+      id: "card-door-approve",
+      title: "Ready to ship",
+      body: "<p>Ship the change?</p>",
+      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      priority: 30,
+    } as never);
+    cards.upsert({
+      ...base,
+      id: "card-door-merge",
+      title: "Ready to merge",
+      body: "<p>Merge the change?</p>",
+      actions: [{ id: "merge", label: "Merge", effect: { kind: "merge", after: "close" } }],
+      priority: 20,
+    } as never);
+  } finally {
+    db.close();
+  }
+}
+
+const hats = (page: Page) => page.locator("[data-hats-overlay] [data-hat]");
+
+/** The hat over a word of the message box, read from where it is drawn. */
+async function hatOver(page: Page, word: string): Promise<{ style: string; char: string }> {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (word) =>
+          document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)
+            ?.dataset.hat ?? "",
+        word,
+      ),
+    )
+    .not.toBe("");
+  const found = await page.evaluate(
+    (word) =>
+      document.querySelector<HTMLElement>(`[data-hats-overlay] [data-hat-word="${word}"]`)?.dataset
+        .hat ?? "",
+    word,
+  );
+  const split = found.lastIndexOf("-");
+  return { style: found.slice(0, split), char: found.slice(split + 1) };
+}
+
+test("Talon's command client takes a word by its hat, hides the hats and is refused what it may not do", async () => {
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-talon-door-");
+  const temp = scratchDir("infinitary-talon-door-tmp-");
+  seedCards(userDataDir);
+  const folder = communicationDir({ TMPDIR: temp });
+  const { app, page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    hats: true,
+    env: { TMPDIR: temp },
+  });
+  let sent = 0;
+  /** Writes one request as Talon's client does, presses the key, and reads the answer it leaves. */
+  async function ask(commandId: string, args: unknown[]): Promise<Record<string, unknown>> {
+    const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
+    const response = join(folder, "response.json");
+    rmSync(response, { force: true });
+    writeFileSync(
+      join(folder, "request.json"),
+      JSON.stringify({ uuid, commandId, args, returnCommandOutput: false, waitForFinish: true }),
+    );
+    await pressWindowKey(app, "F17", ["meta", "shift"]);
+    await expect
+      .poll(() => existsSync(response) && readFileSync(response, "utf8").endsWith("\n"), {
+        timeout: 20_000,
+      })
+      .toBe(true);
+    const answer = JSON.parse(readFileSync(response, "utf8")) as Record<string, unknown>;
+    expect(answer.uuid).toBe(uuid);
+    return answer;
+  }
+  try {
+    // Talon's client stops when the folder is missing, before it writes a request or presses the key,
+    // so the app has made it with no press.
+    await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
+    await promptInput(page).fill("alpha beta gamma");
+    await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+    const beta = await hatOver(page, "beta");
+
+    await test.step("take on a hat selects its word in the message box", async () => {
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take beta",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((field) => {
+            const input = field as HTMLTextAreaElement;
+            return input.value.slice(input.selectionStart, input.selectionEnd);
+          }),
+        )
+        .toBe("beta");
+    });
+
+    await test.step("a command that opens a box leaves the cursor in it", async () => {
+      await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "focus beta",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "executeCommand",
+            commandId: "focus.main-message",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: beta.style, character: beta.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(promptInput(page)).toBeFocused();
+    });
+
+    await test.step("take line selects the whole message", async () => {
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take line",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              modifiers: [{ type: "containingScope", scopeType: { type: "line" } }],
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((field) => {
+            const input = field as HTMLTextAreaElement;
+            return input.value.slice(input.selectionStart, input.selectionEnd);
+          }),
+        )
+        .toBe("alpha beta gamma");
+    });
+
+    await test.step("chuck on a hat over text no message box holds is refused in words", async () => {
+      const outside = await page.evaluate(() => {
+        const own = ["alpha", "beta", "gamma"];
+        const found = [
+          ...document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat-word]"),
+        ].find((hat) => !own.includes(hat.dataset.hatWord ?? ""));
+        return found?.dataset.hat ?? "";
+      });
+      expect(outside).not.toBe("");
+      const split = outside.lastIndexOf("-");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "chuck",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "remove",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: outside.slice(0, split),
+                character: outside.slice(split + 1),
+              },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toContain("read-only");
+    });
+
+    await test.step("a command the app does not answer is refused by its id", async () => {
+      const answer = await ask("workbench.action.quickOpen", []);
+      expect(answer.error).toBe("Infinitary does not answer workbench.action.quickOpen");
+    });
+
+    await test.step("follow on a hat over a button presses it, as a person's click does", async () => {
+      // A button of the running window, added here so that pressing it has an effect nothing else shares.
+      await page.evaluate(() => {
+        const button = document.createElement("button");
+        button.id = "talon-door-probe";
+        button.textContent = "Archive";
+        button.dataset.presses = "0";
+        button.style.cssText = "position:fixed;top:80px;left:80px;z-index:50";
+        button.addEventListener("click", () => {
+          button.dataset.presses = String(Number(button.dataset.presses) + 1);
+        });
+        document.body.append(button);
+      });
+      const archive = await hatOver(page, "Archive");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "follow archive",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "followLink",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: archive.style,
+                character: archive.char,
+              },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(page.locator("#talon-door-probe")).toHaveAttribute("data-presses", "1");
+      await page.evaluate(() => document.querySelector("#talon-door-probe")?.remove());
+    });
+
+    for (const [title, label, id] of [
+      ["Ready to ship", "Approve", "card-door-approve"],
+      ["Ready to merge", "Merge", "card-door-merge"],
+    ] as const) {
+      await test.step(`follow on a hat over a card's ${label} button presses it`, async () => {
+        await showCard(page, title);
+        const hat = await hatOver(page, label);
+        const answer = await ask("cursorless.command", [
+          {
+            version: 7,
+            spokenForm: `follow ${label}`,
+            usePrePhraseSnapshot: false,
+            action: {
+              name: "followLink",
+              target: {
+                type: "primitive",
+                mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+              },
+            },
+          },
+        ]);
+        expect(answer.error).toBeNull();
+        // The card's saved choice is the button's own action run, as a click on it records.
+        await expect
+          .poll(() =>
+            readSavedData(
+              userDataDir,
+              (db) =>
+                db
+                  .prepare<[string], { chosen_action: string | null }>(
+                    "SELECT chosen_action FROM cards WHERE id = ?",
+                  )
+                  .get(id)?.chosen_action ?? null,
+            ),
+          )
+          .toBe(label.toLowerCase());
+      });
+    }
+
+    await test.step("a phrase names the hats drawn when it began, after words were typed and the overlay drew again", async () => {
+      await focusOn(promptInput(page));
+      await promptInput(page).fill("alpha beta gamma");
+      const before = await hatOver(page, "beta");
+      // Talon's client touches this file as a phrase begins; its time is the phrase's start.
+      writeFileSync(join(folder, "signals", "prePhrase"), "");
+      await promptInput(page).fill("now alpha beta gamma");
+      await hatOver(page, "now");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take beta",
+          usePrePhraseSnapshot: true,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: before.style, character: before.char },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect
+        .poll(() =>
+          promptInput(page).evaluate((field) => {
+            const input = field as HTMLTextAreaElement;
+            return [
+              input.value.slice(input.selectionStart, input.selectionEnd),
+              input.selectionStart,
+            ];
+          }),
+        )
+        .toEqual(["beta", 10]);
+    });
+
+    await test.step("toggleDecorations false hides the hats and true shows them again", async () => {
+      expect((await ask("cursorless.toggleDecorations", [false])).error).toBeNull();
+      await expect.poll(() => hats(page).count()).toBe(0);
+      expect((await ask("cursorless.toggleDecorations", [true])).error).toBeNull();
+      await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+    });
+
+    await test.step("a command that opens the command search from the message keeps the cursor in that box", async () => {
+      await focusOn(promptInput(page));
+      // The step above hid and showed the hats, which chooses every hat afresh, so beta's hat may differ from the first one read.
+      const searched = await hatOver(page, "beta");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "search beta",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "executeCommand",
+            commandId: "commands.search",
+            target: {
+              type: "primitive",
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: searched.style,
+                character: searched.char,
+              },
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      await expect(promptInput(page)).not.toBeFocused();
+      expect(
+        await page.evaluate(() => {
+          const active = document.activeElement;
+          return active instanceof HTMLInputElement || active instanceof HTMLTextAreaElement;
+        }),
+      ).toBe(true);
+      await page.keyboard.press("Escape");
+      await focusOn(promptInput(page));
+    });
+  } finally {
+    await close();
+  }
+});

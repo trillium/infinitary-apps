@@ -1,4 +1,5 @@
 import { splitCardBodyUrls } from "@shared/linkify";
+import { personsClick } from "../hats/doorPress";
 import { KeyedText } from "./TaskKey";
 
 /**
@@ -24,7 +25,7 @@ export function LinkedText({ text }: { text: string }) {
             data-thread-address=""
             onClick={(event) => {
               event.preventDefault();
-              if (!event.nativeEvent.isTrusted) return;
+              if (!personsClick(event.nativeEvent)) return;
               void window.infinitary.app.openExternal(part.value).catch(() => {});
             }}
             style={{

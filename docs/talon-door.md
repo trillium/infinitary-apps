@@ -53,7 +53,8 @@ The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) ov
 The engine's own hat allocator is not used: the overlay places the hats a person sees and hands them to the engine before each command, so a spoken hat names the hat that is drawn.
 When hats are hidden the engine gets the lines with no hats.
 
-Selecting, copying, scrolling and following work on any text a hat names.
+Selecting, copying, scrolling and following work on any text of the window a hat names.
+The words of a card's or panel's own page wear hats, but a Talon command cannot act on them yet: one that names only such words is refused in words, and a selection across them leaves them out.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
 Cursorless's "link" (scope type `url`) on the page is the whole text of the link or button a word sits in, from its first word to its last, so "follow link air" presses a link that shows a name, a button, or an address with no dot such as `staging:8300`, and "take link air" selects the link's whole name.

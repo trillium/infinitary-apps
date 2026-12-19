@@ -72,13 +72,18 @@ abstract class PageElementScopeHandler extends BaseScopeHandler {
     const known = new Map<Element, Element>();
     // A line holds one piece per element its words sit in, so a link inside a paragraph is a run of its own.
     const pieces: { line: number; at: number; end: number; holder: Element | null }[] = [];
-    const held = new Set<number>();
     for (let line = 0; line < document.lineCount; line++)
       for (const piece of editor.linePieces(line)) {
         const holder = this.holderOf(piece.element, known);
-        if (holder) held.add(line);
         pieces.push({ line, at: piece.at, end: piece.at + piece.length, holder });
       }
+    // Cursorless's own scope stays wherever no control or block holds its words, as a written-out address beside a link does.
+    const heldBy = (domain: Range) =>
+      pieces.some(
+        (piece) =>
+          piece.holder &&
+          new Range(piece.line, piece.at, piece.line, piece.end).intersection(domain) !== undefined,
+      );
     const scopes: TargetScope[] = [];
     for (let first = 0; first < pieces.length; first++) {
       const holder = pieces[first]?.holder;
@@ -101,7 +106,7 @@ abstract class PageElementScopeHandler extends BaseScopeHandler {
       first = last;
     }
     for (const scope of this.own.generateScopes(editor, document.range.start, "forward"))
-      if (!held.has(scope.domain.start.line)) scopes.push(scope);
+      if (!heldBy(scope.domain)) scopes.push(scope);
     return scopes.sort((a, b) => a.domain.start.compareTo(b.domain.start));
   }
 }

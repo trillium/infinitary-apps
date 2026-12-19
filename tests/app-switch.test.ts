@@ -51,6 +51,11 @@ int main(int c, char **v) {
 }
 `;
 
+// Intent (FORK-874): the cases pass on a Mac whose tests run under a launchd daemon. The stand-in
+// launchctl's jobs and the stand-in open's window start as plain background processes, never
+// through nohup: in a daemon's session launchd can refuse nohup's detach ("Session adoption is only
+// allowed in user domains"), and nohup then says "can't detach from console" and exits 127 without
+// starting its program, so every switch case would time out waiting for v1's agents.
 const FAKE_LAUNCHCTL = `#!/bin/bash
 # A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
 S="$(dirname "$0")/state"
@@ -83,7 +88,7 @@ case "$1" in
     envs=()
     for k in PATH HOME STUB_CHILD; do e="$(get "$plist" "EnvironmentVariables.$k")"; [[ -z "$e" ]] || envs+=("$k=$e"); done
     echo "$plist" >"$S/$label.plist"
-    env "\${envs[@]}" nohup "\${args[@]}" >>"$out" 2>&1 </dev/null &
+    env "\${envs[@]}" "\${args[@]}" >>"$out" 2>&1 </dev/null &
     echo $! >"$S/$label.pid"
     ;;
   *) exit 1 ;;
@@ -91,7 +96,7 @@ esac
 `;
 
 const FAKE_OPEN = `#!/bin/bash
-nohup "$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
+"$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
 `;
 
 const FAKE_CODESIGN = `#!/bin/bash

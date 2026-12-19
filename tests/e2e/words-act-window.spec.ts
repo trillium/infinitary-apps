@@ -120,6 +120,10 @@ test("words typed in a controlling window open the joining link there alone, and
     env: { INFINITARY_DEVICE_NAME: "MacBook Pro", ...seedModelsAccount(homeDir) },
   });
   apps.push(home);
+  // The seeded account would otherwise be picked to answer, and it has no endpoint.
+  await home.page.evaluate(() =>
+    window.infinitary.settings.setFirstmateModel({ provider: "fm-mock", id: "mock-1" }),
+  );
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
   const studio = await launchApp({
     withMockProvider: true,

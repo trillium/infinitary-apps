@@ -1,7 +1,7 @@
 # One script upgrades the fork build on every Mac of the fleet
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `6cd161646`
 - Upstream change: none
 - Present in the tree: `scripts/fleet-upgrade.sh` `docs/rebuild.md` `tests/fleet-upgrade.test.ts`
 

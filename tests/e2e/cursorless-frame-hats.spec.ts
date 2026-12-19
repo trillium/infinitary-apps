@@ -198,6 +198,29 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
   }
 });
 
+test("with hats turned off a card's words wear none, and taking a word by its hat says nothing started", async () => {
+  test.setTimeout(120_000);
+  const userDataDir = scratchDir("infinitary-frame-hats-off-");
+  seedCard(userDataDir);
+  const { app, page, close } = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    await showCard(page, CARD_TITLE);
+    await expect(cardBody(page, CARD_TITLE).getByLabel("File name")).toBeVisible();
+    await expect(page.locator("[data-hats-overlay] [data-hat]")).toHaveCount(0);
+    const search = commandSearch(page);
+    await pressWindowKey(app, "k", ["meta"]);
+    await search.field.fill(TAKE[1]);
+    await expect(search.row(TAKE[0])).toHaveAttribute("aria-selected", "true");
+    await pressWindowKey(app, "Enter");
+    await expect(page.locator("[data-hats-status]")).toHaveCount(0);
+    if (await search.dialog.count()) await pressWindowKey(app, "Escape");
+    await expect(search.dialog).toHaveCount(0);
+    await expect(page.locator("[data-hats-overlay] [data-hat]")).toHaveCount(0);
+  } finally {
+    await close();
+  }
+});
+
 const PANEL_ID = "hats-list";
 const PANEL_FRAME = frameSelectorIn(`[data-side-panel="${PANEL_ID}"]`);
 

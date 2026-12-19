@@ -269,7 +269,8 @@ export function CardList({
           width,
           maxWidth: "100%",
           "--card-list-key": listKeyWidth(
-            [...entries, ...aside].map((entry) => ({
+            // A folded put-aside card draws no row, so it widens nothing: only an open fold's rows count.
+            [...entries, ...(asideOpen ? aside : [])].map((entry) => ({
               ...entry,
               // A row draws its task's key, which a card names by task rather than by key.
               taskKey: isHeldEntry(entry) ? heldHeading(entry).key : cardTaskOf(entry)?.key,
@@ -575,7 +576,6 @@ const ROWS_OF_COLUMNS: React.CSSProperties = {
   alignContent: "start",
 };
 
-/** A row's dot sits after the start track. */
 /**
  * The dot's cell: the second track of a row that takes the surface's columns (after the 4 px start),
  * or the first of a two-line row, which has no start track of its own.

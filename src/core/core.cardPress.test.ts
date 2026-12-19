@@ -453,4 +453,14 @@ describe("the captain's words press a card's button, driven through the whole co
     expect(pressed.pressed).toBe("Allow once");
     expect(decide).toHaveBeenCalledExactlyOnceWith("offer-1", undefined);
   });
+
+  it("counts a paused program as holding no tick", () => {
+    ticks(["answer"], ["merge"]);
+    const { connector } = core.services;
+    expect(connector.holds("zapier", "merge")).toBe(true);
+    connector.store.pause("zapier", true);
+    expect(connector.holds("zapier", "answer")).toBe(false);
+    expect(connector.holds("zapier", "merge")).toBe(false);
+    connector.store.pause("zapier", false);
+  });
 });

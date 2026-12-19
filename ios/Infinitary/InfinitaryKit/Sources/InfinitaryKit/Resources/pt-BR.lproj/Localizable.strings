@@ -47,7 +47,7 @@
 "accountsArrivalAway" = "%1$@ está fora de alcance. O login começa quando ele voltar.";
 "accountsArrivalReconnecting" = "%1$@ está se reconectando. O login começa quando ele voltar.";
 "accountsClaudeAlreadyConnected" = "Esta conta do Claude já está conectada. Para adicionar outra, entre em uma conta do Claude diferente.";
-"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "instale o Claude Code primeiro";
 "accountsClaudeLoginUnfinished" = "O Claude não conseguiu fazer login. Verifique se %1$@ está conectado à internet e tente de novo.";
 "accountsClaudeLoginUnreadable" = "O Infinitary não conseguiu ler o login do Claude em %1$@, então não iniciou um novo login por cima dele. Tente de novo; se continuar acontecendo, encerre o Infinitary e abra-o pelo Dock.";

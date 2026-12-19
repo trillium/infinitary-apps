@@ -47,7 +47,7 @@
 "accountsArrivalAway" = "%1$@ đang ngoài tầm với. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.";
 "accountsArrivalReconnecting" = "%1$@ đang kết nối lại. Quá trình đăng nhập sẽ bắt đầu khi máy tính này quay lại.";
 "accountsClaudeAlreadyConnected" = "Tài khoản Claude này đã được kết nối. Để thêm tài khoản khác, hãy đăng nhập vào một tài khoản Claude khác.";
-"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "hãy cài đặt Claude Code trước";
 "accountsClaudeLoginUnfinished" = "Không thể đăng nhập Claude. Hãy kiểm tra kết nối mạng trên %1$@, rồi thử lại.";
 "accountsClaudeLoginUnreadable" = "Infinitary không đọc được tài khoản đăng nhập Claude trên %1$@, nên đã không bắt đầu đăng nhập mới đè lên. Hãy thử lại – nếu vẫn tiếp diễn, hãy thoát Infinitary và mở lại từ Dock.";

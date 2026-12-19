@@ -347,8 +347,14 @@ describe("checkClaudeClient", () => {
     });
     expect(check).toEqual({ state: "unrunnable", executable });
     expect(claudeClientIssueReason(check)).toBe("client_missing");
-    expect(claudeClientIssueText(check)).toBe(claudeClientUnrunnableText(executable));
-    expect(claudeClientIssueText(check)).not.toContain("ENOEXEC");
+    expect(claudeClientIssueText(check)).toBe(
+      `Claude Code at ${executable} can't run, so it can't be used. Reinstall Claude Code.`,
+    );
+  });
+
+  it("reads a start refusal Node throws outside the common codes as unrunnable, not as no version", async () => {
+    // A path with a NUL byte makes execFile throw ERR_INVALID_ARG_VALUE, a code the old list lacked, as a program for another processor does.
+    expect(await readClaudeClientVersion("/not\0runnable")).toEqual({ unrunnable: true });
   });
 
   it("takes a client that reports no version as ready: the floor guards known drift, it does not refuse", async () => {

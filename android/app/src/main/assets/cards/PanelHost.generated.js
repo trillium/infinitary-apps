@@ -8256,11 +8256,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const path = input2.path;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Çļáûðé Çöðé áţ ${path} çáñ'ţ ŕûñ, šö îţ çáñ'ţ ƀé ûšéð. Ŕéîñšţáļļ îţ öŕ ŕûñ "çļáûðé ûþðáţé". ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Çļáûðé Çöðé áţ ${path} çáñ'ţ ŕûñ, šö îţ çáñ'ţ ƀé ûšéð. Ŕéîñšţáļļ Çļáûðé Çöðé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Claude Code at ‬${path}‮ can't run, so it can't be used. Reinstall it or run "claude update".‬`;
+        return `‮Claude Code at ‬${path}‮ can't run, so it can't be used. Reinstall Claude Code.‬`;
     }
-    return `Claude Code at ${path} can't run, so it can't be used. Reinstall it or run "claude update".`;
+    return `Claude Code at ${path} can't run, so it can't be used. Reinstall Claude Code.`;
   }
   function accountsClaudeInstallFirst() {
     switch (currentLanguage()) {

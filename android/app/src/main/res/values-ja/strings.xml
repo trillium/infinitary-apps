@@ -49,7 +49,7 @@
     <string name="accountsArrivalAway">%1$s と連絡がつきません。戻りしだいサインインを始めます。</string>
     <string name="accountsArrivalReconnecting">%1$s は再接続中です。戻りしだいサインインを始めます。</string>
     <string name="accountsClaudeAlreadyConnected">この Claude アカウントはすでに接続されています。別のアカウントを追加するには、別の Claude アカウントにサインインしてください。</string>
-    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall it or run \"claude update\".</string>
+    <string name="accountsClaudeClientUnrunnable">Claude Code at %1$s can\'t run, so it can\'t be used. Reinstall Claude Code.</string>
     <string name="accountsClaudeInstallFirst">先に Claude Code をインストール</string>
     <string name="accountsClaudeLoginUnfinished">Claude のサインインに失敗しました。%1$s のインターネット接続を確認してから、もう一度お試しください。</string>
     <string name="accountsClaudeLoginUnreadable">Infinitary は %1$s の Claude のログインを読み取れなかったため、その上に新しいサインインを始めませんでした。もう一度お試しください。繰り返し起きる場合は、Infinitary を終了して Dock から開いてください。</string>

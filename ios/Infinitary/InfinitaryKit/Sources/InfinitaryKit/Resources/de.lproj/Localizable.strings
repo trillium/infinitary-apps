@@ -47,7 +47,7 @@
 "accountsArrivalAway" = "%1$@ ist außer Reichweite. Die Anmeldung beginnt, sobald es wieder da ist.";
 "accountsArrivalReconnecting" = "%1$@ verbindet sich neu. Die Anmeldung beginnt, sobald es wieder da ist.";
 "accountsClaudeAlreadyConnected" = "Dieses Claude-Konto ist bereits verbunden. Um ein weiteres hinzuzufügen, melde dich bei einem anderen Claude-Konto an.";
-"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "zuerst Claude Code installieren";
 "accountsClaudeLoginUnfinished" = "Claude konnte sich nicht anmelden. Prüf die Internetverbindung auf %1$@ und versuch es dann noch einmal.";
 "accountsClaudeLoginUnreadable" = "Infinitary konnte die Claude-Anmeldung auf %1$@ nicht lesen und hat deshalb keine neue Anmeldung darüber gestartet. Versuch es noch einmal – wenn es weiter passiert, beende Infinitary und öffne es über das Dock.";

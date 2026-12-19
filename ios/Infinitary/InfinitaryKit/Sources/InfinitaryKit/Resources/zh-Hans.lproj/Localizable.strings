@@ -47,7 +47,7 @@
 "accountsArrivalAway" = "%1$@ 无法联系。它恢复后会开始登录。";
 "accountsArrivalReconnecting" = "%1$@ 正在重新连接。它恢复后会开始登录。";
 "accountsClaudeAlreadyConnected" = "此 Claude 账户已连接。要添加另一个，请登录其他 Claude 账户。";
-"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall it or run \"claude update\".";
+"accountsClaudeClientUnrunnable" = "Claude Code at %1$@ can't run, so it can't be used. Reinstall Claude Code.";
 "accountsClaudeInstallFirst" = "请先安装 Claude Code";
 "accountsClaudeLoginUnfinished" = "Claude 登录失败。请检查 %1$@ 的网络连接，然后再试一次。";
 "accountsClaudeLoginUnreadable" = "Infinitary 无法读取 %1$@ 上的 Claude 登录，因此没有在它之上开始新的登录。请再试一次；如果仍然发生，请退出 Infinitary，然后从程序坞打开它。";

@@ -354,40 +354,33 @@ function readSdkManifestVersion(): string | undefined {
   }
 }
 
-/** The file is marked executable but the system refuses to start it (a text placeholder an interrupted update left, a bad interpreter). */
-export type UnrunnableClient = { unrunnable: string };
+/** The file is marked executable but the system refuses to start it (a text placeholder an interrupted update left, a program for another processor, a bad interpreter). */
+export type UnrunnableClient = { unrunnable: true };
 
 export type ReadClientVersion = (
   executable: string,
 ) => Promise<string | undefined | UnrunnableClient>;
 
-/**
- * Only an error from the system's own refusal to start the file counts as
- * unrunnable; a client that starts and exits non-zero or times out still
- * reads as "no version" and stays ready (see `checkClaudeClient`).
- */
-const UNRUNNABLE_CODES = new Set(["ENOEXEC", "EACCES", "ENOENT", "ENOTDIR", "EISDIR"]);
-
 export const readClaudeClientVersion: ReadClientVersion = (executable) =>
   new Promise((resolve) => {
-    const settle = (error: unknown, stdout = ""): void => {
-      const code = (error as NodeJS.ErrnoException | null)?.code;
-      if (typeof code === "string" && UNRUNNABLE_CODES.has(code)) {
-        resolve({ unrunnable: code });
-        return;
-      }
-      resolve(error ? undefined : parseClaudeVersion(stdout));
-    };
-    // Node throws ENOEXEC from execFile itself instead of calling back, so a placeholder file must be caught here.
+    // A client that starts and then exits non-zero or times out reads as "no
+    // version" and stays ready (`checkClaudeClient`); only a refusal to start
+    // the file at all is unrunnable. Node throws most of those from execFile
+    // itself (ENOEXEC, a program for another processor, EFTYPE) and reports
+    // EACCES and ENOENT through the callback.
     try {
       execFile(
         executable,
         ["--version"],
         { timeout: VERSION_TIMEOUT_MS, env: claudeEnvFor(), windowsHide: true },
-        (error, stdout) => settle(error, String(stdout)),
+        (error, stdout) => {
+          const code = (error as NodeJS.ErrnoException | null)?.code;
+          if (code === "EACCES" || code === "ENOENT") resolve({ unrunnable: true });
+          else resolve(error ? undefined : parseClaudeVersion(String(stdout)));
+        },
       );
-    } catch (error) {
-      settle(error);
+    } catch {
+      resolve({ unrunnable: true });
     }
   });
 

@@ -137,6 +137,11 @@ Without it, Infinitary says "Claude Code isn't installed on this computer. Insta
 If yours is too old, it names the version needed and says to run `claude update`.
 On another computer, Claude Code signs in there itself: log in to it there once, and Infinitary uses that login.
 
+## Claude Code will not run
+
+If the Claude Code file on a computer cannot start, for example because an update was cut short and left a placeholder, Infinitary says "Claude Code at" that file "can't run, so it can't be used. Reinstall Claude Code."
+Reinstall it on that computer; running `claude update` starts the same file, so it cannot repair it.
+
 ## Still stuck
 
 See [Get help](/get-help/).

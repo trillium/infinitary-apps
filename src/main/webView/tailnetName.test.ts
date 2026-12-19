@@ -27,10 +27,11 @@ describe("TailnetName", () => {
       leadsTo: ["fd7a:115c:a1e0::1", "100.101.102.103"],
     });
     expect(name.named(ADDRESS)).toBe(ADDRESS);
+    expect(asked).toEqual(["100.101.102.103 47624"]);
     expect(name.named(ADDRESS)).toBe(ADDRESS);
     await name.find(ADDRESS);
     expect(name.named(ADDRESS)).toBe("desk:47624");
-    expect(asked).toEqual(["100.101.102.103 47624"]);
+    expect(asked).toHaveLength(1);
   });
 
   it.each<[string, { name?: string; leadsTo?: string[] }]>([
@@ -54,10 +55,11 @@ describe("TailnetName", () => {
   });
 
   it("looks again at the next ask after a lookup with no answer", async () => {
-    const { answers, name } = setup({});
+    const { answers, asked, name } = setup({});
     await name.find(ADDRESS);
     Object.assign(answers, { name: "desk.tail1234.ts.net", leadsTo: ["100.101.102.103"] });
     expect(name.named(ADDRESS)).toBe(ADDRESS);
+    expect(asked).toHaveLength(2);
     await name.find(ADDRESS);
     expect(name.named(ADDRESS)).toBe("desk:47624");
   });
@@ -77,10 +79,11 @@ describe("TailnetName", () => {
       answers.name = answer;
       clock.now += 11 * 60_000;
       expect(name.named(ADDRESS)).toBe("desk:47624");
-      await name.find(ADDRESS);
       expect(asked).toHaveLength(2);
+      await name.find(ADDRESS);
       answers.name = "studio.tail1234.ts.net";
       expect(name.named(ADDRESS)).toBe("desk:47624");
+      expect(asked).toHaveLength(3);
       await name.find(ADDRESS);
       expect(name.named(ADDRESS)).toBe("studio:47624");
     },

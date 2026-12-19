@@ -201,7 +201,8 @@ extension PhoneCardPane {
                                 }
                             }
                             .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit,
-                                                          programPress: pressed))
+                                                          programPress: pressed, lit: light(on: action) != nil))
+                            .phoneReadPlace(light(on: action))
                             .disabled(off)
                             // Hat mode's follow presses the choice under a hat as a tap would (docs/hats.md, "On the iPhone").
                             .phoneHatFollows(when: !off) { if programPress == nil && !endsTypingInstead() { choose(action) } }

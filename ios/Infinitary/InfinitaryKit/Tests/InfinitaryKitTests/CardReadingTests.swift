@@ -19,7 +19,7 @@ struct CardReadingTests {
             title: "Merge the footer fix",
             body: [.init(text: "It moves the footer.")],
             choices: [.init(label: "Merge", isDefault: true), .init(label: "Not yet", isDefault: false)])
-        #expect(lines == ["Merge the footer fix", "It moves the footer.", "Choices", "Merge, the default", "Not yet"])
+        #expect(lines.map(\.text) == ["Merge the footer fix", "It moves the footer.", "Choices", "Merge, the default", "Not yet"])
     }
 
     @Test func aRecommendedOptionSaysSo() {
@@ -28,17 +28,30 @@ struct CardReadingTests {
             body: [.init(text: "Where should it ship?"), .init(text: "iPhone only", recommended: true),
                    .init(text: "Both")],
             choices: [])
-        #expect(lines == ["Plan", "Where should it ship?", "iPhone only, recommended", "Both"])
+        #expect(lines.map(\.text) == ["Plan", "Where should it ship?", "iPhone only, recommended", "Both"])
     }
 
     @Test func emptyAndWhitespaceLinesAreDroppedAndRunsOfSpaceFold() {
         let lines = CardReadingPlan.lines(title: "  A \n title ", body: [.init(text: "   "), .init(text: "One   two\nthree")], choices: [])
-        #expect(lines == ["A title", "One two three"])
+        #expect(lines.map(\.text) == ["A title", "One two three"])
     }
 
     @Test func aThreadReadsWhoWroteEachMessageThenItsWords() {
-        #expect(CardReadingPlan.lines(thread: [.init(who: "First mate", words: "Done."), .init(who: "You", words: "Thanks")])
-            == ["First mate:", "Done.", "You:", "Thanks"])
+        #expect(CardReadingPlan.lines(title: "Merge the footer fix", thread: [.init(who: "First mate", words: "Done."), .init(who: "You", words: "Thanks")]).map(\.text)
+            == ["Merge the footer fix", "First mate:", "Done.", "You:", "Thanks"])
+    }
+
+    // MARK: Where each line stands (the captain's ask: "The read aloud should highlight the section being read, sentence per sentence")
+
+    @Test func eachLineNamesWhereItStandsOnTheScreenThoughOthersAreLeftOut() {
+        let card = CardReadingPlan.lines(
+            title: "Merge the footer fix",
+            body: [.init(text: "It moves the footer."), .init(text: " "), .init(text: "Nothing else moves.")],
+            choices: [.init(label: "", isDefault: false), .init(label: "Merge", isDefault: true)])
+        #expect(card.map(\.place) == [.title, .body(0), .body(2), .unwritten, .choice(1)])
+        let thread = CardReadingPlan.lines(title: "Merge the footer fix", thread: [.init(who: "You", words: " "), .init(who: "First mate", words: "Done.")])
+        #expect(thread.map(\.place) == [.title, .who(0), .who(1), .words(1)])
+        #expect(CardReadingPlan.lines(message: .init(who: "First mate", words: "Done."), at: 4).map(\.place) == [.who(4), .words(4)])
     }
 
     // MARK: The voice
@@ -79,15 +92,19 @@ struct CardReadingTests {
 
     // MARK: Starting, pausing and stopping
 
+    private func body(_ lines: String...) -> [CardReadingPlan.Line] {
+        lines.enumerated().map { .init(text: $0.element, place: .body($0.offset)) }
+    }
+
     private func started(card: String = "c1") -> CardReading {
         var reading = CardReading()
-        #expect(reading.start(card: card, lines: ["Title", "One", "Two"], enabled: true) == .speak(0))
+        #expect(reading.start(card: card, lines: body("Title", "One", "Two"), enabled: true) == .speak(0))
         return reading
     }
 
     @Test func nothingStartsWhileReadCardsAloudIsOffOrThereIsNothingToRead() {
         var reading = CardReading()
-        #expect(reading.start(card: "c1", lines: ["Title"], enabled: false) == .none)
+        #expect(reading.start(card: "c1", lines: body("Title"), enabled: false) == .none)
         #expect(reading.start(card: "c1", lines: [], enabled: true) == .none)
         #expect(reading.phase == .idle)
     }
@@ -168,11 +185,57 @@ struct CardReadingTests {
 
     @Test func startingAgainReplacesTheReadingAndEventsWhileIdleDoNothing() {
         var reading = started()
-        #expect(reading.start(card: "c2", lines: ["Other"], enabled: true) == .speak(0))
-        #expect(reading.card == "c2" && reading.lines == ["Other"])
+        #expect(reading.start(card: "c2", lines: body("Other"), enabled: true) == .speak(0))
+        #expect(reading.card == "c2" && reading.lines == body("Other"))
         _ = reading.apply(.stop)
         #expect(reading.apply(.stop) == .none)
         #expect(reading.pause() == .none && reading.play() == .none)
+    }
+
+    // MARK: The sentence being said (the captain's ask: "sentence per sentence")
+
+    /// The words the light is on, or nil when nothing is lit.
+    private func lit(_ reading: CardReading) -> String? {
+        guard let light = reading.light else { return nil }
+        let units = Array(light.line.text.utf16)
+        return String(decoding: units[light.sentence], as: UTF16.self)
+    }
+
+    @Test func theLightFollowsTheVoiceFromSentenceToSentenceAndLineToLine() {
+        var reading = CardReading()
+        #expect(lit(reading) == nil)
+        _ = reading.start(card: "c1", lines: body("The footer moved. Nothing else did.", "Merge it?"), enabled: true)
+        #expect(lit(reading) == "The footer moved.")
+        // Words inside the sentence keep it; "Nothing" is at 18.
+        reading.heard(0, at: 11)
+        #expect(lit(reading) == "The footer moved.")
+        reading.heard(0, at: 18)
+        #expect(lit(reading) == "Nothing else did.")
+        _ = reading.finished(0)
+        #expect(lit(reading) == "Merge it?" && reading.light?.card == "c1" && reading.light?.line.place == .body(1))
+        _ = reading.finished(1)
+        #expect(lit(reading) == nil)
+    }
+
+    @Test func aPauseKeepsTheLightAndPlayGoesBackToTheLinesFirstSentence() {
+        var reading = CardReading()
+        _ = reading.start(card: "c1", lines: body("The footer moved. Nothing else did."), enabled: true)
+        reading.heard(0, at: 18)
+        _ = reading.pause()
+        #expect(lit(reading) == "Nothing else did.")
+        // A word the voice said as it was stopped.
+        reading.heard(0, at: 0)
+        #expect(lit(reading) == "Nothing else did.")
+        _ = reading.play()
+        #expect(lit(reading) == "The footer moved.")
+    }
+
+    @Test func aWordOfALineAlreadyLeftMovesNoLight() {
+        var reading = CardReading()
+        _ = reading.start(card: "c1", lines: body("The footer moved. Nothing else did.", "Merge it? Or wait?"), enabled: true)
+        _ = reading.forward()
+        reading.heard(0, at: 18)
+        #expect(lit(reading) == "Merge it?")
     }
 
     // MARK: The Siri phrase (INA-167: "Siri says reading is off while the switch is off")

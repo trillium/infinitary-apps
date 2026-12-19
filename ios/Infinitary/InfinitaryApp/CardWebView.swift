@@ -71,6 +71,8 @@ import SwiftUI
     var onSound: ((PhoneJSON) -> Void)?
     /// Reading a card aloud: the body's frame, once it has said it is there, and the line a tap named while reading.
     var readFrame: WKFrameInfo?
+    /// The sentence the body lights now, so an answer for one already left moves nothing.
+    @ObservationIgnored fileprivate var lit: CardReading.Light?
     var onReadJump: ((Int) -> Void)?
     /// INF-3296's phone piece: a part or selected words to note, in the body view's points, which the card's popover
     /// opens on; the frame went back to how the card's notes stand; Point at ended in the body.
@@ -1067,5 +1069,24 @@ extension CardWebHost {
     func readingOn(_ on: Bool) {
         guard let view, let frame = readFrame else { return }
         view.callAsyncJavaScript("window.infRead?.reading(on)", arguments: ["on": on], in: frame, in: CardReadScript.world, completionHandler: nil)
+    }
+
+    /// Lights the sentence being said in the body and keeps it in view, or puts the body's light out for nil and for a
+    /// sentence that stands elsewhere.
+    func light(_ light: CardReading.Light?) {
+        guard light != lit, let view, let frame = readFrame else { return }
+        guard let light, case .body(let line) = light.line.place else {
+            lit = nil
+            view.callAsyncJavaScript("window.infRead?.unlight()", arguments: [:], in: frame, in: CardReadScript.world, completionHandler: nil)
+            return
+        }
+        lit = light
+        view.callAsyncJavaScript("return window.infRead ? window.infRead.light(line, from, to) : null",
+                                 arguments: ["line": line, "from": light.sentence.lowerBound, "to": light.sentence.upperBound],
+                                 in: frame, in: CardReadScript.world) { [weak self] result in
+            guard let self, self.lit == light, let view = self.view, case .success(let answer) = result, let value = try? PhoneJSON.read(answer),
+                  let top = value["top"].numeric, let height = value["height"].numeric else { return }
+            PhoneReadFollow.shared.lit(light, at: CGRect(x: 0, y: top, width: 1, height: height), in: view)
+        }
     }
 }

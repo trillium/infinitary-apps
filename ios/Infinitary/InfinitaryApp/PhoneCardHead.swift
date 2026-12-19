@@ -96,7 +96,8 @@ extension PhoneCardPane {
             if card.author == "firstmate", let meta = card.meta, meta != "firstmate" {
                 Text(meta).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
             }
-            Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
+            PhoneReadWords(card.title, card: card.id, place: .title)
+                .font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
                 .accessibilityIdentifier("card-title")
             // Just handle it: the closed reason this decision is the captain's (`DECISION_REASONS`), whole in the
             // wrapping head and never in the fixed one-line bar.

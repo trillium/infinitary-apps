@@ -31,6 +31,7 @@ struct PhoneSettingsSheet: View {
     @FocusState private var pencilFocused: Bool
     @FocusState private var readFocused: Bool
     @FocusState private var recordPinFocused: Bool
+    @FocusState private var highlightFocused: Bool
     /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
     @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var roomFocused: Bool
@@ -608,10 +609,11 @@ struct PhoneSettingsSheet: View {
             if appearance.pencilSeen { pencilTop(appearance) }
             cardsRoom(appearance)
             readCardsAloudRow
+            if readCardsAloud { ReadHighlightRow(focused: $highlightFocused) }
             PhoneLastDeviceSwitches(device: label, pin: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
-        .arrowsReachRecordPin(from: $roomFocused, read: $readFocused, pin: $recordPinFocused)
+        .arrowsReachRecordPin(from: $roomFocused, read: $readFocused, highlight: readCardsAloud ? $highlightFocused : nil, pin: $recordPinFocused)
     }
 
     /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer
@@ -695,7 +697,8 @@ struct PhoneSettingsSheet: View {
     }
 
     /// Read cards aloud: this device's own switch, on until a person turns it off. While it is off the card shows no speaker button, ⌥⌘S does
-    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Return or Space turns it.
+    /// nothing, no message offers Read aloud, and the Siri phrase says reading is off. Tab, or the down arrow from the row
+    /// above, reaches it; Return or Space turns it.
     private var readCardsAloudRow: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             HStack(spacing: PhoneTheme.space3) {

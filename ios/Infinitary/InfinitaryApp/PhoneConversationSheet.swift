@@ -423,8 +423,8 @@ private struct PhoneConversationRoundView: View {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
             Group {
-                if let words { PhoneLinkedLine(text: words, session: session, open: openCard) }
-                else { Text(session.firstmateTurn?.isStopping == true ? PhoneMessages.shellInterrupting() : PhoneMessages.phoneComposerWorking()) }
+                if let words { PhoneLinkedLine(text: words, session: session, open: openCard, reading: (CardReader.messageID, .message(round.id))) }
+                else { PhoneReadWords(session.firstmateTurn?.isStopping == true ? PhoneMessages.shellInterrupting() : PhoneMessages.phoneComposerWorking(), card: CardReader.messageID, place: .message(round.id)) }
             }.font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: tryAgain == nil ? .infinity : nil, alignment: .leading)
@@ -433,7 +433,7 @@ private struct PhoneConversationRoundView: View {
                 PhoneTryAgain(session: session, ask: tryAgain).font(PhoneFont.callout)
                 Spacer(minLength: 0)
             }
-            if !crewmate, let words { ReadAloudButton(lines: [words]) }
+            if !crewmate, let words { ReadAloudButton(lines: [.init(text: words, place: .message(round.id))]) }
         }
     }
 }

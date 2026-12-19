@@ -399,7 +399,7 @@ struct MessageComposer: View {
                         PhoneTryAgain(session: session, ask: ask)
                         Spacer(minLength: 0)
                     }
-                    if case .reply(let reply) = line { ReadAloudButton(lines: [reply.shown], identifier: "read-aloud-reply") }
+                    if case .reply(let reply) = line { ReadAloudButton(lines: [.init(text: reply.shown, place: .message(shown.round?.id ?? shown.id))], identifier: "read-aloud-reply") }
                 }.frame(maxWidth: .infinity, alignment: .leading).opacity(strength).modifier(Dissolve(gone: leaving))
                 if newest { MessageReadingStrip() }
             } else if recorded?.card == nil {
@@ -439,7 +439,7 @@ struct MessageComposer: View {
     private func mate(_ line: MateLine, shown: PhoneShownRound, id: String, open: @escaping () -> Void) -> some View {
         switch line {
         case .reply(let reply):
-            replyButton(reply.shown, turn: shown.isTurn, arriving: false, hugs: shown.waitsAsk != nil, ink: reply.problem == true ? PhoneTheme.danger : PhoneTheme.secondary, id: id, open: open)
+            replyButton(reply.shown, turn: shown.isTurn, arriving: false, hugs: shown.waitsAsk != nil, round: shown.round?.id ?? shown.id, ink: reply.problem == true ? PhoneTheme.danger : PhoneTheme.secondary, id: id, open: open)
                 .contextMenu {
                     // A long press on words a model wrote offers Report; a tap still opens the Conversation.
                     if PhoneReportWriter.wrote(reply) {
@@ -449,7 +449,7 @@ struct MessageComposer: View {
                     }
                 }
         case .words(let text, let arriving):
-            replyButton(text, turn: true, arriving: arriving, ink: PhoneTheme.secondary, id: id, open: open)
+            replyButton(text, turn: true, arriving: arriving, round: nil, ink: PhoneTheme.secondary, id: id, open: open)
         case .sending:
             // INF-2553: the message is the last turn at the tap, marked sending until the computer has it.
             Text(PhoneMessages.phoneCommonSendingEllipsis()).foregroundStyle(PhoneTheme.muted)
@@ -462,10 +462,11 @@ struct MessageComposer: View {
     }
 
     /// `hugs` keeps the button to its words, so Try again stands beside them.
-    private func replyButton(_ text: String, turn: Bool, arriving: Bool, hugs: Bool = false, ink: Color, id: String, open: @escaping () -> Void) -> some View {
+    private func replyButton(_ text: String, turn: Bool, arriving: Bool, hugs: Bool = false, round: String?, ink: Color, id: String, open: @escaping () -> Void) -> some View {
         Button(action: open) {
             Group {
                 if turn { PhoneTurnWordsLine(parts: [PhoneTurnPart(text: text, dim: false)], arriving: arriving) }
+                else if let round { SaidReplyLine(words: text, round: round) }
                 else { WholeWordsLine(words: text) }
             }.foregroundStyle(ink)
                 .frame(maxWidth: hugs ? nil : .infinity, minHeight: 24, alignment: .leading).contentShape(Rectangle())
@@ -728,6 +729,25 @@ struct WholeWordsLine: View {
             WholeWordsFit(words: words, font: (font ?? .body).resolve(in: fontContext)) { text ?? Text(words) }
         } else {
             text ?? Text(words)
+        }
+    }
+}
+
+/// The first mate's reply in its one line. While it is read aloud with the light on, the line starts at the sentence being
+/// said, lit (docs/ios.md, "The sentence being said"): the reply's own first words would hide every sentence after them.
+private struct SaidReplyLine: View {
+    let words: String
+    let round: String
+
+    var body: some View {
+        if let light = CardReader.shared.light(CardReader.messageID), light.line.place == .message(round),
+           let said = ReadSentences.range(of: light.sentence, in: light.line.text, shownAs: words) {
+            let left = AttributedString(words[said.lowerBound...]), lit = AttributedString(words[said])
+            WholeWordsLine(words: String(left.characters),
+                           text: PhoneReadWords.text(left, lit: left.startIndex..<left.index(left.startIndex, offsetByCharacters: lit.characters.count)))
+                .accessibilityLabel(words)
+        } else {
+            WholeWordsLine(words: words)
         }
     }
 }

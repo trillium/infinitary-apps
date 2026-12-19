@@ -253,16 +253,18 @@ struct PhoneChoiceStyle: ButtonStyle {
     var armed = false
     /// The button a program the captain allowed pressed (design skill Button, "A program's press").
     var programPress = false
+    /// A reading aloud is saying this choice: it is lit as Point at lights a part of the body.
+    var lit = false
 
-    init(_ kind: Kind, chosen: Bool = false, armed: Bool = false, programPress: Bool = false) {
-        self.kind = kind; self.chosen = chosen; self.armed = armed; self.programPress = programPress
+    init(_ kind: Kind, chosen: Bool = false, armed: Bool = false, programPress: Bool = false, lit: Bool = false) {
+        self.kind = kind; self.chosen = chosen; self.armed = armed; self.programPress = programPress; self.lit = lit
     }
     init(primary: Bool, danger: Bool = false) { kind = primary ? .primary : danger ? .danger : .secondary }
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
-            .modifier(PhoneChoiceFace(kind: kind, chosen: chosen, armed: armed, pressed: configuration.isPressed, programPress: programPress))
+            .modifier(PhoneChoiceFace(kind: kind, chosen: chosen, armed: armed, pressed: configuration.isPressed, programPress: programPress, lit: lit))
     }
 }
 
@@ -273,6 +275,7 @@ struct PhoneChoiceFace: ViewModifier {
     var armed = false
     var pressed = false
     var programPress = false
+    var lit = false
     @Environment(\.isEnabled) private var enabled
 
     static func words(_ kind: PhoneChoiceStyle.Kind) -> Color {
@@ -290,8 +293,12 @@ struct PhoneChoiceFace: ViewModifier {
             .font(PhoneFont.callout)
             .foregroundStyle(Self.words(kind))
             .frame(minHeight: PhoneChoiceRow.drawnHeight)
-            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } }
+            .background { if kind == .primary { shape.fill(PhoneTheme.accent) } else if lit { shape.fill(PhoneTheme.accentDim) } }
             .overlay {
+                if lit {
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 3, style: .continuous).strokeBorder(PhoneTheme.accentDim, lineWidth: 3).padding(-3)
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous).strokeBorder(PhoneTheme.lineStrong).padding(-4)
+                }
                 if chosen { shape.strokeBorder(PhoneTheme.accent, lineWidth: 1.5) }
                 else if kind != .primary { shape.strokeBorder(kind == .danger ? PhoneTheme.danger : PhoneTheme.line) }
             }

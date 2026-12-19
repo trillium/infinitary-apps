@@ -55,6 +55,8 @@ struct PhoneLinkedLine: View {
     var open: ((String) -> Void)?
     /// How a task's record opens; by default through the message context, for Tasks to open.
     var openTask: ((String) -> Void)?
+    /// The card and place these words are read from, so the sentence being said is lit among them.
+    var reading: (card: String, place: CardReadingPlan.Place)?
     @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @AppStorage(PhoneMessageLinks.key) private var linksOn = PhoneMessageLinks.shipped
 
@@ -75,7 +77,10 @@ struct PhoneLinkedLine: View {
         let written = linksOn ? PhoneLinkedWords.taskKeys(in: text, names: names) : []
         let keys = session?.linkedTaskKeys(written) ?? []
         let unlisted = session?.unlistedTaskKeys(written) ?? []
-        Text(PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? []))
+        let words = PhoneCardLinkWords.attributed(text, named: named, keys: keys, names: names, sites: session?.privateSites ?? [])
+        Group {
+            if let reading { PhoneReadWords(words, card: reading.card, place: reading.place) } else { Text(words) }
+        }
             .environment(\.openURL, OpenURLAction { url in
                 switch url.scheme {
                 case PhoneCardLinkWords.scheme:

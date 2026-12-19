@@ -901,7 +901,8 @@ struct PhoneCardPane: View {
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
-                Text(card.title).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
+                PhoneReadWords(card.title, card: card.id, place: .title)
+                    .font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .padding(.bottom, PhoneTheme.space2).accessibilityIdentifier("thread-title")
             }
             .padding(.leading, PhoneTheme.space3).padding(.trailing, PhoneTheme.space4)

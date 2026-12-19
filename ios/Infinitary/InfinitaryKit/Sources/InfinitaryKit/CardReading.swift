@@ -18,6 +18,26 @@ public enum CardReadingPlan {
             self.init(text: text, recommended: value["recommended"].flag)
         }
     }
+    /// Where a line's words stand on the screen, so the sentence being said can be lit there.
+    public enum Place: Equatable, Sendable {
+        case title
+        /// A line of the drawn body, by its place in the body script's own answer.
+        case body(Int)
+        /// A choice, by its place among the choices the lines were made from.
+        case choice(Int)
+        /// Who wrote a thread message, and its words, by the message's place in the thread.
+        case who(Int), words(Int)
+        /// The words of one message that belongs to no card, such as a first mate reply, by its round's id.
+        case message(String)
+        /// Said, and written nowhere on the screen: the word that leads the choices.
+        case unwritten
+    }
+    /// One line as it is said, and where its words stand.
+    public struct Line: Equatable, Sendable {
+        public let text: String
+        public let place: Place
+        public init(text: String, place: Place) { self.text = text; self.place = place }
+    }
     public struct Choice: Equatable, Sendable {
         public let label: String
         public let isDefault: Bool
@@ -30,23 +50,32 @@ public enum CardReadingPlan {
     }
 
     /// The title first, the body in drawn order, then the choices in their drawn order naming the default.
-    public static func lines(title: String, body: [BodyLine], choices: [Choice]) -> [String] {
-        var lines = [squash(title)]
-        for line in body {
+    public static func lines(title: String, body: [BodyLine], choices: [Choice]) -> [Line] {
+        var lines = [Line(text: squash(title), place: .title)]
+        for (index, line) in body.enumerated() {
             let words = squash(line.text)
             guard !words.isEmpty else { continue }
-            lines.append(line.recommended ? "\(words), \(PhoneMessages.phoneReadRecommended())" : words)
+            lines.append(Line(text: line.recommended ? "\(words), \(PhoneMessages.phoneReadRecommended())" : words, place: .body(index)))
         }
-        let labels = choices.map { choice in
-            squash(choice.label).isEmpty ? nil : (choice.isDefault ? PhoneMessages.phoneReadDefault(label: squash(choice.label)) : squash(choice.label))
-        }.compactMap { $0 }
-        if !labels.isEmpty { lines.append(PhoneMessages.phoneReadChoices()); lines.append(contentsOf: labels) }
-        return lines.filter { !$0.isEmpty }
+        let labels = choices.enumerated().compactMap { index, choice -> Line? in
+            let label = squash(choice.label)
+            guard !label.isEmpty else { return nil }
+            return Line(text: choice.isDefault ? PhoneMessages.phoneReadDefault(label: label) : label, place: .choice(index))
+        }
+        if !labels.isEmpty { lines.append(Line(text: PhoneMessages.phoneReadChoices(), place: .unwritten)); lines.append(contentsOf: labels) }
+        return lines.filter { !$0.text.isEmpty }
     }
 
-    /// A card's thread: who wrote each message, then its words.
-    public static func lines(thread: [Message]) -> [String] {
-        thread.flatMap { [PhoneMessages.phoneReadSays(who: squash($0.who)), squash($0.words)] }.filter { !$0.isEmpty }
+    /// A card's thread: its title, then who wrote each message and its words.
+    public static func lines(title: String, thread: [Message]) -> [Line] {
+        ([Line(text: squash(title), place: .title)] + thread.enumerated().flatMap { lines(message: $0.element, at: $0.offset) })
+            .filter { !$0.text.isEmpty }
+    }
+
+    /// One thread message, by its place in the thread: who wrote it, then its words.
+    public static func lines(message: Message, at index: Int) -> [Line] {
+        [Line(text: PhoneMessages.phoneReadSays(who: squash(message.who)), place: .who(index)),
+         Line(text: squash(message.words), place: .words(index))].filter { !$0.text.isEmpty }
     }
 
     private static func squash(_ text: String) -> String {
@@ -132,21 +161,40 @@ public struct CardReading: Equatable, Sendable {
     /// What the speech engine does next.
     public enum Effect: Equatable, Sendable { case speak(Int), halt, none }
 
+    /// The sentence being said: whose it is, where its line stands on the screen, and which part of that line it is.
+    public struct Light: Equatable, Sendable {
+        public let card: String
+        public let line: CardReadingPlan.Line
+        public let sentence: Range<Int>
+        public init(card: String, line: CardReadingPlan.Line, sentence: Range<Int>) {
+            self.card = card; self.line = line; self.sentence = sentence
+        }
+    }
+
     public static let speeds: [Double] = [1, 1.25, 1.5, 2]
 
     public private(set) var phase: Phase = .idle
     public private(set) var card: String?
-    public private(set) var lines: [String] = []
+    public private(set) var lines: [CardReadingPlan.Line] = []
     public private(set) var index = 0
+    /// The sentence being said, in UTF-16 offsets of its line: the line's first until the voice comes to another, and kept
+    /// while paused. Nil when nothing reads.
+    private var sentence: Range<Int>?
+    private var sentences: [Range<Int>] = []
     public private(set) var speed: Double = 1
 
     public init() {}
 
+    public var light: Light? {
+        guard let card, let sentence else { return nil }
+        return Light(card: card, line: lines[index], sentence: sentence)
+    }
+
     /// Starts a card's lines from the first, replacing any reading. Off in Settings, nothing starts.
-    public mutating func start(card: String, lines: [String], enabled: Bool) -> Effect {
+    public mutating func start(card: String, lines: [CardReadingPlan.Line], enabled: Bool) -> Effect {
         guard enabled, !lines.isEmpty else { return .none }
-        self.card = card; self.lines = lines; index = 0; phase = .reading
-        return .speak(0)
+        self.card = card; self.lines = lines; phase = .reading
+        return say(0)
     }
 
     public mutating func pause() -> Effect {
@@ -158,14 +206,19 @@ public struct CardReading: Equatable, Sendable {
     public mutating func play() -> Effect {
         guard phase == .paused else { return .none }
         phase = .reading
-        return .speak(index)
+        return say(index)
+    }
+
+    /// The voice came to a place in a line. One for a line already left changes nothing.
+    public mutating func heard(_ line: Int, at offset: Int) {
+        guard phase == .reading, line == index else { return }
+        sentence = ReadSentences.sentence(at: offset, of: sentences)
     }
 
     /// A line's utterance ended. One for a line already left (after Stop, a jump or a pause) is let go.
     public mutating func finished(_ line: Int) -> Effect {
         guard phase == .reading, line == index else { return .none }
-        if index + 1 < lines.count { index += 1; return .speak(index) }
-        return end()
+        return index + 1 < lines.count ? say(index + 1) : end()
     }
 
     public mutating func back() -> Effect { move(to: index - 1) }
@@ -174,9 +227,17 @@ public struct CardReading: Equatable, Sendable {
 
     private mutating func move(to line: Int) -> Effect {
         guard phase != .idle, lines.indices.contains(line) else { return .none }
-        index = line
+        let speaks = say(line)
         // A line moved to while paused waits for Play, and plays from there.
-        return phase == .reading ? .speak(line) : .none
+        return phase == .reading ? speaks : .none
+    }
+
+    /// A line is said from its start, so its first sentence is the one to light until the voice says otherwise.
+    private mutating func say(_ line: Int) -> Effect {
+        index = line
+        sentences = ReadSentences.ranges(in: lines[line].text)
+        sentence = sentences.first
+        return .speak(line)
     }
 
     /// The next speed in the strip's cycle.
@@ -184,7 +245,7 @@ public struct CardReading: Equatable, Sendable {
         let at = Self.speeds.firstIndex(of: speed) ?? 0
         speed = Self.speeds[(at + 1) % Self.speeds.count]
         // A new speed is heard from the line now being said.
-        return phase == .reading ? .speak(index) : .none
+        return phase == .reading ? say(index) : .none
     }
 
     public mutating func apply(_ event: Event) -> Effect {
@@ -198,7 +259,7 @@ public struct CardReading: Equatable, Sendable {
     }
 
     private mutating func end() -> Effect {
-        phase = .idle; card = nil; lines = []; index = 0
+        phase = .idle; card = nil; lines = []; index = 0; sentences = []; sentence = nil
         return .halt
     }
 }

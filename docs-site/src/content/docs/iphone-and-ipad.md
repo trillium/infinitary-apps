@@ -153,6 +153,10 @@ It starts off, and while it is off none of this appears.
 - Tap the speaker button beside a first mate reply or a message in a card's thread to hear just that one. Stop ends it.
 - Say "Read my Infinitary card" to Siri to read the first waiting card. Your phone asks you to unlock it first.
 
+As it reads, the sentence being said lights up, and the card scrolls to keep it in view.
+If you scroll away, the card stays where you left it.
+To listen without the light, turn off **Highlight each sentence**, below **Read cards aloud**.
+
 For more voices, add them in iOS under Settings > Accessibility > Spoken Content > Voices.
 
 To read English with tiny-voca instead, pick it under **Voice**, below **Read cards aloud**.

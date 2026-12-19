@@ -521,7 +521,7 @@ With no update offered, Return opens the privacy policy with nothing ringed; Tab
 Back's spoken name on a page under a section is `phoneSettingsBackTo`, and from a page under a page it is the shared `shellTopBarBack`.
 On iOS 26 the sheet's top bar draws two matching circles, as Apple's own sheets do: Back is the chevron alone, still speaking where it goes, and the sheet closes with the system's X (`Button(role: .close)`), since each choice saves as it is made; iOS 18 keeps the chevron with the place's name and the word Done.
 Each row has its name, one current-state line and a chevron, with no icon, and opens its page inside the same sheet on iPhone and iPad alike.
-General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide, Read cards aloud ("Reading a card aloud" below) with its Voice row while the switch is on ("The tiny-voca voice" below) and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
+General holds Infinitary and its version, Appearance holds Theme, Text size, Language, Swipe to decide, Read cards aloud ("Reading a card aloud" below) with its Highlight each sentence switch ("The sentence being said" below) and its Voice row ("The tiny-voca voice" below) while the switch is on and, on a device that folds, Split at the fold, Integrations holds Google on the computer it controls (below), and Devices holds This phone (This iPad on a tablet), what it can do and the existing Approves secret uses switch while the computer offers it.
 Projects, Intelligence, Runbooks, Usage and Automation are the computer's own pages ("Settings pages in the computer's words", below).
 Back goes one page back, from a page under a section to that section and from a section to the list, Command-[ presses Back, Done closes from any page, and Command-Comma opens the list.
 The sheet keeps its own Command-Comma, since the bar's behind it does not answer while the sheet shows.
@@ -1092,14 +1092,35 @@ While it is off there is no speaker button, no ⌥⌘S, no speaker button beside
 - **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
   While a reading is on, a tap on a body line that is not a control jumps the reading there; the tap still does what it does without reading.
   Pause then Play, and a new speed, say the current line again.
+- **The light** on the sentence being said is on at first and has a switch of its own ("The sentence being said" below).
 - **When it stops or pauses** (`CardReading`, the pure state machine `CardReadingTests` drives): Stop, the end, an answer, close or put-away, another card in front, a sound clip starting (`CardSound` and a reading take the sound in turn) and a revision stop it; a call, unplugged headphones, the phone locking and the app leaving the front pause it.
   A late end callback of a line already left is let go by a turn token.
   There is no background audio mode, and no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
 - **The voice** is the phone's own by default: `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`).
   More voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says; a Voice row under the switch can swap in tiny-voca for English ("The tiny-voca voice" below).
-  Every voice stands behind `CardSpeech`, so the reading rules never change for it; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
+  Every voice stands behind `CardSpeech`, so the reading rules never change for it; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, shared evenly by its sentences, for the journeys.
 - A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
+## The sentence being said
+
+The captain's ask: "The read aloud should highlight the section being read, sentence per sentence".
+While a reading is on, the sentence being said is lit where it stands, and the light moves to the next sentence as the voice begins it; a paused reading keeps its sentence lit, and Stop, the end and whatever else stops the reading take the light away.
+Highlight each sentence is the switch, this device's own (`phone.readHighlight`, `CardReader.highlights`), on at first and shown on the Appearance page under Read cards aloud while that is on.
+Turned off during a reading, the light goes at once and the reading goes on.
+
+- **Which sentence** (`CardReading.light`, `ReadSentences`): a line is cut into sentences by the system's own tokenizer, and a line with no sentence end in it, such as a heading or a table row, is one sentence.
+  The voice says where in the line it is (`CardSpeech`'s `reached`), and the last sentence starting at or before that place is the one lit.
+  The phone's own voice tells each word as it begins it; tiny-voca tells each sentence ("The tiny-voca voice" below).
+  Each line carries its place on the screen (`CardReadingPlan.Place`), so nothing is searched for by its words; the word "Choices", which the screen does not show, lights nothing.
+- **In the card's body** the read script lights the words (`infRead.light`, `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API, as a `mark` is lit, so the body's markup does not change and its scripts see nothing.
+  A picture, a figure's label and a closed select are lit whole, as Point at lights a part; an option on a tradeoff chart is lit as its mark on the chart, and words folded away since the reading began as their section's name.
+- **On the app's own words** (`PhoneReadWords`), which are the title, a thread message, its writer's name and a reply in the Conversation, the words are lit the same way, and a choice is lit as its whole button (`PhoneChoiceStyle`).
+  The first mate's reply beside the message box shows one line, so while it is read that line starts at the sentence being said.
+- **Kept in view** (`PhoneReadFollow`): a reading's first sentence is scrolled into view, and each next one is while the one before it still shows.
+  A sentence already in view moves nothing, and one taller than the screen shows from its first line.
+  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut.
+- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-media part all of it on the screen's own pixels.
 
 ## The tiny-voca voice
 
@@ -1110,6 +1131,7 @@ The choice is this device's own (`@AppStorage("phone.readVoice")`, `CardVoiceCho
   A line tiny-voca fails to make is spoken by the phone's own voice instead (`TinyVocaSpeech`), so a reading never stalls, and so is a line the phone cannot play; one turn, kept in `TinyVocaSpeech` for both voices, lets a stop or a newer line end an older one, and is checked in the same step that hands a line to the sound.
   Sound plays through `AVAudioPlayer` (`TinyVocaPlayer`), which the system carries across a change of headphones, and a line replaced by the next keeps the sound session, as the phone's own voice does; a real stop gives it back, as do a change from the phone's voice to tiny-voca and a jump during a line the phone's voice spoke instead.
   The strip's pause, stop, line jumps and four speeds are `CardReading`'s and unchanged; the speed goes to the model as its speaking rate.
+  Each sentence of a line is made on its own (`TinyVocaLine`), so the sample it begins at is known, and `TinyVocaPlayer` tells the light that the sentence has begun by the player's own clock.
 - **The file** is one download, `tiny-voca-voice-1.bin`, about 28 MB, a release file of the project whose size and SHA-256 are in `TinyVocaStore.release`.
   `scripts/tiny-voca-package.mjs` builds it from tiny-voca-ane's export (`python -m tiny_voca_ane.export`, which makes the three Core ML packages) and tiny-voca's `tiny-voca-js.gguf` (the phonemizer's tables, 2.5 MB of its 8 MB); its header says the file's two small formats.
   The app checks size and checksum before it unpacks anything, refuses a path that leaves the folder, and keeps the files under Application Support, left out of backups.
@@ -1685,7 +1707,7 @@ The simulator-only `INFINITARY_ISOLATED_PHONE_TEST` environment value disables r
 Only with it on a simulator, each web view a card's picture viewer draws in names its number since launch and its page loads as its accessibility value, so the sent-rows part can tell a picture swapped or loaded again from one kept; ordinary simulator use and physical devices carry no value.
 In that mode `INFINITARY_TEST_NEARBY_SSH` (`name|host|port`) names the one stand-in computer Join by its address lists, and `INFINITARY_TEST_SWEEP` (`host:port`, comma-separated) the only addresses its sweep tries.
 `INFINITARY_TEST_SOUND_CLOCK` (`1`) keeps a played clip's time on a clock in place of the sound output, because the phone check's simulators run on machines with no sound device, where starting any sound waits minutes on the system's sound service; the clip is still fetched and read for its kind and length by the system player, which is never prepared for the output, and the cards-media part sets it.
-`INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) swaps the speech output for a clock the same way, and the cards-media part sets it with the `-phone.readCardsAloud YES` launch argument that turns the Read cards aloud switch on; its reading steps read a card aloud and stop it with Stop, read a thread message and stop it, read the message box's reply, stop a reading by answering, and start and stop one with Option-Command-S.
+`INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) swaps the speech output for a clock the same way, and the cards-media part sets it with the `-phone.readCardsAloud YES` launch argument that turns the Read cards aloud switch on; its reading steps read a card aloud and stop it with Stop, look for the light on the title, the body's sentences, a choice, a thread message and the message box's reply, turn the light off and on by keys, stop a reading by answering, and start and stop one with Option-Command-S.
 `INFINITARY_TEST_RETRIED_CARD_LAG` (seconds) holds a retried card body's drawn height that long before its web view takes it, standing in for a loaded computer; every cards part sets it, so the stalled-answer check taps a body that has drawn but not yet grown.
 `INFINITARY_TEST_MENU_TAP_REDRAW` (`1`) has the app redraw its workspace 10 ms into each touch on a menu item, clearing a reply notice when one shows, and count each menu the card pager sets between that redraw and the pick under `menu-tap-probe`; the pick part's `testMenuPickSurvivesAWorkspaceRedraw` sets it (INF-2095, INF-4536).
 It first verifies the independent published-contract client can join and read the sample card.

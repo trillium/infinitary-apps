@@ -27,7 +27,7 @@ source:
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#read-a-card-aloud":
-    "da0da3bfa5c59a39"
+    "375a816fcea2f17d"
   "#shortcuts-and-siri":
     "31142f48722d4659"
   "#settings-on-the-phone":
@@ -191,6 +191,10 @@ Công tắc này ban đầu tắt, và khi nó tắt thì không có gì trong s
 - Một thanh dưới thẻ hiển thị dòng đang đọc, Tạm dừng hoặc Phát, Dừng, dòng trước và dòng sau, và tốc độ. Khi đang đọc, chạm vào một đoạn trong nội dung để nhảy tới đó.
 - Chạm vào nút loa bên cạnh một câu trả lời của thuyền phó hoặc một tin nhắn trong cuộc trò chuyện của thẻ để chỉ nghe riêng mục đó. Dừng sẽ kết thúc việc đọc.
 - Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
+
+Khi đang đọc, câu đang được đọc sáng lên, và thẻ tự cuộn để giữ câu đó trong tầm nhìn.
+Nếu bạn cuộn đi chỗ khác, thẻ ở nguyên nơi bạn để.
+Để nghe mà không tô sáng, hãy tắt **Tô sáng từng câu**, bên dưới **Đọc to thẻ**.
 
 Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
 

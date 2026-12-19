@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { buildContentsSchema } from "../buildContents";
 import { decisionModelIdSchema, decisionsSettingsSchema, decisionsViewSchema } from "../decisions";
 import { decisionUseRequestSchema } from "../decisionUses";
 import { homeUpdateSchema } from "../homeUpdate";
@@ -173,6 +174,15 @@ export const upkeepChannels = {
     reach: "home",
     request: z.tuple([z.string().min(1).max(64).nullable()]),
     response: shownReleaseNoteSchema.extend({ open: z.boolean() }),
+  },
+  // What this computer's own build adds to the upstream version it stands on
+  // (docs/alpha.md, "Fork versions"). The program that shows the window answers
+  // it, so a window that controls another computer reads its own build.
+  "inf:app:build-contents": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: buildContentsSchema.nullable(),
   },
   "inf:presence:get": {
     effect: "read",

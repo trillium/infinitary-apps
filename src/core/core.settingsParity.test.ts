@@ -179,6 +179,25 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(on.lines).toEqual(["choices move to the next card at once"]);
   });
 
+  // The ask for a plain-words list of what landed in each build, behind the fork's rule that a
+  // feature asked for ships behind a setting on by default: the first mate reads and turns the
+  // list's switch.
+  it("reads the list of what's in this build shown, and hides and shows it as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "build-contents",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("build-contents", { on: false });
+    expect(await appearance()).toEqual({ ...was, buildContents: false });
+    expect(off.lines).toEqual(["what's in this build hidden in Settings"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("build-contents", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["what's in this build listed in Settings"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.

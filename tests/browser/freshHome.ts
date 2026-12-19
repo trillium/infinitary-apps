@@ -135,6 +135,8 @@ function homeAnswers({ plain, asked }: FreshHomeAnswers): Answers {
     },
     // A Mac opens its Sharing settings (src/main/ipc/index.ts).
     "inf:devices:open-sharing": { ok: true },
+    // A build with no list of its own (src/main/buildContents.ts), as a run from source.
+    "inf:app:build-contents": null,
     "inf:voice:recognizer": { where: "window" },
     // Someone is at this computer, which cannot tell, as main answers on a
     // Linux desktop (src/main/presence.ts).

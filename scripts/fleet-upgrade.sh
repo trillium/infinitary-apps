@@ -14,7 +14,7 @@
 #             One that cannot be reached is reported and skipped; the others go on.
 #
 # options: [--version <fork version or commit>] [--as <fork version>] [--dry-run]
-#   --version  the build to bring them to: a fork version (0.8.18-fork.11), or a commit, which
+#   --version  the build to bring them to: a fork version (0.8.19+20261218.1430), or a commit, which
 #              also needs its version through --as when no machine holds a bundle of that commit.
 #              The default is the newest fork build any machine of the fleet runs; its commit
 #              comes from that bundle's Contents/Resources/self-map.json.
@@ -54,9 +54,12 @@ if [[ "${1:-}" == "--worker" ]]; then WORKER=1; shift; fi
 
 HELPER_ARCHES="darwin-arm64 darwin-x64"
 
-fork_key() { # 0.8.18-fork.11 -> a sortable key; fails for anything that is not a fork version
-  [[ "$1" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)-fork\.([0-9]+)$ ]] || return 1
-  printf '%05d%05d%05d%05d\n' "$((10#${BASH_REMATCH[1]}))" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))" "$((10#${BASH_REMATCH[4]}))"
+# 0.8.19+20261218.1430 -> a sortable key; fails for anything that is not a fork version. A build
+# named before names carried a time (0.8.19-fork.2) sorts under every stamped build of its upstream version.
+fork_key() {
+  [[ "$1" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-fork\.([0-9]+)|\+([0-9]{8})\.([0-9]{4}))$ ]] || return 1
+  printf '%05d%05d%05d%s%05d\n' "$((10#${BASH_REMATCH[1]}))" "$((10#${BASH_REMATCH[2]}))" "$((10#${BASH_REMATCH[3]}))" \
+    "${BASH_REMATCH[6]:-00000000}${BASH_REMATCH[7]:-0000}" "$((10#${BASH_REMATCH[5]:-0}))"
 }
 
 # "<version> <commit>" of a bundle, from the map the build wrote (never Info.plist).
@@ -153,7 +156,7 @@ worker_main() {
     upgrade)
       [[ -n "$VERSION" && -n "$COMMIT" ]] || { echo "fleet-upgrade: --version and --commit are required" >&2; exit 2; }
       local before_sm before="-" after core stamp go_bin="" have=0 sm side_sm bundle="" dest="" out rc=0 b
-      core="${VERSION%%-fork.*}"
+      core="${VERSION%%[-+]*}"
       before_sm="$(selfmap "$LIVE")" || { result failed "no fork build at $LIVE"; exit 1; }
       before="${before_sm%% *}"
       if [[ "$before" == "$VERSION" ]]; then
@@ -485,11 +488,11 @@ resolve_target() {
       done < <(sed -n 's/^live=//p;s/^side=//p' "$WORK/probe.$m")
     done
     if [[ -z "$TARGET_VERSION" ]]; then
-      [[ -n "$AS_VERSION" ]] || fail "no machine holds a build of commit $WANT_VERSION, so its fork version is unknown: add --as <version> (for example 0.8.18-fork.12)" 2
+      [[ -n "$AS_VERSION" ]] || fail "no machine holds a build of commit $WANT_VERSION, so its fork version is unknown: add --as <version> (for example 0.8.19+$(date +%Y%m%d.%H%M))" 2
       TARGET_VERSION="$AS_VERSION"
     fi
   else
-    fork_key "$WANT_VERSION" >/dev/null || fail "--version must be a fork version like 0.8.18-fork.11 or a commit, not '$WANT_VERSION'" 2
+    fork_key "$WANT_VERSION" >/dev/null || fail "--version must be a fork version like 0.8.19+20261218.1430 or a commit, not '$WANT_VERSION'" 2
     TARGET_VERSION="$WANT_VERSION"
     TARGET_COMMIT=""
     for m in $FLEET; do
@@ -501,7 +504,7 @@ resolve_target() {
     [[ -n "$TARGET_COMMIT" ]] || fail "no machine holds a build of $TARGET_VERSION, so its commit is unknown: give the commit with --version <commit> --as $TARGET_VERSION" 2
   fi
   if [[ -n "$AS_VERSION" && "$AS_VERSION" != "$TARGET_VERSION" ]]; then fail "--as $AS_VERSION contradicts $TARGET_VERSION, which a machine already holds for that commit" 2; fi
-  fork_key "$TARGET_VERSION" >/dev/null || fail "'$TARGET_VERSION' is not a fork version like 0.8.18-fork.12" 2
+  fork_key "$TARGET_VERSION" >/dev/null || fail "'$TARGET_VERSION' is not a fork version like 0.8.19+20261218.1430" 2
 }
 
 # --- helper donors (a Mac without Go takes a built Tailscale helper from one with it) -------------

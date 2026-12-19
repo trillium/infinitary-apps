@@ -3098,6 +3098,7 @@
     <string name="panelChangeAutomationEdit">Automatisierung schreiben oder ändern</string>
     <string name="panelChangeAutomationPauseAll">Alle Automatisierungen pausieren</string>
     <string name="panelChangeAutomationState">Automatisierung pausieren oder fortsetzen</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Kartengröße</string>
     <string name="panelChangeChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
@@ -5121,6 +5122,14 @@
     <string name="settingsBudgetTitle">Ausgabenbudget für %1$s</string>
     <string name="settingsBudgetWeek">Woche</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">Automatischer Modus</string>
     <string name="settingsClaudePolicyCrew">Claude-Crewmitglieder</string>
     <string name="settingsClaudePolicyCrewAuto">Sie arbeiten im automatischen Modus von Claude Code, weil die Richtlinie das Umgehen von Berechtigungen ausschaltet. Der eigene Prüfer von Claude Code prüft jede Aktion, und eine Aktion, die er für ein Ja zurückhält, wird nicht ausgeführt.</string>

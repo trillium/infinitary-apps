@@ -3,7 +3,8 @@
  * update reader's channel versions (docs/alpha.md "Update channels"):
  * `0.1.25-alpha.10` is newer than `0.1.25-alpha.2`, a stable `0.1.25` is
  * newer than any `0.1.25-alpha.N`, and the next numeric core is newer than
- * both. Build metadata never changes precedence.
+ * both. Build metadata changes nothing, but for a fork build's date and time
+ * (`buildStamp`).
  */
 
 export type SemVer = {
@@ -62,10 +63,21 @@ function comparePrerelease(a: string[], b: string[]): number {
   return a.length === b.length ? 0 : a.length > b.length ? 1 : -1;
 }
 
+/** `20261218.1430`: a fork build's date and 24-hour time, year first. */
+const STAMP = /^\d{4}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\.(?:[01]\d|2[0-3])[0-5]\d$/;
+
+/** When a fork build was made, as its version names it, or "" when it names no time. */
+function buildStamp(version: SemVer): string {
+  const build = version.build.join(".");
+  return STAMP.test(build) ? build : "";
+}
+
 /**
  * Returns >0 when a is newer than b, <0 when older, 0 for equal precedence,
  * and null when either is not a SemVer: an unreadable version is never
- * newer or older than anything.
+ * newer or older than anything. Where SemVer calls two versions equal, the
+ * later build stamp is newer, and a stamped build is newer than the bare
+ * number it stands on (docs/alpha.md, "Fork versions").
  */
 export function compareSemver(a: string, b: string): number | null {
   const left = parseSemver(a);
@@ -75,7 +87,11 @@ export function compareSemver(a: string, b: string): number | null {
     const diff = compareNumeric(left[part], right[part]);
     if (diff !== 0) return diff;
   }
-  return comparePrerelease(left.prerelease, right.prerelease);
+  const diff = comparePrerelease(left.prerelease, right.prerelease);
+  if (diff !== 0) return diff;
+  // Stamps are the same width, so they order as text, and "" comes before any.
+  const [leftStamp, rightStamp] = [buildStamp(left), buildStamp(right)];
+  return leftStamp === rightStamp ? 0 : leftStamp > rightStamp ? 1 : -1;
 }
 
 /** True only when `candidate` is a readable version strictly newer than `current`. */
@@ -87,34 +103,36 @@ export function isNewerVersion(candidate: string, current: string): boolean {
 const FORK_COUNTER = /^[1-9]\d*$/;
 
 /**
- * What a fork's release number says (docs/alpha.md "Fork versions"): the
- * upstream version it builds on and the fork's own counter. A fork never
- * releases under a bare upstream-looking number: its stable is
- * `X.Y.Z-fork.N` and its alpha `X.Y.Z-alpha.R.fork.N`, both valid SemVer.
- * N counts the fork's releases on one upstream core and starts again at 1
- * when the core changes. `upstream` is the upstream core `X.Y.Z` the fork
- * build stands on; an alpha's R is the fork's own run number, not upstream's.
+ * What a fork build's version says (docs/alpha.md, "Fork versions"): the
+ * upstream version it stands on and when it was built. A fork never releases
+ * under a bare upstream-looking number: its stable is `X.Y.Z+YYYYMMDD.HHMM`
+ * and its alpha `X.Y.Z-alpha.R+YYYYMMDD.HHMM`, where R is the fork's own run
+ * number. Builds made before versions carried the time count instead,
+ * `X.Y.Z-fork.N` and `X.Y.Z-alpha.R.fork.N`; they stay installed and kept, so
+ * they are still read.
  */
-export type ForkVersion = { upstream: string; counter: number; channel: "stable" | "alpha" };
+export type ForkVersion = { upstream: string; channel: "stable" | "alpha" } & (
+  | { stamp: string }
+  | { counter: number }
+);
 
 export function parseForkVersion(version: string): ForkVersion | null {
   const parsed = parseSemver(version);
-  if (!parsed || parsed.build.length > 0) return null;
-  const core = `${parsed.major}.${parsed.minor}.${parsed.patch}`;
+  if (!parsed) return null;
+  const upstream = `${parsed.major}.${parsed.minor}.${parsed.patch}`;
   const pre = parsed.prerelease;
-  if (pre.length === 2 && pre[0] === "fork" && FORK_COUNTER.test(pre[1] as string)) {
-    return { upstream: core, counter: Number(pre[1]), channel: "stable" };
+  const alphaRun = pre[0] === "alpha" && FORK_COUNTER.test(pre[1] ?? "");
+  if (parsed.build.length > 0) {
+    const stamp = buildStamp(parsed);
+    if (stamp === "") return null;
+    if (pre.length === 0) return { upstream, channel: "stable", stamp };
+    return pre.length === 2 && alphaRun ? { upstream, channel: "alpha", stamp } : null;
   }
-  if (
-    pre.length === 4 &&
-    pre[0] === "alpha" &&
-    FORK_COUNTER.test(pre[1] as string) &&
-    pre[2] === "fork" &&
-    FORK_COUNTER.test(pre[3] as string)
-  ) {
-    return { upstream: core, counter: Number(pre[3]), channel: "alpha" };
-  }
-  return null;
+  const [word, count = ""] = pre.slice(-2);
+  if (word !== "fork" || !FORK_COUNTER.test(count)) return null;
+  const counter = Number(count);
+  if (pre.length === 2) return { upstream, channel: "stable", counter };
+  return pre.length === 4 && alphaRun ? { upstream, channel: "alpha", counter } : null;
 }
 
 export function isForkVersion(version: string): boolean {
@@ -129,12 +147,13 @@ export function isStableVersion(version: string): boolean {
 
 /**
  * An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build
- * metadata, or a fork's `X.Y.Z-alpha.N.fork.M`.
+ * metadata, or a fork's alpha (`parseForkVersion`).
  */
 export function isAlphaVersion(version: string): boolean {
   const parsed = parseSemver(version);
-  if (!parsed || parsed.build.length > 0) return false;
-  const [first, run] = parsed.prerelease;
-  if (parsed.prerelease.length === 4) return parseForkVersion(version)?.channel === "alpha";
-  return parsed.prerelease.length === 2 && first === "alpha" && NUMERIC.test(run as string);
+  if (!parsed) return false;
+  const [first, run = ""] = parsed.prerelease;
+  if (parsed.build.length === 0 && parsed.prerelease.length === 2)
+    return first === "alpha" && NUMERIC.test(run);
+  return parseForkVersion(version)?.channel === "alpha";
 }

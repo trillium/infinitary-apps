@@ -166,6 +166,7 @@ export const PANEL_CHANGES = {
   "side-by-side-views": true,
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
+  "build-contents": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

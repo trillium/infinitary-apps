@@ -705,6 +705,25 @@ describe("a stable promotion", () => {
     ]);
   });
 
+  // The fork's builds are named by the date and time they were made (docs/alpha.md, "Fork versions").
+  it("promotes a fork's alpha named by its date and time, and measures its next alpha from it", () => {
+    const { f } = released();
+    const alpha = "1.0.1-alpha.4+20261218.0905";
+    const alphaSource = f.commit("feat: one", {
+      "release-notes/changes/one.json": note("one-change"),
+    });
+    f.tag(alpha);
+    f.tag("1.0.1-alpha.5+nightly");
+    const stable = ["--channel", "stable", "--version", "1.0.1+20261218.1430"];
+    expect(f.cli("check", "--source", alphaSource, ...stable, "--promoted-from", alpha)).toContain(
+      `keeps the editorial source of ${alpha} unchanged`,
+    );
+    const next = f.commit("feat: two", { "release-notes/changes/two.json": note("two-change") });
+    expect(JSON.parse(f.cli("desktop-changes", "--source", next))).toMatchObject({
+      previous: alpha,
+    });
+  });
+
   it("ships the highlights the captain picked over the alpha's catalog, and its record keeps them", () => {
     const { f } = released();
     f.commit("feat: one", pictured("one-change", 1));
@@ -1340,8 +1359,8 @@ describe("the post-merge signed installer source", () => {
       "the Mac update targets": {
         "src/core/update/updateChannels.ts": editReal(
           "src/core/update/updateChannels.ts",
-          "const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._-]*\\.zip$/;",
-          "const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._-]*\\.(zip|tar)$/;",
+          "const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._+-]*\\.zip$/;",
+          "const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._+-]*\\.(zip|tar)$/;",
         ),
       },
       "the Mac update host": { "src/main/host/macUpdates.ts": "export {};" },

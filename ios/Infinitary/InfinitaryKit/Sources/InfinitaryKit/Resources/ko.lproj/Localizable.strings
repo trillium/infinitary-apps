@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "자동화 작성 또는 변경";
 "panelChangeAutomationPauseAll" = "모든 자동화 일시 중지";
 "panelChangeAutomationState" = "자동화 일시 중지 또는 재개";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "카드 크기";
 "panelChangeChoiceLeavesAtOnce" = "선택하면 바로 다음 카드로 이동";
 "panelChangeCopyStop" = "다른 컴퓨터의 사본 보관 중지";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "%1$@의 지출 예산";
 "settingsBudgetWeek" = "매주";
 "settingsBudgetWindow" = "예산";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "자동 모드";
 "settingsClaudePolicyCrew" = "Claude 선원";
 "settingsClaudePolicyCrewAuto" = "정책이 권한 우회를 꺼 두었기 때문에 Claude Code의 자동 모드에서 작업합니다. Claude Code 자체 검토자가 각 작업을 확인하며, 승인을 기다리며 보류된 작업은 실행되지 않습니다.";

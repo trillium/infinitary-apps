@@ -2995,6 +2995,7 @@
     <string name="panelChangeAutomationEdit">Viết hoặc sửa một tự động hóa</string>
     <string name="panelChangeAutomationPauseAll">Tạm dừng mọi tự động hóa</string>
     <string name="panelChangeAutomationState">Tạm dừng hoặc tiếp tục một tự động hóa</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -4937,6 +4938,14 @@
     <string name="settingsBudgetTitle">Ngân sách chi tiêu cho %1$s</string>
     <string name="settingsBudgetWeek">Tuần</string>
     <string name="settingsBudgetWindow">Ngân sách</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">Chế độ tự động</string>
     <string name="settingsClaudePolicyCrew">Thủy thủ Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Họ làm việc ở chế độ tự động của Claude Code, vì chính sách tắt chế độ bỏ qua xác nhận quyền. Trình duyệt xét riêng của Claude Code kiểm tra từng thao tác, và thao tác nào bị giữ lại để chờ đồng ý thì không chạy.</string>

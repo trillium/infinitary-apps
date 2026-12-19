@@ -2995,6 +2995,7 @@
     <string name="panelChangeAutomationEdit">撰寫或修改自動化</string>
     <string name="panelChangeAutomationPauseAll">暫停所有自動化</string>
     <string name="panelChangeAutomationState">暫停或恢復自動化</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
@@ -4937,6 +4938,14 @@
     <string name="settingsBudgetTitle">%1$s 的支出預算</string>
     <string name="settingsBudgetWeek">每週</string>
     <string name="settingsBudgetWindow">預算</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">自動模式</string>
     <string name="settingsClaudePolicyCrew">Claude 船員</string>
     <string name="settingsClaudePolicyCrewAuto">由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。</string>

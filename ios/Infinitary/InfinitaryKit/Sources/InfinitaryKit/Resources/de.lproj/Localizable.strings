@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "Automatisierung schreiben oder ändern";
 "panelChangeAutomationPauseAll" = "Alle Automatisierungen pausieren";
 "panelChangeAutomationState" = "Automatisierung pausieren oder fortsetzen";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Kartengröße";
 "panelChangeChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "Ausgabenbudget für %1$@";
 "settingsBudgetWeek" = "Woche";
 "settingsBudgetWindow" = "Budget";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "Automatischer Modus";
 "settingsClaudePolicyCrew" = "Claude-Crewmitglieder";
 "settingsClaudePolicyCrewAuto" = "Sie arbeiten im automatischen Modus von Claude Code, weil die Richtlinie das Umgehen von Berechtigungen ausschaltet. Der eigene Prüfer von Claude Code prüft jede Aktion, und eine Aktion, die er für ein Ja zurückhält, wird nicht ausgeführt.";

@@ -76,8 +76,8 @@ import {
   CARD_NOTE_PLACES,
   CARD_PROJECTS,
   CARD_SNOOZE,
+  cardPartsFor,
   cardPushFor,
-  carriesFileKinds,
   decisionsFor,
   FSEVENTSD_AUTO_RESTART,
   FSEVENTSD_RESOURCE_READING,
@@ -86,11 +86,11 @@ import {
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
   pastCardFor,
+  REQUIRED_BUILD_NAMES,
   SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
   threadAnswerFor,
-  withoutFileKinds,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
 import { refusedCommand } from "./commandAdmission";
@@ -721,6 +721,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
         // An older desktop reads a card strictly; a phone without the change ignores the field.
         snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
+        // An older view reads a required action's version by a pattern that refuses a build's time.
+        buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -963,10 +965,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
         reply({
           ok: true,
-          value:
-            client.cardReads.fileKinds || !carriesFileKinds(channel)
-              ? read
-              : withoutFileKinds(read),
+          value: cardPartsFor(channel, read, client.cardReads),
         });
       } catch (error) {
         reply({ ok: false, error: error instanceof Error ? error.message : String(error) });
@@ -1019,6 +1018,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           askedReplied: false,
           projects: false,
           snooze: false,
+          buildNames: false,
         },
         sharedCards: false,
         actionReads: {

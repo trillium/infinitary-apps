@@ -330,6 +330,8 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // What this computer's own build adds to its upstream version (docs/alpha.md, "Fork versions").
+      "inf:app:build-contents",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",

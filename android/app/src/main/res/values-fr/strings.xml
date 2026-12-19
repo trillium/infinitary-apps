@@ -3201,6 +3201,7 @@
     <string name="panelChangeAutomationEdit">Écrire ou modifier une automatisation</string>
     <string name="panelChangeAutomationPauseAll">Mettre en pause toutes les automatisations</string>
     <string name="panelChangeAutomationState">Mettre en pause ou reprendre une automatisation</string>
+    <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
     <string name="panelChangeChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
@@ -5305,6 +5306,14 @@
     <string name="settingsBudgetTitle">Budget de dépenses pour %1$s</string>
     <string name="settingsBudgetWeek">Semaine</string>
     <string name="settingsBudgetWindow">Budget</string>
+    <plurals name="settingsBuildContentsDescription">
+        <item quantity="one">%1$s change this build adds to Infinitary.</item>
+        <item quantity="other">%1$s changes this build adds to Infinitary, newest first.</item>
+    </plurals>
+    <string name="settingsBuildContentsFeature">· feature</string>
+    <string name="settingsBuildContentsFix">· fix</string>
+    <string name="settingsBuildContentsImprovement">· improvement</string>
+    <string name="settingsBuildContentsTitle">What\'s in this build</string>
     <string name="settingsClaudePolicyAutoMode">Mode automatique</string>
     <string name="settingsClaudePolicyCrew">Équipiers Claude</string>
     <string name="settingsClaudePolicyCrewAuto">Ils travaillent dans le mode automatique de Claude Code, car la politique désactive le contournement des autorisations. Le propre vérificateur de Claude Code contrôle chaque action, et une action qu’il retient en attente d’un oui ne s’exécute pas.</string>

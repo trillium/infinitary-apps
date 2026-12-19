@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "自動化を作成・変更";
 "panelChangeAutomationPauseAll" = "すべての自動化を一時停止";
 "panelChangeAutomationState" = "自動化の一時停止と再開";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "カードのサイズ";
 "panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "%1$@ の支出予算";
 "settingsBudgetWeek" = "週";
 "settingsBudgetWindow" = "予算";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "自動モード";
 "settingsClaudePolicyCrew" = "Claude の乗組員";
 "settingsClaudePolicyCrewAuto" = "ポリシーが権限のバイパスをオフにしているため、Claude Code の自動モードで作業します。Claude Code 自身のレビュアーが各操作を確認し、承認待ちで保留された操作は実行されません。";

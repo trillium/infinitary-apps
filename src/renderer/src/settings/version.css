@@ -1,6 +1,8 @@
 /* Settings -> General -> Version (VersionRow.tsx): every release note the
    app showed, a hairline list under the version, each row a button that
-   opens its note. The hover state inline styles cannot express lives here. */
+   opens its note. What's in this build (BuildContentsRow.tsx) lists the
+   build's changes the same way, as plain rows that open nothing. The hover
+   state inline styles cannot express lives here. */
 
 .fm-version-notes {
   list-style: none;
@@ -10,22 +12,35 @@
 }
 
 .fm-version-note {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  font: inherit;
+}
+
+.fm-version-note,
+.fm-build-change {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  width: 100%;
   padding: var(--space-2) 0;
-  background: transparent;
-  border: none;
   border-bottom: 1px solid var(--line-1);
-  cursor: pointer;
-  text-align: start;
   color: var(--fg-1);
-  font: inherit;
   font-size: var(--text-sm);
 }
 
+/* Show more puts focus on a whole row, whose ring would touch its words: the
+   row grows past its sides by as much as it pads them, so the words stay put. */
+.fm-build-change:focus-visible {
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-s);
+}
+
+.fm-build-change:last-child,
 .fm-version-notes li:last-child .fm-version-note {
   border-bottom: none;
   padding-bottom: 0;

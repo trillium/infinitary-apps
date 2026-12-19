@@ -5,7 +5,7 @@
 // Contents/Resources/self-source/ and Contents/Resources/self-map.json.
 // Nothing executes from this tree.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -81,6 +81,7 @@ export function buildSelfMap({
   tools,
   ipc,
   events,
+  contents,
 }) {
   const cardsSrc = sources.cards;
   // One card shape (cards/tasks/agents P1): the wire has no kind; the map
@@ -108,7 +109,26 @@ export function buildSelfMap({
     },
     cardPresentations,
     events,
+    ...(contents ? { contents } : {}),
   };
+}
+
+/**
+ * What a fork's build adds to the upstream version it stands on, as its ledger
+ * lists it (docs/alpha.md, "Fork versions"); null where there is no ledger or
+ * it cannot say.
+ */
+function forkContents() {
+  const ledger = join(repoRoot, ".capabilities", "contents.mjs");
+  if (!existsSync(ledger)) return null;
+  return JSON.parse(
+    execFileSync(process.execPath, [ledger], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "inherit"],
+      maxBuffer: 1 << 28,
+    }),
+  );
 }
 
 // The version the packaged app reports. A release packages its logical
@@ -140,6 +160,7 @@ export async function generateSelfSource({ outDir, writeRepoMap = false } = {}) 
       cards: readFileSync(join(repoRoot, "src/shared/cards.ts"), "utf8"),
     },
     ...(await loadLiveSpecs()),
+    contents: forkContents(),
   });
   const mapJson = `${JSON.stringify(map, null, 2)}\n`;
 

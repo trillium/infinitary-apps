@@ -66,6 +66,16 @@ See [Your other computers](/your-other-computers/).
 On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
 On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
 
+### What's in this build
+
+A build that adds changes of its own to Infinitary names itself by the Infinitary version it stands on, then the date and the 24-hour time it was built: 0.8.19+20261218.1430 is Infinitary 0.8.19, built on December 18, 2026 at 14:30.
+Of two such builds of one version, the one with the later date and time is newer.
+
+**What's in this build**, under **Version**, lists what that build adds: each feature, improvement and fix by name with the day it landed, newest first.
+**Show more** opens the whole list.
+Turn the switch off to hide the list; it is on by default.
+Infinitary's own builds add nothing, so they do not show this row.
+
 ### Your words act like your clicks
 
 **Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.

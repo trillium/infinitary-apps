@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "Écrire ou modifier une automatisation";
 "panelChangeAutomationPauseAll" = "Mettre en pause toutes les automatisations";
 "panelChangeAutomationState" = "Mettre en pause ou reprendre une automatisation";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "Taille des cartes";
 "panelChangeChoiceLeavesAtOnce" = "Passer à la carte suivante dès le choix";
 "panelChangeCopyStop" = "Arrêter de garder une copie sur un autre ordinateur";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "Budget de dépenses pour %1$@";
 "settingsBudgetWeek" = "Semaine";
 "settingsBudgetWindow" = "Budget";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "Mode automatique";
 "settingsClaudePolicyCrew" = "Équipiers Claude";
 "settingsClaudePolicyCrewAuto" = "Ils travaillent dans le mode automatique de Claude Code, car la politique désactive le contournement des autorisations. Le propre vérificateur de Claude Code contrôle chaque action, et une action qu’il retient en attente d’un oui ne s’exécute pas.";

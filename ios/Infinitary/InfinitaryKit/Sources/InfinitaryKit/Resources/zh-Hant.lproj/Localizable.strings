@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "撰寫或修改自動化";
 "panelChangeAutomationPauseAll" = "暫停所有自動化";
 "panelChangeAutomationState" = "暫停或恢復自動化";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "%1$@ 的支出預算";
 "settingsBudgetWeek" = "每週";
 "settingsBudgetWindow" = "預算";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "自動模式";
 "settingsClaudePolicyCrew" = "Claude 船員";
 "settingsClaudePolicyCrewAuto" = "由於該政策關閉了權限繞過，它們在 Claude Code 的自動模式下工作。Claude Code 自己的審查器會檢查每個操作，被它扣下等待同意的操作不會執行。";

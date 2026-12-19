@@ -6546,6 +6546,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "side-by-side-views": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
+    "build-contents": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -82751,6 +82752,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pause or resume an automation`;
   }
+  function panelChangeBuildContents() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ'š îñ ţĥîš ƀûîļð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What's in this build‬`;
+    }
+    return `What's in this build`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -118941,6 +118951,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Budget‬`;
     }
     return `Budget`;
+  }
+  function settingsBuildContentsDescription(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} çĥáñĝé ţĥîš ƀûîļð áððš ţö Îñƒîñîţáŕý. ~~~~~~~~~~~~~]`;
+          default:
+            return `[${count} çĥáñĝéš ţĥîš ƀûîļð áððš ţö Îñƒîñîţáŕý, ñéŵéšţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ change this build adds to Infinitary.‬`;
+          default:
+            return `${count}‮ changes this build adds to Infinitary, newest first.‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} change this build adds to Infinitary.`;
+      default:
+        return `${count} changes this build adds to Infinitary, newest first.`;
+    }
+  }
+  function settingsBuildContentsFeature() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· ƒéáţûŕé ~~~]`;
+      case "ar-XB":
+        return `‮· feature‬`;
+    }
+    return `· feature`;
+  }
+  function settingsBuildContentsFix() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· ƒîẋ ~~]`;
+      case "ar-XB":
+        return `‮· fix‬`;
+    }
+    return `· fix`;
+  }
+  function settingsBuildContentsImprovement() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[· îɱþŕöṽéɱéñţ ~~~~~]`;
+      case "ar-XB":
+        return `‮· improvement‬`;
+    }
+    return `· improvement`;
+  }
+  function settingsBuildContentsTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ'š îñ ţĥîš ƀûîļð ~~~~~~~]`;
+      case "ar-XB":
+        return `‮What's in this build‬`;
+    }
+    return `What's in this build`;
   }
   function settingsClaudePolicyAutoMode() {
     switch (currentLanguage()) {
@@ -215866,6 +215937,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationEdit,
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
+    panelChangeBuildContents,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
@@ -216889,6 +216961,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsBudgetTitle,
     settingsBudgetWeek,
     settingsBudgetWindow,
+    settingsBuildContentsDescription,
+    settingsBuildContentsFeature,
+    settingsBuildContentsFix,
+    settingsBuildContentsImprovement,
+    settingsBuildContentsTitle,
     settingsClaudePolicyAutoMode,
     settingsClaudePolicyCrew,
     settingsClaudePolicyCrewAuto,
@@ -222022,6 +222099,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationEdit": [],
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
+    "panelChangeBuildContents": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
@@ -223045,6 +223123,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsBudgetTitle": ["account"],
     "settingsBudgetWeek": [],
     "settingsBudgetWindow": [],
+    "settingsBuildContentsDescription": ["count"],
+    "settingsBuildContentsFeature": [],
+    "settingsBuildContentsFix": [],
+    "settingsBuildContentsImprovement": [],
+    "settingsBuildContentsTitle": [],
     "settingsClaudePolicyAutoMode": [],
     "settingsClaudePolicyCrew": [],
     "settingsClaudePolicyCrewAuto": [],
@@ -228965,7 +229048,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       object({
         kind: literal("device-version"),
         deviceId: string().min(1).max(64),
-        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/)
+        minVersion: string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/)
       })
     ]
   );

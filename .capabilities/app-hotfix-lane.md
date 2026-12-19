@@ -7,7 +7,7 @@
 
 ## What
 
-`scripts/app-hotfix.sh` reads the running bundle's commit from its `self-map.json`, cherry-picks the named fix commits onto it in a temporary worktree, stops for the builder when one does not apply cleanly and for the captain when the saved-data check does not say the data is the same, then builds the next unused fork version with the fork's sign hook, verifies it, installs it beside the running bundle, adds the fix to the Mac's kept list and prints the switch command. It never switches by itself. `docs/rebuild.md` ("The hotfix lane") holds the lane: what a live outage is, what starts at review pass, no merge before the live proof is accepted, and the answers on the standing yes, the hold and the nightly install.
+`scripts/app-hotfix.sh` reads the running bundle's commit from its `self-map.json`, cherry-picks the named fix commits onto it in a temporary worktree, stops for the builder when one does not apply cleanly and for the captain when the saved-data check does not say the data is the same, then builds a version named by the running build's upstream version and the time (builds-named-by-time.md) with the fork's sign hook, verifies it, installs it beside the running bundle, adds the fix to the Mac's kept list and prints the switch command. It never switches by itself. `docs/rebuild.md` ("The hotfix lane") holds the lane: what a live outage is, what starts at review pass, no merge before the live proof is accepted, and the answers on the standing yes, the hold and the nightly install.
 
 ## Why
 

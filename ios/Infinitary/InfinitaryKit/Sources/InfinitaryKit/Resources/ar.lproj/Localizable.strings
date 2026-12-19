@@ -2684,6 +2684,7 @@
 "panelChangeAutomationEdit" = "كتابة أتمتة أو تغييرها";
 "panelChangeAutomationPauseAll" = "إيقاف كل الأتمتة مؤقتًا";
 "panelChangeAutomationState" = "إيقاف أتمتة مؤقتًا أو استئنافها";
+"panelChangeBuildContents" = "What's in this build";
 "panelChangeCardSize" = "حجم البطاقات";
 "panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
@@ -4383,6 +4384,10 @@
 "settingsBudgetTitle" = "ميزانية الإنفاق لحساب %1$@";
 "settingsBudgetWeek" = "أسبوع";
 "settingsBudgetWindow" = "الميزانية";
+"settingsBuildContentsFeature" = "· feature";
+"settingsBuildContentsFix" = "· fix";
+"settingsBuildContentsImprovement" = "· improvement";
+"settingsBuildContentsTitle" = "What's in this build";
 "settingsClaudePolicyAutoMode" = "الوضع التلقائي";
 "settingsClaudePolicyCrew" = "أفراد الطاقم على Claude";
 "settingsClaudePolicyCrewAuto" = "يعملون في الوضع التلقائي لـ Claude Code، لأن السياسة توقف تجاوز الأذونات. يتحقق مراجع Claude Code نفسه من كل إجراء، ولا يُنفَّذ الإجراء الذي يوقفه بانتظار الموافقة.";

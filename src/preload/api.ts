@@ -781,6 +781,7 @@ export function createApi(
       list: () => invoke("inf:release-notes:list"),
       show: (version) => invoke("inf:release-notes:show", version),
       onChange: (listener) => subscribe("inf:release-notes", listener),
+      buildContents: () => invoke("inf:app:build-contents"),
     },
     policy: {
       get: () => invoke("inf:policy:get"),

@@ -34,7 +34,7 @@ A program is let in with no card when an admin program, the captain's command or
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 26 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 27 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).

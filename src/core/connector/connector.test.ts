@@ -188,7 +188,7 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("connecting a service", () => {
-  it("refuses its tools until the captain allows it on the card, then lists all 26", async () => {
+  it("refuses its tools until the captain allows it on the card, then lists all 27", async () => {
     const connector = open();
     const refused = JSON.parse(await connector.handle("chatbot", rpc(1, "tools/list")));
     expect(refused.error.message).toContain("waiting for you to allow it");

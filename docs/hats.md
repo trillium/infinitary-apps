@@ -48,7 +48,7 @@ A change the overlay itself makes (its hats, its mirror) never starts a scan.
 Settings is for picking, not reading, so a hat there sits only over what a person can press or pick: a tab, a button, a link, a summary that opens a section, and a label that names a control, such as a theme tile, a hat color's box or a card size.
 A row's title, its description and a section's label wear none, and a text box keeps its hats.
 Each of those hats is one `follow` presses, so following a theme tile's hat picks that theme.
-A region marked `data-hats-only-controls` keeps hats to its controls this way (`wearsHats` in `hatTargets.ts`); both Settings screens, the desktop's and a phone width's list, carry the mark, and the controls are the ones `follow` presses (`CONTROLS` in `doorPress.ts`).
+A region marked `data-hats-only-controls` keeps hats to its controls this way (`wearsHats` in `hatTargets.ts`); both Settings screens, the desktop's and a phone width's list, carry the mark, and so does the top bar while Settings shows, so its title wears none, and the controls are the ones `follow` presses (`CONTROLS` in `doorPress.ts`).
 Everywhere else every word wears a hat, a card's above all, since a card is read and annotated word by word.
 Talon reads the same lines, so a Cursorless command finds no static Settings words either.
 

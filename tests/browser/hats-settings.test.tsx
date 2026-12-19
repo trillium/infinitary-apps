@@ -70,6 +70,9 @@ test("a card wears a hat on every word, and Settings only on what can be pressed
   expect(hatWordsOver(document.querySelector('[data-settings-tab="appearance"]'))).toEqual([
     m.panelSettingsAppearance(),
   ]);
+  // The top bar's Settings title is a static label too.
+  const topBar = document.querySelector("[data-topbar-start]") as Element;
+  expect(hatWordsOver(textOf(topBar, m.shellTopBarSettings()))).toEqual([]);
 
   // Each theme tile's name wears a hat; the row's own title and description wear none.
   const theme = setting("theme");

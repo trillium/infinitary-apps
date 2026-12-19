@@ -15,7 +15,7 @@ A person who works by voice or keys needs to name any word on the screen without
 
 ## Where it lives
 
-src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
+src/shared/hats.ts, src/core/storage/settingsStore.ts (the hats row), src/main/view/viewBackend.ts (the view's hats requests), src/renderer/src/hats (overlay, targets, allocator adapter, hat mode, actions, state), src/renderer/src/settings/CursorlessRows.tsx, the `data-hats-only-controls` mark on both roots of src/renderer/src/settings/SettingsScreen.tsx and on src/renderer/src/app/TopBar.tsx while Settings shows (hats only on what can be pressed or picked there), src/renderer/src/app (store reread, commandRefusals, shellCommands), docs/hats.md, docs/keyboard.md, the catalog words in every language, tests/e2e/hatsOff.ts (the test launcher saves the row off), tests/browser/hats-settings.test.tsx, and tests/e2e/cursorless-hats.spec.ts with tests/e2e/hats-view.spec.ts.
 
 ## Checked against upstream
 

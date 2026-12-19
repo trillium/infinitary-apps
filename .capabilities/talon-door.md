@@ -1,7 +1,7 @@
 # Talon's command client drives Cursorless in the window
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `8acaf0b1a`
 - Upstream change: none
 - Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `docs/talon-door.md` `tests/browser/cursorless-door.test.ts` `tests/e2e/talon-door.spec.ts`
 

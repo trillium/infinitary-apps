@@ -21,8 +21,10 @@ The folder is made, and refused if another user or a link could write in it, at 
 
 The page (`src/renderer/src/commandServer/runRequest.ts`) answers three ids, VS Code's own, so Talon's files need no change:
 
-- `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`. A command's value comes back as `returnValue` when the request asks for it.
-- `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips. Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
+- `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
+  A command's value comes back as `returnValue` when the request asks for it.
+- `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
+  Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
 - `cursorless.recomputeDecorations` measures the hats again.
 
 Any other id is refused by name.

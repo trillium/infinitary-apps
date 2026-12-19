@@ -19,7 +19,9 @@ delete skillConfig["x-omelette"];
 
 const compat = new FlatCompat({ baseDirectory: here });
 
+// Cursorless's vendored engine draws nothing and carries its own lint comments.
 export default [
+  { ignores: ["src/renderer/src/cursorless/**"] },
   ...compat.config(skillConfig).map((config) => ({
     ...config,
     files: ["src/renderer/**/*.ts", "src/renderer/**/*.tsx"],

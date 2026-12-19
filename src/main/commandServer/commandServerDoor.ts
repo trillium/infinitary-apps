@@ -1,5 +1,5 @@
-import type { WebContents } from "electron";
 import type { WindowRunAnswer, WindowRunAsk } from "@shared/windowRun";
+import type { WebContents } from "electron";
 import { type CommandRequest, CommandServerIo, communicationDir } from "./commandServerIo";
 
 /**
@@ -13,7 +13,9 @@ export function isCommandServerKey(input: {
   meta: boolean;
   control: boolean;
 }): boolean {
-  return input.type === "keyDown" && input.key === "F17" && input.shift && (input.meta || input.control);
+  return (
+    input.type === "keyDown" && input.key === "F17" && input.shift && (input.meta || input.control)
+  );
 }
 
 type Ask = (ask: WindowRunAsk) => Promise<WindowRunAnswer>;

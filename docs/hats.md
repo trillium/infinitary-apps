@@ -50,7 +50,8 @@ The Cursorless engine loads only once the switch is on: the overlay is a lazy ch
 
 ## Allocation
 
-The allocator is Cursorless's own, vendored with the rest of its engine from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/cursorless/` (`README.md` there names what was kept and changed). Talon can run Cursorless commands on those hats (`docs/talon-door.md`).
+The allocator is Cursorless's own, vendored with the rest of its engine from cursorless-dev/cursorless at 3c77c47 (MIT) in `src/renderer/src/cursorless/` (`README.md` there names what was kept and changed).
+Talon can run Cursorless commands on those hats (`docs/talon-door.md`).
 `src/renderer/src/hats/hatAllocator.ts` is the Infinitary IDE adapter: it joins the window's lines into one text editor (`windowEditor.ts`), puts the reference cursor on the line nearest the focused control or the middle of the window, and runs `allocateHats` with Cursorless's balanced stability, so a hat stays on its word while the page changes: each line's offsets belong to the text node or text box it came from (`slotFor`), not to its place among the lines in view, so scrolling keeps every hat, and when the text of a node or box changes the slots of the lines after the edit follow their lines (`carried`), so editing an earlier line keeps the hats of the later lines; the words after the edit on the edited line itself may take new hats.
 A hat is a style over one character of a word: grey with no colour, or a colour and a shape when they are on, costing one point each.
 The engine ranks words by their distance from the cursor and gives each the cheapest style that is free over one of its characters, by penalty first; among equal penalties it avoids a word's first letter.

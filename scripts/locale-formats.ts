@@ -85,7 +85,8 @@ export function fixedLocaleProblems(files: Record<string, string>): string[] {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const paths = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "src"], { encoding: "utf8" }).trim().split("\n");
-  const problems = fixedLocaleProblems(Object.fromEntries([...new Set(paths)].map((path) => [path, readFileSync(path, "utf8")])));
+  const vendored = (path: string) => path.startsWith("src/renderer/src/cursorless/");
+  const problems = fixedLocaleProblems(Object.fromEntries([...new Set(paths)].filter((path) => !vendored(path)).map((path) => [path, readFileSync(path, "utf8")])));
   if (problems.length) {
     console.error(problems.join("\n"));
     process.exitCode = 1;

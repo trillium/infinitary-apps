@@ -1,7 +1,7 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { latestPlacement, forgetHats, placeHats } from "../../src/renderer/src/hats/hatAllocator";
+import { forgetHats, latestPlacement, placeHats } from "../../src/renderer/src/hats/hatAllocator";
 import { applyHats, resetHats, toggleHats } from "../../src/renderer/src/hats/hatsState";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 
@@ -47,7 +47,11 @@ afterEach(() => {
 function takeHatTarget(hat: { style: string; grapheme: string } | undefined) {
   return {
     type: "primitive",
-    mark: { type: "decoratedSymbol", symbolColor: hat?.style ?? "", character: hat?.grapheme ?? "" },
+    mark: {
+      type: "decoratedSymbol",
+      symbolColor: hat?.style ?? "",
+      character: hat?.grapheme ?? "",
+    },
   };
 }
 

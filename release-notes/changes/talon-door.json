@@ -6,6 +6,7 @@
       "title": "Say Cursorless commands to Infinitary",
       "body": "With Cursorless on, Talon can send its commands to Infinitary the way it sends them to VS Code, so you can say \"take air\" to select the word that wears the hat, or \"chuck air\" to remove it from a message box. Hats you hide with \"hats off\" keep \"take line\" working. A command that opens a box, such as one that adds a note, leaves your cursor in that box.",
       "area": "settings",
+      "noPicture": "Talon's commands arrive from outside the window and change nothing on screen by themselves.",
       "provenance": {
         "origin": "change"
       },

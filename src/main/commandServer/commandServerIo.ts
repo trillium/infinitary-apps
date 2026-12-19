@@ -1,6 +1,5 @@
 import { constants } from "node:fs";
-import { lstat, mkdir, open, readFile, stat } from "node:fs/promises";
-import { type FileHandle } from "node:fs/promises";
+import { type FileHandle, lstat, mkdir, open, readFile, stat } from "node:fs/promises";
 import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -92,7 +91,9 @@ export class CommandServerIo {
 
   async readRequest(): Promise<CommandRequest> {
     const stats = await stat(this.requestPath);
-    const request = commandRequestSchema.parse(JSON.parse(await readFile(this.requestPath, "utf8")));
+    const request = commandRequestSchema.parse(
+      JSON.parse(await readFile(this.requestPath, "utf8")),
+    );
     if (Math.abs(stats.mtimeMs - this.now()) > REQUEST_MAX_AGE_MS)
       throw new Error("The request file is older than 3 seconds, so nothing ran"); // i18n-exempt: written for Talon's log
     return request;

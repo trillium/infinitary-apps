@@ -1,5 +1,5 @@
 import type { WindowRunResult } from "@shared/windowRun";
-import { allocateOver, editorOver, latestPlacement, windowIde } from "../hats/hatAllocator";
+import { editorOver, latestPlacement, windowIde } from "../hats/hatAllocator";
 import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import { beginCommand, endCommand } from "../hats/windowEditor";
@@ -85,7 +85,10 @@ export async function runCommandServerRequest(
           ...(value === undefined ? {} : { value: JSON.parse(JSON.stringify(value)) }),
         };
       } catch (error) {
-        return { ran: false, message: String(error instanceof Error ? error.message : error).slice(0, 400) };
+        return {
+          ran: false,
+          message: String(error instanceof Error ? error.message : error).slice(0, 400),
+        };
       } finally {
         endCommand();
       }

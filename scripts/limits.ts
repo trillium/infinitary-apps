@@ -55,6 +55,12 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
+  "src/main/commandServer/commandServerIo.ts": {
+    REQUEST_MAX_AGE_MS: outside(
+      "a request file older than 3 seconds is refused in words; Talon sends the command again, which writes a fresh file",
+    ),
+  },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
   // disk, what one record holds, and what an export carries.
   "src/core/interactionTrail/trailLog.ts": {

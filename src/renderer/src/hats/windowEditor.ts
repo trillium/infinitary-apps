@@ -1,6 +1,6 @@
 import { URI } from "vscode-uri";
 import { copyText } from "../clipboard";
-import { editMessageBox } from "../design/core/ComposerField";
+import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
 import {
   type Edit,
   type EditableTextEditor,
@@ -13,7 +13,7 @@ import {
   type TextEditor,
   type TextLine,
 } from "../cursorless/lib-common/index";
-import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
+import { editMessageBox } from "../design/core/ComposerField";
 import type { HatLine } from "./hatTargets";
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
@@ -215,7 +215,7 @@ export class WindowEditor implements EditableTextEditor {
     const owner = (line: HatLine) => line.field ?? line.node;
     const end = owner(from) === owner(to) ? to : from;
     const startOffset = from.base + first.start.character;
-    const endOffset = (end === to ? to.base + first.end.character : from.base + from.text.length);
+    const endOffset = end === to ? to.base + first.end.character : from.base + from.text.length;
     if (from.field) {
       // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
       if (!restoring || from.field === commandStart) from.field.focus();

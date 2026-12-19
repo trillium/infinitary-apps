@@ -28,7 +28,9 @@ export function cursorlessEngine(): Promise<CursorlessEngine> {
 }
 
 /** What the engine resolves a spoken hat against: the hats as the overlay drew them. */
-export async function nameHats(tokenHats: Parameters<HatTokenMapImpl["setTokenHats"]>[0]): Promise<void> {
+export async function nameHats(
+  tokenHats: Parameters<HatTokenMapImpl["setTokenHats"]>[0],
+): Promise<void> {
   const { hatTokenMap } = await cursorlessEngine();
   await (hatTokenMap as HatTokenMapImpl).setTokenHats(tokenHats);
 }

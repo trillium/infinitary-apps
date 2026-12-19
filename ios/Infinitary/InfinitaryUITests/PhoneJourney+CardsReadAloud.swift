@@ -41,15 +41,37 @@ extension PhoneJourney {
     /// card's own scroller, so a press on it takes the top of a card longer than the phone off the screen.
     private func showCardTop() { show(app.staticTexts["card-title"].firstMatch, in: app.scrollViews["card-scroll"]) }
 
-    /// Swipes `scroller` toward `words` until all of them show, and requires that they do.
+    /// Drags `scroller` toward `words` until all of them show, and requires that they do. Each drag goes only as far as
+    /// the words need, so a title at the top pulls nothing past the scroller's own top.
     private func show(_ words: XCUIElement, in scroller: XCUIElement) {
         func room() -> CGRect { phoneCardReadingBounds(scroller, app: app) }
         func shows() -> Bool { room().contains(phoneAccessibilityBounds(words.frame)) }
-        for _ in 0..<4 where !shows() {
-            if words.frame.midY < room().midY { scroller.swipeDown() } else { scroller.swipeUp() }
+        for _ in 0..<8 where !shows() {
+            let shown = room(), place = phoneAccessibilityBounds(words.frame)
+            let need = place.maxY > shown.maxY ? place.maxY - shown.maxY + 8 : place.minY - shown.minY - 8
+            drag(scroller, by: max(-shown.height * 0.8, min(shown.height * 0.8, need)))
             waitForSteadyTarget(words)
         }
         XCTAssertTrue(shows(), "\(words) is in view: \(words.frame) in \(scroller.frame)")
+    }
+
+    /// Drags `scroller` up by most of what it shows until `shows` is false.
+    private func dragAway(in scroller: XCUIElement, steady: XCUIElement, while shows: () -> Bool) {
+        for _ in 0..<4 where shows() {
+            drag(scroller, by: phoneCardReadingBounds(scroller, app: app).height * 0.8)
+            waitForSteadyTarget(steady)
+        }
+    }
+
+    /// Drags `scroller` by `distance` points, up for a positive one, slowly and at rest before the lift, as someone does
+    /// who means to stop where they let go. XCTest's swipe leaves a scroller gliding for seconds after its pixels hold
+    /// still, and a tap in the glide only stops it, as on any iPhone: a tap on a body line 5 s after a swipe moved no
+    /// reading, since WebKit never made it a click.
+    private func drag(_ scroller: XCUIElement, by distance: CGFloat) {
+        let room = phoneCardReadingBounds(scroller, app: app)
+        let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: room.midX, dy: room.midY + distance / 2))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)), withVelocity: .slow,
+                    thenHoldForDuration: 0.3)
     }
 
     /// The title; the body's first line, its first sentence and then its second while the strip still names that line;
@@ -98,9 +120,9 @@ extension PhoneJourney {
         XCTAssertTrue(isLine(2), "The light moved inside the line: \(count.label)")
 
         tapOnPhone(line)
-        scroller.swipeUp(); waitForSteadyTarget(body)
         let next = body.images["Blue harbour survey"].firstMatch
-        XCTAssertFalse(phoneCardReadingBounds(scroller, app: app).intersects(line.frame), "The swipe took the sentence out of view: \(line.frame)")
+        dragAway(in: scroller, steady: body) { phoneCardReadingBounds(scroller, app: app).intersects(line.frame) || inView(next) }
+        XCTAssertFalse(phoneCardReadingBounds(scroller, app: app).intersects(line.frame), "The drag took the sentence out of view: \(line.frame)")
         XCTAssertFalse(inView(next), "It took the picture said next too, which a reading that followed would bring back: \(next.frame)")
         let left = body.frame.minY
         reads(3, timeout: 20)
@@ -243,7 +265,8 @@ extension PhoneJourney {
         }
         let face = app.scrollViews["card-scroll"], title = app.staticTexts["card-title"].firstMatch, cue = app.buttons["thread-cue"]
         let body = app.webViews.matching(identifier: "card-body").firstMatch
-        face.swipeUp(); reveal(cue); waitForSteadyTarget(body)
+        dragAway(in: face, steady: body) { phoneCardReadingBounds(face, app: app).intersects(title.frame) }
+        reveal(cue)
         XCTAssertFalse(phoneCardReadingBounds(face, app: app).intersects(title.frame), "The face's own title is scrolled away: \(title.frame)")
         let left = body.frame.minY
         tapOnPhone(cue)
@@ -270,14 +293,18 @@ extension PhoneJourney {
         picture("card-reading-thread-first")
         // Someone who scrolls the message away is left there as the reading goes on to the next writer, and back at it the
         // reading is followed again.
-        thread.swipeUp(); waitForSteadyTarget(first)
-        XCTAssertFalse(opens(first), "The swipe took the message out of view: \(first.frame) in \(thread.frame)")
+        dragAway(in: thread, steady: first) { opens(first) }
+        XCTAssertFalse(opens(first), "The drag took the message out of view: \(first.frame) in \(thread.frame)")
         let place = first.frame.minY
         tapOnPhone(forward)
         XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in abs(first.frame.minY - place) > 1 }, object: nil, for: 1.5),
                       "A reading scrolled away from leaves the thread where it is: \(first.frame.minY), was \(place)")
-        for _ in 0..<4 where !opens(first) { thread.swipeDown(); waitForSteadyTarget(first) }
-        XCTAssertTrue(opens(first), "The swipe back shows the message: \(first.frame) in \(thread.frame)")
+        for _ in 0..<8 where !opens(first) {
+            let room = phoneCardReadingBounds(thread, app: app)
+            drag(thread, by: max(-room.height * 0.8, min(room.height * 0.8, first.frame.minY - room.minY - 8)))
+            waitForSteadyTarget(first)
+        }
+        XCTAssertTrue(opens(first), "The drag back shows the message: \(first.frame) in \(thread.frame)")
         for _ in 0..<(2 * (count - 1) - 1) { tapOnPhone(forward) }
         waitForLight(last, over: paper, "The thread's last message is lit")
         waitForSteadyTarget(last)

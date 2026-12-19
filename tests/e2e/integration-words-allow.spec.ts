@@ -70,6 +70,16 @@ test("a typed 'allow it for this task' answers an integration approval card and 
   const answer = mockProvider.scriptFirstmateTurn(
     served({ kind: "user", origin: "captain", body: renderWake(captainTurn(words, false)) }),
     [
+      // A card read at another version presses nothing and comes back as it is now.
+      {
+        name: "app_change",
+        args: {
+          action: "card-press",
+          value: { card: card.id, version: "old/old", button: button.id },
+          evidence: words,
+          from: "turn",
+        },
+      },
       {
         name: "app_change",
         args: {
@@ -91,6 +101,10 @@ test("a typed 'allow it for this task' answers an integration approval card and 
   await input.press("Enter");
   await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
   expect(JSON.parse(answer.outcome().results[0] ?? "{}")).toMatchObject({
+    conflict: expect.stringContaining("redrawn"),
+    card: { id: card.id },
+  });
+  expect(JSON.parse(answer.outcome().results[1] ?? "{}")).toMatchObject({
     action: "card-press",
     onYourWords: true,
     pressed: INTEGRATION_APPROVAL_WORDS.task,

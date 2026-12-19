@@ -5001,7 +5001,7 @@
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
-    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước</string>
+    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ</string>
     <string name="settingsConnectorAbilityTalk">Trò chuyện với thuyền phó và thủy thủ đoàn của bạn</string>
     <string name="settingsConnectorAnswerBase">Địa chỉ công khai dẫn tới máy tính này, nếu có</string>
     <string name="settingsConnectorAnswerCopied">Đã sao chép liên kết</string>
@@ -5061,6 +5061,8 @@
     <string name="settingsConnectorResume">Tiếp tục</string>
     <string name="settingsConnectorTitle">Dịch vụ đã kết nối</string>
     <string name="settingsConnectorWaiting">Đang chờ bạn trả lời trên thẻ của nó</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s đang ngoài tầm với, nên máy đó vẫn liệt kê máy tính này cho đến khi bạn gỡ bỏ ở đó.</string>
     <string name="settingsControllingCarriedOn">%1$s hiện giữ một hàng cho máy Mac này, là hàng đang chạy công việc của nó. Cửa sổ này tiếp tục dùng hàng đó, nên không có gì thay đổi ở đây.</string>
     <string name="settingsControllingJoined">đã tham gia %2$s · %1$s</string>

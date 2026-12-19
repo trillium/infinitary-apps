@@ -5185,7 +5185,7 @@
     <string name="settingsConnectorAbilityNotes">Notizen im Posteingang ablegen</string>
     <string name="settingsConnectorAbilityRead">Deine Karten, Aufgaben und das Gespräch lesen</string>
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
-    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen</string>
+    <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, eine nach vorn holen und ein Fenster vergrößern oder verkleinern</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
     <string name="settingsConnectorAnswerBase">Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden</string>
     <string name="settingsConnectorAnswerCopied">Link kopiert</string>
@@ -5245,6 +5245,8 @@
     <string name="settingsConnectorResume">Fortsetzen</string>
     <string name="settingsConnectorTitle">Verbundene Dienste</string>
     <string name="settingsConnectorWaiting">Wartet auf deine Antwort auf seiner Karte</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.</string>
     <string name="settingsControllingCarriedOn">%1$s führt diesen Mac jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.</string>
     <string name="settingsControllingJoined">beigetreten %2$s · %1$s</string>

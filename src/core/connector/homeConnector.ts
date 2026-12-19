@@ -22,7 +22,8 @@ export function startHomeConnector(options: {
   integrations: { connectorsThrough(read: () => ConnectorServiceView[]): void; changed(): void };
   consent: { setConnectorConsent(handler: ConnectorConsentHandler): void };
   emit: CoreEventSink;
-  screens: Omit<ScreensOptions, "send">;
+  /** `ownName` is required here, so `zoom` always has a name for this computer when none was chosen. */
+  screens: Omit<ScreensOptions, "send"> & { ownName: string };
   /** The app's own look, which a client's answer page is drawn in. */
   style: () => string;
 }): { connector: Connector; screens: Screens } {
@@ -32,7 +33,15 @@ export function startHomeConnector(options: {
   });
   const connector = new Connector({
     dataDir: options.dataDir,
-    host: { note: options.note, holds: (card) => cardHolds(options.record, card), screens },
+    host: {
+      note: options.note,
+      holds: (card) => cardHolds(options.record, card),
+      screens,
+      home: () => ({
+        name: options.screens.homeName?.() ?? options.screens.ownName,
+        ownName: options.screens.ownName,
+      }),
+    },
     raiseCard: options.raiseCard,
     withdrawCard: options.withdrawCard,
     activity: options.activity,

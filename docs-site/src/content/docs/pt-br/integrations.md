@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "9412882654871089"
+    "52cf9f08909dbc6c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -390,6 +390,10 @@ Programas que se conectam com o mesmo nome compartilham as marcações dele, ent
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
 Ele também pode pedir as telas de um computador ou celular pelo nome e, se puder ler cartões, o cartão inteiro que está na frente, em um único pedido.
+Ele também pode deixar tudo na janela do Infinitary em um dos seus computadores maior ou menor, inclusive as palavras dos cartões, como faz **Tamanho** em Ajustes, Aparência, para que você possa dizer a ele que as palavras estão pequenas demais para ler.
+Ele nomeia o computador e pede 80, 90, 100, 110, 125 ou 150%, ou um passo maior ou menor.
+**Let programs zoom your windows**, em **Serviços conectados**, impede qualquer programa de fazer isso; fica ligado até você desligar.
+Um iPhone ou iPad mantém o próprio Tamanho do Texto, então nenhum programa o muda.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
 Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
 Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.

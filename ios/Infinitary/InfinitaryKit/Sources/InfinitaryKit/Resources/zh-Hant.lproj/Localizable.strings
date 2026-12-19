@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "在收件匣留下備註";
 "settingsConnectorAbilityRead" = "讀取你的卡片、任務和對話";
 "settingsConnectorAbilityRun" = "啟動、停止和排入任務";
-"settingsConnectorAbilityScreens" = "查看每個螢幕顯示的卡片，並將一張卡片調到最前";
+"settingsConnectorAbilityScreens" = "查看每個螢幕顯示的卡片，將一張卡片調到最前，並放大或縮小視窗";
 "settingsConnectorAbilityTalk" = "與你的大副和船員交談";
 "settingsConnectorAnswerBase" = "能連到這台電腦的公開位址（如有）";
 "settingsConnectorAnswerCopied" = "已複製連結";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "繼續";
 "settingsConnectorTitle" = "已連線的服務";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ 連絡不上，所以在你從那裡移除之前，它仍會列出這台電腦。";
 "settingsControllingCarriedOn" = "%1$@ 現在只為此 Mac 保留一列，即執行其工作的那一列。此視窗繼續使用那一列，所以這裡沒有任何變化。";
 "settingsControllingJoined" = "%2$@ 加入 · %1$@";

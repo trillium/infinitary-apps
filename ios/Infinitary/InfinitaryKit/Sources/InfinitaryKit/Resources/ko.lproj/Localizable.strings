@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "받은 편지함에 메모 남기기";
 "settingsConnectorAbilityRead" = "카드, 작업, 대화 읽기";
 "settingsConnectorAbilityRun" = "작업 시작, 중지, 대기열 추가";
-"settingsConnectorAbilityScreens" = "각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기";
+"settingsConnectorAbilityScreens" = "각 화면에 표시된 카드를 보고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기";
 "settingsConnectorAbilityTalk" = "일등항해사와 크루에게 말하기";
 "settingsConnectorAnswerBase" = "이 컴퓨터에 닿는 공개 주소(있는 경우)";
 "settingsConnectorAnswerCopied" = "링크를 복사했습니다";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "다시 시작";
 "settingsConnectorTitle" = "연결된 서비스";
 "settingsConnectorWaiting" = "카드에서 답을 기다리는 중";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@에 연락이 닿지 않아서, 그곳에서 제거할 때까지 이 컴퓨터가 목록에 남아 있어요.";
 "settingsControllingCarriedOn" = "이제 %1$@에는 이 Mac의 행이 하나만 있어요. 작업을 실행하는 행이에요. 이 창은 그 행으로 계속하니, 여기서는 바뀐 게 없어요.";
 "settingsControllingJoined" = "%2$@ 참여 · %1$@";

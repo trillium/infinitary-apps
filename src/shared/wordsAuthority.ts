@@ -99,6 +99,7 @@ export const WORDS_ABOUT_PROGRAMS: ReadonlySet<string> = new Set([
   "connector-allowed",
   "connector-remove",
   "connector-answer-link",
+  "connector-zoom",
 ]);
 
 /**

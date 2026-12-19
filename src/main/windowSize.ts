@@ -1,7 +1,7 @@
 import type { ShellPreferencesService } from "@core/preferences/shellPreferences";
 import { ACTIONS } from "@shared/actions";
 import type { CoreInvokeChannel } from "@shared/ipc";
-import { UI_SIZES, type UiSize } from "@shared/preferences";
+import { type SizeStep, steppedSize } from "@shared/preferences";
 import type { BrowserWindow } from "electron";
 import type { SizeCommandHandlers } from "./keyboard";
 
@@ -24,14 +24,6 @@ export type SizeDoor = {
   dispatch: (channel: CoreInvokeChannel, args: unknown[]) => Promise<unknown>;
 };
 
-type SizeDirection = "in" | "out" | "reset";
-
-function steppedSize(current: UiSize, direction: SizeDirection): UiSize {
-  if (direction === "reset") return 100;
-  const index = UI_SIZES.indexOf(current) + (direction === "in" ? 1 : -1);
-  return UI_SIZES[Math.max(0, Math.min(UI_SIZES.length - 1, index))] ?? 100;
-}
-
 /**
  * The keys, the View menu and command search all make the `window-size`
  * catalog change the picker and Firstmate make, so each step leaves one
@@ -41,7 +33,7 @@ function steppedSize(current: UiSize, direction: SizeDirection): UiSize {
 function sizeChanger(door: SizeDoor) {
   const line = ACTIONS["window-size"];
   let tail = Promise.resolve();
-  return (direction: SizeDirection) => {
+  return (direction: SizeStep) => {
     tail = tail
       .then(async () => {
         const appearance = door.preferences.get().appearance;

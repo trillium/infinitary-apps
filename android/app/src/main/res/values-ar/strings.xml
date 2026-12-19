@@ -5921,7 +5921,7 @@
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
-    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة</string>
+    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
     <string name="settingsConnectorAbilityTalk">التحدث إلى مساعدك الأول وطاقمك</string>
     <string name="settingsConnectorAnswerBase">العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد</string>
     <string name="settingsConnectorAnswerCopied">تم نسخ الرابط</string>
@@ -5981,6 +5981,8 @@
     <string name="settingsConnectorResume">استئناف</string>
     <string name="settingsConnectorTitle">الخدمات المتصلة</string>
     <string name="settingsConnectorWaiting">بانتظار ردك على بطاقته</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.</string>
     <string name="settingsControllingCarriedOn">يحتفظ %1$s الآن بصف واحد لهذا الـ Mac، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.</string>
     <string name="settingsControllingJoined">انضم %2$s · %1$s</string>

@@ -5369,7 +5369,7 @@
     <string name="settingsConnectorAbilityNotes">Déposer des notes dans la boîte de réception</string>
     <string name="settingsConnectorAbilityRead">Lire vos cartes, tâches et conversation</string>
     <string name="settingsConnectorAbilityRun">Démarrer, arrêter et mettre des tâches en file</string>
-    <string name="settingsConnectorAbilityScreens">Voir quelle carte chaque écran affiche et en mettre une au premier plan</string>
+    <string name="settingsConnectorAbilityScreens">Voir quelle carte chaque écran affiche, en mettre une au premier plan et agrandir ou réduire une fenêtre</string>
     <string name="settingsConnectorAbilityTalk">Parler à votre second et à votre équipage</string>
     <string name="settingsConnectorAnswerBase">Adresse publique qui atteint cet ordinateur, si vous en avez une</string>
     <string name="settingsConnectorAnswerCopied">Lien copié</string>
@@ -5429,6 +5429,8 @@
     <string name="settingsConnectorResume">Reprendre</string>
     <string name="settingsConnectorTitle">Services connectés</string>
     <string name="settingsConnectorWaiting">En attente de votre réponse sur sa carte</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s est hors de portée, il liste donc cet ordinateur jusqu’à ce que vous le retiriez là-bas.</string>
     <string name="settingsControllingCarriedOn">%1$s garde désormais une seule ligne pour ce Mac, celle qui fait son travail. Cette fenêtre continue avec cette ligne, donc rien n\'a changé ici.</string>
     <string name="settingsControllingJoined">a rejoint %2$s · %1$s</string>

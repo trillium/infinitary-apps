@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 27 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 28 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, and `src/core/axi/captainCommands.ts` runs the two commands that reach it.
 
 ## How a line travels
@@ -21,7 +21,7 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 27 tools
+## The 28 tools
 
 | Ability | Tools |
 | --- | --- |
@@ -30,11 +30,11 @@ A program is let in with no card when an admin program, the captain's command or
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
 | run | `task_button` |
 | notes | `note` |
-| screens | `screens`, `show_card` |
+| screens | `screens`, `show_card`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 25 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 26 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -62,6 +62,7 @@ Every tool that names a task by key (`task`, `activity`, `steer_task`, `interrup
 With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_commands` and `window_run` drive any screen by command id (`docs/keyboard.md`, "From outside the window"): `screen` is `here`, a computer's name, `iphone`, `phone:<name>` or `browser`, and `target` names where a go-to command goes.
 `window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
+`window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 

@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "Notizen im Posteingang ablegen";
 "settingsConnectorAbilityRead" = "Deine Karten, Aufgaben und das Gespräch lesen";
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
-"settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen";
+"settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, eine nach vorn holen und ein Fenster vergrößern oder verkleinern";
 "settingsConnectorAbilityTalk" = "Mit deinem ersten Offizier und deiner Crew sprechen";
 "settingsConnectorAnswerBase" = "Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden";
 "settingsConnectorAnswerCopied" = "Link kopiert";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "Fortsetzen";
 "settingsConnectorTitle" = "Verbundene Dienste";
 "settingsConnectorWaiting" = "Wartet auf deine Antwort auf seiner Karte";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ ist außer Reichweite, daher führt er diesen Computer weiter auf, bis du ihn dort entfernst.";
 "settingsControllingCarriedOn" = "%1$@ führt diesen Mac jetzt in einer Zeile, der, die seine Arbeit ausführt. Dieses Fenster macht mit dieser Zeile weiter, also hat sich hier nichts geändert.";
 "settingsControllingJoined" = "beigetreten %2$@ · %1$@";

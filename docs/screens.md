@@ -1,7 +1,7 @@
 # Screens
 
 The first mate keeps which card each window and phone shows in front, so a program the captain allowed can read it, bring a card to the front of one screen, and see its press drawn where the captain sees the card.
-`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them (`docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
+`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
 
 ## Reading the screens
 
@@ -38,8 +38,24 @@ The phone draws the same press on the button (`PhoneChoiceStyle`'s `programPress
 After the act the first mate sends the release, so a refused press, or one that left the card open, draws the buttons as they were; a card the press closed has already left.
 A press on a card no screen shows is sent at once.
 
+## Zoom
+
+The `zoom` tool, in the same `screens` ability, reads or sets the zoom of Infinitary's window on one computer, so the captain can tell a program the words are too small to read (`src/core/connector/zoomTool.ts`).
+It takes `machine`, the computer's name as `screens` shows it or its own name in any case, and an optional `zoom`: a percent of the Size list (`UI_SIZES`, 80 to 150) or `larger`, `smaller` or `reset`, a step as the size keys take one (`steppedSize`, `src/shared/preferences.ts`).
+With no `zoom` it answers the window's zoom and the list; a set answers the new zoom and the one it had as `was`, and a step at either end of the list, or the zoom the window already has, asks nothing.
+It reads and makes the catalog's `window-size` change, the one Size in Settings, Appearance and the first mate's `app_change` make, so the whole window grows or shrinks and every card's frame with it, as Size does (`window-size.spec.ts`); the rest of the look stays as that window has it.
+The first mate's own computer changes its own Size; another computer that controls it is asked through its window as the first mate asks one, carrying the value read just before (`docs/view.md`, "What the first mate asks of a window"), so a Size the person moved there since is left as it is and the tool says so.
+A window not connected, or from before window asks, changes nothing and the tool says so in the window asks' words.
+A phone or tablet is refused, since its words follow its own Text Size with no zoom of Infinitary's (`docs/ios.md`, "Text size"), and so is a computer that only runs work, an unknown name and one name that fits two computers; the refusals of a computer that only runs work and of an unknown name list the computers that show a window.
+
+Settings, Integrations, Connected services shows Let programs zoom your windows (`ConnectorZoomRow.tsx`), on until the person turns it off; while it is off, every `zoom` call is refused in words naming it and nothing is read or asked.
+`window_run` of the size keys' commands, `size.larger`, `size.smaller` and `size.reset` (`WINDOW_SIZE_COMMANDS`, `src/shared/windowRun.ts`), is refused in the same words while it is off, so the switch stops every program's zoom.
+The switch is the home's: `inf:connector:zoom:get` and `inf:connector:zoom:set` read and set it, and `ConnectorStore` keeps it in `connector/connector.json` as `zoomOff: true` only while it is off, so an older build that drops the field leaves it on (`docs/saved-data-compatibility.md`, "A connected program's zoom switch").
+Words typed to the first mate can turn it (`connector-zoom` in `wordsSettingsActions.ts`), but never words that came through a connected program (`WORDS_ABOUT_PROGRAMS`), and a panel cannot.
+A home from before the switch refuses both requests, and the row stays hidden there (`src/shared/contract-changes/connector-zoom.md`).
+
 ## Older sides
 
 A view or phone whose hello lacks `screens` gets no `inf:screens:show` frame and reads every connected service without the `screens` ability, since a new member of a closed set it reads breaks it (`docs/contract.md`, "The version rule").
 A first mate that does not list `screens` gets no report: each screen asks before it sends.
-An older first mate refuses `show_card` and `screens` to every service, since it serves neither tool.
+An older first mate refuses `show_card`, `screens` and `zoom` to every service, since it serves none of them.

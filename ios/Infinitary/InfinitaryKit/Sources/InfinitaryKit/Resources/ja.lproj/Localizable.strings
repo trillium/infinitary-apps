@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "受信箱にメモを残す";
 "settingsConnectorAbilityRead" = "カード、タスク、会話を読む";
 "settingsConnectorAbilityRun" = "タスクを開始、停止、キュー登録する";
-"settingsConnectorAbilityScreens" = "各画面に表示中のカードを確認し、カードを前面に出す";
+"settingsConnectorAbilityScreens" = "各画面に表示中のカードを確認し、カードを前面に出し、ウィンドウを拡大・縮小する";
 "settingsConnectorAbilityTalk" = "ファーストメイトやクルーと話す";
 "settingsConnectorAnswerBase" = "このコンピューターに届く公開アドレス（ある場合）";
 "settingsConnectorAnswerCopied" = "リンクをコピーしました";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "再開";
 "settingsConnectorTitle" = "接続済みのサービス";
 "settingsConnectorWaiting" = "カードでのあなたの返答を待っています";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ と連絡がつかないため、そちらで削除するまで、このコンピューターはそちらの一覧に残ります。";
 "settingsControllingCarriedOn" = "%1$@ はこの Mac を 1 行にまとめました。作業を実行している行です。このウインドウはその行で続けるので、ここでは何も変わりません。";
 "settingsControllingJoined" = "%2$@ に参加 · %1$@";

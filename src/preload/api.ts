@@ -1078,6 +1078,8 @@ export function createApi(
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
+      connectorZoom: () => invoke("inf:connector:zoom:get"),
+      setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
       connectorAnswerLink: (name, how, base) =>
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)

@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "9412882654871089"
+    "52cf9f08909dbc6c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -390,6 +390,10 @@ Các chương trình kết nối bằng cùng một tên dùng chung dấu chọ
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
 Chương trình cũng có thể yêu cầu các màn hình của một máy tính hoặc điện thoại theo tên của nó, và nếu được phép đọc thẻ, cả thẻ đầy đủ ở phía trước, chỉ trong một yêu cầu.
+Nó cũng có thể làm mọi thứ trong cửa sổ Infinitary trên một trong các máy tính của bạn to hơn hoặc nhỏ hơn, kể cả chữ trên thẻ, như **Kích thước** trong Cài đặt, Giao diện, để bạn có thể bảo nó rằng chữ quá nhỏ để đọc.
+Nó nêu tên máy tính và yêu cầu 80, 90, 100, 110, 125 hoặc 150%, hoặc to hơn hay nhỏ hơn một bậc.
+**Let programs zoom your windows**, trong **Dịch vụ đã kết nối**, ngăn mọi chương trình làm điều đó; nó bật cho đến khi bạn tắt.
+iPhone hoặc iPad giữ Cỡ chữ riêng của nó, nên không chương trình nào thay đổi được.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
 Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
 Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.

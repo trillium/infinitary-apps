@@ -253,6 +253,8 @@ settingsConnectorRemove
 settingsConnectorResume
 settingsConnectorTitle
 settingsConnectorWaiting
+settingsConnectorZoom
+settingsConnectorZoomNote
 settingsDecisionsLastAnswer
 settingsDevicesTokenGo
 settingsDevicesTokenLink

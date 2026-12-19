@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "ترك ملاحظات في صندوق الوارد";
 "settingsConnectorAbilityRead" = "قراءة بطاقاتك ومهامك والمحادثة";
 "settingsConnectorAbilityRun" = "بدء المهام وإيقافها ووضعها في الطابور";
-"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة";
+"settingsConnectorAbilityScreens" = "معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها";
 "settingsConnectorAbilityTalk" = "التحدث إلى مساعدك الأول وطاقمك";
 "settingsConnectorAnswerBase" = "العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد";
 "settingsConnectorAnswerCopied" = "تم نسخ الرابط";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "استئناف";
 "settingsConnectorTitle" = "الخدمات المتصلة";
 "settingsConnectorWaiting" = "بانتظار ردك على بطاقته";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ خارج المتناول، لذا يبقى هذا الحاسوب في قائمته حتى تزيله هناك.";
 "settingsControllingCarriedOn" = "يحتفظ %1$@ الآن بصف واحد لهذا الـ Mac، وهو الصف الذي يشغّل عمله. تواصل هذه النافذة بذلك الصف، لذا لم يتغير شيء هنا.";
 "settingsControllingJoined" = "انضم %2$@ · %1$@";

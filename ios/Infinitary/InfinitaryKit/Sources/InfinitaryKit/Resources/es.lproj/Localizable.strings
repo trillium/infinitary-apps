@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "Dejar notas en la bandeja de entrada";
 "settingsConnectorAbilityRead" = "Leer tus tarjetas, tareas y conversación";
 "settingsConnectorAbilityRun" = "Iniciar, detener y poner en cola tareas";
-"settingsConnectorAbilityScreens" = "Ver qué tarjeta muestra cada pantalla y traer una al frente";
+"settingsConnectorAbilityScreens" = "Ver qué tarjeta muestra cada pantalla, traer una al frente y ampliar o reducir una ventana";
 "settingsConnectorAbilityTalk" = "Hablar con tu primer oficial y tu tripulación";
 "settingsConnectorAnswerBase" = "Dirección pública que llega a este ordenador, si tienes una";
 "settingsConnectorAnswerCopied" = "Enlace copiado";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "Reanudar";
 "settingsConnectorTitle" = "Servicios conectados";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ está fuera de alcance, así que seguirá mostrando esta computadora hasta que la quites allí.";
 "settingsControllingCarriedOn" = "%1$@ tiene ahora una sola fila para este Mac, la que hace su trabajo. Esta ventana sigue con esa fila, así que aquí no cambió nada.";
 "settingsControllingJoined" = "se unió %2$@ · %1$@";

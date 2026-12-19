@@ -54,6 +54,16 @@ export const uiSizeSchema = z.union([
 ]);
 export type UiSize = z.infer<typeof uiSizeSchema>;
 
+/** One step of the size keys, the View menu and a connected program's zoom: up, down or back to 100. */
+export type SizeStep = "in" | "out" | "reset";
+
+/** The size one step from `current`, held at the list's ends. */
+export function steppedSize(current: UiSize, step: SizeStep): UiSize {
+  if (step === "reset") return 100;
+  const index = UI_SIZES.indexOf(current) + (step === "in" ? 1 : -1);
+  return UI_SIZES[Math.max(0, Math.min(UI_SIZES.length - 1, index))] ?? 100;
+}
+
 /**
  * How a size below 100 is saved beside a look an older build reads strictly
  * (docs/saved-data-compatibility.md, "Sizes below 100%"): `look` is the size

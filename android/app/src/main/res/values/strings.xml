@@ -5185,7 +5185,7 @@
     <string name="settingsConnectorAbilityNotes">Drop notes in the inbox</string>
     <string name="settingsConnectorAbilityRead">Read your cards, tasks and conversation</string>
     <string name="settingsConnectorAbilityRun">Start, stop and queue tasks</string>
-    <string name="settingsConnectorAbilityScreens">See which card each screen shows and bring one to the front</string>
+    <string name="settingsConnectorAbilityScreens">See which card each screen shows, bring one to the front and zoom a window</string>
     <string name="settingsConnectorAbilityTalk">Talk to your first mate and your crew</string>
     <string name="settingsConnectorAnswerBase">Public address that reaches this computer, if you have one</string>
     <string name="settingsConnectorAnswerCopied">Link copied</string>
@@ -5245,6 +5245,8 @@
     <string name="settingsConnectorResume">Resume</string>
     <string name="settingsConnectorTitle">Connected services</string>
     <string name="settingsConnectorWaiting">Waiting for your answer on its card</string>
+    <string name="settingsConnectorZoom">Let programs zoom your windows</string>
+    <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
     <string name="settingsControllingAway">%1$s is out of reach, so it lists this computer until you remove it there.</string>
     <string name="settingsControllingCarriedOn">%1$s keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.</string>
     <string name="settingsControllingJoined">joined %2$s · %1$s</string>

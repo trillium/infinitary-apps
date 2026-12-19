@@ -4447,7 +4447,7 @@
 "settingsConnectorAbilityNotes" = "Drop notes in the inbox";
 "settingsConnectorAbilityRead" = "Read your cards, tasks and conversation";
 "settingsConnectorAbilityRun" = "Start, stop and queue tasks";
-"settingsConnectorAbilityScreens" = "See which card each screen shows and bring one to the front";
+"settingsConnectorAbilityScreens" = "See which card each screen shows, bring one to the front and zoom a window";
 "settingsConnectorAbilityTalk" = "Talk to your first mate and your crew";
 "settingsConnectorAnswerBase" = "Public address that reaches this computer, if you have one";
 "settingsConnectorAnswerCopied" = "Link copied";
@@ -4507,6 +4507,8 @@
 "settingsConnectorResume" = "Resume";
 "settingsConnectorTitle" = "Connected services";
 "settingsConnectorWaiting" = "Waiting for your answer on its card";
+"settingsConnectorZoom" = "Let programs zoom your windows";
+"settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
 "settingsControllingAway" = "%1$@ is out of reach, so it lists this computer until you remove it there.";
 "settingsControllingCarriedOn" = "%1$@ keeps one row for this Mac now, the one that runs its work. This window carries on with that row, so nothing changed here.";
 "settingsControllingJoined" = "joined %2$@ · %1$@";

@@ -4696,6 +4696,8 @@ object PhoneMessages {
     fun `settingsConnectorResume`(): String = PhoneWords.format("settingsConnectorResume", listOf())
     fun `settingsConnectorTitle`(): String = PhoneWords.format("settingsConnectorTitle", listOf())
     fun `settingsConnectorWaiting`(): String = PhoneWords.format("settingsConnectorWaiting", listOf())
+    fun `settingsConnectorZoom`(): String = PhoneWords.format("settingsConnectorZoom", listOf())
+    fun `settingsConnectorZoomNote`(): String = PhoneWords.format("settingsConnectorZoomNote", listOf())
     fun `settingsControllingAway`(`name`: String): String = PhoneWords.format("settingsControllingAway", listOf(`name`))
     fun `settingsControllingCarriedOn`(`name`: String): String = PhoneWords.format("settingsControllingCarriedOn", listOf(`name`))
     fun `settingsControllingJoined`(`address`: String, `when`: String): String = PhoneWords.format("settingsControllingJoined", listOf(`address`, `when`))

@@ -120526,33 +120526,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorAbilityScreens() {
     switch (currentLanguage()) {
       case "ar":
-        return `معرفة البطاقة التي تعرضها كل شاشة وإحضار بطاقة إلى الواجهة`;
+        return `معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها`;
       case "de":
-        return `Sehen, welche Karte jeder Bildschirm zeigt, und eine nach vorn holen`;
+        return `Sehen, welche Karte jeder Bildschirm zeigt, eine nach vorn holen und ein Fenster vergrößern oder verkleinern`;
       case "es":
-        return `Ver qué tarjeta muestra cada pantalla y traer una al frente`;
+        return `Ver qué tarjeta muestra cada pantalla, traer una al frente y ampliar o reducir una ventana`;
       case "fr":
-        return `Voir quelle carte chaque écran affiche et en mettre une au premier plan`;
+        return `Voir quelle carte chaque écran affiche, en mettre une au premier plan et agrandir ou réduire une fenêtre`;
       case "ja":
-        return `各画面に表示中のカードを確認し、カードを前面に出す`;
+        return `各画面に表示中のカードを確認し、カードを前面に出し、ウィンドウを拡大・縮小する`;
       case "ko":
-        return `각 화면에 표시된 카드를 보고 카드를 앞으로 가져오기`;
+        return `각 화면에 표시된 카드를 보고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기`;
       case "pt-BR":
-        return `Ver qual cartão cada tela mostra e trazer um para a frente`;
+        return `Ver qual cartão cada tela mostra, trazer um para a frente e ampliar ou reduzir uma janela`;
       case "ru":
-        return `Видеть, какую карточку показывает каждый экран, и выводить карточку вперёд`;
+        return `Видеть, какую карточку показывает каждый экран, выводить карточку вперёд и увеличивать или уменьшать окно`;
       case "vi":
-        return `Xem mỗi màn hình đang hiện thẻ nào và đưa một thẻ lên trước`;
+        return `Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ`;
       case "zh-Hans":
-        return `查看每个屏幕显示的卡片，并将一张卡片调到最前`;
+        return `查看每个屏幕显示的卡片，将一张卡片调到最前，并放大或缩小窗口`;
       case "zh-Hant":
-        return `查看每個螢幕顯示的卡片，並將一張卡片調到最前`;
+        return `查看每個螢幕顯示的卡片，將一張卡片調到最前，並放大或縮小視窗`;
       case "en-XA":
-        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš áñð ƀŕîñĝ öñé ţö ţĥé ƒŕöñţ ~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš, ƀŕîñĝ öñé ţö ţĥé ƒŕöñţ áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮See which card each screen shows and bring one to the front‬`;
+        return `‮See which card each screen shows, bring one to the front and zoom a window‬`;
     }
-    return `See which card each screen shows and bring one to the front`;
+    return `See which card each screen shows, bring one to the front and zoom a window`;
   }
   function settingsConnectorAbilityTalk() {
     switch (currentLanguage()) {
@@ -122398,6 +122398,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting for your answer on its card‬`;
     }
     return `Waiting for your answer on its card`;
+  }
+  function settingsConnectorZoom() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš žööɱ ýöûŕ ŵîñðöŵš ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs zoom your windows‬`;
+    }
+    return `Let programs zoom your windows`;
+  }
+  function settingsConnectorZoomNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ţĥáţ ɱáý šéé ýöûŕ šçŕééñš çáñ ɱáķé éṽéŕýţĥîñĝ îñ Îñƒîñîţáŕý'š ŵîñðöŵ ļáŕĝéŕ öŕ šɱáļļéŕ öñ áñý öƒ ýöûŕ çöɱþûţéŕš, çáŕð ţéẋţ îñçļûðéð, áš Šîžé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.‬`;
+    }
+    return `A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.`;
   }
   function settingsControllingAway(input2) {
     const name = input2.name;
@@ -216582,6 +216600,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorResume,
     settingsConnectorTitle,
     settingsConnectorWaiting,
+    settingsConnectorZoom,
+    settingsConnectorZoomNote,
     settingsControllingAway,
     settingsControllingCarriedOn,
     settingsControllingJoined,
@@ -222736,6 +222756,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
+    "settingsConnectorZoom": [],
+    "settingsConnectorZoomNote": [],
     "settingsControllingAway": ["name"],
     "settingsControllingCarriedOn": ["name"],
     "settingsControllingJoined": ["address", "when"],
@@ -234591,6 +234613,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-answer-link": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-zoom": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],

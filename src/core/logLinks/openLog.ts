@@ -9,7 +9,7 @@ import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import type { WordsPassed } from "@shared/wordsAuthority";
 import { askedFromAView, askedFromAWebPage, askingView } from "../askedFromAView";
 import { LOCAL_CLIENT } from "../connection/connection";
-import { fileOnWords } from "../orchestrator/arriveOnWords";
+import { fileOnWords, spokenFrom } from "../orchestrator/arriveOnWords";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { LogPageHandler } from "../orchestrator/crewSupervisorOptions";
 import type { TaskService } from "../tasks/taskService";
@@ -92,7 +92,8 @@ function targetOf(
   const home: ScreenDevice = { id: LOCAL_CLIENT, name: devices.homeName() };
   if (on === undefined) {
     if (place?.phone) return { id: "", name: place.name, phone: true };
-    return place?.deviceId ? { id: place.deviceId, name: place.name } : home;
+    const from = spokenFrom(place, home.name);
+    return { id: from.deviceId, name: from.name };
   }
   const screen = resolveScreen(on, devices.list(), home.name);
   // A web view's page is a window of this home in some browser, not a device with one of its own.

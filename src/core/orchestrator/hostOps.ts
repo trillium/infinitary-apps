@@ -1,5 +1,4 @@
-import type { GatherCardsInput } from "@shared/cardPages";
-import { OPEN_CARD_PAGE_OP } from "@shared/cardPages";
+import { type GatherCardsInput, OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import type {
   CardAnswer,
   DropTaskReview,

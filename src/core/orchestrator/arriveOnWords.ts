@@ -29,8 +29,7 @@ export async function arriveOnWords(
 > {
   const place = facts.words.place;
   // i18n-exempt: names this computer in a line served to the first mate and Activity
-  const own = { deviceId: LOCAL_CLIENT, name: "this computer" };
-  const device = place?.deviceId ? { deviceId: place.deviceId, name: place.name } : own;
+  const device = spokenFrom(place, "this computer");
   const result = await host.openWindow?.(device, { kind: "open", target, ...offer.arrival });
   if (!result?.ran)
     return {
@@ -48,6 +47,16 @@ export async function arriveOnWords(
       ? undefined
       : "the record keeps no screen for those words, so this computer's";
   return { opened: true, device: device.name, ...(note ? { note } : {}) };
+}
+
+/** The device whose window the words came from, else this computer, called `ownName`. */
+export function spokenFrom(
+  place: WordsPassed["place"],
+  ownName: string,
+): { deviceId: string; name: string } {
+  return place?.deviceId
+    ? { deviceId: place.deviceId, name: place.name }
+    : { deviceId: LOCAL_CLIENT, name: ownName };
 }
 
 /** Files one act the captain's words opened: its operation and its Activity line. */

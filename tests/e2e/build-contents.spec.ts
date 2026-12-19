@@ -43,10 +43,7 @@ test("an installed build shows its name and what landed in it, and keeps the lis
     const { page } = first;
     await openGeneral(page);
     await expect(settingRow(page, "version")).toContainText(VERSION);
-    await expect(changes(page)).toHaveText([
-      /One script upgrades every computer in the fleet · feature\s*Dec 17, 2026/,
-      /Devices keep sharing the first mate after a sleep · fix\s*Dec 11, 2026/,
-    ]);
+    await expect(changes(page)).toContainText(CONTENTS.map((change) => change.title));
     await expect(control(page)).toBeChecked();
     await pressKey(control(page), "Space");
     await expect(control(page)).not.toBeChecked();

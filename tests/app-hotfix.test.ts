@@ -1,11 +1,13 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import {
   chmodSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   realpathSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
@@ -23,6 +25,7 @@ vi.setConfig({ testTimeout: 60_000 });
 const script = resolve("scripts/app-hotfix.sh");
 const realSwitch = resolve("scripts/app-switch.sh");
 const realFacts = resolve("scripts/saved-data-facts.mjs");
+const realModules = resolve("node_modules");
 const onMac = process.platform === "darwin";
 
 const GIT_ENV = {
@@ -49,11 +52,18 @@ function makeBundle(path: string, version: string, commit: string) {
   mkdirSync(join(path, "Contents/Resources"), { recursive: true });
   writeFileSync(
     join(path, "Contents/Info.plist"),
-    plistXml({ CFBundleExecutable: "Infinitary", CFBundleShortVersionString: "0.8.18", CFBundleVersion: "0.8.18" }),
+    plistXml({
+      CFBundleExecutable: "Infinitary",
+      CFBundleShortVersionString: "0.8.18",
+      CFBundleVersion: "0.8.18",
+    }),
   );
   writeFileSync(join(path, "Contents/MacOS/Infinitary"), "#!/bin/bash\nexit 0\n");
   chmodSync(join(path, "Contents/MacOS/Infinitary"), 0o755);
-  writeFileSync(join(path, "Contents/Resources/self-map.json"), JSON.stringify({ version, commit }));
+  writeFileSync(
+    join(path, "Contents/Resources/self-map.json"),
+    JSON.stringify({ version, commit }),
+  );
   const fw = join(path, "Contents/Frameworks/Electron Framework.framework");
   mkdirSync(join(fw, "Resources"), { recursive: true });
   writeFileSync(join(fw, "Electron Framework"), "binary");
@@ -80,10 +90,20 @@ function world() {
   const repo = join(root, "repo");
   mkdirSync(join(repo, "src/core/storage"), { recursive: true });
   execFileSync("git", ["init", "-q", "-b", "main", repo]);
-  writeFileSync(join(repo, "src/core/storage/migrations.ts"), "export const MIGRATIONS = [1, 2];\n");
+  writeFileSync(
+    join(repo, "src/core/storage/migrations.ts"),
+    "export const MIGRATIONS = [1, 2];\n",
+  );
   writeFileSync(join(repo, "src/core/storage/knowledgeStore.ts"), "const MIGRATIONS = [1];\n");
-  writeFileSync(join(repo, "src/core/storage/savedDataCompatibility.ts"), "export const PERSISTED_FORMAT_REVISION = 3;\n");
+  writeFileSync(
+    join(repo, "src/core/storage/savedDataCompatibility.ts"),
+    "export const PERSISTED_FORMAT_REVISION = 3;\n",
+  );
   writeFileSync(join(repo, "app.txt"), "one\ntwo\nthree\n");
+  writeFileSync(
+    join(repo, "electron-builder.fork.yml"),
+    "# electron-builder --mac dir --universal --config electron-builder.fork.yml\n",
+  );
   git(repo, "add", "-A");
   git(repo, "commit", "-q", "-m", "base");
   const base = git(repo, "rev-parse", "HEAD");
@@ -103,6 +123,10 @@ function world() {
     data: join(root, "data"),
     marker: join(root, "build-ran"),
   };
+  // app-switch.sh reads saved-data-facts.mjs from the checkout it is given; these two stay untracked.
+  mkdirSync(join(repo, "scripts"));
+  copyFileSync(realFacts, join(repo, "scripts/saved-data-facts.mjs"));
+  symlinkSync(realModules, join(repo, "node_modules"));
   mkdirSync(w.apps, { recursive: true });
   mkdirSync(w.side, { recursive: true });
   mkdirSync(w.data, { recursive: true });
@@ -110,9 +134,12 @@ function world() {
   makeBundle(join(w.side, "Infinitary-0.8.18-fork.7.app"), "0.8.18-fork.7", base);
   makeBundle(join(root, "template.app"), "x", base);
   // The real install, with the signature checks stood in for.
-  sh(join(root, "switch.sh"), `exec "${realSwitch}" "$@" --codesign true --verify-codesign true --facts '${join(root, "facts-same.sh")}'`);
-  sh(join(root, "facts-real.sh"), `exec node "${realFacts}" "$@"`);
-  sh(join(root, "facts-same.sh"), `echo '{"verdict":"same","sentence":"same","target":{}}'`);
+  // The tool folder has a space in its name, as a crewmate's working copy under Application Support does.
+  mkdirSync(join(root, "tool dir"));
+  sh(
+    join(root, "tool dir/switch.sh"),
+    `exec "${realSwitch}" "$@" --codesign true --verify-codesign true`,
+  );
   sh(
     join(root, "build.sh"),
     `touch "${w.marker}"; mkdir -p dist/mac-universal; cp -R "${join(root, "template.app")}" dist/mac-universal/Infinitary.app; printf '{"version":"%s","commit":"%s"}' "$HOTFIX_VERSION" "$HOTFIX_COMMIT" > dist/mac-universal/Infinitary.app/Contents/Resources/self-map.json`,
@@ -124,12 +151,23 @@ function hotfix(w: ReturnType<typeof world>, commits: string[], extra: string[] 
   return spawnSync(
     script,
     [
-      "--name", "freeze", ...commits,
-      "--app-dir", w.apps, "--side-dir", w.side, "--data-dir", w.data, "--repo", w.repo,
-      "--work-dir", join(w.root, "hotfix"),
-      "--app-switch", join(w.root, "switch.sh"),
-      "--build", `bash "${join(w.root, "build.sh")}"`,
-      "--verify-release", "true",
+      "--name",
+      "freeze",
+      ...commits,
+      "--app-dir",
+      w.apps,
+      "--side-dir",
+      w.side,
+      "--data-dir",
+      w.data,
+      "--repo",
+      w.repo,
+      "--app-switch",
+      join(w.root, "tool dir/switch.sh"),
+      "--build",
+      `bash "${join(w.root, "build.sh")}"`,
+      "--verify-release",
+      "true",
       ...extra,
     ],
     { encoding: "utf8", env: { ...GIT_ENV, HOME: w.root }, timeout: 45_000, killSignal: "SIGKILL" },
@@ -147,7 +185,9 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     // fork.5 runs and fork.7 is already installed beside it, so the next unused number is 8.
     const installed = join(w.side, "Infinitary-0.8.18-fork.8.app");
     expect(existsSync(installed)).toBe(true);
-    const map = JSON.parse(readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8"));
+    const map = JSON.parse(
+      readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8"),
+    );
     expect(map.version).toBe("0.8.18-fork.8");
     // The built commit is the running commit plus the fix, not main.
     expect(git(w.repo, "rev-parse", `${map.commit}^`)).toBe(w.base);
@@ -155,13 +195,19 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
 
     // The kept list names the hotfix commit, and the running bundle was not touched.
     expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`freeze: ${map.commit}\n`);
-    expect(JSON.parse(readFileSync(join(w.apps, "Infinitary.app/Contents/Resources/self-map.json"), "utf8")).version).toBe("0.8.18-fork.5");
+    expect(
+      JSON.parse(
+        readFileSync(join(w.apps, "Infinitary.app/Contents/Resources/self-map.json"), "utf8"),
+      ).version,
+    ).toBe("0.8.18-fork.5");
     expect(existsSync(join(w.apps, ".switch/last"))).toBe(false);
 
     // It prints the switch with all four flags and runs nothing.
-    expect(r.stdout).toMatch(/switch '.*Infinitary-0\.8\.18-fork\.8\.app' --detach --wait-idle \d+ --wait-hold --force/);
+    expect(r.stdout).toMatch(
+      /switch \S*Infinitary-0\.8\.18-fork\.8\.app --detach --wait-idle \d+ --wait-hold --force/,
+    );
     // The temporary worktree is gone.
-    expect(readdirSync(join(w.root, "hotfix"))).toEqual([]);
+    expect(readdirSync(join(w.data, "work/hotfix"))).toEqual([]);
   });
 
   it("stops at a commit that does not apply cleanly, naming its files, and builds nothing", () => {
@@ -178,8 +224,12 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
 
   it("stops before building when the fix changes the saved data, and says the captain must be asked", () => {
     const w = world();
-    const fix = w.edit("fix with a migration", "src/core/storage/migrations.ts", "export const MIGRATIONS = [1, 2, 3];\n");
-    const r = hotfix(w, [fix], ["--facts", join(w.root, "facts-real.sh")]);
+    const fix = w.edit(
+      "fix with a migration",
+      "src/core/storage/migrations.ts",
+      "export const MIGRATIONS = [1, 2, 3];\n",
+    );
+    const r = hotfix(w, [fix]);
     expect(r.status).toBe(4);
     expect(r.stderr).toContain("the captain must be asked");
     expect(r.stderr).toContain("database (2 to 3 migrations)");
@@ -187,11 +237,82 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
   });
 
-  it("goes on when the real saved-data script says the fix leaves the data the same", () => {
+  it("stops when a build step fails, instead of carrying on to install what a later step left", () => {
     const w = world();
     const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
-    const r = hotfix(w, [fix], ["--facts", join(w.root, "facts-real.sh")]);
+    // pnpm install and electron-builder succeed; electron-vite fails in between. electron-builder leaves a bundle, as a build that skipped the failure would.
+    const bin = join(w.root, "bin");
+    mkdirSync(bin);
+    sh(
+      join(bin, "pnpm"),
+      `case "$*" in *electron-vite*) exit 1 ;; *electron-builder*) mkdir -p dist/mac-universal; cp -R "${join(w.root, "template.app")}" dist/mac-universal/Infinitary.app; printf '{"version":"%s","commit":"%s"}' "$HOTFIX_VERSION" "$HOTFIX_COMMIT" > dist/mac-universal/Infinitary.app/Contents/Resources/self-map.json ;; esac; exit 0`,
+    );
+    // Scripts under scripts/ do nothing here; every other use of node is the real one.
+    sh(
+      join(bin, "node"),
+      `case "$1" in scripts/*) exit 0 ;; *) exec "${process.execPath}" "$@" ;; esac`,
+    );
+    const r = spawnSync(
+      script,
+      [
+        "--name",
+        "freeze",
+        fix,
+        "--app-dir",
+        w.apps,
+        "--side-dir",
+        w.side,
+        "--data-dir",
+        w.data,
+        "--repo",
+        w.repo,
+        "--app-switch",
+        join(w.root, "tool dir/switch.sh"),
+        "--verify-release",
+        "true",
+      ],
+      {
+        encoding: "utf8",
+        env: { ...GIT_ENV, HOME: w.root, PATH: `${bin}:${process.env.PATH}` },
+        timeout: 45_000,
+        killSignal: "SIGKILL",
+      },
+    );
+    expect(r.status, r.stderr + r.stdout).toBe(1);
+    expect(r.stderr).toContain("the build failed");
+    expect(readdirSync(w.side)).toEqual(["Infinitary-0.8.18-fork.7.app"]);
+    expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
+  });
+
+  it("prints commands that run from a folder with a space in its name and name every folder", () => {
+    const w = world();
+    const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
+    const r = hotfix(w, [fix]);
     expect(r.status, r.stderr + r.stdout).toBe(0);
-    expect(r.stdout).toContain("saved data:");
+    const lines = r.stdout.split("\n").map((l) => l.trim());
+    const sw = lines.find((l) => l.includes("tool\\ dir/switch.sh switch "));
+    const rm = lines.find((l) => l.includes("tool\\ dir/switch.sh fix remove "));
+    for (const line of [sw, rm]) {
+      expect(line).toContain("tool\\ dir/switch.sh");
+      for (const flag of ["--app-dir", "--side-dir", "--data-dir", "--repo"])
+        expect(line).toContain(flag);
+    }
+    // The line for a rejected proof runs as printed and empties the kept list.
+    const run = spawnSync("bash", ["-c", rm ?? ""], { encoding: "utf8" });
+    expect(run.status, run.stderr).toBe(0);
+    expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe("");
+  });
+
+  it("says why git failed when a commit cannot be applied for a reason other than a conflict", () => {
+    const w = world();
+    const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
+    // A signing program that fails stops the cherry-pick's commit without any conflict.
+    git(w.repo, "config", "commit.gpgsign", "true");
+    git(w.repo, "config", "gpg.program", "false");
+    const r = hotfix(w, [fix]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("not by a conflict");
+    expect(r.stderr).toMatch(/sign/i);
+    expect(r.stderr).not.toContain("already there");
   });
 });

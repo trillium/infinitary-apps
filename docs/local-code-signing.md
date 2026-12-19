@@ -29,6 +29,7 @@ A scratch `HOME` does not move macOS's keychain search list.
   `pnpm dev` and `pnpm codesign:local` can unlock, rebuild or regenerate the signing keychain and put it on the user search list.
   `pnpm package:mac` signs with the same material, after electron-builder lists the identities in the user's keychains.
   A packaging run with `electron-builder.fork.yml` (`docs/alpha.md`, "A build that takes no updates") signs with that same material through the same hook, so it asks first too.
+  The exception is `scripts/app-hotfix.sh` (`docs/rebuild.md`, "The hotfix lane"): it runs that packaging only on a Mac where the captain's standing direction covers fork builds and installs, and asks first on any other.
   In a working copy, launch the app through the hermetic launcher instead (`docs/testing.md`, "Capturing pictures of a change").
   Prefer reproducing signing behavior under a scratch `INFINITARY_LOCAL_CODESIGN_DIR`, with the stand-in `security` and `codesign` from `tests/fixtures/local-codesign/` named by `INFINITARY_SECURITY_BIN` and `INFINITARY_CODESIGN_BIN`, as `tests/local-codesign.test.ts` does.
 - **Never package with the release `electron-builder.yml` on this Mac.**

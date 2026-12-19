@@ -1,4 +1,5 @@
 import { type CardPressValue, cardPressValueSchema } from "@shared/cardPress";
+import { ANYTHING_ELSE_ANSWER } from "@shared/cards";
 import type { ConsentKind } from "@shared/connector";
 import { KIND_WORDS } from "@shared/connectorWords";
 import { cutText } from "@shared/textCut";
@@ -7,8 +8,8 @@ import { plainWords } from "../axi/cardWords";
 import { associatedTaskOf } from "../orchestrator/reviewCard";
 import { consentsAsked, type GateRecord } from "./cardGate";
 import { type Card, cardDetail, versionOf } from "./connectorTools";
-import { windowOnlyReason } from "./grants";
-import { type GivenAnswer, windowAnswers } from "./windowAnswers";
+import { needsWindow, windowOnlyReason } from "./grants";
+import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
 /**
  * Pressing a declared button on an open card on the captain's typed words
@@ -26,6 +27,8 @@ export type CardPressRead =
       /** The press with its answers read as the window's footer sends them. */
       value: CardPressValue;
       label: string;
+      /** The card's title, which the Activity line names beside the button's label. */
+      title: string;
       /** The words the first mate reads back before a danger or discard press, absent for any other button. */
       readback?: string;
     };
@@ -37,13 +40,12 @@ export type CardPressHost = {
   showOpenCard(id: string): void;
   /** Whether a connected program holds a consent the captain ticked for it. */
   holds(service: string, kind: string): boolean;
+  /** Whether a window can take a page a button opens, asked before such a button is pressed. */
+  windowTakes(words: WordsPassed): Promise<{ ran: boolean; message: string }>;
 };
 
-/** A button the captain reads back before it runs: danger, or a discard. */
-function readsBack(button: NonNullable<Card["actions"]>[number]): boolean {
-  const flags = button as { danger?: boolean; variant?: string; effect?: { kind?: string } };
-  return flags.danger === true || flags.variant === "danger" || flags.effect?.kind === "settle";
-}
+/** The captain's words as they are compared with an answer written in them: case and spacing do not matter. */
+const squash = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
  * Checks one press before it runs. Every refusal says why and what to do
@@ -51,11 +53,11 @@ function readsBack(button: NonNullable<Card["actions"]>[number]): boolean {
  * card as it is now, a window-only button brings its card to the front, and a
  * connected program's words press only what the captain ticked for it.
  */
-export function readCardPress(
+export async function readCardPress(
   host: CardPressHost,
   input: unknown,
   words: WordsPassed,
-): CardPressRead {
+): Promise<CardPressRead> {
   const refuse = (text: string): CardPressRead => ({ ok: false, text });
   const parsed = cardPressValueSchema.safeParse(input);
   if (!parsed.success)
@@ -96,6 +98,25 @@ export function readCardPress(
       }. I brought the card to the front; nothing was pressed.`,
     );
   }
+  // An answer in words is the captain's own, quoted from the cited words and never composed here.
+  const offered = new Map(
+    askedOf(card.body).map((one) => [one.name, new Set(one.options.map((option) => option.value))]),
+  );
+  const spoken = squash(words.words);
+  for (const one of given ?? []) {
+    const typed = [
+      ...(one.written ? [one.written] : []),
+      ...one.values.filter(
+        (value) => one.name === ANYTHING_ELSE_ANSWER || !offered.get(one.name)?.has(value),
+      ),
+    ];
+    const unspoken = typed.find((text) => text.trim() !== "" && !spoken.includes(squash(text)));
+    if (unspoken !== undefined)
+      return refuse(
+        // i18n-exempt: served to the first mate, a model, never shown
+        `An answer in words must be quoted from the captain's cited words, and "${unspoken}" is not in them; nothing was pressed.`,
+      );
+  }
   const read = windowAnswers(card, (given ?? []) as GivenAnswer[], undefined);
   if ("refusal" in read) return refuse(read.refusal);
   if (button.default && read.missing.length > 0)
@@ -107,6 +128,18 @@ export function readCardPress(
   const kinds = consentsAsked(host.gate, shared, button as never, associated);
   if (words.screen.kind === "connector") {
     const service = words.screen.service;
+    // A program's own choose tool needs the answer ability too.
+    if (!host.holds(service, "answer"))
+      return refuse(
+        // i18n-exempt: served to the first mate, a model, never shown
+        `Words that came through ${wordsScreenName(words.screen)} press a card only when the captain allowed it to answer cards, and it was not, so ${button.label} on ${id} was not pressed.`,
+      );
+    // A program's words never widen its own ticks.
+    if (kinds.includes("connector"))
+      return refuse(
+        // i18n-exempt: served to the first mate, a model, never shown
+        `Words that came through ${wordsScreenName(words.screen)} never press a button that sets what a program may do; only your screen or command does, so ${button.label} on ${id} was not pressed.`,
+      );
     const lacks = kinds.filter((kind) => !host.holds(service, kind));
     if (lacks.length > 0)
       return refuse(
@@ -114,11 +147,21 @@ export function readCardPress(
         `Words that came through ${wordsScreenName(words.screen)} run only what the captain ticked for it, and it holds no ${lacks.map((kind: ConsentKind) => `"${KIND_WORDS[kind]()}"`).join(" or ")} tick, so ${button.label} on ${id} was not pressed.`,
       );
   }
+  // A button that works through a page is pressed only when a window can open it.
+  if (needsWindow(button as never)) {
+    const there = await host.windowTakes(words);
+    if (!there.ran)
+      return refuse(
+        // i18n-exempt: served to the first mate, a model, never shown
+        `${button.label} opens a page in the captain's window, and none can open it now: ${there.message} Nothing was pressed and card ${id} is still up.`,
+      );
+  }
   return {
     ok: true,
     label: button.label,
+    title: card.title,
     value: { card: id, version, button: button.id, resolved: read.answers },
-    ...(readsBack(button)
+    ...(kinds.includes("danger") || kinds.includes("discard")
       ? {
           // i18n-exempt: host-written readback, served to the first mate to read out
           readback: `Press "${button.label}" on the card "${card.title}": ${cutText(plainWords(card.body), 400)}`,

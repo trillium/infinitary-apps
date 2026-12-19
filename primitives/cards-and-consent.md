@@ -103,6 +103,10 @@ A question that needs a structured answer uses the questions in the body ([decis
 - A crewmate's card reads live app data only through the reads and views its `emit_card` declared (`reads`, `sql`), names a custom panel may use, checked when it is emitted; the window grants them only while the card is open, and the first mate's and the host's cards declare none ([live-reads.md](live-reads.md)).
 - The card lint asks for shape, never a banned-phrase list: it refuses only a typed fact, consent for an effect, a physical limit or a product fact the captain ruled.
 
+### A press from the captain's words
+
+`card-press` presses a declared button as the captain's click on their cited typed words; the consents, readback and refusals are listed under Authority above and in `docs/connector.md`, "Words that press".
+
 ## Compositions
 
 - A finished change's merge card carries the saved change story and the host's settle facts strip; the merge itself is the delivery path in [projects-and-working-copies.md](projects-and-working-copies.md) and `docs/forge.md`.

@@ -1,6 +1,8 @@
 import { rmSync } from "node:fs";
 import type { Card } from "@shared/cards";
+import { FSEVENTSD_RESTART_OP } from "@shared/hostOps";
 import type { Through } from "@shared/through";
+import type { WordsPassed } from "@shared/wordsAuthority";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
@@ -75,6 +77,7 @@ describe("the captain's words press a card's button, driven through the whole co
             },
             showOpenCard: (id) => cards().showOpenCard(id),
             holds: (_service, kind) => holds.includes(kind),
+            windowTakes: async () => ({ ran: true, message: "" }),
           },
           value,
           words,
@@ -91,6 +94,13 @@ describe("the captain's words press a card's button, driven through the whole co
           ...extra,
         })
       ).text;
+  };
+
+  // What the connected program holds, as the connector's own file keeps it: the press meets it again at the gate.
+  const ticks = (abilities: string[], grants: string[]) => {
+    const { store } = core.services.connector;
+    store.ensure("zapier", { abilities: [], grants: [] });
+    store.allow("zapier", abilities as never, grants as never);
   };
 
   const observed = (id: string) =>
@@ -138,7 +148,7 @@ describe("the captain's words press a card's button, driven through the whole co
       author: "host",
       actions: [{ id: "keep", label: "Keep", effect: { kind: "host", op: "secrets-keep" } }],
     };
-    const read = readCardPress(
+    const read = await readCardPress(
       {
         gate: {
           cards: { shown: () => card, runs: { answerable: () => [] } },
@@ -146,6 +156,7 @@ describe("the captain's words press a card's button, driven through the whole co
         } as never,
         showOpenCard: (id) => shown.push(id),
         holds: () => true,
+        windowTakes: async () => ({ ran: false, message: "" }),
       },
       { card: "ask-keep", version: "o1/l1", button: "keep" },
       { words: "keep it", from: "turn", screen: { kind: "window" } },
@@ -183,13 +194,152 @@ describe("the captain's words press a card's button, driven through the whole co
       actions: [{ id: "wipe", label: "Wipe", danger: true }],
     });
     const value = { card: id, version: versionOf(id), button: "wipe" };
-    expect(await tool("connector:zapier", [])(value)).toContain("it holds no");
+    ticks(["answer"], []);
+    expect(await tool("connector:zapier", ["answer"])(value)).toContain("it holds no");
     expect(cards().shown(id)).toBeDefined();
     seq = 10;
-    const run = tool("connector:zapier", ["danger"]);
+    ticks(["answer"], ["danger"]);
+    const run = tool("connector:zapier", ["answer", "danger"]);
     const read = JSON.parse(await run(value));
     seq = 11;
-    await run(value, { readback: read.readback });
+    const said = await run(value, { readback: read.readback });
+    expect(said).toContain("pressed");
     expect(cards().shown(id)).toBeUndefined();
+  });
+
+  it("refuses a connected program's words with no answer ability, even for an ordinary button", async () => {
+    const id = put({ id: "press-talk", title: "Plain?", actions: [{ id: "go", label: "Go on" }] });
+    const value = { card: id, version: versionOf(id), button: "go" };
+    ticks([], []);
+    expect(await tool("connector:zapier", [])(value)).toContain("answer cards");
+    expect(cards().shown(id)).toBeDefined();
+    ticks(["answer"], []);
+    const pressed = JSON.parse(await tool("connector:zapier", ["answer"])(value));
+    expect(pressed.pressed).toBe("Go on");
+    expect(cards().shown(id)).toBeUndefined();
+  });
+
+  it("presses with answers quoted from the cited words and refuses ones the words never said", async () => {
+    const body =
+      '<fieldset><legend>Which one?</legend><label><input type="radio" name="pick" value="a"> Option A</label><label><input type="radio" name="pick" value="b"> Option B</label></fieldset><label for="note">Note</label><textarea id="note" name="note"></textarea>';
+    const id = put({
+      id: "press-answers",
+      title: "Pick one",
+      body,
+      actions: [{ id: "send", label: "Send" }],
+    });
+    const run = tool();
+    const base = { card: id, version: versionOf(id), button: "send" };
+    const invented = await run({
+      ...base,
+      answers: [
+        { name: "pick", values: ["b"] },
+        { name: "note", values: ["a lovely poem"] },
+      ],
+    });
+    expect(invented).toContain("not in them");
+    expect(cards().shown(id)).toBeDefined();
+    const spoken = JSON.parse(
+      await run({
+        ...base,
+        answers: [
+          { name: "pick", values: ["b"] },
+          { name: "note", values: ["yes, press it"] },
+        ],
+      }),
+    );
+    expect(spoken.pressed).toBe("Send");
+    expect(observed(id).at(-1)?.payload).toMatchObject({ actionId: "send" });
+  });
+
+  it("refuses a button the card's own gate refuses, leaving the card up and saying only that", async () => {
+    const id = put({
+      id: "press-refused",
+      title: "Settle it?",
+      taskId: "missing-task",
+      actions: [{ id: "toss", label: "Discard", effect: { kind: "settle", mode: "discard" } }],
+    });
+    const run = tool();
+    const value = { card: id, version: versionOf(id), button: "toss" };
+    seq = 20;
+    const first = JSON.parse(await run(value));
+    expect(first.say).toContain('Press "Discard"');
+    seq = 21;
+    const answer = await run(value, { readback: first.readback });
+    // The card's own gate refused the press: the first mate hears the refusal alone.
+    expect(answer).toContain("Nothing was pressed");
+    expect(answer).not.toContain("onYourWords");
+    expect(cards().shown(id)).toBeDefined();
+  });
+
+  const fake = (actions: Record<string, unknown>[], body = "<p>Go.</p>") => {
+    const shown: string[] = [];
+    const card = {
+      id: "fake",
+      title: "Fake",
+      body,
+      offerId: "o",
+      lifecycleId: "l",
+      author: "host",
+      actions,
+    };
+    const host = (ran: boolean, holds = true) => ({
+      gate: {
+        cards: { shown: () => card, runs: { answerable: () => [] } },
+        options: { tasks: core.services.tasks },
+      } as never,
+      showOpenCard: (id: string) => shown.push(id),
+      holds: () => holds,
+      windowTakes: async () => ({ ran, message: "no window" }),
+    });
+    return { shown, host };
+  };
+  const wordsOf = (screen: WordsPassed["screen"] = { kind: "window" }): WordsPassed => ({
+    words: "press it",
+    from: "turn",
+    screen,
+  });
+
+  it("refuses an administrator's password button, bringing its card to the front", async () => {
+    const { shown, host } = fake([
+      { id: "fix", label: "Restart", effect: { kind: "host", op: FSEVENTSD_RESTART_OP } },
+    ]);
+    const read = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "fix" },
+      wordsOf(),
+    );
+    expect(read).toMatchObject({ ok: false });
+    expect(shown).toEqual(["fake"]);
+  });
+
+  it("refuses a page button when no window can open it and presses nothing", async () => {
+    const { host } = fake([
+      { id: "open", label: "Open settings", effect: { kind: "open", target: "settings" } },
+    ]);
+    const none = await readCardPress(
+      host(false),
+      { card: "fake", version: "o/l", button: "open" },
+      wordsOf(),
+    );
+    expect(none).toMatchObject({ ok: false, text: expect.stringContaining("none can open it") });
+    const there = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "open" },
+      wordsOf(),
+    );
+    expect(there).toMatchObject({ ok: true });
+  });
+
+  it("reads a discard back and refuses a program's press of a connector consent", async () => {
+    const { host } = fake([
+      { id: "toss", label: "Discard", effect: { kind: "settle", mode: "discard" } },
+    ]);
+    const read = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "toss" },
+      wordsOf(),
+    );
+    expect(read).toMatchObject({ ok: true, readback: expect.stringContaining('Press "Discard"') });
   });
 });

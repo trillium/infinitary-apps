@@ -103,7 +103,7 @@ export type AppToolsDelegate = {
    * button's consents against where the words came from, and the answers as
    * the window sends them.
    */
-  press?: (value: unknown, words: WordsPassed) => CardPressRead;
+  press?: (value: unknown, words: WordsPassed) => Promise<CardPressRead>;
   /** Opens in the captain's window what a pressed button opens, and says what came of it. */
   openPressed?: (effect: { target?: string }, words: WordsPassed) => Promise<string>;
   /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
@@ -489,11 +489,12 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 text: "Words refused: nothing ran. card-press runs only on the captain's typed words; cite them with from (turn, a card's id, crewmate-tab or standing with task).",
               };
             if (!delegate.press) return { text: "This seat cannot press a card." };
-            const read = delegate.press(value, words);
+            const read = await delegate.press(value, words);
             if (!read.ok) return { text: read.text };
             value = read.value;
             pressSays = read.readback;
             pressLabel = read.label;
+            words = { ...words, press: { button: read.label, card: read.title } };
           }
           // A readback names what will run and waits for a yes typed after it.
           if (words && (needsReadback(action) || pressSays !== undefined)) {
@@ -654,6 +655,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
             return {
               text: `Nothing changed: ${ABILITY_REFUSED[refused] ?? `the app refused it (${refused})`}`,
             };
+          // A press the card refused ran nothing: say only that.
+          if (action === "card-press" && (answer as { refusal?: string } | null)?.refusal)
+            return { text: `Nothing was pressed: ${(answer as { refusal: string }).refusal}` };
           // A pressed button that opens a page does it in the window they spoke from.
           const pressedEffect = (answer as { effect?: { target?: string } } | null)?.effect;
           const opened =

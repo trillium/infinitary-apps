@@ -47,6 +47,8 @@ export type WordsPassed = {
   seq?: number;
   /** When they were typed, for words kept on a card or a task. */
   at?: number;
+  /** A card press's button label and card title, which its Activity line names in place of ids. */
+  press?: { button: string; card: string };
   /** The value that puts the act back, as the line works it out before the act runs; null when words cannot take it back. */
   reverse?: Record<string, unknown> | null;
 };
@@ -75,10 +77,9 @@ export const WORDS_ARRIVAL_ONLY: ReadonlySet<string> = new Set([
  */
 // i18n-exempt: served to the first mate, a model, never shown
 export const WORDS_STAY_YOURS: Readonly<Record<string, string>> = {
-  "card-close":
-    "A card closes where its own button is pressed, which only the captain's click does.",
-  "ask-first-merge": "A merge waits for the captain's click on its own card.",
-  "plugin-consent": "A panel's consent is given on its own card, where its button is pressed.",
+  "card-close": "A card closes where its own button is pressed; press it with card-press.",
+  "ask-first-merge": "A merge waits for its own card's button; press it with card-press.",
+  "plugin-consent": "A panel's consent is given on its own card; press its button with card-press.",
   recovery: "A recovery button asks for the person at the computer it is on.",
 };
 

@@ -3,7 +3,7 @@ import { type CardPressValue, cardPressValueSchema, splitCardVersion } from "./c
 
 export const cardPressLines = {
   // A click on a card's declared button, run on the captain's typed words
-  // (primitives/cards-and-consent.md, "Words that press").
+  // (primitives/cards-and-consent.md, "A press from the captain's words").
   "card-press": {
     area: "general",
     tier: "yours",
@@ -12,7 +12,7 @@ export const cardPressLines = {
     value: cardPressValueSchema,
     alwaysTrail: true,
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Press a declared button on an open card as the captain's click, on their typed or dictated words you cite with from (turn, a card's id, crewmate-tab, or standing with task). Give value card, version (as cards prints it), button, and answers by question name as the window's footer sends them. It presses merge, discard, kept and standing writes, allows, validation approvals, required actions, integration approvals (Always allow, Allow for this task, Only this time, Not now), a browser take-over, danger buttons and the app's and connectors' buttons. A press on a card read at another version presses nothing and answers with the card as it is now. A danger or discard button reads back first. A Secrets approval still asks the home's own system confirmation. A button that goes with typed fields or an administrator's password refuses, and the card is brought to the front instead.",
+    line: "Press a declared button on an open card as the captain's click, on their typed or dictated words you cite with from (turn, a card's id, crewmate-tab, or standing with task). Give value card, version (the card's <revision>/<lifecycle>, as cards prints it), button, and answers by question name as the window's footer sends them. It presses merge, discard, kept and standing writes, allows, validation approvals, required actions, integration approvals (Always allow, Allow for this task, Only this time, Not now), a browser take-over, danger buttons and the app's and connectors' buttons. A connected program's words press only with its answer ability and the ticks the button's consents need. A press on a card read at another version presses nothing and answers with the card as it is now. A danger or discard button reads back first. A Secrets approval still asks the home's own system confirmation. A button that goes with typed fields or an administrator's password refuses, and the card is brought to the front instead.",
     toRequest: (value) => {
       const v = value as CardPressValue;
       const version = splitCardVersion(v.version);
@@ -36,6 +36,6 @@ export const cardPressLines = {
     },
     readValue: () => ({}),
     // i18n-exempt: activity trail line, served in English
-    done: (v) => `pressed ${v.button} on card ${v.card}`,
+    done: (v) => `pressed ${v.button ?? "a button"} on ${v.card ? `"${v.card}"` : "a card"}`,
   },
 } as const satisfies Record<string, ActionLine>;

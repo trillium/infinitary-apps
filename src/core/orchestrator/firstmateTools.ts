@@ -7,7 +7,7 @@ import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { shortTaskTitle } from "@shared/taskTitle";
-import { WORDS_SWITCH_ACTIONS } from "@shared/wordsAuthority";
+import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import { LOCAL_CLIENT } from "../connection/connection";
 import { readCardPress } from "../connector/cardPress";
@@ -839,21 +839,26 @@ export function buildFirstmateTools(host: FirstmateToolHost, answerWhole?: numbe
             gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
             showOpenCard: (id) => supervisor.cards.showOpenCard(id),
             holds: host.options.connectorHolds ?? (() => false),
+            windowTakes: async (said) => {
+              const result = await host.options.openWindow?.(windowOf(said), null);
+              return {
+                ran: result?.ran === true,
+                message: result?.message ?? "No window is connected.",
+              };
+            },
           },
           value,
           words,
         ),
       openPressed: async (effect, words) => {
-        const place = words.place;
-        const device = place?.deviceId
-          ? { deviceId: place.deviceId, name: place.name }
-          : // i18n-exempt: names this computer in an answer served to the first mate
-            { deviceId: LOCAL_CLIENT, name: "this computer" };
+        const device = windowOf(words);
         const result = await host.options.openWindow?.(device, effect as ShellEffect);
         // i18n-exempt: an answer served to the first mate's tool, never shown
         return result?.ran
           ? `This button opened ${effect.target} in the window on ${device.name}.`
-          : `This button also opens ${effect.target}, and no window took it: ${result?.message ?? "No window is connected."} The captain opens it there.`;
+          : result?.unsure
+            ? `This button may have opened ${effect.target} in the window on ${device.name}: ${result.message} Ask the captain to look before pressing again.`
+            : `This button also opens ${effect.target}, and no window took it: ${result?.message ?? "No window is connected."} The captain opens it there.`;
       },
       arrive: (target, offer, facts) =>
         arriveOnWords(
@@ -1260,6 +1265,15 @@ function stringParam(value: unknown): string | undefined {
 }
 
 /** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
+/** The one window the captain's words came from, or this computer's when the record keeps none. */
+function windowOf(words: WordsPassed): { deviceId: string; name: string } {
+  const place = words.place;
+  return place?.deviceId
+    ? { deviceId: place.deviceId, name: place.name }
+    : // i18n-exempt: names this computer in an answer served to the first mate
+      { deviceId: LOCAL_CLIENT, name: "this computer" };
+}
+
 export function latestWordsAct(
   tasks: Pick<FirstmateToolHost["options"]["tasks"], "list" | "timeline">,
 ): { action: ActionName; reverse: Record<string, unknown> | null } | undefined {

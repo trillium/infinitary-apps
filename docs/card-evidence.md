@@ -93,6 +93,10 @@ A revision on a shown crewmate card records the shown offer as still `available`
 
 ## What a click carries
 
+### A press from the captain's words
+
+A button the first mate presses on the captain's cited typed words (`card-press`) is recorded as their click: source `chrome`, with `fromWords` naming where the words were cited, the ask they belong to and the screen they came from (`src/core/askedOnWords.ts`).
+
 The shell stamps each gesture (`src/renderer/src/app/cardActions.ts`): a random 32-hex interaction id, the lifecycle and offer ids of the card it mounted, and for a footer click with a form, whether the reading was `fresh`, a `fallback` to the last draft, or `none`, whether the card was remounted with another offer while it waited, and the question definitions.
 It rides `inf:cards:act`, `inf:cards:close` and `inf:cards:reply` as one optional trailing argument (protocol 1.37.0).
 A button's press also says what pressed it, as `input` (`src/renderer/src/app/pressInput.ts`, INF-4175): a pointer and which (`mouse`, `pen` or `touch`), the focused button's own `Enter` or `Space`, or a window command that presses it - by its key (`key`, with the `command` and the `keys` it had installed then, such as ⌘1) or chosen in command search (`command-search`, with the `command`).

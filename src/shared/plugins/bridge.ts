@@ -861,12 +861,14 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit" | "insert";
+      act: "take" | "follow" | "edit" | "insert" | "scroll";
       line: number;
       from: number;
       to: number;
       word: string;
       text?: string;
+      /** Where `scroll` puts the word in the page's view; the nearest edge when absent. */
+      block?: "start" | "center" | "end";
     }
   /**
    * The document may report its drawing. `latePictures`: the host's pictures can arrive long after the body,

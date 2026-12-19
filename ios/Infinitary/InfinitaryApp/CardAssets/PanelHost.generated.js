@@ -232864,6 +232864,14 @@ ${FRAME_TAG_SCRIPT}
       return;
     }
     var first = line.pieces.filter(function (piece) { return from >= piece.at && from < piece.at + (piece.to - piece.from); })[0];
+    if (data.act === "scroll") {
+      var target = line.field || (first && first.element);
+      if (!target) { reply("moved"); return; }
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
+      target.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
     if (data.act === "follow") {
       var control = first && first.element.closest(HATS_FOLLOW);
       if (!control) { reply("none"); return; }
@@ -235531,7 +235539,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-/bGvHi6D0sMzbMsNANsWCcCCjAIExrggBjcMrHfeKlM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-tcAEd27ZHdOPAvQjJEbNP5MtdiqFsJG1KkBAgiGirzE=";
   const APP_FRAME_SCHEME = "app-frame";
   const FILE_VIEW_KEYS = [
     "Escape",

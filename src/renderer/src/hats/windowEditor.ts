@@ -22,6 +22,7 @@ import {
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
 import { pressControlAround } from "./doorPress";
+import { actOnCardLine } from "./frameActs";
 import {
   edgeIn,
   elementAt,
@@ -47,7 +48,9 @@ export const READ_ONLY_WORDS = "That text is read-only; only the message boxes c
 export const MOVED_WORDS = "That text moved before the command ran; say it again";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const CARD_PAGE_WORDS =
-  "That text is in a card's own page, which a Talon command cannot act on yet";
+  "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
+// i18n-exempt: the answer of a Talon command, read where Talon prints it
+export const CARD_ONE_EDIT_WORDS = "A card's text box takes one change at a time by voice";
 // i18n-exempt: the answer of a Talon command, read where Talon prints it
 export const ONE_SELECTION_WORDS = "The window has one selection, so a command cannot add another";
 
@@ -333,9 +336,42 @@ abstract class WindowEditorBase implements EditableTextEditor {
   protected abstract elementOf(line: number, character?: number): Element | undefined;
   /** Where the characters of a range are drawn now, for the flash and highlight. */
   abstract rectsOf(range: GeneralizedRange): DOMRect[];
-  /** Whether a line is a card's own page, which the window holds the words of but cannot select, scroll or follow. */
-  protected cardPage(_line: number): boolean {
-    return false;
+  /** The line when it is a card's own page, which the page acts on itself (`actOnCardLine`). */
+  protected cardLine(_line: number): HatLine | undefined {
+    return undefined;
+  }
+
+  /**
+   * Has the card's page act on characters `from` to `to` of a card line, and
+   * says whether the line was one. A range with no characters acts on the
+   * line's first character, where a reveal of a whole line points.
+   */
+  protected async onCardPage(
+    line: number,
+    from: number,
+    to: number,
+    act: "take" | "follow" | "scroll",
+    block?: "start" | "center" | "end",
+  ): Promise<boolean> {
+    const held = this.cardLine(line);
+    if (!held) return false;
+    let start = Math.min(from, to);
+    let end = Math.max(from, to);
+    if (end <= start) {
+      start = held.text.length - held.text.trimStart().length;
+      end = start + 1;
+    }
+    if (!held.text.slice(start, end).trim()) throw new Error(NOTHING_TO_FOLLOW);
+    const result = await actOnCardLine(held, {
+      act,
+      from: start,
+      to: end,
+      ...(block ? { block } : {}),
+    });
+    if (result === "moved") throw new Error(MOVED_WORDS);
+    if (result === "none") throw new Error(NOTHING_TO_FOLLOW);
+    if (result === "locked") throw new Error(READ_ONLY_WORDS);
+    return true;
   }
   /** Whether the text a line named is no longer what the window shows there. */
   protected abstract moved(line: number): boolean;
@@ -349,13 +385,17 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async revealRange(range: Range): Promise<void> {
-    if (this.cardPage(range.start.line)) throw new Error(CARD_PAGE_WORDS);
+    if (
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "scroll")
+    )
+      return;
     this.reveal(range.start.line, "nearest");
   }
 
   async revealLine(lineNumber: number, at: RevealLineAt): Promise<void> {
-    if (this.cardPage(lineNumber)) throw new Error(CARD_PAGE_WORDS);
-    this.reveal(lineNumber, at === "top" ? "start" : at === "bottom" ? "end" : "center");
+    const block = at === "top" ? "start" : at === "bottom" ? "end" : "center";
+    if (await this.onCardPage(lineNumber, 0, 0, "scroll", block)) return;
+    this.reveal(lineNumber, block);
   }
 
   private reveal(line: number, block: ScrollLogicalPosition): void {
@@ -372,7 +412,10 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 
   async openLink(range: Range): Promise<void> {
-    if (this.cardPage(range.start.line)) throw new Error(CARD_PAGE_WORDS);
+    if (
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "follow")
+    )
+      return;
     if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
     const element = this.elementOf(range.start.line, range.start.character);
     const outcome = element ? pressControlAround(element) : "none";
@@ -473,8 +516,9 @@ export class WindowDocument implements TextDocument {
  * The window's read-only text, which no text box holds, as one text editor
  * Cursorless's engine runs commands on (docs/talon-door.md). Selecting,
  * scrolling and copying work on the window's own text a hat names, and copying
- * works on a card page's words too; selecting, scrolling to or following a
- * card page's words is refused in words, and every edit refuses in words, since only a message box can be edited (`BoxEditor`).
+ * works on a card page's words too, which its own page selects, scrolls to,
+ * follows and, in a text box, edits; every other edit refuses in words, since
+ * only a message box can be edited (`BoxEditor`).
  */
 export class WindowEditor extends WindowEditorBase {
   readonly id = "window";
@@ -534,7 +578,13 @@ export class WindowEditor extends WindowEditorBase {
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
-    if (!reachable) throw new Error(CARD_PAGE_WORDS);
+    if (!reachable) {
+      if (start.line !== end.line) throw new Error(CARD_PAGE_WORDS);
+      // A cursor with nothing selected has nothing to put in a card's page.
+      if (end.character <= start.character) return;
+      await this.onCardPage(start.line, start.character, end.character, "take");
+      return;
+    }
     const ends = [start.line, end.line].filter((at) => !this.lines[at]?.inFrame);
     if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS);
     // The lines run in reading order and the page's one selection in the order of its nodes,
@@ -567,7 +617,23 @@ export class WindowEditor extends WindowEditorBase {
   async edit(edits: Edit[]): Promise<boolean> {
     // A bring asks every editor of its targets to apply the edits it filtered to it, which may be none.
     if (edits.length === 0) return true;
-    throw new Error(READ_ONLY_WORDS);
+    const [only] = edits;
+    const card = only ? this.cardLine(only.range.start.line) : undefined;
+    // A card's text box takes the edit through its page; the page's read is of the text before it, so one change per read.
+    if (!only || !card || card.inFrame?.writable !== 1) throw new Error(READ_ONLY_WORDS);
+    if (edits.length > 1) throw new Error(CARD_ONE_EDIT_WORDS);
+    const { range, text } = only;
+    if (range.start.line !== range.end.line || range.end.character <= range.start.character)
+      throw new Error(READ_ONLY_WORDS);
+    const result = await actOnCardLine(card, {
+      act: "edit",
+      from: range.start.character,
+      to: range.end.character,
+      text,
+    });
+    if (result === "moved") throw new Error(MOVED_WORDS);
+    if (result !== "done") throw new Error(READ_ONLY_WORDS);
+    return true;
   }
 
   async insertSnippet(): Promise<void> {
@@ -588,8 +654,9 @@ export class WindowEditor extends WindowEditorBase {
     }));
   }
 
-  protected override cardPage(line: number): boolean {
-    return Boolean(this.lines[line]?.inFrame);
+  protected override cardLine(line: number): HatLine | undefined {
+    const held = this.lines[line];
+    return held?.inFrame ? held : undefined;
   }
 
   /** A button or word React relabelled in place no longer says what the hat named. */

@@ -56,7 +56,9 @@ The engine's own hat allocator is not used: the overlay places the hats a person
 When hats are hidden the engine gets the lines with no hats.
 
 Selecting, copying, scrolling and following work on any text of the window a hat names.
-The words of a card's or panel's own page wear hats, and copying them or bringing them into a box works, but selecting, scrolling to and following them are refused in words, and a selection across them and the window's text leaves them out.
+The words of a card's or panel's own page wear hats too, and a command on one runs through that page's bridge (`hats-act`, `src/renderer/src/hats/frameActs.ts`): taking a word selects it in the page, "follow" presses the control around it, "crown" scrolls the page to it, and "chuck" or "change" edits a word of a text box there, one change at a time, never a secret box; copying and bringing read the word's text.
+A page that changed since the hats were drawn refuses in words.
+A selection over two lines of a card's page is refused, one across the window's text and a card's page keeps the window's text, and a card's words draw no flash or highlight, and "follow link" and "take link" find no link there, since the page's own link scope is the window's alone.
 Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
 Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
 Cursorless's "link" (scope type `url`) on the page is the whole text of the link or button a word sits in, from its first word to its last, so "follow link air" presses a link that shows a name, a button, or an address with no dot such as `staging:8300`, and "take link air" selects the link's whole name.

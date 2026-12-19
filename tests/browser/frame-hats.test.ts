@@ -104,7 +104,15 @@ async function read(host: Host, seq: number): Promise<Line[]> {
 async function act(
   host: Host,
   seq: number,
-  message: { act: string; line: number; from: number; to: number; word: string; text?: string },
+  message: {
+    act: string;
+    line: number;
+    from: number;
+    to: number;
+    word: string;
+    text?: string;
+    block?: string;
+  },
 ): Promise<unknown> {
   host.heard.length = 0;
   host.post({ type: "hats-act", document: host.document(), seq, ...message });
@@ -157,6 +165,25 @@ test("a word is taken by selecting it, across the bold word's boundary", async (
     await act(host, 1, { act: "take", line: at, from, to: from + 11, word: "engine with" }),
   ).toBe("done");
   expect(await inFrame(() => String(window.getSelection()), null)).toBe("engine with");
+});
+
+/** Intent (the captain's answer on the review of FORK-57): a Talon scroll to a card's word scrolls the card's own page to it. */
+test("scroll brings a word of the page to the top of the page's view, and a changed word refuses", async () => {
+  const host = await mounted(
+    `<div style="height:600px">space</div><p>Far away words</p><div style="height:3000px">more</div>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Far away words");
+  expect(at).toBeGreaterThanOrEqual(0);
+  expect(await inFrame(() => window.scrollY, null)).toBe(0);
+  expect(
+    await act(host, 1, { act: "scroll", line: at, from: 0, to: 3, word: "Far", block: "start" }),
+  ).toBe("done");
+  expect(await inFrame(() => window.scrollY, null)).toBeGreaterThan(400);
+  expect(await act(host, 1, { act: "scroll", line: at, from: 0, to: 3, word: "Nah" })).toBe(
+    "moved",
+  );
 });
 
 test("follow clicks the link around a word, and a word with no control says so", async () => {

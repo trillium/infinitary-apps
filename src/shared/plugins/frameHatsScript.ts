@@ -340,6 +340,14 @@ export const FRAME_HATS_SCRIPT = `
       return;
     }
     var first = line.pieces.filter(function (piece) { return from >= piece.at && from < piece.at + (piece.to - piece.from); })[0];
+    if (data.act === "scroll") {
+      var target = line.field || (first && first.element);
+      if (!target) { reply("moved"); return; }
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
+      target.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
     if (data.act === "follow") {
       var control = first && first.element.closest(HATS_FOLLOW);
       if (!control) { reply("none"); return; }

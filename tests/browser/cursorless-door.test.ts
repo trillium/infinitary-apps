@@ -16,9 +16,13 @@ import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import {
   actionNameOf,
-  CARD_PAGE_WORDS,
+  CARD_ONE_EDIT_WORDS,
+  MOVED_WORDS,
+  NOTHING_TO_FOLLOW,
+  READ_ONLY_WORDS,
   WindowEditor,
 } from "../../src/renderer/src/hats/windowEditor";
+import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 
 /**
  * Intent (FORK-25, approved part talon-door): a spoken Cursorless command that
@@ -494,29 +498,137 @@ test("a written-out address beside a link in one paragraph stays a link", async 
 });
 
 /**
- * Intent (the review of FORK-57): the words of a card's own page wear hats but
- * a Talon command cannot select them; the refusal says so, and a selection
- * across them and the window's words keeps the window's.
+ * Intent (the captain's answer on the review of FORK-57, "build Talon on card
+ * words into this change"): a Talon command on a card word runs through the
+ * card's own page, which reads, selects, scrolls to, follows and edits it.
  */
-test("a card page's line is refused in true words, and left out of a range over window text", async () => {
+async function withCardPage(
+  run: (editor: WindowEditor, asked: Record<string, unknown>[]) => Promise<void>,
+  writable: 0 | 1 = 1,
+  answer: string = "done",
+) {
   mount(`<p>Window words here.</p>`);
   const scan = scanHatLines();
   const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const asked: Record<string, unknown>[] = [];
+  const stop = trackFrame({ current: frame }, {
+    hatsAct: async (ask: Record<string, unknown>) => {
+      asked.push(ask);
+      return answer;
+    },
+  } as never);
   const cardLine = {
     ...windowLine,
     text: "Card words",
     segments: [],
-    inFrame: {},
+    inFrame: { frame, seq: 7, index: 3, scale: 1, writable },
   } as unknown as HatLine;
-  const editor = new WindowEditor([windowLine, cardLine], [0, 2 ** 24], 0);
-  editor.goLive();
-  await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(CARD_PAGE_WORDS);
-  await editor.setSelections([new Selection(0, 0, 1, 4)]);
-  expect(window.getSelection()?.toString()).toBe("Window words here.");
-  await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(CARD_PAGE_WORDS);
-  await expect(editor.revealRange(new Range(1, 0, 1, 4))).rejects.toThrow(CARD_PAGE_WORDS);
-  await expect(editor.revealLine(1, RevealLineAt.top)).rejects.toThrow(CARD_PAGE_WORDS);
-  scan.release();
+  try {
+    const next = { ...cardLine, inFrame: { ...cardLine.inFrame, index: 4 } } as HatLine;
+    await run(new WindowEditor([windowLine, cardLine, next], [0, 2 ** 24, 2 * 2 ** 24], 0), asked);
+  } finally {
+    stop();
+    frame.remove();
+    scan.release();
+  }
+}
+
+test("a card page's word is selected, followed, scrolled to and edited through its page", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(1, 5, 1, 10)]);
+    await editor.openLink(new Range(1, 0, 1, 4));
+    await editor.revealRange(new Range(1, 5, 1, 10));
+    await editor.revealLine(1, RevealLineAt.bottom);
+    await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
+    expect(
+      asked.map(({ act, from, to, word, block, text, seq, line }) => ({
+        act,
+        from,
+        to,
+        word,
+        block,
+        text,
+        seq,
+        line,
+      })),
+    ).toEqual([
+      {
+        act: "take",
+        from: 5,
+        to: 10,
+        word: "words",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      {
+        act: "follow",
+        from: 0,
+        to: 4,
+        word: "Card",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      {
+        act: "scroll",
+        from: 5,
+        to: 10,
+        word: "words",
+        block: undefined,
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      { act: "scroll", from: 0, to: 1, word: "C", block: "end", text: undefined, seq: 7, line: 3 },
+      { act: "edit", from: 0, to: 5, word: "Card ", block: undefined, text: "", seq: 7, line: 3 },
+    ]);
+  });
+});
+
+test("a card page's refusals are in true words: moved, nothing to follow, read-only", async () => {
+  await withCardPage(
+    async (editor) => {
+      await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(MOVED_WORDS);
+    },
+    1,
+    "moved",
+  );
+  await withCardPage(
+    async (editor) => {
+      await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(NOTHING_TO_FOLLOW);
+    },
+    1,
+    "none",
+  );
+  await withCardPage(async (editor) => {
+    await expect(editor.edit([{ range: new Range(1, 0, 1, 4), text: "" }])).rejects.toThrow(
+      READ_ONLY_WORDS,
+    );
+  }, 0);
+  await withCardPage(async (editor) => {
+    await expect(
+      editor.edit([
+        { range: new Range(1, 0, 1, 4), text: "" },
+        { range: new Range(1, 5, 1, 10), text: "" },
+      ]),
+    ).rejects.toThrow(CARD_ONE_EDIT_WORDS);
+  });
+});
+
+test("a selection over window text and a card page keeps the window's, and one over two card lines is refused", async () => {
+  await withCardPage(async (editor, asked) => {
+    editor.goLive();
+    await editor.setSelections([new Selection(0, 0, 1, 4)]);
+    expect(window.getSelection()?.toString()).toBe("Window words here.");
+    expect(asked).toEqual([]);
+    await expect(editor.setSelections([new Selection(1, 0, 2, 4)])).rejects.toThrow();
+  });
 });
 
 /** Intent (the review of FORK-57): with a card focused, the cursor hats are ranked from stays on a line of the window's own text. */

@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { joinHome } from "@core/helper/join";
 import { expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
-import { abilitySwitch, BUILDER, linkInTab, openDevices, selectDevice } from "./deviceFixtures";
+import { abilitySwitch, BUILDER, openDevices, selectDevice } from "./deviceFixtures";
 import { askFirstmate } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -14,8 +14,8 @@ import {
 
 /**
  * FORK-737 part 1: the captain's typed words run the Settings act their click
- * runs. A typed ask that cites its words opens the joining link and Activity
- * shows the words on that act; the same ask citing words the record does not
+ * runs. A typed ask that cites its words turns a computer's Can take work off
+ * and Activity shows the words on that act; the same ask citing words the record does not
  * hold changes nothing. A crewmate's report quoting the captain is refused.
  */
 const apps: LaunchedApp[] = [];
@@ -47,7 +47,7 @@ async function showSwitch(app: LaunchedApp, deviceId: string) {
 
 async function joinComputer(home: LaunchedApp): Promise<string> {
   const root = scratchDir("infinitary-words-act-work-");
-  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "work" }));
+  const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
   const joined = await joinHome({
     text: invite.link,
     dataDir: join(root, "work"),
@@ -59,29 +59,31 @@ async function joinComputer(home: LaunchedApp): Promise<string> {
   return joined.grant.deviceId;
 }
 
-test("a typed ask opens the joining link and Activity shows the words; a citation the record lacks changes nothing", async () => {
-  test.setTimeout(180_000);
+test("a typed ask turns a computer's Can take work off and Activity shows the words; a citation the record lacks changes nothing", async () => {
+  test.setTimeout(240_000);
   const home = await launchApp({
     userDataDir: scratchDir("infinitary-words-act-home-"),
     withMockProvider: true,
     env: { INFINITARY_DEVICE_NAME: "MacBook Pro", INFINITARY_JOINS_FROM_ANOTHER_MAC: "1" },
   });
   apps.push(home);
+  const deviceId = await joinComputer(home);
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
+  await home.page.keyboard.press("Escape");
 
-  const invite = { action: "device-invite", value: {} };
-  await say(home, "make me a link to add my laptop", { ...invite, from: "no-such-card" });
+  const ask = { action: "device-ability", value: { deviceId, ability: "work", on: false } };
+  await say(home, "stop the Mac mini taking work", { ...ask, from: "no-such-card" });
   expect(await operations(home)).toEqual([]);
-  await expect(home.page.locator("[data-device-link]")).toHaveCount(0);
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "true");
+  await home.page.keyboard.press("Escape");
 
-  await say(home, "make me a link to add my laptop", { ...invite, from: "turn" });
-  await expect(linkInTab(home.page)).toBeVisible({ timeout: 60_000 });
+  await say(home, "stop the Mac mini taking work", { ...ask, from: "turn" });
   await expect
     .poll(() => operations(home), { timeout: 60_000 })
     .toEqual([
-      expect.stringMatching(
-        /On your words \(“make me a link to add my laptop[^”]*”, from [^)]+\): opened /,
-      ),
+      expect.stringMatching(/On your words \(“stop the Mac mini taking work[^”]*”, from [^)]+\)/),
     ]);
+  await expect(await showSwitch(home, deviceId)).toHaveAttribute("aria-checked", "false");
 });
 
 test("a crewmate's report quoting the captain is refused, and the computer keeps its switch", async () => {

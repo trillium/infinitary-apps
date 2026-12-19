@@ -100,15 +100,14 @@ test("a typed 'allow it for this task' answers an integration approval card and 
   await typeInto(input, words);
   await input.press("Enter");
   await expect.poll(answer.outcome, { timeout: 30_000 }).toMatchObject({ state: "closed" });
-  expect(JSON.parse(answer.outcome().results[0] ?? "{}")).toMatchObject({
-    conflict: expect.stringContaining("redrawn"),
-    card: { id: card.id },
-  });
-  expect(JSON.parse(answer.outcome().results[1] ?? "{}")).toMatchObject({
-    action: "card-press",
-    onYourWords: true,
-    pressed: INTEGRATION_APPROVAL_WORDS.task,
-  });
+  // The model-facing result is clipped, so the card's answer is read as text, not JSON.
+  const stale = answer.outcome().results[0] ?? "";
+  expect(stale).toContain("redrawn");
+  expect(stale).toContain(card.id);
+  const pressed = answer.outcome().results[1] ?? "";
+  expect(pressed).toContain("card-press");
+  expect(pressed).toContain("onYourWords");
+  expect(pressed).toContain(INTEGRATION_APPROVAL_WORDS.task);
 
   // The held call ran with no click: the stub saw each add and change.
   await expect

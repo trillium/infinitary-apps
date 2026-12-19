@@ -81,6 +81,17 @@ export function hatsActive(view: HatsView = current): boolean {
   return view.settings.enabled && view.showing && !isWebViewPage();
 }
 
+/** Measures the hats now; the overlay registers it while hats show, so a spoken command names the words as they are. */
+let rescan: (() => void) | null = null;
+
+export function followRescan(measure: (() => void) | null): void {
+  rescan = measure;
+}
+
+export function rescanHats(): void {
+  rescan?.();
+}
+
 /** The text box that had focus when hat mode began: where `bring` writes. */
 let returnTo: HTMLTextAreaElement | HTMLInputElement | null = null;
 

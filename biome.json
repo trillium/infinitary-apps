@@ -16,7 +16,7 @@
       "!.claude",
       "!.lavish",
       "!src/core/runbooks/parts/map.js",
-      "!src/renderer/src/hats/engine",
+      "!src/renderer/src/cursorless",
       "!src/core/runbooks/parts/map.*.js",
       "!src/shared/glimmervoidLayout/vendor",
       "!tests/share-page/cards"
@@ -786,6 +786,7 @@
         "!tests/apt-next-mirror.test.ts",
         "!tests/rebuild.test.ts",
         "!tests/app-switch.test.ts",
+        "!tests/fleet-upgrade.test.ts",
         "!tests/app-hotfix.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",

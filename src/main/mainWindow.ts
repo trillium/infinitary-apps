@@ -1,14 +1,16 @@
 import { join } from "node:path";
+import type { HatsSettings } from "@shared/hats";
 import { MAC_WINDOW_BUTTONS } from "@shared/macWindowButtons";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { checksUpdates } from "@shared/update";
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, clipboard } from "electron";
 import { hostDesktop, hostPlatform } from "../core/platform";
 import { installAppMenu, resetAllKeysAfterAsking } from "./appMenu";
 import { followWindowMenu } from "./browserMenu";
+import { followCommandServerKey } from "./commandServer/commandServerDoor";
 import type { FrameMountRegistry } from "./frames/frameMounts";
-import { broadcast } from "./ipc";
+import { broadcast, onPush } from "./ipc";
 import { followWindowCommands, moveCommands, shellCommands } from "./keyboard";
 import type { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
@@ -19,6 +21,7 @@ import { assertSecurityBaseline, REQUIRED_WEB_PREFERENCES } from "./security/bas
 import { lockdownNavigation } from "./security/navigation";
 import type { RendererSourceOptions } from "./security/rendererSource";
 import type { Shell } from "./shell";
+import { windowRuns } from "./shellWindowRuns";
 import { showWhenReady } from "./showWhenReady";
 import { followWindowState } from "./windowControls";
 import { mainWindowMaterial, windowMaterialOptions } from "./windowMaterial";
@@ -113,6 +116,18 @@ function createMainWindow(start: MainWindowStart): BrowserWindow {
   if (desktop.windowControls === "app") followWindowState(win);
   followPresence(win);
   followWindowMenu(win);
+  followCommandServerKey(
+    win.webContents,
+    (ask) => windowRuns.ask(ask),
+    {
+      enabled: async () => (await shell.dispatch("inf:settings:hats:get", [])).enabled,
+      onChange: (listener) =>
+        onPush((channel, payload) => {
+          if (channel === "inf:settings:hats") listener((payload as HatsSettings).enabled);
+        }),
+    },
+    () => clipboard.readText(),
+  );
   const { panel: panelCommand, ...pageCommands } = shellCommands(win);
   followWindowCommands(
     win,

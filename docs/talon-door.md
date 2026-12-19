@@ -1,0 +1,78 @@
+# The Talon door
+
+Talon's command client can drive Cursorless in Infinitary's window, as it drives it in VS Code: it writes a request in a folder, presses a key, and the window runs the command on the hat a person sees.
+The door is part of Cursorless (`docs/hats.md`): while the Cursorless switch in Settings → Keyboard is off, the app makes no folder, the key is left alone and no engine loads.
+
+## The protocol
+
+The folder, the files and the key are the ones Pokey's command server and AndreasArvidsson's talon-rpc define, so Talon's own client works once it names the folder.
+
+| Part | What it is |
+| --- | --- |
+| Folder | `infinitary-command-server-<user id>` in the temp folder Python's `tempfile.gettempdir()` finds (`TMPDIR`, `TEMP`, `TMP`, then the system's). Talon names it by overriding `command_server_directory()` to `infinitary-command-server`. |
+| Request | `request.json`: `uuid`, `commandId`, `args`, `returnCommandOutput`, `waitForFinish`. A request file whose modified time is more than 3 seconds from now is answered with its uuid and the reason, and nothing runs. |
+| Key | F17 with Shift and Command (Control on Linux and Windows), pressed in the focused window. The window takes the key; no page hears it. |
+| Response | `response.json`: one line ending in a newline with `uuid`, `error` (null when it ran), `returnValue` and `warnings`. The file is made first, exclusively, so a response Talon has not read yet is never written over; a request that finds one waits up to 2 seconds for Talon to read it. |
+| Signal | `signals/prePhrase` in the folder: Talon's client touches it as a phrase begins. Its modified time is the signal's version (`engineHost.ts`). |
+
+`src/main/commandServer/commandServerIo.ts` owns the files and `commandServerDoor.ts` the key and the order of a request: the main process reads it, asks the focused main window's page, and writes what the page answers.
+The folder is made, for this user alone (mode 0700), when a window starts with the Cursorless switch on and whenever the switch turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
+A folder that another user, a link or the group could write in is refused: anyone who can write a request there can press the window's buttons.
+Presses are answered in turn, so a command spoken while a slow one runs waits for it and is then answered, never dropped.
+
+## What it answers
+
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers three ids, VS Code's own, so Talon's files need no change:
+
+- `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
+  A command's value comes back as `returnValue` when the request asks for it.
+- `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
+  Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
+- `cursorless.recomputeDecorations` measures the hats again.
+
+Any other id is refused by name.
+
+## The engine over the window
+
+`src/renderer/src/cursorless/` is Cursorless's own engine, `lib-engine`, `lib-common` and `lib-sentence-parser`, copied at the commit `README.md` there names.
+The window is a set of text editors (`src/renderer/src/hats/windowEditor.ts`) over the lines the hats scan reads (`docs/hats.md`, "What wears a hat"): the page's read-only text is one, and every text box is another over its whole value, so a message box with several lines, one line or nothing in it all work as VS Code's editors do.
+`windowIde.ts` is the IDE the engine runs in; it gives the engine each change a message box takes, so the cursor and selections follow the text, and the focused box is the active editor.
+The engine's own hat allocator is not used: the overlay places the hats a person sees and hands them to the engine before each command, so a spoken hat names the hat that is drawn.
+When hats are hidden the engine gets the lines with no hats.
+
+Selecting, copying, scrolling and following work on any text a hat names.
+Copying several targets joins them as VS Code does, so "carve air and bat" removes both and puts both on the clipboard.
+Following presses the link or button the word sits in as a person's press: a task key, a link or a card's button answers as it does to a click, and a button that is disabled or gone is refused in words.
+Edits work only in a message box (`data-composer-field`), through the box's own edit, so undo and the draft see them as typing; on anything else, or on text that moved, the command is refused in words.
+Paste inserts what the clipboard held when the request began; the main process reads the clipboard for a paste alone, sends it to the page only for that command, and refuses a clipboard longer than 100,000 characters in words.
+The page never reads the clipboard itself, and drops what it was sent when the command ends.
+A snippet inserts its text through Cursorless's own snippet parser: each placeholder shows its default, a choice its first option, the selected-text variable the words of the range it wraps, and the cursor goes to the first placeholder.
+Flash and highlight draw over the words they name; a highlight is measured again with each scan and as the page scrolls, and a line of the page that changed draws nothing, and the other lines still do, so it never sits on other words and a ticking line elsewhere does not remove it.
+The window has one selection, so "append", "append pre", "append post", a take of two targets, and "change", "pour", "drink" and a snippet inserted at two targets, named in a custom command too, are refused in words before any text changes.
+An edit leaves the cursor where it was, moved by the text around it, in the box the command began in, and a put-back selection reaches only that box.
+Actions that mean nothing on a window (break point, rename, git, fold) are refused in words by name.
+Tree-sitter is not loaded, so language scopes such as "function" and "class" find nothing; the scopes that read text alone, such as line, token, word and sentence, work.
+A command that asks for the phrase's hats (`usePrePhraseSnapshot`) names the hats the overlay had drawn when the phrase began: the last placement drawn at or before the moment Talon touched its signal, kept for 30 seconds beside newer ones.
+Every command of the phrase names them again as the window's text reads now: a hat in a message box moves with what was typed in the box since the phrase's last command and with each write the last command made, one write at a time, so a word between the two places of a move or a swap keeps its hat.
+It is dropped when a change reached its word or joined onto it: the hat stays only where the engine's tokenizer still finds a word at that place (typing "max" after "beta" makes another word).
+The window's text is measured again for every command, so words dictated a moment ago are there for a command that names no hat; "take that" and "follow that" reach text in a later phrase while it has not moved.
+A command whose word has moved or been relabelled since is refused in words, so a hat never presses or selects another word or button than the one it named.
+
+## A command that opens a box
+
+Cursorless's `executeCommand` action runs an id and then puts the old selection back.
+The id here is a window command's, run as command search runs it, so a command such as Annotate can open a box and focus it.
+A selection put back after that is left alone when the window command itself moved focus to a text box, a button, a card or a menu (`noteBoxOpened`), so focus stays where the command put it.
+An edit that focuses the message box it writes in is not such a command, and a selection put back when no box was opened returns the cursor to the box it was in, as Cursorless does in VS Code.
+
+## Pressing buttons
+
+A command that presses a button runs as a person's press of it does.
+The captain's answer for this feature is that every button may be pressed this way, merge buttons included, because a spoken command is the person's own voice.
+`infinitary-axi window run` (`docs/keyboard.md`, "From outside the window") runs a window command by its id and is unchanged; this door runs Cursorless commands by what a spoken hat names, and presses the control that holds the word.
+
+## Tests
+
+`src/main/commandServer/commandServerDoor.test.ts` holds the files: the 3-second age, the one-line response, the lock and the key.
+`tests/browser/cursorless-door.test.ts` runs the engine in a real page: taking a hat's word, refusing an edit on read-only text, change, chuck line, bring and carve in message boxes of one line, several lines and none, paste, following a button, the phrase's hats, flash, highlight, snippets, hiding hats, the cursor staying in a box a command opened and coming back to its box when none was opened, and highlights that outlive a change of text.
+`tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, a phrase over the real signal file after words were typed, the toggles, and a real window command, command search, that opens a box from the message.

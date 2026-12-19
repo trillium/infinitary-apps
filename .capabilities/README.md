@@ -76,12 +76,14 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
+| [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
+| [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
 
 ## How it was checked
 

@@ -88,7 +88,7 @@ export class WindowRuns {
   ) {}
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
-    const onBrowser = ask.kind !== "open" && ask.screen === "browser";
+    const onBrowser = (ask.kind === "run" || ask.kind === "list") && ask.screen === "browser";
     const browser = onBrowser ? this.options.browser?.() : undefined;
     // The core reads these words as a closed screen and answers in its own (`notReached`).
     if (onBrowser && !browser) return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));

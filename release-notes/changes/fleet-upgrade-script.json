@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fleet-upgrade-script",
+      "reason": "Internal: a script for this fork's own Macs that builds and switches the fork build on each of them (docs/rebuild.md, \"Upgrading the whole fleet\"); the app a person runs does not change."
+    }
+  ]
+}

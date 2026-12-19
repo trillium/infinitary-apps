@@ -158646,6 +158646,17 @@
               "closed"
             ]
           },
+          "value": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "warnings": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            }
+          },
           "press": {
             "type": "object",
             "properties": {
@@ -158667,7 +158678,40 @@
         "required": [
           "ran",
           "message"
-        ]
+        ],
+        "$defs": {
+          "__schema0": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "inf:command:op": {

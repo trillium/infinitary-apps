@@ -1,0 +1,208 @@
+import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
+import type { TokenHat } from "../cursorless/lib-common/index";
+import { UNKNOWN } from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import {
+  editorsOver,
+  hatsCarriedToNow,
+  hatsPastEdits,
+  latestPlacement,
+  placementAt,
+  textsOf,
+  windowIde,
+} from "../hats/hatAllocator";
+import { hatsActive, hatsView, rescanHats, toggleHats } from "../hats/hatsState";
+import { scanHatLines } from "../hats/hatTargets";
+import {
+  actionNameOf,
+  BoxEditor,
+  beginCommand,
+  editsOfCommand,
+  endCommand,
+} from "../hats/windowEditor";
+import type { CommandRunner } from "../hats/windowIde";
+import { isWebViewPage } from "../webView/webViewPage";
+import { cursorlessEngine, nameHats, setPrePhraseVersion } from "./engineHost";
+
+// i18n-exempt: the answers of a Talon command, read where Talon prints them
+const WORDS = {
+  off: CURSORLESS_OFF_WORDS,
+  webView: "Cursorless does not run in a browser's page",
+  unknown: (id: string) => `Infinitary does not answer ${id}`,
+  done: "Done",
+  noHats: "Infinitary had drawn no hats when you began speaking; say it again",
+};
+
+/**
+ * The commands of Talon's command client that Infinitary answers
+ * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
+ * run unchanged.
+ */
+export const COMMAND_SERVER_COMMANDS = [
+  "cursorless.command",
+  "cursorless.toggleDecorations",
+  "cursorless.recomputeDecorations",
+] as const;
+
+/** What the running request brings from outside the page. */
+export type RequestContext = {
+  /** What the clipboard held when the request began. */
+  clipboard: string;
+  /** The version of Talon's phrase-start signal, or null when its client sends none. */
+  prePhrase: string | null;
+};
+
+/**
+ * The phrase the engine holds hats for: Talon's signal, the placement drawn
+ * when it began (null when hats were hidden) and the hats as its last command
+ * left them. How many times the hats have been named is `versionsMade`; the
+ * engine reads each as a new snapshot.
+ */
+let phraseHeld: {
+  signal: string;
+  placement: ReturnType<typeof latestPlacement>;
+  /** The hats as the last command of the phrase left them, with the box texts they were carried to. */
+  carried: { hats: readonly TokenHat[]; texts: ReadonlyMap<string, string> } | null;
+} | null = null;
+/** The version the engine saw last; it takes a new snapshot of the named hats when this changes. */
+let versionSeen: string | null = null;
+let versionsMade = 0;
+
+function boxesNow(): BoxEditor[] {
+  return windowIde.visibleTextEditors.filter((editor) => editor instanceof BoxEditor);
+}
+
+/** After a command, the hats follow each write the command made, so the next command starts from the text it left. */
+function carryPastCommand(): void {
+  const held = phraseHeld?.carried;
+  if (!phraseHeld || !held) return;
+  const boxes = boxesNow();
+  phraseHeld.carried = {
+    hats: hatsPastEdits(held.hats, editsOfCommand()),
+    texts: textsOf(boxes),
+  };
+}
+
+/** The window's editors as they are now, over lines with no hats, which a command that names no hat reads. */
+function measureEditors(): void {
+  const scan = scanHatLines();
+  try {
+    const focused = document.activeElement?.getBoundingClientRect();
+    editorsOver(
+      scan.lines,
+      focused && focused.width > 0
+        ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
+        : { x: window.innerWidth / 2, y: window.innerHeight / 2 },
+    );
+  } finally {
+    scan.release();
+  }
+}
+
+/**
+ * The window's text as the engine will read it. The hats a phrase's command
+ * names are the ones the overlay had drawn when the phrase began: the last
+ * placement drawn at or before Talon's phrase-start signal, carried over what
+ * has been typed since, so a hat still names its own word. They are named
+ * again for each command, as a new snapshot, because the text may have changed
+ * since the last one. Any other command names the hats as they are now. Every
+ * command reads the window's text measured again now.
+ */
+async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promise<void> {
+  const phrase = wantsPhraseStart && signal !== null;
+  const view = hatsView();
+  let hats: readonly TokenHat[] = [];
+  if (phrase) {
+    if (phraseHeld?.signal !== signal) {
+      const placement = hatsActive(view) ? placementAt(Number(signal)) : null;
+      if (hatsActive(view) && !placement) throw new Error(WORDS.noHats);
+      phraseHeld = { signal, placement, carried: null };
+    }
+    measureEditors();
+    const { placement } = phraseHeld;
+    const boxes = boxesNow();
+    // Each command carries the hats over what changed since the one before it, never over the whole phrase at once.
+    const from = phraseHeld.carried ?? placement;
+    if (from) {
+      hats = hatsCarriedToNow(from, boxes);
+      phraseHeld.carried = { hats, texts: textsOf(boxes) };
+    }
+    // The engine keeps the hats it holds when it first sees a new version, so it sees it only after they are named.
+    setPrePhraseVersion(versionSeen);
+    await nameHats(hats.filter((hat) => hat.grapheme !== UNKNOWN));
+    versionsMade += 1;
+    versionSeen = `${signal}#${versionsMade}`;
+    setPrePhraseVersion(versionSeen);
+    return;
+  }
+  setPrePhraseVersion(versionSeen);
+  if (hatsActive(view)) {
+    // Hat mode freezes the hats a person is reading, so a spoken command names those.
+    if (view.taking === null) rescanHats();
+    const placement = latestPlacement();
+    if (placement) {
+      windowIde.setEditors(placement.editors);
+      await nameHats(placement.hats.filter((hat) => hat.grapheme !== UNKNOWN));
+      return;
+    }
+  }
+  // Hats hidden: scopes still work and a hat's name does not, as in VS Code.
+  measureEditors();
+  await nameHats([]);
+}
+
+/** Whether the command's first argument asks for the hats of the phrase's start. */
+function asksForPhraseStart(args: readonly unknown[]): boolean {
+  const [command] = args;
+  return (
+    typeof command === "object" &&
+    command !== null &&
+    (command as { usePrePhraseSnapshot?: unknown }).usePrePhraseSnapshot === true
+  );
+}
+
+/** One request of Talon's command client, run in this window. */
+export async function runCommandServerRequest(
+  commandId: string,
+  args: readonly unknown[],
+  runWindowCommand: CommandRunner,
+  context: RequestContext = { clipboard: "", prePhrase: null },
+): Promise<WindowRunResult> {
+  windowIde.setCommandRunner(runWindowCommand);
+  windowIde.setClipboard(context.clipboard);
+  if (!hatsView().settings.enabled) return { ran: false, message: WORDS.off };
+  if (isWebViewPage()) return { ran: false, message: WORDS.webView };
+  switch (commandId) {
+    case "cursorless.toggleDecorations": {
+      const [show] = args;
+      toggleHats(typeof show === "boolean" ? show : undefined);
+      return { ran: true, message: WORDS.done };
+    }
+    case "cursorless.recomputeDecorations":
+      rescanHats();
+      return { ran: true, message: WORDS.done };
+    case "cursorless.command": {
+      beginCommand(actionNameOf(args[0]));
+      try {
+        await placeNow(asksForPhraseStart(args), context.prePhrase);
+        const engine = await cursorlessEngine();
+        const value = await engine.commandApi.runCommandSafe(...args);
+        return {
+          ran: true,
+          message: WORDS.done,
+          ...(value === undefined ? {} : { value: JSON.parse(JSON.stringify(value)) }),
+        };
+      } catch (error) {
+        return {
+          ran: false,
+          message: String(error instanceof Error ? error.message : error).slice(0, 400),
+        };
+      } finally {
+        endCommand();
+        carryPastCommand();
+        windowIde.setClipboard("");
+      }
+    }
+    default:
+      return { ran: false, message: WORDS.unknown(commandId) };
+  }
+}

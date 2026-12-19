@@ -2187,8 +2187,9 @@ Set `INFINITARY_VOICE_HOLD_MS=60000` to check release after a minute of real cap
 ## The latency check
 
 `tests/e2e/latency.check.spec.ts` is INF-2078's latency measure, the one INF-1359 and INF-1361 run on their cards: the actual app on a record the captain's size (`tests/e2e/captainSizedRecord.ts`) with the freeze recorder on, six stand-in crewmates each writing a progress line a second (`tests/e2e/scenarios/writingCrew.ts`), while the captain types a question one key at a time and then scrolls the Tasks list with its landed work open.
-It is a perf check (`PERF_TAG`) that skips unless `INFINITARY_PERF_BUDGETS=1` on a Mac, so it runs on request: `journeys.yml` with `files` naming it and `perf` on, or `verify.yml` with `perf` on.
-Locally, run `pnpm build`, then `INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps` on a quiet Mac.
+It is a perf check (`PERF_TAG`) that skips unless `INFINITARY_PERF_BUDGETS=1` on a Mac.
+Its bar is set for a quiet Mac that draws on its own graphics card, so grade it on one by hand: run `pnpm build`, then `INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps`.
+A `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine: the request's Mac job runs on GitHub's three-processor `macos-15`, a virtual Mac that draws in software ("Drawing in software"), or in a compute Mac's place beside other jobs, so every measure it grades reads that runner rather than the app.
 It grades the plan's bar, each a soft hold (`graded` in `tests/e2e/perf.ts`), so one run reports every miss:
 
 - no main thread stall of 50 ms or more while typing or scrolling, read from the freeze recorder's record (`docs/freeze-recorder.md`);

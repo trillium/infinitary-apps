@@ -34,9 +34,12 @@ describe("TailnetName", () => {
   });
 
   it.each<[string, { name?: string; leadsTo?: string[] }]>([
-    ["no name is found", {}],
+    ["the lookup fails", {}],
     ["the name leads to another computer", { name: "desk.lan", leadsTo: ["192.168.1.12"] }],
-    ["the answer is the number again", { name: "100.101.102.103", leadsTo: ["100.101.102.103"] }],
+    [
+      "the resolver answers the number again",
+      { name: "100.101.102.103", leadsTo: ["100.101.102.103"] },
+    ],
   ])("keeps the numbers when %s", async (_why, answers) => {
     const { name } = setup(answers);
     await name.find(ADDRESS);
@@ -50,13 +53,36 @@ describe("TailnetName", () => {
     expect(asked).toEqual([]);
   });
 
-  it("finds a name that came later, when an old answer ran out", async () => {
-    const { answers, clock, name } = setup({});
+  it("looks again at the next ask after a lookup with no answer", async () => {
+    const { answers, name } = setup({});
     await name.find(ADDRESS);
     Object.assign(answers, { name: "desk.tail1234.ts.net", leadsTo: ["100.101.102.103"] });
-    clock.now += 11 * 60_000;
     expect(name.named(ADDRESS)).toBe(ADDRESS);
     await name.find(ADDRESS);
     expect(name.named(ADDRESS)).toBe("desk:47624");
   });
+
+  // A device opened again replaces its link, so numbers handed out after one bad lookup would end the link at the short name.
+  it.each([
+    ["fails", undefined],
+    ["answers the number", "100.101.102.103"],
+  ])(
+    "keeps the name it has when a later lookup %s, and takes a new one once found",
+    async (_how, answer) => {
+      const { answers, asked, clock, name } = setup({
+        name: "desk.tail1234.ts.net",
+        leadsTo: ["100.101.102.103"],
+      });
+      await name.find(ADDRESS);
+      answers.name = answer;
+      clock.now += 11 * 60_000;
+      expect(name.named(ADDRESS)).toBe("desk:47624");
+      await name.find(ADDRESS);
+      expect(asked).toHaveLength(2);
+      answers.name = "studio.tail1234.ts.net";
+      expect(name.named(ADDRESS)).toBe("desk:47624");
+      await name.find(ADDRESS);
+      expect(name.named(ADDRESS)).toBe("studio:47624");
+    },
+  );
 });

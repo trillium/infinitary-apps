@@ -18,4 +18,4 @@ The captain wanted to read the first mate's log more easily, in a browser, with 
 
 ## Where it lives
 
-src/core/logLinks, src/main/webView (webView.ts, start.ts), src/renderer/src/logPage, src/renderer/log.html, src/renderer/src/settings/LogLinksSection.tsx, src/shared/logLinks.ts, src/shared/logActions.ts, src/shared/openExternal.ts, src/main/webView/tailnetName.ts, src/shared/contract-changes/log-links.md, src/core/observe/gate.ts, src/core/helper/runAgent.ts (runLogFile), docs/web-view.md, docs/dev-observe.md
+src/core/logLinks, src/main/webView (webView.ts, start.ts, control.ts), src/renderer/src/logPage, src/renderer/log.html, src/renderer/src/settings/LogLinksSection.tsx, src/shared/logLinks.ts, src/shared/logActions.ts, src/shared/openExternal.ts, src/main/webView/tailnetName.ts, src/shared/contract-changes/log-links.md, src/core/observe/gate.ts, src/core/helper/runAgent.ts (runLogFile), docs/web-view.md, docs/dev-observe.md

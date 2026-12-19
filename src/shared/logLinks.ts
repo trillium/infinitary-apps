@@ -2,7 +2,8 @@ import { z } from "zod";
 
 /**
  * Log links (docs/web-view.md, "The log page"): one read-only grant per
- * device, made by the captain's press in Settings, Integrations, Log links.
+ * device, made by the captain's press in Settings, Integrations, Log links, or
+ * by the device's own browser when it swaps a one-time pass (`LogPasses`).
  * A view lists them and never carries a key.
  */
 

@@ -5339,7 +5339,7 @@
 "settingsLogLinksNone" = "Aún no hay enlaces de log.";
 "settingsLogLinksRead" = "Última lectura %1$@";
 "settingsLogLinksTitle" = "Enlaces de log";
-"settingsLogLinksWebViewOff" = "Activa la vista web en Configuración → General para crear un enlace de log.";
+"settingsLogLinksWebViewOff" = "Activa la vista web en Configuración → General para abrir el log o crear un enlace de log.";
 "settingsLogPageEmpty" = "Aún no hay nada que mostrar.";
 "settingsLogPageFilter" = "Filtro";
 "settingsLogPageKeys" = "Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente";
@@ -5351,7 +5351,7 @@
 "settingsLogPageKindTool" = "Herramienta";
 "settingsLogPageKindUser" = "Tú";
 "settingsLogPageLive" = "En vivo";
-"settingsLogPageNeedsLink" = "Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.";
+"settingsLogPageNeedsLink" = "Esta página necesita un enlace de log. Pídele a tu primer oficial que abra el log en este dispositivo, o crea un enlace en Infinitary, en Configuración → Integraciones → Enlaces de log.";
 "settingsLogPageNoConversation" = "No se pudo leer la conversación. Puede que esta versión no la ofrezca.";
 "settingsLogPageNoFile" = "Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.";
 "settingsLogPageOffline" = "Sin conexión";

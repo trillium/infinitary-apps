@@ -6137,7 +6137,7 @@
     <string name="settingsLogLinksNone">Noch keine Log-Links.</string>
     <string name="settingsLogLinksRead">Zuletzt gelesen %1$s</string>
     <string name="settingsLogLinksTitle">Log-Links</string>
-    <string name="settingsLogLinksWebViewOff">Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.</string>
+    <string name="settingsLogLinksWebViewOff">Schalte die Webansicht unter Einstellungen → Allgemein ein, um das Log zu öffnen oder einen Log-Link zu erstellen.</string>
     <string name="settingsLogPageEmpty">Noch nichts anzuzeigen.</string>
     <string name="settingsLogPageFilter">Filter</string>
     <string name="settingsLogPageKeys">Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste</string>
@@ -6149,7 +6149,7 @@
     <string name="settingsLogPageKindTool">Werkzeug</string>
     <string name="settingsLogPageKindUser">Du</string>
     <string name="settingsLogPageLive">Live</string>
-    <string name="settingsLogPageNeedsLink">Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.</string>
+    <string name="settingsLogPageNeedsLink">Diese Seite braucht einen Log-Link. Bitte deinen ersten Offizier, das Log auf diesem Gerät zu öffnen, oder erstelle einen Link in Infinitary unter Einstellungen → Integrationen → Log-Links.</string>
     <string name="settingsLogPageNoConversation">Die Unterhaltung konnte nicht gelesen werden. Diese Version bietet sie möglicherweise nicht an.</string>
     <string name="settingsLogPageNoFile">Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.</string>
     <string name="settingsLogPageOffline">Offline</string>

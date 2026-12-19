@@ -129,6 +129,11 @@ test("words open the log in the browser of the computer they came from, one pres
     expect(await opened(home)).toEqual([]);
     await expectNoCard(studio.page, CARD);
 
+    // A browser with no link and no pass is told to ask, before any link made by hand.
+    const unlinked = await freshPage();
+    await unlinked.goto(`http://127.0.0.1:${port}/log`);
+    await expect(unlinked.locator("#log-message")).toHaveText(m.settingsLogPageNeedsLink());
+
     // Its own later visit needs nothing in the address, and the pass opens nothing for anyone else.
     await log.goto(`http://127.0.0.1:${port}/log`);
     await expect(log.locator("#log-live")).toHaveAttribute("data-state", "on");
@@ -144,13 +149,27 @@ test("words open the log in the browser of the computer they came from, one pres
       const dir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
       await log.screenshot({ path: join(dir, "log-opened-on-words.png") });
       await stranger.screenshot({ path: join(dir, "log-pass-used.png") });
+      await unlinked.screenshot({ path: join(dir, "log-needs-link.png") });
     }
+  });
+
+  await test.step("words typed at home that name the MacBook open the log there again, whose new link replaces its first", async () => {
+    await say(home, "open your log on the MacBook", {
+      action: "open-log",
+      value: { on: "macbook" },
+      from: "turn",
+    });
+    await expect.poll(() => opened(studio), { timeout: 60_000 }).toHaveLength(2);
+    await openIn("MacBook", (await opened(studio))[1] ?? "");
+    await answered(home, "open your log on the MacBook");
+    expect(await opened(home)).toEqual([]);
+    await expect.poll(() => links(home)).toEqual([{ name: "MacBook", read: true }]);
   });
 
   await test.step("with no words cited a card goes up, and pressing it opens the log on the device that pressed", async () => {
     await say(studio, "put the log where I can press it", { action: "open-log", value: {} });
     await answered(home, "put the log where I can press it");
-    expect(await opened(studio)).toHaveLength(1);
+    expect(await opened(studio)).toHaveLength(2);
     await showCard(home.page, CARD);
     await expect(cardBody(home.page, CARD).getByText("read-only link")).toBeVisible();
     if (process.env.INFINITARY_TASK_EVIDENCE_DIR) {
@@ -163,7 +182,7 @@ test("words open the log in the browser of the computer they came from, one pres
     await focusOn(press);
     await pressKey(press, "Enter");
     await expect.poll(() => opened(home), { timeout: 30_000 }).toHaveLength(1);
-    expect(await opened(studio)).toHaveLength(1);
+    expect(await opened(studio)).toHaveLength(2);
     await openIn("Desk", (await opened(home))[0] ?? "");
     await expect
       .poll(() => links(home))
@@ -178,7 +197,7 @@ test("words open the log in the browser of the computer they came from, one pres
     await home.page.evaluate(() => window.infinitary.webView.set(false));
     await say(studio, "open your log once more", { action: "open-log", value: {}, from: "turn" });
     await answered(home, "open your log once more");
-    expect(await opened(studio)).toHaveLength(1);
+    expect(await opened(studio)).toHaveLength(2);
     expect(await links(home)).toHaveLength(2);
     await expectNoCard(studio.page, CARD);
   });

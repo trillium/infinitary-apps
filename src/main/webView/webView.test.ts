@@ -698,7 +698,8 @@ describe("the log page", () => {
   async function withLinks() {
     const dataDir = scratchDir("log-page-");
     const links = new LogLinkStore(dataDir);
-    const passes = new LogPasses({ links, page: () => "desk:47624" });
+    const clock = { now: 0 };
+    const passes = new LogPasses({ links, page: () => "desk:47624", now: () => clock.now });
     const file = join(dataDir, "run.log");
     writeFileSync(
       file,
@@ -727,7 +728,7 @@ describe("the log page", () => {
       },
     );
     writeFileSync(join(served.dir, "log.html"), "<p>log page</p>");
-    return { ...served, links, passes, asked, base: `http://${served.web.addresses[0]}` };
+    return { ...served, links, passes, clock, asked, base: `http://${served.web.addresses[0]}` };
   }
 
   const bearer = (key: string) => ({ headers: { authorization: `Bearer ${key}` } });
@@ -752,6 +753,15 @@ describe("the log page", () => {
     expect((await fetch(`${base}/log/api/conversation`, bearer(pass))).status).toBe(401);
     expect((await opened({ method: "POST", ...bearer(pass) })).status).toBe(401);
     expect(links.view().links).toHaveLength(1);
+  });
+
+  it("answers a pass older than 5 minutes like no pass, and makes no link", async () => {
+    const { base, clock, links, passes } = await withLinks();
+    const pass = passes.make({ name: "MacBook" })?.address.split("#open=")[1] ?? "";
+    clock.now += 5 * 60_000;
+    const answer = await fetch(`${base}/log/api/open`, { method: "POST", ...bearer(pass) });
+    expect(answer.status).toBe(401);
+    expect(links.view().links).toEqual([]);
   });
 
   it("serves its static page to anyone, and nothing of the log", async () => {

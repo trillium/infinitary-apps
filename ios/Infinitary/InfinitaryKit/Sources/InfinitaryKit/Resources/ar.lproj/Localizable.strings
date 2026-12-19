@@ -5339,7 +5339,7 @@
 "settingsLogLinksNone" = "لا توجد روابط سجل التشغيل بعد.";
 "settingsLogLinksRead" = "آخر قراءة %1$@";
 "settingsLogLinksTitle" = "روابط سجل التشغيل";
-"settingsLogLinksWebViewOff" = "فعّل عرض الويب في الإعدادات ← عام لإنشاء رابط سجل التشغيل.";
+"settingsLogLinksWebViewOff" = "فعّل عرض الويب في الإعدادات ← عام لفتح سجل التشغيل أو إنشاء رابط له.";
 "settingsLogPageEmpty" = "لا شيء لعرضه بعد.";
 "settingsLogPageFilter" = "تصفية";
 "settingsLogPageKeys" = "المفاتيح: 1 المحادثة، 2 سجل التشغيل المضيف، / تصفية، End الأحدث";
@@ -5351,7 +5351,7 @@
 "settingsLogPageKindTool" = "أداة";
 "settingsLogPageKindUser" = "أنت";
 "settingsLogPageLive" = "مباشر";
-"settingsLogPageNeedsLink" = "تحتاج هذه الصفحة إلى رابط سجل التشغيل. أنشئ واحدًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل، ثم افتحه هنا.";
+"settingsLogPageNeedsLink" = "تحتاج هذه الصفحة إلى رابط سجل التشغيل. اطلب من نائب القبطان فتح سجل التشغيل على هذا الجهاز، أو أنشئ رابطًا في Infinitary من الإعدادات ← التكاملات ← روابط سجل التشغيل.";
 "settingsLogPageNoConversation" = "تعذّرت قراءة المحادثة. ربما لا يوفّرها هذا الإصدار.";
 "settingsLogPageNoFile" = "هذا التشغيل لا يكتب ملف سجل. يذهب خرجه إلى الطرفية التي بدأته أو إلى سجل خدمة النظام.";
 "settingsLogPageOffline" = "غير متصل";

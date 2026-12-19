@@ -5339,7 +5339,7 @@
 "settingsLogLinksNone" = "Noch keine Log-Links.";
 "settingsLogLinksRead" = "Zuletzt gelesen %1$@";
 "settingsLogLinksTitle" = "Log-Links";
-"settingsLogLinksWebViewOff" = "Schalte die Webansicht unter Einstellungen → Allgemein ein, um einen Log-Link zu erstellen.";
+"settingsLogLinksWebViewOff" = "Schalte die Webansicht unter Einstellungen → Allgemein ein, um das Log zu öffnen oder einen Log-Link zu erstellen.";
 "settingsLogPageEmpty" = "Noch nichts anzuzeigen.";
 "settingsLogPageFilter" = "Filter";
 "settingsLogPageKeys" = "Tasten: 1 Unterhaltung, 2 Host-Log, / Filter, End neueste";
@@ -5351,7 +5351,7 @@
 "settingsLogPageKindTool" = "Werkzeug";
 "settingsLogPageKindUser" = "Du";
 "settingsLogPageLive" = "Live";
-"settingsLogPageNeedsLink" = "Diese Seite braucht einen Log-Link. Erstelle einen in Infinitary unter Einstellungen → Integrationen → Log-Links und öffne ihn hier.";
+"settingsLogPageNeedsLink" = "Diese Seite braucht einen Log-Link. Bitte deinen ersten Offizier, das Log auf diesem Gerät zu öffnen, oder erstelle einen Link in Infinitary unter Einstellungen → Integrationen → Log-Links.";
 "settingsLogPageNoConversation" = "Die Unterhaltung konnte nicht gelesen werden. Diese Version bietet sie möglicherweise nicht an.";
 "settingsLogPageNoFile" = "Dieser Lauf schreibt keine Log-Datei. Seine Ausgabe geht ans Terminal, das ihn gestartet hat, oder ins Dienst-Log des Systems.";
 "settingsLogPageOffline" = "Offline";

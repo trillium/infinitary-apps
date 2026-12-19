@@ -5339,7 +5339,7 @@
 "settingsLogLinksNone" = "Aucun lien de journal pour l'instant.";
 "settingsLogLinksRead" = "Dernière lecture %1$@";
 "settingsLogLinksTitle" = "Liens de journal";
-"settingsLogLinksWebViewOff" = "Activez la vue web dans Réglages → Général pour créer un lien de journal.";
+"settingsLogLinksWebViewOff" = "Activez la vue web dans Réglages → Général pour ouvrir le journal ou créer un lien de journal.";
 "settingsLogPageEmpty" = "Rien à afficher pour l'instant.";
 "settingsLogPageFilter" = "Filtre";
 "settingsLogPageKeys" = "Touches : 1 conversation, 2 journal de l'hôte, / filtre, End le plus récent";
@@ -5351,7 +5351,7 @@
 "settingsLogPageKindTool" = "Outil";
 "settingsLogPageKindUser" = "Vous";
 "settingsLogPageLive" = "En direct";
-"settingsLogPageNeedsLink" = "Cette page a besoin d'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.";
+"settingsLogPageNeedsLink" = "Cette page a besoin d'un lien de journal. Demandez à votre second d'ouvrir le journal sur cet appareil, ou créez un lien dans Infinitary, sous Réglages → Intégrations → Liens de journal.";
 "settingsLogPageNoConversation" = "La conversation n'a pas pu être lue. Cette version ne la propose peut-être pas.";
 "settingsLogPageNoFile" = "Cette exécution n'écrit aucun fichier de journal. Sa sortie va au terminal qui l'a lancée ou au journal de service du système.";
 "settingsLogPageOffline" = "Hors ligne";

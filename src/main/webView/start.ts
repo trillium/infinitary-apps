@@ -14,6 +14,7 @@ import type { Shell } from "../shell";
 import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
 import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
+import { TailnetName } from "./tailnetName";
 import {
   startWebView,
   type WebView,
@@ -124,6 +125,7 @@ export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
     file: join(options.dataDir, "web-view.json"),
     launchSetting: webViewAsked(asked) ? asked : undefined,
     start: (setting) => begin(options, setting),
+    tailnetName: new TailnetName(),
     log: (line) => console.info(`[infinitary] ${line}`),
   });
 }

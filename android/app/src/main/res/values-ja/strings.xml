@@ -5938,7 +5938,7 @@
     <string name="settingsLogLinksNone">ログリンクはまだありません。</string>
     <string name="settingsLogLinksRead">最終読み取り %1$s</string>
     <string name="settingsLogLinksTitle">ログリンク</string>
-    <string name="settingsLogLinksWebViewOff">ログリンクを作成するには、設定 → 一般で Webビュー をオンにしてください。</string>
+    <string name="settingsLogLinksWebViewOff">ログを開いたりログリンクを作成したりするには、設定 → 一般で Webビュー をオンにしてください。</string>
     <string name="settingsLogPageEmpty">表示できるものはまだありません。</string>
     <string name="settingsLogPageFilter">フィルタ</string>
     <string name="settingsLogPageKeys">キー: 1 会話、2 ホストログ、/ フィルタ、End 最新</string>
@@ -5950,7 +5950,7 @@
     <string name="settingsLogPageKindTool">ツール</string>
     <string name="settingsLogPageKindUser">あなた</string>
     <string name="settingsLogPageLive">最新</string>
-    <string name="settingsLogPageNeedsLink">このページにはログリンクが必要です。Infinitary の設定 → 連携 → ログリンクで作成し、ここで開いてください。</string>
+    <string name="settingsLogPageNeedsLink">このページにはログリンクが必要です。このデバイスでログを開くよう一等航海士に頼むか、Infinitary の設定 → 連携 → ログリンクでリンクを作成してください。</string>
     <string name="settingsLogPageNoConversation">会話を読み取れませんでした。このビルドでは提供されていない可能性があります。</string>
     <string name="settingsLogPageNoFile">この実行はログファイルを書き込みません。出力は起動したターミナル、またはシステムのサービスログに出ます。</string>
     <string name="settingsLogPageOffline">オフライン</string>

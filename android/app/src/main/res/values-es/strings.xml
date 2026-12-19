@@ -6336,7 +6336,7 @@
     <string name="settingsLogLinksNone">Aún no hay enlaces de log.</string>
     <string name="settingsLogLinksRead">Última lectura %1$s</string>
     <string name="settingsLogLinksTitle">Enlaces de log</string>
-    <string name="settingsLogLinksWebViewOff">Activa la vista web en Configuración → General para crear un enlace de log.</string>
+    <string name="settingsLogLinksWebViewOff">Activa la vista web en Configuración → General para abrir el log o crear un enlace de log.</string>
     <string name="settingsLogPageEmpty">Aún no hay nada que mostrar.</string>
     <string name="settingsLogPageFilter">Filtro</string>
     <string name="settingsLogPageKeys">Teclas: 1 conversación, 2 log del equipo, / filtro, End lo más reciente</string>
@@ -6348,7 +6348,7 @@
     <string name="settingsLogPageKindTool">Herramienta</string>
     <string name="settingsLogPageKindUser">Tú</string>
     <string name="settingsLogPageLive">En vivo</string>
-    <string name="settingsLogPageNeedsLink">Esta página necesita un enlace de log. Crea uno en Infinitary, en Configuración → Integraciones → Enlaces de log, y ábrelo aquí.</string>
+    <string name="settingsLogPageNeedsLink">Esta página necesita un enlace de log. Pídele a tu primer oficial que abra el log en este dispositivo, o crea un enlace en Infinitary, en Configuración → Integraciones → Enlaces de log.</string>
     <string name="settingsLogPageNoConversation">No se pudo leer la conversación. Puede que esta versión no la ofrezca.</string>
     <string name="settingsLogPageNoFile">Esta ejecución no escribe un archivo de log. Su salida va a la terminal que la inició o al log de servicio del sistema.</string>
     <string name="settingsLogPageOffline">Sin conexión</string>

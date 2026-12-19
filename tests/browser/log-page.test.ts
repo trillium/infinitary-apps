@@ -143,6 +143,23 @@ describe("the log page", () => {
     expect(asked).toHaveLength(1);
   });
 
+  // The captain refused making links by hand, so a device with none is first told to ask.
+  it("tells a device with no link to ask for the log first, and asks the server nothing", async () => {
+    const asked: string[] = [];
+    start({
+      storage: store(),
+      fetch: async (url) => {
+        asked.push(url);
+        return respond(401);
+      },
+    });
+    await settle();
+    const message = document.querySelector<HTMLElement>("#log-message");
+    expect(message?.hidden).toBe(false);
+    expect(message?.textContent).toContain("Ask your first mate to open the log on this device");
+    expect(asked).toEqual([]);
+  });
+
   it("leaves the rows alone when a poll brings nothing new, and adds what is new", async () => {
     let count = 2;
     start({

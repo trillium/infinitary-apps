@@ -168,14 +168,14 @@ It answers `401` without the token, and sets no CORS header, so a page of anothe
 
 ## The log page
 
-`/log` on the same listener shows the first mate's conversation and the host log to a device the person has made a log link for, so the fork's own log reads in a browser (`docs/dev-observe.md`).
+`/log` on the same listener shows the first mate's conversation and the host log to a device whose browser holds a log link, so the fork's own log reads in a browser (`docs/dev-observe.md`).
 It answers only while the web view is on, behind the same peer, Host and Origin checks as every other route.
 The page and its reads take `GET` only, and the swap of a pass `POST` only (`405` otherwise).
 
 - **The link.**
   Settings, Integrations, Log links lists each device with when its link was made and last read, and **End link**; **New log link** names a device (40 characters at most) and copies `http://<computer>:<port>/log#key=<key>` once.
   The computer that keeps the links builds the whole address from its own web view (`HostCapabilities.webViewPage`, `changeLogLinks`), so a link made from any window, a paired view or a home window showing another kept first mate opens on the computer that holds it; with that web view off the section says so and makes no link.
-  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
+  `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times, the id of the paired device whose browser took it from a pass, and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
   A link copied by hand comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
 - **Opened for the person.**
   Nobody has to make or copy a link: asked in the person's own words, the first mate's `open-log` (`src/shared/logActions.ts`) opens the log in the browser of the computer they name, or of the one they spoke from, and that browser takes a link of its own.
@@ -191,6 +191,7 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
   - The pass and the key are in no card, tool answer, Activity line or saved operation.
 - **Its name.**
   A browser keeps the key for one address, so the address handed out, by hand or with a pass, names the computer as a person types it: the short name MagicDNS gives its tailnet address, once a lookup shows that name leads back to it (`TailnetName`, `src/main/webView/tailnetName.ts`), else the address in numbers.
+  The name is looked up as the web view starts to listen, so the first address handed out carries it, and a later lookup with no answer keeps the name already found.
 - **The page.**
   `/log` is a static page (`src/renderer/src/logPage`, built as `log.html`) with Conversation and Host log tabs, a filter, the newest line at the bottom and a Live dot; keys `1`, `2`, `/` and `End`.
   It keeps the key in that browser's local storage, removes it from the address bar and sends it only as `Authorization: Bearer <key>`; a `401` makes it forget the key.

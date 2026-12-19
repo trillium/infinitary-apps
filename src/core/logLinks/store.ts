@@ -36,8 +36,9 @@ function digestOf(key: string): Buffer {
 /**
  * The one writer of `log-links.json` in the data folder (docs/web-view.md,
  * "The log page"). A link keeps only the SHA-256 digest of its key, so the
- * file cannot open the page; the key leaves `make` once, to the press that
- * asked, and is never stored, logged or listed.
+ * file cannot open the page; the key leaves `make` once, to the press in
+ * Settings that asked or the page that swapped a pass, and is never stored,
+ * logged or listed.
  */
 export class LogLinkStore {
   private links: SavedLink[];

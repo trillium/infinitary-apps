@@ -6336,7 +6336,7 @@
     <string name="settingsLogLinksNone">Aucun lien de journal pour l\'instant.</string>
     <string name="settingsLogLinksRead">Dernière lecture %1$s</string>
     <string name="settingsLogLinksTitle">Liens de journal</string>
-    <string name="settingsLogLinksWebViewOff">Activez la vue web dans Réglages → Général pour créer un lien de journal.</string>
+    <string name="settingsLogLinksWebViewOff">Activez la vue web dans Réglages → Général pour ouvrir le journal ou créer un lien de journal.</string>
     <string name="settingsLogPageEmpty">Rien à afficher pour l\'instant.</string>
     <string name="settingsLogPageFilter">Filtre</string>
     <string name="settingsLogPageKeys">Touches : 1 conversation, 2 journal de l\'hôte, / filtre, End le plus récent</string>
@@ -6348,7 +6348,7 @@
     <string name="settingsLogPageKindTool">Outil</string>
     <string name="settingsLogPageKindUser">Vous</string>
     <string name="settingsLogPageLive">En direct</string>
-    <string name="settingsLogPageNeedsLink">Cette page a besoin d\'un lien de journal. Créez-en un dans Infinitary, sous Réglages → Intégrations → Liens de journal, puis ouvrez-le ici.</string>
+    <string name="settingsLogPageNeedsLink">Cette page a besoin d\'un lien de journal. Demandez à votre second d\'ouvrir le journal sur cet appareil, ou créez un lien dans Infinitary, sous Réglages → Intégrations → Liens de journal.</string>
     <string name="settingsLogPageNoConversation">La conversation n\'a pas pu être lue. Cette version ne la propose peut-être pas.</string>
     <string name="settingsLogPageNoFile">Cette exécution n\'écrit aucun fichier de journal. Sa sortie va au terminal qui l\'a lancée ou au journal de service du système.</string>
     <string name="settingsLogPageOffline">Hors ligne</string>

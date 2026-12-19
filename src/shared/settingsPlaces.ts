@@ -317,6 +317,13 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
+  // A computer that controls the home draws it too, but only once that home's build has the switch.
+  {
+    section: "general",
+    item: "words-act-like-clicks",
+    title: m.settingsGeneralWordsAct,
+    drawnOn: "home",
+  },
 ];
 
 /** The place a section and row name, if the list holds it. */

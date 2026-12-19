@@ -29,3 +29,5 @@ Upstream main a5f3b9c006 and release v0.8.19 have tiers `asked`, `own-words`, `h
 ## For the merge
 
 Keep. Upstream reads who asked at each action (`authority()` on the first mate's tools) rather than once for the turn; `citedWordsForAct` takes that reading, and only what the citation itself needs (`throughs`, `askId`, `place`, `servedPlace`, `seq`) stays on the turn. In `actionRefusal` keep upstream's tiers and the fork's `actor.words` branch; a line upstream adds as `hands` or `yours` takes words with no further edit unless it is a credential, link or key (add it to `WORDS_ARRIVAL_ONLY`) or a consent only the click gives (`WORDS_STAY_YOURS`).
+
+The General row `words-act-like-clicks` has its place in `src/shared/settingsPlaces.ts`, which upstream's tests/settings-place-coverage.test.ts asks of every Settings row.

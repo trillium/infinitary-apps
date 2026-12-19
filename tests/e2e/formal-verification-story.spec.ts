@@ -9,6 +9,7 @@ import { TIERED_STORY_HEADINGS } from "../../src/shared/cardHeadings";
 import { scratchDir } from "../helpers/scratchDirs";
 import { baseEnv } from "../helpers/standInGh";
 import { cardBody, cardBodyIn } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { FIX_KIND_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -188,6 +189,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a change with no rule", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_NO_RULE_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       // The pager pages once through the cards up now; this one joins when its crewmate shows it.
       await expect(() => showCard(page, FORMAL_NO_RULE_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FORMAL_NO_RULE_TITLE);
@@ -208,6 +210,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a fix whose story says nothing while the runbook asks", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_ASKED_MARKER} ${FIX_KIND_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       // The pager pages once through the cards up now; this one joins when its crewmate shows it.
       await expect(() => showCard(page, FORMAL_ASKED_TITLE)).toPass({ timeout: 60_000 });
       await expect(shownCard(page, FORMAL_ASKED_TITLE)).toBeVisible({ timeout: 60_000 });
@@ -220,6 +223,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a rule card in another language", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_WORDED_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await expect(() => showCard(page, FORMAL_WORDED_TITLE)).toPass({ timeout: 60_000 });
       await expect(shownCard(page, FORMAL_WORDED_TITLE)).toBeVisible({ timeout: 60_000 });
       // A change of language draws the window again with the shown card kept.
@@ -255,6 +259,7 @@ test("a merge card names the rule formal verification checked, or why there was 
       );
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FORMAL_COPY_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await expect(() => showCard(page, FORMAL_COPY_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FORMAL_COPY_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });
@@ -283,6 +288,7 @@ test("a merge card names the rule formal verification checked, or why there was 
     await test.step("a section the crewmate writes itself", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} meterlab ${FREE_SECTION_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await expect(() => showCard(page, FREE_SECTION_TITLE)).toPass({ timeout: 60_000 });
       const card = shownCard(page, FREE_SECTION_TITLE);
       await expect(card).toBeVisible({ timeout: 60_000 });

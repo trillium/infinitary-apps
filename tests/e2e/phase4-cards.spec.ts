@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { DEFAULT_WORKSPACE_WORD, MERGE_WORDS, RIGOR_WORDS } from "../../src/shared/vocabulary";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_LABEL } from "./mockModels";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -88,6 +89,7 @@ test("an entity-escaped body is refused by name and the raw-tag retry renders as
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${ESCAPED_CARD_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(pager(page, before + 1)).toBeVisible({ timeout: 30_000 });
   await showCard(page, MOCK_ESCAPED_CARD_TITLE);
   const frame = cardBody(page, MOCK_ESCAPED_CARD_TITLE);

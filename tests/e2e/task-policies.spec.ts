@@ -16,6 +16,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedArgs, ScriptedCall } from "../helpers/scriptedCalls";
 import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, seedRepo, startGitHubStub } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_CLOSING_SENTENCES, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -122,6 +123,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
       `Use pull requests, merge on your own, and use Careful for ${task.key}.`,
       { task: task.key, delivery: "direct-pr", autonomy: "on", rigor: "reviewed" },
     );
+    await leaveConversation(app.page);
     expect(changed.results[0]).not.toContain("Refused");
     await expect.poll(detail).toMatchObject({
       status: "open",
@@ -157,6 +159,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
       task: task.key,
       delivery: "local-only",
     });
+    await leaveConversation(app.page);
     await expect.poll(detail).toMatchObject({
       policies: {
         rigor: { value: "reviewed", requested: "reviewed" },
@@ -170,6 +173,7 @@ test("keyboard requests change queued policies, show their sources and Activity,
       autonomy: "project",
       rigor: "project",
     });
+    await leaveConversation(app.page);
     await expect.poll(detail).toMatchObject({
       status: "open",
       policies: {

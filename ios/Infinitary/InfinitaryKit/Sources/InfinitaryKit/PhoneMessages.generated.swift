@@ -3351,6 +3351,7 @@ public enum PhoneMessages {
     public static func `panelChangeReleasePage`() -> String { PhoneWords.format("panelChangeReleasePage", []) }
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
     public static func `panelChangeRunbookCopy`() -> String { PhoneWords.format("panelChangeRunbookCopy", []) }
+    public static func `panelChangeSendOpensConversation`() -> String { PhoneWords.format("panelChangeSendOpensConversation", []) }
     public static func `panelChangeShowInDock`() -> String { PhoneWords.format("panelChangeShowInDock", []) }
     public static func `panelChangeShowWhatsNew`() -> String { PhoneWords.format("panelChangeShowWhatsNew", []) }
     public static func `panelChangeSideBySideViews`() -> String { PhoneWords.format("panelChangeSideBySideViews", []) }
@@ -5032,6 +5033,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceNewOpensCards`() -> String { PhoneWords.format("settingsAppearanceNewOpensCards", []) }
     public static func `settingsAppearanceNewOpensCardsDescription`() -> String { PhoneWords.format("settingsAppearanceNewOpensCardsDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
+    public static func `settingsAppearanceSendOpensConversation`() -> String { PhoneWords.format("settingsAppearanceSendOpensConversation", []) }
+    public static func `settingsAppearanceSendOpensConversationDescription`() -> String { PhoneWords.format("settingsAppearanceSendOpensConversationDescription", []) }
     public static func `settingsAppearanceSideBySide`() -> String { PhoneWords.format("settingsAppearanceSideBySide", []) }
     public static func `settingsAppearanceSideBySideDescription`() -> String { PhoneWords.format("settingsAppearanceSideBySideDescription", []) }
     public static func `settingsAppearanceSize`() -> String { PhoneWords.format("settingsAppearanceSize", []) }
@@ -12052,6 +12055,7 @@ extension PhoneWords {
         "panelChangeReleasePage": [],
         "panelChangeRunbook": [],
         "panelChangeRunbookCopy": [],
+        "panelChangeSendOpensConversation": [],
         "panelChangeShowInDock": [],
         "panelChangeShowWhatsNew": [],
         "panelChangeSideBySideViews": [],
@@ -13733,6 +13737,8 @@ extension PhoneWords {
         "settingsAppearanceNewOpensCards": [],
         "settingsAppearanceNewOpensCardsDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],
+        "settingsAppearanceSendOpensConversation": [],
+        "settingsAppearanceSendOpensConversationDescription": [],
         "settingsAppearanceSideBySide": [],
         "settingsAppearanceSideBySideDescription": [],
         "settingsAppearanceSize": [],

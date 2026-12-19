@@ -4,6 +4,7 @@ import { CONTRIBUTION_WORDS } from "../../src/shared/contributions";
 import { MERGE_WORDS } from "../../src/shared/vocabulary";
 import { startContributionWorld } from "./contributionWorld";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { SPAWN_PROMPT_MARKER, STEER_PROMPT_MARKER } from "./mockProvider";
 import { openProject } from "./projects";
 import { promptInput } from "./prompt";
@@ -68,6 +69,7 @@ test("a contribution asks once for its fork, publishes text upstream and waits w
     world.forge.base.mergeByHand(number);
     await prompt.fill(`${STEER_PROMPT_MARKER} ${CONTRIBUTION_TASK}: ${READ_CONTRIBUTION_STATUS}`);
     await prompt.press("Enter");
+    await leaveConversation(page);
     await expect(
       cardBody(page, CONTRIBUTION_TITLE).getByText(CONTRIBUTION_WORDS.merged, { exact: true }),
     ).toBeVisible({ timeout: 60_000 });

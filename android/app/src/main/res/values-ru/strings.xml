@@ -3954,6 +3954,7 @@
     <string name="panelChangeReleasePage">Открыть страницу выпуска версии</string>
     <string name="panelChangeRunbook">Какие руководства включены</string>
     <string name="panelChangeRunbookCopy">Сделать свою копию руководства</string>
+    <string name="panelChangeSendOpensConversation">Открывать разговор при отправке сообщения</string>
     <string name="panelChangeShowInDock">Показывать в Dock</string>
     <string name="panelChangeShowWhatsNew">Показывать, что нового</string>
     <string name="panelChangeSideBySideViews">Показывать виды рядом в широких окнах</string>
@@ -6040,6 +6041,8 @@
     <string name="settingsAppearanceNewOpensCards">Открывать новые карточки по их числу</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.</string>
     <string name="settingsAppearanceOwnLook">Задано только для одного компьютера: %2$s. У компьютера %1$s своё оформление.</string>
+    <string name="settingsAppearanceSendOpensConversation">Открывать разговор при отправке сообщения</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.</string>
     <string name="settingsAppearanceSideBySide">Показывать виды рядом в широких окнах</string>
     <string name="settingsAppearanceSideBySideDescription">В широком окне список, карточка и разговор показываются колонками.</string>
     <string name="settingsAppearanceSize">Размер</string>

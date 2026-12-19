@@ -78,6 +78,8 @@
   "settingsAppearanceNewOpensCards": "從新卡片數打開新卡片",
   "settingsAppearanceNewOpensCardsDescription": "在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。",
   "settingsAppearanceOwnLook": "只在 {place} 上設定。{computer} 保留自己的設定。",
+  "settingsAppearanceSendOpensConversation": "送出訊息時打開對話",
+  "settingsAppearanceSendOpensConversationDescription": "從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。",
   "settingsAppearanceSideBySide": "在寬視窗中並排顯示檢視",
   "settingsAppearanceSideBySideDescription": "在寬視窗中，清單、卡片和對話會以欄的形式並排顯示。",
   "settingsAppearanceSize": "大小",

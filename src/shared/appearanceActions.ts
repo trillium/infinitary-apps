@@ -22,6 +22,7 @@ import {
   crewLabelsValue,
   crewModelNamesValue,
   newOpensCardsValue,
+  sendOpensConversationValue,
   sideBySideValue,
   sizeValue,
   taskKeyNamesValue,
@@ -168,6 +169,20 @@ export const appearanceLines = {
     readValue: buildContentsValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `what's in this build ${v.on ? "listed" : "hidden"} in Settings`,
+  },
+  "send-opens-conversation": {
+    fields: ["sendOpensConversation"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Open the conversation when a message is sent, when asked: on (the default) opens the conversation in this window when a message is sent from its main message box, and brings a card the reply shows in front of it; off shows only the last two rounds above the message box. It changes only what this window shows, never any message or card.",
+    toRequest: (v, current) => [{ ...(current as Appearance), sendOpensConversation: v.on }],
+    readValue: sendOpensConversationValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `sending ${v.on ? "opens the conversation" : "leaves the conversation closed"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

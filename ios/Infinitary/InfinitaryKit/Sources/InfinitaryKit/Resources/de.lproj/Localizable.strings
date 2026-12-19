@@ -3225,6 +3225,7 @@
 "panelChangeReleasePage" = "Release-Seite einer Version öffnen";
 "panelChangeRunbook" = "Welche Leitfäden aktiv sind";
 "panelChangeRunbookCopy" = "Eigene Kopie eines Leitfadens anlegen";
+"panelChangeSendOpensConversation" = "Unterhaltung öffnen, wenn du eine Nachricht sendest";
 "panelChangeShowInDock" = "Im Dock anzeigen";
 "panelChangeShowWhatsNew" = "Neuigkeiten anzeigen";
 "panelChangeSideBySideViews" = "Ansichten in breiten Fenstern nebeneinander zeigen";
@@ -4825,6 +4826,8 @@
 "settingsAppearanceNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
 "settingsAppearanceNewOpensCardsDescription" = "Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";
+"settingsAppearanceSendOpensConversation" = "Unterhaltung öffnen, wenn du eine Nachricht sendest";
+"settingsAppearanceSendOpensConversationDescription" = "Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.";
 "settingsAppearanceSideBySide" = "Ansichten in breiten Fenstern nebeneinander zeigen";
 "settingsAppearanceSideBySideDescription" = "In einem breiten Fenster erscheinen die Liste, die Karte und die Unterhaltung als Spalten.";
 "settingsAppearanceSize" = "Größe";

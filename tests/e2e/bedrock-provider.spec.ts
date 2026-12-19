@@ -23,7 +23,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { leaveSettings } from "./handoverCards";
-import { bubbleWords, mateBubble } from "./lastTurn";
+import { conversationReplies, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { CLASSIFY_CHORE_MARKER } from "./mockProvider";
@@ -99,7 +99,8 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     expect(aws.calls.filter((call) => call.check)).toHaveLength(checks);
     await input.fill("Reply to this test message.");
     await pressKey(input, "Enter");
-    const reply = bubbleWords(mateBubble(page));
+    // The message brings the conversation up, where the reply shows.
+    const reply = conversationReplies(page).last();
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     expect(
@@ -107,6 +108,22 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
         .filter((call) => !call.check)
         .every((call) => call.model === BEDROCK_MODEL && call.signed),
     ).toBe(true);
+    // The stand-in's plain reply takes no action, so the host serves the
+    // message once more and then raises its notice (docs/task-capture.md,
+    // "Answer delivery"). The notice arrives on the empty stage and takes it
+    // from the conversation. Waiting for it settles the stage: each later
+    // message brings the conversation up over a card, and a card arriving
+    // then waits behind it (docs/composer.md, "The conversation").
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () =>
+            (await window.infinitary.cards.list()).map((card) => card.title),
+          ),
+        { timeout: 30_000 },
+      )
+      .toContain(m.cardAskNoticeTitle());
+    await showCard(page, m.cardAskNoticeTitle());
     const account = (await page.evaluate(() => window.infinitary.accounts.list())).find(
       (row) => row.providerId === BEDROCK_PROVIDER_ID,
     );
@@ -207,6 +224,9 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
           { timeout: 5_000 + retrying },
         )
         .toContain(error);
+      // The message brought the conversation up over the cards the stack
+      // holds; the failure card waits behind it until Esc closes it.
+      await leaveConversation(page);
       await showCard(page, FIRSTMATE_FAILURE_TITLE);
       await expect(
         cardBody(page, FIRSTMATE_FAILURE_TITLE).getByText(error, { exact: false }).first(),
@@ -234,6 +254,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     const beforeCrew = aws.calls.length;
     await input.fill(BEDROCK_CREW_WORDS);
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect(startedLine(page, await taskKey(page, BEDROCK_CREW_TITLE))).toBeVisible();
     await expect
       .poll(() =>
@@ -281,6 +302,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     aws.refuse("ExpiredTokenException");
     await input.fill("Try the lapsed AWS sign-in.");
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect
       .poll(() =>
         page.evaluate(async () => {
@@ -300,6 +322,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await closeOpenCards(page);
     await input.fill("Keep this follow-up until I sign in again.");
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toBeVisible();
     await waitForFirstmateIdle(page);
     expect(aws.calls).toHaveLength(afterRefusal);
@@ -461,7 +484,8 @@ test("a named Bedrock profile that cannot resolve offers recovery without claimi
     aws.requireProfileRotation(launched.homeDir);
     await input.fill("Answer after the AWS sign-in renews.");
     await pressKey(input, "Enter");
-    const reply = bubbleWords(mateBubble(page));
+    // The message brings the conversation up, where the reply shows.
+    const reply = conversationReplies(page).last();
     await expect(reply).toHaveText(BEDROCK_REPLY);
     await expect(reply).toBeVisible();
     // The first request after the rotation meets the ended sign-in and its

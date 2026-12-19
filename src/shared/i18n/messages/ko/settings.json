@@ -78,6 +78,8 @@
   "settingsAppearanceNewOpensCards": "새 카드 수에서 새 카드 열기",
   "settingsAppearanceNewOpensCardsDescription": "대화와 카드 목록 아래에서 “카드 66개” 옆의 “새 카드 3개”를 누르면 첫 번째 새 카드가 열리고, 다시 누르면 다음 카드가 열려요.",
   "settingsAppearanceOwnLook": "{place}에만 적용돼요. {computer}의 설정은 그대로예요.",
+  "settingsAppearanceSendOpensConversation": "메시지를 보내면 대화 열기",
+  "settingsAppearanceSendOpensConversationDescription": "메시지 상자에서 메시지를 보내면 일등항해사와의 대화가 열리고, 답장에 함께 온 카드는 대화 앞에 나타나요.",
   "settingsAppearanceSideBySide": "넓은 창에서 보기를 나란히 표시",
   "settingsAppearanceSideBySideDescription": "넓은 창에서는 목록, 카드, 대화가 열로 나란히 보여요.",
   "settingsAppearanceSize": "크기",

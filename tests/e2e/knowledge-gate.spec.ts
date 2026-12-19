@@ -12,7 +12,7 @@ import { UNREADABLE_SUMMARY } from "../../src/panels/knowledge/words";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { knowledgePanel, linkedReferences, OPEN_KNOWLEDGE } from "./knowledgeBrowser";
-import { mateBubble } from "./lastTurn";
+import { leaveConversation, mateBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -192,6 +192,7 @@ test("stable and alpha share Knowledge reads, tools, citations and purge", async
     const stable = await launch(userDataDir, STABLE, mockProvider);
     try {
       const requests = await say(stable, "what do we know about deploy day?");
+      await leaveConversation(stable.page);
       const tools = requestToolNames(requests[0] ?? "");
       expect(tools).not.toContain("remember");
       expect(tools).not.toContain("forget");
@@ -255,6 +256,9 @@ test("unreadable directions pause new Firstmate work and leave the collection al
       const input = promptInput(alpha.page);
       await input.fill(KNOWLEDGE_FACT_PROMPT_MARKER);
       await input.press("Enter");
+      // The message the core saved brings the conversation up; closed, the
+      // strip shows its problem line.
+      await leaveConversation(alpha.page);
       await expect(mateBubble(alpha.page)).toHaveAttribute("data-state", "problem");
       expect(mockProvider.requestBodies()).toHaveLength(beforeRequests);
       await expect(knowledgePanel(alpha.page)).toBeAttached({ timeout: 30_000 });

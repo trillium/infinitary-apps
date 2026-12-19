@@ -47,7 +47,16 @@ export type PanelCardEntry = {
  * shows on a home whose rounds carry no id (`at`) - which of its views it
  * shows, and the entry covering it (`opened`), whose Esc or leaving brings
  * the conversation back. `listOpen` is the list's own state when that entry
- * opened, given back with the conversation.
+ * opened, given back with the conversation. `answering` is the `sentAt` of
+ * the newest message the main message box sent while it stood, or that
+ * opened it: once that message's round holds its reply, a card its turn
+ * acted on comes in front of it, once (`answerCard`). `sent` marks a
+ * conversation a message the main message box sent brought up or joined: a
+ * card arriving on an empty stage takes the stage from it, where one the
+ * captain opened keeps the card waiting as new (`reconcileStack`).
+ * `brought` marks one a message brought up, never one it joined: the next
+ * message still names the card or record it stands over as the turn's hint
+ * (`composer.ts`), as a conversation the captain opened names none.
  */
 export type ConversationView = "everything" | "cards";
 export type ConversationEntry = {
@@ -56,6 +65,9 @@ export type ConversationEntry = {
   view?: ConversationView;
   opened?: string;
   listOpen?: boolean;
+  answering?: number;
+  sent?: true;
+  brought?: true;
 };
 
 /**
@@ -636,6 +648,18 @@ function sameIds(prev: string[], next: string[]): string[] {
 }
 
 /**
+ * What a sent message made of the conversation (`sent`, `brought`), kept
+ * through an entry opened in front of it and back, which returns the same
+ * conversation.
+ */
+export function sentMarks(entry: ConversationEntry): Pick<ConversationEntry, "sent" | "brought"> {
+  return {
+    ...(entry.sent ? { sent: entry.sent } : {}),
+    ...(entry.brought ? { brought: entry.brought } : {}),
+  };
+}
+
+/**
  * The conversation resumes its reading visit and restores the list as it
  * stood before the covering entry opened.
  */
@@ -643,7 +667,11 @@ export function returnedConversation(
   entry: ConversationEntry,
 ): Pick<StackState, "conversation"> & Partial<Pick<StackState, "listOpen">> {
   return {
-    conversation: { ...(entry.view ? { view: entry.view } : {}), opened: undefined },
+    conversation: {
+      ...(entry.view ? { view: entry.view } : {}),
+      ...sentMarks(entry),
+      opened: undefined,
+    },
     ...(entry.listOpen !== undefined ? { listOpen: entry.listOpen } : {}),
   };
 }
@@ -801,6 +829,14 @@ export function reconcileStack(
   // in the conversation's message box is not typing in the stage entry.
   const forwards = forward >= 0 && !(typing && stays >= 0 && !conversationShown(prev));
   if (forwards) cardIndex = forward;
+  // A card arriving on an empty stage shows itself, as with no conversation
+  // up, when a sent message brought the conversation up, which then closes
+  // (docs/composer.md, "The conversation").
+  const givesWay =
+    conversationShown(prev) &&
+    conversation?.sent === true &&
+    prevShownIds.length === 0 &&
+    shown.some((card) => arrived.includes(card.id));
   const activeCard = shown[cardIndex];
   const activeId = activeCard?.id;
   const listOpen = listOpenAfter(
@@ -811,7 +847,7 @@ export function reconcileStack(
   );
   // Side by side the conversation keeps its own column.
   const nextConversation =
-    forwards && !sideBySide(prev) ? null : (returned?.conversation ?? conversation);
+    (forwards && !sideBySide(prev)) || givesWay ? null : (returned?.conversation ?? conversation);
   // Neither a lit row of the resting list nor the stack's entry behind the
   // conversation is shown: it stays new (`listRests`).
   const resting =

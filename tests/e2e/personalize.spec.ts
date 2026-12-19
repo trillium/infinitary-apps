@@ -6,7 +6,7 @@ import { panelSlot } from "@shared/panelArrangement";
 import { PERSONAL_WORKSPACE_NAME } from "../../src/core/paths";
 import { OLD_PANEL_INSTRUCTIONS_PATH } from "../../src/core/personal/panelInstructions";
 import { OPEN_KNOWLEDGE, row, tab } from "./knowledgeBrowser";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -76,7 +76,9 @@ test("switch to light flips the theme with one feed line and no card", async () 
   );
   const applied = operations.filter((t) => t.title === ACTIONS.theme.done({ theme: "light" }));
   expect(applied).toHaveLength(1);
-  // No card: the line is the whole answer (captain decision Q5).
+  // No card: the line is the whole answer (captain decision Q5). The message
+  // brought the conversation up; closed, nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
 });
 
@@ -84,22 +86,33 @@ test("hide tasks removes the panel without losing its tasks, and show brings it 
   const { page } = launched;
   // A crewmate at work puts a row on the board, so Tasks docks on the right.
   await say(page, `${SPAWN_PROMPT_MARKER} ${PERSONALIZE_TIDY_TITLE}`);
+  // Each message brings the conversation up, which folds the rails. Closed at
+  // once, Tasks opens without waiting on the rails, a wait that held the next
+  // ask until the crewmate's report shared its turn and the stand-in answered
+  // the report alone.
+  await leaveConversation(page);
   await expect(nowFrame(page).locator("[data-now-row]").first()).toBeVisible({
     timeout: 30_000,
   });
   await page.screenshot({ path: test.info().outputPath("panel-before.png") });
   await say(page, PERSONALIZE_HIDE_PROMPT_MARKER);
+  await leaveConversation(page);
+  await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await expect(
     feedLine(page, ACTIONS.panel.done({ surface: "Tasks", description: "hidden" })),
   ).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-side-panel="now"]')).toHaveCount(0);
-  await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   // The record is the core's, and it says exactly that.
   const layout = await page.evaluate(() => window.infinitary.settings.getLayout());
   expect(layout.hiddenPanels).toEqual({ now: true });
   await page.screenshot({ path: test.info().outputPath("panel-hidden.png") });
 
-  await say(page, PERSONALIZE_SHOW_PROMPT_MARKER);
+  // Through the window's bridge, which opens no conversation: the crewmate's
+  // note lands on its own clock, before this message or after it.
+  await page.evaluate(
+    (sent) => window.infinitary.conversation.send(sent),
+    PERSONALIZE_SHOW_PROMPT_MARKER,
+  );
   await expect(
     feedLine(page, ACTIONS.panel.done({ surface: "Tasks", description: "shown" })),
   ).toBeVisible({ timeout: 30_000 });
@@ -172,6 +185,10 @@ test("move Activity to the right changes its rail without changing collapse or o
       placements: before.placements,
       activity: { x: "right", y: "top" },
     });
+  // The message brought the conversation up, which folds the rails out of
+  // sight once their slide ends; closed, Activity shows on its new rail and
+  // nothing stands behind it.
+  await leaveConversation(page);
   await expect(page.locator('[data-rail="right"] [data-side-panel="activity"]')).toBeVisible();
   await expect(page.locator("[data-card-layer]")).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath("panel-moved.png") });
@@ -221,6 +238,9 @@ test("a panel instruction is a standing direction for the personal workspace", a
     );
   const before = savePointCount(workspace);
   await say(page, PERSONALIZE_INSTRUCTION_PROMPT_MARKER);
+  // The message brought the conversation up, which can fold the rails that
+  // hold Activity since the move above; closed, its line is in sight.
+  await leaveConversation(page);
   await expect(
     feedLine(page, ACTIONS.direction.done({ op: "add", text: MOCK_STANDING_INSTRUCTION })),
   ).toBeVisible({ timeout: 30_000 });

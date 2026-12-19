@@ -14,6 +14,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
 import { HAS_APP_MENU } from "./desktop";
 import { cardBody, cardBodyElement, panelBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { intersects, minimumWindowSize, type Rect, resizeWindow, settled, within } from "./layout";
 import { readInMain } from "./mainProcess";
@@ -303,6 +304,9 @@ test("Firstmate changes the saved size when asked, with one trail and no card", 
       `${APP_CATALOG_PROMPT_MARKER}${JSON.stringify({ action: "window-size", value: { size: 125 } })}`,
     );
     await input.press("Enter");
+    // The message brought the conversation up, which folds the rails; closed,
+    // Activity is in sight and nothing stands behind it.
+    await leaveConversation(page);
     await expect.poll(() => zoomFactor(app)).toBe(1.25);
     await expect(firstmateSizeLine(page, 125)).toBeVisible();
     await waitForFirstmateIdle(page);
@@ -515,8 +519,11 @@ for (const size of ROOM_SIZES) {
       const input = promptInput(page);
       await input.fill(`${SPAWN_PROMPT_MARKER} keep the headers clear`);
       await input.press("Enter");
-      await expect(page.locator('[data-side-panel="now"]')).toBeVisible({ timeout: 30_000 });
+      // The message brought the conversation up, which folds the rails;
+      // closed, the stage is empty and Tasks docks in sight.
+      await leaveConversation(page);
       await expect(page.locator("[data-card-layer]")).toHaveCount(0);
+      await expect(page.locator('[data-side-panel="now"]')).toBeVisible({ timeout: 30_000 });
       for (const window of windows) {
         await resizeWindow(app, page, window);
         await expectHeadersClearOfInput(page, { cardUp: false });
@@ -627,6 +634,8 @@ for (const size of ROOM_SIZES) {
           "",
         );
       }
+      // The message brought the conversation up; closed, the stage is empty.
+      await leaveConversation(page);
       await expect(page.locator("[data-card-layer]")).toHaveCount(0);
       for (const window of [
         await minimumWindowSize(app),
@@ -712,6 +721,8 @@ for (const size of ROOM_SIZES) {
       await input.fill(`${SPAWN_PROMPT_MARKER} keep a lone panel clear`);
       await input.press("Enter");
       await expect(page.locator('[data-side-panel="now"]')).toBeAttached({ timeout: 30_000 });
+      // The message brought the conversation up; closed, the stage is empty.
+      await leaveConversation(page);
       await expect(page.locator("[data-card-layer]")).toHaveCount(0);
       const windows = [
         await minimumWindowSize(app),

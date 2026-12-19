@@ -3833,6 +3833,7 @@
     <string name="panelChangeReleasePage">Abrir la página de una versión</string>
     <string name="panelChangeRunbook">Qué manuales están activados</string>
     <string name="panelChangeRunbookCopy">Hacer tu propia copia de un manual</string>
+    <string name="panelChangeSendOpensConversation">Abrir la conversación al enviar un mensaje</string>
     <string name="panelChangeShowInDock">Mostrar en el Dock</string>
     <string name="panelChangeShowWhatsNew">Mostrar las novedades</string>
     <string name="panelChangeSideBySideViews">Mostrar las vistas lado a lado en ventanas anchas</string>
@@ -5838,6 +5839,8 @@
     <string name="settingsAppearanceNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>
+    <string name="settingsAppearanceSendOpensConversation">Abrir la conversación al enviar un mensaje</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.</string>
     <string name="settingsAppearanceSideBySide">Mostrar las vistas lado a lado en ventanas anchas</string>
     <string name="settingsAppearanceSideBySideDescription">En una ventana ancha, la lista, la tarjeta y la conversación se muestran como columnas.</string>
     <string name="settingsAppearanceSize">Tamaño</string>

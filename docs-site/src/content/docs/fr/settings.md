@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "cca9cb43e633d10c"
+    "0c4162f994912117"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -134,9 +134,9 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Passer à la carte suivante dès le choix** est activé par défaut.
   Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant l’envoi du choix, et un choix qui échoue revient au premier plan avec sa raison.
   Désactivé, la carte reste affichée jusqu’à la réponse à son choix.
-- **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
-  Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
-  La recherche de commandes et votre second peuvent aussi le basculer.
+- **Ouvrir la conversation à l’envoi d’un message** est activé par défaut.
+  Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.
+  Une fois désactivé, vos deux derniers messages et les réponses s’affichent seulement au-dessus de la zone de message.
 
 ### Polices {#fonts}
 

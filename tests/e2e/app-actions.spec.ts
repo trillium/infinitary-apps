@@ -6,7 +6,7 @@ import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accoun
 import { waitForFirstmateIdle } from "./crew";
 import { THIS_DESKTOP } from "./desktop";
 import { catalogProjectsHome } from "./homeFixtures";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { APP_CATALOG_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -71,6 +71,8 @@ test("captain clicks and Firstmate catalog changes share persisted settings and 
       .poll(() => page.evaluate(async () => (await window.infinitary.repos.folder()).path))
       .toContain("catalog-projects");
     await waitForFirstmateIdle(page);
+    // The messages brought the conversation up; closed, no card stands behind it.
+    await leaveConversation(page);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await expect(notifications).toHaveAttribute("aria-checked", "true");
@@ -248,6 +250,8 @@ test("Intelligence requests persist and show the same account and routing contro
     ).toBeVisible();
     await waitForFirstmateIdle(page);
     await expect.poll(() => page.evaluate(() => window.infinitary.accounts.list())).toEqual([]);
+    // The messages brought the conversation up; closed, no card stands behind it.
+    await leaveConversation(page);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await test.info().attach("intelligence-record", {
       body: JSON.stringify(await page.evaluate(() => window.infinitary.tasks.board()), null, 2),
@@ -306,6 +310,8 @@ test("presence requests reach Settings while sharing and purge stay yours and a 
     );
     for (const task of before.tasks)
       expect(after.tasks.some((saved) => saved.id === task.id)).toBe(true);
+    // The messages brought the conversation up; closed, no card stands behind it.
+    await leaveConversation(page);
     await expect(page.locator("[data-card-layer]")).toHaveCount(0);
     await ask("decision-key", {});
     await expect(page.locator("[data-card-layer]")).toHaveCount(1);

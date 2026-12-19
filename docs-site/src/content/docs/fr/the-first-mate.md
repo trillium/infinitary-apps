@@ -7,7 +7,7 @@ source:
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "8d77845519ca49ed"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "fb91b4ea095a405d"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -49,10 +49,11 @@ Voir [Tâches et équipiers](/fr/tasks-and-crewmates/).
 ## Parler à votre second {#talking-to-your-first-mate}
 
 Tapez dans la zone de message en bas de la fenêtre et envoyez.
-Vos deux derniers messages et les courtes réponses de votre second restent juste au-dessus de la zone.
+La conversation s’ouvre avec votre message tout en bas, et la réponse de votre second s’affiche à sa suite.
+Quand vous la fermez, vos deux derniers messages et les courtes réponses de votre second restent juste au-dessus de la zone.
 Une réponse que vous avez donnée sur une carte s’y affiche aussi, à côté d’une petite marque de carte et du titre de la carte.
 Le plus ancien des deux s’estompe après quelques secondes.
-Appuyez sur ces lignes pour lire [toute la conversation](#the-whole-conversation).
+Appuyez sur ces lignes pour relire [toute la conversation](#the-whole-conversation).
 
 Quelques astuces aident :
 
@@ -136,8 +137,8 @@ Voir [Cartes et décisions](/fr/cards-and-decisions/).
 
 ### Toute la conversation {#the-whole-conversation}
 
-Appuyez sur les lignes au-dessus de la zone de message pour ouvrir la vue **Conversation**, à côté de la liste et de la pile de cartes.
-**Conversation** dans le sélecteur à gauche des numéros de carte, ou **Ouvrir la conversation** dans la recherche de commandes, l’ouvre aussi.
+Envoyer un message ouvre la vue **Conversation**, à côté de la liste et de la pile de cartes.
+Appuyer sur les lignes au-dessus de la zone de message, **Conversation** dans le sélecteur à gauche des numéros de carte, ou **Ouvrir la conversation** dans la recherche de commandes l’ouvre aussi.
 
 Elle se lit comme une discussion, le plus ancien en haut, avec une ligne pour chaque jour :
 
@@ -151,7 +152,8 @@ Elle affiche **Tout** ou **Cartes**.
 Appuyez sur la vignette d’une carte, ou allez dessus avec ↑ et ↓ puis appuyez sur Entrée, pour ouvrir cette carte.
 Quand vous y répondez, la mettez de côté ou appuyez sur Échap, la conversation revient là où vous lisiez.
 
-Un message que vous envoyez pendant que la conversation est ouverte s’y ajoute, et la réponse suit.
+Un message que vous envoyez s’ajoute en bas de la conversation, et la réponse suit.
+Quand la réponse apporte une carte, cette carte passe devant la conversation, et Échap sur la carte fait revenir la conversation.
 Échap ferme la conversation et affiche de nouveau vos cartes.
 L’ouvrir et la lire ne dit rien à votre second.
 

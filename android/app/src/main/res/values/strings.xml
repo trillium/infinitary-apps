@@ -3712,6 +3712,7 @@
     <string name="panelChangeReleasePage">Open a version\'s release page</string>
     <string name="panelChangeRunbook">Which runbooks are on</string>
     <string name="panelChangeRunbookCopy">Make your own copy of a runbook</string>
+    <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
     <string name="panelChangeShowInDock">Show in the Dock</string>
     <string name="panelChangeShowWhatsNew">Show what\'s new</string>
     <string name="panelChangeSideBySideViews">Show views side by side on wide windows</string>
@@ -5636,6 +5637,8 @@
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Set on %2$s only. %1$s keeps its own.</string>
+    <string name="settingsAppearanceSendOpensConversation">Open the conversation when you send a message</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.</string>
     <string name="settingsAppearanceSideBySide">Show views side by side on wide windows</string>
     <string name="settingsAppearanceSideBySideDescription">On a wide window, the list, the card and the conversation show as columns.</string>
     <string name="settingsAppearanceSize">Size</string>

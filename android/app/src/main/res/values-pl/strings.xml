@@ -3952,6 +3952,7 @@
     <string name="panelChangeReleasePage">Otwórz stronę wydania wersji</string>
     <string name="panelChangeRunbook">Które procedury są włączone</string>
     <string name="panelChangeRunbookCopy">Utwórz własną kopię procedury</string>
+    <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
     <string name="panelChangeShowInDock">Pokazuj w Docku</string>
     <string name="panelChangeShowWhatsNew">Pokaż nowości</string>
     <string name="panelChangeSideBySideViews">Pokazuj widoki obok siebie w szerokich oknach</string>
@@ -6032,6 +6033,8 @@
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Ustawione tylko dla jednego komputera: %2$s. Komputer %1$s zachowuje własny wygląd.</string>
+    <string name="settingsAppearanceSendOpensConversation">Open the conversation when you send a message</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.</string>
     <string name="settingsAppearanceSideBySide">Pokazuj widoki obok siebie w szerokich oknach</string>
     <string name="settingsAppearanceSideBySideDescription">W szerokim oknie lista, karta i rozmowa są pokazywane jako kolumny.</string>
     <string name="settingsAppearanceSize">Rozmiar</string>

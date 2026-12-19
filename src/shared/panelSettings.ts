@@ -234,6 +234,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "new-opens-cards": { unreadable: "later" },
   "choice-leaves-at-once": { unreadable: "later" },
   "build-contents": { unreadable: "later" },
+  "send-opens-conversation": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },
   language: { unreadable: "later" },

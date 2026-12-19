@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "cca9cb43e633d10c"
+    "0c4162f994912117"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -134,9 +134,9 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Pasar a la siguiente tarjeta en cuanto eliges** está activado de forma predeterminada.
   Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía tu elección, y una elección que falla vuelve al frente con el motivo.
   Si lo desactivas, la tarjeta sigue a la vista hasta que se responde a su elección.
-- **Agrupar la animación de la tripulación por proyecto** junta a los tripulantes de cada proyecto en la animación de la tripulación, sea cual sea la computadora que los ejecuta.
-  Viene desactivado y aparece mientras tengas dos proyectos o más.
-  También puedes cambiarlo desde la búsqueda de comandos o pedírselo a tu primer oficial.
+- **Abrir la conversación al enviar un mensaje** está activado de forma predeterminada.
+  Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.
+  Si lo desactivas, tus dos últimos mensajes y las respuestas solo se ven encima del cuadro de mensaje.
 
 ### Fuentes {#fonts}
 

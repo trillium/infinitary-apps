@@ -3225,6 +3225,7 @@
 "panelChangeReleasePage" = "Otwórz stronę wydania wersji";
 "panelChangeRunbook" = "Które procedury są włączone";
 "panelChangeRunbookCopy" = "Utwórz własną kopię procedury";
+"panelChangeSendOpensConversation" = "Open the conversation when you send a message";
 "panelChangeShowInDock" = "Pokazuj w Docku";
 "panelChangeShowWhatsNew" = "Pokaż nowości";
 "panelChangeSideBySideViews" = "Pokazuj widoki obok siebie w szerokich oknach";
@@ -4825,6 +4826,8 @@
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";
+"settingsAppearanceSendOpensConversation" = "Open the conversation when you send a message";
+"settingsAppearanceSendOpensConversationDescription" = "A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.";
 "settingsAppearanceSideBySide" = "Pokazuj widoki obok siebie w szerokich oknach";
 "settingsAppearanceSideBySideDescription" = "W szerokim oknie lista, karta i rozmowa są pokazywane jako kolumny.";
 "settingsAppearanceSize" = "Rozmiar";

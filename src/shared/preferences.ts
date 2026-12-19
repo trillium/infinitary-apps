@@ -271,6 +271,14 @@ export const appearanceSchema = z.strictObject({
    */
   buildContents: z.boolean().optional(),
   /**
+   * Whether a message sent from the main message box opens the conversation,
+   * with the card its reply shows brought in front of it (docs/composer.md,
+   * "The conversation"). Missing means on, on a fresh install and an older
+   * one. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  sendOpensConversation: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

@@ -28,6 +28,7 @@ import { GroupedPills } from "../design/core/GroupedPills";
 import { useWindowedRows } from "../design/core/windowedRows";
 import { focusWithRing } from "../design/focus";
 import { SpokenMark } from "../design/voice/CallControls";
+import { answerCame } from "./answerCard";
 import {
   type ConversationLoaded,
   conversationReadingPlaceId,
@@ -568,9 +569,13 @@ export function ConversationCard({
   const landing = useRef<Landing | null>(visit ? null : landingOf(entry));
   const opened = useRef(entry);
   if (opened.current !== entry) {
+    const before = opened.current;
     opened.current = entry;
-    // Keeping the view or the card it opened is not a new open.
-    if (entry.view === undefined && entry.opened === undefined) landing.current = landingOf(entry);
+    // Keeping the view or the card it opened is not a new open, nor is a
+    // sent message's answer coming in (`answering` spent, ./answerCard.ts),
+    // which leaves the reader where they scrolled meanwhile.
+    if (entry.view === undefined && entry.opened === undefined && !answerCame(before, entry))
+      landing.current = landingOf(entry);
   }
   /** Whether the reader stands at the foot, where a new round keeps them. */
   const atFoot = useRef(visit?.atFoot ?? true);
@@ -636,6 +641,8 @@ export function ConversationCard({
 
   useEffect(() => {
     if (entry.view) setView(entry.view);
+    // A message just sent shows with every round: the cards view lists none.
+    else if (entry.answering !== undefined) setView("everything");
   }, [entry]);
 
   // The newest page, read again whenever something the captain did or the

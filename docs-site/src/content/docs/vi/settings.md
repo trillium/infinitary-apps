@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "cca9cb43e633d10c"
+    "0c4162f994912117"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -132,9 +132,9 @@ Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **T
 - **Chuyển sang thẻ tiếp theo ngay khi bạn chọn** bật sẵn.
   Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi, và lựa chọn không thành công sẽ quay lại phía trước kèm lý do.
   Khi tắt, thẻ vẫn hiện cho đến khi lựa chọn của nó được trả lời.
-- **Nhóm hoạt ảnh thủy thủ đoàn theo dự án** xếp thủy thủ đoàn của mỗi dự án ngồi cùng nhau trong hoạt ảnh thủy thủ đoàn, dù máy tính nào đang chạy họ.
-  Mặc định công tắc này tắt, và chỉ hiện khi bạn có từ hai dự án trở lên.
-  Tìm kiếm lệnh và thuyền phó cũng có thể chuyển nó.
+- **Mở cuộc trò chuyện khi bạn gửi tin nhắn** bật sẵn.
+  Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.
+  Khi tắt, hai tin nhắn gần nhất của bạn và các câu trả lời chỉ hiện phía trên ô tin nhắn.
 
 ### Phông chữ {#fonts}
 

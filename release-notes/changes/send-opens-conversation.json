@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "send-opens-conversation",
+      "kind": "improvement",
+      "area": "message-box",
+      "title": "Sending a message opens the conversation with your first mate",
+      "body": "A message you send from the message box now opens the conversation, with your message at its foot and your first mate's reply following there, instead of only the two short lines above the box. When the reply brings a card, that card comes in front, and Esc on it brings the conversation back. Open the conversation when you send a message, in Settings under Appearance, turns this off.",
+      "picture": {
+        "dark": "send-opens-conversation-dark.webp",
+        "light": "send-opens-conversation-light.webp",
+        "alt": "The conversation with the first mate: a question about charting the backlog, its reply with a tile for the chart's note card, then a reminder request and its reply"
+      },
+      "docsSite": ["the-first-mate", "settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

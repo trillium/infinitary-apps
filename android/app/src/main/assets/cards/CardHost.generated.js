@@ -106521,6 +106521,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make your own copy of a runbook`;
   }
+  function panelChangeSendOpensConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح المحادثة عند إرسال رسالة`;
+      case "de":
+        return `Unterhaltung öffnen, wenn du eine Nachricht sendest`;
+      case "es":
+        return `Abrir la conversación al enviar un mensaje`;
+      case "fr":
+        return `Ouvrir la conversation à l’envoi d’un message`;
+      case "ja":
+        return `メッセージを送ったら会話を開く`;
+      case "ko":
+        return `메시지를 보내면 대화 열기`;
+      case "pt-BR":
+        return `Abrir a conversa ao enviar uma mensagem`;
+      case "ru":
+        return `Открывать разговор при отправке сообщения`;
+      case "vi":
+        return `Mở cuộc trò chuyện khi bạn gửi tin nhắn`;
+      case "zh-Hans":
+        return `发送消息时打开对话`;
+      case "zh-Hant":
+        return `送出訊息時打開對話`;
+      case "en-XA":
+        return `[Öþéñ ţĥé çöñṽéŕšáţîöñ ŵĥéñ ýöû šéñð á ɱéššáĝé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the conversation when you send a message‬`;
+    }
+    return `Open the conversation when you send a message`;
+  }
   function panelChangeShowInDock() {
     switch (currentLanguage()) {
       case "ar":
@@ -138942,6 +138973,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Set on ‬${place}‮ only. ‬${computer}‮ keeps its own.‬`;
     }
     return `Set on ${place} only. ${computer} keeps its own.`;
+  }
+  function settingsAppearanceSendOpensConversation() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فتح المحادثة عند إرسال رسالة`;
+      case "de":
+        return `Unterhaltung öffnen, wenn du eine Nachricht sendest`;
+      case "es":
+        return `Abrir la conversación al enviar un mensaje`;
+      case "fr":
+        return `Ouvrir la conversation à l’envoi d’un message`;
+      case "ja":
+        return `メッセージを送ったら会話を開く`;
+      case "ko":
+        return `메시지를 보내면 대화 열기`;
+      case "pt-BR":
+        return `Abrir a conversa ao enviar uma mensagem`;
+      case "ru":
+        return `Открывать разговор при отправке сообщения`;
+      case "vi":
+        return `Mở cuộc trò chuyện khi bạn gửi tin nhắn`;
+      case "zh-Hans":
+        return `发送消息时打开对话`;
+      case "zh-Hant":
+        return `送出訊息時打開對話`;
+      case "en-XA":
+        return `[Öþéñ ţĥé çöñṽéŕšáţîöñ ŵĥéñ ýöû šéñð á ɱéššáĝé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open the conversation when you send a message‬`;
+    }
+    return `Open the conversation when you send a message`;
+  }
+  function settingsAppearanceSendOpensConversationDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.`;
+      case "de":
+        return `Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.`;
+      case "es":
+        return `Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.`;
+      case "fr":
+        return `Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.`;
+      case "ja":
+        return `メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。`;
+      case "ko":
+        return `메시지 상자에서 메시지를 보내면 일등항해사와의 대화가 열리고, 답장에 함께 온 카드는 대화 앞에 나타나요.`;
+      case "pt-BR":
+        return `Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.`;
+      case "ru":
+        return `Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.`;
+      case "vi":
+        return `Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.`;
+      case "zh-Hans":
+        return `从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。`;
+      case "zh-Hant":
+        return `從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。`;
+      case "en-XA":
+        return `[Å ɱéššáĝé ýöû šéñð ƒŕöɱ ţĥé ɱéššáĝé ƀöẋ öþéñš ţĥé çöñṽéŕšáţîöñ ŵîţĥ ýöûŕ ƒîŕšţ ɱáţé, áñð á çáŕð ţĥé ŕéþļý ƀŕîñĝš çöɱéš îñ ƒŕöñţ öƒ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.‬`;
+    }
+    return `A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.`;
   }
   function settingsAppearanceSideBySide() {
     switch (currentLanguage()) {
@@ -270161,6 +270254,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
+    panelChangeSendOpensConversation,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
     panelChangeSideBySideViews,
@@ -271000,6 +271094,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
+    settingsAppearanceSendOpensConversation,
+    settingsAppearanceSendOpensConversationDescription,
     settingsAppearanceSideBySide,
     settingsAppearanceSideBySideDescription,
     settingsAppearanceSize,
@@ -277473,6 +277569,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
+    "panelChangeSendOpensConversation": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
     "panelChangeSideBySideViews": [],
@@ -278312,6 +278409,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
+    "settingsAppearanceSendOpensConversation": [],
+    "settingsAppearanceSendOpensConversationDescription": [],
     "settingsAppearanceSideBySide": [],
     "settingsAppearanceSideBySideDescription": [],
     "settingsAppearanceSize": [],
@@ -291407,6 +291506,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "build-contents": true,
+    "send-opens-conversation": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

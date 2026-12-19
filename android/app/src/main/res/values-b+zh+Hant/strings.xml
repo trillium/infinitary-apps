@@ -3591,6 +3591,7 @@
     <string name="panelChangeReleasePage">開啟版本的發行頁面</string>
     <string name="panelChangeRunbook">啟用的作業手冊</string>
     <string name="panelChangeRunbookCopy">複製一份自己的作業手冊</string>
+    <string name="panelChangeSendOpensConversation">送出訊息時打開對話</string>
     <string name="panelChangeShowInDock">在 Dock 中顯示</string>
     <string name="panelChangeShowWhatsNew">顯示新功能</string>
     <string name="panelChangeSideBySideViews">在寬視窗中並排顯示檢視</string>
@@ -5434,6 +5435,8 @@
     <string name="settingsAppearanceNewOpensCards">從新卡片數打開新卡片</string>
     <string name="settingsAppearanceNewOpensCardsDescription">在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。</string>
     <string name="settingsAppearanceOwnLook">只在 %2$s 上設定。%1$s 保留自己的設定。</string>
+    <string name="settingsAppearanceSendOpensConversation">送出訊息時打開對話</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。</string>
     <string name="settingsAppearanceSideBySide">在寬視窗中並排顯示檢視</string>
     <string name="settingsAppearanceSideBySideDescription">在寬視窗中，清單、卡片和對話會以欄的形式並排顯示。</string>
     <string name="settingsAppearanceSize">大小</string>

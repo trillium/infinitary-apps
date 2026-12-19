@@ -7,6 +7,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { expectClearOf } from "./layout";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
@@ -316,6 +317,8 @@ test("the task board opens from the Tasks header and ⌘B, and the keyboard driv
           timeout: 20_000,
         })
         .toContain("is this one still needed?");
+      // The message brought the conversation up over the board; closed, the board shows again.
+      await leaveConversation(page);
     });
 
     await test.step("Find on task board by name, with earlier matches only while it has words; Esc closes the summary, then clears Find, then hides", async () => {

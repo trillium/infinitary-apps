@@ -22,6 +22,7 @@ import { cardBody } from "./frames";
 import { type GitHubStub, STUB_OPEN_ISSUE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { answerDecisionsWithJev, type JevStandIn, startJevStandIn } from "./jevStandIn";
 import { browser } from "./knowledgeBrowser";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -238,6 +239,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
   const { page } = await launch(userDataDir);
 
   await send(page, SEND_ON_DIRECTION.ask);
+  await leaveConversation(page);
   const row = await rowTitled(page, SEND_ON_DIRECTION.title);
   const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
   await expect

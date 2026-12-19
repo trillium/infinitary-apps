@@ -14,7 +14,6 @@ import { cardBody, cardBodyAsHeld, cardBodyElement, readFrameOnce } from "./fram
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { promptInput } from "./prompt";
 import { pressRow, recordCard, recordFrame, recordTab, showRecordTab } from "./rails";
 import {
   FIND_RECORD_UPDATE_MARKER,
@@ -437,10 +436,13 @@ test("a task record the host updates while Find is open is found again", async (
 
     // The first mate records a verdict on the task: the shown Activity tab
     // gains a row the host writes in place, and Find counts it without
-    // being opened again.
-    await focusOn(promptInput(page));
-    await typeInto(promptInput(page), `${FIND_RECORD_UPDATE_MARKER} ${key}`);
-    await page.keyboard.press("Enter");
+    // being opened again. The message goes through the window's bridge, as
+    // one from another surface does: one sent from the main message box
+    // brings the conversation up over the record.
+    await page.evaluate(
+      (sent) => window.infinitary.conversation.send(sent),
+      `${FIND_RECORD_UPDATE_MARKER} ${key}`,
+    );
     await expect(recordFrame(page).getByText(FIND_RECORD_VERDICT).first()).toBeVisible();
     await expect(findField(page)).toHaveValue("keyboard");
     await expect.poll(() => findTotal(page)).toBeGreaterThan(before);

@@ -10,6 +10,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { nextFrame } from "./crew";
 import { frameIn, panelBody, panelElement } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import {
@@ -232,6 +233,7 @@ test.describe("a panel of the captain's own works with his tasks", () => {
           timeout: 20_000,
         })
         .toContain("is the history search still needed?");
+      await leaveConversation(page);
     });
 
     await test.step("Hide lets the card's place go: the next one starts fresh", async () => {

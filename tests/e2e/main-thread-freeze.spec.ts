@@ -11,6 +11,7 @@ import { readFreezes, readPasses } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedCaptainSizedRecord } from "./captainSizedRecord";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp, SHORT_TICK } from "./launch";
 import { REACT_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
@@ -221,6 +222,9 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     const started = "Measure how the open messages are going";
     step("while a crewmate started and opened");
     await say(page, `${SPAWN_PROMPT_MARKER} ${started}`);
+    // The messages brought the conversation up, which folds the rails;
+    // closed, Activity shows the start and the report.
+    await leaveConversation(page);
     const startedKey = await taskKey(page, started);
     await expect(startedLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
     await expect(reportLine(page, startedKey).first()).toBeVisible({ timeout: 30_000 });
@@ -234,6 +238,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
       `while ${FREEZE_BURST_TITLES.length} crewmates started together and the window accepted typing`,
     );
     await say(page, FREEZE_BURST_WORDS);
+    await leaveConversation(page);
     const draft = "How are the session audits coming along";
     // One board read per try finds all nine tasks (INF-3453): nine reads at
     // once, each a copy of the whole record's board, were the burst's own
@@ -285,6 +290,7 @@ test("the main thread never spends 250 ms of its own processor time at once on a
     // every task and held the main thread 491 ms.
     const gauge = `${GAUGE_PROJECT} ${FREEZE_MERGE_MARKER}`;
     await say(page, `${SPAWN_PROMPT_MARKER} ${gauge}`);
+    await leaveConversation(page);
     const gaugeKey = await taskKey(page, gauge);
     // The burst's own cards stack ahead of the merge card, so the walk
     // pages to it once it has joined the stack.

@@ -26,7 +26,7 @@ import {
   say,
 } from "./claudeSeat";
 import { cardBody } from "./frames";
-import { bubbleWords, mateBubble, yourBubble } from "./lastTurn";
+import { bubbleWords, leaveConversation, mateBubble, yourBubble } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import {
   claudeFolderIdentity,
@@ -216,6 +216,7 @@ test("a message the paused seat keeps after its card is put away says it is save
   await closeOpenCards(page);
   const later = "are you there?";
   await say(page, later);
+  await leaveConversation(page);
   const saved = keptMessageWords(`${title}.`, "refused", "Claude");
   await expect(bubbleWords(yourBubble(page))).toHaveText(later);
   await expect(bubbleWords(mateBubble(page))).toHaveText(saved, { timeout: 30_000 });

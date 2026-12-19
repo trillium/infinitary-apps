@@ -1249,6 +1249,7 @@ export type PanelChangeSetting =
   | "release-page"
   | "runbook"
   | "runbook-copy"
+  | "send-opens-conversation"
   | "show-in-dock"
   | "show-whats-new"
   | "side-by-side-views"

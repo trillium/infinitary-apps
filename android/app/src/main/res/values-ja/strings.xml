@@ -3591,6 +3591,7 @@
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
     <string name="panelChangeRunbookCopy">ランブックの自分用コピーを作る</string>
+    <string name="panelChangeSendOpensConversation">メッセージを送ったら会話を開く</string>
     <string name="panelChangeShowInDock">Dockに表示</string>
     <string name="panelChangeShowWhatsNew">新機能を表示</string>
     <string name="panelChangeSideBySideViews">広いウィンドウでビューを並べて表示</string>
@@ -5434,6 +5435,8 @@
     <string name="settingsAppearanceNewOpensCards">新着の数から新しいカードを開く</string>
     <string name="settingsAppearanceNewOpensCardsDescription">会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。</string>
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>
+    <string name="settingsAppearanceSendOpensConversation">メッセージを送ったら会話を開く</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。</string>
     <string name="settingsAppearanceSideBySide">広いウィンドウでビューを並べて表示</string>
     <string name="settingsAppearanceSideBySideDescription">広いウィンドウでは、リスト、カード、会話が列として並びます。</string>
     <string name="settingsAppearanceSize">サイズ</string>

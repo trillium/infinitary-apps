@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { UI_SIZES } from "../../src/shared/preferences";
 import { cardBodyElement } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -320,6 +321,7 @@ test("INF-1879: putting the shown card away from command search retains its unse
   const prompt = promptInput(page);
   await prompt.fill(`${SPAWN_PROMPT_MARKER} ${INLINE_QUESTIONS_PROMPT_MARKER}`);
   await prompt.press("Enter");
+  await leaveConversation(page);
   // The crewmate's card joins the stack once its turn is done.
   await expect(() => showCard(page, INLINE_QUESTIONS_TITLE)).toPass({ timeout: 60_000 });
   // Picked inside the frame, where the captain's click lands: Chromium drops

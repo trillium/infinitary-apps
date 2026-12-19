@@ -72,6 +72,7 @@
   "panelChangeReleasePage": "Open a version's release page",
   "panelChangeRunbook": "Which runbooks are on",
   "panelChangeRunbookCopy": "Make your own copy of a runbook",
+  "panelChangeSendOpensConversation": "Open the conversation when you send a message",
   "panelChangeShowInDock": "Show in the Dock",
   "panelChangeShowWhatsNew": "Show what's new",
   "panelChangeSideBySideViews": "Show views side by side on wide windows",

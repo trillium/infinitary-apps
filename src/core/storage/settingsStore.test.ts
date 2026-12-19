@@ -242,6 +242,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().buildContents).toBeUndefined();
   });
 
+  // FORK-741 under the captain's standing rule that the fork ships each feature asked for on in
+  // every instance: a sent message opens the conversation unless turned off, and the off is kept
+  // in its own row an older build never meets.
+  it("keeps a sent message opening no conversation only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().sendOpensConversation).toBeUndefined();
+    settings.setAppearance({ theme: "dark", sendOpensConversation: false });
+    expect(readRow("send-opens-conversation")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "sendOpensConversation",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBe(false);
+    settings.setAppearance({ theme: "light", sendOpensConversation: true });
+    expect(readRow("send-opens-conversation")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

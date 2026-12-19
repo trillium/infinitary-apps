@@ -3225,6 +3225,7 @@
 "panelChangeReleasePage" = "打开版本的发布页面";
 "panelChangeRunbook" = "启用的操作手册";
 "panelChangeRunbookCopy" = "复制一份自己的操作手册";
+"panelChangeSendOpensConversation" = "发送消息时打开对话";
 "panelChangeShowInDock" = "在程序坞中显示";
 "panelChangeShowWhatsNew" = "显示新功能";
 "panelChangeSideBySideViews" = "在宽窗口中并排显示视图";
@@ -4825,6 +4826,8 @@
 "settingsAppearanceNewOpensCards" = "从新卡片数打开新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。";
 "settingsAppearanceOwnLook" = "仅在 %2$@ 上设置。%1$@ 保留自己的设置。";
+"settingsAppearanceSendOpensConversation" = "发送消息时打开对话";
+"settingsAppearanceSendOpensConversationDescription" = "从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。";
 "settingsAppearanceSideBySide" = "在宽窗口中并排显示视图";
 "settingsAppearanceSideBySideDescription" = "在宽窗口中，列表、卡片和对话以列的形式并排显示。";
 "settingsAppearanceSize" = "大小";

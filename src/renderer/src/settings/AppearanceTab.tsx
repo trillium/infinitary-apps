@@ -172,6 +172,8 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
+  const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
+  const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -367,6 +369,19 @@ export function AppearanceTab() {
               checked={choiceLeavesAtOnce}
               aria-label={m.settingsAppearanceChoiceLeavesAtOnce()}
               onChange={setChoiceLeavesAtOnce}
+            />
+          }
+        />
+        <SettingRow
+          id="send-opens-conversation"
+          error={errorFor("sendOpensConversation")}
+          title={m.settingsAppearanceSendOpensConversation()}
+          description={m.settingsAppearanceSendOpensConversationDescription()}
+          control={
+            <Switch
+              checked={sendOpensConversation}
+              aria-label={m.settingsAppearanceSendOpensConversation()}
+              onChange={setSendOpensConversation}
             />
           }
         />

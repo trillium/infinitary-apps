@@ -197,6 +197,7 @@ function answerWords(
       const given = [...(one.labels ?? one.values), ...(one.written ? [one.written] : [])];
       const prompt = prompts.get(one.name);
       // The card's own words field has no prompt of its own.
+      // i18n-exempt: host-written readback, served to the first mate to read out
       return `${one.name === ANYTHING_ELSE_ANSWER ? "your words: " : prompt ? `${prompt}: ` : ""}${given.join(", ")}`;
     });
   // i18n-exempt: host-written readback, served to the first mate to read out

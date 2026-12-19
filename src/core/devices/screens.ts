@@ -44,7 +44,7 @@ export type ScreensOptions = {
   /** The first mate's own computer's name; undefined when none could be read. */
   homeName?: () => string | undefined;
   /** The first mate's own computer's own name, which `homeName` replaces once the person chose one. */
-  homeOwnName?: () => string | undefined;
+  ownName?: string;
   now: () => number;
   /** Sends one frame to every view that reads screens. */
   send: (show: ScreenShow) => void;
@@ -126,7 +126,7 @@ export class Screens {
       // A device removed since is no screen to name.
       if (entry.device !== undefined && !device) continue;
       const on = device?.name ?? this.options.homeName?.() ?? HOME.the;
-      const ownName = device ? device.ownName : this.options.homeOwnName?.();
+      const ownName = device ? device.ownName : this.options.ownName;
       views.push({
         screen: entry.shown.screen,
         on,

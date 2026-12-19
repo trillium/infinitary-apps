@@ -20,7 +20,6 @@ import {
   type ConsentKind,
   connectorNameSchema,
 } from "@shared/connector";
-import { deviceNamed } from "@shared/devices";
 import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
@@ -38,6 +37,13 @@ import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import {
+  noScreenOn,
+  onMachine,
+  SCREENS_DESCRIPTION,
+  type ScreensAsked,
+  screensArguments,
+} from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
@@ -143,28 +149,6 @@ function taskLine(task: TaskRow): Record<string, unknown> {
 const CALL_WAIT_SECONDS = 50;
 /** How long show_card waits for the screen to say it shows the card, in milliseconds. */
 const SHOWN_WAIT_MS = 5_000;
-
-/**
- * How a program uses screens (docs/screens.md, "What a program does with
- * them"): every argument is optional, and with none the answer is the one
- * screens gave before it took any (FORK-862).
- */
-const SCREENS_DESCRIPTION = [
-  "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on.",
-  "Every argument is optional; with none it lists every screen.",
-  'machine keeps the screens on one computer or phone, by the name on shows or its own name, in any case: {"machine": "macbook"}.',
-  'include adds to each screen: {"include": {"card": true}} gives each front card\'s whole contents (words, buttons, questions, version, pictures and files), as card reads them with full, for a program allowed to read cards.',
-  'Together, {"machine": "macbook", "include": {"card": true}} reads what one computer shows in one call.',
-  'To wait for the next change on any screen, name the revision it answered as after, with wait_seconds up to 50: {"after": 12, "wait_seconds": 30}.',
-].join(" ");
-
-/** What screens says when no screen is up on the machine a program named. */
-function noScreenOn(machine: string, every: readonly { on: string }[]): string {
-  const where = [...new Set(every.map((one) => one.on))];
-  return where.length === 0
-    ? `No screen is up on ${machine}, and none is up anywhere now.`
-    : `No screen is up on ${machine}; screens are up on ${where.join(", ")}.`;
-}
 
 const text = (max = 20_000) => z.string().min(1).max(max);
 const answer = z.strictObject({
@@ -446,18 +430,16 @@ export class ConnectorTools {
     const reads = this.readsCards(service);
     const cards = reads ? await this.cards(service) : [];
     const every = screens.list();
-    const { machine } = asked;
-    const shown =
-      machine === undefined
-        ? every
-        : every.filter((one) => deviceNamed({ name: one.on, ownName: one.ownName }, machine));
+    const shown = onMachine(every, asked.machine);
     const notes = [
       ...(reads
         ? []
         : [
             "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
           ]),
-      ...(machine !== undefined && shown.length === 0 ? [noScreenOn(machine, every)] : []),
+      ...(asked.machine !== undefined && shown.length === 0
+        ? [noScreenOn(asked.machine, every)]
+        : []),
     ];
     return {
       revision: screens.revision(),
@@ -1564,30 +1546,11 @@ export class ConnectorTools {
         ability: "screens",
         description: SCREENS_DESCRIPTION,
         input: z.strictObject({
-          machine: text(80)
-            .optional()
-            .describe("Only the screens on this computer or phone, by either of its names"),
-          include: z
-            .strictObject({
-              card: z
-                .boolean()
-                .optional()
-                .describe("Each front card's whole contents, as card reads them with full"),
-            })
-            .optional()
-            .describe("What to add to each screen"),
+          ...screensArguments,
           after: z.number().int().nonnegative().optional(),
           wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
-        run: async (
-          input: {
-            machine?: string;
-            include?: { card?: boolean };
-            after?: number;
-            wait_seconds?: number;
-          },
-          caller,
-        ) => {
+        run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
           const card = input.include?.card === true;
           if (card && !this.readsCards(caller.service))
             throw new ToolRefused(

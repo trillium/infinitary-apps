@@ -76,7 +76,7 @@ function open(): Connector {
       { id: "dev-phone", name: "Field iPhone", ownName: "Dana's iPhone", system: "ios" },
     ],
     homeName: () => "Office Mac mini",
-    homeOwnName: () => "office-mini",
+    ownName: "office-mini",
     now: () => 1_797_000_000_000,
     send: (show: ScreenShow) => {
       log.push(`frame ${JSON.stringify(show)}`);

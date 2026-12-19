@@ -8,6 +8,8 @@
 
 scripts/setup-remote.sh sets up another Mac over ssh with one script.
 
+Its test starts the stand-in app as a plain background process, not through `nohup`, so it also passes inside a launchd daemon's session, where `nohup` exits 127.
+
 ## Why
 
 A new computer should join the crew without hand-installing each piece.

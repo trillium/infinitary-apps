@@ -57,4 +57,6 @@ The fork's first mate tools weigh more than upstream's, so in codingSession.summ
 
 dispatcher.panelReads.test.ts points the app at an empty Claude folder. Upstream's version reads the computer's own sign-in, so it fails on a Mac that is signed in to Claude and passes in CI.
 
+The window-opened case in firstmateAgent.delivery.test.ts answers the managed policy read that upstream's `app_change` now makes before a device line, as upstream's own first mate tests do.
+
 In standby.test.ts the wait for the first copy of 400 crew folders and a long conversation ("a full copy's files in packs") is 18 seconds, not the file's 8: on a busy CI runner that copy took longer than 8 seconds. Nothing else in that test changes; keep the longer wait when upstream changes it.

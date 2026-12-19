@@ -1,5 +1,6 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import type { AttachmentRef } from "@shared/attachments";
+import { UNMANAGED } from "@shared/managedPolicy";
 import { describe, expect, it, vi } from "vitest";
 import {
   finish,
@@ -355,9 +356,10 @@ describe("FirstmateAgent answer delivery", () => {
   // message as any change the first mate made does, and the one retry says it took effect.
   it("counts a window opened on the captain's words for their message, and the retry names it", async () => {
     const f = setup({ silent: true });
-    f.agent.bindAppDispatch(
-      async (channel) => (channel === "inf:devices:list" ? [] : true) as never,
-    );
+    f.agent.bindAppDispatch(async (channel) => {
+      if (channel === "inf:policy:get") return UNMANAGED as never;
+      return (channel === "inf:devices:list" ? [] : true) as never;
+    });
     const opened: string[] = [];
     f.agent.openWindowsThrough(async (device) => {
       opened.push(device.name);

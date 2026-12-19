@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "page-opened-on-your-words-counts",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "A page your first mate opens on your words counts as done for your message",
+      "body": "When your first mate opens a page on your words, such as its log in a computer's browser or Settings with a link to add a computer, that now counts as something done for your message, and the first mate's character ticks as it does for a setting it changed. Before, the app told your first mate that nothing had happened after your message, even though the page had opened.",
+      "noPicture": "No view changes: the character plays its existing tick, and what the app tells the first mate changes.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

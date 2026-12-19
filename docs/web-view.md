@@ -183,7 +183,7 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
     A pass is 192 random bits, works once, for 5 minutes, and lives only in the run's memory by its digest.
     The page takes it out of the address bar and swaps it at `POST /log/api/open` for a key, which makes the link at that moment, so an address no browser opened leaves no link.
     It swaps even behind another tab, and reads once, so the list shows the device has read the log.
-  - On the person's words the window on that computer is asked to open the address (`openLogOnWords`, `src/core/logLinks/openLog.ts`), and the act counts only when a browser swapped the pass within 20 seconds; otherwise the pass ends and the card below goes up.
+  - On the person's words the window on that computer is asked to open the address (`openLogOnWords`, `src/core/logLinks/openLog.ts`), and the act counts, for the captain's message too (`docs/task-capture.md`, "Answer delivery"), only when a browser swapped the pass within 20 seconds; otherwise the pass ends and the card below goes up.
     The window opens a plain http address only when it is this page's, on a tailnet host, with a pass (`isLogPassAddress`).
   - A phone opens a page only from a press in its own app, so for one, with no window open on that computer, or with no words cited, a card goes up with **Open the log** (`open-card-page` with the argument `log`).
     Its press answers the pressing view alone with the address, for that device's browser, and is refused while the web view is off with the card left up.

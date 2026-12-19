@@ -2,7 +2,6 @@ import type { ActionName, HandoverOffer } from "@shared/actions";
 import { OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import { isPhoneSystem } from "@shared/deviceNames";
-import type { FmEvent } from "@shared/events";
 import * as m from "@shared/i18n/messages.generated";
 import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
@@ -10,10 +9,9 @@ import type { WordsPassed } from "@shared/wordsAuthority";
 import { askedFromAView, askedFromAWebPage, askingView } from "../askedFromAView";
 import { pressedOnWords } from "../askedOnWords";
 import { LOCAL_CLIENT } from "../connection/connection";
-import { fileOnWords, spokenFrom } from "../orchestrator/arriveOnWords";
+import { fileOnWords, spokenFrom, type WordsActHost } from "../orchestrator/arriveOnWords";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { LogPageHandler } from "../orchestrator/crewSupervisorOptions";
-import type { TaskService } from "../tasks/taskService";
 import {
   type OpenWindow,
   resolveScreen,
@@ -44,12 +42,10 @@ type Opened = { opened: true; device: string } | { opened: false; message: strin
  * possible. A phone opens no page by itself, so its answer is that card.
  */
 export async function openLogOnWords(
-  host: {
+  host: WordsActHost & {
     openWindow?: OpenWindow;
     passes: Pick<LogPasses, "make">;
     devices: LogDevices;
-    tasks: Pick<TaskService, "capture">;
-    broadcast: (event: FmEvent) => void;
   },
   on: NonNullable<HandoverOffer["opensLog"]>["on"],
   facts: { action: ActionName; words: WordsPassed },

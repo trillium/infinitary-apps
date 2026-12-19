@@ -6,7 +6,7 @@ import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
  * The captain's own moves as a lane hears them: a card's choice, close or
  * thread reply, a line in the Crewmate tab, a returned browser, a project
  * setup or change, how an add the captain started on the first mate's card ended, a closed answer task, a stale validation question, and
- * the retry when the captain's message moved nothing.
+ * the retry when nothing answers the captain's message.
  *
  * The wake envelope, `renderWake` and `WAKE_WORDS`, the map of every
  * kind's words, are in `wakes.ts`.
@@ -333,8 +333,8 @@ export type CaptainFacts =
   | {
       /**
        * The answer-delivery check's one retry: the captain's message was read
-       * and nothing took effect after it. Served alone, and the turn may only
-       * show an answer (`ANSWER_ONLY_REFUSED_TOOLS`).
+       * and nothing that took effect after it answers it. Served alone, and
+       * the turn may only show an answer (`ANSWER_ONLY_REFUSED_TOOLS`).
        */
       kind: "answer-missing";
       askId: string;
@@ -348,6 +348,8 @@ export type CaptainFacts =
       ownedBy?: string;
       /** The work a crewmate ran for the message, all ended with no card answering it. */
       workEnded?: { id: string; title: string }[];
+      /** The tools whose actions took effect after the message without answering it. */
+      tookEffect?: string[];
     }
   | {
       /**
@@ -814,8 +816,11 @@ export const CAPTAIN_MESSAGE_OPENINGS: readonly string[] = [
   THREAD_APP_CARD_PREAMBLE,
 ].map((lead) => lead.split("\n")[0] ?? lead);
 
-/** How the answer-delivery retry's wake opens; a scripted stand-in recognizes the retry by it. */
-export const ANSWER_MISSING_OPENING = "Nothing took effect after the captain's message";
+/**
+ * How the answer-delivery retry's wake opens, whether or not something took
+ * effect after the message; a scripted stand-in recognizes the retry by it.
+ */
+export const ANSWER_MISSING_OPENING = "The captain's message has no answer yet";
 
 function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" }>): string {
   const about = facts.aboutCard
@@ -839,7 +844,11 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
     facts.aboutCard && !facts.refusal
       ? ` Answer it once, in that card's thread: emit_card with id ${facts.aboutCard.id}, reply and answers_message ${facts.aboutCard.messageId ?? "naming their message"}. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing.`
       : " Show them the answer now with emit_card and answering true, or answer in the card's thread; a reaction may stand in only when the message asks for nothing. Leave answers_message out: this message has no numbered thread yet, and its id is not a number.";
-  return `[fm-op] ${ANSWER_MISSING_OPENING}, so they have no answer yet. Their words, verbatim: "${facts.excerpt}".${about}${refused}${answer} Starting, steering, stopping or closing work and changing settings are refused this turn.`;
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  const done = facts.tookEffect?.length
+    ? `${facts.tookEffect.join(", ")} took effect after it, but no card, thread line or reaction answers it`
+    : "nothing took effect after it";
+  return `[fm-op] ${ANSWER_MISSING_OPENING}: ${done}. Their words, verbatim: "${facts.excerpt}".${about}${refused}${answer} Starting, steering, stopping or closing work and changing settings are refused this turn.`;
 }
 
 export const ANSWER_MISSING_ENDED_OPENING =

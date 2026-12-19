@@ -132,12 +132,22 @@ describe("the message compiler", () => {
       });
     try {
       const vietnamese = JSON.parse(readCatalogs().vi ?? "{}") as Record<string, unknown>;
-      expect(compileCatalogs({ en: english, vi: JSON.stringify(vietnamese) }).problems).toEqual([]);
+      expect(
+        compileCatalogs(
+          { en: english, vi: JSON.stringify(vietnamese) },
+          undefined,
+          undefined,
+          forkOnly.entries,
+        ).problems,
+      ).toEqual([]);
       const withOne = JSON.stringify({
         ...vietnamese,
         composerLines: { plural: "count", one: "{count} dòng", other: "{count} dòng" },
       });
-      expect(compileCatalogs({ en: english, vi: withOne }).problems).toEqual([
+      expect(
+        compileCatalogs({ en: english, vi: withOne }, undefined, undefined, forkOnly.entries)
+          .problems,
+      ).toEqual([
         expect.stringContaining(
           "vi/composer.json: composerLines: vi never uses the plural forms one; remove them",
         ),

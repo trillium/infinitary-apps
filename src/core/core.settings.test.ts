@@ -441,6 +441,7 @@ describe("the core, driven with no Electron in the process", () => {
       .match(/; ([^;]+) need their typed words/)?.[1]
       ?.split(", ");
     expect(ownWords).toEqual([
+      "words-act-like-clicks",
       "project-remove",
       "panel-remove",
       "integration-remove",

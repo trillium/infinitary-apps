@@ -1,3 +1,4 @@
+import type { ScreenPicture } from "@shared/channels/ownWindow";
 import type { TaskBrowserFrame, TaskBrowserSize } from "@shared/taskBrowser";
 import type { BrowserFrameSink } from "./taskBrowsers";
 
@@ -15,6 +16,12 @@ export type BrowserViewer = {
   onGone(listener: () => void): void;
   /** The contract changes its connection's hello listed, for a viewer on one. */
   readonly changes?: readonly string[];
+  /**
+   * A picture of what its window draws now (docs/screens.md, "A picture of a
+   * screen"); only a desktop window's own viewer takes one, never a
+   * connection or a page in a browser.
+   */
+  picture?(): Promise<ScreenPicture>;
 };
 
 /** The browsers a viewer watches: this computer's and those of tasks on other computers. */

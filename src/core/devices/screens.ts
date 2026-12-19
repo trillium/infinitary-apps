@@ -140,6 +140,21 @@ export class Screens {
     return views.sort((a, b) => Number(b.visible) - Number(a.visible) || b.since - a.since);
   }
 
+  /**
+   * Where `screen` is reached, for what only it can do, such as a picture
+   * (docs/screens.md, "A picture of a screen"): its row as `list` reads it,
+   * the paired device it is on (undefined for this computer's own window)
+   * and the connection or window it said it on. Undefined when it is not up.
+   */
+  reach(
+    screen: string,
+  ): { view: ScreenView; device: string | undefined; viewer: BrowserViewer } | undefined {
+    const view = this.list().find((one) => one.screen === screen);
+    const entry = this.entries.get(screen);
+    if (!view || !entry) return undefined;
+    return { view, device: entry.device, viewer: entry.viewer };
+  }
+
   /** Counts each change to what the screens show; a program names it to wait for the next. */
   revision(): number {
     return this.revisionNow;

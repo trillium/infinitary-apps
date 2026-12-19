@@ -5930,7 +5930,7 @@
     <string name="settingsConnectorAbilityNotes">ترك ملاحظات في صندوق الوارد</string>
     <string name="settingsConnectorAbilityRead">قراءة بطاقاتك ومهامك والمحادثة</string>
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
-    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
+    <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
     <string name="settingsConnectorAbilityTalk">التحدث إلى مساعدك الأول وطاقمك</string>
     <string name="settingsConnectorAnswerBase">العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد</string>
     <string name="settingsConnectorAnswerCopied">تم نسخ الرابط</string>

@@ -329,7 +329,7 @@ Turn it off, and the command answers with an error while the saved notes stay.
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows, take pictures of your windows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
@@ -360,6 +360,9 @@ It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step l
 **Let programs zoom your windows**, in **Connected services**, stops every program from doing that; it is on until you turn it off.
 An iPhone or iPad keeps its own Text Size, so no program zooms it.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
+A program allowed to see your screens and read your cards can also take a picture of one window as it looks right now, on this computer or on a Mac that controls your first mate from elsewhere.
+The program looks at the picture itself, or sends it with its words to your first mate or to a task's crewmate.
+An iPhone or iPad cannot take one yet.
 A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
 A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.
 

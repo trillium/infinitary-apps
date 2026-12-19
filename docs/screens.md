@@ -1,7 +1,7 @@
 # Screens
 
 The first mate keeps which card each window and phone shows in front, so a program the captain allowed can read it, bring a card to the front of one screen, and see its press drawn where the captain sees the card.
-`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
+`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them, its `screenshot` tool takes a picture of one and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
 
 ## Reading the screens
 
@@ -18,8 +18,8 @@ The record names each screen's computer from the paired device the connection is
 
 ## What a program does with them
 
-The connector's `screens` ability, ticked per service on its connect card like the other abilities, serves two tools.
-A service connected before the ability existed gets it once the captain ticks it under that service in Settings, Integrations, and its two tools appear once the program lists its tools again (`docs/connector.md`, "What is kept").
+The connector's `screens` ability, ticked per service on its connect card like the other abilities, serves four tools: `screens` and `show_card` here, `screenshot` ("A picture of a screen" below) and `zoom` ("Zoom" below).
+A service connected before the ability existed gets it once the captain ticks it under that service in Settings, Integrations, and its tools appear once the program lists its tools again (`docs/connector.md`, "What is kept").
 Settings offers that tick only when the home lists the `screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`).
 `screens` lists every screen, on view first and then newest, with its computer, kind, whether it is on view, when it last changed and its front card.
 A service that also holds `read` gets each front card with its title, version and buttons and questions, which `choose` takes; one without it gets the card's id alone.
@@ -37,6 +37,19 @@ A window draws the button with the design skill's program press (`components/cor
 The phone draws the same press on the button (`PhoneChoiceStyle`'s `programPress`, its dip a cut under Reduce Motion) and marks it selected for accessibility, and the card's other buttons wait the same way.
 After the act the first mate sends the release, so a refused press, or one that left the card open, draws the buttons as they were; a card the press closed has already left.
 A press on a card no screen shows is sent at once.
+
+## A picture of a screen
+
+`screenshot` answers a picture of one screen as the app that draws it draws it at the call, as an MCP image beside the screen's row: its computer, kind, whether it is on view, its front card, and the picture's type, size and the time it was taken.
+It needs `read` beside `screens`, since a picture shows every word the screen draws, so the front card carries its title as `screens` gives it to a reading service.
+A program names the screen by its id, or by the computer or phone it is on, by either of its names in any case as `machine` takes them (`onMachine`), which takes that computer's screen on view, else its newest, in the order `screens` lists them.
+The first mate asks the app that draws the screen (`screenPictures`, `src/core/devices/screenPictures.ts`): the window of the computer the screen is on, over that computer's connection, with the window ask `inf:window:picture` and the screen's id (`docs/view.md`, "What the first mate asks of a window"), or at once a window that reports to it directly and is its own viewer.
+That app finds the window that said it shows the screen (`WindowScreens.picture`) and takes the frame the window draws after the ask, never an earlier one, with Chromium's own screenshot command, which makes even a hidden window draw (`windowPicture`, `src/main/view/windowPicture.ts`); with the window's developer tools open it takes the frame the window drew last, since those tools hold the page's one debugger.
+It scales the picture so its longer side is at most 1,600 pixels (`SCREEN_PICTURE_LONGEST`), and answers a PNG, or a JPEG when the PNG would not fit a message's picture (`TURN_IMAGE_MAX_BYTES`).
+A second picture of one window waits for the first, and a page in a browser that the app serves takes none.
+With `words` (and the `talk` ability), the same picture goes with them to the first mate as `talk_to_first_mate` sends them, about the card the screen shows, and the answer waits up to `wait_seconds` for its reply the same way.
+With `to` as well, a task's key, the words and the picture go to that task's crewmate as `steer_task` sends words instead, and a refused steer is said beside the picture.
+A phone takes no picture yet, and a window whose hello lacks the contract change `screen-pictures` is from before it: the first mate refuses either at once in words that name the computer, with no ask sent, and says so when a window asked sends nothing within 10 seconds (`PICTURE_WAIT_MS`).
 
 ## Zoom
 
@@ -58,4 +71,4 @@ A home from before the switch refuses both requests, and the row stays hidden th
 
 A view or phone whose hello lacks `screens` gets no `inf:screens:show` frame and reads every connected service without the `screens` ability, since a new member of a closed set it reads breaks it (`docs/contract.md`, "The version rule").
 A first mate that does not list `screens` gets no report: each screen asks before it sends.
-An older first mate refuses `show_card`, `screens` and `zoom` to every service, since it serves none of them.
+An older first mate refuses `show_card`, `screens`, `screenshot` and `zoom` to every service, since it serves none of them.

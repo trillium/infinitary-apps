@@ -2,6 +2,7 @@ import { customHomeDefinition } from "@shared/customApiFile";
 import { askedFromAView, askingViewHas } from "./askedFromAView";
 import type { CoreServices } from "./coreServices";
 import { ownComputerName } from "./devices/computerName";
+import { screenPictures } from "./devices/screenPictures";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
@@ -139,6 +140,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
   services.connector.opensThrough(openHere(viewWindows));
+  services.connector.picturesThrough(screenPictures(services.screens, viewWindows));
   services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(

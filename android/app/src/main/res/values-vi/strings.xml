@@ -5010,7 +5010,7 @@
     <string name="settingsConnectorAbilityNotes">Thả ghi chú vào hộp thư đến</string>
     <string name="settingsConnectorAbilityRead">Đọc thẻ, tác vụ và cuộc trò chuyện của bạn</string>
     <string name="settingsConnectorAbilityRun">Bắt đầu, dừng và xếp hàng tác vụ</string>
-    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ</string>
+    <string name="settingsConnectorAbilityScreens">Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ</string>
     <string name="settingsConnectorAbilityTalk">Trò chuyện với thuyền phó và thủy thủ đoàn của bạn</string>
     <string name="settingsConnectorAnswerBase">Địa chỉ công khai dẫn tới máy tính này, nếu có</string>
     <string name="settingsConnectorAnswerCopied">Đã sao chép liên kết</string>

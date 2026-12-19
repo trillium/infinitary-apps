@@ -121011,33 +121011,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorAbilityScreens() {
     switch (currentLanguage()) {
       case "ar":
-        return `معرفة البطاقة التي تعرضها كل شاشة، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها`;
+        return `معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها`;
       case "de":
-        return `Sehen, welche Karte jeder Bildschirm zeigt, eine nach vorn holen und ein Fenster vergrößern oder verkleinern`;
+        return `Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern`;
       case "es":
-        return `Ver qué tarjeta muestra cada pantalla, traer una al frente y ampliar o reducir una ventana`;
+        return `Ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas, traer una tarjeta al frente y ampliar o reducir una ventana`;
       case "fr":
-        return `Voir quelle carte chaque écran affiche, en mettre une au premier plan et agrandir ou réduire une fenêtre`;
+        return `Voir quelle carte chaque écran affiche, prendre des images de vos fenêtres, mettre une carte au premier plan et agrandir ou réduire une fenêtre`;
       case "ja":
-        return `各画面に表示中のカードを確認し、カードを前面に出し、ウィンドウを拡大・縮小する`;
+        return `各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する`;
       case "ko":
-        return `각 화면에 표시된 카드를 보고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기`;
+        return `각 화면에 표시된 카드를 보고, 내 창의 이미지를 찍고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기`;
       case "pt-BR":
-        return `Ver qual cartão cada tela mostra, trazer um para a frente e ampliar ou reduzir uma janela`;
+        return `Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela`;
       case "ru":
-        return `Видеть, какую карточку показывает каждый экран, выводить карточку вперёд и увеличивать или уменьшать окно`;
+        return `Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно`;
       case "vi":
-        return `Xem mỗi màn hình đang hiện thẻ nào, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ`;
+        return `Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ`;
       case "zh-Hans":
-        return `查看每个屏幕显示的卡片，将一张卡片调到最前，并放大或缩小窗口`;
+        return `查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口`;
       case "zh-Hant":
-        return `查看每個螢幕顯示的卡片，將一張卡片調到最前，並放大或縮小視窗`;
+        return `查看每個螢幕顯示的卡片，拍下你的視窗的圖片，將一張卡片調到最前，並放大或縮小視窗`;
       case "en-XA":
-        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš, ƀŕîñĝ öñé ţö ţĥé ƒŕöñţ áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš, ţáķé þîçţûŕéš öƒ ýöûŕ ŵîñðöŵš, ƀŕîñĝ á çáŕð ţö ţĥé ƒŕöñţ áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮See which card each screen shows, bring one to the front and zoom a window‬`;
+        return `‮See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window‬`;
     }
-    return `See which card each screen shows, bring one to the front and zoom a window`;
+    return `See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window`;
   }
   function settingsConnectorAbilityTalk() {
     switch (currentLanguage()) {

@@ -10,6 +10,19 @@ import { z } from "zod";
 /** The contract change that adds screens (`src/shared/contract-changes/screens.md`). */
 export const SCREENS = "screens";
 
+/**
+ * The contract change that lets the core ask a window for a picture of one
+ * of its screens (`src/shared/contract-changes/screen-pictures.md`).
+ */
+export const SCREEN_PICTURES = "screen-pictures";
+
+/**
+ * The longer side of a screen's picture at most, in pixels: a window drawn
+ * larger, such as at twice its size on a Retina display, is scaled down to
+ * it, so a model reads the picture whole without scaling it again.
+ */
+export const SCREEN_PICTURE_LONGEST = 1600;
+
 /** A screen's own id, made by the window or phone when it starts and kept for that screen only. */
 export const screenIdSchema = z.string().min(1).max(64);
 

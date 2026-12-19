@@ -57,6 +57,7 @@ import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
+import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { WebViewControl } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
@@ -173,6 +174,7 @@ export function registerIpc(options: IpcOptions): void {
         if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
       },
       onGone: (listener) => listeners.push(listener),
+      picture: () => windowPicture(sender),
     };
     viewers.set(sender, viewer);
     return viewer;

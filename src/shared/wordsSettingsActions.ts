@@ -25,9 +25,6 @@ function argsOf(channel: CoreInvokeChannel) {
   return z.strictObject({ args: invokeContract[channel].request });
 }
 
-const PLAIN_ANSWER_MAX = 600;
-const PLAIN_ROWS_MAX = 100;
-
 const scalars = (row: unknown): Record<string, unknown> => {
   const kept: Record<string, unknown> = {};
   if (typeof row !== "object" || row === null) return kept;
@@ -35,7 +32,7 @@ const scalars = (row: unknown): Record<string, unknown> => {
     if (
       typeof value === "boolean" ||
       typeof value === "number" ||
-      (typeof value === "string" && value.length <= PLAIN_ANSWER_MAX)
+      (typeof value === "string" && value.length <= 600)
     )
       kept[key] = value;
   }
@@ -53,7 +50,7 @@ export function plainAnswer(result: unknown): Record<string, unknown> {
     const models = result
       .map((row) => (row as { id?: unknown } | null)?.id)
       .filter((id): id is string => typeof id === "string")
-      .slice(0, PLAIN_ROWS_MAX);
+      .slice(0, 100);
     return models.length > 0 ? { models } : {};
   }
   if (typeof result === "boolean") return { answered: result };
@@ -65,7 +62,7 @@ export function plainAnswer(result: unknown): Record<string, unknown> {
     if (
       typeof value === "boolean" ||
       typeof value === "number" ||
-      (typeof value === "string" && value.length <= PLAIN_ANSWER_MAX)
+      (typeof value === "string" && value.length <= 600)
     )
       answer[key] = value;
   }

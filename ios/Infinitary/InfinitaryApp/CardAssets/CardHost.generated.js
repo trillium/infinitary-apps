@@ -227014,7 +227014,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     /** What else the card's field sent with the choice (`choice-attachments.md`): its notes, files and pictures. */
     carried: choiceCarriedRecordSchema.optional(),
     /** The app's automatic choice: the Decision cards value, whose it was and the repository (docs/fleet.md). */
-    automatic: automaticChoiceRecordSchema.optional()
+    automatic: automaticChoiceRecordSchema.optional(),
+    /** A press the first mate made on the captain's typed words: where they were cited, the ask they belong to and the screen they came from. */
+    fromWords: strictObject({
+      from: string().max(200),
+      askId: string().max(200).optional(),
+      screen: string().max(200)
+    }).optional()
   });
   strictObject({
     messageId: number().int(),
@@ -234445,6 +234451,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     runbook: true,
     "runbook-copy": true,
     "personal-resources": true,
+    "card-press": [
+      "consent",
+      "A card's button is pressed by the captain's click or their own cited words, never by a panel"
+    ],
     "words-act-like-clicks": [
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"

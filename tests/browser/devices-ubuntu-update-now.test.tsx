@@ -41,7 +41,12 @@ test("an Ubuntu computer's Update now from its row keeps its no-wait cut through
     return answered as never;
   });
   // The home pushes its list as each step changes it, as `Computers.emit` does.
-  const pushList = async () => bridge.push("inf:devices", await commands.ubuntuNowTrace("devices"));
+  const pushList = async () => {
+    // The update's steps reach the row as the home says them, so its follow clears when it is let go.
+    const steps = (await commands.ubuntuNowTrace("events")) as never[];
+    if (steps.length > 0) bridge.push("inf:events", steps);
+    bridge.push("inf:devices", await commands.ubuntuNowTrace("devices"));
+  };
   const observed = () => commands.ubuntuNowTrace("observed");
   const form = `[data-worker-update="${deviceId}"] [data-device-password-question]`;
   /** Answers the password form once shown, and gives what the question it answered named. */
@@ -77,6 +82,16 @@ test("an Ubuntu computer's Update now from its row keeps its no-wait cut through
   await pushList();
 
   // Update now from the row, answered with a password sudo does not take.
+  // The row offers its let-go Update now once the update's step says it is let go: the steps and list are pushed as they change.
+  await expect
+    .poll(
+      async () => {
+        await pushList();
+        return document.querySelector(`[data-device-update-now="${deviceId}"]`);
+      },
+      { timeout: 10_000 },
+    )
+    .not.toBeNull();
   await userEvent.click(await shown(`[data-device-update-now="${deviceId}"]`));
   await answer("not the password");
   expect(lastAsked()).toEqual([deviceId, { ...asked, password: "not the password", now: true }]);

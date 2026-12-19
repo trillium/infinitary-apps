@@ -198,6 +198,7 @@ declare module "vitest/browser" {
     letGoCardTrace(op: "end"): Promise<void>;
     ubuntuNowTrace(op: "start"): Promise<{ deviceId: string; password: string }>;
     ubuntuNowTrace(op: "devices"): Promise<DeviceView[]>;
+    ubuntuNowTrace(op: "events"): Promise<unknown[]>;
     ubuntuNowTrace(op: "update", ...args: unknown[]): Promise<unknown>;
     ubuntuNowTrace(op: "limit" | "drop" | "release" | "end"): Promise<void>;
     ubuntuNowTrace(op: "observed"): Promise<{

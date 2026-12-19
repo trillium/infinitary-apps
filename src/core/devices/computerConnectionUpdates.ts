@@ -144,7 +144,8 @@ export class ComputerConnectionUpdates {
     if (!version) return refuse("out-of-reach");
     if (!compareOtherVersion(device, version, this.options)) return refuse("current");
     if (!takesUpdate(version.contract)) return refuse("not-updatable");
-    // Refuse before pausing if the worker needs a package install.
+    // Refuse before pausing if the worker needs a package install. An update the app
+    // starts by itself waits for its save instead, and its limit lets it go (the fork's rule).
     const keptCopyRoute = packageWorker && version.systemPackage && canKeepOwnCopy(version);
     const packageAfterSave = (): "package-address" => {
       // The kept-copy attempt has already saved work; it cannot ask for a password now.
@@ -152,7 +153,7 @@ export class ComputerConnectionUpdates {
         return packageMissing(takesPackageOrder(device, work.version(device.id), true));
       return fallback ? "package-address" : packageMissing();
     };
-    if (packageWorker && version.systemPackage && !keptCopyRoute) {
+    if (packageWorker && version.systemPackage && !keptCopyRoute && !byItself) {
       if (fallback) return "package-address";
       return packageMissing();
     }

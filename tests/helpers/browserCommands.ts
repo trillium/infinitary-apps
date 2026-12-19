@@ -503,6 +503,8 @@ const ubuntuNowTrace: BrowserCommand<[op: string, ...args: unknown[]]> = async (
       return trace.traceRelease(sessionId);
     case "observed":
       return trace.traceObserved(sessionId);
+    case "events":
+      return trace.traceEvents(sessionId);
     case "end":
       return trace.traceEnd(sessionId);
     default:

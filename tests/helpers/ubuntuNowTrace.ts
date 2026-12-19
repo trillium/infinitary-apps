@@ -11,6 +11,7 @@ import {
   WORK_SAVE_ORDER,
 } from "@shared/workUpdate";
 import { Computers } from "../../src/core/devices/computers";
+import type { DeviceUpdateEvent } from "../../src/core/devices/computersOptions";
 import { pauseTasksFor } from "../../src/core/devices/saveThere";
 import { writeInstalled } from "../../src/core/helper/background";
 import { renderWake } from "../../src/core/orchestrator/wakes";
@@ -83,6 +84,8 @@ type Trace = {
   /** The held install there fails, and that computer is idle again. */
   release: () => Promise<void>;
   observed: () => UbuntuObserved;
+  /** The update steps the home said since the last read, for the browser's event feed. */
+  events: () => DeviceUpdateEvent[];
   end: () => Promise<void>;
 };
 
@@ -209,6 +212,7 @@ async function ubuntu(progress: ReturnType<typeof holdingProgress>) {
     ended = true;
     for (const timer of timers) clearTimeout(timer);
   });
+  const updateSaid: DeviceUpdateEvent[] = [];
   const computers = new Computers({
     pairing: at.pairing(),
     work: placed.devices,
@@ -219,7 +223,8 @@ async function ubuntu(progress: ReturnType<typeof holdingProgress>) {
     pauseTasks: pauseTasksFor(link, placed.supervisor.updates),
     resumeTasks: (id) => placed.supervisor.updates.resumeAfterUpdate(id),
     home: { app: HOME_APP, contract: PROTOCOL_VERSION },
-    canSend: () => false,
+    // The home is an installed Infinitary, which sends itself to a computer it updates.
+    canSend: () => true,
     packageDeb: async () => ({ size: bytes.length, sha256: deb.sha256 }),
     packageLine: async () => null,
     countEveryMs: 50,
@@ -241,6 +246,9 @@ async function ubuntu(progress: ReturnType<typeof holdingProgress>) {
       return () => {};
     },
     emit: () => {},
+    emitUpdate: (event) => {
+      updateSaid.push(event);
+    },
     onProblem: () => {},
     now: Date.now,
     bootedAt: () => 0,
@@ -304,6 +312,7 @@ async function ubuntu(progress: ReturnType<typeof holdingProgress>) {
         await new Promise((resolve) => setTimeout(resolve, 50));
       }
     },
+    events: () => updateSaid.splice(0),
     observed: () => {
       if (failure !== undefined) throw failure;
       const last = api.requests.at(-1);
@@ -331,19 +340,27 @@ function running(page: string): Trace {
 }
 
 export const traceDevices = (page: string) => running(page).devices();
-// Started, not awaited: the update's save waits on its limit, which the browser test passes in a later step.
+// A click's update answers the row as the home does (a password question, or its refusal); the update
+// the app starts by itself is started, not awaited: its save waits on its limit, which the browser test
+// passes in a later step.
 export const traceUpdate = (
   page: string,
   deviceId: string,
   options?: RemoteLoginUpdateOptions,
   how?: { byItself?: boolean },
-): void => {
-  void running(page).update(deviceId, options, how);
+): Promise<unknown> | undefined => {
+  const updating = running(page).update(deviceId, options, how);
+  if (how?.byItself) {
+    void updating;
+    return undefined;
+  }
+  return updating;
 };
 export const traceLimit = (page: string) => running(page).limit();
 export const traceDrop = (page: string) => running(page).drop();
 export const traceRelease = (page: string) => running(page).release();
 export const traceObserved = (page: string) => running(page).observed();
+export const traceEvents = (page: string) => running(page).events();
 export const traceEnd = async (page: string) => {
   if (current?.page === page) await current.trace.end();
 };

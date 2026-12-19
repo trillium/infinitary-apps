@@ -72,7 +72,10 @@ export class WindowIde extends FakeIDE {
     if (own) return own;
     // A box the window makes no editor of, such as a find box or a password box, writes nothing
     // and takes no other box's place: the empty editor refuses in words.
-    if (isTextBox(focused)) return (this.noEditor ??= new WindowEditor([], [], 0));
+    if (isTextBox(focused)) {
+      this.noEditor ??= new WindowEditor([], [], 0);
+      return this.noEditor;
+    }
     return this.editors?.nearest ?? all[0];
   }
 

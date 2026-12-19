@@ -12,7 +12,6 @@ import { dirname, join } from "node:path";
 import {
   CLAUDE_CLIENT_MISSING_TEXT,
   claudeClientOutdatedText,
-  claudeClientUnrunnableText,
 } from "@shared/claudeClient";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -353,7 +352,7 @@ describe("checkClaudeClient", () => {
   });
 
   it("reads a start refusal Node throws outside the common codes as unrunnable, not as no version", async () => {
-    // A path with a NUL byte makes execFile throw ERR_INVALID_ARG_VALUE, a code the old list lacked, as a program for another processor does.
+    // Anything execFile throws is a refusal to start; an argument error (a NUL byte in the path) stands in for a program built for another processor.
     expect(await readClaudeClientVersion("/not\0runnable")).toEqual({ unrunnable: true });
   });
 

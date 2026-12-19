@@ -1327,7 +1327,7 @@ Language,
 Swipe to decide,
 More room for cards,
 Group crew animation,
-Read cards aloud ("Reading a card aloud" below),
+Read cards aloud ("Reading a card aloud" below) with its Highlight each sentence switch ("The sentence being said" below) while the switch is on,
 Show a pin on each task ("The pin on a task's record" below),
 Keep a call going in the background ("A call that goes on in the background" below),
 Link tasks and cards in messages and,
@@ -2506,12 +2506,13 @@ While a person has it off there is no speaker button, no ⌥⌘S, no speaker but
 - **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
   While a reading is on, a tap on a body line that is not a control jumps the reading there (the shared `lineAt`); the tap still does what it does without reading.
   Pause then Play, and a new speed, say the current line again.
+- **The light** on the sentence being said is on at first and has a switch of its own ("The sentence being said" below).
 - **When it stops or pauses** (`CardReading`, the pure state machine `CardReadingTests` drives): Stop, the end, an answer, close or put-away, another card in front, a sound clip starting (`CardSound` and a reading take the sound in turn) and a revision stop it; a call, unplugged headphones, the phone locking and the app leaving the front pause it.
   A late end callback of a line already left is let go by a turn token.
   A reading never goes on in the background: the app's audio background mode is a call's alone ("A call that goes on in the background"), and there is no Lock Screen or Now Playing entry.
   Reading changes no seen mark.
 - **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
-  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
+  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, shared evenly by its sentences, for the journeys.
 - **During a call** with the first mate a reading leaves the phone's sound session as the call holds it (`CardReader.onCall`,
   `CardSound.Session.spoken`):
   it sets no playback category as a line starts and gives nothing back at a pause or its end,
@@ -2591,8 +2592,28 @@ Tab again, Escape or scrolling the pin away takes the ring off, so no key presse
 Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.
 
 Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
-From a keyboard the down arrow goes on from the last switch above to Read cards aloud and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
+From a keyboard the down arrow goes on from the last switch above to Read cards aloud, Highlight each sentence while that shows, and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
 `talk-tasks` drives both the pin and its switch, a refusal among them.
+
+## The sentence being said
+
+The captain's ask: "The read aloud should highlight the section being read, sentence per sentence".
+While a reading is on, the sentence being said is lit where it stands, and the light moves to the next sentence as the voice begins it; a paused reading keeps its sentence lit, and Stop, the end and whatever else stops the reading take the light away.
+Highlight each sentence is the switch, this device's own (`phone.readHighlight`, `CardReader.highlights`), on at first and shown on the Appearance page under Read cards aloud while that is on.
+Turned off during a reading, the light goes at once and the reading goes on.
+
+- **Which sentence** (`CardReading.light`, `ReadSentences`): a line is cut into sentences by the system's own tokenizer, and a line with no sentence end in it, such as a heading or a table row, is one sentence.
+  The voice says where in the line it is (`CardSpeech`'s `reached`), and the last sentence starting at or before that place is the one lit.
+  The voice tells each word as it begins it.
+  Each line carries its place on the screen (`CardReadingPlan.Place`), so nothing is searched for by its words; the word "Choices", which the screen does not show, lights nothing.
+- **In the card's body** the read script lights the words (`infRead.light`, `shownWords` in `src/shared/readAloud.ts`) with the CSS highlight API, as a `mark` is lit, so the body's markup does not change and its scripts see nothing.
+  A picture, a figure's label and a closed select are lit whole, as Point at lights a part; an option on a tradeoff chart is lit as its mark on the chart, and words folded away since the reading began as their section's name.
+- **On the app's own words** (`PhoneReadWords`), which are the title, a thread message, its writer's name and a reply in the Conversation, the words are lit the same way, and a choice is lit as its whole button (`PhoneChoiceStyle`).
+  The first mate's reply beside the message box shows one line, so while it is read that line starts at the sentence being said.
+- **Kept in view** (`PhoneReadFollow`): a reading's first sentence is scrolled into view, and each next one is while the one before it still shows.
+  A sentence already in view moves nothing, and one taller than the screen shows from its first line.
+  Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut.
+- `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-media part all of it on the screen's own pixels.
 
 ## Google in Settings
 
@@ -3664,7 +3685,9 @@ In that mode `INFINITARY_TEST_NEARBY_SSH` (`name|host|port`) names the one stand
 and the cards-media part sets it with the `-phone.readCardsAloud YES` launch argument that keeps the Read cards aloud switch on (it starts on;
 the new-cards part passes `NO`);
 its reading steps read a card aloud and stop it with Stop,
-focus the message box and read its reply while it is still the box's newest round,
+look for the light on the title, the body's sentences, a choice and a thread message,
+focus the message box and read its reply while it is still the box's newest round and look for its light,
+turn the light off and on by keys,
 read a thread message and stop it,
 stop a reading by answering,
 and start and stop one with Option-Command-S.

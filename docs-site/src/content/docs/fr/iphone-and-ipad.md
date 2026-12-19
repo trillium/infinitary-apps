@@ -199,6 +199,10 @@ Tant qu’il est désactivé, rien de ceci n’apparaît.
 - Touchez le bouton haut-parleur à côté d’une réponse du premier maître ou d’un message du fil d’une carte pour n’écouter que celui-ci. Arrêter met fin à la lecture.
 - Dites à Siri « Lis ma carte Infinitary » pour lire la première carte en attente. Votre téléphone demande d’abord de le déverrouiller.
 
+Pendant la lecture, la phrase en cours s’illumine et la carte défile pour la garder visible.
+Si vous faites défiler ailleurs, la carte reste où vous l’avez laissée.
+Pour écouter sans surlignage, désactivez **Surligner chaque phrase**, sous **Lire les cartes à voix haute**.
+
 Vous pouvez ajouter d’autres voix dans Réglages > Accessibilité > Contenu énoncé > Voix d’iOS.
 
 La lecture s’arrête quand vous appuyez sur Arrêter, arrivez à la fin, répondez à la carte ou la fermez, ouvrez une autre carte, lancez un clip sonore ou que la carte est révisée.

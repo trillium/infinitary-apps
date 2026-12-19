@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "read-aloud-sentence-light",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "Follow each sentence on screen as your iPhone reads a card aloud",
+      "body": "While a card, a thread message or a reply is read aloud, the sentence being said lights up and the card scrolls to keep it in view. Scroll away and the card stays where you left it. Highlight each sentence, under Read cards aloud in Settings, turns the light off.",
+      "docsSite": [
+        "iphone-and-ipad"
+      ],
+      "noPicture": "The light shows only while a phone is reading, and this change was built on a Mac with no iPhone simulator to photograph it.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

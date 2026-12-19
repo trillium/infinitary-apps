@@ -200,6 +200,10 @@ Solange es aus ist, erscheint nichts davon.
 - Tippe auf die Lautsprecher-Taste neben einer Antwort des ersten Maats oder einer Nachricht im Verlauf einer Karte, um nur diese zu hören. Stopp beendet das Vorlesen.
 - Sag zu Siri „Lies meine Infinitary-Karte vor“, um die erste wartende Karte vorzulesen. Dein Telefon verlangt vorher das Entsperren.
 
+Beim Vorlesen leuchtet der gerade gesprochene Satz auf, und die Karte scrollt mit, damit er sichtbar bleibt.
+Scrollst du weg, bleibt die Karte dort, wo du sie gelassen hast.
+Um ohne Hervorhebung zuzuhören, schalte **Jeden Satz hervorheben** unter **Karten vorlesen** aus.
+
 Weitere Stimmen lädst du in iOS unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen.
 
 Das Vorlesen endet, wenn du Stopp drückst, das Ende erreichst, die Karte beantwortest oder schließt, eine andere Karte öffnest, einen Tonclip abspielst oder die Karte überarbeitet wird.

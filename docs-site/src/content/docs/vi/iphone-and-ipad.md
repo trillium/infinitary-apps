@@ -200,6 +200,10 @@ Khi công tắc tắt, không có gì trong số này xuất hiện.
 - Chạm vào nút loa bên cạnh một câu trả lời của thuyền phó hoặc một tin nhắn trong cuộc trò chuyện của thẻ để chỉ nghe riêng mục đó. Dừng sẽ kết thúc việc đọc.
 - Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
 
+Khi đang đọc, câu đang được đọc sáng lên, và thẻ tự cuộn để giữ câu đó trong tầm nhìn.
+Nếu bạn cuộn đi chỗ khác, thẻ ở nguyên nơi bạn để.
+Để nghe mà không tô sáng, hãy tắt **Tô sáng từng câu**, bên dưới **Đọc to thẻ**.
+
 Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
 
 Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.

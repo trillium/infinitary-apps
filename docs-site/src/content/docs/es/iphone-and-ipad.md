@@ -200,6 +200,10 @@ Mientras esté desactivado, nada de esto aparece.
 - Toca el botón de altavoz junto a una respuesta del primer oficial o un mensaje del hilo de una tarjeta para escuchar solo ese. Detener termina la lectura.
 - Dile a Siri «Lee mi tarjeta de Infinitary» para leer la primera tarjeta en espera. El teléfono te pide desbloquearlo antes.
 
+Mientras lee, se ilumina la frase que se está diciendo y la tarjeta se desplaza para mantenerla a la vista.
+Si te desplazas a otra parte, la tarjeta se queda donde la dejaste.
+Para escuchar sin el resaltado, desactiva **Resaltar cada frase**, debajo de **Leer tarjetas en voz alta**.
+
 Puedes añadir más voces en Ajustes > Accesibilidad > Contenido hablado > Voces de iOS.
 
 La lectura se detiene cuando pulsas Detener, llegas al final, respondes o cierras la tarjeta, abres otra, reproduces un clip de sonido o la tarjeta se revisa.

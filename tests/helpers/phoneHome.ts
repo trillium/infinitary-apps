@@ -130,7 +130,12 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, SURVEY_DAYS, seedReplyReading, threadWordsFor } from "./replyReading";
+import {
+  answerHarbourThread,
+  lengthenHarbourThread,
+  raiseConversationCard,
+  seedReplyReading,
+} from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -2490,36 +2495,12 @@ export async function startPhoneHome(
           leaks += 1;
           result = { ok: true };
           break;
-        case "POST thread-answer": {
-          const { cards } = core.services.supervisor,
-            words = threadWordsFor(cardIDs.note, core);
-          const harbourReply = cards
-            .thread(cardIDs.conversation)
-            .messages.findLast((line) => line.who === "captain")?.id;
-          cards.addMessage(
-            cardIDs.conversation,
-            "firstmate",
-            words.threadAnswer,
-            undefined,
-            undefined,
-            undefined,
-            false,
-            harbourReply !== undefined ? { answersMessage: harbourReply } : {},
-          );
-          cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...words };
+        case "POST thread-answer":
+          result = answerHarbourThread(core, cardIDs.conversation, cardIDs.note);
           break;
-        }
-        // The chart's thread, made longer than the screen, so a reading of the whole of it has to be followed.
-        case "POST thread-survey": {
-          const { cards } = core.services.supervisor;
-          for (const day of SURVEY_DAYS) cards.addMessage(cardIDs.conversation, "firstmate", day);
-          cards.closeOut({ kind: "firstmate" }, "turn-end");
-          cards.flushBroadcast();
-          const { messages } = cards.thread(cardIDs.conversation);
-          result = { count: messages.length, first: messages[0]?.text, last: SURVEY_DAYS.at(-1) };
+        case "POST thread-survey":
+          result = lengthenHarbourThread(core, cardIDs.conversation);
           break;
-        }
         case "POST show-past":
           result = await core.dispatch("inf:cards:show-past", [cardIDs.choice]);
           break;

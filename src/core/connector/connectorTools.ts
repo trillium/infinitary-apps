@@ -37,6 +37,13 @@ import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import {
+  noScreenOn,
+  onMachine,
+  SCREENS_DESCRIPTION,
+  type ScreensAsked,
+  screensArguments,
+} from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 
@@ -411,15 +418,32 @@ export class ConnectorTools {
 
   /**
    * Every screen and the card it shows: the card's title, version, buttons
-   * and questions only for a service also allowed to read cards.
+   * and questions only for a service also allowed to read cards, or the
+   * card's whole contents when it asked for them. `machine` keeps the
+   * screens on one computer or phone, by either of its names.
    */
-  private async screenRows(service: string): Promise<Record<string, unknown>> {
+  private async screenRows(
+    service: string,
+    asked: { machine?: string; card?: boolean },
+  ): Promise<Record<string, unknown>> {
     const screens = this.screensKept();
-    const reads = this.store.get(service)?.abilities.includes("read") === true;
+    const reads = this.readsCards(service);
     const cards = reads ? await this.cards(service) : [];
+    const every = screens.list();
+    const shown = onMachine(every, asked.machine);
+    const notes = [
+      ...(reads
+        ? []
+        : [
+            "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
+          ]),
+      ...(asked.machine !== undefined && shown.length === 0
+        ? [noScreenOn(asked.machine, every)]
+        : []),
+    ];
     return {
       revision: screens.revision(),
-      screens: screens.list().map((one) => {
+      screens: shown.map((one) => {
         const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
         return {
           screen: one.screen,
@@ -428,22 +452,24 @@ export class ConnectorTools {
           visible: one.visible,
           since: new Date(one.since).toISOString(),
           card: card
-            ? {
-                id: card.id,
-                title: card.title,
-                version: versionOf(card),
-                actions: buttonsOf(card, this.host.holds(card.id)),
-                questions: questionsAskedOf(card),
-              }
+            ? asked.card
+              ? this.detailOf(card, service, true)
+              : {
+                  id: card.id,
+                  title: card.title,
+                  version: versionOf(card),
+                  actions: buttonsOf(card, this.host.holds(card.id)),
+                  questions: questionsAskedOf(card),
+                }
             : one.card,
         };
       }),
-      ...(reads
-        ? {}
-        : {
-            note: "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
-          }),
+      ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
     };
+  }
+
+  private readsCards(service: string): boolean {
+    return this.store.get(service)?.abilities.includes("read") === true;
   }
 
   /**
@@ -1518,16 +1544,24 @@ export class ConnectorTools {
       t({
         name: "screens",
         ability: "screens",
-        description:
-          "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on. Name the revision it answered as after, with wait_seconds, to wait for the next change.",
+        description: SCREENS_DESCRIPTION,
         input: z.strictObject({
+          ...screensArguments,
           after: z.number().int().nonnegative().optional(),
           wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
-        run: async (input: { after?: number; wait_seconds?: number }, caller) => {
+        run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
+          const card = input.include?.card === true;
+          if (card && !this.readsCards(caller.service))
+            throw new ToolRefused(
+              `${caller.service} was not allowed to read cards, which include card needs; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
+            );
           if (input.after !== undefined && input.wait_seconds)
             await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
-          return this.screenRows(caller.service);
+          return this.screenRows(caller.service, {
+            ...(input.machine !== undefined ? { machine: input.machine } : {}),
+            card,
+          });
         },
       }),
       t({

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "screens-machine-and-card",
+      "kind": "improvement",
+      "title": "A connected program reads one computer's screen and its whole card at once",
+      "body": "A program allowed to see your screens can now ask for the screens of one computer or phone by its name, and, when it may read cards, for the whole card in front, words included, in a single request. Asked with nothing extra, it reads every screen as before.",
+      "area": "cards",
+      "noPicture": "A program reads more in one request; nothing on screen changes.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

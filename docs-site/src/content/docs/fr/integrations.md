@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "9412882654871089"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -389,6 +389,7 @@ Les cases cochées sont gardées dans `connector/connector.json`, dans le dossie
 Les programmes qui se connectent sous le même nom partagent ses cases, alors donne à chaque programme un nom à lui.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
+Il peut aussi demander les écrans d'un ordinateur ou d'un téléphone par son nom et, s'il peut lire les cartes, la carte entière au premier plan, en une seule demande.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
 Un programme autorisé à exécuter les commandes d'Infinitary exécute n'importe quelle commande de la recherche de commandes sur un écran qu'il nomme, comme le ferait la touche de cette commande à cet endroit.
 Une commande qui presse un bouton d'une carte, comme un choix numéroté, ne s'exécute que pour un programme aussi autorisé à répondre aux cartes, et vérifie les mêmes consentements que ses autres pressions.

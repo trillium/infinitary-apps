@@ -42,6 +42,7 @@ export const hatsLines = {
     }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => {
+      // i18n-exempt: served to the first mate, a model, never shown
       const said = [
         v.enabled === undefined ? null : `Cursorless hats ${v.enabled ? "on" : "off"}`,
         v.showOnStart === undefined
@@ -51,6 +52,7 @@ export const hatsLines = {
           ? null
           : `type at the cursor in input boxes ${v.typeAtCursor ? "on" : "off"}`,
       ].filter((line) => line !== null);
+      // i18n-exempt: served to the first mate, a model, never shown
       return said.length > 0 ? said.join("; ") : "Cursorless hats unchanged";
     },
   },

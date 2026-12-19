@@ -49282,28 +49282,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function composerMaybeSent() {
     switch (currentLanguage()) {
-      case "ar":
-        return `ربما وصلت هذه الرسالة. تحقق من المحادثة قبل إرسالها مرة أخرى.`;
-      case "de":
-        return `Diese Nachricht ist möglicherweise angekommen. Sieh in der Unterhaltung nach, bevor du sie erneut sendest.`;
-      case "es":
-        return `Es posible que ese mensaje haya llegado. Revisa la conversación antes de enviarlo de nuevo.`;
-      case "fr":
-        return `Ce message est peut-être bien arrivé. Vérifiez la conversation avant de le renvoyer.`;
-      case "ja":
-        return `このメッセージは届いている可能性があります。もう一度送る前に、会話を確認してください。`;
-      case "ko":
-        return `이 메시지가 전달되었을 수 있습니다. 다시 보내기 전에 대화를 확인하세요.`;
-      case "pt-BR":
-        return `Essa mensagem pode ter chegado. Confira a conversa antes de enviá-la de novo.`;
-      case "ru":
-        return `Это сообщение, возможно, дошло. Проверьте беседу, прежде чем отправлять его снова.`;
-      case "vi":
-        return `Tin nhắn đó có thể đã đến nơi. Hãy xem lại cuộc trò chuyện trước khi gửi lại.`;
-      case "zh-Hans":
-        return `这条消息可能已经送达。再次发送前，请先查看对话。`;
-      case "zh-Hant":
-        return `這則訊息可能已經送達。再次傳送前，請先查看對話。`;
       case "en-XA":
         return `[Ţĥáţ ɱéššáĝé ɱáý ĥáṽé áŕŕîṽéð. Çĥéçķ ţĥé çöñṽéŕšáţîöñ ƀéƒöŕé šéñðîñĝ îţ áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":

@@ -46,6 +46,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
+| [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` |
 
 ## How it was checked

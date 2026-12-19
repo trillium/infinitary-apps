@@ -48,6 +48,11 @@ Exit codes: 0 done, 1 refused or failed with the reason printed (a start-at-boot
 
 Each check that decides what the script reports (the run settings file, start-at-boot's result, the running process) reads an answer line the target prints, never ssh's exit status alone, and a check that gets no answer stops the script with exit 1.
 
+The process checks, before the install and in step 8, read the target's process list with `ps`, never `pgrep` or `pkill`.
+Those ask macOS's sysmond daemon for the list, which a shell in launchd's system domain (one a launchd daemon started, such as a test run's) cannot reach, and their "Cannot get process list" would read as no process.
+A process counts when its command line holds the installed app's `Contents/MacOS/` folder, as `pgrep -f` matched it; the checking shell, its ancestors and its children never count, though the shell's script names that folder.
+`--quit-running` sends each counted process `TERM` and waits up to twenty seconds for none to be left.
+
 ## What it never touches
 
 It writes only inside the apps folder and its own config folder.
@@ -62,4 +67,5 @@ The app's login agent starts only in a logged-in session; where nobody is logged
 A token pool in a run settings file comes before that computer's folder of setup tokens, which Settings then says is not used (`docs/claude-client.md`, "A folder of setup tokens" and "The Settings section").
 
 `scripts/setup-remote.sh --dry-run` and `shellcheck` need no target.
-`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, with an `--ssh-option` value holding a space, and with `--ssh-option` values for `ConnectTimeout`, `ServerAliveInterval` and `BatchMode`, read back for every call through `ssh -G`.
+`tests/setup-remote.test.ts` runs the real steps on a Mac as their own target, through a stand-in ssh and a stand-in app bundle in scratch folders, over a transport whose exit status is ssh's own and one whose exit status always reads 0, with a config folder whose path holds a space, with an `--ssh-option` value holding a space, with `--ssh-option` values for `ConnectTimeout`, `ServerAliveInterval` and `BatchMode`, read back for every call through `ssh -G`, and with a `pgrep` and `pkill` that cannot get the process list, where it still finds the app, refuses to replace a running copy and quits one with `--quit-running`.
+An app whose process never starts reads as not running, with exit 3.

@@ -398,10 +398,11 @@ describe.skipIf(!onMac)("--ssh-option values for options the script sets itself"
 });
 
 // Intent (FORK-849): the script reads the target's processes where pgrep cannot. macOS's pgrep and
-// pkill ask the sysmond daemon for the process list, and where it does not answer they say "Cannot
-// get process list" and exit 3. On one Mac every run then ended "its process is not running yet"
-// with exit 3 although the app ran, and the running-copy check before the install would have found
-// no copy running.
+// pkill ask the sysmond daemon for the process list; a shell in launchd's system domain, such as one
+// a launchd daemon started, cannot reach it, and they say "Cannot get process list" and exit 3. On a
+// Mac whose test runs started there, every case above that reaches step 8 ended "its process is not
+// running yet" with exit 3 although the app ran, and the running-copy check before the install found
+// no copy running and installed over it.
 describe.skipIf(!onMac)("a target whose pgrep and pkill cannot get the process list", () => {
   const blind = () => ({ SSH_STANDIN_PATH: targetPath(noProcessList) });
 

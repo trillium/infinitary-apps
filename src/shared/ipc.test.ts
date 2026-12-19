@@ -458,6 +458,8 @@ describe("ipc contract", () => {
       "inf:window:idle",
       // What a connected program's press opens, asked only by the core (docs/connector.md, "Consents").
       "inf:window:open",
+      // A picture of what one screen draws now, asked only by the core (docs/screens.md, "A picture of a screen").
+      "inf:window:picture",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
       "inf:window:state",

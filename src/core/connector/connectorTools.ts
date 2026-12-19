@@ -34,7 +34,8 @@ import {
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
-import type { Screens } from "../devices/screens";
+import type { ScreenPictureTaken } from "../devices/screenPictures";
+import type { Screens, ScreenView } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
@@ -50,9 +51,9 @@ import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 28 tools a connected service calls (docs/connector.md, "The tools").
+ * The 29 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 26 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 27 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -70,6 +71,12 @@ export type ConnectorHost = {
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
   /**
+   * A picture of what one screen draws now, by its id, from the app that
+   * draws it (`screenPictures` in `../devices/screenPictures.ts`); absent
+   * where no screen is kept.
+   */
+  picture?: (screen: string) => Promise<ScreenPictureTaken>;
+  /**
    * Hands what a press opens to Infinitary's window on this computer, or with
    * null asks whether one is there (`openHere` in `../windowRunChannels.ts`).
    */
@@ -82,6 +89,18 @@ export type ConnectorHost = {
 };
 
 export class ToolRefused extends Error {}
+
+/**
+ * A tool's answer with pictures: the connector serves `value` as its text,
+ * as every answer, and each picture as an image beside it, which an MCP
+ * program reads as a picture rather than as base64 words.
+ */
+export class PicturedAnswer {
+  constructor(
+    readonly value: unknown,
+    readonly pictures: readonly { mimeType: string; data: string }[],
+  ) {}
+}
 
 /**
  * A press that named a card version the card has since left: nothing was
@@ -421,6 +440,26 @@ export class ConnectorTools {
   private screensKept(): NonNullable<ConnectorHost["screens"]> {
     if (!this.host.screens) throw new ToolRefused("This first mate keeps no screens");
     return this.host.screens;
+  }
+
+  /**
+   * The screen a word names: a screen's own id, else the computer or phone
+   * it is on, by the name `screens` gives it in any case, which takes that
+   * computer's screen on view, else its newest, as `list` orders them.
+   */
+  private screenNamed(word: string): ScreenView {
+    const screens = this.screensKept().list();
+    const byId = screens.find((one) => one.screen === word);
+    if (byId) return byId;
+    const name = word.trim().toLowerCase();
+    const on = screens.find((one) => one.on.toLowerCase() === name);
+    if (on) return on;
+    const up = [...new Set(screens.map((one) => one.on))];
+    throw new ToolRefused(
+      up.length > 0
+        ? `No screen ${word}; screens lists the screens up now, on ${up.join(", ")}`
+        : `No screen ${word}; no window or phone shows the cards now`,
+    );
   }
 
   /**
@@ -830,6 +869,62 @@ export class ConnectorTools {
     const read = windowAnswers(open, given, undefined);
     if ("refusal" in read) throw new ToolRefused(read.refusal);
     return read.answers;
+  }
+
+  /**
+   * Says words to the first mate, as `talk_to_first_mate` does, and waits up
+   * to `seconds` for its reply line and any new card.
+   */
+  private async talk(
+    caller: Caller,
+    input: {
+      words: string;
+      card?: string;
+      task?: string;
+      project?: string;
+      files?: unknown;
+      images?: unknown;
+    },
+    seconds: number,
+  ): Promise<Record<string, unknown>> {
+    const before = new Map((await this.cards(caller.service)).map((one) => [one.id, one.offerId]));
+    type Turn = {
+      you: string;
+      words?: string;
+      askId?: string;
+      reply: { text: string; words?: string; problem?: boolean } | null;
+    } | null;
+    const lastTurn = async () =>
+      (await this.host.dispatch("inf:conversation:last-turn", [])) as Turn;
+    // inf:converse answers only ok, so the message's id is the newest round's askId once the
+    // round carrying these words appears; the round before this send is the one to tell apart.
+    const prior = (await lastTurn())?.askId;
+    await this.say(input.words, input);
+    const deadline = this.now() + seconds * 1000;
+    // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
+    const mine = (turn: Turn) =>
+      turn !== null &&
+      turn.askId !== undefined &&
+      turn.askId !== prior &&
+      (turn.words ?? turn.you).trim() === input.words.trim();
+    let last: Turn = null;
+    for (;;) {
+      last = await lastTurn();
+      if ((mine(last) && last?.reply) || this.now() >= deadline) break;
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    const reply = mine(last) ? (last?.reply ?? null) : null;
+    const messageId = mine(last) ? last?.askId : undefined;
+    const shown = (await this.cards(caller.service)).filter(
+      (one) => one.author === "firstmate" && before.get(one.id) !== one.offerId,
+    );
+    return {
+      sent: "yes",
+      ...(messageId ? { message: messageId } : {}),
+      reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
+      ...(reply?.problem ? { problem: true } : {}),
+      cards: shown.map((one) => this.rowOf(one)),
+    };
   }
 
   private async say(
@@ -1353,49 +1448,7 @@ export class ConnectorTools {
             wait_seconds?: number;
           },
           caller,
-        ) => {
-          const before = new Map(
-            (await this.cards(caller.service)).map((one) => [one.id, one.offerId]),
-          );
-          type Turn = {
-            you: string;
-            words?: string;
-            askId?: string;
-            reply: { text: string; words?: string; problem?: boolean } | null;
-          } | null;
-          const lastTurn = async () =>
-            (await this.host.dispatch("inf:conversation:last-turn", [])) as Turn;
-          // inf:converse answers only ok, so the message's id is the newest round's askId once the
-          // round carrying these words appears; the round before this send is the one to tell apart.
-          const prior = (await lastTurn())?.askId;
-          await this.say(input.words, input);
-          const seconds = input.wait_seconds ?? CALL_WAIT_SECONDS;
-          const deadline = this.now() + seconds * 1000;
-          // With files, `you` holds the words plus an [attached ...] line; `words` is what was typed.
-          const mine = (turn: Turn) =>
-            turn !== null &&
-            turn.askId !== undefined &&
-            turn.askId !== prior &&
-            (turn.words ?? turn.you).trim() === input.words.trim();
-          let last: Turn = null;
-          for (;;) {
-            last = await lastTurn();
-            if ((mine(last) && last?.reply) || this.now() >= deadline) break;
-            await new Promise((resolve) => setTimeout(resolve, 500));
-          }
-          const reply = mine(last) ? (last?.reply ?? null) : null;
-          const messageId = mine(last) ? last?.askId : undefined;
-          const shown = (await this.cards(caller.service)).filter(
-            (one) => one.author === "firstmate" && before.get(one.id) !== one.offerId,
-          );
-          return {
-            sent: "yes",
-            ...(messageId ? { message: messageId } : {}),
-            reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
-            ...(reply?.problem ? { problem: true } : {}),
-            cards: shown.map((one) => this.rowOf(one)),
-          };
-        },
+        ) => this.talk(caller, input, input.wait_seconds ?? CALL_WAIT_SECONDS),
       }),
       t({
         name: "reply",
@@ -1602,6 +1655,97 @@ export class ConnectorTools {
         },
       }),
       t(zoomTool(this.host, () => this.store.zoomOn())),
+      t({
+        name: "screenshot",
+        ability: "screens",
+        description: (allowed) =>
+          [
+            "A picture of one screen as it is drawn this moment, answered as an image beside the screen's row: its computer, its front card and the picture's size.",
+            "screen is a screen id screens lists, or the name of the computer or phone it is on, which takes the screen on view there, else the newest.",
+            "With words, the same picture goes with them to the first mate as talk_to_first_mate sends them, about the card that screen shows, and the answer waits up to wait_seconds for its reply the same way; with to, a task's key, the words and the picture go to that task's crewmate as steer_task sends words.",
+            "A phone, and a window on a build from before screen pictures, cannot take one yet and say so.",
+            ...(allowed.abilities.includes("read")
+              ? []
+              : [
+                  "This program may not use it: a picture shows the words a screen draws, so it needs the read ability too, which the captain did not allow.",
+                ]),
+            ...(allowed.abilities.includes("talk")
+              ? []
+              : [
+                  "Sending a picture with words needs the talk ability, which this program does not hold.",
+                ]),
+          ].join(" "),
+        input: z.strictObject({
+          screen: text(80),
+          words: text().optional(),
+          to: task.optional(),
+          wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
+        }),
+        run: async (
+          input: { screen: string; words?: string; to?: string; wait_seconds?: number },
+          caller,
+        ) => {
+          const abilities = this.store.get(caller.service)?.abilities ?? [];
+          if (!abilities.includes("read"))
+            throw new ToolRefused(
+              `${caller.service} was not allowed to read; a picture shows the words a screen draws, so screenshot needs read too`,
+            );
+          if (input.words !== undefined && !abilities.includes("talk"))
+            throw new ToolRefused(
+              `${caller.service} was not allowed to talk; sending a picture with words needs it, so take the picture without words`,
+            );
+          if (input.to !== undefined && input.words === undefined)
+            throw new ToolRefused("to names where words go with the picture; give words too");
+          const take = this.host.picture;
+          if (!take) throw new ToolRefused("This first mate keeps no screens");
+          const named = this.screenNamed(input.screen);
+          // Found before the picture is taken, so a mistyped key takes none.
+          const steered = input.to !== undefined ? await this.taskOf(input.to) : undefined;
+          const { picture, view } = await take(named.screen);
+          const takenAt = new Date(this.now()).toISOString();
+          const card = view.card
+            ? (await this.cards(caller.service)).find((one) => one.id === view.card)
+            : undefined;
+          const image = {
+            mimeType: picture.mimeType,
+            data: picture.data,
+            name: `${view.on.slice(0, 100)} screen.${picture.mimeType === "image/png" ? "png" : "jpg"}`,
+          };
+          let sent: Record<string, unknown> | undefined;
+          if (input.words !== undefined && steered) {
+            const done = (await this.host.dispatch("inf:task:steer", [
+              steered.id,
+              input.words,
+              { images: [image] },
+            ])) as { ok: boolean; text?: string };
+            sent = done.ok
+              ? { task: steered.key, steered: "yes" }
+              : { task: steered.key, steered: "no", why: done.text ?? "Refused." };
+          } else if (input.words !== undefined)
+            sent = await this.talk(
+              caller,
+              { words: input.words, images: [image], ...(view.card ? { card: view.card } : {}) },
+              input.wait_seconds ?? CALL_WAIT_SECONDS,
+            );
+          return new PicturedAnswer(
+            {
+              screen: view.screen,
+              on: view.on,
+              kind: view.kind,
+              visible: view.visible,
+              card: card ? { id: card.id, title: card.title } : view.card,
+              picture: {
+                mime_type: picture.mimeType,
+                width: picture.width,
+                height: picture.height,
+                taken_at: takenAt,
+              },
+              ...(sent ? { sent } : {}),
+            },
+            [{ mimeType: picture.mimeType, data: picture.data }],
+          );
+        },
+      }),
       t({
         name: "window_commands",
         ability: "commands",

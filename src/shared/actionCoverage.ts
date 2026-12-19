@@ -691,6 +691,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "Does in the window what a connected program's press opens, as the captain's own click would; a connected program's press asks it, and so does an arrival on the captain's words",
   ],
+  "inf:window:picture": [
+    "window",
+    "A window's picture of what one of its screens draws now, which a connected program's screenshot asks for; nothing is set",
+  ],
   "inf:window:control": ["window", "The window's own minimize, maximize and close buttons"],
   "inf:window:browser-menu": [
     "window",

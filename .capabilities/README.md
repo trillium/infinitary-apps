@@ -32,6 +32,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
+| [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |

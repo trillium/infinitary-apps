@@ -20,6 +20,7 @@ import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import {
   type ConnectorHost,
   ConnectorTools,
+  PicturedAnswer,
   served,
   ToolConflict,
   ToolRefused,
@@ -70,7 +71,7 @@ function reply(
 }
 
 export type ConnectorOptions = ConnectorStoreOptions & {
-  host: Omit<ConnectorHost, "dispatch" | "opens">;
+  host: Omit<ConnectorHost, "dispatch" | "opens" | "picture">;
   /** The app's own look, which a client's answer page is drawn in. */
   style?: () => string;
   /** Puts the connect card up, or revises it under the same id. */
@@ -94,6 +95,8 @@ export class Connector {
     why: "closed",
     message: "Infinitary is still starting.",
   });
+  private picturer: NonNullable<ConnectorHost["picture"]> = () =>
+    Promise.reject(new Error("Infinitary is still starting"));
 
   constructor(private readonly options: ConnectorOptions) {
     this.store = new ConnectorStore({
@@ -109,6 +112,7 @@ export class Connector {
       ...options.host,
       dispatch: (channel, args, window) => this.dispatcher(channel, args, window),
       opens: (effect) => this.opener(effect),
+      picture: (screen) => this.picturer(screen),
     });
     this.answers = new ConnectorAnswers(this.store, {
       tools: this.tools,
@@ -124,6 +128,11 @@ export class Connector {
   /** The window on this computer, bound once the core can ask it: a press that opens a page is refused until then. */
   opensThrough(opens: ConnectorHost["opens"]): void {
     this.opener = opens;
+  }
+
+  /** The screens' pictures, bound once the core can ask the windows: `screenshot` is refused until then. */
+  picturesThrough(picture: NonNullable<ConnectorHost["picture"]>): void {
+    this.picturer = picture;
   }
 
   /** Whether a connected service holds one consent's tick, for the captain's words that came through it (`wordsPassOrigin`). */
@@ -528,6 +537,19 @@ export class Connector {
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           try {
             const value = await this.tools.call(service, name, params.arguments);
+            if (value instanceof PicturedAnswer)
+              return reply(id, {
+                result: {
+                  content: [
+                    { type: "text", text: JSON.stringify(value.value ?? null) },
+                    ...value.pictures.map((one) => ({
+                      type: "image",
+                      data: one.data,
+                      mimeType: one.mimeType,
+                    })),
+                  ],
+                },
+              });
             return reply(id, {
               result: { content: [{ type: "text", text: JSON.stringify(value ?? null) }] },
             });

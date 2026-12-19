@@ -1,5 +1,17 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
+import type { ScreenPicture } from "@shared/channels/ownWindow";
 import { parseInvokeRequest } from "@shared/ipc";
+
+// i18n-exempt: answered to a connected program, served to a model, never shown
+export const WINDOW_PICTURE_WORDS = {
+  closed: "The window closed before its picture was taken; screens lists the screens up now",
+  blank: "The window drew nothing to take a picture of; ask again once it shows",
+  slow: "The window did not draw its picture within 8 seconds; ask again once it is on screen",
+  notHere: (screen: string) =>
+    `No Infinitary window on this computer shows screen ${screen} now; screens lists the screens up now`,
+  page: (screen: string) =>
+    `Screen ${screen} is a page in a browser, which Infinitary cannot take a picture of`,
+} as const;
 
 /**
  * The screens this app's windows said they are over one connection to a
@@ -23,6 +35,20 @@ export class WindowScreens {
     if (shown.closed) mine.delete(shown.screen);
     else mine.add(shown.screen);
     return this.invoke("inf:screens:shown", rawArgs);
+  }
+
+  /**
+   * The first mate's `inf:window:picture`: a picture of what the window that
+   * said it shows the screen draws now (docs/screens.md, "A picture of a screen").
+   */
+  picture(rawArgs: readonly unknown[]): Promise<ScreenPicture> {
+    const [screen] = parseInvokeRequest("inf:window:picture", rawArgs);
+    for (const [viewer, screens] of this.screens) {
+      if (!screens.has(screen)) continue;
+      if (!viewer.picture) return Promise.reject(new Error(WINDOW_PICTURE_WORDS.page(screen)));
+      return viewer.picture();
+    }
+    return Promise.reject(new Error(WINDOW_PICTURE_WORDS.notHere(screen)));
   }
 
   /** Every window's screens, for the connection that carries on from this one. */

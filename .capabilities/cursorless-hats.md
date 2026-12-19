@@ -7,7 +7,7 @@
 
 ## What
 
-Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`). `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
+Settings → Keyboard has a Cursorless group that ships on: a switch, Show hats at start, hat colors, shapes, size and height, copied from VS Code's Cursorless settings. A hat sits over one letter of each visible word of the window, placed by Cursorless's own allocator (vendored at a pinned commit in `src/renderer/src/cursorless/`); in Settings only what a person can press or pick wears one, such as a tab, a button or a theme tile, and a row's title or description wears none. `hats.toggle` hides or shows hats and leaves Cursorless on; `hats.take` starts hat mode, where keys take, copy, bring, follow, chuck and change a word, chuck and change only in the message box. The row is saved as `settings.hats`, and a window joined to another computer's first mate reads and saves that first mate's row, saying to update there when the first mate does not list `hats-settings`.
 
 ## Why
 

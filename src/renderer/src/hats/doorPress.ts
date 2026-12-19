@@ -11,7 +11,13 @@ export function personsClick(event: { isTrusted: boolean }): boolean {
   return event.isTrusted || pressing;
 }
 
-const CONTROLS = "a[href], button, [role='button'], [role='link'], [role='tab'], summary, label";
+/**
+ * What a person can press or pick: the controls `follow` presses, and in
+ * Settings the only words that wear a hat (docs/hats.md, "Where hats are
+ * left out"). A label stands for the control it names, as a theme tile does.
+ */
+export const CONTROLS =
+  "a[href], button, [role='button'], [role='link'], [role='tab'], summary, label";
 
 /** What came of pressing the control that holds a word. */
 export type PressOutcome = "pressed" | "none" | "unavailable";

@@ -1,4 +1,5 @@
 import { HAT_SCAN_LIMIT } from "@shared/hats";
+import { CONTROLS } from "./doorPress";
 
 /**
  * The window's text as a Cursorless document (docs/hats.md, "What wears a
@@ -93,9 +94,29 @@ function clipOf(element: Element, memo: Map<Element, DOMRect | null>): DOMRect |
   return clip;
 }
 
+/**
+ * Whether the word at this point shows. A hit on another part of the word's
+ * own control counts: a theme tile lays its unseen radio over its name, and
+ * the name still shows.
+ */
 function hitsWord(element: Element, x: number, y: number): boolean {
   const hit = document.elementFromPoint(x, y);
-  return hit !== null && (element.contains(hit) || hit.contains(element));
+  if (hit === null) return false;
+  if (element.contains(hit) || hit.contains(element)) return true;
+  return element.closest(CONTROLS)?.contains(hit) === true;
+}
+
+/**
+ * Whether words in this element wear hats. In a region marked
+ * `data-hats-only-controls`, such as Settings, only a control's words do:
+ * a static label there gives a hat nothing to do, while a card is read and
+ * annotated word by word, so everywhere else every word wears one.
+ */
+function wearsHats(element: Element): boolean {
+  const region = element.closest("[data-hats-only-controls]");
+  if (region === null) return true;
+  const control = element.closest(CONTROLS);
+  return control !== null && region.contains(control);
 }
 
 function visibleBox(rect: DOMRect): boolean {
@@ -297,7 +318,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     }
     if (!(node instanceof Text) || !node.data.trim()) continue;
     const parent = node.parentElement;
-    if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
+    if (!parent || SKIPPED.has(parent.tagName.toUpperCase()) || !wearsHats(parent)) continue;
     // A text node whose element is out of view adds no line, so the long thread
     // above the screen costs one box per element, not a measure per line.
     if (!visibleBox(parent.getBoundingClientRect()) || !seen(parent, shown)) continue;

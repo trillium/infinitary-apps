@@ -196,7 +196,7 @@ describe("which programs may see and move the screens", () => {
  * FORK-862, the captain: "the screens tool to take arguments so that you can
  * supply, for example, a machine name, or also a JSON object that says that
  * you want the card, such that you could just have one single call". With no
- * arguments it answers as before (Two), which the tests above hold.
+ * arguments it answers as before, which the tests above hold.
  */
 describe("narrowing screens to one machine and asking for the whole card", () => {
   function twoScreens() {

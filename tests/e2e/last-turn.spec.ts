@@ -1,11 +1,13 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { READING_MS } from "../../src/renderer/src/app/lastTurnFade";
 import { CONVERSATION_HEADING, PICTURE_ONLY_WORDS } from "../../src/renderer/src/app/lastTurnWords";
 import { NOTE_GOT_IT_LABEL } from "../../src/shared/cardLeave";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { DEFAULT_APPEARANCE } from "../../src/shared/preferences";
 import { seedReplyReading } from "../helpers/replyReading";
 import { scratchDir } from "../helpers/scratchDirs";
 import {
@@ -334,12 +336,26 @@ async function settleReducedMotion(page: Page): Promise<void> {
 }
 
 test("under reduced motion a turn still shows working, then the reply, while the character stands still", async () => {
-  launched = await launchApp({ withMockProvider: true, scenarios: [lastTurnWords, fileTask] });
+  // With Appearance's "Open the conversation when you send a message" off,
+  // the message brings no conversation over the still, so the still stays in
+  // sight for the whole turn: a still covered mid-turn is drawn again at the
+  // turn's end, which is a state change this test would read.
+  const userDataDir = scratchDir("infinitary-still-turn-");
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, sendOpensConversation: false });
+  db.close();
+  launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [lastTurnWords, fileTask],
+  });
   const { page } = launched;
   await recordOnPage(page);
   await settleReducedMotion(page);
   const from = await say(page, `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`);
-  await closeWhileWorking(page, "working");
+  await expect.poll(() => launched.mockProvider?.heldThreadAnswers()).toBe(1);
+  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  launched.mockProvider?.releaseThreadAnswer();
   const seen = await saw(page, "mate:reply", from);
   expect(seen, seen.join(" > ")).toContain("mate:working");
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);

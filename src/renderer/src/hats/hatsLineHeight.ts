@@ -30,8 +30,8 @@ function textBoxShare(): number {
 }
 
 export type LineSpacing = {
-  /** Measures the faces again and sets the line height they need; before every scan. */
-  measure: () => void;
+  /** Measures the faces again and sets the line height they and the hat settings need; before every scan. */
+  measure: (settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">) => void;
   /** Gives the window back its own line heights. */
   end: () => void;
 };
@@ -39,23 +39,22 @@ export type LineSpacing = {
 /**
  * Line height for hats (docs/hats.md): while it runs, every line of the
  * window's own text is spaced so a hat fits between it and the line above.
+ * The root's mark holds the line height itself, so one attribute says both
+ * that the lines are spaced and how far: a text box that sizes itself in
+ * pixels, as the message box does, watches that attribute alone.
  * A face that finishes loading changes the text boxes, so it asks for a scan,
  * which measures again before it reads the words.
  */
-export function spaceLinesForHats(
-  settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
-  rescan: () => void,
-): LineSpacing {
+export function spaceLinesForHats(rescan: () => void): LineSpacing {
   const root = document.documentElement;
-  const measure = () => {
-    const height = String(hatLineHeight(textBoxShare(), settings));
-    if (root.style.getPropertyValue(LINE_HEIGHT_TOKEN) !== height)
-      root.style.setProperty(LINE_HEIGHT_TOKEN, height);
-    root.setAttribute(HATS_LINE_HEIGHT_MARK, "");
-  };
   document.fonts?.addEventListener("loadingdone", rescan);
   return {
-    measure,
+    measure: (settings) => {
+      const height = String(hatLineHeight(textBoxShare(), settings));
+      if (root.getAttribute(HATS_LINE_HEIGHT_MARK) === height) return;
+      root.style.setProperty(LINE_HEIGHT_TOKEN, height);
+      root.setAttribute(HATS_LINE_HEIGHT_MARK, height);
+    },
     end: () => {
       document.fonts?.removeEventListener("loadingdone", rescan);
       root.removeAttribute(HATS_LINE_HEIGHT_MARK);

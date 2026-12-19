@@ -83105,6 +83105,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless hats settings`;
   }
+  function panelChangeHatsLineHeight() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ĥéîĝĥţ ƒöŕ ĥáţš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Line height for hats‬`;
+    }
+    return `Line height for hats`;
+  }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -215763,6 +215772,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFirstmateModel,
     panelChangeFont,
     panelChangeHats,
+    panelChangeHatsLineHeight,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -221941,6 +221951,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
     "panelChangeHats": [],
+    "panelChangeHatsLineHeight": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],

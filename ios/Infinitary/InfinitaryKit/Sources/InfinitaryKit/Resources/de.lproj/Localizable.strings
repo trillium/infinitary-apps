@@ -2742,6 +2742,7 @@
 "panelChangeFirstmateModel" = "Modell des Ersten Offiziers";
 "panelChangeFont" = "Schriften";
 "panelChangeHats" = "Einstellungen der Cursorless-Hüte";
+"panelChangeHatsLineHeight" = "Line height for hats";
 "panelChangeHomeMoveCancel" = "Umzug der Aufzeichnung abbrechen";
 "panelChangeHomeOnly" = "%1$@ gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.";
 "panelChangeInboxLink" = "Postfach verknüpfen";

@@ -161,6 +161,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCrewSimpleOnly
+panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeTaskKeyNames
 phoneModelSharedListHeld

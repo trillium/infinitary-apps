@@ -97,7 +97,7 @@ The Edit menu's Redo item reaches the page only when the platform has something 
 - The field is a `<textarea rows=1>` named `task-prompt`, labelled "Task prompt" (the role stays `textbox`; `tests/e2e/prompt.ts` finds it by name).
   A layout effect sets its height from `scrollHeight` less the field's vertical padding, one line at a time, up to 8 lines or the room left, then it scrolls.
   The room left is what its host's frame (`frame`, `frameMaxHeight`) holds beyond its other rows and the field's own padding.
-  It measures when the text, width, line cap, room or font changes, not on an unrelated render.
+  It measures when the text, width, line height, line cap, room or font changes, not on an unrelated render; Line height for hats changes the line height with no resize, so a change of its mark on the root measures again (`docs/hats.md`, "Line height for hats").
   An empty field is one line whatever its placeholder would wrap to.
   So each hint also has a shorter form (`src/shared/firstRun.ts`; transcribing's is in `inputPlaceholder`), and the field shows the fullest form that fits that line in its own font (`ComposerField`'s `placeholder` list, `fittingHint`).
   A narrow input, such as the minimum window with both side panels docked, shows the shorter form rather than cutting the hint off mid-sentence.

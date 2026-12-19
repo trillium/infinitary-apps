@@ -3057,6 +3057,7 @@
     <string name="panelChangeFirstmateModel">Mô hình của thuyền phó</string>
     <string name="panelChangeFont">Phông chữ</string>
     <string name="panelChangeHats">Cài đặt mũ Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Hủy việc chuyển hồ sơ</string>
     <string name="panelChangeHomeOnly">%1$s thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.</string>
     <string name="panelChangeInboxLink">Liên kết hộp thư đến</string>

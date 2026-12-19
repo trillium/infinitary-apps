@@ -274,7 +274,7 @@ export function resolveHatKeys<Hat extends NamedHat>(
   return found ? { kind: "hat", hat: found } : { kind: "none" };
 }
 
-/** The mark the overlay puts on the window's root while it spaces the lines for hats (docs/hats.md, "Line height for hats"). */
+/** The mark the overlay puts on the window's root while it spaces the lines for hats, holding the line height it spaces them to (docs/hats.md, "Line height for hats"). */
 export const HATS_LINE_HEIGHT_MARK = "data-hats-line-height";
 
 /** A hat's size before the size row: this share of its word's font size. */

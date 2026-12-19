@@ -5,6 +5,7 @@ import { page, userEvent } from "vitest/browser";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
+import { messageBox, messageBoxLocator } from "./prompt";
 import { answerStack, shownEntry } from "./stack";
 import { openSize, openWindow } from "./window";
 
@@ -14,7 +15,9 @@ import { openSize, openWindow } from "./window";
  * height for hats"). On by default, the window's lines are spaced so a hat
  * over a word on a wrapped line sits clear of the letters of the line above;
  * off, hidden hats and Cursorless off give the window its own spacing back.
- * A card's title is set tight, so it is where the line above is closest.
+ * A card's title is set tight, so it is where the line above is closest; the
+ * message box sizes itself to its draft in pixels, so it is where a change of
+ * spacing could cut a line off.
  */
 
 const TITLE =
@@ -74,6 +77,20 @@ function clearances(title: HTMLElement): { word: string; line: number; gap: numb
   return result;
 }
 
+/** Four lines, under the message box's cap, so the box grows to hold each of them. */
+const DRAFT = [
+  "Please gather the quarterly figures,",
+  "then bring the glossary up to date,",
+  "keep the jumpy paragraphs apart,",
+  "and copy every heading into the index.",
+].join("\n");
+
+function draftBox(): HTMLTextAreaElement {
+  const box = messageBox();
+  if (!box) throw new Error("The window draws no message box");
+  return box;
+}
+
 const spaced = () => document.documentElement.hasAttribute(HATS_LINE_HEIGHT_MARK);
 const titleLineHeight = () => Number.parseFloat(getComputedStyle(cardTitle()).lineHeight);
 
@@ -113,6 +130,25 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await expect.poll(() => saved.hatsLineHeight).toBe(true);
   await expect.poll(spaced).toBe(true);
   expect(titleLineHeight()).toBe(roomy);
+
+  // Section: the message box measures its draft again as the spacing turns on
+  // and off, so a draft written while it is off shows every line once it is
+  // on, and the box gives the room back when it turns off again.
+  bridge.push("inf:keyboard:command", { command: "hats.line-height" });
+  await expect.poll(spaced).toBe(false);
+  await userEvent.fill(messageBoxLocator(), DRAFT);
+  await expect.poll(() => draftBox().value).toBe(DRAFT);
+  const tight = draftBox().getBoundingClientRect().height;
+  bridge.push("inf:keyboard:command", { command: "hats.line-height" });
+  await expect.poll(spaced).toBe(true);
+  await expect.poll(() => draftBox().getBoundingClientRect().height).toBeGreaterThan(tight);
+  expect(draftBox().scrollHeight).toBeLessThanOrEqual(draftBox().clientHeight);
+  bridge.push("inf:keyboard:command", { command: "hats.line-height" });
+  await expect.poll(spaced).toBe(false);
+  await expect.poll(() => draftBox().getBoundingClientRect().height).toBe(tight);
+  bridge.push("inf:keyboard:command", { command: "hats.line-height" });
+  await expect.poll(spaced).toBe(true);
+  await userEvent.clear(messageBoxLocator());
 
   // Section: hidden hats and Cursorless off give the window its own spacing back.
   bridge.push("inf:keyboard:command", { command: "hats.toggle" });

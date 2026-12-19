@@ -3366,6 +3366,7 @@
     <string name="panelChangeFirstmateModel">Модель старпома</string>
     <string name="panelChangeFont">Шрифты</string>
     <string name="panelChangeHats">Настройки шляп Cursorless</string>
+    <string name="panelChangeHatsLineHeight">Line height for hats</string>
     <string name="panelChangeHomeMoveCancel">Отменить перенос журнала</string>
     <string name="panelChangeHomeOnly">%1$s относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.</string>
     <string name="panelChangeInboxLink">Создать ссылку на команду Infinitary</string>

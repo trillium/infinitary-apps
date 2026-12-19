@@ -160,10 +160,20 @@ A validation approval is the button of a task's requested validation permission,
 `everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card.
 While it is on, a connected service holds every ability and every consent, kinds added later too: `ConnectorStore.get` and `views` read its lists as full, so the tool lists, the gate and Settings all agree, and Settings draws every tick on.
 The ticks the captain gave stay in the file (`ticked`), and Allow everything keeps the connection, the chats and those ticks.
+Settings, Integrations draws it as a switch per connected program with no project limit, the first row under the program's name, when the home lists `connector-allow-everything` (`contract-changes/connector-allow-everything.md`): it is the `{ everything }` tick of `inf:connector:allowed` (`Connector.tick`, `ConnectorStore.allowEverything` and `endEverything`) and the view's `everything` field, which is `true` only while it is on.
+On, the single ticks show as covered and the switch says so; off, the program holds the ticks kept beside it again, exactly as they were.
+Like the other consents it is the captain's, classed `consent` in `actionCoverage`, and the crew and the first mate have no tool for it; an admin program changes ticks with `allow_program` but cannot turn the switch.
 It ends when the captain changes any tick in Settings, on or off, and the change applies to the ticks kept beside it, so the program holds those ticks again with that one changed.
 It also ends when an admin or the command takes something away through `Connector.grant`, which starts from the kept ticks too; one that only adds leaves it on.
 A short list in the file does not end it: an edit takes `everything` as the file says it, and ends it only when the file says it is not on.
 A client of one project never holds it.
+
+### What changes a permission
+
+Every change of an ability, a consent or the switch passes through `Connector.tick`, whether the captain made it with a tick in Settings, with the command, or an admin program made it with `allow_program`, and writes one Activity line naming the program and the permission, worded from what the program held before and after (`saidChange`): `feedConnectorGave`, `feedConnectorTook` or `feedConnectorGaveTook` for ticks, `feedConnectorAllowedEverything` and `feedConnectorEverythingOff` for the switch.
+The press card's two Allow buttons write theirs the same way.
+A change that changes nothing writes no line, and a refused one throws before it changes anything.
+Pausing, removing, a project limit and the press-card switch are not abilities or consents and leave no such line.
 Every program that connects under one name shares it, such as every client behind one MCP gateway, so the card says that Allow everything lets each of them press every button, Merge and spending included, and let other programs in.
 
 ## Asking when a press is refused

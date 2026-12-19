@@ -74,6 +74,8 @@ The task search was compared with upstream main e217a3e23: it has no src/core/co
 
 The card search was compared with upstream main d89de8d2b: its cardSearchRows.ts finds open cards by their words in the window's command search, which the fork carries too, and nothing there searches ended cards, reads a filter or answers a program outside the window.
 
+Connected services is the first box in Settings, Integrations while any program is recorded. Each connected program with no project limit has an Allow everything switch, one more tick of `inf:connector:allowed` (`{ everything }`) behind the `connector-allow-everything` contract change, classed `consent` in `actionCoverage`, with no tool for the crew or the first mate. On, the single ticks show as covered; off, they count again as they were. Every change of an ability, a consent or the switch, from Settings, an admin program, the command or the press card, writes one Activity line naming the program and the permission (`Connector.tick`). Neither exists upstream, which has no connector.
+
 ## For the merge
 
 Keep. Through a conflict in upstream's signIns.ts, windowApi.ts, preload/api.ts, actionCoverage.ts or dispatcher.ts, keep `inf:connector:allowed` and `setConnectorAllowed` beside the fork's `inf:connector:pause` and `inf:connector:remove` and their `pauseConnector` and `removeConnector`, and regenerate docs/contract.json with `scripts/generate-contract.ts` rather than merging it.

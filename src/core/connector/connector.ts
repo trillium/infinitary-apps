@@ -11,7 +11,7 @@ import {
   type ConsentKind,
   PRESS_CARD_PREFIX,
 } from "@shared/connector";
-import { ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
+import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
@@ -310,16 +310,72 @@ export class Connector {
     return this.store.pause(service, paused);
   }
 
-  /** Settings' tick on a connected service: its next call reads the new lists, with no new connect card. */
+  /**
+   * Settings' tick on a connected service: its next call reads the new lists, with no new connect card.
+   * Settings, the command and an admin program all come here, so each change of an ability, a
+   * consent or Allow everything writes its one Activity line from what the service held before
+   * and after, whoever made it.
+   */
   tick(service: string, tick: ConnectorTick): boolean {
-    if ("add" in tick) {
-      this.grant(service, tick);
+    if ("asks" in tick) return this.store.setAsking(service, tick.asks);
+    const held = this.store.ticked(service);
+    const before = held && { abilities: [...held.abilities], grants: [...held.grants] };
+    const wasEverything = this.store.get(service)?.everything === true;
+    let done = true;
+    try {
+      if ("add" in tick) this.grant(service, tick);
+      else if ("everything" in tick) done = this.setEverything(service, tick.everything);
+      else done = this.store.tick(service, tick);
+    } finally {
+      // A refused grant throws after changing nothing, so the lists still read as before.
+      if (done) this.saidChange(service, before, wasEverything);
+    }
+    return done;
+  }
+
+  /** The switch: on keeps the connection, chats and ticks; off brings the ticks kept beside it back. */
+  private setEverything(service: string, on: boolean): boolean {
+    if (!on) {
+      if (this.store.get(service)?.everything !== true) return true;
+      this.store.endEverything(service);
       return true;
     }
-    if ("asks" in tick) {
-      return this.store.setAsking(service, tick.asks);
-    }
-    return this.store.tick(service, tick);
+    return this.store.get(service)?.state === "connected" && this.store.allowEverything(service);
+  }
+
+  /** One Activity line for what a change did to a service's abilities, consents and Allow everything. */
+  private saidChange(
+    service: string,
+    before: { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined,
+    wasEverything: boolean,
+  ): void {
+    const after = this.store.ticked(service);
+    const nowEverything = this.store.get(service)?.everything === true;
+    const names = (was: readonly string[], now: readonly string[]) => [
+      ...CONNECTOR_ABILITIES.filter((one) => now.includes(one) && !was.includes(one)).map(
+        (one) => ABILITY_MESSAGE[one],
+      ),
+      ...CONSENT_KINDS.filter((one) => now.includes(one) && !was.includes(one)).map(
+        (one) => KIND_MESSAGE[one],
+      ),
+    ];
+    const heldBefore = [...(before?.abilities ?? []), ...(before?.grants ?? [])];
+    const heldAfter = [...(after?.abilities ?? []), ...(after?.grants ?? [])];
+    const gave = names(heldBefore, heldAfter);
+    const took = names(heldAfter, heldBefore);
+    const list = (one: readonly string[]) => saidList(one as [never, ...never[]]);
+    if (!wasEverything && nowEverything)
+      this.options.activity?.(said("feedConnectorAllowedEverything", { service }));
+    else if (wasEverything && !nowEverything && gave.length === 0 && took.length === 0)
+      this.options.activity?.(said("feedConnectorEverythingOff", { service }));
+    else if (gave.length > 0 && took.length > 0)
+      this.options.activity?.(
+        said("feedConnectorGaveTook", { service, added: list(gave), removed: list(took) }),
+      );
+    else if (gave.length > 0)
+      this.options.activity?.(said("feedConnectorGave", { service, names: list(gave) }));
+    else if (took.length > 0)
+      this.options.activity?.(said("feedConnectorTook", { service, names: list(took) }));
   }
 
   /**

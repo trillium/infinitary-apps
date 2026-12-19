@@ -235,3 +235,32 @@ describe("a connected service's press-card switch", () => {
     expect(html(SERVICE, false)).not.toContain(m.settingsConnectorAsks());
   });
 });
+
+/** The Allow everything switch (`connector-allow-everything.md`), above the ticks it covers. */
+describe("a connected service's Allow everything switch", () => {
+  const html = (service: ConnectorServiceView, everythingSwitch: boolean) =>
+    renderToStaticMarkup(
+      <ConnectorsSectionView
+        services={[service]}
+        onView={() => {}}
+        homeTakesTicks
+        abilities={abilitiesToTick(HOME)}
+        kinds={kindsToTick(HOME)}
+        everythingSwitch={everythingSwitch}
+      />,
+    );
+  const switchOf = (page: string) =>
+    /<label[^>]*data-connector-everything[^>]*><input[^>]*>/.exec(page)?.[0];
+
+  it("is unticked while the service says nothing, ticked with the covered note once everything is true", () => {
+    expect(switchOf(html(SERVICE, true))).not.toContain('checked=""');
+    expect(html(SERVICE, true)).not.toContain("data-connector-covered");
+    const on = html({ ...SERVICE, everything: true }, true);
+    expect(switchOf(on)).toContain('checked=""');
+    expect(on).toContain(m.settingsConnectorEverythingCovered());
+  });
+
+  it("is not drawn on a home that lacks the change", () => {
+    expect(html(SERVICE, false)).not.toContain("data-connector-everything");
+  });
+});

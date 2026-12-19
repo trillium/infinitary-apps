@@ -390,6 +390,7 @@
   "settingsConnectorCardTitle": "Autoriser {service} à utiliser Infinitary ?",
   "settingsConnectorClientOf": "Client de {project} : voit et appuie aussitôt sur chaque carte ouverte des tâches de ce projet, marqué De {service}. N'appuie sur aucun consentement.",
   "settingsConnectorEverything": "Tout autoriser",
+  "settingsConnectorEverythingCovered": "En le désactivant, ou en décochant une case, vos propres cases reviennent. Tant qu’il est activé, chaque case ci-dessous compte comme autorisée.",
   "settingsConnectorEverythingNote": "Tout autoriser permet à {service}, et à tout programme qui se connecte sous ce nom, d’appuyer sur chaque bouton, Fusionner et les dépenses compris, et de laisser entrer d’autres programmes, y compris pour les types ajoutés plus tard. Décocher une case dans Réglages, Intégrations y met fin.",
   "settingsConnectorGrants": "Peut appuyer sur : {kinds}",
   "settingsConnectorIntro": "Programmes que vous laissez utiliser Infinitary avec sa commande MCP. Chacun n'appuie sur un consentement que s'il est coché.",

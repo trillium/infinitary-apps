@@ -390,6 +390,7 @@
   "settingsConnectorCardTitle": "¿Permitir que {service} use Infinitary?",
   "settingsConnectorClientOf": "Cliente de {project}: ve y pulsa al instante cada tarjeta abierta de las tareas de ese proyecto, marcada De {service}. No pulsa consentimientos.",
   "settingsConnectorEverything": "Permitir todo",
+  "settingsConnectorEverythingCovered": "Al desactivarlo, o al quitar una marca, vuelven tus propias marcas. Mientras está activado, cada marca de abajo cuenta como permitida.",
   "settingsConnectorEverythingNote": "Permitir todo deja que {service}, y todo programa que se conecte con ese nombre, pulse cualquier botón, incluidos Fusionar y los gastos, y deje entrar a otros programas, también con los tipos que se añadan después. Quitar una marca en Ajustes, Integraciones lo termina.",
   "settingsConnectorGrants": "Puede pulsar: {kinds}",
   "settingsConnectorIntro": "Programas que dejas usar Infinitary con su comando MCP. Cada uno pulsa un consentimiento solo mientras esté marcado.",

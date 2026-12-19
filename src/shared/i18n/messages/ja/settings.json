@@ -380,6 +380,7 @@
   "settingsConnectorCardTitle": "{service} に Infinitary の使用を許可しますか？",
   "settingsConnectorClientOf": "{project} のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。{service} からと表示されます。同意は押しません。",
   "settingsConnectorEverything": "すべて許可",
+  "settingsConnectorEverythingCovered": "オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。",
   "settingsConnectorEverythingNote": "すべて許可すると、{service} と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。",
   "settingsConnectorGrants": "押せる同意: {kinds}",
   "settingsConnectorIntro": "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。",

@@ -48,7 +48,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
 - `connector.md`: programs that connect through `infinitary-axi mcp`, their 31 tools, named consents, admins and chat relay.
-- `screens.md`: which card each window and phone shows in front and how it views it, a program's ask to bring one to the front and to size, scroll or open a picture of it, a picture of a screen, its press drawn there, the switch over it all, and its zoom of a computer's window.
+- `screens.md`: which card each window and phone shows in front and how it views it, a program's ask to bring one to the front and to size, scroll or open a picture of it, a picture of a screen, its press drawn there, the switch over those asks and pictures, and its zoom of a computer's window with a switch of its own.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.

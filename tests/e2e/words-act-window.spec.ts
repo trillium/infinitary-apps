@@ -1,8 +1,12 @@
 import { expect, type Page, test } from "@playwright/test";
+import { STARTER_SLOTS } from "../../src/shared/modelSlots";
+import { scratchDir } from "../helpers/scratchDirs";
+import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { linkInTab } from "./deviceFixtures";
 import { type LaunchedApp, launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER, MOCK_FM_DONE_TEXT } from "./mockProvider";
 import { promptInput } from "./prompt";
+import { seedQuotaFixture } from "./quotaFixtures";
 import { settingRow } from "./settings";
 
 /**
@@ -28,6 +32,65 @@ const wordsLines = async (page: Page) =>
     .map((line) => line.text)
     .filter((text) => text.includes("On your words"));
 
+/**
+ * Settings shows the Models group, and the decision models' key boxes in it,
+ * only once an account's models are in the pool, so the home keeps one
+ * account the way the other Settings journeys do.
+ */
+function seedModelsAccount(userDataDir: string): Record<string, string> {
+  const accountId = "acct_openrouter_words";
+  seedAccountStore(userDataDir, "openrouter", accountId, { recursive: true, mode: 0o700 });
+  seedAccountAuth(
+    userDataDir,
+    "openrouter",
+    accountId,
+    { openrouter: { type: "api_key", key: "fake-openrouter-words" } },
+    { mode: 0o600 },
+  );
+  seedAccountRegistry(
+    userDataDir,
+    [
+      {
+        id: accountId,
+        providerId: "openrouter",
+        label: "Personal",
+        kind: "api_key",
+        createdAt: Date.now(),
+        enabled: true,
+      },
+    ],
+    { openrouter: accountId },
+    { mode: 0o600 },
+  );
+  const fixtureDir = seedQuotaFixture(
+    scratchDir("infinitary-words-quota-"),
+    {
+      generatedAt: new Date().toISOString(),
+      fetchedAt: Date.now(),
+      providers: [
+        {
+          provider: "openrouter",
+          label: "OpenRouter",
+          accountId,
+          accountLabel: "Personal",
+          status: "ok",
+          stale: false,
+          windows: [],
+        },
+      ],
+    },
+    {
+      generatedAt: new Date().toISOString(),
+      models: Object.keys(STARTER_SLOTS.openrouter ?? {}).map((id) => ({
+        provider: "openrouter",
+        id,
+        label: id,
+      })),
+    },
+  );
+  return { INFINITARY_QUOTA_FIXTURE_DIR: fixtureDir };
+}
+
 async function say(app: LaunchedApp, text: string, call: Record<string, unknown>) {
   const input = promptInput(app.page);
   await input.fill(`${text} ${APP_CATALOG_PROMPT_MARKER}${JSON.stringify(call)}`);
@@ -50,9 +113,11 @@ async function answered(home: LaunchedApp, text: string) {
 
 test("words typed in a controlling window open the joining link there alone, and the General switch loads, flips and refuses words there", async () => {
   test.setTimeout(240_000);
+  const homeDir = scratchDir("infinitary-words-window-home-");
   const home = await launchApp({
+    userDataDir: homeDir,
     withMockProvider: true,
-    env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    env: { INFINITARY_DEVICE_NAME: "MacBook Pro", ...seedModelsAccount(homeDir) },
   });
   apps.push(home);
   const invite = await home.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));

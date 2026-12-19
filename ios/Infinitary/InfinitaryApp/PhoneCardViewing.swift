@@ -101,7 +101,8 @@ private struct PhoneOverCard: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: shows) { _, shows in messageContext?.over[viewer] = shows ? kind : nil }
+            // From its first drawing too: a viewer already open then never changes to open.
+            .onChange(of: shows, initial: true) { _, shows in messageContext?.over[viewer] = shows ? kind : nil }
             .onChange(of: messageContext?.overCloses) { close() }
             .onDisappear { messageContext?.over[viewer] = nil }
     }

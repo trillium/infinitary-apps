@@ -294,21 +294,24 @@ import XCTest
         let atRest = await body.uncovered(within: .seconds(10))
         XCTAssertTrue(atRest, "Nothing is open yet")
 
-        sent.open = true
-        var opening = PhoneWaitDeadline(10)
-        while window.rootViewController?.isCovered != true {
-            if opening.expired() { return XCTFail("The sent picture's viewer never opened") }
-            try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
-        }
-        XCTAssertEqual(Array(context.over.values), ["picture"])
-        let covered = await body.uncovered(within: .milliseconds(200))
-        XCTAssertFalse(covered, "The viewer still stands over the card")
+        // Opened before this window's first drawing, then opened once drawn.
+        for drawn in [false, true] {
+            sent.open = true
+            var opening = PhoneWaitDeadline(10)
+            while window.rootViewController?.isCovered != true {
+                if opening.expired() { return XCTFail("The sent picture's viewer never opened, drawn \(drawn)") }
+                try await Task.sleep(for: .seconds(PhoneWaitDeadline.tick))
+            }
+            XCTAssertEqual(Array(context.over.values), ["picture"], "drawn \(drawn)")
+            let covered = await body.uncovered(within: .milliseconds(200))
+            XCTAssertFalse(covered, "The viewer still stands over the card, drawn \(drawn)")
 
-        context.overCloses += 1
-        let left = await body.uncovered(within: .seconds(10))
-        XCTAssertTrue(left, "The viewer closed as the program asked, and has left")
-        XCTAssertFalse(sent.open)
-        XCTAssertTrue(context.over.isEmpty, "\(context.over)")
+            context.overCloses += 1
+            let left = await body.uncovered(within: .seconds(10))
+            XCTAssertTrue(left, "The viewer closed as the program asked, and has left, drawn \(drawn)")
+            XCTAssertFalse(sent.open, "drawn \(drawn)")
+            XCTAssertTrue(context.over.isEmpty, "drawn \(drawn): \(context.over)")
+        }
     }
 
     /// INF-1208's direction A: the probe's own readings of the notices iOS posts when a Duo turns or folds, beside a real

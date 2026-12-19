@@ -334,16 +334,25 @@ describe("the captain's words press a card's button, driven through the whole co
     expect(there).toMatchObject({ ok: true });
   });
 
-  it("reads a discard back, naming the answers it sends", async () => {
-    const { host } = fake([
-      { id: "toss", label: "Discard", effect: { kind: "settle", mode: "discard" } },
-    ]);
+  it("reads a discard back naming the answers by their labels, and leaves a hidden field out", async () => {
+    const { host } = fake(
+      [{ id: "toss", label: "Discard", effect: { kind: "settle", mode: "discard" } }],
+      '<fieldset><legend>Why?</legend><label><input type="radio" name="why" value="t-91ab"> Too slow</label><label><input type="radio" name="why" value="t-22cd"> Too big</label></fieldset><input type="hidden" name="trace" value="x-77">',
+    );
     const read = await readCardPress(
       host(true),
-      { card: "fake", version: "o/l", button: "toss" },
+      {
+        card: "fake",
+        version: "o/l",
+        button: "toss",
+        answers: [{ name: "why", values: ["t-91ab"] }],
+      },
       wordsOf(),
     );
-    expect(read).toMatchObject({ ok: true, readback: expect.stringContaining('Press "Discard"') });
+    expect(read).toMatchObject({ ok: true, readback: expect.stringContaining("Why?: Too slow") });
+    const said = (read as { readback: string }).readback;
+    expect(said).not.toContain("t-91ab");
+    expect(said).not.toContain("x-77");
   });
 
   it("refuses a connected program's press of a button that sets what a program may do", async () => {
@@ -387,11 +396,50 @@ describe("the captain's words press a card's button, driven through the whole co
     seq = 30;
     spoken = "drop it, why: too slow";
     const first = JSON.parse(await run(value));
-    expect(first.say).toContain("why: too slow");
+    expect(first.say).toContain("Why: too slow");
     // The yes quotes none of the answer; the readback's own words do.
     seq = 31;
     spoken = "yes";
     const done = JSON.parse(await run(value, { readback: first.readback }));
+    expect(done.pressed).toBe("Drop");
+    spoken = "yes, press it";
+  });
+
+  it("keeps the quoted answer when the card is redrawn between the readback and the yes", async () => {
+    const body = '<label for="why">Why</label><input id="why" name="why">';
+    const make = (note = "") =>
+      put({
+        id: "press-redrawn",
+        title: "Drop it?",
+        body: body + note,
+        actions: [{ id: "drop", label: "Drop", danger: true }],
+      });
+    const id = make();
+    const run = tool();
+    const answers = [{ name: "why", values: ["too slow"] }];
+    seq = 40;
+    spoken = "drop it, why: too slow";
+    const first = JSON.parse(
+      await run({ card: id, version: versionOf(id), button: "drop", answers }),
+    );
+    // The card is redrawn, so the version the yes meets is a new one.
+    make("<p>Now with more detail.</p>");
+    seq = 41;
+    spoken = "yes";
+    const again = JSON.parse(
+      await run(
+        { card: id, version: versionOf(id), button: "drop", answers },
+        { readback: first.readback },
+      ),
+    );
+    expect(again, JSON.stringify(again)).toHaveProperty("readback");
+    seq = 42;
+    const done = JSON.parse(
+      await run(
+        { card: id, version: versionOf(id), button: "drop", answers },
+        { readback: again.readback },
+      ),
+    );
     expect(done.pressed).toBe("Drop");
     spoken = "yes, press it";
   });
@@ -406,6 +454,12 @@ describe("the captain's words press a card's button, driven through the whole co
       status: "idle",
       worktreeDir: "/ship",
     });
+    const settling = (
+      core.services.supervisor.cardActions as unknown as {
+        core: { settling: { settle: { reportCardSettle: (...args: unknown[]) => unknown } } };
+      }
+    ).core.settling.settle;
+    const settled = vi.spyOn(settling, "reportCardSettle").mockResolvedValue(undefined as never);
     const id = put({
       id: "press-merge",
       title: "Merge it?",
@@ -426,11 +480,16 @@ describe("the captain's words press a card's button, driven through the whole co
     // The card's resolution names the program that spoke, not a click in the window.
     const store = (cards() as unknown as { host: { cardStore: CardStore } }).host.cardStore;
     expect(store.resolutionOf(id)?.through).toBe("connector:zapier");
+    // The press asked the host to settle task ship by merge; the stand-in keeps the test off its real repository.
+    expect(settled).toHaveBeenCalledTimes(1);
+    expect(settled.mock.calls[0]?.[0]).toBe("ship");
     delivery.mockRestore();
+    settled.mockRestore();
   });
 
-  it("presses a Secrets approval by words into the home's own confirmation and no further", async () => {
-    // The stand-in declines where the real system prompt would ask; what stays unproven is that prompt itself.
+  it("hands a Secrets approval pressed by words to the home's secrets decision exactly once", async () => {
+    // The stand-in replaces the whole decision, where the home asks its own system confirmation;
+    // that confirmation is not reached here and stays unproven.
     const decide = vi.fn(async () => {});
     core.services.supervisor.hostOps.setSecretsDecision(decide);
     const cardId = "card-secrets-by-words";

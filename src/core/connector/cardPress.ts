@@ -175,21 +175,25 @@ export async function readCardPress(
     ...(kinds.includes("danger") || kinds.includes("discard")
       ? {
           // i18n-exempt: host-written readback, served to the first mate to read out
-          readback: `Press "${button.label}" on the card "${card.title}": ${cutText(plainWords(card.body), 400)}${answerWords(read.answers)}`,
+          readback: `Press "${button.label}" on the card "${card.title}": ${cutText(plainWords(card.body), 400)}${answerWords(card.body, read.answers)}`,
         }
       : {}),
   };
 }
 
-/** The answers the press sends, named so the captain hears what goes with it. */
+/** The answers the press sends in the card's own words (labels and prompts), so the captain hears what goes with it; hidden fields are left out. */
 function answerWords(
-  answers: readonly { name: string; values: string[]; written?: string }[],
+  body: string,
+  answers: readonly { name: string; values: string[]; labels?: string[]; written?: string }[],
 ): string {
+  const prompts = new Map(askedOf(body).map((one) => [one.name, one.prompt]));
   const said = answers
-    .filter((one) => one.values.length > 0 || one.written)
-    .map(
-      (one) => `${one.name}: ${[...one.values, ...(one.written ? [one.written] : [])].join(", ")}`,
-    );
+    .filter((one) => prompts.has(one.name) && (one.values.length > 0 || one.written))
+    .map((one) => {
+      const given = [...(one.labels ?? one.values), ...(one.written ? [one.written] : [])];
+      const prompt = prompts.get(one.name);
+      return `${prompt ? `${prompt}: ` : ""}${given.join(", ")}`;
+    });
   // i18n-exempt: host-written readback, served to the first mate to read out
   return said.length > 0 ? ` With ${said.join("; ")}.` : "";
 }

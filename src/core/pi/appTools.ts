@@ -483,6 +483,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           // own consents and the answers; a danger or discard button reads back.
           let pressSays: string | undefined;
           let pressLabel = "";
+          let earlier: string | undefined;
           if (action === "card-press") {
             if (!words)
               return {
@@ -490,7 +491,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
               };
             if (!delegate.press) return { text: "This seat cannot press a card." };
             // The yes that follows a readback quotes nothing: answers are checked against the words they were read back for too.
-            const earlier = params.readback ? readbacks.get(params.readback)?.said : undefined;
+            earlier = params.readback ? readbacks.get(params.readback)?.said : undefined;
             const read = await delegate.press(
               value,
               earlier ? { ...words, words: `${earlier}\n${words.words}` } : words,
@@ -536,7 +537,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 value: wording,
                 seq: delegate.wordsSeq?.() ?? words.seq ?? 0,
                 at: Date.now(),
-                said: words.words,
+                said: earlier ? `${earlier}\n${words.words}` : words.words,
               });
               return {
                 text: JSON.stringify({

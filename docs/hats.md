@@ -2,7 +2,7 @@
 
 Settings → Keyboard has a Cursorless group.
 Its switch is on by default in every home and a person turns it off in Settings: while it is off no word is measured, no hat is drawn, no key answers and the keyboard is not recorded, so the window behaves as it did before.
-Turned on, a hat sits over one letter of each word the window shows, and a person names a word by its hat, as in Cursorless for VS Code.
+Turned on, a hat sits over one letter of each word the window shows, except in Settings, where only what a person can press or pick wears one, and a person names a word by its hat, as in Cursorless for VS Code.
 The group copies VS Code's Cursorless settings (cursorless-dev/cursorless at 3c77c47, `packages/app-vscode/package.json`).
 
 ## The setting
@@ -39,12 +39,20 @@ The nearest ancestor that is not inline groups the text, a table row joins its c
 A text box's value is laid out by a hidden mirror as the box does.
 A line that is partly scrolled out of view keeps only its visible span.
 Text clipped by an ancestor that hides or scrolls its overflow, such as a row cut by an ellipsis or a pane scrolled past its edge, keeps only the part that shows, and a message box's words under another layer, such as command search, wear no hat.
+Another part of a word's own control laid over it does not hide it: a theme tile's unseen radio covers the tile, and its name still wears a hat.
 Text in a card's or panel's frame wears hats through the bridge ("Cards and panels").
 A text node whose paragraph, bullet or row is out of view is skipped before any line of it is measured.
 A scan keeps at most `HAT_SCAN_LIMIT` lines that show in the window and runs again, a moment after the page changes, scrolls or resizes.
 A change the overlay itself makes (its hats, its mirror) never starts a scan.
 
 ## Where hats are left out
+
+Settings is for picking, not reading, so a hat there sits only over what a person can press or pick: a tab, a button, a link, a summary that opens a section, and a label that names a control, such as a theme tile, a hat color's box or a card size.
+A row's title, its description and a section's label wear none, and a text box keeps its hats.
+Each of those hats is one `follow` presses, so following a theme tile's hat picks that theme.
+A region marked `data-hats-only-controls` keeps hats to its controls this way (`wearsHats` in `hatTargets.ts`); both Settings screens, the desktop's and a phone width's list, carry the mark, and so does the top bar while Settings shows, so its title wears none, and the controls are the ones `follow` presses (`CONTROLS` in `doorPress.ts`).
+Everywhere else every word wears a hat, a card's above all, since a card is read and annotated word by word, and so does a card's own page.
+Talon reads the same lines, so a Cursorless command finds no static Settings words either.
 
 A browser's web-view page draws no hats and refuses `hats.toggle` and `hats.take` in words: the web view answers the key recording with a bare answer and never sends the keys back, so no hat could be named and Escape could not leave hat mode (`docs/web-view.md`).
 The Cursorless group still shows in that page's Settings, since the row is saved for the whole home.
@@ -110,6 +118,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
+`tests/browser/hats-settings.test.tsx` draws the real window: a card's title wears a hat on every word, and Settings, Appearance puts hats on its tabs and theme tiles and none on a row's title or description.
 `tests/browser/hats-scan.test.ts` scans a real layout: a bullet with bold words and a link, a table row, a button and a preformatted block as lines, clipped and scrolled text, a covered message box and the measuring a busy window needs, counted, never timed.
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, and placement.
 `tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, and Escape leaves at once.

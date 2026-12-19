@@ -1,4 +1,5 @@
 import { HAT_SCAN_LIMIT } from "@shared/hats";
+import { CONTROLS } from "./doorPress";
 
 /**
  * The window's text as a Cursorless document (docs/hats.md, "What wears a
@@ -83,6 +84,34 @@ export function pointIn(
   return null;
 }
 
+/** The place in a line's text a node and offset of the page are at, or null when the line has no such piece. */
+export function offsetIn(line: HatLine, node: Node, offset: number): number | null {
+  for (const piece of line.segments)
+    if (piece.node === node && offset >= piece.from && offset <= piece.to)
+      return piece.at + offset - piece.from;
+  return null;
+}
+
+/** Whether the line's words are no longer what the page holds, because a piece was removed or relabelled in place. */
+export function lineMoved(line: HatLine): boolean {
+  if (line.segments.length === 0) return true;
+  return !line.segments.every((piece) => {
+    if (!piece.node.isConnected) return false;
+    const live = piece.node.data.slice(piece.from, piece.to);
+    return live.replace(/\n/g, " ") === line.text.slice(piece.at, piece.at + piece.to - piece.from);
+  });
+}
+
+/** The first or last place a line's characters can be selected at: its start, or its end. */
+export function edgeIn(
+  line: HatLine,
+  edge: "start" | "end",
+): { node: Text; offset: number } | null {
+  const piece = edge === "start" ? line.segments[0] : line.segments[line.segments.length - 1];
+  if (!piece) return null;
+  return { node: piece.node, offset: edge === "start" ? piece.from : piece.to };
+}
+
 /** The element the character at `offset` is in. */
 export function elementAt(line: HatLine, offset: number): Element | null {
   return pointIn(line, offset, "start")?.element ?? null;
@@ -165,9 +194,29 @@ function clipOf(element: Element, memo: Map<Element, DOMRect | null>): DOMRect |
   return clip;
 }
 
+/**
+ * Whether the word at this point shows. A hit on another part of the word's
+ * own control counts: a theme tile lays its unseen radio over its name, and
+ * the name still shows.
+ */
 function hitsWord(element: Element, x: number, y: number): boolean {
   const hit = document.elementFromPoint(x, y);
-  return hit !== null && (element.contains(hit) || hit.contains(element));
+  if (hit === null) return false;
+  if (element.contains(hit) || hit.contains(element)) return true;
+  return element.closest(CONTROLS)?.contains(hit) === true;
+}
+
+/**
+ * Whether words in this element wear hats. In a region marked
+ * `data-hats-only-controls`, such as Settings, only a control's words do:
+ * a static label there gives a hat nothing to do, while a card is read and
+ * annotated word by word, so everywhere else every word wears one.
+ */
+function wearsHats(element: Element): boolean {
+  const region = element.closest("[data-hats-only-controls]");
+  if (region === null) return true;
+  const control = element.closest(CONTROLS);
+  return control !== null && region.contains(control);
 }
 
 function visibleBox(rect: DOMRect): boolean {
@@ -182,7 +231,7 @@ function visibleBox(rect: DOMRect): boolean {
 }
 
 /** The mirror that lays a text box's value out as a page would, to measure its words. */
-function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
+export function mirrorOf(field: HTMLTextAreaElement | HTMLInputElement): HTMLDivElement {
   const style = getComputedStyle(field);
   const rect = field.getBoundingClientRect();
   const mirror = document.createElement("div");
@@ -471,7 +520,7 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     }
     if (!(node instanceof Text) || !node.data) continue;
     const parent = node.parentElement;
-    if (!parent || SKIPPED.has(parent.tagName.toUpperCase())) continue;
+    if (!parent || SKIPPED.has(parent.tagName.toUpperCase()) || !wearsHats(parent)) continue;
     // The hidden text of a closed details still measures, so its state decides: only its summary shows.
     if (parent instanceof HTMLDetailsElement && !parent.open) continue;
     const unit = unitOf(parent, inline);

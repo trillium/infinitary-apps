@@ -20,9 +20,16 @@ import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { runHatAction } from "./hatActions";
-import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
+import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import { hasFramePages, pageIsLive, placeFramedHats, readFrameLines } from "./hatFrames";
-import { type HatsView, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
+import {
+  followRescan,
+  type HatsView,
+  hatReturnField,
+  hatsActive,
+  setTaking,
+  useHats,
+} from "./hatsState";
 import { type HatLine, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
@@ -126,7 +133,7 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
       try {
-        return placeHats(
+        return placeAllHats(
           [...scan.lines, ...framed].sort(
             (left, right) => left.top - right.top || left.left - right.left,
           ),
@@ -175,6 +182,7 @@ export function HatsOverlay() {
         running = false;
       }
     };
+    followRescan(() => void measure());
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
@@ -187,6 +195,7 @@ export function HatsOverlay() {
       };
       void measure().then(release, release);
       return () => {
+        followRescan(null);
         stopped = true;
       };
     }
@@ -206,6 +215,7 @@ export function HatsOverlay() {
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
     return () => {
+      followRescan(null);
       stopped = true;
       observer.disconnect();
       offMoved();

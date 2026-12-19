@@ -152,7 +152,10 @@ test("a program reads the window's front card, brings another to the front and i
   const connect = m.settingsConnectorCardTitle({ service: SERVICE });
   await showCard(page, connect);
   await expect(shownCardFrame(page).getByText(m.settingsConnectorAbilityScreens())).toBeVisible();
-  const allow = shownEntry(page).getByRole("button", { name: m.settingsConnectorCardAllow(), exact: true });
+  const allow = shownEntry(page).getByRole("button", {
+    name: m.settingsConnectorCardAllow(),
+    exact: true,
+  });
   await pressKey(allow, "Enter");
   await expectNoCard(page, connect);
   const listed = await rpc(line, "tools/list", {});

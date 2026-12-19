@@ -66,10 +66,13 @@ extension PhoneJourney {
     /// Drags `scroller` by `distance` points, up for a positive one, slowly and at rest before the lift, as someone does
     /// who means to stop where they let go. XCTest's swipe leaves a scroller gliding for seconds after its pixels hold
     /// still, and a tap in the glide only stops it, as on any iPhone: a tap on a body line 5 s after a swipe moved no
-    /// reading, since WebKit never made it a click.
+    /// reading, since WebKit never made it a click. Each drag runs a quarter of the way in from the leading edge, clear of
+    /// the jump-down button that stands centred at a thread's foot once it is scrolled up: a drag that starts on the
+    /// button presses it and scrolls nothing.
     private func slowDrag(_ scroller: XCUIElement, by distance: CGFloat) {
         let room = phoneCardReadingBounds(scroller, app: app)
-        let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: room.midX, dy: room.midY + distance / 2))
+        let start = app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: room.minX + room.width / 4, dy: room.midY + distance / 2))
         start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)), withVelocity: .slow,
                     thenHoldForDuration: 0.3)
     }

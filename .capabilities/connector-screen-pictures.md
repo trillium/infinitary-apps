@@ -1,7 +1,7 @@
 # A connected program takes a picture of a screen as it is drawn now
 
 - Status: kept (compared with upstream main bbaf6e999)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `71c50b181`
 - Upstream change: none
 - Present in the tree: `src/core/connector/screenshotTool.ts` `src/core/devices/screenPictures.ts` `src/main/view/windowPicture.ts` `src/shared/contract-changes/screen-pictures.md`
 

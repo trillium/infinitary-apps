@@ -6,7 +6,7 @@
 
 ## What
 
-With Read cards aloud on in Settings, Appearance (it starts off), each card on the iPhone and iPad gets a speaker button. It reads the card's title, body and choices with the phone's own speech voices, and a strip pauses, steps between lines and sets the speed. Tapping a paragraph jumps there, and a speaker beside a reply or a thread message reads just that one. Option-Command-S starts and stops it from a keyboard, and a Siri phrase and a Shortcuts action read a card. No voice is downloaded.
+With Read cards aloud on, as it is until a person turns it off in Settings, Appearance, each card on the iPhone and iPad gets a speaker button. It reads the card's title, body and choices with the phone's own speech voices, and a strip pauses, steps between lines and sets the speed. Tapping a paragraph jumps there, and a speaker beside a reply or a thread message reads just that one. Option-Command-S starts and stops it from a keyboard, and a Siri phrase and a Shortcuts action read a card. No voice is downloaded.
 
 ## Why
 

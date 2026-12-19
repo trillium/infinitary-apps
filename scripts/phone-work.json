@@ -45,6 +45,12 @@
       "launches": 1
     }
   },
+  "cards-read-aloud": {
+    "iphone": {
+      "reads": 2200,
+      "launches": 1
+    }
+  },
   "cards-merge": {
     "iphone": {
       "reads": 994,

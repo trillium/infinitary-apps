@@ -78,6 +78,8 @@
   "settingsAppearanceNewOpensCards": "فتح البطاقات الجديدة من عددها",
   "settingsAppearanceNewOpensCardsDescription": "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.",
   "settingsAppearanceOwnLook": "مضبوط على {place} فقط. يحتفظ {computer} بإعداده الخاص.",
+  "settingsAppearanceSendOpensConversation": "فتح المحادثة عند إرسال رسالة",
+  "settingsAppearanceSendOpensConversationDescription": "الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.",
   "settingsAppearanceSideBySide": "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة",
   "settingsAppearanceSideBySideDescription": "في نافذة عريضة، تظهر القائمة والبطاقة والمحادثة كأعمدة.",
   "settingsAppearanceSize": "الحجم",

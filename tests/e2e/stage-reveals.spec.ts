@@ -71,11 +71,13 @@ async function launchWithCards(cards: ReturnType<typeof seededCard>[]) {
   });
 }
 
-/** A new card behind the shown one: Firstmate's answer, unread until shown. */
+/**
+ * A new card behind the shown one: Firstmate's answer, unread until shown.
+ * Asked through the window's bridge: a message from the main message box
+ * brings the conversation up over the shown card, and the answer in front.
+ */
 async function receiveUnreadCard(page: Page): Promise<void> {
-  const input = promptInput(page);
-  await input.fill(ANSWER_PROMPT_MARKER);
-  await input.press("Enter");
+  await page.evaluate((sent) => window.infinitary.conversation.send(sent), ANSWER_PROMPT_MARKER);
   await expect(page.getByRole("status").filter({ hasText: "1 new" })).toBeVisible({
     timeout: 30_000,
   });

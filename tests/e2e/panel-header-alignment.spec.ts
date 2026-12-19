@@ -1,8 +1,9 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { UI_SIZES } from "../../src/shared/preferences";
 import { chooseSize } from "./captureMarkers";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
-import { settled } from "./layout";
+import { atRest, settled } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import {
@@ -133,8 +134,16 @@ for (const deviceScaleFactor of [1, 2]) {
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
       await input.press("Enter");
+      // The message brought the conversation up, which folds the rails; closed,
+      // the panels are in reach.
+      await leaveConversation(page);
       const key = await taskKey(page, TITLE);
       await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
+      // Reading that line opened Activity from its default fold, which saves
+      // no line. Folded once here, each Size's own opening and fold below come
+      // back where they started and withdraw their line, so the size's line is
+      // the newest the folded header settles on, the first Size included.
+      await setCollapsed(page, "activity");
 
       for (const size of UI_SIZES) {
         await chooseSize(app, page, size);
@@ -155,7 +164,13 @@ for (const deviceScaleFactor of [1, 2]) {
         // Collapsed, Activity says its newest line in the title's place.
         await setCollapsed(page, "activity");
         await setCollapsed(page, "now");
-        await expect(dockSummaryLine(page, "activity")).toBeVisible();
+        // The fold withdraws the line this Size's opening wrote, so the header
+        // can show that line first and raise the size's line in over it, the
+        // leaving words level while the new dot starts below: measured once
+        // the size's line rests.
+        const said = dockSummaryLine(page, "activity");
+        await expect(said).toHaveAccessibleDescription(new RegExp(`→ ${size}%$`));
+        await atRest(said);
         await expect(page.locator("[data-panel-summary-line-leaving]")).toHaveCount(0);
         expectOneCentre(
           await centresOf(

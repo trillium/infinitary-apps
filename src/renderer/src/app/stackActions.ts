@@ -50,6 +50,7 @@ import {
   reconcileStack,
   returnedConversation,
   type StackEntry,
+  sentMarks,
   shownEntry,
   sideBySide,
   stackEntry,
@@ -182,6 +183,18 @@ export type StackSlice = {
   /** Closes the conversation: the view it stood over shows again. */
   closeConversation: () => void;
   /**
+   * A message the main message box sent, the core having taken it
+   * (docs/composer.md, "The conversation"): the conversation shows at its
+   * newest round, sliding in unless it is on screen already, where the
+   * message joins its foot. `sentAt`, the message's own, is the answer it
+   * awaits (`ConversationEntry.answering`); a core that sends none awaits none.
+   * The entry is `sent`, so a card arriving on an empty stage takes the stage;
+   * one that arrived on it while the message was on its way (`emptyStage`,
+   * the stage as the message left) keeps it, and nothing opens.
+   * The message box keeps the keyboard.
+   */
+  showSentMessage: (sentAt: number | undefined, emptyStage?: boolean) => void;
+  /**
    * Keeps which view the conversation shows, so a card opened from it
    * returns to that view; the round it opened at is spent.
    */
@@ -189,9 +202,12 @@ export type StackSlice = {
   /**
    * Opens a card the conversation lists in front of it: a live one is
    * shown on the stack, a closed one, or one the stack does not show, as a
-   * past card. Its Esc, Hide or leaving brings the conversation back.
+   * past card. Its Esc, Hide or leaving brings the conversation back. A
+   * live card takes the keyboard as a card pointed at does, unless
+   * `keyboard` is false: a sent message's answer card (`answerCard`) shows
+   * as a card arriving does, the message box keeping the keyboard.
    */
-  openCardFromConversation: (cardId: string) => void;
+  openCardFromConversation: (cardId: string, keyboard?: boolean) => void;
   /**
    * Opens or focuses one task's browser view at the front (docs/task-browser.md),
    * from a card's live attachment when `from` names it ("From a card").
@@ -235,9 +251,10 @@ export type StackSlice = {
    * Brings a stacked card to the front; false when it is not on the stack.
    * It takes focus once it appears unless the captain began a press since
    * `since`, his presses counted when the pointing began (app/presses.ts):
-   * by default, now.
+   * by default, now. With `keyboard` false it is only shown, as a card
+   * arriving is, and the keyboard stays where it is.
    */
-  focusCard: (cardId: string, since?: number) => boolean;
+  focusCard: (cardId: string, since?: number, keyboard?: boolean) => boolean;
   /**
    * Applies a cards list: the owner's (the default), whose evidence settles
    * the window's seen intents, or the window's own drawn list again.
@@ -737,9 +754,35 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       forgetConversationVisit();
       set(withoutConversation);
     },
+    showSentMessage: (sentAt, emptyStage = false) => {
+      const s = get();
+      if (emptyStage && stackOf(s).length > 0 && !conversationOnScreen(s)) return;
+      const sent = { sent: true as const, ...(sentAt === undefined ? {} : { answering: sentAt }) };
+      // On screen, on the stage or in its own column, the message joins its
+      // foot: the entry is a new open at the newest round, never the round
+      // a strip press landed on, showing every round, since the cards view
+      // lists no message; nothing slides. Joining never makes it one a
+      // message brought up (`brought`).
+      if (conversationOnScreen(s)) {
+        const { listOpen, brought } = s.conversation ?? {};
+        set({
+          conversation: {
+            ...(listOpen !== undefined ? { listOpen } : {}),
+            ...(brought ? { brought } : {}),
+            ...sent,
+          },
+        });
+        return;
+      }
+      forgetConversationVisit();
+      set((now) => ({
+        conversation: { ...sent, brought: true },
+        viewMove: moveTo(now, "conversation", "slide"),
+      }));
+    },
     setConversationView: (view) =>
       set((s) => (s.conversation ? { conversation: { ...s.conversation, view } } : s)),
-    openCardFromConversation: (cardId) => {
+    openCardFromConversation: (cardId, keyboard = true) => {
       const s = get();
       // Side by side the conversation stands in its own column, opened or
       // not, and a tile shows its card in the card's column.
@@ -749,13 +792,14 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // The list's own state stays with the conversation, given back on return.
       const opening = (opened: string): ConversationEntry => ({
         ...(from.view ? { view: from.view } : {}),
+        ...sentMarks(from),
         opened,
         listOpen: s.listOpen,
       });
       const live = s.cards.find((card) => card.id === cardId);
       if (live?.minimized && !changesOff(s.thisMac)) {
         // A card put aside comes back first; the conversation stays in front until it can.
-        restoreCard(get, set, cardId, () => get().openCardFromConversation(cardId));
+        restoreCard(get, set, cardId, () => get().openCardFromConversation(cardId, keyboard));
         return;
       }
       if (live) {
@@ -763,7 +807,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           conversation: opening(cardId),
           viewMove: moveTo(now, "stack", "depth"),
         }));
-        if (get().focusCard(cardId)) return;
+        if (get().focusCard(cardId, pressesSoFar(), keyboard)) return;
         set({ conversation: from, listOpen: s.listOpen });
       }
       set((now) => ({
@@ -892,11 +936,11 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       forgetReadingPlace(pastReadingPlaceId(cardId));
       set((s) => closeHeld(s, (record) => "pastCardId" in record && record.pastCardId === cardId));
     },
-    focusCard: (cardId, since = pressesSoFar()) => {
+    focusCard: (cardId, since = pressesSoFar(), keyboard = true) => {
       const minimized = get().cards.find((card) => card.id === cardId)?.minimized;
       if (minimized) {
         if (changesOff(get().thisMac)) return false;
-        restoreCard(get, set, cardId, () => get().focusCard(cardId, since));
+        restoreCard(get, set, cardId, () => get().focusCard(cardId, since, keyboard));
         return true;
       }
       // Pointing at a card the focus holds back lets it through while that
@@ -913,9 +957,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
         // Pointed at from anywhere, it opens in front of the list.
         listOpen: true,
         ...(conversationShown(s) ? { conversation: null } : {}),
-        cardFocusRequest: s.cardFocusRequest + 1,
-        cardFocusTarget: cardId,
-        cardFocusPresses: since,
+        ...(keyboard
+          ? {
+              cardFocusRequest: s.cardFocusRequest + 1,
+              cardFocusTarget: cardId,
+              cardFocusPresses: since,
+            }
+          : {}),
         heldBackCardIds,
         ...(heldBackCardIds.length < s.heldBackCardIds.length
           ? { letThroughCardIds: [...letThrough, cardId], letThroughFocus: heldProjectFocus() }

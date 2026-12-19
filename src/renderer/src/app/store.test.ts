@@ -439,6 +439,39 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().cardFocusRequest).toBe(focusRequest + 1);
   });
 
+  // FORK-741: a sent message brings the conversation up, and a card arriving
+  // on an empty stage shows itself as it did before (docs/composer.md, "The conversation").
+  it("gives an empty stage to a card arriving behind a conversation a message brought up, never one the captain opened", () => {
+    const arrival = card({ id: "a", status: "ready", actions: DECIDE });
+    const shown = card({ id: "q", status: "ready", actions: DECIDE });
+    useShellStore.setState({ cards: [], records: [], cardIndex: 0, cardsSeeded: true });
+    state().showSentMessage(undefined);
+    state().applyCards([arrival]);
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("a");
+
+    // A card that landed on the empty stage while the message was on its way keeps it.
+    useShellStore.setState({ cards: [], unreadCardIds: [], cardIndex: 0 });
+    state().applyCards([arrival]);
+    state().showSentMessage(undefined, true);
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("a");
+
+    // The captain's own open keeps it waiting as new.
+    useShellStore.setState({ cards: [], unreadCardIds: [], cardIndex: 0 });
+    state().openConversation();
+    state().applyCards([arrival]);
+    expect(centerView(state())).toBe("conversation");
+    expect(state().unreadCardIds).toEqual(["a"]);
+
+    // A stage that held a card keeps the conversation over it, the arrival waiting as new.
+    useShellStore.setState({ cards: [shown], unreadCardIds: [], cardIndex: 0, conversation: null });
+    state().showSentMessage(undefined);
+    state().applyCards([shown, arrival]);
+    expect(centerView(state())).toBe("conversation");
+    expect(state().unreadCardIds).toEqual(["a"]);
+  });
+
   // INF-6364's review, the captain's choice: "Come back where you were reading, until you close it".
   it("keeps the conversation's visit through a card opened from it, until it closes or opens afresh", () => {
     useShellStore.setState({ cards: [], records: [], cardIndex: 0 });

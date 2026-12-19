@@ -511,6 +511,11 @@ Listing what the installed build adds to its upstream version (`docs/alpha.md`, 
 The appearance it hands a view carries `buildContents` only for a view whose hello lists the `build-contents` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 A build's name is no saved format: profiles are told apart by their migration and format counts and builds by their commit, so a build named by its time opens what one named `-fork.N` saved, and that one opens it again.
 
+## A sent message opens the conversation
+
+A message sent from the main message box opening the conversation (`docs/composer.md`, "The conversation") is the `send-opens-conversation` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and opens nothing.
+The appearance it hands a view carries `sendOpensConversation` only for a view whose hello lists the `send-opens-conversation` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

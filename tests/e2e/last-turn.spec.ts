@@ -1,13 +1,16 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
+import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { READING_MS } from "../../src/renderer/src/app/lastTurnFade";
 import { CONVERSATION_HEADING, PICTURE_ONLY_WORDS } from "../../src/renderer/src/app/lastTurnWords";
 import { NOTE_GOT_IT_LABEL } from "../../src/shared/cardLeave";
 import * as m from "../../src/shared/i18n/messages.generated";
+import { DEFAULT_APPEARANCE } from "../../src/shared/preferences";
 import { seedReplyReading } from "../helpers/replyReading";
 import { scratchDir } from "../helpers/scratchDirs";
+import { waitForFirstmateIdle } from "./crew";
 import {
   askFirstmate,
   bubbleWords,
@@ -18,6 +21,7 @@ import {
   conversationTile,
   conversationView,
   conversationYou,
+  leaveConversation,
   mateBubble,
   olderRound,
   selectFirstLine,
@@ -161,6 +165,21 @@ async function say(page: Page, text: string): Promise<number> {
   return from;
 }
 
+/**
+ * Closes the conversation a held turn's message brought up while that turn
+ * is still open, so the strip above the box shows the Firstmate working,
+ * then lets the rest of its answer go (SLOW_CLOSE_PROMPT_MARKER,
+ * WRITING_PROMPT_MARKER).
+ */
+async function closeWhileWorking(page: Page, state: "working" | "writing"): Promise<void> {
+  const mock = launched.mockProvider;
+  if (!mock) throw new Error("A held turn needs the mock provider");
+  await expect.poll(() => mock.heldThreadAnswers()).toBe(1);
+  await leaveConversation(page);
+  await expect(mateBubble(page)).toHaveAttribute("data-state", state);
+  mock.releaseThreadAnswer();
+}
+
 const box = async (target: ReturnType<typeof promptInput>) => {
   const measured = await target.boundingBox();
   if (!measured) throw new Error("not on screen");
@@ -175,9 +194,10 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
   await expect(input).toBeEnabled({ timeout: 30_000 });
   const inputBefore = await box(input);
 
-  await test.step("your message shows at once, and the Firstmate's bubble works, then replies in its closing words", async () => {
+  await test.step("with the conversation it brought up closed, your message shows, and the Firstmate's bubble works, then replies in its closing words", async () => {
     const sent = `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`;
     const from = await say(page, sent);
+    await closeWhileWorking(page, "working");
     await expect(bubbleWords(yourBubble(page))).toHaveText(sent);
     const seen = await saw(page, "mate:reply", from);
     const said = seen.join(" > ");
@@ -199,6 +219,7 @@ test("a turn shows your message, the Firstmate working, then its reply, and come
   const second = "How is the alpha coming along?";
   await test.step("a new message makes the round before it the older round, drawn fainter above it", async () => {
     const from = await say(page, second);
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText(second);
     await expect(bubbleWords(yourBubble(page, "older"))).toHaveText(
       `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`,
@@ -273,6 +294,8 @@ test("the reply line shows the first mate's first words while its turn is still 
   const { page } = launched;
   await recordOnPage(page);
   const from = await say(page, WRITING_PROMPT_MARKER);
+  await expect.poll(() => launched.mockProvider?.heldThreadAnswers()).toBe(1);
+  await leaveConversation(page);
   await saw(page, "mate:writing", from);
   await expect(bubbleWords(mateBubble(page))).toHaveText(WRITING_LEAD);
   // Seen before the turn ended: no reply line yet, and the busy signal is still up.
@@ -281,6 +304,7 @@ test("the reply line shows the first mate's first words while its turn is still 
   expect(writing.slice(from), writing.join(" > ")).not.toContain("busy:false");
   await expect(mateBubble(page)).toHaveAttribute("data-working", "");
   // The rest arrives as the same one reply, which the turn's end keeps.
+  launched.mockProvider?.releaseThreadAnswer();
   const seen = await saw(page, "mate:reply", from);
   expect(seen.indexOf("mate:writing"), seen.join(" > ")).toBeLessThan(seen.indexOf("reply"));
   await expect
@@ -313,11 +337,29 @@ async function settleReducedMotion(page: Page): Promise<void> {
 }
 
 test("under reduced motion a turn still shows working, then the reply, while the character stands still", async () => {
-  launched = await launchApp({ withMockProvider: true, scenarios: [lastTurnWords, fileTask] });
+  // With Appearance's "Open the conversation when you send a message" off,
+  // the message brings no conversation over the still, so the still stays in
+  // sight for the whole turn: a still covered mid-turn is drawn again at the
+  // turn's end, which is a state change this test would read. For the same
+  // reason the turn starts from a still reading idle: one drawn during the
+  // opening greet is drawn again when the greet ends, which can fall mid-turn.
+  const userDataDir = scratchDir("infinitary-still-turn-");
+  const db = openDatabase(userDataDir);
+  new SettingsStore(db).setAppearance({ ...DEFAULT_APPEARANCE, sendOpensConversation: false });
+  db.close();
+  launched = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    scenarios: [lastTurnWords, fileTask],
+  });
   const { page } = launched;
   await recordOnPage(page);
   await settleReducedMotion(page);
+  await waitForFirstmateIdle(page);
   const from = await say(page, `${SALUTE_PROMPT_MARKER}, ${SLOW_CLOSE_PROMPT_MARKER}`);
+  await expect.poll(() => launched.mockProvider?.heldThreadAnswers()).toBe(1);
+  await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
+  launched.mockProvider?.releaseThreadAnswer();
   const seen = await saw(page, "mate:reply", from);
   expect(seen, seen.join(" > ")).toContain("mate:working");
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_FM_DONE_TEXT);
@@ -340,6 +382,10 @@ test("a message sent mid-turn receives its own card answer, not the running turn
   // new message closes with no words, so its line is its own card's title.
   const later = `${ANSWER_PROMPT_MARKER} ${WORDLESS_CLOSE_PROMPT_MARKER}`;
   const sent = await say(page, later);
+  // The conversation the first message brought up shows the new one once
+  // the core has it; only then does the running request go on.
+  await expect(conversationYou(page).last()).toHaveText(later);
+  launched.mockProvider?.releaseThreadAnswer();
   await saw(page, "mate:reply", sent);
   await expect(bubbleWords(yourBubble(page))).toHaveText(later);
   await expect(bubbleWords(mateBubble(page))).toHaveText(MOCK_ANSWER_TITLE);
@@ -394,6 +440,7 @@ test("starting work with no closing words replies with what happened rather than
   const title = "Promote alpha 0.1.31-alpha.46 to the stable release";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${SPAWN_PROMPT_MARKER} ${title}`);
+  await leaveConversation(page);
   const turn = await page.evaluate(() => window.infinitary.conversation.lastTurn());
   await expect(bubbleWords(mateBubble(page))).toHaveText(turn?.reply?.text ?? "");
   await regionShot(page.locator("[data-last-turn]"), test.info().outputPath("started-reply.png"));
@@ -414,6 +461,7 @@ test("filing work with no closing words replies with the filed task instead of a
   const title = "Build personal panels in isolation, swap in when ready";
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   await askFirstmate(page, `${WORDLESS_CLOSE_PROMPT_MARKER}, ${FILE_TASK_PROMPT_MARKER} ${title}`);
+  await leaveConversation(page);
   const turn = await page.evaluate(() => window.infinitary.conversation.lastTurn());
   const task = await page.evaluate(
     async (title) =>
@@ -451,6 +499,7 @@ test("the reply line opens the conversation with the whole reply, by click, Ente
   await expect(promptInput(page)).toBeEnabled({ timeout: 30_000 });
   const sent = `Can the Mac mini run our Linux checks, ${REPLY_NOTE_MARKER}`;
   await askFirstmate(page, sent);
+  await leaveConversation(page);
   const kept = await page.evaluate(() => window.infinitary.conversation.lastTurn());
   // The line is one line; the words as written are kept beside it.
   expect(kept?.reply?.words).toBe(REPLY_NOTE_WORDS);
@@ -533,6 +582,7 @@ test("the conversation holds a card the captain answered, lists it under Cards, 
   await noteDone(page).click();
   await expect(shownCard(page, BACKLOG_CARD_TITLE)).toHaveCount(0);
   await askFirstmate(page, REMINDER_ASK);
+  await leaveConversation(page);
   const chose = m.shellConversationChose({ label: pressed });
 
   await test.step("Everything holds both messages, their replies, and the card with the press", async () => {

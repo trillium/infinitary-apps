@@ -17,7 +17,7 @@ import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody } from "./frames";
 import { handoverCard, leaveSettings, offeredCard } from "./handoverCards";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { seedPersonalWorkspace } from "./personalFixtures";
@@ -283,6 +283,9 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
       await expect(await pointAt(page, "secrets", "history", false)).toHaveText(SECRETS_NOT_OPENED);
       await expect(settings).toHaveCount(0);
       await ask(page, "show-settings", { section: "secrets", item: "history" });
+      // The message brought the conversation up, which folds the rails;
+      // closed, Activity is in sight.
+      await leaveConversation(page);
       await expect(
         feedLine(page, ACTIONS["show-settings"].done({ section: "secrets" })),
       ).toBeVisible();
@@ -322,6 +325,7 @@ test("the phone and kept-job cards, a panel's calls and the asked lines point at
 
     await test.step("show-task opens the task's record by its key with one feed line, and an unknown key opens nothing", async () => {
       await ask(page, "show-task", { task: "HAR-404" });
+      await leaveConversation(page);
       await expect(recordCard(page)).toHaveCount(0);
       await expect(feedLine(page, ACTIONS["show-task"].done({ key: "HAR-404" }))).toHaveCount(0);
       await ask(page, "show-task", { task: task.key });

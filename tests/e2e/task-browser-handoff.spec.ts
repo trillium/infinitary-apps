@@ -25,6 +25,7 @@ import {
   VIEW_DRIVER_WORDS,
 } from "../../src/shared/taskBrowser";
 import { browserShellMessages } from "./browserScript";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -571,6 +572,7 @@ test("a picture left in the docked request's field goes to the crewmate as a rep
   try {
     await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
     await promptInput(page).press("Enter");
+    await leaveConversation(page);
     // Its crewmate asks and pauses its browser, as in the journey above.
     let taskId = "";
     await expect
@@ -895,6 +897,7 @@ test("a sign-in that returns to a program on this computer reaches it on the fir
     const task = await test.step("its crewmate asks the captain to sign in", async () => {
       await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await promptInput(page).press("Enter");
+      await leaveConversation(page);
       await expect
         .poll(async () => (await detail().catch(() => null))?.outcome ?? "", { timeout: 60_000 })
         .toContain(MOCK_LOCAL_RETURN_ASKED_REPORT);

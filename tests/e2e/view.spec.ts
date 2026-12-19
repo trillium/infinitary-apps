@@ -54,6 +54,7 @@ import { openDevices, selectDevice } from "./deviceFixtures";
 import { chooseWhereFirstMateLives } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
@@ -601,6 +602,7 @@ test("a file given on the Mac that controls goes with the message up to 25 MB, a
       await expect(input).toHaveValue("");
       // The line leaves with the message it was about.
       await expect(refused).toHaveCount(0);
+      await leaveConversation(page);
       const sent = () =>
         provider
           .requestBodies()

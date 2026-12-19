@@ -34,6 +34,7 @@ import { customApiCaFixture } from "../helpers/customApiCaFixture";
 import { scratchDir } from "../helpers/scratchDirs";
 import { crewComposer, crewmateView, sentWords } from "./crewmateTab";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type Rect, resizeWindow, within } from "./layout";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
@@ -293,6 +294,7 @@ test("the captain opens a task's browser from its record and watches the crewmat
       await expect
         .poll(async () => (await detail())?.asks.map((ask) => ask.text) ?? [], { timeout: 20_000 })
         .toContain("how is the check going?");
+      await leaveConversation(page);
       await expect(view(page, task.id)).toBeVisible();
     });
 
@@ -648,6 +650,7 @@ test("a crewmate's card opens its task's browser and answers nothing", async () 
       await test.step("the crewmate leaves its browser open and a card whose button reads Try it", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
+        await leaveConversation(page);
         await expect
           .poll(async () => (await detail())?.outcome ?? "", { timeout: 60_000 })
           .toContain(MOCK_BROWSER_CARD_REPORT);

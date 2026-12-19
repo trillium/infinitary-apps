@@ -15,7 +15,13 @@ import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { emberCrew, waitForFirstmateIdle } from "./crew";
-import { askFirstmate, conversation, conversationView, yourBubble } from "./lastTurn";
+import {
+  askFirstmate,
+  conversation,
+  conversationView,
+  leaveConversation,
+  yourBubble,
+} from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
@@ -317,6 +323,7 @@ test("the top bar's pill focuses the window on one project by keys, keeps it acr
           /^INF "infinitary" - the project filter at the top of the captain's window\./,
         ),
       );
+      await leaveConversation(page);
     });
 
     await test.step("Show all projects lets the focus go", async () => {
@@ -553,6 +560,7 @@ test("under focus the Conversation card and the strip keep to the focused projec
 
     await test.step("with All projects the captain sends a message, replies under the website card and presses Not yet on the quota-lab card", async () => {
       await askFirstmate(page, message, 60_000);
+      await leaveConversation(page);
       await showCard(page, webCard.title);
       await waitForFirstmateIdle(page);
       await cardReply(page).field.fill("Use the blue banner on the pricing page");
@@ -746,6 +754,7 @@ test("the pill and the collapsed Tasks summary count crew working now apart from
     const input = promptInput(page);
     await input.fill(`${SPAWN_PROMPT_MARKER} ${words}`);
     await pressKey(input, "Enter");
+    await leaveConversation(page);
     const job = async () =>
       (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find((task) =>
         task.title.includes(WORK_POSTURE_MARKER),

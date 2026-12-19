@@ -7,7 +7,7 @@ source:
   "#what-it-leaves-to-the-crew":
     "b5449effe754d86b"
   "#talking-to-your-first-mate":
-    "112ae9108f936249"
+    "8d77845519ca49ed"
   "#take-back-a-message":
     "582900af3a0f234f"
   "#add-pictures-and-files":
@@ -17,7 +17,7 @@ source:
   "#answer-it-on-a-card":
     "82d07dfd17f22414"
   "#the-whole-conversation":
-    "9ea91b032d2a82de"
+    "fb91b4ea095a405d"
   "#choosing-its-model":
     "72df05391e84e110"
   "#keep-its-computer-on":
@@ -47,10 +47,11 @@ Xem [Tác vụ và thủy thủ](/vi/tasks-and-crewmates/).
 ## Trò chuyện với thuyền phó của bạn {#talking-to-your-first-mate}
 
 Gõ vào ô tin nhắn ở cuối cửa sổ và gửi đi.
-Hai tin nhắn gần nhất của bạn và các câu trả lời ngắn của thuyền phó nằm ngay phía trên ô đó.
+Cuộc trò chuyện mở ra với tin nhắn của bạn ở cuối, và câu trả lời của thuyền phó theo sau ở đó.
+Khi bạn đóng cuộc trò chuyện, hai tin nhắn gần nhất của bạn và các câu trả lời ngắn của thuyền phó nằm ngay phía trên ô đó.
 Câu trả lời bạn đã đưa trên một thẻ cũng hiển thị ở đó, bên cạnh một dấu thẻ nhỏ và tiêu đề của thẻ.
 Tin nhắn cũ hơn trong hai tin sẽ mờ dần sau vài giây.
-Nhấn vào các dòng này để đọc [toàn bộ cuộc trò chuyện](#the-whole-conversation).
+Nhấn vào các dòng này để đọc lại [toàn bộ cuộc trò chuyện](#the-whole-conversation).
 
 Một vài điều hữu ích:
 
@@ -100,8 +101,8 @@ Xem [Thẻ và quyết định](/vi/cards-and-decisions/).
 
 ### Toàn bộ cuộc trò chuyện {#the-whole-conversation}
 
-Nhấn vào các dòng phía trên ô tin nhắn để mở chế độ xem **Cuộc trò chuyện**, bên cạnh danh sách và chồng thẻ.
-**Cuộc trò chuyện** trong bộ chuyển ở bên trái các số thứ tự thẻ, hoặc **Mở cuộc trò chuyện** trong tìm kiếm lệnh, cũng mở chế độ xem này.
+Gửi một tin nhắn sẽ mở chế độ xem **Cuộc trò chuyện**, bên cạnh danh sách và chồng thẻ.
+Nhấn vào các dòng phía trên ô tin nhắn, **Cuộc trò chuyện** trong bộ chuyển ở bên trái các số thứ tự thẻ, hoặc **Mở cuộc trò chuyện** trong tìm kiếm lệnh cũng mở chế độ xem này.
 
 Cuộc trò chuyện đọc như một cuộc chat, cũ nhất ở trên cùng, với một dòng cho mỗi ngày:
 
@@ -115,7 +116,8 @@ Nó hiện **Tất cả** hoặc **Thẻ**.
 Nhấn vào ô của một thẻ, hoặc di chuyển tới ô đó bằng ↑ và ↓ rồi nhấn Enter, để mở thẻ đó.
 Khi bạn trả lời, để thẻ sang một bên hoặc nhấn Esc, cuộc trò chuyện sẽ quay lại chỗ bạn đang đọc.
 
-Tin nhắn bạn gửi trong khi cuộc trò chuyện đang mở sẽ được thêm vào đó, và câu trả lời theo sau.
+Tin nhắn bạn gửi sẽ được thêm vào cuối cuộc trò chuyện, và câu trả lời theo sau.
+Khi câu trả lời mang theo một thẻ, thẻ đó hiện ra phía trước cuộc trò chuyện, và Esc trên thẻ đưa cuộc trò chuyện trở lại.
 Escape đóng cuộc trò chuyện và hiện lại các thẻ của bạn.
 Việc mở và đọc cuộc trò chuyện không báo gì cho thuyền phó của bạn.
 

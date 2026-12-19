@@ -72,6 +72,8 @@
   "settingsAppearanceNewOpensCards": "Ouvrir les nouvelles cartes depuis leur nombre",
   "settingsAppearanceNewOpensCardsDescription": "Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.",
   "settingsAppearanceOwnLook": "Réglé sur {place} seulement. {computer} garde le sien.",
+  "settingsAppearanceSendOpensConversation": "Ouvrir la conversation à l’envoi d’un message",
+  "settingsAppearanceSendOpensConversationDescription": "Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.",
   "settingsAppearanceSideBySide": "Afficher les vues côte à côte dans les fenêtres larges",
   "settingsAppearanceSideBySideDescription": "Dans une fenêtre large, la liste, la carte et la conversation s’affichent en colonnes.",
   "settingsAppearanceSize": "Taille",

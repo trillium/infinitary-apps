@@ -168,6 +168,8 @@ export function AppearanceTab() {
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
+  const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
+  const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const showCrewModelNames = useShellStore((s) => s.showCrewModelNames);
   const setShowCrewModelNames = useShellStore((s) => s.setShowCrewModelNames);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
@@ -358,6 +360,19 @@ export function AppearanceTab() {
               checked={choiceLeavesAtOnce}
               aria-label={m.settingsAppearanceChoiceLeavesAtOnce()}
               onChange={setChoiceLeavesAtOnce}
+            />
+          }
+        />
+        <SettingRow
+          id="send-opens-conversation"
+          error={errorFor("sendOpensConversation")}
+          title={m.settingsAppearanceSendOpensConversation()}
+          description={m.settingsAppearanceSendOpensConversationDescription()}
+          control={
+            <Switch
+              checked={sendOpensConversation}
+              aria-label={m.settingsAppearanceSendOpensConversation()}
+              onChange={setSendOpensConversation}
             />
           }
         />

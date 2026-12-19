@@ -110,6 +110,9 @@ It is on by default, and your words can turn it off.
 - **Move to the next card as soon as you choose** is on by default.
   After you press a choice on a card, the next card comes up while the choice is sent, and a choice that fails comes back to the front with the reason.
   Turned off, the card stays up until its choice is answered.
+- **Open the conversation when you send a message** is on by default.
+  A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
+  Turned off, your last two messages and the replies show only above the message box.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.
   Command search and your first mate can switch it too.

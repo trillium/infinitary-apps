@@ -2740,6 +2740,7 @@
 "panelChangeReleasePage" = "فتح صفحة إصدار";
 "panelChangeRunbook" = "أدلة التشغيل المفعّلة";
 "panelChangeRunbookCopy" = "إنشاء نسختك من دليل تشغيل";
+"panelChangeSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
 "panelChangeShowInDock" = "العرض في Dock";
 "panelChangeShowWhatsNew" = "عرض الجديد";
 "panelChangeSideBySideViews" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";
@@ -4169,6 +4170,8 @@
 "settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
 "settingsAppearanceNewOpensCardsDescription" = "أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.";
 "settingsAppearanceOwnLook" = "مضبوط على %2$@ فقط. يحتفظ %1$@ بإعداده الخاص.";
+"settingsAppearanceSendOpensConversation" = "فتح المحادثة عند إرسال رسالة";
+"settingsAppearanceSendOpensConversationDescription" = "الرسالة التي ترسلها من مربع الرسالة تفتح المحادثة مع نائب القبطان، وتظهر أمامها البطاقة التي يأتي بها الرد.";
 "settingsAppearanceSideBySide" = "عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة";
 "settingsAppearanceSideBySideDescription" = "في نافذة عريضة، تظهر القائمة والبطاقة والمحادثة كأعمدة.";
 "settingsAppearanceSize" = "الحجم";

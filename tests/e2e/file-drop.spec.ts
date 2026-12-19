@@ -17,6 +17,7 @@ import { HANDOVER_IN_DIR_NAME } from "../../src/core/tasks/handoverFiles";
 import { FILE_WORDS } from "../../src/shared/composer";
 import { scratchDir } from "../helpers/scratchDirs";
 import { FM_THREAD_CARD_TITLE } from "./crewCards";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
@@ -122,6 +123,7 @@ test("dropping files on the main input: pictures, text and other files become ch
   expect(sentTexts().length).toBe(before);
 
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(input).toHaveValue("");
   await expect
     .poll(() => sentTexts().some((text) => text.includes("[attached file: notes.csv]")), {
@@ -266,6 +268,7 @@ test("dropping a PDF and starting a crewmate delivers the copy into its hand-ove
   await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
   await input.press("Enter");
   await expect(input).toHaveValue("");
+  await leaveConversation(page);
 
   const findBrief = () =>
     (launched.mockProvider?.requestBodies() ?? []).find(

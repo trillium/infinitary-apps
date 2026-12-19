@@ -6,6 +6,7 @@ import { downloadsFolderName } from "../../src/core/files/downloadsSave";
 import { CARD_FILE_WORDS } from "../../src/renderer/src/cards/cardFileWords";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -242,6 +243,7 @@ test("a task's Files tab gathers what its cards hold, open and past, and opens, 
     await test.step("a task whose cards carried nothing draws no Files tab, and Show Files refuses", async () => {
       await input.fill(`${SPAWN_PROMPT_MARKER} ${TASK_FILES_PLAIN_MARKER}`);
       await input.press("Enter");
+      await leaveConversation(page);
       // The note joins the stack behind the past card the last step opened.
       await expect(async () => {
         await showCard(page, TASK_FILES_PLAIN_TITLE);

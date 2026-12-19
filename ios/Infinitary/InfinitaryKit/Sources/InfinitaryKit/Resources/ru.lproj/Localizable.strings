@@ -2740,6 +2740,7 @@
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
 "panelChangeRunbookCopy" = "Сделать свою копию руководства";
+"panelChangeSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "panelChangeShowInDock" = "Показывать в Dock";
 "panelChangeShowWhatsNew" = "Показывать, что нового";
 "panelChangeSideBySideViews" = "Показывать виды рядом в широких окнах";
@@ -4169,6 +4170,8 @@
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";
+"settingsAppearanceSendOpensConversation" = "Открывать разговор при отправке сообщения";
+"settingsAppearanceSendOpensConversationDescription" = "Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.";
 "settingsAppearanceSideBySide" = "Показывать виды рядом в широких окнах";
 "settingsAppearanceSideBySideDescription" = "В широком окне список, карточка и разговор показываются колонками.";
 "settingsAppearanceSize" = "Размер";

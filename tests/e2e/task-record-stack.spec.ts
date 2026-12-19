@@ -3,6 +3,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { ANSWER_PROMPT_MARKER, MOCK_ANSWER_TITLE, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -55,6 +56,7 @@ test("records page one per task beside the cards, and the character returns when
     await send(page, `${SPAWN_PROMPT_MARKER} Read the tide tables`);
     const crewKey = await taskKey(page, "Read the tide tables");
     await expect(reportLine(page, crewKey)).toBeVisible({ timeout: 30_000 });
+    await leaveConversation(page);
     const character = page.locator("[data-character-frame]");
     await expect(character).toBeVisible();
     await expandDock(page, "now");
@@ -78,7 +80,9 @@ test("records page one per task beside the cards, and the character returns when
     await page.mouse.click(20, 100);
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);
 
-    await send(page, ANSWER_PROMPT_MARKER);
+    // Through the window's bridge: a message from the main message box brings
+    // the conversation up over the record, and its answer card in front of it.
+    await page.evaluate((sent) => window.infinitary.conversation.send(sent), ANSWER_PROMPT_MARKER);
     await expect(pagerAt(page, 1, 3)).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('[data-unread-dot="after"]')).toBeVisible();
     await expect(recordCard(page)).toHaveAttribute("data-task-record", chart.id);

@@ -2740,6 +2740,7 @@
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
 "panelChangeRunbook" = "Những quy trình đang bật";
 "panelChangeRunbookCopy" = "Tạo bản sao quy trình của riêng bạn";
+"panelChangeSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
 "panelChangeShowInDock" = "Hiện trên Dock";
 "panelChangeShowWhatsNew" = "Hiện có gì mới";
 "panelChangeSideBySideViews" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";
@@ -4169,6 +4170,8 @@
 "settingsAppearanceNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
 "settingsAppearanceNewOpensCardsDescription" = "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.";
 "settingsAppearanceOwnLook" = "Chỉ đặt trên %2$@. %1$@ giữ cài đặt riêng.";
+"settingsAppearanceSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
+"settingsAppearanceSendOpensConversationDescription" = "Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.";
 "settingsAppearanceSideBySide" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";
 "settingsAppearanceSideBySideDescription" = "Trên cửa sổ rộng, danh sách, thẻ và cuộc trò chuyện hiển thị thành các cột.";
 "settingsAppearanceSize" = "Kích thước";

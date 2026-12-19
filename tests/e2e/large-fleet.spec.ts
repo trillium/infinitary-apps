@@ -7,6 +7,7 @@ import staged from "../fixtures/crew-orbits/large-fleet-settings.json" with { ty
 import { scratchDir } from "../helpers/scratchDirs";
 import { clusterFixture } from "./clusterFixture";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { DISCARD_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -76,6 +77,9 @@ test("each formation becomes a galaxy past 48 crew on its own count, and home gl
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
       await taskKey(page, title);
+      // The message brought the conversation up over the stage, whose frame
+      // loop waits while it is covered; closed, the stage shows again.
+      await leaveConversation(page);
       await expect
         .poll(() => galaxies(page), { timeout: 60_000 })
         .toEqual([HOME_COMPUTER, large].sort());

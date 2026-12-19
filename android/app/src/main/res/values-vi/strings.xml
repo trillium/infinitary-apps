@@ -3051,6 +3051,7 @@
     <string name="panelChangeReleasePage">Mở trang phát hành của một phiên bản</string>
     <string name="panelChangeRunbook">Những quy trình đang bật</string>
     <string name="panelChangeRunbookCopy">Tạo bản sao quy trình của riêng bạn</string>
+    <string name="panelChangeSendOpensConversation">Mở cuộc trò chuyện khi bạn gửi tin nhắn</string>
     <string name="panelChangeShowInDock">Hiện trên Dock</string>
     <string name="panelChangeShowWhatsNew">Hiện có gì mới</string>
     <string name="panelChangeSideBySideViews">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>
@@ -4714,6 +4715,8 @@
     <string name="settingsAppearanceNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.</string>
     <string name="settingsAppearanceOwnLook">Chỉ đặt trên %2$s. %1$s giữ cài đặt riêng.</string>
+    <string name="settingsAppearanceSendOpensConversation">Mở cuộc trò chuyện khi bạn gửi tin nhắn</string>
+    <string name="settingsAppearanceSendOpensConversationDescription">Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.</string>
     <string name="settingsAppearanceSideBySide">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>
     <string name="settingsAppearanceSideBySideDescription">Trên cửa sổ rộng, danh sách, thẻ và cuộc trò chuyện hiển thị thành các cột.</string>
     <string name="settingsAppearanceSize">Kích thước</string>

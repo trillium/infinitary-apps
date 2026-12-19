@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "ca1593caeadce5ea"
+    "bb322c8abdfe0f84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -108,6 +108,9 @@ Wenn **Deine Panels** ausgeschaltet ist, steht die Liste unter dem Schalter in *
 - **Nach einer Wahl sofort zur nächsten Karte** ist standardmäßig an.
   Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird; schlägt sie fehl, kommt die Karte mit dem Grund wieder nach vorn.
   Ausgeschaltet bleibt die Karte stehen, bis deine Wahl beantwortet ist.
+- **Unterhaltung öffnen, wenn du eine Nachricht sendest** ist standardmäßig an.
+  Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.
+  Ausgeschaltet stehen deine letzten zwei Nachrichten und die Antworten nur über dem Nachrichtenfeld.
 - **Crew-Animation nach Projekt gruppieren** setzt die Crew jedes Projekts in der Crew-Animation zusammen, egal auf welchem Computer sie läuft.
   Es ist standardmäßig aus und erscheint, solange du zwei oder mehr Projekte hast.
   Auch die Befehlssuche und dein erster Offizier können es umschalten.

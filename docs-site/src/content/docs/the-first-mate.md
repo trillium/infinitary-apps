@@ -24,10 +24,11 @@ See [Tasks and crewmates](/tasks-and-crewmates/).
 ## Talking to your first mate
 
 Type in the message box at the bottom of the window and send it.
-Your last two messages and your first mate's short replies stay just above the box.
+The conversation opens with your message at its foot, and your first mate's reply follows there.
+When you close it, your last two messages and your first mate's short replies stay just above the box.
 An answer you gave on a card shows there too, beside a small card mark and the card's title.
 The older of the two fades after a few seconds.
-Press these lines to read [the whole conversation](#the-whole-conversation).
+Press these lines to read [the whole conversation](#the-whole-conversation) again.
 
 A few things help:
 
@@ -77,8 +78,8 @@ See [Cards and decisions](/cards-and-decisions/).
 
 ### The whole conversation
 
-Press the lines above the message box to open the **Conversation** view, beside the list and the stack of cards.
-**Conversation** in the switch to the left of the card numbers, or **Open the conversation** in command search, opens it too.
+Sending a message opens the **Conversation** view, beside the list and the stack of cards.
+Pressing the lines above the message box, **Conversation** in the switch to the left of the card numbers, or **Open the conversation** in command search opens it too.
 
 It reads like a chat, oldest at the top, with a line for each day:
 
@@ -92,7 +93,8 @@ It shows **Everything** or **Cards**.
 Press a card's tile, or move to it with ↑ and ↓ and press Enter, to open that card.
 When you answer it, put it aside or press Esc, the conversation comes back where you were reading.
 
-A message you send while the conversation is open joins it, and the reply follows.
+A message you send joins the conversation at its foot, and the reply follows.
+When the reply brings a card, that card comes in front of the conversation, and Esc on the card brings the conversation back.
 Escape closes the conversation and shows your cards again.
 Opening and reading it tells your first mate nothing.
 

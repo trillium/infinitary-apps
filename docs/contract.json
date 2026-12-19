@@ -101299,6 +101299,9 @@
           "buildContents": {
             "type": "boolean"
           },
+          "sendOpensConversation": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -114161,6 +114164,9 @@
               "buildContents": {
                 "type": "boolean"
               },
+              "sendOpensConversation": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -116159,6 +116165,9 @@
             "type": "boolean"
           },
           "buildContents": {
+            "type": "boolean"
+          },
+          "sendOpensConversation": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -118757,6 +118766,9 @@
                 "type": "boolean"
               },
               "buildContents": {
+                "type": "boolean"
+              },
+              "sendOpensConversation": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -138844,6 +138856,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -139539,6 +139552,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -140474,6 +140488,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -170701,6 +170716,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -171396,6 +171412,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -172191,6 +172208,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -172692,6 +172710,9 @@
                 "type": "boolean"
               },
               "buildContents": {
+                "type": "boolean"
+              },
+              "sendOpensConversation": {
                 "type": "boolean"
               },
               "taskKeyNames": {

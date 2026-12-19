@@ -7,7 +7,7 @@ source:
   "#general":
     "dc60d6e31ea377f5"
   "#appearance":
-    "ca1593caeadce5ea"
+    "bb322c8abdfe0f84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -108,6 +108,9 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Ir para o próximo cartão assim que você escolher** vem ativado.
   Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto a escolha é enviada, e uma escolha que falha volta para a frente com o motivo.
   Desativado, o cartão continua na tela até a escolha ser respondida.
+- **Abrir a conversa ao enviar uma mensagem** vem ativado.
+  Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.
+  Ao desativar, suas duas últimas mensagens e as respostas aparecem só acima da caixa de mensagem.
 - **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
   Vem desligado e aparece enquanto você tiver dois projetos ou mais.
   A busca de comandos e o seu imediato também podem alterá-lo.

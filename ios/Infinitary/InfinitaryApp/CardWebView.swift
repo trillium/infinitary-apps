@@ -489,10 +489,11 @@ import SwiftUI
             (self?.view as? CardBodyView)?.reveal(CGRect(x: 0, y: top, width: 1, height: max(1, height)), animated: animated)
         }
     }
-    /// Puts the card's scroller at a program's place, once the layout that came with the ask has run.
-    func scroll(to place: Double) {
-        DispatchQueue.main.async { [weak self] in (self?.view as? CardBodyView)?.scroll(to: place) }
-    }
+    /// Puts the card's scroller at a program's place and keeps it there while the card settles at the size that came with
+    /// the ask (`CardBodyView.hold`).
+    func hold(_ place: Double) { (view as? CardBodyView)?.hold(place) }
+    /// A finger scrolled the card, so its place is the person's again.
+    func releasePlace() { (view as? CardBodyView)?.releasePlace() }
     private static func questionStep(_ value: PhoneJSON?) -> QuestionStep {
         guard let value else { return .none }
         if value.text == "end" { return .end }
@@ -711,15 +712,46 @@ final class CardBodyView: PhoneTypingWebView {
     var onWindow: (() -> Void)?
     override func didMoveToWindow() {
         super.didMoveToWindow()
+        if window == nil { releasePlace() }
         onWindow?()
     }
-    /// Puts the card's scroller at a place from 0, the card's top, to 1, its end (docs/screens.md).
-    func scroll(to place: Double) {
+    /// A field in the body taking the keyboard is the person's move, as a key is on the Mac, so it ends a program's hold.
+    override func queueReveal() {
+        if phoneFirstResponder() != nil { releasePlace() }
+        super.queueReveal()
+    }
+    /// How long a program's place holds after its ask, the Mac's `HOLD_MS` (src/renderer/src/cards/cardMaximize.ts).
+    static let placeHolds: CFTimeInterval = 2
+    /// A program's place, from 0, the card's top, to 1, its end, and the media time it holds until (docs/screens.md). It
+    /// is put again on each frame, not only when SwiftUI reports a new size: on an iPad on its side, a program's restore
+    /// just after the person's Maximize put the place before the scroller took its restored height, and nothing put it
+    /// again, so the card stood at the maximized card's end, 0.95 of the restored one.
+    private var heldPlace: (place: Double, until: CFTimeInterval)?
+    private var placeTicks: CADisplayLink?
+    func hold(_ place: Double, now: CFTimeInterval = CACurrentMediaTime()) {
+        heldPlace = (place, now + Self.placeHolds)
+        guard placeTicks == nil else { return }
+        let ticks = CADisplayLink(target: self, selector: #selector(placeTick))
+        ticks.add(to: .main, forMode: .common)
+        placeTicks = ticks
+    }
+    @objc private func placeTick(_ ticks: CADisplayLink) { keepPlace(now: ticks.timestamp) }
+    /// One frame of the hold: the scroller back at the held place at the size it has now, and the hold over once it ran
+    /// out. A body not yet in a scroller, such as one whose card is still turning back to its face, waits for a later frame.
+    func keepPlace(now: CFTimeInterval) {
+        guard let heldPlace, now < heldPlace.until else { releasePlace(); return }
         guard let scroller = enclosingScroller() else { return }
         let inset = scroller.adjustedContentInset
         let room = scroller.contentSize.height + inset.top + inset.bottom - scroller.bounds.height
-        guard room >= 1 else { return }
-        scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: room * place - inset.top), animated: false)
+        let y = room * heldPlace.place - inset.top
+        guard room >= 1, abs(scroller.contentOffset.y - y) >= 0.5 else { return }
+        scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: y), animated: false)
+    }
+    /// The display link keeps its target until it stops, so the hold stops it as it ends.
+    func releasePlace() {
+        heldPlace = nil
+        placeTicks?.invalidate()
+        placeTicks = nil
     }
     /// A place in the body, in the view's points, comes to the middle of the room the card's scroller shows, or to its
     /// top when it is taller than the room. The scroller is moved directly, as for a typing caret, within the content

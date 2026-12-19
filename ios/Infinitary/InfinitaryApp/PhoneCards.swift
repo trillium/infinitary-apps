@@ -1288,7 +1288,7 @@ struct PhoneCardPane: View {
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
-        if phase == .interacting { place.release() }
+        if phase == .interacting { host.releasePlace() }
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
     }
@@ -1385,7 +1385,7 @@ struct PhoneCardPane: View {
                 .onScrollGeometryChange(for: Bool.self) { geometry in
                     max(geometry.contentOffset.y, 0) + geometry.containerSize.height < geometry.contentSize.height - 1
                 } action: { _, below in runsOn = below }
-                .onScrollGeometryChange(for: PhoneCardPlace.Scrolled.self, of: PhoneCardPlace.Scrolled.init) { place.scrolled($1, host: host) }
+                .onScrollGeometryChange(for: PhoneCardPlace.Scrolled.self, of: PhoneCardPlace.Scrolled.init) { place.scrolled($1) }
                 .accessibilityIdentifier("card-scroll")
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { _, phase in scrolled(phase) }

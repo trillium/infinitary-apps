@@ -1123,6 +1123,7 @@ Tab or the down arrow from the row above reaches it, as it does Read cards aloud
   A sentence already in view moves nothing, and one taller than the screen shows from its first line.
   Each title, message and choice is lit through a view that leaves the screen with it, so whether it shows is judged from where it stood in its scroller.
   Someone who scrolls the sentence being said out of view is left where they are until it shows again or a new reading starts, and with Reduce Motion on the scroll is a cut, as is the one that takes a thread from its foot.
+  The reading strip stands under the card's body in the same scroller, so a press on it on a card longer than the screen leaves the card at the strip, where the sentence may be out of view.
 - `ReadSentencesTests` and `CardReadingTests` (InfinitaryKit) hold which sentence is lit, `tests/browser/phone-read-aloud.test.ts` what is lit in real card bodies, `PhoneReadLightTests` the scrolling and the switch's start, and the cards-media part all of it on the screen's own pixels.
 
 ## The tiny-voca voice

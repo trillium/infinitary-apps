@@ -26,6 +26,10 @@ A service that also holds `read` gets each front card with its title, version an
 Every argument `screens` takes is optional, and with none it answers as above; its description gives each one with a short example.
 `machine` keeps the screens on one computer or phone, named as `on` shows it or by its own name, in any case (`deviceNamed`); when none is up there it lists none and its note names where screens are up.
 `include` with `card` true gives each front card's whole contents, as `card` reads them with `full`, so one call with `machine` reads what one computer shows; it is refused to a service without `read`.
+`include` with `screenshot` true gives each listed screen's picture as `screenshot` takes it ("A picture of a screen" below), all asked at once (`picturesOf`, `src/core/connector/screensTool.ts`), so one call with `machine` and `card` reads what one computer shows and how it looks.
+The answer's text is the list and the pictures follow it as MCP images in the screens' order; each screen's `picture` names its image by its place, counted from 1, with its type, size and the time it was taken.
+A screen that cannot take one, such as a phone, says why in its own `picture` as `not_taken`, in the words `screenshot` refuses it with, and the other screens still answer.
+It is refused to a service without `read`, as `screenshot` is, and a call that does not ask for it takes no picture.
 `screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as any screen changes after it.
 `show_card` names a screen and an open card: the first mate sends `inf:screens:show` with both, the screen it names brings the card to the front (a window leaves Settings and pages its stack there, a phone turns to Home and shows it as a notification's tap does, once it has read the card), and the tool waits up to five seconds for that screen's report and says whether it shows the card.
 It answers at once when the screen already shows it, and refuses a screen that is not up and a card that is not open.

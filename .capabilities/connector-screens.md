@@ -7,7 +7,7 @@
 
 ## What
 
-Each desktop window, iPhone and iPad tells the first mate which open card it shows in front. A connected service with the new screens ability reads every screen with its front card and choices (`screens`), and brings an open card to the front of one screen (`show_card`). `screens` takes optional arguments: `machine` keeps the screens on one computer or phone by either of its names, and `include` with `card` gives each front card's whole contents, so one call reads what one computer shows; with none it answers as before. A service's press on a card is drawn on every screen that shows it before the card leaves. Views and phones that do not list the `screens` contract change get no frame and read services without the ability.
+Each desktop window, iPhone and iPad tells the first mate which open card it shows in front. A connected service with the new screens ability reads every screen with its front card and choices (`screens`), and brings an open card to the front of one screen (`show_card`). `screens` takes optional arguments: `machine` keeps the screens on one computer or phone by either of its names, `include` with `card` gives each front card's whole contents, and `include` with `screenshot` gives each screen's picture as `screenshot` takes it, as images after the list, so one call reads what one computer shows and how it looks; with none it answers as before. A service's press on a card is drawn on every screen that shows it before the card leaves. Views and phones that do not list the `screens` contract change get no frame and read services without the ability.
 
 ## Why
 

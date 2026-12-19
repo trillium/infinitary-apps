@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "fbc2776fcabd6154"
+    "56b9f2d0f7215d9a"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -397,6 +397,7 @@ iPhone hoặc iPad giữ Cỡ chữ riêng của nó, nên không chương trìn
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
 Một chương trình được phép xem các màn hình và đọc các thẻ của bạn cũng có thể chụp ảnh một cửa sổ đúng như nó đang hiện lúc này, trên máy tính này hoặc trong một cửa sổ Mac đã liên kết.
 Chương trình tự xem ảnh đó, hoặc gửi ảnh kèm lời của nó cho thuyền phó của bạn hay cho thủy thủ của một tác vụ.
+Chương trình cũng có thể yêu cầu ảnh của mọi màn hình, hoặc chỉ các màn hình của một máy tính, trong cùng yêu cầu đọc các thẻ của chúng.
 iPhone và iPad chưa chụp được.
 Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
 Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.

@@ -39,10 +39,16 @@ import type { Screens } from "../devices/screens";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
-import { type ScreenshotAsk, screenshot, screenshotDescription } from "./screenshotTool";
+import {
+  PicturedAnswer,
+  type ScreenshotAsk,
+  screenshot,
+  screenshotDescription,
+} from "./screenshotTool";
 import {
   noScreenOn,
   onMachine,
+  picturesOf,
   SCREENS_DESCRIPTION,
   type ScreensAsked,
   screensArguments,
@@ -436,12 +442,13 @@ export class ConnectorTools {
    * Every screen and the card it shows: the card's title, version, buttons
    * and questions only for a service also allowed to read cards, or the
    * card's whole contents when it asked for them. `machine` keeps the
-   * screens on one computer or phone, by either of its names.
+   * screens on one computer or phone, by either of its names, and
+   * `screenshot` answers each screen's picture beside the list.
    */
   private async screenRows(
     service: string,
-    asked: { machine?: string; card?: boolean },
-  ): Promise<Record<string, unknown>> {
+    asked: { machine?: string; card?: boolean; screenshot?: boolean },
+  ): Promise<Record<string, unknown> | PicturedAnswer> {
     const screens = this.screensKept();
     const reads = this.readsCards(service);
     const cards = reads ? await this.cards(service) : [];
@@ -457,9 +464,13 @@ export class ConnectorTools {
         ? [noScreenOn(asked.machine, every)]
         : []),
     ];
-    return {
+    const pictures =
+      asked.screenshot && this.host.picture
+        ? await picturesOf(shown, this.host.picture, this.now)
+        : undefined;
+    const answer = {
       revision: screens.revision(),
-      screens: shown.map((one) => {
+      screens: shown.map((one, at) => {
         const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
         return {
           screen: one.screen,
@@ -478,10 +489,12 @@ export class ConnectorTools {
                   questions: questionsAskedOf(card),
                 }
             : one.card,
+          ...(pictures ? { picture: pictures.rows[at] } : {}),
         };
       }),
       ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
     };
+    return pictures ? new PicturedAnswer(answer, pictures.images) : answer;
   }
 
   private readsCards(service: string): boolean {
@@ -1538,15 +1551,24 @@ export class ConnectorTools {
         }),
         run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
           const card = input.include?.card === true;
+          const pictured = input.include?.screenshot === true;
+          // Every refusal comes before the wait, so a refused call never holds the program for wait_seconds.
+          if (pictured && !this.readsCards(caller.service))
+            throw new ToolRefused(
+              `${caller.service} was not allowed to read cards, which include screenshot needs, since a picture shows every word a screen draws; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
+            );
           if (card && !this.readsCards(caller.service))
             throw new ToolRefused(
               `${caller.service} was not allowed to read cards, which include card needs; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
             );
+          if (pictured && !this.host.picture)
+            throw new ToolRefused("This first mate takes no pictures of its screens");
           if (input.after !== undefined && input.wait_seconds)
             await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
           return this.screenRows(caller.service, {
             ...(input.machine !== undefined ? { machine: input.machine } : {}),
             card,
+            screenshot: pictured,
           });
         },
       }),

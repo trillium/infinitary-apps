@@ -1332,11 +1332,7 @@ test("bring with the cursor in a card's find box hands the word to Talon and wri
   const beta = drawHats().find((hat) => hat.word === "beta");
   const find = document.getElementById("find") as HTMLInputElement;
   find.focus();
-  const answer = await runCommandServerRequest(
-    "cursorless.command",
-    [bringHat(beta)],
-    noCommands,
-  );
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
   expect(answer.value).toEqual({ fallback: TYPE_BETA });
   expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
   expect(find.value).toBe("");
@@ -1346,11 +1342,7 @@ test("bring with the cursor in a password box is never handed to Talon", async (
   mount(`<p>alpha beta gamma</p><input id="key" type="password" style="width:200px">`);
   const beta = drawHats().find((hat) => hat.word === "beta");
   (document.getElementById("key") as HTMLInputElement).focus();
-  const answer = await runCommandServerRequest(
-    "cursorless.command",
-    [bringHat(beta)],
-    noCommands,
-  );
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
   expect(answer.value).toBeUndefined();
   expect((document.getElementById("key") as HTMLInputElement).value).toBe("");
 });
@@ -1360,10 +1352,6 @@ test("bring with the setting off types nothing for Talon", async () => {
   const beta = drawHats().find((hat) => hat.word === "beta");
   (document.getElementById("find") as HTMLInputElement).focus();
   applyHats({ ...DEFAULT_HATS, typeAtCursor: false });
-  const answer = await runCommandServerRequest(
-    "cursorless.command",
-    [bringHat(beta)],
-    noCommands,
-  );
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
   expect(answer.value).toBeUndefined();
 });

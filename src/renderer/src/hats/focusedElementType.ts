@@ -3,7 +3,16 @@ import { isMessageBox } from "./windowEditor";
 
 /** Input types that hold no typed text, so a word has nowhere to go. */
 const NO_TEXT = new Set([
-  "button", "checkbox", "color", "file", "hidden", "image", "radio", "range", "reset", "submit",
+  "button",
+  "checkbox",
+  "color",
+  "file",
+  "hidden",
+  "image",
+  "radio",
+  "range",
+  "reset",
+  "submit",
 ]);
 
 /**

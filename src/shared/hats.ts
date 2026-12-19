@@ -85,6 +85,13 @@ const shapeSwitches = z.object({
 export const hatsSettingsSchema = z.strictObject({
   enabled: z.boolean(),
   showOnStart: z.boolean(),
+  /**
+   * Infinitary's own: while the cursor sits in an input box other than a
+   * message box, a command that would write at the cursor, such as "bring cap",
+   * is handed back to Talon to type there (docs/talon-door.md). A row saved
+   * before this switch existed reads as on.
+   */
+  typeAtCursor: z.boolean().default(true),
   colors: colorSwitches,
   shapes: shapeSwitches,
   /** Percent added to a hat's size; VS Code's own span is wider than anyone needs. */
@@ -103,6 +110,7 @@ export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 export const DEFAULT_HATS: HatsSettings = {
   enabled: true,
   showOnStart: true,
+  typeAtCursor: true,
   colors: {
     blue: true,
     green: true,

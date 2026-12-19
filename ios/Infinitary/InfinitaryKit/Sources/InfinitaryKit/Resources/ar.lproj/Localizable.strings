@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.";
 "settingsKeyboardCursorlessSize" = "حجم القبعة";
 "settingsKeyboardCursorlessSizeDescription" = "مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
 "settingsKeyboardHeading" = "لوحة المفاتيح";
 "settingsKeyboardJobSwitchesWorkspaces" = "يبدّل مساحات العمل";

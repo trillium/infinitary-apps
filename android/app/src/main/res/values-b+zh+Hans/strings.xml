@@ -5813,6 +5813,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。</string>
     <string name="settingsKeyboardCursorlessSize">帽子大小</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子比正常大小放大或缩小多少，以百分比计。</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">没有其他命令使用它。</string>
     <string name="settingsKeyboardHeading">键盘</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">切换工作区</string>

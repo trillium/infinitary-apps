@@ -6211,6 +6211,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.</string>
     <string name="settingsKeyboardCursorlessSize">Taille des chapeaux</string>
     <string name="settingsKeyboardCursorlessSizeDescription">De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Aucune autre commande ne l’utilise.</string>
     <string name="settingsKeyboardHeading">Clavier</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">change d’espace de travail</string>

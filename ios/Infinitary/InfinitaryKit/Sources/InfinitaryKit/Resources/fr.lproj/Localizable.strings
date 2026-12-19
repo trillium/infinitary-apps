@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.";
 "settingsKeyboardCursorlessSize" = "Taille des chapeaux";
 "settingsKeyboardCursorlessSizeDescription" = "De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
 "settingsKeyboardHeading" = "Clavier";
 "settingsKeyboardJobSwitchesWorkspaces" = "change d’espace de travail";

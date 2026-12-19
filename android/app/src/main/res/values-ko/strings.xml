@@ -5813,6 +5813,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.</string>
     <string name="settingsKeyboardCursorlessSize">모자 크기</string>
     <string name="settingsKeyboardCursorlessSizeDescription">모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
     <string name="settingsKeyboardHeading">키보드</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">작업 공간을 전환합니다</string>

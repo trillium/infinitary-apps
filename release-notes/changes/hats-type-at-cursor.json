@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "hats-type-at-cursor",
+      "kind": "improvement",
+      "title": "Cursorless commands type at the cursor in an input box",
+      "body": "When the cursor is in an input box such as a card's find box, a Cursorless command like \"bring cap\" now hands back to Talon, which types the word at the cursor, as in VS Code. Password boxes never take typed words. Settings, Keyboard, Cursorless has a switch for it, on by default.",
+      "area": "settings",
+      "noPicture": "A spoken command types where the cursor is; the only new thing on screen is one switch in Settings.",
+      "noDocsSite": "Cursorless's commands are not described on the docs site.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

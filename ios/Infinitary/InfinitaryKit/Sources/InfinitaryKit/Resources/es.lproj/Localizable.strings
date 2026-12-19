@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.";
 "settingsKeyboardCursorlessSize" = "Tamaño del sombrero";
 "settingsKeyboardCursorlessSizeDescription" = "Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Ningún otro comando la usa.";
 "settingsKeyboardHeading" = "Teclado";
 "settingsKeyboardJobSwitchesWorkspaces" = "cambia de espacio de trabajo";

@@ -17,6 +17,7 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | --- | --- | --- |
 | Cursorless switch | none: Infinitary's own | on |
 | Show hats at start | `cursorless.showOnStart` | on |
+| Type at the cursor in input boxes | none: Infinitary's own | on |
 | Hat colors | `cursorless.hatEnablement.colors` | blue, green, red, pink, yellow |
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |

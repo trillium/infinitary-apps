@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。";
 "settingsKeyboardCursorlessSize" = "帽子のサイズ";
 "settingsKeyboardCursorlessSizeDescription" = "帽子を標準より大きく、または小さく描く割合（パーセント）です。";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "ほかのコマンドでは使われていません。";
 "settingsKeyboardHeading" = "キーボード";
 "settingsKeyboardJobSwitchesWorkspaces" = "ワークスペースを切り替えます";

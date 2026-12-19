@@ -6012,6 +6012,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.</string>
     <string name="settingsKeyboardCursorlessSize">Hutgröße</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
     <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">wechselt den Arbeitsbereich</string>

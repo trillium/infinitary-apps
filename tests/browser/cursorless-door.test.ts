@@ -1303,3 +1303,67 @@ test("a phrase that began before any hats were drawn is refused in words", async
   expect(answer.ran).toBe(false);
   expect(answer.message).toBe("Infinitary had drawn no hats when you began speaking; say it again");
 });
+
+/**
+ * Intent (FORK-860 part 1): with the cursor in an input box other than a
+ * message box, "bring" and "paste" come back to Talon as a fallback that types
+ * there, nothing is written to any other box, a password box never takes
+ * typed words, and the setting turns it off.
+ */
+function bringHat(hat: { style: string; grapheme: string } | undefined) {
+  return {
+    version: 7,
+    spokenForm: "bring",
+    usePrePhraseSnapshot: false,
+    action: {
+      name: "replaceWithTarget",
+      source: takeHatTarget(hat),
+      destination: { type: "implicit" },
+    },
+  };
+}
+
+const TYPE_BETA = { action: "insert", modifiers: [], text: "beta" };
+
+test("bring with the cursor in a card's find box hands the word to Talon and writes no other box", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
+  );
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  const find = document.getElementById("find") as HTMLInputElement;
+  find.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [bringHat(beta)],
+    noCommands,
+  );
+  expect(answer.value).toEqual({ fallback: TYPE_BETA });
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+  expect(find.value).toBe("");
+});
+
+test("bring with the cursor in a password box is never handed to Talon", async () => {
+  mount(`<p>alpha beta gamma</p><input id="key" type="password" style="width:200px">`);
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("key") as HTMLInputElement).focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [bringHat(beta)],
+    noCommands,
+  );
+  expect(answer.value).toBeUndefined();
+  expect((document.getElementById("key") as HTMLInputElement).value).toBe("");
+});
+
+test("bring with the setting off types nothing for Talon", async () => {
+  mount(`<p>alpha beta gamma</p><input id="find" style="width:200px">`);
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("find") as HTMLInputElement).focus();
+  applyHats({ ...DEFAULT_HATS, typeAtCursor: false });
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [bringHat(beta)],
+    noCommands,
+  );
+  expect(answer.value).toBeUndefined();
+});

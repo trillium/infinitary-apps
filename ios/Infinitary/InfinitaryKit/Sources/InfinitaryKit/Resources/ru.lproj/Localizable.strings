@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.";
 "settingsKeyboardCursorlessSize" = "Размер шляп";
 "settingsKeyboardCursorlessSizeDescription" = "Насколько шляпы крупнее или мельче обычного, в процентах.";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
 "settingsKeyboardHeading" = "Клавиатура";
 "settingsKeyboardJobSwitchesWorkspaces" = "переключает рабочие столы";

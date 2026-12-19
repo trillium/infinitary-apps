@@ -187,6 +187,19 @@ export function CursorlessRows() {
         }
       />
       <SettingRow
+        id="cursorless-type-at-cursor"
+        title={m.settingsKeyboardCursorlessTypeAtCursor()}
+        description={m.settingsKeyboardCursorlessTypeAtCursorDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
+            checked={settings.typeAtCursor}
+            disabled={off}
+            onChange={(typeAtCursor) => write({ ...settings, typeAtCursor })}
+          />
+        }
+      />
+      <SettingRow
         id="cursorless-colors"
         title={m.settingsKeyboardCursorlessColors()}
         description={m.settingsKeyboardCursorlessColorsDescription()}

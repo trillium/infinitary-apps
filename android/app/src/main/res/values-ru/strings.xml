@@ -6410,6 +6410,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.</string>
     <string name="settingsKeyboardCursorlessSize">Размер шляп</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Насколько шляпы крупнее или мельче обычного, в процентах.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
     <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">переключает рабочие столы</string>

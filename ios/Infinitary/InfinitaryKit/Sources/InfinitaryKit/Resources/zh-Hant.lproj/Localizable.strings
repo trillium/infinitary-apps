@@ -5210,6 +5210,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。";
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或縮小多少，以百分比計。";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "沒有其他指令使用它。";
 "settingsKeyboardHeading" = "鍵盤";
 "settingsKeyboardJobSwitchesWorkspaces" = "切換工作區";

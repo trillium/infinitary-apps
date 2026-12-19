@@ -5415,6 +5415,8 @@ object PhoneMessages {
     fun `settingsKeyboardCursorlessShowOnStartDescription`(): String = PhoneWords.format("settingsKeyboardCursorlessShowOnStartDescription", listOf())
     fun `settingsKeyboardCursorlessSize`(): String = PhoneWords.format("settingsKeyboardCursorlessSize", listOf())
     fun `settingsKeyboardCursorlessSizeDescription`(): String = PhoneWords.format("settingsKeyboardCursorlessSizeDescription", listOf())
+    fun `settingsKeyboardCursorlessTypeAtCursor`(): String = PhoneWords.format("settingsKeyboardCursorlessTypeAtCursor", listOf())
+    fun `settingsKeyboardCursorlessTypeAtCursorDescription`(): String = PhoneWords.format("settingsKeyboardCursorlessTypeAtCursorDescription", listOf())
     fun `settingsKeyboardFree`(): String = PhoneWords.format("settingsKeyboardFree", listOf())
     fun `settingsKeyboardHeading`(): String = PhoneWords.format("settingsKeyboardHeading", listOf())
     fun `settingsKeyboardJobSwitchesWorkspaces`(): String = PhoneWords.format("settingsKeyboardJobSwitchesWorkspaces", listOf())

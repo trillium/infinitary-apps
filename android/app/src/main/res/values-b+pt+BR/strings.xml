@@ -6211,6 +6211,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.</string>
     <string name="settingsKeyboardCursorlessSize">Tamanho do chapéu</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Nenhum outro comando a usa.</string>
     <string name="settingsKeyboardHeading">Teclado</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">alterna entre áreas de trabalho</string>

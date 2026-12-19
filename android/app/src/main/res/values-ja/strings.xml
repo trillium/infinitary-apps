@@ -5813,6 +5813,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。</string>
     <string name="settingsKeyboardCursorlessSize">帽子のサイズ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子を標準より大きく、または小さく描く割合（パーセント）です。</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
     <string name="settingsKeyboardHeading">キーボード</string>
     <string name="settingsKeyboardJobSwitchesWorkspaces">ワークスペースを切り替えます</string>

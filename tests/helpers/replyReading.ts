@@ -26,6 +26,19 @@ export const THREAD_WORDS = {
   threadAddress: THREAD_ADDRESS,
 };
 
+/** The harbour chart's survey, a message a day: with the thread's first lines, longer than an iPad's screen. */
+export const SURVEY_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(
+  (day, index) =>
+    [
+      `${day} is day ${index + 1} of the survey.`,
+      "The boat leaves the inner quay at first light.",
+      "It sounds the channel from the outer buoy to the north entrance.",
+      "Two divers look at the old wreck while the tide is slack.",
+      "Nobody ties up at the quay until the boat is back.",
+      "The new depths go on this chart the same evening.",
+    ].join("\n"),
+);
+
 /** Real saved-round shapes through the task owner, not a replacement reply store or renderer hook. */
 export function seedReplyReading(tasks: TaskService) {
   const problemWords = plainProblem(undefined);

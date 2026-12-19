@@ -15,8 +15,8 @@ type Lit = { top: number; height: number } | null;
 const INTERACTIVE = "a, button, input, select, textarea, label, [role=button]";
 const LIGHT = "inf-read";
 const LIT = "data-inf-read-lit";
-// Words are lit as `mark` is, without changing the markup; a picture, a figure or a select, whose words are its label, is
-// lit as Point at lights a part (frameAnnotationScript.ts).
+// Words are lit as `mark` is, with their own markup left as it is; a picture, a figure or a select, whose words are its
+// label, is lit as Point at lights a part (frameAnnotationScript.ts).
 const STYLE = `::highlight(${LIGHT}){background:var(--accent-dim)}[${LIT}]{background:var(--accent-dim)!important;border-radius:var(--radius-xs);box-shadow:0 0 0 3px var(--accent-dim),0 0 0 4px var(--line-2)}`;
 
 function install(win: Window & { infRead?: unknown; webkit?: Bridge }): void {

@@ -749,7 +749,7 @@ final class CardBodyView: WKWebView {
     /// top when it is taller than the room. The scroller is moved directly, as for the caret above, within the content
     /// it really holds: a SwiftUI scroll to a marker in the body stopped short of a question near a long body's end.
     func reveal(_ place: CGRect, animated: Bool) {
-        guard let room = scrollerRoom(keyboard: keyboardFrame) else { return }
+        guard let room = enclosingScroller()?.room(keyboard: keyboardFrame) else { return }
         reveal(place, in: room, animated: animated)
     }
     /// INF-3110: where the body's own sideways controls sit, in the view's points, as its frame last reported them.

@@ -9,14 +9,21 @@ import type { Card } from "../../src/shared/cards";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import type { CardView } from "../../src/shared/screens";
-import { harbourChart } from "../helpers/harbourChart";
+import { harbourChart, harbourPicture } from "../helpers/harbourChart";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedCardMediaDirectory } from "./cardFixtures";
 import { type LaunchedApp, type LaunchOptions, launchApp } from "./launch";
 import { atRest } from "./layout";
 import { windowShot } from "./pictures";
 import { settingsSection } from "./settings";
-import { expectNoCard, showCard, shownCard, shownCardFrame, shownEntry } from "./stack";
+import {
+  clickInBody,
+  expectNoCard,
+  showCard,
+  shownCard,
+  shownCardFrame,
+  shownEntry,
+} from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -493,9 +500,9 @@ test("a program reads and sets how the window views its card, until the person t
   await pressKey(entry().locator('[data-card-size-toggle="restore"]'), "Enter");
   await expect.poll(async () => (await view()).view?.maximized).toBe(false);
 
-  const second = shownCardFrame(page).getByAltText("Survey of the outer buoy");
+  const second = shownCardFrame(page).getByAltText(harbourPicture(2));
   await second.scrollIntoViewIfNeeded();
-  await second.click();
+  await clickInBody(second);
   await expect(viewer()).toBeVisible();
   const open = async () => (await view()).view?.open;
   await expect.poll(open).toEqual({ kind: "picture", number: 2, of: 3 });
@@ -521,9 +528,7 @@ test("a program reads and sets how the window views its card, until the person t
   await expect(shownCard(page, CHART)).toBeVisible();
   await expect(page.locator("[data-card-layer][data-card-maximized]")).toBeVisible();
   expect(await stands()).toBeCloseTo(0.5, 1);
-  await expect(viewer().locator("[data-picture-caption]")).toContainText(
-    "Survey of the outer buoy",
-  );
+  await expect(viewer().locator("[data-picture-caption]")).toContainText(harbourPicture(2));
   // The person can mark a note on it, as on one they opened.
   const pointAt = m.cardNotePointAt();
   await expect(viewer().getByRole("button", { name: pointAt, exact: true })).toBeVisible();
@@ -538,9 +543,7 @@ test("a program reads and sets how the window views its card, until the person t
     shown: "yes",
     view: { ...guided, open: { kind: "picture", number: 3, of: 3 } },
   });
-  await expect(viewer().locator("[data-picture-caption]")).toContainText(
-    "Survey of the inner quay",
-  );
+  await expect(viewer().locator("[data-picture-caption]")).toContainText(harbourPicture(3));
   expect(await show({ card: CHART_ID, picture: null })).toMatchObject({
     shown: "yes",
     view: { ...guided, open: null },
@@ -574,7 +577,7 @@ test("a program reads and sets how the window views its card, until the person t
   await focusOn(screensSwitch());
   await pressKey(screensSwitch(), "Space");
   await expect(screensSwitch()).not.toBeChecked();
-  const off = "Let programs see and guide your screens is off in Infinitary's Settings";
+  const off = `${m.settingsConnectorScreens()} is off`;
   expect(await refusal("screens", {})).toContain(off);
   expect(await refusal("show_card", { screen, card: CHART_ID })).toContain(off);
   await pressKey(screensSwitch(), "Space");

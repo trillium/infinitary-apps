@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "14f1ca4aefbb54a2"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -467,6 +467,8 @@ O Infinitary também pergunta em um cartão quando um botão é recusado a um pr
 Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
 Cada programa também tem um interruptor **Permitir tudo**. Ligado, cada capacidade e consentimento conta como permitido, inclusive os tipos adicionados depois, e as marcas avulsas aparecem cobertas; desligado, suas próprias marcas voltam a valer como você as deixou. Cada mudança que você ou um programa administrador fizer numa capacidade, num consentimento ou no interruptor deixa uma linha em Atividade com o nome do programa e o que mudou.
 Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
+Um programa com a caixa **Ver e guiar o cartão que cada tela mostra** marcada lê qual cartão está na frente em cada tela, traz um para a frente e lê como cada janela, iPhone e iPad mostra o seu cartão: se está maximizado, até onde foi rolado e qual imagem está aberta. Ele também pode ajustar o mesmo: maximizar ou restaurar um cartão, rolá-lo até um ponto e abrir ou fechar uma das imagens dele. Um cartão que ele maximizou volta ao seu próprio tamanho quando outro cartão aparece.
+**Let programs see and guide your screens**, no topo de **Serviços conectados**, fica ativado até você desativar. Desativado, nenhum programa vê nem guia suas telas, seja qual for a caixa marcada.
 **Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
 Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.
 Uma aprovação de Segredos que um programa permita ainda pede a confirmação do sistema no seu computador.

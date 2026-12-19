@@ -354,6 +354,7 @@ The ticks are kept in `connector/connector.json` in Infinitary's data folder, an
 Programs that connect under the same name share its ticks, so give each program a name of its own.
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
+It can also ask for the screens of one computer or phone by its name, and, when it may read cards, for the whole card in front, in a single request.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
 A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.

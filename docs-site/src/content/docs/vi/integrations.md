@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "9412882654871089"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -389,6 +389,7 @@ Các dấu chọn được lưu trong `connector/connector.json` ở thư mục 
 Các chương trình kết nối bằng cùng một tên dùng chung dấu chọn của tên đó, nên hãy đặt cho mỗi chương trình một tên riêng.
 
 Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
+Chương trình cũng có thể yêu cầu các màn hình của một máy tính hoặc điện thoại theo tên của nó, và nếu được phép đọc thẻ, cả thẻ đầy đủ ở phía trước, chỉ trong một yêu cầu.
 Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
 Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
 Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.

@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "9412882654871089"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -389,6 +389,7 @@ Las marcas se guardan en `connector/connector.json`, en la carpeta de datos de I
 Los programas que se conectan con el mismo nombre comparten sus marcas, así que da a cada programa un nombre propio.
 
 Un programa con permiso para ver tus pantallas lee qué tarjeta muestra al frente cada ventana, iPhone y iPad, con sus opciones, y puede traer una tarjeta abierta al frente de una de ellas.
+También puede pedir las pantallas de una computadora o un teléfono por su nombre y, si puede leer tarjetas, la tarjeta completa que está al frente, en una sola solicitud.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
 Un programa con permiso para ejecutar los comandos de Infinitary ejecuta cualquier comando de la búsqueda de comandos en una pantalla que nombra, como lo haría pulsar la tecla del comando allí.
 Un comando que pulsa un botón de una tarjeta, como una opción numerada, solo se ejecuta para un programa que también puede responder tarjetas, y comprueba los mismos consentimientos que sus otras pulsaciones.

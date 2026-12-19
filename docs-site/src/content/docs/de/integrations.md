@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "9412882654871089"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -389,6 +389,7 @@ Die Häkchen stehen in `connector/connector.json` in Infinitarys Datenordner, un
 Programme, die sich unter demselben Namen verbinden, teilen dessen Häkchen, also gib jedem Programm einen eigenen Namen.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
+Es kann auch nach den Bildschirmen eines Computers oder Telefons mit dessen Namen fragen und, wenn es Karten lesen darf, nach der ganzen Karte vorn, in einer einzigen Anfrage.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
 Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
 Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.

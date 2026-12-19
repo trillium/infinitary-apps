@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "de67d075fc8d28fd"
+    "9412882654871089"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -389,6 +389,7 @@ As marcações ficam em `connector/connector.json`, na pasta de dados do Infinit
 Programas que se conectam com o mesmo nome compartilham as marcações dele, então dê a cada programa um nome próprio.
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
+Ele também pode pedir as telas de um computador ou celular pelo nome e, se puder ler cartões, o cartão inteiro que está na frente, em um único pedido.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
 Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
 Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.

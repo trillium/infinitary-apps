@@ -23,7 +23,10 @@ A service connected before the ability existed gets it once the captain ticks it
 Settings offers that tick only when the home lists the `screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`).
 `screens` lists every screen, on view first and then newest, with its computer, kind, whether it is on view, when it last changed and its front card.
 A service that also holds `read` gets each front card with its title, version and buttons and questions, which `choose` takes; one without it gets the card's id alone.
-`screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as a screen changes after it.
+Every argument `screens` takes is optional, and with none it answers as above; its description gives each one with a short example.
+`machine` keeps the screens on one computer or phone, named as `on` shows it or by its own name, in any case (`deviceNamed`); when none is up there it lists none and its note names where screens are up.
+`include` with `card` true gives each front card's whole contents, as `card` reads them with `full`, so one call with `machine` reads what one computer shows; it is refused to a service without `read`.
+`screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as any screen changes after it.
 `show_card` names a screen and an open card: the first mate sends `inf:screens:show` with both, the screen it names brings the card to the front (a window leaves Settings and pages its stack there, a phone turns to Home and shows it as a notification's tap does, once it has read the card), and the tool waits up to five seconds for that screen's report and says whether it shows the card.
 It answers at once when the screen already shows it, and refuses a screen that is not up and a card that is not open.
 

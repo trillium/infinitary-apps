@@ -24,6 +24,7 @@ function setup(passed: () => WordsPassed = () => words(), seq = { now: 1 }) {
     if (channel === "inf:settings:web-search:get") return { rows: [{ id: "exa", allowed: true }] };
     if (channel === "inf:integrations:list")
       return { integrations: [], connectors: [{ name: "zapier", paused: false }] };
+    if (channel === "inf:connector:screens:get") return { on: true };
     return undefined;
   }) as unknown as CoreDispatch;
   const tools = createAppTools({
@@ -179,6 +180,24 @@ describe("Settings buttons on the captain's words", () => {
     const pause = calls.find((call) => call.channel === "inf:connector:pause");
     expect(pause?.args).toEqual(["zapier", true]);
     expect(pause?.actorWords?.reverse).toEqual({ args: ["zapier", false] });
+  });
+
+  // Intent: the ask for a switch over what programs see and guide of the screens, the person's alone to turn.
+  it("turns programs seeing the screens off on the captain's words, never on a program's", async () => {
+    const ask = {
+      action: "connector-screens",
+      value: { args: [false] },
+      evidence: "stop programs seeing my screens",
+      from: "turn",
+    };
+    const own = setup();
+    await own.run(ask);
+    const set = own.calls.find((call) => call.channel === "inf:connector:screens:set");
+    expect(set?.args).toEqual([false]);
+    expect(set?.actorWords?.reverse).toEqual({ args: [true] });
+    const program = setup(() => words({ screen: { kind: "connector", service: "zapier" } }));
+    expect(await program.run(ask)).toContain("the switch that lets programs see and guide");
+    expect(program.calls.some((call) => call.channel === "inf:connector:screens:set")).toBe(false);
   });
 
   it("runs the cancel step of a sign-in the captain started, with no key in the request", async () => {

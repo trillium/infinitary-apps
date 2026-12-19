@@ -331,6 +331,7 @@ describe("the Settings buttons that run on the captain's words", () => {
     for (const name of [
       "connector-pause",
       "connector-allowed",
+      "connector-screens",
       "connector-remove",
       "connector-answer-link",
       // FORK-867: Let programs zoom your windows is the person's, never a program's to turn on.
@@ -428,6 +429,12 @@ describe("the Settings buttons that run on the captain's words", () => {
     expect(trail("connector-remove", ["zapier"], view)).toEqual({
       text: "removed the connected program zapier",
     });
+    const screens = (on: boolean) =>
+      wordsSettingsLines["connector-screens"].trailOf?.([on], { on }, { on: true });
+    expect(screens(false)).toEqual({
+      text: "stopped connected programs seeing and guiding the screens",
+    });
+    expect(screens(true)).toBeNull();
     const keyed = { connectors: [{ name: "zapier", answerLink: true }, { name: "plain" }] };
     const ended = (name: string) =>
       wordsSettingsLines["connector-answer-link"].trailOf?.(

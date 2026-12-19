@@ -283,6 +283,8 @@ function connectorTickReverse(value: Record<string, unknown>, before: Record<str
   return back ? { args: [name, back] } : null;
 }
 
+const screensOn = (current: unknown): boolean => (current as { on: boolean }).on;
+
 const computersOf = (current: unknown) => computersValue(current);
 
 // i18n-exempt: served to the first mate, a model, never shown
@@ -589,6 +591,18 @@ export const wordsSettingsLines = {
         ? `changed what the connected program ${asName(args[0])} may do`
         : null;
     },
+  }),
+  "connector-screens": wordsLine("inf:connector:screens:set", {
+    area: "integrations",
+    current: "inf:connector:screens:get",
+    line: "Turn Let programs see and guide your screens on or off, as its switch at the top of Connected services does. args is [true | false]. Off, no connected program reads which card a screen shows or guides it with screens and show_card; one ticked to run commands on the screens still runs those. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: screensOn(current) }),
+    reverse: (_value, before) => ({ args: [before.on] }),
+    // i18n-exempt: an Activity line, written in the project's own language
+    did: (args, _result, before) =>
+      screensOn(before) === args[0]
+        ? null
+        : `${args[0] === true ? "let connected programs see and guide" : "stopped connected programs seeing and guiding"} the screens`,
   }),
   "connector-remove": wordsLine("inf:connector:remove", {
     area: "integrations",

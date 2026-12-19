@@ -338,6 +338,10 @@ export const PANEL_CHANGES = {
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
+  "connector-screens": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
   "connector-answer-link": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",

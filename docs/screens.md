@@ -54,6 +54,7 @@ It is the home's, so it holds for every window and phone and every connected ser
 Off, `screens`, `show_card` and `screenshot` are refused with the setting's name, at once and for every service; nothing is asked of any screen.
 It does not reach the window's commands, which are an ability of their own: a service ticked for `commands` still runs `cards.go-to` or `cards.maximize` through `window_run`, and the setting's note says so.
 `zoom` has a switch of its own ("Zoom" below), and this one leaves it alone.
+The first mate turns it on the person's own typed words (`connector-screens`, `primitives/app-actions.md`, "Your words"), never on words that came through a connected program.
 Screens keep reporting, so turning it on again needs no restart, and a `choose` press is still drawn on them, since that shows the person what a program pressed.
 It is kept as `screensOff` in `connector/connector.json`, written only when it is off (`docs/saved-data-compatibility.md`, "The switch over the screens"); `inf:connector:screens:get` and `set` read and set it, and a window shows it only when the home lists `screen-view`.
 

@@ -4601,7 +4601,6 @@
     <string name="phoneWorkspaceShow">顯示</string>
     <string name="phoneWorkspaceTabs">分頁</string>
     <string name="placeAs">以 %1$s 身分</string>
-    <string name="placeCrewActionsWait">等待中：「船員操作」不是「完整存取」時，只有 Claude 能執行船員，而沒有 Claude 模型能接手這項任務。在 設定 → 智慧等級 中登入 Claude，或在組織允許時，於 設定 → 一般 中把「船員操作」設為「完整存取」。</string>
     <string name="placeDirectedAwayWait">依照你的長期指引等待 %1$s 回來：「%2$s」。現有的工作留在開始的地方。</string>
     <string name="placeDirectedChose">自動依照你的長期指引「%2$s」選擇了 %1$s。</string>
     <string name="placeDirectedHoldWait">等待你的長期指引允許 %1$s 接手：「%2$s」。現有的工作留在開始的地方。</string>

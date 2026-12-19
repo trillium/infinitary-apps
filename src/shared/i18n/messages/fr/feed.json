@@ -97,7 +97,6 @@
   "feedConnectorAllowedKinds": "{service} autorisé à appuyer sur {kinds}",
   "feedContainerFinished": "Terminée : tout ce qu’elle contient est fini",
   "feedContainerStopped": "Arrêtée : rien de ce qu’elle contient n’a abouti",
-  "feedCrewActionsAskFirst": "« Actions de l’équipage » est réglé sur « Demander d’abord » : cet équipier ne peut ni exécuter de commandes ni modifier de fichiers tant que « Actions de l’équipage » n’est pas réglé sur « Accès complet » ou « Revue automatique »",
   "feedCrewMemoryHeld": "{program} ralenti : limite de mémoire atteinte",
   "feedCrewMemoryHeldAny": "Programmes de cette tâche ralentis : limite de mémoire atteinte",
   "feedCrewMemoryRefused": "Plus de mémoire refusée à {program} : limite de mémoire atteinte",

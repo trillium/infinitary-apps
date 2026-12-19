@@ -1,6 +1,5 @@
 {
   "placeAs": "als {user}",
-  "placeCrewActionsWait": "Wartet: Solange „Crew-Aktionen“ nicht auf „Voller Zugriff“ steht, kann nur Claude ein Crewmitglied ausführen, und kein Claude-Modell kann diese Aufgabe übernehmen. Melde dich unter Einstellungen → Intelligenz bei Claude an oder wähl unter Einstellungen → Allgemein „Voller Zugriff“ für „Crew-Aktionen“, wenn deine Organisation es erlaubt.",
   "placeDirectedAwayWait": "Wartet, bis {computer} zurück ist, wie deine dauerhafte Vorgabe sagt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",
   "placeDirectedChose": "Automatisch hat {computer} gewählt, nach deiner dauerhaften Vorgabe „{direction}“.",
   "placeDirectedHoldWait": "Wartet, bis deine dauerhafte Vorgabe {computer} die Aufgabe erlaubt: „{direction}“. Bestehende Arbeit bleibt, wo sie begonnen hat.",

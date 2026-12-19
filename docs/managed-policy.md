@@ -195,7 +195,7 @@ How much the crew does without a person's yes is one of three modes, least stric
 | `auto` | Automatic review | Runs when the reviewer allows it, under `autoReview` |
 | `ask` | Ask first | Runs only on the captain's yes on a consent card naming that exact call, once |
 
-The action gate applies the mode to every call of a crewmate on a model the mode lets take one, which outside Full access is Claude's alone, since only Claude's client takes a crewmate then (below; `docs/action-gate.md`); reads and edits inside the working copy run in every mode.
+The action gate applies the mode to every crewmate call on every model (`docs/action-gate.md`); reads and edits inside the working copy run in every mode.
 The one consent check applies it to each outside write a crewmate asks through an integration or `github_write`: its reads run, and under Ask first each change or send asks once, on Only this time, whatever yes is kept, except a shipping task's write to its own project, which goes in every mode with no card and no review (`docs/integrations.md`, "The crew's mode").
 
 Everyone gets the Crew actions setting in Settings > General, Full access by default, saved on the first mate's computer (`crew-approval-mode`).
@@ -206,7 +206,7 @@ The policy allows every mode while no source names `allowedApprovalModes`, and o
 When nothing is left - sources that share no mode, or an unreadable source, which empties the list - only `ask` is allowed, so a broken policy fails closed.
 Automatic review is not allowed while the merged `autoReview` lists hold more than 64 rules in one list or 16,000 characters in all, since Claude's client takes them on its command line where a Claude Code policy forces its auto mode, which Windows caps at 32,767 characters with everything else a session passes; the rules are never cut, as a cut deny rule would loosen the review.
 
-Outside Full access only Claude's client takes a crewmate, since only it enforces the mode itself: routing leaves every other model out (`Router` option `crewMode`), a task no Claude model can take waits saying so (`placementCrewActionsWait`), on this computer and in a project on Automatic alike (`limitHold`; `docs/helper.md`, "Automatic starts"), and an open conversation on another backend is let go at its next turn and opens again on a model the mode leaves, or waits.
+Every model takes crew work in every mode: routing leaves none out for it.
 A conversation keeps the mode and rules it opened under in its instructions, and a Claude conversation in its client too, so when they change, either way, it is let go at its next turn and opens again under them (`approvalLeftOut`, `src/core/orchestrator/useOnHold.ts`).
 A crewmate's instructions name the mode when it is not Full access (`crewApprovalNote`, `src/core/pi/piResources.ts`).
 

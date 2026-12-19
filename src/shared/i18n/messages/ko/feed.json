@@ -91,7 +91,6 @@
   "feedConnectorAllowedKinds": "{service}이(가) {kinds}을(를) 누르도록 허용했습니다",
   "feedContainerFinished": "완료: 하위 작업이 모두 끝났어요",
   "feedContainerStopped": "중지: 하위 작업이 하나도 진행되지 않았어요",
-  "feedCrewActionsAskFirst": "‘선원들의 동작’이 ‘먼저 묻기’라서, ‘선원들의 동작’을 ‘전체 권한’이나 ‘자동 검토’로 바꿀 때까지 이 선원은 명령을 실행하거나 파일을 편집할 수 없어요",
   "feedCrewMemoryHeld": "{program} 속도 줄임: 메모리 한도 도달",
   "feedCrewMemoryHeldAny": "이 작업의 프로그램 속도 줄임: 메모리 한도 도달",
   "feedCrewMemoryRefused": "{program}의 메모리 추가 요청 거부: 메모리 한도 도달",

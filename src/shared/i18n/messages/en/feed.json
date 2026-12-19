@@ -94,7 +94,6 @@
   "feedConnectorAllowedKinds": "Allowed {service} to press {kinds}",
   "feedContainerFinished": "Done: everything under it is finished",
   "feedContainerStopped": "Stopped: nothing under it went ahead",
-  "feedCrewActionsAskFirst": "Crew actions is Ask first, so this crewmate cannot run commands or edit files until Crew actions is Full access or Automatic review",
   "feedCrewMemoryHeld": "Slowed {program}: memory limit reached",
   "feedCrewMemoryHeldAny": "Slowed this task's programs: memory limit reached",
   "feedCrewMemoryRefused": "Refused more memory to {program}: memory limit reached",

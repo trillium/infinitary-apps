@@ -4291,7 +4291,6 @@ phoneWorkStateWorking
 phoneWorkspaceShow		
 phoneWorkspaceTabs		
 placeAs	user	
-placeCrewActionsWait		
 placeDirectedAwayWait	computer,direction	
 placeDirectedChose	computer,direction	
 placeDirectedHoldWait	computer,direction	

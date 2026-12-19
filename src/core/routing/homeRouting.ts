@@ -1,6 +1,5 @@
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import type { ApprovalMode } from "@shared/approvalMode";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
@@ -18,7 +17,6 @@ import type { PiAuthService } from "../pi/piAuth";
 import { piReasoningCapabilities } from "../pi/reasoning";
 import { accountKeyOn } from "../placed/placedAccounts";
 import type { QuotaService } from "../quota/quotaService";
-import { LOCAL_MACHINE_ID } from "../session/session";
 import type { SomeoneHere } from "../someoneHere";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -93,8 +91,6 @@ export function startHomeRouting(options: {
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
   /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
-  /** The crew's approval mode on a computer (`Router` option `crewMode`). */
-  crewMode?: (machineId: string) => ApprovalMode;
 }): HomeRouting {
   const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
     options;
@@ -141,7 +137,6 @@ export function startHomeRouting(options: {
   });
   const slots = new ModelSlots({
     modelRules,
-    ...(options.crewMode ? { crewMode: () => options.crewMode?.(LOCAL_MACHINE_ID) ?? "full" } : {}),
     settings,
     speeds: () => {
       // Each computer's word is read, and narrowed, once for the whole board.
@@ -304,7 +299,6 @@ export function startHomeRouting(options: {
       accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
-    ...(options.crewMode ? { crewMode: options.crewMode } : {}),
   });
   const ruleStates = () => {
     const states: UseWhenStates = {};

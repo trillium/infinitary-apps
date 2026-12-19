@@ -4297,7 +4297,6 @@ object PhoneMessages {
     fun `phoneWorkspaceShow`(): String = PhoneWords.format("phoneWorkspaceShow", listOf())
     fun `phoneWorkspaceTabs`(): String = PhoneWords.format("phoneWorkspaceTabs", listOf())
     fun `placeAs`(`user`: String): String = PhoneWords.format("placeAs", listOf(`user`))
-    fun `placeCrewActionsWait`(): String = PhoneWords.format("placeCrewActionsWait", listOf())
     fun `placeDirectedAwayWait`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedAwayWait", listOf(`computer`, `direction`))
     fun `placeDirectedChose`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedChose", listOf(`computer`, `direction`))
     fun `placeDirectedHoldWait`(`computer`: String, `direction`: String): String = PhoneWords.format("placeDirectedHoldWait", listOf(`computer`, `direction`))

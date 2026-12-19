@@ -1139,7 +1139,7 @@ describe("limitHold when no computer took the task", () => {
   if (!routed) throw new Error("thisMac routes a model");
   const limited = (
     computer: PlacementCandidate,
-    limit: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "approvalOnly">,
+    limit: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">,
   ): PlacementCandidate => ({
     ...computer,
     model: {
@@ -1172,27 +1172,6 @@ describe("limitHold when no computer took the task", () => {
     expect(
       hold([limited(thisMac, { useOnOnly: true }), limited(macMini, { useOnOnly: true })]),
     ).toEqual({ useOnOnly: true });
-  });
-
-  // FORK-588: the crew's approval mode alone holds a computer as Use on does,
-  // and its wait, which asks for a Claude sign-in or Full access, gives way
-  // to a limit on another computer whose model the mode already allows.
-  it("names the approval mode when it alone holds every computer", () => {
-    expect(
-      hold([limited(thisMac, { approvalOnly: "ask" }), limited(macMini, { approvalOnly: "ask" })]),
-    ).toEqual({ approvalOnly: "ask" });
-  });
-
-  it("names Use on or Use when before another computer's approval mode", () => {
-    expect(
-      hold([limited(thisMac, { approvalOnly: "auto" }), limited(macMini, { useOnOnly: true })]),
-    ).toEqual({ useOnOnly: true });
-    expect(
-      hold([
-        limited(thisMac, { approvalOnly: "auto" }),
-        limited(macMini, { useWhenOnly: true, useWhenUntil: night }),
-      ]),
-    ).toEqual({ useWhenOnly: true, useWhenUntil: night });
   });
 
   it("names no moment when one computer's rules name none", () => {

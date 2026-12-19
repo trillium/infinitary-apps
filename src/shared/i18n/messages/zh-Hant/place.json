@@ -1,6 +1,5 @@
 {
   "placeAs": "以 {user} 身分",
-  "placeCrewActionsWait": "等待中：「船員操作」不是「完整存取」時，只有 Claude 能執行船員，而沒有 Claude 模型能接手這項任務。在 設定 → 智慧等級 中登入 Claude，或在組織允許時，於 設定 → 一般 中把「船員操作」設為「完整存取」。",
   "placeDirectedAwayWait": "依照你的長期指引等待 {computer} 回來：「{direction}」。現有的工作留在開始的地方。",
   "placeDirectedChose": "自動依照你的長期指引「{direction}」選擇了 {computer}。",
   "placeDirectedHoldWait": "等待你的長期指引允許 {computer} 接手：「{direction}」。現有的工作留在開始的地方。",

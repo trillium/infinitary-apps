@@ -4139,7 +4139,6 @@
 "phoneWorkspaceShow" = "Pokaż";
 "phoneWorkspaceTabs" = "Zakładki";
 "placeAs" = "jako %1$@";
-"placeCrewActionsWait" = "Waiting: only Claude can run a crewmate while Crew actions is not Full access, and no Claude model can take this task. Sign in to Claude in Settings → Intelligence, or choose Full access for Crew actions in Settings → General if your organization allows it.";
 "placeDirectedAwayWait" = "Oczekiwanie na powrót komputera %1$@, zgodnie z twoją stałą wytyczną: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";
 "placeDirectedChose" = "Automatycznie wybrano %1$@ zgodnie z twoją stałą wytyczną „%2$@”.";
 "placeDirectedHoldWait" = "Oczekiwanie, aż twoja stała wytyczna pozwoli komputerowi %1$@ je przejąć: „%2$@”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.";

@@ -4601,7 +4601,6 @@
     <string name="phoneWorkspaceShow">보기</string>
     <string name="phoneWorkspaceTabs">탭</string>
     <string name="placeAs">%1$s(으)로</string>
-    <string name="placeCrewActionsWait">대기 중: ‘선원들의 동작’이 ‘전체 권한’이 아닌 동안에는 Claude만 선원을 실행할 수 있는데, 이 작업을 맡을 수 있는 Claude 모델이 없어요. 설정 → 지능에서 Claude에 로그인하거나, 조직에서 허용한다면 설정 → 일반에서 ‘선원들의 동작’을 ‘전체 권한’으로 선택하세요.</string>
     <string name="placeDirectedAwayWait">지침에 따라 %1$s이(가) 돌아오기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeDirectedChose">자동이 지침 “%2$s”에 따라 %1$s을(를) 골랐어요.</string>
     <string name="placeDirectedHoldWait">지침이 %1$s에서 작업을 맡도록 허락할 때까지 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>

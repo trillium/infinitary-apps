@@ -91,7 +91,6 @@
   "feedConnectorAllowedKinds": "已允许 {service} 按下 {kinds}",
   "feedContainerFinished": "完成：其下的所有任务都已结束",
   "feedContainerStopped": "已停止：其下没有任何任务继续",
-  "feedCrewActionsAskFirst": "“船员操作”为“先询问”，所以在“船员操作”改为“完全访问”或“自动审查”之前，这位船员无法运行命令或编辑文件",
   "feedCrewMemoryHeld": "已减慢 {program}：达到内存上限",
   "feedCrewMemoryHeldAny": "已减慢此任务的程序：达到内存上限",
   "feedCrewMemoryRefused": "已拒绝为 {program} 分配更多内存：达到内存上限",

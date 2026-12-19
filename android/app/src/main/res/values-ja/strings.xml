@@ -4601,7 +4601,6 @@
     <string name="phoneWorkspaceShow">表示</string>
     <string name="phoneWorkspaceTabs">タブ</string>
     <string name="placeAs">\u0020%1$s として</string>
-    <string name="placeCrewActionsWait">待機中: 「乗組員の操作」が「フルアクセス」でない間は Claude しか乗組員を動かせず、このタスクを引き受けられる Claude のモデルがありません。設定 → インテリジェンス で Claude にサインインするか、組織が許可していれば 設定 → 一般 で「乗組員の操作」を「フルアクセス」にしてください。</string>
     <string name="placeDirectedAwayWait">方針どおり %1$s が戻るのを待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
     <string name="placeDirectedChose">自動は方針「%2$s」に従って %1$s を選びました。</string>
     <string name="placeDirectedHoldWait">方針で %1$s が引き受けられるようになるまで待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>

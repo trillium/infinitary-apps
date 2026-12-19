@@ -97,7 +97,6 @@
   "feedConnectorAllowedKinds": "Se permitió a {service} pulsar {kinds}",
   "feedContainerFinished": "Hecho: todo lo que contiene está terminado",
   "feedContainerStopped": "Detenida: nada de lo que contiene siguió adelante",
-  "feedCrewActionsAskFirst": "«Acciones de la tripulación» está en «Preguntar antes», así que este tripulante no puede ejecutar comandos ni editar archivos hasta que «Acciones de la tripulación» esté en «Acceso total» o «Revisión automática»",
   "feedCrewMemoryHeld": "{program} ralentizado: límite de memoria alcanzado",
   "feedCrewMemoryHeldAny": "Programas de esta tarea ralentizados: límite de memoria alcanzado",
   "feedCrewMemoryRefused": "Se negó más memoria a {program}: límite de memoria alcanzado",

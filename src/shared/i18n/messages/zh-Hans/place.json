@@ -1,6 +1,5 @@
 {
   "placeAs": "以 {user} 身份",
-  "placeCrewActionsWait": "等待中：“船员操作”不是“完全访问”时，只有 Claude 能运行船员，而没有 Claude 模型能接手这个任务。在 设置 → 智能 中登录 Claude，或者在组织允许时，在 设置 → 通用 中把“船员操作”设为“完全访问”。",
   "placeDirectedAwayWait": "按你的长期指引等待 {computer} 回来：“{direction}”。已有的工作留在开始的地方。",
   "placeDirectedChose": "自动按照你的长期指引“{direction}”选择了 {computer}。",
   "placeDirectedHoldWait": "等待你的长期指引允许 {computer} 接手：“{direction}”。已有的工作留在开始的地方。",

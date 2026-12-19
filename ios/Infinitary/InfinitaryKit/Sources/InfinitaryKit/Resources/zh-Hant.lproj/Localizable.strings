@@ -4139,7 +4139,6 @@
 "phoneWorkspaceShow" = "顯示";
 "phoneWorkspaceTabs" = "分頁";
 "placeAs" = "以 %1$@ 身分";
-"placeCrewActionsWait" = "等待中：「船員操作」不是「完整存取」時，只有 Claude 能執行船員，而沒有 Claude 模型能接手這項任務。在 設定 → 智慧等級 中登入 Claude，或在組織允許時，於 設定 → 一般 中把「船員操作」設為「完整存取」。";
 "placeDirectedAwayWait" = "依照你的長期指引等待 %1$@ 回來：「%2$@」。現有的工作留在開始的地方。";
 "placeDirectedChose" = "自動依照你的長期指引「%2$@」選擇了 %1$@。";
 "placeDirectedHoldWait" = "等待你的長期指引允許 %1$@ 接手：「%2$@」。現有的工作留在開始的地方。";

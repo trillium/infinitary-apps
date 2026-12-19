@@ -91,7 +91,6 @@
   "feedConnectorAllowedKinds": "已允許 {service} 按下 {kinds}",
   "feedContainerFinished": "完成：底下的項目都已結束",
   "feedContainerStopped": "已停止：底下沒有任何項目繼續進行",
-  "feedCrewActionsAskFirst": "「船員操作」為「先問過你」，所以在「船員操作」改為「完整存取」或「自動審查」之前，這位船員無法執行指令或編輯檔案",
   "feedCrewMemoryHeld": "已減慢 {program}：達到記憶體上限",
   "feedCrewMemoryHeldAny": "已減慢此任務的程式：達到記憶體上限",
   "feedCrewMemoryRefused": "已拒絕為 {program} 配置更多記憶體：達到記憶體上限",

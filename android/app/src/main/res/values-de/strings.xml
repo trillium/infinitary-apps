@@ -4754,7 +4754,6 @@
     <string name="phoneWorkspaceShow">Anzeigen</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
     <string name="placeAs">als %1$s</string>
-    <string name="placeCrewActionsWait">Wartet: Solange „Crew-Aktionen“ nicht auf „Voller Zugriff“ steht, kann nur Claude ein Crewmitglied ausführen, und kein Claude-Modell kann diese Aufgabe übernehmen. Melde dich unter Einstellungen → Intelligenz bei Claude an oder wähl unter Einstellungen → Allgemein „Voller Zugriff“ für „Crew-Aktionen“, wenn deine Organisation es erlaubt.</string>
     <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedChose">Automatisch hat %1$s gewählt, nach deiner dauerhaften Vorgabe „%2$s“.</string>
     <string name="placeDirectedHoldWait">Wartet, bis deine dauerhafte Vorgabe %1$s die Aufgabe erlaubt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>

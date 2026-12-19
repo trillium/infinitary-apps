@@ -541,25 +541,17 @@ export function floorHold(candidates: readonly PlacementEvaluation[]): RouteResu
 }
 
 /** The limit a waiting task names (`limitHold`), as a This computer start's route names it. */
-export type LimitHold = Pick<
-  RouteResult,
-  "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "approvalOnly"
->;
+export type LimitHold = Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">;
 
 /**
  * The limit a task no computer took waits on (docs/use-when.md,
- * docs/subscriptions-tab.md, "Use on", docs/managed-policy.md, "Approval
- * modes"): a computer that could otherwise take it was refused only because
- * Use when, Use on or the crew's approval mode keeps every model it could
- * take there (`RouteResult.useWhenOnly`, `useOnOnly`, `approvalOnly`), and
- * none waits only for room or for the level it asked for, which end the
- * wait their own way. Use when is named first, since it ends by itself,
- * with the soonest moment its rules allow the task on any such computer,
- * and with none when one of them names none. The approval mode is named
- * last, since its wait asks for a Claude sign-in or Full access, while a
- * computer Use when or Use on holds would take the task on a model the mode
- * there already allows: the router names those limits only for such models.
- * Undefined when the wait is anything else.
+ * docs/subscriptions-tab.md, "Use on"): a computer that could otherwise
+ * take it was refused only because Use when or Use on keeps every model it
+ * could take there (`RouteResult.useWhenOnly`, `useOnOnly`), and none waits
+ * only for room or for the level it asked for, which end the wait their own
+ * way. Use when is named first, since it ends by itself, with the soonest
+ * moment its rules allow the task on any such computer, and with none when
+ * one of them names none. Undefined when the wait is anything else.
  */
 export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold | undefined {
   const rejections = candidates.map((row) => row.rejections);
@@ -578,11 +570,7 @@ export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold
   });
   if (held.length === 0) return undefined;
   const ruled = held.filter((limit) => limit.useWhenOnly);
-  if (ruled.length === 0) {
-    if (held.some((limit) => limit.useOnOnly)) return { useOnOnly: true };
-    const mode = held.find((limit) => limit.approvalOnly)?.approvalOnly;
-    return mode ? { approvalOnly: mode } : undefined;
-  }
+  if (ruled.length === 0) return { useOnOnly: true };
   const until = ruled.flatMap((limit) =>
     limit.useWhenUntil === undefined ? [] : [limit.useWhenUntil],
   );
@@ -592,18 +580,14 @@ export function limitHold(candidates: readonly PlacementEvaluation[]): LimitHold
   };
 }
 
-/**
- * The limit one computer's route names alone (`RouteResult.useWhenOnly`,
- * `useOnOnly`, `approvalOnly`).
- */
+/** The limit one computer's route names alone (`RouteResult.useWhenOnly`, `useOnOnly`). */
 export function routeLimit(result: RouteResult): LimitHold | undefined {
   if (result.useWhenOnly)
     return {
       useWhenOnly: true,
       ...(result.useWhenUntil !== undefined ? { useWhenUntil: result.useWhenUntil } : {}),
     };
-  if (result.useOnOnly) return { useOnOnly: true };
-  return result.approvalOnly ? { approvalOnly: result.approvalOnly } : undefined;
+  return result.useOnOnly ? { useOnOnly: true } : undefined;
 }
 
 /**

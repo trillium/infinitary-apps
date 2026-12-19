@@ -91,7 +91,6 @@
   "feedConnectorAllowedKinds": "{service} に {kinds} を押すことを許可しました",
   "feedContainerFinished": "完了：配下の作業はすべて終わりました",
   "feedContainerStopped": "停止：配下の作業はどれも進みませんでした",
-  "feedCrewActionsAskFirst": "「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません",
   "feedCrewMemoryHeld": "{program} を減速：メモリの上限に達しました",
   "feedCrewMemoryHeldAny": "このタスクのプログラムを減速：メモリの上限に達しました",
   "feedCrewMemoryRefused": "{program} のメモリ追加を拒否：メモリの上限に達しました",

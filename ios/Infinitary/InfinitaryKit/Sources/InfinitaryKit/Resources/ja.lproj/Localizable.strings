@@ -4139,7 +4139,6 @@
 "phoneWorkspaceShow" = "表示";
 "phoneWorkspaceTabs" = "タブ";
 "placeAs" = " %1$@ として";
-"placeCrewActionsWait" = "待機中: 「乗組員の操作」が「フルアクセス」でない間は Claude しか乗組員を動かせず、このタスクを引き受けられる Claude のモデルがありません。設定 → インテリジェンス で Claude にサインインするか、組織が許可していれば 設定 → 一般 で「乗組員の操作」を「フルアクセス」にしてください。";
 "placeDirectedAwayWait" = "方針どおり %1$@ が戻るのを待っています:「%2$@」。既存の作業は始まった場所に残ります。";
 "placeDirectedChose" = "自動は方針「%2$@」に従って %1$@ を選びました。";
 "placeDirectedHoldWait" = "方針で %1$@ が引き受けられるようになるまで待っています:「%2$@」。既存の作業は始まった場所に残ります。";

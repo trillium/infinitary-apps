@@ -4139,7 +4139,6 @@
 "phoneWorkspaceShow" = "Mostrar";
 "phoneWorkspaceTabs" = "Pestañas";
 "placeAs" = "como %1$@";
-"placeCrewActionsWait" = "Esperando: solo Claude puede ejecutar un tripulante mientras «Acciones de la tripulación» no esté en «Acceso total», y ningún modelo de Claude puede tomar esta tarea. Inicia sesión en Claude en Configuración → Inteligencia, o elige «Acceso total» en «Acciones de la tripulación» en Configuración → General si tu organización lo permite.";
 "placeDirectedAwayWait" = "Esperando a que %1$@ vuelva, como dice tu directriz permanente: «%2$@». El trabajo existente se queda donde empezó.";
 "placeDirectedChose" = "Automático eligió %1$@, siguiendo tu directriz permanente «%2$@».";
 "placeDirectedHoldWait" = "Esperando a que tu directriz permanente deje que %1$@ la tome: «%2$@». El trabajo existente se queda donde empezó.";

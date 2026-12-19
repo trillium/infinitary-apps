@@ -94,7 +94,6 @@
   "feedConnectorAllowedKinds": "{service} erlaubt, {kinds} zu drücken",
   "feedContainerFinished": "Erledigt: Alles darunter ist abgeschlossen",
   "feedContainerStopped": "Gestoppt: Nichts darunter wurde weitergeführt",
-  "feedCrewActionsAskFirst": "„Crew-Aktionen“ steht auf „Vorher fragen“, daher kann dieses Crewmitglied keine Befehle ausführen und keine Dateien bearbeiten, bis „Crew-Aktionen“ auf „Voller Zugriff“ oder „Automatisches Review“ steht",
   "feedCrewMemoryHeld": "{program} verlangsamt: Speichergrenze erreicht",
   "feedCrewMemoryHeldAny": "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht",
   "feedCrewMemoryRefused": "Mehr Speicher für {program} abgelehnt: Speichergrenze erreicht",

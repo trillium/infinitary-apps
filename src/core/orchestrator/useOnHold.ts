@@ -4,7 +4,6 @@ import { said } from "@shared/i18n/said";
 import {
   MODEL_WAIT,
   type PlacementWait,
-  placementCrewActionsWait,
   placementUseOnWait,
   placementUseWhenWait,
 } from "@shared/placement";
@@ -28,15 +27,10 @@ export function limitWaitFor(
   core: Pick<CrewCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
   routed:
-    | Pick<
-        RouteResult,
-        "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
-      >
+    | Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">
     | undefined,
   now: number,
 ): PlacementWait | undefined {
-  // Only Claude takes a crewmate outside Full access (`RouteResult.approvalOnly`).
-  if (routed?.approvalOnly) return placementCrewActionsWait();
   if (routed?.useWhenOnly)
     return placementUseWhenWait(routed.useWhenUntil, now, routed.useWhenCause);
   if (!routed?.useOnOnly) return undefined;
@@ -57,10 +51,7 @@ export function heldWithNoModel(
   core: CrewCore,
   before: TaskRecord,
   routed:
-    | Pick<
-        RouteResult,
-        "useOnOnly" | "approvalOnly" | "choice" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
-      >
+    | Pick<RouteResult, "useOnOnly" | "choice" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">
     | undefined,
   ignoreAsk: boolean,
 ): boolean {
@@ -77,10 +68,7 @@ export function heldWithNoModel(
 export function heldForUseOn(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<
-    RouteResult,
-    "useOnOnly" | "approvalOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause"
-  >,
+  routed: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">,
   ignoreAsk: boolean,
 ): boolean {
   const wait = limitWaitFor(core, before, routed, core.now());
@@ -109,15 +97,13 @@ export function boundLeftOut(
 
 /**
  * Whether the crew's approval where the task runs no longer fits its open
- * conversation (docs/managed-policy.md, "Approval modes"): outside Full
- * access only Claude's client takes a crewmate, and a conversation started
- * under another mode or other review rules keeps them in its instructions,
- * and a Claude conversation in its client's mode too, until it opens again.
- * The action gate reads the approval at each call (docs/action-gate.md), so
- * the change takes hold at once there and in the instructions at the
- * conversation's next turn: it is let go, and its reopen starts under the
- * approval as it is now, or routes again among the models the mode leaves
- * (`Router.holdsAtALevel`), or waits.
+ * conversation (docs/managed-policy.md, "Approval modes"): a conversation
+ * started under another mode or other review rules keeps them in its
+ * instructions, and a Claude conversation in its client's mode too, until it
+ * opens again. The action gate reads the approval at each call
+ * (docs/action-gate.md), so the change takes hold at once there and in the
+ * instructions at the conversation's next turn: it is let go, and its reopen
+ * starts under the approval as it is now.
  */
 export function approvalLeftOut(
   core: Pick<CrewCore, "options" | "facts">,
@@ -126,7 +112,6 @@ export function approvalLeftOut(
   const approval = core.options.crewApproval;
   if (!approval || !task.backend) return false;
   const now = approval(core.facts.machineOf(task.id));
-  if (task.backend !== "claude") return now.mode !== "full";
   return task.openedApproval !== undefined && task.openedApproval !== JSON.stringify(now);
 }
 

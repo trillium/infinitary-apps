@@ -522,9 +522,9 @@ export class AutomaticPlacement {
           model,
           // The home starts a task with no routed model on its runtime default;
           // a computer that runs work refuses one (`CrewStarts.startTask`). A
-          // limit that keeps every model from the task - Use when, Use on or
-          // the crew's approval mode - holds it at home too, as a This
-          // computer start is held (`heldWithNoModel`).
+          // limit that keeps every model from the task - Use when or Use on -
+          // holds it at home too, as a This computer start is held
+          // (`heldWithNoModel`).
           runtimeDefault: computer.computerId === null && !(model && routeLimit(model.result)),
         };
       });

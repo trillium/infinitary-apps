@@ -140,7 +140,6 @@ dialogTrailSavedDetail
 dialogTrailSavedWithoutFirstMate
 feedConnectorAllowedEverything
 feedConnectorAllowedKinds
-feedCrewActionsAskFirst
 feedModelFreeLimitSpent
 feedProviderRefusedSignIn
 hatsActionBring
@@ -191,7 +190,6 @@ phoneModelSharedListHeld
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore
-placeCrewActionsWait
 placeUseWhenWait
 placeUseWhenWaitAny
 placeUseWhenWaitAnyDays
@@ -229,7 +227,6 @@ settingsAppearanceNewOpensCardsDescription
 settingsAppearanceTaskKeyNames
 settingsAppearanceTaskKeyNamesDescription
 settingsAutomationFilterReleaseRepository
-settingsClaudePolicyCrewStopped
 settingsClaudeTokensAccountName
 settingsClaudeTokensAdd
 settingsClaudeTokensAddUnavailable
@@ -374,8 +371,6 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription
 settingsKeyboardCursorlessSize
 settingsKeyboardCursorlessSizeDescription
-settingsLevelsCrewActionsHint
-settingsLevelsCrewActionsLeftOut
 settingsLevelsSimpleOnly
 settingsLevelsSimpleOnlyLabel
 settingsLevelsSimpleOnlyNote

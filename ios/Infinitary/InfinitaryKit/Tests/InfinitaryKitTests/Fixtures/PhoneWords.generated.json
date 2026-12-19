@@ -3137,7 +3137,6 @@
   {"said":{"m":"pastedFileRemove","a":{"lines":"‹lines›"}},"words":"Remove file, ‹lines›"},
   {"said":{"m":"pastedFileRemoveNamed","a":{"name":"‹name›"}},"words":"Remove ‹name›"},
   {"said":{"m":"placeAs","a":{"user":"‹user›"}},"words":"as ‹user›"},
-  {"said":{"m":"placeCrewActionsWait"},"words":"Waiting: only Claude can run a crewmate while Crew actions is not Full access, and no Claude model can take this task. Sign in to Claude in Settings → Intelligence, or choose Full access for Crew actions in Settings → General if your organization allows it."},
   {"said":{"m":"placeDirectedAwayWait","a":{"computer":"‹computer›","direction":"‹direction›"}},"words":"Waiting for ‹computer› to come back, as your standing direction says: “‹direction›”. Existing work stays where it started."},
   {"said":{"m":"placeDirectedChose","a":{"computer":"‹computer›","direction":"‹direction›"}},"words":"Automatic chose ‹computer›, following your standing direction “‹direction›”."},
   {"said":{"m":"placeDirectedHoldWait","a":{"computer":"‹computer›","direction":"‹direction›"}},"words":"Waiting until your standing direction lets ‹computer› take it: “‹direction›”. Existing work stays where it started."},

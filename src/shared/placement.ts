@@ -369,16 +369,6 @@ export function placementUseWhenWait(
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**
- * A task no model may take while the crew's approval mode is not Full
- * access (docs/managed-policy.md, "Approval modes"): only Claude takes a
- * crewmate then, and no Claude model where it runs can take it. It waits as
- * a spent allowance does, saved as a fact beside its English.
- */
-export function placementCrewActionsWait(): PlacementWait {
-  const fact = saidPart("placeCrewActionsWait");
-  return { kind: "model", words: englishOf(fact), said: fact };
-}
-/**
  * A task that only a sign-in a cut-off withholds on this computer would
  * serve (docs/helper.md, "Runs on"): it waits, as a task for another
  * computer waits for that computer's own sign-in, and starts by itself once

@@ -55,7 +55,7 @@ const inFrame = <T, A>(read: (argument: A) => T, argument: A) =>
 
 type Host = { heard: Heard[]; post: (message: object) => void; document: () => string };
 
-async function mounted(): Promise<Host> {
+async function mounted(html = BODY, script = SCRIPT): Promise<Host> {
   const heard: Heard[] = [];
   let documentId = "";
   const frame = document.createElement("iframe");
@@ -75,11 +75,11 @@ async function mounted(): Promise<Host> {
     }
   });
   frame.srcdoc = buildFrameDocument({
-    csp: frameCsp([await scriptHash(SCRIPT)]),
+    csp: frameCsp([await scriptHash(script)]),
     theme: "dark",
     style: "body{font:16px monospace;margin:8px}",
-    html: BODY,
-    script: SCRIPT,
+    html,
+    script,
   });
   document.body.replaceChildren(frame);
   await expect.poll(() => documentId).not.toBe("");
@@ -235,4 +235,111 @@ test("each hat's place is the middle of its character, and a line scrolled out o
   const reply = host.heard.find((m) => m.type === "hats-lines");
   const top = ((reply?.lines ?? []) as Line[]).map((l) => l.text);
   expect(top).toEqual(["Release notes"]);
+});
+
+const dropped = (lines: Line[], text: string) => lines.find((line) => line.text.trim() === text);
+
+test("a button or chip inside a paragraph or row splits it into runs that each keep their own identity", async () => {
+  const host = await mounted(
+    `<p>Press <button type="button">Go</button> now</p>
+     <table><tr><td>One</td><td><button type="button">chip</button></td><td>Two</td></tr></table>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const press = dropped(lines, "Press");
+  const now = dropped(lines, "now");
+  const one = dropped(lines, "One");
+  const two = dropped(lines, "Two");
+  expect(press && now && one && two).toBeTruthy();
+  expect([press?.owner, press?.base]).not.toEqual([now?.owner, now?.base]);
+  expect([one?.owner, one?.base]).not.toEqual([two?.owner, two?.base]);
+});
+
+test("a line break is a space between two words, and an email box is neither read nor placed", async () => {
+  const host = await mounted(
+    `<p>one<br>two</p><input type="email" value="mail box here"><input type="text" value="plain box">`,
+    "",
+  );
+  const lines = await read(host, 1);
+  expect(lines.map((line) => line.text)).toContain("one two");
+  expect(lines.map((line) => line.text)).not.toContain("mail box here");
+  expect(lines.map((line) => line.text)).toContain("plain box");
+});
+
+test("each piece of a row is clipped by its own cell, so a hidden first cell does not hide the rest", async () => {
+  const host = await mounted(
+    `<table style="table-layout:fixed;width:400px"><tr><td style="width:20px;overflow:hidden;white-space:nowrap">VeryLongHiddenCellText</td><td>Visible words</td></tr></table>`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const row = lines.find((line) => line.text.includes("Visible words"));
+  expect(row).toBeTruthy();
+  expect(row?.text.slice(row.from, row.to)).toContain("Visible words");
+});
+
+test("a long page read at its end still gives the words that show", async () => {
+  const rows = Array.from({ length: 3000 }, (_, at) => `<p>row ${at}</p>`).join("");
+  const host = await mounted(rows, "");
+  await inFrame(() => window.scrollTo(0, 1_000_000), null);
+  const lines = await read(host, 1);
+  expect(lines.some((line) => line.text === "row 2999")).toBe(true);
+  expect(lines.some((line) => line.text === "row 0")).toBe(false);
+});
+
+test("a text node rewritten in place makes its hat's word moved", async () => {
+  const host = await mounted(`<p id="plain">Plain paragraph here</p>`, "");
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "Plain paragraph here");
+  await inFrame(() => {
+    (document.getElementById("plain")?.firstChild as Text).data = "Other paragraph here";
+  }, null);
+  expect(await act(host, 1, { act: "take", line: at, from: 0, to: 5, word: "Plain" })).toBe(
+    "moved",
+  );
+});
+
+test("the page says when it scrolled or changed after a read, and its own measuring says nothing", async () => {
+  const host = await mounted(`<p id="plain">Plain</p><textarea id="box">some words</textarea>`, "");
+  await read(host, 1);
+  // Reading a page with a text box lays out a measuring copy; that is no change of the page.
+  await new Promise((done) => setTimeout(done, 500));
+  expect(host.heard.some((m) => m.type === "hats-moved")).toBe(false);
+  await inFrame(() => {
+    (document.getElementById("plain") as HTMLElement).textContent = "Changed";
+  }, null);
+  await expect.poll(() => host.heard.some((m) => m.type === "hats-moved")).toBe(true);
+});
+
+test("an edit goes into the box the hat names even when another box holds focus, and a bring goes into the focused box only", async () => {
+  const host = await mounted(
+    `<textarea id="a">remove this word</textarea><textarea id="b">other box</textarea><input id="s" type="password" value="hunter">`,
+    "",
+  );
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.text === "remove this word");
+  await inFrame(() => (document.getElementById("b") as HTMLTextAreaElement).focus(), null);
+  expect(
+    await act(host, 1, { act: "edit", line: at, from: 7, to: 12, word: "this", text: "" }),
+  ).toBe("done");
+  const values = () =>
+    inFrame(
+      () => [
+        (document.getElementById("a") as HTMLTextAreaElement).value,
+        (document.getElementById("b") as HTMLTextAreaElement).value,
+      ],
+      null,
+    );
+  expect(await values()).toEqual(["remove word", "other box"]);
+  await inFrame(() => (document.getElementById("b") as HTMLTextAreaElement).focus(), null);
+  expect(await act(host, 2, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
+    "done",
+  );
+  expect((await values())[1]).toContain("X");
+  await inFrame(() => (document.getElementById("s") as HTMLInputElement).focus(), null);
+  expect(await act(host, 3, { act: "insert", line: 0, from: 0, to: 0, word: "X", text: "X" })).toBe(
+    "none",
+  );
+  expect(await inFrame(() => (document.getElementById("s") as HTMLInputElement).value, null)).toBe(
+    "hunter",
+  );
 });

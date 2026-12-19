@@ -2,8 +2,9 @@ import { type HatAction, hatWrites } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controllerOf } from "../plugins/frames/frameFocus";
+import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";
 import type { PlacedHat } from "./hatAllocator";
+import { hatReturnFrame } from "./hatsState";
 import { elementAt, pointIn } from "./hatTargets";
 
 /**
@@ -46,7 +47,12 @@ const FRAME_REFUSALS = {
   locked: () => m.hatsNotEditable(),
 } as const;
 
-/** Acts on a word in a card's page, which edits and selects it itself; the window only names the word. */
+/**
+ * Acts on a word in a card's page, which edits and selects it itself; the
+ * window only names the word. The frame gets the window's focus first: its
+ * page may focus a box, click a link or move a caret only while its frame
+ * holds focus (`focusFrame`).
+ */
 function actInFrame(
   act: "take" | "follow" | "edit",
   hat: PlacedHat,
@@ -56,6 +62,7 @@ function actInFrame(
   const where = hat.line.inFrame;
   const controller = where ? controllerOf(where.frame) : null;
   if (!where || !controller) return Promise.resolve(m.hatsWordMoved());
+  focusFrame(where.frame);
   return controller
     .hatsAct({
       seq: where.seq,
@@ -66,13 +73,22 @@ function actInFrame(
       word: hat.word,
       ...(text === undefined ? {} : { text }),
     })
-    .then((result) => {
-      if (result === "done") {
-        if (act === "take") where.frame.focus();
-        return null;
-      }
-      return result ? FRAME_REFUSALS[result]() : m.hatsWordMoved();
-    });
+    .then((result) =>
+      result === "done" ? null : result ? FRAME_REFUSALS[result]() : m.hatsWordMoved(),
+    );
+}
+
+/** Writes a word into the text box of the card or panel the person was typing in when hat mode began. */
+function bringIntoFrame(word: string): Promise<string | null> {
+  const frame = hatReturnFrame();
+  const controller = frame?.isConnected ? controllerOf(frame) : null;
+  if (!frame || !controller) return Promise.resolve(m.hatsNoTextBox());
+  focusFrame(frame);
+  return controller
+    .hatsInsert(word)
+    .then((result) =>
+      result === "done" ? null : result === "locked" ? m.hatsNotEditable() : m.hatsNoTextBox(),
+    );
 }
 
 /** The far side of a word a chuck takes with it: one space after it, as Cursorless does. */
@@ -82,8 +98,16 @@ function chuckEnd(text: string, at: number): number {
 
 /** Whether the word is still where the hat was drawn, since the text can change under frozen hats. */
 function stillThere(hat: PlacedHat): boolean {
-  const { field } = hat.line;
-  return field ? field.value.slice(hat.start, hat.end) === hat.word : true;
+  const { field, segments } = hat.line;
+  if (field) return field.value.slice(hat.start, hat.end) === hat.word;
+  return segments.every((one) => {
+    if (!one.node.isConnected) return false;
+    const from = Math.max(hat.from, one.at);
+    const to = Math.min(hat.to, one.at + one.to - one.from);
+    if (to <= from) return true;
+    const live = one.node.data.slice(one.from + from - one.at, one.from + to - one.at);
+    return live.replace(/\n/g, " ") === hat.line.text.slice(from, to);
+  });
 }
 
 /**
@@ -160,6 +184,7 @@ function runInFrame(action: HatAction, hat: PlacedHat, returnTo: Field | null): 
         ]).then(([refused, failed]) => refused ?? failed),
       };
     case "bring":
+      if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
       if (!returnTo?.isConnected || !isMessageBox(returnTo)) return { refused: m.hatsNoTextBox() };
       return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
     case "follow":

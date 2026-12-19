@@ -228131,7 +228131,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     /**
      * The lines of words a page shows, answering the host's `hats-read` of that
-     * number (docs/hats.md, "Cards, panels and files"). A line is a paragraph,
+     * number (docs/hats.md, "Cards and panels"). A line is a paragraph,
      * a bullet or a table row, as the bridge's own reading groups them; its
      * place is in the document's own pixels. Text boxes with a secret value
      * (a password, a one-time code) never appear.
@@ -228169,6 +228169,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       seq: correlationId,
       points: array(union([tuple([number().finite(), number().finite()]), _null()])).max(FRAME_HATS_LINES_MAX * 64)
     }),
+    /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
+    object({ fm: fmMarker, type: literal("hats-moved"), document: string() }),
     /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
     object({
       fm: fmMarker,
@@ -229906,8 +229908,9 @@ ${FRAME_TAG_SCRIPT}
   var hatsIds = new WeakMap();
   var hatsNextId = 1;
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
-  var HATS_FIELD_TYPES = /^(text|search|email|url|tel)$/;
+  var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
+  var hatsHost = null, hatsShadow = null, hatsWatching = 0, hatsMovedAt = 0, hatsTimer = 0;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
   function hatsIdOf(thing) {
     var id = hatsIds.get(thing);
@@ -229955,6 +229958,20 @@ ${FRAME_TAG_SCRIPT}
     memo.set(element, clip);
     return clip;
   }
+  // The measuring copies live in a shadow root of their own, so adding and removing one is no change the page's other watchers see.
+  function hatsRoot() {
+    if (!hatsHost) {
+      hatsHost = document.createElement("div");
+      hatsHost.setAttribute("data-inf-hats-mirror", "");
+      hatsHost.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;visibility:hidden";
+      hatsShadow = hatsHost.attachShadow({ mode: "closed" });
+      document.documentElement.appendChild(hatsHost);
+      hatsWatch.takeRecords();
+      if (typeof sizeWatch !== "undefined") sizeWatch.takeRecords();
+      if (typeof keyWatch !== "undefined") keyWatch.takeRecords();
+    }
+    return hatsShadow;
+  }
   function hatsMirror(field) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
@@ -229965,7 +229982,7 @@ ${FRAME_TAG_SCRIPT}
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
     mirror.setAttribute("data-inf-hats-mirror", "");
     mirror.textContent = field.value;
-    document.body.appendChild(mirror);
+    hatsRoot().appendChild(mirror);
     return mirror;
   }
   // A line is cut from its run at each newline of preformatted text and nowhere else.
@@ -229986,13 +230003,14 @@ ${FRAME_TAG_SCRIPT}
     return pieces;
   }
   // The characters of a line that show inside its clip and the box of the first one; null when none shows.
-  function hatsShownOf(pieces, clip, shift, range) {
-    var fits = function (rect) {
+  function hatsShownOf(pieces, clipFor, shift, range) {
+    var fits = function (rect, clip) {
       var x = rect.left + rect.width / 2, y = rect.top + shift + rect.height / 2;
       return x >= clip.left && x <= clip.right && y >= clip.top && y <= clip.bottom;
     };
     var from = -1, to = -1, first = null;
     pieces.forEach(function (piece) {
+      var clip = clipFor(piece);
       range.setStart(piece.node, piece.from); range.setEnd(piece.node, piece.to);
       var whole = range.getBoundingClientRect();
       if (!whole.width && !whole.height) return;
@@ -230002,7 +230020,7 @@ ${FRAME_TAG_SCRIPT}
         if (!inside) {
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
           var box = range.getBoundingClientRect();
-          if ((!box.width && !box.height) || !fits(box)) continue;
+          if ((!box.width && !box.height) || !fits(box, clip)) continue;
         }
         var line = piece.at + k - piece.from;
         if (from < 0) {
@@ -230016,30 +230034,57 @@ ${FRAME_TAG_SCRIPT}
     });
     return from < 0 ? null : { from: from, to: to, first: first };
   }
+  // While the window keeps asking, tell it when the page scrolls or changes, a moment after, so its hats follow.
+  function hatsTellMoved() {
+    if (!hatsWatching || Date.now() - hatsWatching > 10000 || hatsTimer) return;
+    hatsTimer = setTimeout(function () {
+      hatsTimer = 0;
+      post({ type: "hats-moved", document: documentId });
+    }, 150);
+  }
+  window.addEventListener("scroll", hatsTellMoved, true);
+  var hatsWatch = new MutationObserver(hatsTellMoved);
+  hatsWatch.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
   function hatsRead(data) {
+    hatsWatching = Date.now();
     var view = data.view;
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
-    var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), runs = [], run = null;
+    var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
+    var inView = function (element) {
+      var known = viewMemo.get(element);
+      if (known === undefined) {
+        var box = element.getBoundingClientRect();
+        known = box.bottom >= view.top && box.top <= view.bottom && box.right >= view.left && box.left <= view.right;
+        viewMemo.set(element, known);
+      }
+      return known;
+    };
     var walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
       acceptNode: function (node) {
         if (node.nodeType !== 1) return NodeFilter.FILTER_ACCEPT;
         if (node.matches(HATS_REJECT)) return NodeFilter.FILTER_REJECT;
-        return node.localName === "textarea" || node.localName === "input" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+        return node.localName === "textarea" || node.localName === "input" || node.localName === "br" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
       }
     });
     var total = 0;
     for (var node = walk.nextNode(); node && total < ${FRAME_HATS_LINES_MAX} * 4; node = walk.nextNode()) {
       if (node.nodeType === 1) {
+        if (node.localName === "br") {
+          if (run) run.text += run.pre ? "\\n" : " ";
+          continue;
+        }
         run = null;
         var field = hatsFieldOf(node);
-        if (field && field.value && hatsSeen(field, seenMemo) && field.getClientRects().length) { runs.push({ field: field, text: field.value, pre: true }); total++; }
+        if (field && field.value && inView(field) && hatsSeen(field, seenMemo) && field.getClientRects().length) { runs.push({ field: field, text: field.value, pre: true }); total++; }
         continue;
       }
       var element = node.parentElement;
-      if (!element || !node.data || element.localName === "textarea" || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
+      if (!element || !/\\S/.test(node.data) || element.localName === "textarea" || !inView(element) || !hatsSeen(element, seenMemo) || !element.getClientRects().length) continue;
       var unit = hatsUnit(element, inlineMemo);
       if (!run || run.unit !== unit) {
-        run = { unit: unit, text: "", segments: [], pre: /^pre/.test(getComputedStyle(unit).whiteSpace), cell: null };
+        var index = unitRuns.get(unit) || 0;
+        unitRuns.set(unit, index + 1);
+        run = { unit: unit, index: index, text: "", segments: [], pre: /^pre/.test(getComputedStyle(unit).whiteSpace), cell: null };
         runs.push(run); total++;
       }
       var cell = element.closest("td, th");
@@ -230050,36 +230095,34 @@ ${FRAME_TAG_SCRIPT}
       run.text += words;
     }
     var range = document.createRange(), lines = [], flat = [], values = [], mirrors = [];
-    var mirrorOf = new Map();
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
-      var shift = 0, clip, element;
+      var shift = 0, clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
         var mirror = hatsMirror(one.field); mirrors.push(mirror);
-        mirrorOf.set(one.field, mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
         shift = -one.field.scrollTop;
         var box = one.field.getBoundingClientRect();
         clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
+        clipFor = function () { return clip; };
         if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
         element = one.unit;
-        clip = hatsClip(one.unit, view, clipMemo);
+        clipFor = function (piece) { return hatsClip(piece.element, view, clipMemo); };
       }
       hatsSplit(one).forEach(function (cut) {
         if (lines.length >= ${FRAME_HATS_LINES_MAX}) return;
         var text = one.text.slice(cut[0], Math.min(cut[1], cut[0] + ${FRAME_HATS_LINE_MAX}));
         if (!/\\S/.test(text)) return;
         var pieces = hatsPieces(one, cut[0], cut[0] + text.length);
-        var elementClip = one.field ? clip : pieces.length ? hatsClip(pieces[0].element, view, clipMemo) : clip;
-        var shown = hatsShownOf(pieces, one.field ? clip : elementClip, shift, range);
+        var shown = hatsShownOf(pieces, clipFor, shift, range);
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre });
         lines.push({
-          owner: owner, base: one.field || one.pre ? cut[0] : 0, text: text, from: shown.from, to: Math.min(shown.to, text.length),
+          owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
           field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0
         });
@@ -230121,12 +230164,35 @@ ${FRAME_TAG_SCRIPT}
   function hatsEdit(field, from, to, text) {
     field.focus({ preventScroll: true });
     field.setSelectionRange(from, to);
-    var done = text ? document.execCommand && document.execCommand("insertText", false, text) : document.execCommand && document.execCommand("delete");
-    if (done) return;
+    var before = field.value;
+    // execCommand edits whichever box holds focus, so it runs only when this one does.
+    var done = document.activeElement === field && (text ? document.execCommand && document.execCommand("insertText", false, text) : document.execCommand && document.execCommand("delete"));
+    if (done && field.value !== before) return;
     field.setRangeText(text, from, to, "end");
     field.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  // The words of the line from FROM to TO still read as they did when the window asked: a node rewritten in place is a different word.
+  function hatsLive(line, from, to) {
+    return line.pieces.every(function (piece) {
+      if (!piece.node.isConnected) return false;
+      var start = Math.max(from, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
+      if (end <= start) return true;
+      var live = piece.node.data.slice(piece.from + start - piece.at, piece.from + end - piece.at);
+      return (line.pre ? live : live.replace(/\\n/g, " ")) === line.text.slice(start, end);
+    });
+  }
+  // Writes into the text box the page holds focus in, never a secret one: the window's bring from a card's box.
+  function hatsInsert(data) {
+    var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
+    var box = document.activeElement && hatsFieldOf(document.activeElement);
+    var text = typeof data.text === "string" ? data.text : "";
+    if (!box) { reply("none"); return; }
+    if (!text || text.length > ${FRAME_HATS_EDIT_MAX} || box.readOnly || box.disabled) { reply("locked"); return; }
+    hatsEdit(box, box.selectionStart, box.selectionEnd, text);
+    reply("done");
+  }
   function hatsAct(data) {
+    if (data.act === "insert") { hatsInsert(data); return; }
     var line = data.seq === hatsRound.seq && Number.isSafeInteger(data.line) ? hatsRound.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
@@ -230135,7 +230201,7 @@ ${FRAME_TAG_SCRIPT}
     if (line.field) {
       var current = line.field.value.slice(line.base + from, line.base + from + word.length);
       if (!line.field.isConnected || current !== word) { reply("moved"); return; }
-    } else if (!line.pieces.every(function (piece) { return piece.node.isConnected; })) { reply("moved"); return; }
+    } else if (!hatsLive(line, from, to)) { reply("moved"); return; }
     if (data.act === "edit") {
       var text = typeof data.text === "string" ? data.text : "";
       if (!line.field || text.length > ${FRAME_HATS_EDIT_MAX}) { reply("locked"); return; }
@@ -232812,7 +232878,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-F8ub2nv8cqRPj5ZwqhaXFovxI3dYaODJMRGdqa/lCN8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-htELxeXN7jjV7cPsLHpqAjkzT8IflVo26l0LUvLQqJQ=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

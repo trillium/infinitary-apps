@@ -49,8 +49,7 @@ export const FRAME_PICTURE_SRC_MAX = 16 * 1024 * 1024;
  */
 export const FRAME_FIND_TEXT_MAX = 16 * 1024 * 1024;
 /**
- * What a card's page hands the window for hats (docs/hats.md, "Cards, panels
- * and files"): at most this many lines of one read, each at most
+ * What a card's page hands the window for hats (docs/hats.md, "Cards and panels"): at most this many lines of one read, each at most
  * `FRAME_HATS_LINE_MAX` characters long. A longer line keeps its first
  * characters, which are the ones that wear hats.
  */
@@ -460,7 +459,7 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /**
    * The lines of words a page shows, answering the host's `hats-read` of that
-   * number (docs/hats.md, "Cards, panels and files"). A line is a paragraph,
+   * number (docs/hats.md, "Cards and panels"). A line is a paragraph,
    * a bullet or a table row, as the bridge's own reading groups them; its
    * place is in the document's own pixels. Text boxes with a secret value
    * (a password, a one-time code) never appear.
@@ -504,6 +503,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
       .array(z.union([z.tuple([z.number().finite(), z.number().finite()]), z.null()]))
       .max(FRAME_HATS_LINES_MAX * 64),
   }),
+  /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
+  z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
   /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
   z.object({
     fm: fmMarker,
@@ -860,7 +861,7 @@ export type HostMessage =
       type: "hats-act";
       document: string;
       seq: number;
-      act: "take" | "follow" | "edit";
+      act: "take" | "follow" | "edit" | "insert";
       line: number;
       from: number;
       to: number;

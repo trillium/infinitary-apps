@@ -7,11 +7,11 @@ import { cardBody, cardBodyElement, cardBodySelector } from "./frames";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { showCard } from "./stack";
-import { commandSearch, pressWindowKey } from "./windowKeys";
+import { commandSearch, pressWindowKey, typeInto } from "./windowKeys";
 
 /**
- * Cursorless hats inside a card's page (docs/hats.md, "Cards, panels and
- * files"; FORK-25's plan, part 2): the window draws a hat over each word of
+ * Cursorless hats inside a card's page (docs/hats.md, "Cards and panels";
+ * FORK-25's plan, part 2): the window draws a hat over each word of
  * the card's frame, a word is taken by its hat inside the frame, and chuck
  * edits the card's text box through the frame's bridge. The words of a line
  * run across a bold word. Real window keys (`pressWindowKey`), never
@@ -28,7 +28,7 @@ function seedCard(userDataDir: string): void {
       author: "firstmate",
       meta: "firstmate",
       title: CARD_TITLE,
-      body: `<ul><li>Ship the <b>engine</b> release today</li></ul><input type="text" name="file" aria-label="File name" value="remove this word"><input type="password" name="secret" aria-label="Secret" value="hunter two">`,
+      body: `<ul><li>Ship the <b>engine</b> release today</li></ul><button type="button" data-inf-draft="drafted words">Draft it</button><input type="text" name="file" aria-label="File name" value="remove this word"><input type="password" name="secret" aria-label="Secret" value="hunter two">`,
       actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
       priority: 30,
       status: "ready",
@@ -122,6 +122,23 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
         .toBe("release");
     });
 
+    await test.step("a hat follows a button in the card, which drafts its words into the message box", async () => {
+      await runCommand(app, page, ...TAKE);
+      await pressWindowKey(app, "o", ["control"]);
+      await pressHatOf(app, page, "Draft");
+      await expect(promptInput(page)).toHaveValue(/drafted words/);
+    });
+
+    await test.step("hats follow the card's page when it changes by itself", async () => {
+      await cardBody(page, CARD_TITLE)
+        .locator("li")
+        .evaluate((item) => {
+          item.textContent = "Ship the launch today";
+        });
+      await expect.poll(async () => (await hatInFrame(page, "launch"))?.char ?? "").not.toBe("");
+      expect(await hatInFrame(page, "release")).toBeNull();
+    });
+
     await test.step("the secret box wears no hat and the text box's word is chucked by its hat", async () => {
       await expect.poll(async () => (await hatInFrame(page, "this"))?.char ?? "").not.toBe("");
       expect(await hatInFrame(page, "hunter")).toBeNull();
@@ -131,6 +148,14 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
       await pressHatOf(app, page, "this");
       await expect(cardBody(page, CARD_TITLE).getByLabel("File name")).toHaveValue("remove word");
       await expect(cardBody(page, CARD_TITLE).getByLabel("Secret")).toHaveValue("hunter two");
+    });
+
+    await test.step("a changed word leaves the caret in the card's box, so typing goes on there", async () => {
+      await runCommand(app, page, ...TAKE);
+      await pressWindowKey(app, "g", ["control"]);
+      await pressHatOf(app, page, "word");
+      await typeInto(cardBody(page, CARD_TITLE).getByLabel("File name"), "ok");
+      await expect(cardBody(page, CARD_TITLE).getByLabel("File name")).toHaveValue("remove ok");
     });
   } finally {
     await close();

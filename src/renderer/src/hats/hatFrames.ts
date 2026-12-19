@@ -3,8 +3,8 @@ import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
 import { type HatLine, shownBox } from "./hatTargets";
 
 /**
- * Hats inside the pages of cards, panels and the file viewer (docs/hats.md,
- * "Cards, panels and files"). A page is another document, so its own bridge
+ * Hats inside the pages of cards and panels (docs/hats.md,
+ * "Cards and panels"). A page is another document, so its own bridge
  * reads its lines inside the part of the frame that shows (`hats-read`), the
  * window allocates hats over them with the window's own lines, and the page
  * measures where each hat's character is (`hats-place`). The window draws
@@ -34,11 +34,18 @@ function scaleOf(frame: HTMLIFrameElement, rect: DOMRect): number {
   return frame.clientWidth > 0 ? rect.width / frame.clientWidth : 0;
 }
 
+function framesWithBridge(): HTMLIFrameElement[] {
+  return [...document.querySelectorAll("iframe")].filter((frame) => controllerOf(frame) !== null);
+}
+
+/** Whether any frame of the window has a bridge to read hats from. */
+export function hasFramePages(): boolean {
+  return framesWithBridge().length > 0;
+}
+
 /** The lines of every frame that shows, in the window's own pixels. */
 export async function readFrameLines(): Promise<HatLine[]> {
-  const frames = [...document.querySelectorAll("iframe")].filter(
-    (frame) => controllerOf(frame) !== null,
-  );
+  const frames = framesWithBridge();
   const reads = await Promise.all(frames.map((frame) => readOne(frame)));
   return reads.flat();
 }
@@ -98,19 +105,17 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
         ask.hats.map(({ hat, line }) => [line.inFrame?.index ?? 0, hat.hatRange.start.character]),
       );
       const rect = frame.getBoundingClientRect();
+      // A point from the page is only a claim: a hat is drawn only where the frame shows, whatever the page answers.
+      const shown = shownBox(frame);
       const out: PlacedHat[] = [];
       ask.hats.forEach(({ hat, line }, at) => {
         const point = points?.[at];
-        if (!point || !line.inFrame) return;
-        out.push(
-          placedHat(
-            hat,
-            line,
-            rect.left + point[0] * line.inFrame.scale,
-            rect.top + point[1] * line.inFrame.scale,
-            line.fontPx,
-          ),
-        );
+        if (!point || !line.inFrame || !shown) return;
+        const x = rect.left + point[0] * line.inFrame.scale;
+        const y = rect.top + point[1] * line.inFrame.scale;
+        if (x < shown.left || x > shown.right || y < shown.top - line.fontPx || y > shown.bottom)
+          return;
+        out.push(placedHat(hat, line, x, y, line.fontPx));
       });
       return out;
     }),

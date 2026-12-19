@@ -1,7 +1,7 @@
 # The captain's typed words run the Settings acts their click runs
 
 - Status: kept (upstream main 7fdd090c2 and release v0.8.17 have no words tier in the action catalog)
-- Commits: `e8d718ea1`
+- Commits: `e8d718ea1` `cd9deab33`
 - Upstream change: none
 
 ## What

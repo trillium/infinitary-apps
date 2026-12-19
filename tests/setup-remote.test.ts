@@ -217,7 +217,11 @@ function runningCopy(t: Target): number {
   return Number(started.stdout.trim());
 }
 
-/** Whether pid is still a process running from the installed bundle's Contents/MacOS folder. */
+/**
+ * Whether the copy started from the installed bundle as pid is still alive. ps shows the command
+ * line it started with, which keeps naming Infinitary.app after the bundle moves to
+ * Infinitary.app.bak, and a pid reused by another program names something else.
+ */
 const runsFromInstalled = (t: Target, pid: number) =>
   spawnSync("ps", ["-o", "command=", "-p", String(pid)], { encoding: "utf8" }).stdout.includes(
     `${join(t.apps, "Infinitary.app", "Contents", "MacOS")}/`,
@@ -444,7 +448,8 @@ describe.skipIf(!onMac)("a target whose pgrep and pkill cannot get the process l
 
 // Intent (FORK-288, FORK-849): step 8 reports an app whose process is not there as not running.
 // The check never counts its own shell, whose script names the app's folder, as the app.
-describe.skipIf(!onMac)("an app whose process has not started", () => {
+// Its budget is sized to step 8's fixed wait, ten checks two seconds apart, not to load.
+describe.skipIf(!onMac)("an app whose process has not started", { timeout: 30_000 }, () => {
   it("is installed but not running, with exit 3", () => {
     const t = target();
     writeFileSync(t.settings, `${JSON.stringify({ path: ["/usr/bin", "/bin"] })}\n`);

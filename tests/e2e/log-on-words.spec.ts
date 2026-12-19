@@ -6,8 +6,11 @@ import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type LaunchedApp, launchApp } from "./launch";
+import { APP_CATALOG_PROMPT_MARKER } from "./mockProvider";
 import { opened, recordOpens } from "./openedAddresses";
 import { windowShot } from "./pictures";
+import { promptInput } from "./prompt";
+import { HOME_TURN_HELD_ASK, homeTurnHeld } from "./scenarios/homeTurnHeld";
 import { expectNoCard, showCard } from "./stack";
 import { seedRunLog } from "./transcriptFixtures";
 import { focusOn, pressKey } from "./windowKeys";
@@ -82,6 +85,7 @@ test("words open the log in the browser of the computer they came from, one pres
   const home = await launchApp({
     userDataDir: homeDir,
     withMockProvider: true,
+    scenarios: [homeTurnHeld],
     env: {
       INFINITARY_DEVICE_NAME: "Desk",
       INFINITARY_WEB_VIEW: "1",
@@ -106,6 +110,8 @@ test("words open the log in the browser of the computer they came from, one pres
   );
   await recordOpens(home);
   await recordOpens(studio);
+  let macBookLog: Page | undefined;
+  let deskLog: Page | undefined;
 
   await test.step("words typed on the MacBook open the log there, whose browser keeps its own link", async () => {
     await say(studio, "find a way to open your log for me", {
@@ -160,7 +166,7 @@ test("words open the log in the browser of the computer they came from, one pres
       from: "turn",
     });
     await expect.poll(() => opened(studio), { timeout: 60_000 }).toHaveLength(2);
-    await openIn("MacBook", (await opened(studio))[1] ?? "");
+    macBookLog = await openIn("MacBook", (await opened(studio))[1] ?? "");
     await answered(home, "open your log on the MacBook");
     expect(await opened(home)).toEqual([]);
     await expect.poll(() => links(home)).toEqual([{ name: "MacBook", read: true }]);
@@ -183,7 +189,7 @@ test("words open the log in the browser of the computer they came from, one pres
     await pressKey(press, "Enter");
     await expect.poll(() => opened(home), { timeout: 30_000 }).toHaveLength(1);
     expect(await opened(studio)).toHaveLength(2);
-    await openIn("Desk", (await opened(home))[0] ?? "");
+    deskLog = await openIn("Desk", (await opened(home))[0] ?? "");
     await expect
       .poll(() => links(home))
       .toEqual([
@@ -193,7 +199,7 @@ test("words open the log in the browser of the computer they came from, one pres
     await expectNoCard(home.page, CARD);
   });
 
-  await test.step("words that press the card's button open the log on the computer they were typed on, and leave the home's link", async () => {
+  await test.step("words that press the card's button, joining a turn begun at home, open the log on the computer they were typed on and leave the home's link", async () => {
     await say(studio, "put the log's button up again", { action: "open-log", value: {} });
     await answered(home, "put the log's button up again");
     const card = await home.page.evaluate(
@@ -201,6 +207,10 @@ test("words open the log in the browser of the computer they came from, one pres
       CARD,
     );
     if (!card) throw new Error("The log's card is not up");
+    const input = promptInput(home.page);
+    await input.fill(HOME_TURN_HELD_ASK);
+    await input.press("Enter");
+    await expect.poll(() => home.mockProvider?.heldThreadAnswers(), { timeout: 30_000 }).toBe(1);
     await say(studio, "press Open the log for me", {
       action: "card-press",
       value: {
@@ -210,14 +220,24 @@ test("words open the log in the browser of the computer they came from, one pres
       },
       from: "turn",
     });
+    await expect
+      .poll(async () => {
+        const turn = await home.page.evaluate(() => window.infinitary.conversation.lastTurn());
+        return [turn?.previous?.you, turn?.you].map((you) => you?.split(` ${APP_CATALOG_PROMPT_MARKER}`)[0]);
+      })
+      .toEqual([HOME_TURN_HELD_ASK, "press Open the log for me"]);
+    home.mockProvider?.releaseThreadAnswer();
     await expect.poll(() => opened(studio), { timeout: 60_000 }).toHaveLength(3);
     const address = (await opened(studio))[2] ?? "";
     await openIn("MacBook", address);
     await answered(home, "press Open the log for me");
     expect(await opened(home)).toHaveLength(1);
-    await expect
-      .poll(async () => (await links(home)).map((link) => link.name).sort())
-      .toEqual(["Desk", "MacBook"]);
+    // The link is the MacBook's: it ends that browser's earlier one, and the home's browser reads on.
+    if (!macBookLog || !deskLog) throw new Error("The earlier steps opened no log");
+    await macBookLog.reload();
+    await expect(macBookLog.locator("#log-message")).toHaveText(m.settingsLogPageNeedsLink());
+    await deskLog.reload();
+    await expect(deskLog.locator("#log-live")).toHaveAttribute("data-state", "on");
     expect(await told(home)).not.toContain(PASS.exec(address)?.[1] ?? address);
     await expectNoCard(studio.page, CARD);
   });

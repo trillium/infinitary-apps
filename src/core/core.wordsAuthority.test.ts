@@ -143,6 +143,23 @@ describe("the captain's words run the acts their click runs, driven through the 
     await core.dispatch("inf:settings:web-search:set", [first.id, first.allowed]);
   });
 
+  // Intent: FORK-737 part 2 - the captain's own press on a former click-only button leaves what it left before.
+  it("writes no Activity operation for the captain's own press of a button that words also run", async () => {
+    const rows = ((await core.dispatch("inf:settings:web-search:get", [])) as WebSearchView).rows;
+    const first = rows[0];
+    if (!first) throw new Error("The Web search list has no row");
+    const operations = () =>
+      core.services.tasks.list().filter((task) => task.kind === "operation").length;
+    const before = operations();
+    await core.dispatch("inf:settings:web-search:set", [first.id, !first.allowed], {
+      kind: "captain",
+    });
+    await core.dispatch("inf:settings:web-search:set", [first.id, first.allowed], {
+      kind: "captain",
+    });
+    expect(operations()).toBe(before);
+  });
+
   it("refuses a program's words for the switch of a program, whatever it ticked", async () => {
     const run = await change(["connector:zapier"], ["app", "danger"]);
     expect(await run("connector-pause", { args: ["zapier", true] }, "turn")).toContain(

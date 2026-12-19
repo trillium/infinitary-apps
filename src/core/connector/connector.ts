@@ -318,15 +318,18 @@ export class Connector {
    */
   tick(service: string, tick: ConnectorTick): boolean {
     if ("asks" in tick) return this.store.setAsking(service, tick.asks);
-    const held = this.store.ticked(service);
+    // A project limit replaces the lists rather than bringing the kept ticks back, so it is
+    // compared with what the program held, which with Allow everything on is every ability and consent.
+    const limit = "project" in tick;
+    const held = limit ? this.store.get(service) : this.store.ticked(service);
     const before = held && { abilities: [...held.abilities], grants: [...held.grants] };
-    const wasEverything = this.store.get(service)?.everything === true;
+    const wasEverything = !limit && this.store.get(service)?.everything === true;
     let done = true;
     // A refused grant throws before it changes anything, so it writes no line.
     if ("add" in tick) this.grant(service, tick);
     else if ("everything" in tick) done = this.setEverything(service, tick.everything);
     else done = this.store.tick(service, tick);
-    if (done) this.saidChange(service, before, wasEverything, !("project" in tick));
+    if (done) this.saidChange(service, before, wasEverything);
     return done;
   }
 
@@ -339,13 +342,11 @@ export class Connector {
     return this.store.get(service)?.state === "connected" && this.store.allowEverything(service);
   }
 
-  /** One Activity line for what a change did to a service's abilities, consents and Allow everything. */
+  /** Up to two Activity lines for what a change did to a service's abilities, consents and Allow everything. */
   private saidChange(
     service: string,
     before: { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined,
     wasEverything: boolean,
-    /** False for a project limit, which replaces the kept ticks rather than bringing them back. */
-    ticksBack: boolean,
   ): void {
     const after = this.store.ticked(service);
     const nowEverything = this.store.get(service)?.everything === true;
@@ -368,8 +369,7 @@ export class Connector {
       return;
     }
     // Taking a kept tick away while it is on also ends it, which is a change of its own.
-    if (wasEverything && !nowEverything && ticksBack)
-      say(said("feedConnectorEverythingOff", { service }));
+    if (wasEverything && !nowEverything) say(said("feedConnectorEverythingOff", { service }));
     if (gave.length > 0 && took.length > 0)
       say(said("feedConnectorGaveTook", { service, added: list(gave), removed: list(took) }));
     else if (gave.length > 0) say(said("feedConnectorGave", { service, names: list(gave) }));

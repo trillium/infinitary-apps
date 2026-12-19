@@ -172,7 +172,7 @@ Every program that connects under one name shares it, such as every client behin
 ### What changes a permission
 
 `Connector.tick` carries a tick in Settings, the command's `program allow` and `program clear`, and an admin's `allow_program`, and writes one Activity line naming the program and the permission, worded from the ticks the program held before and after (`saidChange`): `feedConnectorGave`, `feedConnectorTook` or `feedConnectorGaveTook` for ticks, `feedConnectorAllowedEverything` for the switch turned on and `feedConnectorEverythingOff` whenever it ends, beside the tick's own line when a tick ended it.
-A project limit writes its line too, since it takes consents away, and no `feedConnectorEverythingOff`, because it replaces the kept ticks with read and answer.
+A project limit writes its line too, compared with what the program held (every ability and consent while Allow everything is on), so it names all that the limit takes away and never says the kept ticks count again, because it replaces them with read and answer.
 The press card's two Allow buttons write theirs by their own host operation (`allowPress`, `allowEverything`), so do not pass through `Connector.tick`.
 The connect card's plain Allow, an edit of the file, Pause, Remove and the press-card switch write no such line.
 A change that changes nothing writes no line, and a refused one throws before it changes anything.

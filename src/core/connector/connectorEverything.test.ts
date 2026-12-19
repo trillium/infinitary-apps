@@ -114,13 +114,24 @@ describe("one Activity line for each change of an ability or a consent", () => {
     ]);
   });
 
-  it("writes the limit's line when a program is limited to one project, and does not say its own ticks count again", () => {
+  it("names everything a project limit takes from a program held through the switch, with no Gave line and no ending line", () => {
     const connector = open();
     connector.tick("duet", { everything: true });
     lines.length = 0;
     connector.tick("duet", { project: "repo-1" });
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toMatch(/^Gave duet: .*\. Took from it: .*Merge/);
-    expect(lines[0]).not.toContain("count again");
+    expect(lines[0]).toMatch(/^Took from duet: .*Merge/);
+    expect(lines[0]).toContain("Hand over a task's browser");
+    expect(lines[0]).not.toMatch(/Gave|count again/);
+  });
+
+  it("writes a Took line for a limit when the kept ticks are exactly read and answer", () => {
+    const connector = open();
+    connector.store.allow("duet", ["read", "answer"], []);
+    connector.tick("duet", { everything: true });
+    lines.length = 0;
+    connector.tick("duet", { project: "repo-1" });
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^Took from duet: .*Merge/);
   });
 });

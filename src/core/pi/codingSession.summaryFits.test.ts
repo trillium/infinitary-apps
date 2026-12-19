@@ -232,7 +232,9 @@ it("ends the conversation at the next message, with nothing sent, once the summa
   expect(tried?.requests.map((request) => request.summary)).toEqual([true, false]);
   expect(closings(tried?.events ?? [])).toEqual(["Aye."]);
   // The next message is the context limit at once: its conversation's summary cannot be written.
-  const next = await promptOnce(fm, `[fm-op] context (not the user)\n${rows(STEP)}`);
+  // It is far under a step: how near the window the steps stop moves with the weight of the seat's
+  // tools, and a message past the window is refused as that, before the failed summary is read.
+  const next = await promptOnce(fm, `[fm-op] context (not the user)\n${rows(1_000)}`);
   expect(next.requests).toEqual([]);
   expect(failures(next.events)).toEqual([
     expect.objectContaining({

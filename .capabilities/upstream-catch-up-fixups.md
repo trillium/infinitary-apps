@@ -52,3 +52,5 @@ c8823ea9c also keeps four merged files under the 1,800-line warning line. It cha
 Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change.
 
 Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.
+
+The fork's first mate tools weigh more than upstream's, so in codingSession.summaryFits.test.ts the message after a failed summary is 1,000 tokens, not a whole 10,000-token step, which no longer fits the window there. Keep the small message when upstream changes that test.

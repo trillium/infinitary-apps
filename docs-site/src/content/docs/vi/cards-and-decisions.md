@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -83,11 +83,14 @@ Chỉ vào một dự án, hoặc chuyển tới nó bằng Tab, để xem tóm 
 Bộ chuyển có ba phần, **Danh sách**, **Xếp chồng** và **Cuộc trò chuyện**, và làm sáng chế độ xem bạn đang thấy; ⌥⌘← và ⌥⌘→ hiện chế độ xem ở bên trái hoặc bên phải của nó.
 Khi không dùng tới, nó chỉ hiện chế độ xem bạn đang ở; hai phần còn lại hiện ra khi con trỏ hoặc bàn phím đến nó.
 Mỗi thẻ trở thành một hàng, theo cùng thứ tự với chồng thẻ, với loại thẻ, mã tác vụ, tiêu đề và thời điểm thẻ đến; một chấm xanh lam đánh dấu thẻ bạn chưa đọc, và một chấm cam đánh dấu thẻ có thủy thủ đang làm việc lúc này (thay cho chấm xanh lam trong khi tiêu đề vẫn sáng và in đậm).
+Khi các thẻ thuộc về hai dự án trở lên, các hàng của mỗi dự án nằm chung dưới tên dự án đó, dự án có thẻ gấp nhất đứng trước, và các thẻ không thuộc dự án nào nằm dưới **Không thuộc dự án nào**; ↑ và ↓ đi qua các hàng theo thứ tự hiển thị.
 Nhấn vào một hàng, hoặc di chuyển tới nó bằng ↑ và ↓ rồi nhấn Enter, để mở thẻ của hàng đó.
 Khi bạn trả lời hoặc đặt thẻ sang một bên, danh sách trở lại với thẻ tiếp theo được chọn; Esc hoặc **Danh sách** trong bộ chuyển quay về mà không trả lời.
 Khi con trỏ chuột nằm trên một hàng, hàng đó có **Đặt sang một bên**, và một ghi chú còn có dấu kiểm riêng của nó, để bạn xử lý mà không cần mở ra.
 Dấu trừ ở góc trên bên phải thanh tiêu đề của danh sách đặt mọi thẻ sang một bên cùng lúc, như ⌥⇧⌘M (Ctrl+Alt+Shift+M trên Linux và Windows), để dọn trống phần giữa cửa sổ.
 Các thẻ bạn đã đặt sang một bên được gấp lại ở cuối danh sách.
+Bên dưới danh sách và cuộc trò chuyện, một con số như “66 thẻ” nằm ở chỗ các số thứ tự thẻ, cạnh một con số như “4 mới” cho các thẻ bạn chưa đọc.
+Nhấn “4 mới”, hoặc ⌥⇧⌘] (Ctrl+Alt+Shift+] trên Linux và Windows), để mở thẻ đầu tiên trong số đó, rồi thẻ tiếp theo; để chỉ giữ con số, hãy tắt **Mở thẻ mới từ số thẻ mới** trong Cài đặt, Giao diện.
 Nhấn **Xếp chồng** để quay lại xem từng thẻ một; ứng dụng ghi nhớ lựa chọn của bạn.
 
 ## Cạnh nhau trên cửa sổ rộng {#side-by-side-on-a-wide-window}

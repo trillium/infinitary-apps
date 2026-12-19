@@ -7,6 +7,7 @@ import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkInvokeChannel } from "@shared/ipc";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID } from "@shared/providers";
 import type { PlacedSpec } from "@shared/work";
 import { checkMissingLogin } from "../accounts/loginMissing";
@@ -26,11 +27,13 @@ import { ForgeSignInStore } from "../forge";
 import { captureLoginPath, hostEnv } from "../hostEnv";
 import { PlanRefusals } from "../image/imageService";
 import { JobManager } from "../jobs/jobManager";
+import { OPENCODE_CONTROL_PROFILE } from "../opencode/session";
 import { Ticker } from "../orchestrator/ticker";
 import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { diskPausesAt } from "../placed/diskPauses";
+import { keptShellGroups, SHELL_GROUPS_FILE } from "../placed/shellGroups";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
@@ -108,6 +111,15 @@ export async function bindHere(
     if (!account && here.length > 0) throw new UseOnLeftOut();
     if (!account) throw new Error(m.accountsAntigravitySignedOut({ here: HERE.this }));
     return { backend: "antigravity", accountId: account.id };
+  }
+  if (binding.backend === "opencode") {
+    const on = ({ id, enabled }: { id: string; enabled: boolean }) =>
+      enabled && vault?.backendIdOf(id) === "opencode" && vault.connectedSync(id) !== false;
+    const here = vault?.list(OPENCODE_FREE_PROVIDER_ID).filter(on) ?? [];
+    const account = here.find(({ id }) => allowed(id));
+    if (!account && here.length > 0) throw new UseOnLeftOut();
+    if (!account) throw new Error(m.accountsOpenCodeNotOn({ here: HERE.this }));
+    return { backend: "opencode", accountId: account.id };
   }
   const provider =
     binding.backend === "claude"
@@ -236,6 +248,8 @@ function recordedWhenLoaded(
 
 export type Conversations = {
   host: SessionHost;
+  /** The shells' manager, whose groups the run keeps for the window app here (`SHELL_GROUPS_FILE`). */
+  jobs?: JobManager;
   /** This computer's task browsers, where it has a browser engine (docs/task-browser.md, "On another computer"). */
   browsers?: ComputerBrowsers;
   close: () => Promise<void>;
@@ -332,14 +346,21 @@ export async function startConversations(options: {
   copies.sweep();
   const tasks = options.tasks;
   let host: SessionHost | undefined;
+  // The crewmates' shell groups, kept where a window app here reads them
+  // to refuse a program a shell left running (docs/axi-commands.md, "The crew's programs");
+  // the run's own, which its yes door also reads, when it passes them.
+  const shellGroups =
+    options.shellGroups ??
+    keptShellGroups((task) => !tasks.state(task).closed, join(options.dataDir, SHELL_GROUPS_FILE));
+  tasks.onClosed = (task) => shellGroups.forgetClosed([task]);
   const jobs = new JobManager({
+    shellGroups,
     // Each job's row in its task's folder, so the next start can tell the
     // home of a job this run's end cuts off (`SessionHost`).
     rows: tasks.jobRowStore,
     onChange: () => host?.jobsChanged(),
     onExit: (exit) => host?.jobExit(exit),
     now: ticker.now,
-    ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
     // Below the UI on the home's own Mac, where its window draws the
     // character; on a separate Mac, at the run's own priority.
     belowUi: options.belowUi,
@@ -369,7 +390,7 @@ export async function startConversations(options: {
           workingCopy: (task) => tasks.folders(task).work,
           // A command that reached this computer keeps its shell waiting for its answer.
           answering: (shell) => jobs.answering(shell),
-          ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
+          shellGroups,
           tell,
           ask: options.ask,
           log: (line) => log(`browser: ${line}`),
@@ -405,6 +426,15 @@ export async function startConversations(options: {
         open: async (spec) => {
           const factory = (await options.accounts?.())?.antigravitySessions;
           if (!factory) throw new Error(noSignInHere(ANTIGRAVITY_PROVIDER_ID));
+          return factory.open(spec);
+        },
+      },
+      opencode: {
+        backend: "opencode",
+        controlProfile: OPENCODE_CONTROL_PROFILE,
+        open: async (spec) => {
+          const factory = (await options.accounts?.())?.opencodeSessions;
+          if (!factory) throw new Error(m.accountsOpenCodeNotOn({ here: HERE.this }));
           return factory.open(spec);
         },
       },
@@ -536,6 +566,7 @@ export async function startConversations(options: {
   const held = host;
   return {
     host: held,
+    jobs,
     ...(browsers ? { browsers } : {}),
     close: async () => {
       const closing = held.close();

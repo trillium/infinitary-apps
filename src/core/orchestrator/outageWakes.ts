@@ -103,10 +103,12 @@ export type OutageFacts =
       /** When a spent allowance returns, epoch ms (`no_headroom` only). */
       resetsAt?: number;
       /**
-       * The one model held for usage credits, while the plan serves the
-       * account's others (docs/quota.md, "A hold on one model").
+       * The one model held while the account's others serve
+       * (docs/quota.md, "A hold on one model").
        */
       model?: string;
+      /** `model` spent its free limit; absent, it needs usage credits. */
+      freeLimit?: true;
       /** The open tasks on the account, or on the held model, that wait. */
       tasks: WakeTask[];
       /**
@@ -290,7 +292,7 @@ export function heldModelOf(key: string): { accountId: string; model: string } |
 }
 
 export function providerCutOffWake(
-  account: { id: string; provider: string; model?: string },
+  account: { id: string; provider: string; model?: string; freeLimit?: true },
   cutOff: { class: CutOffClass; since: number; resetsAt?: number },
   tasks: readonly WakeTask[],
   /** Whether a task moves by itself to another account: named as moving, not waiting. */
@@ -307,6 +309,7 @@ export function providerCutOffWake(
         ? { resetsAt: cutOff.resetsAt }
         : {}),
       ...(account.model ? { model: account.model } : {}),
+      ...(account.freeLimit ? { freeLimit: true } : {}),
       tasks: tasks
         .filter((task) => !moves(task))
         .map((task) => ({ id: task.id, title: task.title })),
@@ -359,7 +362,12 @@ function tasksText(tasks: readonly WakeTask[]): string {
 
 type CutOffFacts = Extract<WakeFacts, { kind: "provider-cut-off" }>;
 
-export function cutOffOpening(facts: Pick<CutOffFacts, "class" | "provider" | "model">): string {
+export function cutOffOpening(
+  facts: Pick<CutOffFacts, "class" | "provider" | "model" | "freeLimit">,
+): string {
+  if (facts.model && facts.freeLimit)
+    // i18n-exempt: served to the first mate, never shown to a person
+    return `${facts.model} has spent its free limit on ${facts.provider}, so the crewmates on that model are paused while its other models serve`;
   return facts.model
     ? // i18n-exempt: served to the first mate, never shown to a person
       `${facts.provider} needs usage credits for ${facts.model}, and they are used up, so the crewmates on that model are paused while its other models serve`
@@ -401,13 +409,16 @@ function cutOffWayBack(facts: CutOffFacts, timeZone?: string): string {
     case "signed_out":
       return "until the captain signs in again";
     case "no_headroom":
-      if (facts.model)
-        // i18n-exempt: served to the first mate, never shown to a person
-        return `until a reading shows usage credits again or it resets${
+      if (facts.model) {
+        const at =
           facts.resetsAt !== undefined
             ? ` at ${formatServedLocalTime(facts.resetsAt, timeZone)}`
-            : ""
-        }`;
+            : "";
+        // i18n-exempt: served to the first mate, never shown to a person
+        if (facts.freeLimit) return `until that limit resets${at}`;
+        // i18n-exempt: served to the first mate, never shown to a person
+        return `until a reading shows usage credits again or it resets${at}`;
+      }
       return facts.resetsAt !== undefined
         ? `before it resets at ${formatServedLocalTime(facts.resetsAt, timeZone)}`
         : "before it resets";

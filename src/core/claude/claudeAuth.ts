@@ -938,7 +938,7 @@ export class ClaudeAuthBackend implements AccountBackend {
   ): Promise<void> {
     if (!this.renewalRecord) return;
     const client = await this.client().catch(() => undefined);
-    const version = client && client.state !== "missing" ? client.version : undefined;
+    const version = client && "version" in client ? client.version : undefined;
     const line: ClaudeRenewalLine = {
       at: new Date().toISOString(),
       account: account.accountId,
@@ -960,7 +960,7 @@ export class ClaudeAuthBackend implements AccountBackend {
    */
   async health(account: AccountRef): Promise<CredentialHealth> {
     const client = await this.client();
-    const version = client.state === "missing" ? undefined : client.version;
+    const version = "version" in client ? client.version : undefined;
     const { access, gateway } = await this.readAccess();
     // A token command set up for Claude Code is what the client signs in
     // with, ahead of any subscription in the store: the store is not read,

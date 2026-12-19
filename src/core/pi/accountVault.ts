@@ -62,7 +62,7 @@ import { AccountVaultCustom } from "./accountVaultCustom";
 import type { AccountVaultOptions } from "./accountVaultOptions";
 import { COPILOT_PROVIDER_ID, copilotMeterAuth } from "./copilotMeter";
 import { claudeLoginContext, MachineLogins } from "./machineLogins";
-import { ModelHoldBook } from "./modelHolds";
+import { ModelHoldBook, refusedHold } from "./modelHolds";
 import { modelLookup } from "./modelRuntime";
 import {
   activateAddedOneActive,
@@ -633,7 +633,7 @@ export class AccountVault {
       return;
     }
     if (cutOff.class === "no_headroom" && cutOff.model && cutOff.resetsAt !== undefined) {
-      this.modelHolds.hold(accountId, cutOff.model, { ...seen, resetsAt: cutOff.resetsAt });
+      this.modelHolds.hold(accountId, cutOff.model, refusedHold(cutOff.resetsAt, cutOff, seen));
       return;
     }
     // A cut-off with a looser way back never replaces a stricter one that

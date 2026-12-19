@@ -241,8 +241,10 @@ export type StackSlice = {
   /**
    * Applies a cards list: the owner's (the default), whose evidence settles
    * the window's seen intents, or the window's own drawn list again.
+   * `released` is a refused choice let go in the same write that draws its
+   * card again, so nothing that follows the stack sees the card gone between.
    */
-  applyCards: (cards: Card[], from?: "owner" | "window") => void;
+  applyCards: (cards: Card[], from?: "owner" | "window", released?: ChoiceIntent) => void;
   /**
    * The updates this window reported seen and the owner has not shown seen
    * yet (INF-4541, the intent table's `seen`): drawn read at once, so "N new"
@@ -260,6 +262,20 @@ export type StackSlice = {
   }) => SeenIntent | undefined;
   /** The owner did not take a sighting: its card reads as the owner says again. */
   unseeUpdate: (intent: SeenIntent) => void;
+  /**
+   * The choices and note presses this window sent whose cards the owner
+   * still lists (the intent table's `choose` and `close`): their cards are
+   * drawn gone at once, so the next card is up while the answer comes
+   * (docs/card-threads.md, "A choice leaves at once"). Window memory only.
+   */
+  choiceIntents: ChoiceIntent[];
+  /** The window sends a choice or a note's press on a drawn card, which leaves at once. */
+  leaveForChoice: (cardId: string, kind: ChoiceIntent["kind"]) => ChoiceIntent | undefined;
+  /**
+   * A choice's answer came. Accepted, its card stays gone until the owner's
+   * list says how it stands; refused, the owner's last list draws it again.
+   */
+  settleChoice: (intent: ChoiceIntent, accepted: boolean) => void;
   /** The captain dragged a card's edge; null returns it to the width the host decided. */
   dragCard: (cardId: string, width: number | null) => void;
   /** Holds back, or lets back, the cards the project focus names as it moves (docs/project-focus.md). */
@@ -281,8 +297,11 @@ export type StackSlice = {
   /** The pager's arrows, going round past either end (INF-4541). */
   prevCard: () => void;
   nextCard: () => void;
-  /** "N new": shows the first new card in the pager's order besides the shown one (INF-4541). */
-  showNewCard: (visibleId?: string) => void;
+  /**
+   * "N new": shows the first new card in the pager's order besides the shown
+   * one (INF-4541), or, given null, among them all (`newCountFrom`).
+   */
+  showNewCard: (visibleId?: string | null) => void;
   /** What "N new" remembers of the cards still new (`newCardIndex`). Window memory only. */
   newPass: NewPass;
   /** The shown entry's body drew at rest, so "N new" never comes back to it (`newCardIndex`). */
@@ -291,6 +310,14 @@ export type StackSlice = {
 
 /** A seen intent of the shared intent table (`src/shared/intents.ts`). */
 export type SeenIntent = Extract<CardIntent, { kind: "seen" }>;
+
+/** A choice or a note's press of the shared intent table, which takes its card off the stack. */
+export type ChoiceIntent = {
+  kind: "choose" | "close";
+  card: string;
+  lifecycle?: string | undefined;
+  offer?: string | undefined;
+};
 
 /**
  * One arrow step `dir` from the shown entry, going round past either end
@@ -628,6 +655,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       }),
     goingAsideCardIds: [],
     seenIntents: [],
+    choiceIntents: [],
     ownedCards: [],
     newPass: NO_NEW_PASS,
     noteNewDrawn: (entry) =>
@@ -659,6 +687,25 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => ({ seenIntents: s.seenIntents.filter((entry) => entry !== intent) }));
       // The drawn list shows it read: the owner's last list says how it stands.
       get().applyCards(get().ownedCards);
+    },
+    leaveForChoice: (cardId, kind) => {
+      const shown = get().cards.find((card) => card.id === cardId);
+      if (!shown) return undefined;
+      const intent: ChoiceIntent = {
+        kind,
+        card: cardId,
+        lifecycle: shown.lifecycleId,
+        offer: shown.offerId,
+      };
+      set((s) => ({ choiceIntents: [...s.choiceIntents, intent] }));
+      get().applyCards(get().cards, "window");
+      return intent;
+    },
+    settleChoice: (intent, accepted) => {
+      if (!get().choiceIntents.includes(intent)) return;
+      if (accepted)
+        set((s) => ({ choiceIntents: s.choiceIntents.filter((entry) => entry !== intent) }));
+      else get().applyCards(get().ownedCards, "owner", intent);
     },
     openRecord: (taskId, from, view) =>
       set((s) =>
@@ -880,8 +927,13 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       }));
       return true;
     },
-    applyCards: (listed, from = "owner") => {
-      retainCardReadingPlaces(new Set(listed.map((card) => card.id)));
+    applyCards: (listed, from = "owner", released) => {
+      retainCardReadingPlaces(
+        new Set([
+          ...listed.map((card) => card.id),
+          ...get().choiceIntents.map((intent) => intent.card),
+        ]),
+      );
       let noticed = 0;
       set((s) => {
         // Only the owner's own list settles a sighting; the window's drawn one already shows it read.
@@ -889,17 +941,27 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           from === "owner"
             ? s.seenIntents.filter((intent) => cardEvidence(intent, listed) === "lacks")
             : s.seenIntents;
+        // A choice's card stays gone while the owner still lists the offer it was sent on.
+        const choiceIntents = s.choiceIntents.filter(
+          (intent) =>
+            intent !== released && (from !== "owner" || cardEvidence(intent, listed) === "lacks"),
+        );
         const ownedCards = from === "owner" ? listed : s.ownedCards;
-        const owned = foldCards(listed, seenIntents);
+        const owned = foldCards(listed, [...seenIntents, ...choiceIntents]);
         const { cards, going } = withGoingAside(owned, s.goingAsideCardIds);
         const reconciled = reconcileStack(s, cards, holdOf(s), typingInShownCard());
         noticed = reconciled.noticed;
-        const present = new Set(cards.map((card) => card.id));
+        // A card whose choice is on its way keeps its picks, words and pending press for a refusal.
+        const present = new Set([
+          ...cards.map((card) => card.id),
+          ...choiceIntents.map((intent) => intent.card),
+        ]);
         return {
           cards,
           ...reconciled.state,
           ...(going.length === s.goingAsideCardIds.length ? {} : { goingAsideCardIds: going }),
           ...(seenIntents.length === s.seenIntents.length ? {} : { seenIntents }),
+          ...(choiceIntents.length === s.choiceIntents.length ? {} : { choiceIntents }),
           ownedCards,
           pendingCardActions: Object.fromEntries(
             Object.entries(s.pendingCardActions).filter(([id]) => present.has(id)),
@@ -1009,12 +1071,18 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       set((s) => {
         const shown = stackOf(s);
         const visible = shown.findIndex((entry) => entry.id === visibleId);
-        const at = visible >= 0 ? visible : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
+        const at =
+          visibleId === null
+            ? -1
+            : visible >= 0
+              ? visible
+              : Math.min(Math.max(0, s.cardIndex), shown.length - 1);
         const cardIndex = newCardIndex(shown, at, s.unreadCardIds, s.newPass);
         const entry = shown[cardIndex];
         if (!entry) return {};
         const leaving = conversationShown(s);
         if (leaving) forgetConversationVisit();
+        const resting = listRests(s);
         return {
           cardIndex,
           unreadCardIds: withoutShown(s, cardIndex),
@@ -1022,6 +1090,15 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           // The new card shows in front, so the conversation it stood behind closes.
           ...(leaving
             ? { conversation: null, listOpen: true, viewMove: moveTo(s, "stack", "slide") }
+            : {}),
+          // In front of the resting list it opens as a pressed row does (`openListRow`).
+          ...(resting
+            ? {
+                listOpen: true,
+                cardFocusRequest: s.cardFocusRequest + 1,
+                cardFocusTarget: entry.id,
+                cardFocusPresses: pressesSoFar(),
+              }
             : {}),
         };
       }),

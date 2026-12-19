@@ -1,6 +1,6 @@
 # Dev observe
 
-Development observability for Infinitary, in development and alpha builds.
+Development observability for Infinitary, in development, alpha and fork builds.
 The captain uses this to watch every agent session live: transcript, token usage, and enough structure to see how the orchestrator loop is working, what went wrong, and where to optimize.
 
 This document is the information architecture.
@@ -17,18 +17,19 @@ Observe is the missing pane: a structured view over the session logs the app alr
 
 ## Hard gate
 
-Observe is impossible to ship as a user-facing feature of a stable release.
+Observe is not part of a user-facing upstream stable release.
 
 Enabled when any of:
 
 - Electron `app.isPackaged === false` (source / `electron-vite` / unpackaged e2e),
-- the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"), or
+- the running build is an alpha (captain, 2026-10-09: "i'd like to enable the "observe" tab in alpha builds"),
+- the running build is a fork build, `X.Y.Z+YYYYMMDD.HHMM` or one of the other names in `docs/alpha.md`, "Fork versions" (`isForkVersion`; FORK-732's conversation_gate answer, so the captain reads the fork's own first mate through Settings, Observe and the web view's log page, `docs/web-view.md`), or
 - `INFINITARY_DEV_OBSERVE=1` (explicit local override, including a packaged stable build you are debugging on this machine).
 
 One predicate decides it, `isObserveEnabled` (`src/core/observe/gate.ts`).
-It reads the running build's own version, never the update channel it follows: a packaged build is an alpha only when the logical version it reports is exactly `X.Y.Z-alpha.N` (`isAlphaVersion`), and any other version, malformed or unknown included, counts as stable.
-Never a Settings toggle, never a persisted flag, never a default-on stable path.
-A user who never sets the env var and runs a notarized stable build must not see the tab, must not get the IPC, and must not leak transcripts off-box.
+It reads the running build's own version, never the update channel it follows: a packaged build is an alpha only when the logical version it reports is exactly `X.Y.Z-alpha.N` (`isAlphaVersion`), a fork build only when `isForkVersion` says so, and any other version, malformed or unknown included, counts as an upstream stable.
+Never a Settings toggle, never a persisted flag, never a default-on path in an upstream stable.
+A user who never sets the env var and runs a notarized upstream stable build must not see the tab, must not get the IPC, and must not leak transcripts off-box.
 `tests/e2e/observe-gate.spec.ts` holds both sides through emulated installed builds: an alpha offers the tab and answers its reads, and a stable build offers no tab and refuses them.
 
 The offline transcript tools (`docs/corpus-export.md`, `docs/replay-harness.md`, `docs/supervision-extractor.md`, `docs/kind-classifier.md`) reuse only the gate's development half, `isDevObserveEnabled`: an unpackaged build, or `INFINITARY_DEV_OBSERVE=1`.
@@ -84,7 +85,8 @@ Two panes, one job.
 
 ```
 ┌ Observe ────────────────────────────────────────────────────┐
-│ Development and alpha builds only. Transcripts stay local.  │
+│ Development, alpha and fork builds only. Transcripts stay   │
+│ local.                                                      │
 ├──────────────────────┬──────────────────────────────────────┤
 │ MAIN                 │ First mate  [main] [streaming]       │
 │  [main] ● streaming  │ The first mate you talk to. Captain  │
@@ -289,7 +291,7 @@ Motion is a status dot, not a spinner on every row.
 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
-- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, or `INFINITARY_DEV_OBSERVE=1`, never a user-facing setting.
+- Observe (Settings → Observe) is gated on `app.isPackaged === false`, an alpha version, a fork build, or `INFINITARY_DEV_OBSERVE=1`, never a user-facing setting.
   It reads existing session JSONL + `usage_events`; see `docs/dev-observe.md`.
   It groups Main, Crew, Review and personal panel MOUNTS (not sessions).
   The retired supervision session is neither listed nor selectable; its historical files and deterministic outcome ledger are untouched.

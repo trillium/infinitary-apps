@@ -67,6 +67,8 @@ export const BUILD_SCRIPTS_THAT_SHIP_NOTHING: Readonly<Record<string, string>> =
   "scripts/prepare-local-codesign.mjs": "it prepares this computer's local signing, never the release's",
   "scripts/phone-android.ts":
     "the message compiler imports it only to write the Android app's files, which the desktop build never packages",
+  "scripts/english-only.ts":
+    "the message compiler imports it only for its check, which the build's --compiled run never makes",
   "scripts/release-notes.ts":
     "the build's catalog is a development one; a release packages the notes job's catalog",
 };

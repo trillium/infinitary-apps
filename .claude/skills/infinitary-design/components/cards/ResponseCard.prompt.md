@@ -69,10 +69,9 @@ Every live note carries one host footer button at the bottom right, the card's o
 It reads Done when the click will close the task, on the answer note of an active answer task: Done closes its task as answered, and the task record offers the same Done after the note is put away.
 It reads Got it otherwise, on a note on an open or finished task, a note with no task and an app notice with no buttons: Got it closes the note, its record keeps it, and an open task's crewmate hears it was read.
 The phone draws the same button in the pinned row under the hairline.
-Card actions acknowledge before the next paint: while the host accepts a request, the selected Button is pending and the entire action row is disabled.
-Embedded body actions use the same request guard.
-Acceptance closes the card before background work settles; the durable feed carries the outcome, including refusal reasons.
-A close is a receipt for the choice, not proof of success.
+A footer choice that opens nothing in this window leaves the stack as it is sent, and the next card comes up at once; a refused or failed choice brings its card back to the front with the reason as its alert and its answers kept (`docs/card-threads.md`, "A choice leaves at once").
+A choice that opens something in this window, and an embedded body action, acknowledge before the next paint instead: while the host accepts the request, the selected Button is pending and the entire action row is disabled.
+A leave is a receipt for the choice, not proof of success: work that goes on after the host accepts it reports its outcome in the durable feed.
 See `../core/Button.prompt.md` for pending and inline request-error treatment.
 A decision's footer reads left to right: the other choices (secondary; a destructive one such as Discard in `danger`), and the emitter's one default (primary) - the only primary on the card, unless the default is itself destructive, in which case danger wins.
 The footer draws the default at the right edge whatever order a card lists its actions in, so a card the app writes itself, such as the stall card's Back to backlog, Discard and Nudge, reads the same as an agent's.

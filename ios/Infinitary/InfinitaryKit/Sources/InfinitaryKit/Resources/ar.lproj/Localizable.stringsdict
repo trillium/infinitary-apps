@@ -3459,6 +3459,30 @@
       <string>%1$ld قيد العمل</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>one</key>
+      <string>في الانتظار: حتى %2$@، بعد يوم واحد لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>two</key>
+      <string>في الانتظار: حتى %2$@، بعد يومين لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>few</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld أيام لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>many</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>other</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3481,6 +3505,30 @@
       <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
       <key>other</key>
       <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>one</key>
+      <string>في الانتظار: حتى %2$@، بعد يوم واحد لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>two</key>
+      <string>في الانتظار: حتى %2$@، بعد يومين لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>few</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld أيام لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>many</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>other</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -4609,6 +4657,22 @@
       <string>في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل %1$ld دقيقة.</string>
       <key>other</key>
       <string>في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل %1$ld دقيقة.</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

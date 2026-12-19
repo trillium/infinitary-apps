@@ -77,6 +77,7 @@ export function modelChoiceOf(
     ...(reviewer ? { reviewer: reviewer.outcome } : {}),
     ...(dropped.length > 0 ? { dropped } : {}),
     ...(facts.unplaced !== undefined ? { unplaced: facts.unplaced } : {}),
+    ...(facts.selection.ruledOut?.length ? { ruledOut: facts.selection.ruledOut } : {}),
   };
 }
 

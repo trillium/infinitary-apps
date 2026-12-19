@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ Bạn quản lý chúng trong Cài đặt, ở mục **Trí tuệ**, trong danh 
 ## Thêm một gói đăng ký {#add-a-subscription}
 
 1. Mở Cài đặt và chọn **Trí tuệ**.
-2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter hoặc Amazon Bedrock.
+2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter hoặc Amazon Bedrock.
 3. Đăng nhập theo cách nhà cung cấp yêu cầu.
    Một số nhà cung cấp mở trình duyệt của bạn, một số hiển thị một mã để nhập trên trang của họ, và một số nhận một khóa bạn dán vào.
 4. Khi đăng nhập xong, tài khoản mới xuất hiện trong danh sách.
@@ -138,6 +142,17 @@ Nếu bạn đã kết nối nhiều hơn một tài khoản Antigravity trên m
 Infinitary hỏi Antigravity xem gói của bạn cung cấp những mô hình Gemini nào khi khởi động, vài giờ một lần và khi bạn mở **Trí tuệ** trong Cài đặt, mà không gửi tin nhắn nào, nên mô hình Google thêm vào gói của bạn sẽ tự xuất hiện.
 Các mô hình Orchestrator của Antigravity không được đưa vào vì chúng chỉ hoạt động bên trong Antigravity.
 Hạn mức của nó được đọc mỗi năm phút khi đội của bạn làm việc trên đó, và khi bạn mở **Trí tuệ** hoặc nhấn **Làm mới**.
+
+## Các mô hình miễn phí của OpenCode {#opencodes-free-models}
+
+Các mô hình miễn phí của OpenCode không cần đăng nhập.
+Infinitary chạy chương trình OpenCode bạn đã cài, phiên bản 2.5.1 trở lên, và không kèm theo cũng không tải chương trình đó.
+Trong **Thêm tài khoản**, chọn **OpenCode free models**.
+Thủy thủ có thể làm việc trên các mô hình miễn phí mà nhà cung cấp không dùng lời nhắn của bạn để huấn luyện.
+Các mô hình đó bắt đầu ở Đơn giản.
+Thuyền phó không ngồi trên chúng.
+Khi chưa cài OpenCode, chip bị làm mờ và liên kết bên cạnh mở [trang cài đặt của OpenCode](https://opencode.ai/download).
+Máy tính chạy công việc có thể dùng chương trình OpenCode được cài ở đó, sau khi cả hai máy được cập nhật.
 
 ## Xem hạn mức gói của bạn {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Một lần kiểm tra không gửi yêu cầu nào, nên không dùng chút h�
 Amazon Bedrock và các kết nối API tùy chỉnh không được kiểm tra theo cách này.
 Để kiểm tra một tài khoản ngay lập tức, mở menu **⋯** của tài khoản và chọn **Kiểm tra mô hình mới**.
 Việc này không dùng hạn mức, và sau đó hàng sẽ ghi **Vừa kiểm tra xong** hoặc lý do lần kiểm tra không chạy được.
+
+## Dùng khi cho một mô hình {#use-when-on-a-model}
+
+Mỗi mô hình trong **Mô hình** có một dòng **Dùng khi** trong bảng của nó, mở ra từ nút của nó.
+Dòng này đặt lúc nào định tuyến được giao việc cho mô hình đó: **Giờ và ngày**, **Tác tử cùng lúc** và **Không có ai ở đây**.
+**Tác tử cùng lúc** đếm mọi thủy thủ và lượt rà soát đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
+Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
+Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
+**Vì sao chọn mô hình này** trong hồ sơ của chính tác vụ cũng liệt kê từng mô hình mà một quy tắc đã bỏ qua.
+Một tác vụ đang chạy trên một mô hình sẽ chuyển sang mô hình khác ở lượt kế tiếp khi **Giờ và ngày** hoặc **Không có ai ở đây** của mô hình đó không còn thỏa; **Số tác nhân cùng lúc** đã đầy không bao giờ chuyển một tác vụ đang chạy.
+Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.
+Khi không còn mô hình nào, tác vụ chờ và nói chờ đến lúc nào.
+Phần hạn mức cần giữ lại vẫn nằm ở tài khoản, trong **Dùng khi** ở dòng của nó.
 
 ## Khi một hạn mức hết {#when-an-allowance-runs-out}
 

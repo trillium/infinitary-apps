@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ANTIGRAVITY_PROVIDER_ID } from "./antigravity";
+import { OPENCODE_FREE_PROVIDER_ID } from "./opencode";
 import {
   BEDROCK_PROVIDER_ID,
   backendForProvider,
@@ -24,6 +25,7 @@ describe("PROVIDER_CATALOG", () => {
       "github-copilot",
       "opencode-go",
       ANTIGRAVITY_PROVIDER_ID,
+      OPENCODE_FREE_PROVIDER_ID,
       "openrouter",
       BEDROCK_PROVIDER_ID,
     ]);
@@ -36,6 +38,7 @@ describe("PROVIDER_CATALOG", () => {
       "Copilot",
       "OpenCode Go",
       "Antigravity",
+      "OpenCode free models",
       "OpenRouter",
       "Amazon Bedrock",
     ]);
@@ -51,10 +54,11 @@ describe("PROVIDER_CATALOG", () => {
     expect(isOfferedProvider("openrouter")).toBe(true);
   });
 
-  it("serves every subscription through Pi, Claude and Antigravity the exceptions (captain, 2026-09-24, 2026-11-11)", () => {
+  it("serves every subscription through Pi, with Claude, Antigravity and OpenCode free models the exceptions (approved OpenCode plan)", () => {
     expect(PROVIDER_CATALOG.filter((entry) => entry.backend !== "pi").map((e) => e.id)).toEqual([
       CLAUDE_PROVIDER_ID,
       ANTIGRAVITY_PROVIDER_ID,
+      OPENCODE_FREE_PROVIDER_ID,
     ]);
     // Cursor left: not offered, and a stored account for it is
     // retired rather than read as a Pi provider. Kimi Code and Copilot came back (INF-560).
@@ -75,6 +79,8 @@ describe("PROVIDER_CATALOG", () => {
     expect(backendForProvider("openai-codex")).toBe("pi");
     expect(backendForProvider("openrouter")).toBe("pi");
     expect(backendForProvider(CLAUDE_PROVIDER_ID)).toBe("claude");
+    expect(backendForProvider(OPENCODE_FREE_PROVIDER_ID)).toBe("opencode");
+    expect(isPiProvider(OPENCODE_FREE_PROVIDER_ID)).toBe(false);
     expect(isPiProvider("openai-codex")).toBe(true);
     expect(isPiProvider(CLAUDE_PROVIDER_ID)).toBe(false);
     // An unknown id defaults to Pi but is not offered anywhere.
@@ -101,12 +107,15 @@ describe("PROVIDER_CATALOG", () => {
     expect(githubEnterpriseHost("company")).toBeNull();
   });
 
-  // Intent: INF-11256's approved plan - Antigravity runs crewmates only.
-  it("lets every offered provider run the crew, and every one but Antigravity the Firstmate, Claude (W1) included", () => {
+  // Intent: INF-11256's approved plan - Antigravity runs crewmates only; OpenCode's free models have no first-mate seat.
+  it("lets every offered provider run the crew, and every one but Antigravity and OpenCode's free models the Firstmate, Claude (W1) included", () => {
     for (const entry of PROVIDER_CATALOG) {
-      expect(providerServesRole(entry.id, "firstmate")).toBe(entry.id !== ANTIGRAVITY_PROVIDER_ID);
+      expect(providerServesRole(entry.id, "firstmate")).toBe(
+        entry.id !== ANTIGRAVITY_PROVIDER_ID && entry.id !== OPENCODE_FREE_PROVIDER_ID,
+      );
       expect(providerServesRole(entry.id, "crewmate")).toBe(true);
     }
+    expect(providerServesRole(OPENCODE_FREE_PROVIDER_ID, "firstmate")).toBe(false);
     expect(providerServesRole(CLAUDE_PROVIDER_ID, "firstmate")).toBe(true);
     expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "firstmate")).toBe(false);
     expect(providerServesRole(ANTIGRAVITY_PROVIDER_ID, "crewmate")).toBe(true);

@@ -12,8 +12,11 @@ import {
   washStrengthSchema,
 } from "./preferences";
 import {
+  buildContentsValue,
+  choiceLeavesAtOnceValue,
   crewGroupingValue,
   crewModelNamesValue,
+  newOpensCardsValue,
   sideBySideValue,
   sizeValue,
   taskKeyNamesValue,
@@ -81,6 +84,48 @@ export const appearanceLines = {
     toRequest: (v, current) => [{ ...(current as Appearance), sideBySideViews: v.on }],
     readValue: sideBySideValue,
     done: (v) => `side-by-side views ${v.on ? "on" : "off"}`,
+  },
+  "new-opens-cards": {
+    fields: ["newOpensCards"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Open new cards from the new count, when asked: on (the default) makes "N new" beside the count of cards, under the conversation and the resting card list, a button that opens the first new card and then the next; off leaves it a plain count there. It changes only that press in this window, never any card.',
+    toRequest: (v, current) => [{ ...(current as Appearance), newOpensCards: v.on }],
+    readValue: newOpensCardsValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `new count ${v.on ? "opens new cards" : "only counts"}`,
+  },
+  "choice-leaves-at-once": {
+    fields: ["choiceLeavesAtOnce"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Move to the next card as soon as you choose, when asked: on (the default) takes a card away the moment a choice on it is pressed, so the next card comes up while the choice is sent, and brings it back with the reason if the choice fails; off keeps the card up, reading Working..., until the choice is answered. It changes only how this window shows a press, never what a choice does.",
+    toRequest: (v, current) => [{ ...(current as Appearance), choiceLeavesAtOnce: v.on }],
+    readValue: choiceLeavesAtOnceValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
+  },
+  "build-contents": {
+    fields: ["buildContents"],
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "The list of what this build adds, when asked: on (the default) lists under Version in Settings, General each change the installed build adds to Infinitary's own version, with the day it landed; off hides the list and keeps the switch. A build that carries no list shows neither.",
+    toRequest: (v, current) => [{ ...(current as Appearance), buildContents: v.on }],
+    readValue: buildContentsValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `what's in this build ${v.on ? "listed" : "hidden"} in Settings`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

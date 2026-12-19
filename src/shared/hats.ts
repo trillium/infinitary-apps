@@ -7,7 +7,7 @@ import { z } from "zod";
  * `cursorless.*` settings in its `package.json`).
  *
  * The renderer places hats with Cursorless's own allocator (vendored in
- * `src/renderer/src/hats/engine`), which takes the style map built here. A hat
+ * `src/renderer/src/cursorless`), which takes the style map built here. A hat
  * is a colour and a shape drawn over one character of a word. The default
  * colour is grey, always on at penalty 0, and the default shape is a plain
  * block, so the cheapest hat is a plain grey one. Every other colour and shape

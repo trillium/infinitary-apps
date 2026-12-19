@@ -1605,12 +1605,16 @@ test("a connection from the connection file here is used on a computer, and a ne
   try {
     writeFileSync(path, reading(api.baseUrl));
     // The picker is the system's own sheet, answered in the main process.
-    await app.app.evaluate(({ dialog }, answer) => {
-      dialog.showOpenDialog = (async () => ({
-        canceled: false,
-        filePaths: [answer],
-      })) as unknown as typeof dialog.showOpenDialog;
-    }, path);
+    // Installing the same answer twice changes nothing, so `readInMain` may ask
+    // again when a busy main process loses the first reply.
+    await readInMain(() =>
+      app.app.evaluate(({ dialog }, answer) => {
+        dialog.showOpenDialog = (async () => ({
+          canceled: false,
+          filePaths: [answer],
+        })) as unknown as typeof dialog.showOpenDialog;
+      }, path),
+    );
     await openIntelligence(page);
     const file = customApiFile(page);
     await file.choose.click();

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-four-landed-commits",
+      "reason": "Names four landed fork commits in the .capabilities ledger (card pages gathered onto one page, command search focusing a project by name, each model's Use when rule, and a card body laid out as a pannable canvas) so the fork's ledger checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

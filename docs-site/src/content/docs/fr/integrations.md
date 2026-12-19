@@ -25,9 +25,11 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "52cf9f08909dbc6c"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -347,7 +349,8 @@ Voir [Automatisation](/fr/automation/#when-it-runs).
 
 Le cadre **Commande Infinitary** est destiné aux programmes que vous exécutez sur cet ordinateur, et à vos propres agents d’IA.
 Avec une seule commande, ils peuvent lire vos cartes et vos tâches et agir dessus, et parler à votre second en votre nom.
-Un équipier ne la reçoit jamais.
+Les programmes d’un équipier ne la reçoivent qu’une fois que vous activez **Laisser l’équipage l’exécuter** dans le même cadre, qui reste désactivé jusqu’à ce que vous le fassiez.
+Un programme qu’un équipier lance, comme une étape d’installation, peut alors lire, suivre et laisser des notes, et n’appuie jamais sur une carte, ne répond jamais et ne parle jamais à votre second en votre nom.
 
 Elle est désactivée jusqu’à ce que vous l’activiez.
 Une fois activée, le cadre affiche la ligne à exécuter, avec **Copier**, et **La lier** propose un nom plus court quand c’est possible.
@@ -355,30 +358,61 @@ La première fois que vous l’activez, elle active aussi une automatisation, **
 Une note est une information, jamais une instruction.
 
 Désactivez-la, et la commande répond par un refus tandis que les notes enregistrées restent.
-**Supprimer les notes de la boîte de réception Infinitary**, sous **Données**, supprime les notes et la désactive.
+**Supprimer les notes de la boîte de réception Infinitary**, sous **Données**, supprime les notes et la désactive, ainsi que **Laisser l’équipage l’exécuter**.
 
 ### Connecter un programme comme service {#connect-a-program-as-a-service}
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
 Son premier appel affiche une carte qui demande s'il est autorisé.
-La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches et voir quelle carte chaque écran affiche, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
+La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
 Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas maintenant** le garde refusé jusqu'à ce que tu le retires.
 
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
 Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
-Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton que seule ta fenêtre presse.
-Sous **Services connectés**, dans le même cadre, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
+Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton qui demande ta présence.
+Dès qu’un programme est connecté, **Services connectés** est le premier cadre de la page. Là, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
-Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic, et les approbations de Secrets restent dans la fenêtre quoi que tu coches.
+Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
+Infinitary te demande aussi sur une carte quand un bouton est refusé à un programme : **Autoriser ce type** ajoute les consentements manquants, **Tout autoriser** laisse le programme appuyer sur chaque bouton, maintenant et plus tard, Fusionner et les dépenses compris, et **Pas maintenant** ne change rien et ne redemande pas pour ce bouton. Le programme appuie de nouveau une fois que tu l'as autorisé.
+Chaque programme a un interrupteur, **Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit**, dans Réglages, Intégrations. Il est activé jusqu'à ce que tu le désactives ; désactivé, un bouton refusé ne demande rien et reste là pour ton propre clic.
+Chaque programme a aussi un interrupteur **Tout autoriser**. Activé, chaque capacité et chaque consentement compte comme autorisé, y compris les types ajoutés plus tard, et les cases isolées apparaissent couvertes ; désactivé, vos propres cases comptent de nouveau comme vous les avez laissées. Chaque changement que vous ou un programme administrateur faites à une capacité, un consentement ou l’interrupteur laisse une ligne dans Activité, avec le nom du programme et ce qui a changé.
+Chaque type de bouton a le sien, d'une fusion à une approbation de Secrets, si bien qu'un programme dont toutes les cases sont cochées presse les boutons que tu presses.
+**Autoriser ou refuser d'autres programmes et choisir ce que chacun peut faire** fait d'un programme un administrateur : il laisse entrer d'autres programmes sans carte, choisit ce que chacun peut faire et peut en faire un autre administrateur.
+Un programme auquel tu as répondu **Pas maintenant**, ou que tu as limité à un projet, reste comme tu l'as laissé.
+Une approbation de Secrets qu'un programme autorise demande toujours la confirmation du système sur ton ordinateur.
+Un bouton qui prend ce que tu saisis ou coches dans les champs Secrets d'Infinitary, ou un mot de passe d'administrateur, reste à toi quoi que tu coches.
+
+Toi, ou un agent que tu lances toi-même, pouvez faire la même chose depuis un terminal : `infinitary-axi program` liste les programmes, `infinitary-axi program allow <name> <ability or consent>` en laisse entrer un ou lui en donne plus, et `infinitary-axi program clear` en retire.
+Les cases cochées sont gardées dans `connector/connector.json`, dans le dossier de données d'Infinitary, et une modification écrite là vaut dès le prochain appel du programme.
+Les programmes qui se connectent sous le même nom partagent ses cases, alors donne à chaque programme un nom à lui.
 
 Un programme autorisé à voir tes écrans lit quelle carte chaque fenêtre, iPhone et iPad affiche au premier plan, avec ses choix, et peut mettre une carte ouverte au premier plan de l'un d'eux.
+Il peut aussi demander les écrans d'un ordinateur ou d'un téléphone par son nom et, s'il peut lire les cartes, la carte entière au premier plan, en une seule demande.
+Il peut aussi agrandir ou réduire tout ce que montre la fenêtre d'Infinitary sur l'un de tes ordinateurs, y compris les mots des cartes, comme le fait **Taille** dans Réglages, Apparence, pour que tu puisses lui dire que les mots sont trop petits pour être lus.
+Il nomme l'ordinateur et demande 80, 90, 100, 110, 125 ou 150 %, ou un cran plus grand ou plus petit.
+**Let programs zoom your windows**, dans **Services connectés**, empêche tout programme de le faire ; il est activé jusqu'à ce que tu le désactives.
+Un iPhone ou un iPad garde sa propre Taille du texte, donc aucun programme n'en change la taille.
 Quand un programme presse un choix sur une carte qu'un écran affiche, ce bouton y apparaît pressé avant que la carte parte, et les autres boutons de la carte attendent.
+Un programme autorisé à exécuter les commandes d'Infinitary exécute n'importe quelle commande de la recherche de commandes sur un écran qu'il nomme, comme le ferait la touche de cette commande à cet endroit.
+Une commande qui presse un bouton d'une carte, comme un choix numéroté, ne s'exécute que pour un programme aussi autorisé à répondre aux cartes, et vérifie les mêmes consentements que ses autres pressions.
 
 Choisissez un projet dans la ligne **Limiter à un projet** pour faire du programme un client de ce projet.
 Il voit alors chaque carte ouverte des tâches de ce projet et y répond aussitôt, marqué **De** son nom, et rien d'autre ; ses cases de capacités et de consentements cèdent la place à une note nommant le projet, et aucun consentement n'est jamais pressé pour lui.
 Choisissez **Aucune limite** pour lever la limite.
+
+Dans la ligne **Page de réponses** d'un client, appuyez sur **Créer un lien** pour mettre sa page en ligne et copier son adresse ; saisissez d'abord une adresse publique si un proxy fait face à cet ordinateur.
+Toute personne qui a le lien voit les cartes ouvertes de ce projet et peut appuyer sur leurs boutons, chacun marqué **De** le nom du client ; un bouton qui demande l'un de vos consentements reste à vous.
+**Copier le lien** copie de nouveau la même adresse, **Nouveau lien** la remplace et termine l'ancienne, et **Terminer le lien** ferme la page.
+
+## Liens de journal {#log-links}
+
+Les **Liens de journal**, dans la même liste, laissent un autre appareil lire le journal de votre second dans un navigateur.
+Appuyez sur **Nouveau lien de journal**, nommez l'appareil, et le lien est copié une seule fois : ouvrez-le sur cet appareil, dans votre tailnet, avec la vue web activée.
+La page affiche la conversation de votre second et le journal de l'hôte, le plus récent en bas, avec un filtre ; `1` ou `2` change d'onglet, `/` filtre et `End` saute à la dernière ligne.
+**Terminer le lien** arrête cet appareil aussitôt, et un appareil dont le lien est terminé n'obtient plus rien.
+Les identifiants sont masqués, mais vos propres mots, vos cartes et vos chemins sont affichés : ne créez un lien que pour un appareil de confiance.
 
 ## Sites privés {#private-sites}
 

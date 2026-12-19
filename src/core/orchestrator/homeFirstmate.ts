@@ -67,6 +67,7 @@ export function startHomeFirstmate({
   inbox,
   ticker,
   settings,
+  connectorHolds,
   onCaptainTurnAccepted,
   forges,
   integrations,
@@ -106,6 +107,7 @@ export function startHomeFirstmate({
   panelMounts,
   projectSetups,
   projectChanges,
+  logs,
 }: {
   corrections: Pick<ReturnType<typeof startCorrections>, "cases">;
   workDevices: Pick<WorkDevices, "runningVersions">;
@@ -121,6 +123,8 @@ export function startHomeFirstmate({
   inbox: InboxStore;
   ticker: Pick<Ticker, "now">;
   settings: SettingsStore;
+  /** Whether a connected program holds a consent's tick, for the captain's words that came through it. */
+  connectorHolds: (service: string, kind: string) => boolean;
   /** Late-bound: the first launch is built after the first mate. */
   onCaptainTurnAccepted: () => void;
   forges: Pick<HomeForges, "access">;
@@ -168,6 +172,7 @@ export function startHomeFirstmate({
   panelMounts: HomePersonal["panelMounts"];
   projectSetups: Pick<ProjectSetups, "propose">;
   projectChanges: Pick<ProjectChanges, "request">;
+  logs: NonNullable<FirstmateAgentOptions["logs"]>;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
 }): FirstmateAgent {
@@ -295,6 +300,9 @@ export function startHomeFirstmate({
       mounts: () => panelMounts.current(),
     },
     installPlugin: (request) => pluginInstaller.install(request),
+    wordsActOn: () => settings.getWordsActLikeClicks(),
+    connectorHolds,
+    logs,
     proposeProject: (value) => projectSetups.propose(value),
     changeProject: (action, value, actor) => projectChanges.request(action, value, actor),
   });

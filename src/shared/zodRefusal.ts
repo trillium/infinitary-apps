@@ -84,7 +84,10 @@ const KNOWN_PATTERNS: readonly { test: (source: string) => boolean; words: strin
     words: 'non-blank text, such as "Checked locally"',
   },
   {
-    test: (s) => s === "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$" || s === "^\\d+\\.\\d+\\.\\d+$",
+    test: (s) =>
+      s === "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$" ||
+      s === "^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$" ||
+      s === "^\\d+\\.\\d+\\.\\d+$",
     words: 'a semantic version, such as "1.4.0"',
   },
   {

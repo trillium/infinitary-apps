@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ Las gestionas en Configuración, en **Inteligencia**, en la lista **Suscripcione
 ## Agregar una suscripción {#add-a-subscription}
 
 1. Abre Configuración y elige **Inteligencia**.
-2. Al pie de **Suscripciones de IA**, en **Agregar cuenta**, elige tu proveedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter o Amazon Bedrock.
+2. Al pie de **Suscripciones de IA**, en **Agregar cuenta**, elige tu proveedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter o Amazon Bedrock.
 3. Inicia sesión como te lo pida el proveedor.
    Algunos abren tu navegador, algunos muestran un código para escribir en su sitio, y algunos reciben una clave que pegas.
 4. Cuando termina el inicio de sesión, la nueva cuenta aparece en la lista.
@@ -138,6 +142,17 @@ Si habías conectado más de una cuenta de Antigravity en un ordenador, Infinita
 Infinitary pregunta a Antigravity qué modelos Gemini ofrece tu plan al iniciarse, cada pocas horas y cuando abres **Inteligencia** en Ajustes, sin enviar ningún mensaje, así que un modelo que Google añada a tu plan aparece por sí solo.
 Los modelos Orchestrator de Antigravity se omiten porque solo funcionan dentro de Antigravity.
 Su cuota se lee cada cinco minutos mientras tu tripulación trabaja con ella, y cuando abres **Inteligencia** o pulsas **Actualizar**.
+
+## Los modelos gratuitos de OpenCode {#opencodes-free-models}
+
+Los modelos gratuitos de OpenCode no necesitan inicio de sesión.
+Infinitary ejecuta el programa OpenCode que instalaste, versión 2.5.1 o posterior, y no lo incluye ni lo descarga.
+En **Agregar cuenta**, elige **OpenCode free models**.
+Tus tripulantes pueden entonces trabajar con los modelos gratuitos cuyos proveedores no entrenan con tus mensajes.
+Esos modelos empiezan en Simple.
+Tu primer oficial no se sienta en ellos.
+Sin OpenCode instalado, el chip aparece en gris y el enlace junto a él abre [la página de instalación de OpenCode](https://opencode.ai/download).
+Una computadora que hace trabajo puede usar el programa OpenCode instalado allí, después de actualizar ambas computadoras.
 
 ## Leer la asignación de tu plan {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Una revisión no envía ningún prompt, así que no gasta nada de tu asignación
 Las conexiones de Amazon Bedrock y de API personalizada no se revisan así.
 Para comprobar una cuenta al momento, abre su menú **⋯** y elige **Buscar modelos nuevos**.
 No usa asignación, y la fila dice después **Comprobado ahora mismo** o por qué no se pudo comprobar.
+
+## Usar cuando en un modelo {#use-when-on-a-model}
+
+Cada modelo de **Modelos** tiene una línea **Usar cuando** en su panel, que se abre desde su botón.
+Define cuándo el enrutamiento puede asignar trabajo a ese modelo: **Horas y días**, **Agentes a la vez** y **Nadie presente**.
+**Agentes a la vez** cuenta cada tripulante y cada revisión que trabaja en ese modelo, en todas sus cuentas y en todos los ordenadores.
+El enrutamiento omite un modelo cuya regla no se cumple, como omite un modelo que no puede usar, y el siguiente modelo de ese nivel, o el siguiente nivel, se queda el trabajo.
+La etiqueta del modelo dice qué lo retiene, por ejemplo **espera hasta las 23:00** o **lleno · 3 de 3**, y **Por qué este modelo** nombra la regla.
+El **Por qué este modelo** del registro de una tarea también enumera cada modelo que una regla omitió.
+Una tarea que ya se ejecuta en un modelo pasa a otro en su siguiente turno cuando dejan de cumplirse las **Horas y días** o **Nadie aquí** de ese modelo; un **Agentes a la vez** lleno nunca mueve una tarea en marcha.
+Un modelo que nombras para una tarea, o que pones en **Probar primero**, se ejecuta igualmente, diga lo que diga su regla.
+Si no queda ningún modelo, la tarea espera y dice hasta cuándo.
+La parte de una asignación que quieres reservar sigue en la cuenta, bajo **Usar cuando** en su fila.
 
 ## Cuando se agota una asignación {#when-an-allowance-runs-out}
 

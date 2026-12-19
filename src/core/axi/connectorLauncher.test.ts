@@ -1,4 +1,5 @@
 import { type ChildProcessWithoutNullStreams, spawn, spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { CONNECTOR_ABILITIES } from "@shared/connector";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
@@ -9,6 +10,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { startConnection } from "../connection/connection";
 import { type Core, startCore } from "../index";
 import { INBOX_ID } from "../integrations/providers/inbox";
+import { runCardIdOf } from "../orchestrator/runCards";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { seedTask } from "../tasks/seedTask";
@@ -94,7 +96,7 @@ function client(service: string) {
     child.stdin.write(`${JSON.stringify(request)}\n`);
     await waitFor(() => lines.some((one) => one.includes(`"id":${mine},`)), 90_000);
     return JSON.parse(lines.find((one) => one.includes(`"id":${mine},`)) ?? "null") as {
-      result?: { tools?: unknown[]; isError?: boolean; content?: { text: string }[] };
+      result?: { tools?: { name: string }[]; isError?: boolean; content?: { text: string }[] };
       error?: { message: string };
     };
   };
@@ -189,7 +191,7 @@ function mergedWithCard(id: string, title: string, repoId?: string): string {
 }
 
 describe("infinitary-axi mcp --as <name>", () => {
-  it("is refused until the captain presses Allow on the connect card, then serves the 23 tools", async () => {
+  it("is refused until the captain presses Allow on the connect card, then serves the 26 tools", async () => {
     const mcp = client("scripted-chat");
     try {
       const refused = await mcp.call("tools/list");
@@ -197,17 +199,17 @@ describe("infinitary-axi mcp --as <name>", () => {
       const card = core.services.supervisor.cards
         .snapshot()
         .find((one) => one.id === "card-connector-scripted-chat");
-      expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "not-now"]);
+      expect(card?.actions?.map((one) => one.id)).toEqual(["allow", "allow-everything", "not-now"]);
 
       allowOnCard("scripted-chat", []);
       const listed = await mcp.call("tools/list");
-      expect(listed.result?.tools).toHaveLength(23);
+      expect(listed.result?.tools).toHaveLength(26);
     } finally {
       mcp.close();
     }
   });
 
-  it("refuses a merge without its grant and the connect card's Allow to every service, and presses an ordinary button", async () => {
+  it("refuses a merge and the connect card's Allow without their grants, presses the Allow once it is ticked, and presses an ordinary button", async () => {
     const mcp = client("scripted-chat");
     const other = client("other-chat");
     try {
@@ -234,18 +236,35 @@ describe("infinitary-axi mcp --as <name>", () => {
       expect(merge.result?.isError).toBe(true);
       expect(reading(merge)).toContain("holds no merge grant");
 
-      const allow = await mcp.call("tools/call", {
-        name: "choose",
-        arguments: {
-          card: "card-connector-other-chat",
-          version: await version("card-connector-other-chat"),
-          button: "allow",
-        },
-      });
-      expect(allow.result?.isError).toBe(true);
-      expect(reading(allow)).toContain("cannot press that button");
+      const allow = async () =>
+        mcp.call("tools/call", {
+          name: "choose",
+          arguments: {
+            card: "card-connector-other-chat",
+            version: await version("card-connector-other-chat"),
+            button: "allow",
+            answers: [
+              { name: "abilities", values: ["read"] },
+              { name: "grants", values: [] },
+            ],
+          },
+        });
+      const refused = await allow();
+      expect(refused.result?.isError).toBe(true);
+      expect(reading(refused)).toContain("holds no connector grant");
       expect((await other.call("tools/list")).error?.message).toContain(
         "waiting for you to allow it",
+      );
+
+      // The captain's tick in Settings, Integrations, as its window sends it.
+      await core.dispatch("inf:connector:allowed", [
+        "scripted-chat",
+        { grant: "connector", on: true },
+      ]);
+      const allowed = await allow();
+      expect(allowed.result?.isError, reading(allowed)).toBeUndefined();
+      expect((await other.call("tools/list")).result?.tools?.map((one) => one.name)).toContain(
+        "card",
       );
 
       const plain = await mcp.call("tools/call", {
@@ -265,6 +284,59 @@ describe("infinitary-axi mcp --as <name>", () => {
     } finally {
       mcp.close();
       other.close();
+    }
+  });
+
+  // Source: the captain's ask that an admin make other admins, and that their agent write a grant
+  // into the store (FORK-696).
+  it("lets an admin let in another program over its line, and reads a grant written into the file on the next call", async () => {
+    const steward = client("steward");
+    const scribe = client("scribe");
+    try {
+      await steward.call("tools/list");
+      allowOnCard("steward", ["connector"]);
+      const gave = await steward.call("tools/call", {
+        name: "allow_program",
+        arguments: { program: "scribe", add: ["read", "answer", "connector"] },
+      });
+      expect(gave.result?.isError, reading(gave)).toBeUndefined();
+
+      const names = async () =>
+        (await scribe.call("tools/list")).result?.tools?.map((one) => one.name) ?? [];
+      expect(await names()).toEqual(expect.arrayContaining(["card", "choose", "allow_program"]));
+      expect(
+        core.services.supervisor.cards.snapshot().some((one) => one.id === "card-connector-scribe"),
+      ).toBe(false);
+
+      probeCard("card-probe-edit", {
+        id: "merge",
+        label: "Merge",
+        effect: { kind: "merge", after: "close" },
+      });
+      const marks = async () =>
+        JSON.parse(
+          reading(
+            await scribe.call("tools/call", {
+              name: "card",
+              arguments: { card: "card-probe-edit" },
+            }),
+          ),
+        ).actions[0].needs_grant;
+      expect(await marks()).toEqual(["merge"]);
+
+      const file = join(userDataDir, "connector", "connector.json");
+      const kept = JSON.parse(readFileSync(file, "utf8")) as {
+        services: { name: string; grants: string[] }[];
+      };
+      for (const one of kept.services) if (one.name === "scribe") one.grants = ["merge"];
+      writeFileSync(file, JSON.stringify(kept, null, 2));
+
+      expect(await marks()).toBeUndefined();
+      expect(await names()).not.toContain("allow_program");
+    } finally {
+      steward.close();
+      scribe.close();
+      for (const one of ["steward", "scribe"]) core.services.connector.remove(one);
     }
   });
 
@@ -331,7 +403,7 @@ describe("infinitary-axi mcp --as <name>", () => {
         arguments: { words: "hello" },
       });
       const quick = await mcp.call("tools/list");
-      expect(quick.result?.tools).toHaveLength(23);
+      expect(quick.result?.tools).toHaveLength(26);
       await slow;
     } finally {
       mcp.close();
@@ -470,6 +542,274 @@ describe("a connected program's reach into closed and past work", () => {
       const noTask = await use("cards", { past: true, task: "NOPE-404" });
       expect(otherTask.refused).toBe(true);
       expect(otherTask.text).toBe(noTask.text.replace("NOPE-404", keyOf("client-quay")));
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+});
+
+// Intent (FORK-697): the request's own list of given/expect, asked by a
+// connected program over the real launcher of a record its writers made.
+describe("a connected program's one search over open and ended cards", () => {
+  const dayAgo = (days: number) => {
+    const at = new Date(Date.now() - days * DAY_MS);
+    const two = (part: number) => String(part).padStart(2, "0");
+    return `${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}`;
+  };
+  type Row = Record<string, string>;
+  type Page = { cards: Row[]; next_cursor?: string; note?: string };
+  const ids = (page: Page) => page.cards.map((one) => one.id);
+
+  it("answers each given with what the request expects, and card opens every row", async () => {
+    const { tasks, supervisor } = core.services;
+    const { cards } = supervisor;
+    const old = daysAgo(20, () => mergedWithCard("find-old", "Fix the Grants export"));
+    const older = daysAgo(30, () => mergedWithCard("find-older", "Draft the grants page"));
+    seedTask(tasks, { id: "find-live", title: "Publish the GRANTS list", status: "running" });
+    const live = (title: string) =>
+      cards.emitCrewmateCard(
+        "find-live",
+        { title, body: "<p>Ready to read.</p>", actions: [] },
+        "route",
+      );
+    const ended = live("Grants list, first draft");
+    cards.close(ended, { kind: "crewmate", taskId: "find-live" });
+    const open = live("GRANTS list is ready");
+    cards.closeOut({ kind: "crewmate", taskId: "find-live" }, "report");
+    const plain = cards.addFirstmateCard({
+      title: "A question about the harbour",
+      body: "<p>Which quay?</p>",
+      actions: [],
+    });
+    const merge = "card-find-merge";
+    cards.hostCards.raiseHostCard({
+      id: merge,
+      title: "Merge the harbour notes",
+      meta: "the app",
+      body: "<p>Go ahead?</p>",
+      actions: [{ id: "ok", label: "OK" } as never],
+    });
+    const firstmates = cards.addFirstmateCard({
+      title: "Answered: the harbour",
+      body: "<p>It is the north quay.</p>",
+      actions: [],
+    });
+    cards.close(firstmates, { kind: "firstmate" });
+    const key = tasks.get("find-live")?.key ?? "";
+
+    const { mcp, use, read } = await reader("find-chat");
+    const find = (filter: unknown, more: Record<string, unknown> = {}): Promise<Page> =>
+      read("cards", { filter, ...more });
+    try {
+      // 1. No filter: the open cards, as `cards` listed them before it took one.
+      const stack = core.services.supervisor.cards.ended.stack();
+      const before = await read("cards", {});
+      expect(ids(before)).toEqual(stack.map((one) => one.id));
+      expect(before.cards[0]).not.toHaveProperty("status");
+      const openIds = stack.filter((one) => !one.ended).map((one) => one.id);
+      expect(openIds).toEqual(expect.arrayContaining([open, plain, merge]));
+      expect(ids(await find({})).sort()).toEqual([...openIds].sort());
+
+      // 2 and 9. Ended cards only, newest first, a page and a cursor at a time.
+      const past: Row[] = [];
+      let page = await find({ status: "closed" }, { limit: 3 });
+      for (;;) {
+        past.push(...page.cards);
+        if (!page.next_cursor) break;
+        expect(page.cards).toHaveLength(3);
+        page = await find({ status: "closed" }, { limit: 3, cursor: page.next_cursor });
+      }
+      expect(past.every((one) => one.status === "closed" && one.ended)).toBe(true);
+      expect(past.map((one) => one.ended)).toEqual(
+        past
+          .map((one) => one.ended)
+          .sort()
+          .reverse(),
+      );
+      expect(new Set(past.map((one) => one.id)).size).toBe(past.length);
+      const seeded = [firstmates, ended, old, older];
+      expect(past.map((one) => one.id).filter((id) => seeded.includes(id ?? ""))).toEqual(seeded);
+
+      // 3. Open and ended titles that hold "grants", in any case.
+      const named = { title: { contains: "grants" } };
+      expect(ids(await find({ status: "all", ...named }))).toEqual([open, ended, old, older]);
+
+      // 4. Ended cards changed after a day only.
+      const since = await find({ status: "closed", updated: { after: dayAgo(25) }, ...named });
+      expect(ids(since)).toEqual([ended, old]);
+
+      // 5. Every card of one task, open or ended, with no status named.
+      const ofTask = await find({ task: key });
+      expect(ids(ofTask)).toEqual([open, ended]);
+      expect(ofTask).not.toHaveProperty("note");
+
+      // 6. Cards matching either branch, open ones since no status is named.
+      const either = await find({ or: [{ from: "firstmate" }, { title: { contains: "merge" } }] });
+      expect(ids(either)).toEqual(expect.arrayContaining([plain, merge]));
+      expect(ids(either)).not.toContain(open);
+      expect(ids(either)).not.toContain(firstmates);
+      expect(either.note).toContain("Only open cards were read");
+
+      // 7. Ended cards that are not a crewmate's.
+      const others = await find({ and: [{ status: "closed" }, { not: { from: "crewmate" } }] });
+      expect(ids(others)).toContain(firstmates);
+      expect(others.cards.every((one) => one.status === "closed" && one.from !== "crewmate")).toBe(
+        true,
+      );
+
+      // 8. An unknown field or operator is refused by name, with no results.
+      const field = await use("cards", { filter: { owner: "me" } });
+      expect(field.refused).toBe(true);
+      expect(field.text).toContain('no field "owner"; the fields are status, title, body');
+      const operator = await use("cards", { filter: { title: { matches: "grants" } } });
+      expect(operator.refused).toBe(true);
+      expect(operator.text).toContain('filter.title: no operator "matches"');
+
+      // 10. Every row carries what names its card, and card opens each one.
+      const all = await find({ status: "all", ...named });
+      expect(all.cards[1]).toEqual({
+        id: ended,
+        title: "Grants list, first draft",
+        status: "closed",
+        task: key,
+        from: "crewmate",
+        created: expect.stringMatching(/Z$/),
+        ended: expect.stringMatching(/Z$/),
+        updated: expect.stringMatching(/Z$/),
+        version: expect.stringMatching(/^[^/]+\/[^/]+$/),
+      });
+      for (const one of [...all.cards, ...either.cards, ...others.cards]) {
+        const opened = await read("card", { card: one.id });
+        if (one.status === "open")
+          expect(opened).toMatchObject({ id: one.id, version: one.version });
+        else expect(opened).toMatchObject({ past: true, card: { id: one.id } });
+      }
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+
+  it("finds a task's decision an automation's run card lists in its place, and card and choose open and answer it", async () => {
+    const { tasks, supervisor } = core.services;
+    const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    const id = "search-listed";
+    seedTask(tasks, {
+      id,
+      title: "Send the tide notice",
+      status: "running",
+      repoId: "repo-harbour",
+      shape: { kind: "implement", internal_step: true },
+    });
+    const run = { kind: "automation", ruleId: "r-tides", name: "Tide notices", run: 41 } as const;
+    tasks.capture.saveOrigin(id, run);
+    const asked = supervisor.cards.emitCrewmateCard(
+      id,
+      {
+        title: "Which tide notice goes out?",
+        body: "<p>Two are drafted.</p>",
+        asking: true,
+        actions: [
+          { id: "short", label: "Send the short one", default: true },
+          { id: "recall", label: "Recall every notice", danger: true },
+        ],
+      },
+      "route",
+    );
+    supervisor.cards.closeOut({ kind: "crewmate", taskId: id }, "report");
+    const key = tasks.get(id)?.key ?? "";
+
+    const { mcp, use, read } = await reader("tide-chat");
+    const opens = async () => {
+      for (const filter of [{ task: key }, { title: { contains: "TIDE NOTICE GOES" } }]) {
+        const found = (await read("cards", { filter })) as Page;
+        expect(found.cards.map((one) => [one.id, one.status])).toEqual([[asked, "open"]]);
+        const opened = await read("card", { card: asked });
+        expect(opened).toMatchObject({ id: asked, version: found.cards[0]?.version });
+      }
+      const ofTask = await read("cards", { task: key });
+      expect(ofTask.cards).toEqual([expect.objectContaining({ id: asked, state: "open" })]);
+    };
+    try {
+      const stack = (await read("cards", {})) as Page;
+      expect(ids(stack)).toContain(runCardIdOf(run.ruleId));
+      expect(ids(stack)).not.toContain(asked);
+      await opens();
+      expect(core.services.connector.tick("tide-chat", { project: harbour.id })).toBe(true);
+      await opens();
+
+      // Its own buttons answer it, each behind the consent that button asks for.
+      const { version, actions } = await read("card", { card: asked });
+      const marked = (id: string) =>
+        actions.find((one: { id: string }) => one.id === id) as { needs_grant?: string[] };
+      expect(marked("short")).not.toHaveProperty("needs_grant");
+      expect(marked("recall").needs_grant).toEqual(["danger"]);
+      const held = await use("choose", { card: asked, version, button: "recall" });
+      expect(held.refused).toBe(true);
+      expect(supervisor.cards.shown(asked)).toBeDefined();
+      const pressed = await read("choose", { card: asked, version, button: "short" });
+      expect(pressed).toMatchObject({ pressed: "Send the short one", now: { state: "closed" } });
+      expect(supervisor.cards.shown(asked)).toBeUndefined();
+    } finally {
+      mcp.close();
+    }
+  }, 120_000);
+
+  it("holds a program limited to one project to that project's cards, whatever its filter asks", async () => {
+    const { tasks, supervisor } = core.services;
+    const harbour = tasks.projects.ensureForRepo({ id: "repo-harbour", name: "harbour" });
+    tasks.projects.ensureForRepo({ id: "repo-quay", name: "quay" });
+    const ended = (side: string) =>
+      daysAgo(10, () =>
+        mergedWithCard(`search-${side}`, `Dredge the channel by the ${side}`, `repo-${side}`),
+      );
+    const open = (side: string) => {
+      const id = `search-open-${side}`;
+      const title = `Dredge again by the ${side}`;
+      seedTask(tasks, { id, title, status: "running", repoId: `repo-${side}` });
+      const card = supervisor.cards.emitCrewmateCard(
+        id,
+        { title, body: "<p>Ready to read.</p>", actions: [] },
+        "route",
+      );
+      supervisor.cards.closeOut({ kind: "crewmate", taskId: id }, "report");
+      return card;
+    };
+    const mine = [open("harbour"), ended("harbour")];
+    const others = [open("quay"), ended("quay")];
+    const keyOf = (id: string) => tasks.get(id)?.key ?? id;
+
+    const { mcp, use, read } = await reader("harbour-search");
+    try {
+      expect(core.services.connector.tick("harbour-search", { project: harbour.id })).toBe(true);
+      const title = { contains: "dredge" };
+      const found = (await read("cards", { filter: { status: "all", title } })) as Page;
+      expect(ids(found)).toEqual(mine);
+      for (const row of found.cards) {
+        expect(row).not.toHaveProperty("from");
+        expect(row).not.toHaveProperty("task");
+      }
+      const everything = { status: "all", or: [{ title }, { not: { title } }] };
+      const every = (await read("cards", { filter: everything, limit: 80 })) as Page;
+      expect(ids(every)).toEqual(expect.arrayContaining(mine));
+      for (const id of others) expect(ids(every)).not.toContain(id);
+      for (const id of ids(every))
+        expect((await use("card", { card: id })).refused, `card ${id}`).toBe(false);
+
+      const otherTask = await use("cards", { filter: { task: keyOf("search-quay") } });
+      const noTask = await use("cards", { filter: { task: "NOPE-404" } });
+      expect(otherTask.refused).toBe(true);
+      expect(otherTask.text).toBe(noTask.text.replace("NOPE-404", keyOf("search-quay")));
+      for (const filter of [{ from: "firstmate" }, { not: { project: "quay" } }])
+        expect((await use("cards", { filter })).refused).toBe(true);
+      const tools = (await mcp.call("tools/list")).result?.tools as {
+        name: string;
+        inputSchema: { properties: { filter: { properties: object } } };
+      }[];
+      const offered = tools.find((one) => one.name === "cards")?.inputSchema.properties.filter;
+      expect(Object.keys(offered?.properties ?? {})).toEqual([
+        ...["status", "title", "body", "task", "created", "updated", "closed"],
+        ...["and", "or", "not"],
+      ]);
     } finally {
       mcp.close();
     }

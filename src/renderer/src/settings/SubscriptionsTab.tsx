@@ -276,6 +276,15 @@ export function SubscriptionsTab() {
   const [inviteRename, setInviteRename] = useState<string | null>(null);
   const [modelsOpen, setModelsOpen] = useState(true);
   const [modelsFocus, setModelsFocus] = useState<string | null>(null);
+  // A decision key's box lives in the Models section, which must be open for the arrival to find it.
+  const keyArrivalPending = useShellStore(
+    (s) =>
+      s.settingsItem?.section === "subscriptions" &&
+      s.settingsItem.item.startsWith("decision-key:"),
+  );
+  useEffect(() => {
+    if (keyArrivalPending) setModelsOpen(true);
+  }, [keyArrivalPending]);
   const [error, setError] = useState<string | null>(null);
   // How a sign-in ended when it did not end signed in: its words, or a code
   // that expired, beside the step it belongs to - the row signing in again,
@@ -847,6 +856,9 @@ export function SubscriptionsTab() {
                 }
                 onSetSpeed={(key, speed) =>
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
+                }
+                onSetUseWhen={(key, rule) =>
+                  slotSave.save(() => window.infinitary.models.setUseWhen(key, rule))
                 }
                 onSetReasoning={(key, slot, level) =>
                   slotSave.save(() => window.infinitary.models.setReasoning(key, slot, level))

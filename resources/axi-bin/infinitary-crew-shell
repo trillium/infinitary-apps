@@ -1,6 +1,6 @@
 #!/bin/sh
 # What a Claude crewmate's client runs each of its shell commands through
-# (CLAUDE_CODE_SHELL_PREFIX; docs/axi-commands.md, "Never the crew's").
+# (CLAUDE_CODE_SHELL_PREFIX; docs/axi-commands.md, "The crew's programs").
 #
 # The client starts each command's shell in a process group of its own and
 # hands this program the whole command as its last argument. This program

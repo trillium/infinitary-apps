@@ -15,7 +15,7 @@ import type { Contribution } from "./registry";
 export type CardKindContribution = Contribution & CardKindEntry;
 
 export type SettingsSectionBinding = {
-  /** A gate the host resolves before offering the tab (Observe: development and alpha builds). */
+  /** A gate the host resolves before offering the tab (Observe: development, alpha and fork builds). */
   enabled?: () => Promise<boolean> | boolean;
   /**
    * Offered on an app that controls Firstmate on another Mac too

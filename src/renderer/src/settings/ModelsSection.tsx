@@ -12,6 +12,7 @@ import { levelWord } from "@shared/levelWords";
 import { modelNames } from "@shared/modelDisplayName";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
+import type { ModelUseWhen } from "@shared/modelUseWhen";
 import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
 import { useEffect, useRef, useState } from "react";
@@ -77,6 +78,7 @@ export function ModelsSection({
   onSetReasoning,
   onSetSpeed,
   onSetSimpleOnly,
+  onSetUseWhen,
   onResetSlots,
   onSetDecisions,
   onSetDecisionKey,
@@ -102,6 +104,7 @@ export function ModelsSection({
   onSetSlotMembership: (key: string, slot: Slot, on: boolean) => Promise<boolean>;
   onSetSpeed?: (key: string, speed: CrewSpeed) => Promise<boolean>;
   onSetSimpleOnly?: (key: string, on: boolean) => Promise<boolean>;
+  onSetUseWhen?: (key: string, rule: ModelUseWhen | null) => Promise<boolean>;
   onSetReasoning?: (key: string, slot: Slot, value: ReasoningChoice | null) => Promise<boolean>;
   onResetSlots: () => void;
   /** The row, never a key. */
@@ -244,6 +247,7 @@ export function ModelsSection({
             onSetReasoning={onSetReasoning}
             onSetSpeed={onSetSpeed}
             onSetSimpleOnly={onSetSimpleOnly}
+            onSetUseWhen={onSetUseWhen}
           />
           {decisions && slots && (
             <DecisionsGroup

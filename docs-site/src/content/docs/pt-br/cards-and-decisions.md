@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -83,11 +83,14 @@ Para ver todos os cartões em espera de uma vez, pressione **Lista** no seletor 
 O seletor tem três partes, **Lista**, **Pilha** e **Conversa**, e destaca a visualização que você vê; ⌥⌘← e ⌥⌘→ mostram a visualização à esquerda ou à direita dela.
 Em repouso, ele mostra só a visualização em que você está; as outras duas aparecem quando o ponteiro ou o teclado chega até ele.
 Cada cartão vira uma linha, na mesma ordem da pilha, com o tipo, a chave da tarefa, o título e quando chegou; um ponto azul marca um cartão que você ainda não leu, e um ponto laranja marca um cujo tripulante está trabalhando agora (substituindo o ponto azul enquanto o título continua claro e em negrito).
+Quando os cartões são de dois projetos ou mais, as linhas de cada projeto ficam juntas sob o nome dele, primeiro o projeto com o cartão mais urgente, e os cartões que não são de nenhum projeto ficam sob **Sem projeto**; ↑ e ↓ percorrem as linhas na ordem em que aparecem.
 Pressione uma linha, ou vá até ela com ↑ e ↓ e pressione Enter, para abrir o cartão.
 Depois que você responde ou deixa o cartão de lado, a lista volta com o próximo cartão selecionado; Esc ou **Lista** no seletor volta sem responder.
 Sob o ponteiro, uma linha oferece **Deixar de lado**, e uma nota oferece também a própria marca, para você resolvê-la sem abrir.
 O sinal de menos no canto superior direito da barra de título da lista deixa todos os cartões de lado de uma vez, como faz ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows), para liberar o meio da janela.
 Os cartões deixados de lado ficam recolhidos no fim da lista.
+Abaixo da lista e da conversa, um número como “66 cartões” fica no lugar dos números dos cartões, ao lado de outro como “4 novos” com os cartões que você ainda não leu.
+Pressione “4 novos”, ou ⌥⇧⌘] (Ctrl+Alt+Shift+] no Linux e no Windows), para abrir o primeiro deles e depois o próximo; para deixar só o número, desative **Abrir os cartões novos pelo número de novos** em Ajustes, Aparência.
 Pressione **Pilha** para voltar a ver um cartão por vez; o app lembra a sua escolha.
 
 ## Lado a lado em uma janela larga {#side-by-side-on-a-wide-window}

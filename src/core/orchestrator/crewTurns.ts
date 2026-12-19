@@ -225,7 +225,13 @@ export class CrewTurns {
     // Use on (docs/subscriptions-tab.md) now leaves the project out of this account, or the crew's
     // approval mode its backend (`approvalLeftOut`): no turn; its rows go back unspent and the
     // lane's reopen binds an allowed account or model, or waits (`openResumed`).
-    if (boundLeftOut(this.core, task.id, task.accountId) || approvalLeftOut(this.core, task)) {
+    // A routed model whose own hours or nobody-here rule stops holding lets the conversation go
+    // the same way (docs/use-when.md, "On a model"); its cap never does, a running task keeps its slot.
+    if (
+      boundLeftOut(this.core, task.id, task.accountId) ||
+      approvalLeftOut(this.core, task) ||
+      this.core.moves.reroutes.modelRuleStops(task.id)
+    ) {
       this.core.options.inbox.reparkUndelivered(inboxIds);
       return releaseLeftOut(this.core, task);
     }

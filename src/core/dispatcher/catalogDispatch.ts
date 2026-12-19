@@ -41,6 +41,9 @@ import {
   WINDOW_VALUE_OF,
   type WindowChannel,
 } from "@shared/windowAsks";
+import { wordsScreenName } from "@shared/wordsAuthority";
+import { asTheCommand } from "../askedFromTheCommand";
+import { onTheWords } from "../askedOnWords";
 import { addedPrivateSite } from "../browser/privateSites";
 import { keepSeveralTimes } from "../connection/automationCompatibility";
 import type { CoreServices } from "../coreServices";
@@ -52,6 +55,7 @@ import type { ViewWindows } from "../viewWindows";
 import { CHANGES_THERE } from "./accountHandlers";
 import { accountTrail } from "./accountTrail";
 import type { createActionTrail } from "./actionTrail";
+import { changedPart } from "./changedValue";
 
 /** Each core request's handler, by channel, as `createCoreDispatcher` builds them. */
 export type CoreHandlers = {
@@ -88,7 +92,7 @@ export function createCatalogDispatch({
   services,
   handlers,
   runOf,
-  trail,
+  trail: trailBase,
   automation,
   viewWindows,
 }: {
@@ -131,7 +135,8 @@ export function createCatalogDispatch({
     }
     // A window's own request, the first mate asked of that computer's window
     // (docs/view.md, "What the first mate asks of a window"), or a panel
-    // pressed in that window changed; every other is answered here.
+    // pressed in that window or a connected program's `zoom` changed; every
+    // other is answered here.
     const window =
       actor.kind === "captain" || actor.kind === "firstmate" ? actor.window : undefined;
     // The line a window's request is built for.
@@ -166,8 +171,30 @@ export function createCatalogDispatch({
                     keepSeveralTimes(channel, callArgs, actor, (id) =>
                       services.scheduler.saved(id),
                     );
-                  return (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
-                    ...callArgs,
+                  const run = () =>
+                    (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
+                      ...callArgs,
+                    );
+                  // A press on the captain's typed words is recorded as theirs.
+                  if (asked !== "inf:cards:act" || actor.kind !== "firstmate" || !actor.words)
+                    return run();
+                  // Run in the words' own origin, so the record names the program or command
+                  // and the connector gate meets the same ticks again.
+                  const screen = actor.words.screen;
+                  const inOrigin = () =>
+                    screen.kind === "connector"
+                      ? services.connector.as(screen.service, run)
+                      : screen.kind === "command"
+                        ? asTheCommand(run)
+                        : run();
+                  return onTheWords(
+                    {
+                      from: actor.words.from,
+                      ...(actor.words.askId ? { askId: actor.words.askId } : {}),
+                      screen: wordsScreenName(screen, actor.words.place),
+                    },
+                    actor.words.place,
+                    inOrigin,
                   );
                 },
                 { tally: true },
@@ -193,7 +220,7 @@ export function createCatalogDispatch({
         return read.get(current) as Promise<unknown>;
       };
     };
-    // A window's own value is the one the first mate, or the panel, built its request from.
+    // A window's own value is the one the first mate, the panel or `zoom` built its request from.
     const ownCurrent = windowAction ? ACTIONS[windowAction].current : null;
     const readBefore = readOnce(
       window?.read !== undefined && ownCurrent ? [ownCurrent, window.read] : undefined,
@@ -202,7 +229,12 @@ export function createCatalogDispatch({
     for (const name of names)
       before.set(
         name,
-        ACTIONS[name].current && !reads ? await readBefore(ACTIONS[name].current as string) : null,
+        ACTIONS[name].current &&
+          !reads &&
+          // A click's handler waits on no read that only the words record uses.
+          !(ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words))
+          ? await readBefore(ACTIONS[name].current as string)
+          : null,
       );
     // A change to a computer that runs work's own account or project sign-in
     // is read from what that computer says, not this Mac's.
@@ -240,8 +272,13 @@ export function createCatalogDispatch({
       // applies only those fields over its own value, so its other fields,
       // edited there since the read, are never compared here.
       const fields = ACTIONS[actor.action].fields;
+      // The sharing channels are named by the request itself: a line changes
+      // only the one it claims (diagnostics, contribution).
+      if (channel === "inf:settings:sharing:set" && fields && args[0] !== fields[0])
+        throw new Error(`${actor.action} changes only ${fields[0]}.`);
       if (
         fields &&
+        channel !== "inf:settings:sharing:set" &&
         !window &&
         (channel === "inf:settings:decisions:set" ||
           ACTION_NAMES.filter((name) => ACTIONS[name].change === channel).length > 1)
@@ -341,12 +378,33 @@ export function createCatalogDispatch({
     // an edit made there since the first mate read it is no line of its own.
     if (windowBefore !== undefined) for (const name of names) before.set(name, windowBefore);
     const readAfter = readOnce();
+    // An act on the captain's words keeps the values before and after, and the
+    // one that puts it back when the line's own value takes it.
+    const onWords = new Map<ActionName, { before: unknown; after: unknown; reverse: unknown }>();
+    if (actor.kind === "firstmate" && actor.words)
+      for (const name of names) {
+        const line = ACTIONS[name];
+        if (!line.current || reads) continue;
+        const changed = changedPart(
+          actionValue(name, before.get(name)),
+          actionValue(name, await readAfter(line.current as string)),
+        );
+        onWords.set(name, {
+          before: changed?.before ?? null,
+          after: changed?.after ?? null,
+          reverse: actor.words.reverse ?? null,
+        });
+      }
+    const trail: typeof trailBase = (name, value, trailActor, step) =>
+      trailBase(name, value, trailActor, step, onWords.get(name));
     for (const name of names) {
       // An act's trail is what it did, read from its request and answer.
       const trailOf = ACTIONS[name].trailOf;
       if (trailOf) {
+        if (ACTIONS[name].trailOnWords && !(actor?.kind === "firstmate" && actor.words)) continue;
         const said = trailOf(args, result, before.get(name));
-        if (said) trail(name, said, actor);
+        const named = actor.kind === "firstmate" ? actor.words?.press : undefined;
+        if (said) trail(name, name === "card-press" && named ? { ...said, ...named } : said, actor);
         continue;
       }
       // A window's setter answers its whole value, validated, so a change it

@@ -1,4 +1,6 @@
 import { randomUUID } from "node:crypto";
+import { shellEffectSchema } from "@shared/cards";
+import { commandEntry, isPanelCommandId } from "@shared/keyboard";
 import {
   WINDOW_RUN_WAIT_MS,
   WINDOW_RUN_WORDS,
@@ -7,6 +9,49 @@ import {
   type WindowRunAsked,
   windowRunAnswerSchema,
 } from "@shared/windowRun";
+
+/**
+ * Whether a page that only watches may be moved by a command: one the catalog
+ * marks to navigate or to view, or a panel's, which only navigates. Any other
+ * is a press, which follows the page's reach (docs/web-view.md, "What a page may ask").
+ */
+function watchersMayRun(id: string): boolean {
+  const risk = commandEntry(id)?.risk;
+  return risk === undefined ? isPanelCommandId(id) : risk === "navigate" || risk === "view";
+}
+
+/** The window asks the shell page answers: a command's run, the list of them, and what a program's press opens. */
+export type PageAsk = "inf:window:run" | "inf:window:commands" | "inf:window:open";
+
+export function isPageAsk(asked: string): asked is PageAsk {
+  return (
+    asked === "inf:window:run" || asked === "inf:window:commands" || asked === "inf:window:open"
+  );
+}
+
+/**
+ * The ask the shell page or the web view's page hears for a window ask's
+ * words: the command, whether to front it, the screen (`here` or `browser`)
+ * and the target a go-to command goes to (`window-run-screens.md`), or the
+ * effect of a program's press (`connector-every-button.md`).
+ */
+export function askOf(asked: PageAsk, args: readonly unknown[]): WindowRunAsk {
+  if (asked === "inf:window:open")
+    return args[0] === null
+      ? { kind: "open" }
+      : { kind: "open", effect: shellEffectSchema.parse(args[0]) };
+  const screen =
+    args[asked === "inf:window:run" ? 2 : 0] === "browser" ? ({ screen: "browser" } as const) : {};
+  if (asked === "inf:window:commands") return { kind: "list", ...screen };
+  return {
+    kind: "run",
+    command: String(args[0]),
+    ...(args[1] === true ? { front: true } : {}),
+    ...(typeof args[3] === "string" ? { target: args[3] } : {}),
+    ...(args[4] === true ? { dry: true } : {}),
+    ...screen,
+  };
+}
 
 /** The page one ask goes to: a main window's, which hears one live frame. */
 export type RunPage = { isDestroyed(): boolean; send(channel: string, payload: unknown): void };
@@ -32,13 +77,25 @@ export class WindowRuns {
        * names `front`. A window kept hidden stays hidden (`controlWindow`).
        */
       front?: () => void;
+      /**
+       * The web view's page last used, for an ask that names the browser:
+       * its `send` pushes to that one page, and `reach` is what it may do.
+       */
+      browser?: () => { page: RunPage; reach: "watch" | "full" } | undefined;
       /** Waits; a test plays the clock. */
       wait?: (ms: number, then: () => void) => void;
     },
   ) {}
 
   ask = (ask: WindowRunAsk): Promise<WindowRunAnswer> => {
-    const page = this.options.page();
+    const onBrowser = (ask.kind === "run" || ask.kind === "list") && ask.screen === "browser";
+    const browser = onBrowser ? this.options.browser?.() : undefined;
+    // The core reads these words as a closed screen and answers in its own (`notReached`).
+    if (onBrowser && !browser) return Promise.reject(new Error(WINDOW_RUN_WORDS.noBrowser));
+    // A page that only watches takes what moves or shows; a press follows its reach.
+    if (browser?.reach === "watch" && ask.kind === "run" && !watchersMayRun(ask.command))
+      return Promise.resolve({ ran: false, message: WINDOW_RUN_WORDS.watchOnly(ask.command) });
+    const page = browser?.page ?? this.options.page();
     if (!page || page.isDestroyed()) return Promise.reject(new Error(WINDOW_RUN_WORDS.noPage));
     // Fronted before the page hears the ask, so a focus move lands in a window that is in front.
     if (ask.kind === "run" && ask.front) this.options.front?.();

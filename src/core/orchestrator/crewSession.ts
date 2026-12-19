@@ -29,6 +29,7 @@ import {
   ANTIGRAVITY_TOKEN,
   type ContractStamp,
   LOCAL_MACHINE_ID,
+  OPENCODE_TOKEN,
   type SessionBackend,
   type SessionBinding,
   type SessionRenewal,
@@ -187,6 +188,10 @@ export function crewmateResume(
       : "";
     return sessionId ? { backend: "antigravity", sessionId } : undefined;
   }
+  if (backend === "opencode") {
+    const sessionId = token.startsWith(OPENCODE_TOKEN) ? token.slice(OPENCODE_TOKEN.length) : "";
+    return sessionId ? { backend: "opencode", sessionId } : undefined;
+  }
   return CLAUDE_SESSION_ID.test(token) ? { backend: "claude", sessionId: token } : undefined;
 }
 
@@ -194,6 +199,7 @@ export function crewmateResume(
 export function crewmateResumeToken(resume: SessionResume | undefined): string | undefined {
   if (!resume) return undefined;
   if (resume.backend === "antigravity") return `${ANTIGRAVITY_TOKEN}${resume.sessionId}`;
+  if (resume.backend === "opencode") return `${OPENCODE_TOKEN}${resume.sessionId}`;
   return resume.backend === "pi" ? resume.sessionFile : resume.sessionId;
 }
 

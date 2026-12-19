@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ Você as gerencia nos Ajustes, em **Inteligência**, na lista **Assinaturas de I
 ## Adicionar uma assinatura {#add-a-subscription}
 
 1. Abra os Ajustes e escolha **Inteligência**.
-2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter ou Amazon Bedrock.
 3. Faça login do jeito que o provedor pedir.
    Alguns abrem seu navegador, alguns mostram um código para digitar no site deles, e alguns pedem uma chave que você cola.
 4. Quando o login terminar, a nova conta aparece na lista.
@@ -138,6 +142,17 @@ Se você tinha conectado mais de uma conta do Antigravity em um computador, o In
 O Infinitary pergunta ao Antigravity quais modelos Gemini o seu plano oferece quando inicia, a cada poucas horas e quando você abre **Inteligência** nas Configurações, sem enviar mensagem, então um modelo que o Google adiciona ao seu plano aparece sozinho.
 Os modelos Orchestrator do Antigravity ficam de fora porque funcionam só dentro do Antigravity.
 A cota é lida a cada cinco minutos enquanto sua tripulação trabalha nela, e quando você abre **Inteligência** ou toca em **Atualizar**.
+
+## Os modelos gratuitos do OpenCode {#opencodes-free-models}
+
+Os modelos gratuitos do OpenCode não precisam de login.
+O Infinitary executa o programa OpenCode que você instalou, versão 2.5.1 ou posterior, e não o inclui nem o baixa.
+Em **Adicionar conta**, escolha **OpenCode free models**.
+Seus tripulantes podem então trabalhar nos modelos gratuitos cujos provedores não treinam com suas mensagens.
+Esses modelos começam em Simples.
+Seu imediato não se senta neles.
+Sem o OpenCode instalado, o chip fica cinza e o link ao lado abre [a página de instalação do OpenCode](https://opencode.ai/download).
+Um computador que executa trabalho pode usar o programa OpenCode instalado lá, depois que os dois computadores forem atualizados.
 
 ## Ver a franquia do seu plano {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Uma verificação não envia nenhum prompt, então não gasta nada da sua franqu
 Conexões do Amazon Bedrock e de API personalizada não são verificadas assim.
 Para verificar uma conta na hora, abra o menu **⋯** dela e escolha **Verificar novos modelos**.
 Isso não usa a franquia, e a linha mostra **Verificado agora mesmo** ou por que a verificação não pôde ser feita.
+
+## Usar quando em um modelo {#use-when-on-a-model}
+
+Cada modelo em **Modelos** tem uma linha **Usar quando** no seu painel, que abre a partir do seu botão.
+Ela define quando o roteamento pode colocar trabalho nesse modelo: **Horas e dias**, **Agentes ao mesmo tempo** e **Ninguém por perto**.
+**Agentes ao mesmo tempo** conta cada tripulante e cada revisão que trabalha nesse modelo, em todas as contas dele e em todos os computadores.
+O roteamento pula um modelo cuja regra não vale, como pula um modelo que não pode usar, e o próximo modelo daquele nível, ou o próximo nível, fica com o trabalho.
+A etiqueta do modelo diz o que o segura, como **espera até 23:00** ou **cheia · 3 de 3**, e **Por que este modelo** nomeia a regra.
+O **Por que este modelo** do registro de uma tarefa também lista cada modelo que uma regra pulou.
+Uma tarefa que já roda em um modelo passa para outro na próxima vez dela quando as **Horas e dias** ou o **Ninguém aqui** desse modelo deixam de valer; um **Agentes ao mesmo tempo** cheio nunca move uma tarefa em andamento.
+Um modelo que você nomeia para uma tarefa, ou define como **Tentar primeiro**, ainda roda, seja qual for a regra dele.
+Quando não sobra nenhum modelo, a tarefa espera e diz até quando.
+A parte de uma franquia a reservar continua na conta, em **Usar quando** na linha dela.
 
 ## Quando uma franquia acaba {#when-an-allowance-runs-out}
 

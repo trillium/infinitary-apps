@@ -1,9 +1,20 @@
-import { mkdtempSync, rmSync, statSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CONNECTOR_ABILITIES } from "@shared/connector";
+import type { CardsListOptions } from "@shared/cardSearch";
+import { CONNECTOR_ABILITIES, type ConnectorTick } from "@shared/connector";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { asTheConnector, throughNow } from "../askedFromTheCommand";
+import { cardHolds } from "./cardGate";
 import { Connector } from "./connector";
 
 /**
@@ -29,14 +40,17 @@ let cards: {
     danger?: boolean;
     default?: boolean;
     until?: unknown;
-    effect?: { kind: string; after?: string; target?: string };
+    effect?: { kind: string; after?: string; target?: string; op?: string };
   }[];
   files?: { id: string; name: string; bytes: number }[];
 }[];
+/** Open cards an automation's run card lists in their place, as the core lists them only when asked. */
+let inRunCard: typeof cards;
 let pressed: Pressed[];
 let replies: unknown[][];
 let said: unknown[];
 let raised: { id: string }[];
+let withdrawn: string[];
 type Turn = {
   you: string;
   words?: string;
@@ -47,6 +61,8 @@ let lastTurn: Turn | null;
 let takenBack: unknown[];
 let takeBackAnswer: unknown;
 let noted: unknown[][];
+/** Whom each note-done was dispatched as. */
+let notedThrough: (string | undefined)[];
 let sends: number;
 let pastCards: {
   id: string;
@@ -57,18 +73,22 @@ let pastCards: {
 }[] = [];
 /** What the core does to the stage after a press, as a closing choice or a revision would. */
 let afterPress: ((card: string, action: string) => void) | undefined;
+let windowRuns: unknown[][] = [];
+let windowAnswer: unknown = { ran: true, message: "ran" };
+
+const record = cardTableRecord(() => cards);
 
 function open(): Connector {
   const connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}) },
+    host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: (card) => raised.push(card),
-    withdrawCard: () => {},
+    withdrawCard: (id) => withdrawn.push(id),
   });
   connector.bind(async (channel, args) => {
     switch (channel) {
       case "inf:cards:list":
-        return cards;
+        return (args[0] as CardsListOptions | undefined)?.listed ? [...cards, ...inRunCard] : cards;
       case "inf:cards:act": {
         const [card, action, , chrome] = args as [string, string, string, unknown];
         pressed.push({ card, action, chrome, through: throughNow() });
@@ -103,9 +123,18 @@ function open(): Connector {
         return pastCards.find((one) => one.id === args[0]) ?? null;
       case "inf:cards:note-done":
         noted.push(args);
+        notedThrough.push(throughNow());
         return {};
+      case "inf:window:run":
+        windowRuns.push(args);
+        return windowAnswer;
+      case "inf:window:commands":
+        return windowAnswer;
       case "inf:tasks:board":
         return { tasks: [] };
+      case "inf:connector:allowed":
+        connector.tick(...(args as [string, ConnectorTick]));
+        return {};
       default:
         throw new Error(`unstood channel ${channel}`);
     }
@@ -126,6 +155,8 @@ async function call(connector: Connector, service: string, name: string, args: u
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "infinitary-connector-"));
   raised = [];
+  withdrawn = [];
+  inRunCard = [];
   pastCards = [];
   afterPress = undefined;
   pressed = [];
@@ -135,6 +166,9 @@ beforeEach(() => {
   takenBack = [];
   takeBackAnswer = { outcome: "taken-back" };
   noted = [];
+  notedThrough = [];
+  windowRuns = [];
+  windowAnswer = { ran: true, message: "ran" };
   sends = 0;
   cards = [
     {
@@ -154,7 +188,7 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe("connecting a service", () => {
-  it("refuses its tools until the captain allows it on the card, then lists all 23", async () => {
+  it("refuses its tools until the captain allows it on the card, then lists all 26", async () => {
     const connector = open();
     const refused = JSON.parse(await connector.handle("chatbot", rpc(1, "tools/list")));
     expect(refused.error.message).toContain("waiting for you to allow it");
@@ -165,7 +199,7 @@ describe("connecting a service", () => {
       { name: "grants", values: [], changed: true },
     ]);
     const listed = JSON.parse(await connector.handle("chatbot", rpc(2, "tools/list")));
-    expect(listed.result.tools).toHaveLength(23);
+    expect(listed.result.tools).toHaveLength(26);
   });
 
   it("leaves a service the captain answered Not now unconnected", async () => {
@@ -237,6 +271,32 @@ describe("pressing a card", () => {
         through: "connector:chatbot",
       },
     ]);
+  });
+
+  // FORK-697's review: a search and a task's cards name a decision an
+  // automation's run card lists in its place, so card reads it by its id and
+  // its version and buttons answer it; cards goes on listing the stack.
+  it("opens and presses, by its own id, a decision a run card lists in its place, which cards leaves out", async () => {
+    const connector = await connected();
+    const [ship] = cards;
+    if (!ship) throw new Error("one open card");
+    inRunCard = [{ ...ship, id: "card-tide", title: "Which tide notice goes out?" }];
+    const read = async (name: string, args: object) => {
+      const { isError, content } = await call(connector, "chatbot", name, args);
+      expect(isError, content[0].text).toBeUndefined();
+      return JSON.parse(content[0].text);
+    };
+    const stack = (await read("cards", {})).cards as { id: string }[];
+    expect(stack.map((one) => one.id)).toEqual(["card-ship"]);
+    const opened = await read("card", { card: "card-tide" });
+    expect(opened).toMatchObject({ id: "card-tide", title: "Which tide notice goes out?" });
+    const sent = await call(connector, "chatbot", "choose", {
+      card: "card-tide",
+      version: opened.version,
+      button: "go",
+    });
+    expect(sent.isError).toBeUndefined();
+    expect(pressed.map((one) => [one.card, one.action])).toEqual([["card-tide", "go"]]);
   });
 
   it("serves choose again once Settings ticks answer on a connected service, with no new connect card", async () => {
@@ -568,12 +628,11 @@ describe("pressing a card", () => {
       ]);
     });
 
-    it("lists each question's recommended and prefilled answers, and marks a button only the window presses", async () => {
-      cards[0]?.actions.push({
-        id: "settings",
-        label: "Open Settings",
-        effect: { kind: "open", target: "settings" },
-      });
+    it("lists each question's recommended and prefilled answers, and marks the buttons the program cannot press", async () => {
+      cards[0]?.actions.push(
+        { id: "settings", label: "Open Settings", effect: { kind: "open", target: "settings" } },
+        { id: "keep", label: "Keep", effect: { kind: "host", op: "secrets-keep" } },
+      );
       const connector = await connected();
       const read = JSON.parse(
         (await call(connector, "chatbot", "card", { card: "card-export" })).content[0].text,
@@ -603,9 +662,13 @@ describe("pressing a card", () => {
           prefilled: ["nightly-export"],
         },
       ]);
-      expect(
-        read.actions.map((one: { id: string; window_only?: true }) => one.window_only),
-      ).toEqual([undefined, undefined, true]);
+      expect(read.actions.slice(-2)).toEqual([
+        { id: "settings", label: "Open Settings", effect: "open", needs_grant: ["app"] },
+        { id: "keep", label: "Keep", effect: "host", window_only: true },
+      ]);
+      expect(read.actions.slice(0, -2)).not.toContainEqual(
+        expect.objectContaining({ needs_grant: expect.anything() }),
+      );
     });
   });
 
@@ -653,9 +716,10 @@ describe("what the tool descriptions tell a program", () => {
   it("names the grants a program holds and the consents it would be refused", async () => {
     const tools = await listed("presser", [...CONNECTOR_ABILITIES], ["merge"]);
     const choose = tools.get("choose") ?? "";
-    expect(choose).toContain("this program holds merge,");
+    expect(choose).toContain("This program holds merge,");
     expect(choose).toContain("discard (dropping a change unmerged)");
     expect(choose).not.toContain("merge (a Merge)");
+    expect(choose).toContain("needs_grant");
     expect(choose).toContain("window_only");
     expect(tools.get("card")).toContain("before choose");
   });
@@ -725,6 +789,124 @@ describe("replying under a card", () => {
     expect(unoffered.isError).toBe(true);
     expect(unoffered.content[0].text).toContain("archive is not an option of where");
     expect(replies).toEqual([]);
+  });
+});
+
+describe("window commands by id (the commands ability)", () => {
+  async function connected(abilities: string[] = [...CONNECTOR_ABILITIES]) {
+    const connector = open();
+    await connector.handle("chatbot", rpc(1, "tools/list"));
+    connector.allow("chatbot", [
+      { name: "abilities", values: abilities, changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    return connector;
+  }
+
+  it("runs a command that moves on the screen named, and says ran", async () => {
+    const connector = await connected();
+    const result = await call(connector, "chatbot", "window_run", {
+      command: "cards.go-to",
+      screen: "browser",
+      target: "card-ship",
+    });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.go-to", false, "browser", "card-ship"]]);
+  });
+
+  it("presses the button a Decline or Done would press as choose does, never by clicking in the window", async () => {
+    const connector = await connected();
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.decline" });
+    expect(result.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.decline", false, "here", undefined, true]]);
+    expect(pressed.map((one) => [one.card, one.action, one.through])).toEqual([
+      ["card-ship", "go", "connector:chatbot"],
+    ]);
+  });
+
+  // docs/keyboard.md, "Pressing a card's button": a note's Done has no button, so it ends the note as done does.
+  it("ends a note through its own Done, as the service, when the screen would press no button", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "would press", press: { card: "card-ship" } };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBeUndefined();
+    expect(JSON.parse(result.content[0].text)).toEqual({
+      screen: "here",
+      command: "cards.done",
+      card: "card-ship",
+      done: "yes",
+    });
+    expect(windowRuns).toEqual([["cards.done", false, "here", undefined, true]]);
+    expect(noted).toEqual([
+      [
+        "card-ship",
+        expect.objectContaining({
+          id: expect.stringMatching(/^connector-/),
+          offerId: "o1",
+          lifecycleId: "l1",
+        }),
+      ],
+    ]);
+    expect(notedThrough).toEqual(["connector:chatbot"]);
+    expect(pressed).toEqual([]);
+  });
+
+  it("says the screen's own words when it cannot run a command, and presses nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { ran: false, message: "No card is open to press." };
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.done" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("No card is open to press.");
+    expect(pressed).toEqual([]);
+  });
+
+  it("lists a screen's commands, and says the words for a screen that is nothing", async () => {
+    const connector = await connected();
+    windowAnswer = { commands: [{ id: "cards.next", label: "Next card", keys: ["J"] }] };
+    const listed = await call(connector, "chatbot", "window_commands", { screen: "browser" });
+    expect(listed.isError).toBeUndefined();
+    expect(listed.content[0].text).toContain("cards.next");
+    windowAnswer = { commands: [], unknownScreen: "toaster is not a screen: use here." };
+    const refused = await call(connector, "chatbot", "window_commands", { screen: "toaster" });
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("toaster is not a screen");
+  });
+
+  // docs/connector.md: a press through window_run answers a card as choose does, so it needs the answer tick too.
+  it("refuses Done, Decline and a numbered choice without answer, in choose's words, and asks no screen", async () => {
+    const connector = await connected(["read", "commands"]);
+    windowAnswer = {
+      ran: false,
+      message: "would press",
+      press: { card: "card-ship", action: "go" },
+    };
+    for (const command of ["cards.done", "cards.decline", "cards.choice-2"]) {
+      const result = await call(connector, "chatbot", "window_run", { command });
+      expect(result.isError).toBe(true);
+      expect(result.content[0].text).toContain("chatbot was not allowed to answer");
+      expect(result.content[0].text).toContain(`window_run ${command}`);
+      expect(result.content[0].text).toContain("choose is in that ability");
+    }
+    expect(windowRuns).toEqual([]);
+    expect(pressed).toEqual([]);
+    expect(noted).toEqual([]);
+    windowAnswer = { ran: true, message: "ran" };
+    const moved = await call(connector, "chatbot", "window_run", { command: "cards.next" });
+    expect(moved.isError).toBeUndefined();
+    expect(windowRuns).toEqual([["cards.next", false, "here", undefined]]);
+  });
+
+  it("refuses window_run until the captain ticks commands, even with screens ticked", async () => {
+    const connector = await connected(["read", "answer", "screens"]);
+    const result = await call(connector, "chatbot", "window_run", { command: "cards.go-to" });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toContain("was not allowed to commands");
+    expect(windowRuns).toEqual([]);
   });
 });
 
@@ -1096,5 +1278,308 @@ describe("the actor", () => {
         () => throughNow(),
       ),
     ).toBe("connector:chatbot");
+  });
+});
+
+const toolsOf = async (connector: Connector, service: string): Promise<string[]> =>
+  JSON.parse(await connector.handle(service, rpc(1, "tools/list"))).result.tools.map(
+    (one: { name: string }) => one.name,
+  );
+
+/** A program the captain allowed on its connect card, with these consents ticked. */
+async function allowed(connector: Connector, service: string, grants: string[]) {
+  await connector.handle(service, rpc(1, "tools/list"));
+  connector.allow(service, [
+    { name: "abilities", values: [...CONNECTOR_ABILITIES], changed: true },
+    { name: "grants", values: grants, changed: true },
+  ]);
+  raised = [];
+}
+
+/** What the card tool marks on Merge for a program, read off the same gate a press goes through. */
+const lacksForMerge = async (connector: Connector, service: string) => {
+  const read = await call(connector, service, "card", { card: "card-ship" });
+  return JSON.parse(read.content[0].text).actions.find((one: { id: string }) => one.id === "merge")
+    .needs_grant;
+};
+
+const heldBy = (connector: Connector, service: string) => {
+  const found = connector.store.views().find((one) => one.name === service);
+  return found && { state: found.state, abilities: found.abilities, grants: found.grants };
+};
+
+/**
+ * The captain's ask (FORK-696): "I want an authorized system to be able to
+ * authorize other systems ... If you're an admin, you can make other admins."
+ */
+describe("a program the captain made an admin", () => {
+  it("lets another program in with what it names, no connect card asked, and that program holds it", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+
+    const answer = await call(connector, "steward", "allow_program", {
+      program: "scribe",
+      add: ["read", "answer", "merge"],
+    });
+
+    expect(JSON.parse(answer.content[0].text)).toEqual({
+      program: "scribe",
+      state: "connected",
+      abilities: ["read", "answer"],
+      consents: ["merge"],
+    });
+    expect(await toolsOf(connector, "scribe")).toContain("choose");
+    expect(await lacksForMerge(connector, "scribe")).toBeUndefined();
+    expect(raised).toEqual([]);
+  });
+
+  it("makes another admin, which lets in a third program in its turn", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+
+    await call(connector, "steward", "allow_program", { program: "scribe", add: ["connector"] });
+    await call(connector, "scribe", "allow_program", { program: "kiosk" });
+
+    // A program let in with no ability named gets every one, and no consent.
+    expect(heldBy(connector, "kiosk")).toEqual({
+      state: "connected",
+      abilities: [...CONNECTOR_ABILITIES],
+      grants: [],
+    });
+    expect(raised).toEqual([]);
+    const listed = await call(connector, "scribe", "programs", {});
+    expect(
+      JSON.parse(listed.content[0].text).programs.map(
+        (one: { program: string; consents: string[] }) => [one.program, one.consents],
+      ),
+    ).toEqual([
+      ["steward", ["connector"]],
+      ["scribe", ["connector"]],
+      ["kiosk", []],
+    ]);
+  });
+
+  it("gives and takes only what it names on a program already connected", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await allowed(connector, "kiosk", ["merge", "danger"]);
+
+    await call(connector, "steward", "allow_program", {
+      program: "kiosk",
+      add: ["spend"],
+      remove: ["danger", "commands"],
+    });
+
+    expect(heldBy(connector, "kiosk")).toEqual({
+      state: "connected",
+      abilities: ["read", "notes", "talk", "answer", "run", "screens"],
+      grants: ["merge", "spend"],
+    });
+  });
+
+  it("answers a connect card that waits on the captain, and the card comes down", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await connector.handle("kiosk", rpc(1, "tools/list"));
+    expect(raised.map((one) => one.id)).toEqual(["card-connector-kiosk"]);
+
+    await call(connector, "steward", "allow_program", { program: "kiosk", add: ["read"] });
+
+    expect(withdrawn).toEqual(["card-connector-kiosk"]);
+    expect(heldBy(connector, "kiosk")).toMatchObject({ state: "connected", abilities: ["read"] });
+  });
+
+  it("serves neither admin tool to a program without the connector consent, and changes nothing for it", async () => {
+    const connector = open();
+    const others = ["merge", "danger", "app", "secrets", "spend", "account", "install", "stop"];
+    await allowed(connector, "kiosk", others);
+
+    const tools = await toolsOf(connector, "kiosk");
+    expect(tools).not.toContain("allow_program");
+    expect(tools).not.toContain("programs");
+    const refused = await call(connector, "kiosk", "allow_program", {
+      program: "kiosk",
+      add: ["connector"],
+    });
+    expect(refused.isError).toBe(true);
+    expect(refused.content[0].text).toContain("holds no connector grant");
+    // The request itself refuses too, so no other tool's dispatch is a way around the list.
+    expect(() =>
+      asTheConnector(
+        "kiosk",
+        (kind) => others.includes(kind),
+        () => connector.tick("scribe", { add: ["merge"], remove: [] }),
+      ),
+    ).toThrow("holds no connector grant");
+    expect(heldBy(connector, "kiosk")?.grants).not.toContain("connector");
+    expect(heldBy(connector, "scribe")).toBeUndefined();
+  });
+
+  it("leaves a program the captain answered Not now, or limited to one project, as the captain left it", async () => {
+    const connector = open();
+    await allowed(connector, "steward", ["connector"]);
+    await connector.handle("turned-away", rpc(1, "tools/list"));
+    connector.decline("turned-away");
+    await allowed(connector, "acme-client", []);
+    connector.tick("acme-client", { project: "p-acme" });
+
+    for (const program of ["turned-away", "acme-client"]) {
+      const refused = await call(connector, "steward", "allow_program", {
+        program,
+        add: ["merge"],
+      });
+      expect(refused.isError).toBe(true);
+    }
+
+    expect(heldBy(connector, "turned-away")).toMatchObject({ state: "refused", grants: [] });
+    expect(heldBy(connector, "acme-client")).toMatchObject({
+      abilities: ["read", "answer"],
+      grants: [],
+    });
+    // The captain's own command still lets in the one they turned away.
+    connector.tick("turned-away", { add: ["read"], remove: [] });
+    expect(heldBy(connector, "turned-away")).toMatchObject({ state: "connected" });
+  });
+});
+
+/**
+ * The captain's ask (FORK-696): "I want to be able to have my agent just find
+ * the storage of where the grants are and then insert a grant"
+ * (docs/connector.md, "Writing a grant into the file").
+ */
+describe("a grant written into the file", () => {
+  const file = () => join(dir, "connector", "connector.json");
+  type Row = { name: string; state?: string; abilities?: string[]; grants?: string[] };
+  const edit = (change: (services: Row[]) => void) => {
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    change(kept.services);
+    writeFileSync(file(), JSON.stringify(kept, null, 2));
+  };
+  const rowOf = (services: Row[], name: string) => {
+    const found = services.find((one) => one.name === name);
+    if (!found) throw new Error(`the file holds no ${name}`);
+    return found;
+  };
+
+  it("holds on the program's next call with the app running, and outlives the app's own writes", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    expect(await lacksForMerge(connector, "kiosk")).toEqual(["merge"]);
+
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["merge"];
+    });
+
+    expect(await lacksForMerge(connector, "kiosk")).toBeUndefined();
+    connector.tick("kiosk", { ability: "commands", on: false });
+    expect(rowOf(JSON.parse(readFileSync(file(), "utf8")).services, "kiosk").grants).toEqual([
+      "merge",
+    ]);
+  });
+
+  it("is not lost when the app writes the file before it has read the edit", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["merge"];
+    });
+    connector.tick("kiosk", { grant: "spend", on: true });
+
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["merge", "spend"]);
+    expect(heldBy(open(), "kiosk")?.grants).toEqual(["merge", "spend"]);
+  });
+
+  it("lets in a program the app has never seen, as an admin when it says so", async () => {
+    const connector = open();
+    await allowed(connector, "steward", []);
+
+    edit((services) => {
+      services.push({
+        name: "scribe",
+        state: "connected",
+        abilities: ["read"],
+        grants: ["connector"],
+      });
+    });
+
+    expect(await toolsOf(connector, "scribe")).toContain("allow_program");
+    expect(raised).toEqual([]);
+  });
+
+  it.each([
+    ["with the app running", false],
+    ["with the app closed", true],
+  ])("takes down the connect card it answers, %s", async (_name, closed) => {
+    const before = open();
+    await before.handle("kiosk", rpc(1, "tools/list"));
+
+    edit((services) => {
+      Object.assign(rowOf(services, "kiosk"), { state: "connected", abilities: ["read"] });
+    });
+    const connector = closed ? open() : before;
+
+    expect(await toolsOf(connector, "kiosk")).toContain("cards");
+    expect(withdrawn).toEqual(["card-connector-kiosk"]);
+  });
+
+  it("changes nothing while the file is half written, and skips a name it does not know", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", ["merge"]);
+    const whole = readFileSync(file(), "utf8");
+
+    writeFileSync(file(), whole.slice(0, whole.length / 2));
+    expect(heldBy(connector, "kiosk")).toMatchObject({ state: "connected", grants: ["merge"] });
+
+    writeFileSync(file(), whole);
+    edit((services) => {
+      rowOf(services, "kiosk").grants = ["mrege", "discard"];
+    });
+    expect(heldBy(connector, "kiosk")?.grants).toEqual(["discard"]);
+  });
+
+  it("keeps what came in since the copy was made, and a program the copy lacks", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    const copy = JSON.parse(readFileSync(file(), "utf8"));
+    await allowed(connector, "scribe", ["merge"]);
+    const kept = { card: "card-ship", action: "merge", label: "Merge", kind: "merge" } as const;
+    connector.store.pick("kiosk", kept);
+
+    copy.services[0].grants = ["discard"];
+    writeFileSync(file(), JSON.stringify(copy));
+
+    const [kiosk, scribe] = connector.store.views();
+    expect(kiosk).toMatchObject({
+      grants: ["discard"],
+      picks: [kept],
+    });
+    expect(scribe).toMatchObject({ name: "scribe", grants: ["merge"] });
+  });
+
+  it("keeps a copy of an edit it cannot read while it runs, since a program's next call replaces it", async () => {
+    const connector = open();
+    await allowed(connector, "kiosk", []);
+    const typo =
+      '{"version":1,"services":[{"name":"kiosk","state":"connected","grants":["merge"],}]}';
+    writeFileSync(file(), typo);
+
+    await call(connector, "kiosk", "cards", {});
+
+    const written = JSON.parse(readFileSync(file(), "utf8")).services;
+    expect(rowOf(written, "kiosk").grants).toEqual([]);
+    expect(readFileSync(`${file()}.unreadable`, "utf8")).toBe(typo);
+  });
+
+  it("keeps a copy of a file it cannot read at start, since the next write replaces it", async () => {
+    mkdirSync(join(dir, "connector"));
+    writeFileSync(file(), '{"version":1,"services":[{"name":"kiosk",}]}');
+
+    const connector = open();
+    expect(connector.store.views()).toEqual([]);
+    await allowed(connector, "scribe", []);
+
+    expect(readFileSync(`${file()}.unreadable`, "utf8")).toContain('"kiosk"');
+    expect(existsSync(file())).toBe(true);
   });
 });

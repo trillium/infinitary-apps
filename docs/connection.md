@@ -84,18 +84,40 @@ It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by i
 - **Reading the key is the permission.**
   Only the account the home runs as can read it, and that account could already read the home's record.
   Another account on the same computer reaches the loopback port but not the key.
-  Every program of that account can read it, a crewmate's shell included, so the captain's command also refuses a request from the crew's programs (`docs/axi-commands.md`, "Never the crew's"); the connection's path admits by the key alone.
+  Every program of that account can read it, a crewmate's shell included, so the captain's command also tells the crew's programs apart, refusing them unless the captain lets the crew run it, and then only to read, watch and leave notes (`docs/axi-commands.md`, "The crew's programs"); the connection's path admits by the key alone.
 - **Its listener.**
   The same TLS 1.3, with a key of the door's own, made in memory each run and never written, so pairing still writes nothing, not even the home's key, until the first link (`docs/devices.md`).
   The client pins it as every dial is, and shows no key of its own.
   An upgrade on `CONNECTION_PATH` carrying the key in `x-infinitary-local-key` (`LOCAL_DOOR_KEY_HEADER`) is admitted; a wrong or missing key is 401, an `Origin` 403 and another path 404, before any frame.
-  It answers no pairing and no download of the app: every plain request is 426 on `CONNECTION_PATH` and 404 elsewhere, except a POST on `COMMAND_PATH` (`/command`) carrying the same key, which goes to the captain's own command, `infinitary-axi`, while the app wires one (`docs/axi-commands.md`, "Infinitary from your terminal"); a wrong key there is 401 and an `Origin` 403.
+  It answers no pairing and no download of the app: every plain request is 426 on `CONNECTION_PATH` and 404 elsewhere, except a POST on `COMMAND_PATH` (`/command`) carrying the same key, which goes to the captain's own command, `infinitary-axi`, while the app wires one (`docs/axi-commands.md`, "Infinitary from your terminal"), and a GET there or a POST of JSON, which the same door answers in JSON (`docs/axi-commands.md`, "Infinitary over HTTP"); a wrong key there is 401 and an `Origin` 403.
 - **What a local client is.**
   Every local client shares one id, `local` (`LOCAL_CLIENT`), and any number may be connected at once with the same key.
   It is no device: it is on no list, is never heard coming or going (`onViewDevice`), never says its system or version, is never told a version is waiting, and has nothing to `leave`.
   It is this computer's own build, so it changes things whatever contract either side says (`access: "full"`).
   It is a view, sent every push, and asks as the captain himself (`{ kind: "captain" }`, no `view`), the actor the window always had: every core request, what stays on the home (`reach: "home"`, a Secrets use's rehearsal included) too, but a computer's work, which is refused as asked only by a computer that runs work.
   Pages it would open open on the home (`docs/view.md`, "Pages it would open").
+
+## The window's own door
+
+A Mac whose window controls a first mate elsewhere has no connection of its own, so its terminal's `infinitary-axi` would find no door.
+That window app opens one in the same place and shape (`WindowDoor`, `src/main/windowDoor.ts`): `<data folder>/local-door` with `address`, `pin` and `key`, the folder 0700 and the files 0600, emptied at start and removed at quit, so the launcher reads it unchanged (`docs/axi-commands.md`, "Infinitary from your terminal").
+It is open only while the window controls another first mate; the first mate's own door takes the folder when this Mac becomes the home again.
+The folder says whose door it is: the window's own door also writes a `window` file (0600), so a first mate running here is told by a door without one, and taking over or moving the first mate here, which ask the folder whether a first mate runs, never read the window's door as one.
+A door removes the folder only while its `key` is still this door's own, so a first mate that wrote its own files there since keeps them, and a switch away from controlling waits for a door still opening before it starts.
+
+- **The switch is the first mate's.**
+  The command's switch in Settings, Integrations, applies as at the first mate's door: the window follows it from the first mate's integrations list and its push, and refuses every verb while it is off or not yet heard, with no trip to ask.
+- **`window` verbs stay here.**
+  `window run` and `window commands` for this computer, `--on here` or `--on browser` or no `--on`, are answered by this window's own main process (`WindowRuns`), with no trip to the first mate.
+- **Every other verb goes to the first mate.**
+  It rides the window's existing connection as the captain at this computer, over `inf:command:op` (`src/shared/commandRelay.ts`, `src/shared/contract-changes/command-relay.md`), a `views` request the first mate runs through its own command door (`CommandRelay`, `CommandDoor.relay`): `api` and the cards, tasks and `watch` verbs, `mcp-call`, `note` and `--on` another computer or a phone.
+  The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
+  A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
+- **The crew is refused.**
+  The door asks the same question the first mate's door does (`askerOf`): a request that carries a task's key or the launcher's crew mark is the crew's, and so is a program `loopbackCaller` finds to be the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps the groups of the shells its own job manager and task channel start in `shell-groups.json` in its data folder (`keptShellGroups`, forgotten when its task closes), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "The crew's programs").
+  The crew is refused here whatever Let the crew run it says, since that switch belongs to the first mate's own door, with words that say so (`WINDOW_CREW_REFUSED`); a program that started a group of its own and carries no mark, as setsid and tmux do, is not caught, as at the first mate's door.
+- **No window open.**
+  The door answers `Infinitary is not open on this computer.` with `NO_CHANNEL` and exit 1 while no window is open.
 
 ## Copying a secret to a paired Mac
 
@@ -386,6 +408,10 @@ The names are open strings: a client ignores one it does not know, and a newer h
 
 - `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
+- `tests/e2e/window-run-from-outside.spec.ts`, "a computer whose window controls another": two real apps, one joined to the other, run the launcher from a shell for a window verb, a relayed verb and mcp, with the switch off and on, across a restart and after Leave.
+- `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's, one a crewmate's shell left running, and a request from a shell that carries a task's key), the switch off, no window open, and another door's files kept when it closes.
+- `src/main/shell.windowDoor.test.ts`: the shell opening the door in a view and closing it on a switch, a switch while it opens and quit.
+- `src/core/axi/commandRelay.test.ts`: the first mate running a relayed verb as the captain, and refusing what a view may not ask.
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.
 - `src/core/connection/livePushes.test.ts`, "keeps streamed reply pieces and tool events out of the numbering" and "sends the computers' readings outside the numbering, and none to a phone": a returning device replays past a stream that outgrew the journal, a current view reads the stream and the readings live, a view from before the change under the newest number, and a phone none of it.

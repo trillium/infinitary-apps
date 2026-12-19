@@ -65,6 +65,7 @@ import {
   savedServedStartersSchema,
   servedBaselinesSchema,
 } from "@shared/modelSlots";
+import { type ModelUseWhen, type ModelUseWhenMap, modelUseWhenSchema } from "@shared/modelUseWhen";
 import { type OfferDecline, offerDeclinesSchema } from "@shared/offerAnswers";
 import { ownColorThemesSchema } from "@shared/ownColorThemes";
 import type { OwnList, OwnListChange } from "@shared/ownList";
@@ -331,6 +332,31 @@ export class SettingsStore {
 
   setRecommendationTool(setting: RecommendationToolSetting): void {
     this.set("recommendation-tool", recommendationToolSchema.parse(setting));
+  }
+
+  /**
+   * Every model's Use when rule by offering key (`provider/id`), kept at the
+   * home (docs/use-when.md, "On a model"). An entry that does not parse is
+   * left out, so one hand-edited rule never turns off the others.
+   */
+  modelUseWhen(): ModelUseWhenMap {
+    const raw = this.get("model-use-when");
+    if (typeof raw !== "object" || raw === null) return {};
+    const kept: ModelUseWhenMap = {};
+    for (const [key, value] of Object.entries(raw)) {
+      const one = modelUseWhenSchema.safeParse(value);
+      if (one.success && one.data.when.length > 0) kept[key] = one.data;
+    }
+    return kept;
+  }
+
+  /** Saves a model's rule; null, or a rule with no condition, puts it back to always. */
+  setModelUseWhen(key: string, rule: ModelUseWhen | null): void {
+    const all = this.modelUseWhen();
+    const parsed = rule === null ? null : modelUseWhenSchema.parse(rule);
+    if (parsed === null || parsed.when.length === 0) delete all[key];
+    else all[key] = parsed;
+    this.set("model-use-when", all);
   }
 
   /** When each account's Prefer for crew work ends, in ms, by account key; no entry holds until switched back. */
@@ -673,6 +699,9 @@ export class SettingsStore {
       ...(this.get("crew-grouping") === "project" ? { crewGrouping: "project" as const } : {}),
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
+      ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
+      ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -706,8 +735,10 @@ export class SettingsStore {
    * `ambient-away-plays`, kept only while on, and grouping the crew by
    * project is `crew-grouping`, kept only while chosen, as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
-   * while off, and task keys as project names are `task-key-names`, kept only
-   * while on. A look saved paused, by this
+   * while off, as "N new" opening cards is `new-opens-cards`, a choice
+   * leaving at once `choice-leaves-at-once` and the list of what a build
+   * adds `build-contents`, and task keys as project names are
+   * `task-key-names`, kept only while on. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -744,6 +775,9 @@ export class SettingsStore {
       crewGrouping,
       cardView,
       sideBySideViews,
+      newOpensCards,
+      choiceLeavesAtOnce,
+      buildContents,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -773,6 +807,12 @@ export class SettingsStore {
     else this.remove("card-view");
     if (sideBySideViews === false) this.set("side-by-side-views", false);
     else this.remove("side-by-side-views");
+    if (newOpensCards === false) this.set("new-opens-cards", false);
+    else this.remove("new-opens-cards");
+    if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
+    else this.remove("choice-leaves-at-once");
+    if (buildContents === false) this.set("build-contents", false);
+    else this.remove("build-contents");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");
@@ -1308,6 +1348,15 @@ export class SettingsStore {
 
   setTagAutoSince(at: number): void {
     this.set("tag-auto-since", at);
+  }
+
+  /** Whether the captain's words run the acts their click runs: default on. */
+  getWordsActLikeClicks(): boolean {
+    return this.get("words-act-like-clicks") !== false;
+  }
+
+  setWordsActLikeClicks(enabled: boolean): void {
+    this.set("words-act-like-clicks", enabled);
   }
 
   /** Notifications when the window is not front (P2): default on. */

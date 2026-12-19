@@ -52,7 +52,7 @@ An integration keeps a key it signs in with, and each key an MCP server's Runs l
 - The minus leaves the ask and host operation row pending without granting, refusing or notifying an outcome.
 - The click consumes the ask before the call and delivers its outcome once through `write-answered`.
 - Grants live per connection reference and action in `action-approvals.json`, beside the older strict settings file, and Always allow here's places in `place-approvals.json`; both end on Settings changes, connection replacement, another account or a changed MCP description/read-only mark, and a place also on its Remove in Settings.
-- The captain-only `integration-action-rule` catalog line changes Asks you or Always allowed; the existing switch remains Off.
+- The `integration-action-rule` catalog line changes Asks you or Always allowed on the captain's click or their cited typed words, and a connected program's words run it only with the integration tick; the existing switch remains Off.
 - The first mate's held call waits on the row the host files for its approval card, and its outcome wakes it once.
 - A panel's held call waits the same way, marked `by: "panel"`, with its manifest's why as its reason; one stands per panel and action at a time (`PanelAsks`), and its outcome wakes nobody: the panel's line offers Ask again.
 - A panel reaches only the connections, actions and events its manifest names; anything else is refused in one wording (`undeclaredIntegrationMessage`), and its calls spend no task's or seat's allowance.

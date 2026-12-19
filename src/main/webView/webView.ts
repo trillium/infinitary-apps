@@ -15,6 +15,15 @@ import {
   PROGRAM_ONLY_CHANNELS,
   type PushChannel,
 } from "@shared/ipc";
+import {
+  LOG_CONVERSATION_PATH,
+  LOG_HOST_PATH,
+  LOG_PAGE_PATH,
+  LOG_PASS_PATH,
+  type LogConversationAnswer,
+  type LogHostAnswer,
+  type LogPassAnswer,
+} from "@shared/logLinks";
 import { phoneCodeModules } from "@shared/phoneCode";
 import {
   redactLogText,
@@ -112,6 +121,9 @@ const NOT_IN_A_BROWSER =
   // i18n-exempt: an answer's error on the wire, logged by the page
   "This is not available in the web view. Use Infinitary on the computer that serves it.";
 
+// i18n-exempt: an HTTP body a tool gets, not the app's own window
+const LOG_KEY_NEEDED = "A log link's key is needed.";
+
 /** What a change asked of a page that only watches is told. */
 const WATCH_ONLY =
   // i18n-exempt: an answer's error on the wire, logged by the page
@@ -128,7 +140,27 @@ export type WebViewLocalAnswer = (
   client: WebViewClient,
 ) => unknown | Promise<unknown>;
 
+/**
+ * What the log page reads (docs/web-view.md, "The log page"). The door asks
+ * `open` first and answers every refusal alike, so no reader sees a request
+ * a key did not open.
+ */
+export type WebViewLogPage = {
+  /** The link a presented key opens, noting that it read now; null for any other key. */
+  open: (key: string) => { id: string } | null;
+  /** Swaps a one-time pass for the link its device keeps; null for any other pass (`LogPasses`). */
+  swap: (pass: string) => LogPassAnswer | null;
+  /** The conversation's newest entries, or older ones before a cursor; null while its gate is closed. */
+  conversation: (query: {
+    before?: string;
+    limit?: number;
+  }) => Promise<LogConversationAnswer | null>;
+  host: (query: { lines?: number; timing: boolean; token: string }) => Promise<LogHostAnswer>;
+};
+
 export type WebViewOptions = {
+  /** Serves `/log` and its two reads, for the one who holds a log link. Without it they are not served. */
+  logPage?: WebViewLogPage;
   /** The shell's dispatch: validates the request against the contract and answers it. */
   dispatch: (
     channel: CoreInvokeChannel,
@@ -188,7 +220,18 @@ export type WebView = {
   phoneLink: string | null;
   token: string;
   reach: WebViewReach;
+  /**
+   * The page the person used last, for a window command asked for the browser
+   * (`window run --on browser`); undefined while no page is connected.
+   */
+  activePage(): { page: WebViewRunPage; reach: WebViewReach } | undefined;
   close(): Promise<void>;
+};
+
+/** One connected page as a window ask reaches it: a send to that page alone. */
+export type WebViewRunPage = {
+  isDestroyed(): boolean;
+  send(channel: string, payload: unknown): void;
 };
 
 /** The setting word that listens on every Tailscale address this Mac has. */
@@ -301,6 +344,10 @@ export function hostIsOurs(header: string | undefined): boolean {
   return host.endsWith(".ts.net");
 }
 
+function bearerOf(request: IncomingMessage): string | undefined {
+  return /^Bearer (\S+)$/.exec(request.headers.authorization ?? "")?.[1];
+}
+
 function digest(value: string): Buffer {
   return createHash("sha256").update(value).digest();
 }
@@ -359,6 +406,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     CORE_INVOKE_CHANNELS.filter((c) => !PROGRAM_ONLY_CHANNELS.has(c)),
   );
   const clients = new Set<WebSocket>();
+  // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
+  const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
   /** The bytes of the pushes each page's socket has not yet taken. */
   const waiting = new WeakMap<WebSocket, number>();
   const kept: ClientLogLine[] = [];
@@ -453,6 +502,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       linkPath = undefined;
     }
     if (linkPath === WEB_VIEW_LINK_PATH) return showLink(request, plain);
+    if (options.logPage && linkPath === LOG_PASS_PATH)
+      return void (await swapLogPass(options.logPage, request, response, plain));
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
     if (request.method !== "GET" && request.method !== "HEAD") return plain(405, "GET only.");
     let pathname: string;
@@ -475,6 +526,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       return void response.end();
     }
     if (pathname === WEB_VIEW_LOGS_PATH) return void (await readLogs(request, response, plain));
+    if (options.logPage && isLogPath(pathname))
+      return void (await serveLogPage(options.logPage, pathname, request, response, plain));
     const wanted = pathname === "/" ? "/index.html" : pathname;
     const file = normalize(join(root, wanted));
     // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
@@ -541,6 +594,116 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   function originIsOurs(request: IncomingMessage): boolean {
     const origin = request.headers.origin;
     return origin === undefined || origin === `http://${request.headers.host}`;
+  }
+
+  function isLogPath(pathname: string): boolean {
+    return (
+      pathname === LOG_PAGE_PATH || pathname === LOG_CONVERSATION_PATH || pathname === LOG_HOST_PATH
+    );
+  }
+
+  /**
+   * The log page and its two reads. The page is the one file of the built
+   * renderer and asks nothing of its reader; each read needs a log link's key
+   * as a bearer and answers every refusal the same way: one 401 that says
+   * nothing of what was wrong. No CORS header is set, so a page of another
+   * site cannot read an answer, and nothing is cached.
+   */
+  async function serveLogPage(
+    page: WebViewLogPage,
+    pathname: string,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ): Promise<void> {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "GET") return plain(405, "GET only.");
+    if (pathname === LOG_PAGE_PATH) {
+      const file = join(root, "log.html");
+      try {
+        const info = await stat(file);
+        response.writeHead(200, {
+          // i18n-exempt: a content type, not shown
+          "content-type": "text/html; charset=utf-8",
+          "content-length": info.size,
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+        });
+        createReadStream(file)
+          .on("error", () => response.destroy())
+          .pipe(response);
+      } catch {
+        // i18n-exempt: an HTTP body a browser's address bar gets, not the app's own window
+        plain(404, "Not found.");
+      }
+      return;
+    }
+    const presented = bearerOf(request);
+    const opened = presented ? page.open(presented) : null;
+    if (!opened) return plain(401, LOG_KEY_NEEDED);
+    const query = new URL(request.url ?? "/", "http://web-view.invalid").searchParams;
+    const number = (name: string): number | undefined => {
+      const value = query.get(name);
+      return value !== null && /^\d{1,9}$/.test(value) ? Number(value) : undefined;
+    };
+    try {
+      const answer =
+        pathname === LOG_CONVERSATION_PATH
+          ? await page.conversation({
+              ...(query.get("before") === null ? {} : { before: query.get("before") as string }),
+              ...(number("limit") === undefined ? {} : { limit: number("limit") }),
+            })
+          : await page.host({
+              ...(number("lines") === undefined ? {} : { lines: number("lines") }),
+              timing: query.get("timing") === "1",
+              token,
+            });
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      if (answer === null) return plain(404, "The conversation is not offered by this build.");
+      response.writeHead(200, {
+        // i18n-exempt: a content type, not shown
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+      });
+      response.end(JSON.stringify(answer));
+    } catch {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      plain(500, "Could not read.");
+    }
+  }
+
+  /**
+   * The log page's swap of the one-time pass its address carried for the key
+   * its browser keeps. A POST, so no link or preload spends a pass, and every
+   * refusal is the reads' own 401.
+   */
+  async function swapLogPass(
+    page: WebViewLogPage,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ): Promise<void> {
+    // i18n-exempt: an HTTP body a tool gets, not the app's own window
+    if (request.method !== "POST") return plain(405, "POST only.");
+    const presented = bearerOf(request);
+    let swapped: LogPassAnswer | null;
+    try {
+      swapped = presented ? page.swap(presented) : null;
+    } catch {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(500, "Could not make the link.");
+    }
+    if (!swapped) return plain(401, LOG_KEY_NEEDED);
+    response.writeHead(200, {
+      // i18n-exempt: a content type, not shown
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    });
+    response.end(JSON.stringify(swapped));
   }
 
   /**
@@ -683,10 +846,16 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
         welcomed = true;
         clearTimeout(hello);
         clients.add(ws);
+        pages.set(ws, { push: client.push, spoke: Date.now() });
         return send(ws, { kind: "welcome" });
       }
       // i18n-exempt: a close reason on the wire, read by the page's code
       if (!welcomed) return void ws.close(4401, "Hello first.");
+      if (asked.kind === "active") {
+        const page = pages.get(ws);
+        if (page) page.spoke = Date.now();
+        return;
+      }
       if (asked.kind === "log") return report(asked.page, asked.entries);
       void answer(asked.id, asked.channel, asked.args);
     });
@@ -755,6 +924,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     ws.on("close", () => {
       clearTimeout(hello);
       clients.delete(ws);
+      pages.delete(ws);
       const heard = gone;
       gone = [];
       for (const listener of heard) listener();
@@ -778,6 +948,19 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     token,
     reach,
     clientLogs,
+    activePage() {
+      let newest: { push: (c: PushChannel, p: unknown) => void; spoke: number } | undefined;
+      for (const page of pages.values()) if (!newest || page.spoke >= newest.spoke) newest = page;
+      const chosen = newest;
+      if (!chosen) return undefined;
+      return {
+        reach,
+        page: {
+          isDestroyed: () => false,
+          send: (channel, payload) => chosen.push(channel as PushChannel, payload),
+        },
+      };
+    },
     async close() {
       stopPushes();
       for (const ws of clients) ws.terminate();

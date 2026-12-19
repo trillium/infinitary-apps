@@ -2019,6 +2019,20 @@
       <string>%1$ld개 작업 중</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>대기 중: %1$ld일 후 %2$@까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2031,6 +2045,20 @@
       <string>ld</string>
       <key>other</key>
       <string>대기 중: %1$ld일 후 %2$@까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>대기 중: %1$ld일 후 %2$@까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -2689,6 +2717,22 @@
       <string>ld</string>
       <key>other</key>
       <string>새 이벤트가 올 때마다. Infinitary는 %1$ld분마다 확인해요.</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

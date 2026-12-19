@@ -20,6 +20,9 @@ A command that cannot run now stays on the list: its words in `--fg-3`, and unde
 Choosing it runs nothing.
 No match leaves one quiet line, "No matches", at `--text-sm` / `--fg-3`.
 A panel's own commands follow the app's, each panel's under its title: the title as the uppercase tracked micro label (`--text-xs`, weight 500, `--tracking-label`, `--fg-3`) above its rows, never a row itself, and typing the panel's title finds them.
+While the top bar's project pill shows, a Projects micro label follows the commands, before the cards, over one row per project the pill offers: Focus on <name>, with the project's key under it in the `--text-sm` / `--fg-3` line.
+"filter by project" and the name or key find it, and so do the name's letters in order ("qlab" finds quota-lab); rows that hold every typed word come first.
+The focused project's row stays listed with "It is focused now" beneath it.
 Open cards follow under a Cards micro label, only after words are typed.
 Each word can match the title, project, task key or author.
 A row has the card title and a `--text-sm` / `--fg-3` line for the project (First mate for its own cards), task key when present, and Shown, New, Put aside (Snoozed until its time for a snoozed card) or Other project.

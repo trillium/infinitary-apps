@@ -1,3 +1,4 @@
+import { type GatherCardsInput, OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import type {
   CardAction,
   CardAnswer,
@@ -15,6 +16,7 @@ import {
 } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
+import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {
@@ -38,7 +40,7 @@ import {
 import { type CrewStop, isUnstartedWork } from "@shared/tasks";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { connectorNow } from "../askedFromTheCommand";
-import { ConnectorGrantRefused } from "../connector/grants";
+import { ConnectorGrantRefused, lacksToEnd } from "../connector/grants";
 import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { FIRSTMATE_TASK_CLOSE_WORDS } from "../tasks/firstmateTasks";
@@ -50,7 +52,9 @@ import { cardQuestionHolds, unreadFirstmateChoices } from "./cardHeldStart";
 import type { CrewCore } from "./crewCore";
 import type { InterruptSource } from "./crewRuntime";
 import type {
+  CardPageHandler,
   ConnectorConsentHandler,
+  LogPageHandler,
   PluginConsentHandler,
   ProjectSetupHandler,
 } from "./crewSupervisorOptions";
@@ -106,15 +110,18 @@ export function backlogLeftLine(actor: "captain" | "firstmate", basis?: BacklogS
 }
 
 /**
- * A drop ends work and keeps only a copy, so a connected service presses it
- * only on its danger grant, whichever way it reaches the host (stop and drop
- * both end here; docs/connector.md, "Consents").
+ * A drop ends work and keeps only a copy, so a connected service stops or
+ * drops a task only on its grant, whichever way it reaches the host
+ * (docs/connector.md, "Consents").
  */
-function connectorDropRefusal(taskId: string): string | undefined {
+function connectorDropRefusal(taskId: string, what: "stop" | "drop"): string | undefined {
   const service = connectorNow();
-  if (!service || service.holds("danger")) return undefined;
+  const lacks = service && lacksToEnd(what, service.holds);
+  if (!lacks) return undefined;
   // i18n-exempt: the refusal goes back to the connected program in English
-  return new ConnectorGrantRefused(service.service, "danger", taskId, "drop", "Drop task").message;
+  const label = what === "stop" ? "Stop task" : "Drop task";
+  return new ConnectorGrantRefused(service.service, [lacks], taskId, what, label, false, true)
+    .message;
 }
 
 /**
@@ -289,6 +296,8 @@ export class HostOps {
 
   private projectSetup: ProjectSetupHandler | null = null;
   private connectorConsent: ConnectorConsentHandler | null = null;
+  private cardPages: CardPageHandler | null = null;
+  private logPage: LogPageHandler | null = null;
 
   constructor(private readonly core: CrewCore) {}
 
@@ -300,6 +309,27 @@ export class HostOps {
   /** The connector's store answers the connect card's host ops (docs/connector.md). */
   setConnectorConsent(handler: ConnectorConsentHandler): void {
     this.connectorConsent = handler;
+  }
+
+  /** The curated pages answer their note's two host ops (docs/card-pages.md). */
+  setCardPages(handler: CardPageHandler): void {
+    this.cardPages = handler;
+  }
+
+  /** The log page answers its card's Open the log, which is `open-card-page` with `LOG_PAGE_CARD_ARG`. */
+  setLogPage(handler: LogPageHandler): void {
+    this.logPage = handler;
+  }
+
+  /** Refuses a press of Open the log before it closes its card: while the web view serves no page, or by words typed on a phone. */
+  checkLogPress(effect: { op: string; arg?: string }): void {
+    if (effect.op === OPEN_CARD_PAGE_OP && effect.arg === LOG_PAGE_CARD_ARG) this.logPage?.check();
+  }
+
+  /** The answer of `gather_cards` for a task, or for the first mate when `asker` is absent. */
+  gatherCards(asker: string | undefined, input: GatherCardsInput): string {
+    // i18n-exempt: served to the model, never shown to a person
+    return this.cardPages?.gather(asker, input) ?? "Card pages are not available here.";
   }
 
   setProjectChange(handler: NonNullable<HostOps["projectChange"]>): void {
@@ -431,6 +461,21 @@ export class HostOps {
         return {};
       case "connector-decline":
         if (effect.arg) this.connectorConsent?.decline(effect.arg);
+        return {};
+      case "open-card-page": {
+        // The address goes to the pressing view alone, in this answer.
+        const address =
+          effect.arg === LOG_PAGE_CARD_ARG
+            ? this.logPage?.open()
+            : effect.arg
+              ? this.cardPages?.open(effect.arg)
+              : undefined;
+        return address
+          ? { effect: { kind: "open", target: "card-page", cardPage: { address } } }
+          : {};
+      }
+      case "end-card-page":
+        if (effect.arg) this.cardPages?.end(effect.arg);
         return {};
       case "decline-plugin":
         if (effect.arg) this.pluginConsent?.decline(effect.arg);
@@ -698,7 +743,7 @@ export class HostOps {
     via: typeof TASK_CARD_VIA | "shell",
     panel?: string,
   ): string | undefined {
-    const held = connectorDropRefusal(taskId);
+    const held = connectorDropRefusal(taskId, "stop");
     if (held) return held;
     const input = {
       actor: "captain" as const,
@@ -728,7 +773,7 @@ export class HostOps {
     review: DropTaskReview | undefined,
     panel?: string,
   ): string | undefined {
-    const held = connectorDropRefusal(taskId);
+    const held = connectorDropRefusal(taskId, "drop");
     if (held) return held;
     const record = this.core.options.tasks.get(taskId);
     const key = record?.key || taskId;

@@ -130,7 +130,7 @@ The captain's INF-6704 plan: the docs site (`docs/docs-site.md`) changes in the 
   They refuse an entry that should declare and declares neither, a page that is not a hand-written page, and a page whose English file the change did not add or modify; in a batch, the commit that adds the note must edit the page, or for an outside pull request, the merge that carries it ("The release check").
   The refusal lists the page names.
   Every other check parses the fields by shape only, so renaming a page never breaks an older note, and the packaged catalog leaves both fields out.
-- **Translations** follow the English page through the languages check (`docs/docs-site.md`, "The languages check"), which makes the same change carry every catalog language.
+- **Translations** follow the English page through the languages check (`docs/docs-site.md`, "The languages check"), which makes the same change carry every catalog language, a page or section only this fork has aside.
 - **Whether the page tells the truth** stays with the author and the reviewing crewmate ("Who writes what" above), as a note's prose does.
 
 ### Backfill and its limits
@@ -290,6 +290,7 @@ The captain's FI3-932 plan, direction B: a note the app showed can be read again
   Show more reveals every remaining note, still newest first, and moves focus to the first newly revealed row.
   This limits only the initial display; the saved list stays complete.
   The list is one Tab stop that ↑, ↓, Home and End move through; Enter or a click goes home and opens that version's note through the door.
+  A fork's build lists what it adds to upstream in the row under it (`docs/alpha.md`, "Fork versions").
 - **The first mate.**
   The asked catalog action `show-whats-new` takes the same door, with an optional `version` read from `app_state` (`docs/orchestrator-contract.md`); it needs no card id, makes no card and leaves one feed line.
 

@@ -26,12 +26,15 @@ const SETTINGS_ROWS = "Settings and the channels it reads draw the home's own ro
 const OWN_WIRING = "the home's own wiring hands its own store to the part that serves it, before the shape is built from it";
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
+const WORDS_WINDOW = "an arrival on the captain's words opens the page in the one window they spoke from, which a paired computer's window reaches over the connection";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 
 export const LEDGER: Ledger = {
   branches: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/claude/session.ts": [stands("owns", OWN_SESSION, 1)],
+    "src/core/opencode/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/pi/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/codex/autoSavedResets.ts": [stands("owns", SIGN_IN_THERE, 2)],
     "src/core/codex/savedResets.ts": [stands("owns", SIGN_IN_THERE, 1)],
@@ -196,6 +199,7 @@ export const LEDGER: Ledger = {
     ],
     "src/shared/settingsActs.ts": [stands("link", DEVICES, 1)],
     "src/shared/taskWaits.ts": [stands("link", OUT_OF_REACH, 1)],
+    "src/shared/wordsSettingsActions.ts": [stands("one record", "a readback names this Mac for the id the home keeps for itself, which is no row of the devices list", 3)],
     "src/shared/workComputer.ts": [stands("captain", "the captain's Runs on choice may name this Mac, which is the home and no other computer", 1)],
   },
 
@@ -349,6 +353,7 @@ export const LEDGER: Ledger = {
   },
 
   flags: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 3)],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 10)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
@@ -369,7 +374,7 @@ export const LEDGER: Ledger = {
       stands("link", "only a computer that runs work waits for its own person's yes, so only a start placed there goes back in line for it", 1),
     ],
     "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 3)],
-    "src/core/orchestrator/taskPlacement.ts": [stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 17)],
+    "src/core/orchestrator/taskPlacement.ts": [stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 18)],
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 2)],
     "src/core/workspace/projectSetups.ts": [stands("one record", RUNS_ON_NULL, 5)],
     "src/renderer/src/design/core/TaskStatusMark.tsx": [stands("link", OUT_OF_REACH, 4)],

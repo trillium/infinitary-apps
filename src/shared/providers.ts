@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { ANTIGRAVITY_PROVIDER_ID, ANTIGRAVITY_SIGN_IN_WARNING } from "./antigravity.ts";
+import { OPENCODE_FREE_PROVIDER_ID } from "./opencode.ts";
 
 /**
  * The offered provider catalog: Codex, xAI, Claude, Kimi Code, GitHub
  * Copilot and OpenCode Go are subscriptions; OpenRouter connects with an API key. API-key
  * providers are allowed (D-6) with UI emphasis on subscriptions. A supported
  * subscription is one that runs through Pi; Claude and Antigravity are the
- * two exceptions (captain, 2026-09-24 and 2026-11-11). Cursor was removed; stored accounts for its id are
+ * two exceptions (captain, 2026-09-24 and 2026-11-11), and OpenCode's free
+ * models run on the person's installed OpenCode program. Cursor was removed; stored accounts for its id are
  * ignored on load (`isRetiredProvider`), not deleted. Kimi Code and GitHub
  * Copilot came back through Pi on 2026-10-19 (INF-560): an account stored
  * under either id before then loads again, and a sign-in that lapsed
@@ -116,11 +118,13 @@ export type AuthNotice = z.infer<typeof authNoticeSchema>;
 
 /**
  * Which backend serves a provider's accounts. `pi` is the default; `claude`
- * and `antigravity` are the two subscriptions Pi cannot reach. Pi and Claude
- * each have a Firstmate seat of their own (`src/core/orchestrator/seat.ts`);
- * Antigravity runs crewmates only (docs/antigravity-client.md).
+ * and `antigravity` are the subscriptions Pi cannot reach, and `opencode`
+ * runs the person's installed OpenCode with no sign-in. Pi and Claude each
+ * have a Firstmate seat of their own (`src/core/orchestrator/seat.ts`);
+ * Antigravity and OpenCode run crewmates only (docs/antigravity-client.md,
+ * docs/opencode-client.md).
  */
-export const backendIdSchema = z.enum(["pi", "claude", "antigravity"]);
+export const backendIdSchema = z.enum(["pi", "claude", "antigravity", "opencode"]);
 export type BackendId = z.infer<typeof backendIdSchema>;
 
 export type ProviderRole = "firstmate" | "crewmate";
@@ -286,6 +290,18 @@ export const PROVIDER_CATALOG: ReadonlyArray<ProviderCatalogEntry> = [
     signInWarning: ANTIGRAVITY_SIGN_IN_WARNING,
     // The program's own search tool (INF-10079).
     crewSearch: { tool: "search_web" }, // i18n-exempt: a tool's own name
+  },
+  {
+    // The person's installed OpenCode, signed out, on free models whose
+    // providers do not train on prompts (docs/opencode-client.md). Crewmates
+    // only. No sign-in, no key, no first-mate seat, no allowance reading.
+    id: OPENCODE_FREE_PROVIDER_ID,
+    name: "OpenCode free models", // i18n-exempt: a product's own name
+    tier: "subscription",
+    backend: "opencode",
+    roles: ["crewmate"],
+    accountMode: "one_active",
+    crewSearch: null,
   },
   {
     id: "openrouter",
@@ -508,11 +524,12 @@ export function catalogServesRole(id: string, role: ProviderRole): boolean {
 /**
  * Whether the provider's backend can build a fenced session for an unsafe
  * data reader (`SessionSpec.fenced`: reads only, no shell, no file change,
- * docs/agents-reach.md). Antigravity's program brings its own tools and no
- * way to take them away, so a reader never routes there.
+ * docs/agents-reach.md). Antigravity's and OpenCode's programs bring their
+ * own tools and no way to take them away, so a reader never routes there.
  */
 export function providerFencesReaders(id: string): boolean {
-  return backendForProvider(id) !== "antigravity";
+  const backend = backendForProvider(id);
+  return backend !== "antigravity" && backend !== "opencode";
 }
 
 /** Providers whose accounts ride Pi's in-process runtime. */

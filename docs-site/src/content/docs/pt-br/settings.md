@@ -7,7 +7,7 @@ source:
   "#general":
     "29a5c99d0d2bd918"
   "#appearance":
-    "397d8a6948f88499"
+    "ca1593caeadce5ea"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -122,6 +122,12 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
 - **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
   Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
+- **Abrir os cartões novos pelo número de novos** vem ativado.
+  Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.
+  Ao desativar, “3 novos” ali é só um número.
+- **Ir para o próximo cartão assim que você escolher** vem ativado.
+  Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto a escolha é enviada, e uma escolha que falha volta para a frente com o motivo.
+  Desativado, o cartão continua na tela até a escolha ser respondida.
 - **Agrupar a animação da tripulação por projeto** reúne os tripulantes de cada projeto na animação da tripulação, seja qual for o computador que os executa.
   Vem desligado e aparece enquanto você tiver dois projetos ou mais.
   A busca de comandos e o seu imediato também podem alterá-lo.

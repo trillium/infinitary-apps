@@ -17,7 +17,7 @@ source:
   "#signed-in-sites":
     "9238972fb5a402e0"
   "#private-sites":
-    "06be0830f254c7a1"
+    "bd4710d2c0eb5f8b"
   "#purchases-and-bookings-are-yours":
     "9ddf67213f52de9a"
   "#files-and-downloads":
@@ -184,7 +184,7 @@ Nếu một đăng nhập đã giữ không đăng nhập được trang, thẻ 
 
 Một trang trên mạng văn phòng, mạng gia đình hoặc VPN của bạn chỉ truy cập được khi bạn đã liệt kê nó.
 Khi một thủy thủ cần một trang như vậy, thuyền phó hỏi bạn trên một thẻ, chẳng hạn “Cho phép trình duyệt tác vụ truy cập wiki.corp.example?”.
-Nhấn **Cho phép** để thêm, hoặc **Để sau**; thuyền phó không bao giờ tự thêm trang nào.
+Nhấn **Cho phép** để thêm, hoặc **Để sau**; thuyền phó chỉ thêm một trang khi chính bạn nhấn hoặc nói.
 
 Danh sách nằm dưới **Trang riêng tư** trong Cài đặt → **Tích hợp**, và áp dụng trên mọi máy tính của bạn.
 

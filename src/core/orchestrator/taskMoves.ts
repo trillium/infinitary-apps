@@ -169,7 +169,7 @@ export class TaskMoves {
   private readonly computerMoveOperations = new Set<Promise<void>>();
   private readonly moveFact = Symbol("computer move facts");
   readonly eligibility: ComputerMoveEligibility;
-  private readonly reroutes: ModelReroutes;
+  readonly reroutes: ModelReroutes;
 
   constructor(
     private readonly options: CrewSupervisorOptions,

@@ -1,7 +1,9 @@
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { inCrewShell } from "./loopbackCaller";
 import { type ProcessReading, processesFromPs } from "./processResources";
-import { claimShellGroup, ShellGroups } from "./shellGroups";
+import { claimShellGroup, keepShellGroups, readShellGroups, ShellGroups } from "./shellGroups";
 
 // The captain's choice on the command door's review (INF-3901): a program in a
 // crewmate shell's process group is the crew's until its task closes, so a
@@ -275,5 +277,62 @@ describe("a Claude crewmate's shell on Windows", () => {
       }),
     ).toBe(false);
     expect(groups.of(WIN_SHELL)).toBeUndefined();
+  });
+});
+
+// FORK-435 door-everywhere (4): a computer that runs work keeps its crewmates' shell groups where the window app's door reads them.
+describe("shell groups kept for a window app on the same computer", () => {
+  it("keeps a group after its shell ended and drops it once its task closes", () => {
+    const path = join(scratchDir("infinitary-shell-groups-"), "shell-groups.json");
+    let open = true;
+    const groups = new ShellGroups(
+      () => open,
+      (live) => keepShellGroups(path, live),
+    );
+    const ended = groups.add(SHELL, "task-1", "Thu Nov 12 09:25:50 2026");
+    expect(readShellGroups(path)(SHELL)).toEqual({
+      owner: "task-1",
+      shellEnded: false,
+      started: "Thu Nov 12 09:25:50 2026",
+    });
+    ended();
+    expect(readShellGroups(path)(SHELL)?.shellEnded).toBe(true);
+    open = false;
+    groups.forgetClosed(["task-1"]);
+    expect(readShellGroups(path)(SHELL)).toBeUndefined();
+  });
+
+  it("writes only when a group really changed", () => {
+    const writes: number[] = [];
+    let open = true;
+    const groups = new ShellGroups(
+      () => open,
+      (live) => writes.push(live.size),
+    );
+    groups.add(SHELL, "task-1");
+    groups.forgetClosed(["task-1", "task-2"]);
+    expect(writes).toEqual([1]);
+    open = false;
+    groups.forgetClosed(["task-1"]);
+    expect(writes).toEqual([1, 0]);
+  });
+
+  it("asks nothing of a task while groups are kept", () => {
+    let asked = 0;
+    const groups = new ShellGroups(
+      () => {
+        asked++;
+        return true;
+      },
+      () => {},
+    );
+    for (let group = 100; group < 150; group++) groups.add(group, "task-1");
+    expect(asked).toBe(0);
+  });
+
+  it("reads no group from a file that is not there", () => {
+    expect(readShellGroups(join(scratchDir("infinitary-shell-groups-"), "none.json"))(1)).toBe(
+      undefined,
+    );
   });
 });

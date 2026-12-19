@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-nine-landed-commits",
+      "reason": "Names nine squash-landed fork commits in the .capabilities ledger (the stable phone build, Simple work only, three placement and routing waits, a Mac's own stat and mktemp, the phone pressing a computer's Update it, and the phone Conversation keeping its page) so the fork's ledger checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

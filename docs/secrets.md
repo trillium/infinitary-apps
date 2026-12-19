@@ -509,7 +509,7 @@ A press answers exactly the rows its drawing listed (`answersForRows` in `answer
 A use that joins, a use that leaves and a revised row draw the card again with new passes, so a press on an older drawing spends nothing, and `CardActions` refuses it as `action-changed` and brings the current card forward.
 Only this time, Allow for each task and Always allow check every ticked row first (`SecretRequests.recheck`), then ask the system once for every ticked row still waiting (`ProtectedSecrets.confirmUses`, one `LocalApprovals.confirmEach`): each row gets its own proof bound to its own digest, or to its digest and task for Allow for each task, each spent once inside its own 300-second window, and each row keeps every fact its one-use card binds.
 The rows then start oldest first, each awaited only until its program begins, so a long first run never holds a later row's proof past its window; every row the press read unticked ends `denied`, which its crewmate hears.
-A press that ticks no row is refused (`nothing-ticked`) and the card stays; a box read as anything but ticked or unticked runs nothing.
+A press that ticks no row is refused (`nothing-ticked`) and the card comes back with the refusal; a box read as anything but ticked or unticked runs nothing.
 A row a window sends no reading of, as from a window that draws no box, counts as ticked, as on an integration card.
 Allow for each task grants each ticked row its own task's allowance ("Allow for this task"); Always allow saves one Allow per run and secret for the ticked rows in one authority revision under the same confirmation, once every ticked row has started.
 Allow for each task and Always allow show only when every row offers them, and the card's line says each row keeps its own.

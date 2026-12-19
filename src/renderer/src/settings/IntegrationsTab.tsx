@@ -62,8 +62,10 @@ import {
   googleNextWords,
   useGoogleReturnCheck,
 } from "./GoogleClientSetup";
+import { InboxCrewRow } from "./InboxCrewRow";
 import { ActionPlaceKept, ActionPlaces, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
+import { LogLinksSection } from "./LogLinksSection";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
 import { OutsideDataRow } from "./OutsideDataRow";
@@ -447,6 +449,31 @@ export function IntegrationsTab() {
       go: false,
     });
   }, [mcpArrival, loaded, openMcpForm]);
+  // The first mate's words asking to enter an integration's key (`settingsItem`
+  // "key:<id>"): its row opens and the key box takes the cursor, empty.
+  const keyArrival = useShellStore((s) =>
+    s.settingsItem?.section === "integrations" && s.settingsItem.item.startsWith("key:")
+      ? s.settingsItem.item.slice("key:".length)
+      : null,
+  );
+  useEffect(() => {
+    if (!keyArrival || !loaded) return;
+    useShellStore.getState().clearSettingsItem();
+    setOpen(keyArrival);
+    setKeyFocus(keyArrival);
+  }, [keyArrival, loaded]);
+  const [keyFocus, setKeyFocus] = useState<string | null>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: open and view re-run the lookup until the row's key box has rendered
+  useEffect(() => {
+    if (!keyFocus) return;
+    const box = document.querySelector<HTMLElement>(
+      `[data-integration-keys="${CSS.escape(keyFocus)}"] input`,
+    );
+    if (!box) return;
+    setKeyFocus(null);
+    box.scrollIntoView?.({ block: "nearest" });
+    focusWithRing(box);
+  }, [keyFocus, open, view]);
   // A card's Slack (`settingsItem` "slack?name=…") opens Slack's setup; nothing starts before Connect.
   const slackArrival = useShellStore((s) =>
     s.settingsItem?.section === "integrations" && /^slack(\?|$)/.test(s.settingsItem.item)
@@ -594,6 +621,8 @@ export function IntegrationsTab() {
         </div>
       </div>
       <SettingError error={error} />
+      {/* First, so a person who let a program in finds what it may do without scrolling past every computer's rows. */}
+      <ConnectorsSection services={view.connectors} onView={setView} />
       <div className="fm-forges-box" data-integrations-list="">
         {loaded && connected.length === 0 && !computerRows && (
           <div className="fm-forges-quiet" data-integrations-quiet="">
@@ -889,7 +918,7 @@ export function IntegrationsTab() {
         }}
         onLink={() => change(() => window.infinitary.integrations.linkInbox())}
       />
-      <ConnectorsSection services={view.connectors} onView={setView} />
+      <LogLinksSection />
       {/* What task browsers may reach beyond public websites (docs/task-browser.md). */}
       <PrivateSitesSection />
       {(kept.length > 0 || inbox) && (
@@ -1441,6 +1470,7 @@ function InboxSection({
         </p>
       )}
       {on && inbox.door && <InboxDoorPanel door={inbox.door} rules={rules} onLink={onLink} />}
+      {on && <InboxCrewRow changed={inbox} />}
     </div>
   );
 }

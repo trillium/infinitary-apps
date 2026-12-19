@@ -8,6 +8,7 @@ import type {
 } from "@shared/usage";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
+import type { EndedCardRead, EndedCards } from "../storage/cardSelection";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type {
   ClosedTaskSearch,
@@ -29,6 +30,7 @@ export type WarmTableAnswer = {
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
+  | { kind: "cards"; input: EndedCardRead }
   | { kind: "placed"; input: PlacedWorkRead }
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }
@@ -38,6 +40,7 @@ export type RecordRead =
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
+  | EndedCards
   | PlacedWorkAnswer
   | UsageSummary
   | UsageTasks

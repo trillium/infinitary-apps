@@ -84,6 +84,45 @@ describe("fork versions", () => {
     }
   });
 
+  // The fork's owner asked that a build be named by upstream's version and its own date and
+  // 24-hour time, year first, such as 0.8.19+20261218.1430.
+  it("reads the upstream version and the build's date and time", () => {
+    expect(parseForkVersion("0.8.19+20261218.1430")).toEqual({
+      upstream: "0.8.19",
+      stamp: "20261218.1430",
+      channel: "stable",
+    });
+    expect(parseForkVersion("0.8.19-alpha.5+20261218.0005")).toEqual({
+      upstream: "0.8.19",
+      stamp: "20261218.0005",
+      channel: "alpha",
+    });
+    expect(isStableVersion("0.8.19+20261218.1430")).toBe(true);
+    expect(isAlphaVersion("0.8.19+20261218.1430")).toBe(false);
+    expect(isAlphaVersion("0.8.19-alpha.5+20261218.1430")).toBe(true);
+    expect(isStableVersion("0.8.19-alpha.5+20261218.1430")).toBe(false);
+  });
+
+  it("refuses build metadata that is no date and 24-hour time", () => {
+    for (const version of [
+      "0.8.19+20261218",
+      "0.8.19+20261218.143",
+      "0.8.19+20261318.1430",
+      "0.8.19+20261200.1430",
+      "0.8.19+20261218.2430",
+      "0.8.19+20261218.1460",
+      "0.8.19+20261218.1430.4df0843cc",
+      "0.8.19+1218.1430",
+      "0.8.19-fork.2+20261218.1430",
+      "0.8.19-alpha+20261218.1430",
+      "0.8.19-beta.5+20261218.1430",
+    ]) {
+      expect(isForkVersion(version), version).toBe(false);
+      expect(isStableVersion(version), version).toBe(false);
+      expect(isAlphaVersion(version), version).toBe(false);
+    }
+  });
+
   it("keeps a fork's stable and alpha in their channels", () => {
     expect(isStableVersion("0.8.16-fork.2")).toBe(true);
     expect(isAlphaVersion("0.8.16-fork.2")).toBe(false);
@@ -99,5 +138,32 @@ describe("fork versions", () => {
     // The fork build sorts below upstream's own release of its core: an upstream
     // number never reads as the fork's update, nor the fork's as upstream's.
     expect(isNewerVersion("0.8.16", "0.8.16-fork.1")).toBe(true);
+  });
+
+  it("orders stamped builds by upstream version, then by when they were built", () => {
+    const oldestFirst = [
+      "0.8.18-alpha.5+20261220.0900",
+      // A build named before names carried the time, then every stamped build of that version.
+      "0.8.18-fork.12",
+      "0.8.18",
+      "0.8.18+20261217.2359",
+      "0.8.18+20261218.0001",
+      "0.8.18+20261218.1430",
+      "0.8.18+20270101.0000",
+      "0.8.19+20261218.0900",
+      "0.8.20",
+    ];
+    for (const [index, older] of oldestFirst.entries()) {
+      expect(compareSemver(older, older)).toBe(0);
+      for (const newer of oldestFirst.slice(index + 1)) {
+        expect(isNewerVersion(newer, older), `${newer} over ${older}`).toBe(true);
+        expect(isNewerVersion(older, newer), `${older} over ${newer}`).toBe(false);
+      }
+    }
+  });
+
+  it("lets build metadata that is no build time change nothing", () => {
+    expect(compareSemver("0.8.19+sha.4df0843", "0.8.19")).toBe(0);
+    expect(compareSemver("0.8.19+20261399.0000", "0.8.19+b")).toBe(0);
   });
 });

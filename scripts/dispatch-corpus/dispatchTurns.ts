@@ -85,8 +85,10 @@ const READ_TOOLS = [
   "open_work",
   "read_more",
 ];
-/** Card hygiene: neutral inside any turn, and self-management on its own. */
-const BOOKKEEPING_TOOLS = ["close_card"];
+/** Card hygiene: neutral inside any turn, and self-management on its own.
+ * `gather_cards` only shows cards already raised on one page; every choice
+ * on them stays the captain's, so it decides no class. */
+const BOOKKEEPING_TOOLS = ["close_card", "gather_cards"];
 /**
  * Auxiliary: the character side channel. A recorded `emote` call (the tool
  * the first mate used before its emote became a mark in its words,

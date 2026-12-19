@@ -330,6 +330,8 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // What this computer's own build adds to its upstream version (docs/alpha.md, "Fork versions").
+      "inf:app:build-contents",
       "inf:app:choose-file",
       "inf:app:choose-folder",
       "inf:app:open-external",
@@ -461,6 +463,8 @@ describe("ipc contract", () => {
       "inf:window:fence",
       // How long this computer went untouched, for a card's seen report (src/main/presence.ts).
       "inf:window:idle",
+      // What a connected program's press opens, asked only by the core (docs/connector.md, "Consents").
+      "inf:window:open",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
       "inf:window:state",
@@ -596,6 +600,7 @@ describe("ipc contract", () => {
       "inf:cards:past",
       "inf:cards:picture",
       "inf:cards:reply",
+      "inf:cards:search",
       "inf:cards:seen",
       "inf:cards:seen-update",
       "inf:cards:show",
@@ -604,11 +609,15 @@ describe("ipc contract", () => {
       "inf:cards:thread",
       "inf:cards:typeface",
       "inf:claude-policy:get",
+      "inf:command:op",
       "inf:computers:presence",
       "inf:computers:resources",
       "inf:connector:allowed",
+      "inf:connector:answer-link",
       "inf:connector:pause",
       "inf:connector:remove",
+      "inf:connector:zoom:get",
+      "inf:connector:zoom:set",
       "inf:conversation:last-turn",
       "inf:conversation:state",
       "inf:conversation:take-back",
@@ -695,6 +704,8 @@ describe("ipc contract", () => {
       "inf:integrations:add",
       "inf:integrations:check",
       "inf:integrations:client",
+      "inf:integrations:command-crew:get",
+      "inf:integrations:command-crew:set",
       "inf:integrations:configure",
       "inf:integrations:forget-place",
       "inf:integrations:inbox-link",
@@ -719,6 +730,8 @@ describe("ipc contract", () => {
       "inf:knowledge:graph",
       "inf:knowledge:refs",
       "inf:knowledge:uses",
+      "inf:log-links:change",
+      "inf:log-links:list",
       "inf:models:available",
       "inf:models:check",
       "inf:models:reasoning:set",
@@ -727,6 +740,7 @@ describe("ipc contract", () => {
       "inf:models:slots:reset",
       "inf:models:slots:set",
       "inf:models:speed:set",
+      "inf:models:use-when",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.
@@ -839,6 +853,8 @@ describe("ipc contract", () => {
       "inf:settings:web-search:get",
       "inf:settings:web-search:remove",
       "inf:settings:web-search:set",
+      "inf:settings:words-act:get",
+      "inf:settings:words-act:set",
       "inf:shell:preferences",
       "inf:sql:query",
       "inf:standby:keep-home",
@@ -919,6 +935,7 @@ describe("ipc contract", () => {
       "inf:work:events",
       "inf:work:files",
       "inf:work:followup",
+      "inf:work:gather-cards",
       "inf:work:github-read",
       "inf:work:github-write",
       "inf:work:handover-file",

@@ -350,7 +350,7 @@ export const FRAME_PICTURE_SCRIPT = `  var STRIP_SHOWN = ${PICTURE_STRIP_SHOWN};
   });
   function tagPictures() {
     decorateSounds();
-    if (!caps.pictures || !document.body) return;
+    if (!caps.pictures || canvasOn || !document.body) return;
     var pictures = document.querySelectorAll("img:not([data-inf-picture]):not([tabindex])");
     var tagged = false;
     for (var i = 0; i < pictures.length; i++) {

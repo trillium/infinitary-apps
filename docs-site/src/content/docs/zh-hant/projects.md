@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Bitbucket 專案也可以選擇批次 pull request，它的合併會遵循它在
 按一下它，或按 ⇧⌘P（Linux 和 Windows 上是 Ctrl+Shift+P），就會打開一列你的專案。
 每個按鈕都會計算等你處理的任務數、正在工作的船員數，以及在「進行中」下閒置的任務數，例如等待檢查的任務。
 選一個專案，讓視窗聚焦在它上面。
+要用鍵盤聚焦，按 ⌘K（Linux 和 Windows 上是 Ctrl+K），輸入 **依專案篩選** 和專案名稱，例如 **依專案篩選 website**，然後按 Enter。
+按順序輸入名稱中的幾個字母就夠了：**依專案篩選 qlab** 會找到 quota-lab。
 
 聚焦在一個專案時：
 

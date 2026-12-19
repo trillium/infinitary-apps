@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CLAUDE_USAGE_URL } from "../src/core/quota/providers/claude";
@@ -133,6 +133,18 @@ describe("the launcher's hats-off seed", () => {
 
     expect(seedHatsOff(home, opened)).toBe("kept");
     expect(opened).not.toHaveBeenCalled();
+  });
+
+  it("leaves no file beside a database it only reads", () => {
+    const home = temporaryCheckout();
+    const db = openDatabase(home);
+    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    db.close();
+    const before = readdirSync(home).sort();
+
+    expect(seedHatsOff(home)).toBe("kept");
+
+    expect(readdirSync(home).sort()).toEqual(before);
   });
 
   it("leaves a home seeded at an older schema unopened", () => {

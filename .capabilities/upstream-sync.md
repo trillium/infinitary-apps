@@ -9,5 +9,6 @@ At the next upstream merge, before merging upstream main:
 1. `git fetch upstream`
 2. `git merge -s ours <the commit above>` records it as already carried and changes no file.
 3. `git merge upstream/main` then has that commit as its base, so only real conflicts remain.
+4. `node scripts/refresh-english-only.ts upstream/main` rewrites the fork's English-only lists before the generators run, so the message check lets a language lack only what the fork has and upstream does not. The merge helper (merge/README.md) runs it itself.
 
-When a merge lands, replace the hash above with the upstream commit it merged, in the same change. A squash leaves this branch's own commits unreachable from main, so right after a merge lands, a follow-up that touches only this folder and adds its own release-notes exclusion replaces the hashes the catch-up entry (upstream-catch-up-fixups.md) names from the merged branch with the squash commit's hash, and verify.sh then passes again. Until it is made, verify.sh at main reports those hashes and the squash commit.
+When a merge lands, replace the hash above with the upstream commit it merged, in the same change. A squash leaves the merge branch's own commits unreachable from main, so before it lands, take those hashes off the catch-up entry's (upstream-catch-up-fixups.md) Commits line and end that line with `none yet (named once it lands on the fork's main)`. The run on main then names the squash commit there (README.md, "Keeping it current"), and verify.sh passes again.

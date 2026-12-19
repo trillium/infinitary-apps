@@ -246,7 +246,7 @@ export const UPDATE_TARGETS_URL = targetsUrlOf(TAP);
 
 export const SHA256 = /^[0-9a-f]{64}$/;
 export const GIT_COMMIT = /^[0-9a-f]{40}$/;
-const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$/;
+const ZIP_ASSET = /^[A-Za-z0-9][A-Za-z0-9._+-]*\.zip$/;
 
 export const updateTargetSchema = z
   .object({

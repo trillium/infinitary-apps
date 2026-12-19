@@ -18,6 +18,7 @@ import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
+import { BuildContentsRow } from "./BuildContentsRow";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
@@ -546,6 +547,7 @@ export function GeneralTab() {
   // main (login item with the OS, dock visibility persisted).
   const presenceSave = useSettingSave(() => window.infinitary.presence.get());
   const notificationSave = useSettingSave(() => window.infinitary.settings.getNotifications());
+  const wordsActSave = useSettingSave(() => window.infinitary.settings.getWordsAct());
   const [presenceField, setPresenceField] = useState<keyof PresenceSettings>("startAtLogin");
   const presence = presenceSave.value;
   const notifications = notificationSave.value;
@@ -558,10 +560,12 @@ export function GeneralTab() {
   // before the first click (docs/knowledge.md).
   const [purgesKnowledge, setPurgesKnowledge] = useState(false);
 
+  const wordsActsHere = !remote || thisMac.wordsActs === true;
   useEffect(() => {
     if (!remote) void presenceSave.refresh();
     void notificationSave.refresh();
-  }, [remote, presenceSave.refresh, notificationSave.refresh]);
+    if (wordsActsHere) void wordsActSave.refresh();
+  }, [remote, wordsActsHere, presenceSave.refresh, notificationSave.refresh, wordsActSave.refresh]);
 
   useEffect(() => {
     let live = true;
@@ -669,6 +673,23 @@ export function GeneralTab() {
             />
           }
         />
+        {wordsActsHere && (
+          <SettingRow
+            id="words-act-like-clicks"
+            error={wordsActSave.error}
+            title={m.settingsGeneralWordsAct()}
+            description={m.settingsGeneralWordsActDescription()}
+            control={
+              <Switch
+                checked={wordsActSave.value ?? true}
+                disabled={wordsActSave.value === null || wordsActSave.saving}
+                onChange={(enabled) =>
+                  void wordsActSave.save(() => window.infinitary.settings.setWordsAct(enabled))
+                }
+              />
+            }
+          />
+        )}
         <CrewActionsRow />
         <HooksRow />
         {!remote && <DictationRow />}
@@ -711,6 +732,7 @@ export function GeneralTab() {
       <LocalSeatSection />
       <div style={{ marginTop: SECTION_GAP, display: "grid", gap: ROW_GAP }}>
         <VersionRow />
+        <BuildContentsRow />
         <UpdateChannelRow />
         {/* The first mate's computer's own update, where it answers it from here. */}
         {remote && thisMac.homeUpdates && <HomeUpdateRow mac={thisMac} />}

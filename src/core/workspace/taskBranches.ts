@@ -1,5 +1,5 @@
 import { BATCH_BRANCH_PREFIX } from "@shared/batches";
-import { git } from "./git";
+import { git, withWorktreeFiles } from "./git";
 
 /**
  * A task's branch (docs/architecture.md, "A task's branch"): how a new one
@@ -178,7 +178,10 @@ export async function markTaskBranch(
   branch: string,
   taskId: string,
 ): Promise<void> {
-  await git(repoDir, ["config", `branch.${branch}.${MARK}`, taskId]);
+  // Tasks of one repository starting together mark their branches together.
+  await withWorktreeFiles(repoDir, () =>
+    git(repoDir, ["config", `branch.${branch}.${MARK}`, taskId]),
+  );
 }
 
 /** Takes the task's mark off `branch`, which stays as an ordinary branch (`adoptTaskBranch`). */
@@ -237,6 +240,16 @@ export async function branchOfTask(
 ): Promise<string> {
   const found = (await taskBranches(repoDir, signal)).find((entry) => entry.taskId === taskId);
   return found?.branch ?? defaultTaskBranch(taskId);
+}
+
+/**
+ * Deletes a task's branch in its turn for `.git/config`: git rewrites the
+ * file to drop the branch's section, taking its lock even when there is no
+ * section, and a deletion that loses the lock still exits 0 and leaves the
+ * section, mark included, behind.
+ */
+export async function deleteTaskBranch(repoDir: string, branch: string): Promise<void> {
+  await withWorktreeFiles(repoDir, () => git(repoDir, ["branch", "-D", branch]));
 }
 
 async function marks(repoDir: string, signal?: AbortSignal): Promise<Map<string, string>> {

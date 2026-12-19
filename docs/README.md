@@ -44,8 +44,8 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
-- `connector.md`: programs that connect through `infinitary-axi mcp`, their 23 tools, named consents and chat relay.
-- `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, and its press drawn there.
+- `connector.md`: programs that connect through `infinitary-axi mcp`, their 28 tools, named consents, admins and chat relay.
+- `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, its press drawn there, and its zoom of a computer's window.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.
@@ -76,8 +76,10 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `crew-orbits.md`: the crew's orbital formation around the first mate.
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
+- `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
+- `card-pages.md`: the curated page of cards an agent gathers for the captain, its key, its note and when it ends.
 - `first-launch.md`: the first launch.
 - `translucent-window.md`: the translucent window and what stays opaque.
 - `fonts.md`: the font choice and how it reaches every view and frame.
@@ -102,6 +104,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `claude-model-probe.md`: the live Claude model-catalog probe.
 - `claude-renew-probe.md`: Claude's idle renewal through the client's own usage read.
 - `antigravity-client.md`: crewmates, never the first mate, on a Google AI plan through the Antigravity program the person installed: its sign-in, Google's terms, models and allowance.
+- `opencode-client.md`: crewmates on OpenCode's no-training free models through the OpenCode program the person installed, with no sign-in.
 - `codex-client.md`: using a saved Codex reset through the Codex CLI the person installed.
 - `web-search.md`: the Web search list, which source a crewmate's search uses, and what each source receives.
 - `image-generation.md`: the Image generation list, which crewmate is served `generate_image`, and what one picture sends to OpenAI through a Codex plan.
@@ -141,7 +144,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
-- `rebuild.md`: the one command that rebuilds and installs the local app, snapshots the profile first and checks its config survived; and the script that installs a second build beside the running one and switches between them.
+- `rebuild.md`: the one command that rebuilds and installs the local app, snapshots the profile first and checks its config survived; the script that installs a second build beside the running one and switches between them, the hotfix lane that builds a reviewed outage fix onto the running commit, and the script that upgrades every Mac of a fleet to the newest fork build.
 - `mac-installation.md`: installing and updating Infinitary on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.
@@ -156,7 +159,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
 - `interaction-trail.md`: the trail of each press in the window, the requests it started and how it ended, its one id across the window, the app and the first mate, and its export.
 - `client-copy.md`: the client copy, one project's decisions and progress as a read-only page the captain can send a client.
-- `dev-observe.md`: Observe, development observability in development and alpha builds.
+- `dev-observe.md`: Observe, development observability in development, alpha and fork builds.
 - `provenance-capture.md`: prospective provenance capture on the task record.
 - `corpus-export.md`: the corpus export.
 - `miss-deriver.md`: the retrospective miss deriver.

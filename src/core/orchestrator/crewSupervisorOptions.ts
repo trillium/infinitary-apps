@@ -1,5 +1,6 @@
 import type { AttachmentRef } from "@shared/attachments";
 import type { CutOff, CutOffClass } from "@shared/authFailure";
+import type { GatherCardsInput } from "@shared/cardPages";
 import type { Card, CardAnswer, CardThread, TurnImage } from "@shared/cards";
 import type { CheckChangeInput } from "@shared/checkRepair";
 import type { ClaudeAccessSource } from "@shared/claudeAccess";
@@ -112,10 +113,31 @@ export type ProjectSetupHandler = {
   decline: (offer: string | undefined) => void;
 };
 
-/** The connect card's two host ops (docs/connector.md): the service is the argument, the ticks the answers. */
+/** The connect and press cards' two host ops (docs/connector.md): the service, prefixed `press:` or `everything:` on a press card, is the argument, the ticks the answers. */
 export type ConnectorConsentHandler = {
   allow: (service: string, answers?: readonly CardAnswer[]) => void;
   decline: (service: string) => void;
+};
+
+/** A card page's note's two host ops (docs/card-pages.md): the page is the argument. */
+export type CardPageHandler = {
+  /** The address that opens the page, only for the view that pressed Open the page. */
+  open: (pageId: string) => string | undefined;
+  end: (pageId: string) => void;
+  /** `gather_cards`'s answer for the asking task, or the first mate when none. */
+  gather: (asker: string | undefined, input: GatherCardsInput) => string;
+};
+
+/** The log card's Open the log (docs/web-view.md, "The log page"). */
+export type LogPageHandler = {
+  /**
+   * Throws, so a press leaves the card up: in the person's words while the web
+   * view serves no page, and in words for the first mate when the press is by
+   * words typed on a phone, where a page opens only from a press.
+   */
+  check: () => void;
+  /** The address with a one-time pass for the pressing device's browser, only for the view that pressed. */
+  open: () => string | undefined;
 };
 
 export type FirstmateHooks = {

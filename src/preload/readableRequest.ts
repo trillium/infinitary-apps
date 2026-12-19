@@ -14,6 +14,12 @@ const APPEARANCE_SAVE = {
   prefix: "Could not save this setting: ",
 } as const;
 
+// A note's own button (Got it, Done or Close) fails in the words a card's choice does.
+const CARD_CHOICE = {
+  fallback: "Could not use this choice. Please try again.",
+  prefix: "",
+} as const;
+
 // A card's Save all and a task's Files tab Save all fail in the same words.
 const SAVE_FILES = {
   fallback: "Could not save these files. Please try again.",
@@ -93,7 +99,8 @@ export const REQUEST_COPY = {
     fallback: "Could not check this connection. Please try again.",
     prefix: "Could not check this connection: ",
   },
-  "inf:cards:act": { fallback: "Could not use this choice. Please try again.", prefix: "" },
+  "inf:cards:act": CARD_CHOICE,
+  "inf:cards:note-done": CARD_CHOICE,
   "inf:cards:reply": { fallback: "Could not send this reply. Please try again.", prefix: "" },
   // The Crewmate tab words a failure with no reason itself, in the window's language.
   "inf:task:steer": { fallback: "", prefix: "" },
@@ -209,6 +216,7 @@ export const REQUEST_COPY = {
   "inf:accounts:budget": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-on": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:recommendation-tool": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:models:use-when": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:use-when": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:accounts:set-enabled": {
     fallback: "Could not pause or resume this account. Please try again.",
@@ -235,6 +243,11 @@ export const REQUEST_COPY = {
   "inf:settings:cost-limit:set": {
     fallback: "Could not save the cost limit. Please try again.",
     prefix: "",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:words-act:set": {
+    fallback: "Could not save your words setting. Please try again.",
+    prefix: "Could not save your words setting: ",
   },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",

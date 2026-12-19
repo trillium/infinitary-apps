@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { accountUseWhenSchema, preferForSchema } from "./accountUseWhen";
 import type { ActionLine } from "./actions";
+import { modelUseWhenSchema } from "./modelUseWhen";
 import { withOptional } from "./withOptional";
 
-/** The Use when rule's line in the app action catalog (docs/use-when.md). */
+/** The Use when rules' lines, an account's and a model's, in the app action catalog (docs/use-when.md). */
 export const accountUseWhenLines = {
   "account-use-when": {
     area: "intelligence",
@@ -29,6 +30,24 @@ export const accountUseWhenLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
       `account ${v.accountId} used ${v.rule === null ? "by the rules, always" : "by its rule"}`,
+  },
+  "model-use-when": {
+    area: "intelligence",
+    tier: "asked",
+    change: "inf:models:use-when",
+    current: "inf:models:slots",
+    value: z.strictObject({
+      key: z.string().regex(/^[^/]+\/.+$/),
+      rule: modelUseWhenSchema.nullable(),
+    }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: 'Set when routing may place work on one provider/model offering, as {when: [conditions]}; null puts it back to always. All conditions must hold: {k:"hours",from,to,days:"every"|"weekdays"|"weekends"} in the first mate\'s computer\'s time, a stretch past midnight belonging to the day it starts; {k:"agents",max} at most that many agents at once on the model across all its accounts; {k:"away",minutes} nobody at the captain\'s computers for that long. A running task routed to it leaves at its next turn once its hours or nobody-here rule stops holding; a task that names the model keeps it.',
+    toRequest: (v) => [v.key, v.rule],
+    readValue: (c) => ({ slots: c }),
+    // The answer is the slots view, which names neither the model nor its rule; the request does.
+    trailOf: ([key, rule]) => ({ key, rule }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `${v.key} used ${v.rule === null ? "always" : "by its rule"}`,
   },
 } satisfies Record<string, ActionLine>;
 

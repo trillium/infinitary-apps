@@ -109,6 +109,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsGeneralNotify,
     words: m.settingsPlaceWordsNotifications,
   },
+  {
+    section: "general",
+    item: "words-act-like-clicks",
+    title: m.settingsGeneralWordsAct,
+    drawnOn: "home",
+  },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
@@ -176,6 +182,13 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     drawnOn: "state",
   },
   { section: "general", item: "version", title: m.settingsVersionTitle },
+  // Drawn only in a build that lists what it carries.
+  {
+    section: "general",
+    item: "build-contents",
+    title: m.settingsBuildContentsTitle,
+    drawnOn: "state",
+  },
   {
     section: "general",
     item: "update-channel",
@@ -199,6 +212,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
   { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
+  { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
+  {
+    section: "appearance",
+    item: "choice-leaves-at-once",
+    title: m.settingsAppearanceChoiceLeavesAtOnce,
+  },
   { section: "appearance", item: "crew-model-names", title: m.settingsAppearanceCrewModelNames },
   {
     section: "appearance",

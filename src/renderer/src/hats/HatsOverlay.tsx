@@ -19,7 +19,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { runHatAction } from "./hatActions";
 import { forgetHats, type PlacedHat, placeHats } from "./hatAllocator";
-import { hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
+import { followRescan, hatReturnField, hatsActive, setTaking, useHats } from "./hatsState";
 import { scanHatLines } from "./hatTargets";
 import "./hats.css";
 
@@ -114,12 +114,13 @@ export function HatsOverlay() {
         scan.release();
       }
     };
+    followRescan(measure);
     if (isTaking) {
       // Hat mode freezes the hats, so a key never meets a hat that moved. It
       // freezes the page as it is now, not as the last scan, up to a rescan
       // delay ago, saw it.
       measure();
-      return;
+      return () => followRescan(null);
     }
     const soon = () => {
       if (timer === undefined) timer = window.setTimeout(measure, RESCAN_MS);
@@ -136,6 +137,7 @@ export function HatsOverlay() {
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
     return () => {
+      followRescan(null);
       observer.disconnect();
       window.removeEventListener("scroll", soon, true);
       window.removeEventListener("resize", soon);

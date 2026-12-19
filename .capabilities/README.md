@@ -2,13 +2,13 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
+Basis: the fork's main with upstream release v0.8.18 (3941e74d6) merged in, on top of the earlier merge of upstream main 7fdd090c2 (upstream-sync.md records the upstream commit the fork carries, since a squash-landed merge hides it from git), upstream's older sync point 5eb7f2a92, and release v0.8.17 df7f49162. The statuses were first checked against upstream main 9eb601623; the 14 upstream commits after it replace nothing. v0.8.17 is an ancestor of upstream main. Every upstream commit in the table below is in both, except 64f3a0a2e on the limit-wait row, which is only in upstream main 736d425cd and release v0.8.18 3941e74d6, and three on the catch-up row: 9194a0b66, which is only in upstream main beb5aad65, 7062dd69e, which is only in upstream main d89de8d2b and release v0.8.19 ac237236f, and 0819078be, which is only in upstream main d89de8d2b and release v0.8.18 3941e74d6; d0e8c437d on the config-writes row is only in upstream main bbaf6e999; the checked-against-upstream notes also name a few that are only in main (0c5730612, 0e7363d73, d3e72fc6e, f931a8f2d, 4ca7505c0, 86238d130, fb92094fc). The phone alpha entry, added after the merge, was checked against upstream main c24fdfca9; its For the merge section names four upstream commits that are only in main.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.18. The 237 upstream commits from 7fdd090c2 to v0.8.18 were read by subject against each entry's area, and each entry's code was confirmed in the merged tree; the merge re-wired four entries onto code upstream moved, and each of those entries' For the merge section says how. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
+No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.18, except one part: upstream's action gate (64f3a0a2e, in v0.8.18) removes the Crew actions limit from routing, so the merge onto v0.8.18 dropped the Crew actions part of the limit-wait entry (limit-holds-say-their-wait.md). The 237 upstream commits from 7fdd090c2 to v0.8.18 were read by subject against each entry's area, and each entry's code was confirmed in the merged tree; the merge re-wired four entries onto code upstream moved, and each of those entries' For the merge section says how. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it.
 
 ## Statuses
 
@@ -26,15 +26,22 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
+| [The captain's typed words run the Settings acts their click runs](your-words-act-like-clicks.md) | kept | none |
+| [The captain's typed words run the Settings buttons that were their click alone](words-run-settings-buttons.md) | kept | none |
+| [The captain's typed words press a card's button](your-words-press-card-buttons.md) | kept | none |
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
+| [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
+| [A client's private answer page](connector-answer-page.md) | kept | none |
+| [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [Read a runbook's files in the app](runbook-viewer.md) | kept | none |
 | [Task keys written with the project's name](descriptive-task-keys.md) | kept | none |
 | [Client copy export and Glimmervoid diagram layout](client-copy-and-diagram-layout.md) | kept | none |
 | [Russian and Vietnamese for the fork's own words](russian-and-vietnamese-for-fork-words.md) | kept | none |
+| [The fork's own words are English only](english-only-fork-words.md) | kept | none |
 | [A repeating automation paces itself while its runs are quiet](paced-automation.md) | kept | none |
 | [Ask on each change as a fork project's Target project](ask-on-each-change-target.md) | kept | none |
 | [A task browser's loopback connections held in a relay process](browser-loopback-relay.md) | kept | none |
@@ -47,9 +54,12 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
 | [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
+| [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
+| [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
+| [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
+| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` |
 | [A local model that repeats the check's tool call passes the connection check](custom-api-check-repeated-call.md) | kept | none |
-| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
@@ -58,12 +68,6 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |
-| [Keep a model to Simple work only](simple-work-only-models.md) | kept | none |
-| [A Mac's download is counted with the Mac's own stat](mac-download-own-stat.md) | kept | none |
-| [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-out-of-reach.md) | kept | none |
-| [A Mac's copy folder is made with the Mac's own mktemp](mac-own-mktemp.md) | kept | none |
-| [A computer's Update it and Match from any view](phone-update-it.md) | kept | none |
-| [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
 | [A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp](mac-own-stat-and-mktemp.md) | kept | none |
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
@@ -76,9 +80,16 @@ No feature the fork still carries is replaced by upstream main, v0.8.17 or v0.8.
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
+| [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
+| [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
+| [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
+| [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
+| [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | kept | none |
+| [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
+| [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 
 ## How it was checked
 
@@ -90,4 +101,12 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 [upstream-sync.md](upstream-sync.md) records the upstream commit the fork carries, so the next merge, which lands as a squash, starts from the right base. Replace its hash when a merge lands.
 
-When the fork changes a feature, add or edit its entry in the same change. When an upstream merge replaces one, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+When the fork changes a feature, add or edit its entry in the same change. A new entry's Commits line reads `none yet (named once it lands on the fork's main)`. A change that edits one existing entry leaves that line alone; one that edits several writes the same words after the names in the one entry it belongs to. When an upstream merge replaces an entry, set its status and name the upstream commit; when it is dropped, delete its file and its row.
+
+Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
+
+When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
+
+The release note a change adds is also what people read in Settings under What's in this build: `node .capabilities/contents.mjs` prints the list a build of this checkout would carry, from the entries marked kept here and the changes not named yet.
+
+The scripts' tests: `node --test .capabilities/test/*.test.mjs`.

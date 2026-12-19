@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-docs-refusals-and-order",
+      "reason": "Describes in docs/rebuild.md and in the switch script's own help and printed plan when switching between two installed builds is refused and in what order it starts the new build; it changes nothing in the app a person opens."
+    }
+  ]
+}

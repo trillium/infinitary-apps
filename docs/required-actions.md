@@ -211,6 +211,7 @@ The writer verifies the right words itself on the target first, and never asks t
 ## Observed completion
 
 The supported observation is `device-version`: stable device ID, minimum app version and work compatibility.
+The minimum can name a fork build by its date and time, such as `0.8.19+20261218.1430`, and a later build meets it (`compareSemver`, `docs/alpha.md`, "Fork versions").
 The observer consumes only a fresh authenticated connection hello through `WorkDevices.onVersion`, never cached Settings data or an Update click.
 Every requirement must match that device and version, the connection must take work, and prerequisites must already be satisfied.
 Unreachable, incompatible or stale facts leave the action unconfirmed.

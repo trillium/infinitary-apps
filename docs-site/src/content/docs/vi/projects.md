@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Khi có từ hai dự án trở lên, thanh trên cùng hiển thị một nút 
 Nhấn vào nút đó, hoặc nhấn ⇧⌘P (Ctrl+Shift+P trên Linux và Windows), để mở một hàng gồm các dự án của bạn.
 Mỗi nút đếm số tác vụ đang chờ bạn, số thủy thủ đang làm việc và số tác vụ đang nghỉ dưới Đang làm, chẳng hạn một tác vụ đang chờ các kiểm tra của nó.
 Chọn một dự án để tập trung cửa sổ vào dự án đó.
+Để tập trung bằng bàn phím, nhấn ⌘K (Ctrl+K trên Linux và Windows), gõ **lọc theo dự án** và tên dự án, chẳng hạn **lọc theo dự án website**, rồi nhấn Enter.
+Chỉ cần vài chữ cái của tên theo đúng thứ tự: **lọc theo dự án qlab** tìm ra quota-lab.
 
 Trong khi một dự án đang được tập trung:
 

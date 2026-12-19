@@ -53,6 +53,11 @@ export const crewGroupingValue = (c: unknown) => ({
   grouping: look(c).crewGrouping ?? ("computer" as const),
 });
 export const sideBySideValue = (c: unknown) => ({ on: look(c).sideBySideViews ?? true });
+export const newOpensCardsValue = (c: unknown) => ({ on: look(c).newOpensCards ?? true });
+export const choiceLeavesAtOnceValue = (c: unknown) => ({
+  on: look(c).choiceLeavesAtOnce ?? true,
+});
+export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

@@ -217,6 +217,24 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
       words:
         '[fm-op] Claude needs usage credits for claude-fable-5-2, and they are used up, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to claude-fable-5-2 until a reading shows usage credits again or it resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
     },
+    {
+      // Approved OpenCode plan, part 2 item 6.
+      name: "one model held on a spent free limit",
+      wake: {
+        facts: {
+          kind: "provider-cut-off",
+          provider: "OpenCode free models",
+          class: "no_headroom",
+          since: AT,
+          resetsAt: AT + 7_200_000,
+          model: "hy4-flash-free",
+          freeLimit: true,
+          tasks: [TASK],
+        },
+      },
+      words:
+        '[fm-op] hy4-flash-free has spent its free limit on OpenCode free models, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to hy4-flash-free until that limit resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
+    },
   ],
   "provider-back": [
     {

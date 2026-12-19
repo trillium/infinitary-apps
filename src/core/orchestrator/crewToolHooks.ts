@@ -252,6 +252,7 @@ export class CrewToolHooks {
       onCardRefused: (refusal) => this.core.crewmateCards.recordCardRefusal(task, refusal),
       onCloseCard: (input) =>
         this.core.closeCard(input.cardId, { kind: "crewmate", taskId: task.id }, input.reason),
+      onGatherCards: (input) => this.core.hostOps.gatherCards(task.id, input),
       // A reader's follow-up naming an issue is an offer row the captain files
       // (docs/agents-reach.md, "A reader's offer rows"); any other is filed now.
       onFollowup: (input) =>

@@ -3,6 +3,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { homedir, tmpdir, userInfo } from "node:os";
 import { basename, join } from "node:path";
+import { AxiChannel } from "@core/axi/channel";
 import { changesWithout } from "@core/connection/contractChanges";
 import { shellSignIn } from "@core/devices/addressSignIn";
 import { ownComputerName } from "@core/devices/computerName";
@@ -11,11 +12,13 @@ import { JoinedHome } from "@core/devices/joinedHome";
 import { dueMove, type FolderMove } from "@core/folderMove/due";
 import { startInBackground } from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
+import { folderHolder } from "@core/helper/lock";
 import { hostPath } from "@core/hostEnv";
 import { type Core, startCore } from "@core/index";
 import { HomeTrail } from "@core/interactionTrail/homeTrail";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
+import { readShellGroups, SHELL_GROUPS_FILE } from "@core/placed/shellGroups";
 import { createManagedPolicy } from "@core/policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "@core/policy/policyAddress";
 import { readStandIns } from "@core/standIns";
@@ -78,6 +81,7 @@ import { handleFrameProtocol } from "./frames/frameProtocol";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
 import { openHomeConnection } from "./homeConnection";
+import { createAxiProcessSpawner } from "./host/axiProcess";
 import {
   createElectronHost,
   type ElectronHostOptions,
@@ -143,6 +147,7 @@ import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
 import { webViewControlFor } from "./webView/start";
+import { WindowDoor } from "./windowDoor";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
 import { windowsAppUserModelId } from "./windowsStartup";
@@ -846,7 +851,10 @@ export async function startApp(
           ...(standbyLock ? { standbyLock: standbyLock.custody } : {}),
           ...(approver ? { approver } : {}),
         });
+      // The web view's switch is made further down; the log page's address reads it when asked.
+      let webViewSwitch: ReturnType<typeof webViewControlFor> | null = null;
       const host = createElectronHost({
+        webViewPage: () => webViewSwitch?.logPage() ?? null,
         resetForController: resets.forController,
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
@@ -989,6 +997,38 @@ export async function startApp(
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
         windowRuns: (ask) => windowRuns.ask(ask),
+        windowDoor: async (relay, commandOn) => {
+          const paths = appPathsFor(dataDir);
+          const channel = await AxiChannel.open({
+            spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
+            binDir: app.isPackaged
+              ? join(process.resourcesPath, "axi-bin")
+              : join(app.getAppPath(), "resources", "axi-bin"),
+            version: app.getVersion(),
+            keysDir: join(dataDir, "window-door-keys"),
+          });
+          try {
+            const door = await WindowDoor.open({
+              dir: paths.localDoorDir,
+              channel,
+              windowRuns: (ask) => windowRuns.ask(ask),
+              relay,
+              windowOpen: mainWindowOpen,
+              workRun: () => folderHolder(work.place.dataDir),
+              shells: () => readShellGroups(join(work.place.dataDir, SHELL_GROUPS_FILE)),
+              commandOn,
+            });
+            return {
+              close: () => {
+                door.close();
+                channel.close();
+              },
+            };
+          } catch (error) {
+            channel.close();
+            throw error;
+          }
+        },
         keySystem: desktop.keys,
         policy,
         ...viewTailscale(dataDir, app.isPackaged, process.resourcesPath, remoteAccessDisabled),
@@ -1328,6 +1368,7 @@ export async function startApp(
         broadcast: (state) => broadcast("inf:local-yes:work", state),
       });
       workLocalYes.start();
+      webViewSwitch = webView;
       registerIpc({
         workLocalYes,
         rendererSource,

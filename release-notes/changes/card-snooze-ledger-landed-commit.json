@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "card-snooze-ledger-landed-commit",
+      "reason": "Names the landed keyboard layers test fix's squash commit in the fork's capability ledger entry for card snooze, so its check passes; nothing a person sees changes."
+    }
+  ]
+}

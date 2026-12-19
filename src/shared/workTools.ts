@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { gatherCardsInputSchema } from "./cardPages";
 import {
   openChangeInputSchema,
   showMergeCardInputSchema,
@@ -77,6 +78,17 @@ export const WORK_TOOL_REQUESTS = {
     carries: "fields",
     effect: "change",
     request: asked({ cardId: z.string(), reason: z.string().optional() }),
+    response: toolTextSchema,
+  },
+  /** Gather cards onto one private page (`card-pages.md`); an older home lacks it. */
+  "inf:work:gather-cards": {
+    tool: "gather_cards",
+    slot: "onGatherCards",
+    carries: ["input"],
+    effect: "change",
+    // The same ids from the same task revise one note, so asking again is safe.
+    repeats: "safe",
+    request: asked({ input: gatherCardsInputSchema }),
     response: toolTextSchema,
   },
   "inf:work:followup": {

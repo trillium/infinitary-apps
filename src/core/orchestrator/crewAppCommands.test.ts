@@ -16,10 +16,10 @@ import type { CrewmateSpec } from "./crewSession";
 // 3. A computer that runs work is never asked for commands unless it lists the
 //    app-tool-commands contract change and supports task commands, whether or
 //    not it supports a task browser (INF-10427, policy-browser-off).
-// Bound: 3 runtimes x 2 reader states x 2 builds x 4 environment settings x
+// Bound: 4 runtimes x 2 reader states x 2 builds x 4 environment settings x
 // 10 places (2 local grant states and 8 combinations of the remote facts).
 
-const RUNTIMES: AppToolRuntime[] = ["claude", "pi", "antigravity"];
+const RUNTIMES: AppToolRuntime[] = ["claude", "pi", "antigravity", "opencode"];
 const BUILDS = ["0.8.16-alpha.131", "0.8.16"];
 const SETTINGS: (string | undefined)[] = [undefined, "all", "pi", "claude,antigravity"];
 type Place =
@@ -90,5 +90,5 @@ it("serves commands only where every rule allows, across every bounded case", as
             if (setting === undefined) expect(expected, at).toBe(false);
             if (fenced) expect(expected, at).toBe(false);
           }
-  expect(cases).toBe(480);
+  expect(cases).toBe(640);
 });

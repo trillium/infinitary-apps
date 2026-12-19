@@ -25,9 +25,11 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "52cf9f08909dbc6c"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -347,7 +349,8 @@ Veja [Automação](/pt-br/automation/#when-it-runs).
 
 A caixa **Comando Infinitary** serve para programas que você roda neste computador e para seus próprios agentes de IA.
 Com um único comando, eles podem ler e agir sobre seus cartões e tarefas e falar com seu imediato em seu nome.
-Um tripulante nunca o recebe.
+Os programas de um tripulante só o recebem depois que você ativa **Deixar a tripulação executá-lo** na mesma caixa, que fica desativado até você ativá-lo.
+Então um programa que um tripulante executa, como uma etapa de instalação, pode ler, acompanhar e deixar notas, e nunca pressiona um cartão, responde ou fala com seu imediato em seu nome.
 
 Ele fica desativado até você ativá-lo.
 Depois de ativado, a caixa mostra a linha a executar, com **Copiar**, e **Vincular** oferece um nome mais curto quando possível.
@@ -355,30 +358,61 @@ Na primeira vez que você o ativa, ele também ativa uma automação, **Eventos 
 Uma nota é informação, nunca uma instrução.
 
 Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
-**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa.
+**Excluir notas da Caixa de entrada do Infinitary**, em **Dados**, remove as notas e o desativa, junto com **Deixar a tripulação executá-lo**.
 
 ### Conectar um programa como serviço {#connect-a-program-as-a-service}
 
 Um programa que fala MCP pode usar o Infinitary pelo comando: adicione `infinitary-axi mcp --as <name>` às configurações de MCP dele, com um nome curto à sua escolha.
 A primeira chamada dele exibe um cartão que pergunta se ele é permitido.
-O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas e ver qual cartão cada tela mostra, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
+O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas, ver qual cartão cada tela mostra e executar os comandos do Infinitary nas suas telas, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
 Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **Permitir**.
 Até você responder, toda chamada dele é recusada, e **Agora não** o mantém recusado até você removê-lo.
 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
 Um programa com permissão para responder cartões pressiona os botões de um cartão e responde às perguntas dele como o seu clique na janela faria: o botão padrão espera cada resposta obrigatória, e um cartão que mudou desde que o programa o leu é recusado, com o cartão como está agora.
-Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que só a sua janela pressiona.
-Em **Serviços conectados**, na mesma caixa, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
+Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que precisa de você em pessoa.
+Assim que um programa se conecta, **Serviços conectados** é a primeira caixa da página. Ali, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
-Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique, e as aprovações de Secrets ficam na janela, não importa o que você marque.
+Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
+O Infinitary também pergunta em um cartão quando um botão é recusado a um programa: **Permitir este tipo** adiciona os consentimentos que faltam, **Permitir tudo** deixa o programa pressionar todo botão, agora e depois, inclusive Mesclar e gastos, e **Agora não** não muda nada e não pergunta de novo sobre esse botão. O programa pressiona de novo quando você permite.
+Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
+Cada programa também tem um interruptor **Permitir tudo**. Ligado, cada capacidade e consentimento conta como permitido, inclusive os tipos adicionados depois, e as marcas avulsas aparecem cobertas; desligado, suas próprias marcas voltam a valer como você as deixou. Cada mudança que você ou um programa administrador fizer numa capacidade, num consentimento ou no interruptor deixa uma linha em Atividade com o nome do programa e o que mudou.
+Cada tipo de botão tem o seu, da mesclagem a uma aprovação de Segredos, então um programa com todos marcados pressiona os botões que você pressiona.
+**Permitir ou recusar outros programas e definir o que cada um pode fazer** torna um programa administrador: ele deixa outros programas entrarem sem cartão, define o que cada um pode fazer e pode tornar outro administrador.
+Um programa ao qual você respondeu **Agora não**, ou que limitou a um projeto, fica como você deixou.
+Uma aprovação de Segredos que um programa permita ainda pede a confirmação do sistema no seu computador.
+Um botão que leva o que você digita ou marca nos campos de Segredos do Infinitary, ou uma senha de administrador, continua sendo seu, não importa o que você marque.
+
+Você, ou um agente que você mesmo executa, pode fazer o mesmo pelo terminal: `infinitary-axi program` lista os programas, `infinitary-axi program allow <name> <ability or consent>` deixa um entrar ou dá mais a ele, e `infinitary-axi program clear` tira alguma coisa.
+As marcações ficam em `connector/connector.json`, na pasta de dados do Infinitary, e uma mudança escrita ali vale a partir da próxima chamada do programa.
+Programas que se conectam com o mesmo nome compartilham as marcações dele, então dê a cada programa um nome próprio.
 
 Um programa com permissão para ver suas telas lê qual cartão cada janela, iPhone e iPad mostra na frente, com as escolhas dele, e pode trazer um cartão aberto para a frente de uma delas.
+Ele também pode pedir as telas de um computador ou celular pelo nome e, se puder ler cartões, o cartão inteiro que está na frente, em um único pedido.
+Ele também pode deixar tudo na janela do Infinitary em um dos seus computadores maior ou menor, inclusive as palavras dos cartões, como faz **Tamanho** em Ajustes, Aparência, para que você possa dizer a ele que as palavras estão pequenas demais para ler.
+Ele nomeia o computador e pede 80, 90, 100, 110, 125 ou 150%, ou um passo maior ou menor.
+**Let programs zoom your windows**, em **Serviços conectados**, impede qualquer programa de fazer isso; fica ligado até você desligar.
+Um iPhone ou iPad mantém o próprio Tamanho do Texto, então nenhum programa o muda.
 Quando um programa pressiona uma escolha em um cartão que uma tela mostra, esse botão aparece pressionado ali antes de o cartão sair, e os outros botões do cartão esperam.
+Um programa com permissão para executar os comandos do Infinitary executa qualquer comando da busca de comandos em uma tela que ele nomeia, como pressionar a tecla do comando ali faria.
+Um comando que pressiona um botão de um cartão, como uma escolha numerada, só é executado para um programa que também pode responder cartões, e verifica os mesmos consentimentos que os outros cliques dele.
 
 Escolha um projeto na linha **Limitar a um projeto** para tornar o programa cliente desse projeto.
 Ele passa a ver e responder na hora cada cartão aberto das tarefas desse projeto, marcado **De** seu nome, e nada além disso; as caixas de capacidades e consentimentos dão lugar a uma nota com o nome do projeto, e nenhum consentimento é pressionado por ele.
 Escolha **Sem limite** para remover a restrição.
+
+Na linha **Página de respostas** de um cliente, aperte **Criar link** para colocar a página no ar e copiar o endereço; digite antes um endereço público se um proxy ficar na frente deste computador.
+Quem tiver o link vê os cartões abertos desse projeto e pode apertar os botões deles, cada um marcado **De** com o nome do cliente; um botão que precisa de um dos seus consentimentos continua só seu.
+**Copiar link** copia o mesmo endereço de novo, **Novo link** o substitui e encerra o anterior, e **Encerrar link** fecha a página.
+
+## Links de log {#log-links}
+
+Os **Links de log**, na mesma lista, deixam outro dispositivo ler o log do seu imediato em um navegador.
+Pressione **Novo link de log**, dê um nome ao dispositivo e o link é copiado uma única vez: abra-o nesse dispositivo, dentro do seu tailnet, com a visualização web ligada.
+A página mostra a conversa do seu imediato e o log do host, o mais recente embaixo, com um filtro; `1` ou `2` troca de aba, `/` filtra e `End` vai para a linha mais recente.
+**Encerrar link** para esse dispositivo na hora, e um dispositivo cujo link foi encerrado não recebe mais nada.
+As credenciais ficam ocultas, mas suas próprias palavras, cartões e caminhos aparecem; crie um link só para um dispositivo em que você confia.
 
 ## Sites privados {#private-sites}
 

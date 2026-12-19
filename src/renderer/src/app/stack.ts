@@ -307,6 +307,21 @@ export function stackOf(
   return visibleStack(s.cards, s.heldBackCardIds, s.records);
 }
 
+type StackLeft = Pick<StackState, "cards" | "heldBackCardIds" | "records"> & {
+  choiceIntents: readonly unknown[];
+};
+
+/**
+ * Whether the stack has just emptied with no choice still on its way, which
+ * sends the card overlay away (docs/card-overlay.md, "Going back"). A last
+ * card chosen in the background keeps the panel up until its answer, so a
+ * refusal brings the card back where it was chosen.
+ */
+export function stackEmptied(state: StackLeft, before: StackLeft): boolean {
+  const empty = (s: StackLeft) => stackOf(s).length === 0 && s.choiceIntents.length === 0;
+  return empty(state) && !empty(before);
+}
+
 /**
  * The entry the stage shows: the conversation while it is the shown view,
  * else the stack's own (`stackEntry`).
@@ -439,6 +454,17 @@ export function newCardIndex(
     const key = newKey(entry);
     return isNew(entry, i) && !pass.drawn.includes(key) && !pass.returned.includes(key);
   });
+}
+
+/**
+ * Where "N new" counts from in a center view: `shownAt`, the entry in front,
+ * which a press passes over, or -1 under the conversation and the resting
+ * list while the new count opens cards there (docs/renderer.md, "The center
+ * views"). No card is in front of either, so the count stands for the whole
+ * stack, the stack's shown entry among it, and a press shows the first new one.
+ */
+export function newCountFrom(view: CenterView, newOpensCards: boolean, shownAt: number): number {
+  return newOpensCards && view !== "stack" ? -1 : shownAt;
 }
 
 /**

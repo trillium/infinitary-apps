@@ -9,6 +9,8 @@ import type { CorrectionCaseRequest } from "../decisions/correctionCases";
 import type { StepRunner } from "../freeze/passSteps";
 import type { IntegrationsService } from "../integrations";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import type { LogDevices } from "../logLinks/openLog";
+import type { LogPasses } from "../logLinks/passes";
 import type { AppPaths } from "../paths";
 import type { AppToolsDelegate } from "../pi/appTools";
 import type { PersonalizeDelegate } from "../pi/personalizeTool";
@@ -24,6 +26,7 @@ import type { MissedEscalationResult, SupervisionOutcome } from "../storage/deci
 import type { InboxStore } from "../storage/inboxStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
+import type { OpenWindow } from "../windowRunChannels";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import type { RunningComputerVersion } from "./computerFacts";
 import type { CrewSupervisor } from "./crewSupervisor";
@@ -251,6 +254,17 @@ export type FirstmateAgentOptions = {
    * id. Absent = app_change answers with the line alone.
    */
   proposeProject?: (value: unknown) => Promise<{ text: string; cardId?: string }>;
+  /**
+   * Whether the captain's words carry their click's authority now (Settings →
+   * General, "Your words act like your clicks"); absent = on, the default.
+   */
+  wordsActOn?: () => boolean;
+  /** Asks one window to open what a card's button would, for an arrival run on the captain's words. */
+  openWindow?: OpenWindow;
+  /** The log page's one-time passes and the devices it opens on (docs/web-view.md, "The log page"). Absent = no log opens from the conversation. */
+  logs?: { passes: Pick<LogPasses, "make">; devices: LogDevices };
+  /** Whether a connected program holds a consent's tick (docs/connector.md, "Consents"). */
+  connectorHolds?: (service: string, kind: string) => boolean;
   changeProject?: (
     action: ActionName,
     value: unknown,

@@ -55,6 +55,7 @@ import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { modelRuleHandlers } from "./dispatcher/modelRuleHandlers";
 import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
@@ -65,6 +66,7 @@ import { SignInRequiredError, signInRefusal } from "./forge";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
+import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -311,6 +313,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   };
 
   const accounts = accountHandlers(services);
+  const modelRules = modelRuleHandlers(services, emit);
   const signInActions = signInActionHandlers(services, {
     stoppable,
     reapplyCustomFile: () => options.customApiFile?.reapply(),
@@ -716,7 +719,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["inf:accounts:custom:recheck"](accountId, deviceId),
 
-    "inf:cards:list": () => services.supervisor.cards.ended.stack().map(withoutDisabledBrowser),
+    "inf:cards:list": (options) =>
+      services.supervisor.cards.ended.stack(options).map(withoutDisabledBrowser),
 
     // INF-2553: a captain's choice or close goes out to every view before its
     // result does, so a view settling its prediction on the next snapshot
@@ -818,6 +822,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
     "inf:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
+    "inf:cards:search": (request) => services.cardSearch.search(request),
     "inf:cards:show-past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);
       if (!past)
@@ -898,7 +903,6 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:presence:dock", { showInDock: settings.showInDock });
       return { startAtLogin: startsAtLogin, showInDock: services.settings.getShowInDock() };
     },
-
     // Answered below, where the window that answers is known.
     "inf:view:answer": () => {
       throw new Error("A window's answer is heard only from that window.");
@@ -908,7 +912,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       ownWindow?.answer(id, answer);
       return { ok: true as const };
     },
-    ...windowRunChannels(viewWindows),
+    "inf:command:op": (op, input) => services.commandRelay.run(op, input),
+    ...windowRunChannels(viewWindows, {
+      devices: () => services.devices.list(),
+      ownName: () => services.ownComputerName,
+    }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();
       return { ok: true as const };
@@ -1128,6 +1136,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return services.settings.getHats();
     },
     ...plainSettingsChannels(services),
+    "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
+    "inf:settings:words-act:set": (enabled) => {
+      services.settings.setWordsActLikeClicks(enabled);
+      return services.settings.getWordsActLikeClicks();
+    },
     "inf:settings:notifications:get": () => services.settings.getNotificationsEnabled(),
 
     "inf:settings:notifications:set": (enabled) => {
@@ -1273,6 +1286,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     ...signInActions,
     ...accounts,
+    ...modelRules,
     ...resetHandlers(services, host),
 
     // The sign-ins where projects live (git integration PR 1.2): the
@@ -1300,6 +1314,19 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.connector.remove(name);
       return services.integrations.changed();
     },
+    "inf:connector:zoom:get": () => ({ on: services.connector.store.zoomOn() }),
+    "inf:connector:zoom:set": (on) => {
+      services.connector.store.setZoomOn(on);
+      return { on: services.connector.store.zoomOn() };
+    },
+    "inf:connector:answer-link": async (name, how, base) => ({
+      address: await services.connector.answers.link(name, how, base),
+    }),
+
+    "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
+    "inf:log-links:change": (change) =>
+      changeLogLinks(services.logs.links, host.webViewPage?.() ?? null, change),
+
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 
     "inf:settings:firstmate-account:set": async (accountId) => {
@@ -1618,6 +1645,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       )
     )
       return dispatch(channel, rawArgs, actor);
+    if (ACTION_NAMES.some((name) => ACTIONS[name].change === channel && ACTIONS[name].unqueued))
+      return dispatch(channel, rawArgs, actor);
     if (channel === "inf:integrations:configure" && Array.isArray(rawArgs)) {
       const [id, patch] = rawArgs as unknown[];
       if (typeof id === "string" && patch && typeof patch === "object" && "runs" in patch) {
@@ -1651,8 +1680,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       );
       return result;
     }
-    // A change asked of a paired Mac's window, by the first mate or a panel
-    // pressed there, waits on that connection, so
+    // A change asked of a paired Mac's window, by the first mate, a panel
+    // pressed there or a connected program's `zoom`, waits on that connection, so
     // it holds only that window's other changes, never this computer's.
     const window =
       actor?.kind === "firstmate" || actor?.kind === "captain" ? actor.window : undefined;

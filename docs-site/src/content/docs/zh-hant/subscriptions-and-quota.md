@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ description: 如何加入你的 AI 訂閱方案、查看方案額度還剩多少
 ## 加入訂閱方案 {#add-a-subscription}
 
 1. 打開設定，選擇 **智慧等級**。
-2. 在 **AI 訂閱方案** 底部的 **新增帳號** 底下，選擇你的供應商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter 或 Amazon Bedrock。
+2. 在 **AI 訂閱方案** 底部的 **新增帳號** 底下，選擇你的供應商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenCode free models、OpenRouter 或 Amazon Bedrock。
 3. 依照供應商的要求登入。
    有些會打開你的瀏覽器，有些會顯示一組要在它們網站上輸入的代碼，有些則要你貼上一組金鑰。
 4. 登入完成後，新的帳號會出現在清單裡。
@@ -138,6 +142,17 @@ Infinitary 在每台電腦上使用 Antigravity CLI 已登入的 Google 帳號�
 Infinitary 會在啟動時、每隔幾小時以及你在設定中開啟 **智慧** 時詢問 Antigravity 你的方案提供哪些 Gemini 模型，不傳送任何訊息，因此 Google 新增到你方案中的模型會自動出現。
 Antigravity 的 Orchestrator 模型只能在 Antigravity 內使用，因此不包含在內。
 它的額度在你的船員使用它時每五分鐘讀取一次，你開啟 **智慧** 或按 **重新整理** 時也會讀取。
+
+## OpenCode 的免費模型 {#opencodes-free-models}
+
+OpenCode 的免費模型不需要登入。
+Infinitary 執行你安裝的 OpenCode 程式，版本 2.5.1 或更高，並且不附帶也不下載該程式。
+在 **新增帳號** 下選擇 **OpenCode free models**。
+你的船員隨後可以在提供方不用你的訊息訓練的免費模型上工作。
+這些模型從簡單開始。
+你的大副不坐在它們上面。
+沒有安裝 OpenCode 時，芯片是灰色的，旁邊的連結會開啟 [OpenCode 的安裝頁面](https://opencode.ai/download)。
+一台執行工作的電腦可以在兩台電腦都更新之後，使用安裝在那裡的 OpenCode 程式。
 
 ## 查看方案額度 {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Infinitary 會在啟動時、大約每四小時、你的方案變更後不久，
 Amazon Bedrock 與自訂 API 連線不會這樣檢查。
 要立即檢查某個帳號，打開它的 **⋯** 選單並選擇 **檢查新模型**。
 這不佔用額度，之後該列會顯示 **剛剛已檢查**，或說明無法檢查的原因。
+
+## 模型的使用時機 {#use-when-on-a-model}
+
+**模型**中的每個模型，其面板裡都有一行**使用時機**，從它的按鈕開啟。
+它決定何時可以把工作分配給這個模型：**時段與日期**、**同時執行的代理**和**無人在場**。
+**同時執行的代理**統計在這個模型上工作的每位船員和每次審查，涵蓋它的所有帳號和每台電腦。
+規則不成立的模型會被略過，就像略過無法使用的模型一樣，同一級的下一個模型或下一級接手工作。
+模型的標籤說明是什麼擋住了它，例如**等到晚上 11 點**或**已滿 · 3/3**，**為什麼選這個模型**會指出對應的規則。
+任務本身紀錄裡的**為什麼選這個模型**也會列出被規則略過的每個模型。
+已在某個模型上執行的任務，一旦該模型的**時段和日期**或**沒人在時**不再成立，會在下一輪改用別的模型；**同時執行的代理數**已滿時，不會移走正在執行的任務。
+你為任務指定的模型，或設為**優先嘗試**的模型，無論規則怎麼說都會執行。
+沒有模型可用時，任務會等待，並說明等到什麼時候。
+要留下的額度比例仍在帳號上，在它那一行的**使用時機**裡。
 
 ## 額度用完時 {#when-an-allowance-runs-out}
 

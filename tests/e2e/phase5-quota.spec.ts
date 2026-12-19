@@ -454,7 +454,7 @@ test("model rows are one per offering and pins persist", async () => {
   const pinned = `${label} ✱`;
   const models = await openModels(page);
   await expect(page.getByRole("button", { name: label, exact: true })).toHaveCount(1);
-  await page.getByLabel("Models").scrollIntoViewIfNeeded();
+  await models.scrollIntoViewIfNeeded();
   await page.screenshot({ path: test.info().outputPath("dark-settings-model-checklist.png") });
   const panel = await openModelPanel(page, levelLane(models, "off"), label);
   await alwaysUseSwitch(panel, label).click();

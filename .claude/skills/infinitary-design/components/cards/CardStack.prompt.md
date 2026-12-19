@@ -111,26 +111,31 @@ The pill's tail is the one notice: it counts what waits on the captain in other 
 A card that arrives while held back stirs nothing; picking its project or All projects returns it to its place, unread if it arrived while held, seen if it had been seen.
 A pointed-at card returns at the front without moving the focus, and stays until the focus changes.
 The Conversation's Waiting on you holds back the same cards, and its rounds keep to the focus too (`components/cards/Conversation`, "Under a project focus").
-Holding is this window's view, never saved; another Mac's view and the phone's Home hold by their own focus, the phone's from its Filter.
+Holding is this window's view, never saved; another Mac's view and the phone's Home hold by their own focus, the phone's from its Filter, and a web view page by its own pill's, kept in its browser.
 
 ## The list view
 
 The stage shows the waiting cards as a stack (the default) or as a list (`appearance.cardView`, `docs/renderer.md`, "The list view").
 The view switch ("The view switch" below) changes it.
-On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge is a plain count.
+On the resting list the pager's arrows and number give way to the count of cards in mono `--text-xs` `--fg-3`, drawn in the same cell so the switch and the New badge never move, and the New badge counts every new card, the lit row's among them ("Beside the count of cards" below).
 With one entry waiting both views show it open, and the switch offers no List segment.
 The list is one acrylic surface, the card's own (`--acrylic-bg`, `--acrylic-border`, `--radius-l`, `--acrylic-shadow`), 800 px wide, 1,040 px when cards open full or maximized, giving way to the docks as a lone card does.
 At its top sits a fixed 48 px head (`20 px` inline-start, `12 px` inline-end, matching `ResponseCard`'s head) over a 1 px `--line-1` hairline: "Waiting on you" on the left (`--text-md`, weight 500, `--fg-1`, `--tracking-display`, single line with ellipsis) and a 32 px neutral `IconButton` minus on the right (the card corner's 16 px Lucide minus, labelled "Put every card aside" with rest words "Put every card aside · each waits in Tasks, back when it changes" and the installed `cards.minimize-all` key).
 The surface never grows taller than the room the stage gives a card (`CARD_MAX_HEIGHT`), the envelope the pager hangs under, so neither the pager nor the top bar ever covers it.
 The rows scroll under the head past `min(60vh, 528px) - 48px` or the room the head and the fold leave them, whichever is less.
 Opened, the put-aside rows take what they need up to half the room under the head and the fold's line and scroll past it, so the waiting rows always keep the other half; the head and the fold's line never shrink.
-A row is 44 px: a 6 px dot (`StatusDot` tone `busy` in `--hot` while its task's crewmate is working, else `--accent` while new; resting on the orange dot shows "Crewmate working"), the kind chip as the card head draws it (in a column as wide as the widest chip, so keys and titles line up), the task key in mono `--fg-3` or "first mate", the card's title (`--fg-1` and weight 500 when new, `--fg-2` once read, even while the orange dot replaces the blue one), the task's title in `--fg-3`, and the time it arrived.
-Below 640 px, in a phone's browser, a row is two lines: the dot, chip, key and time on the first, and the card's title and its task's title whole under them, wrapping from the chip's edge to the row's end, `--space-2` above and below and `--space-1` between the lines.
+A row on a window's stage is 44 px: a 6 px dot (`StatusDot` tone `busy` in `--hot` while its task's crewmate is working, else `--accent` while new; resting on the orange dot shows "Crewmate working"), the kind chip as the card head draws it (in a column as wide as the widest chip, so keys and titles line up), the task key in mono `--fg-3` or "first mate", the card's title (`--fg-1` and weight 500 when new, `--fg-2` once read, even while the orange dot replaces the blue one), the task's title in `--fg-3`, and the time it arrived.
+Below 640 px, in a phone's browser, and in the 440 px column beside a card ("Side by side" below), a row is two lines: the dot, chip, key and time on the first, and the card's title and its task's title whole under them, wrapping from the chip's edge to the row's end, `--space-2` above and below and `--space-1` between the lines.
+So a wide key, such as a first mate card's two projects or a key in its project's name, never takes the title's room there; a key too long for its line is cut with an ellipsis.
 The lit row - the stack's shown entry - takes `--accent-dim`, as command search lights its row; the pointer's row a 5% `--fg-1` fill.
 The rows are one Tab stop after the head's minus, and F6 lands on them; they draw `--focus-ring-inset`, since the surface clips them, and with nothing put aside under them their foot takes the surface's inner corners, so the ring follows the rounded foot whole.
 Under the pointer the time fades out over `--dur-fast` and the quick actions fade in in its place, a cell two buttons wide so nothing shifts: the entry's own minus on every row (its corner words, so Put aside on a waiting card, Close on an ended one, Hide on a held view), and a check named by the note's own word on a note whose only action is its acknowledgement.
 On a device with no fine pointer and no hover, such as a phone's browser (`useTouchOnly`), the quick actions rest shown in the time's place, as under the pointer: no pointer rests on a row there, and buttons hidden under the time would still take a tap where it reads.
 A held view's row shows its own heading as its title, with no chip, new dot or time (a task's record, crewmate tab or browser still shows the orange working dot while its crewmate works); its quick action is its own minus, named Hide.
+While the rows are about two projects or more they group by project, in the order of each project's most urgent card, each group in the stack's order, and the rows about no project under "No project"; a list about one project, with or without rows about none, draws no heading.
+A first mate card sits under the first project its row names, so a heading never contradicts the row under it; one that names none sits under "No project".
+Each group opens with a heading: the design system's micro label naming the project (`--text-xs`, weight 500, `--fg-3`, `--tracking-label`, uppercase, one line with an ellipsis) and the group's row count in mono `--fg-3`, starting where the rows' kind chips do, `--space-2` above the first heading, `--space-4` above each other and `--space-1` under each.
+The headings are for the eye alone: each group names its rows to a reader, the rows stay the listbox's only stops, and ↓, ↑, Home, End and the pager's commands move through the rows in the order they are drawn.
 Cards put aside fold at the list's foot under one "N put aside" line and still show the orange working dot while their crewmate works; a press on one brings it back.
 The line and each put-aside row are Tab stops after the rows; each draws `--focus-ring-inset`, since the surface clips the line and the put-aside rows' scroller clips the rows, and a put-aside row fades its cells to 72% rather than itself, so its ring keeps full strength.
 The folded line, and the last put-aside row once the fold is open, end the surface, so their foot takes the surface's inner corners and the ring follows the rounded foot whole.
@@ -157,11 +162,17 @@ A card a conversation tile opens comes forward by Depth, and Esc returns the sam
 While the conversation is on the stage the pager shows the count of cards, and its arrows step to the stack.
 Reduced motion makes every move a cut.
 
+## Beside the count of cards
+
+Where the count of cards stands in place of the arrows, under the conversation and the resting list, no card is in front, so the New badge counts every new card on the stack, the stack's shown one included.
+While Appearance's "Open new cards from the new count" is on, as it is by default (`newOpens`), the badge is the same button as on the stack, with its key: a press opens the first new card in the pager's order, as an arrow or a row's press opens a card, and the stack's badge goes on from there; once it has shown each, it goes away as on the stack.
+With the setting off it is a plain count there.
+
 ## Side by side
 
 On a wide window the views stand as columns in the row's order, the list 440 px, the card at its own width up to 1,040 and the conversation 560, `--space-4` (16 px) apart, the group centred on the stage with the room left over as even margins (`docs/renderer.md`, "Side-by-side views").
 Columns stand only where the stage would otherwise sit empty beside a full-size card: the card and the list from 576 px of room beside it, the conversation swapping in for the list when it opens; all three from 1,032.
-Each column rests vertically centred on the stage, as the card does, and keeps its own surface: the list as in the list view, the conversation as its card, with Hide only where it gives the list back and no size control.
+Each column rests vertically centred on the stage, as the card does, and keeps its own surface: the list as in the list view with its rows on two lines, the conversation as its card, with Hide only where it gives the list back and no size control.
 The pager hangs under the card's column, and the main message and the strip of the last turn stand centred under it too.
 The switch lights every view on screen, each shown at rest, and marks the one whose column holds the keyboard with a 12 by 1 px line 2 px above its button's foot, in the segment's own color (`aria-current`); a press on any segment puts the keyboard in its column.
 A maximized card covers the columns in the room between any open side panels, and restoring it brings them back.

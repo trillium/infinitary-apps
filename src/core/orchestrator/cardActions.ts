@@ -37,10 +37,11 @@ import type { TaskBrowserHandle } from "@shared/taskBrowser";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { throughNow } from "../askedFromTheCommand";
+import { wordsNow } from "../askedOnWords";
 import { keepFiles, keepImages } from "../attachments";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
-import { connectorCardGate } from "../connector/cardGate";
+import { connectorCardGate, isPressCard } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { type MessageFile, withKeptFiles, withPastedFiles } from "../overflow";
@@ -76,7 +77,7 @@ import { standingAuthorization } from "./mergeAuthorization";
 import { MergeCardActions } from "./mergeCardActions";
 import { PlanCritiques } from "./planCritiques";
 import type { ProjectFilter } from "./projectFilter";
-import { reviewedTaskOf } from "./reviewCard";
+import { associatedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
 import { holdsMerge, type MergeBehind } from "./settleCardFacts";
@@ -478,14 +479,8 @@ export class CardActions {
     const card = this.core.cards.shown(cardId);
     if (!card) return {};
     // A reviewer's question is the builder's to answer once its review closed.
-    const asked = reviewedTaskOf(card, this.core.options.tasks) ?? card.taskId;
-    const associated = asked
-      ? this.core.options.tasks.get(asked)
-      : (this.core.options.tasks.capture.openCardTaskFor(card.id) ??
-        this.core.options.tasks.capture.taskForCard(card.id));
-    const taskUnavailable = Boolean(
-      (asked && !associated) || (associated && TaskService.isClosed(associated)),
-    );
+    const { associated, gone } = associatedTaskOf(card, this.core.options.tasks);
+    const taskUnavailable = gone || Boolean(associated && TaskService.isClosed(associated));
     if (!onStage(card) || card.status !== "ready" || taskUnavailable) {
       throw new CardChoiceUnavailableError(taskUnavailable ? "task-closed" : "not-ready");
     }
@@ -501,13 +496,14 @@ export class CardActions {
       // A Secrets card drawn again, as when a use joined or left its rows, offers
       // new passes: a click on its older offer answers no row, and the card
       // shows its current list (docs/secrets.md, "Uses that wait together").
-      if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
+      // A press card's button ids carry its ask, so one drawn for a newer ask does the same.
+      if (card.author === "host" && (card.id.startsWith(SECRET_USE_CARD) || isPressCard(card.id))) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }
       throw new CardChoiceUnavailableError("undeclared");
     }
-    connectorCardGate(card, chosen, actionId, source, associated, this.core.options.tasks.delivery);
+    connectorCardGate(this.core, card, chosen, source, associated);
     // A put-off (INF-3846 piece 3) is kept only on the captain's own click,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && source !== "chrome") throw new CardChoiceUnavailableError("undeclared");
@@ -532,6 +528,7 @@ export class CardActions {
     if (chosen.effect?.kind === "host")
       this.core.hostOps.checkFseventsdPress(card, chosen.effect, source);
     this.core.hostOps.checkTerminalStep(chosen, source, card.taskId);
+    if (chosen.effect?.kind === "host") this.core.hostOps.checkLogPress(chosen.effect);
     // A frame value belongs only to a frame reply, never a host effect; a
     // footer click's value is only ever its answers.
     let valueJson: string | undefined;
@@ -608,6 +605,7 @@ export class CardActions {
       ...(submission !== undefined ? { submission } : {}),
       ...(valueJson !== undefined ? { frameValue: valueJson } : {}),
       ...(context ? { context } : { contextGap: decisionTaskId ? "task-missing" : "no-task" }),
+      ...(source === "chrome" && wordsNow() ? { fromWords: wordsNow() } : {}),
     };
     const by = source === "chrome" ? "captain" : scriptChooser(card.author);
     // Resolution records the choice and its true source, not operation

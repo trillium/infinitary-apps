@@ -16,6 +16,7 @@ import {
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
+import { connectorZoomSchema } from "../connectorZoom";
 import {
   customApiAddressSchema,
   customApiConnectInputSchema,
@@ -41,6 +42,7 @@ import {
   forgesViewSchema,
 } from "../forges";
 import {
+  commandCrewSchema,
   integrationActionNameSchema,
   integrationAddHowSchema,
   integrationClientFileSchema,
@@ -56,6 +58,7 @@ import {
   integrationSignInConsentSchema,
   integrationsViewSchema,
 } from "../integrations";
+import { logLinkChangeResultSchema, logLinkChangeSchema, logLinksViewSchema } from "../logLinks";
 import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
@@ -570,6 +573,50 @@ export const signInChannels = {
     request: z.tuple([connectorNameSchema]),
     response: integrationsViewSchema,
   },
+  // Whether connected programs may zoom Infinitary's windows (docs/screens.md, "Zoom").
+  "inf:connector:zoom:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorZoomSchema,
+  },
+  "inf:connector:zoom:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorZoomSchema,
+  },
+  // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
+  // address for Copy link, or end it. The address is the only place the key travels.
+  "inf:connector:answer-link": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      connectorNameSchema,
+      z.enum(["make", "copy", "remove"]),
+      z.string().max(200).optional(),
+    ]),
+    response: z.strictObject({ address: z.string().max(2048).nullable() }),
+  },
+  // Log links (docs/web-view.md, "The log page"): the list a view reads, and the captain's press that makes or ends one.
+  // The key travels only in the answer to `make`, to the window that pressed it.
+  "inf:log-links:list": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: logLinksViewSchema,
+  },
+  "inf:log-links:change": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([logLinkChangeSchema]),
+    response: logLinkChangeResultSchema,
+  },
   "inf:integrations:configure": {
     effect: "change",
     surface: "core",
@@ -716,5 +763,23 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([]),
     response: integrationsViewSchema,
+  },
+  // Let the crew run it, under the Infinitary command (docs/axi-commands.md,
+  // "The crew's programs"): whether a program a crewmate started may run the
+  // command to read, watch and leave notes. Off until the captain turns it on.
+  "inf:integrations:command-crew:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: commandCrewSchema,
+  },
+  // The window's request: the command never reaches it (`commandReaches`).
+  "inf:integrations:command-crew:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: commandCrewSchema,
   },
 } as const satisfies Record<string, ChannelDeclaration>;

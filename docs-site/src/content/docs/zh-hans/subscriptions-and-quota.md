@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ description: 如何添加你的 AI 订阅、查看你的套餐额度还剩多少
 ## 添加订阅 {#add-a-subscription}
 
 1. 打开“设置”并选择 **智能**。
-2. 在 **AI 订阅** 底部的 **添加账户** 下，选择你的服务商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenRouter 或 Amazon Bedrock。
+2. 在 **AI 订阅** 底部的 **添加账户** 下，选择你的服务商：Codex、Grok、Claude、Kimi Code、Copilot、OpenCode Go、OpenCode free models、OpenRouter 或 Amazon Bedrock。
 3. 按服务商要求的方式登录。
    有些会打开你的浏览器，有些会显示一个代码让你在它们的网站上输入，有些则需要你粘贴一个密钥。
 4. 登录完成后，新账户会出现在列表中。
@@ -138,6 +142,17 @@ Infinitary 在每台电脑上使用 Antigravity CLI 已登录的 Google 账户�
 Infinitary 会在启动时、每隔几小时以及你在设置中打开 **智能** 时询问 Antigravity 你的套餐提供哪些 Gemini 模型，不发送任何消息，因此 Google 添加到你套餐中的模型会自动出现。
 Antigravity 的 Orchestrator 模型只能在 Antigravity 内使用，因此不包含在内。
 它的额度在你的船员使用它时每五分钟读取一次，你打开 **智能** 或按 **刷新** 时也会读取。
+
+## OpenCode 的免费模型 {#opencodes-free-models}
+
+OpenCode 的免费模型不需要登录。
+Infinitary 运行你安装的 OpenCode 程序，版本 2.5.1 或更高，并且不附带也不下载该程序。
+在 **添加账户** 下选择 **OpenCode free models**。
+你的船员随后可以在提供方不用你的消息训练的免费模型上工作。
+这些模型从简单开始。
+你的大副不坐在它们上面。
+没有安装 OpenCode 时，芯片是灰色的，旁边的链接会打开 [OpenCode 的安装页面](https://opencode.ai/download)。
+一台运行工作的电脑可以在两台电脑都更新之后，使用安装在那里的 OpenCode 程序。
 
 ## 查看你的套餐额度 {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Infinitary 会在启动时、大约每四小时、你的方案变更后不久，
 Amazon Bedrock 和自定义 API 连接不会这样检查。
 要立即检查某个账户，打开它的 **⋯** 菜单并选择 **检查新模型**。
 这不占用额度，之后该行会显示 **刚刚已检查**，或说明无法检查的原因。
+
+## 模型的使用时机 {#use-when-on-a-model}
+
+**模型**中的每个模型，其面板里都有一行**使用时机**，从它的按钮打开。
+它决定何时可以把工作分配给这个模型：**时段和日期**、**同时运行的智能体**和**无人在场**。
+**同时运行的智能体**统计在这个模型上工作的每位船员和每次审查，涵盖它的所有账户和每台电脑。
+规则不成立的模型会被跳过，就像跳过无法使用的模型一样，同一级的下一个模型或下一级接手工作。
+模型的标签说明是什么拦住了它，例如**等到晚上 11 点**或**已满 · 3/3**，**为什么选这个模型**会指出对应的规则。
+任务自身记录里的**为什么选这个模型**也会列出被规则跳过的每个模型。
+已在某个模型上运行的任务，一旦该模型的**时段和日期**或**没人在时**不再成立，会在下一轮改用别的模型；**同时运行的代理数**已满时，不会移走正在运行的任务。
+你为任务指定的模型，或设为**优先尝试**的模型，无论规则怎么说都会运行。
+没有模型可用时，任务会等待，并说明等到什么时候。
+要留出的额度比例仍在账户上，在它那一行的**使用时机**里。
 
 ## 额度用完时 {#when-an-allowance-runs-out}
 

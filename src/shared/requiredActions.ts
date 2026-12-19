@@ -36,7 +36,7 @@ const requiredActionCompletionSchema: z.ZodType<RequiredActionCompletion> = z.di
     z.object({
       kind: z.literal("device-version"),
       deviceId: z.string().min(1).max(64),
-      minVersion: z.string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/),
+      minVersion: z.string().regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/),
     }),
     z.object({ kind: z.literal("terminal") }),
   ],

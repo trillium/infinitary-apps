@@ -205,6 +205,7 @@ A disconnected account, a row with no key saved, is seeded in the vault's own la
 
 The `browser` project draws in Chromium alone.
 A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
+What Enter does on a client's answer page, which its holder opens in any browser, is held in both engines the same way (`tests/client-answer-enter.test.ts`).
 
 ## The required typecheck
 
@@ -450,7 +451,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   On macOS a folder's watch is FSEvents, which held or dropped a new file's event while other unit rounds churned the disk, so `remoteLoginUpdate.test.ts` ran out its budget with the mark already there (INF-2578); `churnDisk` (`tests/helpers/diskChurn.ts`) makes that churn in the test that owns the wait.
   A process that waits for the test, such as a stand-in tool command, does the same the other way round: it watches a mark the test made empty, reads it once its watch is in place, and ends once the test appends to it (`processResources.integration.test.ts`, `placedClaudeCost.integration.test.ts`).
   The main thread's own processor time is work, not a wall-clock window: a busy host stretches a stall's wall time but not the work the main thread did in it, so the freeze journey (`tests/e2e/main-thread-freeze.spec.ts`) grades its 250 ms line wherever it runs (`docs/freeze-recorder.md`, "Before a change merges").
-  A budgeted duration goes through `tests/e2e/perf.ts` (`measured`, or `graded` for a bar with a 95th percentile and a maximum, tests tagged `@perf`): printed and annotated every run, graded only by `verify.yml`'s on-demand `perf` input on a quiet host, the same run that holds vitest's tests to their budgets (`docs/test-cohorts.md`, "Budgets"); the Biome plugin `tests/lint/e2e-no-ms-budgets.grit` refuses `toBeLessThan(X_MS)` anywhere else in `tests/e2e`.
+  A budgeted duration goes through `tests/e2e/perf.ts` (`measured`, or `graded` for a bar with a 95th percentile and a maximum, tests tagged `@perf`): printed and annotated every run, graded only by `verify.yml`'s on-demand `perf` input on a quiet host (the latency check excepted, which grades by hand on a quiet Mac, "The latency check"), the same run that holds vitest's tests to their budgets (`docs/test-cohorts.md`, "Budgets"); the Biome plugin `tests/lint/e2e-no-ms-budgets.grit` refuses `toBeLessThan(X_MS)` anywhere else in `tests/e2e`.
 - Test temp directories: a test makes one only through `scratchDir(prefix)` (`tests/helpers/scratchDirs.ts`), removed after the vitest file or as the Playwright worker exits - never at module scope or in a Playwright `describe` body, which run in the runner (refused there).
   Both runners point TMPDIR at one private per-run root (`tests/helpers/runTempRoot.ts`, from each global setup) and FAIL the run naming whatever is still in it.
   Before removing the root, they use the task-close folder-holder reader and birth-checked stop (`src/core/placed/folderHolders.ts`) to end programs still working there or holding files there, including unlinked files and detached children, and fail naming each program, its process number and its result.
@@ -855,7 +856,8 @@ Only its `find` job, for the moments GitHub takes to start an alpha and put it i
 An alpha run that holds no group, such as one started before the groups, is still waited for by polling in the `ended` job.
 A failed cut ends the wait too, so it never holds main's fixes; an alpha run that never started holds nothing after ten minutes, and that polling ends before GitHub's six-hour job limit.
 Its scripts ask GitHub again after a server error, the answer GitHub gives a request that takes it more than ten seconds, so one slow answer does not fail main's check.
-While it waits, merges keep queueing in the one waiting run; when main moved meanwhile, the run cancels itself, so the waiting run checks every merge at once.
+While it waits, merges keep queueing in the one waiting run; when main moved meanwhile and a newer run waits, the run cancels itself, so the waiting run checks every merge at once.
+A push that starts no run, such as a docs-only one or one made with a workflow's own token, leaves the run to go on.
 While the captain has paused the rolling pipeline, a run a push started cancels itself in that first job, and the next merge after Resume starts the run that covers the pause (`docs/alpha.md`, "Pausing the rolling pipeline").
 A push that merged an outside contributor's pull request is left to the next batch (INF-6982, the captain: "make outside PRs not trigger this at all, and simply ride my next alpha cut from my batches").
 The `sort` job reads it as outside when the merged pull request's head is in another copy of the project, or in one since deleted, and main's newest push run at the commit before it ended `success` or `failure`, or was itself left to the next batch (`scripts/batch.mjs`).
@@ -1718,7 +1720,7 @@ Cancelled, it lets the tree go and gives it five seconds to end before killing w
 Its own experiment limit is 15 minutes (`--timeout`, required, in seconds), and its run, pause and stall arguments reproduce another chosen load; compare unchanged and changed code with the same arguments.
 The limit is an alarm, as `timeout` keeps its own: a `SIGALRM` sent to the controller ends the experiment as the limit does, with status 124 and the same cleanup.
 `tests/starve-check.test.ts` holds it over real detached process trees, and sends its deadline case's alarm only once the whole tree is stopped, so a slow start on a loaded runner cannot end the experiment first.
-The `perf` input sets `INFINITARY_PERF_BUDGETS=1` for the Mac command, for a quiet graded run.
+The `perf` input sets `INFINITARY_PERF_BUDGETS=1` for the Mac command, for a quiet graded run; the latency check is the exception, graded by hand on a quiet Mac rather than through this input ("The latency check").
 Neither input changes where the files are placed or the Linux overflow jobs.
 
 ## A journey's own scenarios
@@ -2234,8 +2236,9 @@ Set `INFINITARY_VOICE_HOLD_MS=60000` to check release after a minute of real cap
 ## The latency check
 
 `tests/e2e/latency.check.spec.ts` is INF-2078's latency measure, the one INF-1359 and INF-1361 run on their cards: the actual app on a record the captain's size (`tests/e2e/captainSizedRecord.ts`) with the freeze recorder on, six stand-in crewmates each writing a progress line a second (`tests/e2e/scenarios/writingCrew.ts`), while the captain types a question one key at a time and then scrolls the Tasks list with its landed work open.
-It is a perf check (`PERF_TAG`) that skips unless `INFINITARY_PERF_BUDGETS=1` on a Mac, so it runs on request: `journeys.yml` with `files` naming it and `perf` on, or `verify.yml` with `perf` on.
-Locally, run `pnpm build`, then `INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps` on a quiet Mac.
+It is a perf check (`PERF_TAG`) that skips unless `INFINITARY_PERF_BUDGETS=1` on a Mac.
+Its bar is set for a quiet Mac that draws on its own graphics card, so grade it on one by hand: run `pnpm build`, then `INFINITARY_PERF_BUDGETS=1 pnpm exec playwright test tests/e2e/latency.check.spec.ts --no-deps`.
+A `journeys.yml` or `verify.yml` request with `perf` on grades it on the wrong machine: the request's Mac job runs on GitHub's three-processor `macos-15`, a virtual Mac that draws in software ("Drawing in software"), or in a compute Mac's place beside other jobs, so every measure it grades reads that runner rather than the app.
 It grades the plan's bar, each a soft hold (`graded` in `tests/e2e/perf.ts`), so one run reports every miss:
 
 - no main thread stall of 50 ms or more while typing or scrolling, read from the freeze recorder's record (`docs/freeze-recorder.md`);

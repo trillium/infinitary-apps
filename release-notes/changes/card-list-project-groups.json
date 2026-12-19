@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "card-list-project-groups",
+      "kind": "improvement",
+      "area": "cards",
+      "title": "The card list groups your cards by project",
+      "body": "When the cards waiting on you are about two projects or more, the card list shows each project's cards together under its name, the project with the most urgent card first, and cards about no project under No project. The arrow keys move through the rows in the order they are drawn. In a browser, the web view now keeps the project you pick from its top bar when you reload the page, and your Mac's window keeps its own.",
+      "picture": {
+        "dark": "card-list-project-groups-dark.webp",
+        "light": "card-list-project-groups-light.webp",
+        "alt": "The card list with cards grouped under the headings WEBSITE, INFINITARY, NO PROJECT and QUOTA-LAB, each with its count"
+      },
+      "docsSite": ["cards-and-decisions"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

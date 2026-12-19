@@ -47,6 +47,7 @@ accountsAntigravityWarningTitle
 accountsArrivalAway	computer	
 accountsArrivalReconnecting	computer	
 accountsClaudeAlreadyConnected		
+accountsClaudeClientUnrunnable	path	
 accountsClaudeInstallFirst		
 accountsClaudeLoginUnfinished	here	
 accountsClaudeLoginUnreadable	here	
@@ -377,6 +378,21 @@ accountsCustomApiUseOn	on
 accountsCustomApiUseProfileSizes		
 accountsCustomApiUseProfileSizesFor	name	
 accountsCustomApiUseTitle	name,on	
+accountsOpenCodeFreeLimit	model	
+accountsOpenCodeHelperSession		
+accountsOpenCodeInstallFirst		
+accountsOpenCodeInstallLink		
+accountsOpenCodeMissing	here	
+accountsOpenCodeNoModel		
+accountsOpenCodeNoReader		
+accountsOpenCodeNotAllowed	model	
+accountsOpenCodeNotOn	here	
+accountsOpenCodeOtherModel	model	
+accountsOpenCodeStopped		
+accountsOpenCodeStoppedSaying	detail	
+accountsOpenCodeTooOld	here,version	
+accountsOpenCodeTurnEnded	reason	
+accountsOpenCodeUnconfirmed		
 accountsPanelPlace	number	
 accountsQuotaOpenCodeGoNoPlan		
 accountsSavedResetBusy	account	
@@ -941,6 +957,13 @@ cardNoteUnavailable
 cardOverlayHide		
 cardOverlayNothing		
 cardOverlayOpensWindow		
+cardPageEnd		
+cardPageNoteClosedMark		
+cardPageNoteLead		
+cardPageNoteMeta		
+cardPageNoteTitle	title	
+cardPageOpen		
+cardPageOpenRefused		
 cardPastMark		
 cardPastMeta		
 cardPastPictures	count,names	count
@@ -1140,6 +1163,7 @@ cardThreadSettingsCount	count	count
 cardThreadSettingsNote		
 cardThreadSettingsSent	time	
 cardThreadWaitModelCredits	provider,who	
+cardThreadWaitModelFreeLimit	provider,who	
 cardThreadWaitReworkAuthor	who	
 cardThreadWaitReworkChecks		
 cardThreadWhoCaptain		
@@ -1156,6 +1180,18 @@ cardUseSavedResets
 cardWhyOnlyYou	reason	
 cardWordingAfter		
 cardWordingBefore		
+clientAnswerAll		
+clientAnswerChanged		
+clientAnswerEmpty		
+clientAnswerFailed		
+clientAnswerNotFound		
+clientAnswerOwnerOnly		
+clientAnswerRequired		
+clientAnswerSent	choice	
+clientAnswerSomethingElse		
+clientAnswerTitle		
+clientAnswerWords		
+clientAnswerYours		
 clientCopyAnswers	answers	
 clientCopyChange	number	
 clientCopyChanges		
@@ -1375,8 +1411,13 @@ commandPanelNowGroup
 commandPanelNowGroupWords		
 commandPanelNowTagFilter		
 commandPanelNowTagFilterWords		
+commandPanelsGoTo		
+commandPanelsGoToWords		
 commandProjectFocusClear		
 commandProjectFocusClearWords		
+commandProjectFocusGroup		
+commandProjectFocusOn	name	
+commandProjectFocusOnWords		
 commandProjectFocusOpen		
 commandProjectFocusOpenWords		
 commandProjectsMoveFromFirstmate		
@@ -1422,6 +1463,8 @@ commandTaskMoveComputer
 commandTaskMoveComputerWords		
 commandTaskSwitchModel		
 commandTaskSwitchModelWords		
+commandTasksGoTo		
+commandTasksGoToWords		
 commandTrailExport		
 commandTrailExportWords		
 commandUpdatesCheck		
@@ -1563,6 +1606,7 @@ crewmateProgress
 crewmateQueued		
 crewmateReport		
 crewmateRoutedAgain	left,model	
+crewmateRoutedByRule	left,model	
 crewmateRunning		
 crewmateSendsTo		
 crewmateShowCard		
@@ -1585,7 +1629,9 @@ crewmateUndelivered
 crewmateUnreadable		
 crewmateWaiting		
 crewmateWaitsForModel	left	
+crewmateWaitsForModelByRule	left	
 crewmateWaitsForUpdate	computer,left	
+crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
@@ -1982,6 +2028,12 @@ feedComputerOutOfReach	here,name,projects
 feedComputerSignedIn	provider,who	
 feedComputerWorkOff	name,where	
 feedComputerWorkOn	name,where	
+feedConnectorAllowedEverything	service	
+feedConnectorAllowedKinds	kinds,service	
+feedConnectorEverythingOff	service	
+feedConnectorGave	names,service	
+feedConnectorGaveTook	added,removed,service	
+feedConnectorTook	names,service	
 feedContainerFinished		
 feedContainerStopped		
 feedDeliveryBatched		
@@ -2009,6 +2061,7 @@ feedHandedToFirstmate
 feedMerged		
 feedMergesOnItsOwn		
 feedModelCreditsRanOut		
+feedModelFreeLimitSpent		
 feedMoved	key	
 feedMovedOnTier	key,tier	
 feedNoChecksEnded	change,check,name	
@@ -2954,7 +3007,9 @@ panelChangeAmbientOwnStyle
 panelChangeAutomationEdit		
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
+panelChangeBuildContents		
 panelChangeCardSize		
+panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewGrouping		
@@ -2984,7 +3039,9 @@ panelChangeIntegrationSettings
 panelChangeKeptJobCheck		
 panelChangeLanguage		
 panelChangeModelPins		
+panelChangeModelUseWhen		
 panelChangeModelsCheck		
+panelChangeNewOpensCards		
 panelChangeNoDelete		
 panelChangeNotAsked		
 panelChangeNotGranted	setting	
@@ -3887,8 +3944,16 @@ placeThisComputer
 placeUseOnNoneHere		
 placeUseOnWait	project	
 placeUseWhenWait	time	
+placeUseWhenWaitAny	time	
+placeUseWhenWaitAnyDays	count,time	count
+placeUseWhenWaitAnyLater		
+placeUseWhenWaitAnyOpen		
 placeUseWhenWaitDays	count,time	count
 placeUseWhenWaitLater		
+placeUseWhenWaitModels	time	
+placeUseWhenWaitModelsDays	count,time	count
+placeUseWhenWaitModelsLater		
+placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
 planNeedEvent	event	
 planNeedPartApproved	part	
@@ -4199,13 +4264,17 @@ refuseFirstMateShownNow
 refuseHatsAreHidden		
 refuseHatsInBrowserPage		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
+refuseNoCardIsNew		
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
 refuseNoCardsAreOpen		
+refuseNoKeyForCommand		
+refuseNoMessageFieldFocused		
 refuseNoMessageToRevert		
 refuseNoOtherCardIsNew		
 refuseNoPageToPointAt		
+refuseNoPanelsToGoTo		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
 refuseNoTrailInABrowser		
@@ -4214,6 +4283,7 @@ refuseNoUpdateIsSavingWorkNow
 refuseNothingIsBeingFound		
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
+refuseProjectFocusedNow		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
@@ -4524,6 +4594,8 @@ settingsAppearanceCardSize
 settingsAppearanceCardSizeDescription		
 settingsAppearanceCardUsual		
 settingsAppearanceCardWide		
+settingsAppearanceChoiceLeavesAtOnce		
+settingsAppearanceChoiceLeavesAtOnceDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
@@ -4533,6 +4605,8 @@ settingsAppearanceCrewModelNamesDescription
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
+settingsAppearanceNewOpensCards		
+settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
 settingsAppearanceSideBySide		
 settingsAppearanceSideBySideDescription		
@@ -4752,6 +4826,11 @@ settingsBudgetSpentWeek	amount,spent
 settingsBudgetTitle	account	
 settingsBudgetWeek		
 settingsBudgetWindow		
+settingsBuildContentsDescription	count	count
+settingsBuildContentsFeature		
+settingsBuildContentsFix		
+settingsBuildContentsImprovement		
+settingsBuildContentsTitle		
 settingsClaudePolicyAskFirstMode		
 settingsClaudePolicyAutoMode		
 settingsClaudePolicyCrew		
@@ -4813,11 +4892,22 @@ settingsCommandStopFailed
 settingsCommandStopTitle		
 settingsCommandStopping		
 settingsConnectorAbilityAnswer		
+settingsConnectorAbilityCommands		
 settingsConnectorAbilityNotes		
 settingsConnectorAbilityRead		
 settingsConnectorAbilityRun		
 settingsConnectorAbilityScreens		
 settingsConnectorAbilityTalk		
+settingsConnectorAnswerBase		
+settingsConnectorAnswerCopied		
+settingsConnectorAnswerCopy		
+settingsConnectorAnswerEnd		
+settingsConnectorAnswerFailed		
+settingsConnectorAnswerMake		
+settingsConnectorAnswerNew		
+settingsConnectorAnswerNote		
+settingsConnectorAnswerPage		
+settingsConnectorAsks		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -4826,16 +4916,27 @@ settingsConnectorCardNotNow
 settingsConnectorCardPress		
 settingsConnectorCardTitle	service	
 settingsConnectorClientOf	project,service	
+settingsConnectorEverything		
+settingsConnectorEverythingCovered		
+settingsConnectorEverythingNote	service	
 settingsConnectorGrants	kinds	
 settingsConnectorIntro		
+settingsConnectorKindAccount		
 settingsConnectorKindAllows		
+settingsConnectorKindApp		
 settingsConnectorKindBrowser		
+settingsConnectorKindConnector		
 settingsConnectorKindDanger		
 settingsConnectorKindDiscard		
+settingsConnectorKindInstall		
 settingsConnectorKindIntegration		
 settingsConnectorKindMerge		
 settingsConnectorKindRequestWrite		
 settingsConnectorKindRequiredAction		
+settingsConnectorKindSecrets		
+settingsConnectorKindSpend		
+settingsConnectorKindStanding		
+settingsConnectorKindStop		
 settingsConnectorKindValidation		
 settingsConnectorLastUsed	when	
 settingsConnectorNeverUsed		
@@ -4843,6 +4944,11 @@ settingsConnectorNoGrants
 settingsConnectorPause		
 settingsConnectorPaused		
 settingsConnectorPick	kind,label	
+settingsConnectorPressAllowKind		
+settingsConnectorPressIntro	button,card,service	
+settingsConnectorPressMissing		
+settingsConnectorPressRepeat	service	
+settingsConnectorPressTitle	button,service	
 settingsConnectorProject		
 settingsConnectorProjectNone		
 settingsConnectorRefused		
@@ -4850,6 +4956,8 @@ settingsConnectorRemove
 settingsConnectorResume		
 settingsConnectorTitle		
 settingsConnectorWaiting		
+settingsConnectorZoom		
+settingsConnectorZoomNote		
 settingsControllingAway	name	
 settingsControllingCarriedOn	name	
 settingsControllingJoined	address,when	
@@ -5483,6 +5591,8 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWordsAct		
+settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		
 settingsGeneralYourPanelsOn		
 settingsGeneralYourPanelsSafeMode		
@@ -5568,6 +5678,8 @@ settingsIntegrationsActionsLabel	name
 settingsIntegrationsAs	account	
 settingsIntegrationsAskerLine	asker	
 settingsIntegrationsCheckNow		
+settingsIntegrationsCommandCrew		
+settingsIntegrationsCommandCrewNote		
 settingsIntegrationsCommandIntro	computer	
 settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		
@@ -5762,6 +5874,43 @@ settingsLocalSeatModelDescription	model
 settingsLocalSeatModelLabel		
 settingsLocalSeatRun		
 settingsLocalSeatSaveFailed		
+settingsLogLinksCancel		
+settingsLogLinksCopied		
+settingsLogLinksEnd		
+settingsLogLinksEndFor	name	
+settingsLogLinksFailed		
+settingsLogLinksIntro		
+settingsLogLinksMade	when	
+settingsLogLinksMake		
+settingsLogLinksName		
+settingsLogLinksNeverRead		
+settingsLogLinksNew		
+settingsLogLinksNone		
+settingsLogLinksRead	when	
+settingsLogLinksTitle		
+settingsLogLinksWebViewOff		
+settingsLogPageEmpty		
+settingsLogPageFilter		
+settingsLogPageKeys		
+settingsLogPageKindAssistant		
+settingsLogPageKindCompaction		
+settingsLogPageKindContext		
+settingsLogPageKindError		
+settingsLogPageKindOp		
+settingsLogPageKindTool		
+settingsLogPageKindUser		
+settingsLogPageLive		
+settingsLogPageNeedsLink		
+settingsLogPageNoConversation		
+settingsLogPageNoFile		
+settingsLogPageOffline		
+settingsLogPageOlder		
+settingsLogPagePassUsed		
+settingsLogPageTabConversation		
+settingsLogPageTabHost		
+settingsLogPageTiming		
+settingsLogPageTitle		
+settingsLogPageUnreadable		
 settingsMenuPaused		
 settingsModelsAutomaticChoice		
 settingsModelsDormantPins		
@@ -6944,6 +7093,12 @@ settingsUseWhenMark	rule
 settingsUseWhenMenuPreferHour		
 settingsUseWhenMenuUseWhen		
 settingsUseWhenMenuWhy		
+settingsUseWhenModelEditNone		
+settingsUseWhenModelHintAgents		
+settingsUseWhenModelNotSaved		
+settingsUseWhenModelWhyAllowed		
+settingsUseWhenModelWhyPinned		
+settingsUseWhenModelWhyTitle		
 settingsUseWhenPreferHour	time	
 settingsUseWhenPreferSwitched		
 settingsUseWhenRemoveNamed	condition	
@@ -7184,6 +7339,8 @@ shellMainMessageRecording
 shellNextKeysHint		
 shellNextKeysLabel		
 shellNextKeysThen		
+shellPanelSearchGroup		
+shellPanelSearchLabel		
 shellProjectAll		
 shellProjectCloseRow		
 shellProjectFocusPill	words	
@@ -7211,6 +7368,8 @@ shellReducedMotionWaveformText
 shellSettingSearchGroup		
 shellSettingSearchHint		
 shellSettingSearchLabel		
+shellTaskSearchGroup		
+shellTaskSearchLabel		
 shellTopBarBack		
 shellTopBarCloseWindow		
 shellTopBarMaximize		
@@ -7423,6 +7582,7 @@ uiCardKindTask
 uiCardListAside	count	count
 uiCardListCount	count	count
 uiCardListLabel		
+uiCardListNoProject		
 uiCardListShow		
 uiCardListStack		
 uiCardListTitle		
@@ -7511,6 +7671,7 @@ uiTaskFactsDifficulty
 uiTaskFactsFoldedDone	count	count
 uiTaskFactsFoldedMore	count	count
 uiTaskFactsModel		
+uiTaskFactsModelSkipped		
 uiTaskFactsNow		
 uiTaskFactsOpen		
 uiTaskFactsPlanCount	done,total	

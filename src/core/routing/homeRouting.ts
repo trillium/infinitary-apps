@@ -1,7 +1,7 @@
 import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { servedProviderOf } from "@shared/quota";
+import { servedModelKey, servedProviderOf } from "@shared/quota";
 import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
@@ -24,6 +24,8 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels } from "./computerPool";
+import { vaultHeldModels } from "./heldModels";
+import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
 import { RecommendationTool } from "./recommendationTool";
@@ -120,7 +122,20 @@ export function startHomeRouting(options: {
     view?: () => ReturnType<DeviceSignIns["view"]>;
     lastSaid?: DeviceSignIns["lastSaid"];
   } = {};
+  const someone = options.someoneHere ?? (() => undefined);
+  const modelRules = new ModelRules({
+    rules: () => settings.modelUseWhen(),
+    tasks: options.tasks,
+    hereNow: () => someone()?.any() ?? false,
+    lastHereAt: () => someone()?.lastHereAt(ticker.now()),
+    now: ticker.now,
+    pinned: (model) =>
+      settings
+        .getRoutingSettings()
+        .pins.some((pin) => servedModelKey(pin) === servedModelKey(model)),
+  });
   const slots = new ModelSlots({
+    modelRules,
     settings,
     speeds: () => {
       // Each computer's word is read, and narrowed, once for the whole board.
@@ -231,7 +246,7 @@ export function startHomeRouting(options: {
   const projectOf = taskProjects(options.tasks);
   const useWhen = accountUseWhenSource(
     settings,
-    options.someoneHere ?? (() => undefined),
+    someone,
     ticker.now,
     options.tasks,
     options.accountOf,
@@ -272,8 +287,10 @@ export function startHomeRouting(options: {
     capabilityFor,
     withheldModels: () =>
       withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
+    heldModels: () => vaultHeldModels(vault, ticker.now()),
     servesProject: (provider, taskId, modelId, evaluation) =>
       accounts.servesProject(provider, taskId, modelId, evaluation),
+    modelRules,
     servesRules: (provider, taskId, modelId, evaluation) =>
       accounts.servesRules(provider, taskId, modelId, evaluation),
     ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),

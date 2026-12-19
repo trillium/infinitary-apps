@@ -1,12 +1,14 @@
 # Set up a Mac over ssh with one script
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0fd7fee49` `e75b38c99` `c1146f3cd` `6c00d0529` `f503b3227`
+- Commits: `0fd7fee49` `e75b38c99` `c1146f3cd` `6c00d0529` `f503b3227` `bdab607ee`
 - Upstream change: none
 
 ## What
 
 scripts/setup-remote.sh sets up another Mac over ssh with one script.
+
+Its test starts the stand-in app as a plain background process, not through `nohup`, so it also passes inside a launchd daemon's session, where `nohup` exits 127.
 
 ## Why
 

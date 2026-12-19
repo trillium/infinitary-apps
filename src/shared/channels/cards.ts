@@ -18,6 +18,11 @@ import {
   CARD_TYPEFACE_TYPES,
 } from "../cardPictures";
 import {
+  cardSearchAnswerSchema,
+  cardSearchRequestSchema,
+  cardsListOptionsSchema,
+} from "../cardSearch";
+import {
   CARD_REPLY_MAX_CHARS,
   cardActionSourceSchema,
   cardAnswersSchema,
@@ -38,7 +43,7 @@ export const cardChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([]),
+    request: z.tuple([cardsListOptionsSchema.optional()]),
     response: cardsSnapshotSchema,
   },
   // The last argument of act, close and reply is the shell's submission
@@ -380,6 +385,16 @@ export const cardChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: pastCardSchema.nullable(),
+  },
+  // One search over open and ended cards with a JSON filter, a page at a time
+  // (docs/connector.md, "Searching cards"); the core reads the filter and
+  // refuses one it does not know in words.
+  "inf:cards:search": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardSearchRequestSchema]),
+    response: cardSearchAnswerSchema,
   },
   // Bring a closed card forward as the read-only past card on every window's
   // stage (FI3-579 piece 4). The one door the Cards row, the filter and the

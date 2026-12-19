@@ -644,6 +644,9 @@ export function heldSteerText(taskId: string, hold?: LaneHold): string {
           return `Task ${taskId}'s model is on no level in Settings any more and no other model there can take it, ${kept} once one can. ${softHoldWords("model-levels", "firstmate")} ${tail}`;
       }
     case "account":
+      if (hold.model && hold.freeLimit)
+        // i18n-exempt: served to the first mate, never shown to a person
+        return `Task ${taskId}'s model ${hold.model} has spent its free limit, ${kept} once the limit resets; you will hear when it does. ${tail}`;
       if (hold.model)
         // i18n-exempt: served to the first mate, never shown to a person
         return `Task ${taskId}'s model ${hold.model} needs usage credits that are used up, ${kept} once a reading shows credits again or it resets; you will hear when it does. ${tail}`;

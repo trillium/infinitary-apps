@@ -1,16 +1,26 @@
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { asAWebPage } from "@core/askedFromAView";
+import { runLogFile } from "@core/helper/runAgent";
+import { readConversation } from "@core/logLinks/conversation";
+import { readHostLog } from "@core/logLinks/hostLog";
+import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
+import { ownBuildContents } from "../buildContents";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { onPush } from "../ipc";
 import type { KeyReminderStore } from "../keyReminders";
 import type { Shell } from "../shell";
+import { serveBrowserRuns, windowRuns } from "../shellWindowRuns";
+import { ownRunFlavor } from "../workContext";
 import { createWebViewControl, type WebViewControl } from "./control";
+import { TailnetName } from "./tailnetName";
 import {
   startWebView,
   type WebView,
   type WebViewLocalAnswer,
+  type WebViewLogPage,
   webViewAsked,
   webViewReach,
 } from "./webView";
@@ -50,6 +60,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
       return { ok: true };
     },
     "inf:update:unsent": none({ ok: true }),
+    "inf:app:build-contents": () => ownBuildContents(),
     "inf:keyboard:keymap": () => shell.keymap.current(),
     "inf:keyboard:reminders": () => keyReminders.current(),
     "inf:keyboard:panels": (args) => shell.keymap.setPanels(args[0] as never),
@@ -62,12 +73,35 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     "inf:voice:mic-access": none({ access: "unknown" }),
     "inf:devices:this-mac": () => shell.thisMac(),
     "inf:frames:alive": none({ ok: true }),
+    // A page answers a window command asked of the browser (docs/web-view.md, "Commands").
+    "inf:keyboard:run-answer": (args) => {
+      windowRuns.answered(String(args[0]), args[1]);
+      return { ok: true };
+    },
+  };
+  const logPage: WebViewLogPage = {
+    open: (key) => shell.core()?.services.logs.links.open(key) ?? null,
+    swap: (pass) => shell.core()?.services.logs.passes.swap(pass) ?? null,
+    conversation: async (query) => {
+      const observe = shell.core()?.services.observe;
+      return observe?.enabled ? readConversation(observe, query) : null;
+    },
+    host: (query) =>
+      readHostLog({
+        file: runLogFile({
+          homeDir: homedir(),
+          dataDir: options.dataDir,
+          label: runLabelOf(ownRunFlavor()),
+        }),
+        ...query,
+      }),
   };
   const port = Number(settingFrom(process.env, "WEB_VIEW_PORT")) || WEB_VIEW_DEFAULT_PORT;
   const web = await startWebView({
     dispatch: (channel, args, viewer) => asAWebPage(() => shell.dispatch(channel, args, viewer)),
     onPush,
     local,
+    logPage,
     // Saves which panels are open on this Mac: a change a watching page may not make.
     localChanges: new Set(["inf:keyboard:panels"]),
     rendererDir: join(options.mainDir, "../renderer"),
@@ -77,6 +111,7 @@ async function begin(options: WebViewHostOptions, setting: string): Promise<WebV
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
+  serveBrowserRuns(() => web.activePage());
   return web;
 }
 
@@ -92,6 +127,7 @@ export function webViewControlFor(options: WebViewHostOptions): WebViewControl {
     file: join(options.dataDir, "web-view.json"),
     launchSetting: webViewAsked(asked) ? asked : undefined,
     start: (setting) => begin(options, setting),
+    tailnetName: new TailnetName(),
     log: (line) => console.info(`[infinitary] ${line}`),
   });
 }

@@ -2,6 +2,7 @@ import { readerSheetAccount } from "@shared/allowanceReader";
 import type { AttachedFile } from "@shared/attachments";
 import { NOTE_DONE_ACTION_ID } from "@shared/cardLeave";
 import type { CardNote } from "@shared/cardNotes";
+import { waitsForAnswer } from "@shared/cardShellClicks";
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import type {
   Card,
@@ -10,6 +11,7 @@ import type {
   CardMessage,
   CardPressInput,
   CardSubmission,
+  ShellEffect,
   TurnImage,
 } from "@shared/cards";
 import {
@@ -64,9 +66,11 @@ import { pressesSoFar } from "./presses";
 import { messageProjectFilter } from "./projectFocus";
 import { pickProjectFolder } from "./projectFolder";
 import { savedCardAnswers } from "./savedCardAnswers";
-import { withoutKey } from "./stack";
+import { conversationShown, withoutKey } from "./stack";
+import type { ChoiceIntent } from "./stackActions";
 import { noteCardPress } from "./stageCleared";
 import type { ShellGet, ShellSet } from "./store";
+import { typingInShownCard } from "./typingInCard";
 
 /** What the captain does on a card: its actions, its answers, its close, and its thread with the replies under it. */
 export type CardSlice = {
@@ -150,6 +154,12 @@ export type CardSlice = {
     mounted?: CardMount,
     input?: CardPressInput,
   ) => Promise<void>;
+  /**
+   * Does here what a press's effect asks of a window: this window's own
+   * press, or one a connected program made, which the core hands on
+   * (docs/connector.md, "Consents"). Rejects in words when it could not.
+   */
+  openEffect: (effect: ShellEffect) => Promise<void>;
   /** A card body's frame read its form again (the bridge's `answers`). */
   setCardAnswers: (cardId: string, answers: FrameAnswers) => void;
   /** The close control; `mounted` is the card it was clicked on. */
@@ -298,6 +308,33 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       replyFiles: { ...s.replyFiles, [cardId]: held.files },
       replyImages: { ...s.replyImages, [cardId]: held.images },
     }));
+  /**
+   * A press whose card left at once was refused (docs/card-threads.md, "A
+   * choice leaves at once"): the owner's list draws the card again and it
+   * comes to the front with the refusal, taking the keys only if nothing was
+   * pressed since. Someone typing in the card shown now, or reading the
+   * conversation, keeps their place: the card waits behind as new.
+   */
+  const kickBack = (intent: ChoiceIntent, pressedAt: number) => {
+    get().settleChoice(intent, false);
+    toFront(intent.card, pressedAt);
+  };
+  const toFront = (cardId: string, pressedAt: number) => {
+    if (typingInShownCard() || conversationShown(get())) return;
+    get().focusCard(cardId, pressedAt);
+  };
+  /**
+   * The home took the press, and this window then could not do what it asked: the browser
+   * refused a card page's address (docs/card-pages.md). The press took the note down, and the
+   * home's push that raises it again trails the answer, so the cards are read first: only a
+   * listed note can come to the front. The reason is set even when that read brought no note,
+   * since `applyCards` keeps it for a note the next list holds.
+   */
+  const sayOnReturn = async (cardId: string, reason: string, pressedAt: number) => {
+    if (!get().cards.some((card) => card.id === cardId)) await readCardsAgain(get).catch(() => {});
+    set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: reason } }));
+    toFront(cardId, pressedAt);
+  };
   /**
    * A marked picture weighs what it is drawn to, known only once drawn, and the home may have
    * changed while it drew: the send is checked again by the rule the home takes now, refused
@@ -460,6 +497,17 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       // back below; one whose browser is gone answers the card, and it goes with that answer.
       let held = source === "chrome" && collect ? heldIn(cardId) : undefined;
       if (held && !heldCanGo(cardId, held)) return;
+      // A footer choice that opens nothing here leaves as it is sent, its
+      // answer coming while the next card is up, unless Appearance's switch
+      // keeps every card up until its answer. A body's own button waits: its
+      // script reads the answer (docs/card-threads.md, "A choice leaves at
+      // once").
+      const leavesAtOnce =
+        get().choiceLeavesAtOnce &&
+        source === "chrome" &&
+        chosen !== undefined &&
+        !waitsForAnswer(chosen);
+      let leaving: ChoiceIntent | undefined;
       const request = { actionId };
       const submission = submissionFor(mounted, input);
       set((s) => ({
@@ -470,6 +518,7 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
       let sentHeld = false;
+      let taken = false;
       try {
         // A Choose folder button (docs/fleet.md, "A folder that is not
         // there"): on the first mate's own computer the pick is added before
@@ -528,6 +577,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           }
           if (pick.kind === "refused") throw new Error(pick.text);
         }
+        // Every check of the press passed while the card was up; only the answer is left.
+        if (leavesAtOnce) leaving = get().leaveForChoice(cardId, "choose");
         const { effect, refusal } = await window.infinitary.cards.act(
           cardId,
           actionId,
@@ -536,6 +587,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           submission,
         );
         if (refusal) throw new Error(refusal);
+        taken = true;
+        if (leaving) get().settleChoice(leaving, true);
         if (held) {
           sentHeld = true;
           // A docked request answered nothing: the field keeps what it held for Return
@@ -578,84 +631,102 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
           );
         }
         // The shell applies the effect the core returns and reads no action
-        // id (cards/tasks/agents P1): open Settings, on the named section,
-        // with the account whose sign-in the Subscriptions tab re-runs, the
-        // host whose sign-in the Integrations tab starts (git integration PR
-        // 1.2), here or on another computer (`forgeSignInOn`), or what the
-        // Devices tab does on arrival. A request card's open-browser
-        // action opens its task's browser view instead, with the captain in
-        // control (docs/task-browser.md, "Asking for help").
-        if (effect?.kind === "open" && effect.target === "browser") {
-          const browser = effect.browser;
-          // Any window shows the task's page, wherever the first mate lives (docs/view.md).
-          if (browser) {
-            get().openBrowserView(browser.taskId, {
-              cardId: browser.cardId,
-              session: browser.session,
-              generation: browser.generation,
-            });
-            if (opensBrowser)
-              set({
-                browserPageFocus: {
-                  taskId: browser.taskId,
-                  session: browser.session,
-                  generation: browser.generation,
-                  presses: pressedAt,
-                },
-              });
-          }
-        } else if (effect?.kind === "open" && effect.target === "wrapped") {
-          // Open Wrapped: Usage's Wrapped view in this window (docs/usage.md, "The December door").
-          askWrapped();
-          set({ view: "settings", settingsSection: "usage" });
-        } else if (effect?.kind === "open" && !folderButton) {
-          // A crewmate's reader opens its sheet filled in for review; nothing saves it but Save.
-          const readerAccount =
-            effect.target === "subscriptions" ? readerSheetAccount(effect.item) : undefined;
-          if (readerAccount) openReaderSheet(readerAccount, effect.readerCommand);
+        // id (cards/tasks/agents P1).
+        const opening = effect && !folderButton ? get().openEffect(effect) : undefined;
+        if (opensBrowser && effect.browser)
           set({
-            view: "settings",
-            ...(effect.target !== "settings" ? { settingsSection: openedSection(effect) } : {}),
-            ...(arrivalOf(effect) ? { accountArrival: arrivalOf(effect) } : {}),
-            ...(effect.useSavedReset ? { pendingUseSavedReset: effect.useSavedReset } : {}),
-            ...(effect.mintToken ? { pendingMintToken: effect.mintToken } : {}),
-            ...(effect.useSavedResets ? { pendingUseSavedResets: effect.useSavedResets } : {}),
-            ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
-            ...(effect.target === "devices" ? deviceArrival(effect) : {}),
-            ...(effect.target === "settings" && effect.privateSite
-              ? { settingsSection: "integrations", pendingPrivateSite: effect.privateSite }
-              : {}),
-            ...(effect.target === "projects" && effect.forgeSignInOn
-              ? { pendingDeviceForgeSignIn: effect.forgeSignInOn }
-              : {}),
-            // The exact place a host card names: its section, and what that
-            // section shows on arrival, as a panel's point.openSettings names it.
-            ...(effect.section ? { settingsSection: effect.section } : {}),
-            ...(effect.item
-              ? {
-                  settingsItem: {
-                    section: effect.section ?? openedSection(effect),
-                    item: effect.item,
-                  },
-                }
-              : {}),
-            // A row the shared list names is landed on: in view, ringed and marked.
-            ...landingOf(effect.section ?? openedSection(effect), effect.item),
+            browserPageFocus: {
+              taskId: effect.browser.taskId,
+              session: effect.browser.session,
+              generation: effect.browser.generation,
+              presses: pressedAt,
+            },
           });
-        }
+        await opening;
       } catch (caught) {
         if (held && !sentHeld) restoreHeld(cardId, held);
         if (source === "frame") throw caught;
+        const message = caught instanceof Error ? caught.message : String(caught);
+        if (taken) return await sayOnReturn(cardId, message, pressedAt);
         if (get().pendingCardActions[cardId] === request) {
-          const message = caught instanceof Error ? caught.message : String(caught);
           set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: message } }));
         }
+        if (leaving) kickBack(leaving, pressedAt);
       } finally {
         // A removal/reopen of the same id may have started a new request.
         if (get().pendingCardActions[cardId] === request) {
           set((s) => ({ pendingCardActions: withoutKey(s.pendingCardActions, cardId) }));
         }
       }
+    },
+    openEffect: async (effect) => {
+      // Open Settings, on the named section, with the account whose sign-in
+      // the Subscriptions tab re-runs, the host whose sign-in the Integrations
+      // tab starts (git integration PR 1.2), here or on another computer
+      // (`forgeSignInOn`), or what the Devices tab does on arrival. A request
+      // card's open-browser action opens its task's browser view instead, with
+      // the captain in control (docs/task-browser.md, "Asking for help").
+      if (effect.target === "browser") {
+        const browser = effect.browser;
+        // Any window shows the task's page, wherever the first mate lives (docs/view.md).
+        if (browser)
+          get().openBrowserView(browser.taskId, {
+            cardId: browser.cardId,
+            session: browser.session,
+            generation: browser.generation,
+          });
+        return;
+      }
+      if (effect.target === "card-page") {
+        // Open the page: this device's browser takes the address the home answered the press with
+        // (docs/card-pages.md). It rides no state, and the address is never kept or logged here.
+        if (!effect.cardPage) return;
+        // A failed open's own message could name the address, so it is never shown.
+        const opened = await window.infinitary.app
+          .openExternal(effect.cardPage.address)
+          .catch(() => ({ ok: false as const }));
+        if (!opened.ok) throw new Error(m.cardPageOpenRefused());
+        return;
+      }
+      if (effect.target === "wrapped") {
+        // Open Wrapped: Usage's Wrapped view in this window (docs/usage.md, "The December door").
+        askWrapped();
+        set({ view: "settings", settingsSection: "usage" });
+        return;
+      }
+      // A crewmate's reader opens its sheet filled in for review; nothing saves it but Save.
+      const readerAccount =
+        effect.target === "subscriptions" ? readerSheetAccount(effect.item) : undefined;
+      if (readerAccount) openReaderSheet(readerAccount, effect.readerCommand);
+      set({
+        view: "settings",
+        ...(effect.target !== "settings" ? { settingsSection: openedSection(effect) } : {}),
+        ...(arrivalOf(effect) ? { accountArrival: arrivalOf(effect) } : {}),
+        ...(effect.useSavedReset ? { pendingUseSavedReset: effect.useSavedReset } : {}),
+        ...(effect.mintToken ? { pendingMintToken: effect.mintToken } : {}),
+        ...(effect.useSavedResets ? { pendingUseSavedResets: effect.useSavedResets } : {}),
+        ...(effect.signIn ? { pendingForgeSignIn: integrationSignIn(effect.signIn) } : {}),
+        ...(effect.target === "devices" ? deviceArrival(effect) : {}),
+        ...(effect.target === "settings" && effect.privateSite
+          ? { settingsSection: "integrations", pendingPrivateSite: effect.privateSite }
+          : {}),
+        ...(effect.target === "projects" && effect.forgeSignInOn
+          ? { pendingDeviceForgeSignIn: effect.forgeSignInOn }
+          : {}),
+        // The exact place a host card names: its section, and what that
+        // section shows on arrival, as a panel's point.openSettings names it.
+        ...(effect.section ? { settingsSection: effect.section } : {}),
+        ...(effect.item
+          ? {
+              settingsItem: {
+                section: effect.section ?? openedSection(effect),
+                item: effect.item,
+              },
+            }
+          : {}),
+        // A row the shared list names is landed on: in view, ringed and marked.
+        ...landingOf(effect.section ?? openedSection(effect), effect.item),
+      });
     },
     setCardAnswers: (cardId, answers) =>
       set((s) => ({ cardAnswers: { ...s.cardAnswers, [cardId]: answers } })),
@@ -704,6 +775,8 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
       if (held && !homeCarries()) held = undefined;
       const marked = held ? markedPictures(cardId, held.notes) : undefined;
       if (held) takeHeld(cardId);
+      const pressedAt = pressesSoFar();
+      let leaving: ChoiceIntent | undefined;
       try {
         // The words in the card's one field ride the note's own button as they
         // ride any choice (INF-924), and leave the field once the press went.
@@ -713,13 +786,17 @@ export function cardSlice(set: ShellSet, get: ShellGet): CardSlice {
         }
         const carried = held && marked ? await carriedOf(marked, held) : undefined;
         const words = answers.length > 0 || carried ? { answers, ...carried } : undefined;
+        // The note leaves as its press goes, as a choice does.
+        if (get().choiceLeavesAtOnce) leaving = get().leaveForChoice(cardId, "close");
         await window.infinitary.cards.noteDone(cardId, submissionFor(mounted, input), words);
+        if (leaving) get().settleChoice(leaving, true);
         if (held) forgetMarked(cardId, []);
         if (answers.length > 0) set((s) => ({ replyDrafts: withoutKey(s.replyDrafts, cardId) }));
       } catch (caught) {
         if (held) restoreHeld(cardId, held);
         const message = caught instanceof Error ? caught.message : String(caught);
         set((s) => ({ cardActionErrors: { ...s.cardActionErrors, [cardId]: message } }));
+        if (leaving) kickBack(leaving, pressedAt);
       } finally {
         if (get().pendingCardActions[cardId] === request)
           set((s) => ({ pendingCardActions: withoutKey(s.pendingCardActions, cardId) }));

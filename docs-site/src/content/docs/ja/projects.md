@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Bitbucket のプロジェクトでも、GitHub や GitLab と同じく、乗組�
 それを押すか、⇧⌘P （Linux と Windows では Ctrl+Shift+P ）を押すと、プロジェクトの列が開きます。
 各ボタンには、あなたを待っているタスクの数、いま作業中のクルーの数、そして作業中の中でアイドルになっているタスク（チェックを待っているタスクなど）の数が表示されます。
 プロジェクトを選ぶと、ウインドウがそのプロジェクトに絞り込まれます。
+キーボードから絞り込むには、⌘K （Linux と Windows では Ctrl+K ）を押し、**プロジェクトで絞り込む** とプロジェクト名（例： **プロジェクトで絞り込む website** ）を入力して Enter を押します。
+名前の文字をいくつか順番どおりに入力するだけでも見つかり、**プロジェクトで絞り込む qlab** で quota-lab が見つかります。
 
 プロジェクトに絞り込んでいる間は、次のようになります。
 

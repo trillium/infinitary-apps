@@ -13,6 +13,7 @@ import { createClaudeSessionFactory } from "../claude/session";
 import { accountSessionToken } from "../claude/setupTokens";
 import type { JobManager } from "../jobs/jobManager";
 import type { AccountStore } from "../models/accountStore";
+import type { OpenCodeHome } from "../opencode/opencodeHome";
 import type { AppPaths } from "../paths";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { claudeStoreDirOf } from "../quota/homeQuota";
@@ -39,6 +40,7 @@ export function startHomeSessionFactories({
   vault,
   served,
   antigravity,
+  opencode,
   loginFolders,
   recordClaudeRateLimit,
   onLimitRefused,
@@ -53,6 +55,7 @@ export function startHomeSessionFactories({
   vault: AccountStore["vault"];
   served: AccountStore["served"];
   antigravity: Pick<AntigravityHome, "sessions">;
+  opencode: Pick<OpenCodeHome, "sessions">;
   loginFolders: () => string[];
   recordClaudeRateLimit: NonNullable<
     Parameters<typeof createClaudeSessionFactory>[0]["onRateLimit"]
@@ -109,5 +112,7 @@ export function startHomeSessionFactories({
     ),
     // Crewmates on the person's installed Antigravity (docs/antigravity-client.md).
     antigravity: bounds.factory(antigravity.sessions(version, served)),
+    // Crewmates on the person's installed OpenCode, on its free models (docs/opencode-client.md).
+    opencode: bounds.factory(opencode.sessions(version, served)),
   };
 }

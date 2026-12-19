@@ -85,8 +85,8 @@ import {
   CARD_NOTE_PLACES,
   CARD_PROJECTS,
   CARD_SNOOZE,
+  cardPartsFor,
   cardPushFor,
-  carriesFileKinds,
   decisionsFor,
   FSEVENTSD_AUTO_RESTART,
   FSEVENTSD_RESOURCE_READING,
@@ -95,13 +95,14 @@ import {
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
   pastCardFor,
+  REQUIRED_BUILD_NAMES,
   SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
   threadAnswerFor,
-  withoutFileKinds,
 } from "./cardCompatibility";
 import { describeCatchUp, watchCatchUp } from "./catchUpLog";
+import { refusedCommand } from "./commandAdmission";
 import type { Client, Run } from "./connectionState";
 import type {
   ConnectionOptions,
@@ -826,6 +827,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         projects: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_PROJECTS),
         // An older desktop reads a card strictly; a phone without the change ignores the field.
         snooze: isPhoneSystem(hello.system) || listsChange(hello.changes, CARD_SNOOZE),
+        // An older view reads a required action's version by a pattern that refuses a build's time.
+        buildNames: listsChange(hello.changes, REQUIRED_BUILD_NAMES),
       };
       client.sharedCards =
         isPhoneSystem(hello.system) || readsSharedCards(hello.protocolVersion, hello.changes);
@@ -1083,8 +1086,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           channel === "inf:cards:list"
             ? legacyCardSnapshot(value, client.cardReads)
             : threadAnswerFor(channel, value, client.cardReads, client.sharedCards);
-        const kinds =
-          client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read);
+        const kinds = cardPartsFor(channel, read, client.cardReads);
         reply({
           ok: true,
           value: client.role === "view" ? terminalStepFor(kinds, terminalReadsOf(client)) : kinds,
@@ -1147,6 +1149,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           askedReplied: false,
           projects: false,
           snooze: false,
+          buildNames: false,
         },
         sharedCards: false,
         actionReads: {
@@ -1160,6 +1163,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           runCard: false,
           openWrapped: false,
           updateComputer: false,
+          cardPages: false,
         },
         streamed: "none",
         readings: "none",
@@ -1348,20 +1352,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       response: ServerResponse,
       door: { open: OpenLocalDoor | null },
     ) => {
-      const refuse = (status: number, words: string) => {
-        request.resume();
-        response
-          .writeHead(status, { "content-type": "text/plain; charset=utf-8", Connection: "close" })
-          .end(`1\nerror: ${words}\ncode: NO_CHANNEL\n`);
-      };
-      if (request.headers.origin !== undefined)
-        return refuse(403, "No web page reaches this door.");
-      if (request.method !== "POST") return refuse(405, "The command posts its request.");
-      if (!door.open?.admits(request) || !run)
-        return refuse(
-          401,
-          "This key opens nothing now: Infinitary started again since it was read.",
-        );
+      if (refusedCommand(request, response, !!door.open?.admits(request) && !!run)) return;
       options.command?.(request, response);
     };
 

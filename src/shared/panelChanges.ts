@@ -113,6 +113,7 @@ export const PANEL_CHANGES = {
   "crew-simple-only": true,
   "crew-reasoning": true,
   "crew-slots-reset": true,
+  "model-use-when": true,
   "model-pins": true,
   "decision-model": true,
   "refresh-usage": true,
@@ -151,11 +152,22 @@ export const PANEL_CHANGES = {
   runbook: true,
   "runbook-copy": true,
   "personal-resources": true,
+  "card-press": [
+    "consent",
+    "A card's button is pressed by the captain's click or their own cited words, never by a panel",
+  ],
+  "words-act-like-clicks": [
+    "consent",
+    "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
+  ],
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,
   "crew-grouping": true,
   "side-by-side-views": true,
+  "new-opens-cards": true,
+  "choice-leaves-at-once": true,
+  "build-contents": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -191,6 +203,7 @@ export const PANEL_CHANGES = {
   "keep-home": ["other-computer", "Chooses which of two first mates keeps the record"],
   "kept-job-forget": ["destructive", "Forgets a kept job whose remove did not finish"],
   "secrets-page": ["credential", "Secrets stay in Settings → Secrets"],
+  "open-log": ["credential", "Gives a device's browser a link that reads the conversation"],
   "show-task": ["crew-only", "A panel opens a task's record through its own pointing"],
   "show-settings": ["crew-only", "A panel opens Settings through its own pointing"],
   "update-channel": true,
@@ -212,6 +225,183 @@ export const PANEL_CHANGES = {
   "device-try-again": true,
   "device-restart": ["other-computer", "Restarts Infinitary on another computer"],
   "kept-job-check": true,
+  "update-install": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "update-later": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "home-update-install": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "home-update-later": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "device-update-app": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "device-update-later": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "device-carry-on": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "device-home-at-cancel": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "home-move-look-for-space": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "web-search-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "command-crew-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "recommendation-tool-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "browser-ask-answer": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "browser-sign-ins-automatic": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "integration-forget-place": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-pause": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-allowed": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-answer-link": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-zoom": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "allowance-reader-check": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "repo-offer-folder": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "task-interrupt": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "task-switch-model": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "image-generation-set": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "hooks-change": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "tailscale-logout": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "home-move-start-here": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "web-search-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "usage-connection-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "claude-tokens-change": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "kept-files-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "connector-remove": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "allowance-reader-set": [
+    "destructive",
+    "Cannot be undone, or moves or ends running work; the captain's click or typed words only",
+  ],
+  "sign-in-cancel": ["credential", "A step of a sign-in the captain started; never a panel's"],
+  "custom-connection-check": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "custom-connection-recheck": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "custom-connection-discover": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "custom-connection-cancel": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "forge-sign-in-cancel": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "integration-sign-in-cancel": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "device-sign-in-cancel": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "device-custom-connection-check": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "device-custom-connection-recheck": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "device-custom-connection-discover": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
+  "device-custom-connection-cancel": [
+    "credential",
+    "A step of a sign-in the captain started; never a panel's",
+  ],
 } as const satisfies { [N in ActionName]: true | ActionException };
 
 /** Every catalog line a panel may be granted, in the catalog's own spelling. */

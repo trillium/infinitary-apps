@@ -1,77 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { COMMAND_IDS, KEYBOARD_COMMANDS, type PanelCommand, panelCommandId } from "./keyboard";
-import { windowRunRefusal } from "./windowRun";
+import {
+  WINDOW_PRESS_COMMANDS,
+  WINDOW_TARGETS,
+  windowRunRefusal,
+  windowTargetOf,
+} from "./windowRun";
 
 /**
- * `infinitary-axi window run` takes the commands that navigate or show and
- * refuses the ones that close a card or edit what a person types, as the
- * approved plan for moving the window by voice states.
+ * `infinitary-axi window run` takes every command of the keyboard catalog
+ * and every panel's, as the captain asked on the plan for driving every
+ * Infinitary screen: a close, an edit and a change of state run as pressing
+ * the key would, and the screen says why not when it cannot.
  */
 describe("which window commands run from outside the window", () => {
-  const searched = COMMAND_IDS.filter(
-    (id) => KEYBOARD_COMMANDS[id].scope === "window" && id !== "commands.search",
-  );
-
-  // Commands that change saved or running state or write a file, with no confirm after them.
-  const changing = [
-    "updates.later",
-    "automation.pause-all",
-    "browser.control",
-    "viewer.save-picture",
-    "message.take-back",
-    "trail.export",
-  ];
-
-  it("refuses the commands whose catalog risk is close or edit and the six that change state, and runs the rest", () => {
-    for (const id of searched) {
-      const risk = KEYBOARD_COMMANDS[id].risk;
-      const refusal = windowRunRefusal(id);
-      if (risk === "close" || risk === "edit" || changing.includes(id))
-        expect(refusal, id).not.toBeNull();
-      else expect(refusal, id).toBeNull();
-    }
+  it("takes every catalog command, whatever its risk and scope", () => {
+    for (const id of COMMAND_IDS) expect(windowRunRefusal(id), id).toBeNull();
   });
 
-  it("refuses updates.now, which the catalog no longer has, as no window command", () => {
-    expect(windowRunRefusal("updates.now")).toContain("not a window command");
-  });
-
-  it("refuses Pause all automations, which pauses and saves every automation", () => {
-    expect(windowRunRefusal("automation.pause-all")).toContain("pauses and saves every automation");
-  });
-
-  it("refuses Take or return browser control, which hands the task's browser to or from the person", () => {
-    expect(windowRunRefusal("browser.control")).toContain("control of the task's browser");
-  });
-
-  it("refuses Save the picture, which writes the open picture to a file", () => {
-    expect(windowRunRefusal("viewer.save-picture")).toContain("writes the open picture");
-  });
-
-  it("refuses Revert your last message in words of its own, not the ones that point to card act", () => {
-    const refusal = windowRunRefusal("message.take-back");
-    expect(refusal).toContain("takes back the last message you sent");
-    expect(refusal).not.toContain("card act");
-  });
-
-  it("refuses Export interaction trail, which writes a file in Downloads", () => {
-    expect(windowRunRefusal("trail.export")).toContain("writes the interaction trail to a file");
-  });
-
-  it("refuses Update later, which saves that the update waits", () => {
-    expect(windowRunRefusal("updates.later")).toContain("saves that the update waits");
-  });
-
-  it("names a card's buttons as closes that card act presses, never a run", () => {
-    for (const id of ["cards.choice-1", "cards.choice-4", "cards.done", "cards.decline"])
-      expect(windowRunRefusal(id)).toContain("card act");
-  });
-
-  it("refuses a name that is no window command, command search itself and a message field's key", () => {
+  it("refuses a name no catalog or panel has", () => {
     expect(windowRunRefusal("nothing.here")).toContain("not a window command");
-    expect(windowRunRefusal("commands.search")).toContain("not a window command");
-    const fieldOnly = COMMAND_IDS.find((id) => KEYBOARD_COMMANDS[id].scope !== "window");
-    if (fieldOnly) expect(windowRunRefusal(fieldOnly)).toContain("not a window command");
   });
 
   it("lets a panel's command through unseen, and judges it once the window names its panels", () => {
@@ -80,5 +28,17 @@ describe("which window commands run from outside the window", () => {
     expect(windowRunRefusal(id)).toBeNull();
     expect(windowRunRefusal(id, [panel])).toBeNull();
     expect(windowRunRefusal(id, [])).toContain("not a window command");
+  });
+
+  it("names what each go-to command goes to, and that only those take a target", () => {
+    expect(windowTargetOf("cards.go-to")).toBe("card");
+    expect(windowTargetOf("tasks.go-to")).toBe("task");
+    expect(windowTargetOf("panels.go-to")).toBe("panel");
+    expect(windowTargetOf("cards.next")).toBeUndefined();
+    for (const id of Object.keys(WINDOW_TARGETS)) expect(COMMAND_IDS).toContain(id);
+  });
+
+  it("lists the commands that press a card's button, all in the catalog", () => {
+    for (const id of WINDOW_PRESS_COMMANDS) expect(KEYBOARD_COMMANDS).toHaveProperty(id);
   });
 });

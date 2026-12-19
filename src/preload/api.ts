@@ -477,9 +477,11 @@ export function createApi(
       snooze: (cardId, request) => invoke("inf:cards:snooze", cardId, request),
       close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
-        value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
+        readableRequest("inf:cards:note-done", () =>
+          value
+            ? invoke("inf:cards:note-done", cardId, submission, value)
+            : invoke("inf:cards:note-done", cardId, submission),
+        ),
       onCards: (listener) => subscribe("inf:cards", listener),
       seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>
@@ -681,6 +683,11 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getWordsAct: () => invoke("inf:settings:words-act:get"),
+      setWordsAct: (enabled) =>
+        readableRequest("inf:settings:words-act:set", () =>
+          invoke("inf:settings:words-act:set", enabled),
+        ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
         readableRequest("inf:settings:notifications:set", () =>
@@ -735,6 +742,8 @@ export function createApi(
         ),
       setSpeed: (key, speed) =>
         readableRequest("inf:models:speed:set", () => invoke("inf:models:speed:set", key, speed)),
+      setUseWhen: (key, rule) =>
+        readableRequest("inf:models:use-when", () => invoke("inf:models:use-when", key, rule)),
       setReasoning: (key, slot, level) =>
         readableRequest("inf:models:reasoning:set", () =>
           invoke("inf:models:reasoning:set", key, slot, level),
@@ -781,6 +790,7 @@ export function createApi(
       list: () => invoke("inf:release-notes:list"),
       show: (version) => invoke("inf:release-notes:show", version),
       onChange: (listener) => subscribe("inf:release-notes", listener),
+      buildContents: () => invoke("inf:app:build-contents"),
     },
     policy: {
       get: () => invoke("inf:policy:get"),
@@ -1085,9 +1095,19 @@ export function createApi(
           : invoke("inf:integrations:sign-in-cancel"),
       signInReturn: (id, address) => invoke("inf:integrations:sign-in-return", { id, address }),
       linkInbox: () => invoke("inf:integrations:inbox-link"),
+      commandCrew: () => invoke("inf:integrations:command-crew:get"),
+      setCommandCrew: (on) => invoke("inf:integrations:command-crew:set", on),
       pauseConnector: (name, paused) => invoke("inf:connector:pause", name, paused),
       setConnectorAllowed: (name, tick) => invoke("inf:connector:allowed", name, tick),
       removeConnector: (name) => invoke("inf:connector:remove", name),
+      connectorZoom: () => invoke("inf:connector:zoom:get"),
+      setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorAnswerLink: (name, how, base) =>
+        base === undefined
+          ? invoke("inf:connector:answer-link", name, how)
+          : invoke("inf:connector:answer-link", name, how, base),
+      logLinks: () => invoke("inf:log-links:list"),
+      changeLogLinks: (change) => invoke("inf:log-links:change", change),
       configure: (id, patch) =>
         readableRequest("inf:integrations:configure", () =>
           invoke("inf:integrations:configure", id, patch),

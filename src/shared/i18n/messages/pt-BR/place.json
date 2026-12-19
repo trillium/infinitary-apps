@@ -13,6 +13,15 @@
   "placeUseOnNoneHere": "Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.",
   "placeUseOnWait": "Aguardando: nenhuma conta que ela poderia usar pode rodar {project}. Adicione {project} ao “Usar em” de uma conta em Ajustes → Inteligência.",
   "placeUseWhenWait": "Aguardando: até {time}, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+  "placeUseWhenWaitAny": "Aguardando: até {time}, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "Aguardando: até {time}, em {count} dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+    "many": "Aguardando: até {time}, em {count} de dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+    "other": "Aguardando: até {time}, em {count} dias, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário."
+  },
+  "placeUseWhenWaitAnyLater": "Aguardando: até outro dia, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.",
+  "placeUseWhenWaitAnyOpen": "Aguardando: neste momento, nenhuma conta nem modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "one": "Aguardando: até {time}, em {count} dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
@@ -20,5 +29,14 @@
     "other": "Aguardando: até {time}, em {count} dias, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário."
   },
   "placeUseWhenWaitLater": "Aguardando: até outro dia, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.",
+  "placeUseWhenWaitModels": "Aguardando: até {time}, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "Aguardando: até {time}, em {count} dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+    "many": "Aguardando: até {time}, em {count} de dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário.",
+    "other": "Aguardando: até {time}, em {count} dias, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse horário."
+  },
+  "placeUseWhenWaitModelsLater": "Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.",
+  "placeUseWhenWaitModelsOpen": "Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.",
   "placeUseWhenWaitOpen": "Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder."
 }

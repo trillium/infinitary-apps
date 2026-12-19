@@ -1,18 +1,28 @@
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
+import * as m from "@shared/i18n/messages.generated";
 import {
+  COMMAND_IDS,
+  type CommandId,
   isCatalogCommand,
   isPanelCommandId,
   isShellCommand,
+  KEYBOARD_COMMANDS,
+  keyHint,
+  keysOf,
   type PanelCommandId,
   type ShellCommandId,
   type WindowCommandId,
 } from "@shared/keyboard";
 import {
+  CURSORLESS_OFF_WORDS,
+  WINDOW_PRESS_COMMANDS,
   WINDOW_RUN_WORDS,
+  type WindowCommands,
   type WindowRunAnswer,
   type WindowRunAsk,
   windowRunRefusal,
+  windowTargetOf,
 } from "@shared/windowRun";
 import { openStyleList } from "../ambient/styleList";
 import { openCardFind, stepCardFind, useCardFind } from "../cards/cardFind";
@@ -40,7 +50,7 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
-import { startTaking, toggleHats } from "../hats/hatsState";
+import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -60,6 +70,7 @@ import { commandOffered, commandRows } from "./commandRows";
 import { mainMessageRefusal } from "./composer";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
@@ -387,15 +398,19 @@ function searchField(): HTMLElement | null {
 }
 
 /**
- * Opens command search: on every row, or on open cards or Settings' rows
- * alone (`only`), its field starting with `words`, such as those typed into
- * Settings' own search field.
+ * Opens command search: on every row, on open cards or Settings' rows alone
+ * (`only`), or on the tasks or panels to go to (`picks`), its field starting
+ * with `words`, such as those typed into Settings' own search field.
  */
-export function openCommandSearch(only: CommandSearchOnly = null, words = ""): void {
+export function openCommandSearch(
+  only: CommandSearchOnly = null,
+  words = "",
+  picks?: "task" | "panel",
+): void {
   const s = useShellStore.getState();
   if (s.commandSearchOpen) return;
   searchOpener = document.activeElement;
-  s.setCommandSearchOpen(true, only, words);
+  s.setCommandSearchOpen(true, only, words, picks);
   // Every opening puts the caret in the field, also one that arrives before
   // the window has drawn the last closing, which leaves the field drawn.
   const open = () => useShellStore.getState().commandSearchOpen;
@@ -490,6 +505,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
   "settings.find": () => openCommandSearch("settings"),
+  "tasks.go-to": () => openCommandSearch(null, "", "task"),
+  "panels.go-to": () => openCommandSearch(null, "", "panel"),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
@@ -959,45 +976,203 @@ export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: Comm
   return true;
 }
 
+/** The message field that has the caret, which a message command works in. */
+function messageFieldWithFocus(): HTMLTextAreaElement | null {
+  const focused = document.activeElement;
+  return focused instanceof HTMLTextAreaElement && focused.dataset.messageField !== undefined
+    ? focused
+    : null;
+}
+
+/**
+ * Why a message command cannot run now: it works in the message field that
+ * has the caret, and the one its scope names.
+ */
+function messageCommandRefusal(id: CommandId): string | null {
+  const field = messageFieldWithFocus();
+  if (!field) return m.refuseNoMessageFieldFocused();
+  if (
+    KEYBOARD_COMMANDS[id].scope === "main-message" &&
+    field.dataset.messageField !== "main-message"
+  )
+    return m.refuseNoMessageFieldFocused();
+  return keysOf(installedKeymap().bindings, id).length === 0 ? m.refuseNoKeyForCommand() : null;
+}
+
+/**
+ * Runs a message command by pressing its own key in the field that has the
+ * caret, so the field does exactly what its key does; a command a person
+ * took the key from has nothing to press.
+ */
+function runMessageCommand(id: CommandId): boolean {
+  const field = messageFieldWithFocus();
+  const [binding] = keysOf(installedKeymap().bindings, id);
+  if (!field || !binding) return false;
+  field.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      key: binding.key,
+      bubbles: true,
+      cancelable: true,
+      metaKey: binding.meta === true,
+      ctrlKey: binding.ctrl === true,
+      altKey: binding.alt === true,
+      shiftKey: binding.shift === true,
+    }),
+  );
+  return true;
+}
+
+/** What a run's id and target name that this screen does not have, as the caller's mistake. */
+function unknownRun(ask: Extract<WindowRunAsk, { kind: "run" }>): WindowRunAnswer | null {
+  const kind = windowTargetOf(ask.command);
+  if (ask.target === undefined) return null;
+  if (kind === undefined)
+    return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.takesNoTarget(ask.command) };
+  return kind === "task" || placeExists(kind, ask.target)
+    ? null
+    : { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.noTarget(kind, ask.target) };
+}
+
+/**
+ * The button a press command would press now, for a connected program that
+ * presses it itself so its consents are checked: the shown card and the
+ * button's id, or none for a note's own Done.
+ */
+function buttonOf(command: string, stopped: string | null): WindowRunAnswer {
+  if (stopped !== null) return { ran: false, message: stopped };
+  const s = useShellStore.getState();
+  const entryId = shownEntry(s)?.id;
+  if (!entryId) return { ran: false, message: m.refuseNoCardsAreOpen() };
+  const choice = /^cards\.choice-(\d)$/.exec(command);
+  const button =
+    command === "cards.done"
+      ? answerDoneButton(entryId)
+      : command === "cards.decline"
+        ? declineButton(entryId)
+        : choice
+          ? shownPart(entryId, `${CARD_BUTTONS} [data-card-choice="${Number(choice[1]) - 1}"]`)
+          : null;
+  if (!button) return { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
+  const action = button.dataset.cardActionId;
+  // Only a note's own Done has no card action; a saved answer's Done is another button the window presses.
+  if (!action && button.dataset.noteDone === undefined)
+    return { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
+  return {
+    ran: false,
+    message: WINDOW_RUN_WORDS.wouldPress,
+    press: { card: entryId, ...(action ? { action } : {}) },
+  };
+}
+
 /**
  * One window command asked from outside the window (`infinitary-axi window`,
- * docs/keyboard.md, "From outside the window"), answered as command search
- * would: the same list, the same refusals, and the same run, but only for a
- * command that navigates or shows (`windowRunRefusal`).
+ * docs/keyboard.md, "From outside the window"), answered as pressing its key
+ * or choosing it in command search would be: the same list, the same
+ * refusals and the same run, for every catalog and panel command. A go-to
+ * command given a target goes straight there; a message command runs only
+ * while a message field has the caret.
  */
-export function answerWindowRun(ask: WindowRunAsk): WindowRunAnswer {
+export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswer> {
+  // What a connected program's press opens, done as the captain's own click does it.
+  if (ask.kind === "open") {
+    if (ask.effect) await useShellStore.getState().openEffect(ask.effect);
+    return { ran: true, message: WINDOW_RUN_WORDS.ran };
+  }
+  // Talon's command client: the engine loads only now, never with the window.
+  if (ask.kind === "command-server") {
+    // With the Cursorless switch off nothing loads the engine, whoever asks.
+    if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
+    const { runCommandServerRequest } = await import("../commandServer/runRequest");
+    return runCommandServerRequest(
+      ask.commandId,
+      ask.args,
+      async (command) => {
+        const answer = await answerWindowRun({ kind: "run", command });
+        return "ran" in answer ? answer : { ran: false, message: WINDOW_RUN_WORDS.notRun(command) };
+      },
+      { clipboard: ask.clipboard ?? "", prePhrase: ask.prePhrase ?? null },
+    );
+  }
   const { panels, bindings } = installedKeymap();
   const s = useShellStore.getState();
   const sections = { devices: s.devicesShown, secrets: s.secretsShown };
-  if (ask.kind === "list")
-    return {
-      commands: commandRows(
-        "",
-        (id) => windowCommandRefusal(id),
-        bindings,
-        sections,
-        panels,
-        thisDesktop().keys,
-        windowCommandLabels(),
-      )
-        .filter((row) => windowRunRefusal(row.id, panels) === null)
-        .map((row) => ({
-          id: row.id,
-          label: row.label,
-          ...(row.panel ? { panel: row.panel } : {}),
-          ...(row.refusal ? { refusal: row.refusal } : {}),
-        })),
-    };
+  if (ask.kind === "list") {
+    const rows = commandRows(
+      "",
+      (id) => windowCommandRefusal(id),
+      bindings,
+      sections,
+      panels,
+      thisDesktop().keys,
+      windowCommandLabels(),
+    ).map((row) => ({
+      id: row.id as string,
+      label: row.label,
+      ...(row.panel ? { panel: row.panel } : {}),
+      ...(row.refusal ? { refusal: row.refusal } : {}),
+      ...(row.keys ? { keys: [row.keys] } : {}),
+      ...(windowTargetOf(row.id) ? { takes: windowTargetOf(row.id) } : {}),
+    }));
+    // Search is not on its own list, and the message commands are never listed by it.
+    const others = COMMAND_IDS.filter(
+      (id) =>
+        (id === "commands.search" || KEYBOARD_COMMANDS[id].scope !== "window") &&
+        commandOffered(id, sections),
+    ).map((id) => ({
+      id: id as string,
+      label: KEYBOARD_COMMANDS[id].label,
+      ...(KEYBOARD_COMMANDS[id].scope === "window"
+        ? {}
+        : (() => {
+            const refusal = messageCommandRefusal(id);
+            return refusal ? { refusal } : {};
+          })()),
+      ...(keyHint(id, bindings, thisDesktop().keys)
+        ? { keys: [keyHint(id, bindings, thisDesktop().keys) as string] }
+        : {}),
+    }));
+    return { commands: [...rows, ...others] as WindowCommands["commands"] };
+  }
   const refusal = windowRunRefusal(ask.command, panels);
-  if (refusal) return { ran: false, message: refusal };
+  if (refusal) return { ran: false, why: "unknown", message: refusal };
+  const mistaken = unknownRun(ask);
+  if (mistaken) return mistaken;
+  const target = windowTargetOf(ask.command);
+  const id = ask.command;
+  if (ask.dry === true)
+    return WINDOW_PRESS_COMMANDS.includes(id)
+      ? buttonOf(id, isCatalogCommand(id) ? windowCommandRefusal(id as WindowCommandId) : null)
+      : { ran: false, message: WINDOW_RUN_WORDS.notAPress(id) };
+  if (isCatalogCommand(id) && KEYBOARD_COMMANDS[id].scope !== "window") {
+    const stopped = messageCommandRefusal(id);
+    if (stopped !== null) return { ran: false, message: stopped };
+    return runMessageCommand(id)
+      ? { ran: true, message: WINDOW_RUN_WORDS.ran }
+      : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
+  }
+  const windowId = id as WindowCommandId | PanelCommandId;
   // A catalog command is offered only where its section is: the list's rule.
-  const id = ask.command as WindowCommandId | PanelCommandId;
-  if (isCatalogCommand(id) && !commandOffered(id, sections))
-    return { ran: false, message: WINDOW_RUN_WORDS.unknown(id) };
-  const stopped = windowCommandRefusal(id);
+  if (isCatalogCommand(windowId) && !commandOffered(windowId, sections))
+    return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.unknown(id) };
+  const stopped = windowCommandRefusal(windowId);
   if (stopped !== null) return { ran: false, message: stopped };
+  if (target === "task" && ask.target !== undefined) {
+    const task = await taskNamed(ask.target);
+    if (!task)
+      return { ran: false, why: "unknown", message: WINDOW_RUN_WORDS.noTarget(target, ask.target) };
+    return goToPlace(target, task.id)
+      ? { ran: true, message: WINDOW_RUN_WORDS.ran }
+      : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
+  }
+  if (target !== undefined && ask.target !== undefined) {
+    const words = noPlaceWords(target, ask.target);
+    if (words !== null) return { ran: false, message: words };
+    return goToPlace(target, ask.target)
+      ? { ran: true, message: WINDOW_RUN_WORDS.ran }
+      : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
+  }
   // The refusal read above can move before the run, so the run's own answer decides.
-  return runWindowCommand(id, "command-search")
+  return runWindowCommand(windowId, "command-search")
     ? { ran: true, message: WINDOW_RUN_WORDS.ran }
     : { ran: false, message: WINDOW_RUN_WORDS.notRun(id) };
 }
@@ -1024,16 +1199,15 @@ export function followShellCommands(): () => void {
   });
   // A command asked from outside the window answers by the ask's id.
   const stopRuns = window.infinitary.keyboard.onRunAsked(({ id, ask }) => {
-    let answer: WindowRunAnswer;
-    try {
-      answer = answerWindowRun(ask);
-    } catch (error) {
-      answer = {
-        ran: false,
-        message: String(error instanceof Error ? error.message : error).slice(0, 400),
-      };
-    }
-    void window.infinitary.keyboard.answerRun(id, answer).catch(() => {});
+    void answerWindowRun(ask)
+      .catch(
+        (error): WindowRunAnswer => ({
+          ran: false,
+          message: String(error instanceof Error ? error.message : error).slice(0, 400),
+        }),
+      )
+      .then((answer) => window.infinitary.keyboard.answerRun(id, answer))
+      .catch(() => {});
   });
   const stop = () => {
     stopCommands();

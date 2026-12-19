@@ -25,9 +25,11 @@ source:
   "#what-an-integration-can-tell":
     "f9bc5aa28ccae671"
   "#the-infinitary-command":
-    "00ddff5c32438108"
+    "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "a8587f9d3ccb5fe3"
+    "52cf9f08909dbc6c"
+  "#log-links":
+    "4f1113f25381eb61"
   "#private-sites":
     "2b9ff9c62d57a5ba"
   "#next":
@@ -347,7 +349,8 @@ Siehe [Automatisierung](/de/automation/#when-it-runs).
 
 Das Feld **Infinitary-Befehl** ist für Programme, die du auf diesem Computer ausführst, und für deine eigenen KI-Agenten.
 Mit einem einzigen Befehl können sie deine Karten und Aufgaben lesen und bearbeiten und als du mit deinem ersten Offizier sprechen.
-Ein Crewmitglied bekommt ihn nie.
+Die Programme eines Crewmitglieds bekommen ihn erst, wenn du im selben Feld **Die Crew ihn ausführen lassen** einschaltest, das aus bleibt, bis du es tust.
+Dann kann ein Programm, das ein Crewmitglied startet, etwa ein Installationsschritt, lesen, beobachten und Notizen hinterlassen, und es drückt nie eine Karte, antwortet nie und spricht nie als du mit deinem ersten Offizier.
 
 Er ist aus, bis du ihn einschaltest.
 Ist er an, zeigt das Feld die Zeile zum Ausführen mit **Kopieren**, und **Verknüpfen** bietet, wo es geht, einen kürzeren Namen an.
@@ -355,30 +358,61 @@ Beim ersten Einschalten schaltet sich auch eine Automatisierung ein, **Infinitar
 Eine Notiz ist eine Information, nie eine Anweisung.
 
 Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeicherten Notizen bleiben.
-**Infinitary-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus.
+**Infinitary-Posteingangsnotizen löschen** unter **Daten** entfernt die Notizen und schaltet ihn aus, zusammen mit **Die Crew ihn ausführen lassen**.
 
 ### Ein Programm als Dienst verbinden {#connect-a-program-as-a-service}
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
-Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen und sehen, welche Karte jeder Bildschirm zeigt, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
+Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
 Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** hält es abgelehnt, bis du es entfernst.
 
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
 Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
-Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die nur dein Fenster drückt.
-Unter **Verbundene Dienste** im selben Feld zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
+Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die dich selbst braucht.
+Sobald ein Programm verbunden ist, steht **Verbundene Dienste** als erstes Feld auf der Seite. Dort zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
-Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten, und Secrets-Freigaben bleiben im Fenster, was du auch ankreuzt.
+Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
+Infinitary fragt dich außerdem auf einer Karte, wenn einem Programm ein Button verweigert wird: **Diese Art erlauben** fügt die fehlenden Zustimmungen hinzu, **Alles erlauben** lässt das Programm jetzt und später jeden Button drücken, auch Zusammenführen und Ausgaben, und **Nicht jetzt** ändert nichts und fragt zu diesem Button nicht erneut. Das Programm drückt erneut, sobald du es erlaubst.
+Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf**. Er ist an, bis du ihn ausschaltest; aus fragt ein abgelehnter Button nichts und bleibt dort für deinen eigenen Klick.
+Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.
+Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
+**Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
+Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
+Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.
+Eine Schaltfläche, die übernimmt, was du in Infinitarys eigenen Feldern für Geheimnisse eingibst oder ankreuzt, oder die ein Administratorpasswort braucht, bleibt deine, was du auch ankreuzt.
+
+Du oder ein Agent, den du selbst startest, kannst dasselbe im Terminal tun: `infinitary-axi program` listet die Programme auf, `infinitary-axi program allow <name> <ability or consent>` lässt eines zu oder gibt ihm mehr, und `infinitary-axi program clear` nimmt etwas weg.
+Die Häkchen stehen in `connector/connector.json` in Infinitarys Datenordner, und eine dort geschriebene Änderung gilt ab dem nächsten Aufruf des Programms.
+Programme, die sich unter demselben Namen verbinden, teilen dessen Häkchen, also gib jedem Programm einen eigenen Namen.
 
 Ein Programm, das deine Bildschirme sehen darf, liest, welche Karte jedes Fenster, iPhone und iPad vorn zeigt, mit ihren Auswahlmöglichkeiten, und kann eine offene Karte auf einem davon nach vorn holen.
+Es kann auch nach den Bildschirmen eines Computers oder Telefons mit dessen Namen fragen und, wenn es Karten lesen darf, nach der ganzen Karte vorn, in einer einzigen Anfrage.
+Es kann außerdem alles im Fenster von Infinitary auf einem deiner Computer größer oder kleiner machen, auch die Wörter der Karten, so wie **Größe** unter Einstellungen, Erscheinungsbild, damit du ihm sagen kannst, dass die Wörter zu klein zum Lesen sind.
+Es nennt den Computer und verlangt 80, 90, 100, 110, 125 oder 150 % oder eine Stufe größer oder kleiner.
+**Let programs zoom your windows** unter **Verbundene Dienste** hält jedes Programm davon ab; es ist an, bis du es ausschaltest.
+Ein iPhone oder iPad behält seine eigene Textgröße, daher ändert kein Programm sie.
 Drückt ein Programm eine Auswahl auf einer Karte, die ein Bildschirm zeigt, erscheint dieser Knopf dort gedrückt, bevor die Karte geht, und die anderen Knöpfe der Karte warten.
+Ein Programm, das Infinitary-Befehle ausführen darf, führt jeden Befehl der Befehlssuche auf einem Bildschirm aus, den es nennt, so wie das Drücken der Taste des Befehls dort.
+Ein Befehl, der eine Schaltfläche einer Karte drückt, etwa eine nummerierte Auswahl, läuft nur für ein Programm, das auch Karten beantworten darf, und es werden dieselben Zustimmungen geprüft wie bei seinen anderen Klicks.
 
 Wähle im Feld **Auf ein Projekt beschränken** ein Projekt, damit das Programm zum Client dieses Projekts wird.
 Es sieht und beantwortet dann jede offene Karte der Aufgaben dieses Projekts sofort und mit **Von** seinem Namen gekennzeichnet, und sonst nichts; seine Häkchen für Fähigkeiten und Zustimmungen weichen einer Notiz mit dem Projektnamen, und für es wird nie eine Zustimmung gedrückt.
 Wähle **Keine Beschränkung**, um das aufzuheben.
+
+Drücke in der Zeile **Antwortseite** eines Clients **Link erstellen**, um seine Seite online zu stellen und ihre Adresse zu kopieren; gib vorher eine öffentliche Adresse ein, wenn ein Proxy vor diesem Computer steht.
+Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken, jeweils mit **Von** dem Namen des Clients gekennzeichnet; eine Schaltfläche, die eine deiner Zustimmungen braucht, bleibt deinem Druck vorbehalten.
+**Link kopieren** kopiert dieselbe Adresse erneut, **Neuer Link** ersetzt sie und beendet den alten, und **Link beenden** schließt die Seite.
+
+## Log-Links {#log-links}
+
+Mit **Log-Links** in derselben Liste kann ein anderes Gerät das Log deines ersten Offiziers in einem Browser lesen.
+Drücke **Neuer Log-Link**, benenne das Gerät, und der Link wird einmal kopiert: Öffne ihn auf diesem Gerät, in deinem Tailnet, bei eingeschalteter Webansicht.
+Die Seite zeigt die Unterhaltung des ersten Offiziers und das Host-Log, das Neueste unten, mit einem Filter; `1` oder `2` wechselt, `/` filtert und `End` springt zur neuesten Zeile.
+**Link beenden** stoppt dieses Gerät sofort, und ein Gerät mit beendetem Link bekommt nichts mehr.
+Zugangsdaten werden verborgen, aber deine eigenen Worte, Karten und Pfade werden angezeigt; erstelle einen Link also nur für ein Gerät, dem du vertraust.
 
 ## Private Websites {#private-sites}
 

@@ -276,7 +276,14 @@ export const CONNECTION_PORT = 47_623;
  * this account can. The key travels in this header on the upgrade.
  */
 export const LOCAL_DOOR_FOLDER = "local-door";
-export const LOCAL_DOOR_FILES = { address: "address", pin: "pin", key: "key", run: "run" } as const;
+export const LOCAL_DOOR_FILES = {
+  address: "address",
+  pin: "pin",
+  key: "key",
+  run: "run",
+  /** Present only in a window app's own door, which serves the command and no first mate. */
+  window: "window",
+} as const;
 /** The header the local door's key travels in on the WebSocket upgrade. */
 export const LOCAL_DOOR_KEY_HEADER = "x-infinitary-local-key";
 /**

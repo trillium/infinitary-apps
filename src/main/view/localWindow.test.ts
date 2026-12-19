@@ -54,7 +54,7 @@ describe("the window command the first mate asks of this computer's window", () 
     args,
   });
 
-  it("answers a run with what the page answered, and a list the same way", async () => {
+  it("answers a run with what the page answered, and a list and an open the same way", async () => {
     const answers: unknown[][] = [];
     let onLive: ((channel: string, payload: unknown) => void) | undefined;
     const asked: unknown[] = [];
@@ -63,7 +63,7 @@ describe("the window command the first mate asks of this computer's window", () 
       broadcast: () => {},
       windowRuns: async (page) => {
         asked.push(page);
-        return page.kind === "run" ? { ran: true, message: "ran" } : { commands: [] };
+        return page.kind === "list" ? { commands: [] } : { ran: true, message: "ran" };
       },
       link: (options) => {
         onLive = options.onLive;
@@ -82,16 +82,23 @@ describe("the window command the first mate asks of this computer's window", () 
       onLive?.(WINDOW_ASK_LIVE, ask("one", "inf:window:run", ["settings.open"]));
       onLive?.(WINDOW_ASK_LIVE, ask("two", "inf:window:commands", []));
       onLive?.(WINDOW_ASK_LIVE, ask("three", "inf:window:run", ["settings.open", true]));
-      await vi.waitFor(() => expect(answers).toHaveLength(3));
+      const opens = { kind: "open", target: "subscriptions", addAccount: "anthropic" };
+      onLive?.(WINDOW_ASK_LIVE, ask("four", "inf:window:open", [null]));
+      onLive?.(WINDOW_ASK_LIVE, ask("five", "inf:window:open", [opens]));
+      await vi.waitFor(() => expect(answers).toHaveLength(5));
       expect(asked).toEqual([
         { kind: "run", command: "settings.open" },
         { kind: "list" },
         { kind: "run", command: "settings.open", front: true },
+        { kind: "open" },
+        { kind: "open", effect: opens },
       ]);
       expect(answers).toEqual([
         ["inf:view:answer", "one", { ok: true, result: { ran: true, message: "ran" } }],
         ["inf:view:answer", "two", { ok: true, result: { commands: [] } }],
         ["inf:view:answer", "three", { ok: true, result: { ran: true, message: "ran" } }],
+        ["inf:view:answer", "four", { ok: true, result: { ran: true, message: "ran" } }],
+        ["inf:view:answer", "five", { ok: true, result: { ran: true, message: "ran" } }],
       ]);
     } finally {
       window.close();

@@ -131,6 +131,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | level (a model's slot) | mức | "slot" is never said: "Mức mô hình", "ở mức {level}". |
 | live validation | kiểm chứng trực tiếp | Trying the change for real; kept apart from các kiểm tra. |
 | log (a check's kept output) | nhật ký | Distinct from the task's record, "hồ sơ". |
+| log link | liên kết nhật ký | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | loopback | The computer's own network address. |
 | machine (never said) | máy tính | "Chạy trên máy tính này" in the voice consent line. |
 | main message | tin nhắn chính | |

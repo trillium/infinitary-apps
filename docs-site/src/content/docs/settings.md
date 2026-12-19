@@ -86,6 +86,27 @@ Nothing there can be changed in the app; see [Manage Infinitary in your organiza
 On a computer that controls your first mate from elsewhere, General also lists **Website sign-ins**: the sites you signed in to in a [task's browser](/the-crews-browser/#signed-in-sites) there.
 On the computer where your first mate lives, they are under **Signed-in sites** in **Secrets**.
 
+### What's in this build
+
+A build that adds changes of its own to Infinitary names itself by the Infinitary version it stands on, then the date and the 24-hour time it was built: 0.8.19+20261218.1430 is Infinitary 0.8.19, built on December 18, 2026 at 14:30.
+Of two such builds of one version, the one with the later date and time is newer.
+
+**What's in this build**, under **Version**, lists what that build adds: each feature, improvement and fix by name with the day it landed, newest first.
+**Show more** opens the whole list.
+Turn the switch off to hide the list; it is on by default.
+Infinitary's own builds add nothing, so they do not show this row.
+
+### Your words act like your clicks
+
+**Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.
+Activity shows each change with your words, where they came from and what changed, and an undo where the change can be put back.
+A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
+Words that came through a connected program only do what you ticked for that program.
+Your words also press the buttons that asked for your click, such as updating a computer, moving your first mate, pausing or removing a connected program, choosing where searches go and removing kept files.
+Typing a key, a password or a code, and Reset's system confirmation, stay yours.
+Your words also press the button on a card that you would click, such as allowing an integration for a task, merging or discarding; a discard or danger button is read back first, and a button that needs you to type a secret or an administrator password stays on the card.
+It is on by default, and your words can turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.
@@ -103,6 +124,12 @@ On the computer where your first mate lives, they are under **Signed-in sites** 
 - **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
 - **Write task keys with project names** is off by default.
   Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
+- **Open new cards from the new count** is on by default.
+  Under the conversation and the card list, pressing "3 new" beside "66 cards" opens the first new card, then the next.
+  Turned off, "3 new" there is only a count.
+- **Move to the next card as soon as you choose** is on by default.
+  After you press a choice on a card, the next card comes up while the choice is sent, and a choice that fails comes back to the front with the reason.
+  Turned off, the card stays up until its choice is answered.
 - **Group crew animation by project** seats each project's crew together in the crew animation, whichever computer runs them.
   It is off by default, and shows while you have two projects or more.
   Command search and your first mate can switch it too.

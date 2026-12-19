@@ -20,6 +20,8 @@ export type ShellHomeHost = {
   preferences: SwitchablePreferences;
   now: () => number;
   firstMates: FirstMates;
+  /** Whether the window shows another kept first mate while this one runs. */
+  showsAnother: () => boolean;
   ownPush: (channel: PushChannel, payload: unknown) => void;
   readAgainHere: () => void;
   linkBackHere: () => void;
@@ -90,6 +92,7 @@ export class ShellHome {
           },
           ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
           ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
+          showsAnother: () => this.host.showsAnother(),
           // A gap the first mate could not replay: the window reads everything again.
           onReload: () => this.host.readAgainHere(),
           // A drop the link dialed through: the window asks its one-time reads again.

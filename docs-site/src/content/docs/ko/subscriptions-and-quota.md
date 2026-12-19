@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ description: AI 구독을 추가하는 방법, 요금제의 사용 한도가 얼
 ## 구독 추가하기 {#add-a-subscription}
 
 1. 설정을 열고 **지능**을 고르세요.
-2. **AI 구독** 아래쪽의 **계정 추가**에서 제공자를 고르세요: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter, Amazon Bedrock이에요.
+2. **AI 구독** 아래쪽의 **계정 추가**에서 제공자를 고르세요: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter, Amazon Bedrock이에요.
 3. 제공자가 요청하는 방식으로 로그인하세요.
    브라우저를 여는 제공자도 있고, 사이트에 입력할 코드를 보여 주는 제공자도 있고, 붙여 넣는 키를 받는 제공자도 있어요.
 4. 로그인이 끝나면 새 계정이 목록에 나타나요.
@@ -138,6 +142,17 @@ Antigravity CLI가 아직 로그인되어 있지 않으면 **Google로 로그인
 Infinitary는 시작할 때, 몇 시간마다, 그리고 설정에서 **인텔리전스**를 열 때 메시지를 보내지 않고 요금제가 제공하는 Gemini 모델을 Antigravity에 물어보므로, Google이 요금제에 추가한 모델이 저절로 나타나요.
 Antigravity의 Orchestrator 모델은 Antigravity 안에서만 작동해서 제외돼요.
 사용량은 크루가 작업하는 동안 5분마다, 그리고 **인텔리전스**를 열거나 **새로 고침**을 누를 때 읽어요.
+
+## OpenCode의 무료 모델 {#opencodes-free-models}
+
+OpenCode의 무료 모델은 로그인이 필요 없어요.
+Infinitary는 설치한 OpenCode 프로그램(버전 2.5.1 이상)을 실행하며, 프로그램을 포함하거나 다운로드하지 않아요.
+**계정 추가**에서 **OpenCode free models**를 고르세요.
+선원은 제공자가 메시지를 학습에 쓰지 않는 무료 모델로 일할 수 있어요.
+이 모델들은 간단에서 시작해요.
+일등항해사는 이 모델에 앉지 않아요.
+OpenCode가 설치되어 있지 않으면 칩이 회색으로 표시되고, 옆의 링크가 [OpenCode 설치 페이지](https://opencode.ai/download)를 열어요.
+작업을 실행하는 컴퓨터는 두 컴퓨터를 업데이트한 뒤, 그곳에 설치된 OpenCode 프로그램을 쓸 수 있어요.
 
 ## 요금제의 사용 한도 읽기 {#read-your-plans-allowance}
 
@@ -240,6 +255,19 @@ Infinitary는 시작할 때, 약 4시간마다, 요금제가 바뀐 직후, 그�
 Amazon Bedrock과 사용자 지정 API 연결은 이렇게 확인하지 않아요.
 계정 하나를 바로 확인하려면 그 계정의 **⋯** 메뉴를 열고 **새 모델 확인**을 고르세요.
 사용 한도를 쓰지 않으며, 행에 **방금 확인함** 또는 확인하지 못한 이유가 표시돼요.
+
+## 모델의 사용 조건 {#use-when-on-a-model}
+
+**모델**의 각 모델 패널에는 그 버튼에서 열리는 **사용 조건** 줄이 있습니다.
+그 모델에 작업을 맡길 수 있는 조건을 정합니다: **시간과 요일**, **동시 에이전트**, **아무도 없을 때**.
+**동시 에이전트**는 그 모델에서 작업하는 선원과 검토를 모든 계정과 모든 컴퓨터에 걸쳐 셉니다.
+규칙이 맞지 않는 모델은 쓸 수 없는 모델처럼 건너뛰고, 같은 단계의 다음 모델이나 다음 단계가 작업을 맡습니다.
+모델의 태그는 무엇이 막고 있는지 알려 줍니다. 예: **오후 11시까지 대기**, **가득 참 · 3/3**. **이 모델이 선택된 이유**는 그 규칙을 알려 줍니다.
+작업 자체 기록의 **이 모델이 선택된 이유**에도 규칙이 건너뛴 모델이 모두 나옵니다.
+이미 모델에서 실행 중인 작업은 그 모델의 **시간대와 요일**이나 **아무도 없을 때**가 더는 맞지 않으면 다음 차례에 다른 모델로 옮겨 갑니다. **동시 에이전트 수**가 가득 차도 실행 중인 작업은 옮겨 가지 않습니다.
+작업에 이름으로 지정한 모델이나 **먼저 시도**로 설정한 모델은 규칙과 상관없이 실행됩니다.
+남은 모델이 없으면 작업이 기다리며 언제까지인지 알려 줍니다.
+남겨 둘 사용량 비율은 그대로 계정 줄의 **사용 조건**에 있습니다.
 
 ## 사용 한도를 다 쓰면 {#when-an-allowance-runs-out}
 

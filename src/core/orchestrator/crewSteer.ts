@@ -1598,11 +1598,12 @@ export class CrewSteer {
    * the task stays steerable. With no turn running it refuses in words.
    */
   async interruptFromCrewmateTab(
-    taskId: string,
+    ref: string,
     also: Pick<InterruptSource, "switching"> = {},
   ): Promise<CrewSendResult> {
+    const taskId = this.core.options.tasks.resolve(ref)?.id ?? ref;
     const task = this.core.tasks.get(taskId);
-    if (!task || !task.turn.busy) {
+    if (!task?.turn.busy) {
       return { ok: false, text: "Its turn is not running." };
     }
     try {

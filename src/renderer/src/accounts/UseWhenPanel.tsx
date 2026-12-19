@@ -186,9 +186,12 @@ function ConditionRow({
   rule,
   onChange,
   onRemove,
+  model,
 }: {
   condition: UseWhenCondition;
   rule: AccountUseWhen;
+  /** A model's rule: its agent count is across all the model's accounts. */
+  model?: boolean;
   onChange: (next: UseWhenCondition) => void;
   onRemove: () => void;
 }) {
@@ -287,7 +290,7 @@ function ConditionRow({
             max={USE_WHEN_MAX_AGENTS}
             onChange={(max) => onChange({ ...condition, max })}
           />
-          {hint(m.settingsUseWhenHintAgents())}
+          {hint(model ? m.settingsUseWhenModelHintAgents() : m.settingsUseWhenHintAgents())}
         </>
       )}
       {condition.k === "away" && (
@@ -340,9 +343,15 @@ export function UseWhenEditor({
   rule,
   onSave,
   onClose,
+  kinds = KINDS.map((kind) => kind.k),
+  model = false,
 }: {
   account: string;
   rule: AccountUseWhen | undefined;
+  /** The conditions it may add: a model's rule reads hours, agents and nobody here only. */
+  kinds?: readonly UseWhenCondition["k"][];
+  /** A model's editor: no Only when I say, and its own words. */
+  model?: boolean;
   onSave: (rule: AccountUseWhen | null) => Promise<unknown>;
   onClose: () => void;
 }) {
@@ -351,10 +360,13 @@ export function UseWhenEditor({
   const [error, setError] = useState<string | null>(null);
   const name = useId();
   const first = useRef<HTMLInputElement>(null);
+  const first2 = useRef<HTMLSelectElement>(null);
   const opener = useRef<Element | null>(null);
   useEffect(() => {
     opener.current = document.activeElement;
-    if (first.current) focusWithRing(first.current);
+    // A model's editor has no choice of rule first, so focus starts on its Add a condition.
+    const start = first.current ?? first2.current;
+    if (start) focusWithRing(start);
   }, []);
   const close = () => {
     onClose();
@@ -393,13 +405,17 @@ export function UseWhenEditor({
         color: "var(--fg-1)",
       }}
     >
-      <fieldset style={{ margin: 0, padding: 0, border: "none", display: "flex", gap: 16 }}>
+      {model && <b style={{ fontWeight: 500 }}>{m.settingsUseWhenEditGroup({ account })}</b>}
+      <fieldset
+        hidden={model}
+        style={{ margin: 0, padding: 0, border: "none", display: "flex", gap: 16 }}
+      >
         <legend style={{ padding: 0, paddingBottom: "var(--space-1)", fontWeight: 500 }}>
           {m.settingsUseWhenEditGroup({ account })}
         </legend>
         <label style={label}>
           <input
-            ref={first}
+            ref={model ? undefined : first}
             type="radio"
             name={name}
             checked={draft.use === "rules"}
@@ -422,13 +438,18 @@ export function UseWhenEditor({
       ) : (
         <>
           <span style={{ color: "var(--fg-3)" }}>
-            {draft.when.length > 0 ? m.settingsUseWhenEditAll() : m.settingsUseWhenEditNone()}
+            {draft.when.length > 0
+              ? m.settingsUseWhenEditAll()
+              : model
+                ? m.settingsUseWhenModelEditNone()
+                : m.settingsUseWhenEditNone()}
           </span>
           {draft.when.map((condition, index) => (
             <ConditionRow
               key={condition.k}
               condition={condition}
               rule={draft}
+              model={model}
               onChange={(next) =>
                 setDraft({
                   ...draft,
@@ -441,6 +462,7 @@ export function UseWhenEditor({
             />
           ))}
           <select
+            ref={model ? first2 : undefined}
             aria-label={m.settingsUseWhenEditAdd()}
             value=""
             onChange={(event) => {
@@ -450,7 +472,7 @@ export function UseWhenEditor({
             style={{ ...CONTROL, alignSelf: "flex-start" }}
           >
             <option value="">{m.settingsUseWhenEditAdd()}</option>
-            {KINDS.map((kind) => (
+            {KINDS.filter((kind) => kinds.includes(kind.k)).map((kind) => (
               <option key={kind.k} value={kind.k} disabled={present.has(kind.k)}>
                 {kind.label()}
               </option>

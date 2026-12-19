@@ -2307,6 +2307,22 @@
       <string>%1$ld working</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$@, %1$ld day from now. It starts by itself then.</string>
+      <key>other</key>
+      <string>Waiting: no account or model it could use is allowed to run this by its Use when rules until %2$@, %1$ld days from now. It starts by itself then.</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2321,6 +2337,22 @@
       <string>Waiting: no account it could use is allowed to run this by its Use when rules until %2$@, %1$ld day from now. It starts by itself then.</string>
       <key>other</key>
       <string>Waiting: no account it could use is allowed to run this by its Use when rules until %2$@, %1$ld days from now. It starts by itself then.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Waiting: no model it could use is allowed to run this by its Use when rules until %2$@, %1$ld day from now. It starts by itself then.</string>
+      <key>other</key>
+      <string>Waiting: no model it could use is allowed to run this by its Use when rules until %2$@, %1$ld days from now. It starts by itself then.</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -3073,6 +3105,22 @@
       <string>Each time new events arrive. Infinitary looks every minute.</string>
       <key>other</key>
       <string>Each time new events arrive. Infinitary looks every %1$ld minutes.</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

@@ -177,7 +177,7 @@ export async function openTaskChannel(options: {
   axiBinDir: string;
   tasks: Pick<TaskService, "get" | "onChange">;
   jobs: Pick<JobManager, "answering">;
-  /** Where a Claude crewmate's shell that names itself is kept (docs/axi-commands.md, "Never the crew's"). */
+  /** Where a Claude crewmate's shell that names itself is kept (docs/axi-commands.md, "The crew's programs"). */
   shellGroups?: Pick<ShellGroups, "add">;
   /** The task browsers, which go with their tasks. */
   browsers:

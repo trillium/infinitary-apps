@@ -8,6 +8,7 @@ import type { HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
 import type { ClientTailscaleDialer } from "@core/tailscale/clientDialer";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import type { PushChannel } from "@shared/ipc";
 import type { KeySystem } from "@shared/platform";
 import type { WindowKeyReminders } from "@shared/windowAnswer";
@@ -16,6 +17,12 @@ import type { AttendanceOptions } from "./attendance";
 import type { BesideOptions, BesideWindow } from "./besideWindow";
 import type { LocalWindow, LocalWindowOptions } from "./view/localWindow";
 import type { ViewBackend, ViewBackendOptions } from "./view/viewBackend";
+
+/** One operation of `infinitary-axi`, sent to the first mate this window controls. */
+export type WindowDoorRelay = (
+  op: CommandRelayOp,
+  input: Record<string, unknown>,
+) => Promise<CommandRelayAnswer>;
 
 export type HomeMode = {
   kind: "home";
@@ -120,6 +127,16 @@ export type ShellOptions = {
    * its local door and this process starts no core.
    */
   beside?: BesideOptions;
+  /**
+   * Opens this window's own door for `infinitary-axi` while the window is a
+   * view of a first mate on another computer, which sends each operation
+   * the window does not answer through `relay`, and `commandOn` says whether the command's switch is on there (docs/connection.md, "The
+   * window's own door"). Absent, no command reaches this computer's window.
+   */
+  windowDoor?: (
+    relay: WindowDoorRelay,
+    commandOn: () => boolean | null,
+  ) => Promise<{ close(): void }>;
   broadcast: (channel: PushChannel, payload: unknown) => void;
   /** Join by its address with no first mate here (`shellSignIn`); absent, such a computer joins by link alone. */
   signIn?: () => AddressSignIn;

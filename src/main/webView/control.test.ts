@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { createWebViewControl } from "./control";
+import { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 
 function fakeWeb(setting: string): WebView & { closed: boolean; setting: string } {
@@ -15,6 +16,7 @@ function fakeWeb(setting: string): WebView & { closed: boolean; setting: string 
     token: "a",
     reach: "watch" as const,
     clientLogs: () => [],
+    activePage: () => undefined,
     async close() {
       web.closed = true;
     },
@@ -22,12 +24,21 @@ function fakeWeb(setting: string): WebView & { closed: boolean; setting: string 
   return web;
 }
 
+/** The name this computer's resolver gives the tailnet address above. */
+const tailnetName = () =>
+  new TailnetName({
+    nameOf: async () => "desk.tail1234.ts.net",
+    addressesOf: async () => ["100.101.102.103"],
+    now: () => 0,
+  });
+
 function make(launchSetting?: string, fail?: string) {
   const file = join(scratchDir("web-view-control-"), "web-view.json");
   const started: ReturnType<typeof fakeWeb>[] = [];
   const control = createWebViewControl({
     file,
     launchSetting,
+    tailnetName: tailnetName(),
     start: async (setting) => {
       if (fail) throw new Error(fail);
       const web = fakeWeb(setting);
@@ -85,6 +96,7 @@ describe("the web view's switch", () => {
     const again = createWebViewControl({
       file,
       launchSetting: undefined,
+      tailnetName: tailnetName(),
       start: async (setting) => {
         const web = fakeWeb(setting);
         started.push(web);
@@ -106,6 +118,17 @@ describe("the web view's switch", () => {
     await control.set(true);
     expect(started.map((web) => web.setting)).toEqual(["100.101.102.103", "100.101.102.103"]);
     expect(existsSync(file)).toBe(true);
+  });
+
+  // Intent: the captain opens the log at desk:47624/log, and a browser keeps its link for the address it was first handed.
+  it("gives the log page's address its short name at the first ask after a launch, and none while off", async () => {
+    const { control } = make("tailnet");
+    expect(control.logPage()).toBeNull();
+    await control.open();
+    await new Promise((looked) => setImmediate(looked));
+    expect(control.logPage()).toBe("desk:47624");
+    await control.close();
+    expect(control.logPage()).toBeNull();
   });
 
   it("says why it did not start and leaves the switch off", async () => {

@@ -70,6 +70,17 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
       needs: { find: waitedForAlpha, sort: { outputs: { kind: "covered", batch: "41700000001" } } },
     },
   },
+  // The fork's ledger (fork-ledger.yml), whose jobs run in the fork alone.
+  ...(
+    [
+      ["Main push", "push"],
+      ["Pull request", "pull_request"],
+    ] as const
+  ).map(([trigger, event_name]) => ({
+    file: "fork-ledger.yml",
+    trigger,
+    scenario: { github: { event_name, repository: "trillium/infinitary-apps" } },
+  })),
   {
     file: "main.yml",
     trigger: "Manual request",

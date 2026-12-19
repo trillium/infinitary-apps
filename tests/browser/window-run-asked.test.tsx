@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import type { WindowRunAnswer } from "@shared/windowRun";
 import { expect, test } from "vitest";
 import { fakeBridge } from "./bridge";
@@ -8,14 +9,16 @@ import { openSize, openWindow } from "./window";
 /**
  * Moving the window by name from outside it, as the captain asked for
  * `infinitary-axi window run <id>`: the shell page answers each ask the main
- * process sends as command search would, running a command that navigates or
- * shows, refusing one that closes a card or edits, and listing what it takes.
+ * process sends as command search would: every catalog command runs as its
+ * key would, refused only in the screen's own words, and the list holds each
+ * command with why it cannot run now (docs/keyboard.md, "From outside the
+ * window").
  */
 
 const screenLabel = () =>
   document.querySelector("[data-screen-label]")?.getAttribute("data-screen-label");
 
-test("a window command asked from outside runs, a close is refused, and the list holds only what runs", async () => {
+test("a window command asked from outside runs, a card's button is refused only in the screen's own words, and the list holds every command", async () => {
   const bridge = fakeBridge(subscribed(freshHome()));
   bridge.answer("inf:keyboard:run-answer", { ok: true });
   bridge.answer("inf:keyboard:run", { ok: true });
@@ -40,14 +43,13 @@ test("a window command asked from outside runs, a close is refused, and the list
   expect(await answered("open")).toEqual({ ran: true, message: "ran" });
   await expect.poll(screenLabel).toBe("Settings");
 
-  // Section: a card's button is a close, which no command from outside presses.
+  // Section: a card's button is asked as its key would be, and Settings being
+  // open refuses it in the screen's own words, so nothing is pressed.
   bridge.push("inf:keyboard:run-asked", {
-    id: "close",
+    id: "choice",
     ask: { kind: "run", command: "cards.choice-1" },
   });
-  const refused = (await answered("close")) as { ran: boolean; message: string };
-  expect(refused.ran).toBe(false);
-  expect(refused.message).toContain("card act");
+  expect(await answered("choice")).toEqual({ ran: false, message: m.refuseSettingsIsOpen() });
   expect(bridge.requests("inf:cards:act")).toEqual([]);
 
   // Section: a name that is no window command.
@@ -72,12 +74,14 @@ test("a window command asked from outside runs, a close is refused, and the list
   expect(await answered("larger")).toEqual({ ran: true, message: "ran" });
   expect(bridge.requests("inf:keyboard:run")).toEqual([["size.larger"]]);
 
-  // Section: the list holds what runs, each with why not now, and no close.
+  // Section: the list holds every command, a card's button and search
+  // included, each with why it cannot run now: the focus move above went
+  // home, where no card is shown.
   bridge.push("inf:keyboard:run-asked", { id: "list", ask: { kind: "list" } });
   const { commands } = (await answered("list")) as { commands: { id: string; refusal?: string }[] };
-  const ids = commands.map((row) => row.id);
-  expect(ids).toContain("settings.open");
-  expect(ids).not.toContain("cards.choice-1");
-  expect(ids).not.toContain("commands.search");
+  const rows = new Map(commands.map((row) => [row.id, row]));
+  expect(rows.has("settings.open")).toBe(true);
+  expect(rows.get("cards.choice-1")?.refusal).toBe(m.refuseNoCardIsShown());
+  expect(rows.has("commands.search")).toBe(true);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

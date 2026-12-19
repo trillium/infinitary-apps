@@ -31,6 +31,7 @@ import {
   waitsForUpdate,
 } from "../devices/viewWords";
 import { hatsView } from "../hats/hatsState";
+import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { isWebViewPage } from "../webView/webViewPage";
 import { searchableCard } from "./cardSearchRows";
@@ -38,8 +39,10 @@ import { cardStage } from "./cardStage";
 import { mainMessageRefusal } from "./composer";
 import {
   cardFindable,
+  centerView,
   isHeldEntry,
   newCardIndex,
+  newCountFrom,
   type StackEntry,
   shownEntry,
   stackOf,
@@ -86,6 +89,11 @@ export type RefusalState = Pick<
       | "cardAnswers"
       | "newPass"
       | "firstMates"
+      | "conversation"
+      | "cardView"
+      | "listOpen"
+      | "viewBand"
+      | "newOpensCards"
     >
   >;
 
@@ -418,6 +426,8 @@ const REFUSALS: Readonly<
     facts.projectFocus?.focus ? null : m.refuseEveryProjectIsShown(),
   "cards.go-to": (s) => (s.cards.some(searchableCard) ? null : m.refuseNoCardsAreOpen()),
   "settings.find": () => null,
+  "tasks.go-to": () => null,
+  "panels.go-to": () => (pluginHost.sidePanels.list().length > 0 ? null : m.refuseNoPanelsToGoTo()),
   "cards.previous": pageRefusal,
   "cards.next": pageRefusal,
   "cards.next-new": (s) => {
@@ -430,8 +440,9 @@ const REFUSALS: Readonly<
       stage?.shownId === shown[index]?.id
         ? shown.findIndex((entry) => entry.id === stage?.visibleId)
         : -1;
-    const at = visible >= 0 ? visible : index;
-    if (newCardIndex(shown, at, s.unreadCardIds) < 0) return m.refuseNoOtherCardIsNew();
+    const at = newCountFrom(centerView(s), s.newOpensCards ?? true, visible >= 0 ? visible : index);
+    if (newCardIndex(shown, at, s.unreadCardIds) < 0)
+      return at < 0 ? m.refuseNoCardIsNew() : m.refuseNoOtherCardIsNew();
     return newCardIndex(shown, at, s.unreadCardIds, s.newPass) < 0
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;

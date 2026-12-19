@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "window-commands-whole-list",
+      "kind": "fix",
+      "area": "other",
+      "title": "infinitary-axi window commands lists every command",
+      "body": "infinitary-axi window commands stopped after the first 50 of the window's commands, so a script looking for a later one, such as Show Cards, could not find it. It now prints them all. Add --limit to print fewer.",
+      "noPicture": "This is a terminal command's answer; nothing in the window changed.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

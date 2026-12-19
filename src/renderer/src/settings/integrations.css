@@ -354,6 +354,22 @@
   padding: 0;
 }
 
+/* Let the crew run it: a row of its own under the command's line, its switch at the right edge. */
+.fm-integrations-inbox-crew {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: start;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line-1);
+}
+
+.fm-integrations-inbox-crew-title {
+  font-size: var(--text-sm);
+  color: var(--fg-1);
+  margin-bottom: var(--space-1);
+}
+
 /* Private sites: one box holds the title, the list and the way to add (design skill IntegrationRow). */
 .fm-private-sites:focus-visible {
   outline: none;
@@ -491,7 +507,18 @@
   font: inherit;
   font-size: var(--text-xs);
 }
-.fm-connector-tick select:focus-visible {
+.fm-connector-tick input[type="url"],
+.fm-connector-tick input[type="text"] {
+  color: var(--fg-1);
+  background: var(--surface-input);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-m);
+  padding: 4px 10px;
+  font: inherit;
+  font-size: var(--text-xs);
+  min-inline-size: 16rem;
+}
+.fm-connector-tick :is(select, input[type="url"], input[type="text"]):focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }

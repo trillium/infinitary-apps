@@ -19,6 +19,7 @@ import {
   actionReadsFor,
   frameWithoutTaskAllow,
   frameWithoutUnreadActions,
+  readsCardPages,
   readsTaskAllow,
 } from "./taskAllow";
 
@@ -600,12 +601,24 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
     protocolVersion: PROTOCOL_VERSION,
     changes: ["connector-services"],
   });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
   expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["later"]);
   expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
     "allow",
     "not-now",
     "later",
   ]);
+  // FORK-667 part 1: a phone of any build presses the connect and press cards' buttons,
+  // yet reads neither a service's mark nor the list of services.
+  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(["allow", "not-now", "later"]);
+  expect(await phone.invoke("inf:conversation:last-turn", [])).toEqual({
+    you: "hello",
+    reply: null,
+  });
+  expect(await phone.invoke("inf:integrations:list", [])).toEqual({
+    integrations: [],
+    addable: [],
+  });
   expect(await old.invoke("inf:conversation:last-turn", [])).toEqual({ you: "hello", reply: null });
   expect(await current.invoke("inf:conversation:last-turn", [])).toEqual(turn);
   expect(await old.invoke("inf:integrations:list", [])).toEqual({ integrations: [], addable: [] });
@@ -614,7 +627,7 @@ it("leaves the connect card's buttons, a service's mark and the connectors list 
   expect(
     ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
   ).toEqual(["later"]);
-  for (const one of [old, current]) await one.close();
+  for (const one of [old, phone, current]) await one.close();
 });
 
 // Intent: INA-437's Use a setup token button (`setup-token-choice.md`) - an
@@ -808,5 +821,36 @@ describe("an update card for a view without update-computer", () => {
       const reads = actionReadsFor({ protocolVersion: PROTOCOL_VERSION, ...hello });
       expect(frameWithoutUnreadActions(frame, reads)).toBe(frame);
     }
+  });
+});
+
+// FORK-495: a view that does not list `card-pages` reads a host operation as a
+// closed set, so it gets a card page's note with no buttons.
+describe("a card page's note for a view without the card-pages change", () => {
+  const note = JSON.stringify({
+    id: "card-page-pg-0123456789ab",
+    actions: [
+      {
+        id: "open-card-page",
+        effect: { kind: "host", op: "open-card-page", arg: "pg-0123456789ab" },
+      },
+      {
+        id: "end-card-page",
+        effect: { kind: "host", op: "end-card-page", arg: "pg-0123456789ab" },
+      },
+    ],
+  });
+
+  it("drops both buttons for an older view and keeps them for one that lists the change", () => {
+    expect(readsCardPages([])).toBe(false);
+    expect(readsCardPages(["card-pages"])).toBe(true);
+    expect(
+      JSON.parse(
+        frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: false }),
+      ).actions,
+    ).toEqual([]);
+    expect(
+      frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: true }),
+    ).toBe(note);
   });
 });

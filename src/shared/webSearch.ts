@@ -196,7 +196,8 @@ export function searchOrder(
  * WebSearch, Codex's app search), and whether it gets the app's routed
  * `web_search`. A Claude crewmate whose row is on keeps WebSearch; one whose
  * row is off loses it and gets `web_search` while any other row is on.
- * Every Pi crewmate gets `web_search` while a row it may reach is on, and
+ * Every Pi crewmate gets `web_search` while a row it may reach is on, and so
+ * does an OpenCode one, whose program's own search is denied.
  * Antigravity's program keeps its own search, which the app cannot route.
  */
 export type ServedWebSearch = {

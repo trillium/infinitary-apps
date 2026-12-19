@@ -19,6 +19,7 @@ import type {
 } from "./automation";
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
+import type { BuildContents } from "./buildContents";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -57,6 +58,7 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { ConnectorTick } from "./connector";
+import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
@@ -113,6 +115,7 @@ import type { HomeUpdate } from "./homeUpdate";
 import type { HookFileText, HooksChange, HooksView } from "./hooks";
 import type { ImageGenerationRow, ImageGenerationView } from "./imageGeneration";
 import type {
+  CommandCrew,
   IntegrationAddHow,
   IntegrationConfigure,
   IntegrationKind,
@@ -131,10 +134,12 @@ import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
+import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
 import type { SwitchOptions } from "./modelSwitch";
+import type { ModelUseWhen } from "./modelUseWhen";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
@@ -1164,6 +1169,8 @@ export type FirstmateApi = {
     /** Keeps the key in Secrets and adds the service to the Web search list. */
     addWebSearchService: (service: SearchService, key: string) => Promise<WebSearchAdded>;
     removeWebSearchService: (service: SearchService) => Promise<WebSearchView>;
+    getWordsAct: () => Promise<boolean>;
+    setWordsAct: (enabled: boolean) => Promise<boolean>;
     getNotifications: () => Promise<boolean>;
     setNotifications: (enabled: boolean) => Promise<boolean>;
     getAppearance: () => Promise<Appearance>;
@@ -1213,6 +1220,8 @@ export type FirstmateApi = {
     /** Keeps one offering to simple work (docs/routing.md, "Simple work only"), or lets it go. */
     setSimpleOnly: (key: string, on: boolean) => Promise<ModelSlotsView>;
     setSpeed: (key: string, speed: CrewSpeed) => Promise<ModelSlotsView>;
+    /** Saves one model's Use when rule (null for always); returns the refreshed view. */
+    setUseWhen: (key: string, rule: ModelUseWhen | null) => Promise<ModelSlotsView>;
     setReasoning: (
       key: string,
       slot: Slot,
@@ -1266,6 +1275,8 @@ export type FirstmateApi = {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
+    /** What this computer's build adds to its upstream version, newest first; null where it says nothing (docs/alpha.md, "Fork versions"). */
+    buildContents: () => Promise<BuildContents | null>;
   };
   /** The first mate's computer's administrator policy (docs/managed-policy.md). */
   policy: {
@@ -1561,9 +1572,26 @@ export type FirstmateApi = {
     signInReturn: (id: string, address: string) => Promise<{ status: number; page: string }>;
     /** Link the inbox's command into /usr/local/bin, where that is free and writable. */
     linkInbox: () => Promise<IntegrationsView>;
+    /** Whether the crew's programs may run the Infinitary command (Let the crew run it). */
+    commandCrew: () => Promise<CommandCrew>;
+    /** Turn Let the crew run it on or off: the captain's own click in Settings. */
+    setCommandCrew: (on: boolean) => Promise<CommandCrew>;
     pauseConnector: (name: string, paused: boolean) => Promise<IntegrationsView>;
     setConnectorAllowed: (name: string, tick: ConnectorTick) => Promise<IntegrationsView>;
     removeConnector: (name: string) => Promise<IntegrationsView>;
+    /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
+    connectorZoom: () => Promise<ConnectorZoom>;
+    setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
+    connectorAnswerLink: (
+      name: string,
+      how: "make" | "copy" | "remove",
+      base?: string,
+    ) => Promise<{ address: string | null }>;
+    /** The devices that hold a log link: names and times, never a key. */
+    logLinks: () => Promise<LogLinksView>;
+    /** Makes a device's log link (answering its path with the key, once) or ends one. */
+    changeLogLinks: (change: LogLinkChange) => Promise<LogLinkChangeResult>;
     configure: (id: string, patch: IntegrationConfigure) => Promise<IntegrationsView>;
     rule: (
       id: string,

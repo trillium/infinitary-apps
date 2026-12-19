@@ -429,7 +429,9 @@ it("answers the message when its request bound cuts the summary written before i
   expect(failures(cut?.events ?? [])).toEqual([]);
   expect(closings(cut?.events ?? [])).toEqual(["Aye."]);
   // The next message is the context limit at once: its conversation's summary cannot be written.
-  const next = await promptOnce(seat, `[fm-op] context (not the user)\n${rows(10_000)}`);
+  // A message that fits whatever the first mate's tools weigh: one past the room goes to Pi's
+  // compactor and fails as the window itself (`PAST_WINDOW_TEXT`), which says nothing of this summary.
+  const next = await promptOnce(seat, `[fm-op] context (not the user)\n${rows(1_000)}`);
   expect(next.requests).toEqual([]);
   expect(failures(next.events)).toEqual([
     expect.objectContaining({

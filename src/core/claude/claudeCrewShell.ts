@@ -5,13 +5,14 @@ import { hostPlatform } from "../platform";
 
 /**
  * A Claude crewmate's shell commands run through the app's crew shell
- * program (docs/axi-commands.md, "Never the crew's"; docs/claude-client.md,
+ * program (docs/axi-commands.md, "The crew's programs"; docs/claude-client.md,
  * "A crewmate's shell"). The client starts each command's shell in a
  * process group of its own, which the app would never learn; with
  * `CLAUDE_CODE_SHELL_PREFIX` naming the program, the client runs
  * `'<program>' '<command>'` in that shell, and the program tells the task
  * channel its process number before it runs the command, so the command
- * door refuses what the command leaves running until its task closes.
+ * door knows what the command leaves running as the crew's until its task
+ * closes.
  *
  * The program runs the command in `CLAUDE_CODE_SHELL`, so that variable
  * names the shell the client itself chooses first: its own setting when it

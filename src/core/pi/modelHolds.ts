@@ -1,7 +1,8 @@
 /**
  * Spent allowances held on one model of an account (`AccountRecord.modelHolds`),
  * by model id: a credits-only model the provider refused while the plan's
- * own allowance had room. The account serves its other models.
+ * own allowance had room, or a free model whose free limit is spent. The
+ * account serves its other models.
  *
  * A hold ends at `resetsAt`, when the store names another login, on the
  * captain's Try again (`AccountVault.tryPastSpent`), or when a reading shows
@@ -9,9 +10,24 @@
  * since it was held (`creditsRose`). The functions edit the row in place and
  * answer whether it changed, so the vault saves and announces it.
  */
-export type ModelHold = { since: number; resetsAt: number; creditsLeft?: number };
+export type ModelHold = {
+  since: number;
+  resetsAt: number;
+  creditsLeft?: number;
+  /** `CutOff.freeLimit`. */
+  freeLimit?: true;
+};
 
 type Row = { modelHolds?: Record<string, ModelHold> };
+
+/** The hold a refusal naming a model asks for, until `resetsAt`. */
+export function refusedHold(
+  resetsAt: number,
+  cutOff: { freeLimit?: true },
+  seen: { creditsLeft?: number } | undefined,
+): { resetsAt: number; creditsLeft?: number; freeLimit?: true } {
+  return { ...seen, resetsAt, ...(cutOff.freeLimit ? { freeLimit: true } : {}) };
+}
 
 /**
  * Hold `model` until `resetsAt`. The same model refused again keeps the
@@ -21,7 +37,7 @@ type Row = { modelHolds?: Record<string, ModelHold> };
 function holdModel(
   row: Row,
   model: string,
-  hold: { resetsAt: number; creditsLeft?: number },
+  hold: { resetsAt: number; creditsLeft?: number; freeLimit?: true },
   now: number,
 ): { began: boolean; changed: boolean } {
   const standing = row.modelHolds?.[model];
@@ -36,6 +52,7 @@ function holdModel(
       since: now,
       resetsAt: hold.resetsAt,
       ...(hold.creditsLeft !== undefined ? { creditsLeft: hold.creditsLeft } : {}),
+      ...(hold.freeLimit ? { freeLimit: true } : {}),
     },
   };
   return { began: true, changed: true };
@@ -108,7 +125,11 @@ export class ModelHoldBook {
   constructor(private readonly rows: ModelHoldRows) {}
 
   /** Hold `model` on the account until `resetsAt` (`holdModel`). */
-  hold(accountId: string, model: string, hold: { resetsAt: number; creditsLeft?: number }): void {
+  hold(
+    accountId: string,
+    model: string,
+    hold: { resetsAt: number; creditsLeft?: number; freeLimit?: true },
+  ): void {
     const row = this.rows.row(accountId);
     if (!row) return;
     const held = holdModel(row, model, hold, this.rows.now());
@@ -126,12 +147,22 @@ export class ModelHoldBook {
   }
 
   /** Every hold standing on the account, until its reset, as its row reports them. */
-  standing(accountId: string): { model: string; since: number; resetsAt: number }[] {
+  standing(accountId: string): {
+    model: string;
+    since: number;
+    resetsAt: number;
+    freeLimit?: true;
+  }[] {
     const row = this.rows.row(accountId);
     const now = this.rows.now();
     return Object.entries(row?.modelHolds ?? {})
       .filter(([, hold]) => hold.resetsAt > now)
-      .map(([model, hold]) => ({ model, since: hold.since, resetsAt: hold.resetsAt }));
+      .map(([model, { since, resetsAt, freeLimit }]) => ({
+        model,
+        since,
+        resetsAt,
+        ...(freeLimit ? { freeLimit } : {}),
+      }));
   }
 
   /** A reading showed this much usage credits left (`creditsRose`); answers whether a hold ended. */

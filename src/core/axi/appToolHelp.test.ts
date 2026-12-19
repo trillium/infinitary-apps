@@ -276,13 +276,13 @@ const VERBS = APP_TOOL_COMMANDS.flatMap((def) =>
 
 describe("task command help gives back what each typed tool's schema gives", () => {
   /**
-   * Formal verification (bounded check): every flag of every one of the 22
+   * Formal verification (bounded check): every flag of every one of the 23
    * bridged tools, as a crewmate on commands is served them, at every depth.
    * Rule: a verb's help gives back each of its schema's fields with its type,
    * whether it is required, each allowed value and each limit.
    */
-  it("gives back every field, requirement, allowed value and limit of all 22 tools", async () => {
-    expect(VERBS).toHaveLength(22);
+  it("gives back every field, requirement, allowed value and limit of all 23 tools", async () => {
+    expect(VERBS).toHaveLength(23);
     let jsonFlags = 0;
     for (const { command, verb, spec } of VERBS) {
       const help = decode(await helpText(command, [verb, "--help"])) as VerbHelp;

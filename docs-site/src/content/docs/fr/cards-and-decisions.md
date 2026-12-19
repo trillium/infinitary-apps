@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -83,11 +83,14 @@ Pour voir toutes les cartes en attente d’un coup, appuie sur **Liste** dans le
 Le sélecteur a trois parties, **Liste**, **Pile** et **Conversation**, et éclaire la vue affichée ; ⌥⌘← et ⌥⌘→ montrent la vue à sa gauche ou à sa droite.
 Au repos, il ne montre que la vue où tu es ; les deux autres apparaissent quand le pointeur ou le clavier l’atteint.
 Chaque carte devient une ligne, dans le même ordre que la pile, avec son type, la clé de sa tâche, son titre et son heure d’arrivée ; un point bleu signale une carte que tu n’as pas lue, et un point orange signale une carte dont l’équipier travaille en ce moment (il remplace le point bleu tandis que le titre reste vif et en gras).
+Quand les cartes concernent deux projets ou plus, les lignes de chaque projet sont regroupées sous son nom, le projet qui a la carte la plus urgente en premier, et les cartes qui ne concernent aucun projet sont sous **Aucun projet** ; ↑ et ↓ parcourent les lignes dans l’ordre où elles apparaissent.
 Appuie sur une ligne, ou va dessus avec ↑ et ↓ puis appuie sur Entrée, pour ouvrir sa carte.
 Une fois la carte répondue ou mise de côté, la liste revient avec la carte suivante sélectionnée ; Échap ou **Liste** dans le sélecteur y retourne sans répondre.
 Sous le pointeur, une ligne propose **Mettre de côté**, et une note propose aussi sa propre coche, pour la traiter sans l’ouvrir.
 Le moins en haut à droite de la barre de titre de la liste met toutes les cartes de côté d’un coup, comme ⌥⇧⌘M (Ctrl+Alt+Shift+M sous Linux et Windows), pour libérer le milieu de la fenêtre.
 Les cartes mises de côté sont repliées en bas de la liste.
+Sous la liste et la conversation, un nombre comme « 66 cartes » prend la place des numéros de carte, à côté d’un nombre comme « 4 nouvelles » pour les cartes que vous n’avez pas encore lues.
+Appuyez sur « 4 nouvelles », ou sur ⌥⇧⌘] (Ctrl+Alt+Shift+] sous Linux et Windows), pour ouvrir la première, puis la suivante ; pour n’en garder que le nombre, désactivez **Ouvrir les nouvelles cartes depuis leur nombre** dans Réglages, Apparence.
 Appuie sur **Pile** pour revenir à une carte à la fois ; l’app retient ton choix.
 
 ## Côte à côte dans une fenêtre large {#side-by-side-on-a-wide-window}

@@ -54,6 +54,16 @@ export const uiSizeSchema = z.union([
 ]);
 export type UiSize = z.infer<typeof uiSizeSchema>;
 
+/** One step of the size keys, the View menu and a connected program's zoom: up, down or back to 100. */
+export type SizeStep = "in" | "out" | "reset";
+
+/** The size one step from `current`, held at the list's ends. */
+export function steppedSize(current: UiSize, step: SizeStep): UiSize {
+  if (step === "reset") return 100;
+  const index = UI_SIZES.indexOf(current) + (step === "in" ? 1 : -1);
+  return UI_SIZES[Math.max(0, Math.min(UI_SIZES.length - 1, index))] ?? 100;
+}
+
 /**
  * How a size below 100 is saved beside a look an older build reads strictly
  * (docs/saved-data-compatibility.md, "Sizes below 100%"): `look` is the size
@@ -191,6 +201,29 @@ export const appearanceSchema = z.strictObject({
    * own, written only while off, so an older build never meets it.
    */
   sideBySideViews: z.boolean().optional(),
+  /**
+   * Whether "N new" beside the count of cards, under the conversation and
+   * the resting list, opens the first new card and then the next
+   * (docs/renderer.md, "The center views"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  newOpensCards: z.boolean().optional(),
+  /**
+   * Whether a choice pressed on a card leaves at once, the next card coming
+   * up while it is sent and a refused one coming back (docs/card-threads.md,
+   * "A choice leaves at once"). Missing means on, on a fresh install and an
+   * older one. The core keeps it in a row of its own, written only while
+   * off, so an older build never meets it.
+   */
+  choiceLeavesAtOnce: z.boolean().optional(),
+  /**
+   * Whether Settings lists what this build adds to the upstream version it
+   * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
+   * install and an older one. The core keeps it in a row of its own, written
+   * only while off, so an older build never meets it.
+   */
+  buildContents: z.boolean().optional(),
   /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means

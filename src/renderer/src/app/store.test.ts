@@ -3,7 +3,7 @@ import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeCharacterEmote } from "../character/emoteSignal";
 import { keepConversationVisit, keptConversationVisit } from "./conversationVisit";
-import { CONVERSATION_ENTRY_ID, centerView, shownEntry, stackOf } from "./stack";
+import { CONVERSATION_ENTRY_ID, centerView, NO_NEW_PASS, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, resetShell } from "./storeTestKit";
 
@@ -395,6 +395,48 @@ describe("the last turn above the input (./LastTurn, docs/composer.md)", () => {
     expect(state().conversation).toBeNull();
     expect(shownEntry(state())?.id).toBe("b");
     expect(state().unreadCardIds).not.toContain("b");
+  });
+
+  // FORK-745: "4 new" beside "66 cards" counts the stack's shown card too, so a press from the
+  // count shows it first when it is the first new one, then the next.
+  it("shows each new card counted beside the count of cards, the stack's shown one first", () => {
+    const cards = ["a", "b", "c"].map((id) => card({ id, status: "ready", actions: DECIDE }));
+    useShellStore.setState({
+      cards,
+      records: [],
+      cardIndex: 0,
+      cardsSeeded: true,
+      unreadCardIds: ["a", "c"],
+      newPass: NO_NEW_PASS,
+    });
+    state().openConversation();
+    state().showNewCard(null);
+    expect(state().conversation).toBeNull();
+    expect(shownEntry(state())?.id).toBe("a");
+    state().showNewCard("a");
+    expect(shownEntry(state())?.id).toBe("c");
+  });
+
+  // FORK-745: from the resting list, a press on "N new" opens the card in front, as a row does.
+  it("opens the first new card in front of the resting list", () => {
+    const cards = ["a", "b", "c"].map((id) => card({ id, status: "ready", actions: DECIDE }));
+    useShellStore.setState({
+      cards,
+      records: [],
+      cardIndex: 0,
+      cardsSeeded: true,
+      cardView: "list",
+      listOpen: false,
+      unreadCardIds: ["b", "c"],
+      newPass: NO_NEW_PASS,
+    });
+    expect(centerView(state())).toBe("list");
+    const focusRequest = state().cardFocusRequest;
+    state().showNewCard(null);
+    expect(state().listOpen).toBe(true);
+    expect(shownEntry(state())?.id).toBe("b");
+    expect(state().cardFocusTarget).toBe("b");
+    expect(state().cardFocusRequest).toBe(focusRequest + 1);
   });
 
   // INF-6364's review, the captain's choice: "Come back where you were reading, until you close it".

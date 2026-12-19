@@ -188,7 +188,7 @@ describe("the Claude crewmate's coding session", () => {
 
   it("runs each of the client's commands through the crew shell program, unless the person set their own", async () => {
     // The captain's choice that a Claude crewmate's backgrounded commands are
-    // refused too (docs/axi-commands.md, "Never the crew's"): the app's own
+    // refused too (docs/axi-commands.md, "The crew's programs"): the app's own
     // command folder holds the program the client runs each command through.
     const binDir = resolve(__dirname, "../../../resources/axi-bin");
     const shell = { env: { INFINITARY_AXI_KEY: "/channel/task-1.key" }, path: [binDir] };

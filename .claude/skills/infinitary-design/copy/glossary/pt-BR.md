@@ -120,6 +120,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | level (a model's slot) | nível | "slot" is never said: "Níveis dos modelos", "seu modelo mais barato com nível". |
 | live validation | validação ao vivo | Trying the change for real; kept apart from the checks. |
 | log (a check's kept output) | o log | "Registro" already names the task's record. |
+| log link | link de log | A device's read-only link to the first mate's conversation and the host log, made in Settings, Integrations. |
 | loopback (a computer's own network address) | loopback | Masculine ("o loopback"); the computer's own network address. |
 | machine (avoided) | computador | Also in the voice consent line, where the English says "this machine". |
 | maintainers (of another project, who review a contribution) | mantenedores | |

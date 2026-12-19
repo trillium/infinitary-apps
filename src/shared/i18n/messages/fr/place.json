@@ -13,6 +13,15 @@
   "placeUseOnNoneHere": "Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
   "placeUseOnWait": "En attente : aucun compte utilisable ne peut faire tourner {project}. Ajoutez {project} au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
   "placeUseWhenWait": "En attente : jusqu’à {time}, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAny": "En attente : jusqu’à {time}, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "En attente : jusqu’à {time}, dans {count} jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "many": "En attente : jusqu’à {time}, dans {count} de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "other": "En attente : jusqu’à {time}, dans {count} jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
+  },
+  "placeUseWhenWaitAnyLater": "En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAnyOpen": "En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "one": "En attente : jusqu’à {time}, dans {count} jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
@@ -20,5 +29,14 @@
     "other": "En attente : jusqu’à {time}, dans {count} jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
   },
   "placeUseWhenWaitLater": "En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModels": "En attente : jusqu’à {time}, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "En attente : jusqu’à {time}, dans {count} jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "many": "En attente : jusqu’à {time}, dans {count} de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "other": "En attente : jusqu’à {time}, dans {count} jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
+  },
+  "placeUseWhenWaitModelsLater": "En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModelsOpen": "En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.",
   "placeUseWhenWaitOpen": "En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise."
 }

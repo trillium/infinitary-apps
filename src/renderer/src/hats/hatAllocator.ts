@@ -1,11 +1,21 @@
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
-import { HatStability, Position, Range, type TextEditor, type TokenHat } from "./engine/common";
-import { allocateHats } from "./engine/engine/allocateHats";
+import {
+  HatStability,
+  Range,
+  type TextEditor,
+  type TokenHat,
+} from "../cursorless/lib-common/index";
+import { DisabledTalonSpokenForms } from "../cursorless/lib-engine/disabledComponents/DisabledTalonSpokenForms";
 import {
   TokenGraphemeSplitter,
   UNKNOWN,
-} from "./engine/engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+} from "../cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
+import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
+import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { HatLine, HatScan } from "./hatTargets";
+import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { forgetHighlights, redrawHighlights } from "./windowFlash";
+import { type WindowEditors, WindowIde } from "./windowIde";
 
 /** A word wearing a hat, placed in the window and ready to be taken (docs/hats.md). */
 export type PlacedHat = {
@@ -24,32 +34,34 @@ export type PlacedHat = {
   end: number;
 };
 
-const splitter = new TokenGraphemeSplitter();
-
-/** Cursorless's wordSeparators default, which only the tokenizer reads. */
-const ide = { configuration: { getOwnConfiguration: () => ["_"] } };
+/** The IDE the allocator and the engine share (`windowIde.ts`). */
+export const windowIde = new WindowIde();
+const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
 
 /**
- * Each line's offsets start at a slot that belongs to the line itself, the
- * text node or text box it came from plus where in it the line starts, never
- * to its place among the lines in view. The engine recognises a word's old hat
- * by the word's offsets, so scrolling, or text above changing, must not move
- * them. A text box is keyed by the box, since its measuring mirror is new on
- * every scan, and when its text changes the slots of the lines after the edit
- * follow their lines to their new starts (`carried`).
+ * Each page line's offsets start at a slot that belongs to the line itself,
+ * the text node it came from plus where in it the line starts, never to its
+ * place among the lines in view. The engine recognises a word's old hat by the
+ * word's offsets, so scrolling, or text above changing, must not move them;
+ * when a node's text changes the slots of the lines after the edit follow
+ * their lines to their new starts (`carried`). A text box is its own document
+ * with plain offsets, and its old hats move by its edit (`movedByEdit`).
  */
-const SLOT_SPAN = 2 ** 24;
 type Kept = { text: string; slots: Map<number, number> };
 let kept = new WeakMap<object, Kept>();
 let slots = 0;
 
 export function forgetHats(): void {
   previous = [];
+  latest = null;
   kept = new WeakMap();
   slots = 0;
+  history = [];
+  boxTexts = new Map();
+  forgetHighlights();
 }
 
 /** The slots of an earlier text, moved to where their lines start in the new one. */
@@ -80,9 +92,156 @@ function carried(before: Kept, text: string): Map<number, number> {
   return moved;
 }
 
+/** The text of each box when its hats were last allocated, to find where an edit has since been. */
+let boxTexts = new Map<string, string>();
+
+/**
+ * What changed between two texts of one box: the unchanged start and end, how
+ * much the length moved, and the text now. The end is measured without
+ * stopping at the start, so a word that moved as a whole, as when a new word is
+ * typed before it, is inside the unchanged end even when the two edges overlap.
+ */
+function differenceOf(before: string, now: string) {
+  const shortest = Math.min(before.length, now.length);
+  let prefix = 0;
+  while (prefix < shortest && before[prefix] === now[prefix]) prefix += 1;
+  let suffix = 0;
+  while (suffix < shortest && before[before.length - 1 - suffix] === now[now.length - 1 - suffix])
+    suffix += 1;
+  let places: Set<string> | undefined;
+  return {
+    prefix,
+    suffix,
+    shift: now.length - before.length,
+    beforeLength: before.length,
+    places: () => {
+      places ??= tokenPlaces(now);
+      return places;
+    },
+  };
+}
+
+/** The places the engine's tokenizer finds words in a text, as "start:end". */
+function tokenPlaces(text: string): Set<string> {
+  const places = tokenize(windowIde, text, "plaintext", (match) => {
+    const start = match.index ?? 0;
+    return `${start}:${start + match[0].length}`;
+  });
+  return new Set(places);
+}
+
+/**
+ * Where a hat's word is in the box's text of now, given the text it had when
+ * the hat was placed; null when the edit reached the word or typing joined
+ * onto it ("beta" typed into "betamax" is another word). The word may be
+ * known by the place at the unchanged start or the one at the unchanged end;
+ * the one the engine's own tokenizer finds a word at is the word.
+ */
+function carriedOffsets(
+  offsets: { start: number; end: number },
+  change: ReturnType<typeof differenceOf>,
+): { start: number; end: number } | null {
+  const candidates: { start: number; end: number }[] = [];
+  if (offsets.end <= change.prefix) candidates.push(offsets);
+  if (offsets.start >= change.beforeLength - change.suffix)
+    candidates.push({ start: offsets.start + change.shift, end: offsets.end + change.shift });
+  if (candidates.length === 0) return null;
+  const places = change.places();
+  return candidates.find((at) => places.has(`${at.start}:${at.end}`)) ?? null;
+}
+
+/**
+ * A box's hats moved over what one command wrote in it, one write at a time:
+ * a word the write reached loses its hat, and one between two writes of a
+ * single command, as in a move or a swap, keeps its own.
+ */
+export function hatsPastEdits(
+  hats: readonly TokenHat[],
+  edits: readonly EditLogEntry[],
+): readonly TokenHat[] {
+  return hats.flatMap((hat) => {
+    const editor = hat.token.editor;
+    if (!(editor instanceof BoxEditor)) return [hat];
+    let { start, end } = hat.token.offsets;
+    for (const entry of edits) {
+      if (entry.box !== editor.id) continue;
+      let shift = 0;
+      for (const span of entry.spans) {
+        if (span.start < end && span.end > start) return [];
+        if (span.start === span.end && span.start > start && span.start < end) return [];
+        if (span.end <= start) shift += span.length - (span.end - span.start);
+      }
+      start += shift;
+      end += shift;
+    }
+    return [{ ...hat, token: { ...hat.token, offsets: { start, end } } }];
+  });
+}
+
+/** The old hats of a box whose text changed, moved by the edit; a word the edit reached loses its hat. */
+function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): readonly TokenHat[] {
+  let hats = old;
+  for (const box of boxes) {
+    const before = boxTexts.get(box.id);
+    const now = box.document.text;
+    boxTexts.set(box.id, now);
+    if (before === undefined || before === now) continue;
+    const change = differenceOf(before, now);
+    hats = hats.flatMap((hat) => {
+      if (hat.token.editor.id !== box.id) return [hat];
+      const offsets = carriedOffsets(hat.token.offsets, change);
+      return offsets ? [{ ...hat, token: { ...hat.token, offsets } }] : [];
+    });
+  }
+  return hats;
+}
+
+/** The text of each box now, which a later command carries hats from. */
+export function textsOf(boxes: readonly BoxEditor[]): ReadonlyMap<string, string> {
+  return new Map(boxes.map((box) => [box.id, box.document.text]));
+}
+
+/**
+ * A placement's hats as the window's text reads now: a hat in a message box
+ * moves with the box's text since the placement was drawn, onto the box's
+ * editor of now, and a hat whose word the change reached is dropped. Page hats
+ * stay as they are; their editor refuses a word that moved.
+ */
+export function hatsCarriedToNow(
+  placement: Pick<Placement, "hats" | "texts">,
+  boxes: readonly BoxEditor[],
+): readonly TokenHat[] {
+  const byId = new Map(boxes.map((box) => [box.id, box]));
+  return placement.hats.flatMap((hat) => {
+    const old = hat.token.editor;
+    if (!(old instanceof BoxEditor)) return [hat];
+    const box = byId.get(old.id);
+    const before = placement.texts.get(old.id);
+    if (!box || before === undefined) return [];
+    const offsets = carriedOffsets(hat.token.offsets, differenceOf(before, box.document.text));
+    if (!offsets) return [];
+    const start = box.document.positionAt(offsets.start);
+    const end = box.document.positionAt(offsets.end);
+    const inWord = hat.hatRange.start.character - hat.token.range.start.character;
+    const width = hat.hatRange.end.character - hat.hatRange.start.character;
+    return [
+      {
+        ...hat,
+        token: { ...hat.token, editor: box, offsets, range: new Range(start, end) },
+        hatRange: new Range(
+          start.line,
+          start.character + inWord,
+          start.line,
+          start.character + inWord + width,
+        ),
+      },
+    ];
+  });
+}
+
 function slotFor(line: HatLine, round: Set<object>): number {
-  const owner = line.field ?? line.node;
-  const text = line.field ? line.field.value : line.node.data;
+  const owner = line.node;
+  const text = line.node.data;
   let held = kept.get(owner);
   if (!held) {
     held = { text, slots: new Map() };
@@ -99,57 +258,107 @@ function slotFor(line: HatLine, round: Set<object>): number {
   return slot;
 }
 
-/** The window's lines as the one text editor Cursorless's allocator ranks tokens in. */
-function editorOf(lines: readonly HatLine[], at: { x: number; y: number }): TextEditor {
+type Field = HTMLTextAreaElement | HTMLInputElement;
+const boxEditors = new WeakMap<Field, BoxEditor>();
+
+/**
+ * The window's text as the editors Cursorless's allocator ranks tokens in and
+ * its commands run on: the page's read-only lines as one, and each text box
+ * over its whole value, a message box that holds nothing yet included, so a
+ * command can write into it. A box keeps its editor while its text stays, so a
+ * phrase's later commands read the document the earlier ones edited.
+ */
+function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
   const round = new Set<object>();
-  const starts = lines.map((line) => slotFor(line, round) * SLOT_SPAN);
-  const offsetAt = (position: Position) => (starts[position.line] ?? 0) + position.character;
-  const lineAt = (offset: number) => {
-    const found = starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);
-    return found < 0 ? lines.length - 1 : found;
-  };
-  const positionAt = (offset: number) => {
-    const line = lineAt(offset);
-    return new Position(line, offset - (starts[line] ?? 0));
-  };
-  const getText = (range?: Range) => {
-    if (!range) return lines.map((line) => line.text).join("\n");
-    const out: string[] = [];
-    for (let at = range.start.line; at <= range.end.line; at++) {
-      const text = lines[at]?.text ?? "";
-      out.push(
-        text.slice(
-          at === range.start.line ? range.start.character : 0,
-          at === range.end.line ? range.end.character : text.length,
-        ),
-      );
-    }
-    return out.join("\n");
-  };
-  const nearest = lines.reduce(
-    (best, line, index) => {
-      const distance = (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
-      return distance < best.distance ? { distance, index } : best;
-    },
-    { distance: Number.POSITIVE_INFINITY, index: 0 },
+  const pageLines = lines.filter((line) => !line.field);
+  const starts = pageLines.map((line) => slotFor(line, round) * SLOT_SPAN);
+  const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
+  let nearestLine: HatLine | undefined;
+  for (const line of lines)
+    if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
+  const nearestPage = pageLines.reduce(
+    (best, line, index) =>
+      distanceTo(line) < distanceTo(pageLines[best] as HatLine) ? index : best,
+    0,
   );
-  return {
-    id: "window",
-    document: {
-      languageId: "plaintext",
-      getText,
-      offsetAt,
-      positionAt,
-    },
-    visibleRanges: lines.map(
-      (line, index) =>
-        new Range(
-          new Position(index, line.shown?.from ?? 0),
-          new Position(index, line.shown?.to ?? 0),
-        ),
-    ),
-    selections: [{ active: new Position(nearest.index, 0) }],
-  };
+  const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
+  const byBox = new Map<Field, HatLine[]>();
+  for (const line of lines)
+    if (line.field) byBox.set(line.field, [...(byBox.get(line.field) ?? []), line]);
+  if (typeof document !== "undefined")
+    for (const box of document.querySelectorAll<HTMLTextAreaElement>(
+      "textarea[data-composer-field]",
+    ))
+      if (!byBox.has(box) && box.getClientRects().length > 0) byBox.set(box, []);
+  const boxes = [...byBox].map(([field, scanned]) => {
+    let editor = boxEditors.get(field);
+    if (!editor?.current) {
+      editor = new BoxEditor(field, (event) => windowIde.emitDidChangeTextDocument(event));
+      boxEditors.set(field, editor);
+    }
+    const near = scanned.reduce<HatLine | undefined>(
+      (best, line) => (!best || distanceTo(line) < distanceTo(best) ? line : best),
+      undefined,
+    );
+    editor.place(scanned, near?.base ?? null);
+    return editor;
+  });
+  const nearest: TextEditor | undefined =
+    (nearestLine?.field ? boxes.find((box) => box.field === nearestLine?.field) : page) ??
+    page ??
+    boxes[0];
+  return { page, boxes, nearest: nearest ?? new WindowEditor([], [], 0) };
+}
+
+/** Editors over the lines with no hats, for a command that names text without one. */
+export function editorsOver(
+  lines: readonly HatLine[],
+  at: { x: number; y: number },
+): WindowEditors {
+  const editors = editorsOf(lines, at);
+  goLive(editors);
+  windowIde.setEditors(editors);
+  return editors;
+}
+
+function goLive(editors: WindowEditors): void {
+  editors.page?.goLive();
+  for (const box of editors.boxes) box.goLive();
+}
+
+type Placement = {
+  editors: WindowEditors;
+  hats: readonly TokenHat[];
+  /** Each box's text when the placement was drawn, which its hats' offsets are in. */
+  texts: ReadonlyMap<string, string>;
+};
+
+/** The editors and hats the last allocation made, which a spoken command names (`latestPlacement`). */
+let latest: Placement | null = null;
+/** How long a placement stays after a newer one, for a phrase that began before it was drawn over. */
+const HISTORY_MS = 30_000;
+let history: { at: number; placement: Placement }[] = [];
+
+export function latestPlacement(): Placement | null {
+  return latest;
+}
+
+/** What the overlay had drawn at a moment: the last placement drawn at or before it, null when it had drawn none. */
+export function placementAt(time: number): Placement | null {
+  let found: Placement | null = null;
+  for (const entry of history) if (entry.at <= time) found = entry.placement;
+  return found;
+}
+
+function remember(placement: Placement | null): void {
+  latest = placement;
+  if (!placement) return;
+  const now = Date.now();
+  history.push({ at: now, placement });
+  // The newest placement older than the window stays: nothing has been drawn since.
+  const recent = history.filter((entry) => entry.at >= now - HISTORY_MS);
+  const older = history.filter((entry) => entry.at < now - HISTORY_MS).slice(-1);
+  history = [...older, ...recent];
 }
 
 /**
@@ -163,19 +372,32 @@ export function allocateOver(
 ): readonly TokenHat[] {
   if (lines.length === 0) {
     previous = [];
+    remember(null);
     return previous;
   }
-  const editor = editorOf(lines, at);
+  const editors = editorsOf(lines, at);
+  windowIde.setEditors(editors);
+  // A box that holds text and shows none of it is an editor a command can write in, with no hats.
+  const visible = windowIde.visibleTextEditors.filter(
+    (editor) => !(editor instanceof BoxEditor && editor.hidden),
+  );
   previous = allocateHats({
-    ide,
+    ide: windowIde,
     tokenGraphemeSplitter: splitter,
     enabledHatStyles: hatStyleMap(settings),
     forceTokenHats: undefined,
-    oldTokenHats: previous,
+    oldTokenHats: movedByEdit(previous, editors.boxes),
     hatStability: HatStability.balanced,
-    activeTextEditor: editor,
-    visibleTextEditors: [editor],
+    activeTextEditor: editors.nearest,
+    visibleTextEditors: visible,
   });
+  goLive(editors);
+  remember({
+    editors,
+    hats: previous,
+    texts: new Map(editors.boxes.map((box) => [box.id, box.document.text])),
+  });
+  redrawHighlights();
   return previous;
 }
 
@@ -190,19 +412,24 @@ export function placeHats(
   at: { x: number; y: number },
 ): PlacedHat[] {
   const { lines } = scan;
+  const pageLines = lines.filter((line) => !line.field);
   const hats = allocateOver(lines, settings, at);
   const range = document.createRange();
   const placed: PlacedHat[] = [];
   for (const hat of hats) {
     if (hat.grapheme === UNKNOWN) continue;
-    const line = lines[hat.hatRange.start.line];
+    const editor = hat.token.editor;
+    const line =
+      editor instanceof BoxEditor
+        ? editor.hatLine(hat.hatRange.start.line)
+        : pageLines[hat.hatRange.start.line];
     if (!line) continue;
     range.setStart(line.node, line.base + hat.hatRange.start.character);
     range.setEnd(line.node, line.base + hat.hatRange.end.character);
     const rect = range.getBoundingClientRect();
     const start = line.base + hat.token.range.start.character;
     placed.push({
-      id: `${hat.token.offsets.start}:${hat.token.offsets.end}`,
+      id: `${editor.id}:${hat.token.offsets.start}:${hat.token.offsets.end}`,
       style: hat.hatStyle,
       grapheme: hat.grapheme,
       x: rect.left + rect.width / 2,

@@ -98,3 +98,21 @@ describe("Use when's Activity line", () => {
     });
   });
 });
+
+/** A model's rule save writes its own Activity line from the request, since the answer is the slots view (docs/use-when.md, "On a model"). */
+describe("A model's Use when Activity line", () => {
+  const line = ACTIONS["model-use-when"];
+  const key = "anthropic-claude/claude-opus-5-5";
+  const rule = { when: [{ k: "hours" as const, from: 22, to: 6, days: "every" as const }] };
+
+  it("names the model and says it is used by its rule", () => {
+    const said = line.trailOf?.([key, rule], { slots: [] }, undefined);
+    expect(said).toEqual({ key, rule });
+    expect(line.done?.(said as never)).toBe(`${key} used by its rule`);
+  });
+
+  it("says always when the rule is cleared", () => {
+    const said = line.trailOf?.([key, null], { slots: [] }, undefined);
+    expect(line.done?.(said as never)).toBe(`${key} used always`);
+  });
+});

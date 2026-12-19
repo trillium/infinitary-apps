@@ -10,14 +10,16 @@ import type { TaskBoard } from "@shared/tasks";
 import { useSyncExternalStore } from "react";
 import { railStore } from "../plugins/railStore";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * The window's project focus (docs/project-focus.md), as every surface
  * reads it: the top bar's pill, the Tasks panel and the board through
  * `PanelProps.view`, the stage's dimming, and the project filter each
  * message to the first mate carries. The saved
- * choice is the layout's (`railStore.focusProject`); what holds is that
- * choice while its project still has a pill (`heldFocus`).
+ * choice is the layout's (`railStore.focusProject`), or a web view page's
+ * own (`pageFocus`); what holds is that choice while its project still has
+ * a pill (`heldFocus`).
  *
  * Two facts are the window's own and never saved: whether the pill's row
  * is open, and the project a pointer or the keyboard rests on in it, which
@@ -41,6 +43,54 @@ export type ProjectFocusState = {
   rest: string | null;
 };
 
+/**
+ * A web view page keeps its focus in its browser, for the address it was
+ * served from, and never writes the computer's layout
+ * (docs/project-focus.md, "In the web view"): as the phone's own focus, a
+ * pick in one browser moves neither the Mac's window nor another browser.
+ * A browser that refuses the page storage keeps the pick for this load.
+ * It stands before the module's first `compute()`, which a page reads it in.
+ */
+const PAGE_FOCUS_KEY = "infinitary.webView.projectFocus";
+
+/** The page's pick, read once from its storage; undefined until then. */
+let pageFocusRead: string | null | undefined;
+
+function pageStorage(): Storage | null {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const pageFocus = {
+  read(): string | null {
+    if (pageFocusRead === undefined) {
+      try {
+        pageFocusRead = pageStorage()?.getItem(PAGE_FOCUS_KEY) ?? null;
+      } catch {
+        pageFocusRead = null;
+      }
+    }
+    return pageFocusRead;
+  },
+  write(projectId: string | null): void {
+    pageFocusRead = projectId;
+    try {
+      const storage = pageStorage();
+      if (projectId === null) storage?.removeItem(PAGE_FOCUS_KEY);
+      else storage?.setItem(PAGE_FOCUS_KEY, projectId);
+    } catch {
+      // A full or refused storage still keeps the pick for this load.
+    }
+  },
+};
+
+function savedFocus(): string | null {
+  return isWebViewPage() ? pageFocus.read() : railStore.focusedProject();
+}
+
 let pills: ProjectPills | null = null;
 let projectNames: ReadonlyMap<string, string> = new Map();
 /** Each task's project, by the board as last read; null until it is read. */
@@ -53,7 +103,7 @@ let snapshot: ProjectFocusState = compute();
 const listeners = new Set<() => void>();
 
 function compute(): ProjectFocusState {
-  const saved = railStore.focusedProject();
+  const saved = savedFocus();
   // Before the board is read the saved focus holds, so a restart never
   // paints All projects on the way to the project it was focused on.
   const focus = pills ? heldFocus(saved, pills) : saved;
@@ -109,7 +159,8 @@ export const projectFocus = {
   pick(projectId: string | null): void {
     open = false;
     rest = null;
-    railStore.focusProject(projectId);
+    if (isWebViewPage()) pageFocus.write(projectId);
+    else railStore.focusProject(projectId);
     notify();
   },
   setOpen(next: boolean): void {
@@ -170,3 +221,14 @@ export function messageProjectFilter(): { focusedProjectId?: string; allProjects
 export function focusHoldsBack(card: { taskId?: string }): boolean {
   return holdsBack(card, snapshot.focus, taskProjects);
 }
+
+/**
+ * The board as last read, as the card list groups its rows by it
+ * (`stage/cardListGroups.ts`): a task's project, the same reading
+ * `focusHoldsBack` holds cards back by, and whether it lists a project.
+ * Before the board is read it places no task and lists no project.
+ */
+export const boardPlaces = {
+  projectOf: (taskId: string): string | null => taskProjects?.get(taskId) ?? null,
+  lists: (projectId: string): boolean => projectNames.has(projectId),
+};

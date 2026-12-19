@@ -1,5 +1,10 @@
 import { cardBodyMarkup, escapeHtml } from "@shared/cardBodyMarkup";
 import { cardTypefaceNames } from "@shared/cardPictures";
+import {
+  CANVAS_PHONE_TEXT_WIDTH,
+  type CanvasStamp,
+  canvasStampSchema,
+} from "@shared/plugins/canvas";
 import { SRCDOC_FRAME_CSP } from "@shared/plugins/containment";
 import {
   buildFrameDocument,
@@ -274,8 +279,72 @@ let cardStyle: string | undefined;
 
 /** The design system's stylesheet and the card's measure; a body's own `<style>` rides its markup. */
 export function cardStylesheet(): string {
-  cardStyle ??= `${frameStylesheet()}\n${CARD_MEASURE_STYLE}\n${CARD_CHANGES_STYLE}\n${CARD_INSET_STYLE}\n${AFTER_MERGE_STYLE}\n${REVISION_HIGHLIGHT_STYLE}\n${CARD_MAXIMIZED_STYLE}`;
+  cardStyle ??= `${frameStylesheet()}\n${CARD_MEASURE_STYLE}\n${CARD_CHANGES_STYLE}\n${CARD_INSET_STYLE}\n${AFTER_MERGE_STYLE}\n${REVISION_HIGHLIGHT_STYLE}\n${CARD_MAXIMIZED_STYLE}\n${CARD_CANVAS_STYLE}`;
   return cardStyle;
+}
+
+/**
+ * A body stamped as a canvas (`canvasStamp`): the Mac's layout at the card's
+ * Mac width, panned and pinched by the phone's own web view. The bridge marks
+ * the root `data-inf-canvas` (`phone` or `mac` words) and
+ * `data-inf-canvas-pictures` (`own` or `mac`) and sets the width and zoom.
+ *
+ * The phone's tables scroll sideways inside the body (the frame stylesheet's
+ * touch-device rule); on a canvas the page itself pans, so a table keeps its
+ * own width. A picture at its own size reaches past the Mac's cells, so a
+ * table, a group of pictures and every thumbnail size to their pictures.
+ */
+export const CARD_CANVAS_STYLE = `
+  html[data-inf-canvas] { overflow: auto; touch-action: pan-x pan-y pinch-zoom; }
+  html[data-inf-canvas] body {
+    box-sizing: border-box; width: var(--inf-canvas-width); max-width: none; margin: 0;
+    padding: var(--space-3) var(--space-3) var(--space-5);
+    transform: scale(var(--inf-canvas-zoom, 1)); transform-origin: 0 0;
+  }
+  html[data-inf-canvas] img, html[data-inf-canvas] svg[data-inf-picture] { cursor: default; }
+  html[data-inf-canvas] table { display: table; max-width: none; overflow: visible; }
+  html[data-inf-canvas="phone"] :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6, figcaption, summary) {
+    max-width: ${CANVAS_PHONE_TEXT_WIDTH}px;
+  }
+  html[data-inf-canvas="phone"] .inf-pictures > figcaption { padding-inline-end: 0; }
+  html[data-inf-canvas-pictures="own"] img {
+    max-width: none; max-height: none; width: auto; height: auto; object-fit: fill;
+  }
+  /* A row of pictures with the caption under it: the frame's full-width line break and caption basis
+     would each resolve to the whole row, so the group is a grid of its own. */
+  html[data-inf-canvas-pictures="own"] .inf-pictures {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start;
+    column-gap: var(--space-2); align-items: start;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures:not([data-inf-new])::before { display: none; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > img { grid-row: 1; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > figcaption { grid-row: 2; grid-column: 1; order: 0; }
+  html[data-inf-canvas-pictures="own"] .inf-pictures > img:nth-of-type(n+2) {
+    position: static; clip-path: none; box-sizing: content-box; border: 0; margin: 0 0 var(--space-2);
+    width: auto; height: auto; counter-increment: none;
+  }
+  html[data-inf-canvas-pictures="own"] .inf-pictures::after { display: none; }
+  html[data-inf-canvas-pictures="own"] table { table-layout: auto !important; width: max-content !important; }
+  /* The overview map: an element the bridge draws, fixed over the view in the corner. */
+  [data-inf-canvas-map] {
+    position: fixed; left: 0; top: 0; z-index: 5; transform-origin: 0 0; box-sizing: content-box;
+    background: var(--bg-0); border: 1px solid var(--line-2); border-radius: var(--radius-xs);
+    opacity: 0.9; cursor: pointer; touch-action: none;
+  }
+  [data-inf-canvas-map] .b { fill: var(--line-2); }
+  [data-inf-canvas-map] .p { fill: var(--fg-3); }
+  [data-inf-canvas-map] .v { fill: var(--accent-dim); stroke: var(--accent); stroke-width: 1.5; }
+`;
+
+/**
+ * The stamp a body's canvas copy opens with, before the body so the bridge reads it
+ * as the document is parsed (`FRAME_CANVAS_SCRIPT`). Settings the frame cannot read
+ * are refused here, never sent.
+ */
+export function canvasStamp(stamp: CanvasStamp): string {
+  const settings = canvasStampSchema.parse(stamp);
+  // i18n-exempt: not shown (markup)
+  return `<i hidden data-inf-canvas-stamp="${escapeHtml(JSON.stringify(settings))}"></i>`;
 }
 
 export const REVISION_HIGHLIGHT_STYLE = `

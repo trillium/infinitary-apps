@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { crewSpeedSchema } from "./crewSpeed";
+import { modelRuleStateSchema, modelUseWhenSchema } from "./modelUseWhen";
 import { catalogEntry } from "./providers";
 import { reasoningSchema } from "./reasoning";
 
@@ -210,6 +211,15 @@ export const STARTER_SLOTS: StarterMap = {
     "gpt-6-luna": ["low"],
     "claude-haiku-5-5": ["low"],
   },
+  // OpenCode's no-training free models start at Simple. No allowance
+  // reading ranks them behind measured paid models (docs/opencode-client.md).
+  "opencode-free-models": {
+    "deepseek-v4.1-flash-free": ["low"],
+    "hy4-flash-free": ["low"],
+    "mimo-v2.6-flash-free": ["low"],
+    "subq-savant-1.4-free": ["low"],
+    "muse-ember-1.1-free": ["low"],
+  },
 };
 
 /**
@@ -241,6 +251,15 @@ export const TRACKED_FAMILIES: Readonly<
   "github-copilot": "every",
   // OpenCode Go serves many makers' families too.
   "opencode-go": "every",
+  "opencode-free-models": {
+    ids: [
+      "deepseek-v4.1-flash-free",
+      "hy4-flash-free",
+      "mimo-v2.6-flash-free",
+      "subq-savant-1.4-free",
+      "muse-ember-1.1-free",
+    ],
+  },
   // OpenRouter lists 388 ids from 47 vendors. Its own `~…-latest` aliases
   // already follow each family's newest generation, so the rows are those
   // aliases for the families Infinitary itself serves.
@@ -449,6 +468,9 @@ export const slotModelViewSchema = z.object({
   isNew: z.boolean().optional(),
   /** The computer the model runs on, when it is not this Mac's. */
   place: z.string().min(1).max(64).optional(),
+  /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+  useWhen: modelUseWhenSchema.optional(),
+  useWhenState: modelRuleStateSchema.optional(),
 });
 export type SlotModelView = z.infer<typeof slotModelViewSchema>;
 

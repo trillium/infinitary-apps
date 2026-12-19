@@ -19948,6 +19948,68 @@ ${events}` : prompt;
     confirmed: string().optional(),
     reason: string().optional()
   });
+  const USE_WHEN_MAX_CONDITIONS = 8;
+  const USE_WHEN_MAX_AGENTS = 20;
+  const useWhenDays = ["every", "weekdays", "weekends"];
+  const useWhenConditionSchema = discriminatedUnion("k", [
+    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+    strictObject({
+      k: literal("hours"),
+      from: number().int().min(0).max(23),
+      to: number().int().min(0).max(23),
+      days: _enum(useWhenDays)
+    }),
+    /** More than `pct` percent of the account's longest window left. */
+    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
+    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
+    /** At most `max` agents working on the account at once, on every computer. */
+    strictObject({
+      k: literal("agents"),
+      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
+    }),
+    /** Nobody at the captain's computers for `minutes` minutes. */
+    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
+    /** Only crew work, or only the first mate. */
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
+    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+    strictObject({ k: literal("tool") })
+  ]);
+  const accountUseWhenSchema = strictObject({
+    use: _enum(["rules", "say"]),
+    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
+  });
+  record(string().min(1), accountUseWhenSchema);
+  const stretchBaselineSchema = strictObject({
+    /** When the stretch began, in ms; a later stretch is a new one. */
+    stretch: number(),
+    left: number()
+  });
+  record(string().min(1), stretchBaselineSchema);
+  _enum(["hour", "switched"]);
+  record(string().min(1), number());
+  const useWhenStateSchema = strictObject({
+    ok: boolean(),
+    by: union([useWhenConditionSchema, literal("say")]).optional(),
+    noReading: literal(true).optional(),
+    used: number().optional(),
+    tool: _enum(["unlisted", "silent", "unset"]).optional(),
+    until: number().optional(),
+    agents: number().int().min(0),
+    preferred: boolean()
+  });
+  record(string().min(1), useWhenStateSchema);
+  const MODEL_USE_WHEN_KINDS = ["hours", "agents", "away"];
+  const modelConditionSchema = useWhenConditionSchema.refine(
+    (condition) => MODEL_USE_WHEN_KINDS.includes(condition.k),
+    // i18n-exempt: a refusal for a first mate's tool or a script, not a person's screen.
+    { message: "A model rule reads hours, agents at once and nobody here only" }
+  );
+  const modelUseWhenSchema = strictObject({
+    when: array(modelConditionSchema).max(MODEL_USE_WHEN_KINDS.length)
+  });
+  record(string().min(1), modelUseWhenSchema);
+  const modelRuleStateSchema = useWhenStateSchema;
   const HERE = {
     this: "this computer",
     This: "This computer"
@@ -20016,6 +20078,7 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const OPENCODE_FREE_PROVIDER_ID = "opencode-free-models";
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -20098,7 +20161,7 @@ ${events}` : prompt;
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "opencode"]);
   const CLAUDE_PROVIDER_ID = "anthropic-claude";
   const BEDROCK_PROVIDER_ID = "amazon-bedrock";
   const OPENCODE_GO_PROVIDER_ID = "opencode-go";
@@ -20194,6 +20257,19 @@ ${events}` : prompt;
       // The program's own search tool (INF-10079).
       crewSearch: { tool: "search_web" }
       // i18n-exempt: a tool's own name
+    },
+    {
+      // The person's installed OpenCode, signed out, on free models whose
+      // providers do not train on prompts (docs/opencode-client.md). Crewmates
+      // only. No sign-in, no key, no first-mate seat, no allowance reading.
+      id: OPENCODE_FREE_PROVIDER_ID,
+      name: "OpenCode free models",
+      // i18n-exempt: a product's own name
+      tier: "subscription",
+      backend: "opencode",
+      roles: ["crewmate"],
+      accountMode: "one_active",
+      crewSearch: null
     },
     {
       id: "openrouter",
@@ -20300,7 +20376,10 @@ ${events}` : prompt;
      */
     isNew: boolean().optional(),
     /** The computer the model runs on, when it is not this Mac's. */
-    place: string().min(1).max(64).optional()
+    place: string().min(1).max(64).optional(),
+    /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+    useWhen: modelUseWhenSchema.optional(),
+    useWhenState: modelRuleStateSchema.optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */
@@ -22169,6 +22248,12 @@ ${events}` : prompt;
        */
       homeResets: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Your words act like your
+       * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      wordsActs: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -23310,57 +23395,6 @@ ${events}` : prompt;
     if (useOn === void 0) return true;
     return projectId !== null && useOn.includes(projectId);
   }
-  const USE_WHEN_MAX_CONDITIONS = 8;
-  const USE_WHEN_MAX_AGENTS = 20;
-  const useWhenDays = ["every", "weekdays", "weekends"];
-  const useWhenConditionSchema = discriminatedUnion("k", [
-    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
-    strictObject({
-      k: literal("hours"),
-      from: number().int().min(0).max(23),
-      to: number().int().min(0).max(23),
-      days: _enum(useWhenDays)
-    }),
-    /** More than `pct` percent of the account's longest window left. */
-    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
-    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
-    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
-    /** At most `max` agents working on the account at once, on every computer. */
-    strictObject({
-      k: literal("agents"),
-      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
-    }),
-    /** Nobody at the captain's computers for `minutes` minutes. */
-    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
-    /** Only crew work, or only the first mate. */
-    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
-    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
-    strictObject({ k: literal("tool") })
-  ]);
-  const accountUseWhenSchema = strictObject({
-    use: _enum(["rules", "say"]),
-    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
-  });
-  record(string().min(1), accountUseWhenSchema);
-  const stretchBaselineSchema = strictObject({
-    /** When the stretch began, in ms; a later stretch is a new one. */
-    stretch: number(),
-    left: number()
-  });
-  record(string().min(1), stretchBaselineSchema);
-  _enum(["hour", "switched"]);
-  record(string().min(1), number());
-  const useWhenStateSchema = strictObject({
-    ok: boolean(),
-    by: union([useWhenConditionSchema, literal("say")]).optional(),
-    noReading: literal(true).optional(),
-    used: number().optional(),
-    tool: _enum(["unlisted", "silent", "unset"]).optional(),
-    until: number().optional(),
-    agents: number().int().min(0),
-    preferred: boolean()
-  });
-  record(string().min(1), useWhenStateSchema);
   const CUT_OFF_CLASSES = ["signed_out", "no_headroom", "refused"];
   const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"];
   const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"];
@@ -23529,14 +23563,21 @@ ${events}` : prompt;
       credits: literal(true).optional()
     }).optional(),
     /**
-     * The models of this account held on a spent usage-credits allowance
-     * while it serves its others (docs/quota.md, "A hold on one model"):
+     * The models of this account held on spent usage credits or a spent free
+     * limit (`freeLimit`) while it serves its others (docs/quota.md, "A hold on one model"):
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
      * Absent when none stands.
      */
-    modelHolds: array(object({ model: string(), since: number(), resetsAt: number() })).optional()
+    modelHolds: array(
+      object({
+        model: string(),
+        since: number(),
+        resetsAt: number(),
+        freeLimit: literal(true).optional()
+      })
+    ).optional()
   });
   function asksOwnFolderSignIn(account) {
     return asksOwnFolderSignInOn({
@@ -25305,8 +25346,10 @@ ${events}` : prompt;
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
     resetsAt: number().optional(),
-    /** The model held for usage credits while the plan has room (`docs/quota.md`, "A hold on one model"). */
+    /** The one model held while the account's others serve (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional(),
     /**
      * Where the account is, for a task on a computer that runs work, which
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
@@ -25449,8 +25492,10 @@ ${events}` : prompt;
   const cutOffSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
-    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
-    model: string().min(1).optional()
+    /** The one model the refusal holds, where the account's other models serve (`docs/quota.md`, "A hold on one model"). */
+    model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional()
   });
   const taskStatusSchema = _enum(["completed", "cancelled", "failed"]);
   const feedRunSchema = object({ id: string(), withdrawn: boolean().optional() });

@@ -489,6 +489,8 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
 
 - The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
 - A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
+- A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").
+  The phone lists no connected services and no program's mark, so the ticks stay in the desktop window.
 - A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`, design skill Button, "A program's press") on whichever card shows it, marks it selected for accessibility, and keeps the card's other buttons off until the press ends or the card leaves.
 - The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, and has a press take the card off Home (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
 

@@ -380,6 +380,7 @@ A repository's Decision cards value is the nullable `repos.decision_cards` colum
 A task's own value is an optional `decisionCards` in its shape's live policies, so no migration adds it, and a task saved before it follows its repository.
 A value a newer build saved that this build does not know reads Ask me (`decisionCardsOf`), so an older reader never chooses on a card the newer setting would leave alone.
 An older build ignores the column and the field and asks the captain on every card.
+A press the first mate made on the captain's typed words adds an optional `fromWords` (where the words were cited, the ask and the screen) to the `action` observation; an older build reads that observation as unreadable, because its schema is strict, so the past card reads as ended with no choice there; nothing is rewritten.
 The app's automatic choice saves its card's resolution as `host:<action>` and adds an optional `automatic` to its `action` observation; an older build reads that resolution as an agent's close, as it reads `script:<action>`, and that observation as unreadable, because its schema is strict, so the past card reads as ended with no choice there; nothing is rewritten.
 The format revision therefore stays at 1.
 
@@ -473,11 +474,11 @@ An older build refuses the profile on its migration history ("Before services st
 
 ## Use when
 
-Use when (`docs/use-when.md`) adds three settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key) and `account-use-when-stretch` (the percent left a share condition counts from, by account key).
+Use when (`docs/use-when.md`) adds four settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key), `account-use-when-stretch` (the percent left a share condition counts from, by account key) and `model-use-when` (each model's rule by `provider/id`).
 The Recommendation tool adds one more settings row, `recommendation-tool` (none, an address or a command path); a build that does not know it ignores the row, and a saved Use when rule with the condition `{ "k": "tool" }` fails to parse there, so that one account's rule reads as By the rules with no condition (`SettingsStore.accountUseWhen` leaves out an entry that does not parse).
 `SettingsStore` is the only writer.
 An account with no row is By the rules with no condition, and a Prefer with no end holds until switched back, as every account and preference saved before.
-A rule an older build cannot read is left out, never the others; an older build ignores all three rows and serves every account as before.
+A rule an older build cannot read is left out, never the others; an older build ignores all four rows and serves every account as before.
 
 ## A task's conversations
 
@@ -509,6 +510,22 @@ The appearance it hands a view carries `cardView` only for a view whose hello li
 
 Showing the views side by side on wide windows (`docs/renderer.md`, "Side-by-side views") is the `side-by-side-views` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and shows one view.
 The appearance it hands a view carries `sideBySideViews` only for a view whose hello lists the `side-by-side-views` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## New cards from the new count
+
+Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
+The appearance it hands a view carries `newOpensCards` only for a view whose hello lists the `new-opens-cards` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## A choice leaving at once
+
+A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
+The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
+## What's in this build
+
+Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
+The appearance it hands a view carries `buildContents` only for a view whose hello lists the `build-contents` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A build's name is no saved format: profiles are told apart by their migration and format counts and builds by their commit, so a build named by its time opens what one named `-fork.N` saved, and that one opens it again.
 
 ## Task keys
 
@@ -1133,6 +1150,39 @@ This build reads a file that build wrote, with no `clientAbilities`, as a client
 Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
 The format revision therefore stays at 1.
 
+## A connected program's newer consents
+
+A connected program's service in `connector/connector.json` may hold consents earlier builds do not know, `standing`, `app`, `secrets` and `connector`, and the later `spend`, `account`, `install` and `stop` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
+An earlier build drops a consent it does not know from `grants` as it reads the file, so the program holds only the older ones there.
+It reads every entry of `picks` as it stands and cannot draw Settings, Integrations with a press for a consent it has no words for, so such a press is kept under `everyButtonPicks`, a field it ignores.
+Once an earlier build writes the file, the ticks it does not know and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+A build that knows `app` but none of `spend`, `account`, `install` and `stop` opened those choices on `app`; this build opens each on its own consent, so a service ticked only for `app` there presses fewer buttons here until the person ticks the rest.
+This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
+## A connected program's press card
+
+A service in `connector/connector.json` may carry `everything`, the person's Allow everything, `noAsk`, the person's switch turning the press card off, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
+An earlier build drops these fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
+A press card the person left up reads to an earlier build as a card with host operations whose prefixed argument names no service there: a press on it closes the card as answered and changes nothing, so the program stays as it was and asks again on its next refused press only in a build that knows the card.
+This build reads a file with none of these fields as one where the program holds its ticks and no press is asked about.
+The format revision therefore stays at 1.
+
+## A connected program's zoom switch
+
+`connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
+An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A grant written into the connector's file
+
+This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").
+An earlier build reads the file only as it starts, and its next write replaces an edit made while it ran, so there an edit lasts only when it is made with the app closed.
+An entry may leave out every field but `name` and `state`, as earlier builds read it too, and the file's shape does not change.
+Whenever this build finds the file unreadable, at start or while it runs, it leaves a copy at `connector/connector.json.unreadable`, which no build reads; an earlier build leaves none.
+The format revision therefore stays at 1.
+
 ## Simple work only
 
 A model kept to simple work (`docs/routing.md`, "Slots") is saved in an optional `simpleOnly` list of provider/id keys beside `assignments` in the `model-slots` settings row, which every earlier build reads with a schema that drops fields it does not know.
@@ -1140,3 +1190,16 @@ The same write also narrows what an earlier build reads: a placed model's `assig
 Once an earlier build next writes the record, `simpleOnly` is gone and the model stays at Simple until the person places it elsewhere.
 This build reads a record with no `simpleOnly` as no model kept to simple work, and one an earlier build wrote as models at the levels they hold.
 The format revision stays at 1 and no database migration runs, so the build that was running before this one still opens the data after this one has run.
+
+## OpenCode's free models
+
+Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+No secret is stored, and the registry stays version 1.
+A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
+A model held on a spent free limit adds an optional `freeLimit` to the row's model hold and to the failed turn's `cutOff`.
+An older build holds the model until the same reset and calls it spent usage credits.
+A placed conversation's backend may be `opencode` only when both sides list the change `opencode-free-models`; an older side never receives that value.
+An older build that opens the registry keeps the row as written, since its reader takes any provider id.
+It reads an id it does not know as a Pi provider, and lists no model for it, so no turn routes onto the account.
+A task's saved conversation there starts with `opencode:`, which an older build resumes on no backend, so the task starts a new conversation on the model it is then given.
+The format revision therefore stays at 1.

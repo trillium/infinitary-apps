@@ -2595,6 +2595,24 @@
       <string>%1$ld trabajando</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld día, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+      <key>many</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld de días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+      <key>other</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld días, ninguna cuenta ni modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2611,6 +2629,24 @@
       <string>Esperando: hasta %2$@, dentro de %1$ld de días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
       <key>other</key>
       <string>Esperando: hasta %2$@, dentro de %1$ld días, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+      <key>many</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld de días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
+      <key>other</key>
+      <string>Esperando: hasta %2$@, dentro de %1$ld días, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -3457,6 +3493,22 @@
       <string>Cada vez que llegan eventos nuevos. Infinitary revisa cada %1$ld de minutos.</string>
       <key>other</key>
       <string>Cada vez que llegan eventos nuevos. Infinitary revisa cada %1$ld minutos.</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

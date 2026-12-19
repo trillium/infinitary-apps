@@ -1178,7 +1178,7 @@ class PhoneSession(
         val HELLO_CHANGES = listOf(
             PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
-            PhoneContract.planStepsInBody,
+            PhoneContract.planStepsInBody, PhoneContract.cardPages,
         )
 
         /** Plain words to the first mate, the one change a computer that hears them takes from a phone reading only. */

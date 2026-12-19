@@ -178,7 +178,7 @@ export type TaskTools = {
    * The inbox's door (docs/integrations.md, "The inbox"): only the
    * captain's own command reaches it (`person`), never a task's.
    */
-  inbox?: InboxDoor;
+  inbox?: InboxDoor | AsyncInboxDoor;
   /**
    * What `infinitary-axi` asks as the captain (`CommandDoor`,
    * docs/axi-commands.md, "Infinitary from your terminal"): only a request
@@ -193,6 +193,16 @@ export type TaskTools = {
   /** Optional read-only state provider for each bare app-tool command's home view. */
   appHome?: (command: string) => Record<string, unknown> | Promise<Record<string, unknown>>;
 };
+
+/**
+ * The inbox's door where the inbox is on another computer: a window whose
+ * first mate runs elsewhere asks it over its connection.
+ */
+export type AsyncInboxDoor = {
+  [Op in "note" | "receipts"]: (
+    ...input: Parameters<InboxDoor[Op]>
+  ) => Promise<ReturnType<InboxDoor[Op]>>;
+} & Pick<InboxDoor, "oldNameRan">;
 
 /** A captain's ask the contract refuses as it is written: the command exits 2. */
 export class CaptainInvalid extends Error {}
@@ -233,8 +243,8 @@ export type AxiChannelOptions = {
   answering?: (shell: string) => void;
   /**
    * Where a crewmate's shell that names itself is kept
-   * (`CREW_SHELL_PROGRAM`), so the command door refuses what it leaves
-   * running until its task closes. Without it, nothing is kept.
+   * (`CREW_SHELL_PROGRAM`), so the command door counts what it leaves
+   * running as the crew's until its task closes. Without it, nothing is kept.
    */
   shellGroups?: Pick<ShellGroups, "add">;
   /** On Windows, the Git Bash the task commands' `.cmd` launchers run in (tests); absent asks `windowsBash`. */
@@ -514,12 +524,10 @@ export class AxiChannel {
    * One request of the captain's own command, `infinitary-axi` or its old
    * name, which the connection's local door admitted by its key
    * (docs/axi-commands.md, "Infinitary from your terminal"). It reaches the
-   * tools it is given and no task's. A request that also carries a task's
-   * key came from a crewmate's shell and is refused: the command is the
-   * captain's, never the crew's. The door refuses one from a program the
-   * app started before it gets here (`CommandDoor`), as the refusal it
-   * passes. No shell's limit applies: the captain's program waits for its
-   * answer.
+   * tools it is given and no task's. The door decides who asked before it
+   * gets here (`CommandDoor`): the crew's programs get the crew's reach or
+   * the refusal it passes (docs/axi-commands.md, "The crew's programs"). No
+   * shell's limit applies: the captain's program waits for its answer.
    */
   async person(
     request: IncomingMessage,
@@ -533,11 +541,6 @@ export class AxiChannel {
     if (this.closed) {
       request.resume();
       answer(failed("Infinitary is quitting.", "NO_CHANNEL"));
-      return;
-    }
-    if (request.headers[KEY_HEADER] !== undefined) {
-      request.resume();
-      answer(failed(`${INFINITARY_COMMAND} is for you, never for the crew.`, "REFUSED"));
       return;
     }
     const body = await this.readBody(request);
@@ -1317,7 +1320,7 @@ export class AxiChannel {
         case "inbox.note": {
           const { text, requestId, source } = (message.input ?? {}) as InboxOpInput["inbox.note"];
           return {
-            data: inbox.note({
+            data: await inbox.note({
               text: String(text ?? ""),
               ...(typeof requestId === "string" ? { requestId } : {}),
               ...(typeof source === "string" ? { source } : {}),
@@ -1326,7 +1329,7 @@ export class AxiChannel {
         }
         case "inbox.receipts": {
           const { after } = (message.input ?? {}) as InboxOpInput["inbox.receipts"];
-          return { data: inbox.receipts(Number.isInteger(after) ? after : 0) };
+          return { data: await inbox.receipts(Number.isInteger(after) ? after : 0) };
         }
         default:
           return { text: "That is not an inbox operation.", refused: "invalid" };

@@ -177,6 +177,17 @@ export async function connectWebBridge(token: string, log?: ClientLog): Promise<
   }
 
   follow(socket);
+  // Said at most once a second, so the host knows which page was used last.
+  let toldAt = 0;
+  const active = () => {
+    const now = Date.now();
+    if (now - toldAt < 1000 || socket.readyState !== WebSocket.OPEN) return;
+    toldAt = now;
+    socket.send(JSON.stringify({ kind: "active" }));
+  };
+  for (const event of ["keydown", "pointerdown", "focus"] as const)
+    window.addEventListener(event, active, { capture: true, passive: true });
+  active();
   log?.attach((page, entries) => {
     if (socket.readyState === WebSocket.OPEN)
       socket.send(JSON.stringify({ kind: "log", page, entries }));

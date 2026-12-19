@@ -2019,6 +2019,20 @@
       <string>%1$ld 个工作中</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>等待中：在 %1$ld天后的%2$@ 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2031,6 +2045,20 @@
       <string>ld</string>
       <key>other</key>
       <string>等待中：在 %1$ld天后的%2$@ 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>等待中：在 %1$ld天后的%2$@ 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -2689,6 +2717,22 @@
       <string>ld</string>
       <key>other</key>
       <string>每次有新事件到达时。Infinitary 每 %1$ld 分钟查看一次。</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

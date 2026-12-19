@@ -13,11 +13,27 @@
   "placeUseOnNoneHere": "Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.",
   "placeUseOnWait": "Wartet: Kein Konto, das sie nutzen könnte, darf {project} ausführen. Füge {project} unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.",
   "placeUseWhenWait": "Wartet: Bis {time} darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitAny": "Wartet: Bis {time} darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "Wartet: Bis {time}, in {count} Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+    "other": "Wartet: Bis {time}, in {count} Tagen darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst."
+  },
+  "placeUseWhenWaitAnyLater": "Wartet: Bis zu einem späteren Tag darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitAnyOpen": "Wartet: Derzeit darf kein Konto und kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.",
   "placeUseWhenWaitDays": {
     "plural": "count",
     "one": "Wartet: Bis {time}, in {count} Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
     "other": "Wartet: Bis {time}, in {count} Tagen darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst."
   },
   "placeUseWhenWaitLater": "Wartet: Bis zu einem späteren Tag darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitModels": "Wartet: Bis {time} darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "Wartet: Bis {time}, in {count} Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+    "other": "Wartet: Bis {time}, in {count} Tagen darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst."
+  },
+  "placeUseWhenWaitModelsLater": "Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.",
+  "placeUseWhenWaitModelsOpen": "Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.",
   "placeUseWhenWaitOpen": "Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf."
 }

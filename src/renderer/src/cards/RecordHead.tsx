@@ -9,6 +9,7 @@ import { type ReactNode, useRef, useState } from "react";
 import { useDrawnTaskKey } from "../app/taskKeyNames";
 import { Age, useMinute } from "../design/core/TaskFacts";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
+import { personsClick } from "../hats/doorPress";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { KeyedText, useKeyRest } from "./TaskKey";
 import "./recordHead.css";
@@ -306,7 +307,7 @@ function PartRow({ part }: { part: TaskView }) {
           restOn(null);
         }}
         onClick={(event) => {
-          if (!event.nativeEvent.isTrusted) return;
+          if (!personsClick(event.nativeEvent)) return;
           restOn(null);
           void openTaskFromKey(part).catch(() => {});
         }}

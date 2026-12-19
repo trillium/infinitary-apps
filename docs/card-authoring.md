@@ -77,6 +77,7 @@ An `emit_card` action is `{ id, label }` plus optional flags (`cardActionSchema`
 - `effect` says what the host does on the click (captain ruling D2).
   The host dispatches on the effect and on nothing else - an action id is a name, and no id has semantics of its own.
   An action with no effect is a reply: the click returns to its author as the user's choice.
+- A declared action is pressed by the captain's click, or by the first mate on the captain's cited typed words (`card-press`, `primitives/app-actions.md` "Your words"): the same button, effect and consents, with a readback first for a `danger` button or a discard, and no press of a button that needs the card's own typed fields or an administrator's password.
 - `danger: true` renders the destructive variant.
   A `settle discard` is always danger; danger outranks the default's primary.
 
@@ -515,6 +516,23 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   The part calls `inf.expand` again as it moves; the host keeps the last state.
   Close, Escape on the surface, or an Escape the copy did not use closes it; the host sends the card's frame `expanded` with that state, which the bridge hands the part as an `inf-expanded` event, and focus returns to the frame, where the part's Full screen button takes it.
   A card off the stage, a record and a phone that offers none answer false.
+- **A card as a canvas.**
+  The frame's side of a canvas reads a stamp a host puts before a copy of the body, `<i hidden data-inf-canvas-stamp>` (`canvasStamp`, `src/renderer/src/cards/prototypeSrcdoc.ts`), the stamp's settings typed by `canvasStampSchema` (`src/shared/plugins/canvas.ts`): `width`, the card's Mac width in points (`CARD_SIZES`: 560 regular, 800 wide, 1,040 full), `text`, `pictures`, `map`, `start`, `hosted` and where it opens, `at`, the nth picture of the body's picture list or the nth block.
+  The bridge marks the root and the card stylesheet (`CARD_CANVAS_STYLE`) lays the body out at that width, whatever the window's: `text` `phone` wraps words at 340 points, `mac` keeps the Mac's 66-character measure; `pictures` `own` draws each picture one pixel to one point and lifts the frame's 360-point cap, with a table or a group of pictures as wide as its pictures, `mac` keeps the Mac's layout.
+  The body is the page and the phone's own web view pans and pinches it, so the bridge adds no camera of its own.
+  A frame is a child of that web view and cannot see its pinch, so a host stamps `hosted`: it grows the frame to the whole page (the `width` and `height` of `canvas-view`), pans and pinches it with the web view's scroll view from the whole width to four times, and tells the frame what is in view (`canvas-visible`: `left`, `top`, `width`, `height` in the frame's points and the web view's `scale`).
+  The frame posts the page's size in `canvas-view` as soon as it changes, always before the `canvas-scroll` that follows, so the host has a page to scroll.
+  The frame then moves nothing itself: the map's box, the nearest block, the start and the keys read that rectangle, and a jump, a start, a pan or a zoom asks the host to move the view (`canvas-scroll`).
+  Unhosted, the frame scrolls itself and reads its own scroll and visual viewport.
+  A body with no stamp is laid out as it always was.
+  A press on a picture in a canvas opens nothing, and its pictures take no Tab stop of their own, since the picture viewer shows one picture at a time and the canvas is the whole card.
+  `map` on draws a map in the corner (`FRAME_CANVAS_SCRIPT`, `src/shared/plugins/frameCanvasScript.ts`): a block for each picture and line of words, and a box for what is in view, read from the rectangle the host reports (the frame's own visual viewport when unhosted) so a pinch moves it; a press or drag on it jumps the view there and takes no press of the page's own.
+  `start` `reading` opens at reading size with the picture 56 points under the top and 16 from the left; `fit` opens with the whole width of the page in view.
+  The keys, heard on the document unless focus is in a field or a command key is held: the arrows pan 48 points and Shift with them 240, `+` and `-` zoom by a quarter about the middle of the view (a tenth to four times the Mac's layout), `0` returns to the Mac's size, `F` fits the width, and an Escape nothing used leaves the body for its card ("Cards and frames").
+  The page's zoom is the body's own scale, which the web view's pinch multiplies, so the keys work the same on a tablet with a keyboard.
+  Once the view stops moving the bridge posts `canvas-view` with the place of the nearest block among the body's blocks (`h1` to `h6`, `p`, lists, tables, `pre`, `blockquote`, `details`, `figure`, `img` and `svg`, in reading order); a host that closes the canvas asks the card's frame where that block is (`canvas-block`, answered by `canvas-block-at`) so the card scrolls to the same place.
+  The canvas is for the iPhone, iPad and Android apps alone, which the captain chose for it, and the Mac opens none.
+  This is the frame's side only: no host opens a canvas yet, and the phones' card host adds the opening, the frame's growth and the scrolling that answer `canvas-visible` and `canvas-scroll`, the hand-back and the exception to the phones-add-nothing principle in `docs/principles.md` when a phone first opens one.
 - **Demo recordings.**
   A crewmate may attach a demo to any card - an answer, plan, decision or note, not only a merge card - when behavior over time makes the answer clearer; use a still figure when motion adds nothing.
   A demo shows behavior a still cannot - a drag, a keyboard journey, motion, progress, recovery from an error: `<figure data-inf-demo="<path to the recording>">` holding exactly one `<img>`, its poster (a frame of the recording, the same shape), and a `<figcaption>` naming the action and its result.
@@ -1158,6 +1176,7 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   While the captain types in one of the preview's own text fields, a live setting waits like a typed question, and any words typed there after it arrived drop it, even where the preview stages them only later.
   A preview that staged a setting with no `apply`, or whose `apply` refuses or fails on it, keeps what it shows and sends (`src/shared/plugins/frameFormScript.ts`).
   Another window's words wait the same way while this window's field holds focus in a focused window, and whatever waits goes when the card leaves the window.
+  A card off the stack only while its choice is on its way has not left: its draft here stays, so a refused choice brings it back with what was not yet sent still to go (`docs/card-threads.md`, "A choice leaves at once").
 - A window whose home lacks the `card-drafts` change keeps its picks and words to itself, as before.
 - The phone follows the same rules, keeping what it changed out of reach in memory only (`docs/ios.md`, "Unsent picks on the phone").
 

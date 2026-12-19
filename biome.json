@@ -16,7 +16,7 @@
       "!.claude",
       "!.lavish",
       "!src/core/runbooks/parts/map.js",
-      "!src/renderer/src/hats/engine",
+      "!src/renderer/src/cursorless",
       "!src/core/runbooks/parts/map.*.js",
       "!src/shared/glimmervoidLayout/vendor"
     ]
@@ -421,6 +421,8 @@
         "!src/core/core.settings.test.ts",
         "!src/core/core.settings.trail.test.ts",
         "!src/core/core.settingsParity.test.ts",
+        "!src/core/core.wordsAuthority.test.ts",
+        "!src/core/core.cardPress.test.ts",
         "!src/core/core.wiring.test.ts",
         "!src/core/core.feedback.test.ts",
         "!src/core/forge/providers/plainGit.test.ts",
@@ -632,6 +634,8 @@
         "!src/core/axi/secretAskStatus.test.ts",
         "!src/core/axi/secretsStorageList.test.ts",
         "!src/core/axi/captainCommands.test.ts",
+        "!src/main/windowDoor.integration.test.ts",
+        "!src/core/helper/conversations.shellGroups.integration.test.ts",
         "!src/core/axi/connectorLauncher.test.ts",
         "!src/core/integrations/providers/inbox.test.ts",
         "!src/core/secrets/protected.test.ts",
@@ -646,6 +650,7 @@
         "!src/core/workspace/projectTags.integration.test.ts",
         "!src/core/workspace/commitName.test.ts",
         "!src/core/workspace/gitWorktreeCommands.test.ts",
+        "!src/core/workspace/taskBranches.test.ts",
         "!src/core/knowledge/knowledgeSources.integration.test.ts",
         "!src/core/workspace/changeLines.test.ts",
         "!src/core/workspace/workspaceService.test.ts",
@@ -709,6 +714,8 @@
         "!tests/apt-next-mirror.test.ts",
         "!tests/rebuild.test.ts",
         "!tests/app-switch.test.ts",
+        "!tests/fleet-upgrade.test.ts",
+        "!tests/app-hotfix.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",
         "!tests/package-check-attempts.test.ts",
@@ -817,7 +824,8 @@
         "!tests/intake-scripts.test.ts",
         "!tests/intake-replay-set.test.ts",
         "!tests/intake-owed-items.test.ts",
-        "!tests/tall-diagram-frames.test.ts"
+        "!tests/tall-diagram-frames.test.ts",
+        "!tests/client-answer-enter.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

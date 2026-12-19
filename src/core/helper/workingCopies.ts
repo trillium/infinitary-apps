@@ -35,6 +35,7 @@ import {
   inheritWorktreeRemotes,
   renamedFrom,
   unpushedPast,
+  withWorktreeFiles,
 } from "../workspace/git";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
@@ -393,15 +394,28 @@ export class WorkingCopies {
   private async forgetSavedNames(repoDir: string): Promise<void> {
     const within = relative(await realpath(this.reposDir), await realpath(repoDir));
     if (!within || within.startsWith("..") || isAbsolute(within)) return;
-    const saved = await git(repoDir, [
-      "config",
-      "--local",
-      "--name-only",
-      "--get-regexp",
-      "^(user|author|committer)\\.(name|email)$",
-    ]).catch(() => "");
-    for (const key of new Set(saved.split("\n").filter(Boolean)))
-      await git(repoDir, ["config", "--local", "--unset-all", key]);
+    const saved = async () =>
+      new Set(
+        (
+          await git(repoDir, [
+            "config",
+            "--local",
+            "--name-only",
+            "--get-regexp",
+            "^(user|author|committer)\\.(name|email)$",
+          ]).catch(() => "")
+        )
+          .split("\n")
+          .filter(Boolean),
+      );
+    if (!(await saved()).size) return;
+    // Another task of this clone may be starting beside this one, marking its
+    // branch or dropping these same names first, so the names are read again
+    // in this turn: an unset of a name already gone fails.
+    await withWorktreeFiles(repoDir, async () => {
+      for (const key of await saved())
+        await git(repoDir, ["config", "--local", "--unset-all", key]);
+    });
   }
 
   /**

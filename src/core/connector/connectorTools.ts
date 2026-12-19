@@ -1,44 +1,84 @@
 import { randomUUID } from "node:crypto";
 import { ANYTHING_ELSE_ANSWER, CARD_WRITTEN_MAX, type CardAnswer } from "@shared/cardAnswers";
 import type { QuestionReading } from "@shared/cardQuestions";
-import type { CardAction, PastCard } from "@shared/cards";
+import {
+  CARD_SEARCH_LIMIT_MAX,
+  type CardSearchAnswer,
+  type CardSearchRequest,
+  type CardsListOptions,
+} from "@shared/cardSearch";
+import type { CardAction, PastCard, ShellEffect } from "@shared/cards";
 import { taskChannels } from "@shared/channels/tasks";
 import {
+  ALLOWED_NAMES,
   type ChatTagKind,
   CLIENT_TOOLS,
+  CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorGrantChange,
   type ConsentKind,
+  connectorNameSchema,
 } from "@shared/connector";
+import type { InvokeResponse } from "@shared/ipc";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
+import {
+  WINDOW_PRESS_COMMANDS,
+  WINDOW_SIZE_COMMANDS,
+  type WindowCommands,
+  type WindowRunResult,
+} from "@shared/windowRun";
 import { z } from "zod";
 import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { Screens } from "../devices/screens";
-import { ConnectorGrantRefused, isWindowOnlyButton } from "./grants";
+import type { CardHolds, Hold } from "./cardGate";
+import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
+import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import {
+  noScreenOn,
+  onMachine,
+  SCREENS_DESCRIPTION,
+  type ScreensAsked,
+  screensArguments,
+} from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
+import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 23 tools a connected service calls (docs/connector.md, "The tools").
+ * The 28 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service, and each is in one of
- * six abilities the captain ticked on the connect card.
+ * (`ConnectorHost.dispatch`), marked From the service. 26 are each in one of
+ * seven abilities the captain ticked on the connect card, and two are an
+ * admin's, served on the `connector` consent alone.
  */
 
 export type ConnectorHost = {
-  /** One request of the published contract, as the captain's command asks it. Bound once the core is up. */
-  dispatch: (channel: string, args: unknown[]) => Promise<unknown>;
+  /**
+   * One request of the published contract, as the captain's command asks it,
+   * or with `window` as the captain asks that computer's window. Bound once the core is up.
+   */
+  dispatch: (channel: string, args: unknown[], window?: ConnectorWindow) => Promise<unknown>;
+  /** The buttons of an open card the asking service cannot press, read by the press's own gate (`cardHolds`). */
+  holds: (card: string) => CardHolds;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
+  /**
+   * Hands what a press opens to Infinitary's window on this computer, or with
+   * null asks whether one is there (`openHere` in `../windowRunChannels.ts`).
+   */
+  opens: (effect: ShellEffect | null) => Promise<WindowRunResult>;
   /** Waits `ms` milliseconds; a press waits `PRESS_SHOWN_MS` this way while the screens draw it. */
   wait?: (ms: number) => Promise<void>;
   now?: () => number;
+  /** This computer, the first mate's: the name every place shows and its own; absent, `zoom` names no window here. */
+  home?: () => { name: string; ownName?: string };
 };
 
 export class ToolRefused extends Error {}
@@ -58,7 +98,7 @@ export class ToolConflict extends ToolRefused {
   }
 }
 
-type Card = {
+export type Card = {
   id: string;
   title: string;
   body: string;
@@ -75,12 +115,19 @@ type Card = {
     default?: boolean;
     danger?: boolean;
     until?: unknown;
-    effect?: { kind: string };
+    effect?: CardAction["effect"];
   }[];
 };
 
 /** What the program the tools list is for may do, as the captain allowed it. */
-type Allowed = { abilities: readonly ConnectorAbility[]; grants: readonly ConsentKind[] };
+type Allowed = {
+  abilities: readonly ConnectorAbility[];
+  grants: readonly ConsentKind[];
+  /** A program limited to one project holds no consent until the limit is lifted. */
+  limited: boolean;
+  /** False when the captain turned the press card off, so a refusal promises none. */
+  asks?: boolean;
+};
 
 /** A task as the board, the key index and the closed history answer it. */
 type TaskRow = Pick<
@@ -141,7 +188,6 @@ const channelName = z.string().regex(/^[A-Za-z0-9._:-]{1,64}$/);
 
 type Tool = {
   name: string;
-  ability: ConnectorAbility;
   /** Words that depend on what this program was allowed take it; the rest are the same for every program. */
   description: string | ((allowed: Allowed) => string);
   input: z.ZodType;
@@ -152,7 +198,18 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
-};
+} & (
+  | { ability: ConnectorAbility }
+  /** Served on a consent in place of an ability, since what it does is that consent's alone. */
+  | { consent: ConsentKind }
+);
+
+/** Whether a program is served a tool, by what it was allowed. */
+export function served(tool: Tool, allowed: Pick<Allowed, "abilities" | "grants">): boolean {
+  return "consent" in tool
+    ? allowed.grants.includes(tool.consent)
+    : allowed.abilities.includes(tool.ability);
+}
 
 type Caller = { service: string; channelsSeen?: string[] };
 
@@ -173,7 +230,7 @@ function pastForClient(past: PastCard): Record<string, unknown> {
   };
 }
 
-function versionOf(card: Card): string {
+export function versionOf(card: Card): string {
   return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
 }
 
@@ -207,7 +264,12 @@ function mediaNamesOf(body: string): { pictures: string[]; recordings: string[] 
   };
 }
 
-function cardDetail(card: Card, full: boolean, client = false): Record<string, unknown> {
+export function cardDetail(
+  card: Card,
+  holds: CardHolds,
+  full: boolean,
+  client = false,
+): Record<string, unknown> {
   const words = plainWords(card.body);
   const media = mediaNamesOf(card.body);
   return {
@@ -218,13 +280,19 @@ function cardDetail(card: Card, full: boolean, client = false): Record<string, u
     ...(card.files?.length
       ? { files: card.files.map((one) => ({ id: one.id, name: one.name, bytes: one.bytes })) }
       : {}),
-    actions: buttonsOf(card),
+    actions: buttonsOf(card, holds),
     questions: questionsAskedOf(card),
   };
 }
 
+/** Why the asking program cannot press a button now, as a read marks it. */
+function heldMark(hold: Hold | undefined): Record<string, unknown> {
+  if (hold?.windowOnly) return { window_only: true };
+  return hold?.lacks ? { needs_grant: hold.lacks } : {};
+}
+
 /** A card's buttons as `choose` names them, wherever a service reads the card. */
-function buttonsOf(card: Card): Record<string, unknown>[] {
+function buttonsOf(card: Card, holds: CardHolds): Record<string, unknown>[] {
   return (card.actions ?? []).map((one) => ({
     id: one.id,
     label: one.label,
@@ -232,7 +300,7 @@ function buttonsOf(card: Card): Record<string, unknown>[] {
     ...(one.danger ? { danger: true } : {}),
     ...(one.until ? { not_until: one.until } : {}),
     ...(one.effect ? { effect: one.effect.kind } : {}),
-    ...(isWindowOnlyButton(one as Pick<CardAction, "effect">) ? { window_only: true } : {}),
+    ...heldMark(holds.get(one.id)),
   }));
 }
 
@@ -277,27 +345,46 @@ const CONSENT_GLOSS: Record<ConsentKind, string> = {
   browser: "browser (taking over a task's browser)",
   integration: "integration (an integration's held call)",
   danger: "danger (a button marked dangerous)",
+  standing: "standing (a yes that also stands for later writes)",
+  app: "app (the app's other own buttons, such as moving the first mate or a task, adding a project or a run card, and one that opens a page in Infinitary's window)",
+  secrets:
+    "secrets (a Secrets approval; allowing one still asks the person to confirm on that computer)",
+  connector:
+    "connector (an admin: allowing or refusing another program, and setting what each may do)",
+  spend: "spend (a choice of what may be spent: a cost, credits or a saved reset)",
+  account: "account (an account's sign-in, its token or a switch to another)",
+  install: "install (adding a panel or updating a computer)",
+  stop: "stop (Stop task)",
 };
 
+/** Who lets a program do more, said where a refusal or a description names what it lacks. */
+const WHO_ALLOWS = "only the captain, or a program the captain made an admin, can allow it";
+
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
-const NOT_ANSWERING =
-  "This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+const NOT_ANSWERING = `This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** Why a program not allowed to answer sends a reply's words without answers, said on reply. */
-const NOT_ANSWERING_IN_REPLY =
-  "This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and only the captain can allow it, in Infinitary's Settings, Integrations.";
+const NOT_ANSWERING_IN_REPLY = `This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** The buttons a program cannot press and why, from the grants the captain gave it. */
 function heldBack(allowed: Allowed): string {
   const held = CONSENT_KINDS.filter((kind) => allowed.grants.includes(kind));
   const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
+  const unless = allowed.grants.includes("connector")
+    ? ", unless this program, as an admin, gives itself that consent with allow_program first"
+    : "";
+  const refused = allowed.limited
+    ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
+    : allowed.asks === false
+      ? `is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program${unless}`
+      : `is refused and nothing runs, but pressing it asks the captain on a card (once for each button) and keeps the pick in Settings, Integrations; press again once they allow it${unless}`;
   return [
-    "Held back from every program, for the captain's own click in Infinitary's window: a button card marks window_only. These are the connect card's own buttons, which set what a program may do; the app's own choices that spend, install, reach or keep a secret, such as a Secrets approval, an account switch or stopping a task; a standing yes; and a button that opens a window screen other than the browser.",
-    `A button that needs a consent is pressed only on its grant: this program holds ${held.length > 0 ? held.join(", ") : "none"}${
+    `A button that needs a consent is pressed only on its grant, and card and cards mark it needs_grant with each grant this program lacks for it. This program holds ${held.length > 0 ? held.join(", ") : "none"}${
       lacked.length > 0
-        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} is refused, nothing runs, and the pick waits in Settings, Integrations for the captain's own click`
+        ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} ${refused}`
         : ""
     }.`,
+    "A button marked window_only needs the person at a computer, so no grant opens it: one that goes to Secrets with what is typed or ticked in the window's own fields, or one that asks for an administrator's password there.",
   ].join(" ");
 }
 
@@ -338,15 +425,32 @@ export class ConnectorTools {
 
   /**
    * Every screen and the card it shows: the card's title, version, buttons
-   * and questions only for a service also allowed to read cards.
+   * and questions only for a service also allowed to read cards, or the
+   * card's whole contents when it asked for them. `machine` keeps the
+   * screens on one computer or phone, by either of its names.
    */
-  private async screenRows(service: string): Promise<Record<string, unknown>> {
+  private async screenRows(
+    service: string,
+    asked: { machine?: string; card?: boolean },
+  ): Promise<Record<string, unknown>> {
     const screens = this.screensKept();
-    const reads = this.store.get(service)?.abilities.includes("read") === true;
+    const reads = this.readsCards(service);
     const cards = reads ? await this.cards(service) : [];
+    const every = screens.list();
+    const shown = onMachine(every, asked.machine);
+    const notes = [
+      ...(reads
+        ? []
+        : [
+            "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
+          ]),
+      ...(asked.machine !== undefined && shown.length === 0
+        ? [noScreenOn(asked.machine, every)]
+        : []),
+    ];
     return {
       revision: screens.revision(),
-      screens: screens.list().map((one) => {
+      screens: shown.map((one) => {
         const card = one.card ? cards.find((open) => open.id === one.card) : undefined;
         return {
           screen: one.screen,
@@ -355,22 +459,48 @@ export class ConnectorTools {
           visible: one.visible,
           since: new Date(one.since).toISOString(),
           card: card
-            ? {
-                id: card.id,
-                title: card.title,
-                version: versionOf(card),
-                actions: buttonsOf(card),
-                questions: questionsAskedOf(card),
-              }
+            ? asked.card
+              ? this.detailOf(card, service, true)
+              : {
+                  id: card.id,
+                  title: card.title,
+                  version: versionOf(card),
+                  actions: buttonsOf(card, this.host.holds(card.id)),
+                  questions: questionsAskedOf(card),
+                }
             : one.card,
         };
       }),
-      ...(reads
-        ? {}
-        : {
-            note: "Each card is named by its id alone; a service allowed to read cards also gets its title, buttons and questions.",
-          }),
+      ...(notes.length > 0 ? { note: notes.join(" ") } : {}),
     };
+  }
+
+  private readsCards(service: string): boolean {
+    return this.store.get(service)?.abilities.includes("read") === true;
+  }
+
+  /**
+   * The open cards a client's answer page draws, through the same filter every
+   * client read goes through; undefined for a service that is not a client, so
+   * a page never draws a card for a service with no limit.
+   */
+  async answerCards(service: string): Promise<Card[] | undefined> {
+    return this.projectOf(service) === undefined ? undefined : this.cards(service);
+  }
+
+  /** One open card as a list shows it, naming each button the asking service cannot press as `card` marks it. */
+  private rowOf(card: Card, client = false): Record<string, unknown> {
+    const holds = [...this.host.holds(card.id)];
+    return {
+      ...cardSummary(card, client),
+      ...(holds.length > 0
+        ? { held_back: Object.fromEntries(holds.map(([id, hold]) => [id, heldMark(hold)])) }
+        : {}),
+    };
+  }
+
+  private detailOf(card: Card, service: string, full = false): Record<string, unknown> {
+    return cardDetail(card, this.host.holds(card.id), full, this.projectOf(service) !== undefined);
   }
 
   /** The project a client is limited to, or undefined for a service with no limit. */
@@ -390,9 +520,13 @@ export class ConnectorTools {
     return new Set(board.tasks.filter((one) => one.projectId === project).map((one) => one.id));
   }
 
-  /** The open cards a service reads: every one, or for a client those of its project's tasks. */
-  private async cards(service: string): Promise<Card[]> {
-    const all = (await this.host.dispatch("inf:cards:list", [])) as Card[];
+  /**
+   * The open cards a service reads: every one, or for a client those of its
+   * project's tasks. `listed` adds the ones an automation's run card lists
+   * in their place (docs/automation.md, "A run's card").
+   */
+  private async cards(service: string, options?: CardsListOptions): Promise<Card[]> {
+    const all = (await this.host.dispatch("inf:cards:list", options ? [options] : [])) as Card[];
     const project = this.projectOf(service);
     if (project === undefined) return all;
     const tasks = await this.tasksIn(project);
@@ -414,8 +548,21 @@ export class ConnectorTools {
     return task?.id === past.taskId && task.projectId === project ? past : null;
   }
 
-  private async openCard(id: string, service: string): Promise<Card> {
-    const card = (await this.cards(service)).find((one) => one.id === id);
+  /**
+   * One open card by its id, also one a run card lists in its place: a
+   * search and a task's cards name it, and its own buttons answer it as its
+   * row on the run card does.
+   */
+  private async openById(id: string, service: string): Promise<Card | undefined> {
+    return (await this.cards(service, { listed: true })).find((one) => one.id === id);
+  }
+
+  private async openCard(
+    id: string,
+    service: string,
+    options: CardsListOptions = { listed: true },
+  ): Promise<Card> {
+    const card = (await this.cards(service, options)).find((one) => one.id === id);
     if (!card) throw new ToolRefused(`No open card ${id}; cards lists the open ones`);
     return card;
   }
@@ -427,9 +574,8 @@ export class ConnectorTools {
 
   /** The card as it stands now: open with its version, or closed with how it ended. */
   private async stateOf(id: string, service: string): Promise<Record<string, unknown>> {
-    const open = (await this.cards(service)).find((one) => one.id === id);
-    if (open)
-      return { state: "open", ...cardDetail(open, false, this.projectOf(service) !== undefined) };
+    const open = await this.openById(id, service);
+    if (open) return { state: "open", ...this.detailOf(open, service) };
     return (await this.endedOf(id, service)) ?? { state: "closed" };
   }
 
@@ -439,7 +585,7 @@ export class ConnectorTools {
    * pressed on a card the program did not see.
    */
   private async cardAt(id: string, version: string, service: string): Promise<Card> {
-    const open = (await this.cards(service)).find((one) => one.id === id);
+    const open = await this.openById(id, service);
     if (!open) {
       const ended = await this.endedOf(id, service);
       if (ended)
@@ -454,7 +600,7 @@ export class ConnectorTools {
       throw new ToolConflict(
         `Card ${open.id} was redrawn since you read it, so nothing was pressed; read the card as it is now and choose again with its version`,
         version,
-        { state: "open", ...cardDetail(open, false, this.projectOf(service) !== undefined) },
+        { state: "open", ...this.detailOf(open, service) },
       );
     return open;
   }
@@ -515,7 +661,7 @@ export class ConnectorTools {
     };
     let rows = detail.cards;
     if (project !== undefined) {
-      const open = new Set((await this.cards(service)).map((one) => one.id));
+      const open = new Set((await this.cards(service, { listed: true })).map((one) => one.id));
       const kept: TaskCardRow[] = [];
       for (const row of rows) {
         const filed =
@@ -537,6 +683,26 @@ export class ConnectorTools {
   }
 
   /**
+   * One search over open and ended cards (`CardSearch`). A client's is held
+   * to its project, and its open cards to the ones `cards` reads it, so
+   * `card` opens every row it is given.
+   */
+  private async searchCards(
+    search: Pick<CardSearchRequest, "filter" | "limit" | "cursor">,
+    service: string,
+  ): Promise<Record<string, unknown>> {
+    const project = this.projectOf(service);
+    const within =
+      project === undefined
+        ? undefined
+        : { project, open: (await this.cards(service, { listed: true })).map((one) => one.id) };
+    const answer = (await this.host.dispatch("inf:cards:search", [
+      { ...search, ...(within ? { within } : {}) },
+    ])) as CardSearchAnswer;
+    return searchedCards(answer, project !== undefined);
+  }
+
+  /**
    * A client reads a picture, demo or file only of a card in its project: a
    * file is named by its card, and a picture or demo is read under the card
    * that lists it, since its minted name says nothing of whose it is.
@@ -551,7 +717,7 @@ export class ConnectorTools {
       throw new ToolRefused(
         `${service} is limited to one project, so a picture or demo is read with card naming the card that lists it`,
       );
-    const open = (await this.cards(service)).find((one) => one.id === cardId);
+    const open = await this.openById(cardId, service);
     const body = open ? open.body : (await this.pastOf(cardId, service))?.body;
     if (body === undefined) throw new ToolRefused(`No card ${cardId}`);
     if (input.kind === "file") return;
@@ -592,13 +758,22 @@ export class ConnectorTools {
       ...(input.files?.length ? { files: input.files } : {}),
       ...(input.images?.length ? { images: input.images } : {}),
     };
+    // Asked only of a press the gate will let through, so a program that lacks a
+    // consent hears of that first, and its pick is kept.
+    if (needsWindow(button) && !this.host.holds(open.id).has(button.id)) {
+      const there = await this.host.opens(null);
+      if (!there.ran)
+        throw new ToolRefused(
+          `${button.label} opens a page in Infinitary's window on the first mate's computer, and none can open it now: ${there.message} Nothing was pressed and card ${open.id} is still up. Press it again once that window is open and shows this first mate.`,
+        );
+    }
     // Every screen that shows the card draws the press first, so the captain
     // sees which button the service pressed before the card leaves
     // (docs/screens.md, "A program's press").
     const screens = this.host.screens;
     const drawn = screens?.press(open.id, button.id) ?? "none";
     if (drawn === "seen") await this.wait(PRESS_SHOWN_MS);
-    let result: { refusal?: string; effect?: { target?: string } };
+    let result: InvokeResponse<"inf:cards:act">;
     try {
       result = (await this.host.dispatch("inf:cards:act", [
         open.id,
@@ -606,24 +781,33 @@ export class ConnectorTools {
         "chrome",
         answers.length > 0 || input.files?.length || input.images?.length ? chrome : null,
         { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-      ])) as { refusal?: string; effect?: { target?: string } };
+      ])) as InvokeResponse<"inf:cards:act">;
     } finally {
       // After the act's own card push, so a card the press closed is gone
       // before its button would be drawn unpressed.
       if (drawn !== "none") screens?.release(open.id, button.id);
     }
     if (result.refusal) throw new ToolRefused(result.refusal);
+    const opened = result.effect ? await this.openedWords(result.effect) : undefined;
     const now = await this.stateOf(open.id, caller.service);
     return {
       card: open.id,
       pressed: button.label,
-      ...(result.effect?.target
-        ? {
-            window: `This button opens ${result.effect.target} in Infinitary's window; open it there.`,
-          }
-        : {}),
+      ...(opened ? { window: opened } : {}),
       now: button.until && now.state === "closed" ? { ...now, comes_back: button.until } : now,
     };
+  }
+
+  /**
+   * Hands what a press opens to the window and says what came of it. The page
+   * is named by its target alone: the effect can carry a card page's private
+   * address or the name of a token's account, which are the window's to use.
+   */
+  private async openedWords(effect: ShellEffect): Promise<string> {
+    const { ran, message } = await this.host.opens(effect);
+    return ran
+      ? `This button opened ${effect.target} in Infinitary's window on the first mate's computer.`
+      : `This button also opens ${effect.target} in Infinitary's window on the first mate's computer, and the window did not say it opened: ${message} Open it there if it has not.`;
   }
 
   /**
@@ -637,7 +821,7 @@ export class ConnectorTools {
     if (given.length === 0) return [];
     if (this.store.get(caller.service)?.abilities.includes("answer") !== true)
       throw new ToolRefused(
-        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and only the captain can allow answering cards, in Infinitary's Settings, Integrations`,
+        `${caller.service} was not allowed to answer cards, so this reply with answers was not sent; words alone go to the card's thread, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations`,
       );
     if (given.some((one) => one.name === ANYTHING_ELSE_ANSWER))
       throw new ToolRefused(
@@ -860,6 +1044,12 @@ export class ConnectorTools {
   private build(): Tool[] {
     const t = (tool: Tool): Tool => tool;
     const task = text(64);
+    const cardsInput = z.strictObject({
+      past: z.boolean().optional(),
+      task: task.optional(),
+      limit: z.number().int().min(1).max(CARD_SEARCH_LIMIT_MAX).optional(),
+      cursor: text(1024).optional(),
+    });
     const replyInput = z.strictObject({
       card: text(128),
       words: text(),
@@ -879,7 +1069,7 @@ export class ConnectorTools {
           };
           return {
             open_cards: cards.length,
-            cards: cards.slice(0, ROWS).map((one) => cardSummary(one)),
+            cards: cards.slice(0, ROWS).map((one) => this.rowOf(one)),
             tasks: board.tasks
               .filter((one) => one.status === "active" || one.status === "open")
               .slice(0, ROWS)
@@ -890,22 +1080,38 @@ export class ConnectorTools {
       t({
         name: "cards",
         ability: "read",
-        description:
-          "Open cards with their version. With task, a task's key, every card that task showed, open and past, newest first, with how each past one ended; card reads a past one by its id.",
-        input: z.strictObject({ past: z.boolean().optional(), task: task.optional() }),
-        run: async (input: { past?: boolean; task?: string }, caller) => {
-          if (input.task)
+        description: (allowed) => cardsDescription(allowed.limited),
+        input: cardsInput.extend({ filter: z.unknown().optional() }),
+        offered: (allowed) =>
+          cardsInput.extend({ filter: cardFilterShown(allowed.limited).optional() }),
+        run: async (
+          input: {
+            past?: boolean;
+            task?: string;
+            filter?: unknown;
+            limit?: number;
+            cursor?: string;
+          },
+          caller,
+        ) => {
+          const { past, task, ...search } = input;
+          if (Object.values(search).some((one) => one !== undefined)) {
+            if (past || task !== undefined)
+              throw new ToolRefused(
+                `${task === undefined ? "past" : "task"} does not go with filter, limit or cursor; put ${
+                  task === undefined ? `"status": "closed"` : `"task": ${JSON.stringify(task)}`
+                } in the filter`,
+              );
+            return this.searchCards(search, caller.service);
+          }
+          if (task) return { task, cards: await this.cardsOfTask(task, caller.service) };
+          if (past)
             return {
-              task: input.task,
-              cards: await this.cardsOfTask(input.task, caller.service),
-            };
-          if (input.past)
-            return {
-              note: "Past cards are listed by task: name a task's key as task. card reads a past card by its id.",
+              note: 'Past cards are read with filter {"status": "closed"}, or by task: name a task\'s key as task. card reads a past card by its id.',
             };
           const cards = await this.cards(caller.service);
           const client = this.projectOf(caller.service) !== undefined;
-          return { cards: cards.slice(0, ROWS * 2).map((one) => cardSummary(one, client)) };
+          return { cards: cards.slice(0, ROWS * 2).map((one) => this.rowOf(one, client)) };
         },
       }),
       t({
@@ -913,7 +1119,7 @@ export class ConnectorTools {
         ability: "read",
         description: (allowed) =>
           allowed.abilities.includes("answer")
-            ? "One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options; a button marked window_only is the captain's to press in Infinitary's window."
+            ? `One card: its words, buttons, questions and version. Read it before choose, which needs its version, a button's id and the questions' names and options. A button marked needs_grant takes consents this program lacks, which choose ${allowed.asks === false ? "would refuse until the captain ticks them for it in Settings, Integrations" : "refuses and asks the captain about on a card, so press again once they allow it"}; one marked window_only needs the person at a computer.`
             : `One card: its words, buttons, questions and version. ${NOT_ANSWERING}${
                 allowed.abilities.includes("talk")
                   ? " Of the talk tools, reply writes in a card's thread and talk_to_first_mate tells the first mate; neither presses a button."
@@ -926,7 +1132,7 @@ export class ConnectorTools {
         }),
         run: async (input: { card: string; full?: boolean; thread?: boolean }, caller) => {
           const client = this.projectOf(caller.service) !== undefined;
-          const open = (await this.cards(caller.service)).find((one) => one.id === input.card);
+          const open = await this.openById(input.card, caller.service);
           if (!open) {
             const past = await this.pastOf(input.card, caller.service);
             if (!past) throw new ToolRefused(`No card ${input.card}`);
@@ -939,7 +1145,7 @@ export class ConnectorTools {
             };
           }
           return {
-            ...cardDetail(open, input.full === true, client),
+            ...this.detailOf(open, caller.service, input.full === true),
             ...(input.thread && !client
               ? { thread: await this.host.dispatch("inf:cards:thread", [open.id]) }
               : {}),
@@ -1113,8 +1319,9 @@ export class ConnectorTools {
         input: z.strictObject({ card: text(128) }),
         run: async (input: { card: string }, caller) => {
           const open = await this.openCard(input.card, caller.service);
-          // The window's minus on a live card puts it aside without telling its author, which
-          // no grant covers; only an ended card closes this way.
+          // Only an ended card closes this way. Putting a live card aside without telling its
+          // author is the window's minus, which a service reaches only as window_run's
+          // cards.minimize under the commands ability.
           if (!open.ended)
             throw new ToolRefused(
               `${input.card} is still live; close_card closes only a card its author ended. Use done on a note, or choose a button`,
@@ -1186,7 +1393,7 @@ export class ConnectorTools {
             ...(messageId ? { message: messageId } : {}),
             reply: reply ? (reply.words ?? reply.text) : `none yet after ${seconds} s`,
             ...(reply?.problem ? { problem: true } : {}),
-            cards: shown.map((one) => cardSummary(one)),
+            cards: shown.map((one) => this.rowOf(one)),
           };
         },
       }),
@@ -1299,7 +1506,7 @@ export class ConnectorTools {
         name: "task_button",
         ability: "run",
         description:
-          "Start, stop, continue, queue, unqueue or drop a task. Stop and drop end started work and need the danger grant.",
+          "Start, stop, continue, queue, unqueue or drop a task. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant.",
         input: z.strictObject({
           key: task,
           button: z.enum(["start", "stop", "continue", "queue", "unqueue", "drop"]),
@@ -1313,17 +1520,18 @@ export class ConnectorTools {
             queue: "queue-task",
             unqueue: "unqueue-task",
           } as const;
-          if (
-            (input.button === "drop" || input.button === "stop") &&
-            !this.store.get(caller.service)?.grants.includes("danger")
-          )
-            throw new ConnectorGrantRefused(
-              caller.service,
-              "danger",
-              input.key,
-              input.button,
-              input.button === "stop" ? "Stop task" : "Drop task",
-            );
+          if (input.button === "drop" || input.button === "stop") {
+            const grants = this.store.get(caller.service)?.grants ?? [];
+            const lacks = lacksToEnd(input.button, (kind) => grants.includes(kind));
+            if (lacks)
+              throw new ConnectorGrantRefused(
+                caller.service,
+                [lacks],
+                input.key,
+                input.button,
+                input.button === "stop" ? "Stop task" : "Drop task",
+              );
+          }
           const id = (await this.taskOf(input.key)).id;
           const detail = (await this.host.dispatch("inf:tasks:detail", [id])) as { status: string };
           if (
@@ -1343,16 +1551,24 @@ export class ConnectorTools {
       t({
         name: "screens",
         ability: "screens",
-        description:
-          "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on. Name the revision it answered as after, with wait_seconds, to wait for the next change.",
+        description: SCREENS_DESCRIPTION,
         input: z.strictObject({
+          ...screensArguments,
           after: z.number().int().nonnegative().optional(),
           wait_seconds: z.number().int().min(0).max(CALL_WAIT_SECONDS).optional(),
         }),
-        run: async (input: { after?: number; wait_seconds?: number }, caller) => {
+        run: async (input: ScreensAsked & { after?: number; wait_seconds?: number }, caller) => {
+          const card = input.include?.card === true;
+          if (card && !this.readsCards(caller.service))
+            throw new ToolRefused(
+              `${caller.service} was not allowed to read cards, which include card needs; ${WHO_ALLOWS}, in Infinitary's Settings, Integrations. Without include, screens names each front card by its id.`,
+            );
           if (input.after !== undefined && input.wait_seconds)
             await this.screensKept().changedAfter(input.after, input.wait_seconds * 1000);
-          return this.screenRows(caller.service);
+          return this.screenRows(caller.service, {
+            ...(input.machine !== undefined ? { machine: input.machine } : {}),
+            card,
+          });
         },
       }),
       t({
@@ -1366,7 +1582,8 @@ export class ConnectorTools {
           const target = () => screens.list().find((one) => one.screen === input.screen);
           if (!target())
             throw new ToolRefused(`No screen ${input.screen}; screens lists the screens up now`);
-          await this.openCard(input.card, caller.service);
+          // A screen draws a card a run card lists only on the run card.
+          await this.openCard(input.card, caller.service, {});
           if (target()?.card === input.card)
             return { screen: input.screen, card: input.card, shown: "already" };
           screens.front(input.screen, input.card);
@@ -1384,6 +1601,82 @@ export class ConnectorTools {
               };
         },
       }),
+      t(zoomTool(this.host, () => this.store.zoomOn())),
+      t({
+        name: "window_commands",
+        ability: "commands",
+        description:
+          "The commands a screen's window takes by id, each with its words, keys, what it takes (a card id, a task key or a panel id for window_run's target) and why it cannot run now. screen is here (this computer), a computer's name, iphone, phone:<name> or browser.",
+        input: z.strictObject({ screen: text(80).optional() }),
+        run: async (input: { screen?: string }) => {
+          const { commands, unknownScreen } = (await this.host.dispatch(
+            "inf:window:commands",
+            input.screen ? [input.screen] : [],
+          )) as WindowCommands;
+          if (unknownScreen) throw new ToolRefused(unknownScreen);
+          return {
+            commands: commands.slice(0, ROWS * 20).map((one) => ({
+              id: one.id,
+              label: one.label,
+              ...(one.keys?.length ? { keys: one.keys } : {}),
+              ...(one.takes ? { takes: one.takes } : {}),
+              now: one.refusal ?? "ready",
+            })),
+          };
+        },
+      }),
+      t({
+        name: "window_run",
+        ability: "commands",
+        description:
+          "Run a window command by id on a screen, as pressing its key would. Done, Decline and the numbered choices press the card's button as choose does, so they need the answer ability too and the same consents are checked. target names where a go-to command goes: a card id, a task key or a panel id.",
+        input: z.strictObject({
+          command: text(128),
+          screen: text(80).optional(),
+          target: text(256).optional(),
+        }),
+        run: async (input: { command: string; screen?: string; target?: string }, caller) => {
+          const on = input.screen ?? "here";
+          const ran = async (dry: boolean) =>
+            (await this.host.dispatch("inf:window:run", [
+              input.command,
+              false,
+              on,
+              input.target,
+              ...(dry ? [true] : []),
+            ])) as WindowRunResult;
+          if (WINDOW_SIZE_COMMANDS.includes(input.command) && !this.store.zoomOn())
+            throw new ToolRefused(ZOOM_WORDS.off);
+          if (WINDOW_PRESS_COMMANDS.includes(input.command)) {
+            if (!this.store.get(caller.service)?.abilities.includes("answer"))
+              throw new ToolRefused(
+                `${caller.service} was not allowed to answer; window_run ${input.command} presses a card's button as choose does, and choose is in that ability`,
+              );
+            const peeked = await ran(true);
+            if (!peeked.press) throw new ToolRefused(peeked.message);
+            const open = await this.openCard(peeked.press.card, caller.service);
+            if (peeked.press.action === undefined) {
+              await this.host.dispatch("inf:cards:note-done", [
+                open.id,
+                { id: `connector-${randomUUID()}`, ...readVersion(versionOf(open)) },
+              ]);
+              return { screen: on, command: input.command, card: open.id, done: "yes" };
+            }
+            return {
+              screen: on,
+              command: input.command,
+              ...(await this.press(caller, {
+                card: open.id,
+                version: versionOf(open),
+                button: peeked.press.action,
+              })),
+            };
+          }
+          const done = await ran(false);
+          if (!done.ran) throw new ToolRefused(done.message);
+          return { screen: on, command: input.command, ran: "yes" };
+        },
+      }),
       t({
         name: "note",
         ability: "notes",
@@ -1391,7 +1684,53 @@ export class ConnectorTools {
         input: z.strictObject({ text: text(8000) }),
         run: async (input: { text: string }, caller) => this.host.note(input.text, caller.service),
       }),
+      t({
+        name: "programs",
+        consent: "connector",
+        description:
+          "Every program that asked to use Infinitary: its state, what it may do and the consents it holds. A program limited to one project says so. allow_program changes them.",
+        input: z.strictObject({}),
+        run: async () => ({ programs: this.programRows() }),
+      }),
+      t({
+        name: "allow_program",
+        consent: "connector",
+        description: [
+          "Let another program use Infinitary, or change what it may do, as the admin the captain made this program: the captain is asked nothing, and what you give holds on the other program's next call.",
+          "program is the name it connects under (infinitary-axi mcp --as <name>), and every program that connects under that name holds what you give it. One that has not connected yet is let in before it asks.",
+          `add and remove name abilities (${CONNECTOR_ABILITIES.join(", ")}) and consents. A program let in with no ability named gets every one, and no consent you do not name.`,
+          `The consents: ${CONSENT_KINDS.map((kind) => CONSENT_GLOSS[kind]).join(", ")}. Giving connector makes that program an admin as this one is.`,
+          "A program the captain answered Not now, or limited to one project, is refused: only the captain changes those.",
+        ].join(" "),
+        input: z.strictObject({
+          program: connectorNameSchema,
+          add: z.array(z.enum(ALLOWED_NAMES)).max(ALLOWED_NAMES.length).optional(),
+          remove: z.array(z.enum(ALLOWED_NAMES)).max(ALLOWED_NAMES.length).optional(),
+        }),
+        run: async (input: { program: string } & Partial<ConnectorGrantChange>) => {
+          await this.host.dispatch("inf:connector:allowed", [
+            input.program,
+            { add: input.add ?? [], remove: input.remove ?? [] },
+          ]);
+          return this.programRows().find((one) => one.program === input.program);
+        },
+      }),
     ];
+  }
+
+  /** Each program as an admin reads it. */
+  private programRows(): Record<string, unknown>[] {
+    return this.store.views().map((one) => ({
+      program: one.name,
+      state: one.state,
+      ...(one.paused ? { paused: true } : {}),
+      ...(one.project ? { limited_to_one_project: true } : {}),
+      abilities: one.abilities,
+      consents: one.grants,
+      ...(one.lastUsedAt !== undefined
+        ? { last_used: new Date(one.lastUsedAt).toISOString() }
+        : {}),
+    }));
   }
 
   /** A tool's description for one program, from what the captain allowed it. */
@@ -1410,9 +1749,11 @@ export class ConnectorTools {
     const found = this.store.get(service);
     if (!found || found.state !== "connected") throw new ToolRefused(`${service} is not connected`);
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
-    if (!found.abilities.includes(tool.ability))
+    if (!served(tool, found))
       throw new ToolRefused(
-        `${service} was not allowed to ${tool.ability}; ${name} is in that ability`,
+        "consent" in tool
+          ? `${service} holds no ${tool.consent} grant, so it is not an admin and ${name} is not served to it`
+          : `${service} was not allowed to ${tool.ability}; ${name} is in that ability`,
       );
     if (found.project !== undefined && !(CLIENT_TOOLS as readonly string[]).includes(name))
       throw new ToolRefused(
@@ -1440,7 +1781,7 @@ export class ConnectorTools {
           card: error.card,
           action: error.action,
           label: error.label,
-          kind: error.kind,
+          kind: error.lacks[0],
         });
       throw error;
     }

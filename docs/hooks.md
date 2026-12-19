@@ -31,7 +31,8 @@ An organization's hooks list above the person's under Set by your organization, 
 - Hooks written in the row's Add a hook form, kept in Settings.
 
 A crewmate cannot add, change or turn on a hook: it writes only in its working copy, which is never a source.
-The first mate reads the list through the `hooks` catalog line and says which hooks are on; its offer opens Settings, General, and it never turns one on.
+The first mate reads the list through the `hooks` catalog line and says which hooks are on, and its offer opens Settings, General.
+On the captain's own typed words it changes the row as the row's buttons do, through the `hooks-change` line (`src/shared/wordsSettingsActions.ts`), which first reads back the command a hook runs, whole, and runs only on a later typed yes (`primitives/app-actions.md`, "Your words"); on its own judgment it never turns one on.
 Plugin hooks never reach a crewmate.
 
 ## Kept copies

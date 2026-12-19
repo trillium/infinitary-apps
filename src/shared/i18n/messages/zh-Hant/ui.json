@@ -20,6 +20,7 @@
     "other": "{count} 張卡片"
   },
   "uiCardListLabel": "等你處理的卡片",
+  "uiCardListNoProject": "沒有專案",
   "uiCardListShow": "清單",
   "uiCardListStack": "卡片堆",
   "uiCardListTitle": "等你處理",
@@ -117,6 +118,7 @@
     "other": "還有 {count} 項"
   },
   "uiTaskFactsModel": "模型",
+  "uiTaskFactsModelSkipped": "因「使用時機」規則被略過的模型",
   "uiTaskFactsNow": "目前",
   "uiTaskFactsOpen": "開啟",
   "uiTaskFactsPlanCount": "{done}/{total}",

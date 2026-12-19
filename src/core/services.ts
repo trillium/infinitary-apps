@@ -1,6 +1,7 @@
 import { join, resolve } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { installSshHostName, type KnownForgeHost } from "@shared/forge";
+import { saidLine } from "@shared/i18n/said";
 import { speakChoice } from "@shared/i18n/start";
 import { parseOfferingKey } from "@shared/modelSlots";
 import {
@@ -14,9 +15,11 @@ import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { createOwnAccounts } from "./accounts/ownAccounts";
 import { initAttachmentsDir } from "./attachments";
+import { CommandRelay } from "./axi/commandRelay";
 import { recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
+import { startHomeCardPages } from "./cardPages/homeCardPages";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
@@ -58,9 +61,11 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
+import { startHomeLog } from "./logLinks/openLog";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
 import { CardDrafts } from "./orchestrator/cardDrafts";
+import { homeCardSearch } from "./orchestrator/cardSearch";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import { Flagship } from "./orchestrator/flagship";
@@ -147,15 +152,13 @@ import { adoptBundledGit } from "./workspace/bundledGit";
 import { sshHostName } from "./workspace/sshHostName";
 
 /**
- * The core composition root (daemon study D1,
- * data/fm3000-daemon-process-study-s1 section 4.5).
+ * The core composition root (daemon study D1, data/fm3000-daemon-process-study-s1 section 4.5).
  *
- * Everything the app actually IS - the Firstmate agent, the supervisor and
- * the supervision session, the model sessions, the durable inbox, jobs, the
- * scheduler, quota, the account vault, routing, workspaces, the stores - is
- * built here, in plain Node. The only way out to the desktop shell is
- * `host` (src/core/host.ts); the only way back to a client is `emit`. That
- * is the whole reason src/core/ is import-fenced against Electron.
+ * Everything the app actually IS - the Firstmate agent, the supervisor and the supervision
+ * session, the model sessions, the durable inbox, jobs, the scheduler, quota, the account vault,
+ * routing, workspaces, the stores - is built here, in plain Node. The only way out to the desktop
+ * shell is `host` (src/core/host.ts); the only way back to a client is `emit`. That is the whole
+ * reason src/core/ is import-fenced against Electron.
  */
 export async function createServices(
   host: HostCapabilities,
@@ -257,7 +260,7 @@ export async function createServices(
     },
     claude: { access: () => claudeBackend.access(), keychain: host.keychain, mayAsk: true },
   });
-  const { vault, served, checkAccount, readStale, antigravity } = own;
+  const { vault, served, checkAccount, readStale, antigravity, opencode } = own;
   const adoptTokenAccounts = async (): Promise<void> => {
     if (!tokenDir) return;
     try {
@@ -569,6 +572,7 @@ export async function createServices(
     vault,
     served,
     antigravity,
+    opencode,
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),
@@ -704,7 +708,6 @@ export async function createServices(
     ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
   };
   const source = () => readSelfSource(sourceLocation);
-  const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     tasks,
@@ -789,7 +792,7 @@ export async function createServices(
     repos,
     namingRule,
     knowledge,
-    skillsSourceDir: selfSourceDir,
+    skillsSourceDir: runbookSource,
     enabled: personalPanelsEnabled,
     tasks,
     preferences,
@@ -1094,18 +1097,21 @@ export async function createServices(
   notifier.observe(supervisor.cards.ended.stack());
   // The old name's warning card, once per folder (docs/integrations.md, "The inbox").
   integrationInbox.warnOldNameThrough((card) => supervisor.cards.hostCards.raiseHostCard(card));
-  // Services the captain connected through `infinitary-axi mcp` (docs/connector.md), and the
-  // screens they read: which card each window and phone shows in front (docs/screens.md).
+  const cardPages = startHomeCardPages({ dataDir: paths.userData, cardStore, supervisor, ticker });
+  const logs = startHomeLog({ paths, host, devices, homeName, supervisor });
+  // Connected services (docs/connector.md) and the screens they read (docs/screens.md).
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
+    record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
-    // i18n-exempt: the reason is kept on the record for the crew, in English
-    withdrawCard: (id) => supervisor.cards.hostCards.withdrawHostCard(id, "service removed"),
+    withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
+    activity: (line) => broadcastEvent({ type: "firstmate_note", ...saidLine(line) }),
     integrations,
     consent: supervisor.hostOps,
     emit,
-    screens: { devices: () => devices.list(), homeName, now: ticker.now },
+    screens: { devices: () => devices.list(), homeName, ownName: sourceComputer, now: ticker.now },
+    style: () => host.clientCopyStyle?.() ?? "",
   });
   const { pluginInstaller, removePanel } = await startHomePlugins({
     pluginRecords,
@@ -1247,6 +1253,7 @@ export async function createServices(
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     workDevices,
@@ -1285,7 +1292,7 @@ export async function createServices(
     knowledge,
     scheduler,
     keptJobs: placed.keptJobs,
-    selfSourceDir,
+    selfSourceDir: runbookSource,
     source,
     sourceLocation,
     noteCutOff,
@@ -1295,6 +1302,7 @@ export async function createServices(
     personal,
     pluginInstaller,
     panelMounts,
+    logs,
     projectSetups,
     projectChanges,
   });
@@ -1517,7 +1525,7 @@ export async function createServices(
     emit,
   });
   reconcileFirstRun = () => firstLaunch.reconcile();
-  onCardsChanged = () => firstLaunch.cardsChanged();
+  onCardsChanged = cardPages.alongside(() => firstLaunch.cardsChanged());
   onCardPlaced = (card) => firstLaunch.cardPlaced(card);
   onCaptainTurnAccepted = () => firstLaunch.captainTurnAccepted();
   eventSeam.attachFirstLaunch((taskId) => firstLaunch.crewmateStarted(taskId));
@@ -1623,6 +1631,7 @@ export async function createServices(
     pluginFetch: createMediatedFetch(),
     sql,
     recordReader,
+    cardSearch: homeCardSearch(db, tasks, supervisor.cards, recordReader),
     personal,
     removePanel,
     panelMounts,
@@ -1645,6 +1654,8 @@ export async function createServices(
     integrations,
     integrationInbox,
     connector,
+    logs,
+    commandRelay: new CommandRelay(),
     secrets,
     secretBrings,
     savedOutsideData,

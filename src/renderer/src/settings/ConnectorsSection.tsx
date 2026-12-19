@@ -1,9 +1,14 @@
 import {
   CONNECTOR_ABILITIES,
+  CONNECTOR_ADMIN,
+  CONNECTOR_EVERY_BUTTON,
   CONSENT_KINDS,
   type ConnectorAbility,
   type ConnectorServiceView,
   type ConnectorTick,
+  type ConsentKind,
+  EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
 } from "@shared/connector";
 import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
@@ -11,8 +16,11 @@ import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
 import { SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button } from "../design";
+import { ConnectorZoomRow } from "./ConnectorZoomRow";
 
 /** The line under a service's name; null when the ticks say it all. */
 function stateWords(service: ConnectorServiceView, ticks: boolean): string | null {
@@ -64,7 +72,11 @@ export function ConnectorsSection(props: {
       {...props}
       homeTakesTicks={homeChanges.includes("connector-allowed")}
       projects={homeChanges.includes(CLIENT_PROJECT_CHANGE) ? projects : undefined}
+      answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
+      askSwitch={homeChanges.includes(ASK_ON_REFUSAL_CHANGE)}
+      everythingSwitch={homeChanges.includes(ALLOW_EVERYTHING_CHANGE)}
       abilities={abilitiesToTick(homeChanges)}
+      kinds={kindsToTick(homeChanges)}
     />
   );
 }
@@ -72,9 +84,37 @@ export function ConnectorsSection(props: {
 /** The contract change a home lists once it takes a project limit as a tick (`connector-client-project.md`). */
 const CLIENT_PROJECT_CHANGE = "connector-client-project";
 
-/** The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens (docs/screens.md). */
+/** The contract change a home lists once it keeps a client's answer page (`connector-answer-page.md`). */
+const ANSWER_PAGE_CHANGE = "connector-answer-page";
+
+/** The contract change a home lists once it takes the switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
+const ASK_ON_REFUSAL_CHANGE = "connector-ask-on-refusal";
+
+/** The contract change a home lists once it takes the Allow everything tick (`connector-allow-everything.md`). */
+const ALLOW_EVERYTHING_CHANGE = "connector-allow-everything";
+
+/**
+ * The abilities a home takes a tick of: its schema refuses `screens` until it keeps screens
+ * (docs/screens.md), and `commands` until it runs window commands on screens (docs/keyboard.md).
+ */
 export function abilitiesToTick(homeChanges: readonly string[]): readonly ConnectorAbility[] {
-  return CONNECTOR_ABILITIES.filter((one) => one !== "screens" || homeChanges.includes(SCREENS));
+  const newer: Partial<Record<ConnectorAbility, string>> = {
+    screens: SCREENS,
+    commands: WINDOW_RUN_SCREENS_CHANGE,
+  };
+  return CONNECTOR_ABILITIES.filter((one) => {
+    const change = newer[one];
+    return change === undefined || homeChanges.includes(change);
+  });
+}
+
+/** The consents a home takes a tick of: one from before a contract change refuses the kinds that came with it. */
+export function kindsToTick(homeChanges: readonly string[]): readonly ConsentKind[] {
+  const unknown: readonly ConsentKind[] = [
+    ...(homeChanges.includes(CONNECTOR_EVERY_BUTTON) ? [] : EVERY_BUTTON_KINDS),
+    ...(homeChanges.includes(CONNECTOR_ADMIN) ? [] : OWN_CHOICE_KINDS),
+  ];
+  return CONSENT_KINDS.filter((one) => !unknown.includes(one));
 }
 
 export function ConnectorsSectionView({
@@ -82,14 +122,25 @@ export function ConnectorsSectionView({
   onView,
   homeTakesTicks,
   abilities,
+  kinds,
   projects,
+  answerPage = false,
+  askSwitch = false,
+  everythingSwitch = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
   homeTakesTicks: boolean;
   abilities: readonly ConnectorAbility[];
+  kinds: readonly ConsentKind[];
   /** The projects a service can be limited to; absent when the home takes no project limit. */
   projects?: readonly Pick<ProjectView, "id" | "name">[];
+  /** The home keeps an answer page for a client. */
+  answerPage?: boolean;
+  /** The home takes the switch for the card a refused press raises. */
+  askSwitch?: boolean;
+  /** The home takes the Allow everything tick. */
+  everythingSwitch?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -102,6 +153,7 @@ export function ConnectorsSectionView({
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
+      <ConnectorZoomRow changed={services} />
       {services.map((service) => (
         <div key={service.name} className="fm-integrations-door" data-connector={service.name}>
           <div className="fm-integrations-door-line">
@@ -154,8 +206,30 @@ export function ConnectorsSectionView({
               })}
             </p>
           )}
+          {service.state === "connected" && answerPage && service.project !== undefined && (
+            <AnswerPageRow service={service} onView={onView} />
+          )}
           {service.state === "connected" && homeTakesTicks && service.project === undefined && (
             <>
+              {everythingSwitch && (
+                <>
+                  <label className="fm-connector-tick" data-connector-everything="">
+                    <input
+                      type="checkbox"
+                      checked={service.everything === true}
+                      onChange={(event) =>
+                        onTick(service.name, { everything: event.target.checked })
+                      }
+                    />
+                    <span>{m.settingsConnectorEverything()}</span>
+                  </label>
+                  {service.everything === true && (
+                    <p className="fm-integrations-door-note" data-connector-covered="">
+                      {m.settingsConnectorEverythingCovered()}
+                    </p>
+                  )}
+                </>
+              )}
               <fieldset className="fm-connector-ticks" data-connector-abilities="">
                 <legend className="fm-integrations-door-note">
                   {m.settingsConnectorCardMay()}
@@ -178,7 +252,7 @@ export function ConnectorsSectionView({
                 <legend className="fm-integrations-door-note">
                   {m.settingsConnectorCardPress()}
                 </legend>
-                {CONSENT_KINDS.map((one) => (
+                {kinds.map((one) => (
                   <label key={one} className="fm-connector-tick">
                     <input
                       type="checkbox"
@@ -192,6 +266,16 @@ export function ConnectorsSectionView({
                   </label>
                 ))}
               </fieldset>
+              {askSwitch && (
+                <label className="fm-connector-tick" data-connector-asks="">
+                  <input
+                    type="checkbox"
+                    checked={service.asks !== false}
+                    onChange={(event) => onTick(service.name, { asks: event.target.checked })}
+                  />
+                  <span>{m.settingsConnectorAsks()}</span>
+                </label>
+              )}
             </>
           )}
           {service.state === "connected" && (
@@ -225,6 +309,77 @@ export function ConnectorsSectionView({
           ))}
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * A client's answer page (docs/connector.md, "A client's answer page"): make
+ * its link, copy it again or end it. The address goes straight to the
+ * clipboard, so the key is never drawn.
+ */
+function AnswerPageRow({
+  service,
+  onView,
+}: {
+  service: ConnectorServiceView;
+  onView: (view: IntegrationsView) => void;
+}) {
+  const [base, setBase] = useState("");
+  const [status, setStatus] = useState<string | null>(null);
+  const copyAddress = (how: "make" | "copy") =>
+    void window.infinitary.integrations
+      .connectorAnswerLink(
+        service.name,
+        how,
+        how === "make" && base.trim() ? base.trim() : undefined,
+      )
+      .then(async ({ address }) => {
+        if (address === null) return setStatus(m.settingsConnectorAnswerFailed());
+        await copyText(address);
+        setStatus(m.settingsConnectorAnswerCopied());
+      })
+      .catch(() => setStatus(m.settingsConnectorAnswerFailed()))
+      .then(() => window.infinitary.integrations.list())
+      .then(onView)
+      .catch(() => {});
+  const end = () =>
+    void window.infinitary.integrations
+      .connectorAnswerLink(service.name, "remove")
+      .then(() => setStatus(null))
+      .then(() => window.infinitary.integrations.list())
+      .then(onView)
+      .catch(() => setStatus(m.settingsConnectorAnswerFailed()));
+  return (
+    <div className="fm-connector-answer" data-connector-answer={service.name}>
+      <div className="fm-integrations-door-line">
+        <span>{m.settingsConnectorAnswerPage()}</span>
+        <span className="fm-integrations-door-buttons">
+          {service.answerLink && (
+            <Button variant="secondary" size="sm" onClick={() => copyAddress("copy")}>
+              {m.settingsConnectorAnswerCopy()}
+            </Button>
+          )}
+          <Button variant="secondary" size="sm" onClick={() => copyAddress("make")}>
+            {service.answerLink ? m.settingsConnectorAnswerNew() : m.settingsConnectorAnswerMake()}
+          </Button>
+          {service.answerLink && (
+            <Button variant="secondary" size="sm" onClick={end}>
+              {m.settingsConnectorAnswerEnd()}
+            </Button>
+          )}
+        </span>
+      </div>
+      <label className="fm-connector-tick">
+        <span>{m.settingsConnectorAnswerBase()}</span>
+        <input type="url" value={base} onChange={(event) => setBase(event.target.value)} />
+      </label>
+      <p className="fm-integrations-door-note">{m.settingsConnectorAnswerNote()}</p>
+      {status && (
+        <p className="fm-integrations-door-note" role="status">
+          {status}
+        </p>
+      )}
     </div>
   );
 }

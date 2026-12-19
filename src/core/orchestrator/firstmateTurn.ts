@@ -2,6 +2,7 @@ import type { AttachmentRef } from "@shared/attachments";
 import { type CutOff, isAuthFailureMessage } from "@shared/authFailure";
 import type { TurnFailureReason } from "@shared/diagnostics";
 import { isRunawayProviderError } from "@shared/plainProblem";
+import type { Through } from "@shared/through";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { ReplyFacts } from "./replyLine";
 import type { TagSuggestionFacts } from "./tagSuggestionNote";
@@ -43,6 +44,24 @@ export type FirstmateTurn = {
    * an idle runTurn so closing prose can land in that card's thread.
    */
   aboutCardId?: string;
+  /**
+   * The marks of the typed messages this turn carries, from the saved asks,
+   * one per message: none for the window, `command` or `connector:<name>`
+   * for a message that did not come from it (`src/shared/through.ts`).
+   * The words tier reads them (`wordsAuthority.ts`), never the model.
+   */
+  throughs?: () => readonly (Through | undefined | "unknown")[];
+  /** The newest typed message's ask id this turn carries, which an act on its words keeps on its record. */
+  askId?: () => string | undefined;
+  /** Where the newest typed message of this turn was written from, when the record kept it. */
+  place?: () => CaptainInputPlace | undefined;
+  /** Where the messages a served batch carried were written from, kept on their rows while they waited. */
+  servedPlace?: CaptainInputPlace;
+  /**
+   * Counts the typed messages that have reached the running session, turn
+   * after turn, so a readback is answered only by words typed after it.
+   */
+  seq: number;
   /** The tools the running turn called, for the digest. */
   tools: string[];
   cutOff?: CutOff;

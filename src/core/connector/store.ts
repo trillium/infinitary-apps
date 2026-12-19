@@ -1,4 +1,14 @@
-import { chmodSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import {
+  chmodSync,
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import {
   type ChatTagKind,
@@ -6,19 +16,24 @@ import {
   CONNECTOR_ABILITIES,
   CONSENT_KINDS,
   type ConnectorAbility,
+  type ConnectorGrantChange,
   type ConnectorServiceView,
   type ConnectorTick,
   type ConsentKind,
+  EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
 } from "@shared/connector";
 import { CONNECTOR_NAME } from "@shared/through";
 
 /**
  * What the app keeps of the services the captain connected (docs/connector.md,
- * "What is kept"): `connector/connector.json` in the data folder, 0600,
- * written only here. A service is pending until the captain answers its
- * connect card; its grants are what the captain ticked; each chat channel it
- * relays through keeps its tags and its list of things waiting, so a restart
- * drops nothing unread.
+ * "What is kept"): `connector/connector.json` in the data folder, 0600. The
+ * captain, or an agent of theirs, may also write a service's state, abilities
+ * and grants into that file while the app runs ("Writing a grant into the
+ * file" there); the rest of it is written only here. A service is pending
+ * until the captain answers its connect card; its grants are what the captain
+ * or an admin program gave it; each chat channel it relays through keeps its
+ * tags and its list of things waiting, so a restart drops nothing unread.
  */
 
 /** How many chat items a channel keeps once read. Unread items are kept up to UNREAD_ITEMS_KEPT. */
@@ -70,6 +85,28 @@ type Channel = {
   used?: number;
 };
 
+/** The shape of an answer page's key: 32 random bytes, base64url. */
+export const ANSWER_KEY = /^[A-Za-z0-9_-]{43}$/;
+
+/**
+ * An address a proxy answers the page on: https, or http on this computer's own
+ * address, with no credentials, query or fragment, and no trailing slash.
+ */
+export function cleanBase(raw: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    return undefined;
+  }
+  const loopback = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname);
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) return undefined;
+  if (url.username || url.password || url.search || url.hash) return undefined;
+  return `${url.origin}${url.pathname.replace(/\/+$/, "")}`;
+}
+
+const digestOf = (key: string): Buffer => createHash("sha256").update(key).digest();
+
 type Pick = ConnectorServiceView["picks"][number];
 
 type Service = {
@@ -82,16 +119,57 @@ type Service = {
   asked: { abilities: ConnectorAbility[]; grants: ConsentKind[] };
   /** The one project a client is limited to; its abilities are read and answer and it holds no grant. */
   project?: string;
+  /** The key in the address of a client's answer page (docs/connector.md, "A client's answer page"); only a client has one. */
+  answerKey?: string;
+  /** The public address that reaches the listener, such as a proxy's; absent when the page is read only on this computer. */
+  answerBase?: string;
   connectedAt?: number;
   lastUsedAt?: number;
   card?: string;
+  /**
+   * Set by the captain's Allow everything: while on, the service holds every
+   * ability and consent, ones added later too, and `abilities` and `grants`
+   * stay as ticked for the day it is turned off. A client never holds it (`holdsAll`).
+   */
+  everything?: boolean;
+  /** True once the captain turned the press card off for this service; absent while it is on. */
+  noAsk?: true;
+  /** The refused press the captain is asked about, and the presses they answered Not now to. */
+  pressAsk?: PressAsk;
   picks: Pick[];
   channels: Record<string, Channel>;
 };
 
-type KeptService = Service & { clientAbilities?: ConnectorAbility[] };
+/** A refused press the captain is asked about on `card-connector-press-<name>` (docs/connector.md, "Asking when a press is refused"). */
+export type PressAsk = {
+  /** The consents the latest refused press lacks; empty once answered or no longer missing. */
+  kinds: ConsentKind[];
+  /**
+   * Which ask the card shows. A later refusal that lacks something else, or on
+   * another button, is a new ask, so a click made on the older card is refused
+   * as changed instead of answering the newer one.
+   */
+  n: number;
+  card: string;
+  action: string;
+  label: string;
+  /** Presses the captain answered Not now to, as `card` and `action` joined, so the same press never asks again. */
+  declined: string[];
+};
 
-type Kept = { version: 1; services: KeptService[] };
+/** How many answered-Not-now presses a service keeps; the oldest ask again. */
+const DECLINED_KEPT = 50;
+
+const pressKey = (card: string, action: string) => `${card}\u0000${action}`;
+
+type KeptService = Service & { clientAbilities?: ConnectorAbility[]; everyButtonPicks?: Pick[] };
+
+type Kept = {
+  version: 1;
+  services: KeptService[];
+  /** Written only when the person turned it off, so a file from before the switch reads as on. */
+  zoomOff?: boolean;
+};
 
 /**
  * A service as the file holds it. A client's own abilities go under
@@ -99,14 +177,53 @@ type Kept = { version: 1; services: KeptService[] };
  * build reads those two, but a build from before the limit drops `project`,
  * so it would otherwise serve a client every project's cards
  * (docs/saved-data-compatibility.md, "A connected program's one-project limit").
+ * A press kept for one of `NEWER_KINDS` goes under `everyButtonPicks`: a build
+ * from before those consents has no words for them, and its Settings,
+ * Integrations fails on a press it cannot name.
  */
 function keptOf(service: Service): KeptService {
-  if (!service.project) return service;
-  return { ...service, abilities: [], grants: [], clientAbilities: service.abilities };
+  const newer = service.picks.filter((pick) => isNewer(pick.kind));
+  return {
+    ...service,
+    ...(service.project ? { abilities: [], grants: [], clientAbilities: service.abilities } : {}),
+    picks: service.picks.filter((pick) => !isNewer(pick.kind)),
+    ...(newer.length > 0 ? { everyButtonPicks: newer } : {}),
+  };
+}
+
+/** Every consent added since a build that reads `picks` with no check of its kinds. */
+const NEWER_KINDS: readonly ConsentKind[] = [...EVERY_BUTTON_KINDS, ...OWN_CHOICE_KINDS];
+const isNewer = (kind: ConsentKind) => NEWER_KINDS.includes(kind);
+
+/** The presses a file holds, without one for a consent this build has no words for. */
+function picksOf(value: unknown): Pick[] {
+  return Array.isArray(value)
+    ? (value as Pick[]).filter((one) => CONSENT_KINDS.includes(one?.kind))
+    : [];
 }
 
 function listOf<T extends string>(value: unknown, known: readonly T[]): T[] {
   return Array.isArray(value) ? known.filter((one) => (value as unknown[]).includes(one)) : [];
+}
+
+function pressAskOf(value: unknown): { pressAsk?: PressAsk } {
+  if (!value || typeof value !== "object") return {};
+  const one = value as Record<string, unknown>;
+  if (typeof one.card !== "string" || typeof one.action !== "string") return {};
+  return {
+    pressAsk: {
+      kinds: listOf(one.kinds, CONSENT_KINDS),
+      n: typeof one.n === "number" && Number.isInteger(one.n) && one.n >= 0 ? one.n : 0,
+      card: one.card,
+      action: one.action,
+      label: typeof one.label === "string" ? one.label : one.action,
+      declined: Array.isArray(one.declined)
+        ? one.declined
+            .filter((entry): entry is string => typeof entry === "string")
+            .slice(-DECLINED_KEPT)
+        : [],
+    },
+  };
 }
 
 function serviceOf(raw: unknown): Service | undefined {
@@ -131,10 +248,22 @@ function serviceOf(raw: unknown): Service | undefined {
       grants: listOf(asked.grants, CONSENT_KINDS),
     },
     ...(project ? { project } : {}),
+    // A key outlives only the limit it was made for.
+    ...(project && typeof one.answerKey === "string" && ANSWER_KEY.test(one.answerKey)
+      ? { answerKey: one.answerKey }
+      : {}),
+    ...(project && typeof one.answerBase === "string" && cleanBase(one.answerBase)
+      ? { answerBase: cleanBase(one.answerBase) as string }
+      : {}),
     ...(typeof one.connectedAt === "number" ? { connectedAt: one.connectedAt } : {}),
     ...(typeof one.lastUsedAt === "number" ? { lastUsedAt: one.lastUsedAt } : {}),
     ...(typeof one.card === "string" ? { card: one.card } : {}),
-    picks: Array.isArray(one.picks) ? (one.picks as Pick[]).slice(-PICKS_KEPT) : [],
+    ...(one.everything === true && !project ? { everything: true } : {}),
+    ...(one.noAsk === true ? { noAsk: true as const } : {}),
+    ...pressAskOf(one.pressAsk),
+    picks: [...picksOf(one.picks), ...picksOf(one.everyButtonPicks)]
+      .sort((a, b) => a.at - b.at)
+      .slice(-PICKS_KEPT),
     channels:
       one.channels && typeof one.channels === "object"
         ? (one.channels as Record<string, Channel>)
@@ -148,12 +277,27 @@ export type ConnectorStoreOptions = {
   now?: () => number;
   /** The list changed: Settings reads it again. */
   onChange?: () => void;
+  /** A service an edit of the file answered for: its connect card has nothing left to ask. */
+  onAnswered?: (name: string) => void;
+  /** A service whose press card asks for nothing any more: the consents are held, or the program cannot be given them. */
+  onPressSettled?: (name: string) => void;
 };
+
+/** One version of the file as the system tells it, so a read costs one look while nothing changed it. */
+function versionOfFile(file: string): string | undefined {
+  try {
+    const { ino, size, mtimeNs } = statSync(file, { bigint: true });
+    return `${ino}/${size}/${mtimeNs}`;
+  } catch {
+    return undefined;
+  }
+}
 
 export class ConnectorStore {
   private readonly file: string;
   private readonly now: () => number;
   private services: Service[] = [];
+  private zoomOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -169,12 +313,123 @@ export class ConnectorStore {
 
   private load(): void {
     if (!existsSync(this.file)) return;
+    this.seen = versionOfFile(this.file);
+    // With no earlier list to fall back on, nothing is connected until the file reads again.
+    const kept = this.readFile();
+    this.services = kept?.services ?? [];
+    this.zoomOff = kept?.zoomOff === true;
+    this.settleCards();
+    this.settlePress();
+  }
+
+  /** Whether a refused press of this service raises a card for the captain; on until they turn it off (docs/connector.md, "Asking when a press is refused"). */
+  asking(name: string): boolean {
+    return this.find(name)?.noAsk !== true;
+  }
+
+  setAsking(name: string, on: boolean): boolean {
+    const service = this.find(name);
+    if (!service) return false;
+    if (on) delete service.noAsk;
+    else service.noAsk = true;
+    this.save();
+    return true;
+  }
+
+  /** Whether connected programs may zoom Infinitary's windows; on until the person turns it off (docs/screens.md, "Zoom"). */
+  zoomOn(): boolean {
+    this.takeEdits();
+    return !this.zoomOff;
+  }
+
+  setZoomOn(on: boolean): void {
+    this.takeEdits();
+    if (this.zoomOff !== on) return;
+    this.zoomOff = !on;
+    this.save();
+  }
+
+  /**
+   * What the file holds, or undefined when it cannot be read whole, as
+   * while an edit is being written. The app's next write replaces such a file,
+   * so a copy stays beside it for whoever made the edit.
+   */
+  private readFile(): { services: Service[]; zoomOff: boolean } | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
-      this.services = (kept.services ?? []).flatMap((raw) => serviceOf(raw) ?? []);
+      if (Array.isArray(kept.services))
+        return {
+          services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
+          zoomOff: kept.zoomOff === true,
+        };
     } catch {
-      // An unreadable file is kept as it is until the next write replaces it: nothing is connected.
-      this.services = [];
+      // Not JSON, which is kept like a file that holds no list of services.
+    }
+    try {
+      copyFileSync(this.file, `${this.file}.unreadable`);
+    } catch {
+      // A file that cannot even be copied must not stop the app's start or a program's call.
+    }
+    return undefined;
+  }
+
+  /** The version of the file this store last read or wrote. */
+  private seen: string | undefined;
+
+  /**
+   * Takes what the captain or their agent wrote into the file since: a
+   * service's state, abilities, grants and a new limit, and a service it did
+   * not hold.
+   * Everything else stays as it is here, so an edit made from an older copy
+   * loses no message or tag, a service the copy lacks is kept, and a client
+   * keeps its limit. Every reader and every change of the list goes through
+   * this first, so no write of the app's replaces an edit it has not read.
+   */
+  private takeEdits(): void {
+    const version = versionOfFile(this.file);
+    if (version === undefined || version === this.seen) return;
+    this.seen = version;
+    const file = this.readFile();
+    this.zoomOff = file?.zoomOff ?? this.zoomOff;
+    for (const edited of file?.services ?? []) {
+      const held = this.services.find((one) => one.name === edited.name);
+      if (held?.project) continue;
+      if (!held) this.services.push(edited);
+      else {
+        held.state = edited.state;
+        held.abilities = edited.abilities;
+        held.grants = edited.grants;
+        if (edited.everything) held.everything = true;
+        else delete held.everything;
+        if (edited.noAsk) held.noAsk = true;
+        else delete held.noAsk;
+        if (edited.project) held.project = edited.project;
+      }
+    }
+    this.settleCards();
+    this.settlePress();
+    this.changed();
+  }
+
+  /** Ends each press ask that has nothing left to give, and takes its card down. */
+  private settlePress(): void {
+    for (const service of this.services) {
+      const ask = service.pressAsk;
+      if (!ask || ask.kinds.length === 0) continue;
+      const held =
+        this.holdsAll(service) || ask.kinds.every((kind) => service.grants.includes(kind));
+      if (service.state === "connected" && !service.project && !held) continue;
+      ask.kinds = [];
+      this.options.onPressSettled?.(service.name);
+    }
+  }
+
+  /** Takes down each connect card an edit answered, since every other answer forgets its card as it lands. */
+  private settleCards(): void {
+    for (const service of this.services) {
+      if (service.state === "pending" || service.card === undefined) continue;
+      delete service.card;
+      this.options.onAnswered?.(service.name);
     }
   }
 
@@ -201,25 +456,57 @@ export class ConnectorStore {
       this.pending = true;
       return;
     }
+    this.settlePress();
     mkdirSync(dirname(this.file), { recursive: true, mode: 0o700 });
     const temp = `${this.file}.${process.pid}.tmp`;
     writeFileSync(
       temp,
-      `${JSON.stringify({ version: 1, services: this.services.map(keptOf) } satisfies Kept)}\n`,
+      `${JSON.stringify({
+        version: 1,
+        services: this.services.map(keptOf),
+        ...(this.zoomOff ? { zoomOff: true } : {}),
+      } satisfies Kept)}\n`,
       {
         mode: 0o600,
       },
     );
     chmodSync(temp, 0o600);
+    // Read before the rename, which keeps it: an edit landing right after would otherwise pass for this write.
+    this.seen = versionOfFile(temp);
     renameSync(temp, this.file);
     this.changed();
   }
 
-  get(name: string): Service | undefined {
+  private find(name: string): Service | undefined {
+    this.takeEdits();
     return this.services.find((one) => one.name === name);
   }
 
+  /**
+   * A service as it holds things now: with Allow everything on, a connected
+   * service reads as holding every ability and consent, so every reader
+   * (tool lists, the gate, Settings) sees one answer. The ticks kept beside it
+   * are what it holds again once that is turned off.
+   */
+  get(name: string): Service | undefined {
+    const found = this.find(name);
+    return found && this.holdsAll(found)
+      ? { ...found, abilities: [...CONNECTOR_ABILITIES], grants: [...CONSENT_KINDS] }
+      : found;
+  }
+
+  private holdsAll(service: Service): boolean {
+    return service.everything === true && service.state === "connected" && !service.project;
+  }
+
+  /** What the captain ticked for a service, whether or not Allow everything is on. */
+  ticked(name: string): { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined {
+    const found = this.find(name);
+    return found && { abilities: found.abilities, grants: found.grants };
+  }
+
   names(): string[] {
+    this.takeEdits();
     return this.services.map((one) => one.name);
   }
 
@@ -228,7 +515,7 @@ export class ConnectorStore {
     name: string,
     asked: { abilities: ConnectorAbility[]; grants: ConsentKind[] },
   ): { service: Service; created: boolean } {
-    const found = this.get(name);
+    const found = this.find(name);
     if (found) return { service: found, created: false };
     const service: Service = {
       name,
@@ -247,35 +534,115 @@ export class ConnectorStore {
 
   /** The service asked again for different things: the card shows the new ask. */
   asked(name: string, asked: { abilities: ConnectorAbility[]; grants: ConsentKind[] }): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     service.asked = asked;
     this.save();
   }
 
   setCard(name: string, card: string | undefined): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     if (card === undefined) delete service.card;
     else service.card = card;
     this.save();
   }
 
-  /** The captain's Allow, with the abilities and grants they left ticked. */
+  /** Connected from now on, with exactly these: the captain's Allow with what they left ticked, or an admin's grant. */
   allow(name: string, abilities: ConnectorAbility[], grants: ConsentKind[]): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     service.state = "connected";
     service.abilities = abilities;
     service.grants = grants;
-    service.connectedAt = this.now();
+    service.connectedAt ??= this.now();
     delete service.card;
+    this.save();
+  }
+
+  /**
+   * The captain's Allow everything: connected from now on and holding every
+   * ability and consent, later ones too. A connected service keeps its
+   * connection, chats and ticks; a pending one is connected with the ticks it
+   * was given.
+   */
+  allowEverything(
+    name: string,
+    ticks?: { abilities: ConnectorAbility[]; grants: ConsentKind[] },
+  ): boolean {
+    const service = this.find(name);
+    if (!service || service.project || service.state === "refused") return false;
+    if (service.state === "pending") {
+      service.abilities = ticks?.abilities ?? service.abilities;
+      service.grants = ticks?.grants ?? service.grants;
+      service.connectedAt ??= this.now();
+      delete service.card;
+    }
+    service.state = "connected";
+    service.everything = true;
+    if (service.pressAsk) service.pressAsk.kinds = [];
+    this.save();
+    return true;
+  }
+
+  /** Ends Allow everything, leaving the ticks kept beside it. */
+  endEverything(name: string): void {
+    const service = this.find(name);
+    if (!service?.everything) return;
+    delete service.everything;
+    this.save();
+  }
+
+  /** Adds consents to a connected service, keeping its other ticks and its connection. */
+  addGrants(name: string, kinds: readonly ConsentKind[]): boolean {
+    const service = this.find(name);
+    if (!service || service.state !== "connected" || service.project) return false;
+    service.grants = CONSENT_KINDS.filter(
+      (one) => service.grants.includes(one) || kinds.includes(one),
+    );
+    if (service.pressAsk) service.pressAsk.kinds = [];
+    this.save();
+    return true;
+  }
+
+  /** Keeps the press the captain is asked about and answers its ask number, or `declined` when they already said Not now to that same press. */
+  askPress(name: string, press: Omit<PressAsk, "declined" | "n">): number | "declined" | undefined {
+    const service = this.find(name);
+    if (!service || service.state !== "connected" || service.project) return undefined;
+    const before = service.pressAsk;
+    const declined = before?.declined ?? [];
+    if (declined.includes(pressKey(press.card, press.action))) return "declined";
+    const same =
+      before !== undefined &&
+      before.kinds.length > 0 &&
+      before.card === press.card &&
+      before.action === press.action &&
+      before.kinds.join() === press.kinds.join();
+    const n = same ? before.n : (before?.n ?? 0) + 1;
+    service.pressAsk = { ...press, declined, n };
+    this.save();
+    return n;
+  }
+
+  /** What the press card adds when allowed: the kinds of the latest refusal. */
+  pressKinds(name: string): ConsentKind[] {
+    return this.find(name)?.pressAsk?.kinds ?? [];
+  }
+
+  /** The captain's Not now on the press card: that press never asks again, and nothing else changes. */
+  declinePress(name: string): void {
+    const service = this.find(name);
+    const ask = service?.pressAsk;
+    if (!service || !ask) return;
+    const key = pressKey(ask.card, ask.action);
+    ask.declined = [...ask.declined.filter((one) => one !== key), key].slice(-DECLINED_KEPT);
+    ask.kinds = [];
     this.save();
   }
 
   /** The captain's Not now: the service stays unconnected and its next call is refused. */
   refuse(name: string): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     service.state = "refused";
     delete service.card;
@@ -283,7 +650,7 @@ export class ConnectorStore {
   }
 
   pause(name: string, paused: boolean): boolean {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return false;
     service.paused = paused;
     this.save();
@@ -296,12 +663,29 @@ export class ConnectorStore {
    * pending one is answered on its card, and a refused one is removed and
    * connected again.
    */
-  tick(name: string, tick: ConnectorTick): boolean {
-    const service = this.get(name);
+  tick(
+    name: string,
+    tick: Exclude<
+      ConnectorTick,
+      ConnectorGrantChange | { asks: boolean } | { everything: boolean }
+    >,
+  ): boolean {
+    const service = this.find(name);
     if (!service || service.state !== "connected") return false;
+    // A tick changed in Settings, which shows every box ticked while Allow everything is on, ends it and
+    // applies to the ticks kept beside it, which come back as they were.
+    if (this.holdsAll(service)) delete service.everything;
     if ("project" in tick) {
-      if (tick.project === null) delete service.project;
-      else {
+      if (tick.project === null) {
+        delete service.project;
+        delete service.answerKey;
+        delete service.answerBase;
+      } else {
+        // A link sent for one project must not open another's cards.
+        if (service.project !== tick.project) {
+          delete service.answerKey;
+          delete service.answerBase;
+        }
         service.project = tick.project;
         service.abilities = [...CLIENT_ABILITIES];
         service.grants = [];
@@ -322,7 +706,59 @@ export class ConnectorStore {
     return true;
   }
 
+  /**
+   * A new answer page key for a connected client, ending the one it had: one
+   * key per client. Undefined for a service that is not a connected client.
+   */
+  makeAnswerKey(name: string, base?: string): string | undefined {
+    const service = this.find(name);
+    if (!service || service.state !== "connected" || !service.project) return undefined;
+    // A typed address the check rejects makes no link; none typed keeps the one kept (End link clears it).
+    const clean = base === undefined ? undefined : cleanBase(base);
+    if (base !== undefined && !clean) return undefined;
+    service.answerKey = randomBytes(32).toString("base64url");
+    if (clean) service.answerBase = clean;
+    this.save();
+    return service.answerKey;
+  }
+
+  /** The client's answer page key and the public address in front of it, for Copy link. */
+  answerKeyOf(name: string): { key: string; base?: string } | undefined {
+    const service = this.find(name);
+    return service?.answerKey
+      ? { key: service.answerKey, ...(service.answerBase ? { base: service.answerBase } : {}) }
+      : undefined;
+  }
+
+  /** Ends a client's answer page: its address answers nothing from now on. */
+  removeAnswerKey(name: string): boolean {
+    const service = this.find(name);
+    if (!service?.answerKey) return false;
+    delete service.answerKey;
+    delete service.answerBase;
+    this.save();
+    return true;
+  }
+
+  /** The connected, unpaused client a key opens, matched by digest in constant time against every kept key. */
+  byAnswerKey(key: string): string | undefined {
+    if (!ANSWER_KEY.test(key)) return undefined;
+    const asked = digestOf(key);
+    let found: string | undefined;
+    for (const service of this.services) {
+      if (!service.answerKey || !timingSafeEqual(asked, digestOf(service.answerKey))) continue;
+      if (service.state === "connected" && !service.paused && service.project) found = service.name;
+    }
+    return found;
+  }
+
+  /** Whether any client holds a key, so the listener runs only while one could open. */
+  hasAnswerKeys(): boolean {
+    return this.services.some((one) => one.answerKey !== undefined);
+  }
+
   remove(name: string): boolean {
+    this.takeEdits();
     const before = this.services.length;
     this.services = this.services.filter((one) => one.name !== name);
     if (this.services.length === before) return false;
@@ -332,7 +768,7 @@ export class ConnectorStore {
 
   /** A call was made: Settings shows when. Saved at most once a minute, so a busy service writes little. */
   used(name: string): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     const at = this.now();
     if (service.lastUsedAt !== undefined && at - service.lastUsedAt < 60_000) return;
@@ -342,7 +778,7 @@ export class ConnectorStore {
 
   /** A press the service's grants did not cover, kept for the captain's own click. */
   pick(name: string, pick: Omit<Pick, "at">): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     service.picks = [
       ...service.picks.filter((one) => !(one.card === pick.card && one.action === pick.action)),
@@ -352,16 +788,23 @@ export class ConnectorStore {
   }
 
   views(): ConnectorServiceView[] {
-    return this.services.map((service) => ({
-      name: service.name,
-      state: service.state,
-      paused: service.paused,
-      abilities: service.abilities,
-      grants: service.grants,
-      ...(service.project ? { project: service.project } : {}),
-      ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
-      picks: service.picks,
-    }));
+    this.takeEdits();
+    return this.services.map((raw) => {
+      const service = this.get(raw.name) ?? raw;
+      return {
+        name: service.name,
+        state: service.state,
+        paused: service.paused,
+        abilities: service.abilities,
+        grants: service.grants,
+        ...(service.project ? { project: service.project } : {}),
+        ...(service.answerKey ? { answerLink: true } : {}),
+        ...(service.lastUsedAt !== undefined ? { lastUsedAt: service.lastUsedAt } : {}),
+        picks: service.picks,
+        ...(service.noAsk ? { asks: false as const } : {}),
+        ...(this.holdsAll(service) ? { everything: true as const } : {}),
+      };
+    });
   }
 
   // --- chat channels -------------------------------------------------
@@ -391,13 +834,13 @@ export class ConnectorStore {
   }
 
   channelNames(name: string): string[] {
-    const service = this.get(name);
+    const service = this.find(name);
     return service ? Object.keys(service.channels) : [];
   }
 
   /** Makes the channel exist, so the push that follow reach it. */
   openChannel(name: string, channel: string): void {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return;
     const existing = service.channels[channel];
     if (existing) {
@@ -409,23 +852,23 @@ export class ConnectorStore {
   }
 
   tagOf(name: string, channel: string, tag: string): ChatTag | undefined {
-    const service = this.get(name);
+    const service = this.find(name);
     return service?.channels[channel]?.tags.find((one) => one.tag === tag.toUpperCase());
   }
 
   tagForCard(name: string, channel: string, card: string): ChatTag | undefined {
-    const service = this.get(name);
+    const service = this.find(name);
     return service?.channels[channel]?.tags.find((one) => one.card === card);
   }
 
   recentTags(name: string, channel: string, count: number): ChatTag[] {
-    const service = this.get(name);
+    const service = this.find(name);
     return (service?.channels[channel]?.tags ?? []).slice(-count);
   }
 
   /** A tag for a new thing on the channel, never one given before. */
   newTag(name: string, channel: string, kind: ChatTagKind, about: Partial<ChatTag> = {}): ChatTag {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) throw new Error(`No service ${name}`);
     const found = this.channel(service, channel);
     found.last += 1;
@@ -458,7 +901,7 @@ export class ConnectorStore {
 
   /** One thing waiting for the service on a channel, in the order it happened. */
   push(name: string, channel: string, item: Omit<ChatItem, "seq" | "at">): ChatItem | undefined {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return undefined;
     const found = this.channel(service, channel);
     found.seq += 1;
@@ -504,7 +947,7 @@ export class ConnectorStore {
     after: number,
     limit: number,
   ): { items: ChatItem[]; cursor: number; more: boolean } {
-    const service = this.get(name);
+    const service = this.find(name);
     if (!service) return { items: [], cursor: after, more: false };
     const found = this.channel(service, channel);
     found.used = this.now();

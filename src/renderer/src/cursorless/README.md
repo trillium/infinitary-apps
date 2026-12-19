@@ -1,0 +1,34 @@
+# Cursorless engine
+
+The files here are Cursorless's own engine, copied from
+https://github.com/cursorless-dev/cursorless at commit
+`3c77c47807541aaac08a2f2875a403992d0d4d9c` (MIT license, `LICENSE` in this
+folder). The window places hats and runs spoken commands with this code, so
+both match what a person sees in VS Code. `lib-engine` is a private workspace
+package of Cursorless's repository and is not on npm, so it is copied.
+
+- `lib-engine/` comes from `packages/lib-engine/src`.
+- `lib-common/` comes from `packages/lib-common/src`.
+- `lib-sentence-parser/` comes from `packages/lib-sentence-parser/src`.
+
+Left out, since nothing here reads them: every test and test helper, scripts,
+the cheat sheet, tutorials, scope visualizer decorations and the Vite helper.
+
+Changes from upstream, each only to run here:
+
+- `@cursorless/*` imports point at these folders.
+- A file with `// @ts-nocheck` on its first line failed this project's
+  `noUncheckedIndexedAccess`, which upstream does not enable.
+- `lib-engine/core/HatTokenMapImpl.ts` has `setTokenHats`, which takes the
+  hats the window drew in place of the engine's own allocation
+  (`src/renderer/src/hats/hatAllocator.ts`).
+- `lib-engine/cursorlessEngine.ts`, `lib-engine/runCommand.ts` and
+  `ScopeHandlerFactoryImpl.ts` take `scopeHandlers`, the host's own scope
+  handlers, asked before the engine's: the window's "link" and "block" come
+  from the page's elements (`src/renderer/src/hats/windowScopes.ts`).
+- `lib-common/index.ts` and `lib-engine/index.ts` drop the exports of the
+  files left out, and `lib-common/index.ts` exports `FakeCapabilities`.
+
+The IDE the engine runs in is `../hats/windowIde.ts`, and the editor is
+`../hats/windowEditor.ts` (`docs/talon-door.md`). Update the pinned commit
+and the copied files together.

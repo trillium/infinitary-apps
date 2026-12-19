@@ -7,7 +7,7 @@ source:
   "#general":
     "29a5c99d0d2bd918"
   "#appearance":
-    "397d8a6948f88499"
+    "ca1593caeadce5ea"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -122,6 +122,12 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Afficher les vues côte à côte dans les fenêtres larges** est activé par défaut et affiche la liste des cartes, la carte et la conversation en colonnes dans une fenêtre large.
 - **Écrire les clés de tâche avec le nom du projet** est désactivé par défaut.
   Une fois activé, une clé de tâche s’écrit `lighthouse-4` au lieu de `LIGH-4`; seule l’écriture des clés change, et les deux formes retrouvent la tâche.
+- **Ouvrir les nouvelles cartes depuis leur nombre** est activé par défaut.
+  Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.
+  Une fois désactivé, « 3 nouvelles » n’y est plus qu’un nombre.
+- **Passer à la carte suivante dès le choix** est activé par défaut.
+  Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant l’envoi du choix, et un choix qui échoue revient au premier plan avec sa raison.
+  Désactivé, la carte reste affichée jusqu’à la réponse à son choix.
 - **Grouper l’animation de l’équipage par projet** réunit les équipiers de chaque projet dans l’animation de l’équipage, quel que soit l’ordinateur qui les exécute.
   Il est désactivé par défaut et apparaît tant que vous avez au moins deux projets.
   La recherche de commandes et votre second peuvent aussi le basculer.

@@ -143,6 +143,61 @@ describe("the first mate's Settings actions, driven through the whole core", () 
     expect(paused.lines).toEqual(["ambient music pauses while you're away"]);
   });
 
+  // FORK-745: the fork puts each feature asked for behind a setting on by default, and the
+  // first mate turns a setting for the captain; this line turns the new count's own switch.
+  it("reads the new count opening new cards on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "new-opens-cards",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("new-opens-cards", { on: false });
+    expect(await appearance()).toEqual({ ...was, newOpensCards: false });
+    expect(off.lines).toEqual(["new count only counts"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("new-opens-cards", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["new count opens new cards"]);
+  });
+
+  // The captain's FORK-593 ask behind the fork's rule that a feature asked for ships behind a
+  // setting on by default: the first mate reads and turns the switch for a choice leaving at once.
+  it("reads a choice leaving its card at once on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "choice-leaves-at-once",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("choice-leaves-at-once", { on: false });
+    expect(await appearance()).toEqual({ ...was, choiceLeavesAtOnce: false });
+    expect(off.lines).toEqual(["choices wait on their card"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("choice-leaves-at-once", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["choices move to the next card at once"]);
+  });
+
+  // The ask for a plain-words list of what landed in each build, behind the fork's rule that a
+  // feature asked for ships behind a setting on by default: the first mate reads and turns the
+  // list's switch.
+  it("reads the list of what's in this build shown, and hides and shows it as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "build-contents",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("build-contents", { on: false });
+    expect(await appearance()).toEqual({ ...was, buildContents: false });
+    expect(off.lines).toEqual(["what's in this build hidden in Settings"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("build-contents", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["what's in this build listed in Settings"]);
+  });
+
   // INF-6955's plan, the captain's "a real toggle setting to change the
   // grouping to by project": the first mate, a window and the phone turn one
   // switch on the look, and each turn leaves one Activity line.
@@ -1081,9 +1136,11 @@ describe("the first mate's Settings actions, driven through the whole core", () 
   });
 
   // The approved plan for moving the window by voice: `infinitary-axi window
-  // run` asks this computer's own window as a window ask, and the core says no
-  // to a close or an edit before the window is asked at all.
-  it("runs a window command in this computer's own window, refusing a close before asking it", async () => {
+  // run` asks this computer's own window as a window ask.
+  // docs/keyboard.md, "From outside the window": every catalog command runs as its key would, a
+  // press and a state change included, and the window says whether it can; only a name that is no
+  // command is refused before the window is asked.
+  it("runs any catalog command in this computer's own window, refusing only a name that is no command before asking it", async () => {
     const asked: { channel: string; args: readonly unknown[] }[] = [];
     let open = true;
     const window = vi
@@ -1130,33 +1187,39 @@ describe("the first mate's Settings actions, driven through the whole core", () 
       expect(asked).toEqual([{ channel: "inf:window:run", args: ["settings.open", true] }]);
 
       asked.length = 0;
-      const refused = await core.dispatch("inf:window:run", ["cards.choice-1", true]);
-      expect(refused.ran).toBe(false);
-      expect(refused.message).toContain("card act");
-      expect(asked).toEqual([]);
-      // The six state-changing navigate commands are refused here too, before any front.
       for (const id of [
+        "cards.choice-1",
         "updates.later",
         "automation.pause-all",
-        "browser.control",
-        "viewer.save-picture",
         "message.take-back",
-        "trail.export",
       ])
-        expect((await core.dispatch("inf:window:run", [id, true])).ran).toBe(false);
-      expect(asked).toEqual([]);
+        expect(await core.dispatch("inf:window:run", [id, true])).toEqual({
+          ran: true,
+          message: "ran",
+        });
+      expect(asked.map((one) => one.args)).toEqual([
+        ["cards.choice-1", true],
+        ["updates.later", true],
+        ["automation.pause-all", true],
+        ["message.take-back", true],
+      ]);
 
-      for (const id of ["updates.later", "automation.pause-all"]) {
-        const stopped = await core.dispatch("inf:window:run", [id]);
-        expect(stopped.ran, id).toBe(false);
-        expect(stopped.message, id).toContain("never does");
-      }
+      asked.length = 0;
+      expect(await core.dispatch("inf:window:run", ["cards.fly", true])).toEqual({
+        ran: false,
+        why: "unknown",
+        message:
+          "cards.fly is not a window command. window commands lists the ones window run takes.",
+      });
       expect(asked).toEqual([]);
 
       open = false;
-      await expect(core.dispatch("inf:window:run", ["settings.open"])).rejects.toThrow(
-        WINDOW_ASK_WORDS.noWindow("this computer"),
-      );
+      expect(await core.dispatch("inf:window:run", ["settings.open"])).toEqual({
+        ran: false,
+        why: "closed",
+        message:
+          "Infinitary is not open on this computer, or the window there is from before it could be asked this.",
+      });
       // Never the first mate's: it changes nothing of a window outside its catalog.
       await expect(
         core.dispatch("inf:window:run", ["settings.open"], {

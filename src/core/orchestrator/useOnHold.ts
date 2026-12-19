@@ -26,10 +26,13 @@ import type { TaskRuntime } from "./crewRuntime";
 export function limitWaitFor(
   core: Pick<CrewCore, "options">,
   record: Pick<TaskRecord, "repoId" | "projectId">,
-  routed: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil"> | undefined,
+  routed:
+    | Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">
+    | undefined,
   now: number,
 ): PlacementWait | undefined {
-  if (routed?.useWhenOnly) return placementUseWhenWait(routed.useWhenUntil, now);
+  if (routed?.useWhenOnly)
+    return placementUseWhenWait(routed.useWhenUntil, now, routed.useWhenCause);
   if (!routed?.useOnOnly) return undefined;
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : undefined;
@@ -47,7 +50,9 @@ function projectName(
 export function heldWithNoModel(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "choice" | "useWhenOnly" | "useWhenUntil"> | undefined,
+  routed:
+    | Pick<RouteResult, "useOnOnly" | "choice" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">
+    | undefined,
   ignoreAsk: boolean,
 ): boolean {
   if (!routed || routed.choice || core.tasks.has(before.id)) return false;
@@ -63,7 +68,7 @@ export function heldWithNoModel(
 export function heldForUseOn(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil">,
+  routed: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">,
   ignoreAsk: boolean,
 ): boolean {
   const wait = limitWaitFor(core, before, routed, core.now());

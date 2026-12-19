@@ -2883,6 +2883,26 @@
       <string>%1$ld в работе</string>
     </dict>
   </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    </dict>
+  </dict>
   <key>placeUseWhenWaitDays</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2901,6 +2921,26 @@
       <string>Ожидание: до %2$@, через %1$ld дней ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
       <key>other</key>
       <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
     </dict>
   </dict>
   <key>projectSummaryIdle</key>
@@ -3841,6 +3881,22 @@
       <string>Каждый раз, когда приходят новые события. Infinitary проверяет их раз в %1$ld минут.</string>
       <key>other</key>
       <string>Каждый раз, когда приходят новые события. Infinitary проверяет их раз в %1$ld минуты.</string>
+    </dict>
+  </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
     </dict>
   </dict>
   <key>settingsDevicesCarryAsk</key>

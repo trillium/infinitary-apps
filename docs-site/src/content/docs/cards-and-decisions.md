@@ -40,11 +40,14 @@ To see every waiting card at once, press **List** in the switch to the left of t
 The switch has three parts, **List**, **Stack** and **Conversation**, and lights the view you see; ⌥⌘← and ⌥⌘→ show the view on its left or right.
 At rest it shows only the view you are on; the other two appear when the pointer or the keyboard reaches it.
 Each card becomes one row, in the same order as the stack, with its kind, its task key, its title and when it arrived; a blue dot marks a card you have not read, and an orange dot marks one whose crewmate is working now (replacing the blue dot while its title stays bright and bold).
+When the cards are about two projects or more, each project's rows sit together under its name, the project with the most urgent card first, and cards about no project sit under **No project**; ↑ and ↓ move through the rows as they are drawn.
 Press a row, or move to it with ↑ and ↓ and press Enter, to open its card.
 Once you answer or put the card aside, the list comes back with the next card selected; Esc or **List** in the switch returns without answering.
 Under the pointer, a row offers **Put aside**, and a note also offers its own check, so you can handle it without opening it.
 The minus at the top right of the list's title bar puts every card aside at once, as ⌥⇧⌘M (Ctrl+Alt+Shift+M on Linux and Windows) does, to clear the middle of the window.
 Cards you put aside are folded at the foot of the list.
+Under the list and the conversation, a count such as "66 cards" stands where the card numbers were, beside a count such as "4 new" of the cards you have not read.
+Press "4 new", or ⌥⇧⌘] (Ctrl+Alt+Shift+] on Linux and Windows), to open the first of them, then the next; to keep it a plain count, turn off **Open new cards from the new count** in Settings, Appearance.
 Press **Stack** to go back to one card at a time; the app remembers your choice.
 
 ## Side by side on a wide window

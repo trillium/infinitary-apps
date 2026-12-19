@@ -631,6 +631,8 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
           // and no model is placed at one.
           holdsAtALevel: () => true,
           slotsOf: () => [],
+          // It holds no Use when rules, so no live conversation is stopped by one.
+          modelRuleStops: () => false,
           // It keeps no routing record, so an account-less start records nothing.
           recordNamedAccountless: () => {},
           // A move's evaluation, never recorded until it is committed.

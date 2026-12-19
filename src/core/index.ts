@@ -21,6 +21,7 @@ import { type Standbys, standbyCopies } from "./standby/wiring";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { homeViewWindows } from "./viewWindows";
+import { openHere, openWindowOn } from "./windowRunChannels";
 
 /**
  * The application core, entire (daemon study D1,
@@ -141,6 +142,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   let standbys: Standbys | undefined;
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
+  services.connector.opensThrough(openHere(viewWindows));
+  services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(
         services,

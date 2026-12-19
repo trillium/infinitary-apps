@@ -541,6 +541,8 @@ export function StackedCard({
                   data-card-action-default={action.default ? "" : undefined}
                   // `cards.decline` presses the decision's way to say no (INF-3108).
                   data-card-declines={action.declines ? "" : undefined}
+                  // The id a connected program presses it by (`window run` for a press).
+                  data-card-action-id={action.id}
                   data-card-choice={at !== undefined && at < choiceKeys.length ? at : undefined}
                   aria-keyshortcuts={choiceKey?.keys ? choiceKey["aria-keyshortcuts"] : undefined}
                   data-key-command={choiceKey?.["data-key-command"]}

@@ -163,6 +163,7 @@ An older first mate refuses that field before it spends the link, so the join cl
 The window opened beside a command's first mate switches the same way (`BesideMode.shown`), and that command's first mate keeps running while another is shown, as an installed app's window usually opens beside one (`docs/run.md`, "The window starts it").
 A switch is refused while the app starts or a join or another switch is under way (`busy`), for a first mate no longer kept (`not-kept`), or when managed policy forbids the remote view (`remote-access-disabled`); the answer says which (`ShowFirstMateAnswer`), and the switcher's item or the row in Settings -> Devices says it in place of its reach line until the next switch or the menu closes.
 The window opens at its next start on the one it showed last, unless managed policy requires it to show only its own first mate.
+While it shows another first mate, it opens nothing for a connected program's press on a card of this computer's own (`LocalWindow`, `showsAnother`), since its page's requests go to the one shown, and that press is refused with the card still up (`docs/connector.md`, "Consents").
 Every first mate shows with this computer's own look and keys, and with the shown first mate's panels.
 Beside this computer's own first mate, that look is its own first mate's (`OwnLookOver`): the window reads it and the own styles and themes Settings lists there, Remove in Settings goes there (`WINDOW_LOOK`), and every look the window reads or is pushed is `OwnLookOver`'s, never the copy the shown first mate's link keeps.
 With no first mate of its own, it is the top folder's look, which every kept first mate shares, and Settings lists the shown first mate's own styles and themes ("Your own styles and themes").
@@ -303,6 +304,11 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 - **When the door cannot open**, when it never welcomes the window, or when it refuses the window's key, and for a command's first mate, which has no window, the window asks the core directly as before, and the log says why.
   A window that lost the door reads everything again from the core.
 
+## The command door on a controlling Mac
+
+A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
+Its `window` verbs for this computer run in this window's main process; every other verb goes to the first mate over the connection as the captain at this computer.
+
 ## What the window asks
 
 `ViewBackend.dispatch` answers each core channel the window asks:
@@ -362,9 +368,11 @@ The window reads its own value again: a field that reads as the first mate read 
 It answers its value after the change and its value just before (`before`).
 The core hears the answer only from the window it asked, as the captain at that computer, and uses it only once both values match the contract.
 It runs the catalog line's checks, trail and operation as for any change, reading the window's own before and after values rather than the first mate's reading, so an edit made there since is no line of the first mate's, and the trail names the computer ("usage shown in usd on Studio"); Check for updates there is a line of its own too.
-A window command asked from outside the window, `inf:window:run` and `inf:window:commands`, goes the same way to the window on the first mate's own computer, which hands it to its shell page (`docs/keyboard.md`, "From outside the window").
+A window command asked from outside the window, `inf:window:run` and `inf:window:commands`, goes the same way to the window of the screen it names (`--on`): the window on the first mate's own computer by default, another computer's window, or a phone's, each of which hands it to its shell page, or on to the web view's page last used (`docs/keyboard.md`, "From outside the window"); a window that does not list `window-run-screens` is never asked, and the caller is told Infinitary is not open there or that the window is from before it could be asked this.
+What a connected program's press opens, `inf:window:open`, goes to the shell page of the window on the first mate's own computer, and an arrival on the captain's words goes to the one window the words came from, a paired computer's included (`primitives/app-actions.md`, "Your words"); that page does it as the captain's click does (`docs/connector.md`, "Consents"); with no effect it only says the window is there, and a window that does not list `connector-every-button` is never asked.
 A window's changes wait only on that window's other changes, never on this computer's Settings writes.
 A panel pressed in that computer's window asks its window's own settings the same way, as the captain there, and the trail names the panel and the computer (`panelChange.ts`, `docs/ui-plugins.md`, "Changing settings").
+A connected program's `zoom` asks a window's Size the same way, as the captain, through the connector's dispatch (`bindConnector`, `docs/screens.md`, "Zoom").
 The key reminder only a window's own program keeps, so the first mate's computer asks its own window for it through the local door (`LocalWindow`, and the window beside a command), and a reminder no window answers reads as unknown in `app_state`.
 When no such window is connected, nothing is sent and nothing changes, and the first mate is told so.
 When a window was asked but did not answer within thirty seconds (`WINDOW_ANSWER_WAIT_MS`), or answered what the contract does not admit, the change may or may not have been made there, and the first mate is told to look before asking again.

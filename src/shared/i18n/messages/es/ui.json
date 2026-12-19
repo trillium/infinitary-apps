@@ -24,6 +24,7 @@
     "other": "{count} tarjetas"
   },
   "uiCardListLabel": "Tarjetas que te esperan",
+  "uiCardListNoProject": "Sin proyecto",
   "uiCardListShow": "Lista",
   "uiCardListStack": "Pila",
   "uiCardListTitle": "Esperándote",
@@ -127,6 +128,7 @@
     "other": "{count} más"
   },
   "uiTaskFactsModel": "Modelo",
+  "uiTaskFactsModelSkipped": "Omitidos por su regla «Usar cuando»",
   "uiTaskFactsNow": "Ahora",
   "uiTaskFactsOpen": "Abrir",
   "uiTaskFactsPlanCount": "{done} de {total}",

@@ -75,6 +75,7 @@ describe("generate-self-source", () => {
       prompts: Record<string, { builder: string; module: string }>;
       cardPresentations: string[];
       events: string[];
+      contents?: unknown[];
     };
     expect(readFileSync(join(selfSource, "self-map.json"), "utf8")).toBe(
       readFileSync(join(outDir, "self-map.json"), "utf8"),
@@ -82,6 +83,23 @@ describe("generate-self-source", () => {
     // INF-9559 piece E (captain approved): build-comparison steps live at the top of self-map.json.
     expect(Object.keys(map)[0]).toBe("comparingBuilds");
     expect(map.comparingBuilds).toBe(SOURCE_INDEX_COMPARING_BUILDS);
+
+    // The fork's owner asked that each build carry a plain-words list of the features and tasks
+    // that landed in it: the map a bundle ships ends with the ledger's list at its commit.
+    const ledger = spawnSync(process.execPath, [join(repoRoot, ".capabilities", "contents.mjs")], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    expect(ledger.status, ledger.stderr).toBe(0);
+    const contents = JSON.parse(ledger.stdout) as unknown[] | null;
+    if (contents === null) {
+      // A checkout without the fork's history cannot say what landed, and its map says nothing.
+      expect(map).not.toHaveProperty("contents");
+    } else {
+      expect(contents.length).toBeGreaterThan(0);
+      expect(map.contents).toEqual(contents);
+      expect(Object.keys(map).at(-1)).toBe("contents");
+    }
 
     const pkg = JSON.parse(readFileSync(join(repoRoot, "package.json"), "utf8")) as {
       version: string;

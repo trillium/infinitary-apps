@@ -27,6 +27,7 @@ import type {
 } from "@shared/usageConnection";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
+import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
@@ -57,6 +58,7 @@ import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
+import type { HomeLog } from "./logLinks/openLog";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
@@ -161,7 +163,7 @@ export type CoreServices = {
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;
-  /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "Never the crew's"). */
+  /** Each crewmate shell's process group while its task is open (docs/axi-commands.md, "The crew's programs"). */
   shellGroups: ShellGroups;
   /** Provider rows across every registered backend, for the Subscriptions tab. */
   providerViews: () => ProviderView[];
@@ -208,6 +210,8 @@ export type CoreServices = {
   /** The dev-only local seat (roadmap 1.7): boot, Settings reads and writes; refused packaged. */
   localOrchestrator: LocalOrchestratorService;
   observe: ObserveService;
+  /** The log page's links, and the one-time passes a device's browser swaps for its own (docs/web-view.md, "The log page"). */
+  logs: HomeLog;
   /** What each crewmate is writing in its running turn, for its Crewmate tab. */
   crewLive: CrewLiveText;
   /** Settings → Usage (docs/usage.md): the ledger summed by period, work, day, model and place, and its recent tasks. */
@@ -236,6 +240,8 @@ export type CoreServices = {
   /** The `sql` read's engine: the query process over the published views. */
   sql: SqlService;
   recordReader: import("./recordReads/recordReader").RecordReader;
+  /** One search over open and ended cards (docs/connector.md, "Searching cards"). */
+  cardSearch: import("./orchestrator/cardSearch").CardSearch;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
   /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */
@@ -278,6 +284,8 @@ export type CoreServices = {
   integrationInbox: Inbox;
   /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
   connector: Connector;
+  /** Where a command run on a computer whose window controls this first mate is answered. */
+  commandRelay: CommandRelay;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */

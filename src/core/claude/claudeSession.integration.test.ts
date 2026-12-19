@@ -373,6 +373,8 @@ function crewOn(b: ReturnType<typeof box>, limit?: number, onUsage?: () => void)
         bucket: "high",
         rule: "R8",
       }),
+      servedChoice: () => undefined,
+      modelRuleStops: () => false,
       servedProvider: () => CLAUDE_MODEL_PROVIDER,
       modelLabel: (ref: { id: string }) => ref.id,
     } as unknown as Router,

@@ -104,6 +104,8 @@ export type FileOperationInput = {
   repoId?: string | null;
   projectId?: string;
   actor?: TaskEventActor;
+  /** Typed facts the operation's status event keeps beside its tool, such as the words an act ran on. */
+  data?: Record<string, unknown>;
 };
 
 /**
@@ -1052,7 +1054,7 @@ export class TaskCapture {
         actor,
         kind: "status",
         text: `settled by ${input.tool}`,
-        data: { status: "done", reason: "settled", tool: input.tool },
+        data: { status: "done", reason: "settled", tool: input.tool, ...input.data },
         feed: false,
       });
       return this.writer.mustGet(input.id);

@@ -26,6 +26,7 @@
     "other": "{count} карточки"
   },
   "uiCardListLabel": "Карточки, которые ждут вас",
+  "uiCardListNoProject": "Без проекта",
   "uiCardListShow": "Список",
   "uiCardListStack": "Стопка",
   "uiCardListTitle": "Ждут вас",
@@ -132,6 +133,7 @@
     "other": "ещё {count}"
   },
   "uiTaskFactsModel": "Модель",
+  "uiTaskFactsModelSkipped": "Пропущены правилом «Использовать когда»",
   "uiTaskFactsNow": "Сейчас",
   "uiTaskFactsOpen": "Открыть",
   "uiTaskFactsPlanCount": "{done} из {total}",

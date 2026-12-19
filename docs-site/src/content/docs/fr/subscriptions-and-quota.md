@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ Vous les gérez dans les Réglages, sous **Intelligence**, dans la liste **Abonn
 ## Ajouter un abonnement {#add-a-subscription}
 
 1. Ouvrez les Réglages et choisissez **Intelligence**.
-2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter ou Amazon Bedrock.
 3. Connectez-vous de la façon que demande le fournisseur.
    Certains ouvrent votre navigateur, d’autres affichent un code à saisir sur leur site, et d’autres demandent une clé que vous collez.
 4. Une fois la connexion terminée, le nouveau compte apparaît dans la liste.
@@ -138,6 +142,17 @@ Si vous aviez connecté plus d'un compte Antigravity sur un ordinateur, Infinita
 Infinitary demande à Antigravity quels modèles Gemini votre forfait propose au démarrage, toutes les quelques heures et quand vous ouvrez **Intelligence** dans les Réglages, sans envoyer de message, donc un modèle que Google ajoute à votre forfait apparaît tout seul.
 Les modèles Orchestrator d’Antigravity sont écartés car ils ne fonctionnent que dans Antigravity.
 Son quota est lu toutes les cinq minutes pendant que votre équipage travaille dessus, et quand vous ouvrez **Intelligence** ou appuyez sur **Actualiser**.
+
+## Les modèles gratuits d’OpenCode {#opencodes-free-models}
+
+Les modèles gratuits d’OpenCode n’ont pas besoin de connexion.
+Infinitary lance le programme OpenCode que vous avez installé, version 2.5.1 ou ultérieure, et il n’en livre ni n’en télécharge aucun.
+Sous **Ajouter un compte**, choisissez **OpenCode free models**.
+Vos équipiers peuvent alors travailler sur les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
+Ces modèles commencent à Simple.
+Votre second ne s’y assoit pas.
+Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).
+Un ordinateur qui exécute le travail peut utiliser le programme OpenCode installé là, une fois les deux ordinateurs mis à jour.
 
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Une vérification n’envoie aucun prompt, elle ne consomme donc rien de votre a
 Les connexions Amazon Bedrock et d’API personnalisée ne sont pas vérifiées ainsi.
 Pour vérifier un compte tout de suite, ouvrez son menu **⋯** et choisissez **Rechercher de nouveaux modèles**.
 Cela n’utilise pas l’allocation, et la ligne indique ensuite **Vérifié à l’instant** ou pourquoi la vérification n’a pas pu se faire.
+
+## Utiliser quand, sur un modèle {#use-when-on-a-model}
+
+Chaque modèle de **Modèles** a une ligne **Utiliser quand** dans son panneau, qui s'ouvre depuis son bouton.
+Elle fixe quand le routage peut confier du travail à ce modèle : **Heures et jours**, **Agents à la fois** et **Personne ici**.
+**Agents à la fois** compte chaque équipier et chaque revue qui travaillent sur ce modèle, sur tous ses comptes et sur chaque ordinateur.
+Le routage écarte un modèle dont la règle ne tient pas, comme il écarte un modèle qu'il ne peut pas utiliser, et le modèle suivant du même niveau, ou le niveau suivant, prend le travail.
+L'étiquette du modèle dit ce qui le retient, par exemple **attend 23:00** ou **plein · 3 sur 3**, et **Pourquoi ce modèle** nomme la règle.
+Le **Pourquoi ce modèle** du dossier d'une tâche énumère aussi chaque modèle qu'une règle a écarté.
+Une tâche déjà en cours sur un modèle passe à un autre à son prochain tour dès que les **Heures et jours** ou **Personne ici** de ce modèle ne tiennent plus ; un **Agents en même temps** plein ne déplace jamais une tâche en cours.
+Un modèle que tu nommes pour une tâche, ou que tu règles sur **Essayer en priorité**, tourne quand même, quoi que dise sa règle.
+Quand il ne reste aucun modèle, la tâche attend et dit jusqu'à quand.
+Une part d'allocation à garder reste sur le compte, sous **Utiliser quand** dans sa ligne.
 
 ## Quand une allocation est épuisée {#when-an-allowance-runs-out}
 

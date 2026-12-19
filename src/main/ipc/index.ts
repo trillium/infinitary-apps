@@ -39,6 +39,7 @@ import {
   type WebContents,
 } from "electron";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
+import { ownBuildContents } from "../buildContents";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -79,6 +80,16 @@ import { ownTrailSelf } from "./trailSelf";
 
 /** A Mac's Sharing settings, where Remote Login is turned on. */
 const SHARING_SETTINGS_URL = "x-apple.systempreferences:com.apple.Sharing-Settings.extension";
+
+/** A link's host, for a log line: an address can carry a secret in its path or fragment. */
+function logHost(url: unknown): string {
+  try {
+    return new URL(String(url)).host;
+  } catch {
+    // i18n-exempt: a log line
+    return "(not an address)";
+  }
+}
 
 const announcements = eventBatch((events) => send("inf:events", events));
 
@@ -397,13 +408,19 @@ export function registerIpc(options: IpcOptions): void {
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
     if (!isAllowedOpenExternalUrl(url)) {
-      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+      // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
+      console.warn(
+        `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,
+      );
       return { ok: false as const, refused: true as const };
     }
     try {
       await host.openExternal(url);
     } catch (caught) {
-      console.warn(`[infinitary] link ${url}: not opened, the system could not open it:`, caught);
+      console.warn(
+        `[infinitary] link ${logHost(url)}: not opened, the system could not open it:`,
+        caught instanceof Error ? caught.name : caught,
+      );
       throw caught;
     }
     // The What's new note's star ask links here: once the person opened the
@@ -476,6 +493,7 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:window:presence", rendererSource, () => presenceWatch().presence());
   // How long this computer went untouched, for a card's seen report (../presence.ts).
   handleInvoke("inf:window:idle", rendererSource, () => presenceWatch().idle());
+  handleInvoke("inf:app:build-contents", rendererSource, () => ownBuildContents());
   // The window's fence: it comes back on the push queue, after the pending
   // announcements and every push sent to this window before it, which an
   // answer on the invoke queue can overtake (docs/architecture.md section 17).

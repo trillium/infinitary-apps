@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-repository-config-writes-queued-fa94e3477",
+      "reason": "Names a landed commit in the fork's .capabilities/repository-config-writes-queued.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -166,6 +166,68 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sideBySideViews).toBeUndefined();
   });
 
+  // FORK-745 under the fork's rule that a new feature ships on in every instance: the new count
+  // opens cards unless turned off, and the off is kept in its own row an older build never meets.
+  it("keeps the new count opening no cards only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().newOpensCards).toBeUndefined();
+    settings.setAppearance({ theme: "dark", newOpensCards: false });
+    expect(readRow("new-opens-cards")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "newOpensCards",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBe(false);
+    settings.setAppearance({ theme: "light", newOpensCards: true });
+    expect(readRow("new-opens-cards")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
+  });
+
+  // The captain's FORK-593 ask under the fork's rule that a feature asked for ships on in every
+  // instance: a choice leaves its card at once unless turned off, and the off is kept in its own
+  // row an older build never meets.
+  it("keeps a choice waiting on its card only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().choiceLeavesAtOnce).toBeUndefined();
+    settings.setAppearance({ theme: "dark", choiceLeavesAtOnce: false });
+    expect(readRow("choice-leaves-at-once")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "choiceLeavesAtOnce",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBe(false);
+    settings.setAppearance({ theme: "light", choiceLeavesAtOnce: true });
+    expect(readRow("choice-leaves-at-once")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
+  });
+
+  // The ask for a plain-words list of what landed in each build, under the fork's rule that a
+  // feature asked for ships on in every instance: the list shows unless turned off, and the off is
+  // kept in its own row an older build never meets.
+  it("keeps the list of what's in this build hidden only in its own row, and reads shown without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().buildContents).toBeUndefined();
+    settings.setAppearance({ theme: "dark", buildContents: false });
+    expect(readRow("build-contents")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "buildContents",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().buildContents).toBe(false);
+    settings.setAppearance({ theme: "light", buildContents: true });
+    expect(readRow("build-contents")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().buildContents).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

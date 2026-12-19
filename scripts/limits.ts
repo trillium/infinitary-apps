@@ -55,6 +55,17 @@ const physical = (way: string): LimitEntry => ({ rests: "physical limit", way })
 
 /** Each limit that rests on a fact, consent or a physical limit, by file, with its way out. */
 export const LIMITS: Record<string, Record<string, LimitEntry>> = {
+  // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
+  "src/main/commandServer/commandServerIo.ts": {
+    REQUEST_MAX_AGE_MS: outside(
+      "a request file older than 3 seconds is answered with its uuid and the reason, and nothing runs; Talon sends the command again, which writes a fresh file",
+    ),
+  },
+  "src/main/commandServer/commandServerDoor.ts": {
+    CLIPBOARD_MAX_CHARS: physical(
+      "a paste of a longer clipboard is answered with words saying it is too long, and nothing is pasted; the ask the page answers holds at most this many characters",
+    ),
+  },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
   // disk, what one record holds, and what an export carries.
   "src/core/interactionTrail/trailLog.ts": {
@@ -97,6 +108,20 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     OUTPUT_MAX: physical(
       "a hook's output past 64 KiB per stream is not read; its exit code still decides, and the hook writes its answer first",
     ),
+  },
+  // The connected programs' card search (docs/connector.md, "Searching cards").
+  "src/shared/cardSearch.ts": {
+    CARD_SEARCH_LIMIT_MAX: physical("a page holds 80 cards; next_cursor reads the next page"),
+  },
+  "src/core/storage/cardFilter.ts": {
+    CARD_FILTER_DEPTH_MAX: physical("refused in words naming the group that is too deep; write it with fewer groups"),
+    CARD_FILTER_CONDITIONS_MAX: physical("refused in words naming the number; split the filter into more than one search"),
+  },
+  // The captain's ask for gather_cards (docs/card-pages.md): 1 to 12 cards, a title of at most 64 characters, a one-line why.
+  "src/shared/cardPages.ts": {
+    CARD_PAGE_MAX_CARDS: record("gather the cards in more than one page, one per call"),
+    CARD_PAGE_TITLE_MAX: record("the refusal names the length; give a shorter title"),
+    CARD_PAGE_WHY_MAX: record("the refusal names the length; say it in one shorter line"),
   },
   "src/shared/planParts.ts": {
     PLAN_PART_GOAL_MAX: record(
@@ -306,6 +331,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DISCOVERY_STRANDED_LIMIT: physical("bound discovery probes stuck in a read past their kill; a new discovery waits for one to exit"),
     DISK_READ_BUDGET_MS: physical("leave disk availability unknown on a slow filesystem; other resource facts and placement do not wait for it"),
   },
+  "src/core/connector/answerServer.ts": {
+    FORM_MAX_BYTES: physical(
+      "a press over 64 KiB is refused with a 400 and nothing is sent; a form's questions and words are far smaller, so send fewer words",
+    ),
+  },
   "src/core/claude/claudeCostReports.ts": {
     CLAUDE_COST_REPORT_BODY_MAX: physical("a local export over 1 MiB is refused; terminal usage accounting remains available"),
     CLAUDE_FORWARD_BODY_MAX: physical(
@@ -364,6 +394,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     REQUEST_MAX: physical("refused in words: arguments too long; the 1 MiB bound is not named"),
     FEEDBACK_BODY_FILE_MAX: outside(
       "four of GitHub's issue bodies; refused in words: the body file is too long to read",
+    ),
+  },
+  "src/core/axi/httpCommands.ts": {
+    HTTP_COMMAND_MAX_BYTES: physical(
+      "answered 413 in words naming 1 MiB, the bound the launcher's arguments keep; send a smaller request",
     ),
   },
   "src/core/secrets/bringReaders.ts": {
@@ -1008,6 +1043,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     MAX_WAITING_BYTES: physical("a page that reads nothing is disconnected; it reloads by itself when it is back"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
   },
+  "src/shared/logLinks.ts": {
+    LOG_LINK_NAME_MAX: physical("a longer device name is refused; use a shorter one"),
+    LOG_CONVERSATION_LIMIT_MAX: physical("a larger limit is cut to this many entries; page back with the cursor"),
+    LOG_CONVERSATION_LIMIT_DEFAULT: physical("the page asks for more entries, or pages back with the cursor"),
+    LOG_HOST_LINES_MAX: physical("a larger count is cut to this many lines; read the file itself for more"),
+    LOG_HOST_LINE_MAX: physical("a longer line is cut at this length; the file keeps it whole"),
+  },
   "src/shared/webView.ts": {
     WEB_VIEW_LOG_TEXT_MAX: physical("a longer logged line is cut at this length"),
   },
@@ -1292,6 +1334,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_LOG_NAME_MAX: physical("clipped by the bridge; the card body keeps the whole line"),
     FRAME_STORE_KEY_MAX: physical("refused as a malformed request (bad_request); the bound is unnamed"),
     FRAME_DATA_SRC_MAX: record("none needed: every data address the host mints fits; others are refused"),
+  },
+  "src/shared/plugins/canvas.ts": {
+    CANVAS_WIDTH_MIN: record("none needed: the host stamps its card's own Mac width; a stamp outside the range is refused and the card opens as it was"),
+    CANVAS_WIDTH_MAX: record("none needed: the host stamps its card's own Mac width, which no card draws wider than a full card"),
+    CANVAS_ZOOM_MIN: physical("the keys stop zooming out; the phone's own pinch goes on"),
+    CANVAS_ZOOM_MAX: physical("the keys stop zooming in; the phone's own pinch goes on"),
   },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(

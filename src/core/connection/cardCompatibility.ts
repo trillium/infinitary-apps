@@ -5,6 +5,12 @@ import { type CardNote, markNumbers, noteText, noteTexts } from "@shared/cardNot
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import type { Spelling } from "@shared/codeNames";
 import {
+  CONNECTOR_ADMIN,
+  CONNECTOR_EVERY_BUTTON,
+  EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
+} from "@shared/connector";
+import {
   type DecisionsView,
   decisionsViewBeforeChecks,
   decisionsViewBeforeGemini,
@@ -20,6 +26,7 @@ import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import { SCREENS } from "@shared/screens";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
@@ -40,6 +47,12 @@ export const CREW_GROUPING = contractChange("crew-grouping");
 export const CARD_VIEW = contractChange("card-view");
 /** Side-by-side views on wide windows in the look (`side-by-side-views.md`). */
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
+/** "N new" beside the count of cards opening the new cards, in the look (`new-opens-cards.md`). */
+export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
+/** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
+export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** The list of what a build adds, in the look (`build-contents.md`). */
+export const BUILD_CONTENTS = contractChange("build-contents");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
@@ -159,11 +172,47 @@ export const SCREENS_CHANGE = contractChange(SCREENS);
 /** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
 export const SCREENS_ABILITY_UNREAD = "screensAbility";
 
+/** A service's `commands` ability, which came with running window commands on screens (`window-run-screens.md`). */
+export const COMMANDS_CHANGE = contractChange(WINDOW_RUN_SCREENS_CHANGE);
+
+/** What `unreadLook` names for a view that cannot read a service's `commands` ability. */
+export const COMMANDS_ABILITY_UNREAD = "commandsAbility";
+
+/** The consents that open every button of a card to a connected service (`connector-every-button.md`). */
+export const EVERY_BUTTON_CHANGE = contractChange(CONNECTOR_EVERY_BUTTON);
+
+/** What `unreadLook` names for a view that cannot read a service's newer consents. */
+export const EVERY_BUTTON_UNREAD = "everyButton";
+
+/** The consents that split the app's own choices (`connector-admin.md`). */
+export const CONNECTOR_ADMIN_CHANGE = contractChange(CONNECTOR_ADMIN);
+
+/** What `unreadLook` names for a view that cannot read those consents. */
+export const OWN_CHOICES_UNREAD = "ownChoices";
+
 /** A service limited to one project (`connector-client-project.md`). */
 export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
 
 /** What `unreadLook` names for a view that cannot read a service's `project`. */
 export const CLIENT_PROJECT_UNREAD = "clientProject";
+
+/** A client's answer page (`connector-answer-page.md`). */
+export const ANSWER_PAGE_CHANGE = contractChange("connector-answer-page");
+
+/** What `unreadLook` names for a view that cannot read a service's `answerLink`. */
+export const ANSWER_PAGE_UNREAD = "answerPage";
+
+/** The switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
+export const ASK_ON_REFUSAL_CHANGE = contractChange("connector-ask-on-refusal");
+
+/** What `unreadLook` names for a view that cannot read a service's `asks`. */
+export const ASK_ON_REFUSAL_UNREAD = "askOnRefusal";
+
+/** The switch for Allow everything (`connector-allow-everything.md`). */
+export const ALLOW_EVERYTHING_CHANGE = contractChange("connector-allow-everything");
+
+/** What `unreadLook` names for a view that cannot read a service's `everything`. */
+export const ALLOW_EVERYTHING_UNREAD = "allowEverything";
 
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
@@ -416,7 +465,14 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         : listed;
       const named = unread.includes("connectors")
         ? (without(rows, ["connectors"]) as Listed)
-        : unread.includes(SCREENS_ABILITY_UNREAD) || unread.includes(CLIENT_PROJECT_UNREAD)
+        : unread.includes(SCREENS_ABILITY_UNREAD) ||
+            unread.includes(COMMANDS_ABILITY_UNREAD) ||
+            unread.includes(EVERY_BUTTON_UNREAD) ||
+            unread.includes(OWN_CHOICES_UNREAD) ||
+            unread.includes(CLIENT_PROJECT_UNREAD) ||
+            unread.includes(ANSWER_PAGE_UNREAD) ||
+            unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+            unread.includes(ALLOW_EVERYTHING_UNREAD)
           ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
           : rows;
       return unread.includes("signInAttempt") && listed.signingIn
@@ -499,14 +555,22 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("signInAttempt") ||
       unread.includes("connectors") ||
       unread.includes(SCREENS_ABILITY_UNREAD) ||
-      unread.includes(CLIENT_PROJECT_UNREAD))
+      unread.includes(COMMANDS_ABILITY_UNREAD) ||
+      unread.includes(EVERY_BUTTON_UNREAD) ||
+      unread.includes(OWN_CHOICES_UNREAD) ||
+      unread.includes(CLIENT_PROJECT_UNREAD) ||
+      unread.includes(ANSWER_PAGE_UNREAD) ||
+      unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+      unread.includes(ALLOW_EVERYTHING_UNREAD))
   );
 }
 
 /**
- * The connected services as a view before `screens.md` or
- * `connector-client-project.md` reads them: with no `screens` ability and no
- * `project`, which its strict list does not hold.
+ * The connected services as a view before `screens.md`, `window-run-screens.md`,
+ * `connector-client-project.md`, `connector-answer-page.md`,
+ * `connector-every-button.md` or `connector-admin.md` reads them: with no
+ * `screens` or `commands` ability, no `project`, no `answerLink`, no `asks`, no `everything`, and no newer
+ * consent or kept pick of one, which its strict list does not hold.
  */
 function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   listed: T,
@@ -516,13 +580,38 @@ function withoutNewerServiceFields<T extends { connectors?: object[] }>(
   return {
     ...listed,
     connectors: listed.connectors.map((row) => {
-      const kept = unread.includes(CLIENT_PROJECT_UNREAD)
-        ? (without(row, ["project"]) as object)
-        : row;
-      const { abilities } = kept as { abilities?: unknown };
-      return unread.includes(SCREENS_ABILITY_UNREAD) && Array.isArray(abilities)
-        ? { ...kept, abilities: abilities.filter((one) => one !== "screens") }
-        : kept;
+      const dropped = [
+        ...(unread.includes(CLIENT_PROJECT_UNREAD) ? ["project"] : []),
+        ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
+        ...(unread.includes(ASK_ON_REFUSAL_UNREAD) ? ["asks"] : []),
+        ...(unread.includes(ALLOW_EVERYTHING_UNREAD) ? ["everything"] : []),
+      ];
+      const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
+      const { abilities, grants, picks } = kept as {
+        abilities?: unknown;
+        grants?: unknown;
+        picks?: unknown;
+      };
+      const unreadAbilities = [
+        ...(unread.includes(SCREENS_ABILITY_UNREAD) ? ["screens"] : []),
+        ...(unread.includes(COMMANDS_ABILITY_UNREAD) ? ["commands"] : []),
+      ];
+      const unreadKinds: readonly unknown[] = [
+        ...(unread.includes(EVERY_BUTTON_UNREAD) ? EVERY_BUTTON_KINDS : []),
+        ...(unread.includes(OWN_CHOICES_UNREAD) ? OWN_CHOICE_KINDS : []),
+      ];
+      return {
+        ...kept,
+        ...(unreadAbilities.length > 0 && Array.isArray(abilities)
+          ? { abilities: abilities.filter((one) => !unreadAbilities.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(grants)
+          ? { grants: grants.filter((one) => !unreadKinds.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(picks)
+          ? { picks: picks.filter((one) => !unreadKinds.includes(one?.kind)) }
+          : {}),
+      };
     }),
   };
 }
@@ -589,6 +678,8 @@ export type CardReads = {
   projects?: boolean;
   /** Whether the view reads a put-aside card's `snoozedUntil` (`CARD_SNOOZE`). */
   snooze?: boolean;
+  /** Whether the view reads a required action's build named by its date and time (`REQUIRED_BUILD_NAMES`). */
+  buildNames?: boolean;
 };
 
 function askedFor(asked: unknown, readsAskedReplied: boolean): unknown {
@@ -734,29 +825,39 @@ export function cardPushFor(
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
     const frame = JSON.parse(text);
     const payload = threadAnswerFor(entry.channel, frame.payload, reads, sharedCards);
-    return JSON.stringify({
-      ...frame,
-      payload: reads.fileKinds ? payload : withoutFileKinds(payload),
-    });
+    return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, payload, reads) });
   }
   if (!readsEveryCardField(reads) && entry.channel === "inf:cards") {
     const frame = JSON.parse(text);
-    return JSON.stringify({ ...frame, payload: legacyCardSnapshot(frame.payload, reads) });
+    const payload = legacyCardSnapshot(frame.payload, reads);
+    return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, payload, reads) });
   }
-  if (reads.fileKinds || !carriesFileKinds(entry.channel) || !text.includes('"kind"')) return text;
+  if ((reads.fileKinds && reads.buildNames) || !text.includes('"kind"')) return text;
+  if (!carriesCards(entry.channel)) return text;
   const frame = JSON.parse(text);
-  return JSON.stringify({ ...frame, payload: withoutFileKinds(frame.payload) });
+  return JSON.stringify({ ...frame, payload: cardPartsFor(entry.channel, frame.payload, reads) });
 }
 
 /** What a card file's bytes said it is (`card-file-kind.md`). */
 export const CARD_FILE_KIND = contractChange("card-file-kind");
 
+/** A required action that waits for a fork build by its date and time (`required-build-names.md`). */
+export const REQUIRED_BUILD_NAMES = contractChange("required-build-names");
+
 /**
- * The requests and pushes whose answers may hold a card's files: a card, a
- * past card, or a task's cards in its detail read for its Files tab.
+ * The requests and pushes whose answers may hold a card's files or a required
+ * action: a card, a past card, a task, or its cards in its detail read for
+ * its Files tab.
  */
-export function carriesFileKinds(channel: string): boolean {
+function carriesCards(channel: string): boolean {
   return channel.startsWith("inf:cards") || channel.startsWith("inf:tasks");
+}
+
+/** An answer or push on `channel` with each card file and required action in it as this view reads them. */
+export function cardPartsFor(channel: string, value: unknown, reads: CardReads): unknown {
+  if (!carriesCards(channel)) return value;
+  const files = reads.fileKinds ? value : withoutFileKinds(value);
+  return reads.buildNames ? files : withoutBuildNames(files);
 }
 
 const isCardFile = (value: Record<string, unknown>): boolean =>
@@ -772,21 +873,45 @@ const isCardFile = (value: Record<string, unknown>): boolean =>
  * Anything without one comes back as the same value.
  */
 export function withoutFileKinds(value: unknown): unknown {
+  return withEachRecord(value, (record) => {
+    if (!("kind" in record && isCardFile(record))) return record;
+    const { kind: _kind, ...file } = record;
+    return file;
+  });
+}
+
+/**
+ * A value as a view without `required-build-names` reads it: a required
+ * action's minimum version without its build's date and time, which such a
+ * view's version pattern refuses and the whole answer with it. No view shows
+ * that version, and the home alone compares it.
+ */
+function withoutBuildNames(value: unknown): unknown {
+  return withEachRecord(value, (record) =>
+    record.kind === "device-version" &&
+    typeof record.minVersion === "string" &&
+    record.minVersion.includes("+")
+      ? { ...record, minVersion: record.minVersion.split("+")[0] }
+      : record,
+  );
+}
+
+/** `value` with `read` over every object in it; the same value when none changed. */
+function withEachRecord(
+  value: unknown,
+  read: (record: Record<string, unknown>) => Record<string, unknown>,
+): unknown {
   if (Array.isArray(value)) {
-    const items = value.map(withoutFileKinds);
+    const items = value.map((item) => withEachRecord(item, read));
     return items.some((item, index) => item !== value[index]) ? items : value;
   }
   if (!value || typeof value !== "object") return value;
-  const record = value as Record<string, unknown>;
-  if ("kind" in record && isCardFile(record)) {
-    const { kind: _kind, ...file } = record;
-    return file;
-  }
-  let changed = false;
+  const record = read(value as Record<string, unknown>);
+  let changed = record !== value;
   const entries = Object.entries(record).map(([field, inner]) => {
-    const read = withoutFileKinds(inner);
-    if (read !== inner) changed = true;
-    return [field, read] as const;
+    const own = withEachRecord(inner, read);
+    if (own !== inner) changed = true;
+    return [field, own] as const;
   });
   return changed ? Object.fromEntries(entries) : value;
 }

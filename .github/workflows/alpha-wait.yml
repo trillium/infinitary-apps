@@ -21,8 +21,8 @@ name: Wait for the alpha cut
 # fixes. The ended job confirms every alpha ended, polling as before only for
 # a run that holds no group, such as one started before the groups. While it
 # waits, main's concurrency group keeps every new merge in one waiting run.
-# When it did wait and main moved meanwhile, this run cancels itself, so that
-# waiting run checks every merge at once.
+# When it did wait and a newer merge's run waits behind it, this run cancels
+# itself, so that waiting run checks every merge at once.
 #
 # The captain's pause (PERS-51, the captain: "add a "pause/resume" button on
 # the rolling alpha panel for me to pause/resume the rolling pipeline
@@ -192,5 +192,11 @@ jobs:
             }
             const {data: branch} = await github.rest.repos.getBranch({...context.repo, branch: 'main'});
             if (branch.commit.sha === context.sha) return;
+            // A push made with a workflow's own token (fork-ledger.yml's naming commits) or one that
+            // changes only docs moves main and starts no run, so only a listed newer run covers this one.
+            const {data: newest} = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'main.yml', branch: 'main', exclude_pull_requests: true, per_page: 20
+            });
+            if (!newest.workflow_runs.some((run) => run.run_number > context.runNumber && run.status !== 'completed')) return;
             await core.summary.addHeading('A newer merge waits').addRaw(`Main moved to ${branch.commit.sha} while the alpha was cut, so this check cancels itself and the waiting check covers every merge.`).write();
             await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: context.runId});

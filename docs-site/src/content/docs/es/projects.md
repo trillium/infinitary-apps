@@ -15,7 +15,7 @@ source:
   "#working-copies":
     "d41ec02a271c0d74"
   "#focus-on-one-project":
-    "063e21dd28f4633a"
+    "2972d5ea4b4ea0fb"
   "#how-changes-reach-your-project":
     "ef0a72ad78e9cadc"
   "#settings-from-a-projects-files":
@@ -159,6 +159,8 @@ Con dos proyectos o más, la barra superior muestra una píldora de proyecto.
 Presiónala, o presiona ⇧⌘P (Ctrl+Shift+P en Linux y Windows), para abrir una fila con tus proyectos.
 Cada píldora cuenta las tareas que te esperan, la tripulación que trabaja ahora y las tareas en reposo dentro de Trabajando, como una que espera sus comprobaciones.
 Elige un proyecto para centrar la ventana en él.
+Para centrarte desde el teclado, presiona ⌘K (Ctrl+K en Linux y Windows), escribe **filtrar por proyecto** y el nombre del proyecto, como **filtrar por proyecto website**, y presiona Enter.
+Bastan unas letras del nombre en orden: **filtrar por proyecto qlab** encuentra quota-lab.
 
 Mientras un proyecto está en el centro:
 

@@ -1,6 +1,9 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { join } from "node:path";
+import { readHostLog } from "@core/logLinks/hostLog";
+import { LogPasses } from "@core/logLinks/passes";
+import { LogLinkStore } from "@core/logLinks/store";
 import { phoneCodeModules } from "@shared/phoneCode";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
@@ -650,5 +653,217 @@ describe("watch unless the run asks for full reach", () => {
     expect(await next(ws)).toMatchObject({ id: 1, ok: true });
     expect(dispatched.map(([channel]) => channel)).toEqual(["inf:converse"]);
     ws.close();
+  });
+});
+
+describe("the page a browser command goes to", () => {
+  const settle = () => new Promise((r) => setTimeout(r, 20));
+
+  it("is undefined with no page, then the page the person used last, which a page's own requests and logs do not change", async () => {
+    const { web } = await serve();
+    expect(web.activePage()).toBeUndefined();
+    const first = await welcomed(web);
+    await settle();
+    const second = await welcomed(web);
+    const toSecond = next(second);
+    web.activePage()?.page.send("inf:probe", { n: 1 });
+    expect(await toSecond).toEqual({ kind: "push", channel: "inf:probe", payload: { n: 1 } });
+
+    await settle();
+    first.send(JSON.stringify({ kind: "active" }));
+    await settle();
+    const toFirst = next(first);
+    web.activePage()?.page.send("inf:probe", { n: 2 });
+    expect(await toFirst).toEqual({ kind: "push", channel: "inf:probe", payload: { n: 2 } });
+
+    // The second page's request and log lines are not a person's use of it.
+    await settle();
+    const answered = next(second);
+    second.send(
+      JSON.stringify({ kind: "invoke", id: 1, channel: "inf:app:healthcheck", args: [] }),
+    );
+    expect(await answered).toMatchObject({ kind: "answer", ok: true });
+    sent(second, "p2", [entry(1, "boom")]);
+    await settle();
+    const stillFirst = next(first);
+    web.activePage()?.page.send("inf:probe", { n: 3 });
+    expect(await stillFirst).toMatchObject({ payload: { n: 3 } });
+    first.close();
+    second.close();
+  });
+});
+
+// FORK-732: the log page and its two reads, behind the web view's peer, Host and Origin checks.
+describe("the log page", () => {
+  async function withLinks() {
+    const dataDir = scratchDir("log-page-");
+    const links = new LogLinkStore(dataDir);
+    const clock = { now: 0 };
+    const passes = new LogPasses({ links, page: () => "desk:47624", now: () => clock.now });
+    const file = join(dataDir, "run.log");
+    writeFileSync(
+      file,
+      [
+        "[crew] let 0e003ac9 go",
+        "[ticker] 12ms",
+        "curl -H 'Authorization: Bearer abcdefghij1234567890' https://api.example.test/user",
+        "password: hunter2-example",
+        "[connection] phone caught up",
+      ].join("\n"),
+    );
+    const asked: unknown[] = [];
+    const served = await serve(
+      {},
+      {
+        reach: "watch",
+        logPage: {
+          open: (key) => links.open(key),
+          swap: (pass) => passes.swap(pass),
+          conversation: async (query) => {
+            asked.push(query);
+            return { entries: [], cursor: null, total: 0, live: false };
+          },
+          host: (query) => readHostLog({ file, ...query }),
+        },
+      },
+    );
+    writeFileSync(join(served.dir, "log.html"), "<p>log page</p>");
+    return { ...served, links, passes, clock, asked, base: `http://${served.web.addresses[0]}` };
+  }
+
+  const bearer = (key: string) => ({ headers: { authorization: `Bearer ${key}` } });
+
+  // Intent: the captain's ask that a device's browser take its own link: a pass works once, only as a POST's bearer.
+  it("swaps a pass once for a key that reads the log, and answers no other request with one", async () => {
+    const { base, links, passes } = await withLinks();
+    const pass = passes.make({ name: "MacBook" })?.address.split("#open=")[1] ?? "";
+    const opened = (init: RequestInit) => fetch(`${base}/log/api/open`, init);
+    expect((await opened(bearer(pass))).status).toBe(405);
+    expect((await opened({ method: "POST" })).status).toBe(401);
+    expect((await opened({ method: "POST", ...bearer("x".repeat(32)) })).status).toBe(401);
+    expect((await fetch(`${base}/log/api/open?open=${pass}`, { method: "POST" })).status).toBe(401);
+    expect(links.view().links).toEqual([]);
+
+    const answer = await opened({ method: "POST", ...bearer(pass) });
+    expect(answer.status).toBe(200);
+    expect(answer.headers.get("cache-control")).toBe("no-store");
+    expect(answer.headers.get("access-control-allow-origin")).toBeNull();
+    const { key } = (await answer.json()) as { key: string };
+    expect((await fetch(`${base}/log/api/conversation`, bearer(key))).status).toBe(200);
+    expect((await fetch(`${base}/log/api/conversation`, bearer(pass))).status).toBe(401);
+    expect((await opened({ method: "POST", ...bearer(pass) })).status).toBe(401);
+    expect(links.view().links).toHaveLength(1);
+  });
+
+  it("answers a pass older than 5 minutes like no pass, and makes no link", async () => {
+    const { base, clock, links, passes } = await withLinks();
+    const pass = passes.make({ name: "MacBook" })?.address.split("#open=")[1] ?? "";
+    clock.now += 5 * 60_000;
+    const answer = await fetch(`${base}/log/api/open`, { method: "POST", ...bearer(pass) });
+    expect(answer.status).toBe(401);
+    expect(links.view().links).toEqual([]);
+  });
+
+  it("serves its static page to anyone, and nothing of the log", async () => {
+    const { base } = await withLinks();
+    const page = await fetch(`${base}/log`);
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain("log page");
+    expect(page.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("answers no key, a wrong key and an ended key with the same 401 and no CORS header", async () => {
+    const { base, links } = await withLinks();
+    const { id, key } = links.make("MacBook");
+    links.end(id);
+    const wrong = "A".repeat(32);
+    const answers = await Promise.all(
+      [
+        {},
+        bearer(wrong),
+        bearer(key),
+        bearer("short"),
+        { headers: { authorization: `Basic ${key}` } },
+      ].flatMap((init) =>
+        ["/log/api/conversation", "/log/api/host"].map(async (path) => {
+          const response = await fetch(`${base}${path}`, init);
+          return {
+            status: response.status,
+            body: await response.text(),
+            cors: response.headers.get("access-control-allow-origin"),
+            cache: response.headers.get("cache-control"),
+          };
+        }),
+      ),
+    );
+    for (const answer of answers) expect(answer).toEqual(answers[0]);
+    expect(answers[0]).toMatchObject({ status: 401, cors: null, cache: "no-store" });
+    expect(answers[0]?.body).not.toContain(key);
+  });
+
+  it("reads the host log for a link's key, hiding timing lines unless asked and credentials always", async () => {
+    const { base, links } = await withLinks();
+    const { key } = links.make("iPhone");
+    const hidden = (await (
+      await fetch(`${base}/log/api/host?lines=50&timing=0`, bearer(key))
+    ).json()) as {
+      lines: string[];
+    };
+    expect(hidden.lines).toEqual([
+      "[crew] let 0e003ac9 go",
+      "curl -H [redacted credential]",
+      "[redacted credential]",
+      "[connection] phone caught up",
+    ]);
+    const shown = (await (await fetch(`${base}/log/api/host?timing=1`, bearer(key))).json()) as {
+      lines: string[];
+    };
+    expect(shown.lines).toContain("[ticker] 12ms");
+    const newest = (await (
+      await fetch(`${base}/log/api/host?lines=2&timing=0`, bearer(key))
+    ).json()) as { lines: string[] };
+    expect(newest.lines).toEqual(["[redacted credential]", "[connection] phone caught up"]);
+    expect(JSON.stringify(shown)).not.toContain("hunter2");
+    expect(JSON.stringify(shown)).not.toContain("abcdefghij1234567890");
+    expect(links.view().links[0]?.lastRead).not.toBeNull();
+  });
+
+  it("passes a conversation read its cursor and limit, and takes no other method", async () => {
+    const { base, links, asked } = await withLinks();
+    const { key } = links.make("omarchy");
+    const answer = await fetch(`${base}/log/api/conversation?before=120&limit=50`, bearer(key));
+    expect(answer.status).toBe(200);
+    expect(asked).toEqual([{ before: "120", limit: 50 }]);
+    for (const method of ["POST", "PUT", "DELETE"])
+      expect((await fetch(`${base}/log/api/host`, { method, ...bearer(key) })).status).toBe(405);
+    expect((await fetch(`${base}/log`, { method: "POST" })).status).toBe(405);
+  });
+
+  it("keeps the peer, Host and Origin checks in front of the key", async () => {
+    const { web, links } = await withLinks();
+    const { key } = links.make("MacBook");
+    const host = web.addresses[0] as string;
+    const status = (headers: Record<string, string>) =>
+      new Promise<number>((resolve, reject) => {
+        httpRequest(
+          `http://${host}/log/api/host`,
+          { headers: { authorization: `Bearer ${key}`, ...headers } },
+          (res) => {
+            res.resume();
+            resolve(res.statusCode ?? 0);
+          },
+        )
+          .on("error", reject)
+          .end();
+      });
+    expect(await status({ origin: "http://elsewhere.example" })).toBe(403);
+    expect(await status({ host: "evil.example.com" })).toBe(421);
+    expect(await status({})).toBe(200);
+  });
+
+  it("is not served where the run gives it no reader", async () => {
+    const { web } = await serve();
+    expect((await fetch(`http://${web.addresses[0]}/log`)).status).toBe(404);
+    expect((await fetch(`http://${web.addresses[0]}/log/api/host`)).status).toBe(404);
   });
 });

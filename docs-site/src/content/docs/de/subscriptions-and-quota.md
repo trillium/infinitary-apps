@@ -3,13 +3,15 @@ source:
   start:
     "d12644a3b9a4eb38"
   "#add-a-subscription":
-    "94df10e72b4de4bf"
+    "df157ecb02344716"
   "#name-your-accounts":
     "3efac4dd913976b8"
   "#more-than-one-claude-subscription":
     "4d8701f23ec98b6f"
   "#your-google-ai-plan-through-antigravity":
     "0a5175a6617a3ed8"
+  "#opencodes-free-models":
+    "dc916cb924607432"
   "#read-your-plans-allowance":
     "1ec09ec4907e7315"
   "#claude-code-access-through-a-hub":
@@ -20,6 +22,8 @@ source:
     "a4168ec300b1fa59"
   "#new-models":
     "b1f2cf4c64080fe7"
+  "#use-when-on-a-model":
+    "5109803289724709"
   "#when-an-allowance-runs-out":
     "16dffff33b0481de"
   "#saved-codex-resets":
@@ -60,7 +64,7 @@ Du verwaltest sie in den Einstellungen unter **Intelligenz** in der Liste **KI-A
 ## Ein Abo hinzufügen {#add-a-subscription}
 
 1. Öffne die Einstellungen und wähl **Intelligenz**.
-2. Wähl am Ende von **KI-Abos** unter **Konto hinzufügen** deinen Anbieter: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter oder Amazon Bedrock.
+2. Wähl am Ende von **KI-Abos** unter **Konto hinzufügen** deinen Anbieter: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter oder Amazon Bedrock.
 3. Melde dich so an, wie der Anbieter es verlangt.
    Manche öffnen deinen Browser, manche zeigen einen Code, den du auf ihrer Seite eingibst, und manche nehmen einen Schlüssel, den du einfügst.
 4. Wenn die Anmeldung abgeschlossen ist, erscheint das neue Konto in der Liste.
@@ -138,6 +142,17 @@ Hattest du auf einem Computer mehr als ein Antigravity-Konto verbunden, behält 
 Infinitary fragt Antigravity beim Start, alle paar Stunden und wenn du in den Einstellungen **Intelligenz** öffnest, welche Gemini-Modelle dein Tarif anbietet, ohne eine Nachricht zu senden, sodass ein Modell, das Google deinem Tarif hinzufügt, von selbst erscheint.
 Die Orchestrator-Modelle von Antigravity werden ausgelassen, weil sie nur in Antigravity funktionieren.
 Sein Kontingent wird alle fünf Minuten gelesen, solange deine Crew damit arbeitet, und wenn du **Intelligenz** öffnest oder auf **Aktualisieren** drückst.
+
+## Die kostenlosen Modelle von OpenCode {#opencodes-free-models}
+
+Die kostenlosen Modelle von OpenCode brauchen keine Anmeldung.
+Infinitary führt das OpenCode-Programm aus, das du installiert hast, Version 2.5.1 oder neuer, und liefert keines aus und lädt keines herunter.
+Unter **Konto hinzufügen** wählst du **OpenCode free models**.
+Deine Crewmitglieder können dann mit den kostenlosen Modellen arbeiten, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
+Diese Modelle starten bei Einfach.
+Dein erster Offizier sitzt nicht auf ihnen.
+Ohne installiertes OpenCode ist der Chip ausgegraut, und der Link daneben öffnet [OpenCodes Installationsseite](https://opencode.ai/download).
+Ein Computer, der Arbeit ausführt, kann das dort installierte OpenCode-Programm nutzen, nachdem beide Computer aktualisiert sind.
 
 ## Das Kontingent deines Tarifs ablesen {#read-your-plans-allowance}
 
@@ -239,6 +254,19 @@ Eine Prüfung sendet keinen Prompt und verbraucht daher nichts von deinem Kontin
 Amazon Bedrock und Verbindungen über eine eigene API werden so nicht geprüft.
 Um ein Konto sofort zu prüfen, öffne sein Menü **⋯** und wähle **Nach neuen Modellen suchen**.
 Das verbraucht kein Kontingent, und die Zeile sagt danach **Gerade geprüft** oder warum die Prüfung nicht laufen konnte.
+
+## Verwenden wenn bei einem Modell {#use-when-on-a-model}
+
+Jedes Modell in **Modelle** hat in seinem Fenster, das sich von seiner Schaltfläche aus öffnet, eine Zeile **Verwenden wenn**.
+Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten und Tage**, **Agenten gleichzeitig** und **Niemand da**.
+**Agenten gleichzeitig** zählt jedes Crewmitglied und jedes Review, das auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
+Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
+Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
+Auch **Warum dieses Modell** im Eintrag einer Aufgabe nennt jedes Modell, das eine Regel übergangen hat.
+Eine Aufgabe, die schon auf einem Modell läuft, wechselt bei ihrem nächsten Zug zu einem anderen, sobald dessen **Zeiten und Tage** oder **Niemand da** nicht mehr gelten; ein volles **Agenten gleichzeitig** versetzt eine laufende Aufgabe nie.
+Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.
+Bleibt kein Modell übrig, wartet die Aufgabe und sagt, bis wann.
+Ein Anteil einer Zuteilung, den du zurückhalten willst, bleibt am Konto, unter **Verwenden wenn** in seiner Zeile.
 
 ## Wenn ein Kontingent aufgebraucht ist {#when-an-allowance-runs-out}
 

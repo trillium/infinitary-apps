@@ -159,7 +159,7 @@ If a kept sign-in did not sign the page in, the next card leads with **Sign in m
 
 A site on your office, home or VPN network is reached only once you list it.
 When a crewmate needs one, your first mate asks you on a card, such as "Let task browsers reach wiki.corp.example?".
-Press **Allow** to add it, or **Not now**; your first mate never adds one itself.
+Press **Allow** to add it, or **Not now**; your first mate adds one only on your own click or words.
 
 The list is under **Private sites** in Settings → **Integrations**, and applies on all your computers.
 

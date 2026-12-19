@@ -18,6 +18,7 @@ const SPLIT: AppToolSwitch = {
   claude: { alpha: true, release: false },
   pi: { alpha: false, release: true },
   antigravity: { alpha: true, release: false },
+  opencode: { alpha: false, release: true },
 };
 const NO_ENV = {};
 
@@ -34,13 +35,14 @@ describe("appToolCommandsOn", () => {
   });
 
   it("starts off for every runtime on every build", () => {
-    for (const runtime of ["claude", "pi", "antigravity"])
+    for (const runtime of ["claude", "pi", "antigravity", "opencode"])
       for (const version of [ALPHA, RELEASE])
         expect(appToolCommandsOn(runtime, { version, env: NO_ENV })).toBe(false);
     expect(APP_TOOL_COMMANDS_SWITCH).toEqual({
       claude: { alpha: false, release: false },
       pi: { alpha: false, release: false },
       antigravity: { alpha: false, release: false },
+      opencode: { alpha: false, release: false },
     });
   });
 
@@ -50,7 +52,7 @@ describe("appToolCommandsOn", () => {
     expect(appToolCommandsOn("antigravity", { version: ALPHA, env })).toBe(true);
     expect(appToolCommandsOn("pi", { version: RELEASE, env })).toBe(false);
     const all = { INFINITARY_APP_TOOL_COMMANDS: "all" };
-    for (const runtime of ["claude", "pi", "antigravity"])
+    for (const runtime of ["claude", "pi", "antigravity", "opencode"])
       expect(appToolCommandsOn(runtime, { version: RELEASE, env: all })).toBe(true);
     // It only turns runtimes on: another word leaves the table's setting.
     expect(

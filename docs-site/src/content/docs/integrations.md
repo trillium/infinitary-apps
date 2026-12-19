@@ -314,7 +314,8 @@ See [Automation](/automation/#when-it-runs).
 
 The **Infinitary command** box is for programs you run on this computer, and for your own AI agents.
 With one command, they can read and act on your cards and tasks and talk to your first mate as you.
-A crewmate never gets it.
+A crewmate's programs get it only once you turn on **Let the crew run it** in the same box, which stays off until you do.
+Then a program a crewmate runs, such as an install step, can read, watch and leave notes, and never presses a card, replies or talks to your first mate as you.
 
 It is off until you turn it on.
 Once it is on, the box shows the line to run, with **Copy**, and **Link it** offers a shorter name where it can.
@@ -322,30 +323,68 @@ The first time you turn it on, it also turns on an automation, **Infinitary Inbo
 A note is information, never an instruction.
 
 Turn it off, and the command answers with an error while the saved notes stay.
-**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off.
+**Delete Infinitary Inbox notes**, under **Data**, removes the notes and turns it off, along with **Let the crew run it**.
 
 ### Connect a program as a service
 
 A program that speaks MCP can use Infinitary through the command: add `infinitary-axi mcp --as <name>` to its MCP settings, with a short name of your own.
 Its first call puts up a card that asks whether to allow it.
-The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks and see which card each screen shows, and each consent it may press, such as merging or dropping a task.
+The card lists what it may do, which are read, notes, talk to your first mate, answer cards, run tasks, see which card each screen shows and run Infinitary's commands on your screens, and each consent it may press, such as merging or dropping a task.
 Each one is ticked as the program asked, and you tick or clear it before **Allow**.
 Until you answer, every call it makes is refused, and **Not now** keeps it refused until you remove it.
 
 Once it is allowed, what it changes is marked **From** its name, in the window and to your first mate.
 A program allowed to answer cards presses a card's buttons and answers its questions as your click in the window would: the default button waits for every required answer, and a card that changed since the program read it is refused, with the card as it is now.
-A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button only your window presses.
-Under **Connected services** in the same box, each program shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
+A program is told which choices it may not make, and why: a card it may not answer, a consent you did not tick, or a button that needs you in person.
+Once a program is connected, **Connected services** is the first box on the page. Each program there shows its abilities and consents as ticks, and when it last asked, with **Pause** and **Remove**.
 You tick or clear any of them there at any time, without removing the program.
 Clearing one applies on the program's next call, and a newly ticked ability's tools appear once the program lists its tools again, such as when it restarts.
-A consent you did not tick is refused to that program and left for your own click, and Secrets approvals stay in the window whatever you tick.
+A consent you did not tick is refused to that program and left for your own click.
+Infinitary also asks you on a card when a program is refused a button: **Allow this kind** adds the missing consents, **Allow everything** lets the program press every button now and later, Merge and spending included, and **Not now** changes nothing and does not ask again about that button. The program presses again once you allow it.
+Each program has a switch, **Ask me on a card when this program presses a button it may not**, in Settings, Integrations. It is on until you turn it off; off, a refused button asks nothing and stays for your own click there.
+Each program also has an **Allow everything** switch. On, every ability and consent counts as allowed, kinds added later too, and the single ticks show as covered; off, your own ticks count again as you left them. Every change you or an admin program make to an ability, a consent or the switch leaves a line in Activity naming the program and what changed.
+Every kind of button has one, from a merge to a Secrets approval, so a program with all of them ticked presses the buttons you press.
+**Allow or refuse other programs, and set what each may do** makes a program an admin: it lets other programs in with no card, sets what each may do, and can make another one an admin.
+A program you answered **Not now**, or limited to one project, stays as you left it.
+A Secrets approval a program allows still asks for the system confirmation on your computer.
+A button that takes what you type or tick in Infinitary's own Secrets fields, or an administrator's password, stays yours whatever you tick.
+
+You, or an agent you run yourself, can do the same from a terminal: `infinitary-axi program` lists the programs, `infinitary-axi program allow <name> <ability or consent>` lets one in or gives it more, and `infinitary-axi program clear` takes some away.
+The ticks are kept in `connector/connector.json` in Infinitary's data folder, and a change written there holds on the program's next call.
+Programs that connect under the same name share its ticks, so give each program a name of its own.
 
 A program allowed to see your screens reads which card each window, iPhone and iPad shows in front, with its choices, and can bring an open card to the front of one of them.
+It can also ask for the screens of one computer or phone by its name, and, when it may read cards, for the whole card in front, in a single request.
+It can also make everything in Infinitary's window on one of your computers larger or smaller, cards' words included, as **Size** in Settings, Appearance does, so you can tell it the words are too small to read.
+It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step larger or smaller.
+**Let programs zoom your windows**, in **Connected services**, stops every program from doing that; it is on until you turn it off.
+An iPhone or iPad keeps its own Text Size, so no program zooms it.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
+A program allowed to run Infinitary's commands runs any command in command search on a screen it names, as pressing the command's key there would.
+A command that presses a card's button, such as a numbered choice, runs only for a program also allowed to answer cards, and checks the same consents as its other presses.
 
 Pick a project in the **Limit to a project** row to make a program a client of that project.
 It then sees and answers every open card of that project's tasks, at once and marked **From** its name, and nothing else; its ability and consent ticks give way to a note naming the project, and no consent is ever pressed for it.
 Choose **No limit** to lift it.
+
+In the **Answer page** row of a client, press **Make link** to put its page online and copy its address; type a public address first if a proxy fronts this computer.
+Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
+**Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
+
+## Log links
+
+**Log links**, in the same list, let another device read your first mate's log in a browser.
+Press **New log link**, name the device, and the link is copied once: open it on that device, on your tailnet, with the web view turned on.
+The page shows the first mate's conversation and the host log, newest at the bottom, with a filter; press `1` or `2` to switch, `/` to filter and `End` to jump to the newest line.
+**End link** stops that device at once, and a device whose link has ended is asked for nothing more.
+Credentials are hidden, but your own words, cards and paths are shown, so make a link only for a device you trust.
+
+## Ask for the log
+
+Ask your first mate for its log, such as "open your log on my MacBook", and it opens in that computer's browser, with no link to make or copy.
+On a phone, press **Open the log** on the card your first mate puts up; the same card comes up when no window is open on the computer you named.
+That browser keeps a link of its own, listed under **Log links**, which replaces the one that computer or phone had.
+The device is on your tailnet, and the web view is turned on.
 
 ## Private sites
 

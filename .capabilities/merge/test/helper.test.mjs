@@ -25,6 +25,19 @@ const c = JSON.parse(readFileSync("src/shared/i18n/messages/en/a.json", "utf8"))
 writeFileSync("out/words.txt", Object.keys(c).sort().join("\\n") + "\\n");
 `;
 
+// The message half of scripts/refresh-english-only.ts, which reads the app's own modules a repository this small lacks:
+// it lists the English ids the working tree has and the commit it is given lacks.
+const REFRESH = `import { execFileSync } from "node:child_process";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+const dir = "src/shared/i18n/messages/en";
+const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
+const ours = readdirSync(dir).flatMap((f) => Object.keys(JSON.parse(readFileSync(dir + "/" + f, "utf8"))));
+const theirs = git("ls-tree", "--name-only", process.argv[2] + ":" + dir).split("\\n").filter(Boolean)
+  .flatMap((f) => Object.keys(JSON.parse(git("show", process.argv[2] + ":" + dir + "/" + f))));
+mkdirSync(".capabilities/english-only", { recursive: true });
+writeFileSync(".capabilities/english-only/messages.txt", ours.filter((id) => !theirs.includes(id)).sort().join("\\n") + "\\n");
+`;
+
 before(() => {
   const sh = inRepo;
   sh("init", "-q", "-b", "upstream");
@@ -59,6 +72,9 @@ before(() => {
   sh("commit", "-qm", "squash of u0");
   put(".capabilities/upstream-sync.md", `Upstream commit: \`${u0}\`\n`);
   put(".capabilities/forklet.md", "- Present in the tree: `src/fork-only.ts`\n");
+  // keepBoth stands for an id the list named before upstream gained it.
+  put(".capabilities/english-only/messages.txt", "fromFork\nkeepBoth\n");
+  put("scripts/refresh-english-only.ts", REFRESH);
   put("src/fork-only.ts", "export const forkOnly = 1;\n");
   put("src/shared/i18n/messages/en/a.json", json({ keepBoth: "fork wording", onlyBase: "base", fromFork: "f" }));
   put("out/words.txt", "STALE FORK COPY\n");
@@ -96,6 +112,11 @@ test("run records the carried commit, merges the catalog by key, regenerates, an
     stillRead: "The fork's code reads this.",
   });
   assert.deepEqual(out.summary.catalogKeysUpstreamDeletedAndKept, ["stillRead"]);
+  // Step 3 rewrote the English-only list against upstream before the generators and staged it: keepBoth, which upstream
+  // has, dropped off, and stillRead, which upstream deleted and the fork keeps, joined it.
+  assert.equal(readFileSync(join(dir, ".capabilities/english-only/messages.txt"), "utf8"), "fromFork\nstillRead\n");
+  assert.equal(sh("diff", "--name-only", "--", ".capabilities/english-only"), "");
+  assert.match(sh("diff", "--cached", "--name-only"), /^\.capabilities\/english-only\/messages\.txt$/m);
   assert.equal(out.summary.generatedTakenFromUpstream, 1);
   // A file upstream deleted and the fork changed has no markers; it stays a conflict, never settled toward either side.
   assert.deepEqual(out.conflicts.map((c) => c.file), ["src/app.ts", "src/gone.ts", "src/icon.bin"]);

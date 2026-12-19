@@ -7,7 +7,7 @@ source:
   "#which-project-a-card-is-about":
     "18593b55bd1241fb"
   "#the-list":
-    "67cce1561ba5ecb6"
+    "997a530c962b7a6a"
   "#side-by-side-on-a-wide-window":
     "2de24cc20d9b6468"
   "#notes-and-decisions":
@@ -83,11 +83,14 @@ Para ver todas las tarjetas en espera a la vez, pulsa **Lista** en el selector d
 El selector tiene tres partes, **Lista**, **Pila** y **Conversación**, y resalta la vista que ves; ⌥⌘← y ⌥⌘→ muestran la vista de su izquierda o de su derecha.
 En reposo solo muestra la vista en la que estás; las otras dos aparecen cuando el puntero o el teclado llegan a él.
 Cada tarjeta se convierte en una fila, en el mismo orden que la pila, con su tipo, la clave de su tarea, su título y cuándo llegó; un punto azul marca una tarjeta que no has leído y un punto naranja marca una en la que su tripulante está trabajando ahora (sustituye al punto azul mientras el título sigue brillante y en negrita).
+Cuando las tarjetas tratan de dos proyectos o más, las filas de cada proyecto se agrupan bajo su nombre, primero el proyecto con la tarjeta más urgente, y las tarjetas que no son de ningún proyecto quedan bajo **Sin proyecto**; ↑ y ↓ recorren las filas en el orden en que aparecen.
 Pulsa una fila, o ve a ella con ↑ y ↓ y pulsa Enter, para abrir su tarjeta.
 Cuando respondes o apartas la tarjeta, vuelve la lista con la siguiente tarjeta seleccionada; Esc o **Lista** en el selector vuelve sin responder.
 Bajo el puntero, una fila ofrece **Apartar**, y una nota ofrece además su propia marca, para resolverla sin abrirla.
 El signo menos en la esquina superior derecha de la barra de título de la lista aparta todas las tarjetas a la vez, como hace ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows), para despejar el centro de la ventana.
 Las tarjetas que apartas quedan plegadas al pie de la lista.
+Bajo la lista y la conversación, un número como «66 tarjetas» ocupa el lugar de los números de tarjeta, junto a otro como «4 nuevas» con las tarjetas que aún no has leído.
+Pulsa «4 nuevas», o ⌥⇧⌘] (Ctrl+Alt+Shift+] en Linux y Windows), para abrir la primera de ellas y luego la siguiente; para que solo sea un número, desactiva **Abrir las tarjetas nuevas desde el número de nuevas** en Configuración, Apariencia.
 Pulsa **Pila** para volver a ver una tarjeta cada vez; la app recuerda tu elección.
 
 ## Lado a lado en una ventana ancha {#side-by-side-on-a-wide-window}

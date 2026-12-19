@@ -132,6 +132,8 @@ With two projects or more, the top bar shows a project pill.
 Press it, or press ⇧⌘P (Ctrl+Shift+P on Linux and Windows), to open a row of your projects.
 Each pill counts the tasks that wait on you, the crew working now and the tasks that sit idle under Working, such as one waiting for its checks.
 Pick a project to focus the window on it.
+To focus from the keyboard, press ⌘K (Ctrl+K on Linux and Windows), type **filter by project** and the project's name, such as **filter by project website**, and press Enter.
+A few of the name's letters in order are enough: **filter by project qlab** finds quota-lab.
 
 While a project is in focus:
 

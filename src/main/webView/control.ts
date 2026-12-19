@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { writePrivate } from "@core/devices/identity";
+import { logPageAddress } from "@shared/logLinks";
 import {
   DEFAULT_SAVED_WEB_VIEW,
   type SavedWebView,
@@ -8,6 +9,7 @@ import {
   WEB_VIEW_OFF,
   type WebViewState,
 } from "@shared/webViewSetting";
+import type { TailnetName } from "./tailnetName";
 import type { WebView } from "./webView";
 import { WEB_VIEW_TAILNET_WORD } from "./webView";
 
@@ -24,6 +26,8 @@ import { WEB_VIEW_TAILNET_WORD } from "./webView";
  */
 export type WebViewControl = {
   state(): WebViewState;
+  /** Where a device opens the log page, as `host:port`, or null while the web view is off. */
+  logPage(): string | null;
   /** Starts or stops the web view and saves the choice; answers the state it reached. */
   set(on: boolean): Promise<WebViewState>;
   /** Opens the web view at launch when the run or the saved choice asks. */
@@ -39,6 +43,7 @@ export type WebViewControlOptions = {
   launchSetting: string | undefined;
   /** Starts a web view for a setting word; throws why it could not. */
   start: (setting: string) => Promise<WebView>;
+  tailnetName: TailnetName;
   log?: (line: string) => void;
 };
 
@@ -98,6 +103,9 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
     try {
       running = await options.start(options.launchSetting ?? WEB_VIEW_TAILNET_WORD);
       problem = null;
+      // A browser keeps its log link for the address it was first handed, so even the first has to carry the name.
+      const address = logPageAddress(state());
+      if (address !== null) void options.tailnetName.find(address);
     } catch (caught) {
       problem = reason(caught);
       // i18n-exempt: a log line
@@ -119,6 +127,10 @@ export function createWebViewControl(options: WebViewControlOptions): WebViewCon
 
   return {
     state,
+    logPage: () => {
+      const address = logPageAddress(state());
+      return address === null ? null : options.tailnetName.named(address);
+    },
     open: () =>
       later(async () => {
         if (options.launchSetting === undefined && !saved.on) return;

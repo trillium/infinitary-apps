@@ -185,7 +185,17 @@ extension PhoneCardPane {
     /// so the pane itself says nothing more; true once the computer accepted it.
     func send(_ kind: PhoneIntent.Kind, _ channel: PhoneCardRequest, _ args: [PhoneJSON],
                       restore: (@MainActor () -> Void)? = nil) async -> Bool {
-        do { if channel != .reply { CharacterCues.pressed(card.id) }; try await session.change(kind, channel, args, restore: restore); return true } catch { return false }
+        do {
+            if channel != .reply { CharacterCues.pressed(card.id) }
+            let answered = try await session.change(kind, channel, args, restore: restore)
+            // Open the page: the home answers the press with the page's address, for this device's browser alone.
+            let effect = answered["effect"]
+            if effect["target"].text == "card-page", let address = effect["cardPage"]["address"].text {
+                // The address carries the page's key, so one the phone cannot read is refused in the catalog's words, never with the address.
+                if let url = URL(string: address) { openURL(url) } else { problem = PhoneMessages.cardPageOpenRefused() }
+            }
+            return true
+        } catch { return false }
     }
 
     func perform(_ operation: @escaping @MainActor () async throws -> Void) {

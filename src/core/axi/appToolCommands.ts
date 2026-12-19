@@ -8,7 +8,7 @@ import type { AxiArguments, AxiCommand, AxiFlagKind, TaskAxiCli } from "./cli";
 import type { ChannelReply } from "./protocol";
 
 /**
- * Schema-driven AXI bridge for the 22 crewmate app tools (INF-9584 part 1,
+ * Schema-driven AXI bridge for the 23 crewmate app tools (INF-9584 part 1,
  * `command-bridge`). Runs in the isolated command process (`axiProcess.ts`)
  * with zero imports from the core tool implementations: AxiChannel passes the
  * serializable `{ name, description, parameters }` specs of the task's bound

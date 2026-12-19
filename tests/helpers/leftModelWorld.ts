@@ -4,6 +4,7 @@ import type { CrewmateSpec } from "../../src/core/orchestrator/crewSession";
 import type { AccountAttachment } from "../../src/core/orchestrator/crewSupervisorOptions";
 import type { QuotaService } from "../../src/core/quota/quotaService";
 import type { ServedPool } from "../../src/core/routing/computerPool";
+import { ModelRules } from "../../src/core/routing/modelRules";
 import { ModelSlots } from "../../src/core/routing/modelSlots";
 import { Router } from "../../src/core/routing/router";
 import type { openInMemoryDatabase } from "../../src/core/storage/db";
@@ -58,8 +59,12 @@ export function signIns(models: Ref[]) {
  */
 export function realRouting(models: Ref[] = [sol, terra], offered: Ref[] = models) {
   let slots: ModelSlots | undefined;
+  let settingsOf: SettingsStore | undefined;
+  /** The hour of the day the model rules read, 2 PM until a test moves it. */
+  let hour = 14;
   const make = (db: ReturnType<typeof openInMemoryDatabase>) => {
     const settings = new SettingsStore(db);
+    settingsOf = settings;
     slots = new ModelSlots({
       settings,
       accounts: () => signIns(offered),
@@ -89,6 +94,13 @@ export function realRouting(models: Ref[] = [sol, terra], offered: Ref[] = model
       } as unknown as QuotaService,
       availableModels: () => models,
       slots,
+      modelRules: new ModelRules({
+        rules: () => settings.modelUseWhen(),
+        tasks: { listActive: () => [] },
+        hereNow: () => false,
+        lastHereAt: () => undefined,
+        now: () => new Date(2026, 11, 9, hour, 0).getTime(),
+      }),
     });
   };
   const board = () => {
@@ -106,7 +118,18 @@ export function realRouting(models: Ref[] = [sol, terra], offered: Ref[] = model
     takeOffEveryLevel(sol);
     placeHigh(to);
   };
-  return { make, takeSolOffEveryLevel, takeOffEveryLevel, placeHigh };
+  /** Settings → Intelligence → Models: `model` keeps a Use when rule of 11 PM to 7 AM. */
+  const limitToNights = (model: Ref) => {
+    if (!settingsOf) throw new Error("routing not built yet");
+    settingsOf.setModelUseWhen(offeringKey(model), {
+      when: [{ k: "hours", from: 23, to: 7, days: "every" }],
+    });
+  };
+  /** The clock the model rules read moves to `next` o'clock. */
+  const setHour = (next: number) => {
+    hour = next;
+  };
+  return { make, takeSolOffEveryLevel, takeOffEveryLevel, placeHigh, limitToNights, setHour };
 }
 
 export type Harness = ReturnType<typeof setup>;

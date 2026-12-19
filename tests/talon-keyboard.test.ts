@@ -38,7 +38,9 @@ describe("the Talon scope: only inside the Infinitary app", () => {
   });
 
   it("matches the app by the name that definition declares, so no file holds a pattern of its own", () => {
-    expect(readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8")).toContain(`mod.apps.${APP_NAME} =`);
+    expect(readFileSync(join(ROOT, "talon/infinitary_app.py"), "utf8")).toContain(
+      `mod.apps.${APP_NAME} =`,
+    );
     expect(talonFile(modules)).not.toContain("app.bundle");
   });
 

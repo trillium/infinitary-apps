@@ -389,7 +389,7 @@ describe("readback", () => {
     expect(calls.some((call) => call.channel === "inf:devices:remove")).toBe(false);
   });
 
-  it("reads back a line that only opens a place by saying it opens that place", async () => {
+  it("reads back a move of the first mate by the computer's name, as an act it does", async () => {
     const { run } = setup();
     const answer = JSON.parse(
       await run({
@@ -399,8 +399,9 @@ describe("readback", () => {
         from: "turn",
       }),
     );
-    expect(answer.say).toContain("Say yes and I will open the place where you confirm it.");
-    expect(answer.say).not.toContain("I will do it");
+    expect(answer.say).toContain("moves your first mate and its whole record to Mac mini");
+    expect(answer.say).toContain("Say yes to this and I will do it.");
+    expect(answer.say).not.toContain("open the place");
   });
 
   it("does not run a removal read back for one computer on a yes given for another", async () => {

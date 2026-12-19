@@ -9,10 +9,12 @@ import { inLanguage } from "./i18n/current.ts";
 import { SOURCE_LANGUAGE } from "./i18n/languages.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { KEPT_ITEM_PREFIX, type KeptJobsView } from "./keptJobs";
+import { remoteLoginAddressSchema } from "./remoteLogin";
 import { SECRET_COPY_SECONDS, SECRET_ROW_ITEM, SECRETS_AREAS, SECRETS_WORDS } from "./secrets";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { runsForAnotherFirstmate } from "./sshConnection";
 import type { StandbyViews } from "./standby";
+import { computerName, didNothing, plainAnswer } from "./wordsSettingsActions";
 import { workSetupWordsInEnglish } from "./workSetupWords";
 
 /**
@@ -109,14 +111,23 @@ export const handoverLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: null,
+    change: "inf:devices:change-address",
     current: "inf:devices:list",
-    value: deviceIdSchema,
-    line: `Offer to change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the captain asks: app_change offers the captain one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. Name it by its id from app_state.`,
-    alwaysTrail: true,
-    toRequest: () => [],
+    value: z.strictObject({
+      deviceId: deviceIdSchema.shape.deviceId,
+      address: remoteLoginAddressSchema.optional(),
+    }),
+    line: `Change the address ${HERE.this} reaches a ${COMPUTER.one} at, for one added by its address, when the captain asks: app_change offers the captain one card whose button opens that ${COMPUTER.one} in Settings → Devices, where they type the new address and Change address looks there first. On the captain's own typed words (cite them with from) give the new address as address: ${HERE.this} looks there first and keeps it only if the same ${COMPUTER.one} answers. Name it by its id from app_state.`,
+    unqueued: true,
+    trailOnWords: true,
+    toRequest: (v) => [v.deviceId, v.address ?? ""],
+    trailOf: (args, result, before) =>
+      didNothing(result)
+        ? null
+        : { text: `changed the address of ${computerName(before, args[0])}` },
     readValue: devicesValue,
-    done: () => `offered to change a ${COMPUTER.one}'s address`,
+    done: (v) => String(v.text ?? `changed the address of a ${COMPUTER.one}`),
+    answers: plainAnswer,
     offer: (v, c) => {
       const { device, label } = workComputer(c, v.deviceId);
       if (!device.remoteLogin)
@@ -133,14 +144,22 @@ export const handoverLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: null,
+    change: "inf:home-move:start",
     current: "inf:devices:list",
     value: deviceIdSchema,
-    line: `Offer to move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your first mate shows what differs after the move, and only their Move now starts it. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
-    alwaysTrail: true,
-    toRequest: () => [],
+    line: `Move you, the first mate, with your whole record, to a ${COMPUTER.one} that runs work when the captain asks: app_change offers one card whose button opens that ${COMPUTER.one} in Settings → Devices, where turning on its Runs your first mate shows what differs after the move, and only their Move now starts it. On the captain's own typed words (cite them with from) it reads back and moves after their yes, with ${HERE.this} keeping a copy. It must be in reach, on ${HERE.this}'s version, and not being removed. Name it by its id from app_state.`,
+    unqueued: true,
+    trailOnWords: true,
+    toRequest: (v) => [v.deviceId],
+    trailOf: (args, result, before) =>
+      didNothing(result)
+        ? null
+        : { text: `moved the first mate to ${computerName(before, args[0])}` },
+    says: (v, c) =>
+      `This moves your first mate and its whole record to ${computerName(c, v.deviceId)}. ${HERE.This} keeps a copy and can run it again.`,
     readValue: devicesValue,
-    done: () => "offered to move the first mate",
+    done: (v) => String(v.text ?? "moved the first mate"),
+    answers: plainAnswer,
     offer: (v, c) => {
       const { device, label } = workComputer(c, v.deviceId);
       if (device.inReach !== true)
@@ -254,17 +273,44 @@ export const handoverLines = {
     area: "general",
     tier: "hands",
     handover: "devices",
-    change: null,
     current: "inf:standby:list",
-    value: z.strictObject({}),
-    line: `When two first mates answer with one number, as after a takeover whose old home came back, offer the captain the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
-    alwaysTrail: true,
-    toRequest: () => [],
+    change: "inf:standby:keep-home",
+    value: z.strictObject({ keep: z.enum(["here", "other"]).optional() }),
+    line: `When two first mates answer with one number, as after a takeover whose old home came back, offer the captain the card that keeps one: app_change opens Settings → Devices, where only their Keep this one or Keep the other chooses. On the captain's own typed words (cite them with from) give keep: "here" to keep the first mate on ${HERE.this}, or "other" to keep the other, and it reads back and runs after their yes; the one not kept stops running your first mate and keeps a copy. Until then, acts that cannot be undone wait. app_state says twoHomes when it happens.`,
+    unqueued: true,
+    trailOnWords: true,
+    toRequest: (v, c) => {
+      const other = (c as StandbyViews).twoHomes;
+      if (v.keep === "here") return ["here"];
+      if (v.keep === "other" && other) return [other.deviceId];
+      throw new Error(
+        other
+          ? 'Say which first mate to keep: keep is "here" or "other".'
+          : "Only one first mate answers, so there is nothing to keep.",
+      );
+    },
+    trailOf: (args, result, before) => {
+      if (didNothing(result)) return null;
+      const other = (before as StandbyViews | undefined)?.twoHomes;
+      return {
+        text:
+          args[0] === "here"
+            ? `kept the first mate on ${HERE.this}`
+            : `kept the first mate on ${other?.name ?? "the other computer"}`,
+      };
+    },
+    says: (v, c) => {
+      const other = (c as StandbyViews | undefined)?.twoHomes;
+      return v.keep === "here"
+        ? `This keeps the first mate on ${HERE.this}; the one on ${other?.name ?? "the other computer"} stops running your first mate and keeps a copy.`
+        : `This keeps the first mate on ${other?.name ?? "the other computer"}; ${HERE.this} stops running your first mate and keeps a copy.`;
+    },
     readValue: (c) => {
       const other = (c as StandbyViews).twoHomes;
-      return other ? { twoHomes: { name: other.name } } : {};
+      return other ? { twoHomes: { name: other.name, deviceId: other.deviceId } } : {};
     },
-    done: () => "offered to keep one of two first mates",
+    done: (v) => String(v.text ?? "kept one of two first mates"),
+    answers: plainAnswer,
     offer: (_v, c) => {
       const other = (c as StandbyViews).twoHomes;
       if (!other) throw new Error("Only one first mate answers, so there is nothing to keep.");
@@ -285,12 +331,23 @@ export const handoverLines = {
     area: "automation",
     tier: "hands",
     handover: "settings",
-    change: null,
+    change: "inf:automation:kept-forget",
     current: "inf:automation:kept",
     value: z.strictObject({ id: z.string().trim().min(1).max(256) }),
-    line: "Offer to forget a job kept running past its task's close whose remove did not finish, by id, when the captain asks: app_change offers one card whose button opens it in Settings → Automation, where only their Forget takes it off the list. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
-    alwaysTrail: true,
-    toRequest: () => [],
+    line: "Forget a job kept running past its task's close whose remove did not finish, by id, when the captain asks: app_change offers one card whose button opens it in Settings → Automation, where their Forget takes it off the list. On the captain's own typed words (cite them with from) it reads back and forgets after their yes. Forget runs nothing, so the job may still run on its computer; try kept-job-remove first.",
+    unqueued: true,
+    trailOnWords: true,
+    toRequest: (v) => [v.id],
+    trailOf: (args, result, before) => {
+      if (didNothing(result)) return null;
+      const job = (before as KeptJobsView | undefined)?.jobs.find((entry) => entry.id === args[0]);
+      return { text: `forgot the kept job ${job?.label ?? "(not named)"}` };
+    },
+    says: (v, c) => {
+      const job = (c as KeptJobsView | undefined)?.jobs.find((entry) => entry.id === v.id);
+      return `This takes the kept job ${job?.label ?? "named"}${job ? ` on ${job.computerName}` : ""} off the list without removing it, so it may still run there.`;
+    },
+    answers: plainAnswer,
     readValue: (current) => ({
       jobs: (current as KeptJobsView).jobs.map((job) => ({
         id: job.id,
@@ -299,7 +356,7 @@ export const handoverLines = {
         ...(job.removeFailed ? { removeFailed: job.removeFailed.outcome } : {}),
       })),
     }),
-    done: () => "offered to forget a kept job",
+    done: (v) => String(v.text ?? "forgot a kept job"),
     offer: (v, c) => {
       const job = (c as KeptJobsView).jobs.find((entry) => entry.id === v.id);
       if (!job) throw new Error(`No kept job ${v.id}. Its id is in this action's current value.`);

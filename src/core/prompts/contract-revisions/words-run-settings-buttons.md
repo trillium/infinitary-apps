@@ -4,13 +4,13 @@ FORK-737's approved plan, part 2: the consent and destructive Settings buttons t
 
 What the first mate is now told:
 
-- `app_state` lists 45 more lines. Each takes `{ args: [...] }`, the button's own request list, checked by that request's schema; its line says what each argument is and where its ids come from.
+- `app_state` lists 41 more lines, and the four acts that were offered as cards (change a computer's address, move the first mate, keep one of two first mates, forget a kept job) run on words from their own lines. Each takes `{ args: [...] }`, the button's own request list, checked by that request's schema; its line says what each argument is and where its ids come from.
 - Updating the app on a computer, installing or putting off an update, moving the first mate, keeping one of two first mates, choosing where searches go, removing kept files, a kept job, the usage connection or a search service, and pausing, removing or reticking a connected program run on cited words. Acts that cannot be undone read back first, as part 1's do; an allowance reader's command is read back whole.
 - The check, cancel and discover steps of a sign-in the captain started run on cited words and carry no key or code. Starting a sign-in, typing a key and answering a prompt stay as part 1 left them.
 - Words that came through a connected program never pause, retick, remove or end the answer page of a program; its answer page runs only to end it.
 - Four buttons stay the captain's, each with its ground in the coverage table: a device's signed decision on a secret, the window's own update hold, and the two resets' system confirmation.
 
 Homes: the lines and their texts are the catalog's (`src/shared/wordsSettingsActions.ts`) and arrive through `app_state`; the refusals are the host's in words. `app_change`'s description is unchanged.
-The fixed context does not grow: the lines are served by `app_state`, not in the prompt or a tool description.
+`app_change`'s action list gains the new names, a few hundred characters of the fixed context; the lines' texts are served by `app_state`, not in the prompt or a tool description.
 
 Served sentences removed or altered (`node scripts/served-sentences.ts`): none; the `panel-remove` line's text is unchanged.

@@ -170,7 +170,18 @@ export type ActionLine = {
    * runs only on their later yes (`WORDS_DANGER`). A line with an `offer`
    * reads back that card's words instead.
    */
-  says?: (value: Record<string, unknown>) => string;
+  says?: (value: Record<string, unknown>, current: unknown) => string;
+  /**
+   * The channel runs beside the catalog's one-at-a-time queue, as it did
+   * before the line: an act that can run long, or one that stops long work,
+   * must not wait behind it.
+   */
+  unqueued?: boolean;
+  /**
+   * The trail line is written for the first mate's act on cited words only:
+   * the captain's own press already leaves what the handler writes.
+   */
+  trailOnWords?: boolean;
   /** A second read an offer needs beside `current`, as the Settings row it opens reads it. */
   offerReads?: CoreInvokeChannel;
   current: CoreInvokeChannel | "inf:keyboard:reminders" | null;

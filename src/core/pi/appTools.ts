@@ -465,6 +465,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
           }
           if (words && action in WORDS_STAY_YOURS)
             return { text: `${WORDS_STAY_YOURS[action]} ${line.line}` };
+          // A line that offered a card before it ran on words keeps the card's own
+          // refusals (out of reach, another version, not by address): they throw
+          // from the offer, so a computer the card would refuse is never acted on.
+          if (words && line.tier === "hands" && line.change && line.offer)
+            await handoverOffer(delegate.dispatch, action, value, delegate.platform);
           // A readback names what will run and waits for a yes typed after it.
           if (words && needsReadback(action)) {
             const held = params.readback ? readbacks.get(params.readback) : undefined;
@@ -478,7 +483,10 @@ export function createAppTools(delegate: AppToolsDelegate) {
               // The card's own words name the computer and the effect.
               let says = action === "purge" ? PURGE_SAYS : "";
               if (line.says) {
-                says = line.says((value ?? {}) as Record<string, unknown>);
+                const read = line.current
+                  ? await delegate.dispatch(line.current as CoreInvokeChannel, []).catch(() => null)
+                  : null;
+                says = line.says((value ?? {}) as Record<string, unknown>, read);
               } else if (line.offer) {
                 const offer = await handoverOffer(
                   delegate.dispatch,

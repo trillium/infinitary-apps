@@ -33,15 +33,166 @@ describe("the Settings buttons that run on the captain's words", () => {
       expect(ACTION_EXCEPTIONS).toHaveProperty(channel);
   });
 
-  it("gives every line that reads back words the host can say before it runs", () => {
+  const MINI = { id: "dev-mini", kind: "mac", name: "Mac mini" };
+  const STUDIO = { id: "dev-studio", kind: "mac", name: "Mac Studio" };
+  const devices = [MINI, STUDIO];
+
+  // The captain hears these words before they say yes, so each names what it acts on.
+  it("reads back each act by the name of the computer, job, program or command it acts on", () => {
+    const say = (name: string, value: Record<string, unknown>, current: unknown = null) => {
+      const line = ACTIONS[name as ActionName];
+      expect(line.says, name).toBeDefined();
+      return line.says?.(value, current) ?? "";
+    };
+    expect(say("device-carry-on", { args: [MINI.id, STUDIO.id] }, devices)).toBe(
+      "This removes Mac mini and carries its started tasks on Mac Studio. Work not yet saved from the removed one stays behind.",
+    );
+    expect(say("tailscale-logout", { args: [{ deviceId: STUDIO.id }] }, devices)).toContain(
+      "Mac Studio",
+    );
+    expect(say("home-move", { deviceId: MINI.id }, devices)).toContain("Mac mini");
+    expect(
+      say(
+        "keep-home",
+        { keep: "other" },
+        { standbys: [], twoHomes: { deviceId: "m", name: "Mac mini" } },
+      ),
+    ).toContain("Mac mini");
+    expect(
+      say(
+        "kept-job-forget",
+        { id: "j1" },
+        { jobs: [{ id: "j1", label: "dev server", computerName: "Mac mini" }] },
+      ),
+    ).toBe(
+      "This takes the kept job dev server on Mac mini off the list without removing it, so it may still run there.",
+    );
+    expect(
+      say("allowance-reader-set", { args: ["acct", "/usr/bin/reader", STUDIO.id] }, devices),
+    ).toBe('This runs the command "/usr/bin/reader" every five minutes on Mac Studio.');
+    expect(
+      say("recommendation-tool-set", { args: [{ kind: "command", path: "/opt/pick" }] }),
+    ).toContain('"/opt/pick"');
+    expect(
+      say("recommendation-tool-set", {
+        args: [{ kind: "http", url: "https://pick.example/x", allowPlainHttp: false }],
+      }),
+    ).toContain('"https://pick.example/x"');
+    expect(say("claude-tokens-change", { args: [{ kind: "fix", name: "work.token" }] })).toBe(
+      "This makes the Claude token file work.token private again.",
+    );
+  });
+
+  it("puts every act that cannot be undone behind a readback", () => {
+    for (const name of [
+      "device-carry-on",
+      "recommendation-tool-set",
+      "home-move",
+      "keep-home",
+      "kept-job-forget",
+    ])
+      expect(WORDS_DANGER.has(name), name).toBe(true);
     for (const name of WORDS_DANGER) {
       const line = ACTIONS[name as ActionName];
-      const sample = { args: ["x", "x"] };
       expect(name === "purge" || line.says !== undefined || line.offer !== undefined, name).toBe(
         true,
       );
-      if (line.says) expect(line.says(sample).length, name).toBeGreaterThan(10);
     }
+  });
+
+  it("offers a token fix only, since a pin is always refused", () => {
+    const value = wordsSettingsLines["claude-tokens-change"].value;
+    expect(value.safeParse({ args: [{ kind: "pin", account: null }] }).success).toBe(false);
+    expect(value.safeParse({ args: [{ kind: "fix", name: "work.token" }] }).success).toBe(true);
+  });
+
+  it("runs every line beside the queue and records only the first mate's act on words", () => {
+    for (const [name, line] of Object.entries(wordsSettingsLines)) {
+      expect(line.unqueued, name).toBe(true);
+      expect(line.trailOnWords, name).toBe(true);
+    }
+  });
+
+  it("writes no Activity line for an act the channel answered it did not do", () => {
+    const trail = (name: keyof typeof wordsSettingsLines, args: unknown[], result: unknown) =>
+      wordsSettingsLines[name].trailOf?.(args, result, devices);
+    expect(trail("device-update-app", [MINI.id], { asked: false })).toBeNull();
+    expect(trail("device-update-app", [MINI.id], { asked: true })).toEqual({
+      text: "asked Mac mini to update the app",
+    });
+    expect(trail("device-update-later", [MINI.id], false)).toBeNull();
+    expect(
+      trail("claude-tokens-change", [{ kind: "fix", name: "a" }], { refused: true, view: {} }),
+    ).toBeNull();
+    expect(trail("update-install", [], { ok: false, problem: "busy" })).toBeNull();
+    expect(trail("device-carry-on", [MINI.id, STUDIO.id], { moving: 3, stayed: [] })).toEqual({
+      text: "began carrying 3 tasks of Mac mini on Mac Studio",
+    });
+  });
+
+  it("tells the first mate a model list, a count and what a check read", () => {
+    expect(
+      wordsSettingsLines["custom-connection-discover"].answers?.([
+        { id: "m1", context: 8 },
+        { id: "m2" },
+      ]),
+    ).toEqual({ models: ["m1", "m2"] });
+    expect(
+      wordsSettingsLines["device-carry-on"].answers?.({ moving: 2, stayed: ["a task stayed"] }),
+    ).toEqual({ moving: 2, stayed: ["a task stayed"] });
+    expect(
+      wordsSettingsLines["allowance-reader-check"].answers?.({
+        ok: true,
+        plan: "pro",
+        windows: [{ label: "5h", usedPercent: 40, nested: { x: 1 } }],
+      }),
+    ).toEqual({ ok: true, plan: "pro", windows: [{ label: "5h", usedPercent: 40 }] });
+  });
+
+  it("serves the ids a request takes and the value that puts a tick back", () => {
+    const custom = wordsSettingsLines["custom-connection-check"].readValue?.([
+      { draftId: "d1", label: "Local model", baseUrl: "http://x" },
+      { accountId: "a1", label: "Saved one", baseUrl: "http://y" },
+    ]);
+    expect(custom).toEqual({
+      connections: [
+        { id: "d1", draft: true, label: "Local model" },
+        { id: "a1", draft: false, label: "Saved one" },
+      ],
+    });
+    const before = wordsSettingsLines["browser-sign-ins-automatic"].readValue?.({
+      available: true,
+      signIns: [{ site: "example.com", id: "s1", savedAt: 1, automatic: true }],
+    });
+    expect(before).toMatchObject({ signIns: [{ site: "example.com", id: "s1", automatic: true }] });
+    expect(
+      wordsSettingsLines["browser-sign-ins-automatic"].reverse?.(
+        { args: ["example.com", "s1", false] },
+        before ?? {},
+      ),
+    ).toEqual({ args: ["example.com", "s1", true] });
+    const services = wordsSettingsLines["connector-allowed"].readValue?.({
+      connectors: [{ name: "zapier", paused: false, abilities: ["read"], grants: [] }],
+    });
+    expect(
+      wordsSettingsLines["connector-allowed"].reverse?.(
+        { args: ["zapier", { ability: "read", on: false }] },
+        services ?? {},
+      ),
+    ).toEqual({ args: ["zapier", { ability: "read", on: true }] });
+    expect(
+      wordsSettingsLines["connector-allowed"].reverse?.(
+        { args: ["zapier", { everything: true }] },
+        services ?? {},
+      ),
+    ).toEqual({ args: ["zapier", { everything: false }] });
+    const tool = wordsSettingsLines["recommendation-tool-set"];
+    expect(
+      tool.reverse?.(
+        { args: [{ kind: "none" }] },
+        tool.readValue?.({ recommendationTool: { kind: "command", path: "/opt/pick" } }) ?? {},
+      ),
+    ).toEqual({ args: [{ kind: "command", path: "/opt/pick" }] });
   });
 
   it("refuses to make or copy a client's answer link, whose key travels in its address", () => {

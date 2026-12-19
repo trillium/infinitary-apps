@@ -3,7 +3,7 @@ import { UI_SIZES } from "../../src/shared/preferences";
 import { chooseSize } from "./captureMarkers";
 import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
-import { settled } from "./layout";
+import { atRest, settled } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
 import {
@@ -159,7 +159,12 @@ for (const deviceScaleFactor of [1, 2]) {
         // Collapsed, Activity says its newest line in the title's place.
         await setCollapsed(page, "activity");
         await setCollapsed(page, "now");
-        await expect(dockSummaryLine(page, "activity")).toBeVisible();
+        // The size's own trail can reach the header after it collapsed and rise
+        // in over the line it replaces, whose words still sit level while the
+        // new dot starts a rise below: measured once the newest line rests.
+        const said = dockSummaryLine(page, "activity");
+        await expect(said).toHaveAccessibleDescription(new RegExp(`→ ${size}%$`));
+        await atRest(said);
         await expect(page.locator("[data-panel-summary-line-leaving]")).toHaveCount(0);
         expectOneCentre(
           await centresOf(

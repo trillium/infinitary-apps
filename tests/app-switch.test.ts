@@ -758,17 +758,6 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     expect(readResult(w.apps).state).toBe("failed");
   });
 
-  /** A load run in v1, as a worker's heavy run is: it lives under the bundle and ignores the agents' stop. */
-  function startLoadRun(w: World, seconds: number) {
-    const file = join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-run");
-    mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, `#!/bin/bash\nsleep ${seconds}\n`);
-    chmodSync(file, 0o755);
-    const child = spawn(file, [], { detached: true, stdio: "ignore" });
-    child.unref();
-    return child.pid ?? 0;
-  }
-
   it("refuses while a load run lives in v1, prints its pid and stops nothing", async () => {
     const { w, v2 } = setup(false);
     await ready(w, 2);
@@ -915,7 +904,10 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     );
     expect(String(result.reason)).toContain("leave the run and work agents loaded");
     killFrom(join(w.apps, "Infinitary.app"));
-    const printed = /scripts\/app-switch\.sh switch '[^']+'.*$/.exec(String(result.reason))?.[0];
+    // FORK-797 and FORK-765: a kept fix the old build lacks must not make the printed way back fail.
+    expect(sh(w, ["fix", "add", "run-freeze", "b".repeat(40), ...options(w)]).status).toBe(0);
+    const printed = /scripts\/app-switch\.sh rollback.*$/.exec(String(result.reason))?.[0];
+    expect(printed).toBeDefined();
     const back = run(
       "bash",
       ["-c", `${printed} "$@"`, "_", ...options(w, [...quick, "--min-gap", "2h"])],
@@ -1207,6 +1199,17 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
   });
 });
 
+/** A load run in v1, as a worker's heavy run is: it lives under the bundle and ignores the agents' stop. */
+function startLoadRun(w: World, seconds: number) {
+  const file = join(w.apps, "Infinitary.app/Contents/Resources/axi-bin/infinitary-load-run");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `#!/bin/bash\nsleep ${seconds}\n`);
+  chmodSync(file, 0o755);
+  const child = spawn(file, [], { detached: true, stdio: "ignore" });
+  child.unref();
+  return child.pid ?? 0;
+}
+
 function rmFile(path: string) {
   spawnSync("rm", ["-f", path]);
 }
@@ -1321,7 +1324,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
       const { w, bundle, base } = setup();
       const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
       sh(w, [...HOLD, ...base()]);
-      for (const time of ["00:55:00", "01:00:00", "03:30:00", "06:29:59"]) {
+      for (const time of ["00:55:00", "01:00:00", "03:30:00", "06:29:00"]) {
         const r = sh(w, ["switch", v2, "--dry-run", ...base(at(time))]);
         expect(r.status, `${time}: ${r.stderr}`).toBe(2);
         expect(r.stderr).toContain("01:00 to 06:30 America/Los_Angeles");
@@ -1371,7 +1374,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
       const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
       await ready(w, 2);
       sh(w, [...HOLD, ...base()]);
-      const r = sh(w, ["switch", v2, "--wait-hold", ...base(at("06:29:58"))]);
+      const r = sh(w, ["switch", v2, "--wait-hold", ...base(at("06:29:50"))]);
       expect(r.status, r.stderr + r.stdout).toBe(0);
       expect(r.stdout).toContain("waiting for the hold to end");
       expect(live(w)).toBe("0.8.17-fork.2");
@@ -1383,25 +1386,59 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
       rmAnswers(v2);
       await ready(w, 2);
       sh(w, [...HOLD, ...base()]);
-      // Starts fifteen seconds before the five-minute guard (enough for the script to start); v2 never answers, so the switch back
-      // runs seconds later, inside the guard.
-      const r = sh(w, ["switch", v2, ...base(at("00:54:45"))]);
+      // The job checks the hold seconds after the start, 00:54:4x and outside it; v2 never answers, so
+      // the switch back runs at 00:55:0x or later, inside the five minutes before the hold.
+      const r = sh(w, ["switch", v2, ...base([...at("00:54:40"), "--answer-timeout", "20"])]);
       expect(r.status, r.stderr + r.stdout).toBe(3);
+      expect(r.stdout).toContain("switching back");
       expect(readResult(w.apps).state).toBe("rolled-back");
       expect(live(w)).toBe("0.8.16-fork.3");
     });
 
-    it("with the frozen answer, a switch starts in the hold only while the home does not answer", async () => {
+    it("the job reads the hold again after its idle wait: a switch accepted before the hold stops nothing inside it", async () => {
       const { w, bundle, base } = setup();
       const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
       await ready(w, 2);
-      sh(w, [...HOLD, "--frozen-ok", ...base()]);
-      const answering = sh(w, ["switch", v2, "--dry-run", ...base(at("03:00:00"))]);
-      expect(answering.status, answering.stderr).toBe(2);
-      rmAnswers(join(w.apps, "Infinitary.app"));
-      const frozen = sh(w, ["switch", v2, "--dry-run", ...base(at("03:00:00"))]);
-      expect(frozen.status, frozen.stderr).toBe(0);
-      expect(frozen.stdout).toContain("does not answer");
+      startLoadRun(w, 20);
+      sh(w, [...HOLD, ...base()]);
+      const r = sh(w, ["switch", v2, ...base([...at("00:54:45"), "--wait-idle", "40"])]);
+      expect(r.status, r.stderr + r.stdout).toBe(2);
+      expect(readResult(w.apps).state).toBe("refused");
+      expect(readResult(w.apps).reason).toContain("hold");
+      expect(live(w)).toBe("0.8.16-fork.3");
+      const v1Log = readFileSync(
+        join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary.log"),
+        "utf8",
+      );
+      expect(v1Log.split("\n").filter(Boolean)).toHaveLength(2);
+    });
+
+    it("refuses hours that leave less than five minutes of the day free", () => {
+      const { w, base } = setup();
+      for (const hours of [
+        ["00:00", "23:59"],
+        ["06:30", "06:25"],
+      ]) {
+        const r = sh(w, ["hold", "set", ...hours, "America/Los_Angeles", ...base()]);
+        expect(r.status, hours.join("-")).toBe(2);
+      }
+      expect(
+        sh(w, ["hold", "set", "00:00", "23:54", "America/Los_Angeles", ...base()]).status,
+      ).toBe(0);
+      expect(existsSync(join(w.apps, ".switch/hold"))).toBe(true);
+    });
+
+    it("refuses a switch when the hold file holds hours that cannot be kept", () => {
+      const { w, bundle, base } = setup();
+      const v2 = bundle("0.8.17-fork.2", "a".repeat(40));
+      mkdirSync(join(w.apps, ".switch"), { recursive: true });
+      writeFileSync(
+        join(w.apps, ".switch/hold"),
+        "from=00:00\nto=23:59\nzone=America/Los_Angeles\n",
+      );
+      const r = sh(w, ["switch", v2, "--dry-run", ...base(at("12:00:00"))]);
+      expect(r.status).toBe(2);
+      expect(r.stderr).toContain("cannot be read");
     });
   });
 
@@ -1418,9 +1455,26 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
 
     it("refuses a name or a commit that is not one", () => {
       const { w, base } = setup();
-      expect(sh(w, ["fix", "add", "two words", "abc1234", ...base()]).status).toBe(2);
-      expect(sh(w, ["fix", "add", "x", "not-a-commit", ...base()]).status).toBe(2);
+      const refused = (args: string[]) => sh(w, ["fix", "add", ...args, ...base()]);
+      expect(refused(["two words", "abc1234"]).stderr).toContain("fix add needs a name");
+      expect(refused(["x", "not-a-commit"]).stderr).toContain("not a commit id");
+      expect(refused(["run.1", "abc1234"]).stderr).toContain("fix add needs a name");
+      for (const args of [
+        ["two words", "abc1234"],
+        ["x", "not-a-commit"],
+        ["run.1", "abc1234"],
+      ])
+        expect(refused(args).status).toBe(2);
       expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
+    });
+
+    it("matches a fix name as a name: a dot or '.*' never reaches another fix", () => {
+      const { w, base } = setup();
+      sh(w, ["fix", "add", "run-1", "abc1234", ...base()]);
+      sh(w, ["fix", "add", "run-2", "abc1235", ...base()]);
+      expect(sh(w, ["fix", "remove", ".*", ...base()]).status).toBe(2);
+      expect(sh(w, ["fix", "remove", "run.1", ...base()]).status).toBe(2);
+      expect(sh(w, ["fix", "list", ...base()]).stdout).toMatch(/run-1: abc1234\n.*run-2: abc1235/s);
     });
 
     it("refuses a bundle whose commit descends from none of a fix's commits, and names the fix", () => {
@@ -1438,7 +1492,9 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
     it("accepts a bundle at a fix's commit or built on it, and any one commit of a fix is enough", async () => {
       const { w, repo, bundle, base } = setup();
       await ready(w, 2);
-      sh(w, ["fix", "add", "run-freeze", repo.b, repo.d, ...base()]);
+      expect(sh(w, ["fix", "add", "run-freeze", repo.b, repo.d, ...base()]).status).toBe(0);
+      const lacking = sh(w, ["switch", bundle("0.8.17-root", repo.a), "--dry-run", ...base()]);
+      expect(lacking.status, lacking.stderr).toBe(1);
       for (const commit of [repo.b, repo.c, repo.d]) {
         const r = sh(w, [
           "switch",
@@ -1480,10 +1536,12 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
     });
 
     it("with no fix kept, any bundle may switch, whatever its commit", () => {
-      const { w, bundle, base } = setup();
-      expect(
-        sh(w, ["switch", bundle("0.8.17-fork.2", "e".repeat(40)), "--dry-run", ...base()]).status,
-      ).toBe(0);
+      const { w, repo, bundle, base } = setup();
+      const v2 = bundle("0.8.17-fork.2", "e".repeat(40));
+      sh(w, ["fix", "add", "run-freeze", repo.b, ...base()]);
+      expect(sh(w, ["switch", v2, "--dry-run", ...base()]).status).toBe(1);
+      expect(sh(w, ["fix", "remove", "run-freeze", ...base()]).status).toBe(0);
+      expect(sh(w, ["switch", v2, "--dry-run", ...base()]).status).toBe(0);
     });
 
     it("rollback is exempt and says which fix goes away", async () => {

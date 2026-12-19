@@ -271,6 +271,13 @@ describe("the Settings buttons that run on the captain's words", () => {
   });
 
   // Intent: the approved plan has the readback say what will happen, and an account on another computer is not in this computer's list.
+  it("names the account in Activity for a reader on another computer, whose accounts the dispatcher reads before", () => {
+    const line = wordsSettingsLines["allowance-reader-set"];
+    expect(
+      line.trailOf?.(["s1", null, STUDIO.id], { ok: true }, [{ id: "s1", label: "Studio Claude" }]),
+    ).toEqual({ text: "cleared the allowance reader of Studio Claude" });
+  });
+
   it("names the account and the computer when an allowance reader is read back", () => {
     const line = wordsSettingsLines["allowance-reader-set"];
     const accounts = [{ id: "a1", label: "Work Claude" }];
@@ -321,6 +328,16 @@ describe("the Settings buttons that run on the captain's words", () => {
     expect(trail("connector-remove", ["zapier"], view)).toEqual({
       text: "removed the connected program zapier",
     });
+    const keyed = { connectors: [{ name: "zapier", answerLink: true }, { name: "plain" }] };
+    const ended = (name: string) =>
+      wordsSettingsLines["connector-answer-link"].trailOf?.(
+        [name, "remove"],
+        { address: null },
+        keyed,
+      );
+    expect(ended("zapier")).toEqual({ text: "ended the answer page key of zapier" });
+    expect(ended("plain")).toBeNull();
+    expect(ended("gone")).toBeNull();
     expect(trail("integration-forget-place", ["github", "read", "repo-9"], view)).toBeNull();
     expect(trail("integration-forget-place", ["github", "read", "repo-1"], view)).toEqual({
       text: "forgot a place for github",

@@ -476,9 +476,8 @@ export const wordsSettingsLines = {
     line: "Set the command Infinitary runs every five minutes to read an account's allowance, as its Save does, or clear it with null. args is [accountId, command | null], with accountId from this value's accounts; for another computer add its deviceId as a third argument and take the accountId from that computer's signedIn in device-sign-in's value. It runs a program on that computer, so the captain's words must give the command whole.",
     readValue: accountsValue,
     did: (args, _result, before) =>
-      // Only this computer's accounts are read before, so another's is named by its place.
       // i18n-exempt: an Activity line, written in the project's own language
-      `${args[1] === null ? "cleared" : "set"} the allowance reader of ${args[2] === undefined ? accountLabel(before, args[0]) : "an account on another computer"}`,
+      `${args[1] === null ? "cleared" : "set"} the allowance reader of ${accountLabel(before, args[0])}`,
     says: (value, current, also) => {
       const account = readerAccount(current, also, argAt(value, 2), argAt(value, 0));
       const computer = readerComputer(also, argAt(value, 2));
@@ -551,7 +550,11 @@ export const wordsSettingsLines = {
     line: 'End a client\'s answer page key, as its Remove does. args is [name, "remove"]. Making or copying a key stays in Settings, since the key travels in its address.',
     readValue: connectorsValue,
     refuses: answerLinkRefusal,
-    did: (args) => `ended the answer page key of ${asName(args[0])}`,
+    // i18n-exempt: an Activity line, written in the project's own language
+    did: (args, _result, before) =>
+      (connectorRow(before, args[0]) as { answerLink?: boolean } | undefined)?.answerLink === true
+        ? `ended the answer page key of ${asName(args[0])}`
+        : null,
   }),
   "integration-forget-place": wordsLine("inf:integrations:forget-place", {
     area: "integrations",

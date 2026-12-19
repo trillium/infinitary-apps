@@ -272,7 +272,7 @@ export class HostOps {
     this.logPage = handler;
   }
 
-  /** Refuses a press of Open the log while the web view serves no page, before the press closes its card. */
+  /** Refuses a press of Open the log before it closes its card: while the web view serves no page, or by words typed on a phone. */
   checkLogPress(effect: { op: string; arg?: string }): void {
     if (effect.op === OPEN_CARD_PAGE_OP && effect.arg === LOG_PAGE_CARD_ARG) this.logPage?.check();
   }

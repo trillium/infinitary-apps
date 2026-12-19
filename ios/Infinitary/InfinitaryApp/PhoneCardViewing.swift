@@ -1,9 +1,9 @@
 import InfinitaryKit
 import SwiftUI
 
-/// Where the shown card's scroller stands, as a program reads and sets it (docs/screens.md, "How a screen views its
-/// card"). The scroller moves on every frame of a drag, so only the place it rests at is observed: a pane that read each
-/// one would draw again with every frame.
+/// Where the shown card's scroller stands, as a program reads it (docs/screens.md, "How a screen views its card"); the
+/// body's view puts a program's place on it (`CardBodyView.hold`). The scroller moves on every frame of a drag, so only
+/// the place it rests at is observed: a pane that read each one would draw again with every frame.
 @MainActor @Observable final class PhoneCardPlace {
     struct Scrolled: Equatable {
         let place: Double?
@@ -16,17 +16,13 @@ import SwiftUI
     }
     /// How long the scroller must rest before its place is said: one scroll is one word.
     static let rest: Duration = .milliseconds(250)
-    /// How long a change of size may still move the card's content under a place a program asked for.
-    static let hold: Duration = .seconds(2)
 
     /// Nil until the scroller first rests, so a card still being laid out never reads as one that fits whole.
     private(set) var rested: Scrolled?
     @ObservationIgnored private var now: Scrolled?
     @ObservationIgnored private var resting: Task<Void, Never>?
-    @ObservationIgnored private var held: (place: Double, until: ContinuousClock.Instant)?
 
-    func scrolled(_ scrolled: Scrolled, host: CardWebHost) {
-        if scrolled.room != now?.room, let held, ContinuousClock.now < held.until { host.scroll(to: held.place) }
+    func scrolled(_ scrolled: Scrolled) {
         now = scrolled
         resting?.cancel()
         resting = Task { [weak self] in
@@ -35,13 +31,6 @@ import SwiftUI
             self.rested = self.now
         }
     }
-
-    /// Puts the card at a program's place and keeps it there while the card's content settles, until a finger scrolls it.
-    func hold(_ place: Double, host: CardWebHost) {
-        held = (place, .now + Self.hold)
-        host.scroll(to: place)
-    }
-    func release() { held = nil }
 }
 
 /// The shown card's side of the screens: it says how the card is viewed each time that comes to rest somewhere else, and
@@ -79,7 +68,7 @@ struct PhoneCardViewed: ViewModifier {
             messageContext.askedSize = PhoneAskedSize(card: card, maximized: maximized)
         }
         if ask.scroll != nil || ask.picture != nil { showsFace() }
-        if let scroll = ask.scroll { place.hold(scroll, host: host) }
+        if let scroll = ask.scroll { host.hold(scroll) }
         if case .open(let number) = ask.picture { Task { await host.openPicture(number, closeOver: closeOver) } }
     }
 }

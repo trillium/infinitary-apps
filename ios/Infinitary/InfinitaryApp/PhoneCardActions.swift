@@ -255,6 +255,7 @@ extension PhoneCardPane {
     }
     /// Shows a note's part, or its words, in the body: the card turns to its face and its scroller brings them into view.
     func revealNote(_ note: PhoneJSON) async -> CardWebHost.NoteReveal {
+        host.releasePlace()
         if showsBack { turnOver(back: false) }
         let result = await host.reveal(note)
         if case .revealed(let top, let height) = result {

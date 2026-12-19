@@ -5,6 +5,9 @@ import { encodePng } from "../e2e/pictureFixtures";
 /** The three legs of the survey, each with a picture of its own. */
 export const HARBOUR_LEGS = ["north entrance", "outer buoy", "inner quay"];
 
+/** What the picture of the chart's leg of that number, from 1, is called. */
+export const harbourPicture = (number: number) => `Survey of the ${HARBOUR_LEGS[number - 1]}`;
+
 /**
  * A card that is several screens long on a window, an iPhone and an iPad,
  * its three pictures spread down it (docs/screens.md, "How a screen views
@@ -22,7 +25,7 @@ export function harbourChart(folder: string, task: string) {
       { length: 14 },
       (_, row) => `<p>Sounding ${row + 1} off the ${leg}: ${7 + ((row * 3 + at) % 5)} metres.</p>`,
     ).join("");
-    return `<h3>The ${leg}</h3><figure><img src="app-frame://images/${name}" alt="Survey of the ${leg}"></figure>${soundings}`;
+    return `<h3>The ${leg}</h3><figure><img src="app-frame://images/${name}" alt="${harbourPicture(at + 1)}"></figure>${soundings}`;
   });
   return {
     title: "Read the harbour chart",

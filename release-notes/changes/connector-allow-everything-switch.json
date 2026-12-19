@@ -11,6 +11,11 @@
       ],
       "provenance": {
         "origin": "change"
+      },
+      "picture": {
+        "dark": "connector-allow-everything-switch-dark.webp",
+        "light": "connector-allow-everything-switch-light.webp",
+        "alt": "Settings, Integrations opens on a Connected services box for the program mcpjungle-mini0, with Allow everything ticked, a line saying every tick below counts as allowed, and every ability and consent drawn ticked"
       }
     }
   ],

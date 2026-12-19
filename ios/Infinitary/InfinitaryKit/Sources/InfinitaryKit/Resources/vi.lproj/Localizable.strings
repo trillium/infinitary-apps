@@ -1827,6 +1827,10 @@
 "feedComputerWorkOn" = "%1$@ có thể nhận công việc trở lại.%2$@";
 "feedConnectorAllowedEverything" = "Đã cho %1$@ làm mọi việc, kể cả các loại thêm về sau";
 "feedConnectorAllowedKinds" = "Đã cho %2$@ nhấn %1$@";
+"feedConnectorEverythingOff" = "Đã kết thúc Cho phép tất cả cho %1$@; các ô riêng của nó có hiệu lực trở lại";
+"feedConnectorGave" = "Đã cấp cho %2$@: %1$@";
+"feedConnectorGaveTook" = "Đã cấp cho %3$@: %1$@. Đã gỡ: %2$@";
+"feedConnectorTook" = "Đã gỡ khỏi %2$@: %1$@";
 "feedContainerFinished" = "Xong: mọi mục bên dưới đã hoàn tất";
 "feedContainerStopped" = "Đã dừng: không có mục nào bên dưới tiếp tục";
 "feedCrewActionsAskFirst" = "“Thao tác của thủy thủ đoàn” đang là “Hỏi trước”, nên thủy thủ này không thể chạy lệnh hay sửa tệp cho đến khi “Thao tác của thủy thủ đoàn” là “Toàn quyền” hoặc “Rà soát tự động”";
@@ -4463,6 +4467,7 @@
 "settingsConnectorCardTitle" = "Cho phép %1$@ dùng Infinitary?";
 "settingsConnectorClientOf" = "Máy khách của %1$@: xem và bấm ngay mọi thẻ đang mở của các tác vụ trong dự án đó, được đánh dấu Từ %2$@. Không bấm sự đồng ý nào.";
 "settingsConnectorEverything" = "Cho phép tất cả";
+"settingsConnectorEverythingCovered" = "Tắt đi, hoặc bỏ chọn một ô, sẽ đưa các ô bạn đã chọn trở lại. Khi đang bật, mọi ô bên dưới được tính là đã cho phép.";
 "settingsConnectorEverythingNote" = "Cho phép tất cả để %1$@, và mọi chương trình kết nối dưới tên đó, nhấn mọi nút, kể cả Hợp nhất và chi tiêu, và cho chương trình khác vào, kể cả các loại thêm về sau. Bỏ chọn một ô trong Cài đặt, Tích hợp sẽ kết thúc việc này.";
 "settingsConnectorGrants" = "Có thể bấm: %1$@";
 "settingsConnectorIntro" = "Các chương trình bạn cho phép dùng Infinitary qua lệnh MCP của nó. Mỗi chương trình chỉ bấm một sự đồng ý khi mục đó đang được chọn.";

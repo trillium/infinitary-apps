@@ -1827,6 +1827,10 @@
 "feedComputerWorkOn" = "%1$@ が再び作業を引き受けられるようになりました。%2$@";
 "feedConnectorAllowedEverything" = "%1$@ にすべてを許可しました(あとから追加される種類を含む)";
 "feedConnectorAllowedKinds" = "%2$@ に %1$@ を押すことを許可しました";
+"feedConnectorEverythingOff" = "%1$@ のすべて許可を終了しました。個別のチェックが再び有効です";
+"feedConnectorGave" = "%2$@ に許可しました: %1$@";
+"feedConnectorGaveTook" = "%3$@ に許可しました: %1$@。外したもの: %2$@";
+"feedConnectorTook" = "%2$@ から外しました: %1$@";
 "feedContainerFinished" = "完了：配下の作業はすべて終わりました";
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
 "feedCrewActionsAskFirst" = "「乗組員の操作」が「先に確認」のため、「乗組員の操作」を「フルアクセス」か「自動レビュー」にするまで、この乗組員はコマンドの実行もファイルの編集もできません";
@@ -4463,6 +4467,7 @@
 "settingsConnectorCardTitle" = "%1$@ に Infinitary の使用を許可しますか？";
 "settingsConnectorClientOf" = "%1$@ のクライアント：そのプロジェクトのタスクの開いているカードをすべて見て、すぐに押せます。%2$@ からと表示されます。同意は押しません。";
 "settingsConnectorEverything" = "すべて許可";
+"settingsConnectorEverythingCovered" = "オフにするか、チェックを外すと、ご自身のチェックが戻ります。オンの間は、下のすべてのチェックが許可済みとして扱われます。";
 "settingsConnectorEverythingNote" = "すべて許可すると、%1$@ と、その名前で接続するすべてのプログラムが、マージや支出を含むあらゆるボタンを押し、あとから追加される種類も含めて他のプログラムを入れられます。設定の連携でチェックを外すと終わります。";
 "settingsConnectorGrants" = "押せる同意: %1$@";
 "settingsConnectorIntro" = "MCP コマンドで Infinitary を使わせているプログラムです。それぞれ、チェックされている間だけ同意を押せます。";

@@ -24,7 +24,7 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 function open(): Connector {
   const connector = new Connector({
     dataDir: dir,
-    host: { note: () => ({}), holds: () => false },
+    host: { note: () => ({}), holds: () => new Map() },
     raiseCard: () => {},
     withdrawCard: () => {},
     activity: (line) => lines.push(englishOf(line)),

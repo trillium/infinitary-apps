@@ -64,6 +64,8 @@ export const MAC_UNIT_FILES = [
   "tests/local-codesign.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
+  // plutil and the real app-switch.sh install, on a scratch repository and home.
+  "tests/app-hotfix.test.ts",
   // PlistBuddy, xattr and sw_vers on this Mac as the target of the ssh setup script.
   "tests/setup-remote.test.ts",
   "tests/release-contract.test.ts",

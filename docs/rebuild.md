@@ -210,3 +210,53 @@ A `-wal` or `-shm` left from v2 beside a restored database is the hazard: SQLite
 A crewmate runs inside the app being replaced, so the script refuses its plain `switch`: it installs with `install` (which touches nothing running) and starts the switch with `--detach`, then reads `result.json` on a later turn.
 Every task's declared heavy runs are load runs in the running bundle, so that job is refused while any of them runs unless `--wait-idle` gives them long enough to end; a switch within `--min-gap` of the last one, or inside the hold unless `--wait-hold` leaves the wait to the job, is refused at once, before any job starts.
 Replacing the running app on a Mac still follows the captain's direction for that Mac; this script is the only procedure it permits.
+
+## The hotfix lane
+
+A reviewed fix for a live outage reaches the affected Mac in about 45 minutes by building the running bundle's own commit plus the fix, not fork main.
+This is a rule for the fork's own Macs, not an app change.
+It exists because main can sit ahead of the Mac's saved data (a build with fewer migrations than the data refuses it), main's checks can fail for hours, and a fix waiting on the live proof's yes sat unmerged for days (FORK-657).
+
+### What counts as a live outage
+
+The first mate names it, and only when a home or a work computer is freezing, crashing or out of reach because of the defect the fix removes.
+A slow feature, a wrong word or a defect with a workaround is not one: it follows the ordinary lane and the switch for the next batch.
+
+### The lane
+
+1. **At review pass** three things start together, with no wait between them:
+   the pull request, rebased on main, opened with its live proof pending;
+   `scripts/app-hotfix.sh --name <fix> <commit>...` under `infinitary-load-axi run`, which builds the running commit plus the fix and installs it beside ("The script" below);
+   and the live proof, in separate copies of the app on test data, with no sign-in, no plan allowance and no cost.
+   The standing yes covers that proof for a live outage on the fork (the captain's direction records its words), so no card asks again.
+   If the app refuses a pull request whose proof is pending, push at review pass so the checks run, and open the pull request once the proof is accepted.
+2. **No merge before the proof is accepted.** The pull request merges at green after that, never before.
+3. **The switch** starts once the proof is accepted, with the command the script printed: `--detach` from a crewmate's shell, `--wait-idle` so a load run ends first, `--wait-hold` so it starts at 6:30 AM when it falls in the hold, and `--force` for the gap between switches.
+   Nothing here switches by itself, and a switch that was refused or rolled back leaves the Mac on its running build with the fix installed beside.
+4. **After the merge** the squash commit on main joins the fix: `scripts/app-switch.sh fix add <fix> <merge commit>`.
+   Until then only the hotfix tree's commit counts, so a later build from main that lacks the fix is refused by `switch` ("Fixes the Mac must keep"); once the merge commit is added, main's builds carry it and pass.
+   `fix remove <fix>` retires it when the Mac no longer needs the guard.
+5. **Answers on record.** The proof's standing yes is for live outages on the fork only and is limited to separate copies, test data, no sign-ins, no plan allowance and no cost.
+   If the home stops answering during the hold, a ready fix switches in at 6:30 AM, when the hold ends, not before.
+   The nightly install runs at 6:30 AM, outside the hold, not at 2:00 AM.
+
+### The script
+
+```
+scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>]
+```
+
+It reads the running bundle's commit and version from `Contents/Resources/self-map.json`, makes a temporary worktree at that commit and cherry-picks each named commit onto it (`-x`, in the order given).
+A commit that does not apply cleanly stops it with exit status 3 and the conflicting files named, and the worktree is removed: the builder resolves it by hand, and the reviewer compares the resolution with the approved fix before anything is built.
+A commit already in the running bundle's history, or a merge commit, is refused.
+
+It then runs `scripts/saved-data-facts.mjs` on the result before it builds, and again on the built bundle, and goes on only for `same`.
+Any other verdict stops it with exit status 4 and says the captain must be asked: a fix that changes saved data is not built by this lane.
+
+It builds the next unused `X.Y.Z-fork.N` (one past the highest number among the running bundle and every bundle in the app and side folders with the same `X.Y.Z`; `--version` names one), with the steps in the header of `electron-builder.fork.yml` and the fork's sign hook, runs `scripts/verify-fork-release.mjs artifact` on the packaged bundle, and installs it with `scripts/app-switch.sh install`.
+If the header at the running commit no longer names the packaging step, it stops and the build is followed by hand.
+The tree's last commit is then added to the Mac's kept list under `--name`: a bundle carries the fix only when it descends from that commit, and the commit sits under `refs/hotfix/<fix>-<version>` in the checkout so the switch can read it.
+Last it prints the switch command and exits; it never switches.
+
+Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not apply, 4 the saved data would change.
+`--app-dir`, `--side-dir`, `--data-dir`, `--repo` and `--work-dir` move the folders; `--facts`, `--build`, `--verify-release` and `--app-switch` stand in the saved-data check, the build, the release check and the install for a rehearsal, which is how `tests/app-hotfix.test.ts` runs it on a scratch repository and home.

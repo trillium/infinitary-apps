@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "52cf9f08909dbc6c"
+    "52915c4fd722616c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -379,6 +379,8 @@ Infinitary fragt dich außerdem auf einer Karte, wenn einem Programm ein Button 
 Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf**. Er ist an, bis du ihn ausschaltest; aus fragt ein abgelehnter Button nichts und bleibt dort für deinen eigenen Klick.
 Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.
 Für jede Art von Schaltfläche gibt es eine, vom Zusammenführen bis zu einer Freigabe für Geheimnisse, sodass ein Programm mit allen Häkchen die Schaltflächen drückt, die du drückst.
+Ein Programm mit Häkchen bei **Sehen und ändern, wie jeder Bildschirm eine Karte zeigt** liest, welche Karte auf jedem Bildschirm vorn ist, holt eine nach vorn und liest, wie jedes Fenster, iPhone und iPad seine Karte zeigt: ob sie maximiert ist, wie weit sie gescrollt ist und welches Bild geöffnet ist. Es kann dasselbe auch einstellen: eine Karte maximieren oder wiederherstellen, sie an eine Stelle scrollen und eines ihrer Bilder öffnen oder schließen. Eine Karte, die es maximiert hat, kehrt zu deiner eigenen Größe zurück, sobald eine andere Karte erscheint.
+**Let programs see and guide your screens**, ganz oben in **Verbundene Dienste**, ist an, bis du es ausschaltest. Ist es aus, sieht und steuert kein Programm deine Bildschirme, egal welche Häkchen es hat.
 **Andere Programme erlauben oder ablehnen und festlegen, was jedes darf** macht ein Programm zum Admin: Es lässt andere Programme ohne Karte zu, legt fest, was jedes darf, und kann ein weiteres zum Admin machen.
 Ein Programm, bei dem du **Nicht jetzt** gewählt oder das du auf ein Projekt beschränkt hast, bleibt, wie du es gelassen hast.
 Eine Freigabe für Geheimnisse, die ein Programm erlaubt, verlangt weiterhin die Systembestätigung auf deinem Computer.

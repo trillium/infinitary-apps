@@ -27,7 +27,7 @@ source:
   "#the-infinitary-command":
     "2f6617d8918383af"
   "#connect-a-program-as-a-service":
-    "52cf9f08909dbc6c"
+    "52915c4fd722616c"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -379,6 +379,8 @@ Infinitary cũng hỏi bạn trên một thẻ khi một chương trình bị t�
 Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép**, trong Cài đặt, Tích hợp. Công tắc bật cho đến khi bạn tắt; khi tắt, một nút bị từ chối không hỏi gì và chờ lượt bấm của chính bạn ở đó.
 Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.
 Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
+Một chương trình được đánh dấu **Xem và thay đổi cách mỗi màn hình hiện thẻ** sẽ đọc thẻ nào đang ở phía trước trên mỗi màn hình, đưa một thẻ lên trước, và đọc cách mỗi cửa sổ, iPhone và iPad hiện thẻ của mình: thẻ có được phóng to không, đã cuộn đến đâu và hình nào đang mở. Chương trình cũng có thể đặt những điều đó: phóng to hoặc khôi phục thẻ, cuộn thẻ đến một vị trí, và mở hoặc đóng một hình của thẻ. Thẻ mà chương trình đã phóng to trở về kích thước của riêng bạn khi một thẻ khác hiện ra.
+**Let programs see and guide your screens**, ở đầu mục **Dịch vụ đã kết nối**, được bật cho đến khi bạn tắt. Khi tắt, không chương trình nào xem hay điều khiển màn hình của bạn, dù nó được đánh dấu những gì.
 **Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
 Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
 Một phê duyệt Bí mật mà chương trình cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.

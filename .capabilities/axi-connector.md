@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4`
 - Upstream change: none
 
 ## What

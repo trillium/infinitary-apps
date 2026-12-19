@@ -38,7 +38,7 @@ import { WordScopeHandler } from "./WordScopeHandler/WordScopeHandler";
 /**
  * Infinitary: scope handlers the host gives for its own editors, asked before
  * the engine's own; undefined leaves the scope type to the engine. The window
- * gives its "link" this way (`src/renderer/src/hats/windowLinkScope.ts`).
+ * gives its "link" and "block" this way (`src/renderer/src/hats/windowScopes.ts`).
  */
 export type HostScopeHandlers = (
   scopeType: ScopeType | ComplexScopeType,

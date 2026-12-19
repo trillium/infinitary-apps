@@ -361,6 +361,29 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
       );
     });
 
+    await test.step("take block on a word of a link selects the paragraph it sits in, across the link", async () => {
+      const weekly = await hatOver(page, "weekly");
+      const answer = await ask("cursorless.command", [
+        {
+          version: 7,
+          spokenForm: "take block weekly",
+          usePrePhraseSnapshot: false,
+          action: {
+            name: "setSelection",
+            target: {
+              type: "primitive",
+              mark: { type: "decoratedSymbol", symbolColor: weekly.style, character: weekly.char },
+              modifiers: [{ type: "containingScope", scopeType: { type: "paragraph" } }],
+            },
+          },
+        },
+      ]);
+      expect(answer.error).toBeNull();
+      expect(await page.evaluate(() => window.getSelection()?.toString())).toBe(
+        "Open the weekly report before the review.",
+      );
+    });
+
     await test.step("take file with a page button focused selects the page's paragraphs, not only the first", async () => {
       await page.evaluate(() => {
         const button = document.createElement("button");

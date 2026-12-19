@@ -499,6 +499,47 @@ test("take file selects every paragraph when the page draws them in the reverse 
   expect(window.getSelection()?.toString()).toMatch(/^Second paragraph\.\s+First paragraph\.$/);
 });
 
+/** Talon's "block" on a hat: Cursorless's paragraph scope around the hat's word. */
+function blockOf(word: string) {
+  return {
+    ...hatOn(word),
+    modifiers: [{ type: "containingScope", scopeType: { type: "paragraph" } }],
+  };
+}
+
+/**
+ * Intent (FORK-863's goal, take file): once a selection may span the page's
+ * lines, "block" must still be the one paragraph or bullet under the hat, as
+ * "take block" was reported to work; a message box keeps Cursorless's blank
+ * lines between paragraphs.
+ */
+test("take block selects the paragraph or bullet under the hat, and a message box's paragraph between blank lines", async () => {
+  const root = mount(
+    `<p>Alpha <b>beta</b> gamma.</p><ul><li>Delta epsilon.</li><li>Zeta <a href="#z">eta</a> theta.</li></ul>` +
+      `<textarea data-composer-field style="width:300px;height:120px">one two\nthree\n\nfour five</textarea>`,
+  );
+  for (const [word, block] of [
+    ["beta", "Alpha beta gamma."],
+    ["eta", "Zeta eta theta."],
+  ] as const) {
+    const answer = await runCommandServerRequest(
+      "cursorless.command",
+      [command({ name: "setSelection", target: blockOf(word) })],
+      noCommands,
+    );
+    expect(answer.message, word).toBe("Done");
+    expect(window.getSelection()?.toString(), word).toBe(block);
+  }
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "setSelection", target: blockOf("five") })],
+    noCommands,
+  );
+  expect(answer.message).toBe("Done");
+  expect(box.value.slice(box.selectionStart, box.selectionEnd)).toBe("four five");
+});
+
 const later = () => new Promise<void>((done) => setTimeout(done, 5));
 
 /** Talon's phrase-start signal as the door hands it over: the moment the phrase began. */

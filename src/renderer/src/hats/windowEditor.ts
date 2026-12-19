@@ -21,7 +21,7 @@ import {
   SnippetParser,
 } from "../cursorless/lib-engine/snippets/vendor/vscodeSnippet/snippetParser";
 import { editMessageBox } from "../design/core/ComposerField";
-import { controlAround, pressControlAround } from "./doorPress";
+import { pressControlAround } from "./doorPress";
 import { type HatLine, mirrorOf } from "./hatTargets";
 
 /** Why Cursorless cannot do an action on the window's text, in words Talon prints. */
@@ -442,10 +442,9 @@ export class WindowEditor extends WindowEditorBase {
     return this.lines[line]?.element;
   }
 
-  /** The link or button a line's words sit in, the one `follow` presses; null when they sit in none. */
-  controlOf(line: number): Element | null {
-    const element = this.lines[line]?.element;
-    return element ? controlAround(element) : null;
+  /** The element a line's words sit in, which the page's own scopes read (`windowScopes.ts`). */
+  lineElement(line: number): Element | undefined {
+    return this.lines[line]?.element;
   }
 
   /** A button or word React relabelled in place no longer says what the hat named. */

@@ -825,8 +825,6 @@ describe("plan steps compatibility", () => {
   });
 });
 
-// `fseventsd-auto-restart.md`: an older view decodes a card's host op strictly, so it gets the
-// restart card without the automatic restart's action, and still has the plain restart.
 /**
  * The fork's builds are named by the date and time they were made (docs/alpha.md, "Fork versions"),
  * so a step that waits for a computer to run one names it so. The computer it waits for is the one
@@ -871,6 +869,8 @@ describe("a required action that waits for a build by its date and time", () => 
   });
 });
 
+// `fseventsd-auto-restart.md`: an older view decodes a card's host op strictly, so it gets the
+// restart card without the automatic restart's action, and still has the plain restart.
 describe("automatic fseventsd restart compatibility", () => {
   const card = cardSchema.parse({
     id: "file-events:work-mac:4487:1795636800000",

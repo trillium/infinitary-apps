@@ -503,7 +503,7 @@ extension PhoneJourney {
         XCTAssertEqual(split.value as? String, "0", "The choice survives a relaunch")
     }
 
-    private func openAppearanceByKeys() async throws {
+    func openAppearanceByKeys() async throws {
         try await pressPhoneKey(",", modifiers: .command, in: app)
         // INF-14041: the right arrow shows the This phone side, where Appearance is.
         waitForSteadyTarget(app.buttons["phone-settings-computer"])
@@ -557,5 +557,18 @@ struct SRGBRaster {
             }
         }
         return matching * step * step
+    }
+    /// The color most pixels inside `frame` (in pixels) draw: the paper under a place's words.
+    func paper(in frame: CGRect) -> UInt32? {
+        let area = frame.integral.intersection(CGRect(x: 0, y: 0, width: width, height: height))
+        guard !area.isNull, !area.isEmpty else { return nil }
+        var counts: [UInt32: Int] = [:]
+        for y in Int(area.minY)..<Int(area.maxY) {
+            for x in Int(area.minX)..<Int(area.maxX) {
+                let at = (y * width + x) * 4
+                counts[UInt32(bytes[at]) << 16 | UInt32(bytes[at + 1]) << 8 | UInt32(bytes[at + 2]), default: 0] += 1
+            }
+        }
+        return counts.max { $0.value < $1.value }?.key
     }
 }

@@ -352,7 +352,11 @@ test("Talon's command client takes a word by its hat, hides the hats and is refu
             commandId: "commands.search",
             target: {
               type: "primitive",
-              mark: { type: "decoratedSymbol", symbolColor: searched.style, character: searched.char },
+              mark: {
+                type: "decoratedSymbol",
+                symbolColor: searched.style,
+                character: searched.char,
+              },
             },
           },
         },

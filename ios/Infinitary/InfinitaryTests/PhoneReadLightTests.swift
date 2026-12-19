@@ -102,6 +102,16 @@ import XCTest
         XCTAssertTrue(card.shows(2600), "back at the sentence, the reading is followed again")
     }
 
+    /// The lit words tell their place again at each update of their view, first the whole text's and then the sentence's
+    /// own once its layout is told: a thread dragged away from the message being read went back to it on an iPhone.
+    func testSomeoneWhoScrolledAwayIsLeftThereWhenTheSentenceTellsItsPlaceAgain() {
+        let card = Card()
+        card.say(0, top: 1500)
+        card.scroller.contentOffset.y = 0
+        card.say(0, top: 1520, height: 20)
+        XCTAssertEqual(card.scroller.contentOffset.y, 0, "the sentence told again leaves the card where it was scrolled to")
+    }
+
     func testAReadingGoesOnFromOneMessageToTheNextThoughEachHasAViewOfItsOwn() {
         let thread = Card()
         let first = thread.sayMessage(0, top: 100)

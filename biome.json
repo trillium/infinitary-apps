@@ -677,6 +677,7 @@
         "!tests/apt-next-mirror.test.ts",
         "!tests/rebuild.test.ts",
         "!tests/app-switch.test.ts",
+        "!tests/app-hotfix.test.ts",
         "!tests/setup-remote.test.ts",
         "!tests/saved-data-facts.test.ts",
         "!tests/on-screen.test.ts",

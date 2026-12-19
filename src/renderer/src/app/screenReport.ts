@@ -1,13 +1,21 @@
 import { randomId } from "@shared/randomId";
-import { SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
+import {
+  type CardViewAsk,
+  SCREEN_VIEW,
+  SCREENS,
+  type ScreenShow,
+  type ScreenShown,
+} from "@shared/screens";
 import { changesOff, isView } from "../devices/viewWords";
 import { readCardsAgain } from "./cardsReadAgain";
+import { onCardViewMoved, shownCardView } from "./shownCardView";
 import { centerView, stackEntry, withoutKey } from "./stack";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
 // This window's side of the screens (docs/screens.md): it tells the first
-// mate which card it shows in front, and follows what a program the captain
-// allowed asks of it - a card brought to the front, a press drawn.
+// mate which card it shows in front and how it views that card, and follows
+// what a program the captain allowed asks of it - a card brought to the front,
+// its size, place and picture, a press drawn.
 
 const SCREEN_KEY = "infinitary.screenId";
 
@@ -76,7 +84,9 @@ export function followScreenShow(
   show: ScreenShow,
 ): void {
   if (show.screen !== undefined) {
-    if (show.screen === screen) void bringToFront(get, show.card);
+    if (show.screen !== screen) return;
+    const front = bringToFront(get, show.card);
+    if (show.view) void viewOnceDrawn(get, front, show.card, show.view);
     return;
   }
   if (show.press !== undefined) {
@@ -91,11 +101,42 @@ export function followScreenShow(
 }
 
 async function bringToFront(get: ShellGet, cardId: string): Promise<void> {
+  // Bringing it forward again is a new visit, which starts at the card's default size: an ask
+  // that names only a place or a picture would restore a maximized card.
+  if (frontCardOf(get()) === cardId) return;
   if (get().view !== "home") get().setView("home");
   if (get().focusCard(cardId)) return;
   // A card opened since this window last read the stack.
   await readCardsAgain(get).catch(() => {});
   get().focusCard(cardId);
+}
+
+/** How long an ask waits for its card to be drawn: the first mate's own wait for the answer (`show_card`). */
+const DRAWN_WAIT_MS = 5_000;
+let viewAsks = 0;
+
+/** Views the card as asked once the stage has drawn it, unless another ask or another card comes first. */
+async function viewOnceDrawn(
+  get: ShellGet,
+  front: Promise<void>,
+  cardId: string,
+  ask: CardViewAsk,
+): Promise<void> {
+  const turn = ++viewAsks;
+  await front;
+  const viewed = () => {
+    if (turn !== viewAsks || frontCardOf(get()) !== cardId) return true;
+    const shown = shownCardView(cardId);
+    shown?.view(ask);
+    return shown !== null;
+  };
+  if (viewed()) return;
+  const stop = onCardViewMoved(() => {
+    if (!viewed()) return;
+    stop();
+    clearTimeout(timer);
+  });
+  const timer = setTimeout(stop, DRAWN_WAIT_MS);
 }
 
 /**
@@ -112,14 +153,20 @@ export function startScreenReport(
   const report = cards.screenShown;
   if (!report || !cards.onScreenShow) return null;
   const screen = screenIdOfWindow();
-  let keeps = false;
+  let keeps = { screens: false, view: false };
   // What the first mate holds for this screen, so an unchanged view sends nothing.
   let held: string | null = null;
   const visible = () => typeof document === "undefined" || document.visibilityState === "visible";
   const send = (again: boolean) => {
-    if (!keeps || changesOff(get().thisMac)) return;
-    const shown: ScreenShown = { screen, card: frontCardOf(get()), visible: visible() };
-    const key = `${shown.card ?? ""}\n${shown.visible}`;
+    if (!keeps.screens || changesOff(get().thisMac)) return;
+    const card = frontCardOf(get());
+    const shown: ScreenShown = {
+      screen,
+      card,
+      visible: visible(),
+      ...(keeps.view ? { view: shownCardView(card)?.read() ?? null } : {}),
+    };
+    const key = JSON.stringify(shown);
     if (!again && key === held) return;
     held = key;
     void report(shown).catch(() => {
@@ -129,10 +176,11 @@ export function startScreenReport(
   };
   // A view knows from its home's welcome (docs/view.md, "What the cards there read"); the
   // first mate's own computer asks its own, which a command an earlier version started may run.
-  const homeKeepsScreens = async (): Promise<boolean> => {
+  const homeKeeps = async (): Promise<typeof keeps> => {
     const mac = get().thisMac;
-    if (isView(mac)) return mac.screens === true;
-    return (await window.infinitary.app.healthcheck()).changes?.includes(SCREENS) ?? false;
+    if (isView(mac)) return { screens: mac.screens === true, view: mac.screenView === true };
+    const changes = (await window.infinitary.app.healthcheck()).changes ?? [];
+    return { screens: changes.includes(SCREENS), view: changes.includes(SCREEN_VIEW) };
   };
   const welcome = async () => {
     // A press's release sent while the link was down is never sent again: a
@@ -142,14 +190,15 @@ export function startScreenReport(
     // know it is one, and would ask its home a healthcheck it never answers views.
     if (!get().cardsSnapshotLoaded) return;
     try {
-      keeps = await homeKeepsScreens();
+      keeps = await homeKeeps();
     } catch {
-      keeps = false;
+      keeps = { screens: false, view: false };
     }
     send(true);
   };
   const stopHearing = cards.onScreenShow((show) => followScreenShow(get, set, screen, show));
   const shownOrHidden = () => send(false);
+  const stopViewing = onCardViewMoved(shownOrHidden);
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", shownOrHidden);
   const stopFollowing = subscribe((state, previous) => {
     // Each welcome, as ./cardDrafts.ts reads it: the link came back, replayed
@@ -179,6 +228,7 @@ export function startScreenReport(
   void welcome();
   return () => {
     stopHearing();
+    stopViewing();
     stopFollowing();
     if (typeof document !== "undefined")
       document.removeEventListener("visibilitychange", shownOrHidden);

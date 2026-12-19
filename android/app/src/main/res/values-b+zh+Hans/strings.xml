@@ -6124,7 +6124,7 @@
     <string name="settingsConnectorAbilityNotes">在收件箱留下备注</string>
     <string name="settingsConnectorAbilityRead">读取你的卡片、任务和对话</string>
     <string name="settingsConnectorAbilityRun">启动、停止和排队任务</string>
-    <string name="settingsConnectorAbilityScreens">查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口</string>
+    <string name="settingsConnectorAbilityScreens">查看并引导每个屏幕显示的卡片，拍下你的窗口的图片，并放大或缩小窗口</string>
     <string name="settingsConnectorAbilityTalk">与你的大副和船员交谈</string>
     <string name="settingsConnectorAnswerBase">能访问这台电脑的公开地址（如有）</string>
     <string name="settingsConnectorAnswerCopied">已复制链接</string>
@@ -6184,6 +6184,8 @@
     <string name="settingsConnectorRefused">不允许</string>
     <string name="settingsConnectorRemove">移除</string>
     <string name="settingsConnectorResume">继续</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">已连接的服务</string>
     <string name="settingsConnectorWaiting">正在卡片上等你回答</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

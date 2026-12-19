@@ -5465,7 +5465,7 @@
 "settingsConnectorAbilityNotes" = "Notizen im Posteingang ablegen";
 "settingsConnectorAbilityRead" = "Deine Karten, Aufgaben und das Gespräch lesen";
 "settingsConnectorAbilityRun" = "Aufgaben starten, stoppen und einreihen";
-"settingsConnectorAbilityScreens" = "Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern";
+"settingsConnectorAbilityScreens" = "Sehen und ändern, wie jeder Bildschirm eine Karte zeigt, Bilder deiner Fenster aufnehmen und ein Fenster vergrößern oder verkleinern";
 "settingsConnectorAbilityTalk" = "Mit deinem ersten Offizier und deiner Crew sprechen";
 "settingsConnectorAnswerBase" = "Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden";
 "settingsConnectorAnswerCopied" = "Link kopiert";
@@ -5525,6 +5525,8 @@
 "settingsConnectorRefused" = "Nicht erlaubt";
 "settingsConnectorRemove" = "Entfernen";
 "settingsConnectorResume" = "Fortsetzen";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "Verbundene Dienste";
 "settingsConnectorWaiting" = "Wartet auf deine Antwort auf seiner Karte";
 "settingsConnectorZoom" = "Let programs zoom your windows";

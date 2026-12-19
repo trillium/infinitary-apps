@@ -461,6 +461,9 @@ function questionsOf(message: {
   return { questions: questions.data };
 }
 
+/** The set one picture of the body opens with, and which of it that picture is. */
+export type FramePictureSet = { index: number; pictures: FramePicture[] };
+
 /** Where a revealed part is, and the pictures its picture opens with when the host asked for them. */
 export type FrameRevealed = {
   top: number;
@@ -511,6 +514,8 @@ export class FrameController {
   private storeResyncAsks = 0;
   private activated = false;
   private revealSeq = 0;
+  private pictureSeq = 0;
+  private picturing?: { seq: number; resolve: (set: FramePictureSet | undefined) => void };
   private revealing?: {
     seq: number;
     offerId: string;
@@ -837,6 +842,15 @@ export class FrameController {
         );
         return;
       }
+      case "picture-set": {
+        if (message.document !== this.documentId || this.picturing?.seq !== message.seq) return;
+        this.picturing.resolve(
+          message.pictures && message.index !== undefined
+            ? { index: message.index, pictures: message.pictures }
+            : undefined,
+        );
+        return;
+      }
       case "find-text": {
         if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
         return;
@@ -1088,6 +1102,26 @@ export class FrameController {
         ...(span ? { span } : {}),
         ...(picture !== undefined ? { picture } : {}),
       });
+    });
+  }
+
+  /**
+   * The set the body's picture or diagram of that number opens with; undefined when it has none
+   * of that number, or the document is not born or does not answer.
+   */
+  pictureSet(number: number): Promise<FramePictureSet | undefined> {
+    if (this.disposed || !this.ready || !this.documentId) return Promise.resolve(undefined);
+    this.picturing?.resolve(undefined);
+    const seq = ++this.pictureSeq;
+    return new Promise((resolve) => {
+      const finish = (set: FramePictureSet | undefined) => {
+        globalThis.clearTimeout(timer);
+        if (this.picturing?.seq === seq) this.picturing = undefined;
+        resolve(set);
+      };
+      const timer = globalThis.setTimeout(() => finish(undefined), FRAME_COLLECT_TIMEOUT_MS);
+      this.picturing = { seq, resolve: finish };
+      this.port.post({ fm: V, type: "picture", document: this.documentId!, seq, number });
     });
   }
 
@@ -1369,6 +1403,7 @@ export class FrameController {
       this.spec.onAsking?.(undefined);
     }
     this.revealing?.resolve(undefined);
+    this.picturing?.resolve(undefined);
     this.questioning?.resolve(undefined);
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
@@ -1460,6 +1495,7 @@ export class FrameController {
 
   private retireDocument(): void {
     this.revealing?.resolve(undefined);
+    this.picturing?.resolve(undefined);
     if (!this.documentId) return;
     this.spec.onTyping?.(undefined);
     this.spec.onAsking?.(undefined);

@@ -5465,7 +5465,7 @@
 "settingsConnectorAbilityNotes" = "在收件箱留下备注";
 "settingsConnectorAbilityRead" = "读取你的卡片、任务和对话";
 "settingsConnectorAbilityRun" = "启动、停止和排队任务";
-"settingsConnectorAbilityScreens" = "查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口";
+"settingsConnectorAbilityScreens" = "查看并引导每个屏幕显示的卡片，拍下你的窗口的图片，并放大或缩小窗口";
 "settingsConnectorAbilityTalk" = "与你的大副和船员交谈";
 "settingsConnectorAnswerBase" = "能访问这台电脑的公开地址（如有）";
 "settingsConnectorAnswerCopied" = "已复制链接";
@@ -5525,6 +5525,8 @@
 "settingsConnectorRefused" = "不允许";
 "settingsConnectorRemove" = "移除";
 "settingsConnectorResume" = "继续";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "已连接的服务";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
 "settingsConnectorZoom" = "Let programs zoom your windows";

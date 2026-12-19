@@ -924,6 +924,8 @@ struct PhoneCardPane: View {
     @State var bouncesUntilRest = false
     /// Whether this pane is the shown card at rest, as its body's drawing reads it (`markSeen`).
     @State var atRest = PhoneCardAtRest()
+    /// Where the face's scroller stands, as a program reads and sets it (docs/screens.md).
+    @State var place = PhoneCardPlace()
 
     enum CardSide { case face, back }
 
@@ -1137,6 +1139,8 @@ struct PhoneCardPane: View {
         .onChange(of: session.contact) { _, contact in if contact == "in-reach" { readThread(); markSeen() } }
         .onChange(of: phase) { _, phase in if phase == .active { markSeen() } }
         .onChange(of: visible) { _, visible in connectHost(); if visible { markSeen() } }
+        .modifier(PhoneCardViewed(card: card.id, front: visible && !card.isPast, host: host, place: place, screens: session.screens,
+                                  showsFace: { if turned { turnOver(back: false) } }))
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
         .onChange(of: shown) { _, shown in if !shown { CardSound.shared.stop(card: card.id) } }
         .onChange(of: card.isPast) { _, past in if past { CardSound.shared.stop(card: card.id) } }
@@ -1180,7 +1184,7 @@ struct PhoneCardPane: View {
         // INF-3107: a picture or diagram opens full screen, where it can be read at its own size; a recording keeps its sheet.
         // INF-3887: a proof log opens in its reader, a sheet as a recording's is.
         .sheet(isPresented: Binding(get: { ["demo", "log"].contains(host.presentation?["type"].text ?? "") },
-                                    set: { if !$0 { host.presentation = nil } })) {
+                                    set: { if !$0 { host.presentation = nil } }), onDismiss: host.openWaiting) {
             if let presentation = host.presentation {
                 if presentation["type"].text == "log" { CardLogView(presentation: presentation, session: session) }
                 else { CardMediaView(presentation: presentation, session: session) }
@@ -1188,10 +1192,13 @@ struct PhoneCardPane: View {
         }
         .fullScreenCover(isPresented: Binding(get: { host.presentation.map { !["demo", "log"].contains($0["type"].text ?? "") } ?? false },
                                               set: { if !$0 { host.presentation = nil } })) {
-            if let presentation = host.presentation { CardMediaView(presentation: presentation, session: session) }
+            if let presentation = host.presentation {
+                // A program's next picture draws the viewer anew at its own place (docs/screens.md).
+                CardMediaView(presentation: presentation, session: session, onIndex: { host.pictureAt = $0 }).id(presentation["asked"].numeric)
+            }
         }
         // INF-3881: a part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
-        .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
+        .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } }), onDismiss: host.openWaiting) {
             if let request = host.expansion { CardDiagramCover(host: host, request: request, session: session) }
         }
         .photoLibrary(isPresented: $libraryOpen,
@@ -1281,6 +1288,7 @@ struct PhoneCardPane: View {
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
+        if phase == .interacting { place.release() }
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
     }
@@ -1377,6 +1385,7 @@ struct PhoneCardPane: View {
                 .onScrollGeometryChange(for: Bool.self) { geometry in
                     max(geometry.contentOffset.y, 0) + geometry.containerSize.height < geometry.contentSize.height - 1
                 } action: { _, below in runsOn = below }
+                .onScrollGeometryChange(for: PhoneCardPlace.Scrolled.self, of: PhoneCardPlace.Scrolled.init) { place.scrolled($1, host: host) }
                 .accessibilityIdentifier("card-scroll")
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { _, phase in scrolled(phase) }

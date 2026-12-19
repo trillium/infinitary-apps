@@ -270,6 +270,16 @@ import XCTest
         XCTAssertFalse(PhoneLayout.maximized(.panelTyping(across), chosen: true, cardShown: true))
     }
 
+    /// The ask behind docs/screens.md, "How a screen views its card": a program may maximize and restore the card on
+    /// "every single build", so on an iPhone's one column too, over this device's own choice.
+    func testAProgramsSizeWinsOverTheDevicesChoice() {
+        for pages: PhoneLayout.Pages in [.column, .beside(455)] {
+            XCTAssertTrue(PhoneLayout.maximized(pages, chosen: false, asked: true, cardShown: true), "\(pages)")
+            XCTAssertFalse(PhoneLayout.maximized(pages, chosen: true, asked: false, cardShown: true), "\(pages)")
+            XCTAssertFalse(PhoneLayout.maximized(pages, chosen: true, asked: true, cardShown: false), "\(pages)")
+        }
+    }
+
     /// INF-1208's direction A: the probe's own readings of the notices iOS posts when a Duo turns or folds, beside a real
     /// keyboard's. Only a keyboard with height, for something that takes text, brings Done into Settings' place.
     func testOnlyAKeyboardWithHeightArrives() {

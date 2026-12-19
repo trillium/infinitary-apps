@@ -37,6 +37,7 @@ export type ScreensAsked = { machine?: string; include?: { card?: boolean; scree
 // i18n-exempt: read by the connected program, never shown to a person
 export const SCREENS_DESCRIPTION = [
   "Each window and phone that shows the cards: the card it shows in front, whether the screen is on view, and the computer or phone it is on.",
+  "view is how it shows that card: maximized or not; scroll, from 0 at the card's top to 1 at its end, or null when the card fits whole; and open, the picture, diagram, recording, log, part or file opened over the whole screen, with a picture's number among the pictures and diagrams in the card's body. A screen whose Infinitary is older gives no view.",
   "Every argument is optional; with none it lists every screen.",
   'machine keeps the screens on one computer or phone, by the name on shows or its own name, in any case: {"machine": "macbook"}.',
   'include adds to each screen: {"include": {"card": true}} gives each front card\'s whole contents (words, buttons, questions, version, pictures and files), as card reads them with full, for a program allowed to read cards.',
@@ -150,6 +151,7 @@ export async function screensAnswer<C extends { id: string }>(
         visible: one.visible,
         since: new Date(one.since).toISOString(),
         card: card ? reach.cardRow(card) : one.card,
+        ...(one.view === undefined ? {} : { view: one.view }),
         ...(pictures ? { picture: pictures.rows[at] } : {}),
       };
     }),

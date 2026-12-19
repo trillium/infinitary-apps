@@ -102,6 +102,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // session (PhoneCards.swift, MessageComposer.swift).
     "ios/Infinitary/InfinitaryApp/PhoneReportSheet.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneReport.swift",
+    // How the shown card is viewed, which every card on Home says and a program guides (docs/screens.md).
+    "ios/Infinitary/InfinitaryApp/PhoneCardViewing.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
     // Command-backslash turns the shown card over on every part's card pane (PhoneCards.swift).

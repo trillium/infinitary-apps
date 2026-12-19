@@ -5465,7 +5465,7 @@
 "settingsConnectorAbilityNotes" = "Deixar notas na caixa de entrada";
 "settingsConnectorAbilityRead" = "Ler seus cartões, tarefas e conversa";
 "settingsConnectorAbilityRun" = "Iniciar, parar e enfileirar tarefas";
-"settingsConnectorAbilityScreens" = "Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela";
+"settingsConnectorAbilityScreens" = "Ver e guiar o cartão que cada tela mostra, tirar imagens das suas janelas e ampliar ou reduzir uma janela";
 "settingsConnectorAbilityTalk" = "Falar com seu imediato e sua tripulação";
 "settingsConnectorAnswerBase" = "Endereço público que chega a este computador, se houver";
 "settingsConnectorAnswerCopied" = "Link copiado";
@@ -5525,6 +5525,8 @@
 "settingsConnectorRefused" = "Não permitido";
 "settingsConnectorRemove" = "Remover";
 "settingsConnectorResume" = "Retomar";
+"settingsConnectorScreens" = "Let programs see and guide your screens";
+"settingsConnectorScreensNote" = "A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.";
 "settingsConnectorTitle" = "Serviços conectados";
 "settingsConnectorWaiting" = "Esperando sua resposta no cartão";
 "settingsConnectorZoom" = "Let programs zoom your windows";

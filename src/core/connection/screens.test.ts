@@ -1,5 +1,5 @@
 import { CONNECTOR_ABILITIES, CONNECTOR_ADMIN, CONNECTOR_EVERY_BUTTON } from "@shared/connector";
-import { SCREENS, type ScreenShow } from "@shared/screens";
+import { SCREEN_VIEW, SCREENS, type ScreenShow } from "@shared/screens";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { expect, it } from "vitest";
 import { connectClient } from "../../../tests/helpers/connectionClient";
@@ -30,6 +30,23 @@ it("sends what a program asks of the screens live to a view whose hello lists th
   expect(other.lives).toEqual([]);
   expect(other.pushes.map((push) => push.channel)).not.toContain("inf:screens:show");
   await first.close();
+});
+
+// FORK-844: an older window or phone reads a show as a closed shape, so an ask of how a card is viewed goes only to a
+// view that lists the change, while a plain show still reaches both.
+it("sends an ask of how a card is viewed only to a view whose hello lists screen-view", async () => {
+  const at = await home();
+  const older = await connectClient(await at.join(), { changes: [SCREENS] });
+  const current = await connectClient(await at.join(), { changes: [SCREENS, SCREEN_VIEW] });
+  const plain: ScreenShow = { card: "card-release-window", screen: "phone-a" };
+  const viewed: ScreenShow = { ...plain, view: { maximized: true, scroll: 0.5 } };
+  at.events.emit("inf:screens:show", viewed);
+  at.events.emit("inf:screens:show", plain);
+  changed(at.events);
+  for (const view of [older, current]) await view.push(() => true);
+  expect(current.lives.map((live) => live.payload)).toEqual([viewed, plain]);
+  expect(older.lives.map((live) => live.payload)).toEqual([plain]);
+  for (const view of [older, current]) await view.close();
 });
 
 // FORK-403: the captain ticks a program's screens ability on its connect card, and an older

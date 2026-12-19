@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 31 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 31 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows and how it shows them, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -359,6 +359,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 `ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
+Beside the services the file holds the home's switch over the screens tools, `screensOff`, only while it is off (`docs/screens.md`, "The switch").
 `everything` and `pressAsk` are fields an older build drops when it writes the file (`docs/saved-data-compatibility.md`, "A connected program's press card").
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).

@@ -1235,6 +1235,8 @@ export function createApi(
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
+      connectorScreens: () => invoke("inf:connector:screens:get"),
+      setConnectorScreens: (on) => invoke("inf:connector:screens:set", on),
       connectorAnswerLink: (name, how, base) =>
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)

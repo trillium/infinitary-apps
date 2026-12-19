@@ -8,7 +8,7 @@ type ConnectorHandlers = {
 };
 
 /**
- * The connector's rows in Settings, its zoom switch and its answer links (docs/connector.md): a
+ * The connector's rows in Settings, its zoom and screens switches and its answer links (docs/connector.md): a
  * change to a connected service pushes the whole Integrations view, so every window draws it.
  */
 export function connectorHandlers(services: CoreServices): ConnectorHandlers {
@@ -34,6 +34,11 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
     "inf:connector:batch:set": (on) => {
       services.connector.store.setBatchOn(on);
       return { on: services.connector.store.batchOn() };
+    },
+    "inf:connector:screens:get": () => ({ on: services.connector.store.screensOn() }),
+    "inf:connector:screens:set": (on) => {
+      services.connector.store.setScreensOn(on);
+      return { on: services.connector.store.screensOn() };
     },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),

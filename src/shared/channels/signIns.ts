@@ -66,6 +66,7 @@ import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
+import { screensSwitchSchema } from "../screens";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -605,6 +606,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: connectorBatchSchema,
+  },
+  // Whether connected programs may see and guide the screens (docs/screens.md, "The switch").
+  "inf:connector:screens:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: screensSwitchSchema,
+  },
+  "inf:connector:screens:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: screensSwitchSchema,
   },
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.

@@ -72,6 +72,7 @@ import {
   knowledgeReferenceGesture,
   useKnowledgeLinks,
 } from "./knowledgeLinks";
+import { useNumberedPictures } from "./numberedPictures";
 import {
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
@@ -128,6 +129,8 @@ type BodyProps = {
   cardId?: string;
   /** The card whose links' counts the body draws, whether or not it takes replies (docs/card-links.md). */
   linkCardId?: string;
+  /** The open card this is the body of, so a program opens its pictures by number (./numberedPictures). */
+  pictureCard?: string;
   /** Translate original offer offsets past host facts removed into the footer. */
   revisionStart?: (start: number) => number;
   revision?: {
@@ -1110,6 +1113,10 @@ function SrcdocCardBody(props: SrcdocProps) {
     props.revisionStart,
     markedOpener(props, frameRef),
   );
+  useNumberedPictures(props.pictureCard, controllerRef, {
+    admit: props.admit,
+    drawings: !isPlayableBody(props.body),
+  });
   // A page without a script holds only its animations, so its held drawing
   // is the one the card shows.
   useActivation(controllerRef, props.active ?? true);
@@ -1281,6 +1288,10 @@ function ScriptedCardBody(props: SrcdocProps) {
     props.revisionStart,
     markedOpener(props, frameRef),
   );
+  useNumberedPictures(props.pictureCard, controllerRef, {
+    admit: props.admit,
+    drawings: !isPlayableBody(props.body),
+  });
   useActivation(controllerRef, active);
 
   if (state.phase === "stopped" || state.phase === "failed") {

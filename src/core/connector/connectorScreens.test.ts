@@ -1,10 +1,10 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { ConnectorAbility } from "@shared/connector";
-import { PRESS_SHOWN_MS, type ScreenShow } from "@shared/screens";
+import { type CardView, PRESS_SHOWN_MS, type ScreenShow } from "@shared/screens";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cardTableRecord } from "../../../tests/helpers/connectorRecord";
 import { solidPng } from "../../../tests/helpers/images";
 import type { BrowserViewer } from "../browser/browserViews";
@@ -69,6 +69,10 @@ let screens: Screens;
 let phoneFollows: boolean;
 /** What the task's crewmate answers a steer: refused once it stopped running. */
 let steerAnswer: { ok: boolean; text?: string };
+/** How the phone views its front card, which it says with each word; undefined on a phone built before views. */
+let phoneView: CardView | undefined;
+/** The pictures in the body of the card on the phone. */
+const PICTURES = 3;
 
 const viewer = (): BrowserViewer => ({ show: () => {}, onGone: () => {} });
 const phone = viewer();
@@ -88,6 +92,30 @@ const ownWindow = (drawn = DRAWN): BrowserViewer => ({
 
 const record = cardTableRecord(() => [CARD, OTHER, PLAN]);
 
+/** The phone says what it shows, as the app does each time its card or how it views it changes. */
+const onPhone = (card: string | null) =>
+  screens.shown(phone, "dev-phone", {
+    screen: "phone-a",
+    card,
+    visible: true,
+    ...(phoneView ? { view: phoneView } : {}),
+  });
+
+/** The phone's card after an ask: a picture number past the card's last opens nothing. */
+function viewed(view: CardView, ask: NonNullable<ScreenShow["view"]>): CardView {
+  const { picture } = ask;
+  return {
+    maximized: ask.maximized ?? view.maximized,
+    scroll: ask.scroll ?? view.scroll,
+    open:
+      picture === null
+        ? null
+        : picture !== undefined && picture <= PICTURES
+          ? { kind: "picture", number: picture, of: PICTURES }
+          : view.open,
+  };
+}
+
 function open(): Connector {
   screens = new Screens({
     devices: () => [
@@ -100,9 +128,10 @@ function open(): Connector {
       log.push(`frame ${JSON.stringify(show)}`);
       // The phone follows a show of its own screen, as the app does once the card is on screen.
       if (phoneFollows && show.screen === "phone-a")
-        setTimeout(() =>
-          screens.shown(phone, "dev-phone", { screen: "phone-a", card: show.card, visible: true }),
-        );
+        setTimeout(() => {
+          if (phoneView && show.view) phoneView = viewed(phoneView, show.view);
+          onPhone(show.card);
+        });
     },
   });
   const connector = new Connector({
@@ -204,6 +233,7 @@ beforeEach(() => {
   phoneFollows = true;
   said = undefined;
   steerAnswer = { ok: true };
+  phoneView = undefined;
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -355,6 +385,152 @@ describe("bringing a card to the front of a screen", () => {
     const noCard = await call(connector, "show_card", { screen: "phone-a", card: "card-gone" });
     expect(noCard.text).toContain("No open card card-gone");
     expect(log).toEqual([]);
+  });
+});
+
+/**
+ * FORK-844, the captain: "have the ability to like control the position of
+ * the card on the screen ... so the idea is that the mobile application can
+ * be like a little side viewer where we can guide it from the MCP tools".
+ */
+describe("how a screen views its card", () => {
+  const AT_TOP: CardView = { maximized: false, scroll: 0, open: null };
+
+  it("is read by a program that sees the screens, beside the card", async () => {
+    const connector = await connected(["screens"]);
+    phoneView = {
+      maximized: true,
+      scroll: 0.5,
+      open: { kind: "picture", number: 2, of: PICTURES },
+    };
+    onPhone("card-release");
+    const [row] = JSON.parse((await call(connector, "screens", {})).text).screens;
+    expect(row).toMatchObject({
+      card: "card-release",
+      view: { maximized: true, scroll: 0.5, open: { kind: "picture", number: 2, of: 3 } },
+    });
+  });
+
+  it("is set on the card already in front, and answered once the screen says it views it so", async () => {
+    const connector = await connected(["screens"]);
+    phoneView = AT_TOP;
+    onPhone("card-release");
+    const ask = { maximized: true, scroll: 0.5, picture: 2 };
+    const set = await call(connector, "show_card", {
+      screen: "phone-a",
+      card: "card-release",
+      ...ask,
+    });
+    expect(JSON.parse(set.text)).toEqual({
+      screen: "phone-a",
+      card: "card-release",
+      shown: "yes",
+      view: { maximized: true, scroll: 0.5, open: { kind: "picture", number: 2, of: 3 } },
+    });
+    expect(log).toEqual([
+      `frame ${JSON.stringify({ card: "card-release", screen: "phone-a", view: ask })}`,
+    ]);
+    const same = await call(connector, "show_card", {
+      screen: "phone-a",
+      card: "card-release",
+      ...ask,
+    });
+    expect(JSON.parse(same.text).shown).toBe("already");
+    expect(log).toHaveLength(1);
+  });
+
+  it("is set together with another card brought to the front", async () => {
+    const connector = await connected(["screens"]);
+    phoneView = AT_TOP;
+    onPhone("card-release");
+    const set = await call(connector, "show_card", {
+      screen: "phone-a",
+      card: "card-deploy",
+      scroll: 1,
+    });
+    expect(JSON.parse(set.text)).toMatchObject({
+      card: "card-deploy",
+      shown: "yes",
+      view: { maximized: false, scroll: 1, open: null },
+    });
+  });
+
+  it("says a picture the card does not have was not opened, and how the card is viewed", async () => {
+    const connector = await connected(["screens"]);
+    phoneView = AT_TOP;
+    onPhone("card-release");
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
+    try {
+      const asked = call(connector, "show_card", {
+        screen: "phone-a",
+        card: "card-release",
+        picture: 9,
+      });
+      await vi.advanceTimersByTimeAsync(6_000);
+      const answer = JSON.parse((await asked).text);
+      expect(answer).toMatchObject({ shown: "not yet", view: AT_TOP });
+      expect(answer.note).toContain("picture number the card does not have");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("is not asked of a screen whose Infinitary is older, which still takes a card", async () => {
+    const connector = await connected(["screens"]);
+    onPhone("card-release");
+    const refused = await call(connector, "show_card", {
+      screen: "phone-a",
+      card: "card-deploy",
+      maximized: true,
+    });
+    expect(refused.error).toBe(true);
+    expect(refused.text).toContain("runs an older Infinitary");
+    expect(refused.text).toContain("Field iPhone");
+    expect(log).toEqual([]);
+    const plain = await call(connector, "show_card", { screen: "phone-a", card: "card-deploy" });
+    expect(JSON.parse(plain.text)).toEqual({
+      screen: "phone-a",
+      card: "card-deploy",
+      shown: "yes",
+    });
+  });
+});
+
+// FORK-844, the captain's standing ask: each feature ships behind a setting that is on until they turn it off.
+describe("the switch over the screens", () => {
+  it("starts on, refuses both tools by its name in Settings while off, and stays off across a restart", async () => {
+    const connector = await connected(["screens"]);
+    expect(connector.store.screensOn()).toBe(true);
+    onPhone("card-release");
+    connector.store.setScreensOn(false);
+    const show = { screen: "phone-a", card: "card-deploy" };
+    for (const refused of [
+      await call(connector, "screens", {}),
+      await call(connector, "show_card", show),
+    ]) {
+      expect(refused.error).toBe(true);
+      expect(refused.text).toContain("Let programs see and guide your screens is off");
+    }
+    expect(log).toEqual([]);
+
+    const restarted = open();
+    onPhone("card-release");
+    expect(restarted.store.screensOn()).toBe(false);
+    expect((await call(restarted, "screens", {})).error).toBe(true);
+    restarted.store.setScreensOn(true);
+    expect((await call(restarted, "screens", {})).error).toBe(false);
+    expect(open().store.screensOn()).toBe(true);
+  });
+
+  it("stays off when an agent writes a copy of the file from before it was turned off", async () => {
+    const connector = await connected(["screens"]);
+    const file = join(dir, "connector", "connector.json");
+    const older = JSON.parse(readFileSync(file, "utf8"));
+    connector.store.setScreensOn(false);
+    writeFileSync(file, JSON.stringify(older, null, 2));
+    expect(connector.store.screensOn()).toBe(false);
+    writeFileSync(file, JSON.stringify({ ...older, screensOff: false }, null, 2));
+    expect(connector.store.screensOn()).toBe(true);
   });
 });
 

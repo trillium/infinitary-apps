@@ -540,10 +540,14 @@ Its hello lists the `screens` change; a computer whose welcome does not list it 
 
 - The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
 - A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
+- With the card, the phone says how it views it and follows a program's ask of it (`docs/screens.md`, "How a screen views its card"): its size, its place, and what stands open over it.
+  `PhoneCardPlace` observes the face's scroller only where it rests, and holds a program's place while the body settles until a finger scrolls; `PhoneCardViewed` says the view and takes the ask.
+  A program's size is `PhoneMessageContext.askedSize`, never `PhoneCardMaximized`.
+  A picture opens through the card page's `picture` call, in the viewer a tap opens; one asked for while a recording, log or part is open waits until that has left the screen, since SwiftUI presents nothing while a cover is leaving.
 - A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").
   The phone lists no connected services and no program's mark, so the ticks stay in the desktop window.
 - A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`, design skill Button, "A program's press") on whichever card shows it, marks it selected for accessibility, and keeps the card's other buttons off until the press ends or the card leaves.
-- The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, and has a press take the card off Home (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
+- The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, and has a press take the card off Home, then reads and sets how it views a long card, on an iPad with its own kept size too (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
 
 ### Text size
 
@@ -680,7 +684,7 @@ On the open split Duo, touching the card tucks away the last turn; a new reply o
 Wherever the sidebar shares the window, an open Duo in either pose or an iPad on its side, each card's head and its thread's head carry Maximize card, outward arrows just before the minus (`PhoneCardSizeButton`), as the Mac's card does.
 Maximized, the card takes the window less 16-point gutters, from the top bar to its pager, the sidebar and the message box wait hidden with their state kept, and the control reads Restore card with inward arrows (`PhoneLayout.maximized`).
 The choice is saved on the device beside Theme (`PhoneCardMaximized`), so it holds from card to card, through a turn or a fold and after a relaunch; opening a task's record in the panel's place restores the card so the record shows.
-It shows only while a card shows, and never on an iPhone, a closed Duo or an upright iPad, which have no sidebar beside the card.
+It shows only while a card shows, and on an iPhone, a closed Duo or an upright iPad, which have no sidebar beside the card, only as Restore card on one a program maximized (`docs/screens.md`, "How a screen views its card").
 On a foldable's pages a task's record opens in the Tasks panel's place, with a "Tasks" way back that Command-[ also presses, since the card beside it keeps Shift-Command-M for its minus, instead of as a sheet; another task's key in it opens that record there too, and an iPad keeps its sheet.
 A card's task key, a panel's pointing and the crew scene's Open task reach it through the sidebar's Tasks list, which then answers them alone: the Tasks tab kept away does not (`phoneTasksTakesPoints`).
 A crewmate's summary's Open task opens the record there as well, through the same path as a panel's press (`pointTask`).

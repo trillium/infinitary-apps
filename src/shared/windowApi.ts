@@ -221,7 +221,7 @@ import type { ComputerResourcesView } from "./resources";
 import type { RunbookFiles, RunbookView } from "./runbooks";
 import type { KeptOutsideData, OutsideDataDeleted } from "./savedOutsideData";
 import type { SavedResetResult, UseSavedResetOptions } from "./savedResets";
-import type { ScreenShow, ScreenShown } from "./screens";
+import type { ScreenShow, ScreenShown, ScreensSwitch } from "./screens";
 import type { SecretBringAnswer, SecretBringInput } from "./secretBring";
 import type {
   SecretAction,
@@ -1687,6 +1687,9 @@ export type FirstmateApi = {
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
     connectorBatch: () => Promise<ConnectorBatch>;
     setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
+    /** Whether connected programs may see and guide the screens (docs/screens.md, "The switch"). */
+    connectorScreens: () => Promise<ScreensSwitch>;
+    setConnectorScreens: (on: boolean) => Promise<ScreensSwitch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (
       name: string,

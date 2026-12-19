@@ -14,9 +14,17 @@ import SwiftUI
     var changing: Bool { busy || chosen }
     var failure: String?
     var reading: PhoneJSON = .object(["answers": .array([])])
-    var presentation: PhoneJSON?
+    var presentation: PhoneJSON? { didSet { pictureAt = Int(presentation?["index"].numeric ?? 0) } }
+    /// The picture the open viewer is on, by its place in the presentation's pictures.
+    var pictureAt = 0
     /// INF-3881: a part of the body, such as the map, asked to open live in a cover of its own: its index and where it stood.
     var expansion: PhoneJSON?
+    /// Counts the times a program closed what this card opened; the part's cover closes itself on one, so the place the
+    /// part went to still comes back to the card.
+    private(set) var closes = 0
+    /// A program's picture waiting for a sheet or another cover to leave: SwiftUI presents nothing while one is leaving.
+    @ObservationIgnored private var waiting: PhoneJSON?
+    @ObservationIgnored private var pictureAsks = 0
     /// In a cover, where its part last said it stands, which Done hands back to the card.
     private(set) var place: PhoneJSON?
     var notice: String?
@@ -398,6 +406,47 @@ import SwiftUI
         view?.callAsyncJavaScript("window.phoneCard.expanded(index, state)", arguments: ["index": index, "state": state],
                                   in: nil, in: .page, completionHandler: nil)
     }
+    /// What this card opened over the whole screen, as a program reads it (docs/screens.md).
+    var open: PhoneCardView.Open? {
+        if expansion != nil { return .init(kind: "part") }
+        guard let presentation else { return nil }
+        switch presentation["type"].text {
+        case "demo": return .init(kind: "recording")
+        case "log": return .init(kind: "log")
+        default:
+            let pictures = presentation["pictures"].list
+            let picture = pictures.indices.contains(pictureAt) ? pictures[pictureAt] : .null
+            return .init(kind: picture["src"].text?.hasPrefix(CardDrawing.prefix) == true ? "diagram" : "picture",
+                         number: picture["number"].numeric.map { Int($0) }, of: picture["count"].numeric.map { Int($0) })
+        }
+    }
+    /// A program's picture by its number in the body: it replaces what the card has open, and a number the body does not
+    /// have opens nothing.
+    func openPicture(_ number: Int) async {
+        pictureAsks += 1
+        let asked = pictureAsks
+        guard drawn, failure == nil, let view else { return }
+        let result = try? await view.callAsyncJavaScript("return await window.phoneCard.picture(number)", arguments: ["number": number],
+                                                         in: nil, contentWorld: .page)
+        guard asked == pictureAsks, case .object(var picture)? = try? PhoneJSON.read(result as Any) else { return }
+        picture["type"] = .string("image"); picture["asked"] = .number(Double(asked))
+        if open == nil || (expansion == nil && presentation?["type"].text == "image") { presentation = .object(picture); return }
+        closeOpen()
+        waiting = .object(picture)
+    }
+    /// Closes what the card has open over the screen, for a program.
+    func closeOpen() {
+        pictureAsks += 1
+        waiting = nil
+        presentation = nil
+        closes += 1
+    }
+    /// A sheet or cover of this card left the screen.
+    func openWaiting() {
+        guard let waiting else { return }
+        self.waiting = nil
+        presentation = waiting
+    }
     /// The selection menu's Annotate: the frame reads the words selected now.
     func annotateSelection() {
         guard annotates, drawn else { return }
@@ -442,6 +491,10 @@ import SwiftUI
         DispatchQueue.main.async { [weak self] in
             (self?.view as? CardBodyView)?.reveal(CGRect(x: 0, y: top, width: 1, height: max(1, height)), animated: animated)
         }
+    }
+    /// Puts the card's scroller at a program's place, once the layout that came with the ask has run.
+    func scroll(to place: Double) {
+        DispatchQueue.main.async { [weak self] in (self?.view as? CardBodyView)?.scroll(to: place) }
     }
     private static func questionStep(_ value: PhoneJSON?) -> QuestionStep {
         guard let value else { return .none }
@@ -662,6 +715,14 @@ final class CardBodyView: PhoneTypingWebView {
     override func didMoveToWindow() {
         super.didMoveToWindow()
         onWindow?()
+    }
+    /// Puts the card's scroller at a place from 0, the card's top, to 1, its end (docs/screens.md).
+    func scroll(to place: Double) {
+        guard let scroller = enclosingScroller() else { return }
+        let inset = scroller.adjustedContentInset
+        let room = scroller.contentSize.height + inset.top + inset.bottom - scroller.bounds.height
+        guard room >= 1 else { return }
+        scroller.setContentOffset(CGPoint(x: scroller.contentOffset.x, y: room * place - inset.top), animated: false)
     }
     /// A place in the body, in the view's points, comes to the middle of the room the card's scroller shows, or to its
     /// top when it is taller than the room. The scroller is moved directly, as for a typing caret, within the content

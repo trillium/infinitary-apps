@@ -156679,33 +156679,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsConnectorAbilityScreens() {
     switch (currentLanguage()) {
       case "ar":
-        return `معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها`;
+        return `رؤية البطاقة التي تعرضها كل شاشة وتغيير طريقة عرضها، والتقاط صور لنوافذك، وتكبير نافذة أو تصغيرها`;
       case "de":
-        return `Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern`;
+        return `Sehen und ändern, wie jeder Bildschirm eine Karte zeigt, Bilder deiner Fenster aufnehmen und ein Fenster vergrößern oder verkleinern`;
       case "es":
-        return `Ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas, traer una tarjeta al frente y ampliar o reducir una ventana`;
+        return `Ver y guiar la tarjeta que muestra cada pantalla, tomar imágenes de tus ventanas y ampliar o reducir una ventana`;
       case "fr":
-        return `Voir quelle carte chaque écran affiche, prendre des images de vos fenêtres, mettre une carte au premier plan et agrandir ou réduire une fenêtre`;
+        return `Voir et guider la carte affichée sur chaque écran, prendre des images de vos fenêtres et agrandir ou réduire une fenêtre`;
       case "ja":
-        return `各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する`;
+        return `各画面でのカードの表示を確認・変更し、ウインドウの画像を撮り、ウインドウを拡大・縮小する`;
       case "ko":
-        return `각 화면에 표시된 카드를 보고, 내 창의 이미지를 찍고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기`;
+        return `각 화면의 카드 표시를 보고 바꾸고, 내 창의 이미지를 찍고, 창을 확대하거나 축소하기`;
       case "pt-BR":
-        return `Ver qual cartão cada tela mostra, tirar imagens das suas janelas, trazer um cartão para a frente e ampliar ou reduzir uma janela`;
+        return `Ver e guiar o cartão que cada tela mostra, tirar imagens das suas janelas e ampliar ou reduzir uma janela`;
       case "ru":
-        return `Видеть, какую карточку показывает каждый экран, делать изображения ваших окон, выводить карточку вперёд и увеличивать или уменьшать окно`;
+        return `Видеть, как каждый экран показывает карточку, менять это, делать изображения ваших окон и увеличивать или уменьшать окно`;
       case "vi":
-        return `Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ`;
+        return `Xem và thay đổi cách mỗi màn hình hiện thẻ, chụp ảnh các cửa sổ của bạn, và phóng to hoặc thu nhỏ một cửa sổ`;
       case "zh-Hans":
-        return `查看每个屏幕显示的卡片，拍下你的窗口的图片，将一张卡片调到最前，并放大或缩小窗口`;
+        return `查看并引导每个屏幕显示的卡片，拍下你的窗口的图片，并放大或缩小窗口`;
       case "zh-Hant":
-        return `查看每個螢幕顯示的卡片，拍下你的視窗的圖片，將一張卡片調到最前，並放大或縮小視窗`;
+        return `查看並引導每個螢幕顯示的卡片，拍下你的視窗的圖片，並放大或縮小視窗`;
       case "en-XA":
-        return `[Šéé ŵĥîçĥ çáŕð éáçĥ šçŕééñ šĥöŵš, ţáķé þîçţûŕéš öƒ ýöûŕ ŵîñðöŵš, ƀŕîñĝ á çáŕð ţö ţĥé ƒŕöñţ áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šéé áñð ĝûîðé ţĥé çáŕð éáçĥ šçŕééñ šĥöŵš, ţáķé þîçţûŕéš öƒ ýöûŕ ŵîñðöŵš, áñð žööɱ á ŵîñðöŵ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window‬`;
+        return `‮See and guide the card each screen shows, take pictures of your windows, and zoom a window‬`;
     }
-    return `See which card each screen shows, take pictures of your windows, bring a card to the front and zoom a window`;
+    return `See and guide the card each screen shows, take pictures of your windows, and zoom a window`;
   }
   function settingsConnectorAbilityTalk() {
     switch (currentLanguage()) {
@@ -158507,6 +158507,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Resume‬`;
     }
     return `Resume`;
+  }
+  function settingsConnectorScreens() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš šéé áñð ĝûîðé ýöûŕ šçŕééñš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs see and guide your screens‬`;
+    }
+    return `Let programs see and guide your screens`;
+  }
+  function settingsConnectorScreensNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ ýöû ļéţ šéé ýöûŕ šçŕééñš ŕéáðš ŵĥîçĥ çáŕð éáçĥ ŵîñðöŵ áñð þĥöñé šĥöŵš, îţš šîžé, ĥöŵ ƒáŕ ðöŵñ îţ îš áñð áñý þîçţûŕé öþéñéð, áñð çáñ çĥáñĝé ţĥéɱ. Öƒƒ, ñöñé ðöéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.‬`;
+    }
+    return `A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.`;
   }
   function settingsConnectorTitle() {
     switch (currentLanguage()) {
@@ -286254,6 +286272,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRefused,
     settingsConnectorRemove,
     settingsConnectorResume,
+    settingsConnectorScreens,
+    settingsConnectorScreensNote,
     settingsConnectorTitle,
     settingsConnectorWaiting,
     settingsConnectorZoom,
@@ -294099,6 +294119,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRefused": [],
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
+    "settingsConnectorScreens": [],
+    "settingsConnectorScreensNote": [],
     "settingsConnectorTitle": [],
     "settingsConnectorWaiting": [],
     "settingsConnectorZoom": [],
@@ -300303,7 +300325,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * What the card calls the picture's place: the header cell above its table column, else the
      * nearest heading before it (INF-7148). Absent when the card names neither.
      */
-    where: string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional()
+    where: string().min(1).max(FRAME_PICTURE_WHERE_MAX).optional(),
+    /**
+     * Which of the body's pictures and diagrams this is, in the order they are drawn from 1, and how
+     * many there are: what a program names it by (docs/screens.md, "A picture's number").
+     */
+    number: number().int().positive().optional(),
+    count: number().int().positive().optional()
   });
   const answerCount = number().int().nonnegative().max(CARD_MAX_ANSWERS);
   const frameAnswerSchema = cardAnswerSchema.extend({
@@ -300376,6 +300404,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       top: number().finite().nonnegative().max(1e6).optional(),
       height: number().finite().nonnegative().max(1e6).optional(),
       /** The pictures the revealed part's picture opens with, when the host asked for them (`picture`). */
+      index: number().int().nonnegative().optional(),
+      pictures: array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES).optional()
+    }),
+    /** The set the host's `picture` of that `seq` opens, as a press on that picture would; empty when the body has none of that number. */
+    object({
+      fm: fmMarker,
+      type: literal("picture-set"),
+      document: string(),
+      seq: correlationId,
       index: number().int().nonnegative().optional(),
       pictures: array(framePictureSchema).min(1).max(FRAME_MAX_PICTURES).optional()
     }),
@@ -303530,7 +303567,34 @@ ${FRAME_TAG_SCRIPT}
       members = members.slice(start, start + MAX_PICTURES);
       index -= start;
     }
-    return { index: index, pictures: members.map(describePicture) };
+    var all = numberedPictures();
+    return { index: index, pictures: members.map(function (member) { return describePicture(member, all); }) };
+  }
+  // Every picture and diagram a press opens, in the order the body draws
+  // them: a program names one by its place here (docs/screens.md, "A
+  // picture's number"), and the viewer says which of them is open.
+  function numberedPictures() {
+    var drawings = document.querySelectorAll("svg");
+    var all = bodyPictures();
+    for (var i = 0; i < drawings.length; i++) {
+      if (outermostDrawing(drawings[i]) === drawings[i] && isDiagram(drawings[i])) all.push(drawings[i]);
+    }
+    return all.sort(function (a, b) {
+      return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+  }
+  function withNumber(element, described, all) {
+    var at = all.indexOf(element);
+    if (at >= 0) {
+      described.number = at + 1;
+      described.count = all.length;
+    }
+    return described;
+  }
+  function numberedSet(number) {
+    var picture = numberedPictures()[number - 1];
+    if (!picture) return null;
+    return picture.tagName === "IMG" ? pictureSet(picture) : { index: 0, pictures: [drawingPicture(picture)] };
   }
   var WHERE_MAX = ${FRAME_PICTURE_WHERE_MAX};
   function wordsOf(element) {
@@ -303563,7 +303627,7 @@ ${FRAME_TAG_SCRIPT}
     }
     return nearest.slice(0, WHERE_MAX);
   }
-  function describePicture(picture) {
+  function describePicture(picture, all) {
     var described = {
       src: picture.currentSrc || picture.src,
       alt: picture.getAttribute("alt") || "",
@@ -303572,7 +303636,7 @@ ${FRAME_TAG_SCRIPT}
     };
     var where = whereOf(picture);
     if (where) described.where = where;
-    return withPart(picture, described);
+    return withPart(picture, withNumber(picture, described, all));
   }
   // The set a note's mark is shown in: the picture its place names in its part.
   function partPictureSet(holder, of) {
@@ -303748,12 +303812,12 @@ ${FRAME_TAG_SCRIPT}
     var figure = drawing.closest("figure");
     var caption = figure ? figure.querySelector("figcaption") : null;
     var words = caption ? caption.textContent : (figure && figure.getAttribute("aria-label")) || drawing.getAttribute("aria-label") || "";
-    return withPart(drawing, {
+    return withPart(drawing, withNumber(drawing, {
       src: ${JSON.stringify(DRAWING_SOURCE_PREFIX)} + encodeURIComponent(new XMLSerializer().serializeToString(copy)),
       alt: (words || "").replace(/\\s+/g, " ").trim().slice(0, ${FRAME_PICTURE_ALT_MAX}),
       width: Math.max(1, Math.round(width)),
       height: Math.max(1, Math.round(height))
-    });
+    }, numberedPictures()));
   }
   function openDrawing(drawing) {
     post({ type: "image", index: 0, pictures: [drawingPicture(drawing)] });
@@ -305210,6 +305274,11 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
         var shown = caps.pictures && Number.isSafeInteger(data.picture) && data.picture >= 0 ? partPictureSet(target, data.picture) : null;
         post({ type: "revealed", seq: data.seq, offerId: data.offerId, top: rect.top + window.scrollY, height: rect.height, index: shown ? shown.index : undefined, pictures: shown ? shown.pictures : undefined });
       });
+    } else if (data.type === "picture") {
+      // The host opens a picture by its number, for a program or from the window: no press lands in this frame.
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.number)) return;
+      var numbered = caps.pictures ? numberedSet(data.number) : null;
+      post({ type: "picture-set", seq: data.seq, index: numbered ? numbered.index : undefined, pictures: numbered ? numbered.pictures : undefined });
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
@@ -305614,7 +305683,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-L7HbYna1Bf/tWyrlb8EsEt98xnNYeIZbYwZP7I4NRgY=";
+  const FRAME_BRIDGE_SHA256 = "sha256-wNjUmnaat6B/dH8kvyuGTH3faYKY1JWhXGtz15q+Bc8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -314537,6 +314606,8 @@ ${startersHtml()}`;
       cardDrafts: literal(true).optional(),
       /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
       screens: literal(true).optional(),
+      /** It keeps how each screen views that card too (`screen-view`). */
+      screenView: literal(true).optional(),
       /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
       cardSnooze: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
@@ -326303,6 +326374,7 @@ svg { ${pinned} }
   let selectionAsked = false;
   const reveals = /* @__PURE__ */ new Map();
   const questionings = /* @__PURE__ */ new Map();
+  const numberings = /* @__PURE__ */ new Map();
   const questioned = (message) => message.end === true ? "end" : message.top === void 0 || message.height === void 0 ? "none" : { top: message.top, height: message.height };
   const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
   let next = 0;
@@ -326434,6 +326506,14 @@ svg { ${pinned} }
         const set = viewablePictures(message.index, message.pictures, message.asked === true || !isPlayableBody(input.body));
         if (set) void native({ type: "image", ...set }).catch(() => {
         });
+        break;
+      }
+      // The set of the picture native code named, filtered as a tap on it is; no tap is asked of the captain for it.
+      case "picture-set": {
+        const done = numberings.get(message.seq);
+        if (!done) break;
+        numberings.delete(message.seq);
+        done(message.index !== void 0 && message.pictures && viewablePictures(message.index, message.pictures, !isPlayableBody(input.body)) || null);
         break;
       }
       case "expand":
@@ -326722,6 +326802,21 @@ svg { ${pinned} }
       frame.style.cssText = "display:block;width:100%;height:48px;border:0";
       frame.srcdoc = document2;
       window.document.body.replaceChildren(frame);
+    },
+    picture(number2) {
+      if (!documentID) return Promise.resolve(null);
+      const seq = ++next;
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          numberings.delete(seq);
+          resolve(null);
+        }, 3e3);
+        numberings.set(seq, (set) => {
+          clearTimeout(timer);
+          resolve(set);
+        });
+        send({ type: "picture", document: documentID, seq, number: number2 });
+      });
     },
     expanded(index, state) {
       if (input.expanded || typeof state !== "string") return;

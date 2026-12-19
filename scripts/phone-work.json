@@ -71,7 +71,11 @@
   },
   "screens": {
     "iphone": {
-      "reads": 300,
+      "reads": 900,
+      "launches": 1
+    },
+    "ipad": {
+      "reads": 1000,
       "launches": 1
     }
   },

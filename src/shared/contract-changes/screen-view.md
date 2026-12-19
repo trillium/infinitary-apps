@@ -1,0 +1,4 @@
+Adds how a screen views its front card: `inf:screens:shown` takes `view`, whether the card is maximized, how far down it is scrolled and which picture or other media is open over the whole screen, and `inf:screens:show` carries `view`, which asks one screen to size, scroll and open a picture of the card it names.
+`inf:connector:screens:get` and `inf:connector:screens:set` read and set whether connected programs may see and guide the screens at all (Settings, Integrations); it is on until the person turns it off.
+A window or a phone whose home's welcome does not list the change sends no `view`, and a window shows no such switch.
+A view whose hello does not list the change is sent no frame that carries `view`, its screen is listed without one, and a program that asks it for a view is refused.

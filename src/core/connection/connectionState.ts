@@ -54,6 +54,8 @@ export type Client = {
   drafts: Unnumbered;
   /** How it is sent what a program asks of the screens (`SCREENS_CHANGE`), as `drafts` is. */
   screens: Unnumbered;
+  /** How it is sent a program's ask of how a card is viewed (`SCREEN_VIEW_CHANGE`), as `drafts` is. */
+  screenViews: Unnumbered;
   access: ContractAccess;
   closing: boolean;
   /** What the home writes to it, paced by its answers. */

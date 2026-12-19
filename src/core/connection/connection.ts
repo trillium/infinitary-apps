@@ -58,6 +58,7 @@ import {
   remoteMayConnect,
   someRemoteAllowedBy,
 } from "@shared/remoteAccess";
+import type { ScreenShow } from "@shared/screens";
 import { HOME_GOODBYE_LIVE, HOME_ROUTES_LIVE } from "@shared/standby";
 import type { TaskBrowserFrame } from "@shared/taskBrowser";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
@@ -86,6 +87,7 @@ import {
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
   REQUIRED_BUILD_NAMES,
+  SCREEN_VIEW_CHANGE,
   SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
@@ -666,7 +668,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             : channel === DRAFTS_CHANNEL
               ? (client: Client) => client.drafts
               : channel === SCREENS_CHANNEL
-                ? (client: Client) => client.screens
+                ? (client: Client) =>
+                    (payload as ScreenShow).view ? client.screenViews : client.screens
                 : null;
       if (unnumbered) {
         try {
@@ -905,6 +908,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole.
       if (!isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE))
         client.cardsWritten = new CardsWritten();
+      client.screenViews = listsChange(hello.changes, SCREEN_VIEW_CHANGE) ? "live" : "none";
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);
       if (phone) client.out.longestPart = PHONE_PART_BYTES;
@@ -1137,6 +1141,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         readings: "none",
         drafts: "none",
         screens: "none",
+        screenViews: "none",
         access: "read",
         closing: false,
         out: new Outbox(ws, pacing),

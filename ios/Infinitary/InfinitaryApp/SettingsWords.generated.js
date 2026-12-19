@@ -26248,6 +26248,8 @@ ${events}` : prompt;
       cardDrafts: literal(true).optional(),
       /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
       screens: literal(true).optional(),
+      /** It keeps how each screen views that card too (`screen-view`). */
+      screenView: literal(true).optional(),
       /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
       cardSnooze: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),

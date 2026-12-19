@@ -1,7 +1,7 @@
 # Screens
 
-The first mate keeps which card each window and phone shows in front, so a program the captain allowed can read it, bring a card to the front of one screen, and see its press drawn where the captain sees the card.
-`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them, its `screenshot` tool takes a picture of one and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract change `screens` carries them to paired devices (`src/shared/contract-changes/screens.md`).
+The first mate keeps which card each window and phone shows in front, and how that screen views the card, so a program the captain allowed can read both, bring a card to the front of one screen, size, scroll and open a picture of it there, and see its press drawn where the captain sees the card.
+`src/core/devices/screens.ts` keeps the screens, `src/shared/screens.ts` holds their shapes, the connector's `screens` and `show_card` tools read and move them, its `screenshot` tool takes a picture of one and its `zoom` tool sizes a computer's window ("Zoom" below; `docs/connector.md`), and the contract changes `screens` and `screen-view` carry them to paired devices (`src/shared/contract-changes/`).
 
 ## Reading the screens
 
@@ -15,6 +15,44 @@ A window of the app that runs the first mate itself reaches it over the local do
 Only a window that asks its first mate directly, when the door does not open, is its own viewer: the app says it is gone once per page, and the record drops that page's screens then.
 A connection keeps at most 8 screens, which bounds one whose windows went without a goodbye.
 The record names each screen's computer from the paired device the connection is, or the first mate's own computer for its own windows, and marks phones by the device's system.
+
+## How a screen views its card
+
+With the card in front, a screen says how it views it (`cardViewSchema`): `maximized`; `scroll`, how far down the card is, from 0 at its top to 1 at its end in hundredths, or null when the card fits whole; and `open`, what the card opened over the whole screen, or null.
+`open` has a `kind` - `picture`, `diagram`, `recording`, `log`, `part` or `file` - and, for a picture or diagram, its `number` and how many the card has (`of`).
+`view` is null while no card is in front or the card is not drawn yet, and absent from a screen built before `screen-view`.
+A place is said once the card has rested for 250 ms, so one scroll is one word.
+
+- A window reads its shown card's own scroller and viewers (`useShownCardView`, `useCardViewers`), lent to its screen's report through `shownCardView.ts`.
+  A file or a sent picture opened from outside the card's body counts through `useOpenOver`.
+- A phone's pane reads its face's scroller and what `CardWebHost` has open (`PhoneCardViewing.swift`).
+
+`show_card` takes the same three, `maximized`, `scroll` and `picture`, and the frame carries them as `view` (`cardViewAskSchema`); what a program leaves out stays as it is.
+The screen follows an ask once it has drawn the card: it closes what the program asked closed, sizes the card, then puts it at the place and keeps it there while its content settles at the new size, then opens the picture.
+`picture: null` closes whatever is open over the card, a recording, log, part or file included.
+A picture number the card does not have opens nothing: what is open stays, and the tool answers `not yet` with the screen's own view.
+A card that fits whole is at every place, so a scroll ask on it is met.
+An ask whose card another card replaced, or which no card took within the tool's five seconds, is dropped, so it never moves a card later.
+
+A program's size lasts that visit and is never kept: the window's Keep cards maximized and a device's own kept size (`PhoneCardMaximized`) stay as the person left them, and the next card opens at the person's size.
+On an iPhone or an upright iPad, whose card has no size control, a maximized card takes the message box's room, the pager stays, and the card carries Restore card until it is restored or leaves.
+Asking for the message box, by its key or a draft, restores the card.
+
+## A picture's number
+
+A card's pictures are numbered from 1 in the order its body draws them, each `<img>` a press opens and each diagram (`numberedPictures` in `src/shared/plugins/framePictureScript.ts`), so a program counts them in the body it reads.
+A demo's poster, a picture inside a control and the other theme's copy have no number, since no press opens them.
+The viewer opens on the same set a press on that picture opens, and stepping inside it moves the number.
+The host asks a body for one with the bridge's `picture` message and the body answers `picture-set`; a body that does not open pictures answers none.
+
+## The switch
+
+Settings, Integrations has **Let programs see and guide your screens** at the top of Connected services, on until the person turns it off.
+It is the home's, so it holds for every window and phone and every connected service at once, beside the per-service `screens` ability.
+Off, `screens`, `show_card` and `screenshot` are refused with the setting's name, at once and for every service; nothing is asked of any screen.
+`zoom` has a switch of its own ("Zoom" below), and this one leaves it alone.
+Screens keep reporting, so turning it on again needs no restart, and a `choose` press is still drawn on them, since that shows the person what a program pressed.
+It is kept as `screensOff` in `connector/connector.json`, written only when it is off (`docs/saved-data-compatibility.md`, "The switch over the screens"); `inf:connector:screens:get` and `set` read and set it, and a window shows it only when the home lists `screen-view`.
 
 ## What a program does with them
 
@@ -32,7 +70,8 @@ A screen that cannot take one, such as a phone, says why in its own `picture` as
 It is refused to a service without `read`, as `screenshot` is, and a call that does not ask for it takes no picture.
 `screens` takes `after`, the revision it last read, and `wait_seconds` up to 50, and answers as soon as any screen changes after it.
 `show_card` names a screen and an open card: the first mate sends `inf:screens:show` with both, the screen it names brings the card to the front (a window leaves Settings and pages its stack there, a phone turns to Home and shows it as a notification's tap does, once it has read the card), and the tool waits up to five seconds for that screen's report and says whether it shows the card.
-It answers at once when the screen already shows it, and refuses a screen that is not up and a card that is not open.
+With a view in the ask it waits for the screen to view the card that way, and the answer carries the view the screen said last.
+It answers at once when the screen already shows the card as asked, and refuses a screen that is not up and a card that is not open.
 
 ## A program's press
 
@@ -76,3 +115,5 @@ A home from before the switch refuses both requests, and the row stays hidden th
 A view or phone whose hello lacks `screens` gets no `inf:screens:show` frame and reads every connected service without the `screens` ability, since a new member of a closed set it reads breaks it (`docs/contract.md`, "The version rule").
 A first mate that does not list `screens` gets no report: each screen asks before it sends.
 An older first mate refuses `show_card`, `screens`, `screenshot` and `zoom` to every service, since it serves none of them.
+A first mate that does not list `screen-view` gets reports without `view`, which it would refuse.
+A screen whose hello lacks `screen-view` is listed without a view and gets no frame that carries one: a program that asks it for a size, a place or a picture is refused, told the computer to update, and can still bring a card to its front.

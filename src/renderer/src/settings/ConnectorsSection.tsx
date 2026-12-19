@@ -14,13 +14,14 @@ import { ABILITY_WORDS, KIND_WORDS } from "@shared/connectorWords";
 import { formatDateTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { IntegrationsView } from "@shared/integrations";
-import { SCREENS } from "@shared/screens";
+import { SCREEN_VIEW, SCREENS } from "@shared/screens";
 import type { ProjectView } from "@shared/tasks";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { useEffect, useState } from "react";
 import { copyText } from "../clipboard";
 import { Button } from "../design";
 import { ConnectorBatchRow } from "./ConnectorBatchRow";
+import { ConnectorScreensRow } from "./ConnectorScreensRow";
 import { ConnectorZoomRow } from "./ConnectorZoomRow";
 
 /** The line under a service's name; null when the ticks say it all. */
@@ -76,6 +77,7 @@ export function ConnectorsSection(props: {
       answerPage={homeChanges.includes(ANSWER_PAGE_CHANGE)}
       askSwitch={homeChanges.includes(ASK_ON_REFUSAL_CHANGE)}
       everythingSwitch={homeChanges.includes(ALLOW_EVERYTHING_CHANGE)}
+      screensSwitch={homeChanges.includes(SCREEN_VIEW)}
       abilities={abilitiesToTick(homeChanges)}
       kinds={kindsToTick(homeChanges)}
     />
@@ -128,6 +130,7 @@ export function ConnectorsSectionView({
   answerPage = false,
   askSwitch = false,
   everythingSwitch = false,
+  screensSwitch = false,
 }: {
   services: readonly ConnectorServiceView[] | undefined;
   onView: (view: IntegrationsView) => void;
@@ -142,6 +145,8 @@ export function ConnectorsSectionView({
   askSwitch?: boolean;
   /** The home takes the Allow everything tick. */
   everythingSwitch?: boolean;
+  /** The home keeps the switch over what programs do with the screens. */
+  screensSwitch?: boolean;
 }) {
   if (!services?.length) return null;
   const onPause = (name: string, paused: boolean) =>
@@ -154,6 +159,7 @@ export function ConnectorsSectionView({
     <div className="fm-forges-box fm-integrations-inbox" data-connectors-section="">
       <div className="fm-integrations-inbox-title">{m.settingsConnectorTitle()}</div>
       <p className="fm-integrations-door-lead">{m.settingsConnectorIntro()}</p>
+      {screensSwitch && <ConnectorScreensRow changed={services} />}
       <ConnectorZoomRow changed={services} />
       <ConnectorBatchRow changed={services} />
       {services.map((service) => (

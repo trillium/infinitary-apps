@@ -9,6 +9,7 @@ import Testing
     /// The computer as the phone reaches it: each word the phone said, and whether it takes one now.
     @MainActor final class Home {
         var takes = true
+        var keepsViews = false
         var refuses = false
         var said: [PhoneJSON] = []
         lazy var screens = PhoneScreens(
@@ -17,7 +18,8 @@ import Testing
                 self.said.append(shown)
                 if self.refuses { throw PhoneError.refused("inf:screens:shown changes something") }
             },
-            canSend: { [unowned self] in self.takes })
+            canSend: { [unowned self] in self.takes },
+            keepsViews: { [unowned self] in self.keepsViews })
         func settle() async { for _ in 0..<20 { await Task.yield() } }
     }
 
@@ -100,6 +102,93 @@ import Testing
         #expect(home.screens.presses == ["card-release-window": "morning"])
         home.screens.welcome()
         #expect(home.screens.presses.isEmpty)
+    }
+
+    /// The ask: "is it maximized? ... are you 50% down the card? Are you looking at the card and have a image maximized?".
+    /// A chart two and a half screens long, read to its middle with the second of its three pictures open.
+    @Test func saysHowItsFrontCardIsViewedOnceEachTimeThatChanges() async {
+        let home = Home()
+        home.keepsViews = true
+        let screens = home.screens
+        screens.show(card: "card-harbour-chart", visible: true)
+        screens.view(PhoneCardView(maximized: false, scroll: 0, open: nil), of: "card-harbour-chart")
+        screens.view(PhoneCardView(maximized: false, scroll: 0, open: nil), of: "card-harbour-chart")
+        screens.view(PhoneCardView(maximized: true, scroll: 0.5, open: .init(kind: "picture", number: 2, of: 3)), of: "card-harbour-chart")
+        // A card that fits whole has no place, and a log has no number.
+        screens.show(card: "card-docs-deploy", visible: true)
+        screens.view(PhoneCardView(maximized: false, scroll: nil, open: .init(kind: "log")), of: "card-docs-deploy")
+        screens.show(card: nil, visible: true)
+        await home.settle()
+        func word(_ card: String?, _ view: PhoneJSON) -> PhoneJSON {
+            .object(["screen": .string("phone-1f0c2a9e"), "card": card.map(PhoneJSON.string) ?? .null, "visible": .bool(true), "view": view])
+        }
+        #expect(home.said == [
+            word("card-harbour-chart", .null),
+            word("card-harbour-chart", .object(["maximized": .bool(false), "scroll": .number(0), "open": .null])),
+            word("card-harbour-chart", .object(["maximized": .bool(true), "scroll": .number(0.5),
+                                                "open": .object(["kind": .string("picture"), "number": .number(2), "of": .number(3)])])),
+            // The card before it is not how this one is viewed.
+            word("card-docs-deploy", .null),
+            word("card-docs-deploy", .object(["maximized": .bool(false), "scroll": .null, "open": .object(["kind": .string("log")])])),
+            word(nil, .null),
+        ])
+    }
+
+    /// A computer from before `screen-view` refuses a word that carries it, so the phone would leave its list.
+    @Test func saysNoViewToAComputerThatKeepsNone() async {
+        let home = Home()
+        home.screens.show(card: "card-harbour-chart", visible: true)
+        home.screens.view(PhoneCardView(maximized: false, scroll: 0.5, open: nil), of: "card-harbour-chart")
+        await home.settle()
+        #expect(home.said == [Self.shown("card-harbour-chart", visible: true)])
+    }
+
+    /// 3,000 points of card in a 1,200 point pane leave 1,800 to scroll.
+    @Test func aPlaceIsAFractionOfWhatIsLeftToScroll() {
+        #expect(PhoneCardView.place(top: 0, room: 1800) == 0)
+        #expect(PhoneCardView.place(top: 901, room: 1800) == 0.5)
+        // The bounce past each end is the end.
+        #expect(PhoneCardView.place(top: -40, room: 1800) == 0)
+        #expect(PhoneCardView.place(top: 1860, room: 1800) == 1)
+        #expect(PhoneCardView.place(top: 0, room: 0) == nil)
+    }
+
+    /// The ask: "a little side viewer where we can guide it from the MCP tools".
+    @Test func keepsAProgramsAskUntilItsCardTakesIt() throws {
+        let home = Home()
+        func frame(_ card: String, _ view: PhoneJSON?) -> PhoneJSON {
+            var fields: [String: PhoneJSON] = ["card": .string(card), "screen": .string("phone-1f0c2a9e")]
+            fields["view"] = view
+            return .object(fields)
+        }
+        home.screens.show(card: "card-docs-deploy", visible: true)
+        #expect(home.screens.heard(frame("card-harbour-chart", .object(["maximized": .bool(true), "scroll": .number(0.5), "picture": .number(2)])))
+            == "card-harbour-chart")
+        let asked = try #require(home.screens.ask)
+        #expect(asked.card == "card-harbour-chart")
+        #expect(asked.maximized == true)
+        #expect(asked.scroll == 0.5)
+        #expect(asked.picture == .open(2))
+        // It waits for its card, which comes to the front after it.
+        home.screens.show(card: "card-harbour-chart", visible: true)
+        #expect(home.screens.ask == asked)
+        home.screens.took(asked)
+        #expect(home.screens.ask == nil)
+
+        // A null picture closes what is open, and what an ask leaves out stays as it is.
+        _ = home.screens.heard(frame("card-harbour-chart", .object(["picture": .null])))
+        let closing = try #require(home.screens.ask)
+        #expect(closing.picture == .close)
+        #expect(closing.maximized == nil)
+        #expect(closing.scroll == nil)
+        _ = home.screens.heard(frame("card-harbour-chart", .object(["scroll": .number(1)])))
+        #expect(try #require(home.screens.ask).picture == nil)
+        // The card left the front before its pane took the ask: it never moves that card later.
+        home.screens.show(card: "card-docs-deploy", visible: true)
+        #expect(home.screens.ask == nil)
+        // A frame that only brings a card to the front asks nothing of how it is viewed.
+        _ = home.screens.heard(frame("card-harbour-chart", nil))
+        #expect(home.screens.ask == nil)
     }
 
     @Test func keepsOneScreenIdAcrossStarts() throws {

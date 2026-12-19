@@ -519,6 +519,8 @@ settingsConnectorProjectNone
 settingsConnectorRefused
 settingsConnectorRemove
 settingsConnectorResume
+settingsConnectorScreens
+settingsConnectorScreensNote
 settingsConnectorTitle
 settingsConnectorWaiting
 settingsConnectorZoom

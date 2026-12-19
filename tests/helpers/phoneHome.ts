@@ -3177,7 +3177,7 @@ export async function startPhoneHome(
           result ??= await sentRows.command(request, command, controlBody);
           result ??= await call?.command(core, key, () => controlBody(request));
           result ??= await panels.command(key);
-          result ??= await screens.command(key, () => controlBody(request));
+          result ??= await screens.command(key, () => controlBody(request), userData, task.id);
           result ??= await newCards.command(key, await controlBody(request));
           if (result === undefined) {
             response.writeHead(404).end();

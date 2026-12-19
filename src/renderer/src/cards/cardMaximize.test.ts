@@ -35,6 +35,17 @@ describe("the reading place across a change of width", () => {
     expect(anchoredScrollTop(end, { height: 700, scrollHeight: 1600 })).toBe(900);
   });
 
+  // FORK-844: a program asks for a place between the card's top and its end, whatever the card's length.
+  it("stands at a program's place between the top and the end", () => {
+    const body = { height: 400, scrollHeight: 2400 };
+    expect(anchoredScrollTop({ at: "place", place: 0 }, body)).toBe(0);
+    expect(anchoredScrollTop({ at: "place", place: 0.5 }, body)).toBe(1000);
+    expect(anchoredScrollTop({ at: "place", place: 1 }, body)).toBe(2000);
+    expect(anchoredScrollTop({ at: "place", place: 0.5 }, { height: 400, scrollHeight: 300 })).toBe(
+      0,
+    );
+  });
+
   it("never goes past the end of a body that became shorter than its share", () => {
     const anchor = readingAnchor({ top: 1500, height: 400, scrollHeight: 2400 });
     expect(anchoredScrollTop(anchor, { height: 700, scrollHeight: 1000 })).toBe(300);

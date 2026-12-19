@@ -42381,6 +42381,76 @@
               "visible": {
                 "type": "boolean"
               },
+              "view": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "maximized": {
+                        "type": "boolean"
+                      },
+                      "scroll": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "open": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "picture",
+                                  "diagram",
+                                  "recording",
+                                  "log",
+                                  "part",
+                                  "file"
+                                ]
+                              },
+                              "number": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              },
+                              "of": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 10000
+                              }
+                            },
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "maximized",
+                      "scroll",
+                      "open"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "closed": {
                 "type": "boolean",
                 "const": true
@@ -66415,6 +66485,52 @@
       }
     },
     "inf:connector:batch:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:screens:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:screens:set": {
       "effect": "change",
       "reach": "views",
       "request": {
@@ -195311,6 +195427,31 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 64
+          },
+          "view": {
+            "type": "object",
+            "properties": {
+              "maximized": {
+                "type": "boolean"
+              },
+              "scroll": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "picture": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
           },
           "press": {
             "type": "string",

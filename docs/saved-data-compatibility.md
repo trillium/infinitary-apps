@@ -1389,6 +1389,13 @@ An earlier build serves no `read_cards` or `done_many`, so the field changes not
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
+## The switch over the screens
+
+`connector/connector.json` may hold `screensOff: true` beside its services, the person's switch that keeps every connected program from reading or guiding the screens (`docs/screens.md`, "The switch").
+It is written only while the switch is off, so a file from any earlier build reads as on, and the file's version stays 1.
+An earlier build ignores it and drops it at its next write, so after a downgrade programs ticked for the screens see them again, and a build with the switch reads it as on until it is turned off again.
+A copy of the file an agent edited that lacks the field leaves the switch as this build holds it; only a written `screensOff: false` turns it on.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

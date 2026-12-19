@@ -6556,7 +6556,7 @@
     <string name="settingsConnectorAbilityNotes">Dejar notas en la bandeja de entrada</string>
     <string name="settingsConnectorAbilityRead">Leer tus tarjetas, tareas y conversación</string>
     <string name="settingsConnectorAbilityRun">Iniciar, detener y poner en cola tareas</string>
-    <string name="settingsConnectorAbilityScreens">Ver qué tarjeta muestra cada pantalla, tomar imágenes de tus ventanas, traer una tarjeta al frente y ampliar o reducir una ventana</string>
+    <string name="settingsConnectorAbilityScreens">Ver y guiar la tarjeta que muestra cada pantalla, tomar imágenes de tus ventanas y ampliar o reducir una ventana</string>
     <string name="settingsConnectorAbilityTalk">Hablar con tu primer oficial y tu tripulación</string>
     <string name="settingsConnectorAnswerBase">Dirección pública que llega a este ordenador, si tienes una</string>
     <string name="settingsConnectorAnswerCopied">Enlace copiado</string>
@@ -6616,6 +6616,8 @@
     <string name="settingsConnectorRefused">No permitido</string>
     <string name="settingsConnectorRemove">Quitar</string>
     <string name="settingsConnectorResume">Reanudar</string>
+    <string name="settingsConnectorScreens">Let programs see and guide your screens</string>
+    <string name="settingsConnectorScreensNote">A program you let see your screens reads which card each window and phone shows, its size, how far down it is and any picture opened, and can change them. Off, none does.</string>
     <string name="settingsConnectorTitle">Servicios conectados</string>
     <string name="settingsConnectorWaiting">Esperando tu respuesta en su tarjeta</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>

@@ -139,6 +139,32 @@ describe("the screens a program reads", () => {
     expect(kept.revision()).toBe(before + 1);
   });
 
+  // FORK-844, the captain: "is it maximized? ... are you 50% down the card? Are you looking at the card and have a
+  // image maximized? All that information should be in there."
+  it("lists how a screen views its card, and wakes a waiting program when only that changed", async () => {
+    const { kept } = screens();
+    const window = connection();
+    const phone = connection();
+    const at = { screen: "window-a", card: "card-release", visible: true };
+    const half = { maximized: true, scroll: 0.5, open: null };
+    kept.shown(window, undefined, { ...at, view: half });
+    // A phone built before views says none, which is not the same word as a card not drawn yet.
+    kept.shown(phone, "dev-phone", { screen: "phone-a", card: "card-deploy", visible: true });
+    expect(kept.list().map((one) => [one.screen, "view" in one ? one.view : "no word"])).toEqual([
+      ["window-a", half],
+      ["phone-a", "no word"],
+    ]);
+
+    const before = kept.revision();
+    kept.shown(window, undefined, { ...at, view: { ...half } });
+    expect(kept.revision()).toBe(before);
+    const waiting = kept.changedAfter(before, 50_000);
+    const picture = { ...half, open: { kind: "picture" as const, number: 2, of: 3 } };
+    kept.shown(window, undefined, { ...at, view: picture });
+    await waiting;
+    expect(kept.list().find((one) => one.screen === "window-a")?.view).toEqual(picture);
+  });
+
   it("asks the screens that show a card to draw a press, and waits only when one is on view", () => {
     const { kept, sent } = screens();
     const window = connection();
